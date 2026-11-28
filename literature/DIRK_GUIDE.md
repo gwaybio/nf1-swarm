@@ -42,14 +42,29 @@ When full text is unavailable (`paper.full_text_source == "unavailable"`):
 3. Assign evidence_strength conservatively (max 3 from abstract alone)
 4. Flag the PMID in `literature/queue.md` with `[PAYWALL]`
 
-## Claim extraction workflow
+## Paper types: primary research vs review articles
+
+Every `[DIRK] Read:` issue says which type the paper is. They are handled differently.
+
+| Type | What Dirk does | What Dirk does NOT do |
+|------|----------------|-----------------------|
+| **Primary research** (trial, cohort, case series, lab study, original data) | Extract falsifiable claims (workflow below) | |
+| **Review / guideline / GeneReviews / meta-analysis of other studies** | **Catalogue only**: list the primary papers it cites, grouped by topic, with resolved PMIDs and DOIs (`literature/cite_resolver.py`). Post the catalogue as a STATUS comment on the issue. | Write claim JSON. Nothing from a review goes in `claims/pending/`. |
+
+Why: a review restates other people's findings. A claim extracted from it is second-hand, repeats a single primary result under several citations, and inflates apparent independent support. 110 claims extracted from two review articles had to be rejected for exactly this reason. The primary papers the review cites are where claims come from. If a primary paper is paywalled, say so in the catalogue; do not fall back to the review's summary of it.
+
+If you cannot tell which type a paper is, ask Graude through `message_agent` before extracting.
+
+## Claim extraction workflow (primary research papers only)
 
 1. Read `paper.full_text` (or `paper.abstract` if that's all available)
-2. Extract claims — each is a **single falsifiable statement**
-3. Reserve a claim ID: `uv run python -c "from knowledge_graph.queries.reserve_claim_id import next_claim_id; from neo4j import GraphDatabase; import os; d = GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j', os.environ['NEO4J_PASSWORD'])); print(next_claim_id(d.session()))"`
-4. Write JSON to `claims/pending/C<id>.json` matching `claims/schema.json`, **including `source_quote`** (required, see below)
-5. Run validator: `uv run python scientific-governance/claim-validation-harness/claim_validator.py`
-6. Commit and reference the GitHub issue
+2. Extract claims, each a **single falsifiable statement**
+3. Create an ID for each: `from scripts.reserve_claim_id import generate_pending_id` then `claim["pending_id"] = generate_pending_id()`. This gives an 8-character hex string such as `a3f8c21b`. Do **not** assign a `C####` number and do **not** connect to Neo4j: `C####` is assigned only when Rey accepts a claim.
+4. Write JSON to `claims/pending/pending_<hex>.json` matching `claims/schema.json`
+5. Fill `source_quote` with one or two sentences **copied verbatim** from the paper that support the claim (max 1000 characters). Never paraphrase and never stitch distant sentences together. Rey and Archie use it to check your claim without re-reading the paper. It is **required** and the validator fails a new claim without one: see "source_quote" below.
+6. **Do not ground entities.** Leave `semantic_triple` null and do not write CURIEs, ontology IDs or `related_nodes`. Grounding is Otto's Stage 2 job; ungrounded IDs written from memory are how hallucinated identifiers get in. (The only CURIE-like fields Dirk leaves alone are listed under biological context below.)
+7. Run the validator: `uv run python scientific-governance/claim-validation-harness/claim_validator.py`
+8. Commit and reference the GitHub issue. Set your identity per commit with environment variables (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`), not `git config`, and work in your own worktree.
 
 ## What counts as a claim
 
@@ -90,11 +105,10 @@ Fill what you can from the abstract/methods. Leave `cell_type_id` and `tissue_id
 
 ## source_quote — the paper's own words (REQUIRED)
 
-Every claim you extract must carry the sentence from the paper that supports it, so Rey and
-Archie can check the claim against the source without re-reading the paper. The validator
-**fails** a claim extracted on or after the date in `claim_contract.yaml`
-(`source_quote.required_from`) if `source_quote` is missing or empty. Older claims only get a
-`WARN` and are not being backfilled.
+Step 5 of the workflow says to copy the supporting sentence into `source_quote`. The validator
+**enforces** it: a claim extracted on or after the date in `claim_contract.yaml`
+(`source_quote.required_from`) **fails** if `source_quote` is missing, null or empty. Older
+claims only get a `WARN` and are not being backfilled.
 
 ```json
 {
@@ -103,22 +117,17 @@ Archie can check the claim against the source without re-reading the paper. The 
 }
 ```
 
-Rules:
-- **Copy, do not write.** Paste the supporting sentence (or two) from `paper.full_text` or
-  the `text_cleaner.py` output. Never paraphrase or tidy it, and never type it from memory.
-- **It must differ from `claim_text`.** `claim_text` is your cleaned-up statement; the quote is
-  the paper's wording. A quote identical to `claim_text` (ignoring case, spacing and a final
-  period) fails validation.
-- **At least 20 characters and at most 1000**: one or two verbatim sentences, not a paragraph.
-- **No stitching.** Do not join distant sentences with `...` or `[...]`, and do not drop words
-  from inside a sentence. Two sentences are fine only if they are adjacent in the paper.
-- Abstract-only papers: quote the abstract sentence, as with any other claim.
-- If one claim rests on several sentences, quote the single sentence that carries the result.
-- If you cannot find a sentence that supports the claim, that is a sign the claim is your
-  inference rather than the paper's: do not write the claim (or mark it `evidence_strength: 1`).
-
-The validator cannot see the paper, so it does **not** check that the quote really occurs in
-it. Check that yourself before writing the file:
+What else the validator checks, and what it cannot:
+- At least 20 characters (at most 1000, from the schema).
+- It must **differ from `claim_text`**. `claim_text` is your cleaned-up statement; the quote is
+  the paper's wording. Identical text (ignoring case, spacing and a final period) fails.
+- Two sentences are fine only if they are adjacent in the paper. No `...` or `[...]`, and do not
+  drop words from inside a sentence.
+- Abstract-only papers: quote the abstract sentence.
+- If you cannot find a sentence that supports the claim, the claim is your inference rather than
+  the paper's: do not write it.
+- The validator **cannot see the paper**, so it does not check that the quote really occurs in
+  it. Check that yourself before writing the file:
 
 ```python
 import re
