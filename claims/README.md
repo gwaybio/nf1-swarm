@@ -29,7 +29,7 @@ every push to `main` (the `Claim folder invariants` step) and can be run any tim
 
 ```bash
 uv run python scripts/check_claim_folders.py          # exit 0 = all hold, 1 = violations, 2 = cannot run
-uv run pytest tests/code -q                           # the check's own tests
+uv run --extra dev pytest tests/code -q               # the check's own tests (pytest is in the dev extra)
 ```
 
 It prints one `FAIL` block per offending file and a one-line summary last. For a duplicate it
@@ -43,10 +43,13 @@ been decided); if `accepted/` and `rejected/` hold the same claim, both are repo
 **gone from disk**. That is a deletion git still has to be told about:
 
 ```bash
-git add -A claims/            # stages the new file AND the removal of the pending file
-git status --short claims/    # expect 'D  claims/pending/...' next to 'A  claims/rejected/...'
+# Name BOTH paths: the new file and the pending file that is no longer on disk.
+git add claims/rejected/R0026.json claims/pending/pending_a3f8c21b.json
+git status --short claims/    # expect 'R  claims/pending/pending_... -> claims/rejected/R0026.json'
 ```
 
-Staging only the new folder (`git add claims/rejected/`) leaves the deletion unstaged, commits the
-claim as a copy, and the old pending file stays in the repository. That is how 25 de Blank claims
-ended up in both folders. Run the folder check before you push curation commits.
+Staging only the new file (`git add claims/rejected/R0026.json`, or the whole folder) leaves the
+deletion unstaged, commits the claim as a copy, and the old pending file stays in the repository.
+That is how 25 de Blank claims ended up in both folders. Do not use `git add -A claims/` to
+avoid this: it also stages any other change under `claims/` that is in your tree, so list the
+paths. Run the folder check before you push curation commits.

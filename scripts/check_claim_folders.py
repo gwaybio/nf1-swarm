@@ -121,12 +121,14 @@ def check(claims_dir: Path) -> tuple[dict[str, list[str]], dict[str, int]]:
         d = claims_dir / folder
         if not d.is_dir():
             raise FileNotFoundError(f"{d} does not exist")
-        files = sorted(p for p in d.glob("*.json") if p.is_file())
+        # iterdir, not glob: Path.glob swallows PermissionError, so an unreadable folder would look
+        # empty and the check would report OK without having checked anything.
+        files = sorted(p for p in d.iterdir() if p.name.endswith(".json") and p.is_file())
         counts[folder] = len(files)
         for path in files:
             rel = f"{folder}/{path.name}"
             try:
-                claim = json.loads(path.read_text())
+                claim = json.loads(path.read_text(encoding="utf-8"))
             except (json.JSONDecodeError, UnicodeDecodeError) as e:
                 problems[rel].append(f"cannot parse JSON: {e}")
                 continue
@@ -162,7 +164,7 @@ def main(argv=None) -> int:
 
     try:
         problems, counts = check(args.claims_dir)
-    except FileNotFoundError as e:
+    except OSError as e:  # missing folder, or one that cannot be listed or read: never "OK"
         print(f"ERROR: {e}", file=sys.stderr)
         print("claim folder check: could not run")
         return 2

@@ -5,6 +5,7 @@ Fully self-contained: builds small synthetic claim trees in tmp_path, never read
 """
 import importlib.util
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -328,3 +329,67 @@ def test_a_legacy_file_is_still_compared_for_cross_folder_duplicates(tmp_path):
     pn, pc = pending("aaaaaaaa")
     problems = run(build(tmp_path, pend=[(pn, pc)], rej=[(ln, lc)]))
     assert list(problems) == [f"pending/{pn}"]
+
+
+# ---- unreadable input must never look like an empty, passing folder -----------------------
+needs_perms = pytest.mark.skipif(os.geteuid() == 0, reason="root ignores file permissions")
+
+
+@needs_perms
+def test_an_unlistable_folder_is_exit_2_not_ok(tmp_path, capsys):
+    t = clean_tree(tmp_path)
+    (t / "rejected").chmod(0o000)
+    try:
+        assert ccf.main(["--claims-dir", str(t)]) == 2
+    finally:
+        (t / "rejected").chmod(0o755)
+    captured = capsys.readouterr()
+    assert "Permission" in captured.err
+    assert captured.out.strip().splitlines()[-1] == "claim folder check: could not run"
+
+
+@needs_perms
+def test_an_unreadable_claim_file_is_exit_2_not_skipped(tmp_path):
+    t = clean_tree(tmp_path)
+    victim = next((t / "rejected").glob("*.json"))
+    victim.chmod(0o000)
+    try:
+        assert ccf.main(["--claims-dir", str(t)]) == 2
+    finally:
+        victim.chmod(0o644)
+
+
+def test_an_empty_but_readable_folder_is_still_valid(tmp_path):
+    assert ccf.main(["--claims-dir", str(build(tmp_path))]) == 0
+
+
+# ---- explicit UTF-8 ---------------------------------------------------------------------
+CAFE = "The café assay measured neurofibromin activity in Schwann cells."
+
+
+def test_literal_and_escaped_unicode_are_the_same_claim(tmp_path):
+    """build() writes json.dumps output, which escapes non-ASCII; write the literal form raw."""
+    pn, pc = pending("aaaaaaaa", claim_text=CAFE)
+    rn, rc = rejected("R0001", claim_text=CAFE)
+    t = build(tmp_path, rej=[(rn, rc)])
+    (t / "pending").mkdir(exist_ok=True)
+    (t / "pending" / pn).write_bytes(json.dumps(pc, ensure_ascii=False).encode("utf-8"))   # literal é
+    assert b"caf\xc3\xa9" in (t / "pending" / pn).read_bytes()
+    assert b"\\u00e9" in (t / "rejected" / rn).read_bytes()                                 # escaped é
+    assert list(run(t)) == [f"pending/{pn}"]
+
+
+def test_utf8_files_are_read_correctly_even_under_a_non_utf8_locale(tmp_path):
+    """The default encoding comes from the locale; with a non-UTF-8 one read_text() would fail."""
+    import subprocess, sys
+    pn, pc = pending("aaaaaaaa", claim_text=CAFE)
+    rn, rc = rejected("R0001", claim_text=CAFE)
+    t = build(tmp_path, rej=[(rn, rc)])
+    (t / "pending").mkdir(exist_ok=True)
+    (t / "pending" / pn).write_bytes(json.dumps(pc, ensure_ascii=False).encode("utf-8"))
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONUTF8", "LANG", "LC_ALL", "LC_CTYPE")}
+    env.update({"LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0", "PYTHONDONTWRITEBYTECODE": "1"})
+    p = subprocess.run([sys.executable, str(Path(ccf.__file__)), "--claims-dir", str(t)],
+                       capture_output=True, text=True, env=env)
+    assert "cannot parse JSON" not in p.stdout, p.stdout
+    assert "same claim" in p.stdout and p.returncode == 1, p.stdout + p.stderr
