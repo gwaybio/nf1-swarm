@@ -93,8 +93,8 @@ Fill what you can from the abstract/methods. Leave `cell_type_id` and `tissue_id
 Every claim you extract must carry the sentence from the paper that supports it, so Rey and
 Archie can check the claim against the source without re-reading the paper. The validator
 **fails** a claim extracted on or after the date in `claim_contract.yaml`
-(`source_quote.required_from`) if `source_quote` is missing or empty. Older claims are not
-affected and are not being backfilled.
+(`source_quote.required_from`) if `source_quote` is missing or empty. Older claims only get a
+`WARN` and are not being backfilled.
 
 ```json
 {
@@ -109,7 +109,9 @@ Rules:
 - **It must differ from `claim_text`.** `claim_text` is your cleaned-up statement; the quote is
   the paper's wording. A quote identical to `claim_text` (ignoring case, spacing and a final
   period) fails validation.
-- **At least 20 characters and at most 1000** (one or two sentences, not a paragraph).
+- **At least 20 characters and at most 1000**: one or two verbatim sentences, not a paragraph.
+- **No stitching.** Do not join distant sentences with `...` or `[...]`, and do not drop words
+  from inside a sentence. Two sentences are fine only if they are adjacent in the paper.
 - Abstract-only papers: quote the abstract sentence, as with any other claim.
 - If one claim rests on several sentences, quote the single sentence that carries the result.
 - If you cannot find a sentence that supports the claim, that is a sign the claim is your

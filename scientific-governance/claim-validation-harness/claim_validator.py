@@ -152,7 +152,11 @@ def validate_source_quote(claim, contract):
                 f"{rule['required_from']} (copy the verbatim sentence from the paper); "
                 f"got {quote!r}"
             ]
-        return []  # legacy claim, not backfilled
+        # Legacy claim: not required and not backfilled, but visible so the gap can be worked down.
+        return [
+            f"WARN: source_quote missing (legacy claim extracted before "
+            f"{rule['required_from']}; not required)"
+        ]
     errors = []
     min_len = rule.get("min_length", 0)
     if len(quote.strip()) < min_len:
@@ -282,20 +286,6 @@ def main():
                 print(f"        {e}")
             failed += 1
     print(f"\n{passed} passed, {failed} failed")
-    # One quiet line instead of a WARN per legacy claim: they are not required to have a quote.
-    rule = contract.get("source_quote")
-    if rule:
-        legacy = 0
-        for path in claim_files:
-            try:
-                c = json.loads(path.read_text())
-            except json.JSONDecodeError:
-                continue
-            if not c.get("source_quote") and not source_quote_required(c, contract):
-                legacy += 1
-        if legacy:
-            print(f"{legacy} claims extracted before {rule['required_from']} have no "
-                  f"source_quote (not required for them; not backfilled)")
     return 1 if failed else 0
 
 

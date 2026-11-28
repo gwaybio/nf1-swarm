@@ -88,7 +88,7 @@ see **GAPMAP** (Salem, White, Bada, Hunter, 2025, arXiv:2510.25055).
    - Legacy (only if the repo still says so): `next_claim_id(session)` against Neo4j (needs APOC).
    Never hand-assign IDs either way.
 
-6. Write JSON per `claims/schema.json`. **Set `source_quote` to the supporting sentence copied verbatim from the paper text** (REQUIRED for claims extracted on or after `source_quote.required_from` in `claim_contract.yaml`; the validator FAILs a new claim without one). Copy, never paraphrase; 20-1000 chars; it must not equal `claim_text`. Before writing the file confirm it occurs in the paper: `re.sub(r"\s+", " ", quote).strip() in re.sub(r"\s+", " ", paper_text)`. Leave `semantic_triple`, `bel_notation` null and `related_nodes` empty — Otto fills them. Use `source_pmid` + `source_doi` of the PAPER ITSELF (the schema now uses `anyOf`; older `oneOf` rejected both together). Take `extraction_date` from `date +%F`, never typed by hand.
+6. Write JSON per `claims/schema.json`. **Set `source_quote` to the supporting sentence copied verbatim from the paper text** (REQUIRED for claims extracted on or after `source_quote.required_from` in `claim_contract.yaml`; the validator FAILs a new claim without one). Copy, never paraphrase; one or two adjacent sentences, 20-1000 chars, no `...` stitching of distant sentences; it must not equal `claim_text`. Legacy claims only WARN. Before writing the file confirm it occurs in the paper: `re.sub(r"\s+", " ", quote).strip() in re.sub(r"\s+", " ", paper_text)`. Leave `semantic_triple`, `bel_notation` null and `related_nodes` empty — Otto fills them. Use `source_pmid` + `source_doi` of the PAPER ITSELF (the schema now uses `anyOf`; older `oneOf` rejected both together). Take `extraction_date` from `date +%F`, never typed by hand.
 
 7. Validate: `uv run python scientific-governance/claim-validation-harness/claim_validator.py` (all must PASS).
 
@@ -97,6 +97,7 @@ see **GAPMAP** (Salem, White, Bada, Hunter, 2025, arXiv:2510.25055).
 9. Report: STATUS comment on the GitHub issue (plain prose, no `@handles` anywhere in GitHub) AND a brief `message_agent` to Graude (what was done, flags, next stage ready). Graude routes on the message, not the comment. If the tool refuses because Graude's last message was "no reply needed", say so to the user and retry next turn.
 
 Details (fetching, strength/type mapping, review articles): `references/stage1-extraction-details.md`.
+Curation (Rey, Archie): compare each claim with its `source_quote` per `references/source-quote-check.md`.
 
 ## Git on the shared checkout
 

@@ -43,8 +43,8 @@ def quote_errors(messages):
 
 
 def test_baseline_fixture_is_otherwise_valid(tmp_path):
-    ok, msgs = run(base_claim(BEFORE), tmp_path)
-    assert ok, msgs
+    ok, msgs = run(base_claim(BEFORE, source_quote=GOOD_QUOTE), tmp_path)
+    assert ok and not msgs, msgs
 
 
 # ---- new claims: quote required -------------------------------------------------------
@@ -71,7 +71,8 @@ def test_cutoff_day_itself_is_required_day_before_is_not(tmp_path):
     ok_on, msgs_on = run(base_claim(CUTOFF), tmp_path)
     ok_before, msgs_before = run(base_claim(BEFORE), tmp_path)
     assert not ok_on and quote_errors(msgs_on)
-    assert ok_before and not msgs_before
+    assert ok_before and not quote_errors(msgs_before)
+    assert any(m.startswith("WARN:") and "source_quote" in m for m in msgs_before)
 
 
 def test_non_string_quote_is_rejected_by_schema(tmp_path):
@@ -130,10 +131,23 @@ def test_sanity_checks_also_apply_to_a_legacy_claim_that_supplies_a_quote(tmp_pa
 
 
 # ---- legacy claims -------------------------------------------------------------------
-@pytest.mark.parametrize("value", [None, ""])
-def test_legacy_claim_without_quote_passes_silently(tmp_path, value):
+@pytest.mark.parametrize("value", [None, "", "   "])
+def test_legacy_claim_without_quote_passes_with_a_warning(tmp_path, value):
     ok, msgs = run(base_claim(BEFORE, source_quote=value), tmp_path)
-    assert ok and not msgs
+    assert ok, msgs                       # a legacy claim must never FAIL
+    assert len(msgs) == 1 and msgs[0].startswith("WARN:") and CUTOFF in msgs[0], msgs
+
+
+def test_legacy_claim_with_key_absent_passes_with_a_warning(tmp_path):
+    ok, msgs = run(base_claim(BEFORE), tmp_path)
+    assert ok and len(msgs) == 1 and msgs[0].startswith("WARN:")
+
+
+def test_validator_last_line_is_the_totals_line(capsys):
+    """daily-health.yml publishes `tail -1` of the validator log as the result."""
+    cv.main()
+    last = capsys.readouterr().out.strip().splitlines()[-1]
+    assert "passed" in last and last.endswith("failed"), last
 
 
 def test_legacy_claim_with_good_quote_passes(tmp_path):
@@ -148,7 +162,8 @@ def test_cutoff_comes_from_the_contract_file():
     claim = base_claim(AFTER)
     assert cv.source_quote_required(claim, CONTRACT)
     assert not cv.source_quote_required(claim, later)
-    assert cv.validate_source_quote(claim, later) == []
+    # not required under the later cutoff: a missing quote is only a WARN, never an error
+    assert all(m.startswith("WARN:") for m in cv.validate_source_quote(claim, later))
 
 
 def test_contract_without_the_section_changes_nothing():
