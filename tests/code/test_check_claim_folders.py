@@ -1,0 +1,266 @@
+"""Tests for scripts/check_claim_folders.py (claims/ folder invariants).
+
+Run:  uv run --extra dev pytest tests/code -q
+Fully self-contained: builds small synthetic claim trees in tmp_path, never reads claims/.
+"""
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+_SPEC = importlib.util.spec_from_file_location(
+    "check_claim_folders", Path(__file__).parent.parent.parent / "scripts" / "check_claim_folders.py"
+)
+assert _SPEC is not None and _SPEC.loader is not None
+ccf = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(ccf)
+
+TEXT = "Selumetinib reduces plexiform neurofibroma volume in children with NF1."
+
+
+def pending(pid="a3f8c21b", **kw):
+    c = {"claim_id": None, "pending_id": pid, "claim_text": TEXT, "source_pmid": "32187458",
+         "status": "pending"}
+    c.update(kw)
+    return f"pending_{pid}.json", c
+
+
+def rejected(rid="R0001", **kw):
+    c = {"claim_id": rid, "pending_id": None, "claim_text": TEXT, "source_pmid": "32187458",
+         "status": "rejected"}
+    c.update(kw)
+    return f"{rid}.json", c
+
+
+def accepted(cid="C0001", **kw):
+    c = {"claim_id": cid, "pending_id": None, "claim_text": TEXT, "source_pmid": "32187458",
+         "status": "accepted"}
+    c.update(kw)
+    return f"{cid}.json", c
+
+
+def build(tmp_path, pend=(), acc=(), rej=()):
+    for folder, items in (("pending", pend), ("accepted", acc), ("rejected", rej)):
+        d = tmp_path / folder
+        d.mkdir(parents=True, exist_ok=True)
+        for name, claim in items:
+            (d / name).write_text(claim if isinstance(claim, str) else json.dumps(claim))
+    return tmp_path
+
+
+def other_text(n):
+    return f"Distinct claim number {n} about neurofibromin function in Schwann cells."
+
+
+def clean_tree(tmp_path):
+    return build(tmp_path,
+                 pend=[pending("aaaaaaaa", claim_text=other_text(1))],
+                 acc=[accepted("C0001", claim_text=other_text(2))],
+                 rej=[rejected("R0001", claim_text=other_text(3))])
+
+
+def run(tree):
+    return ccf.check(tree)[0]
+
+
+# ---- a correct tree ------------------------------------------------------------------
+def test_clean_tree_has_no_problems(tmp_path):
+    assert run(clean_tree(tmp_path)) == {}
+
+
+def test_empty_folders_are_fine(tmp_path):
+    assert run(build(tmp_path)) == {}
+
+
+def test_main_returns_0_and_prints_ok_summary_last(tmp_path, capsys):
+    assert ccf.main(["--claims-dir", str(clean_tree(tmp_path))]) == 0
+    out = capsys.readouterr().out.strip().splitlines()
+    assert out[-1].startswith("claim folder check: OK") and "3 files" in out[-1]
+
+
+# ---- pending/ ------------------------------------------------------------------------
+@pytest.mark.parametrize("mutate, expect", [
+    ({"status": "rejected"}, "status is 'rejected'"),
+    ({"status": "accepted"}, "status is 'accepted'"),
+    ({"status": None}, "status is None"),
+    ({"pending_id": None}, "pending_id is not set"),
+    ({"pending_id": ""}, "pending_id is not set"),
+    ({"claim_id": "C0004"}, "claim_id is 'C0004'"),
+    ({"claim_id": "R0001"}, "claim_id is 'R0001'"),
+    ({"pending_id": "bbbbbbbb"}, "does not match the file name"),
+])
+def test_pending_violations(tmp_path, mutate, expect):
+    name, c = pending("aaaaaaaa", **mutate)
+    problems = run(build(tmp_path, pend=[(name, c)]))
+    assert any(expect in m for m in problems[f"pending/{name}"]), problems
+
+
+def test_pending_file_with_legacy_C_name_is_flagged(tmp_path):
+    problems = run(build(tmp_path, pend=[("C0004.json", pending("aaaaaaaa")[1])]))
+    assert any("file name must be pending_" in m for m in problems["pending/C0004.json"])
+
+
+def test_the_real_legacy_c0004_shape_reports_all_four_defects(tmp_path):
+    legacy = {"claim_id": "C0004", "pending_id": None, "status": "rejected",
+              "claim_text": TEXT, "source_pmid": "2116237"}
+    msgs = run(build(tmp_path, pend=[("C0004.json", legacy)]))["pending/C0004.json"]
+    assert len(msgs) == 4, msgs
+
+
+# ---- rejected/ and accepted/ ---------------------------------------------------------
+@pytest.mark.parametrize("mutate, expect", [
+    ({"status": "pending"}, "status is 'pending'"),
+    ({"status": "accepted"}, "status is 'accepted'"),
+    ({"claim_id": "R0002"}, "does not match the file name"),
+    ({"pending_id": "aaaaaaaa"}, "pending_id is 'aaaaaaaa'"),
+])
+def test_rejected_violations(tmp_path, mutate, expect):
+    name, c = rejected("R0001", **mutate)
+    problems = run(build(tmp_path, rej=[(name, c)]))
+    assert any(expect in m for m in problems[f"rejected/{name}"]), problems
+
+
+def test_refuted_status_is_allowed_in_rejected(tmp_path):
+    name, c = rejected("R0001", status="refuted")
+    assert run(build(tmp_path, rej=[(name, c)])) == {}
+
+
+def test_rejected_file_named_like_an_accepted_claim_is_flagged(tmp_path):
+    name, c = rejected("R0001")
+    problems = run(build(tmp_path, rej=[("C0004.json", c)]))
+    assert any("file name must be R####" in m for m in problems["rejected/C0004.json"])
+
+
+@pytest.mark.parametrize("mutate, expect", [
+    ({"status": "pending"}, "status is 'pending'"),
+    ({"status": "rejected"}, "status is 'rejected'"),
+    ({"claim_id": "C0002"}, "does not match the file name"),
+    ({"pending_id": "aaaaaaaa"}, "pending_id is 'aaaaaaaa'"),
+])
+def test_accepted_violations(tmp_path, mutate, expect):
+    name, c = accepted("C0001", **mutate)
+    problems = run(build(tmp_path, acc=[(name, c)]))
+    assert any(expect in m for m in problems[f"accepted/{name}"]), problems
+
+
+def test_accepted_file_named_R_is_flagged(tmp_path):
+    _, c = accepted("C0001")
+    problems = run(build(tmp_path, acc=[("R0001.json", c)]))
+    assert any("file name must be C####" in m for m in problems["accepted/R0001.json"])
+
+
+# ---- duplicates across folders -------------------------------------------------------
+def test_pending_copy_of_a_rejected_claim_is_flagged_on_the_pending_side_only(tmp_path):
+    pn, pc = pending("aaaaaaaa")
+    rn, rc = rejected("R0001")
+    problems = run(build(tmp_path, pend=[(pn, pc)], rej=[(rn, rc)]))
+    assert list(problems) == [f"pending/{pn}"]
+    assert "rejected/R0001.json" in problems[f"pending/{pn}"][0]
+
+
+def test_pending_copy_of_an_accepted_claim_is_flagged(tmp_path):
+    pn, pc = pending("aaaaaaaa")
+    an, ac = accepted("C0001")
+    assert list(run(build(tmp_path, pend=[(pn, pc)], acc=[(an, ac)]))) == [f"pending/{pn}"]
+
+
+def test_accepted_and_rejected_twins_are_both_flagged(tmp_path):
+    an, ac = accepted("C0001")
+    rn, rc = rejected("R0001")
+    assert set(run(build(tmp_path, acc=[(an, ac)], rej=[(rn, rc)]))) == {"accepted/C0001.json", "rejected/R0001.json"}
+
+
+def test_one_pending_copy_in_three_folders_lists_both_other_locations(tmp_path):
+    pn, pc = pending("aaaaaaaa")
+    an, ac = accepted("C0001")
+    rn, rc = rejected("R0001")
+    msg = run(build(tmp_path, pend=[(pn, pc)], acc=[(an, ac)], rej=[(rn, rc)]))[f"pending/{pn}"][0]
+    assert "accepted/C0001.json" in msg and "rejected/R0001.json" in msg
+
+
+@pytest.mark.parametrize("variant", [
+    TEXT.upper(), "  " + TEXT + "  ", TEXT.replace(" ", "  "), TEXT.rstrip("."), TEXT + "\n",
+    TEXT.replace("Selumetinib", "selumetinib"),
+])
+def test_normalisation_catches_cosmetic_differences(tmp_path, variant):
+    pn, pc = pending("aaaaaaaa", claim_text=variant)
+    rn, rc = rejected("R0001")
+    assert run(build(tmp_path, pend=[(pn, pc)], rej=[(rn, rc)])), variant
+
+
+def test_unicode_compatibility_forms_are_normalised(tmp_path):
+    pn, pc = pending("aaaaaaaa", claim_text="Selumetinib \uff52educes plexiform")   # fullwidth r
+    rn, rc = rejected("R0001", claim_text="Selumetinib reduces plexiform")
+    assert run(build(tmp_path, pend=[(pn, pc)], rej=[(rn, rc)]))
+
+
+def test_same_text_from_a_different_paper_is_not_a_duplicate(tmp_path):
+    pn, pc = pending("aaaaaaaa", source_pmid="11111111")
+    rn, rc = rejected("R0001")
+    assert run(build(tmp_path, pend=[(pn, pc)], rej=[(rn, rc)])) == {}
+
+
+def test_different_text_from_the_same_paper_is_not_a_duplicate(tmp_path):
+    pn, pc = pending("aaaaaaaa", claim_text=other_text(1))
+    rn, rc = rejected("R0001")
+    assert run(build(tmp_path, pend=[(pn, pc)], rej=[(rn, rc)])) == {}
+
+
+def test_doi_only_claims_are_compared_on_doi(tmp_path):
+    pc = {"claim_id": None, "pending_id": "aaaaaaaa", "claim_text": TEXT, "source_doi": "10.1/X", "status": "pending"}
+    rc = {"claim_id": "R0001", "pending_id": None, "claim_text": TEXT, "source_doi": "10.1/x", "status": "rejected"}
+    assert run(build(tmp_path, pend=[("pending_aaaaaaaa.json", pc)], rej=[("R0001.json", rc)]))
+
+
+def test_claims_without_a_source_are_never_matched(tmp_path):
+    pc = {"claim_id": None, "pending_id": "aaaaaaaa", "claim_text": TEXT, "status": "pending"}
+    rc = {"claim_id": "R0001", "pending_id": None, "claim_text": TEXT, "status": "rejected"}
+    assert run(build(tmp_path, pend=[("pending_aaaaaaaa.json", pc)], rej=[("R0001.json", rc)])) == {}
+
+
+def test_duplicates_inside_one_folder_are_not_this_checks_business(tmp_path):
+    a, b = pending("aaaaaaaa"), pending("bbbbbbbb")
+    assert run(build(tmp_path, pend=[a, b])) == {}
+
+
+# ---- bad files and bad trees ---------------------------------------------------------
+def test_unparseable_json_is_reported_not_raised(tmp_path):
+    problems = run(build(tmp_path, pend=[("pending_aaaaaaaa.json", "{not json")]))
+    assert "cannot parse JSON" in problems["pending/pending_aaaaaaaa.json"][0]
+
+
+def test_non_object_json_is_reported(tmp_path):
+    problems = run(build(tmp_path, pend=[("pending_aaaaaaaa.json", "[1, 2]")]))
+    assert "not a JSON object" in problems["pending/pending_aaaaaaaa.json"][0]
+
+
+def test_non_json_files_such_as_gitkeep_are_ignored(tmp_path):
+    t = clean_tree(tmp_path)
+    (t / "pending" / ".gitkeep").write_text("")
+    (t / "pending" / "notes.txt").write_text("hi")
+    assert run(t) == {}
+
+
+def test_missing_folder_exits_2_with_a_summary_line(tmp_path, capsys):
+    (tmp_path / "pending").mkdir()
+    assert ccf.main(["--claims-dir", str(tmp_path)]) == 2
+    captured = capsys.readouterr()
+    assert "does not exist" in captured.err
+    assert captured.out.strip().splitlines()[-1].startswith("claim folder check:")
+
+
+# ---- reporting -----------------------------------------------------------------------
+def test_failure_exit_code_and_last_line_summary(tmp_path, capsys):
+    pn, pc = pending("aaaaaaaa")
+    rn, rc = rejected("R0001")
+    cn, cc = pending("bbbbbbbb", claim_text=other_text(9), status="rejected")
+    t = build(tmp_path, pend=[(pn, pc), (cn, cc)], rej=[(rn, rc)])
+    assert ccf.main(["--claims-dir", str(t)]) == 1
+    last = capsys.readouterr().out.strip().splitlines()[-1]
+    assert last.startswith("claim folder check: FAILED, 2 of 3 files")
+    assert "1 duplicate" in last and "1 with wrong status" in last
+
+
+def test_default_claims_dir_is_the_repo_claims_folder():
+    assert ccf.REPO_ROOT.joinpath("claims", "pending").is_dir()

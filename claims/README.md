@@ -1,0 +1,45 @@
+# claims/
+
+One JSON file per claim, in one of three folders. The folder says where the claim is in its life.
+
+| Folder | File name | `status` | `claim_id` | `pending_id` |
+|--------|-----------|----------|------------|--------------|
+| `pending/` | `pending_<8 hex>.json` | `pending` | `null` | set, equal to the hex in the file name |
+| `accepted/` | `C####.json` | `accepted` | the same `C####` as the file name | `null` |
+| `rejected/` | `R####.json` | `rejected` (or `refuted`) | the same `R####` as the file name | `null` |
+
+A claim lives in **exactly one** folder. No `(source_pmid, claim_text)` pair may appear in more
+than one folder; text is compared after lower-casing, collapsing whitespace and dropping a final
+period. (If a claim has no `source_pmid`, `source_doi` is used.)
+
+## Why there is a separate check
+
+`scientific-governance/claim-validation-harness/claim_validator.py` validates each claim file on
+its own. It cannot see that a claim is in the wrong folder or in two folders at once, so 25
+claims once sat in both `pending/` and `rejected/` while every file validated.
+`scripts/check_claim_folders.py` checks the table above across the whole tree. It runs in CI on
+every push to `main` (the `Claim folder invariants` step) and can be run any time:
+
+```bash
+uv run python scripts/check_claim_folders.py          # exit 0 = all hold, 1 = violations, 2 = cannot run
+uv run pytest tests/code -q                           # the check's own tests
+```
+
+It prints one `FAIL` block per offending file and a one-line summary last. For a duplicate it
+reports the copy in `pending/` (the stale one, since an accepted or rejected claim has already
+been decided); if `accepted/` and `rejected/` hold the same claim, both are reported.
+
+## Moving a claim: `accept_claim()` and `reject_claim()` MOVE the file
+
+`scripts/reserve_claim_id.py` renames the pending file to a lock, writes the new
+`C####.json` / `R####.json`, then deletes the lock. After a successful call the pending file is
+**gone from disk**. That is a deletion git still has to be told about:
+
+```bash
+git add -A claims/            # stages the new file AND the removal of the pending file
+git status --short claims/    # expect 'D  claims/pending/...' next to 'A  claims/rejected/...'
+```
+
+Staging only the new folder (`git add claims/rejected/`) leaves the deletion unstaged, commits the
+claim as a copy, and the old pending file stays in the repository. That is how 25 de Blank claims
+ended up in both folders. Run the folder check before you push curation commits.
