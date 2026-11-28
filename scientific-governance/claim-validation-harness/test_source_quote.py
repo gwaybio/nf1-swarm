@@ -196,11 +196,25 @@ def test_valid_dates_around_the_cutoff_are_unchanged(tmp_path):
     assert not cv.source_quote_required(base_claim("2026-11-17"), CONTRACT)
 
 
-def test_malformed_cutoff_in_the_contract_is_a_loud_error():
+@pytest.mark.parametrize("cutoff", ["soon", "", " 2026-12-01", "20261201", "2026-13-01", None])
+def test_malformed_cutoff_in_the_contract_is_a_loud_error(cutoff):
     broken = copy.deepcopy(CONTRACT)
-    broken["source_quote"]["required_from"] = "soon"
+    broken["source_quote"]["required_from"] = cutoff
     with pytest.raises(ValueError, match="required_from"):
         cv.source_quote_required(base_claim(AFTER), broken)
+
+
+@pytest.mark.parametrize("quote", [None, "", GOOD_QUOTE])
+@pytest.mark.parametrize("extraction", [BEFORE, AFTER])
+def test_malformed_cutoff_raises_through_validate_file_whether_or_not_a_quote_is_present(
+        tmp_path, quote, extraction):
+    """A config typo must not hide behind claims that happen to carry a valid quote."""
+    broken = copy.deepcopy(CONTRACT)
+    broken["source_quote"]["required_from"] = "soon"
+    p = tmp_path / "claim.json"
+    p.write_text(json.dumps(base_claim(extraction, source_quote=quote)))
+    with pytest.raises(ValueError, match="required_from"):
+        cv.validate_file(p, SCHEMA, broken, RUBRIC, EDGES)
 
 
 # ---- the cutoff is data, not code ----------------------------------------------------

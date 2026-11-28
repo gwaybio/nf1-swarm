@@ -144,6 +144,15 @@ def _parse_iso_date(value):
         return None
 
 
+def _source_quote_cutoff(rule):
+    """The contract's required_from as a date; a malformed value is a loud configuration error."""
+    cutoff = _parse_iso_date(str(rule["required_from"]))
+    if cutoff is None:
+        raise ValueError(f"claim_contract.yaml source_quote.required_from is not YYYY-MM-DD: "
+                         f"{rule['required_from']!r}")
+    return cutoff
+
+
 def source_quote_required(claim, contract):
     """True if this claim must carry a source_quote (extracted on/after the contract cutoff).
 
@@ -154,11 +163,7 @@ def source_quote_required(claim, contract):
     if not rule:
         return False
     extracted = _parse_iso_date(claim.get("extraction_date"))
-    cutoff = _parse_iso_date(str(rule["required_from"]))
-    if cutoff is None:
-        raise ValueError(f"claim_contract.yaml source_quote.required_from is not YYYY-MM-DD: "
-                         f"{rule['required_from']!r}")
-    return extracted is None or extracted >= cutoff
+    return extracted is None or extracted >= _source_quote_cutoff(rule)
 
 
 def validate_source_quote(claim, contract):
@@ -169,6 +174,7 @@ def validate_source_quote(claim, contract):
     rule = contract.get("source_quote")
     if not rule:
         return []
+    _source_quote_cutoff(rule)  # fail on a malformed cutoff whether or not this claim has a quote
     quote = claim.get("source_quote")
     has_quote = isinstance(quote, str) and quote.strip() != ""
     date_errors = []
