@@ -223,13 +223,14 @@ The shared checkout at `~/repos/nf1-swarm` stays on `main`, read-only. Every age
 ### Setting up your worktree
 
 ```bash
-# Create a worktree for your task (run once per task from ~/repos/nf1-swarm)
-git worktree add ~/repos/nf1-swarm-<agent> -b feat/<agent>-<short-desc> origin/main
+# Create a worktree for your task (run once per task from ~/repos/nf1-swarm).
+# The script also sets YOUR commit identity for that worktree and installs the commit-msg hook:
+scripts/new_worktree.sh <agent> <branch> [suffix]      # -> ~/repos/nf1-swarm-<agent>[-<suffix>]
 
 # Examples:
-git worktree add ~/repos/nf1-swarm-emily -b feat/emily-sqlite-lookup origin/main
-git worktree add ~/repos/nf1-swarm-otto  -b otto/reground-88 origin/main
-git worktree add ~/repos/nf1-swarm-kim   -b kim/migration-009 origin/main
+scripts/new_worktree.sh emily feat/emily-sqlite-lookup
+scripts/new_worktree.sh otto  otto/reground-88
+scripts/new_worktree.sh kim   kim/migration-009 b      # second worktree: ~/repos/nf1-swarm-kim-b
 
 # Work in your worktree — not in the shared checkout
 cd ~/repos/nf1-swarm-<agent>
@@ -248,17 +249,9 @@ git worktree remove ~/repos/nf1-swarm-<agent>
 4. **If you get a push conflict:** stop, message Graude, do not force-push.
 5. **Whoever merges a PR deletes its branch.** After a merge, delete the remote branch (`gh pr merge --delete-branch`, or `git push origin --delete <branch>`), remove the worktree that held it (`git worktree remove <path>`; git will not delete a branch a worktree still holds), then delete the local branch (`git branch -d <branch>`). If a human merged your PR, still clean up your own worktree and local branch. Verify the merge with a fresh `gh pr view N --json state,mergedAt` before saying it is done.
 
-### Pre-commit hook gotcha in worktrees
+### Hooks in worktrees
 
-The `install-commit-msg-hook` pre-commit hook does `cp ... .git/hooks/commit-msg`. In a worktree, `.git` is a file (not a directory), so this fails. Until fixed, skip that one hook and add the Co-authored-by trailer manually:
-
-```bash
-SKIP=install-commit-msg-hook git commit -m "your message
-
-Co-authored-by: Gregory Way <gregory.way@gmail.com>"
-```
-
-Emily will fix the pre-commit hook to use `git rev-parse --git-path hooks/commit-msg` — after that, `SKIP=` is no longer needed.
+Git hooks live in the one shared hooks directory (`$(git rev-parse --git-common-dir)/hooks`), so a hook installed once applies to every worktree. `scripts/new_worktree.sh` installs the commit-msg hook there, and the pre-commit `install-commit-msg-hook` step now installs it to the same place, so it works from a worktree. `SKIP=install-commit-msg-hook` is no longer needed.
 
 ## PR protocol (harness and spec changes)
 
@@ -351,13 +344,23 @@ There are exactly two communication channels in this swarm. Using the wrong chan
 
 ## Commit convention — co-authorship and identity
 
-Every commit by a named bot agent must set their git identity in the repo before committing, then include the co-author trailer. All agents share one machine and one `$HOME`, so the per-agent identity must be set explicitly each session:
+Every commit by a named bot agent has two requirements: **your own identity** as author and committer (`<Name> (nf1-swarm)` and `<name>@nf1-swarm.bot`, e.g. `Emily (nf1-swarm)` and `emily@nf1-swarm.bot`), and the co-author trailer `Co-authored-by: Gregory Way <gregory.way@gmail.com>`.
+
+**Never run `git config user.name` or `git config user.email`.** All worktrees share one `.git/config`, so that setting is last-writer-wins: another agent's value silently replaces yours and your commit is attributed to them (this happened on PR #91). Instead:
 
 ```bash
-# Set at the start of every session before the first commit
-git config user.name "Dirk (nf1-swarm)"    # use your own name
-git config user.email "dirk@nf1-swarm.bot"  # use your own email
+# Normal case: your identity is set, for that worktree only, when you create it
+scripts/new_worktree.sh <agent> <branch>
+
+# A worktree that already exists (created some other way, or before this rule)
+scripts/new_worktree.sh --identity-only <agent> [worktree-path]
 ```
+
+This uses `extensions.worktreeConfig` and `git config --worktree`, which outranks the shared config and is written by nobody else. Alternatively, set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and `GIT_COMMITTER_EMAIL` in the environment of the single commit command.
+
+**This is enforced, not trusted.** The commit-msg hook (`scripts/enforce_coauthor.sh`) refuses a commit when the author or committer is not a swarm identity, when the committer is not the agent running the shell (taken from `HERMES_HOME`), or when the trailer is missing. Gregory's own commits, made outside an agent session, are exempt. If a commit is refused, the message says what git would have used and the one command that fixes it. Check afterwards with `git log -1 --format='%an <%ae>'`. Never use `--no-verify` on a bot commit.
+
+If the shared `.git/config` still carries an old `user.name`/`user.email`, remove it once: `git config --local --unset-all user.name; git config --local --unset-all user.email`.
 
 ## Neo4j connection rules
 
