@@ -155,6 +155,54 @@ def test_legacy_claim_with_good_quote_passes(tmp_path):
     assert ok, msgs
 
 
+# ---- malformed extraction_date must never be a way to dodge the requirement ----------
+# Draft7Validator does not enforce format "date" without a format_checker, so these reach us.
+MALFORMED_DATES = [" 2026-12-02", "2026-12-02 ", "\t2026-12-02", "20261202", "2026-12-2",
+                   "12/02/2026", "2026-13-45", "2026-02-30", "2026-12-02T10:00:00", "", "tomorrow"]
+
+
+@pytest.mark.parametrize("bad", MALFORMED_DATES)
+def test_malformed_extraction_date_without_quote_fails(tmp_path, bad):
+    ok, msgs = run(base_claim(bad), tmp_path)
+    assert not ok, f"{bad!r} was accepted as a legacy claim: {msgs}"
+    assert not any(m.startswith("WARN:") and "legacy" in m for m in msgs), msgs
+
+
+@pytest.mark.parametrize("bad", MALFORMED_DATES)
+def test_malformed_extraction_date_is_reported_even_with_a_good_quote(tmp_path, bad):
+    ok, msgs = run(base_claim(bad, source_quote=GOOD_QUOTE), tmp_path)
+    assert not ok
+    assert any("extraction_date" in m and "YYYY-MM-DD" in m for m in msgs), msgs
+
+
+def test_the_reported_bypass_leading_space_after_cutoff(tmp_path):
+    """' 2026-12-02' sorts before '2026-12-01' as a string, so it used to pass as legacy."""
+    ok, msgs = run(base_claim(" " + AFTER), tmp_path)
+    assert not ok and quote_errors(msgs)
+
+
+@pytest.mark.parametrize("bad", [None, 20261202, ["2026-12-02"], {"d": 1}])
+def test_non_string_extraction_date_is_treated_as_new(bad):
+    claim = base_claim(AFTER)
+    claim["extraction_date"] = bad
+    assert cv.source_quote_required(claim, CONTRACT)
+    assert quote_errors(cv.validate_source_quote(claim, CONTRACT))
+
+
+def test_valid_dates_around_the_cutoff_are_unchanged(tmp_path):
+    assert cv.source_quote_required(base_claim(CUTOFF), CONTRACT)
+    assert cv.source_quote_required(base_claim(AFTER), CONTRACT)
+    assert not cv.source_quote_required(base_claim(BEFORE), CONTRACT)
+    assert not cv.source_quote_required(base_claim("2026-11-17"), CONTRACT)
+
+
+def test_malformed_cutoff_in_the_contract_is_a_loud_error():
+    broken = copy.deepcopy(CONTRACT)
+    broken["source_quote"]["required_from"] = "soon"
+    with pytest.raises(ValueError, match="required_from"):
+        cv.source_quote_required(base_claim(AFTER), broken)
+
+
 # ---- the cutoff is data, not code ----------------------------------------------------
 def test_cutoff_comes_from_the_contract_file():
     later = copy.deepcopy(CONTRACT)

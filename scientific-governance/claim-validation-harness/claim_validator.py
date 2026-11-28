@@ -13,6 +13,7 @@ by agents without a PR reviewed and approved by @gwaybio.
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 try:
@@ -124,15 +125,40 @@ def _norm_text(s):
     return re.sub(r"\s+", " ", str(s)).strip().lower().rstrip(".").strip()
 
 
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _parse_iso_date(value):
+    """Strict YYYY-MM-DD -> date, else None.
+
+    The JSON Schema declares extraction_date as format "date" but Draft7Validator does not
+    enforce formats without a format_checker, so malformed values reach this code. Comparing
+    them as raw strings is unsafe (" 2026-12-02" sorts before "2026-12-01" and would be
+    treated as a legacy claim). date.fromisoformat alone is too lenient ("20261202").
+    """
+    if not isinstance(value, str) or not _ISO_DATE_RE.match(value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
 def source_quote_required(claim, contract):
-    """True if this claim must carry a source_quote (extracted on/after the contract cutoff)."""
+    """True if this claim must carry a source_quote (extracted on/after the contract cutoff).
+
+    A missing or malformed extraction_date is treated as NEW (strict), never as legacy, so a
+    bad date cannot be used to dodge the requirement. validate_source_quote reports it.
+    """
     rule = contract.get("source_quote")
     if not rule:
         return False
-    extracted = claim.get("extraction_date")
-    # ISO dates compare correctly as strings. A claim with no extraction_date fails the JSON
-    # schema first; if this is called directly, treat it as new (strict) rather than legacy.
-    return extracted is None or str(extracted) >= str(rule["required_from"])
+    extracted = _parse_iso_date(claim.get("extraction_date"))
+    cutoff = _parse_iso_date(str(rule["required_from"]))
+    if cutoff is None:
+        raise ValueError(f"claim_contract.yaml source_quote.required_from is not YYYY-MM-DD: "
+                         f"{rule['required_from']!r}")
+    return extracted is None or extracted >= cutoff
 
 
 def validate_source_quote(claim, contract):
@@ -145,9 +171,15 @@ def validate_source_quote(claim, contract):
         return []
     quote = claim.get("source_quote")
     has_quote = isinstance(quote, str) and quote.strip() != ""
+    date_errors = []
+    if "extraction_date" in claim and _parse_iso_date(claim["extraction_date"]) is None:
+        date_errors.append(
+            f"Contract: extraction_date {claim['extraction_date']!r} is not a valid YYYY-MM-DD "
+            f"date; it decides whether source_quote is required, so it is treated as a new claim"
+        )
     if not has_quote:
         if source_quote_required(claim, contract):
-            return [
+            return date_errors + [
                 f"Contract: source_quote is required for claims extracted on or after "
                 f"{rule['required_from']} (copy the verbatim sentence from the paper); "
                 f"got {quote!r}"
@@ -157,7 +189,7 @@ def validate_source_quote(claim, contract):
             f"WARN: source_quote missing (legacy claim extracted before "
             f"{rule['required_from']}; not required)"
         ]
-    errors = []
+    errors = list(date_errors)
     min_len = rule.get("min_length", 0)
     if len(quote.strip()) < min_len:
         errors.append(
