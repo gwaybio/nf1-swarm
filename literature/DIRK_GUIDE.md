@@ -47,7 +47,7 @@ When full text is unavailable (`paper.full_text_source == "unavailable"`):
 1. Read `paper.full_text` (or `paper.abstract` if that's all available)
 2. Extract claims — each is a **single falsifiable statement**
 3. Reserve a claim ID: `uv run python -c "from knowledge_graph.queries.reserve_claim_id import next_claim_id; from neo4j import GraphDatabase; import os; d = GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j', os.environ['NEO4J_PASSWORD'])); print(next_claim_id(d.session()))"`
-4. Write JSON to `claims/pending/C<id>.json` matching `claims/schema.json`
+4. Write JSON to `claims/pending/C<id>.json` matching `claims/schema.json`, **including `source_quote`** (required, see below)
 5. Run validator: `uv run python scientific-governance/claim-validation-harness/claim_validator.py`
 6. Commit and reference the GitHub issue
 
@@ -87,6 +87,45 @@ Three optional fields capture the biological setting of the claim. Dirk fills th
 | `tissue_id` | Otto | UBERON CURIE: `"UBERON:0001021"` |
 
 Fill what you can from the abstract/methods. Leave `cell_type_id` and `tissue_id` as `null` — Otto fills those.
+
+## source_quote — the paper's own words (REQUIRED)
+
+Every claim you extract must carry the sentence from the paper that supports it, so Rey and
+Archie can check the claim against the source without re-reading the paper. The validator
+**fails** a claim extracted on or after the date in `claim_contract.yaml`
+(`source_quote.required_from`) if `source_quote` is missing or empty. Older claims are not
+affected and are not being backfilled.
+
+```json
+{
+  "claim_text": "<your standalone, falsifiable statement>",
+  "source_quote": "<the sentence copied from the paper, character for character>"
+}
+```
+
+Rules:
+- **Copy, do not write.** Paste the supporting sentence (or two) from `paper.full_text` or
+  the `text_cleaner.py` output. Never paraphrase or tidy it, and never type it from memory.
+- **It must differ from `claim_text`.** `claim_text` is your cleaned-up statement; the quote is
+  the paper's wording. A quote identical to `claim_text` (ignoring case, spacing and a final
+  period) fails validation.
+- **At least 20 characters and at most 1000** (one or two sentences, not a paragraph).
+- Abstract-only papers: quote the abstract sentence, as with any other claim.
+- If one claim rests on several sentences, quote the single sentence that carries the result.
+- If you cannot find a sentence that supports the claim, that is a sign the claim is your
+  inference rather than the paper's: do not write the claim (or mark it `evidence_strength: 1`).
+
+The validator cannot see the paper, so it does **not** check that the quote really occurs in
+it. Check that yourself before writing the file:
+
+```python
+import re
+norm = lambda s: re.sub(r"\s+", " ", s).strip()
+assert norm(claim["source_quote"]) in norm(paper_text), "source_quote is not verbatim"
+```
+
+If this fails on text that looks identical, the PDF extraction changed a ligature, hyphen or
+line break: copy from the cleaned text, not from the PDF viewer.
 
 ## source_date — ISO publication date
 

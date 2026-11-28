@@ -39,4 +39,7 @@ Anything outside the TCB is untrusted and checked mechanically.
 
 ```bash
 uv run bash scientific-governance/claim-validation-harness/run_tests.sh
+
+# Unit tests for the validator rules (source_quote requirement etc.), also run in CI
+uv run --extra dev pytest scientific-governance -q
 ```

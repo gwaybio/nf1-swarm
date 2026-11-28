@@ -27,6 +27,9 @@ jobs:
       - name: Validate pending claims
         run: uv run python scientific-governance/claim-validation-harness/claim_validator.py
 
+      - name: Validator unit tests
+        run: uv run --extra dev pytest scientific-governance -q
+
       - name: Check claim table format
         run: |
           uv run python - << 'EOF'

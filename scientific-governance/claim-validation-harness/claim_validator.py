@@ -119,6 +119,55 @@ def validate_claim_contract(claim, contract):
     return errors
 
 
+def _norm_text(s):
+    """Lower-case, collapse whitespace, drop one trailing period: for comparing quote to claim_text."""
+    return re.sub(r"\s+", " ", str(s)).strip().lower().rstrip(".").strip()
+
+
+def source_quote_required(claim, contract):
+    """True if this claim must carry a source_quote (extracted on/after the contract cutoff)."""
+    rule = contract.get("source_quote")
+    if not rule:
+        return False
+    extracted = claim.get("extraction_date")
+    # ISO dates compare correctly as strings. A claim with no extraction_date fails the JSON
+    # schema first; if this is called directly, treat it as new (strict) rather than legacy.
+    return extracted is None or str(extracted) >= str(rule["required_from"])
+
+
+def validate_source_quote(claim, contract):
+    """source_quote must be present and sane for new claims; legacy claims may omit it.
+
+    Does not check that the quote occurs in the paper (no paper text is stored in the repo).
+    """
+    rule = contract.get("source_quote")
+    if not rule:
+        return []
+    quote = claim.get("source_quote")
+    has_quote = isinstance(quote, str) and quote.strip() != ""
+    if not has_quote:
+        if source_quote_required(claim, contract):
+            return [
+                f"Contract: source_quote is required for claims extracted on or after "
+                f"{rule['required_from']} (copy the verbatim sentence from the paper); "
+                f"got {quote!r}"
+            ]
+        return []  # legacy claim, not backfilled
+    errors = []
+    min_len = rule.get("min_length", 0)
+    if len(quote.strip()) < min_len:
+        errors.append(
+            f"Contract: source_quote is only {len(quote.strip())} characters; "
+            f"a verbatim sentence from the paper needs at least {min_len}"
+        )
+    if rule.get("must_differ_from_claim_text") and _norm_text(quote) == _norm_text(claim.get("claim_text", "")):
+        errors.append(
+            "Contract: source_quote is identical to claim_text; it must be the paper's own "
+            "sentence, not a copy of the extracted claim"
+        )
+    return errors
+
+
 def validate_rubric(claim, rubric):
     errors = []
     strength = claim.get("evidence_strength")
@@ -198,6 +247,7 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
     messages = validate_json_schema(claim, schema)
     if not messages:
         messages += validate_claim_contract(claim, contract)
+        messages += validate_source_quote(claim, contract)
         messages += validate_rubric(claim, rubric)
         messages += validate_post_grounding(claim, edge_constraints)
     errors = [m for m in messages if not m.startswith("WARN:")]
@@ -232,6 +282,20 @@ def main():
                 print(f"        {e}")
             failed += 1
     print(f"\n{passed} passed, {failed} failed")
+    # One quiet line instead of a WARN per legacy claim: they are not required to have a quote.
+    rule = contract.get("source_quote")
+    if rule:
+        legacy = 0
+        for path in claim_files:
+            try:
+                c = json.loads(path.read_text())
+            except json.JSONDecodeError:
+                continue
+            if not c.get("source_quote") and not source_quote_required(c, contract):
+                legacy += 1
+        if legacy:
+            print(f"{legacy} claims extracted before {rule['required_from']} have no "
+                  f"source_quote (not required for them; not backfilled)")
     return 1 if failed else 0
 
 

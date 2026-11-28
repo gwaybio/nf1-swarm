@@ -1,0 +1,183 @@
+"""Tests for the source_quote requirement in claim_validator.py.
+
+Run:  uv run --extra dev pytest scientific-governance -q
+
+The rule lives in claim_contract.yaml (`source_quote:`): new claims (extraction_date on or
+after `required_from`) must carry a sane verbatim quote; earlier claims may omit it.
+"""
+import copy
+import json
+from datetime import date, timedelta
+from pathlib import Path
+
+import pytest
+
+import claim_validator as cv  # pytest puts this directory on sys.path
+
+REPO = Path(__file__).parent.parent.parent
+SCHEMA, CONTRACT, RUBRIC, EDGES = cv.load_specs()
+CUTOFF = CONTRACT["source_quote"]["required_from"]
+CUTOFF_D = date.fromisoformat(CUTOFF)
+BEFORE = (CUTOFF_D - timedelta(days=1)).isoformat()
+AFTER = (CUTOFF_D + timedelta(days=30)).isoformat()
+GOOD_QUOTE = "In vitro, the GAP-related domain of neurofibromin stimulated RAS GTPase activity."
+
+
+def base_claim(extraction_date, **overrides):
+    """A fully valid accepted claim (copied from the repo) with the fields under test replaced."""
+    claim = copy.deepcopy(json.loads((REPO / "claims" / "accepted" / "C0001.json").read_text()))
+    claim.pop("source_quote", None)
+    claim["extraction_date"] = extraction_date
+    claim.update(overrides)
+    return claim
+
+
+def run(claim, tmp_path):
+    p = tmp_path / "claim.json"
+    p.write_text(json.dumps(claim))
+    return cv.validate_file(p, SCHEMA, CONTRACT, RUBRIC, EDGES)
+
+
+def quote_errors(messages):
+    return [m for m in messages if "source_quote" in m and not m.startswith("WARN:")]
+
+
+def test_baseline_fixture_is_otherwise_valid(tmp_path):
+    ok, msgs = run(base_claim(BEFORE), tmp_path)
+    assert ok, msgs
+
+
+# ---- new claims: quote required -------------------------------------------------------
+@pytest.mark.parametrize("missing", [None, "", "   ", "\n\t "])
+def test_new_claim_without_usable_quote_fails(tmp_path, missing):
+    ok, msgs = run(base_claim(AFTER, source_quote=missing), tmp_path)
+    assert not ok
+    assert quote_errors(msgs), msgs
+    assert CUTOFF in quote_errors(msgs)[0]
+
+
+def test_new_claim_with_key_absent_fails(tmp_path):
+    ok, msgs = run(base_claim(AFTER), tmp_path)  # source_quote key not present at all
+    assert not ok and quote_errors(msgs)
+
+
+def test_new_claim_with_good_quote_passes(tmp_path):
+    ok, msgs = run(base_claim(AFTER, source_quote=GOOD_QUOTE), tmp_path)
+    assert ok, msgs
+    assert not quote_errors(msgs)
+
+
+def test_cutoff_day_itself_is_required_day_before_is_not(tmp_path):
+    ok_on, msgs_on = run(base_claim(CUTOFF), tmp_path)
+    ok_before, msgs_before = run(base_claim(BEFORE), tmp_path)
+    assert not ok_on and quote_errors(msgs_on)
+    assert ok_before and not msgs_before
+
+
+def test_non_string_quote_is_rejected_by_schema(tmp_path):
+    ok, msgs = run(base_claim(AFTER, source_quote=123), tmp_path)
+    assert not ok
+    assert any(m.startswith("Schema:") and "not of type" in m for m in msgs), msgs
+
+
+def test_overlong_quote_still_rejected_by_schema(tmp_path):
+    ok, msgs = run(base_claim(AFTER, source_quote="x" * 1001), tmp_path)
+    assert not ok
+    assert any(m.startswith("Schema:") and "too long" in m for m in msgs), msgs
+    assert not quote_errors(msgs)  # schema failure short-circuits the contract checks
+
+
+# ---- sanity checks -------------------------------------------------------------------
+def test_too_short_quote_fails(tmp_path):
+    ok, msgs = run(base_claim(AFTER, source_quote="NF1 is a GAP."), tmp_path)
+    assert not ok
+    assert any("characters" in m for m in quote_errors(msgs)), msgs
+
+
+def test_whitespace_padding_does_not_satisfy_min_length(tmp_path):
+    ok, msgs = run(base_claim(AFTER, source_quote="   short   " + " " * 40), tmp_path)
+    assert not ok and quote_errors(msgs)
+
+
+@pytest.mark.parametrize("variant", [
+    lambda t: t,                         # exact copy
+    lambda t: t.upper(),                 # different case
+    lambda t: "  " + t + "  ",           # padded
+    lambda t: t.replace(" ", "  "),      # doubled spaces
+    lambda t: t + ".",                   # added final period
+    lambda t: t.rstrip(".") if t.endswith(".") else t,
+])
+def test_quote_equal_to_claim_text_fails(tmp_path, variant):
+    base = base_claim(AFTER)
+    base["source_quote"] = variant(base["claim_text"])
+    ok, msgs = run(base, tmp_path)
+    assert not ok
+    assert any("identical to claim_text" in m for m in quote_errors(msgs)), msgs
+
+
+def test_quote_that_merely_contains_claim_text_is_allowed(tmp_path):
+    base = base_claim(AFTER)
+    base["source_quote"] = "Importantly, " + base["claim_text"] + " (Figure 2)."
+    ok, msgs = run(base, tmp_path)
+    assert ok, msgs
+
+
+def test_sanity_checks_also_apply_to_a_legacy_claim_that_supplies_a_quote(tmp_path):
+    base = base_claim(BEFORE)
+    base["source_quote"] = base["claim_text"]
+    ok, msgs = run(base, tmp_path)
+    assert not ok and quote_errors(msgs)
+
+
+# ---- legacy claims -------------------------------------------------------------------
+@pytest.mark.parametrize("value", [None, ""])
+def test_legacy_claim_without_quote_passes_silently(tmp_path, value):
+    ok, msgs = run(base_claim(BEFORE, source_quote=value), tmp_path)
+    assert ok and not msgs
+
+
+def test_legacy_claim_with_good_quote_passes(tmp_path):
+    ok, msgs = run(base_claim(BEFORE, source_quote=GOOD_QUOTE), tmp_path)
+    assert ok, msgs
+
+
+# ---- the cutoff is data, not code ----------------------------------------------------
+def test_cutoff_comes_from_the_contract_file():
+    later = copy.deepcopy(CONTRACT)
+    later["source_quote"]["required_from"] = "2999-01-01"
+    claim = base_claim(AFTER)
+    assert cv.source_quote_required(claim, CONTRACT)
+    assert not cv.source_quote_required(claim, later)
+    assert cv.validate_source_quote(claim, later) == []
+
+
+def test_contract_without_the_section_changes_nothing():
+    stripped = {k: v for k, v in CONTRACT.items() if k != "source_quote"}
+    assert cv.validate_source_quote(base_claim(AFTER), stripped) == []
+
+
+def test_missing_extraction_date_is_treated_as_new_when_called_directly():
+    claim = base_claim(AFTER)
+    del claim["extraction_date"]
+    assert cv.source_quote_required(claim, CONTRACT)
+
+
+# ---- the real repository -------------------------------------------------------------
+def test_every_existing_claim_still_validates():
+    failures = []
+    for d in ("pending", "accepted", "rejected"):
+        for p in sorted((REPO / "claims" / d).glob("*.json")):
+            ok, msgs = cv.validate_file(p, SCHEMA, CONTRACT, RUBRIC, EDGES)
+            if not ok:
+                failures.append((p.name, msgs))
+    assert not failures, failures
+
+
+def test_all_existing_claims_predate_the_cutoff():
+    """If this fails, someone extracted claims after the cutoff: they need a source_quote."""
+    late = []
+    for p in (REPO / "claims").glob("*/*.json"):
+        c = json.loads(p.read_text())
+        if cv.source_quote_required(c, CONTRACT) and not c.get("source_quote"):
+            late.append(p.name)
+    assert not late, late
