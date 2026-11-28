@@ -128,8 +128,8 @@ def test_refuted_status_is_allowed_in_rejected(tmp_path):
 
 def test_rejected_file_named_like_an_accepted_claim_is_flagged(tmp_path):
     name, c = rejected("R0001")
-    problems = run(build(tmp_path, rej=[("C0004.json", c)]))
-    assert any("file name must be R####" in m for m in problems["rejected/C0004.json"])
+    problems = run(build(tmp_path, rej=[("C0099.json", c)]))
+    assert any("file name must be R####" in m for m in problems["rejected/C0099.json"])
 
 
 @pytest.mark.parametrize("mutate, expect", [
@@ -264,3 +264,67 @@ def test_failure_exit_code_and_last_line_summary(tmp_path, capsys):
 
 def test_default_claims_dir_is_the_repo_claims_folder():
     assert ccf.REPO_ROOT.joinpath("claims", "pending").is_dir()
+
+
+# ---- the closed allowlist of legacy C#### ids in rejected/ ----------------------------
+LEGACY = ("C0004", "C0005", "C0012")
+
+
+def legacy_rejected(cid, **kw):
+    return rejected(cid, **kw)          # same shape: claim_id == file name, status rejected
+
+
+def test_the_allowlist_is_exactly_the_three_legacy_ids():
+    assert set(ccf.LEGACY_REJECTED_IDS) == set(LEGACY)
+    assert all(reason.strip() for reason in ccf.LEGACY_REJECTED_IDS.values())
+
+
+@pytest.mark.parametrize("cid", LEGACY)
+def test_each_legacy_id_is_accepted_in_rejected(tmp_path, cid):
+    name, c = legacy_rejected(cid, claim_text=other_text(7))
+    assert run(build(tmp_path, rej=[(name, c)])) == {}
+
+
+def test_all_three_legacy_ids_together_pass(tmp_path):
+    rej = [legacy_rejected(cid, claim_text=other_text(i)) for i, cid in enumerate(LEGACY)]
+    assert run(build(tmp_path, rej=rej)) == {}
+
+
+@pytest.mark.parametrize("cid", ["C0001", "C0006", "C0011", "C0013", "C0099", "C9999"])
+def test_a_fourth_C_id_in_rejected_still_fails(tmp_path, cid):
+    name, c = legacy_rejected(cid)
+    problems = run(build(tmp_path, rej=[(name, c)]))
+    assert any("file name must be R####" in m for m in problems[f"rejected/{name}"]), problems
+
+
+def test_the_allowlist_is_not_a_pattern_neighbouring_ids_fail(tmp_path):
+    for cid in ("C0003", "C0006", "C0013", "C0104"):
+        name, c = legacy_rejected(cid, claim_text=other_text(hash(cid) % 1000))
+        assert run(build(tmp_path / cid, rej=[(name, c)])), cid
+
+
+def test_an_allowlisted_name_still_needs_a_matching_claim_id(tmp_path):
+    name, c = legacy_rejected("C0004", claim_id="C0099")
+    problems = run(build(tmp_path, rej=[(name, c)]))
+    assert any("does not match the file name" in m for m in problems["rejected/C0004.json"])
+
+
+def test_an_allowlisted_file_must_still_have_rejected_status_and_no_pending_id(tmp_path):
+    name, c = legacy_rejected("C0005", status="pending", pending_id="aaaaaaaa")
+    msgs = run(build(tmp_path, rej=[(name, c)]))["rejected/C0005.json"]
+    assert any("status is 'pending'" in m for m in msgs) and any("pending_id is" in m for m in msgs)
+
+
+def test_the_allowlist_applies_only_to_rejected(tmp_path):
+    name, c = accepted("C0004", status="accepted")
+    assert run(build(tmp_path, acc=[(name, c)])) == {}                        # C0004 is a valid accepted name anyway
+    name, c = pending("aaaaaaaa")
+    problems = run(build(tmp_path, pend=[("C0004.json", c)]))
+    assert any("file name must be pending_" in m for m in problems["pending/C0004.json"])
+
+
+def test_a_legacy_file_is_still_compared_for_cross_folder_duplicates(tmp_path):
+    ln, lc = legacy_rejected("C0005")
+    pn, pc = pending("aaaaaaaa")
+    problems = run(build(tmp_path, pend=[(pn, pc)], rej=[(ln, lc)]))
+    assert list(problems) == [f"pending/{pn}"]

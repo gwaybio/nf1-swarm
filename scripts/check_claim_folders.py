@@ -9,7 +9,8 @@ look across files and folders can catch. It is NOT part of the protected validat
 Invariants
   pending/    pending_<pending_id>.json; status 'pending'; pending_id set; claim_id null
   rejected/   R####.json; status 'rejected' (or 'refuted'); claim_id equals the file name;
-              pending_id null
+              pending_id null. Exception: the three legacy files in LEGACY_REJECTED_IDS may
+              keep their old C#### name (see below); no other C#### is allowed here.
   accepted/   C####.json; status 'accepted'; claim_id equals the file name; pending_id null
   all         no (source, normalised claim_text) pair appears in more than one FOLDER,
               where source is source_pmid (else source_doi)
@@ -33,6 +34,16 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = ("pending", "accepted", "rejected")
 
+# Claims rejected before R#### ids existed. They keep their original C#### ids, and are the only
+# C#### names allowed in rejected/. This is a closed list of exact ids, NOT a pattern, so a new
+# C#### file in rejected/ still fails. Renaming them would break provenance: migration 002
+# refers to C0005 by text in the graph. Decision recorded on #130 (Gregory, via Graude).
+# Do not add to this list; every new rejection gets an R####.
+LEGACY_REJECTED_IDS = {
+    "C0004": "rejected before R#### ids existed (PMID 2116237)",
+    "C0005": "rejected before R#### ids existed (PMID 2116237); migration 002 references it by text",
+    "C0012": "rejected before R#### ids existed (PMID 32187457)",
+}
 DUPLICATE_PREFIX = "same claim"
 PENDING_NAME = re.compile(r"^pending_([0-9a-f]{8})\.json$")
 ACCEPTED_NAME = re.compile(r"^(C[0-9]{4})\.json$")
@@ -76,7 +87,10 @@ def _check_one(folder: str, path: Path, claim: dict) -> list[str]:
             errs.append(f"claim_id is {claim_id!r}, must be null for a pending claim")
     elif folder == "rejected":
         m = REJECTED_NAME.match(name)
-        if not m:
+        legacy = ACCEPTED_NAME.match(name)          # C####.json
+        if not m and legacy and legacy.group(1) in LEGACY_REJECTED_IDS:
+            m = legacy                              # allowlisted legacy id: same claim_id rule applies
+        elif not m:
             errs.append(f"file name must be R####.json, got {name}")
         if status not in ("rejected", "refuted"):
             errs.append(f"status is {status!r}, must be 'rejected' in rejected/")

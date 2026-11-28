@@ -8,6 +8,13 @@ One JSON file per claim, in one of three folders. The folder says where the clai
 | `accepted/` | `C####.json` | `accepted` | the same `C####` as the file name | `null` |
 | `rejected/` | `R####.json` | `rejected` (or `refuted`) | the same `R####` as the file name | `null` |
 
+**Legacy exception.** Three claims were rejected before `R####` ids existed and keep their original
+ids: `rejected/C0004.json`, `C0005.json` and `C0012.json`. They are named in
+`LEGACY_REJECTED_IDS` in `scripts/check_claim_folders.py`, which is a closed list of exact ids and
+not a pattern, so any other `C####` file in `rejected/` still fails. Renaming them would break
+provenance (migration 002 refers to `C0005` by text in the graph). Do not add to the list: every
+new rejection gets an `R####`.
+
 A claim lives in **exactly one** folder. No `(source_pmid, claim_text)` pair may appear in more
 than one folder; text is compared after lower-casing, collapsing whitespace and dropping a final
 period. (If a claim has no `source_pmid`, `source_doi` is used.)
