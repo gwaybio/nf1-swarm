@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Check that every predicate_mapping entry resolves in the Biolink Model (via bmt).
 
-Why: four mappings in edge_constraints.yaml v2.0 (biolink:encodes, inhibits, activates, targets)
-do not exist in Biolink, and nothing noticed for days (issue #92). This check is the missing gate.
-
 For every entry in predicate_mapping (string or object form, see claim_validator.py) it checks:
   - biolink_predicate and qualified_predicate are real Biolink PREDICATES, written as
     biolink:snake_case (bmt also accepts "has gene product" or other spellings, we do not);
   - every qualifier key is a real Biolink slot, and its value is one of the slot's permissible
     values when the slot's range is an enum (object_aspect_qualifier, object_direction_qualifier);
-and, offline, that edge_types[X].biolink_predicate and edge_types[X].qualifier_slots agree with
-predicate_mapping[X] (the spec states the same mapping in two places; they must not drift).
+and, offline, that edge_types and predicate_mapping agree: every mapping has an edge_types entry
+with the same biolink_predicate and qualifier_slots, and every edge_types entry with a non-null
+biolink_predicate has a mapping (structural edges with a null predicate are exempt).
 
 Usage:
   uv run python scientific-governance/claim-validation-harness/check_biolink_mappings.py
@@ -88,6 +86,10 @@ def check_edge_types_agree(edge_constraints, mapping):
     """edge_types and predicate_mapping both state the mapping; flag any disagreement."""
     problems = []
     edge_types = edge_constraints.get("edge_types") or {}
+    for edge, spec in edge_types.items():
+        if isinstance(spec, dict) and spec.get("biolink_predicate") and edge not in mapping:
+            problems.append(f"edge_types[{edge}]: has biolink_predicate {spec['biolink_predicate']!r} "
+                            "but no entry in predicate_mapping")
     for edge, entry in mapping.items():
         spec = edge_types.get(edge)
         if spec is None:

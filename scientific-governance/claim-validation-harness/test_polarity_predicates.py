@@ -365,6 +365,20 @@ def test_edge_types_and_predicate_mapping_must_agree():
     assert any("no matching entry in edge_types" in p for p in cbm.check_mappings(e2, Everything(EDGES)))
 
 
+def test_an_edge_type_whose_mapping_was_removed_is_caught():
+    e = copy.deepcopy(EDGES)
+    del e["predicate_mapping"]["TREATS"]
+    problems = cbm.check_mappings(e, Everything(EDGES))
+    assert problems == ["edge_types[TREATS]: has biolink_predicate 'biolink:treats' but no entry in predicate_mapping"]
+
+
+def test_structural_edge_types_with_a_null_predicate_need_no_mapping():
+    nulls = [k for k, v in EDGES["edge_types"].items() if not v.get("biolink_predicate")]
+    assert nulls, "the spec has no structural edge types to exercise this"
+    assert not set(nulls) & set(EDGES["predicate_mapping"])
+    assert cbm.check_mappings(EDGES, Everything(EDGES)) == []
+
+
 def write_spec(tmp_path, edges):
     p = tmp_path / "edge_constraints.yaml"
     p.write_text(yaml.safe_dump(edges))
