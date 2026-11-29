@@ -20,11 +20,26 @@ driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ
 
 # 0. Validate BEFORE any graph write, so a rejected claim leaves nothing half-written.
 spec = yaml.safe_load(open("scientific-governance/scientific-claim-rules/edge_constraints.yaml"))
-predicate = claim["semantic_triple"]["predicate"]
-if predicate in spec["predicate_mapping"]:
-    biolink = spec["predicate_mapping"][predicate]
+triple = claim["semantic_triple"]            # subject/subject_id, predicate, object/object_id, result_polarity
+predicate = triple["predicate"]
+# result_polarity lives INSIDE semantic_triple, not at the top level of the claim JSON.
+# Absent means positive, so claims written before v2.1 are unchanged.
+polarity = triple.get("result_polarity", "positive")
+if polarity not in ("positive", "negative"):
+    raise ValueError(f"{claim['claim_id']}: unknown result_polarity {polarity!r}")
+
+# A predicate_mapping entry is EITHER a string ("biolink:treats") OR an object
+# (ACTIVATES / INHIBITS: biolink_predicate + qualifiers). Normalise it once; never store the
+# raw entry, or an object-form mapping ends up as a dict where a Biolink CURIE belongs.
+QUALIFIERS = ("qualified_predicate", "object_aspect_qualifier", "object_direction_qualifier")
+entry = spec["predicate_mapping"].get(predicate)
+if isinstance(entry, str):
+    biolink, qualifiers = entry, {}
+elif isinstance(entry, dict):
+    biolink = entry["biolink_predicate"]
+    qualifiers = {k: entry[k] for k in QUALIFIERS if k in entry}
 elif spec.get("retired_edges", {}).get(predicate, {}).get("transitional"):
-    biolink = None          # e.g. ASSOCIATED_WITH: still valid (validator WARNs), has no Biolink mapping
+    biolink, qualifiers = None, {}   # e.g. ASSOCIATED_WITH: still valid (validator WARNs), has no Biolink mapping
 else:                       # Cypher cannot parameterise a relationship type, so allowlist it
     raise ValueError(f"{predicate} is not a v2.0 predicate - send back to Otto")
 
@@ -37,8 +52,9 @@ with driver.session() as session:
             c.claim_type = $claim_type,
             c.evidence_type = $evidence_type,
             c.status = $status,
-            c.curated_by = $curated_by
-    """, **claim)
+            c.curated_by = $curated_by,
+            c.result_polarity = $polarity
+    """, polarity=polarity, **claim)
 
     # 2. Link it to its source publication (EXTRACTED_FROM)
     session.run("""
@@ -52,7 +68,6 @@ with driver.session() as session:
     #    semantic_triple. related_nodes only tells you each entity's label; its edge_type
     #    is NOT a graph edge to write (ABOUT is retired, ASSOCIATED_WITH is transitional).
     node_schemas = yaml.safe_load(open("scientific-governance/scientific-claim-rules/node_schemas.yaml"))["node_schemas"]
-    triple = claim["semantic_triple"]            # subject/subject_id, predicate, object/object_id
 
     def resolve_node(end):                       # end = "subject" or "object"
         curie = triple[f"{end}_id"]
@@ -84,24 +99,51 @@ with driver.session() as session:
     # Layer 2: the Claim points at its subject and object.
     session.run(match + "MERGE (c)-[:HAS_SUBJECT]->(s) MERGE (c)-[:HAS_OBJECT]->(o)", **params)
 
-    # Layer 1: one coalesced direct edge per (subject, predicate, object) that carries every
-    # supporting claim_id. A negative-result claim must NOT be added to that edge: it would
-    # present the negative result as support for the positive relationship. Keep its Layer 2
-    # links only, until issue #93 decides how negative edges are represented.
-    if claim.get("result_polarity", "positive") == "negative":
-        print(f"{claim['claim_id']}: negative result - Layer 2 only, no direct edge (see #93)")
-    else:
-        session.run(match + f"""
-            MERGE (s)-[r:{predicate}]->(o)
-            SET r.biolink_predicate = $biolink,
-                r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, [])
-                                   THEN r.claim_ids
-                                   ELSE coalesce(r.claim_ids, []) + c.claim_id END
-            SET r.n_claims = size(r.claim_ids)
-        """, biolink=biolink, **params)
+    # Layer 1: one coalesced direct edge per (subject, predicate, object, result_polarity)
+    # (the key fixed in claim_contract.yaml / edge_constraints.yaml v2.1, issue #93). Positive and
+    # negative evidence for the same pair are therefore two SEPARATE edges of the same type, so a
+    # negative result is never added to the edge that carries the positive support. Polarity is
+    # in the MERGE pattern, so it is part of the match; claim_ids only accumulates same-polarity
+    # claims. opposing_claim_count is Stan's - do not set it here.
+    session.run(match + f"""
+        MERGE (s)-[r:{predicate} {{result_polarity: $polarity}}]->(o)
+        SET r.biolink_predicate = $biolink,
+            r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, [])
+                               THEN r.claim_ids
+                               ELSE coalesce(r.claim_ids, []) + c.claim_id END
+        SET r.n_claims = size(r.claim_ids)
+        SET r += $qualifiers
+    """, biolink=biolink, polarity=polarity, qualifiers=qualifiers, **params)
 
 driver.close()
 ```
+
+### Polarity and Biolink qualifiers (edge_constraints.yaml / claim_contract.yaml v2.1)
+
+- **Polarity** is read from `claim["semantic_triple"].get("result_polarity", "positive")`, never from
+  the top level of the claim. It is written as a Claim node property and as an edge property that is
+  part of the Layer 1 MERGE key, so a negative claim gets its own edge of the same type as the
+  positive one. **Query consequence:** a traversal that does not filter on `r.result_polarity`
+  will count negative evidence as support. Use `WHERE r.result_polarity = 'positive'` unless you
+  explicitly want both.
+- **Predicate mapping entries** are a string or an object. Strings are stored unchanged in
+  `r.biolink_predicate`. For objects (ACTIVATES, INHIBITS) only the `biolink_predicate` field goes there.
+- **Qualifier storage decision (Kim's proposal for Rey to confirm):** qualifiers
+  (`qualified_predicate`, `object_aspect_qualifier`, `object_direction_qualifier`) are written as flat
+  properties on the Layer 1 edge, next to `biolink_predicate`. Neo4j cannot store a map as a property,
+  so flat is the only form that keeps them queryable. They are not written on Claim nodes (they
+  belong to the relationship, not to one paper's assertion) and never in claim JSON. They are
+  derived from the mapping at write time, so a change to the mapping needs a re-run of the writer
+  (idempotent), not a data migration per claim.
+- **Legacy edges:** edges written by migration 008 have no `result_polarity`. The MERGE above does
+  not match them, so it would create a duplicate positive edge. Before the first v2.1 write, run a
+  one-time backfill migration:
+  `MATCH ()-[r]->() WHERE r.claim_ids IS NOT NULL AND r.result_polarity IS NULL SET r.result_polarity = 'positive';`
+  (Claim nodes written earlier also get `result_polarity` on their next write, since the node SET
+  is idempotent.)
+- **Failure mode to watch:** an entry in `edge_types` with a Biolink predicate but no
+  `predicate_mapping` entry raises the "not a v2.0 predicate" error above - send it back to Otto
+  rather than adding a mapping here. The CI mapping checker also reports this case.
 
 If the claim's `related_nodes` entry doesn't carry enough info to MERGE on
 the schema's real key, go back to Dirk/Otto before writing it — a malformed
