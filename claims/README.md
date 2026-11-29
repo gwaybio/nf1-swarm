@@ -43,9 +43,15 @@ been decided); if `accepted/` and `rejected/` hold the same claim, both are repo
 **gone from disk**. That is a deletion git still has to be told about:
 
 ```bash
-# Name BOTH paths: the new file and the pending file that is no longer on disk.
+# Pending file was already committed (the usual case): name BOTH paths, the new file and the
+# pending file that is no longer on disk.
 git add claims/rejected/R0026.json claims/pending/pending_a3f8c21b.json
 git status --short claims/    # expect 'R  claims/pending/pending_... -> claims/rejected/R0026.json'
+
+# Pending file was never committed (created and rejected in the same working tree): git has no
+# record of it, so naming it fails with "pathspec did not match" and stages nothing. Stage only
+# the new file.
+git add claims/rejected/R0026.json
 ```
 
 Staging only the new file (`git add claims/rejected/R0026.json`, or the whole folder) leaves the
