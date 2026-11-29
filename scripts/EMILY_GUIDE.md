@@ -71,6 +71,12 @@ each as passed or failed independently, and exits non-zero if either failed. The
 graph-assertions step skips with a pass when Neo4j is not running. CI calls the two
 scripts directly rather than through `run_tests.sh`.
 
+## Claim folder invariants
+
+`scripts/check_claim_folders.py` (non-TCB, runs in CI) checks that every claim is in the right folder
+and in only one folder. The rules and the reason are in `claims/README.md`. Tests:
+`uv run --extra dev pytest tests/code -q`.
+
 ## Local Neo4j for testing
 
 ```bash
