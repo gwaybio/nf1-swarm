@@ -276,6 +276,23 @@
       ],
       "additionalProperties": false
     },
+    "source_tier": {
+      "type": "string",
+      "enum": [
+        "primary",
+        "secondary"
+      ],
+      "default": "primary",
+      "description": "primary: extracted from the study itself. secondary: extracted from a review that restates another study's finding; cited_pmids then names the primary paper(s). Optional; absent means primary, so existing claims validate unchanged. A secondary claim cannot be accepted (accept_claim() refuses it). See claim_contract.yaml source_tier."
+    },
+    "cited_pmids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{6,8}$"
+      },
+      "description": "PMIDs of the primary paper(s) a secondary-source claim restates. Required and non-empty when source_tier is secondary; absent or empty otherwise (enforced by claim_validator.py, which needs the pair). Not supporting_dois: that field is independent evidence, a cited paper is the thing the review restates. Each entry must resolve in PubMed (check_cited_pmids.py, needs network)."
+    },
     "source_quote": {
       "type": [
         "string",

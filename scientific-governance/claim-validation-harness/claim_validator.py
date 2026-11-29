@@ -262,6 +262,49 @@ def validate_source_quote(claim, contract):
     return errors
 
 
+PMID_RE = re.compile(r"[0-9]{6,8}")   # used with fullmatch: "$" would accept a trailing newline
+
+
+def validate_source_tier(claim, contract):
+    """source_tier / cited_pmids rules (claim_contract.yaml v2.2 source_tier block).
+
+    FAIL: secondary without a non-empty cited_pmids; non-empty cited_pmids on a primary (or
+          absent source_tier) claim; an entry that is not a 6-8 digit PMID; a secondary claim
+          whose status is accepted (accept_claim() refuses it, and a file that got there some
+          other way is still wrong); a secondary claim with evidence_strength above strength_cap.
+    WARN: a secondary claim whose evidence_type is not expected_evidence_type.
+    Absent source_tier means primary, so claims written before v2.2 are unaffected.
+    """
+    errors, warnings = [], []
+    tier = claim.get("source_tier", "primary")
+    pmids = claim.get("cited_pmids")
+    listed = pmids if isinstance(pmids, list) else []
+
+    for entry in listed:
+        if not isinstance(entry, str) or not PMID_RE.fullmatch(entry):
+            errors.append(f"Contract: cited_pmids entry {entry!r} is not a 6-8 digit PMID")
+    if tier == "secondary":
+        if not listed:
+            errors.append("Contract: source_tier secondary requires a non-empty cited_pmids "
+                          "(the primary paper(s) the review cites)")
+        if claim.get("status") == "accepted":
+            errors.append("Contract: a source_tier secondary claim cannot be accepted")
+        rule = contract.get("source_tier")
+        if not isinstance(rule, dict) or "strength_cap" not in rule:
+            raise SpecError("claim_contract.yaml: source_tier block with strength_cap is missing")
+        strength = claim.get("evidence_strength")
+        if isinstance(strength, int) and strength > rule["strength_cap"]:
+            errors.append(f"Contract: source_tier secondary claims are capped at evidence_strength "
+                          f"{rule['strength_cap']} until confirmed (got {strength})")
+        expected = rule.get("expected_evidence_type")
+        if expected and claim.get("evidence_type") != expected:
+            warnings.append(f"source_tier secondary claims should have evidence_type '{expected}' "
+                            f"(got '{claim.get('evidence_type')}')")
+    elif listed:
+        errors.append("Contract: cited_pmids is only allowed when source_tier is secondary")
+    return errors + [f"WARN: {w}" for w in warnings]
+
+
 def validate_rubric(claim, rubric):
     errors = []
     strength = claim.get("evidence_strength")
@@ -372,6 +415,7 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
     if not messages:
         messages += validate_claim_contract(claim, contract)
         messages += validate_source_quote(claim, contract)
+        messages += validate_source_tier(claim, contract)
         messages += validate_rubric(claim, rubric)
         messages += validate_post_grounding(claim, edge_constraints)
     errors = [m for m in messages if not m.startswith("WARN:")]
