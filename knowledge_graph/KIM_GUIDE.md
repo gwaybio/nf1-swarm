@@ -179,6 +179,12 @@ driver.close()
   and, in the same migration, for Claim nodes written earlier (accepted claims may never be
   rewritten, so they would otherwise never get the property):
   `MATCH (c:Claim) WHERE c.result_polarity IS NULL SET c.result_polarity = 'positive';`
+  Migration 008 now performs the edge half of this itself for the edge types it writes (ASSOCIATED_WITH,
+  ENCODES, FOUND_IN, HOMOLOGOUS_TO, TREATS): it stamps `result_polarity = 'positive'` on older edges, and
+  its direct-edge `MERGE` is keyed on positive polarity and skipped for any claim whose Claim node says
+  negative. That matters because `bootstrap.py` reruns 008 on every bootstrap: a claim the writer has
+  moved to the negative edge is never put back on the positive one. The Claim-node statement above and
+  any edge type outside that list still need the migration for the new fields.
 - **Failure mode to watch:** an entry in `edge_types` with a Biolink predicate but no
   `predicate_mapping` entry raises the "not a v2.0 predicate" error above - send it back to Otto
   rather than adding a mapping here. The CI mapping checker also reports this case.
