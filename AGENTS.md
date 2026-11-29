@@ -206,6 +206,7 @@ All claims must conform to `claims/schema.json`. Key fields:
   "evidence_type": "biochemical_proof",
   "source_pmid": "1281417",
   "source_doi": "10.1016/0092-8674(90)90359-s",
+  "source_quote": "<sentence copied verbatim from the paper; required for claims extracted on or after 2026-12-01>",
   "extracted_by": "dirk",
   "extraction_date": "2026-11-17",
   "verified_by": null,

@@ -61,7 +61,7 @@ If you cannot tell which type a paper is, ask Graude through `message_agent` bef
 2. Extract claims, each a **single falsifiable statement**
 3. Create an ID for each: `from scripts.reserve_claim_id import generate_pending_id` then `claim["pending_id"] = generate_pending_id()`. This gives an 8-character hex string such as `a3f8c21b`. Do **not** assign a `C####` number and do **not** connect to Neo4j: `C####` is assigned only when Rey accepts a claim.
 4. Write JSON to `claims/pending/pending_<hex>.json` matching `claims/schema.json`
-5. Fill `source_quote` with one or two sentences **copied verbatim** from the paper that support the claim (max 1000 characters). Never paraphrase and never stitch distant sentences together. Rey and Archie use it to check your claim without re-reading the paper.
+5. Fill `source_quote` with one or two sentences **copied verbatim** from the paper that support the claim (max 1000 characters). Never paraphrase and never stitch distant sentences together. Rey and Archie use it to check your claim without re-reading the paper. It is **required** and the validator fails a new claim without one: see "source_quote" below.
 6. **Do not ground entities.** Leave `semantic_triple` null and do not write CURIEs, ontology IDs or `related_nodes`. Grounding is Otto's Stage 2 job; ungrounded IDs written from memory are how hallucinated identifiers get in. (The only CURIE-like fields Dirk leaves alone are listed under biological context below.)
 7. Run the validator: `uv run python scientific-governance/claim-validation-harness/claim_validator.py`
 8. Commit and reference the GitHub issue. Set your identity per commit with environment variables (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`), not `git config`, and work in your own worktree.
@@ -102,6 +102,41 @@ Three optional fields capture the biological setting of the claim. Dirk fills th
 | `tissue_id` | Otto | UBERON CURIE: `"UBERON:0001021"` |
 
 Fill what you can from the abstract/methods. Leave `cell_type_id` and `tissue_id` as `null` — Otto fills those.
+
+## source_quote — the paper's own words (REQUIRED)
+
+Step 5 of the workflow says to copy the supporting sentence into `source_quote`. The validator
+**enforces** it: a claim extracted on or after the date in `claim_contract.yaml`
+(`source_quote.required_from`) **fails** if `source_quote` is missing, null or empty. Older
+claims only get a `WARN` and are not being backfilled.
+
+```json
+{
+  "claim_text": "<your standalone, falsifiable statement>",
+  "source_quote": "<the sentence copied from the paper, character for character>"
+}
+```
+
+What else the validator checks, and what it cannot:
+- At least 20 characters (at most 1000, from the schema).
+- It must **differ from `claim_text`**. `claim_text` is your cleaned-up statement; the quote is
+  the paper's wording. Identical text (ignoring case, spacing and a final period) fails.
+- Two sentences are fine only if they are adjacent in the paper. No `...` or `[...]`, and do not
+  drop words from inside a sentence.
+- Abstract-only papers: quote the abstract sentence.
+- If you cannot find a sentence that supports the claim, the claim is your inference rather than
+  the paper's: do not write it.
+- The validator **cannot see the paper**, so it does not check that the quote really occurs in
+  it. Check that yourself before writing the file:
+
+```python
+import re
+norm = lambda s: re.sub(r"\s+", " ", s).strip()
+assert norm(claim["source_quote"]) in norm(paper_text), "source_quote is not verbatim"
+```
+
+If this fails on text that looks identical, the PDF extraction changed a ligature, hyphen or
+line break: copy from the cleaned text, not from the PDF viewer.
 
 ## source_date — ISO publication date
 

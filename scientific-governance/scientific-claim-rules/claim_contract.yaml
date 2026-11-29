@@ -101,6 +101,18 @@ global_rules:
   - pending claims must have pending_id set (8-char hex); claim_id must be null
   - accepted claims must have claim_id set (C#### pattern); pending_id should be null
   - rejected claims must have claim_id set (R#### pattern); pending_id should be null
+  - claims with extraction_date on or after source_quote.required_from must have a non-empty source_quote (see source_quote section)
+
+# source_quote: the paper's own words, so a reviewer can check the claim against the source.
+# Required only for claims EXTRACTED on or after `required_from` (compared against the claim's
+# extraction_date, ISO YYYY-MM-DD). Claims extracted earlier are not required to have one: the
+# validator WARNs (never FAILs) and they are NOT backfilled (that needs Dirk to re-read the papers). A quote that is present must pass
+# the sanity checks below whatever the date. Whether the quote really occurs in the paper text
+# is NOT checked: the validator has no paper text (see DIRK_GUIDE.md for a self-check).
+source_quote:
+  required_from: "2026-12-01"
+  min_length: 20            # characters after stripping whitespace
+  must_differ_from_claim_text: true   # compared ignoring case, whitespace and a final period
 
 # result_polarity rules:
 # - Optional field on semantic_triple. Values: "positive" (default), "negative".

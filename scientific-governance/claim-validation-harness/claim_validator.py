@@ -13,6 +13,7 @@ by agents without a PR reviewed and approved by @gwaybio.
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 try:
@@ -119,6 +120,96 @@ def validate_claim_contract(claim, contract):
     return errors
 
 
+def _norm_text(s):
+    """Lower-case, collapse whitespace, drop one trailing period: for comparing quote to claim_text."""
+    return re.sub(r"\s+", " ", str(s)).strip().lower().rstrip(".").strip()
+
+
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _parse_iso_date(value):
+    """Strict YYYY-MM-DD -> date, else None.
+
+    The JSON Schema declares extraction_date as format "date" but Draft7Validator does not
+    enforce formats without a format_checker, so malformed values reach this code. Comparing
+    them as raw strings is unsafe (" 2026-12-02" sorts before "2026-12-01" and would be
+    treated as a legacy claim). date.fromisoformat alone is too lenient ("20261202").
+    """
+    if not isinstance(value, str) or not _ISO_DATE_RE.match(value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def _source_quote_cutoff(rule):
+    """The contract's required_from as a date; a malformed value is a loud configuration error."""
+    cutoff = _parse_iso_date(str(rule["required_from"]))
+    if cutoff is None:
+        raise ValueError(f"claim_contract.yaml source_quote.required_from is not YYYY-MM-DD: "
+                         f"{rule['required_from']!r}")
+    return cutoff
+
+
+def source_quote_required(claim, contract):
+    """True if this claim must carry a source_quote (extracted on/after the contract cutoff).
+
+    A missing or malformed extraction_date is treated as NEW (strict), never as legacy, so a
+    bad date cannot be used to dodge the requirement. validate_source_quote reports it.
+    """
+    rule = contract.get("source_quote")
+    if not rule:
+        return False
+    extracted = _parse_iso_date(claim.get("extraction_date"))
+    return extracted is None or extracted >= _source_quote_cutoff(rule)
+
+
+def validate_source_quote(claim, contract):
+    """source_quote must be present and sane for new claims; legacy claims may omit it.
+
+    Does not check that the quote occurs in the paper (no paper text is stored in the repo).
+    """
+    rule = contract.get("source_quote")
+    if not rule:
+        return []
+    _source_quote_cutoff(rule)  # fail on a malformed cutoff whether or not this claim has a quote
+    quote = claim.get("source_quote")
+    has_quote = isinstance(quote, str) and quote.strip() != ""
+    date_errors = []
+    if "extraction_date" in claim and _parse_iso_date(claim["extraction_date"]) is None:
+        date_errors.append(
+            f"Contract: extraction_date {claim['extraction_date']!r} is not a valid YYYY-MM-DD "
+            f"date; it decides whether source_quote is required, so it is treated as a new claim"
+        )
+    if not has_quote:
+        if source_quote_required(claim, contract):
+            return date_errors + [
+                f"Contract: source_quote is required for claims extracted on or after "
+                f"{rule['required_from']} (copy the verbatim sentence from the paper); "
+                f"got {quote!r}"
+            ]
+        # Legacy claim: not required and not backfilled, but visible so the gap can be worked down.
+        return [
+            f"WARN: source_quote missing (legacy claim extracted before "
+            f"{rule['required_from']}; not required)"
+        ]
+    errors = list(date_errors)
+    min_len = rule.get("min_length", 0)
+    if len(quote.strip()) < min_len:
+        errors.append(
+            f"Contract: source_quote is only {len(quote.strip())} characters; "
+            f"a verbatim sentence from the paper needs at least {min_len}"
+        )
+    if rule.get("must_differ_from_claim_text") and _norm_text(quote) == _norm_text(claim.get("claim_text", "")):
+        errors.append(
+            "Contract: source_quote is identical to claim_text; it must be the paper's own "
+            "sentence, not a copy of the extracted claim"
+        )
+    return errors
+
+
 def validate_rubric(claim, rubric):
     errors = []
     strength = claim.get("evidence_strength")
@@ -198,6 +289,7 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
     messages = validate_json_schema(claim, schema)
     if not messages:
         messages += validate_claim_contract(claim, contract)
+        messages += validate_source_quote(claim, contract)
         messages += validate_rubric(claim, rubric)
         messages += validate_post_grounding(claim, edge_constraints)
     errors = [m for m in messages if not m.startswith("WARN:")]
