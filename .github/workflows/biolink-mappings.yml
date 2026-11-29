@@ -1,0 +1,44 @@
+name: Biolink mappings
+
+# Every predicate_mapping value and qualifier value in edge_constraints.yaml must resolve in the
+# Biolink Model (bmt). Runs on pull requests, so a bad mapping blocks the PR.
+
+on:
+  pull_request:
+    paths:
+      - "scientific-governance/scientific-claim-rules/edge_constraints.yaml"
+      - "scientific-governance/claim-validation-harness/check_biolink_mappings.py"
+      - "scientific-governance/claim-validation-harness/claim_validator.py"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/biolink-mappings.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scientific-governance/scientific-claim-rules/edge_constraints.yaml"
+      - "scientific-governance/claim-validation-harness/check_biolink_mappings.py"
+      - "pyproject.toml"
+      - "uv.lock"
+  workflow_dispatch:
+
+jobs:
+  biolink-mappings:
+    name: predicate_mapping resolves in Biolink 4.4.4
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: biolink-mappings-${{ github.ref }}
+      cancel-in-progress: true
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Every mapping and qualifier value resolves in bmt
+        run: uv run python scientific-governance/claim-validation-harness/check_biolink_mappings.py --expect-version 4.4.4

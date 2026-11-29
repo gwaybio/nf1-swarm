@@ -39,11 +39,63 @@ REJECTED_DIR = REPO_ROOT / "claims" / "rejected"
 CURIE_RE = re.compile(r'^[A-Za-z][A-Za-z0-9._-]*:[^\s|]+$')
 
 
+# --- predicate_mapping (edge_constraints.yaml v2.1) -----------------------------------------
+# Each entry is EITHER a string ("biolink:treats") OR an object carrying qualifiers:
+#   {biolink_predicate, qualified_predicate, object_aspect_qualifier, object_direction_qualifier}
+# normalize_predicate_mapping() turns both into the object form and rejects anything else, so a
+# typo in the spec fails loudly instead of silently dropping a qualifier.
+BIOLINK_PREDICATE_RE = re.compile(r"^biolink:[a-z][a-z0-9_]*$")
+QUALIFIER_KEYS = ("qualified_predicate", "object_aspect_qualifier", "object_direction_qualifier")
+MAPPING_KEYS = ("biolink_predicate",) + QUALIFIER_KEYS
+DEFAULT_POLARITY = "positive"
+
+
+class SpecError(ValueError):
+    """edge_constraints.yaml (or another spec file) is malformed. Raised, never swallowed."""
+
+
+def normalize_predicate_mapping(edge_constraints):
+    """Return {EDGE: {"biolink_predicate": ..., <qualifier>: ...}} for every predicate_mapping entry."""
+    raw = edge_constraints.get("predicate_mapping")
+    if not isinstance(raw, dict) or not raw:
+        raise SpecError("edge_constraints.yaml: predicate_mapping must be a non-empty mapping")
+    out = {}
+    for edge, entry in raw.items():
+        where = f"edge_constraints.yaml predicate_mapping[{edge}]"
+        if isinstance(entry, str):
+            entry = {"biolink_predicate": entry}
+        elif not isinstance(entry, dict):
+            raise SpecError(f"{where}: must be a string or an object, got {type(entry).__name__}")
+        unknown = sorted(set(entry) - set(MAPPING_KEYS))
+        if unknown:
+            raise SpecError(f"{where}: unknown key(s) {unknown} (allowed: {list(MAPPING_KEYS)})")
+        for key, val in entry.items():
+            if not isinstance(val, str) or not val.strip():
+                raise SpecError(f"{where}: {key} must be a non-empty string, got {val!r}")
+        pred = entry.get("biolink_predicate")
+        if pred is None:
+            raise SpecError(f"{where}: object form needs biolink_predicate")
+        if not BIOLINK_PREDICATE_RE.match(pred):
+            raise SpecError(f"{where}: biolink_predicate {pred!r} must look like biolink:snake_case")
+        qp = entry.get("qualified_predicate")
+        if qp is not None and not BIOLINK_PREDICATE_RE.match(qp):
+            raise SpecError(f"{where}: qualified_predicate {qp!r} must look like biolink:snake_case")
+        out[edge] = dict(entry)
+    return out
+
+
+def claim_polarity(claim):
+    """result_polarity of a claim: 'positive' unless semantic_triple says 'negative'."""
+    triple = claim.get("semantic_triple") or {}
+    return triple.get("result_polarity", DEFAULT_POLARITY)
+
+
 def load_specs():
     schema = json.loads(SCHEMA_PATH.read_text())
     contract = yaml.safe_load(CONTRACT_PATH.read_text())
     rubric = yaml.safe_load(RUBRIC_PATH.read_text())
     edge_constraints = yaml.safe_load(EDGE_CONSTRAINTS_PATH.read_text())
+    normalize_predicate_mapping(edge_constraints)      # a malformed spec stops everything here
     return schema, contract, rubric, edge_constraints
 
 
@@ -223,15 +275,41 @@ def validate_rubric(claim, rubric):
     return errors
 
 
+def retired_predicate_behaviour(retired, status):
+    """FAIL / WARN / EXEMPT for a claim of `status` that uses a retired predicate.
+
+    Driven by the entry's `validator_behaviour: {accepted, pending, rejected}` block. A status
+    that block does not name (under_verification, verified, refuted) gets FAIL, the strict
+    reading, so nothing slips through on a status the spec did not think about. Entries with no
+    block keep the v2.0 rule: `transitional: true` is WARN, otherwise FAIL.
+    """
+    block = retired.get("validator_behaviour")
+    if block is None:
+        return "WARN" if retired.get("transitional") else "FAIL"
+    if not isinstance(block, dict):
+        raise SpecError("edge_constraints.yaml retired_edges: validator_behaviour must be a mapping")
+    value = str(block.get(status, "FAIL")).upper()
+    if value not in ("FAIL", "WARN", "EXEMPT"):
+        raise SpecError(f"edge_constraints.yaml retired_edges: validator_behaviour {status}={value!r} "
+                        "must be FAIL, WARN or EXEMPT")
+    return value
+
+
 def validate_post_grounding(claim, edge_constraints):
     """Checks that only run when semantic_triple is present (after Otto grounds the claim).
 
     Three mechanical checks:
       1. subject_id / object_id must be single valid CURIEs (no pipes, no whitespace).
       2. predicate must be a biological predicate listed in predicate_mapping in
-         scientific-governance/scientific-claim-rules/edge_constraints.yaml
-         (retired-but-transitional predicates produce a WARN, not a FAIL).
+         scientific-governance/scientific-claim-rules/edge_constraints.yaml (string or object
+         entries). A RETIRED predicate (retired_edges) is handled by that entry's
+         validator_behaviour, keyed by claim status: FAIL, WARN or EXEMPT. ASSOCIATED_WITH is
+         FAIL for accepted and pending claims and EXEMPT for rejected ones. Without a
+         validator_behaviour block, `transitional: true` means WARN and anything else FAIL.
       3. related_nodes must not be empty when semantic_triple is populated.
+
+    result_polarity (optional, positive|negative) is validated by claims/schema.json; absent
+    means positive (see claim_polarity()).
     """
     errors = []
     warnings: list[str] = []
@@ -253,17 +331,21 @@ def validate_post_grounding(claim, edge_constraints):
     # predicate_mapping is the authoritative list of *biological* predicates.
     # edge_types also holds structural claim-reification edges (HAS_SUBJECT,
     # HAS_OBJECT, EXTRACTED_FROM, SUPPORTS, ...) which are not valid claim predicates.
-    allowed_predicates = set(edge_constraints.get("predicate_mapping", {}).keys())
-    retired_edges = edge_constraints.get("retired_edges", {})
-    transitional_predicates = {
-        k for k, v in retired_edges.items() if v.get("transitional")
-    }
+    allowed_predicates = set(normalize_predicate_mapping(edge_constraints))
+    retired_edges = edge_constraints.get("retired_edges") or {}
     if predicate and predicate not in allowed_predicates:
-        if predicate in transitional_predicates:
-            warnings.append(
-                f"Grounding: predicate \"{predicate}\" is retired in v2.0 — "
+        if predicate in retired_edges:
+            behaviour = retired_predicate_behaviour(retired_edges[predicate], claim.get("status"))
+            msg = (
+                f"Grounding: predicate \"{predicate}\" is retired "
+                f"({retired_edges[predicate].get('retired_in', 'v2.0')}) — "
                 f"re-ground to a current predicate (see edge_constraints.yaml retired_edges)"
             )
+            if behaviour == "WARN":
+                warnings.append(msg)
+            elif behaviour == "FAIL":
+                errors.append(msg + f" [status={claim.get('status')}]")
+            # EXEMPT: deliberately silent; the claim is already rejected
         else:
             errors.append(
                 f"Grounding: predicate \"{predicate}\" not in edge_constraints.yaml predicate_mapping "
@@ -297,7 +379,11 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
 
 
 def main():
-    schema, contract, rubric, edge_constraints = load_specs()
+    try:
+        schema, contract, rubric, edge_constraints = load_specs()
+    except SpecError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 2
 
     claim_files = sorted(
         list(PENDING_DIR.glob("*.json"))
