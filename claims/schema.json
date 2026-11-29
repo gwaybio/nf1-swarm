@@ -258,6 +258,15 @@
         "object_id": {
           "type": "string",
           "pattern": "^[A-Za-z][A-Za-z0-9._-]*:[^\\s|]+$"
+        },
+        "result_polarity": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "negative"
+          ],
+          "default": "positive",
+          "description": "Whether the paper found the effect (positive) or found that it does NOT hold (negative, e.g. 'does not stimulate'). Optional; absent means positive, so existing claims validate unchanged. The predicate stays the same and polarity inverts its meaning. Part of the coalescing key (subject_id, predicate, object_id, result_polarity): positive and negative evidence become separate edges. See claim_contract.yaml (result_polarity rules)."
         }
       },
       "required": [

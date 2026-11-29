@@ -43,3 +43,28 @@ uv run bash scientific-governance/claim-validation-harness/run_tests.sh
 # Unit tests for the validator rules (source_quote requirement etc.), also run in CI
 uv run --extra dev pytest scientific-governance -q
 ```
+
+## Biolink mappings, polarity and retired predicates (edge_constraints v2.1)
+
+- **`predicate_mapping` entries** are either a string (`biolink:treats`) or an object with
+  `biolink_predicate` and optional `qualified_predicate`, `object_aspect_qualifier`,
+  `object_direction_qualifier`. Qualifiers live in the spec, never in claim JSON. A malformed entry
+  (wrong type, unknown key, a predicate not written `biolink:snake_case`) stops the validator with
+  exit 2 and a message naming the entry.
+- **`result_polarity`** is an optional `positive` | `negative` field on `semantic_triple` in
+  `claims/schema.json`. Absent means positive, so existing claims validate unchanged. The predicate
+  stays the same; polarity inverts its meaning and is part of the coalescing key.
+- **Retired predicates** follow the `validator_behaviour` block of their `retired_edges` entry, by
+  claim status. `ASSOCIATED_WITH`: accepted FAIL, pending FAIL, rejected EXEMPT (silent). A status the
+  block does not name (`under_verification`, `verified`, `refuted`) gets FAIL. An entry without the
+  block keeps the v2.0 rule: `transitional: true` is WARN, otherwise FAIL.
+- **Every mapping must exist in Biolink.** `check_biolink_mappings.py` resolves each
+  `biolink_predicate` and `qualified_predicate` and each qualifier value in bmt, and checks that
+  `edge_types` and `predicate_mapping` state the same mapping. It runs in the
+  `biolink-mappings.yml` workflow on every pull request that touches the spec, and needs network once
+  to download the pinned Biolink model:
+
+```bash
+uv run python scientific-governance/claim-validation-harness/check_biolink_mappings.py --expect-version 4.4.4
+# exit 0 all resolve, 1 problems, 2 could not run. --edge-constraints PATH checks another copy.
+```
