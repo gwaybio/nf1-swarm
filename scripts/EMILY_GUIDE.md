@@ -71,6 +71,19 @@ each as passed or failed independently, and exits non-zero if either failed. The
 graph-assertions step skips with a pass when Neo4j is not running. CI calls the two
 scripts directly rather than through `run_tests.sh`.
 
+## Commit identity and worktrees
+
+Create every worktree with `scripts/new_worktree.sh emily <branch> [suffix]`. It sets
+`Emily (nf1-swarm) <emily@nf1-swarm.bot>` for that worktree only (`extensions.worktreeConfig`
+and `git config --worktree`), and installs the commit-msg hook into the shared hooks directory.
+Never run `git config user.name`: the config is shared by every worktree, so it is
+last-writer-wins. The hook
+(`scripts/enforce_coauthor.sh`) refuses a wrong identity and a missing `Co-authored-by`
+trailer, and tells you the command that fixes it. Fix an existing worktree with
+`scripts/new_worktree.sh --identity-only emily`. Tests, run for real against scratch repos:
+`uv run --extra dev pytest tests/code/test_worktree_identity.py -q`. Verify with
+`git log -1 --format='%an <%ae>'` before pushing.
+
 ## Claim folder invariants
 
 `scripts/check_claim_folders.py` (non-TCB, runs in CI) checks that every claim is in the right folder
