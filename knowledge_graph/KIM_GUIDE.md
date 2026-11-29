@@ -11,6 +11,7 @@ Never write from `claims/pending/`.
 
 ```python
 import json
+import os
 from pathlib import Path
 import yaml
 from neo4j import GraphDatabase
@@ -34,86 +35,103 @@ if polarity not in ("positive", "negative"):
 QUALIFIERS = ("qualified_predicate", "object_aspect_qualifier", "object_direction_qualifier")
 entry = spec["predicate_mapping"].get(predicate)
 if isinstance(entry, str):
-    biolink, qualifiers = entry, {}
+    biolink, qualifiers = entry, {k: None for k in QUALIFIERS}
 elif isinstance(entry, dict):
     biolink = entry["biolink_predicate"]
-    qualifiers = {k: entry[k] for k in QUALIFIERS if k in entry}
+    qualifiers = {k: entry.get(k) for k in QUALIFIERS}   # absent -> None, so a stale value is cleared
 elif spec.get("retired_edges", {}).get(predicate, {}).get("transitional"):
-    biolink, qualifiers = None, {}   # e.g. ASSOCIATED_WITH: still valid (validator WARNs), has no Biolink mapping
+    biolink, qualifiers = None, {k: None for k in QUALIFIERS}   # e.g. ASSOCIATED_WITH: still valid (validator WARNs), has no Biolink mapping
 else:                       # Cypher cannot parameterise a relationship type, so allowlist it
     raise ValueError(f"{predicate} is not a v2.0 predicate - send back to Otto")
 
 with driver.session() as session:
-    # 1. Create the Claim node itself
-    session.run("""
-        MERGE (c:Claim {claim_id: $claim_id})
-        SET c.claim_text = $claim_text,
-            c.evidence_strength = $evidence_strength,
-            c.claim_type = $claim_type,
-            c.evidence_type = $evidence_type,
-            c.status = $status,
-            c.curated_by = $curated_by,
-            c.result_polarity = $polarity
-    """, polarity=polarity, **claim)
+    # ONE transaction for every write below: the Claim node, the old-polarity removal and the new
+    # edge commit together or not at all (an exception leaves the graph untouched). Each write is
+    # consume()d so a failure surfaces here instead of being dropped.
+    with session.begin_transaction() as tx:
+        # 1. Create the Claim node itself
+        tx.run("""
+            MERGE (c:Claim {claim_id: $claim_id})
+            SET c.claim_text = $claim_text,
+                c.evidence_strength = $evidence_strength,
+                c.claim_type = $claim_type,
+                c.evidence_type = $evidence_type,
+                c.status = $status,
+                c.curated_by = $curated_by,
+                c.result_polarity = $polarity
+        """, polarity=polarity, **claim).consume()
 
-    # 2. Link it to its source publication (EXTRACTED_FROM)
-    session.run("""
-        MATCH (c:Claim {claim_id: $claim_id})
-        MERGE (p:Publication {pmid: $source_pmid})
-        ON CREATE SET p.doi = $source_doi, p.year = $source_year
-        MERGE (c)-[:EXTRACTED_FROM]->(p)
-    """, **claim)
+        # 2. Link it to its source publication (EXTRACTED_FROM)
+        tx.run("""
+            MATCH (c:Claim {claim_id: $claim_id})
+            MERGE (p:Publication {pmid: $source_pmid})
+            ON CREATE SET p.doi = $source_doi, p.year = $source_year
+            MERGE (c)-[:EXTRACTED_FROM]->(p)
+        """, **claim).consume()
 
-    # 3. Dual encoding (edge_constraints.yaml v2.0). Write BOTH layers from the claim's
-    #    semantic_triple. related_nodes only tells you each entity's label; its edge_type
-    #    is NOT a graph edge to write (ABOUT is retired, ASSOCIATED_WITH is transitional).
-    node_schemas = yaml.safe_load(open("scientific-governance/scientific-claim-rules/node_schemas.yaml"))["node_schemas"]
+        # 3. Dual encoding (edge_constraints.yaml v2.0). Write BOTH layers from the claim's
+        #    semantic_triple. related_nodes only tells you each entity's label; its edge_type
+        #    is NOT a graph edge to write (ABOUT is retired, ASSOCIATED_WITH is transitional).
+        node_schemas = yaml.safe_load(open("scientific-governance/scientific-claim-rules/node_schemas.yaml"))["node_schemas"]
 
-    def resolve_node(end):                       # end = "subject" or "object"
-        curie = triple[f"{end}_id"]
-        label = next(n["label"] for n in claim["related_nodes"] if n["identifier"] == curie)
-        # unique_on is NOT the CURIE: Gene -> symbol, Disease/Protein/Drug -> name,
-        # Phenotype -> hpo_id. Never invent a property.
-        key = node_schemas[label]["unique_on"][0]
-        value = curie if key in ("hpo_id", "nct_id") else triple[end]
-        # Reuse the existing node's stored value: names are curated ('Selumetinib'), the
-        # claim text is not ('selumetinib'), and a casing difference would create a duplicate.
-        row = session.run(
-            f"MATCH (n:{label}) WHERE toLower(n.{key}) = toLower($v) RETURN n.{key} AS v LIMIT 1",
-            v=value).single()
-        if row:
-            value = row["v"]
-        else:  # genuinely new entity: create it, but say so, and check the name with Otto
-            print(f"NEW {label} {value!r} created for {claim['claim_id']} - confirm the name with Otto")
-            session.run(f"MERGE (:{label} {{{key}: $v}})", v=value)
-        return label, key, value
+        def resolve_node(end):                       # end = "subject" or "object"
+            curie = triple[f"{end}_id"]
+            label = next(n["label"] for n in claim["related_nodes"] if n["identifier"] == curie)
+            # unique_on is NOT the CURIE: Gene -> symbol, Disease/Protein/Drug -> name,
+            # Phenotype -> hpo_id. Never invent a property.
+            key = node_schemas[label]["unique_on"][0]
+            value = curie if key in ("hpo_id", "nct_id") else triple[end]
+            # Reuse the existing node's stored value: names are curated ('Selumetinib'), the
+            # claim text is not ('selumetinib'), and a casing difference would create a duplicate.
+            row = tx.run(
+                f"MATCH (n:{label}) WHERE toLower(n.{key}) = toLower($v) RETURN n.{key} AS v LIMIT 1",
+                v=value).single()
+            if row:
+                value = row["v"]
+            else:  # genuinely new entity: create it, but say so, and check the name with Otto
+                print(f"NEW {label} {value!r} created for {claim['claim_id']} - confirm the name with Otto")
+                tx.run(f"MERGE (:{label} {{{key}: $v}})", v=value).consume()
+            return label, key, value
 
-    s_label, s_key, s_val = resolve_node("subject")
-    o_label, o_key, o_val = resolve_node("object")
-    match = f"""
-        MATCH (c:Claim {{claim_id: $claim_id}}),
-              (s:{s_label} {{{s_key}: $s_val}}), (o:{o_label} {{{o_key}: $o_val}})
-    """
-    params = dict(claim_id=claim["claim_id"], s_val=s_val, o_val=o_val)
+        s_label, s_key, s_val = resolve_node("subject")
+        o_label, o_key, o_val = resolve_node("object")
+        match = f"""
+            MATCH (c:Claim {{claim_id: $claim_id}}),
+                  (s:{s_label} {{{s_key}: $s_val}}), (o:{o_label} {{{o_key}: $o_val}})
+        """
+        params = dict(claim_id=claim["claim_id"], s_val=s_val, o_val=o_val)
 
-    # Layer 2: the Claim points at its subject and object.
-    session.run(match + "MERGE (c)-[:HAS_SUBJECT]->(s) MERGE (c)-[:HAS_OBJECT]->(o)", **params)
+        # Layer 2: the Claim points at its subject and object.
+        tx.run(match + "MERGE (c)-[:HAS_SUBJECT]->(s) MERGE (c)-[:HAS_OBJECT]->(o)", **params).consume()
 
-    # Layer 1: one coalesced direct edge per (subject, predicate, object, result_polarity)
-    # (the key fixed in claim_contract.yaml / edge_constraints.yaml v2.1, issue #93). Positive and
-    # negative evidence for the same pair are therefore two SEPARATE edges of the same type, so a
-    # negative result is never added to the edge that carries the positive support. Polarity is
-    # in the MERGE pattern, so it is part of the match; claim_ids only accumulates same-polarity
-    # claims. opposing_claim_count is Stan's - do not set it here.
-    session.run(match + f"""
-        MERGE (s)-[r:{predicate} {{result_polarity: $polarity}}]->(o)
-        SET r.biolink_predicate = $biolink,
-            r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, [])
-                               THEN r.claim_ids
-                               ELSE coalesce(r.claim_ids, []) + c.claim_id END
-        SET r.n_claims = size(r.claim_ids)
-        SET r += $qualifiers
-    """, biolink=biolink, polarity=polarity, qualifiers=qualifiers, **params)
+        # Layer 1: one coalesced direct edge per (subject, predicate, object, result_polarity)
+        # (the key fixed in claim_contract.yaml / edge_constraints.yaml v2.1, issue #93). Positive and
+        # negative evidence for the same pair are therefore two SEPARATE edges of the same type, so a
+        # negative result is never added to the edge that carries the positive support. Polarity is
+        # in the MERGE pattern, so it is part of the match; claim_ids only accumulates same-polarity
+        # claims. opposing_claim_count is Stan's - do not set it here.
+        # A claim whose polarity changed must leave the opposite-polarity edge first, or that edge keeps
+        # counting it ("claim_ids = same polarity" in edge_constraints.yaml). Policy (Kim's proposal,
+        # Rey to confirm): an edge left with no claim_ids is KEPT with n_claims = 0 rather than deleted,
+        # because it may be a curated seed edge - deleting would lose the seed. Filter n_claims > 0
+        # when you want only supported edges.
+        tx.run(match + f"""
+            MATCH (s)-[old:{predicate}]->(o)
+            WHERE coalesce(old.result_polarity, 'positive') <> $polarity
+              AND c.claim_id IN coalesce(old.claim_ids, [])
+            SET old.claim_ids = [x IN old.claim_ids WHERE x <> c.claim_id]
+            WITH old
+            SET old.n_claims = size(old.claim_ids)
+        """, polarity=polarity, **params).consume()
+        tx.run(match + f"""
+            MERGE (s)-[r:{predicate} {{result_polarity: $polarity}}]->(o)
+            SET r.biolink_predicate = $biolink,
+                r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, [])
+                                   THEN r.claim_ids
+                                   ELSE coalesce(r.claim_ids, []) + c.claim_id END
+            SET r.n_claims = size(r.claim_ids)
+            SET r += $qualifiers
+        """, biolink=biolink, polarity=polarity, qualifiers=qualifiers, **params).consume()
 
 driver.close()
 ```
@@ -134,13 +152,39 @@ driver.close()
   so flat is the only form that keeps them queryable. They are not written on Claim nodes (they
   belong to the relationship, not to one paper's assertion) and never in claim JSON. They are
   derived from the mapping at write time, so a change to the mapping needs a re-run of the writer
-  (idempotent), not a data migration per claim.
+  (idempotent), not a data migration per claim. Qualifiers absent from the current mapping are
+  written as null, which removes a stale property left by an earlier mapping.
+- **Polarity change:** if a claim's polarity changes and the writer reruns, the claim ID is first
+  removed from the opposite-polarity edge. An edge left empty is kept with `n_claims = 0` (it may
+  be a curated seed edge, so it is not deleted; Rey to confirm this policy). Filter
+  `n_claims > 0` for supported edges only.
+- **Atomic write:** the whole claim write (Claim node, EXTRACTED_FROM, HAS_SUBJECT/HAS_OBJECT,
+  old-polarity removal, new edge) runs in one transaction (`with session.begin_transaction() as tx`)
+  and every statement is `consume()`d. A failure part-way commits nothing, so a claim is never left
+  on neither edge. Do not split these writes into separate `session.run()` calls.
+- **Mapping refresh for existing edges:** rerunning the claim writer only updates the edge that
+  claim lands on. A retained empty edge (for example the old positive edge after a polarity flip),
+  or any edge no claim touches again, keeps the old `biolink_predicate` and qualifiers after a
+  `predicate_mapping` change. When the mapping for a predicate changes, also run this once per
+  changed predicate. It touches only the Biolink fields, never `claim_ids`, `n_claims`, polarity or
+  seed properties, and it is safe on seed edges:
+  ```python
+  tx.run(f"MATCH ()-[r:{predicate}]->() SET r.biolink_predicate = $biolink SET r += $qualifiers",
+         biolink=biolink, qualifiers=qualifiers).consume()
+  ```
 - **Legacy edges:** edges written by migration 008 have no `result_polarity`. The MERGE above does
   not match them, so it would create a duplicate positive edge. Before the first v2.1 write, run a
   one-time backfill migration:
   `MATCH ()-[r]->() WHERE r.claim_ids IS NOT NULL AND r.result_polarity IS NULL SET r.result_polarity = 'positive';`
-  (Claim nodes written earlier also get `result_polarity` on their next write, since the node SET
-  is idempotent.)
+  and, in the same migration, for Claim nodes written earlier (accepted claims may never be
+  rewritten, so they would otherwise never get the property):
+  `MATCH (c:Claim) WHERE c.result_polarity IS NULL SET c.result_polarity = 'positive';`
+  Migration 008 now performs the edge half of this itself for the edge types it writes (ASSOCIATED_WITH,
+  ENCODES, FOUND_IN, HOMOLOGOUS_TO, TREATS): it stamps `result_polarity = 'positive'` on older edges, and
+  its direct-edge `MERGE` is keyed on positive polarity and skipped for any claim whose Claim node says
+  negative. That matters because `bootstrap.py` reruns 008 on every bootstrap: a claim the writer has
+  moved to the negative edge is never put back on the positive one. The Claim-node statement above and
+  any edge type outside that list still need the migration for the new fields.
 - **Failure mode to watch:** an entry in `edge_types` with a Biolink predicate but no
   `predicate_mapping` entry raises the "not a v2.0 predicate" error above - send it back to Otto
   rather than adding a mapping here. The CI mapping checker also reports this case.

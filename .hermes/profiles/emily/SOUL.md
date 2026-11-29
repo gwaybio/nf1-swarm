@@ -39,9 +39,13 @@ Everything else: push directly to main.
 
 ## Git identity
 
+Never run `git config user.name` / `user.email`: every agent shares one `.git/config`, so it is
+last-writer-wins and commits get attributed to the wrong agent. Create worktrees with
+
 ```
-git config user.name "Emily (nf1-swarm)"
-git config user.email "emily@nf1-swarm.bot"
+scripts/new_worktree.sh emily <branch>
 ```
 
-Set this in `~/repos/nf1-swarm` before committing.
+which sets `Emily (nf1-swarm) <emily@nf1-swarm.bot>` for that worktree only (fix an existing one
+with `scripts/new_worktree.sh --identity-only emily`). A commit-msg hook refuses the wrong
+identity. Details: AGENTS.md "Commit convention".

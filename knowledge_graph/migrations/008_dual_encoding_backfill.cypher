@@ -2,8 +2,15 @@
 // Idempotent - safe to re-run. ABOUT edges are intentionally kept, remove them in a later migration after validation.
 // (1) Claim nodes get subject/subject_id/predicate/object/object_id properties from semantic_triple.
 // (2) Cleanup: delete label-less, property-less nodes (10 strays left by the pre-fix bootstrap, commit bc6bf6c).
-// (3) Merge Phenotype HP:0009732 into Disease MONDO:0003304 (same concept), keeping the Disease node and all edges,
-//     the seeds recreate the Phenotype on every bootstrap, so this statement re-collapses it each run.
+// (3) Fold Phenotype HP:0009732 into Disease MONDO:0003304 (same concept), keeping the Disease node. The seeds recreate
+//     the Phenotype and its seed edges on every bootstrap, so this runs every time. It re-points those seed edges one
+//     at a time onto the Disease with a polarity-keyed MERGE and then deletes the emptied Phenotype. apoc.refactor.mergeNodes
+//     with mergeRels is NOT used: it merges same-type edges between the same nodes, which would collapse a positive and a
+//     negative TREATS edge into one and lose a claim_ids group. The polarity stamp below runs first so legacy edges match.
+// (3b) Polarity-aware since PR 134 (issue 93): edges written here are the positive edge, and a claim whose Claim
+//     node now says negative is skipped, so a rerun can never put a flipped claim back on the positive edge or
+//     onto a negative edge. The backfill statement below stamps result_polarity positive on older edges of the
+//     types written here (including seed edges), so the polarity-keyed MERGE matches them instead of duplicating.
 // (4) HAS_SUBJECT / HAS_OBJECT edges from each Claim, plus one coalesced typed edge per (subject, predicate, object)
 //     carrying claim_ids and n_claims. Triples that violate edge_constraints.yaml, or that name a yeast gene with no
 //     node, get no direct edge (and no HAS_SUBJECT/HAS_OBJECT for the missing yeast gene).
@@ -11,10 +18,24 @@
 MATCH (n) WHERE size(labels(n)) = 0 AND size(keys(n)) = 0
 DETACH DELETE n;
 
+MATCH ()-[r]->()
+WHERE type(r) IN ['ASSOCIATED_WITH', 'ENCODES', 'FOUND_IN', 'HOMOLOGOUS_TO', 'TREATS'] AND r.result_polarity IS NULL
+SET r.result_polarity = 'positive';
+
 MATCH (p:Phenotype {hpo_id: 'HP:0009732'}), (d:Disease {mondo_id: 'MONDO:0003304'})
-CALL apoc.refactor.mergeNodes([d, p], {properties: 'discard', mergeRels: true}) YIELD node
-REMOVE node:Phenotype
-RETURN count(node) AS merged;
+SET d.hpo_id = coalesce(d.hpo_id, p.hpo_id), d.frequency_in_nf1 = coalesce(d.frequency_in_nf1, p.frequency_in_nf1);
+
+MATCH (p:Phenotype {hpo_id: 'HP:0009732'}), (d:Disease {mondo_id: 'MONDO:0003304'}), (x)-[old:TREATS]->(p)
+MERGE (x)-[:TREATS {result_polarity: 'positive'}]->(d)
+DELETE old;
+
+MATCH (p:Phenotype {hpo_id: 'HP:0009732'}), (d:Disease {mondo_id: 'MONDO:0003304'}), (x)-[old:ASSOCIATED_WITH]->(p)
+MERGE (x)-[:ASSOCIATED_WITH {result_polarity: 'positive'}]->(d)
+DELETE old;
+
+MATCH (p:Phenotype {hpo_id: 'HP:0009732'})
+WHERE NOT (p)--()
+DELETE p;
 
 MATCH (c:Claim {claim_id: 'C0001'})
 SET c.subject = 'NF1', c.subject_id = 'NCBIGene:4763',
@@ -27,7 +48,8 @@ MATCH (c:Claim {claim_id: 'C0001'}), (o:Protein {name: 'Neurofibromin'})
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0001'}), (s:Gene {symbol: 'NF1'}), (o:Protein {name: 'Neurofibromin'})
-MERGE (s)-[r:ENCODES]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:ENCODES {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -43,7 +65,8 @@ MATCH (c:Claim {claim_id: 'C0002'}), (o:Gene {symbol: 'RASA1'})
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0002'}), (s:Protein {name: 'Neurofibromin'}), (o:Gene {symbol: 'RASA1'})
-MERGE (s)-[r:HOMOLOGOUS_TO]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:HOMOLOGOUS_TO {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -66,7 +89,8 @@ MATCH (c:Claim {claim_id: 'C0006'}), (o:Gene {symbol: 'NF1'})
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0006'}), (s:Gene {symbol: 'EVI2B'}), (o:Gene {symbol: 'NF1'})
-MERGE (s)-[r:FOUND_IN]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:FOUND_IN {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -82,7 +106,8 @@ MATCH (c:Claim {claim_id: 'C0007'}), (o:Gene {symbol: 'NF1'})
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0007'}), (s:Gene {symbol: 'EVI2A'}), (o:Gene {symbol: 'NF1'})
-MERGE (s)-[r:FOUND_IN]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:FOUND_IN {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -98,7 +123,8 @@ MATCH (c:Claim {claim_id: 'C0008'}), (o:Gene {symbol: 'NF1'})
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0008'}), (s:Gene {symbol: 'OMG'}), (o:Gene {symbol: 'NF1'})
-MERGE (s)-[r:FOUND_IN]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:FOUND_IN {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -114,7 +140,8 @@ MATCH (c:Claim {claim_id: 'C0009'}), (o:Disease {name: 'Plexiform neurofibroma'}
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0009'}), (s:Drug {name: 'Selumetinib'}), (o:Disease {name: 'Plexiform neurofibroma'})
-MERGE (s)-[r:TREATS]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:TREATS {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -130,7 +157,8 @@ MATCH (c:Claim {claim_id: 'C0010'}), (o:Disease {name: 'Plexiform neurofibroma'}
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0010'}), (s:Drug {name: 'Selumetinib'}), (o:Disease {name: 'Plexiform neurofibroma'})
-MERGE (s)-[r:TREATS]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:TREATS {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -146,7 +174,8 @@ MATCH (c:Claim {claim_id: 'C0011'}), (o:Disease {name: 'Plexiform neurofibroma'}
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0011'}), (s:Drug {name: 'Selumetinib'}), (o:Disease {name: 'Plexiform neurofibroma'})
-MERGE (s)-[r:TREATS]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:TREATS {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -162,7 +191,8 @@ MATCH (c:Claim {claim_id: 'C0013'}), (o:Disease {name: 'Plexiform neurofibroma'}
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0013'}), (s:Drug {name: 'Selumetinib'}), (o:Disease {name: 'Plexiform neurofibroma'})
-MERGE (s)-[r:TREATS]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:TREATS {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -178,7 +208,8 @@ MATCH (c:Claim {claim_id: 'C0014'}), (o:Disease {name: 'Plexiform neurofibroma'}
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0014'}), (s:Drug {name: 'Selumetinib'}), (o:Disease {name: 'Plexiform neurofibroma'})
-MERGE (s)-[r:TREATS]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:TREATS {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -194,7 +225,8 @@ MATCH (c:Claim {claim_id: 'C0015'}), (o:Disease {name: 'Plexiform neurofibroma'}
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0015'}), (s:Drug {name: 'Selumetinib'}), (o:Disease {name: 'Plexiform neurofibroma'})
-MERGE (s)-[r:TREATS]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:TREATS {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -210,7 +242,8 @@ MATCH (c:Claim {claim_id: 'C0016'}), (o:Disease {name: 'Plexiform neurofibroma'}
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0016'}), (s:Drug {name: 'Selumetinib'}), (o:Disease {name: 'Plexiform neurofibroma'})
-MERGE (s)-[r:TREATS]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:TREATS {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -226,7 +259,8 @@ MATCH (c:Claim {claim_id: 'C0017'}), (o:Disease {name: 'Plexiform neurofibroma'}
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0017'}), (s:Drug {name: 'Selumetinib'}), (o:Disease {name: 'Plexiform neurofibroma'})
-MERGE (s)-[r:TREATS]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:TREATS {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -242,7 +276,8 @@ MATCH (c:Claim {claim_id: 'C0018'}), (o:Disease {name: 'Plexiform neurofibroma'}
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0018'}), (s:Drug {name: 'Selumetinib'}), (o:Disease {name: 'Plexiform neurofibroma'})
-MERGE (s)-[r:TREATS]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:TREATS {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -268,7 +303,8 @@ MATCH (c:Claim {claim_id: 'C0020'}), (o:Disease {name: 'Neurofibromatosis type 1
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0020'}), (s:Gene {symbol: 'NF1'}), (o:Disease {name: 'Neurofibromatosis type 1'})
-MERGE (s)-[r:ASSOCIATED_WITH]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:ASSOCIATED_WITH {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -294,7 +330,8 @@ MATCH (c:Claim {claim_id: 'C0023'}), (o:Disease {name: 'Neurofibromatosis type 1
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0023'}), (s:Gene {symbol: 'NF1'}), (o:Disease {name: 'Neurofibromatosis type 1'})
-MERGE (s)-[r:ASSOCIATED_WITH]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:ASSOCIATED_WITH {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -310,7 +347,8 @@ MATCH (c:Claim {claim_id: 'C0024'}), (o:Disease {name: 'Neurofibromatosis type 1
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0024'}), (s:Gene {symbol: 'NF1'}), (o:Disease {name: 'Neurofibromatosis type 1'})
-MERGE (s)-[r:ASSOCIATED_WITH]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:ASSOCIATED_WITH {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -336,7 +374,8 @@ MATCH (c:Claim {claim_id: 'C0026'}), (o:Disease {name: 'Neurofibromatosis type 1
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0026'}), (s:Gene {symbol: 'SPRED1'}), (o:Disease {name: 'Neurofibromatosis type 1'})
-MERGE (s)-[r:ASSOCIATED_WITH]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:ASSOCIATED_WITH {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -362,7 +401,8 @@ MATCH (c:Claim {claim_id: 'C0028'}), (o:Disease {name: 'Neurofibromatosis type 1
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0028'}), (s:Gene {symbol: 'NF1'}), (o:Disease {name: 'Neurofibromatosis type 1'})
-MERGE (s)-[r:ASSOCIATED_WITH]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:ASSOCIATED_WITH {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -378,7 +418,8 @@ MATCH (c:Claim {claim_id: 'C0029'}), (o:Disease {name: 'Neurofibroma'})
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0029'}), (s:Gene {symbol: 'NF1'}), (o:Disease {name: 'Neurofibroma'})
-MERGE (s)-[r:ASSOCIATED_WITH]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:ASSOCIATED_WITH {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
@@ -411,7 +452,8 @@ MATCH (c:Claim {claim_id: 'C0035'}), (o:Gene {symbol: 'RASA1'})
 MERGE (c)-[:HAS_OBJECT]->(o);
 
 MATCH (c:Claim {claim_id: 'C0035'}), (s:Protein {name: 'Neurofibromin'}), (o:Gene {symbol: 'RASA1'})
-MERGE (s)-[r:HOMOLOGOUS_TO]->(o)
+WHERE coalesce(c.result_polarity, 'positive') = 'positive'
+MERGE (s)-[r:HOMOLOGOUS_TO {result_polarity: 'positive'}]->(o)
 SET r.claim_ids = CASE WHEN c.claim_id IN coalesce(r.claim_ids, []) THEN r.claim_ids ELSE coalesce(r.claim_ids, []) + c.claim_id END
 WITH r
 SET r.n_claims = size(r.claim_ids);
