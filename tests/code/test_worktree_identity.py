@@ -362,3 +362,28 @@ def test_a_merge_of_origin_main_needs_the_trailer_in_its_message(sb):
     msg = f"Merge origin/main\n\n{TRAILER}"
     sb.run(["git", "merge", "origin/main", "-m", msg], cwd=wt, env=env)
     assert sb.last(wt) == ("Emily (nf1-swarm) <emily@nf1-swarm.bot>",) * 2
+
+
+def test_a_new_worktree_has_no_upstream_and_a_push_targets_its_own_branch_never_main(sb):
+    sb.new_worktree("emily", "feat/emily-x")
+    wt = sb.wt("emily")
+    env = sb.env_for("emily")
+    # no upstream at all (it would be origin/main if the branch tracked its base)
+    assert sb.run(["git", "rev-parse", "--abbrev-ref", "@{upstream}"], cwd=wt, env=env, check=False).returncode != 0
+    assert sb.run(["git", "config", "--worktree", "push.default"], cwd=wt, env=env).stdout.strip() == "current"
+    assert sb.commit(wt, "emily").returncode == 0
+    # a BARE push, as an agent might type it, is a dry run here: it must name the branch, not main
+    p = sb.run(["git", "push", "--dry-run", "--porcelain", "origin"], cwd=wt, env=env)
+    assert "refs/heads/feat/emily-x:refs/heads/feat/emily-x" in p.stdout
+    assert "refs/heads/main" not in p.stdout
+    # and an actual bare push lands on the branch; main on origin is unchanged
+    before = sb.run(["git", "rev-parse", "refs/heads/main"], cwd=sb.origin, env=env).stdout
+    sb.run(["git", "push", "-q", "origin"], cwd=wt, env=env)
+    assert sb.run(["git", "rev-parse", "refs/heads/main"], cwd=sb.origin, env=env).stdout == before
+    assert sb.run(["git", "rev-parse", "--verify", "refs/heads/feat/emily-x"], cwd=sb.origin, env=env, check=False).returncode == 0
+
+
+def test_the_push_default_is_per_worktree_not_shared(sb):
+    sb.new_worktree("emily", "feat/emily-x")
+    env = sb.env_for("emily")
+    assert sb.run(["git", "config", "--local", "push.default"], cwd=sb.shared, env=env, check=False).stdout.strip() == ""
