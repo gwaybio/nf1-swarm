@@ -43,19 +43,23 @@ been decided); if `accepted/` and `rejected/` hold the same claim, both are repo
 **gone from disk**. That is a deletion git still has to be told about:
 
 ```bash
-# Pending file was already committed (the usual case): name BOTH paths, the new file and the
-# pending file that is no longer on disk.
+# Git already knows the pending file (it was committed, or at least staged): name BOTH paths,
+# the new file and the pending file that is no longer on disk.
 git add claims/rejected/R0026.json claims/pending/pending_a3f8c21b.json
-git status --short claims/    # expect 'R  claims/pending/pending_... -> claims/rejected/R0026.json'
+git status --short claims/    # committed pending: 'R  claims/pending/pending_... -> claims/rejected/R0026.json'
+                              # staged-only pending: 'A  claims/rejected/R0026.json' and nothing for pending
 
-# Pending file was never committed (created and rejected in the same working tree): git has no
-# record of it, so naming it fails with "pathspec did not match" and stages nothing. Stage only
-# the new file.
+# Git has never seen the pending file (created and rejected before any `git add`): naming it
+# fails with "pathspec did not match" and stages nothing. Stage only the new file.
 git add claims/rejected/R0026.json
 ```
 
-Staging only the new file (`git add claims/rejected/R0026.json`, or the whole folder) leaves the
-deletion unstaged, commits the claim as a copy, and the old pending file stays in the repository.
+If you are unsure which case you are in, run `git ls-files claims/pending/pending_a3f8c21b.json`:
+a line of output means git knows the file, so use the two-path form.
+
+For a pending file git already knows, staging only the new file (`git add claims/rejected/R0026.json`,
+or the whole folder) leaves the deletion unstaged, commits the claim as a copy, and the old pending
+file stays in the repository (a staged-only file shows as `AD`).
 That is how 25 de Blank claims ended up in both folders. Do not use `git add -A claims/` to
 avoid this: it also stages any other change under `claims/` that is in your tree, so list the
 paths. Run the folder check before you push curation commits.
