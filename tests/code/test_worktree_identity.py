@@ -128,7 +128,7 @@ def test_each_worktree_has_its_own_identity_in_its_own_config(sb):
     assert shared.stdout.strip() == ""        # nothing was written to the config every agent shares
 
 
-# ---- the failure modes that produced the PR #91 mis-attribution ---------------------------
+# ---- wrong-identity failure modes ---------------------------
 def test_a_shared_git_config_set_by_another_agent_cannot_override_the_worktree(sb):
     sb.run(["git", "config", "--local", "user.name", "Graude (nf1-swarm)"], cwd=sb.shared, env=sb.env_for())
     sb.run(["git", "config", "--local", "user.email", "graude@nf1-swarm.bot"], cwd=sb.shared, env=sb.env_for())
@@ -301,3 +301,42 @@ def test_the_precommit_install_step_still_works_in_the_main_checkout(sb):
     p = sb.run(["bash", "-c", _install_entry().removeprefix("bash -c ").strip("'")], cwd=sb.shared, env=sb.env_for("emily"), check=False)
     assert p.returncode == 0, p.stderr
     assert hook.exists()
+
+
+# ---- review findings: agent names, GIT_DIR, hook source ----------------------------------------
+@pytest.mark.parametrize("agent", ["emily2", "dirk-b", "kim_2"])
+def test_agent_names_the_setup_script_accepts_can_commit(sb, agent):
+    sb.new_worktree(agent, f"feat/{agent}-x")
+    wt = sb.wt(agent)
+    assert sb.commit(wt, agent).returncode == 0
+    first = agent[0].upper() + agent[1:]
+    assert sb.last(wt) == (f"{first} (nf1-swarm) <{agent}@nf1-swarm.bot>",) * 2
+
+
+def test_an_inherited_GIT_DIR_cannot_redirect_the_identity_write(sb):
+    env = {**sb.env_for("emily"), "GIT_DIR": str(sb.shared / ".git"), "GIT_WORK_TREE": str(sb.shared)}
+    sb.run(["bash", str(sb.shared / "scripts" / "new_worktree.sh"), "emily", "feat/emily-x"], cwd=sb.shared, env=env)
+    clean = sb.env_for("emily")
+    wt = sb.wt("emily")
+    assert sb.run(["git", "config", "--worktree", "user.email"], cwd=wt, env=clean).stdout.strip() == "emily@nf1-swarm.bot"
+    # the shared checkout got no identity of its own
+    assert sb.run(["git", "config", "--worktree", "user.email"], cwd=sb.shared, env=clean, check=False).stdout.strip() == ""
+
+
+WEAK = "#!/usr/bin/env bash\nexit 0\n"
+
+
+def test_the_installed_hook_is_the_one_next_to_the_script_not_the_base_revisions(sb):
+    old = sb.root / "old-hook-tree"
+    h = sb.ident_env(*HUMAN)
+    env = {**sb.env_for(), **h}
+    sb.run(["git", "worktree", "add", "-q", "-b", "old", str(old), "origin/main"], cwd=sb.shared, env=env)
+    (old / "scripts" / "enforce_coauthor.sh").write_text(WEAK)
+    sb.run(["git", "commit", "-qam", "weak hook"], cwd=old, env=env)
+    sb.run(["bash", str(sb.shared / "scripts" / "new_worktree.sh"), "emily", "feat/emily-x", "--base", "old"],
+           cwd=sb.shared, env=sb.env_for("emily"))
+    hook = sb.shared / ".git" / "hooks" / "commit-msg"
+    assert hook.read_text() == (sb.shared / "scripts" / "enforce_coauthor.sh").read_text() != WEAK
+    sb.run(["bash", str(sb.shared / "scripts" / "new_worktree.sh"), "--identity-only", "emily", str(old)],
+           cwd=sb.shared, env=sb.env_for("emily"))
+    assert hook.read_text() != WEAK

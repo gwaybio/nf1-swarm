@@ -3,10 +3,8 @@
 # Installed ONCE into the shared hooks dir ($(git rev-parse --git-common-dir)/hooks/commit-msg),
 # which every worktree uses, by scripts/new_worktree.sh. Source of truth: this file.
 #
-# Why this exists: every agent shares one machine and one repository, so a `git config user.name`
-# in the shared .git/config is overwritten by whoever ran it last, and commits get the wrong
-# author (PR #91). Identity is now set per worktree (scripts/new_worktree.sh) and this hook
-# refuses any commit whose identity is wrong, so a forgotten or stale setting cannot reach history.
+# Identity is set per worktree by scripts/new_worktree.sh; this hook refuses any commit whose
+# identity is wrong.
 #
 # Checks, in order:
 #   1. author and committer resolve (git var reads env vars, -c flags and every config scope,
@@ -65,7 +63,7 @@ if [[ -z "$PROFILE" && "$A_EMAIL" == "$HUMAN_EMAIL" && "$C_EMAIL" == "$HUMAN_EMA
 fi
 
 bot_ok() {  # $1 name, $2 email
-  [[ "$1" =~ ^([A-Z][A-Za-z]*)\ \(nf1-swarm\)$ ]] || return 1
+  [[ "$1" =~ ^([A-Z][A-Za-z0-9_-]*)\ \(nf1-swarm\)$ ]] || return 1
   local first; first="$(tr '[:upper:]' '[:lower:]' <<<"${BASH_REMATCH[1]}")"
   [[ "$2" == "${first}@nf1-swarm.bot" ]]
 }

@@ -77,7 +77,7 @@ Create every worktree with `scripts/new_worktree.sh emily <branch> [suffix]`. It
 `Emily (nf1-swarm) <emily@nf1-swarm.bot>` for that worktree only (`extensions.worktreeConfig`
 and `git config --worktree`), and installs the commit-msg hook into the shared hooks directory.
 Never run `git config user.name`: the config is shared by every worktree, so it is
-last-writer-wins and commits get attributed to the wrong agent (PR #91). The hook
+last-writer-wins. The hook
 (`scripts/enforce_coauthor.sh`) refuses a wrong identity and a missing `Co-authored-by`
 trailer, and tells you the command that fixes it. Fix an existing worktree with
 `scripts/new_worktree.sh --identity-only emily`. Tests, run for real against scratch repos:

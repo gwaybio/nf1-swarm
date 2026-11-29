@@ -7,13 +7,14 @@
 #   scripts/new_worktree.sh --identity-only <agent> [worktree-path]
 #       give an existing worktree (default: the current one) the agent's identity
 #
-# Why: all agents share one .git/config, so `git config user.name` is last-writer-wins and
-# commits end up attributed to the wrong agent (PR #91). Here the identity goes in the
-# worktree's own config (extensions.worktreeConfig + `git config --worktree`), which outranks
-# the shared config and which no other agent writes. The same run installs the commit-msg hook
-# (scripts/enforce_coauthor.sh) into the shared hooks dir, which refuses wrong identities, so a
-# worktree created some other way still cannot commit under the wrong name.
+# The identity goes in the worktree's own config (extensions.worktreeConfig +
+# `git config --worktree`), which outranks the shared .git/config. The same run installs the
+# commit-msg hook (scripts/enforce_coauthor.sh, the copy next to this script) into the shared
+# hooks dir.
 set -euo pipefail
+# Inherited repository-location variables would redirect every git call below.
+unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR
+HOOK_SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/enforce_coauthor.sh"
 
 die() { echo "new_worktree.sh: $*" >&2; exit 1; }
 
@@ -67,7 +68,7 @@ if [[ "${1:-}" == "--identity-only" ]]; then
   wt="${3:-$(git rev-parse --show-toplevel)}"
   [[ -e "$wt/.git" ]] || die "$wt is not a git worktree"
   set_identity "$wt" "$agent"
-  install_hook "$wt/scripts/enforce_coauthor.sh"
+  install_hook "$HOOK_SRC"
   warn_leaks "$agent"
   report "$wt"
   exit 0
@@ -93,7 +94,7 @@ path="$(dirname "$main_top")/$(basename "$main_top")-${agent}${suffix:+-$suffix}
 git --git-dir="$COMMON" fetch --quiet origin 2>/dev/null || echo "warning: could not fetch origin; using local refs" >&2
 git --git-dir="$COMMON" worktree add -b "$branch" "$path" "$base" >/dev/null
 set_identity "$path" "$agent"
-install_hook "$path/scripts/enforce_coauthor.sh"
+install_hook "$HOOK_SRC"
 warn_leaks "$agent"
 echo "worktree: $path (branch $branch from $base)"
 report "$path"
