@@ -4,9 +4,9 @@
 # Corresponds to AlphaProof Code's "trusted specification" role.
 # Any claim failing these rules is rejected regardless of who wrote it.
 
-version: "2.1"
+version: "2.2"
 authority: "Gregory Way + Rey"
-last_reviewed: "2026-11-29"
+last_reviewed: "2026-12-01"
 
 claim_types:
   molecular_function:
@@ -95,6 +95,7 @@ global_rules:
   - extracted_by must be a registered agent or "human"
   - evidence_strength must be consistent with evidence_type (see evidence_rubric.yaml)
   - semantic_triple.predicate must be in allowed_predicates list (Biolink-validated)
+  - TREATS requires evidence_strength >= 4; claims with strength < 4 must use IN_CLINICAL_TRIALS_FOR
   - if status is 'rejected' or 'refuted', rejection_class must be 'structural' or 'biological' (not null)
   - rejection_class structural = encoding problem, route back to Otto for re-grounding
   - rejection_class biological = biology wrong or unsupported, Kim writes to graph with status=refuted
@@ -126,6 +127,37 @@ source_quote:
 #     2. Claim node property in Neo4j (string, default "positive")
 #     3. Layer 1 coalesced direct edge property (part of MERGE key)
 
+# claim-only representation (issue #137):
+# An accepted claim MAY have semantic_triple set to null. Such a claim has
+# Layer 2 edges (HAS_SUBJECT, HAS_OBJECT) but NO Layer 1 coalesced direct edge.
+# This is valid for claims that describe measured outcomes (PFS, pain, QoL),
+# summary safety profiles, null statistical findings, or any result that does
+# not assert a typed relationship between entities.
+#
+# How the validator tells claim-only apart from a claim that forgot its edge:
+#   - semantic_triple is explicitly null (not missing/undefined)
+#   - graph_representation must be set to "claim_only" (new required field
+#     when semantic_triple is null and status is accepted)
+#   - related_nodes must be non-empty (the claim references entities even
+#     though it does not assert a typed relationship between them)
+#   - If semantic_triple is non-null, graph_representation must be absent
+#     or "direct_edge" (default)
+#
+# Claim-only claims:
+#   - Are counted by Stan only within their own category (outcome, safety, null)
+#   - Are NOT written to Neo4j Layer 1 (no direct edge) by Kim
+#   - ARE written as Claim nodes with HAS_SUBJECT/HAS_OBJECT edges (Layer 2)
+claim_only:
+  field: graph_representation
+  type: string
+  enum: [direct_edge, claim_only]
+  default: direct_edge
+  required_when: "semantic_triple is null and status is accepted"
+  rule: >
+    When graph_representation is claim_only, semantic_triple must be null
+    and related_nodes must be non-empty. When semantic_triple is non-null,
+    graph_representation must be absent or direct_edge.
+
 # Allowed predicates for semantic_triple.predicate.
 # Must match a key in edge_constraints.yaml edge_types (biological edges only).
 # Validated at CI against Biolink Model Toolkit (bmt).
@@ -143,3 +175,4 @@ allowed_predicates:
   - PART_OF
   - HOMOLOGOUS_TO
   - FOUND_IN
+  - HAS_ADVERSE_EVENT
