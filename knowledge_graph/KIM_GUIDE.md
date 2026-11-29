@@ -157,8 +157,9 @@ driver.close()
   not match them, so it would create a duplicate positive edge. Before the first v2.1 write, run a
   one-time backfill migration:
   `MATCH ()-[r]->() WHERE r.claim_ids IS NOT NULL AND r.result_polarity IS NULL SET r.result_polarity = 'positive';`
-  (Claim nodes written earlier also get `result_polarity` on their next write, since the node SET
-  is idempotent.)
+  and, in the same migration, for Claim nodes written earlier (accepted claims may never be
+  rewritten, so they would otherwise never get the property):
+  `MATCH (c:Claim) WHERE c.result_polarity IS NULL SET c.result_polarity = 'positive';`
 - **Failure mode to watch:** an entry in `edge_types` with a Biolink predicate but no
   `predicate_mapping` entry raises the "not a v2.0 predicate" error above - send it back to Otto
   rather than adding a mapping here. The CI mapping checker also reports this case.
