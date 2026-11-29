@@ -84,6 +84,12 @@ trailer, and tells you the command that fixes it. Fix an existing worktree with
 `uv run --extra dev pytest tests/code/test_worktree_identity.py -q`. Verify with
 `git log -1 --format='%an <%ae>'` before pushing.
 
+## Claim folder invariants
+
+`scripts/check_claim_folders.py` (non-TCB, runs in CI) checks that every claim is in the right folder
+and in only one folder. The rules and the reason are in `claims/README.md`. Tests:
+`uv run --extra dev pytest tests/code -q`.
+
 ## Local Neo4j for testing
 
 ```bash

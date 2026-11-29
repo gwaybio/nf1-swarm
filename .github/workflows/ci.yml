@@ -24,8 +24,17 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
+      - name: Claim folder invariants
+        run: uv run python scripts/check_claim_folders.py
+
+      - name: Infrastructure unit tests
+        run: uv run --extra dev pytest tests/code -q
+
       - name: Validate pending claims
         run: uv run python scientific-governance/claim-validation-harness/claim_validator.py
+
+      - name: Validator unit tests
+        run: uv run --extra dev pytest scientific-governance -q
 
       - name: Check claim table format
         run: |
