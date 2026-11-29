@@ -340,3 +340,25 @@ def test_the_installed_hook_is_the_one_next_to_the_script_not_the_base_revisions
     sb.run(["bash", str(sb.shared / "scripts" / "new_worktree.sh"), "--identity-only", "emily", str(old)],
            cwd=sb.shared, env=sb.env_for("emily"))
     assert hook.read_text() != WEAK
+
+
+def test_a_merge_of_origin_main_needs_the_trailer_in_its_message(sb):
+    sb.new_worktree("emily", "feat/emily-x")
+    wt = sb.wt("emily")
+    assert sb.commit(wt, "emily", msg="task work", name="task.txt").returncode == 0
+    # origin/main moves on, so the task branch diverges and a merge commit is needed
+    other = sb.root / "other"
+    base = {**sb.env_for(), **sb.ident_env(*HUMAN)}
+    sb.run(["git", "clone", "-q", str(sb.origin), str(other)], cwd=sb.root, env=base)
+    (other / "later.txt").write_text("x\n")
+    sb.run(["git", "add", "-A"], cwd=other, env=base)
+    sb.run(["git", "commit", "-q", "-m", "later"], cwd=other, env=base)
+    sb.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=other, env=base)
+    env = sb.env_for("emily")
+    sb.run(["git", "fetch", "-q", "origin"], cwd=wt, env=env)
+    plain = sb.run(["git", "merge", "origin/main", "--no-edit"], cwd=wt, env=env, check=False)
+    assert plain.returncode != 0 and "Co-authored-by" in plain.stderr + plain.stdout
+    sb.run(["git", "merge", "--abort"], cwd=wt, env=env, check=False)
+    msg = f"Merge origin/main\n\n{TRAILER}"
+    sb.run(["git", "merge", "origin/main", "-m", msg], cwd=wt, env=env)
+    assert sb.last(wt) == ("Emily (nf1-swarm) <emily@nf1-swarm.bot>",) * 2
