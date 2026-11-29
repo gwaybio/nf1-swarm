@@ -247,9 +247,9 @@ git worktree remove ~/repos/nf1-swarm-<agent>
 1. **Never `git checkout` or `git switch` inside `~/repos/nf1-swarm`** — that is the shared checkout, it stays on `main`.
 2. **One worktree per task.** When done, remove it.
 3. **Milo only:** dream worktree at `~/repos/nf1-swarm-milo`, branch `milo/dream-<date>`.
-4. **Push with an explicit branch:** `git push origin <branch>`. A new worktree has no upstream and `push.default=current`, so a bare `git push` also pushes the branch of the same name, never `main`.
+4. **Push with an explicit branch:** `git push origin <branch>`. A new worktree has no upstream and `push.default=current`, so a bare `git push` also pushes the branch of the same name, unless `remote.origin.push` is configured: that refspec (for example `HEAD:refs/heads/main`) takes precedence over `push.default`, so never set it.
 5. **If you get a push conflict:** stop, message Graude, do not force-push.
-6. **Whoever merges a PR deletes its branch.** After a merge, delete the remote branch (`gh pr merge --delete-branch`, or `git push origin --delete <branch>`), remove the worktree that held it (`git worktree remove <path>`; git will not delete a branch a worktree still holds), then delete the local branch (`git branch -d <branch>`). If a human merged your PR, still clean up your own worktree and local branch. Verify the merge with a fresh `gh pr view N --json state,mergedAt` before saying it is done.
+6. **Whoever merges a PR deletes its branch.** After a merge, delete the remote branch (`gh pr merge --delete-branch`, or `git push origin --delete <branch>`), remove the worktree that held it (`git worktree remove <path>`; git will not delete a branch a worktree still holds), then delete the local branch with `git branch -d <branch>`. A squash merge leaves the branch's commits outside `main`, so `-d` refuses with "not fully merged"; that is expected. Confirm with a fresh `gh pr view N --json state,headRefOid` that the PR is merged and that `git rev-parse <branch>` equals `headRefOid` (nothing unpushed), then use `git branch -D <branch>`. If a human merged your PR, still clean up your own worktree and local branch. Verify the merge with a fresh `gh pr view N --json state,mergedAt` before saying it is done.
 
 ### Hooks in worktrees
 
