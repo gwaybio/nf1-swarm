@@ -152,10 +152,11 @@ retired_edges:
       and HAS_PHENOTYPE (Disease → Phenotype) for Biolink compliance.
     retired_in: "v2.0"
     migration: "008_dual_encoding_backfill"
-    transitional: true
-    # Validator behaviour:
-    #   accepted/pending claims: FAIL (must use typed predicate)
-    #   rejected claims: exempt (they are already rejected; re-grounding will fix)
+    transitional: false
+    validator_behaviour:
+      accepted: FAIL
+      pending: FAIL
+      rejected: EXEMPT  # already rejected; re-grounding (migration 008) will fix
 
 # --- Edge properties ---
 # These properties are written on Layer 1 direct edges in Neo4j.
