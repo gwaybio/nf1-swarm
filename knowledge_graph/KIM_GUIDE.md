@@ -34,12 +34,12 @@ if polarity not in ("positive", "negative"):
 QUALIFIERS = ("qualified_predicate", "object_aspect_qualifier", "object_direction_qualifier")
 entry = spec["predicate_mapping"].get(predicate)
 if isinstance(entry, str):
-    biolink, qualifiers = entry, {}
+    biolink, qualifiers = entry, {k: None for k in QUALIFIERS}
 elif isinstance(entry, dict):
     biolink = entry["biolink_predicate"]
-    qualifiers = {k: entry[k] for k in QUALIFIERS if k in entry}
+    qualifiers = {k: entry.get(k) for k in QUALIFIERS}   # absent -> None, so a stale value is cleared
 elif spec.get("retired_edges", {}).get(predicate, {}).get("transitional"):
-    biolink, qualifiers = None, {}   # e.g. ASSOCIATED_WITH: still valid (validator WARNs), has no Biolink mapping
+    biolink, qualifiers = None, {k: None for k in QUALIFIERS}   # e.g. ASSOCIATED_WITH: still valid (validator WARNs), has no Biolink mapping
 else:                       # Cypher cannot parameterise a relationship type, so allowlist it
     raise ValueError(f"{predicate} is not a v2.0 predicate - send back to Otto")
 
@@ -105,6 +105,19 @@ with driver.session() as session:
     # negative result is never added to the edge that carries the positive support. Polarity is
     # in the MERGE pattern, so it is part of the match; claim_ids only accumulates same-polarity
     # claims. opposing_claim_count is Stan's - do not set it here.
+    # A claim whose polarity changed must leave the opposite-polarity edge first, or that edge keeps
+    # counting it ("claim_ids = same polarity" in edge_constraints.yaml). Policy (Kim's proposal,
+    # Rey to confirm): an edge left with no claim_ids is KEPT with n_claims = 0 rather than deleted,
+    # because it may be a curated seed edge - deleting would lose the seed. Filter n_claims > 0
+    # when you want only supported edges.
+    session.run(match + f"""
+        MATCH (s)-[old:{predicate}]->(o)
+        WHERE coalesce(old.result_polarity, 'positive') <> $polarity
+          AND c.claim_id IN coalesce(old.claim_ids, [])
+        SET old.claim_ids = [x IN old.claim_ids WHERE x <> c.claim_id]
+        WITH old
+        SET old.n_claims = size(old.claim_ids)
+    """, polarity=polarity, **params)
     session.run(match + f"""
         MERGE (s)-[r:{predicate} {{result_polarity: $polarity}}]->(o)
         SET r.biolink_predicate = $biolink,
@@ -134,7 +147,12 @@ driver.close()
   so flat is the only form that keeps them queryable. They are not written on Claim nodes (they
   belong to the relationship, not to one paper's assertion) and never in claim JSON. They are
   derived from the mapping at write time, so a change to the mapping needs a re-run of the writer
-  (idempotent), not a data migration per claim.
+  (idempotent), not a data migration per claim. Qualifiers absent from the current mapping are
+  written as null, which removes a stale property left by an earlier mapping.
+- **Polarity change:** if a claim's polarity changes and the writer reruns, the claim ID is first
+  removed from the opposite-polarity edge. An edge left empty is kept with `n_claims = 0` (it may
+  be a curated seed edge, so it is not deleted; Rey to confirm this policy). Filter
+  `n_claims > 0` for supported edges only.
 - **Legacy edges:** edges written by migration 008 have no `result_polarity`. The MERGE above does
   not match them, so it would create a duplicate positive edge. Before the first v2.1 write, run a
   one-time backfill migration:
