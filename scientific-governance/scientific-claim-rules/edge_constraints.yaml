@@ -13,7 +13,7 @@
 # Coalescing key: (subject_id, predicate, object_id, result_polarity).
 # Two claims with the same triple but different polarity get separate edges.
 
-version: "2.1"
+version: "2.2"
 authority: "Gregory Way + Rey"
 
 # --- Biological relationship edges (Layer 1 direct edges) ---
@@ -50,12 +50,14 @@ edge_types:
     from: [Drug]
     to: [Disease, Phenotype]
     biolink_predicate: "biolink:treats"
+    min_evidence_strength: 4  # validator-enforced threshold
 
   # Drug in clinical trials (evidence_strength < 4, no proven efficacy yet)
   IN_CLINICAL_TRIALS_FOR:
     from: [Drug]
     to: [Disease, Phenotype]
     biolink_predicate: "biolink:in_clinical_trials_for"
+    max_evidence_strength: 3  # claims at strength < 4 use this, not TREATS
 
   # Drug beneficial in preclinical models (evidence_strength 2-3)
   BENEFICIAL_IN_MODELS_OF:
@@ -104,6 +106,17 @@ edge_types:
     from: [Gene, Dataset]
     to: [Dataset, Gene]
     biolink_predicate: "biolink:has_sequence_location"
+
+  # Drug safety: specific adverse events with reported incidence
+  # Domain: Drug (or treatment). Range: Phenotype (the adverse event).
+  # Biolink 4.4.4: domain "chemical or drug or treatment",
+  # range "disease or phenotypic feature". Verified by Graude via bmt.
+  # Use for individual AE claims with incidence data, NOT for summary
+  # toxicity profiles (those are claim-only). See issue #137.
+  HAS_ADVERSE_EVENT:
+    from: [Drug]
+    to: [Phenotype, Disease]
+    biolink_predicate: "biolink:has_adverse_event"
 
   # --- Claim reification edges (Layer 2) ---
 
@@ -221,6 +234,7 @@ predicate_mapping:
   PART_OF: "biolink:part_of"
   HOMOLOGOUS_TO: "biolink:homologous_to"
   FOUND_IN: "biolink:has_sequence_location"
+  HAS_ADVERSE_EVENT: "biolink:has_adverse_event"
 
 forbidden_patterns:
   - description: "Circular SUPPORTS edges not permitted"

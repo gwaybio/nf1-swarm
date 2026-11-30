@@ -76,6 +76,7 @@ If you cannot tell which type a paper is, ask Graude through `message_agent` bef
 - "NF1 is an interesting disease" (not falsifiable)
 - "Selumetinib may help some patients" (too vague)
 - "See Figure 3" (not standalone)
+- How a consensus was reached rather than what it concluded: Delphi participation rates, agreement percentages, panel sizes, survey response counts. These describe the process, not NF1 biology, and the graph has no node or edge type for them. Five such claims from Legius 2021 (PMID 34012067) were rejected on 2026-11-30 (rejection class `structural`; see issue #129). Extract what the panel adopted, not how it voted. If a "not adopted" outcome matters biologically, note it in the claim about the adopted criterion.
 
 ## Evidence strength quick guide
 
