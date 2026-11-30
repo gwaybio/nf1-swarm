@@ -86,3 +86,23 @@ uv run python scientific-governance/claim-validation-harness/check_biolink_mappi
 ```bash
 uv run python scientific-governance/claim-validation-harness/check_cited_pmids.py [--claims-dir DIR]
 ```
+
+### evidence_type for secondary claims (claim_contract v2.3+)
+
+`secondary_evidence_type_override.allow` (`expert_opinion`) is accepted as `evidence_type` for any
+`claim_type` when `source_tier` is `secondary`; the per-type `allowed_evidence_types` list is
+unchanged for primary or untiered claims, and any other disallowed type on a secondary claim still
+FAILs. The value is read from the contract; a contract without the block is a `SpecError` (exit 2)
+for secondary claims, never a silent pass.
+
+### graph_representation and the TREATS threshold (claim_contract v2.4, phase 1)
+
+- `graph_representation` (`direct_edge` | `claim_only`, optional, absent = direct_edge) is a top-level
+  claim field. `claim_validator.py` FAILs: `claim_only` with a non-null `semantic_triple`; `claim_only`
+  with empty or missing `related_nodes`; an ACCEPTED claim whose `semantic_triple` is null (or missing)
+  and whose `graph_representation` is not `claim_only`. Pending and rejected claims have null triples by
+  design and are exempt.
+- `treats_strength_threshold`: a non-rejected claim whose `semantic_triple.predicate` equals the block's
+  `predicate` with `evidence_strength` below `min_evidence_strength` gets a WARN, or a FAIL when the
+  contract's `enforcement` is `FAIL` (both paths are tested; the contract stays WARN until phase 4).
+  A contract without a usable block is a `SpecError` (exit 2).

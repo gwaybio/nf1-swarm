@@ -390,7 +390,7 @@ def write_spec(tmp_path, edges):
 def test_main_exit_codes_and_messages(tmp_path, capsys):
     assert cbm.main(["--edge-constraints", write_spec(tmp_path, EDGES)], biolink=Everything(EDGES)) == 0
     out = capsys.readouterr().out
-    assert "OK, all 13 mappings resolve (Biolink Model 4.4.4)" in out
+    assert f"OK, all {len(EDGES['predicate_mapping'])} mappings resolve (Biolink Model 4.4.4)" in out
 
     broken = copy.deepcopy(EDGES)
     broken["predicate_mapping"]["ENCODES"] = "biolink:encodes"

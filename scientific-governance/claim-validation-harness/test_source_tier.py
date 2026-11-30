@@ -320,3 +320,92 @@ def test_live_pubmed_knows_a_real_pmid_and_not_a_fake_one(tmp_path):
     except ccp.CannotRun as e:
         pytest.skip(f"NCBI unreachable: {e}")
     assert missing == ["99999999"]
+
+
+# ============================================== secondary evidence_type override (contract v2.3+)
+ALL_TYPES = sorted(CONTRACT["claim_types"])
+
+
+def type_claim(claim_type, **kw):
+    """A claim of `claim_type` that satisfies that type's other rules, so only evidence_type matters."""
+    rules = CONTRACT["claim_types"][claim_type]
+    base = {**PENDING, "claim_type": claim_type, "evidence_strength": max(rules.get("min_evidence_strength", 1), 1)}
+    base.update(kw)
+    return base
+
+
+def evidence_type_errors(msgs):
+    return [m for m in msgs if "not allowed for" in m]
+
+
+def test_the_contract_declares_the_override_and_it_is_read_not_assumed():
+    rule = CONTRACT["secondary_evidence_type_override"]
+    assert rule["allow"] == "expert_opinion" and rule["for_all_claim_types"] is True
+    assert len(ALL_TYPES) >= 7
+
+
+@pytest.mark.parametrize("claim_type", ALL_TYPES)
+def test_secondary_with_the_override_type_passes_for_every_claim_type(tmp_path, claim_type):
+    allow = CONTRACT["secondary_evidence_type_override"]["allow"]
+    c = type_claim(claim_type, source_tier="secondary", cited_pmids=PMIDS[:1], evidence_type=allow, evidence_strength=2)
+    msgs = cv.validate_claim_contract(c, CONTRACT)
+    assert evidence_type_errors(msgs) == [], msgs
+    ok, full = run(c, tmp_path)
+    assert evidence_type_errors(full) == [], full
+
+
+@pytest.mark.parametrize("claim_type", ALL_TYPES)
+def test_primary_and_absent_tier_keep_the_per_type_list(claim_type):
+    allow = CONTRACT["secondary_evidence_type_override"]["allow"]
+    permitted = allow in CONTRACT["claim_types"][claim_type].get("allowed_evidence_types", [allow])
+    for extra in ({}, {"source_tier": "primary"}):
+        msgs = cv.validate_claim_contract(type_claim(claim_type, evidence_type=allow, **extra), CONTRACT)
+        assert bool(evidence_type_errors(msgs)) is (not permitted), (claim_type, extra, msgs)
+
+
+def test_at_least_one_claim_type_really_disallows_the_override_type_for_primary_claims():
+    allow = CONTRACT["secondary_evidence_type_override"]["allow"]
+    refusing = [t for t in ALL_TYPES if allow not in CONTRACT["claim_types"][t]["allowed_evidence_types"]]
+    assert refusing, "the primary-claim tests above would prove nothing"
+
+
+@pytest.mark.parametrize("claim_type", ALL_TYPES)
+def test_secondary_with_another_disallowed_evidence_type_still_fails(claim_type):
+    allow = CONTRACT["secondary_evidence_type_override"]["allow"]
+    allowed = CONTRACT["claim_types"][claim_type]["allowed_evidence_types"]
+    every = {t for r in CONTRACT["claim_types"].values() for t in r["allowed_evidence_types"]}
+    for other in sorted(every - set(allowed) - {allow}):
+        c = type_claim(claim_type, source_tier="secondary", cited_pmids=PMIDS[:1], evidence_type=other, evidence_strength=2)
+        assert evidence_type_errors(cv.validate_claim_contract(c, CONTRACT)), (claim_type, other)
+
+
+def test_the_override_value_comes_from_the_contract_not_from_the_word_expert_opinion():
+    contract = copy.deepcopy(CONTRACT)
+    contract["secondary_evidence_type_override"]["allow"] = "computational"   # not allowed for drug_response
+    c = type_claim("drug_response", source_tier="secondary", cited_pmids=PMIDS[:1], evidence_strength=2)
+    assert not evidence_type_errors(cv.validate_claim_contract({**c, "evidence_type": "computational"}, contract))
+    assert evidence_type_errors(cv.validate_claim_contract({**c, "evidence_type": "expert_opinion"}, contract))
+
+
+@pytest.mark.parametrize("bad", [None, {}, {"allow": ""}, {"allow": 5}, {"allow": "expert_opinion"},
+                                 {"allow": "expert_opinion", "for_all_claim_types": False}])
+def test_a_contract_without_a_usable_override_block_is_a_spec_error_for_secondary_claims(bad):
+    contract = {k: v for k, v in CONTRACT.items() if k != "secondary_evidence_type_override"}
+    if bad is not None:
+        contract["secondary_evidence_type_override"] = bad
+    c = type_claim("drug_response", source_tier="secondary", cited_pmids=PMIDS[:1], evidence_type="expert_opinion", evidence_strength=2)
+    with pytest.raises(cv.SpecError):
+        cv.validate_claim_contract(c, contract)
+    # a primary claim never needs the block
+    cv.validate_claim_contract(type_claim("drug_response"), contract)
+
+
+def test_every_other_secondary_rule_still_applies_with_the_override(tmp_path):
+    base = type_claim("drug_response", source_tier="secondary", cited_pmids=PMIDS[:1], evidence_type="expert_opinion", evidence_strength=2)
+    assert run(base, tmp_path)[0]
+    assert not run({**base, "cited_pmids": []}, tmp_path)[0]
+    assert not run({**base, "evidence_strength": 3}, tmp_path)[0]
+    assert not run({**base, "status": "accepted", "claim_id": "C9999", "pending_id": None}, tmp_path)[0]
+    # an allowed-but-unexpected evidence_type on a secondary claim only WARNs
+    ok, msgs = run({**base, "evidence_type": "cohort_study"}, tmp_path)
+    assert ok and any("should have evidence_type 'expert_opinion'" in m for m in warns(msgs)), msgs
