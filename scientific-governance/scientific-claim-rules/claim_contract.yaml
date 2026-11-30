@@ -4,9 +4,9 @@
 # Corresponds to AlphaProof Code's "trusted specification" role.
 # Any claim failing these rules is rejected regardless of who wrote it.
 
-version: "2.2"
+version: "2.3"
 authority: "Gregory Way + Rey"
-last_reviewed: "2026-11-29"
+last_reviewed: "2026-11-30"
 
 claim_types:
   molecular_function:
@@ -159,6 +159,23 @@ source_tier:
   # evidence_type should be expert_opinion (the review author's restatement).
   strength_cap: 2
   expected_evidence_type: expert_opinion
+
+# Secondary-source evidence_type override (issue #137 item 4a, approved by Gregory):
+# When source_tier is secondary, evidence_type expert_opinion is allowed for ANY
+# claim_type, overriding the per-type allowed_evidence_types list. The review
+# author's restatement of a cited study is an expert opinion regardless of the
+# underlying study's design (e.g. a drug_response claim from a review is
+# expert_opinion about drug response, not a cohort_study).
+# This does NOT affect primary claims: for source_tier primary (or absent),
+# the per-type allowed_evidence_types list is enforced as before.
+secondary_evidence_type_override:
+  when: "source_tier == secondary"
+  allow: expert_opinion
+  for_all_claim_types: true
+  note: >
+    The validator must: when source_tier is secondary, accept expert_opinion
+    for any claim_type without checking allowed_evidence_types. When source_tier
+    is primary or absent, enforce allowed_evidence_types as before.
 
 # Allowed predicates for semantic_triple.predicate.
 # Must match a key in edge_constraints.yaml edge_types (biological edges only).
