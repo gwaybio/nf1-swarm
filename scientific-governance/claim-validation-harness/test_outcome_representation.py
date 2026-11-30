@@ -18,6 +18,7 @@ PENDING = json.loads((REPO / "claims/pending/pending_035270cb.json").read_text()
 ACCEPTED = json.loads((REPO / "claims/accepted/C0001.json").read_text())
 NODES = [{"label": "NF1", "identifier": "HGNC:7765"}]
 SPRINT = ["C0009", "C0010", "C0011", "C0013", "C0014", "C0015", "C0016", "C0017", "C0018"]
+CLAIM_ONLY = [c for c in SPRINT if c not in ("C0009", "C0010")]   # phase 2 (#137)
 
 
 def run(claim, tmp_path, contract=None):
@@ -143,11 +144,11 @@ def test_a_contract_without_a_usable_claim_only_block_is_a_spec_error_when_it_is
     assert cv.validate_graph_representation(ACCEPTED, contract) == []
 
 
-def test_no_accepted_claim_has_a_null_triple_today():
+def test_only_the_seven_phase2_claims_have_a_null_triple():
     accepted = sorted((REPO / "claims" / "accepted").glob("*.json"))
     assert accepted
-    nulls = [f.name for f in accepted if json.loads(f.read_text()).get("semantic_triple") is None]
-    assert nulls == []
+    nulls = [f.stem for f in accepted if json.loads(f.read_text()).get("semantic_triple") is None]
+    assert nulls == CLAIM_ONLY
 
 
 # ============================================================== treats_strength_threshold
@@ -229,7 +230,7 @@ def test_a_contract_without_a_usable_threshold_block_is_a_spec_error(bad):
 
 
 # ================================================================================ corpus
-def test_the_corpus_has_zero_failures_and_exactly_the_nine_sprint_warns():
+def test_the_corpus_has_zero_failures_and_no_treats_warns():
     flagged, failures = [], []
     for f in sorted((REPO / "claims").glob("*/*.json")):
         ok, msgs = cv.validate_file(f, SCHEMA, CONTRACT, RUBRIC, EDGES)
@@ -238,13 +239,17 @@ def test_the_corpus_has_zero_failures_and_exactly_the_nine_sprint_warns():
         if any("TREATS needs" in m for m in warns(msgs)):
             flagged.append(f.stem)
     assert failures == []
-    assert flagged == SPRINT
+    assert flagged == []        # phase 2: the nine SPRINT WARNs are gone
 
 
-def test_the_sprint_claims_are_accepted_treats_at_strength_three():
+def test_the_sprint_claims_have_their_phase2_representation_at_strength_three():
     for cid in SPRINT:
         c = json.loads((REPO / "claims" / "accepted" / f"{cid}.json").read_text())
-        assert c["semantic_triple"]["predicate"] == "TREATS" and c["evidence_strength"] == 3
+        assert c["evidence_strength"] == 3
+        if cid in CLAIM_ONLY:
+            assert c["semantic_triple"] is None and c["graph_representation"] == "claim_only"
+        else:
+            assert c["semantic_triple"]["predicate"] == "IN_CLINICAL_TRIALS_FOR"
 
 
 # ==================================================================== predicate lists
