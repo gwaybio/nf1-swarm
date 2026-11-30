@@ -4,7 +4,7 @@
 # Corresponds to AlphaProof Code's "trusted specification" role.
 # Any claim failing these rules is rejected regardless of who wrote it.
 
-version: "2.1"
+version: "2.2"
 authority: "Gregory Way + Rey"
 last_reviewed: "2026-11-29"
 
@@ -125,6 +125,40 @@ source_quote:
 #     1. semantic_triple in claim JSON (optional, default positive)
 #     2. Claim node property in Neo4j (string, default "positive")
 #     3. Layer 1 coalesced direct edge property (part of MERGE key)
+
+# source_tier: distinguishes primary (extracted from the original study) from secondary
+# (extracted from a review article restating another study's findings).
+# Design decision: issue #132, Gregory's Option B.
+source_tier:
+  field: source_tier
+  type: string
+  enum: [primary, secondary]
+  optional: true          # absent = primary (all existing claims)
+  default: primary
+
+  # cited_pmids: the primary paper(s) the review cites for this claim.
+  # Required and non-empty when source_tier is secondary.
+  # Must be absent or empty when source_tier is primary (or absent).
+  # Do NOT reuse supporting_dois: Stan reads that for independent evidence,
+  # and a cited paper is the thing the review restates, not independent support.
+  cited_pmids:
+    type: array
+    items: string          # bare PMID, 6-8 digits (e.g. "32187457")
+    required_when: "source_tier == secondary"
+    forbidden_when: "source_tier == primary or source_tier absent"
+
+  # Hard gate: a secondary claim cannot be accepted.
+  # accept_claim() must refuse any claim with source_tier == secondary.
+  # This is the safety net that prevents accidental acceptance regardless
+  # of whether agents follow the guide rules.
+  acceptance_rule: >
+    A claim with source_tier: secondary cannot be accepted.
+    accept_claim() must raise an error if source_tier == secondary.
+
+  # Strength cap: unconfirmed secondary claims are capped at evidence_strength 2.
+  # evidence_type should be expert_opinion (the review author's restatement).
+  strength_cap: 2
+  expected_evidence_type: expert_opinion
 
 # Allowed predicates for semantic_triple.predicate.
 # Must match a key in edge_constraints.yaml edge_types (biological edges only).

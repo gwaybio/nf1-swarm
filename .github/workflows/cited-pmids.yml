@@ -1,0 +1,42 @@
+name: Cited PMIDs
+
+# Every cited_pmids entry (source_tier secondary claims) must resolve in PubMed. Needs the
+# network, so it is separate from claim_validator.py. With no cited_pmids in claims/ it makes
+# no request and passes.
+
+on:
+  pull_request:
+    paths:
+      - "claims/**"
+      - "scientific-governance/claim-validation-harness/check_cited_pmids.py"
+      - ".github/workflows/cited-pmids.yml"
+  push:
+    branches: [main]
+    paths:
+      - "claims/**"
+      - "scientific-governance/claim-validation-harness/check_cited_pmids.py"
+  workflow_dispatch:
+
+jobs:
+  cited-pmids:
+    name: cited_pmids resolve in PubMed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: cited-pmids-${{ github.ref }}
+      cancel-in-progress: true
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Every cited PMID resolves
+        env:
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+        run: uv run python scientific-governance/claim-validation-harness/check_cited_pmids.py
