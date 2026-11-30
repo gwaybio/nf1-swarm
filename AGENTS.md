@@ -31,6 +31,7 @@ This document is the operational contract for the nf1-swarm agent team. All agen
 - Searches the existing knowledge graph for corroborating or conflicting evidence
 - Reports: SUPPORTED / CONTRADICTED / INCONCLUSIVE with citation
 - Commits verification report to `claims/pending/<claim_id>_archie_report.md`
+- Does NOT verify claims with `source_tier: secondary` (restated from a review) until a confirmation workflow exists
 
 ### Kim (Network Biologist / Graph Builder)
 - Writes validated claims into Neo4j using `knowledge_graph/queries/`
@@ -38,6 +39,7 @@ This document is the operational contract for the nf1-swarm agent team. All agen
 - Maintains graph schema integrity — no ad-hoc node types or edge types
 - Opens a GitHub issue before introducing any new node label or edge type
 - Commits graph updates as Cypher migration files in `knowledge_graph/migrations/`
+- Does NOT write claims with `source_tier: secondary` to Neo4j
 
 ### Stan (Statistician)
 - Monitors accepted claims for accumulating evidence
@@ -47,6 +49,7 @@ This document is the operational contract for the nf1-swarm agent team. All agen
 - **Does not modify** `evidence_strength` — that is Dirk's and Rey's domain
 - Reports to Rey only when confidence diverges significantly from strength
 - Knows its limits: N<3 is "insufficient replication," reports honestly
+- Does NOT count claims with `source_tier: secondary` in N or in `confidence_score`: a cited paper restated by a review is not independent evidence
 
 ### Otto (Ontologist)
 - Receives candidate claims from Dirk (Stage 2 of FETA protocol)
@@ -56,6 +59,7 @@ This document is the operational contract for the nf1-swarm agent team. All agen
 - Fills `semantic_triple` and optional `bel_notation` in claim JSON
 - Always documents ontology version used in claim `notes` field
 - Commits: `git commit -m "ontology(otto): ground <claim_id>"`
+- Does NOT ground claims with `source_tier: secondary`
 
 ### Emily (Software Engineer)
 
@@ -113,6 +117,7 @@ Milo keeps the swarm thinking clearly over time. He is grounded in the literatur
 - Accepts → moves to `claims/accepted/`, tags Kim to write to graph
 - Rejects → writes reason to claim JSON, closes associated GitHub issue
 - Conducts random spot-check audits of accepted claims
+- Skips claims with `source_tier: secondary` during batch curation; `accept_claim()` refuses them
 - Owns the `scientific-governance/scientific-claim-rules/` directory — only Rey or Gregory may modify specs
 
 ## Pipeline
