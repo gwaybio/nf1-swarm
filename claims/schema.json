@@ -276,6 +276,15 @@
       ],
       "additionalProperties": false
     },
+    "graph_representation": {
+      "type": "string",
+      "enum": [
+        "direct_edge",
+        "claim_only"
+      ],
+      "default": "direct_edge",
+      "description": "How the claim reaches the graph. direct_edge (default, absent means this): a Layer 1 edge from semantic_triple plus Layer 2 HAS_OBJECT edges. claim_only: semantic_triple is null and related_nodes names the entities; only the Layer 2 claim node is written. The pairing with semantic_triple and related_nodes is enforced by claim_validator.py. See claim_contract.yaml claim_only."
+    },
     "source_tier": {
       "type": "string",
       "enum": [

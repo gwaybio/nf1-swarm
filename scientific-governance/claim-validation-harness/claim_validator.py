@@ -329,6 +329,72 @@ def validate_source_tier(claim, contract):
     return errors + [f"WARN: {w}" for w in warnings]
 
 
+def _claim_only_rule(contract):
+    rule = contract.get("claim_only")
+    if (not isinstance(rule, dict) or not isinstance(rule.get("field"), str)
+            or not isinstance(rule.get("enum"), list) or "claim_only" not in rule["enum"]):
+        raise SpecError("claim_contract.yaml: claim_only block (field, enum with claim_only) is missing")
+    return rule
+
+
+def validate_graph_representation(claim, contract):
+    """claim_contract.yaml `claim_only` rules (graph_representation).
+
+    FAIL: graph_representation claim_only with a non-null semantic_triple, or with empty or
+          missing related_nodes; an ACCEPTED claim whose semantic_triple is null (or missing) and
+          whose graph_representation is not claim_only. Pending and rejected claims have null
+          triples by design and are exempt from the last rule.
+    A non-null semantic_triple with graph_representation absent or direct_edge is the default
+    and passes. The block is only required when a claim uses the field or is accepted with a
+    null triple.
+    """
+    mode = claim.get("graph_representation")
+    triple = claim.get("semantic_triple")
+    accepted_without_triple = claim.get("status") == "accepted" and triple is None
+    if mode is None and not accepted_without_triple:
+        return []
+    rule = _claim_only_rule(contract)
+    field = rule["field"]
+    errors = []
+    if mode == "claim_only":
+        if triple is not None:
+            errors.append(f"Contract: {field} claim_only requires semantic_triple to be null "
+                          "(a claim with a triple is a direct_edge claim)")
+        if not claim.get("related_nodes"):
+            errors.append(f"Contract: {field} claim_only requires non-empty related_nodes "
+                          "(they become the HAS_OBJECT edges)")
+    elif accepted_without_triple:
+        errors.append(f"Contract: accepted claim with semantic_triple null must set {field} "
+                      "to claim_only (otherwise it looks like a claim that lost its edge)")
+    return errors
+
+
+def validate_treats_threshold(claim, contract):
+    """claim_contract.yaml `treats_strength_threshold`: a claim whose semantic_triple.predicate is
+    the block's `predicate` and whose evidence_strength is below `min_evidence_strength` should use
+    `alternative_predicate`. `enforcement` (WARN or FAIL) is read from the contract. Rejected claims
+    are exempt: they are a record of what was refused, not input to the graph.
+    """
+    triple = claim.get("semantic_triple")
+    if not isinstance(triple, dict) or claim.get("status") == "rejected":
+        return []
+    rule = contract.get("treats_strength_threshold")
+    if (not isinstance(rule, dict) or not isinstance(rule.get("predicate"), str)
+            or isinstance(rule.get("min_evidence_strength"), bool)
+            or not isinstance(rule.get("min_evidence_strength"), (int, float))
+            or rule.get("enforcement") not in ("WARN", "FAIL")):
+        raise SpecError("claim_contract.yaml: treats_strength_threshold block with predicate, "
+                        "min_evidence_strength and enforcement WARN|FAIL is missing or malformed")
+    strength = claim.get("evidence_strength")
+    if (triple.get("predicate") != rule["predicate"] or isinstance(strength, bool)
+            or not isinstance(strength, (int, float)) or strength >= rule["min_evidence_strength"]):
+        return []
+    alt = rule.get("alternative_predicate")
+    msg = (f"{rule['predicate']} needs evidence_strength >= {rule['min_evidence_strength']} "
+           f"(got {strength})" + (f"; use {alt} instead" if alt else ""))
+    return [f"WARN: {msg}"] if rule["enforcement"] == "WARN" else [f"Contract: {msg}"]
+
+
 def validate_rubric(claim, rubric):
     errors = []
     strength = claim.get("evidence_strength")
@@ -440,6 +506,8 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
         messages += validate_claim_contract(claim, contract)
         messages += validate_source_quote(claim, contract)
         messages += validate_source_tier(claim, contract)
+        messages += validate_graph_representation(claim, contract)
+        messages += validate_treats_threshold(claim, contract)
         messages += validate_rubric(claim, rubric)
         messages += validate_post_grounding(claim, edge_constraints)
     errors = [m for m in messages if not m.startswith("WARN:")]
