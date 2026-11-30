@@ -101,6 +101,10 @@ def accept_claim(
     lock-name first, so a competing call for the same pending_id fails
     before any terminal record is written.
 
+    Refuses (ValueError) a claim with source_tier "secondary": it restates a review's citation
+    and cannot be accepted (claim_contract.yaml source_tier). The refusal happens before any
+    counter moves, and the pending file is put back.
+
     Returns the assigned C#### ID.
     """
     src = pending_filename(pending_id)
@@ -114,6 +118,11 @@ def accept_claim(
 
     try:
         claim = json.loads(lock.read_text())
+        if claim.get("source_tier") == "secondary":
+            raise ValueError(
+                f"Cannot accept pending claim {pending_id}: source_tier is 'secondary' "
+                "(it restates a cited paper; extract from the primary paper instead)"
+            )
         cid = _next_neo4j_counter(session, "claim_id", "C")
 
         claim["claim_id"]      = cid

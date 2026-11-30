@@ -238,20 +238,21 @@ def test_behaviour_values_are_case_insensitive(tmp_path):
 
 
 # ================================================================= the corpus must not regress
-EXPECTED = {"accepted": 28, "pending": 114, "rejected": 28}
+# Floors, not exact counts: pending grows as Dirk extracts. accepted/rejected only grow too.
+EXPECTED_AT_LEAST = {"accepted": 28, "pending": 114, "rejected": 28}
 
 
 def test_whole_corpus_still_has_zero_failures_and_the_expected_counts(tmp_path):
     seen = {}
     failures = []
-    for folder in EXPECTED:
+    for folder in EXPECTED_AT_LEAST:
         files = sorted((REPO / "claims" / folder).glob("*.json"))
         seen[folder] = len(files)
         for f in files:
             ok, msgs = cv.validate_file(f, SCHEMA, CONTRACT, RUBRIC, EDGES)
             if not ok:
                 failures.append((f.name, errors_of(msgs)))
-    assert seen == EXPECTED
+    assert all(seen[k] >= n for k, n in EXPECTED_AT_LEAST.items()), seen
     assert failures == []
 
 
@@ -267,7 +268,8 @@ def test_no_existing_claim_carries_result_polarity_yet():
 def test_the_totals_line_is_still_last(capsys):
     """daily-health.yml publishes `tail -1` of the validator log."""
     assert cv.main() == 0
-    assert capsys.readouterr().out.strip().splitlines()[-1] == "170 passed, 0 failed"
+    total = sum(len(list((REPO / "claims" / d).glob("*.json"))) for d in EXPECTED_AT_LEAST)
+    assert capsys.readouterr().out.strip().splitlines()[-1] == f"{total} passed, 0 failed"
 
 
 # ======================================================================= bmt check (#92)

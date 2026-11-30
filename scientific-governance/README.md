@@ -68,3 +68,21 @@ uv run --extra dev pytest scientific-governance -q
 uv run python scientific-governance/claim-validation-harness/check_biolink_mappings.py --expect-version 4.4.4
 # exit 0 all resolve, 1 problems, 2 could not run. --edge-constraints PATH checks another copy.
 ```
+
+## Secondary-source claims: source_tier and cited_pmids (claim_contract v2.2)
+
+- `source_tier` (`primary` | `secondary`, optional, absent = primary) and `cited_pmids` (array of
+  6-8 digit PMID strings) are top-level claim fields in `claims/schema.json`.
+- `claim_validator.py` FAILs: secondary without a non-empty `cited_pmids`; `cited_pmids` on a primary
+  or untiered claim; an entry that is not 6-8 digits; a secondary claim with `status: accepted`; a
+  secondary claim with `evidence_strength` (integer-valued floats such as 3.0 included) above the contract's `source_tier.strength_cap` (2). It
+  WARNs when a secondary claim's `evidence_type` is not `expected_evidence_type` (`expert_opinion`).
+- `accept_claim()` in `scripts/reserve_claim_id.py` raises `ValueError` for a secondary claim before it
+  takes a C#### number, and puts the pending file back.
+- `check_cited_pmids.py` (network) checks that every `cited_pmids` entry resolves in PubMed, in the
+  `cited-pmids.yml` workflow on pull requests that touch `claims/`. It makes no request when no claim
+  cites a PMID. Exit 0 ok, 1 an entry does not resolve, 2 could not run.
+
+```bash
+uv run python scientific-governance/claim-validation-harness/check_cited_pmids.py [--claims-dir DIR]
+```
