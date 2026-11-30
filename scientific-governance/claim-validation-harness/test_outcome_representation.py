@@ -252,3 +252,33 @@ def test_the_contract_allowed_predicates_match_the_edge_constraints_mapping_incl
     mapping = set(cv.normalize_predicate_mapping(EDGES))
     assert set(CONTRACT["allowed_predicates"]) == mapping
     assert "HAS_ADVERSE_EVENT" in mapping and EDGES["predicate_mapping"]["HAS_ADVERSE_EVENT"] == "biolink:has_adverse_event"
+
+
+# ============================================== a SpecError during a claim is exit 2, not a traceback
+def _patch_contract(monkeypatch, tmp_path, drop):
+    contract = {k: v for k, v in CONTRACT.items() if k != drop}
+    cv_path = tmp_path / "claim_contract.yaml"
+    cv_path.write_text(cv.yaml.safe_dump(contract))
+    monkeypatch.setattr(cv, "CONTRACT_PATH", cv_path)
+
+
+def test_main_returns_2_when_a_claim_needs_a_contract_block_that_is_missing(monkeypatch, tmp_path, capsys):
+    _patch_contract(monkeypatch, tmp_path, "treats_strength_threshold")        # the corpus has TREATS claims
+    assert cv.main() == 2
+    err = capsys.readouterr().err
+    assert "treats_strength_threshold" in err and err.startswith("ERROR:")
+
+
+@pytest.mark.parametrize("drop", ["secondary_evidence_type_override", "source_tier"])
+def test_main_returns_2_for_a_secondary_claim_when_its_block_is_missing(monkeypatch, tmp_path, capsys, drop):
+    pending = tmp_path / "pending"
+    pending.mkdir()
+    sec = {**PENDING, "source_tier": "secondary", "cited_pmids": ["32187457"], "evidence_strength": 2,
+           "evidence_type": "expert_opinion", "claim_type": "phenotype_association"}
+    (pending / "pending_aaaaaaaa.json").write_text(json.dumps(sec))
+    for name in ("ACCEPTED_DIR", "REJECTED_DIR"):
+        monkeypatch.setattr(cv, name, tmp_path / "none")
+    monkeypatch.setattr(cv, "PENDING_DIR", pending)
+    _patch_contract(monkeypatch, tmp_path, drop)
+    assert cv.main() == 2
+    assert "ERROR:" in capsys.readouterr().err

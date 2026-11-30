@@ -534,7 +534,11 @@ def main():
 
     passed = failed = 0
     for path in claim_files:
-        ok, errors = validate_file(path, schema, contract, rubric, edge_constraints)
+        try:
+            ok, errors = validate_file(path, schema, contract, rubric, edge_constraints)
+        except SpecError as e:       # a contract block this claim needs is missing or malformed
+            print(f"ERROR: {path.name}: {e}", file=sys.stderr)
+            return 2
         if ok:
             print(f"  PASS  {path.name}")
             for w in errors:          # on success these are WARN: messages only
