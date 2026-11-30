@@ -10,7 +10,8 @@
 # The identity goes in the worktree's own config (extensions.worktreeConfig +
 # `git config --worktree`), which outranks the shared .git/config. The same run installs the
 # commit-msg hook (scripts/enforce_coauthor.sh, the copy next to this script) into the shared
-# hooks dir.
+# hooks dir. The branch is created with --no-track (no upstream, so a plain `git push` cannot
+# update origin/main) and the worktree gets push.default=current.
 set -euo pipefail
 # Inherited repository-location variables would redirect every git call below.
 unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR
@@ -30,6 +31,8 @@ set_identity() {  # $1 worktree path, $2 agent
   git --git-dir="$COMMON" config extensions.worktreeConfig true
   git -C "$wt" config --worktree user.name "$name"
   git -C "$wt" config --worktree user.email "$email"
+  # A plain `git push` must never target the base branch: push the branch of the same name.
+  git -C "$wt" config --worktree push.default current
 }
 
 install_hook() {  # $1 source hook file
@@ -92,7 +95,7 @@ path="$(dirname "$main_top")/$(basename "$main_top")-${agent}${suffix:+-$suffix}
 [[ ! -e "$path" ]] || die "$path already exists (one worktree per task; remove it first)"
 
 git --git-dir="$COMMON" fetch --quiet origin 2>/dev/null || echo "warning: could not fetch origin; using local refs" >&2
-git --git-dir="$COMMON" worktree add -b "$branch" "$path" "$base" >/dev/null
+git --git-dir="$COMMON" worktree add --no-track -b "$branch" "$path" "$base" >/dev/null
 set_identity "$path" "$agent"
 install_hook "$HOOK_SRC"
 warn_leaks "$agent"
