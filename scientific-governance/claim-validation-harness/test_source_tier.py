@@ -56,19 +56,38 @@ def test_primary_forms_are_valid(tmp_path, extra):
     assert ok, msgs
 
 
+def corpus_problems(claims_dir):
+    """(files checked, [problems]) over every claim file under claims_dir/*/: secondary-tier
+    claims anywhere in the corpus, and any file the validator fails."""
+    problems, files = [], sorted(Path(claims_dir).glob("*/*.json"))
+    for f in files:
+        claim = json.loads(f.read_text())
+        if claim.get("source_tier", "primary") != "primary":
+            problems.append(f"{f.name}: source_tier {claim['source_tier']!r}")
+        ok, msgs = cv.validate_file(f, SCHEMA, CONTRACT, RUBRIC, EDGES)
+        if not ok:
+            problems.append(f"{f.name}: {errors(msgs)}")
+    return len(files), problems
+
+
 def test_the_corpus_has_no_secondary_claims_and_still_has_zero_failures():
-    seen, failures = {}, []
-    for folder in ("accepted", "pending", "rejected"):
-        files = sorted((REPO / "claims" / folder).glob("*.json"))
-        seen[folder] = len(files)
-        for f in files:
-            claim = json.loads(f.read_text())
-            assert "source_tier" not in claim or claim["source_tier"] == "primary", f.name
-            ok, msgs = cv.validate_file(f, SCHEMA, CONTRACT, RUBRIC, EDGES)
-            if not ok:
-                failures.append((f.name, errors(msgs)))
-    assert seen["accepted"] == 28 and seen["rejected"] == 28 and seen["pending"] >= 129
-    assert failures == []
+    # No fixed folder counts: claims move between pending, accepted and rejected.
+    n, problems = corpus_problems(REPO / "claims")
+    assert n > 0
+    assert problems == []
+
+
+def test_the_corpus_check_does_fail_on_a_secondary_claim_or_a_broken_claim(tmp_path):
+    for name in ("pending", "accepted", "rejected"):
+        (tmp_path / name).mkdir()
+    (tmp_path / "pending" / "ok.json").write_text(json.dumps(PENDING))
+    assert corpus_problems(tmp_path) == (1, [])
+    (tmp_path / "pending" / "sec.json").write_text(json.dumps(secondary()))        # valid but present
+    (tmp_path / "rejected" / "bad.json").write_text(json.dumps({**PENDING, "evidence_strength": 9}))
+    n, problems = corpus_problems(tmp_path)
+    assert n == 3 and len(problems) == 2
+    assert any(p.startswith("sec.json: source_tier") for p in problems)
+    assert any(p.startswith("bad.json:") for p in problems)
 
 
 # ================================================================================== schema
@@ -158,6 +177,21 @@ def test_secondary_strength_above_the_cap_fails(tmp_path, strength, fails):
     ok, msgs = run(secondary(strength=strength), tmp_path)
     assert ok is (not fails), msgs
     assert bool([m for m in errors(msgs) if "capped at evidence_strength 2" in m]) is fails
+
+
+@pytest.mark.parametrize("strength, fails", [(3.0, True), (5.0, True), (2.0, False), (1.0, False)])
+def test_the_cap_applies_to_integer_valued_floats_too(tmp_path, strength, fails):
+    """The schema accepts 3.0 as an integer, so the cap must not be skipped for floats."""
+    c = secondary(strength=strength)
+    assert not [m for m in cv.validate_source_tier(c, CONTRACT) if "Schema" in m]
+    ok, msgs = run(c, tmp_path)
+    assert ok is (not fails), msgs
+    assert bool([m for m in errors(msgs) if "capped at evidence_strength 2" in m]) is fails
+
+
+def test_the_cap_comparison_ignores_a_boolean_and_a_missing_strength():
+    for bad in (True, None):
+        assert not [m for m in cv.validate_source_tier(secondary(strength=bad), CONTRACT) if "capped" in m]
 
 
 def test_the_cap_comes_from_the_contract_not_a_constant(tmp_path):

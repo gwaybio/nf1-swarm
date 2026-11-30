@@ -293,7 +293,10 @@ def validate_source_tier(claim, contract):
         if not isinstance(rule, dict) or "strength_cap" not in rule:
             raise SpecError("claim_contract.yaml: source_tier block with strength_cap is missing")
         strength = claim.get("evidence_strength")
-        if isinstance(strength, int) and strength > rule["strength_cap"]:
+        # Real numbers, not only int: the schema (Draft 7) accepts the integer-valued 3.0 as an
+        # integer, and isinstance(3.0, int) is False, which would skip the cap.
+        if isinstance(strength, (int, float)) and not isinstance(strength, bool) \
+                and strength > rule["strength_cap"]:
             errors.append(f"Contract: source_tier secondary claims are capped at evidence_strength "
                           f"{rule['strength_cap']} until confirmed (got {strength})")
         expected = rule.get("expected_evidence_type")

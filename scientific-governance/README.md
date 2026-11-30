@@ -75,7 +75,7 @@ uv run python scientific-governance/claim-validation-harness/check_biolink_mappi
   6-8 digit PMID strings) are top-level claim fields in `claims/schema.json`.
 - `claim_validator.py` FAILs: secondary without a non-empty `cited_pmids`; `cited_pmids` on a primary
   or untiered claim; an entry that is not 6-8 digits; a secondary claim with `status: accepted`; a
-  secondary claim with `evidence_strength` above the contract's `source_tier.strength_cap` (2). It
+  secondary claim with `evidence_strength` (integer-valued floats such as 3.0 included) above the contract's `source_tier.strength_cap` (2). It
   WARNs when a secondary claim's `evidence_type` is not `expected_evidence_type` (`expert_opinion`).
 - `accept_claim()` in `scripts/reserve_claim_id.py` raises `ValueError` for a secondary claim before it
   takes a C#### number, and puts the pending file back.
