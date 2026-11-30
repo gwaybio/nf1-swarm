@@ -107,6 +107,26 @@ def validate_json_schema(claim, schema):
     return errors
 
 
+def secondary_evidence_type_override(claim, contract):
+    """The evidence_type that is allowed for ANY claim_type on this claim, or None.
+
+    Read from claim_contract.yaml `secondary_evidence_type_override.allow`; it applies only when
+    the claim's source_tier is secondary (primary or absent: None, the per-type list is enforced
+    as before). A contract without a usable override block is a SpecError for a secondary claim,
+    never a silent fall-back to the per-type list or a silent pass.
+    """
+    if claim.get("source_tier", "primary") != "secondary":
+        return None
+    rule = contract.get("secondary_evidence_type_override")
+    if not isinstance(rule, dict) or not isinstance(rule.get("allow"), str) or not rule["allow"]:
+        raise SpecError("claim_contract.yaml: secondary_evidence_type_override block with an "
+                        "`allow` evidence_type is missing")
+    if rule.get("for_all_claim_types") is not True:
+        raise SpecError("claim_contract.yaml: secondary_evidence_type_override.for_all_claim_types "
+                        "must be true (per-claim-type overrides are not implemented)")
+    return rule["allow"]
+
+
 def validate_claim_contract(claim, contract):
     errors = []
     claim_type = claim.get("claim_type")
@@ -121,7 +141,8 @@ def validate_claim_contract(claim, contract):
 
     evidence_type = claim.get("evidence_type")
     allowed = rules.get("allowed_evidence_types", [])
-    if evidence_type and allowed and evidence_type not in allowed:
+    override = secondary_evidence_type_override(claim, contract)
+    if evidence_type and allowed and evidence_type not in allowed and evidence_type != override:
         errors.append(f"Contract: evidence_type '{evidence_type}' not allowed for '{claim_type}'. Allowed: {allowed}")
 
     # ID lifecycle rules: pending claims have pending_id, accepted have claim_id

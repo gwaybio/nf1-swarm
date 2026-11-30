@@ -86,3 +86,11 @@ uv run python scientific-governance/claim-validation-harness/check_biolink_mappi
 ```bash
 uv run python scientific-governance/claim-validation-harness/check_cited_pmids.py [--claims-dir DIR]
 ```
+
+### evidence_type for secondary claims (claim_contract v2.3+)
+
+`secondary_evidence_type_override.allow` (`expert_opinion`) is accepted as `evidence_type` for any
+`claim_type` when `source_tier` is `secondary`; the per-type `allowed_evidence_types` list is
+unchanged for primary or untiered claims, and any other disallowed type on a secondary claim still
+FAILs. The value is read from the contract; a contract without the block is a `SpecError` (exit 2)
+for secondary claims, never a silent pass.
