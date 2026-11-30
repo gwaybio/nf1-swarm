@@ -1,14 +1,14 @@
 # Graude Session Briefing
-Generated: 2026-11-29 09:46 UTC  |  Load this file first. Do not call gh issue list.
+Generated: 2026-11-30 10:56 UTC  |  Load this file first. Do not call gh issue list.
 
 ## Pipeline
-  accepted: 28  pending: 114  rejected: 28
+  accepted: 28  pending: 129  rejected: 28
   papers queued: 0  blocked (paywalled): 0
 
 ## Recent commits
-  ef87f1a feat(ci): check claims/ folder invariants across folders (#130 part B) (#131)
-  bfa9654 feat(claims): require source_quote for newly extracted claims (#95) [TCB] (#96)
-  8ffae10 curation(rey): remove 25 duplicate de Blank pending files, move C0004/C0005/C0012 to rejected
+  d0dded5 feat(graph): migration 009 aligns live graph with edge_constraints v2.1 (issues 92, 93)
+  ea61c76 feat(tcb): Biolink mapping fixes, qualifier model, result_polarity, bmt check (#92, #93) (#134)
+  5236f1b curation(rey): add C0009 source_quote from corrected NEJM erratum
 
 ## Open issues
 
@@ -21,4 +21,4 @@ Generated: 2026-11-29 09:46 UTC  |  Load this file first. Do not call gh issue l
   Milo: flag any comment lacking [AgentName] attribution in the issue digest.
 
 ## Recommended next action
-  114 claim(s) in pending/ awaiting Rey curation. Route to Rey for accept/reject — Kim is blocked until claims clear.
+  129 claim(s) in pending/ awaiting Rey curation. Route to Rey for accept/reject — Kim is blocked until claims clear.

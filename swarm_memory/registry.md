@@ -1,18 +1,18 @@
 # Swarm Agent Registry
-Maintained by Milo. Last dream: 2026-11-29 09:46 UTC
-Graph: 28 accepted claims, 114 pending.
+Maintained by Milo. Last dream: 2026-11-30 10:56 UTC
+Graph: 28 accepted claims, 129 pending.
 ---
 ## @graude
 Last commit: 819c2be docs(dirk): review articles are catalogue-only; fix stale extraction workflow
-Context health: active (committed today)
+Context health: OK (committed 1d ago)
 
 ## @dirk
-Last commit: be92047 claim(dirk): Stewart 2018 ACMG adult NF1 care guideline
-Context health: IDLE (8d since last commit)
+Last commit: 7bcb0aa claim(dirk): reprocess Legius 2021 (PMID 34012067) - source_quote on 12 claims, 13 new pending
+Context health: active (committed today)
 
 ## @otto
-Last commit: 0ecd048 ontology(otto): verify and correct de Blank 2022 claims (25 pending, issue #42)
-Context health: quiet (7d since last commit)
+Last commit: 5efaadc ontology(otto): ground 4 SPRINT reprocessing claims, hold 8 (issue #129)
+Context health: active (committed today)
 
 ## @archie
 Last commit: (none yet)
@@ -20,21 +20,21 @@ Context health: idle (no commits yet)
 
 ## @stan
 Last commit: 7f3fa2d stat(stan): confidence assessment for C0009 (selumetinib TREATS plexiform neurofibroma)
-Context health: OK (committed 1d ago)
+Context health: OK (committed 2d ago)
 
 ## @kim
-Last commit: a484434 feat(graph): write C0002, C0003, C0020, C0023-C0025 to Neo4j, migrations 006-007
-Context health: IDLE (9d since last commit)
+Last commit: d0dded5 feat(graph): migration 009 aligns live graph with edge_constraints v2.1 (issues 92, 93)
+Context health: active (committed today)
 
 ## @rey
-Last commit: 9ef687a fix(spec): correct last_reviewed date, clarify ASSOCIATED_WITH validator behaviour
+Last commit: 07e3c8d tcb(rey): outcome representation spec — claim-only, HAS_ADVERSE_EVENT, TREATS threshold
 Context health: active (committed today)
 
 ## @emily
-Last commit: 52972d4 feat(validator): result_polarity, predicate_mapping formats, retired-predicate behaviour, bmt check (#92, #93) [TCB]
+Last commit: d39e36d docs(agents): compare the local branch before any command that deletes it
 Context health: active (committed today)
 
 ## @milo
-Last commit: 9d2423a chore(milo): nightly dream consolidation 2026-11-28
+Last commit: 8ef04ca chore(milo): nightly dream consolidation 2026-11-29
 Context health: OK (committed 1d ago)
 
