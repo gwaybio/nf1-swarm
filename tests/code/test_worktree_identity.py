@@ -38,7 +38,7 @@ class Sandbox:
         seed = root / "seed"
         self.run(["git", "clone", "-q", str(self.origin), str(seed)], cwd=root, env=base)
         (seed / "scripts").mkdir()
-        for f in ("new_worktree.sh", "enforce_coauthor.sh"):
+        for f in ("new_worktree.sh", "enforce_coauthor.sh", "refuse_main_push.sh"):
             shutil.copy(REPO / "scripts" / f, seed / "scripts" / f)
             (seed / "scripts" / f).chmod(0o755)
         (seed / "README.md").write_text("seed\n")

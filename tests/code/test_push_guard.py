@@ -1,0 +1,160 @@
+"""Real-git tests: a branch cut by plain `git worktree add` must not be able to update main.
+
+The mechanism (reproduced here): with push.default=upstream in the shared config and a branch whose
+upstream is origin/main (what `git worktree add -b <b> <path> origin/main` sets), even the
+explicit `git push origin <b>` updates origin/main, not origin/<b>. Two guards are tested:
+the shared push.default (set by scripts/new_worktree.sh) and the pre-push hook
+(scripts/refuse_main_push.sh).
+
+Run:  uv run --extra dev pytest tests/code/test_push_guard.py -q
+"""
+import pytest
+
+from test_worktree_identity import Sandbox
+
+
+@pytest.fixture
+def sb(tmp_path):
+    return Sandbox(tmp_path)
+
+
+def origin_ref(sb, ref):
+    p = sb.run(["git", "rev-parse", "--verify", "-q", ref], cwd=sb.origin, env=sb.env_for(), check=False)
+    return p.stdout.strip() or None
+
+
+def raw_worktree(sb, branch="otto/phase2"):
+    """A branch cut exactly like Otto's: plain `git worktree add -b`, upstream origin/main."""
+    env = sb.env_for("otto")
+    wt = sb.root / "raw-otto"
+    sb.run(["git", "worktree", "add", "-q", "-b", branch, str(wt), "origin/main"], cwd=sb.shared, env=env)
+    sb.run(["git", "config", "user.name", "Otto (nf1-swarm)"], cwd=wt, env=env)
+    sb.run(["git", "config", "user.email", "otto@nf1-swarm.bot"], cwd=wt, env=env)
+    (wt / "change.txt").write_text("accepted-claim edit\n")
+    sb.run(["git", "add", "-A"], cwd=wt, env=env)
+    sb.run(["git", "commit", "-q", "-m", "change", "--no-verify"], cwd=wt, env=env)
+    return wt, env
+
+
+def push(sb, wt, env, *args, extra_env=None):
+    return sb.run(["git", "push", "-q", *args], cwd=wt, env={**env, **(extra_env or {})}, check=False)
+
+
+def set_shared(sb, key, value):
+    sb.run(["git", "config", "--local", key, value], cwd=sb.shared, env=sb.env_for())
+
+
+def install(sb):
+    """What an agent's first scripts/new_worktree.sh run does to the shared repo."""
+    sb.new_worktree("emily", "feat/emily-x")
+
+
+# ---- the mechanism --------------------------------------------------------------------------
+def test_without_any_guard_an_explicit_branch_push_moves_main(sb):
+    set_shared(sb, "push.default", "upstream")
+    wt, env = raw_worktree(sb)
+    assert sb.run(["git", "rev-parse", "--abbrev-ref", "@{upstream}"], cwd=wt, env=env).stdout.strip() == "origin/main"
+    before = origin_ref(sb, "refs/heads/main")
+    p = push(sb, wt, env, "origin", "otto/phase2")                 # the explicit form
+    assert p.returncode == 0, p.stderr
+    assert origin_ref(sb, "refs/heads/main") != before             # main moved
+    assert origin_ref(sb, "refs/heads/otto/phase2") is None        # the branch was never created
+
+
+@pytest.mark.parametrize("value, moves_main", [("upstream", True), ("simple", False), ("current", False), ("matching", False)])
+def test_only_push_default_upstream_sends_the_branch_to_main(sb, value, moves_main):
+    set_shared(sb, "push.default", value)
+    wt, env = raw_worktree(sb)
+    before = origin_ref(sb, "refs/heads/main")
+    push(sb, wt, env, "origin", "otto/phase2")
+    assert (origin_ref(sb, "refs/heads/main") != before) is moves_main
+
+
+def test_the_full_refspec_form_is_safe_even_under_upstream(sb):
+    set_shared(sb, "push.default", "upstream")
+    wt, env = raw_worktree(sb)
+    before = origin_ref(sb, "refs/heads/main")
+    assert push(sb, wt, env, "origin", "otto/phase2:otto/phase2").returncode == 0
+    assert origin_ref(sb, "refs/heads/main") == before and origin_ref(sb, "refs/heads/otto/phase2")
+
+
+# ---- guard 1: the shared push.default -------------------------------------------------------
+@pytest.mark.parametrize("old, new", [("upstream", "current"), ("tracking", "current"), ("matching", "current"),
+                                      ("simple", "simple"), ("current", "current")])
+def test_new_worktree_script_fixes_a_risky_shared_push_default_and_leaves_a_safe_one(sb, old, new):
+    set_shared(sb, "push.default", old)
+    p = sb.new_worktree("emily", "feat/emily-x")
+    got = sb.run(["git", "config", "--local", "--get", "push.default"], cwd=sb.shared, env=sb.env_for()).stdout.strip()
+    assert got == new
+    assert (f"push.default {old} -> current" in p.stdout) is (old != new)
+
+
+def test_after_the_script_ran_a_raw_worktree_no_longer_reaches_main(sb):
+    set_shared(sb, "push.default", "upstream")
+    install(sb)
+    wt, env = raw_worktree(sb)
+    before = origin_ref(sb, "refs/heads/main")
+    assert push(sb, wt, env, "origin", "otto/phase2").returncode == 0
+    assert origin_ref(sb, "refs/heads/main") == before
+    assert origin_ref(sb, "refs/heads/otto/phase2")
+
+
+# ---- guard 2: the pre-push hook -------------------------------------------------------------
+def test_the_script_installs_the_pre_push_hook_next_to_commit_msg(sb):
+    install(sb)
+    for name in ("commit-msg", "pre-push"):
+        hook = sb.shared / ".git" / "hooks" / name
+        assert hook.exists() and hook.stat().st_mode & 0o111
+
+
+@pytest.mark.parametrize("args", [("origin", "otto/phase2"), ("origin", "otto/phase2:main"), ("origin", "HEAD:main"),
+                                  ("origin", "+otto/phase2:refs/heads/main"), ("origin", ":main")])
+def test_the_hook_refuses_every_push_that_would_update_or_delete_main(sb, args):
+    install(sb)
+    set_shared(sb, "push.default", "upstream")          # undo guard 1: the hook must hold on its own
+    wt, env = raw_worktree(sb)
+    before = origin_ref(sb, "refs/heads/main")
+    p = push(sb, wt, env, *args)
+    assert p.returncode != 0 and "would update main" in p.stderr, p.stderr
+    assert origin_ref(sb, "refs/heads/main") == before
+
+
+def test_the_bare_push_is_refused_too(sb):
+    install(sb)
+    set_shared(sb, "push.default", "upstream")
+    wt, env = raw_worktree(sb)
+    before = origin_ref(sb, "refs/heads/main")
+    p = push(sb, wt, env)
+    assert p.returncode != 0 and origin_ref(sb, "refs/heads/main") == before
+
+
+@pytest.mark.parametrize("args", [("origin", "otto/phase2:otto/phase2"), ("origin", "HEAD:refs/heads/otto/phase2"), ("-u", "origin", "otto/phase2:otto/phase2")])
+def test_the_hook_lets_a_branch_push_through(sb, args):
+    install(sb)
+    set_shared(sb, "push.default", "upstream")
+    wt, env = raw_worktree(sb)
+    assert push(sb, wt, env, *args).returncode == 0
+    assert origin_ref(sb, "refs/heads/otto/phase2")
+
+
+def test_the_reserved_variable_lets_a_curation_push_reach_main(sb):
+    install(sb)
+    wt, env = raw_worktree(sb)
+    before = origin_ref(sb, "refs/heads/main")
+    assert push(sb, wt, env, "origin", "HEAD:main").returncode != 0
+    p = push(sb, wt, env, "origin", "HEAD:main", extra_env={"NF1_ALLOW_MAIN_PUSH": "1"})
+    assert p.returncode == 0 and origin_ref(sb, "refs/heads/main") != before
+    assert "NF1_ALLOW_MAIN_PUSH=1, allowing" in p.stderr
+
+
+@pytest.mark.parametrize("value", ["0", "", "true", "yes"])
+def test_only_the_value_1_counts_as_approval(sb, value):
+    install(sb)
+    wt, env = raw_worktree(sb)
+    assert push(sb, wt, env, "origin", "HEAD:main", extra_env={"NF1_ALLOW_MAIN_PUSH": value}).returncode != 0
+
+
+def test_the_installed_hook_is_the_tracked_script(sb):
+    install(sb)
+    from test_worktree_identity import REPO
+    assert (sb.shared / ".git" / "hooks" / "pre-push").read_bytes() == (REPO / "scripts" / "refuse_main_push.sh").read_bytes()

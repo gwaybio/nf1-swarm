@@ -9,13 +9,18 @@
 #
 # The identity goes in the worktree's own config (extensions.worktreeConfig +
 # `git config --worktree`), which outranks the shared .git/config. The same run installs the
-# commit-msg hook (scripts/enforce_coauthor.sh, the copy next to this script) into the shared
-# hooks dir. The branch is created with --no-track (no upstream, so a plain `git push` cannot
-# update origin/main) and the worktree gets push.default=current.
+# commit-msg hook (scripts/enforce_coauthor.sh) and the pre-push hook (scripts/refuse_main_push.sh,
+# the copies next to this script) into the shared hooks dir. The branch is created with --no-track
+# (no upstream) and the worktree gets push.default=current. If the SHARED config has
+# push.default=upstream (or tracking/matching) it is changed to current: with a branch whose
+# upstream is origin/main, upstream makes even `git push origin <branch>` update main, and a
+# worktree made by plain `git worktree add` never gets the per-worktree setting.
 set -euo pipefail
 # Inherited repository-location variables would redirect every git call below.
 unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR
-HOOK_SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/enforce_coauthor.sh"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+HOOK_SRC="$SCRIPT_DIR/enforce_coauthor.sh"
+PREPUSH_SRC="$SCRIPT_DIR/refuse_main_push.sh"
 
 die() { echo "new_worktree.sh: $*" >&2; exit 1; }
 
@@ -35,15 +40,28 @@ set_identity() {  # $1 worktree path, $2 agent
   git -C "$wt" config --worktree push.default current
 }
 
-install_hook() {  # $1 source hook file
-  local src="$1" dest="$COMMON/hooks/commit-msg"
+install_hook() {  # $1 source hook file, $2 hook name (commit-msg | pre-push)
+  local src="$1" name="$2" dest="$COMMON/hooks/$2"
   [[ -f "$src" ]] || die "hook source $src not found"
   mkdir -p "$COMMON/hooks"
   if ! cmp -s "$src" "$dest" 2>/dev/null; then
     cp "$src" "$dest"
-    echo "installed commit-msg hook -> $dest"
+    echo "installed $name hook -> $dest"
   fi
   chmod +x "$dest"
+}
+
+install_hooks() {
+  install_hook "$HOOK_SRC" commit-msg
+  install_hook "$PREPUSH_SRC" pre-push
+  # Shared push.default: upstream/tracking/matching can send a branch to origin/main.
+  local pd
+  pd=$(git --git-dir="$COMMON" config --local --get push.default 2>/dev/null || true)
+  case "$pd" in
+    upstream|tracking|matching)
+      git --git-dir="$COMMON" config --local push.default current
+      echo "shared .git/config: push.default $pd -> current" ;;
+  esac
 }
 
 warn_leaks() {  # $1 agent
@@ -71,7 +89,7 @@ if [[ "${1:-}" == "--identity-only" ]]; then
   wt="${3:-$(git rev-parse --show-toplevel)}"
   [[ -e "$wt/.git" ]] || die "$wt is not a git worktree"
   set_identity "$wt" "$agent"
-  install_hook "$HOOK_SRC"
+  install_hooks
   warn_leaks "$agent"
   report "$wt"
   exit 0
@@ -97,7 +115,7 @@ path="$(dirname "$main_top")/$(basename "$main_top")-${agent}${suffix:+-$suffix}
 git --git-dir="$COMMON" fetch --quiet origin 2>/dev/null || echo "warning: could not fetch origin; using local refs" >&2
 git --git-dir="$COMMON" worktree add --no-track -b "$branch" "$path" "$base" >/dev/null
 set_identity "$path" "$agent"
-install_hook "$HOOK_SRC"
+install_hooks
 warn_leaks "$agent"
 echo "worktree: $path (branch $branch from $base)"
 report "$path"
