@@ -445,6 +445,30 @@ def validate_domain_range(claim, contract, edge_constraints):
     return messages
 
 
+def validate_related_nodes_unique(claim, contract):
+    """claim_contract.yaml `related_nodes_unique_identifier`: within one claim's related_nodes each
+    identifier appears at most once; the same identifier with two labels (or twice with one) is
+    a data-integrity error at the contract's `enforcement` level (FAIL).
+
+    The block has no `applies_to`, and the rule is stated per claim, so it applies to every status.
+    """
+    rule = contract.get("related_nodes_unique_identifier")
+    if not isinstance(rule, dict) or rule.get("enforcement") not in ("WARN", "FAIL"):
+        raise SpecError("claim_contract.yaml: related_nodes_unique_identifier block with "
+                        "enforcement (WARN|FAIL) is missing or malformed")
+    seen = {}
+    for node in claim.get("related_nodes") or []:
+        if isinstance(node, dict) and "identifier" in node:
+            seen.setdefault(node["identifier"], []).append(node.get("label"))
+    messages = []
+    for identifier, labels in seen.items():
+        if len(labels) > 1:
+            text = (f"related_nodes: identifier {identifier} appears {len(labels)} times "
+                    f"(labels {', '.join(map(str, labels))}); each identifier may appear once")
+            messages.append(f"WARN: {text}" if rule["enforcement"] == "WARN" else f"Contract: {text}")
+    return messages
+
+
 def validate_rubric(claim, rubric):
     errors = []
     strength = claim.get("evidence_strength")
@@ -561,6 +585,7 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
         messages += validate_rubric(claim, rubric)
         messages += validate_post_grounding(claim, edge_constraints)
         messages += validate_domain_range(claim, contract, edge_constraints)
+        messages += validate_related_nodes_unique(claim, contract)
     errors = [m for m in messages if not m.startswith("WARN:")]
     return len(errors) == 0, messages
 

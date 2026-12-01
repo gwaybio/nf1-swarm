@@ -193,9 +193,9 @@ def test_the_corpus_domain_range_findings_are_exactly_the_known_ones():
         for m in msgs:
             if "domain/range" in m:
                 (warn if m.startswith("WARN:") else fail).setdefault(name, []).append(m)
-    # Known on the day of writing: re-grounding C0027, C0031, C0032 (Otto) and the two pending
-    # claims without a related_nodes entry for their subject (Dirk). Shrink this set as they land.
-    assert sorted(warn) == ["C0027", "C0031", "C0032"], sorted(warn)
+    # Before the re-grounding (#149) C0027, C0031 and C0032 WARN; after it none do. The two pending
+    # claims without a related_nodes entry (Dirk) FAIL until their data is fixed. Any other claim is new.
+    assert set(warn) <= {"C0027", "C0031", "C0032"}, sorted(warn)
     assert set(fail) <= {"pending_035270cb", "pending_cb77579e"}, sorted(fail)
     assert all(c["status"] != "rejected" for n, (c, _) in corpus().items() if n in warn or n in fail)
 
