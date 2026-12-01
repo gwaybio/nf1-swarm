@@ -234,3 +234,25 @@ treats_strength_threshold:
 # not this file. Do not duplicate the list here — it was removed in v2.5 to
 # prevent drift between two copies. See edge_constraints.yaml predicate_mapping
 # for the current set (14 predicates as of v2.2).
+
+# Domain and range check (issue #138):
+# The validator checks that semantic_triple subject and object node types
+# match the predicate's from/to lists in edge_constraints.yaml.
+# Node types are read from related_nodes: the entry whose identifier matches
+# subject_id or object_id provides the label. If no matching entry exists,
+# that is itself a FAIL (broken grounding).
+# Rollout: WARN first (accepted claims C0027/C0031/C0032 violate), then FAIL
+# after Otto's #149 PR re-grounds them.
+domain_range_check:
+  source: edge_constraints.yaml edge_types (from/to lists)
+  node_type_source: related_nodes labels (matched by identifier to subject_id/object_id)
+  enforcement: WARN       # promote to FAIL after #149 merges
+  applies_to: [accepted, pending]  # rejected claims exempt
+  missing_related_node: FAIL       # no related_node matching a triple CURIE is always FAIL
+  note: >
+    The validator reads each predicate's from and to lists from
+    edge_constraints.yaml edge_types. For the claim's subject_id, it finds
+    the related_nodes entry with matching identifier and reads its label;
+    same for object_id. If the subject label is not in from, or the object
+    label is not in to, the check fires at the enforcement level above.
+    Promote to FAIL after #149 merges and all accepted claims pass.
