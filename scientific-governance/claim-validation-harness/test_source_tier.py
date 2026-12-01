@@ -15,8 +15,12 @@ import claim_validator as cv  # pytest puts this directory on sys.path
 
 REPO = Path(__file__).parent.parent.parent
 SCHEMA, CONTRACT, RUBRIC, EDGES = cv.load_specs()
-PENDING = json.loads((REPO / "claims/pending/pending_035270cb.json").read_text())
 ACCEPTED = json.loads((REPO / "claims/accepted/C0001.json").read_text())
+# A grounded pending claim built from accepted C0001, not read from claims/pending/: claims in that
+# folder move to accepted/rejected, which must not break these tests.
+def _pending_from_accepted(accepted):
+    return {**accepted, "status": "pending", "claim_id": None, "pending_id": "035270cb"}
+PENDING = _pending_from_accepted(ACCEPTED)
 PMIDS = ["32187457", "123456", "12345678"]
 
 

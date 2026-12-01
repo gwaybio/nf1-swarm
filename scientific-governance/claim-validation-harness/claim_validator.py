@@ -395,6 +395,56 @@ def validate_treats_threshold(claim, contract):
     return [f"WARN: {msg}"] if rule["enforcement"] == "WARN" else [f"Contract: {msg}"]
 
 
+def validate_domain_range(claim, contract, edge_constraints):
+    """claim_contract.yaml `domain_range_check`: the node types of a triple's subject and object
+    must match the predicate's `from` and `to` lists in edge_constraints.yaml edge_types.
+
+    The type of each CURIE is the `label` of the related_nodes entry whose `identifier` equals the
+    CURIE (never a CURIE prefix). A node with several labels in one claim passes if any is allowed.
+    - subject_id or object_id with no matching related_nodes entry: `missing_related_node`
+      (FAIL in the contract; read from it).
+    - a label outside from/to: `enforcement` (WARN or FAIL, read from the contract).
+    Only claims whose status is in `applies_to` are checked (rejected claims are exempt), only
+    when semantic_triple is non-null (claim-only claims have none), and only for a predicate that
+    has an edge_types entry (an unknown predicate is the predicate check's finding).
+    """
+    triple = claim.get("semantic_triple")
+    if not isinstance(triple, dict):
+        return []
+    rule = contract.get("domain_range_check")
+    if (not isinstance(rule, dict) or rule.get("enforcement") not in ("WARN", "FAIL")
+            or rule.get("missing_related_node") not in ("WARN", "FAIL")
+            or not isinstance(rule.get("applies_to"), list)):
+        raise SpecError("claim_contract.yaml: domain_range_check block with enforcement, "
+                        "missing_related_node (WARN|FAIL) and applies_to is missing or malformed")
+    if claim.get("status") not in rule["applies_to"]:
+        return []
+    edge = (edge_constraints.get("edge_types") or {}).get(triple.get("predicate"))
+    if not isinstance(edge, dict) or not isinstance(edge.get("from"), list) or not isinstance(edge.get("to"), list):
+        return []
+
+    labels = {}
+    for node in claim.get("related_nodes") or []:
+        if isinstance(node, dict) and "identifier" in node:
+            labels.setdefault(node["identifier"], set()).add(node.get("label"))
+
+    def tag(level, text):
+        return f"WARN: {text}" if level == "WARN" else f"Contract: {text}"
+
+    messages = []
+    for side, key, allowed in (("subject", "subject_id", edge["from"]), ("object", "object_id", edge["to"])):
+        curie = triple.get(key)
+        found = labels.get(curie)
+        if not found:
+            messages.append(tag(rule["missing_related_node"],
+                                f"domain/range: {side} {curie} has no related_nodes entry with that identifier"))
+        elif not found & set(allowed):
+            messages.append(tag(rule["enforcement"],
+                                f"domain/range: {triple.get('predicate')} {side} {curie} is labelled "
+                                f"{sorted(map(str, found))} in related_nodes; edge_constraints allows {allowed}"))
+    return messages
+
+
 def validate_rubric(claim, rubric):
     errors = []
     strength = claim.get("evidence_strength")
@@ -510,6 +560,7 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
         messages += validate_treats_threshold(claim, contract)
         messages += validate_rubric(claim, rubric)
         messages += validate_post_grounding(claim, edge_constraints)
+        messages += validate_domain_range(claim, contract, edge_constraints)
     errors = [m for m in messages if not m.startswith("WARN:")]
     return len(errors) == 0, messages
 

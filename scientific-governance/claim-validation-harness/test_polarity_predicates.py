@@ -41,7 +41,7 @@ def errors_of(msgs):
 ACCEPTED = load("claims/accepted/C0001.json")           # ENCODES, accepted
 ACTIVATES = load("claims/accepted/C0031.json")          # ACTIVATES (object-form mapping), accepted
 REJECTED = load("claims/rejected/R0003.json")           # ASSOCIATED_WITH, rejected
-PENDING = load("claims/pending/pending_035270cb.json")  # grounded pending claim
+PENDING = {**ACCEPTED, "status": "pending", "claim_id": None, "pending_id": "035270cb"}   # a grounded pending claim (built, not read from claims/pending/, which changes)
 
 
 # ===================================================================== result_polarity (#93)
