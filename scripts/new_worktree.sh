@@ -50,7 +50,11 @@ install_hook() {  # $1 source hook file, $2 hook name (commit-msg | pre-push)
       echo "kept the previous $name hook as $dest.replaced"
     fi
     local tmp; tmp="$(mktemp "$COMMON/hooks/.$name.XXXXXX")"
-    cp "$src" "$tmp" && chmod +x "$tmp" && mv -f "$tmp" "$dest"   # complete file, executable, swapped in atomically
+    # complete file, executable, swapped in atomically; a failed step must stop setup, not be skipped
+    if ! { cp "$src" "$tmp" && chmod +x "$tmp" && mv -f "$tmp" "$dest"; }; then
+      rm -f "$tmp"
+      die "could not install the $name hook into $COMMON/hooks"
+    fi
     echo "installed $name hook -> $dest"
   fi
   chmod +x "$dest"

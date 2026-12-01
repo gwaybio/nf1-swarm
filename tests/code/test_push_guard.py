@@ -8,6 +8,8 @@ the shared push.default (set by scripts/new_worktree.sh) and the pre-push hook
 
 Run:  uv run --extra dev pytest tests/code/test_push_guard.py -q
 """
+import os
+
 import pytest
 
 from test_worktree_identity import Sandbox
@@ -190,3 +192,21 @@ def test_hook_install_leaves_no_temp_files_and_is_executable(sb):
     hooks = sb.shared / ".git" / "hooks"
     assert [f.name for f in hooks.iterdir() if f.name.startswith(".")] == []
     assert (hooks / "pre-push").stat().st_mode & 0o111
+
+
+def test_a_failed_hook_copy_stops_setup_and_leaves_the_old_hook_and_no_temp_file(sb, tmp_path):
+    hooks = sb.shared / ".git" / "hooks"
+    hooks.mkdir(exist_ok=True)
+    old = hooks / "pre-push"
+    old.write_text("#!/bin/sh\n# old\n")
+    old.chmod(0o755)
+    shim = tmp_path / "shim"
+    shim.mkdir()
+    (shim / "cp").write_text('#!/bin/sh\ncase "$*" in *"/.pre-push."*) exit 1;; esac\nexec /bin/cp "$@"\n')
+    (shim / "cp").chmod(0o755)
+    env = {**sb.env_for("emily"), "PATH": f"{shim}:{os.environ['PATH']}"}
+    p = sb.run(["bash", str(sb.shared / "scripts" / "new_worktree.sh"), "emily", "feat/emily-x"], cwd=sb.shared, env=env, check=False)
+    assert p.returncode != 0 and "could not install the pre-push hook" in p.stderr + p.stdout
+    assert "installed pre-push hook" not in p.stdout
+    assert old.read_text().endswith("# old\n")
+    assert [f.name for f in hooks.iterdir() if f.name.startswith(".")] == []
