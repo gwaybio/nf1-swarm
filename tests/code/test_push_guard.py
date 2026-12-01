@@ -161,12 +161,13 @@ def test_the_installed_hook_is_the_tracked_script(sb):
 
 
 def test_main_among_several_refs_in_one_push_refuses_the_whole_push(sb):
+    # git hands the hook the refs sorted by destination; "aaa" sorts before "main", so an allowed ref is seen first
     install(sb)
     wt, env = raw_worktree(sb)
     before = origin_ref(sb, "refs/heads/main")
-    p = push(sb, wt, env, "origin", "otto/phase2:otto/phase2", "HEAD:main")
+    p = push(sb, wt, env, "origin", "HEAD:refs/heads/aaa", "HEAD:main")
     assert p.returncode != 0
-    assert origin_ref(sb, "refs/heads/main") == before and origin_ref(sb, "refs/heads/otto/phase2") is None
+    assert origin_ref(sb, "refs/heads/main") == before and origin_ref(sb, "refs/heads/aaa") is None
 
 
 def test_a_differing_existing_hook_is_kept_not_silently_lost(sb):
