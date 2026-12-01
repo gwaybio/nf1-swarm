@@ -20,5 +20,12 @@ MERGE (a)-[:INHIBITS]->(b);
 MATCH (a:Drug {name: 'Binimetinib'}), (b:Protein {name: 'MEK'})
 MERGE (a)-[:INHIBITS]->(b);
 
-MATCH (a:Drug {name: 'Selumetinib'}), (b:Phenotype {hpo_id: 'HP:0009732'})
-MERGE (a)-[:TREATS]->(b);
+// SPRINT is a single-arm phase 2/3 study (evidence_strength 3), so the edge is IN_CLINICAL_TRIALS_FOR, not TREATS
+// (claim_contract.yaml treats_strength_threshold). Disease merged on name then mondo_id exactly as
+// migration 003 does, so the migrations match this node and edge instead of creating a second one.
+MERGE (d:Disease {name: 'Plexiform neurofibroma'})
+SET d.mondo_id = 'MONDO:0003304';
+
+MATCH (a:Drug {name: 'Selumetinib'}), (d:Disease {name: 'Plexiform neurofibroma'})
+MERGE (a)-[r:IN_CLINICAL_TRIALS_FOR {result_polarity: 'positive'}]->(d)
+SET r.biolink_predicate = 'biolink:in_clinical_trials_for';
