@@ -256,3 +256,16 @@ domain_range_check:
     same for object_id. If the subject label is not in from, or the object
     label is not in to, the check fires at the enforcement level above.
     Promote to FAIL after #149 merges and all accepted claims pass.
+
+# related_nodes identifier uniqueness (issue #138):
+# Each CURIE in related_nodes must appear at most once, with one label.
+# A CURIE labelled both Gene and Mutation (as C0026/C0028/C0029 had before
+# Otto's #149 cleanup) makes domain/range ambiguous. The validator FAILs
+# any claim where the same identifier appears in related_nodes with
+# different labels.
+related_nodes_unique_identifier:
+  rule: >
+    Within a single claim's related_nodes array, each identifier value
+    must appear at most once. If the same identifier appears with
+    different labels, the validator FAILs the claim.
+  enforcement: FAIL       # always FAIL — this is a data integrity rule, not phased
