@@ -45,7 +45,12 @@ install_hook() {  # $1 source hook file, $2 hook name (commit-msg | pre-push)
   [[ -f "$src" ]] || die "hook source $src not found"
   mkdir -p "$COMMON/hooks"
   if ! cmp -s "$src" "$dest" 2>/dev/null; then
-    cp "$src" "$dest"
+    if [[ -f "$dest" && ! -e "$dest.replaced" ]]; then
+      cp -p "$dest" "$dest.replaced"      # keep a differing existing hook; it is not run by the new one
+      echo "kept the previous $name hook as $dest.replaced"
+    fi
+    local tmp; tmp="$(mktemp "$COMMON/hooks/.$name.XXXXXX")"
+    cp "$src" "$tmp" && chmod +x "$tmp" && mv -f "$tmp" "$dest"   # complete file, executable, swapped in atomically
     echo "installed $name hook -> $dest"
   fi
   chmod +x "$dest"

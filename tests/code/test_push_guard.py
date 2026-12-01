@@ -158,3 +158,29 @@ def test_the_installed_hook_is_the_tracked_script(sb):
     install(sb)
     from test_worktree_identity import REPO
     assert (sb.shared / ".git" / "hooks" / "pre-push").read_bytes() == (REPO / "scripts" / "refuse_main_push.sh").read_bytes()
+
+
+def test_main_among_several_refs_in_one_push_refuses_the_whole_push(sb):
+    install(sb)
+    wt, env = raw_worktree(sb)
+    before = origin_ref(sb, "refs/heads/main")
+    p = push(sb, wt, env, "origin", "otto/phase2:otto/phase2", "HEAD:main")
+    assert p.returncode != 0
+    assert origin_ref(sb, "refs/heads/main") == before and origin_ref(sb, "refs/heads/otto/phase2") is None
+
+
+def test_a_differing_existing_hook_is_kept_not_silently_lost(sb):
+    hooks = sb.shared / ".git" / "hooks"
+    hooks.mkdir(exist_ok=True)
+    (hooks / "pre-push").write_text("#!/bin/sh\n# someone else's check\n")
+    p = sb.new_worktree("emily", "feat/emily-x")
+    assert "kept the previous pre-push hook" in p.stdout
+    assert "someone else's check" in (hooks / "pre-push.replaced").read_text()
+    assert (hooks / "pre-push").read_bytes() != (hooks / "pre-push.replaced").read_bytes()
+
+
+def test_hook_install_leaves_no_temp_files_and_is_executable(sb):
+    install(sb)
+    hooks = sb.shared / ".git" / "hooks"
+    assert [f.name for f in hooks.iterdir() if f.name.startswith(".")] == []
+    assert (hooks / "pre-push").stat().st_mode & 0o111
