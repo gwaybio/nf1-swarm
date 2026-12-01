@@ -196,7 +196,7 @@ def test_the_corpus_domain_range_findings_are_exactly_the_known_ones():
     # Known on the day of writing: re-grounding C0027, C0031, C0032 (Otto) and the two pending
     # claims without a related_nodes entry for their subject (Dirk). Shrink this set as they land.
     assert sorted(warn) == ["C0027", "C0031", "C0032"], sorted(warn)
-    assert sorted(fail) <= ["pending_035270cb", "pending_cb77579e"], sorted(fail)
+    assert set(fail) <= {"pending_035270cb", "pending_cb77579e"}, sorted(fail)
     assert all(c["status"] != "rejected" for n, (c, _) in corpus().items() if n in warn or n in fail)
 
 
@@ -208,4 +208,4 @@ def test_every_corpus_claim_with_a_triple_has_both_curies_in_related_nodes_excep
             ids = {n["identifier"] for n in c.get("related_nodes") or []}
             if t["subject_id"] not in ids or t["object_id"] not in ids:
                 missing.append(name)
-    assert sorted(missing) <= ["pending_035270cb", "pending_cb77579e"], missing
+    assert set(missing) <= {"pending_035270cb", "pending_cb77579e"}, missing
