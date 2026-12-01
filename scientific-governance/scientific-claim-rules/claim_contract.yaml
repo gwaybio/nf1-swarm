@@ -4,7 +4,7 @@
 # Corresponds to AlphaProof Code's "trusted specification" role.
 # Any claim failing these rules is rejected regardless of who wrote it.
 
-version: "2.4"
+version: "2.5"
 authority: "Gregory Way + Rey"
 last_reviewed: "2026-11-30"
 
@@ -94,7 +94,7 @@ global_rules:
   - at least one of source_pmid or source_doi must be present
   - extracted_by must be a registered agent or "human"
   - evidence_strength must be consistent with evidence_type (see evidence_rubric.yaml)
-  - semantic_triple.predicate must be in allowed_predicates list (Biolink-validated)
+  - semantic_triple.predicate must be a key in edge_constraints.yaml predicate_mapping (Biolink-validated)
   - TREATS requires evidence_strength >= 4; claims with strength < 4 must use IN_CLINICAL_TRIALS_FOR
   - if status is 'rejected' or 'refuted', rejection_class must be 'structural' or 'biological' (not null)
   - rejection_class structural = encoding problem, route back to Otto for re-grounding
@@ -229,20 +229,8 @@ treats_strength_threshold:
     they are re-grounded. Promote to FAIL after phase 2 completes.
 
 # Allowed predicates for semantic_triple.predicate.
-# Must match a key in edge_constraints.yaml edge_types (biological edges only).
-# Validated at CI against Biolink Model Toolkit (bmt).
-allowed_predicates:
-  - ENCODES
-  - ACTIVATES
-  - INHIBITS
-  - TREATS
-  - IN_CLINICAL_TRIALS_FOR
-  - BENEFICIAL_IN_MODELS_OF
-  - TARGETS
-  - CAUSES
-  - GENE_ASSOCIATED_WITH_CONDITION
-  - HAS_PHENOTYPE
-  - PART_OF
-  - HOMOLOGOUS_TO
-  - FOUND_IN
-  - HAS_ADVERSE_EVENT
+# AUTHORITATIVE LIST: edge_constraints.yaml predicate_mapping keys.
+# The validator checks against predicate_mapping (claim_validator.py line 165),
+# not this file. Do not duplicate the list here — it was removed in v2.5 to
+# prevent drift between two copies. See edge_constraints.yaml predicate_mapping
+# for the current set (14 predicates as of v2.2).
