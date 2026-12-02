@@ -106,3 +106,7 @@ for secondary claims, never a silent pass.
   `predicate` with `evidence_strength` below `min_evidence_strength` gets a WARN, or a FAIL when the
   contract's `enforcement` is `FAIL` (both paths are tested; the contract stays WARN until phase 4).
   A contract without a usable block is a `SpecError` (exit 2).
+
+### Domain/range check (claim_contract v2.5, issue #138)
+
+For accepted and pending claims (rejected exempt) with a non-null `semantic_triple`, the type of the subject and of the object must be in the predicate's `from` and `to` lists in `edge_constraints.yaml`. The type of a CURIE is the `label` of the `related_nodes` entry whose `identifier` equals it (never a CURIE prefix); a node with several labels passes if any is allowed. A CURIE with no matching `related_nodes` entry is a FAIL (`missing_related_node`); a type outside `from`/`to` is a WARN or FAIL by the contract's `enforcement` (WARN until the re-grounding of C0027, C0031 and C0032 lands). A contract without the `domain_range_check` block is a `SpecError` (exit 2).
