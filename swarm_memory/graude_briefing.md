@@ -1,19 +1,19 @@
 # Graude Session Briefing
-Generated: 2026-12-01 18:30 UTC  |  Load this file first. Do not call gh issue list.
+Generated: 2026-12-02 23:45 UTC  |  Load this file first. Do not call gh issue list.
 
 ## Pipeline
-  accepted: 28  pending: 149  rejected: 34
+  accepted: 29  pending: 157  rejected: 34
   papers queued: 0  blocked (paywalled): 0
 
 ## Recent commits
-  7187368 tcb(rey): add chebi_id to Drug optional properties in node_schemas.yaml (#156)
-  723ca14 curation(rey): reject pending_035270cb as R0031 (derived Legius prevalence)
-  3f9da51 curation(rey): merge split of pending_035270cb NF1 prevalence half
+  ae0ec24 curation(rey): accept pending_cf460c23 as C0036 (Legius diagnostic criteria, Table 2)
+  6fe9da0 curation(rey): merge Xu 1990 reprocessing (paper 3 of 4, PMID 2116237, issue #129)
+  a573245 tcb(rey): remove allowed_predicates list, reference predicate_mapping as authoritative (#150)
 
 ## Open issues
 
 ## Validator WARNs
-  ASSOCIATED_WITH: 8 claims (7 accepted, 1 pending) — transitional, see #88
+  ASSOCIATED_WITH: 9 claims (8 accepted, 1 pending) — transitional, see #88
   Emily escalates WARN->ERROR after Otto re-grounding sprint closes.
 
 ## Operational rules
@@ -21,4 +21,4 @@ Generated: 2026-12-01 18:30 UTC  |  Load this file first. Do not call gh issue l
   Milo: flag any comment lacking [AgentName] attribution in the issue digest.
 
 ## Recommended next action
-  149 claim(s) in pending/ awaiting Rey curation. Route to Rey for accept/reject — Kim is blocked until claims clear.
+  157 claim(s) in pending/ awaiting Rey curation. Route to Rey for accept/reject — Kim is blocked until claims clear.
