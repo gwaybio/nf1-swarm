@@ -5,6 +5,12 @@ Static Cypher (one block per accepted claim) is what bootstrap.py replays, so th
 stays the source of truth and this script is how a migration is reproduced when a field is
 added. Run:  uv run python scripts/generate_graph_backfill.py [output.cypher]
 
+Options: --claims-dir DIR (default claims/accepted), --only C0009,C0010 (just those claims, no global
+statements, for a targeted migration), --out FILE, --check (exit 1 if FILE differs from regenerated output).
+Claims with graph_representation claim_only (claim_contract.yaml) have semantic_triple null: they are written
+from related_nodes as Claim nodes with HAS_OBJECT links and NO direct edge.
+Migration 009 was generated before claim_only existed and is frozen: do not regenerate it.
+
 Per accepted claim it writes: the flattened semantic_triple and result_polarity on the Claim
 node; HAS_SUBJECT / HAS_OBJECT matching the CURRENT triple (stale ones removed); removal of the
 claim from every direct edge that is not its current (subject, predicate, object, polarity);
@@ -13,6 +19,7 @@ edge_constraints.yaml predicate_mapping. Only claims in claims/accepted/ are tou
 """
 import glob
 import json
+import argparse
 import sys
 from pathlib import Path
 
@@ -81,22 +88,62 @@ def cypher_map(m):
     return "{" + ", ".join(f"{k}: {'null' if v is None else q(v)}" for k, v in m.items()) + "}"
 
 
-def main(out):
+def claim_only_statements(c):
+    """Layer 2 only: Claim node plus one HAS_OBJECT per related_node, no HAS_SUBJECT, no direct edge."""
+    cid = c["claim_id"]
+    cm = f"(c:Claim {{claim_id: {q(cid)}, status: 'accepted'}})"
+    nodes, seen = [], set()
+    for r in c["related_nodes"]:
+        n = node(r["label"], r["identifier"])
+        if n and (n[0], n[2]) not in seen:
+            seen.add((n[0], n[2]))
+            nodes.append(n)
+    out = [f"MATCH {cm}\nSET c.graph_representation = 'claim_only', c.result_polarity = 'positive',\n"
+           "    c.subject = null, c.subject_id = null, c.predicate = null, c.object = null, c.object_id = null",
+           f"MATCH {cm}-[h:HAS_SUBJECT]->()\nDELETE h"]
+    keep = " AND ".join(f"NOT {test(n, 'n')}" for n in nodes)
+    out.append(f"MATCH {cm}-[h:HAS_OBJECT]->(n)\nWHERE {keep}\nDELETE h")
+    for r in c["related_nodes"]:   # Drug nodes get the CHEBI CURIE the writer resolves related_nodes by
+        n = node(r["label"], r["identifier"])
+        if n and n[0] == "Drug":
+            out.insert(1, f"MATCH {pat(n, 'd')}\nSET d.chebi_id = {q(r['identifier'])}")
+    for n in nodes:
+        out.append(f"MATCH {cm}, {pat(n, 'o')}\nMERGE (c)-[:HAS_OBJECT]->(o)")
+    # a claim that used to have a direct edge leaves it (the edge is kept, possibly with n_claims 0)
+    out.append(f"MATCH {cm}\nMATCH ()-[old]->()\nWHERE c.claim_id IN coalesce(old.claim_ids, [])\n"
+               "SET old.claim_ids = [x IN old.claim_ids WHERE x <> c.claim_id]\nWITH old\nSET old.n_claims = size(old.claim_ids)")
+    return out
+
+
+def main(out, claims_dir, only, check):
     spec = yaml.safe_load(SPEC.read_text())
     edge_types = spec["edge_types"]
     stmts, report = [], []
     types = ", ".join(q(t) for t in CHANGED_V21)
 
-    # 1. every coalesced edge, and every edge of a changed-mapping type, gets the default polarity
-    stmts.append(
-        f"MATCH ()-[r]->()\nWHERE (r.claim_ids IS NOT NULL OR type(r) IN [{types}]) AND r.result_polarity IS NULL\n"
-        "SET r.result_polarity = 'positive'")
+    if not only:
+        # 1. every coalesced edge, and every edge of a changed-mapping type, gets the default polarity
+        stmts.append(
+            f"MATCH ()-[r]->()\nWHERE (r.claim_ids IS NOT NULL OR type(r) IN [{types}]) AND r.result_polarity IS NULL\n"
+            "SET r.result_polarity = 'positive'")
+    # every accepted Claim node carries graph_representation (default direct_edge), claim_only claims override below
+    stmts.append("MATCH (c:Claim {status: 'accepted'})\nWHERE c.graph_representation IS NULL\nSET c.graph_representation = 'direct_edge'")
 
-    for f in sorted(glob.glob(str(ROOT / "claims" / "accepted" / "*.json"))):
+    for f in sorted(glob.glob(str(Path(claims_dir) / "*.json"))):
         c = json.load(open(f))
+        if only and c["claim_id"] not in only:
+            continue
         if c["status"] != "accepted":
-            raise SystemExit(f"{c['claim_id']} is in claims/accepted/ but status is {c['status']}")
+            raise SystemExit(f"{c['claim_id']} is in the claims folder but status is {c['status']}")
         cid, t = c["claim_id"], c["semantic_triple"]
+        if c.get("graph_representation") == "claim_only":
+            if t is not None or not c.get("related_nodes"):
+                raise SystemExit(f"{cid}: claim_only needs semantic_triple null and non-empty related_nodes")
+            stmts += claim_only_statements(c)
+            report.append((cid, None, None, "claim only"))
+            continue
+        if t is None:
+            raise SystemExit(f"{cid}: semantic_triple is null but graph_representation is not claim_only")
         pol = t.get("result_polarity", "positive")
         pred = t["predicate"]
         labels = {}
@@ -137,26 +184,50 @@ def main(out):
                 f"WITH r\nSET r.n_claims = size(r.claim_ids)\nSET r += {cypher_map(qual)}")
 
     # 3. Biolink fields on every edge of a type whose mapping changed in v2.1, including seed edges
-    for pred in CHANGED_V21:
+    for pred in ([] if only else CHANGED_V21):
         bio, qual = mapping(spec, pred)
         stmts.append(f"MATCH ()-[r:{pred}]->()\nSET r.biolink_predicate = {q(bio)}\nSET r += {cypher_map(qual)}")
 
-    hdr = (
-        "// Migration 009: bring the live graph in line with edge_constraints.yaml v2.1 (issues 92 and 93).\n"
-        "// GENERATED by scripts/generate_graph_backfill.py from claims/accepted/ - do not hand edit, regenerate.\n"
-        "// Idempotent. Touches only Claim nodes whose claim_id is in claims/accepted/ and whose status is accepted.\n"
-        "// (1) result_polarity positive on every coalesced edge and on every edge of ENCODES, TARGETS, ACTIVATES, INHIBITS.\n"
-        "// (2) per claim: current semantic_triple and result_polarity on the Claim node, stale HAS_SUBJECT and HAS_OBJECT\n"
-        "//     removed, the claim removed from any direct edge that is not its current one (retired ASSOCIATED_WITH edges\n"
-        "//     are kept with n_claims 0 because they may be seed edges), and the polarity-keyed coalesced edge written\n"
-        "//     with biolink_predicate and qualifiers. Triples illegal under edge_constraints.yaml get no direct edge.\n"
-        "// (3) biolink_predicate and qualifiers refreshed on all edges of the four types whose mapping changed.\n"
-        "// ABOUT edges are left alone. No source_tier or cited_pmids fields are written.\n\n")
-    Path(out).write_text(hdr + ";\n\n".join(stmts) + ";\n")
+    num = Path(out).name[:3]
+    if only:
+        hdr = (
+            f"// Migration {num}: SPRINT outcome representation, phase 3 of issue 137 (claim_contract.yaml v2.4).\n"
+            f"// GENERATED by scripts/generate_graph_backfill.py --only {','.join(sorted(only))} from the claim files - regenerate, do not hand edit.\n"
+            "// Idempotent. Touches only the listed Claim nodes and only while their status is accepted.\n"
+            "// direct_edge claims: the claim is removed from any direct edge that is not its current one and written onto its current\n"
+            "// polarity-keyed edge (C0009 and C0010 move from TREATS to IN_CLINICAL_TRIALS_FOR). The emptied TREATS edge is KEPT with\n"
+            "// n_claims 0 because it is the curated seed edge that seeds/03_treatments.cypher recreates on every bootstrap.\n"
+            "// claim_only claims: semantic_triple is null, so the Claim keeps HAS_OBJECT links to each related node, loses HAS_SUBJECT\n"
+            "// and its flattened triple properties, is removed from every direct edge, and gets no direct edge.\n"
+            "// graph_representation direct_edge is stamped on every accepted Claim that has none. ABOUT edges are left alone.\n\n")
+    else:
+        hdr = (
+            f"// Migration {num}: bring the live graph in line with edge_constraints.yaml v2.1 (issues 92 and 93).\n"
+            "// GENERATED by scripts/generate_graph_backfill.py from claims/accepted/ - do not hand edit, regenerate.\n"
+            "// Idempotent. Touches only Claim nodes whose claim_id is in claims/accepted/ and whose status is accepted.\n"
+            "// (1) result_polarity positive on every coalesced edge and on every edge of ENCODES, TARGETS, ACTIVATES, INHIBITS.\n"
+            "// (2) per claim: current semantic_triple and result_polarity on the Claim node, stale HAS_SUBJECT and HAS_OBJECT\n"
+            "//     removed, the claim removed from any direct edge that is not its current one (retired ASSOCIATED_WITH edges\n"
+            "//     are kept with n_claims 0 because they may be seed edges), and the polarity-keyed coalesced edge written\n"
+            "//     with biolink_predicate and qualifiers. Triples illegal under edge_constraints.yaml get no direct edge.\n"
+            "// (3) biolink_predicate and qualifiers refreshed on all edges of the four types whose mapping changed.\n"
+            "// ABOUT edges are left alone. No source_tier or cited_pmids fields are written.\n\n")
+    text = hdr + ";\n\n".join(stmts) + ";\n"
+    if check:
+        same = Path(out).exists() and Path(out).read_text() == text
+        print(f"{out}: {'matches' if same else 'DIFFERS from'} the migration regenerated from {claims_dir}")
+        sys.exit(0 if same else 1)
+    Path(out).write_text(text)
     print(f"wrote {out}: {len(stmts)} statements for {len(report)} accepted claims")
     print("direct edge:", sum(1 for r in report if r[3] == "direct edge"), "| no direct edge:",
           [r[0] for r in report if r[3] != "direct edge"])
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_OUT)
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--out", required=True, help="explicit on purpose: migrations 009 and earlier are frozen")
+    ap.add_argument("--claims-dir", default=str(ROOT / "claims" / "accepted"))
+    ap.add_argument("--only", default="", help="comma separated claim ids")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    main(a.out, a.claims_dir, {x for x in a.only.split(",") if x}, a.check)
