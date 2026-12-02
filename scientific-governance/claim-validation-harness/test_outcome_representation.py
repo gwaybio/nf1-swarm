@@ -152,7 +152,8 @@ def test_only_the_seven_phase2_claims_have_a_null_triple():
     accepted = sorted((REPO / "claims" / "accepted").glob("*.json"))
     assert accepted
     nulls = [f.stem for f in accepted if json.loads(f.read_text()).get("semantic_triple") is None]
-    assert nulls == CLAIM_ONLY
+    # C0031 becomes claim-only in the re-grounding (#149, decided on #138); both states are valid.
+    assert set(CLAIM_ONLY) <= set(nulls) <= set(CLAIM_ONLY) | {"C0031"}, nulls
 
 
 # ============================================================== treats_strength_threshold
