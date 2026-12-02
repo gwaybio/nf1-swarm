@@ -13,6 +13,7 @@
 # Agents never set it for ordinary work: work goes on a branch and reaches main through a PR.
 # Bypass: `git push --no-verify` skips every pre-push hook; do not use it.
 set -u
+input="$(cat)"          # kept so a pre-push.local hook can receive the same refs
 PROTECTED=(refs/heads/main)
 refused=()
 while read -r local_ref local_sha remote_ref remote_sha; do
@@ -22,12 +23,19 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       refused+=("${local_ref:-(delete)} -> $remote_ref")
     fi
   done
-done
+done <<<"$input"
 
-[[ ${#refused[@]} -eq 0 ]] && exit 0
+# An earlier hook of the same name that new_worktree.sh kept as pre-push.local runs after this check.
+run_local() {
+  local l; l="$(dirname "$0")/pre-push.local"
+  [[ -x "$l" ]] || return 0
+  printf '%s\n' "$input" | "$l" "$@"
+}
+
+[[ ${#refused[@]} -eq 0 ]] && { run_local "$@"; exit $?; }
 if [[ "${NF1_ALLOW_MAIN_PUSH:-}" == "1" ]]; then
   echo "pre-push: NF1_ALLOW_MAIN_PUSH=1, allowing: ${refused[*]}" >&2
-  exit 0
+  run_local "$@"; exit $?
 fi
 {
   echo ""

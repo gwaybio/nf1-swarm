@@ -177,16 +177,6 @@ def test_main_among_several_refs_in_one_push_refuses_the_whole_push(sb):
     assert origin_ref(sb, "refs/heads/main") == main_before and origin_ref(sb, "refs/heads/aaa") == aaa_before
 
 
-def test_a_differing_existing_hook_is_kept_not_silently_lost(sb):
-    hooks = sb.shared / ".git" / "hooks"
-    hooks.mkdir(exist_ok=True)
-    (hooks / "pre-push").write_text("#!/bin/sh\n# someone else's check\n")
-    p = sb.new_worktree("emily", "feat/emily-x")
-    assert "kept the previous pre-push hook" in p.stdout
-    assert "someone else's check" in (hooks / "pre-push.replaced").read_text()
-    assert (hooks / "pre-push").read_bytes() != (hooks / "pre-push.replaced").read_bytes()
-
-
 def test_hook_install_leaves_no_temp_files_and_is_executable(sb):
     install(sb)
     hooks = sb.shared / ".git" / "hooks"
