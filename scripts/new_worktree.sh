@@ -40,29 +40,52 @@ set_identity() {  # $1 worktree path, $2 agent
   git -C "$wt" config --worktree push.default current
 }
 
-install_hook() {  # $1 source hook file, $2 hook name (commit-msg | pre-push)
-  local src="$1" name="$2" dest="$COMMON/hooks/$2"
+# Git runs hooks from core.hooksPath when it is set, not from $COMMON/hooks: a guard installed
+# anywhere else is silently inactive. Accept only a value that is the shared hooks directory.
+check_hooks_path() {
+  local hp abs
+  hp=$(git --git-dir="$COMMON" config --get core.hooksPath 2>/dev/null || true)
+  [[ -n "$hp" ]] || return 0
+  hp="${hp/#\~/$HOME}"
+  [[ "$hp" == /* ]] || hp="$(cd "$COMMON/.." && pwd)/$hp"          # relative: from the main worktree
+  abs=$(cd "$hp" 2>/dev/null && pwd -P || true)
+  [[ -n "$abs" && "$abs" == "$(cd "$COMMON/hooks" 2>/dev/null && pwd -P || true)" ]] && return 0
+  die "core.hooksPath is set to '$hp': git runs hooks from there, not from $COMMON/hooks, so the" \
+      "guards would not run. Unset it (git config --unset core.hooksPath, in the scope that sets it:" \
+      "git config --show-origin core.hooksPath) or move the hooks there yourself, then rerun."
+}
+
+# $1 source hook, $2 hook name, $3 text only our hooks contain, $4 chain (yes|no).
+# A differing hook that is not ours is never overwritten: with chain=yes it becomes <hook>.local
+# (the new hook runs it after its own check); otherwise setup stops and asks for a manual merge.
+install_hook() {
+  local src="$1" name="$2" marker="$3" chain="$4" dest="$COMMON/hooks/$2" tmp keep=""
   [[ -f "$src" ]] || die "hook source $src not found"
   mkdir -p "$COMMON/hooks"
-  if ! cmp -s "$src" "$dest" 2>/dev/null; then
-    if [[ -f "$dest" && ! -e "$dest.replaced" ]]; then
-      cp -p "$dest" "$dest.replaced"      # keep a differing existing hook; it is not run by the new one
-      echo "kept the previous $name hook as $dest.replaced"
-    fi
-    local tmp; tmp="$(mktemp "$COMMON/hooks/.$name.XXXXXX")"
-    # complete file, executable, swapped in atomically; a failed step must stop setup, not be skipped
-    if ! { cp "$src" "$tmp" && chmod +x "$tmp" && mv -f "$tmp" "$dest"; }; then
-      rm -f "$tmp"
-      die "could not install the $name hook into $COMMON/hooks"
-    fi
-    echo "installed $name hook -> $dest"
+  if cmp -s "$src" "$dest" 2>/dev/null; then chmod +x "$dest"; return 0; fi
+  if [[ -f "$dest" ]] && ! grep -q "$marker" "$dest"; then
+    [[ "$chain" == yes ]] || die "an existing $name hook that is not nf1-swarm's is in $dest; merge the two by hand, then rerun"
+    [[ ! -e "$dest.local" ]] || die "$dest and $dest.local both exist and neither is nf1-swarm's; merge them by hand, then rerun"
+    keep="$dest.local"
   fi
-  chmod +x "$dest"
+  tmp="$(mktemp "$COMMON/hooks/.$name.XXXXXX")"
+  # stage a complete executable copy first; nothing existing is touched until that worked
+  if ! { cp "$src" "$tmp" && chmod +x "$tmp"; }; then
+    rm -f "$tmp"; die "could not install the $name hook into $COMMON/hooks"
+  fi
+  [[ -z "$keep" ]] || mv "$dest" "$keep" || { rm -f "$tmp"; die "could not keep the existing $name hook as $keep"; }
+  if ! mv -f "$tmp" "$dest"; then
+    rm -f "$tmp"; [[ -z "$keep" ]] || mv "$keep" "$dest"
+    die "could not install the $name hook into $COMMON/hooks"
+  fi
+  [[ -z "$keep" ]] || echo "kept the existing $name hook as $keep; the guard runs it after its own check"
+  echo "installed $name hook -> $dest"
 }
 
 install_hooks() {
-  install_hook "$HOOK_SRC" commit-msg
-  install_hook "$PREPUSH_SRC" pre-push
+  check_hooks_path
+  install_hook "$HOOK_SRC" commit-msg "attribution check for the nf1-swarm bots" no
+  install_hook "$PREPUSH_SRC" pre-push NF1_ALLOW_MAIN_PUSH yes
   # Shared push.default: upstream/tracking/matching can send a branch to origin/main.
   local pd
   pd=$(git --git-dir="$COMMON" config --local --get push.default 2>/dev/null || true)
@@ -97,8 +120,8 @@ if [[ "${1:-}" == "--identity-only" ]]; then
   agent="$2"; valid_agent "$agent"
   wt="${3:-$(git rev-parse --show-toplevel)}"
   [[ -e "$wt/.git" ]] || die "$wt is not a git worktree"
-  set_identity "$wt" "$agent"
   install_hooks
+  set_identity "$wt" "$agent"
   warn_leaks "$agent"
   report "$wt"
   exit 0
@@ -121,10 +144,21 @@ main_top=$(cd "$COMMON/.." && pwd)
 path="$(dirname "$main_top")/$(basename "$main_top")-${agent}${suffix:+-$suffix}"
 [[ ! -e "$path" ]] || die "$path already exists (one worktree per task; remove it first)"
 
+install_hooks      # repository-level and idempotent: done first, so a failure leaves no worktree behind
 git --git-dir="$COMMON" fetch --quiet origin 2>/dev/null || echo "warning: could not fetch origin; using local refs" >&2
+created=0
+rollback() {  # a failure after the worktree exists removes it again, so the same command can be rerun
+  if [[ $created -eq 1 ]]; then
+    echo "new_worktree.sh: failed after creating $path; removing it and branch $branch" >&2
+    git --git-dir="$COMMON" worktree remove --force "$path" 2>/dev/null || true
+    git --git-dir="$COMMON" branch -D "$branch" >/dev/null 2>&1 || true
+  fi
+}
+trap rollback EXIT
 git --git-dir="$COMMON" worktree add --no-track -b "$branch" "$path" "$base" >/dev/null
+created=1
 set_identity "$path" "$agent"
-install_hooks
 warn_leaks "$agent"
+created=0
 echo "worktree: $path (branch $branch from $base)"
 report "$path"
