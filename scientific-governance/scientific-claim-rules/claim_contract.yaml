@@ -4,7 +4,7 @@
 # Corresponds to AlphaProof Code's "trusted specification" role.
 # Any claim failing these rules is rejected regardless of who wrote it.
 
-version: "2.4"
+version: "2.5"
 authority: "Gregory Way + Rey"
 last_reviewed: "2026-11-30"
 
@@ -94,7 +94,7 @@ global_rules:
   - at least one of source_pmid or source_doi must be present
   - extracted_by must be a registered agent or "human"
   - evidence_strength must be consistent with evidence_type (see evidence_rubric.yaml)
-  - semantic_triple.predicate must be in allowed_predicates list (Biolink-validated)
+  - semantic_triple.predicate must be a key in edge_constraints.yaml predicate_mapping (Biolink-validated)
   - TREATS requires evidence_strength >= 4; claims with strength < 4 must use IN_CLINICAL_TRIALS_FOR
   - if status is 'rejected' or 'refuted', rejection_class must be 'structural' or 'biological' (not null)
   - rejection_class structural = encoding problem, route back to Otto for re-grounding
@@ -229,20 +229,43 @@ treats_strength_threshold:
     they are re-grounded. Promote to FAIL after phase 2 completes.
 
 # Allowed predicates for semantic_triple.predicate.
-# Must match a key in edge_constraints.yaml edge_types (biological edges only).
-# Validated at CI against Biolink Model Toolkit (bmt).
-allowed_predicates:
-  - ENCODES
-  - ACTIVATES
-  - INHIBITS
-  - TREATS
-  - IN_CLINICAL_TRIALS_FOR
-  - BENEFICIAL_IN_MODELS_OF
-  - TARGETS
-  - CAUSES
-  - GENE_ASSOCIATED_WITH_CONDITION
-  - HAS_PHENOTYPE
-  - PART_OF
-  - HOMOLOGOUS_TO
-  - FOUND_IN
-  - HAS_ADVERSE_EVENT
+# AUTHORITATIVE LIST: edge_constraints.yaml predicate_mapping keys.
+# The validator checks against predicate_mapping (claim_validator.py line 165),
+# not this file. Do not duplicate the list here — it was removed in v2.5 to
+# prevent drift between two copies. See edge_constraints.yaml predicate_mapping
+# for the current set (14 predicates as of v2.2).
+
+# Domain and range check (issue #138):
+# The validator checks that semantic_triple subject and object node types
+# match the predicate's from/to lists in edge_constraints.yaml.
+# Node types are read from related_nodes: the entry whose identifier matches
+# subject_id or object_id provides the label. If no matching entry exists,
+# that is itself a FAIL (broken grounding).
+# Rollout: WARN first (accepted claims C0027/C0031/C0032 violate), then FAIL
+# after Otto's #149 PR re-grounds them.
+domain_range_check:
+  source: edge_constraints.yaml edge_types (from/to lists)
+  node_type_source: related_nodes labels (matched by identifier to subject_id/object_id)
+  enforcement: WARN       # promote to FAIL after #149 merges
+  applies_to: [accepted, pending]  # rejected claims exempt
+  missing_related_node: FAIL       # no related_node matching a triple CURIE is always FAIL
+  note: >
+    The validator reads each predicate's from and to lists from
+    edge_constraints.yaml edge_types. For the claim's subject_id, it finds
+    the related_nodes entry with matching identifier and reads its label;
+    same for object_id. If the subject label is not in from, or the object
+    label is not in to, the check fires at the enforcement level above.
+    Promote to FAIL after #149 merges and all accepted claims pass.
+
+# related_nodes identifier uniqueness (issue #138):
+# Each CURIE in related_nodes must appear at most once, with one label.
+# A CURIE labelled both Gene and Mutation (as C0026/C0028/C0029 had before
+# Otto's #149 cleanup) makes domain/range ambiguous. The validator FAILs
+# any claim where the same identifier appears in related_nodes with
+# different labels.
+related_nodes_unique_identifier:
+  rule: >
+    Within a single claim's related_nodes array, each identifier value
+    must appear at most once. If the same identifier appears with
+    different labels, the validator FAILs the claim.
+  enforcement: FAIL       # always FAIL — this is a data integrity rule, not phased

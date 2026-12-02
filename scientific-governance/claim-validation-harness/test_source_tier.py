@@ -15,8 +15,12 @@ import claim_validator as cv  # pytest puts this directory on sys.path
 
 REPO = Path(__file__).parent.parent.parent
 SCHEMA, CONTRACT, RUBRIC, EDGES = cv.load_specs()
-PENDING = json.loads((REPO / "claims/pending/pending_035270cb.json").read_text())
 ACCEPTED = json.loads((REPO / "claims/accepted/C0001.json").read_text())
+# A grounded pending claim built from accepted C0001, not read from claims/pending/: claims in that
+# folder move to accepted/rejected, which must not break these tests.
+def _pending_from_accepted(accepted):
+    return {**accepted, "status": "pending", "claim_id": None, "pending_id": "035270cb"}
+PENDING = _pending_from_accepted(ACCEPTED)
 PMIDS = ["32187457", "123456", "12345678"]
 
 
@@ -57,12 +61,12 @@ def test_primary_forms_are_valid(tmp_path, extra):
 
 
 def corpus_problems(claims_dir):
-    """(files checked, [problems]) over every claim file under claims_dir/*/: secondary-tier
-    claims anywhere in the corpus, and any file the validator fails."""
+    """(files checked, [problems]) over every claim file under claims_dir/*/: an accepted secondary-tier
+    claim (never allowed), and any file the validator fails."""
     problems, files = [], sorted(Path(claims_dir).glob("*/*.json"))
     for f in files:
         claim = json.loads(f.read_text())
-        if claim.get("source_tier", "primary") != "primary":
+        if claim.get("source_tier", "primary") != "primary" and claim.get("status") == "accepted":
             problems.append(f"{f.name}: source_tier {claim['source_tier']!r}")
         ok, msgs = cv.validate_file(f, SCHEMA, CONTRACT, RUBRIC, EDGES)
         if not ok:
@@ -70,7 +74,7 @@ def corpus_problems(claims_dir):
     return len(files), problems
 
 
-def test_the_corpus_has_no_secondary_claims_and_still_has_zero_failures():
+def test_the_corpus_has_no_accepted_secondary_claims_and_still_has_zero_failures():
     # No fixed folder counts: claims move between pending, accepted and rejected.
     n, problems = corpus_problems(REPO / "claims")
     assert n > 0
@@ -82,10 +86,10 @@ def test_the_corpus_check_does_fail_on_a_secondary_claim_or_a_broken_claim(tmp_p
         (tmp_path / name).mkdir()
     (tmp_path / "pending" / "ok.json").write_text(json.dumps(PENDING))
     assert corpus_problems(tmp_path) == (1, [])
-    (tmp_path / "pending" / "sec.json").write_text(json.dumps(secondary()))        # valid but present
+    (tmp_path / "pending" / "sec.json").write_text(json.dumps({**secondary(), "status": "accepted"}))
     (tmp_path / "rejected" / "bad.json").write_text(json.dumps({**PENDING, "evidence_strength": 9}))
     n, problems = corpus_problems(tmp_path)
-    assert n == 3 and len(problems) == 2
+    assert n == 3 and len(problems) == 3
     assert any(p.startswith("sec.json: source_tier") for p in problems)
     assert any(p.startswith("bad.json:") for p in problems)
 
