@@ -271,6 +271,15 @@ When any agent identifies that a rule needs changing:
 5. For changes to `scientific-governance/scientific-claim-rules/` or `claims/schema.json`: also tag Rey for science review
 6. **Do not merge without Gregory's approval.** No exceptions.
 
+**PR scope: a rule, what enforces it, and the data it needs go in one PR**
+
+CodeRabbit reviews each PR on its own and cannot see a fix that lives in a sibling PR. A spec PR that declares a rule the validator does not yet enforce draws a finding that "fixed in the other PR" never closes, and the other PR gets findings about code that is already merged. So:
+
+1. **A spec or contract change, the validator code that enforces it, and its tests go in one PR**, even when two agents write the pieces. One agent owns the PR; any other agent may add commits to that branch when the owner and/or Graude agree (a dispatch from Graude can name the branch). Merge main in, never rebase; push a fast-forward with the full refspec; tell the owner what you added. Adding commits to someone's branch without that agreement is still a process break.
+2. **Data the new rule would fail must be fixed first or in the same PR.** If a rule would turn the current corpus red, the claim or graph fix merges before the rule, never after. State the expected corpus effect (which files fail on main, which on the PR) in the PR body.
+3. **A claim change that needs a graph migration carries the migration.** The migration is generated from the claim files, so it goes on the same branch (or its PR links it and says which merges first).
+4. **Avoid stacking PRs on each other's branches.** If you must: merge main into the base branch first, so the stacked PR's diff does not carry work that is already on main. GitHub merges a stacked PR together with every open PR below it, into main: do not use the merge button on the top PR. To land the top PR into its base branch only, fast-forward the base branch to the top PR's head (the head must contain the base head), with Gregory's approval.
+
 Emily's review scope: technical correctness, no regressions, validator still passes.
 Rey's review scope: scientific contract integrity.
 Gregory's approval: final authority on all protected paths.
