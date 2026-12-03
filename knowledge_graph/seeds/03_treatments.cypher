@@ -40,7 +40,8 @@ SET r.source = 'FDA approval 2020-04-10, NDA 213756', r.approval_date = '2020-04
 MERGE (mir:Drug {name: 'Mirdametinib'})
 SET mir.mechanism = 'MEK1/2 inhibitor',
     mir.approval_status = 'FDA approved 2025-02-11: adults and children 2 years and older with NF1 and symptomatic plexiform neurofibromas not amenable to complete resection',
-    mir.brand_name = 'Gomekli';
+    mir.brand_name = 'Gomekli',
+    mir.chebi_id = 'CHEBI:88249';
 
 MATCH (a:Drug {name: 'Mirdametinib'}), (d:Disease {name: 'Plexiform neurofibroma'})
 MERGE (a)-[r:TREATS {result_polarity: 'positive'}]->(d)
