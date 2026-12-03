@@ -54,8 +54,16 @@ def test_the_disease_node_is_merged_by_name_then_given_its_mondo_id_exactly_as_m
 
 def test_the_edge_sources_are_the_approvals():
     edges = treats_edges()
-    assert edges["Selumetinib"][3] == "r.source = 'FDA approval 2020-04-10, NDA 213756'"
-    assert edges["Mirdametinib"][3] == "r.source = 'FDA approval 2025-02-11, NDA 219379 and 219389'"
+    assert edges["Selumetinib"][3].startswith("r.source = 'FDA approval 2020-04-10, NDA 213756'")
+    assert edges["Mirdametinib"][3].startswith("r.source = 'FDA approval 2025-02-11, NDA 219379 and 219389'")
+
+
+def test_each_edge_has_an_iso_approval_date_matching_its_source_and_outside_the_key():
+    edges = treats_edges()
+    for drug, date in (("Selumetinib", "2020-04-10"), ("Mirdametinib", "2025-02-11")):
+        _, _, key, sets = edges[drug]
+        assert f"r.approval_date = '{date}'" in sets and f"FDA approval {date}" in sets
+        assert "approval_date" not in key
 
 
 def test_mirdametinib_is_a_drug_node_with_its_approval():
