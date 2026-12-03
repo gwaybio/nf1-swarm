@@ -11,7 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write   # push the memory commit
+      issues: read      # milo_dream.py lists open issues through gh
+      actions: read     # milo_dream.py reads main's CI runs through gh
+    env:
+      GH_TOKEN: ${{ github.token }}   # gh refuses to run in Actions without this
 
     steps:
       - uses: actions/checkout@v7

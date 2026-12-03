@@ -225,19 +225,45 @@ def _health_from_commit_recency(agent: str) -> str:
 
 # ── Phase 5: Compact agent briefings ─────────────────────────────────────────
 
-def _gh_open_issues() -> list[dict]:
-    """Fetch open GitHub issues via gh CLI. Returns list of dicts."""
-    result = subprocess.run(
-        ["gh", "issue", "list", "--state", "open",
-         "--json", "number,title,labels,createdAt", "--limit", "100"],
-        cwd=REPO_ROOT, capture_output=True, text=True
-    )
+def _gh(args: list[str]) -> str:
+    """Run gh and return stdout. Any failure raises, so the nightly workflow fails.
+
+    A swallowed gh failure once produced a briefing with '0 issues' for days
+    (GH_TOKEN was never set in Actions), so there is no fallback here.
+    """
+    result = subprocess.run(["gh", *args], cwd=REPO_ROOT, capture_output=True, text=True)
     if result.returncode != 0:
-        return []
-    try:
-        return json.loads(result.stdout)
-    except Exception:
-        return []
+        raise RuntimeError(f"gh {' '.join(args[:2])} failed ({result.returncode}): {result.stderr.strip()}")
+    return result.stdout
+
+
+def _gh_open_issues() -> list[dict]:
+    """Open GitHub issues via gh. Raises if gh fails or returns something unparseable."""
+    return json.loads(_gh(["issue", "list", "--state", "open",
+                           "--json", "number,title,labels,createdAt", "--limit", "100"]))
+
+
+def _main_ci_runs(limit: int = 5) -> list[dict]:
+    """The latest CI runs on main, newest first. Raises if gh fails."""
+    return json.loads(_gh(["run", "list", "--workflow", "ci.yml", "--branch", "main",
+                           "--limit", str(limit), "--json", "conclusion,headSha,createdAt"]))
+
+
+def _main_ci_section(runs: list[dict]) -> list[str]:
+    """Briefing lines for main's CI. Red goes first and says so plainly."""
+    done = [r for r in runs if r.get("conclusion")]
+    if not done:
+        return ["## Main CI\n", "  no completed runs found\n", "\n"]
+    red = 0
+    for r in done:
+        if r["conclusion"] == "success":
+            break
+        red += 1
+    head = ("MAIN CI IS RED: %d consecutive failing run(s)" % red) if red else "main CI green"
+    out = ["## Main CI\n", f"  {head}\n"]
+    out.append("  last runs: " + "  ".join(f"{r['headSha'][:7]}={r['conclusion']}" for r in done) + "\n")
+    out.append("\n")
+    return out
 
 
 def _age_days(iso_str: str) -> int:
@@ -362,6 +388,7 @@ def _write_graude_briefing(issues: list[dict], pending: int, accepted: int,
         "# Graude Session Briefing\n",
         f"Generated: {now}  |  Load this file first. Do not call gh issue list.\n",
         "\n",
+        *_main_ci_section(_main_ci_runs()),
         "## Pipeline\n",
         f"  accepted: {accepted}  pending: {pending}  rejected: {rejected}\n",
         f"  papers queued: {len(paper_issues)}  blocked (paywalled): {blocked}\n",
