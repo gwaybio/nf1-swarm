@@ -11,7 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write
+      contents: write   # push the README stats commit
+      issues: read      # rebuild_db.py lists the 'paper' issues through gh
+    env:
+      GH_TOKEN: ${{ github.token }}   # gh refuses to run in Actions without this
 
     steps:
       - uses: actions/checkout@v7
