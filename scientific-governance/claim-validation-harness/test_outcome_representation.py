@@ -148,12 +148,21 @@ def test_a_contract_without_a_usable_claim_only_block_is_a_spec_error_when_it_is
     assert cv.validate_graph_representation(ACCEPTED, contract) == []
 
 
-def test_only_the_seven_phase2_claims_have_a_null_triple():
-    accepted = sorted((REPO / "claims" / "accepted").glob("*.json"))
+def test_sprint_claim_only_claims_have_a_null_triple_and_every_null_triple_is_claim_only():
+    """The phase 2 split (#137) and the claim-only rule, without a snapshot of which claims.
+
+    The old test pinned the exact set of null-triple claims, so every newly accepted
+    claim-only claim (C0031 in #149, C0036 the Legius criteria) broke CI. The property is:
+    the SPRINT outcome claims other than C0009/C0010 are claim-only, C0009/C0010 keep a
+    triple, and any accepted claim with no triple carries related_nodes (the claim_only rule).
+    """
+    accepted = {f.stem: json.loads(f.read_text()) for f in sorted((REPO / "claims" / "accepted").glob("*.json"))}
     assert accepted
-    nulls = [f.stem for f in accepted if json.loads(f.read_text()).get("semantic_triple") is None]
-    # C0031 becomes claim-only in the re-grounding (#149, decided on #138); both states are valid.
-    assert set(CLAIM_ONLY) <= set(nulls) <= set(CLAIM_ONLY) | {"C0031"}, nulls
+    nulls = {cid for cid, c in accepted.items() if c.get("semantic_triple") is None}
+    assert set(CLAIM_ONLY) <= nulls, sorted(set(CLAIM_ONLY) - nulls)
+    assert not nulls & {"C0009", "C0010"}, "C0009/C0010 keep their IN_CLINICAL_TRIALS_FOR triple"
+    no_related = sorted(cid for cid in nulls if not accepted[cid].get("related_nodes"))
+    assert not no_related, f"claim-only claims need related_nodes: {no_related}"
 
 
 # ============================================================== treats_strength_threshold
