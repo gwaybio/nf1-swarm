@@ -27,6 +27,15 @@ against the Node Normalizer if more than a few weeks have passed.
 |--------|-------|-------|
 | Neurofibromin | UniProtKB:P21359 | Normalizes to NCBIGene:4763 in SRI; use UniProtKB when protein-level specificity matters |
 
+Gene-level CURIEs are wrong as objects of ACTIVATES/INHIBITS (Protein/Pathway range). Protein-level equivalents (verified with the Node Normalizer, type biolink:Protein):
+
+| Protein | CURIE |
+|---------|-------|
+| HRAS (human, RASH_HUMAN) | UniProtKB:P01112 |
+| RAS2 (yeast) | UniProtKB:P01120 |
+| IRA1 (yeast, IRA1_YEAST) | UniProtKB:P18963 |
+| IRA2 (yeast) | UniProtKB:P19158 |
+
 ## Drugs
 | Entity | CURIE | Notes |
 |--------|-------|-------|
