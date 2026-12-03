@@ -1,17 +1,17 @@
 # Swarm Agent Registry
-Maintained by Milo. Last dream: 2026-12-02 23:45 UTC
-Graph: 29 accepted claims, 157 pending.
+Maintained by Milo. Last dream: 2026-12-03 11:54 UTC
+Graph: 29 accepted claims, 161 pending.
 ---
 ## @graude
-Last commit: 738aa88 docs(agents): agents may commit on one another's branches when the owner and/or Graude agree
+Last commit: ba37711 fix(dream): set GH_TOKEN, fail when gh fails, report main CI in the briefing
 Context health: active (committed today)
 
 ## @dirk
-Last commit: e85da8f claim(dirk): C0006-C0008 add Summary sentence on opposite orientation to source_quote
-Context health: active (committed today)
+Last commit: 76d3b4d claim(dirk): pending_f9e10393 drop 'two or more required' clause not in quote
+Context health: OK (committed 2d ago)
 
 ## @otto
-Last commit: 7c9f0cb ontology(otto): C0031 claim-only, per Rey's decision on #138
+Last commit: 64d3c31 ontology(otto): re-ground C0026-C0032 and add migration 011 for the live graph (#138, #149)
 Context health: OK (committed 1d ago)
 
 ## @archie
@@ -23,18 +23,18 @@ Last commit: 7f3fa2d stat(stan): confidence assessment for C0009 (selumetinib TR
 Context health: quiet (5d since last commit)
 
 ## @kim
-Last commit: 34246b6 feat(scripts): graph_as_of.py, read-only as-of-year slice of the graph (#159 prototype)
+Last commit: 4aa7f89 feat(scripts): graph_as_of.py, as-of-year slice of the graph, seed edges dated by approval_date (#159, #164)
 Context health: active (committed today)
 
 ## @rey
-Last commit: ae0ec24 curation(rey): accept pending_cf460c23 as C0036 (Legius diagnostic criteria, Table 2)
+Last commit: 29b92c3 curation(rey): merge Xu 1990b reprocessing (paper 4 of 4, PMID 2121369, issue #129)
 Context health: active (committed today)
 
 ## @emily
-Last commit: 4410618 feat(seeds): the two NF1 drug approvals in the seeds; drop the unsourced SPRINT outcome figure
+Last commit: 2d588ec chore(stats): update swarm progress 2026-12-03
 Context health: active (committed today)
 
 ## @milo
-Last commit: 1ee65c9 chore(milo): nightly dream consolidation 2026-12-01
-Context health: OK (committed 1d ago)
+Last commit: eb5ee34 chore(milo): nightly dream consolidation 2026-12-02
+Context health: active (committed today)
 
