@@ -13,6 +13,12 @@ MERGE (sprint:ClinicalTrial {nct_id: 'NCT01362803'})
 SET sprint.phase = '2/3',
     sprint.year_start = 2015, sprint.status = 'Completed';
 
+// An earlier version of this seed stored an unsourced '71% partial response' figure. MERGE and SET never drop a
+// stored property, so a graph bootstrapped before keeps it unless it is removed here. (No semicolons in comments:
+// bootstrap.py splits statements on every semicolon.)
+MATCH (sprint:ClinicalTrial {nct_id: 'NCT01362803'})
+REMOVE sprint.outcome_summary;
+
 MATCH (a:Drug {name: 'Selumetinib'}), (b:Protein {name: 'MEK'})
 MERGE (a)-[:INHIBITS]->(b);
 

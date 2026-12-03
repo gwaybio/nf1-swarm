@@ -32,6 +32,13 @@ def treats_edges():
     return out
 
 
+def test_every_treats_statement_in_the_seed_is_one_the_extractor_validated():
+    """No TREATS relationship may exist outside treats_edges(): an unkeyed, unnamed or differently
+    shaped one (e.g. MERGE (a)-[r:TREATS]->(d)) would otherwise pass unseen."""
+    mentions = [s for s in statements(SEED) if re.search(r"\bTREATS\b", s)]
+    assert len(mentions) == len(treats_edges()) == 2, mentions
+
+
 def test_every_seed_treats_edge_goes_to_the_disease_not_the_phenotype():
     assert not re.search(r"Phenotype \{hpo_id: 'HP:0009732'\}", code(SEED))
     assert not re.search(r"\[:TREATS[\]\{ ]", code(SEED)), "a TREATS edge without a keyed variable"
@@ -86,7 +93,10 @@ def test_the_drug_exists_before_its_edge_and_the_disease_before_both_edges():
 
 def test_the_sprint_trial_has_no_unsourced_outcome_figure_and_keeps_its_other_properties():
     seed = code(SEED)
-    assert "outcome_summary" not in seed and "71%" not in seed
+    assert "71%" not in seed
+    # the only mention of outcome_summary is the REMOVE that clears a value stored by an earlier bootstrap
+    assert re.findall(r"[^\n]*outcome_summary[^\n]*", seed) == ["REMOVE sprint.outcome_summary;"]
+    assert re.search(r"MATCH \(sprint:ClinicalTrial \{nct_id: 'NCT01362803'\}\)\s*REMOVE sprint\.outcome_summary", seed)
     assert re.search(r"MERGE \(sprint:ClinicalTrial \{nct_id: 'NCT01362803'\}\)\s*SET sprint\.phase = '2/3',\s*"
                      r"sprint\.year_start = 2015, sprint\.status = 'Completed'", seed)
 
@@ -97,3 +107,10 @@ def test_the_other_seed_statements_are_unchanged():
                    "MATCH (a:Drug {name: 'Selumetinib'}), (b:Protein {name: 'MEK'})\nMERGE (a)-[:INHIBITS]->(b)",
                    "MATCH (a:Drug {name: 'Binimetinib'}), (b:Protein {name: 'MEK'})\nMERGE (a)-[:INHIBITS]->(b)"):
         assert needle in seed, needle
+
+
+def test_no_seed_comment_contains_a_semicolon_because_bootstrap_splits_on_every_one():
+    for p in sorted((KG / "seeds").glob("*.cypher")):
+        for n, line in enumerate(p.read_text().splitlines(), 1):
+            if line.strip().startswith("//"):
+                assert ";" not in line, f"{p.name}:{n} a semicolon in a comment splits the statement"
