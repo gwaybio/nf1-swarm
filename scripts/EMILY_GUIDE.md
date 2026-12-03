@@ -40,7 +40,7 @@ nf1-swarm/
 - `scientific-governance/approved-graph-snapshots/` — CODEOWNERS-enforced, Gregory approves
 - `claims/schema.json` — CODEOWNERS-enforced
 - Also CODEOWNERS-protected (same rule, broader than AGENTS.md's Emily list):
-  `AGENTS.md`, `DESIGN.md`, `METHODS.md`, `.github/CODEOWNERS`, `.hermes/`
+  `AGENTS.md`, `DESIGN.md`, `METHODS.md`, `.github/CODEOWNERS`, `.hermes/` (except `.hermes/skills/`, which has no owner and is an ordinary PR)
 
 **Direct push is fine:**
 - `bootstrap.py`, seed/migration `.cypher` files, `literature/*.py`

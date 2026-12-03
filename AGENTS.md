@@ -226,6 +226,8 @@ All claims must conform to `claims/schema.json`. Key fields:
 
 The shared checkout at `~/repos/nf1-swarm` stays on `main`, read-only. Every agent works in its own worktree so branch switches never collide.
 
+**The shared checkout is also where every agent loads its skills from** (`.hermes/skills/`, via `skills.external_dirs` in each profile). A cron job (`scripts/sync_shared_checkout.sh`, every 5 minutes) fast-forwards it to `origin/main`, so a merged skill change reaches every agent within minutes. Because of that, **never edit a skill file in the shared checkout**: the edit is invisible to git, and the cron job will refuse to update a modified checkout. Edit skills in your worktree and open a PR. `.hermes/skills/` has no CODEOWNERS owner, so Emily or Rey can merge a skill PR; the rest of `.hermes/` stays Gregory-owned. Check `~/.hermes/logs/sync_shared_checkout.log` if skills look stale.
+
 ### Setting up your worktree
 
 ```bash
