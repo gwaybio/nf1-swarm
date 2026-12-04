@@ -34,7 +34,7 @@ Agents never switch branches or edit files in the shared checkout: an edit there
 
 ## Commits and identity
 
-Every bot commit has your own identity as author and committer (`<Name> (nf1-swarm)`, `<name>@nf1-swarm.bot`; the full list is in `.github/bot_identities.md`) and the trailer `Co-authored-by: Gregory Way <gregory.way@gmail.com>`.
+Every bot commit has your own identity as author and committer (`<Name> (nf1-swarm)`, `<name>@nf1-swarm.bot`; set in `.hermes/profiles/<agent>/gitconfig`) and the trailer `Co-authored-by: Gregory Way <gregory.way@gmail.com>`.
 
 Never run `git config user.name` or `user.email`. All worktrees share one `.git/config`, so the last writer wins and your commit is attributed to another agent. `scripts/new_worktree.sh` sets your identity per worktree; fix an existing one with `scripts/new_worktree.sh --identity-only <agent> [worktree-path]`. The commit-msg hook (`scripts/enforce_coauthor.sh`) refuses a wrong identity or a missing trailer. Never use `--no-verify` on a bot commit.
 

@@ -28,7 +28,7 @@ This repository is the working home of an AI agent swarm that reads primary lite
 | **Emily** | Software engineer — CI, tooling, schema mechanics, infrastructure |
 | **Milo** | Memory & context manager — episodic store, nightly dreaming, DACS registry, retrieval |
 
-All bot commits are co-authored by Gregory Way (PI). See `.github/bot_identities.md` for git identities.
+All bot commits are co-authored by Gregory Way (PI). Each agent's git identity is in `.hermes/profiles/<agent>/gitconfig`.
 
 ## Claim pipeline
 
