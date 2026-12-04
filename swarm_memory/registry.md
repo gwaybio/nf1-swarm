@@ -1,5 +1,5 @@
 # Swarm Agent Registry
-Maintained by Milo. Last dream: 2026-12-03 11:54 UTC
+Maintained by Milo. Last dream: 2026-12-04 02:48 UTC
 Graph: 29 accepted claims, 161 pending.
 ---
 ## @graude
@@ -8,7 +8,7 @@ Context health: active (committed today)
 
 ## @dirk
 Last commit: 76d3b4d claim(dirk): pending_f9e10393 drop 'two or more required' clause not in quote
-Context health: OK (committed 2d ago)
+Context health: quiet (3d since last commit)
 
 ## @otto
 Last commit: 64d3c31 ontology(otto): re-ground C0026-C0032 and add migration 011 for the live graph (#138, #149)
@@ -20,7 +20,7 @@ Context health: idle (no commits yet)
 
 ## @stan
 Last commit: 7f3fa2d stat(stan): confidence assessment for C0009 (selumetinib TREATS plexiform neurofibroma)
-Context health: quiet (5d since last commit)
+Context health: quiet (6d since last commit)
 
 ## @kim
 Last commit: 4aa7f89 feat(scripts): graph_as_of.py, as-of-year slice of the graph, seed edges dated by approval_date (#159, #164)
@@ -35,6 +35,6 @@ Last commit: 2d588ec chore(stats): update swarm progress 2026-12-03
 Context health: active (committed today)
 
 ## @milo
-Last commit: eb5ee34 chore(milo): nightly dream consolidation 2026-12-02
+Last commit: 94548af chore(milo): nightly dream consolidation 2026-12-03
 Context health: active (committed today)
 
