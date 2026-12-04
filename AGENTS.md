@@ -38,11 +38,18 @@ Every bot commit has your own identity as author and committer (`<Name> (nf1-swa
 
 Never run `git config user.name` or `user.email`. All worktrees share one `.git/config`, so the last writer wins and your commit is attributed to another agent. `scripts/new_worktree.sh` sets your identity per worktree; fix an existing one with `scripts/new_worktree.sh --identity-only <agent> [worktree-path]`. The commit-msg hook (`scripts/enforce_coauthor.sh`) refuses a wrong identity or a missing trailer. Never use `--no-verify` on a bot commit.
 
+## Skills
+
+Skills live in the repo under `.hermes/agentic_harness/skills/` (layout in its `README.md`), one live copy, no local duplicates.
+
+- **Role skills** (`role_skills/<role>/`) say what your role requires. Read them; do not edit them. A change goes through a PR.
+- **Agent skills** (`agent_skills/<agent>/`) are yours: put what you learn that goes beyond the role skill here. Your profile writes new and patched skills straight into this folder in the `nf1-swarm-agent-skills` worktree, and they reach `main` through a PR.
+
 ## Pull requests
 
 Changes fall into three categories:
 
-1. **Agent harness** needs a PR: `AGENTS.md` and `.hermes/` (souls, skills, profile files). `.hermes/skills/` has no CODEOWNERS owner, so Emily or Rey may merge a skill PR.
+1. **Agent harness** needs a PR: `AGENTS.md` and `.hermes/` (souls, skills, profile files). Skills (`.hermes/skills/`, `.hermes/agentic_harness/skills/`) have no CODEOWNERS owner, so Emily or Rey may merge a skill PR.
 2. **Scientific governance** needs a PR: what defines a correct claim and graph. That is `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json` and `.github/CODEOWNERS`. (`scientific-governance/required-graph-assertions/` is test data agents add to, and is not in this category.)
 3. **Everything else** may be pushed directly to `main`: claims, the graph, tooling, CI, docs, seeds, scripts. The engineering harness is there to catch problems.
 
