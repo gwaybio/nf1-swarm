@@ -122,21 +122,29 @@ def test_the_hook_refuses_every_push_that_would_update_or_delete_main(sb, args):
     assert origin_ref(sb, "refs/heads/main") == before
 
 
-def test_an_ordinary_change_may_be_pushed_to_main(sb):
+@pytest.mark.parametrize("filename", [
+    "claims/pending/x.json", "DESIGN.md", "scripts/x.py",
+    "scientific-governance/required-graph-assertions/claim_tables/x.csv", "scientific-governance/README.md"])
+def test_an_ordinary_change_may_be_pushed_to_main(sb, filename):
     install(sb)
-    wt, env = raw_worktree(sb, filename="claims/pending/x.json")
+    wt, env = raw_worktree(sb, filename=filename)
     before = origin_ref(sb, "refs/heads/main")
     assert push(sb, wt, env, "origin", "HEAD:main").returncode == 0
     assert origin_ref(sb, "refs/heads/main") != before
 
 
-@pytest.mark.parametrize("filename", [".hermes/skills/x/SKILL.md", ".hermes/profiles/dirk/SOUL.md"])
-def test_any_agent_harness_path_is_refused(sb, filename):
+@pytest.mark.parametrize("filename", [
+    ".hermes/skills/x/SKILL.md", ".hermes/profiles/dirk/SOUL.md",
+    "scientific-governance/scientific-claim-rules/claim_contract.yaml",
+    "scientific-governance/claim-validation-harness/claim_validator.py",
+    "scientific-governance/approved-graph-snapshots/snapshot_x.json",
+    "claims/schema.json", ".github/CODEOWNERS"])
+def test_any_agent_harness_or_governance_path_is_refused(sb, filename):
     install(sb)
     wt, env = raw_worktree(sb, filename=filename)
     before = origin_ref(sb, "refs/heads/main")
     p = push(sb, wt, env, "origin", "HEAD:main")
-    assert p.returncode != 0 and "agent harness" in p.stderr, p.stderr
+    assert p.returncode != 0 and "agent harness or scientific governance" in p.stderr, p.stderr
     assert origin_ref(sb, "refs/heads/main") == before
 
 

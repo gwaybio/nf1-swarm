@@ -1,36 +1,25 @@
 # CODEOWNERS — nf1-swarm
 #
-# Review chain for ALL PRs:
-#   Emily — engineering review first (technical correctness, no regressions)
-#   Rey   — science review (specs only)
-#   Gregory (@gwaybio) — final approval on TRUSTED COMPUTING BASE only
+# Three categories of change (Gregory, 2026-12-04; see AGENTS.md "Pull requests"):
+#   1. Agent harness:         AGENTS.md and .hermes/ (souls, skills, profile files) -> PR
+#   2. Scientific governance: the paths below                                      -> PR
+#   3. Everything else                                                              -> push directly to main
+# Gregory dispatches review of every PR. The pre-push hook (scripts/refuse_main_push.sh)
+# refuses a direct push to main that touches category 1 or 2.
 #
-# TRUSTED COMPUTING BASE (TCB) — Gregory approval required, no exceptions.
-# These are the files whose corruption would silently invalidate the science
-# without detection. Keep the TCB small so the swarm moves fast everywhere else.
-#
-# FAST PATH — Emily engineering review sufficient, no human gate needed.
-# Gregory is notified by GitHub but merge does not block on his approval.
-#
-# Pattern                        Owner(s)
+# Pattern                                                          Owner(s)
 # ─────────────────────────────────────────────────────────────────────────────
 
-# TCB: scientific contract — Gregory + Rey required
+# Scientific governance: what defines a correct claim and graph
 scientific-governance/scientific-claim-rules/                   @gwaybio
 scientific-governance/claim-validation-harness/                 @gwaybio
 scientific-governance/approved-graph-snapshots/                @gwaybio
+claims/schema.json                                              @gwaybio
+.github/CODEOWNERS                                              @gwaybio
 
-# TCB: ownership rules — Gregory required
-.github/CODEOWNERS               @gwaybio
+# Agent harness
+AGENTS.md                                                       @gwaybio
+.hermes/                                                        @gwaybio
 
-# FAST PATH: Emily reviews, no human gate
-# (Gregory notified but not blocking)
-claims/schema.json               @gwaybio
-AGENTS.md                        @gwaybio
-DESIGN.md                        @gwaybio
-METHODS.md                       @gwaybio
-.hermes/                         @gwaybio
-
-# Skills: no owner (Gregory, 2026-12-03). Skill edits are an ordinary PR that Emily or Rey may merge.
-# The rest of .hermes/ stays Gregory-owned. A later rule wins, and a pattern with no owner removes ownership.
+# Skills have no owner: Emily or Rey may merge a skill PR
 .hermes/skills/

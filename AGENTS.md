@@ -28,7 +28,7 @@ Agents never switch branches or edit files in the shared checkout: an edit there
 ## Pushing and branches
 
 - Push with a full refspec: `git push origin <branch>:<branch>`. The short form can update `main` when a branch's upstream is `origin/main` and `push.default=upstream`. `scripts/new_worktree.sh` avoids this.
-- You may push to `main` directly, except for changes to the agent harness (see Pull requests). The pre-push hook (`scripts/refuse_main_push.sh`) refuses a push to `main` that touches `AGENTS.md` or `.hermes/`, and any deletion of `main`. `NF1_ALLOW_MAIN_PUSH=1` for one push needs Gregory's approval.
+- You may push to `main` directly, except for the two categories that need a PR (see Pull requests). The pre-push hook (`scripts/refuse_main_push.sh`) refuses a push to `main` that touches either, and any deletion of `main`. `NF1_ALLOW_MAIN_PUSH=1` for one push needs Gregory's approval.
 - On a push conflict, stop and message Graude. Do not force-push.
 - Whoever merges a PR deletes its branch. If a worktree holds the branch, do not use `gh pr merge --delete-branch`: it force-deletes the local branch and can lose unpushed commits. Check that the local head equals `gh pr view N --json headRefOid`, merge, confirm the state is `MERGED`, then delete the remote branch, remove the worktree and run `git branch -d`.
 
@@ -40,9 +40,13 @@ Never run `git config user.name` or `user.email`. All worktrees share one `.git/
 
 ## Pull requests
 
-Changes to the agent harness go through a pull request: `AGENTS.md` and `.hermes/` (souls, skills, profile files). Open the PR with a description of what changed and why; Gregory dispatches review and decides. `.hermes/skills/` has no CODEOWNERS owner, so Emily or Rey may merge a skill PR.
+Changes fall into three categories:
 
-Everything else, including claims, the graph, tooling, CI, specs and validators, may be pushed directly to `main`: the engineering harness is there to catch problems. Keep a rule, the code that enforces it, its tests and any data it would fail in one commit or PR, so `main` does not go red.
+1. **Agent harness** needs a PR: `AGENTS.md` and `.hermes/` (souls, skills, profile files). `.hermes/skills/` has no CODEOWNERS owner, so Emily or Rey may merge a skill PR.
+2. **Scientific governance** needs a PR: what defines a correct claim and graph. That is `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json` and `.github/CODEOWNERS`. (`scientific-governance/required-graph-assertions/` is test data agents add to, and is not in this category.)
+3. **Everything else** may be pushed directly to `main`: claims, the graph, tooling, CI, docs, seeds, scripts. The engineering harness is there to catch problems.
+
+For a PR, describe what changed and why; Gregory dispatches review and approves. Keep a rule, the code that enforces it, its tests and any data it would fail in one commit or PR, so `main` does not go red.
 
 ## Issues and messages
 
