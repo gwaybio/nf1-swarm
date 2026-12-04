@@ -1,3 +1,4 @@
+# Regenerate: uv run --extra docs python docs/make_architecture_diagram.py --output docs/architecture.png
 
 import matplotlib
 matplotlib.use("Agg")
@@ -312,16 +313,16 @@ txt(ax, 15.9, 13.3,  "Neo4j health · concurrency fix (PR #61)", C["dim"], size=
 box(ax, 20.8, 12.5, 6.8, 2.5, C["panel"], C["milo"], r=0.3, lw=2)
 icon(ax, 21.5, 13.75, "arrow_cycle", color=C["milo"])
 txt(ax, 22.1, 14.75, "@milo  —  Memory & Context", C["milo"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 14.35, "Nightly dream: merge · score · prune · rebuild", C["white"], size=8.5, ha="left")
+txt(ax, 22.1, 14.35, "Nightly GitHub Action · being redesigned", C["white"], size=8.5, ha="left")
 txt(ax, 22.1, 14.0,  "graude_briefing.md — session-start anchor", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 13.65, "issues_digest.md · pipeline_state.md", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 13.3,  "Nightly reconcile of swarm.db", C["dim"], size=7.5, ha="left")
+txt(ax, 22.1, 13.3,  "Context refresh for agents (planned)", C["dim"], size=7.5, ha="left")
 
 # Neo4j
 box(ax, 14.5, 9.8, 6.0, 2.4, C["panel"], C["accent"], r=0.3, lw=2)
 icon(ax, 15.3, 11.0, "db", color=C["accent"])
 txt(ax, 15.9, 11.95, "Neo4j  —  bolt://localhost:7687", C["accent"], size=10, weight="bold", ha="left")
-txt(ax, 15.9, 11.55, "28+ accepted claims in graph", C["white"], size=8.5, ha="left")
+txt(ax, 15.9, 11.55, "29 accepted claims in graph", C["white"], size=8.5, ha="left")
 txt(ax, 15.9, 11.2,  "Cypher migrations 001+", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 10.85, "Graph assertions in CI (graph-health job)", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 10.5,  "APOC plugin · Counter nodes for IDs", C["dim"], size=7.5, ha="left")
@@ -329,11 +330,11 @@ txt(ax, 15.9, 10.5,  "APOC plugin · Counter nodes for IDs", C["dim"], size=7.5,
 # SQLite
 box(ax, 20.8, 9.8, 6.8, 2.4, C["panel"], C["yellow"], r=0.3, lw=2)
 icon(ax, 21.5, 11.0, "db", color=C["yellow"])
-txt(ax, 22.1, 11.95, "SQLite  —  data/swarm.db  [planned]", C["yellow"], size=10, weight="bold", ha="left")
+txt(ax, 22.1, 11.95, "SQLite  —  data/swarm.db  (lookup)", C["yellow"], size=10, weight="bold", ha="left")
 txt(ax, 22.1, 11.55, "papers(pmid,doi,title,status,issue#)", C["white"], size=8.5, ha="left")
 txt(ax, 22.1, 11.2,  "claims(pending_id,claim_id,triple,status)", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 10.85, "Triple index for semantic dedup", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 10.5,  "scripts/lookup.py CLI  —  JSON output", C["dim"], size=7.5, ha="left")
+txt(ax, 22.1, 10.5,  "scripts/lookup.py CLI · built by rebuild_db.py", C["dim"], size=7.5, ha="left")
 
 # GitHub
 box(ax, 14.5, 7.1, 6.0, 2.4, C["panel"], C["white"], r=0.3, lw=2)
@@ -367,7 +368,7 @@ box(ax, 20.8, 4.5, 6.8, 2.3, "#0a1a0a", C["green"], r=0.3, lw=2)
 icon(ax, 21.5, 5.65, "person", color=C["green"])
 txt(ax, 22.1, 6.55, "Agent Souls  (9 agents)", C["green"], size=10, weight="bold", ha="left")
 txt(ax, 22.1, 6.15, "SOUL.md · profile.yaml · gitconfig", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 5.8,  ".hermes/profiles/<agent>/", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 5.8,  ".hermes/profiles/<agent>/  (live SOUL.md symlinks here)", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 5.45, "Co-authored-by: Gregory Way in every commit", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 5.1,  "Graude Dirk Otto Archie Stan Kim Rey Emily Milo", C["dim"], size=7.5, ha="left")
 
@@ -386,11 +387,11 @@ txt(ax, 15.9, 1.85, "source_type=review_extraction in swarm.db", C["dim"], size=
 box(ax, 20.8, 1.8, 6.8, 2.4, "#0d1a1a", C["teal"], r=0.3, lw=2)
 icon(ax, 21.5, 3.0, "arrow_cycle", color=C["teal"])
 txt(ax, 22.1, 3.95, "Swarm Memory", C["teal"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 3.55, "swarm_memory/episodes/  ·  registry.md", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 3.2,  "pruning_log.md  ·  performance/", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 2.85, "Scoring: I = alpha*R + beta*F + gamma*S", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 3.55, "swarm_memory/  ·  briefings  ·  registry.md", C["white"], size=8.5, ha="left")
+txt(ax, 22.1, 3.2,  "performance/  ·  pruning_log.md", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 2.85, "Dream redesign in progress (per-agent recaps)", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 2.5,  "Git log = primary episodic memory store", C["dim"], size=7.5, ha="left")
-txt(ax, 22.1, 2.15, "Milo dreams nightly at 02:00 UTC", C["dim"], size=7.5, ha="left")
+txt(ax, 22.1, 2.15, "Nightly run at 02:00 UTC", C["dim"], size=7.5, ha="left")
 
 # separator line between infra halves
 ax.plot([20.75, 20.75], [1.2, 15.2], color=C["border"], lw=1, alpha=0.5, zorder=3)
