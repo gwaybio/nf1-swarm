@@ -106,7 +106,7 @@ gh issue close <N> --comment "STATUS: DONE — <what landed> in commit <sha>."
 ## PR authority chain
 
 Changes fall into three categories (AGENTS.md "Pull requests"):
-1. **Agent harness** needs a PR: `AGENTS.md` and `.hermes/` (souls, skills, profile files). `.hermes/skills/` and `.hermes/agentic_harness/skills/` have no CODEOWNERS owner, so Emily or Rey may merge a skill PR.
+1. **Agent harness** needs a PR: `AGENTS.md` and `.hermes/` (souls, skills, profile files). `.hermes/agentic_harness/skills/` has no CODEOWNERS owner, so Emily or Rey may merge a skill PR.
 2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `claim-validation-harness/`, `approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`.
 3. **Everything else** (claims, graph, tooling, CI, docs, seeds, scripts) may be pushed straight to main; the engineering harness catches problems.
 
@@ -121,7 +121,7 @@ Note the folder was renamed from `testing/`. The mapping:
 | Path | Route |
 |------|-------|
 | `AGENTS.md`, rest of `.hermes/` (souls, profiles) | PR; Gregory decides |
-| `.hermes/skills/` | PR; no owner, Emily or Rey may merge |
+| `.hermes/agentic_harness/skills/` | PR; no owner, Emily or Rey may merge |
 | Everything else | Direct push to main |
 
 
@@ -212,7 +212,7 @@ Verify with `git log -1 --format='%an <%ae>'` before pushing. See `references/pr
 - **Rewriting main only on Gregory's explicit go.** See `references/pr-and-git-hygiene.md`.
 - **Emily owns dependabot PRs** — she reviews and merges after CI is green.
 - **Graude never commits from the shared checkout.** Use a worktree; at minimum run `git branch --show-current` first.
-- **The shared checkout is the live skill, soul and AGENTS.md directory for every agent.** Each profile's `skills.external_dirs` is its `.hermes/skills`, and the live `SOUL.md` files are symlinks into it. Lag fix: `scripts/sync_shared_checkout.sh` (crontab, 5-min, fast-forward only; it logs and skips a checkout that is dirty or not on main). Gregory may switch branches there; while he does, every agent loads that branch's unmerged souls and AGENTS.md, so say so when his checkout is off main.
+- **The shared checkout is the live role-skill, soul and AGENTS.md directory for every agent.** Each profile's `skills.external_dirs` is its `role_skills/<agent>` folder there, and the live `SOUL.md` files are symlinks into it. Agent skills are the exception: they load and are written through `skills.create_dir` in the `nf1-swarm-agent-skills` worktree. Lag fix: `scripts/sync_shared_checkout.sh` (crontab, 5-min, fast-forward only; it logs and skips a checkout that is dirty or not on main). Gregory may switch branches there; while he does, every agent loads that branch's unmerged souls and AGENTS.md, so say so when his checkout is off main.
 - **Never `git checkout -B <name>` onto a branch another worktree has checked out** (Gregory's main checkout included): the branch pointer moves and that worktree's files silently stay on the old commit, showing as dozens of phantom modifications. Commit from a differently named local branch and push it to the PR's remote branch name (`git push origin <local>:<remote>`); the other checkout then just shows 'behind' and updates with `git pull --ff-only`. To clean a drifted copy: confirm the index equals an older commit on the remote branch and that no commits or untracked files are missing, then `reset --hard` to the remote tip and set the upstream.
 
 ### Operational discipline

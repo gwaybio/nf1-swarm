@@ -105,10 +105,11 @@ Confirmation: when the cited primary paper is read and its claims are grounded, 
 Always use the atomic functions in `scripts/reserve_claim_id.py` — never manually set claim_id or move files:
 
 ```python
+import os
 from neo4j import GraphDatabase
 from scripts.reserve_claim_id import reject_claim, accept_claim
 
-driver = GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j', 'nf1swarm'))
+driver = GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j', os.environ['NEO4J_PASSWORD']))
 with driver.session() as session:
     # Reject: assigns R#### atomically, moves to claims/rejected/
     rid = reject_claim(pending_id, session, 'structural', 'reason text')
@@ -119,7 +120,7 @@ driver.close()
 
 `accept_claim()` requires `curated_by` (string) and `curation_date` (YYYY-MM-DD string from `date +%F`). Omitting them raises TypeError.
 
-If Neo4j auth fails, do NOT hand-assign IDs. Report the blocker and wait for the password to be fixed. The Neo4j password is `nf1swarm` (confirmed in `.hermes/context.md`).
+If Neo4j auth fails, do NOT hand-assign IDs. Report the blocker and wait for the password to be fixed. The password comes from the environment only (AGENTS.md "Neo4j").
 
 **Critical staging rule:** `reject_claim()` moves files on the filesystem (pending → rejected), but git does not see the deletion until you stage it. Always `git add claims/rejected/ claims/pending/` together — never stage just the new directory. Staging only `claims/rejected/` creates duplicates where the same claim exists in both folders.
 
@@ -207,7 +208,7 @@ When Dirk reprocesses a paper (adds source_quotes, extracts missed claims), merg
 4. New pending claims: quick sanity check — no "data not shown" claims, strength assignments correct (2 for n≤10 subgroups/null results, 3 for quantitative results with CIs), no Delphi/process statistics masquerading as biology claims.
 5. Source_quotes on rejected files: **KEEP.** An accurate quote documents what the paper said, regardless of the structural rejection reason. It is useful if the claim is ever resurrected with a new predicate.
 6. Validate, commit, push to main. Stage all claim directories together.
-7. Delete the merged remote branch: `git push origin --delete dirk/<branch>` (AGENTS.md rule 6).
+7. Delete the merged remote branch: `git push origin --delete dirk/<branch>`.
 8. Dirk classifies each claim as CONFIRMED / CORRECTED / UNSUPPORTED / MISSED. Archie independently verifies quotes and spot-checks numbers. Rey reviews both STATUS comments and decides.
 
 ## Scientific-governance spec changes

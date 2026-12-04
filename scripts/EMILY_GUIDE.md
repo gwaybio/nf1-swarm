@@ -36,7 +36,7 @@ nf1-swarm/
 
 **Needs a PR** (open a branch and a PR; Gregory dispatches review; no self-merge):
 - Scientific governance: `scientific-governance/claim-validation-harness/`, `scientific-governance/scientific-claim-rules/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`
-- Agent harness: `AGENTS.md` and `.hermes/` (souls, skills, profile files; `.hermes/skills/` has no owner, so you may merge a skill PR)
+- Agent harness: `AGENTS.md` and `.hermes/` (souls, skills, profile files; `.hermes/agentic_harness/skills/` has no owner, so you may merge a skill PR)
 
 **Direct push is fine:**
 - `bootstrap.py`, seed/migration `.cypher` files, `literature/*.py`

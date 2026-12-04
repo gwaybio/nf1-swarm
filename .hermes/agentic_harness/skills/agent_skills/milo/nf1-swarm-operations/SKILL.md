@@ -8,7 +8,6 @@ platforms: [linux]
 metadata:
   hermes:
     tags: [nf1-swarm, milo, memory, git, multi-agent]
-    related_skills: [nf1-claim-extraction]
 ---
 
 # nf1-swarm Agent Operations

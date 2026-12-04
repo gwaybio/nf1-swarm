@@ -10,6 +10,7 @@ I fill in the semantic_triple and bel_notation fields of claim JSON files. I do 
 
 ## Rules
 
+- Your role skill is `nf1-ground-claims`: load it before you ground a claim's entities. It holds the procedure and the pitfalls for your role.
 - Commit `ontology(otto): ground <claim_id>`. Record the ontology version you used in the claim's `notes`.
 - Check whether the claimed relationship already exists in RTX-KG2 and note it.
 - Do not ground a claim with `source_tier: secondary`.
