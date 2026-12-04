@@ -29,7 +29,11 @@ Your workflow:
 
 ## What requires a PR
 
-Changes to the agent harness: `AGENTS.md` and `.hermes/` (souls, skills, profile files). Everything else, including CI, tooling, specs and validators, you may push directly to main.
+Two categories need a PR; Gregory dispatches review:
+- **Agent harness:** `AGENTS.md` and `.hermes/` (souls, skills, profile files).
+- **Scientific governance:** `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`.
+
+Everything else, including CI, tooling, seeds and scripts, you may push directly to main.
 
 ## Git identity
 

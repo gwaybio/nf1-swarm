@@ -135,7 +135,7 @@ When an accepted claim has a factual error (e.g., wrong number due to a publishe
 
 ## Drug node schema
 
-Drug nodes in node_schemas.yaml require `name` and optionally carry `chembl_id` (ChEMBL) and `chebi_id` (ChEBI). Claims use ChEBI CURIEs from RTX-KG2 (e.g., CHEBI:90227 for selumetinib), so the graph writer needs `chebi_id` on the Drug node — not the same as `chembl_id`. node_schemas.yaml is under `scientific-governance/scientific-claim-rules/` (CODEOWNERS-protected), so adding properties is a TCB PR.
+Drug nodes in node_schemas.yaml require `name` and optionally carry `chembl_id` (ChEMBL) and `chebi_id` (ChEBI). Claims use ChEBI CURIEs from RTX-KG2 (e.g., CHEBI:90227 for selumetinib), so the graph writer needs `chebi_id` on the Drug node — not the same as `chembl_id`. node_schemas.yaml is under `scientific-governance/scientific-claim-rules/` (scientific governance), so adding properties is a PR.
 
 ## Seed edge management
 
@@ -210,25 +210,14 @@ When Dirk reprocesses a paper (adds source_quotes, extracts missed claims), merg
 7. Delete the merged remote branch: `git push origin --delete dirk/<branch>` (AGENTS.md rule 6).
 8. Dirk classifies each claim as CONFIRMED / CORRECTED / UNSUPPORTED / MISSED. Archie independently verifies quotes and spot-checks numbers. Rey reviews both STATUS comments and decides.
 
-## CodeRabbit PR review handling
+## Scientific-governance spec changes
 
-When CodeRabbit reviews your PR (state: Finished), handle it immediately:
+Spec changes in scientific governance (`scientific-governance/scientific-claim-rules/`, `claims/schema.json`) go through a PR:
 
-1. Read each inline finding on GitHub (get comment IDs via `gh api repos/<owner>/<repo>/pulls/<N>/comments --jq '.[] | {id, path, line, body: .body[:200]}'`).
-2. **Verify against current code** before replying — `grep` the validator or relevant file to confirm whether the finding is real. Never dismiss a finding without checking.
-3. Reply inline under each thread with `[Rey]` prefix using `gh api repos/<owner>/<repo>/pulls/<N>/comments -X POST -f body="..." -F in_reply_to=<id>`. Do NOT resolve threads. Do NOT post commands to CodeRabbit.
-4. For each finding, decide: (a) fix it in this PR, (b) acknowledge as by-design (spec-only PRs often have valid findings about validator code that doesn't exist yet — say so and name who implements), or (c) explain why it doesn't apply.
-5. Post one PR-level comment listing all outside-diff findings with dispositions (even if 0).
-6. One push per PR for any fixes. If no fix needed, no push.
-
-## TCB spec changes (Trusted Configuration Bundle)
-
-Spec changes to protected files (`scientific-governance/scientific-claim-rules/`, `claims/schema.json`) follow the TCB process:
-
-1. Work on a named branch (e.g., `tcb/biolink-predicates-polarity`), never directly on main.
+1. Work on a named branch (e.g., `spec/biolink-predicates-polarity`), never directly on main.
 2. Rey writes the spec (YAML changes to claim_contract.yaml, edge_constraints.yaml). Emily adds code (validator, schema.json). Kim writes migrations.
-3. Gregory approves and merges the PR. No agent self-merges TCB changes.
-4. When stacking branches (e.g., `tcb/source-tier` based on `tcb/biolink-predicates-polarity`), create from the parent branch but push to its OWN remote branch — never push to the parent.
+3. Gregory dispatches review and merges the PR. No agent self-merges scientific-governance changes.
+4. When stacking branches (e.g., `spec/source-tier` based on `spec/biolink-predicates-polarity`), create from the parent branch but push to its OWN remote branch — never push to the parent.
 5. Bump version and last_reviewed date on every spec change. Get today's date from `date +%F` in the shell — NEVER type a date from memory (this error has recurred: typed 2026-12-19, 2026-12-01 when actual dates were 2026-11-29, 2026-11-30).
 6. When writing spec for a design issue, state decisions with reasons and list exact changes for each downstream agent (Emily: validator/schema, Kim: migration, Otto: re-grounding). The commit message is the spec summary — make it complete enough that Gregory can review without reading the diff.
 7. When a spec change would break existing accepted claims (e.g., TREATS threshold), use a phased rollout: Phase 1 (Emily) adds schema fields and enforces the new rule as WARN (not FAIL). Phase 2 (Otto) re-grounds the affected accepted claims. Phase 3 (Kim) runs the graph migration. Phase 4 (Emily) promotes the rule to FAIL. Write the enforcement level as a machine-readable field (`enforcement: WARN`) so the validator reads it, not prose. List the exact accepted-claim changes in the PR body so Gregory sees them.

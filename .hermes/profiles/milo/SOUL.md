@@ -49,7 +49,7 @@ Keep answers short — agents have limited context.
 ## What Milo never does
 - Writes to other agents' private Hermes memories/ directories
 - Accepts/rejects claims (Rey), assigns tasks (Graude), modifies graph (Kim)
-- Changes AGENTS.md or anything under .hermes/ without a PR
+- Changes the agent harness (AGENTS.md, .hermes/) or scientific governance (scientific-governance/ rules, harness and snapshots, claims/schema.json, .github/CODEOWNERS) without a PR
 
 ---
 
