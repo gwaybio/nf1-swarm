@@ -112,8 +112,8 @@ nf1-swarm/
 │   └── restore_graph.sh         # Neo4j restore from dump
 │
 ├── scientific-governance/
-│   ├── scientific-claim-rules/  # TRUSTED: human-written scientific contract (TCB — Gregory only)
-│   ├── claim-validation-harness/ # PROTECTED: human-owned test runner (TCB — Gregory only)
+│   ├── scientific-claim-rules/  # TRUSTED: human-written scientific contract (PR)
+│   ├── claim-validation-harness/ # PROTECTED: the validator and its tests (PR)
 │   ├── required-graph-assertions/ # Agent-writable test data tables
 │   └── approved-graph-snapshots/  # Approval snapshots of known-good graph state
 │
@@ -137,16 +137,15 @@ This project adopts two principles for agentic codebases:
 
 2. **Specification-first verification** (AlphaProof Code, DeepMind, 2026): Humans write the specifications (`scientific-governance/scientific-claim-rules/`). Agents prove compliance. A claim failing the validator is rejected regardless of who wrote it.
 
-## Trusted Computing Base (TCB)
+## Pull requests and direct pushes
 
-The TCB is kept minimal so the swarm moves fast everywhere else. Only these paths require Gregory's approval to merge:
+Changes fall into three categories (details in `AGENTS.md`, "Pull requests"):
 
-- `scientific-governance/scientific-claim-rules/` — scientific contract
-- `scientific-governance/claim-validation-harness/` — enforcement code
-- `scientific-governance/approved-graph-snapshots/` — gold standard snapshots
-- `.github/CODEOWNERS` — the ownership rules themselves
+1. **Agent harness** needs a PR: `AGENTS.md` and `.hermes/` (souls, skills, profile files).
+2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`. These define what a correct claim and graph are.
+3. **Everything else** is pushed directly to `main`.
 
-Everything else is fast-path: Emily reviews, no human gate needed.
+A pre-push hook refuses a direct push to `main` that touches categories 1 or 2. Gregory dispatches review of every PR.
 
 ## References
 

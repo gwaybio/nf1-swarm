@@ -70,7 +70,7 @@ The solution: move the contract into *data*, not code.
 
 - **`scientific-governance/scientific-claim-rules/`** — TRUSTED. Human-written YAML specs. Only Rey or Gregory may modify.
 - **`scientific-governance/required-graph-assertions/`** — TEST DATA. Agents add rows to CSV/YAML tables.
-- **`scientific-governance/claim-validation-harness/`** — PROTECTED. Human-owned Python test runner. CODEOWNERS-enforced.
+- **`scientific-governance/claim-validation-harness/`** — PROTECTED. The validator and its tests. Changes need a PR.
 - **`scientific-governance/approved-graph-snapshots/`** — APPROVAL SNAPSHOTS. Require explicit human approval to change.
 
 ### 2. Specification-first verification (AlphaProof Code, DeepMind, 2026)
@@ -78,7 +78,7 @@ The solution: move the contract into *data*, not code.
 Humans write the *specification* (what correctness means). Agents write claims that must comply.
 Claims failing the validator are rejected regardless of who wrote them.
 
-Trusted computing base:
+The specifications (the core of scientific governance):
 - `scientific-governance/scientific-claim-rules/claim_contract.yaml`
 - `scientific-governance/scientific-claim-rules/evidence_rubric.yaml`
 - `scientific-governance/scientific-claim-rules/edge_constraints.yaml`
@@ -86,7 +86,7 @@ Trusted computing base:
 
 ### Guard rails
 
-- `scientific-governance/claim-validation-harness/` and `scientific-governance/scientific-claim-rules/` are CODEOWNERS-protected
+- Changes to `scientific-governance/` (rules, harness, snapshots) and `claims/schema.json` need a PR; the pre-push hook refuses a direct push to `main`
 - CI (`ci.yml`) runs `claim_validator.py` and `approval_checker.py` on every push to `main` and on manual dispatch; `daily-health.yml` re-runs them daily. There is currently **no pull-request-time validation gate** (the only PR-triggered workflow is the Discord notification), so run `scientific-governance/claim-validation-harness/run_tests.sh` locally before opening a PR
 - Agents write test DATA (new CSV rows, new YAML blocks) — never harness code
 

@@ -1,11 +1,11 @@
 # nf1-swarm — Agent Context
 
-This file is auto-loaded by Hermes agents when working in this directory.
+Hermes does not load this file automatically; read it at the start of a session.
 
 ## Repo
 - Path: `~/repos/nf1-swarm`
 - GitHub: `https://github.com/gwaybio/nf1-swarm`
-- Branch: `main` (direct push, no PRs)
+- Branch: `main`. Push directly, except changes to the agent harness (`AGENTS.md`, `.hermes/`) and scientific governance, which need a PR (see `AGENTS.md`, "Pull requests")
 
 ## Knowledge graph
 - Neo4j Community 5.26 with APOC + GDS

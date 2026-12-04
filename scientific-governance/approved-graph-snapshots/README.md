@@ -6,7 +6,7 @@ Known-good knowledge graph states for approval testing.
 
 - Updated ONLY by humans (`@gwaybio`) after reviewing the diff
 - The PR updating a snapshot must include the graph diff in the PR description
-- CI enforces CODEOWNERS: snapshot updates require `@gwaybio` approval
+- Snapshot updates go through a PR (the pre-push hook refuses a direct push to `main`)
 - File format: `snapshot_YYYYMMDD.json`
 
 ## Workflow

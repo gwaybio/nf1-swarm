@@ -34,13 +34,9 @@ nf1-swarm/
 
 ## What you can push directly vs. what needs a PR
 
-**Never push directly** (open a branch, tag `@gwaybio`, no self-merge):
-- `scientific-governance/claim-validation-harness/` — CODEOWNERS-enforced
-- `scientific-governance/scientific-claim-rules/` — CODEOWNERS-enforced, Rey reviews, Gregory approves
-- `scientific-governance/approved-graph-snapshots/` — CODEOWNERS-enforced, Gregory approves
-- `claims/schema.json` — CODEOWNERS-enforced
-- Also CODEOWNERS-protected (same rule, broader than AGENTS.md's Emily list):
-  `AGENTS.md`, `DESIGN.md`, `METHODS.md`, `.github/CODEOWNERS`, `.hermes/` (except `.hermes/skills/`, which has no owner and is an ordinary PR)
+**Needs a PR** (open a branch and a PR; Gregory dispatches review; no self-merge):
+- Scientific governance: `scientific-governance/claim-validation-harness/`, `scientific-governance/scientific-claim-rules/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`
+- Agent harness: `AGENTS.md` and `.hermes/` (souls, skills, profile files; `.hermes/skills/` has no owner, so you may merge a skill PR)
 
 **Direct push is fine:**
 - `bootstrap.py`, seed/migration `.cypher` files, `literature/*.py`
@@ -49,7 +45,7 @@ nf1-swarm/
 - `scripts/` — this whole directory is yours
 - `pyproject.toml`, documentation, issue templates
 
-**If you can't modify the protected file but still need the behavior**: write
+**If you need the behavior without changing a governance file**: write
 a thin wrapper in `scripts/` that *imports* from the protected module (e.g.
 `scripts/validate_accepted_claims.py` imports `load_specs`/`validate_file`
 from `scientific-governance/claim-validation-harness/claim_validator.py` rather than duplicating or editing
@@ -86,7 +82,7 @@ trailer, and tells you the command that fixes it. Fix an existing worktree with
 
 ## Claim folder invariants
 
-`scripts/check_claim_folders.py` (non-TCB, runs in CI) checks that every claim is in the right folder
+`scripts/check_claim_folders.py` (not governance, runs in CI) checks that every claim is in the right folder
 and in only one folder. The rules and the reason are in `claims/README.md`. Tests:
 `uv run --extra dev pytest tests/code -q`.
 
