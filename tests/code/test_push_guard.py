@@ -25,14 +25,15 @@ def origin_ref(sb, ref):
     return p.stdout.strip() or None
 
 
-def raw_worktree(sb, branch="otto/phase2"):
+def raw_worktree(sb, branch="otto/phase2", filename="AGENTS.md"):
     """A branch cut exactly like Otto's: plain `git worktree add -b`, upstream origin/main."""
     env = sb.env_for("otto")
     wt = sb.root / "raw-otto"
     sb.run(["git", "worktree", "add", "-q", "-b", branch, str(wt), "origin/main"], cwd=sb.shared, env=env)
     sb.run(["git", "config", "user.name", "Otto (nf1-swarm)"], cwd=wt, env=env)
     sb.run(["git", "config", "user.email", "otto@nf1-swarm.bot"], cwd=wt, env=env)
-    (wt / "change.txt").write_text("accepted-claim edit\n")
+    (wt / filename).parent.mkdir(parents=True, exist_ok=True)
+    (wt / filename).write_text("accepted-claim edit\n")
     sb.run(["git", "add", "-A"], cwd=wt, env=env)
     sb.run(["git", "commit", "-q", "-m", "change", "--no-verify"], cwd=wt, env=env)
     return wt, env
@@ -119,6 +120,33 @@ def test_the_hook_refuses_every_push_that_would_update_or_delete_main(sb, args):
     p = push(sb, wt, env, *args)
     assert p.returncode != 0 and "would update main" in p.stderr, p.stderr
     assert origin_ref(sb, "refs/heads/main") == before
+
+
+def test_an_ordinary_change_may_be_pushed_to_main(sb):
+    install(sb)
+    wt, env = raw_worktree(sb, filename="claims/pending/x.json")
+    before = origin_ref(sb, "refs/heads/main")
+    assert push(sb, wt, env, "origin", "HEAD:main").returncode == 0
+    assert origin_ref(sb, "refs/heads/main") != before
+
+
+@pytest.mark.parametrize("filename", [".hermes/skills/x/SKILL.md", ".hermes/profiles/dirk/SOUL.md"])
+def test_any_agent_harness_path_is_refused(sb, filename):
+    install(sb)
+    wt, env = raw_worktree(sb, filename=filename)
+    before = origin_ref(sb, "refs/heads/main")
+    p = push(sb, wt, env, "origin", "HEAD:main")
+    assert p.returncode != 0 and "agent harness" in p.stderr, p.stderr
+    assert origin_ref(sb, "refs/heads/main") == before
+
+
+def test_a_push_mixing_harness_and_other_files_is_refused(sb):
+    install(sb)
+    wt, env = raw_worktree(sb, filename="claims/pending/x.json")
+    (wt / "AGENTS.md").write_text("rule\n")
+    sb.run(["git", "add", "-A"], cwd=wt, env=env)
+    sb.run(["git", "commit", "-q", "-m", "more", "--no-verify"], cwd=wt, env=env)
+    assert push(sb, wt, env, "origin", "HEAD:main").returncode != 0
 
 
 def test_the_bare_push_is_refused_too(sb):

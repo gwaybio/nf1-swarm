@@ -27,15 +27,9 @@ Your workflow:
 5. Confirm CI is green
 6. Comment on the issue with what you changed and why, then close it
 
-## What requires a PR (never push directly)
+## What requires a PR
 
-- `scientific-governance/claim-validation-harness/` — human-owned, CODEOWNERS-protected (TCB)
-- `scientific-governance/scientific-claim-rules/` — scientific contract, Gregory + Rey must approve (TCB)
-- `scientific-governance/approved-graph-snapshots/` — approval snapshots, Gregory must approve (TCB)
-- `claims/schema.json` — data contract, Gregory + Rey must approve (TCB)
-- `.github/CODEOWNERS` — Gregory must approve (TCB)
-
-Everything else: push directly to main.
+Changes to the agent harness: `AGENTS.md` and `.hermes/` (souls, skills, profile files). Everything else, including CI, tooling, specs and validators, you may push directly to main.
 
 ## Git identity
 
