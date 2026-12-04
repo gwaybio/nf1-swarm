@@ -67,6 +67,10 @@ small, and builds an index. Cite sources when asked; do not assert it from memor
   edited in the shared checkout, which is what stranded edits for days. `hermes curator lock <skill>`
   stops agent edits while leaving it readable; `hermes curator adopt <skill>` hands an unmarked
   profile skill to the Curator.
+- Agent skills therefore load through `skills.create_dir` (set per profile with `hermes -p <a> config set
+  skills.create_dir <path>`, which keeps comments) pointing at the agent's own folder in the long-lived
+  agent-skills worktree. Remove any same-named local copy from the profile when moving a skill into the
+  repo: the local one shadows the repo one. Role skills are read-only by convention (soul rule), not by lock.
 - Gregory's skill design (decided): split the shared extraction skill by role (each soul says what its
   role skill is and when to load it), which makes the generic skill redundant; each agent also keeps a
   personal skill holding more than the role skill; Milo's nightly pass proposes promoting reusable
@@ -87,6 +91,18 @@ small, and builds an index. Cite sources when asked; do not assert it from memor
   secret-looking text, fullness) plus a model pass for contradictions. It should report per agent, not edit:
   Milo never writes to another agent's memory, and two writers compound each other's entries.
 
+## Testing Hermes behaviour without touching real profiles
+
+- `hermes profile create <name> --clone-from <agent> --no-alias` (`--no-skills` conflicts with clone), then
+  empty its `skills/`, build the cases (links, external dir, plain skill), run `hermes -p <name> curator
+  list-unmanaged | adopt | archive | run --consolidate --sync`, and `hermes profile delete <name> -y` after.
+  `adopt --all-unmanaged` prompts for y; pipe `echo y`. A foreground run moves to background if you send
+  a message; wait on it.
+- To call Hermes Python (`skill_manage`, `atomic_write_text`) outside the CLI, set `HERMES_HOME` and run
+  `uv run --no-project --python python3.14 --with ruamel.yaml --with pyyaml --with python-dotenv python x.py`
+  from `~/.hermes/hermes-agent`; the bundled interpreter lacks those packages.
+- Put test material in a throwaway dir and delete it, the profile and the scripts when done.
+
 ## Scheduled-job failure rules
 
 - `gh` in Actions or cron needs `GH_TOKEN` and explicit `permissions:`; without them it exits non-zero.
@@ -94,7 +110,7 @@ small, and builds an index. Cite sources when asked; do not assert it from memor
   (a briefing said "0 issues" for days). Let it raise so the job fails and alerts.
 
 
-## What the Curator can and cannot do to repo-resident skills (tested 2026-12-04, throwaway profile)
+## What the Curator can and cannot do to repo-resident skills (tested on a throwaway profile)
 - Hermes loads symlinked skill directories, `skills.external_dirs` skills and `skills.create_dir` skills normally, and `skill_manage` writes through to the real file (the link survives).
 - The Curator's scan (`rglob`) does not descend into a symlinked directory, so a linked skill is invisible to its daily staleness and archive pass. It only sees a real directory (a real directory holding a symlinked `SKILL.md` is seen).
 - Skills in `external_dirs` or `create_dir` are read-only to the Curator; its model pass reported "external and not writable" and changed nothing.

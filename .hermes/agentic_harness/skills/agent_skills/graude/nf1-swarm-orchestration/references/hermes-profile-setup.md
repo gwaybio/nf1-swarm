@@ -1,61 +1,23 @@
 # Hermes Profile Management for nf1-swarm
 
-## Safe files to track in git (per agent)
+## What is tracked and how the live profile links to it
 
-| File | Safe? | Notes |
-|------|-------|-------|
-| `SOUL.md` | Yes | Pure text identity, no secrets |
-| `profile.yaml` | Yes | Display name, shape, description |
-| `gitconfig` | Yes | name + email + commit.template only |
-| `config.yaml` | Never | May contain API keys / provider tokens |
-| `state.db*` | Never | Session state |
-| `auth.lock`, `gateway.lock` | Never | Auth state |
-| `memories/`, `sessions/`, `cache/` | Never | Runtime data |
-| `logs/`, `pairing/`, `platforms/` | Never | May contain device tokens |
-| `plugins/`, `plugin-update-checks/` | Never | Extension state |
+Every non-secret profile file is tracked in `.hermes/profiles/<agent>/` and the live file in `~/.hermes/profiles/<agent>/` is a symlink to it:
 
-The `.gitignore` in `nf1-swarm` already blocks all runtime data via
-`.hermes/profiles/*/config.yaml` and similar patterns.
+| File | Live link points to | Why |
+|------|---------------------|-----|
+| `SOUL.md`, `gitconfig` | the shared checkout | written by a human or a PR, read-only for agents |
+| `config.yaml`, `profile.yaml` | the agent-skills worktree | Hermes writes them (`config set`, UI); the nightly PR carries the change to main |
 
-## Secret scan before staging
-
-```bash
-grep -riE "(sk-|api.key|token|password|secret)" .hermes/profiles/<name>/
-```
-
-If this produces any output, do not stage those files.
+Never tracked: `.env` (keys), `auth.lock`, `state.db*`, `memories/`, `sessions/`, `cache/`, `logs/`, `pairing/`, `platforms/`, `plugins/`. `config.yaml` holds only settings that differ from Hermes defaults (Hermes merges defaults under it) and no secrets; `tests/code/test_profiles_tracked.py` fails on a secret-looking value, and `scripts/check_profiles.py` (no argument) reports any live file that is not the right link, a wrong `GIT_CONFIG_GLOBAL`, or a dead `external_dirs` entry.
 
 ## Creating a new agent profile: checklist
 
-1. `mkdir -p /home/gway/.hermes/profiles/<name>`
-2. Copy `config.yaml` from an existing profile as a base (stays local, never committed).
-3. **Patch the model block** — find the `model:` section and set:
-   ```yaml
-   model:
-     default: claude-sonnet-4-6
-     provider: anthropic
-     base_url: https://api.anthropic.com
-   ```
-   The template has BOTH a second `provider:` key at line ~113 AND a second `base_url:` key at line ~117. Comment out or replace BOTH — having duplicates causes the YAML parser to log a warning on every call, the terminal tool to silently break, and the gateway to skip the profile entirely with 'Skipping broken secondary profile'. Verify before saving:
-   ```bash
-   grep -n "^  provider:\|^  base_url:" config.yaml
-   # Must show exactly one of each — both in the model: block
-   ```
-4. Write `SOUL.md` — role, mission, orientation, what requires a PR vs. direct push.
-5. Write `profile.yaml` — description (60 chars max), shape (`blobatar::*`), title.
-6. Write `gitconfig` with `[user]` name/email **and** `[commit] template`:
-   ```ini
-   [user]
-       name = Agentname (nf1-swarm)
-       email = agentname@nf1-swarm.bot
-
-   [commit]
-       template = ~/repos/nf1-swarm/.github/commit_template.txt
-   ```
-7. Copy the three safe files into `~/repos/nf1-swarm/.hermes/profiles/<name>/`.
-8. Run the secret scan above before staging.
-9. The profile must be loaded by the Hermes daemon before `message_agent` can reach the agent.
-10. Keep AGENTS.md, `.hermes/context.md` team table, and `bot_identities.md` consistent with every new agent.
+1. `hermes profile create <name>` (or `mkdir` the profile), then write the four files in the repo under `.hermes/profiles/<name>/`: `SOUL.md`, `profile.yaml`, `gitconfig` (`[user]` name `Name (nf1-swarm)` and email `name@nf1-swarm.bot`, plus `[commit] template = ~/repos/nf1-swarm/.github/commit_template.txt`), and a minimal `config.yaml` with `model` (`default`, `provider`, `base_url` together), `terminal.cwd: /home/gway/repos/nf1-swarm`, `skills.create_dir` ending `.hermes/agentic_harness/skills/agent_skills/<name>`, `curator` settings. Add the name to `AGENTS` in `scripts/check_profiles.py`.
+2. Link the live files: `SOUL.md` and `gitconfig` to the shared checkout, `config.yaml` and `profile.yaml` to the agent-skills worktree; set `GIT_CONFIG_GLOBAL=<profile>/gitconfig` in the profile's `.env`.
+3. Run `uv run python scripts/check_profiles.py` (must print "agree") and the tests.
+4. The profile must be loaded by the Hermes daemon before `message_agent` can reach the agent. A wrong model is the usual cause of "never answered: the request was cancelled".
+5. Keep AGENTS.md, the `.hermes/context.md` team table and the docs diagram consistent with every new agent.
 
 ## First-message troubleshooting
 
