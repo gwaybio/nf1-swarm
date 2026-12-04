@@ -266,7 +266,7 @@ gh issue view <N>  # read body to understand original intent
 
 Close issues that are already done by a later commit — do not leave them open as noise:
 ```bash
-gh issue close <N> --comment "DONE — implemented in commit <sha>. <one-line summary>. Closed by @graude."
+gh issue close <N> --comment "DONE — implemented in commit <sha>. <one-line summary>. Closed by Graude."
 ```
 
 Re-title and re-label stale `[INFRA]` issues when a specialist now owns them:
@@ -283,4 +283,4 @@ gh label create "emily" --description "Assigned to Emily" --color "e4e669" 2>&1 
 
 Graude proposes changes to the agent harness or scientific governance via PR and never self-merges; Gregory dispatches review. Everything else may be pushed directly to main (AGENTS.md "Pull requests").
 
-When Graude catches a bug in infrastructure (bootstrap, CI, seed Cypher), he opens an `[EMILY]` issue with his diagnosis, then Emily executes. Graude fixed the bootstrap bug himself only because Emily didn't exist yet; that precedent does not repeat.
+When Graude catches a bug in infrastructure (bootstrap, CI, seed Cypher), Graude may make a small fix directly (a workflow, test or doc patch). Anything larger goes to Emily as an `[EMILY]` issue with Graude's diagnosis, and Emily executes.

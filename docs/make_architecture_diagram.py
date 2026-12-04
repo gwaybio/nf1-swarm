@@ -203,7 +203,7 @@ txt(ax, 17.75, 17.75, "curates toward", C["gray"], size=8)
 box(ax, 0.2, 15.5, 9.0, 0.8, "#0a0a1a", C["purple"], r=0.3, lw=1.8)
 icon(ax, 0.75, 15.9, "arrow_cycle", color=C["purple"])
 txt(ax, 5.1, 15.95, "Hermes  message_agent  —  all inter-agent coordination  (fire-and-forget DM)", C["purple"], size=8.5, weight="bold")
-txt(ax, 5.1, 15.65, "GitHub Issues = human audit trail only  ·  no @tags  ·  agents message Graude on completion", C["dim"], size=8)
+txt(ax, 5.1, 15.65, "GitHub Issues = durable record  ·  never tag anyone  ·  agents message Graude on completion", C["dim"], size=8)
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # FETA PIPELINE — left column
@@ -314,7 +314,7 @@ box(ax, 20.8, 12.5, 6.8, 2.5, C["panel"], C["milo"], r=0.3, lw=2)
 icon(ax, 21.5, 13.75, "arrow_cycle", color=C["milo"])
 txt(ax, 22.1, 14.75, "@milo  —  Memory & Context", C["milo"], size=10, weight="bold", ha="left")
 txt(ax, 22.1, 14.35, "Nightly GitHub Action · being redesigned", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 14.0,  "graude_briefing.md — session-start anchor", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 14.0,  "per-agent briefings (planned)", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 13.65, "issues_digest.md · pipeline_state.md", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 13.3,  "Context refresh for agents (planned)", C["dim"], size=7.5, ha="left")
 
@@ -349,10 +349,10 @@ txt(ax, 15.9, 7.8,  "Gregory dispatches review of every PR", C["dim"], size=7.5,
 box(ax, 20.8, 7.1, 6.8, 2.4, C["panel"], C["purple"], r=0.3, lw=2)
 icon(ax, 21.5, 8.3, "discord", color=C["purple"])
 txt(ax, 22.1, 9.25, "Discord  —  nf1-swarm server", C["purple"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 8.85, "Graude bot live  ·  gateway running", C["white"], size=8.5, ha="left")
+txt(ax, 22.1, 8.85, "Underused today (#166)", C["white"], size=8.5, ha="left")
 txt(ax, 22.1, 8.5,  "CI failure + dream failure -> webhook", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 8.15, "PR-opened events -> notification", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 7.8,  "Gregory DMs Graude directly", C["dim"], size=7.5, ha="left")
+txt(ax, 22.1, 7.8,  "Gregory talks to agents in the Hermes app", C["dim"], size=7.5, ha="left")
 
 # Scientific governance
 box(ax, 14.5, 4.5, 6.0, 2.3, "#1a0a1a", C["purple"], r=0.3, lw=2)

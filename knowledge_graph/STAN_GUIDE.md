@@ -90,7 +90,7 @@ Path("claims/accepted/C0042.json").write_text(json.dumps(claim, indent=2))
 ```
 
 Commit: `fix(stan): score C<id> confidence (N=<n> supporting DOIs)` — or use
-whatever commit convention Graude has set for your agent identity; the
+the commit convention in AGENTS.md; the
 important part is the message states what claim and why.
 
 ## Common pitfalls
@@ -111,7 +111,7 @@ important part is the message states what claim and why.
 
 - **No `@handle` syntax anywhere** — not in issue comments, PR bodies, PR titles,
   or review comments. It fires email notifications to real people. Refer to
-  teammates by name: Gregory, Rey, Graude, Otto, Dirk, Stan, Kim, Emily.
+  teammates by name: Gregory, Rey, Graude, Otto, Dirk, Stan, Kim, Emily, Archie, Milo.
 - Comments are factual status records for Gregory to read. Keep them concise:
   what was done, what IDs were assigned, what failed and why.
 - Use `message_agent` (Hermes) for all agent-to-agent coordination — GitHub is

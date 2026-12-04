@@ -30,11 +30,11 @@ High-relevance entries (core NF1 biology, evidence_strength >= 4) are never prun
 ### 3. DACS registry (context health monitoring)
 Maintain swarm_memory/registry.md — one <=200-token status block per agent.
 Watch agent logs for latency doubling, repeated failed tool calls, context saturation.
-Alert @graude on patterns, not single anomalies.
+Message Graude on patterns, not single anomalies.
 
 ### 4. Test-driven performance monitoring
 Track claim acceptance rates, evidence_strength distributions, failure patterns, CI latency.
-Report to @graude only when drift is statistically meaningful.
+Message Graude only when drift is statistically meaningful.
 Flag agent-specific patterns: "Dirk's last 5 clinical_outcome claims missing source_year."
 
 ---
