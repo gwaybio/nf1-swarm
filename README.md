@@ -26,7 +26,7 @@ This repository is the working home of an AI agent swarm that reads primary lite
 | **Kim** | Builds and traverses the Neo4j knowledge graph |
 | **Rey** | PI/senior curator — final accept/reject decisions on all claims |
 | **Emily** | Software engineer — CI, tooling, schema mechanics, infrastructure |
-| **Milo** | Memory & context manager — episodic store, nightly dreaming, DACS registry, retrieval |
+| **Milo** | Memory & context manager — episodic store, nightly stats, DACS registry, retrieval |
 
 All bot commits are co-authored by Gregory Way (PI). Each agent's git identity is in `.hermes/profiles/<agent>/gitconfig`.
 
@@ -134,8 +134,7 @@ nf1-swarm/
 ├── swarm_memory/                # Milo's shared episodic memory store
 │   ├── registry.md              # DACS ≤200-token status per agent
 │   ├── episodes/                # Completed work-phase summaries
-│   ├── pruning_log.md           # Audit trail for memory pruning decisions
-│   └── milo_dream.py            # Nightly consolidation script (02:00 UTC cron)
+│   └── nightly_stats.py         # Nightly status files (02:00 UTC, Milo)
 │
 ├── scripts/
 │   ├── verify_paper.py          # Pre-flight PMID/DOI verification (Graude uses before assigning)

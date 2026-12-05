@@ -42,7 +42,7 @@ Output: small JSON object (`{"pmid": ..., "status": "done", "issue_number": 23}`
 
 ## Sync strategy
 
-- **Milo nightly dream**: full resync from open GitHub issues + `literature/processed.md`. Consistency backstop.
+- **`scripts/rebuild_db.py`**: full resync from open GitHub issues + `literature/processed.md`; `scripts/lookup.py` runs it when `data/swarm.db` is missing. No scheduled job runs it (the DB is untracked, so a runner's copy would be thrown away).
 - **Agent incremental on commit**: Dirk inserts a `papers` row when fetching (status=queued), marks `done` on commit. `accept_claim()` / `reject_claim()` call a sync helper.
 
 ## reading_queue.json
@@ -62,7 +62,7 @@ Captures review-extracted signals that don't become claims. Prevents polluting `
 
 `status` cycles: `queued` → `assigned` → `extracted`. Graude populates when converting review catalogues to downstream paper-queue issues. Dirk checks this file (and the SQLite DB) before opening any paper-queue issue.
 
-Milo maintains `reading_queue.json` during nightly dream.
+No scheduled job maintains `reading_queue.json`, and the file does not exist in the repo today.
 
 ## Implementation issues
 

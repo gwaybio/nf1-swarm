@@ -42,9 +42,9 @@ For targeted CI/PR event notifications (not the noisy everything-firehose):
 
 1. In Discord: Edit Channel → Integrations → Webhooks → New Webhook → copy URL
 2. In GitHub repo: Settings → Secrets → Actions → New secret: `DISCORD_WEBHOOK_URL`
-3. Add `if: failure()` curl step to CI workflows — see `nightly-dream.yml` and `ci.yml` for the pattern already in the repo.
+3. Add `if: failure()` curl step to CI workflows — see `nightly-stats.yml` and `ci.yml` for the pattern already in the repo.
 
-Events to notify: CI failure, nightly dream failure, PR opened.
+Events to notify: CI failure, nightly stats failure, PR opened.
 Events to skip: every push, every issue comment (too noisy).
 
 ## Which profile runs the Discord gateway?

@@ -1,4 +1,4 @@
-name: Nightly Memory Consolidation (Milo Dream)
+name: Nightly stats (Milo)
 
 on:
   schedule:
@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
 
 jobs:
-  dream:
-    name: Milo offline consolidation
+  nightly-stats:
+    name: Write the swarm status files
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write   # push the memory commit
-      issues: read      # milo_dream.py lists open issues through gh
-      actions: read     # milo_dream.py reads main's CI runs through gh
+      issues: read      # nightly_stats.py lists open issues through gh
+      actions: read     # nightly_stats.py reads main's CI runs through gh
     env:
       GH_TOKEN: ${{ github.token }}   # gh refuses to run in Actions without this
 
@@ -29,21 +29,21 @@ jobs:
       - name: Install dependencies
         run: uv sync
 
-      - name: Run dreaming pass
-        run: uv run python swarm_memory/milo_dream.py
+      - name: Write the status files
+        run: uv run python swarm_memory/nightly_stats.py
 
-      - name: Commit updated memory store
+      - name: Commit the status files
         run: |
           git config user.name "Milo (nf1-swarm)"
           git config user.email "milo@nf1-swarm.bot"
           # Milo writes only to swarm_memory/ — never touches feature branch files.
-          # Push to a dedicated milo/dream branch, then fast-forward merge to main.
+          # Push to a dedicated milo/stats branch, then fast-forward merge to main.
           # This prevents Milo from competing with Emily or other agents on main.
-          BRANCH="milo/dream-$(date -u +%Y-%m-%d)"
+          BRANCH="milo/stats-$(date -u +%Y-%m-%d)"
           git checkout -b "$BRANCH"
           git add swarm_memory/
           git diff --cached --quiet && echo "No changes to commit" && git checkout main && exit 0
-          git commit -m "chore(milo): nightly dream consolidation $(date -u +%Y-%m-%d)
+          git commit -m "chore(milo): nightly stats $(date -u +%Y-%m-%d)
 
           Co-authored-by: Gregory Way <gregory.way@gmail.com>"
           git push origin "$BRANCH"
@@ -53,16 +53,15 @@ jobs:
           git push origin main
           git push origin --delete "$BRANCH"
 
-      - name: Post dream summary
+      - name: Post summary
         if: always()
         run: |
-          echo "## Milo Dream Report" >> $GITHUB_STEP_SUMMARY
+          echo "## Nightly stats" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "| Metric | Value |" >> $GITHUB_STEP_SUMMARY
           echo "|--------|-------|" >> $GITHUB_STEP_SUMMARY
           echo "| Accepted claims | $(find claims/accepted -name '*.json' | wc -l) |" >> $GITHUB_STEP_SUMMARY
           echo "| Pending claims | $(find claims/pending -name '*.json' | wc -l) |" >> $GITHUB_STEP_SUMMARY
-          echo "| Episodes | $(find swarm_memory/episodes -name '*.md' 2>/dev/null | wc -l) |" >> $GITHUB_STEP_SUMMARY
 
       - name: Notify Discord on failure
         if: failure()
@@ -72,4 +71,4 @@ jobs:
         run: |
           curl -s -X POST "$WEBHOOK" \
             -H 'Content-Type: application/json' \
-            -d "{\"content\": \"Nightly dream (Milo) failed — memory consolidation broken\nRun: ${RUN_URL}\"}"
+            -d "{\"content\": \"Nightly stats (Milo) failed\nRun: ${RUN_URL}\"}"

@@ -1,4 +1,4 @@
-"""milo_dream must fail loudly when gh fails: a swallowed failure once gave a briefing with
+"""nightly_stats must fail loudly when gh fails: a swallowed failure once gave a briefing with
 '0 issues' for days (GH_TOKEN never set in Actions)."""
 import subprocess
 import sys
@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "swarm_memory"))
-import milo_dream as md  # noqa: E402
+import nightly_stats as md  # noqa: E402
 
 
 def fake_run(returncode, stdout="", stderr=""):

@@ -102,7 +102,7 @@ def sb(tmp_path):
 # ---- the two-worktree test Graude asked for --------------------------------------------
 def test_two_worktrees_commit_alternately_with_the_right_author_each_time(sb):
     sb.new_worktree("emily", "feat/emily-x")
-    sb.new_worktree("milo", "milo/dream-1")
+    sb.new_worktree("milo", "milo/stats-1")
     e, m = sb.wt("emily"), sb.wt("milo")
 
     order = [(e, "emily"), (m, "milo"), (e, "emily"), (m, "milo"), (e, "emily"), (m, "milo")]

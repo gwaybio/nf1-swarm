@@ -12,7 +12,7 @@ tells it where to look things up, so no agent burns context catching up.
 | `session_search`, `git log` | history | n/a | n/a |
 
 Neither the Curator nor the script corrects notes against ground truth, shrinks a
-running session, or tells agents where to look. Do not describe either as "dreaming".
+running session, or tells agents where to look. Do not call either "dreaming" (not built; scope in #176).
 The literature meaning of dreaming: a model reviews transcripts and memory notes
 offline, corrects wrong notes against the transcript, keeps the always-loaded layer
 small, and builds an index. Cite sources when asked; do not assert it from memory.
@@ -74,22 +74,13 @@ small, and builds an index. Cite sources when asked; do not assert it from memor
 - Gregory's skill design (decided): split the shared extraction skill by role (each soul says what its
   role skill is and when to load it), which makes the generic skill redundant; each agent also keeps a
   personal skill holding more than the role skill; Milo's nightly pass proposes promoting reusable
-  personal lessons into role skills; skills must live in the repo and dreaming must improve them.
+  personal lessons into role skills; skills must live in the repo and Milo's later consolidation (dreaming, #176) must improve them.
   Open mechanics: repo skills are PR-only and Curator-proof, so improvement goes through Milo and PRs;
   a mirror of profile skills under `.hermes/` is itself a PR category.
 
-## Gregory's nightly-refresh design (decided parts)
+## Dreaming (not built)
 
-- It is a context refresh, a "dream": a global overview (repo and swarm state) plus a per-agent recap
-  (that agent's open issues, recent work, what it waits on). Milo reads every file; each other agent
-  reads the global file and its own.
-- Also wanted: a daily summary of changes to main with flags for possible problems, surfaced at
-  session start; a memory check for redundant or conflicting entries (report only).
-- Undecided: host (Hermes cron vs GitHub), whether output is committed, how agents are made to load it
-  (a soul line is the only verified route; lifecycle hooks unverified), model pass or not, name.
-- A memory check fits the nightly job: mechanical (duplicates of AGENTS.md or soul text, stale references,
-  secret-looking text, fullness) plus a model pass for contradictions. It should report per agent, not edit:
-  Milo never writes to another agent's memory, and two writers compound each other's entries.
+Gregory's decided parts, the purposes and the open questions are in #176. Do not describe dreaming as running or build any of it without his go.
 
 ## Testing Hermes behaviour without touching real profiles
 

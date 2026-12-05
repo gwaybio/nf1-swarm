@@ -1,31 +1,30 @@
 """
-milo_dream.py — Nightly offline memory consolidation for the nf1-swarm.
+nightly_stats.py — Milo's nightly status files for the nf1-swarm (no model).
 
-Runs at 02:00 UTC via GitHub Actions cron (daily-dream.yml).
-Four phases: merge → score → prune → rebuild.
+Runs at 02:00 UTC via .github/workflows/nightly-stats.yml. Writes, from git, `gh` and the
+claim files:
 
-Scoring function (Park et al. 2023, adapted):
-    I(m, t) = α·R(m,t) + β·F(m) + γ·S(m)
+    swarm_memory/registry.md             last commit and health per agent
+    swarm_memory/pipeline_state.md       claim counts, paper queue, open issues per agent
+    swarm_memory/issues_digest.md        one line per open issue
+    swarm_memory/graude_briefing.md      recommended next action and main CI state
+    swarm_memory/performance/claim_quality.json
 
-    R = recency   (1.0 for today, decays by 0.1/day, floor 0.0)
-    F = frequency (access/reference count, normalized 0–1)
-    S = semantic relevance (NF1-core proximity: 1.0 for gene/protein/pathway
-                            claims with evidence_strength>=4, else 0.3)
-
-Entries scoring below PRUNE_THRESHOLD are logged to pruning_log.md.
-Nothing is deleted without an audit trail entry.
+Nothing here is loaded into an agent's context; the files are for Gregory and Graude to read.
+A failed `gh` call raises, so the workflow fails instead of writing empty files.
 """
 import json
 import subprocess
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import update_stats  # noqa: E402  (one definition of "papers processed")
+
 SWARM_MEM = REPO_ROOT / "swarm_memory"
-EPISODES_DIR = SWARM_MEM / "episodes"
 REGISTRY_PATH = SWARM_MEM / "registry.md"
-PRUNING_LOG = SWARM_MEM / "pruning_log.md"
 ISSUES_DIGEST = SWARM_MEM / "issues_digest.md"
 PIPELINE_STATE = SWARM_MEM / "pipeline_state.md"
 GRAUDE_BRIEFING = SWARM_MEM / "graude_briefing.md"
@@ -33,46 +32,9 @@ PERFORMANCE_DIR = SWARM_MEM / "performance"
 CLAIMS_ACCEPTED = REPO_ROOT / "claims" / "accepted"
 CLAIMS_PENDING = REPO_ROOT / "claims" / "pending"
 CLAIMS_REJECTED = REPO_ROOT / "claims" / "rejected"
-PROCESSED_MD = REPO_ROOT / "literature" / "processed.md"
-QUEUE_MD = REPO_ROOT / "literature" / "queue.md"
 
-PRUNE_THRESHOLD = 0.25  # entries below this score are flagged (not deleted)
-ALPHA, BETA, GAMMA = 0.3, 0.3, 0.4  # recency, frequency, semantic weights
 
 AGENTS = ["graude", "dirk", "otto", "archie", "stan", "kim", "rey", "emily", "milo"]
-
-
-# ── Scoring ───────────────────────────────────────────────────────────────────
-
-def recency_score(mtime_epoch: float) -> float:
-    """Linear decay: 1.0 today → 0.0 at 10 days old."""
-    now = datetime.now(timezone.utc).timestamp()
-    days_old = (now - mtime_epoch) / 86400
-    return max(0.0, 1.0 - days_old * 0.1)
-
-
-def frequency_score(path: Path, git_log: str) -> float:
-    """Rough frequency: how many times is this file referenced in git log."""
-    name = path.name
-    count = git_log.count(name)
-    return min(1.0, count / 10.0)  # normalize: 10+ refs = 1.0
-
-
-def semantic_score(path: Path) -> float:
-    """High relevance for core NF1 biology episodes and high-strength claims."""
-    text = path.read_text(errors="replace").lower()
-    core_terms = ["nf1", "neurofibromin", "ras/mapk", "evidence_strength: 5",
-                  "evidence_strength: 4", "selumetinib", "encodes", "inhibits"]
-    hits = sum(1 for t in core_terms if t in text)
-    return min(1.0, hits / 3.0)
-
-
-def importance_score(path: Path, git_log: str) -> float:
-    mtime = path.stat().st_mtime
-    r = recency_score(mtime)
-    f = frequency_score(path, git_log)
-    s = semantic_score(path)
-    return ALPHA * r + BETA * f + GAMMA * s
 
 
 # ── Git helpers ───────────────────────────────────────────────────────────────
@@ -97,55 +59,7 @@ def count_claims(directory: Path) -> int:
     return len(list(directory.glob("*.json"))) if directory.exists() else 0
 
 
-# ── Phase 1: Merge (deduplicate episodes) ─────────────────────────────────────
-
-def phase_merge() -> int:
-    """Remove exact-duplicate episode files (same content, different names)."""
-    seen = {}
-    removed = 0
-    for f in sorted(EPISODES_DIR.glob("*.md")):
-        content = f.read_text(errors="replace")
-        if content in seen:
-            print(f"  MERGE  duplicate: {f.name} == {seen[content]}")
-            removed += 1
-            # Log before action
-            _log_pruning(f, 0.0, f"exact duplicate of {seen[content]}", "merged")
-            f.unlink()
-        else:
-            seen[content] = f.name
-    return removed
-
-
-# ── Phase 2: Score ────────────────────────────────────────────────────────────
-
-def phase_score(git_log: str) -> dict[Path, float]:
-    scores = {}
-    for f in sorted(EPISODES_DIR.glob("*.md")):
-        scores[f] = importance_score(f, git_log)
-        print(f"  SCORE  {f.name}: {scores[f]:.3f}")
-    return scores
-
-
-# ── Phase 3: Prune ────────────────────────────────────────────────────────────
-
-def phase_prune(scores: dict[Path, float]) -> int:
-    flagged = 0
-    for path, score in scores.items():
-        if score < PRUNE_THRESHOLD:
-            print(f"  FLAG   {path.name} (score={score:.3f} < {PRUNE_THRESHOLD})")
-            _log_pruning(path, score, "below importance threshold", "flagged-for-review")
-            flagged += 1
-    return flagged
-
-
-def _log_pruning(path: Path, score: float, reason: str, action: str):
-    now = datetime.now(timezone.utc).isoformat()
-    entry = f"\n{now} | {path.name} | score={score:.3f} | {reason} | {action}"
-    with open(PRUNING_LOG, "a") as f:
-        f.write(entry)
-
-
-# ── Phase 4: Rebuild registry ─────────────────────────────────────────────────
+# ── Registry ─────────────────────────────────────────────────
 
 def phase_rebuild():
     """Rewrite registry.md with current per-agent status from git + claims."""
@@ -154,7 +68,7 @@ def phase_rebuild():
     accepted = count_claims(CLAIMS_ACCEPTED)
 
     lines = [f"# Swarm Agent Registry\n",
-             f"Maintained by Milo. Last dream: {now}\n",
+             f"Maintained by Milo. Last updated: {now}\n",
              f"Graph: {accepted} accepted claims, {pending} pending.\n",
              "---\n"]
 
@@ -163,7 +77,7 @@ def phase_rebuild():
         last_task = recent[0] if recent else "(none yet)"
         log_path = Path(f"/home/gway/.hermes/profiles/{agent}/logs/agent.log")
         health = _check_latency_health(log_path, agent)
-        lines.append(f"## @{agent}\n")
+        lines.append(f"## {agent}\n")
         lines.append(f"Last commit: {last_task}\n")
         lines.append(f"Context health: {health}\n\n")
 
@@ -490,14 +404,8 @@ def phase_briefings():
     paper_issues = [i for i in issues if any(lb["name"] == "paper" for lb in i.get("labels", []))]
     blocked = sum(1 for i in paper_issues if _is_truly_blocked(i))
 
-    # Literature queue
-    papers_processed = 0
-    if PROCESSED_MD.exists():
-        content = PROCESSED_MD.read_text(errors="replace")
-        # Count non-header, non-empty rows in the table
-        papers_processed = sum(1 for ln in content.splitlines()
-                               if ln.strip().startswith("|") and "---" not in ln
-                               and "Paper" not in ln and ln.strip() != "|")
+    # Papers processed: the same definition as the README stats block
+    papers_processed = update_stats.unique_papers(update_stats.load_all_claims())
 
     p_lines = [
         "# Pipeline State\n",
@@ -559,30 +467,14 @@ def update_performance():
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main():
-    print(f"\n=== Milo dreaming — {datetime.now(timezone.utc).isoformat()} ===\n")
-    EPISODES_DIR.mkdir(parents=True, exist_ok=True)
-
-    git_log = git_log_oneline()
-
-    print("Phase 1: Merge")
-    merged = phase_merge()
-
-    print("\nPhase 2: Score")
-    scores = phase_score(git_log)
-
-    print("\nPhase 3: Prune")
-    flagged = phase_prune(scores)
-
-    print("\nPhase 4: Rebuild")
+    print(f"\n=== Nightly stats — {datetime.now(timezone.utc).isoformat()} ===\n")
+    print("Registry")
     phase_rebuild()
-
-    print("\nPhase 5: Briefings")
+    print("\nBriefings")
     phase_briefings()
-
-    print("\nPerformance update")
+    print("\nPerformance")
     update_performance()
-
-    print(f"\n=== Dream complete: {merged} merged, {flagged} flagged for review ===\n")
+    print("\n=== Nightly stats complete ===\n")
     return 0
 
 

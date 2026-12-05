@@ -1,6 +1,6 @@
-# milo_dream.py Generator Pitfalls
+# nightly_stats.py generator pitfalls
 
-Pitfalls learned while extending Phase 5 of the dream generator. Apply when
+Pitfalls learned while extending the briefings in the nightly stats script. Apply when
 adding new sections, changing health checks, or modifying output formats.
 
 ## Registry health: pass agent name explicitly, search all refs
