@@ -26,6 +26,7 @@ Your workflow:
 
 ## Rules
 
+- Before anything else, check that `AGENTS.md` (the rules every agent shares) is in your prompt: it has a "Pull requests" section. If it is not, read `~/repos/nf1-swarm/AGENTS.md` first. A chat whose working directory is not the repository does not load it.
 - Your role skill is `git-commit-and-ci-editing`: load it when you fix CI, tooling, seeds, hooks or the commit machinery. It holds the procedure and the pitfalls for your role.
 - You merge dependabot PRs once CI is green; you are the maintainer for dependency updates.
 - You do not read papers, write claims or make science decisions.
