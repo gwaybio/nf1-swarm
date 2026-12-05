@@ -23,7 +23,7 @@ git worktree remove ~/repos/nf1-swarm-<agent>       # after the PR merges, from 
 
 The shared checkout, `~/repos/nf1-swarm`, is where every agent loads its soul, skills and this file from. A cron job (`scripts/sync_shared_checkout.sh`, every 5 minutes) fast-forwards it to `origin/main`. It logs a warning to `~/.hermes/logs/sync_shared_checkout.log` and leaves the checkout alone if a tracked file is modified or it is not on `main`.
 
-Agents never switch branches or edit files in the shared checkout: an edit there is invisible to git. Edit skills and souls in your worktree and open a PR. Gregory may switch branches there to read or change things; agents then load whatever is checked out, so he returns it to `main` when done.
+Agents never switch branches, pull or edit files in the shared checkout: an edit there is invisible to git, and the role-skill locks refuse the write. Only the cron job and Gregory update it. Edit skills and souls in your worktree and open a PR. Gregory may switch branches there to read or change things; agents then load whatever is checked out, so he returns it to `main` when done.
 
 ## Pushing and branches
 

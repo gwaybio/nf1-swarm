@@ -61,7 +61,7 @@ Categories are in AGENTS.md. Open the PR with what changed and why; Gregory disp
 - Two spec branches that bump the same version number collide: tell the second author which version to use.
 - Stacked PRs, rewriting main (only on Gregory's explicit go) and cleaning a drifted checkout: `references/pr-and-git-hygiene.md`.
 - Never `git checkout -B <name>` onto a branch another worktree holds (Gregory's checkout included): the pointer moves and that worktree shows phantom modifications. Commit from a differently named local branch and push `<local>:<remote>`.
-- The shared checkout is the live directory for every agent's soul, role skill and AGENTS.md (`scripts/sync_shared_checkout.sh` keeps it at main). While Gregory has it on another branch, agents load that branch's unmerged files; say so.
+- The shared checkout is the live directory for every agent's soul, role skill and AGENTS.md. `scripts/sync_shared_checkout.sh` (cron) keeps it at main, and only that job and Gregory update it: the role-skill locks make an agent's `git pull` there fail. While Gregory has it on another branch the cron skips it and agents load that branch's unmerged files, so ask him to pull after a merge and say so.
 
 ## Context
 
