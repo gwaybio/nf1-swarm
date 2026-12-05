@@ -27,7 +27,7 @@ AGENTS = ["graude", "dirk", "otto", "archie", "stan", "kim", "rey", "emily", "mi
 SECRET = re.compile(r"(api[_-]?key|token|secret|password|bearer)\s*:\s*['\"]?[A-Za-z0-9_\-]{12,}|sk-[A-Za-z0-9]{10,}|ghp_[A-Za-z0-9]{10,}|xox[bp]-", re.I)
 HARNESS = ".hermes/agentic_harness/skills"
 # Settings that may differ between agents; everything else in config.yaml must be identical for all nine.
-MAY_DIFFER = {"model.default", "skills.external_dirs", "skills.create_dir", "browser.use_real_profile"}
+MAY_DIFFER = {"model.default", "skills.create_dir", "browser.use_real_profile"}
 READ_ONLY = ("SOUL.md", "gitconfig")        # come from the shared checkout
 WRITABLE = ("config.yaml", "profile.yaml")  # come from the agent-skills worktree
 
@@ -59,8 +59,8 @@ def repo_problems(repo: Path = REPO) -> list[str]:
         if not cd.endswith(f"{HARNESS}/agent_skills/{a}"):
             out.append(f"{a}: skills.create_dir must end with {HARNESS}/agent_skills/{a} (got {cd or 'unset'})")
         ext = [str(e) for e in skills.get("external_dirs") or []]
-        if len(ext) != 1 or not ext[0].endswith(f"{HARNESS}/role_skills/{a}"):
-            out.append(f"{a}: skills.external_dirs must be exactly [<shared checkout>/{HARNESS}/role_skills/{a}] (got {ext})")
+        if len(ext) != 1 or not ext[0].endswith(f"{HARNESS}/role_skills"):
+            out.append(f"{a}: skills.external_dirs must be exactly [<shared checkout>/{HARNESS}/role_skills] so every agent can read every role skill (got {ext})")
         if not list((repo / HARNESS / "role_skills" / a).glob("*/SKILL.md")):
             out.append(f"{a}: no role skill under {HARNESS}/role_skills/{a}/")
         if (d / "gitconfig").is_file():

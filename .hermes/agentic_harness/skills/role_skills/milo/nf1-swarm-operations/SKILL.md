@@ -1,6 +1,6 @@
 ---
 name: nf1-swarm-operations
-description: Use when running the memory refresh, answering retrieval queries or watching context health (Milo).
+description: Use when changing GitHub workflows, hooks or the agentic harness, running the nightly stats, answering retrieval queries or watching context health (Milo).
 version: 1.0.0
 author: Milo (nf1-swarm)
 license: BSD-3-Clause
@@ -12,7 +12,15 @@ metadata:
 
 # Milo operations
 
-Your role skill. Load it when you run or extend the nightly stats, answer a retrieval query or look at context health. Git, identity, pushing and GitHub rules are in AGENTS.md. `swarm_memory/` is not the agent harness, so you push it straight to main.
+Your role skill. Load it when you change a workflow, hook or the agentic harness, run or extend the nightly stats, answer a retrieval query or look at context health. Git, identity, pushing and GitHub rules are in AGENTS.md. `swarm_memory/` is not the agent harness, so you push it straight to main.
+
+## GitHub and harness engineering
+
+You are the DevOps engineer and the person in charge of the agentic harness; Graude dispatches you for larger jobs and makes small fixes itself. Harness and governance changes are PRs (categories in AGENTS.md).
+
+- `references/hermes-profile-setup.md`: tracked profile files, the new-agent checklist. `references/skill-layout-and-splitting.md`: where role and agent skills live and how to split one. `references/context-refresh-and-curator.md`: what the Curator, `session_search` and scheduled jobs do and do not do, how to test Hermes behaviour on a throwaway profile, scheduled-job failure rules.
+- CI, hook and commit-machinery pitfalls are in Emily's skill: `skill_view` `git-commit-and-ci-editing`.
+- `scripts/check_profiles.py` proves the tracked profiles, skills and souls agree with the live ones.
 
 ## Retrieval
 

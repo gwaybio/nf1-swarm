@@ -25,8 +25,8 @@ This repository is the working home of an AI agent swarm that reads primary lite
 | **Stan** | Statistician — publication bias analysis, confidence scoring (PET-PEESE / RoBMA-PSMA) |
 | **Kim** | Builds and traverses the Neo4j knowledge graph |
 | **Rey** | PI/senior curator — final accept/reject decisions on all claims |
-| **Emily** | Software engineer — CI, tooling, schema mechanics, infrastructure |
-| **Milo** | Memory & context manager — episodic store, nightly stats, DACS registry, retrieval |
+| **Emily** | Scientific infrastructure engineer — validator and claim tooling, grounding and fetch code, seeds, databases |
+| **Milo** | GitHub and agentic-harness engineer (DevOps) — workflows, hooks, nightly stats, harness PRs; also episodic store, DACS registry, retrieval |
 
 All bot commits are co-authored by Gregory Way (PI). Each agent's git identity is in `.hermes/profiles/<agent>/gitconfig`.
 

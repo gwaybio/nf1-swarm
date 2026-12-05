@@ -303,8 +303,8 @@ txt(ax, 21.05, 15.1, "INFRASTRUCTURE & MEMORY", C["accent"], size=11, weight="bo
 # Emily
 box(ax, 14.5, 12.5, 6.0, 2.5, C["panel"], C["emily"], r=0.3, lw=2)
 icon(ax, 15.3, 13.75, "gear", color=C["emily"])
-txt(ax, 15.9, 14.75, "@emily  —  Software Engineer", C["emily"], size=10, weight="bold", ha="left")
-txt(ax, 15.9, 14.35, "CI/CD · GitHub Actions · Discord webhooks", C["white"], size=8.5, ha="left")
+txt(ax, 15.9, 14.75, "Emily  —  Scientific infrastructure", C["emily"], size=10, weight="bold", ha="left")
+txt(ax, 15.9, 14.35, "Validator + claim tooling · seeds · bootstrap", C["white"], size=8.5, ha="left")
 txt(ax, 15.9, 14.0,  "SQLite lookup layer · PDF text cleaner", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 13.65, "Citation resolver · source_quote schema", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 13.3,  "Neo4j health · concurrency fix (PR #61)", C["dim"], size=7.5, ha="left")
@@ -312,9 +312,9 @@ txt(ax, 15.9, 13.3,  "Neo4j health · concurrency fix (PR #61)", C["dim"], size=
 # Milo
 box(ax, 20.8, 12.5, 6.8, 2.5, C["panel"], C["milo"], r=0.3, lw=2)
 icon(ax, 21.5, 13.75, "arrow_cycle", color=C["milo"])
-txt(ax, 22.1, 14.75, "Milo  —  Memory & Context", C["milo"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 14.35, "Nightly stats · GitHub Action, no model", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 14.0,  "registry · pipeline state · issues digest", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 14.75, "Milo  —  GitHub & harness (DevOps)", C["milo"], size=10, weight="bold", ha="left")
+txt(ax, 22.1, 14.35, "CI/CD · workflows · hooks · harness PRs", C["white"], size=8.5, ha="left")
+txt(ax, 22.1, 14.0,  "Nightly stats · registry · pipeline state", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 13.65, "written to swarm_memory/; no agent loads it", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 13.3,  "Dreaming not built (#176)", C["dim"], size=7.5, ha="left")
 

@@ -10,8 +10,8 @@ a human or a PR, while agent skills are written by the agent at runtime, so they
 - Agent skills: `hermes -p <a> config set skills.create_dir <agent-skills worktree>/.hermes/agentic_harness/skills/agent_skills/<a>`.
   Created and patched skills then land in git. The worktree is a long-lived branch off the PR/main branch;
   fast-forward it after merges so it does not diverge. Delete the profile's old local copy afterwards.
-- Role skills: add the role folder in the shared checkout to `skills.external_dirs` (set the whole list in one
-  `config set`). `config set` of a list can land the new lines outside their block while the file still
+- Role skills: every profile lists the whole `role_skills/` folder of the shared checkout in `skills.external_dirs` (set the list in one
+  `config set`), so any agent can read any role skill. A new role skill needs no config change. `config set` of a list can land the new lines outside their block while the file still
   parses, so load the YAML afterwards (`uv run --with pyyaml`) and print `skills.external_dirs` and `create_dir`
   for every profile.
 - Verify by calling `skills_list` and `skill_view` for the skill under that profile (see the testing section

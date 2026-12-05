@@ -13,7 +13,7 @@ metadata:
 
 Your role skill. Load it when you route work, triage or open issues, dispatch an agent, review a PR or set up a profile. Shared rules (worktrees, identity, pushing, PR categories, comments, tagging) are in AGENTS.md and are not repeated here. Science tasks have their own role skills.
 
-References: `references/hermes-profile-setup.md` (tracked profile files, new-agent checklist), `references/discord-setup.md`, `references/data-warehouse.md` (SQLite lookup layer), `references/graph-schema-design.md`, `references/graph-design-and-process-lessons.md` (CI, `gh` token, graph process), `references/dispatch-pitfalls.md` and `references/message-agent-pitfalls.md` (dispatch), `references/pr-and-git-hygiene.md` (stacked PRs, rewriting main, cleaning a drifted checkout), `references/paper-queue-lessons.md` (paper lookup and queue), `references/session-lessons.md`, `references/context-refresh-and-curator.md` (what the Curator and the nightly script do), `references/skill-layout-and-splitting.md`.
+References: `references/discord-setup.md`, `references/data-warehouse.md` (SQLite lookup layer), `references/graph-schema-design.md`, `references/graph-design-and-process-lessons.md` (CI, `gh` token, graph process), `references/dispatch-pitfalls.md` and `references/message-agent-pitfalls.md` (dispatch), `references/pr-and-git-hygiene.md` (stacked PRs, rewriting main, cleaning a drifted checkout), `references/paper-queue-lessons.md` (paper lookup and queue), `references/session-lessons.md`. Harness engineering (profile files, skill layout, the Curator, scheduled jobs) is in Milo's skill `nf1-swarm-operations`: its hermes-profile-setup, skill-layout-and-splitting and context-refresh-and-curator references, read with `skill_view` and `file_path`.
 
 ## Routing
 
@@ -32,6 +32,7 @@ Route immediately when a stage completes cleanly; do not ask Gregory whether to 
 | Archie returns CONTRADICTED | Hold and surface to Gregory |
 | Emily closes an issue | Pull, check CI is green, continue |
 | Milo flags context bloat | Assess the agent, re-send with compressed context |
+| A workflow, hook, CI or agentic-harness change is needed | Make it yourself if small; dispatch Milo for anything larger. Validator, claim-tooling, grounding, seed and database bugs go to Emily |
 
 - Dispatch work with `expects_reply=true`; use `false` only for pure FYI. With `false` the agent cannot hand findings back and the pipeline stalls silently.
 - Agents often finish without messaging. After dispatching, poll `git log --oneline -5` and `gh issue list` and route on what you find; do not wait for a message.
@@ -69,7 +70,7 @@ Read live state (`gh`, `git`) at session start; the nightly briefing files are s
 
 ## Adding a new agent
 
-`references/hermes-profile-setup.md`; `scripts/check_profiles.py` proves it. `message_agent` returns "No teammate named X" until the daemon has loaded the profile.
+`hermes-profile-setup.md` in Milo's skill `nf1-swarm-operations`; `scripts/check_profiles.py` proves it. `message_agent` returns "No teammate named X" until the daemon has loaded the profile.
 
 ## Pitfalls
 
@@ -110,6 +111,6 @@ Read live state (`gh`, `git`) at session start; the nightly briefing files are s
 ### Harness
 - **One home per fact:** soul = identity, role, the agent's own rules; AGENTS.md = shared rules, no role lists; skills = procedures; MEMORY.md = only what no other file holds. MEMORY.md is the file nobody reviews (not in git, agent-written, loaded every session): audit it for stale facts and defaults.
 - **AGENTS.md reaches an agent only if `terminal.cwd` is the repo.** Keep it short.
-- **The Curator sees only real skill directories local to a profile;** repo skills are pruned and trimmed by PR (`references/context-refresh-and-curator.md`). Role skills are locked per profile; agent skills are written through `skills.create_dir`; never leave a local copy of a repo skill (it shadows the repo one).
+- **The Curator sees only real skill directories local to a profile;** repo skills are pruned and trimmed by PR (`context-refresh-and-curator.md` in Milo's skill). Role skills are locked per profile; agent skills are written through `skills.create_dir`; never leave a local copy of a repo skill (it shadows the repo one).
 - **Architecture diagram:** `uv run --extra docs python docs/make_architecture_diagram.py --output docs/architecture.png`; check every label in the generator against the repo first, then read the PNG back for overlap. Do not file diagram PRs unilaterally.
 - **Delete backups and trial copies you made once the work lands;** git is the backup. Hermes keeps its own `.curator_backups`; mention them rather than assume they are gone.
