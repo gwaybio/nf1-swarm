@@ -23,7 +23,7 @@ WHAT IT DELIBERATELY DOES NOT DO (the scope Gregory approved)
     property. Those are handled by the migrations and the generator, which have their own review.
   * Only accepted claims: the file status AND the node status must both be accepted.
   * It never creates a node. A claim file with no Claim node in the graph is reported and skipped,
-    because creating nodes is the writer's job (knowledge_graph/KIM_GUIDE.md), not a text sync.
+    because creating nodes is the writer's job (the Kim role skill), not a text sync.
 
 SAFETY
   NEO4J_PASSWORD must be in the environment and there is no default, so a missing credential stops the

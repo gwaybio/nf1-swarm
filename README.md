@@ -25,10 +25,10 @@ This repository is the working home of an AI agent swarm that reads primary lite
 | **Stan** | Statistician — publication bias analysis, confidence scoring (PET-PEESE / RoBMA-PSMA) |
 | **Kim** | Builds and traverses the Neo4j knowledge graph |
 | **Rey** | PI/senior curator — final accept/reject decisions on all claims |
-| **Emily** | Software engineer — CI, tooling, schema mechanics, infrastructure |
-| **Milo** | Memory & context manager — episodic store, nightly dreaming, DACS registry, retrieval |
+| **Emily** | Scientific infrastructure engineer — validator and claim tooling, grounding and fetch code, seeds, databases |
+| **Milo** | GitHub and agentic-harness engineer (DevOps) — workflows, hooks, nightly stats, harness PRs; also episodic store, DACS registry, retrieval |
 
-All bot commits are co-authored by Gregory Way (PI). See `.github/bot_identities.md` for git identities.
+All bot commits are co-authored by Gregory Way (PI). Each agent's git identity is in `.hermes/profiles/<agent>/gitconfig`.
 
 ## Claim pipeline
 
@@ -49,6 +49,38 @@ GitHub issues are the audit trail — every agent comments their stage output on
 **GitHub issues** — human-readable audit trail for Gregory. Factual STATUS updates only. No agent-to-agent routing.
 
 **Hermes `message_agent`** — all agent coordination flows through Graude. Agents do not message each other directly.
+
+## How an agent uses the harness
+
+```mermaid
+flowchart TD
+    subgraph P["In every session's prompt"]
+        direction LR
+        S["<b>SOUL.md</b><br/>who the agent is, its rules,<br/>which role skill to load"]
+        A["<b>AGENTS.md</b><br/>rules every agent shares"]
+        I["<b>Skills index</b><br/>name and one line each"]
+        M["<b>Memory</b><br/>per profile, not in git"]
+    end
+    subgraph D["Loaded when the task needs it"]
+        direction LR
+        R["<b>Role skill</b> and references<br/>the procedure; locked,<br/>changed by PR"]
+        G["<b>Agent skills</b><br/>what this agent learned;<br/>it writes them"]
+    end
+    subgraph E["Outside the prompt, enforced by tools"]
+        direction LR
+        C["<b>config.yaml</b><br/>model, skill folders, and the<br/>working directory that finds AGENTS.md"]
+        H["<b>gitconfig and git hooks</b><br/>identity, trailer, push guard"]
+        V["<b>Validator and governance specs</b><br/>what a valid claim is"]
+    end
+    S -->|names| R
+    I -->|lists| R
+    I -->|lists| G
+    R -->|says to run| V
+```
+
+- **In the prompt of every session:** the soul (identity and the agent's own rules), `AGENTS.md` (shared rules, found through the working directory set in `config.yaml`), a one-line index of the agent's skills, and the agent's memory. Memory belongs to one profile and is not in git.
+- **Loaded when needed:** the agent reads a skill's full text only when the index or its soul points to it. The role skill is the procedure and is changed by PR; agent skills are the agent's own lessons.
+- **Outside the prompt:** `config.yaml` and `gitconfig` configure Hermes and git; hooks and the validator enforce the rules whether or not an agent remembers them. `scripts/check_profiles.py` checks that the live profiles still match what is tracked here.
 
 ## Quick start
 
@@ -102,8 +134,7 @@ nf1-swarm/
 ├── swarm_memory/                # Milo's shared episodic memory store
 │   ├── registry.md              # DACS ≤200-token status per agent
 │   ├── episodes/                # Completed work-phase summaries
-│   ├── pruning_log.md           # Audit trail for memory pruning decisions
-│   └── milo_dream.py            # Nightly consolidation script (02:00 UTC cron)
+│   └── nightly_stats.py         # Nightly status files (02:00 UTC, Milo)
 │
 ├── scripts/
 │   ├── verify_paper.py          # Pre-flight PMID/DOI verification (Graude uses before assigning)
@@ -112,14 +143,13 @@ nf1-swarm/
 │   └── restore_graph.sh         # Neo4j restore from dump
 │
 ├── scientific-governance/
-│   ├── scientific-claim-rules/  # TRUSTED: human-written scientific contract (TCB — Gregory only)
-│   ├── claim-validation-harness/ # PROTECTED: human-owned test runner (TCB — Gregory only)
+│   ├── scientific-claim-rules/  # TRUSTED: human-written scientific contract (PR)
+│   ├── claim-validation-harness/ # governance (PR): the validator and its tests
 │   ├── required-graph-assertions/ # Agent-writable test data tables
 │   └── approved-graph-snapshots/  # Approval snapshots of known-good graph state
 │
 └── .hermes/
-    ├── context.md               # Auto-loaded repo context for all agents
-    ├── skills/                  # Shared Hermes skills (nf1-claim-extraction)
+    ├── agentic_harness/skills/  # role_skills/<role>/ and agent_skills/<agent>/
     └── profiles/                # Agent identity files (SOUL.md, profile.yaml, gitconfig)
 ```
 
@@ -137,16 +167,15 @@ This project adopts two principles for agentic codebases:
 
 2. **Specification-first verification** (AlphaProof Code, DeepMind, 2026): Humans write the specifications (`scientific-governance/scientific-claim-rules/`). Agents prove compliance. A claim failing the validator is rejected regardless of who wrote it.
 
-## Trusted Computing Base (TCB)
+## Pull requests and direct pushes
 
-The TCB is kept minimal so the swarm moves fast everywhere else. Only these paths require Gregory's approval to merge:
+Changes fall into three categories (details in `AGENTS.md`, "Pull requests"):
 
-- `scientific-governance/scientific-claim-rules/` — scientific contract
-- `scientific-governance/claim-validation-harness/` — enforcement code
-- `scientific-governance/approved-graph-snapshots/` — gold standard snapshots
-- `.github/CODEOWNERS` — the ownership rules themselves
+1. **Agent harness** needs a PR: `AGENTS.md` and `.hermes/` (souls, skills, profile files).
+2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`. These define what a correct claim and graph are.
+3. **Everything else** is pushed directly to `main`.
 
-Everything else is fast-path: Emily reviews, no human gate needed.
+A pre-push hook refuses a direct push to `main` that touches categories 1 or 2. Gregory dispatches review of every PR.
 
 ## References
 

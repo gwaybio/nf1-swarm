@@ -1,0 +1,67 @@
+# kim: only the settings that differ from Hermes defaults. Hermes merges its defaults under this file.
+# Every agent has the same settings except model.default, the two skill paths and (Rey only) browser.use_real_profile;
+# tests/code/test_profiles_tracked.py enforces it. No secrets here: keys and tokens live in the untracked .env.
+_config_version: 56
+model:
+  default: claude-sonnet-5-5
+  provider: anthropic
+  base_url: https://api.anthropic.com
+  api_mode: anthropic_messages
+skills:
+  creation_nudge_interval: 15
+  disabled:
+  - airtable
+  - architecture-diagram
+  - ascii-video
+  - baoyu-infographic
+  - box
+  - claude-code
+  - claude-design
+  - codebase-inspection
+  - codex
+  - competitor-news-monitor
+  - computer-use
+  - design-md
+  - document-to-action-items
+  - docx
+  - dogfood
+  - email-inbox-triage
+  - gif-search
+  - google-workspace
+  - hermes-agent-skill-authoring
+  - himalaya
+  - humanizer
+  - inspecting-hermes-desktop-dom
+  - manim-video
+  - maps
+  - meeting-action-items
+  - microsoft-office
+  - node-inspect-debugger
+  - notion
+  - obsidian
+  - opencode
+  - p5js
+  - popular-web-designs
+  - powerpoint
+  - product-price-monitor
+  - python-debugpy
+  - requesting-code-review
+  - simplify-code
+  - songsee
+  - songwriting-and-ai-music
+  - spike
+  - systematic-debugging
+  - teams-meeting-pipeline
+  - test-driven-development
+  - weekly-review-planning
+  - xlsx
+  - xurl
+  - youtube-content
+  external_dirs:
+  - /home/gway/repos/nf1-swarm/.hermes/agentic_harness/skills/role_skills
+  create_dir: /home/gway/repos/nf1-swarm-agent-skills/.hermes/agentic_harness/skills/agent_skills/kim
+curator:
+  consolidate: true
+  interval_hours: 24
+terminal:
+  cwd: /home/gway/repos/nf1-swarm

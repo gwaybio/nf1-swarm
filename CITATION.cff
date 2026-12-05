@@ -5,7 +5,7 @@ abstract: >
   An agentic AI swarm that compiles the known history of NF1
   (Neurofibromatosis type 1) biology and clinical outcomes into a
   structured, traversable Neo4j knowledge graph. The pipeline uses
-  a multi-agent team (Graude, Dirk, Otto, Archie, Stan, Kim, Rey)
+  a multi-agent team (Graude, Dirk, Otto, Archie, Stan, Kim, Rey, Emily, Milo)
   to read primary literature, extract structured claims, ground
   entities to canonical ontology identifiers, assess publication bias,
   curate claims through PI-level review, and deposit them into the graph.
@@ -300,9 +300,10 @@ references:
         value: "10.1145/3586183.3606763"
     notes: >
       Introduced the memory scoring function I = recency + importance + relevance
-      used as the foundation of Milo's importance scoring (I = α·R + β·F + γ·S).
-      Also introduced memory reflection: higher-level observations synthesized from
-      raw episodes — the basis for Milo's dreaming consolidation phases.
+      and memory reflection (higher-level observations synthesized from raw episodes).
+      It informed the scoring and pruning phases the nightly script once had; those
+      were removed because they had no episodes to act on. Background for a future
+      dreaming design (issue #176).
 
   - type: conference-paper
     title: "Dynamic Attentional Context Scoping: Agent-Triggered Focus Sessions for Isolated Per-Agent Steering in Multi-Agent LLM Orchestration"
@@ -335,9 +336,8 @@ references:
       consolidation for Claude Code (deployed March 2026). Four-phase process:
       merge, deduplicate, prune stale entries, rebuild index — documented in
       "The components of agent memory" (Anthropic, 2026).
-      Milo's nightly dreaming pass (milo_dream.py) follows this same four-phase
-      structure: merge duplicates → score (I = α·R + β·F + γ·S) → flag pruning
-      candidates → rebuild registry. Scheduled at 02:00 UTC via nightly-dream.yml.
+      Background for a future dreaming design (issue #176). The nightly stats
+      script (nightly_stats.py, nightly-stats.yml) does not consolidate memory.
 
   - type: article
     title: "Novel Memory Forgetting Techniques for Autonomous AI Agents: Balancing Relevance and Efficiency"
@@ -352,8 +352,8 @@ references:
     notes: >
       Adaptive budgeted forgetting framework: scores memory entries by recency,
       frequency, and semantic alignment; enforces constrained selection under a
-      fixed budget. Formalizes the importance scoring function used in Milo's
-      pruning pass. Key insight: importance-driven forgetting (combining temporal
+      fixed budget. Formalizes an importance scoring function; background for a
+      future dreaming design (issue #176). Key insight: importance-driven forgetting (combining temporal
       decay + access frequency + semantic signals) outperforms naive time-based
       or LRU eviction. NF1-core proximity (Gene/Protein/Pathway nodes,
       evidence_strength >= 4) used as the semantic alignment signal in our implementation.

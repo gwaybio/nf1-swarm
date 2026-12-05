@@ -5,7 +5,7 @@ Sources of truth:
   - Accepted/pending claim counts: filesystem (claims/accepted/*.json, claims/pending/*.json)
   - Papers processed: unique source_pmid / source_doi values across ALL claim files
     (ground truth — derived from the claims themselves, not from queue.md)
-  - Provenance: claims/provenance.csv maps each paper to the claims it generated
+  - Provenance: claims/provenance.csv maps each paper to the accepted claims it generated
 
 Usage:
     cd ~/repos/nf1-swarm && uv run python scripts/update_stats.py
@@ -21,13 +21,14 @@ REPO_ROOT       = Path(__file__).parent.parent
 README          = REPO_ROOT / "README.md"
 CLAIMS_ACCEPTED = REPO_ROOT / "claims" / "accepted"
 CLAIMS_PENDING  = REPO_ROOT / "claims" / "pending"
+CLAIMS_REJECTED = REPO_ROOT / "claims" / "rejected"
 PROVENANCE_CSV  = REPO_ROOT / "claims" / "provenance.csv"
 
 
 def load_all_claims() -> list[dict]:
-    """Load every claim JSON from accepted/ and pending/."""
+    """Load every claim JSON from accepted/, pending/ and rejected/."""
     claims = []
-    for directory in (CLAIMS_ACCEPTED, CLAIMS_PENDING):
+    for directory in (CLAIMS_ACCEPTED, CLAIMS_PENDING, CLAIMS_REJECTED):
         for f in sorted(directory.glob("*.json")):
             try:
                 claims.append(json.loads(f.read_text()))
@@ -54,11 +55,11 @@ def build_provenance(claims: list[dict]) -> list[tuple[str, str, str]]:
     return sorted(rows, key=lambda r: (r[0] or r[1], r[2]))
 
 
-def unique_papers(provenance: list[tuple]) -> int:
-    """Count distinct papers by PMID (preferred) or DOI."""
-    seen: set[str] = set()
-    for pmid, doi, *_ in provenance:
-        seen.add(pmid if pmid else doi)
+def unique_papers(claims: list[dict]) -> int:
+    """Count distinct papers that have at least one claim file, by PMID (preferred) or DOI."""
+    seen = {c.get("source_pmid") or c.get("source_doi") for c in claims}
+    seen.discard(None)
+    seen.discard("")
     return len(seen)
 
 
@@ -92,7 +93,7 @@ def main() -> int:
 
     accepted = count_json(CLAIMS_ACCEPTED)
     pending  = count_json(CLAIMS_PENDING)
-    papers   = unique_papers(provenance)
+    papers   = unique_papers(claims)
     updated  = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
 
     new_block = build_stats_block(accepted, pending, papers, updated)

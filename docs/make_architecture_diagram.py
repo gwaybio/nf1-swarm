@@ -1,3 +1,4 @@
+# Regenerate: uv run --extra docs python docs/make_architecture_diagram.py --output docs/architecture.png
 
 import matplotlib
 matplotlib.use("Agg")
@@ -202,7 +203,7 @@ txt(ax, 17.75, 17.75, "curates toward", C["gray"], size=8)
 box(ax, 0.2, 15.5, 9.0, 0.8, "#0a0a1a", C["purple"], r=0.3, lw=1.8)
 icon(ax, 0.75, 15.9, "arrow_cycle", color=C["purple"])
 txt(ax, 5.1, 15.95, "Hermes  message_agent  —  all inter-agent coordination  (fire-and-forget DM)", C["purple"], size=8.5, weight="bold")
-txt(ax, 5.1, 15.65, "GitHub Issues = human audit trail only  ·  no @tags  ·  agents message Graude on completion", C["dim"], size=8)
+txt(ax, 5.1, 15.65, "GitHub Issues = durable record  ·  never tag anyone  ·  agents message Graude on completion", C["dim"], size=8)
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # FETA PIPELINE — left column
@@ -302,8 +303,8 @@ txt(ax, 21.05, 15.1, "INFRASTRUCTURE & MEMORY", C["accent"], size=11, weight="bo
 # Emily
 box(ax, 14.5, 12.5, 6.0, 2.5, C["panel"], C["emily"], r=0.3, lw=2)
 icon(ax, 15.3, 13.75, "gear", color=C["emily"])
-txt(ax, 15.9, 14.75, "@emily  —  Software Engineer", C["emily"], size=10, weight="bold", ha="left")
-txt(ax, 15.9, 14.35, "CI/CD · GitHub Actions · Discord webhooks", C["white"], size=8.5, ha="left")
+txt(ax, 15.9, 14.75, "Emily  —  Scientific infrastructure", C["emily"], size=10, weight="bold", ha="left")
+txt(ax, 15.9, 14.35, "Validator + claim tooling · seeds · bootstrap", C["white"], size=8.5, ha="left")
 txt(ax, 15.9, 14.0,  "SQLite lookup layer · PDF text cleaner", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 13.65, "Citation resolver · source_quote schema", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 13.3,  "Neo4j health · concurrency fix (PR #61)", C["dim"], size=7.5, ha="left")
@@ -311,17 +312,17 @@ txt(ax, 15.9, 13.3,  "Neo4j health · concurrency fix (PR #61)", C["dim"], size=
 # Milo
 box(ax, 20.8, 12.5, 6.8, 2.5, C["panel"], C["milo"], r=0.3, lw=2)
 icon(ax, 21.5, 13.75, "arrow_cycle", color=C["milo"])
-txt(ax, 22.1, 14.75, "@milo  —  Memory & Context", C["milo"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 14.35, "Nightly dream: merge · score · prune · rebuild", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 14.0,  "graude_briefing.md — session-start anchor", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 13.65, "issues_digest.md · pipeline_state.md", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 13.3,  "Nightly reconcile of swarm.db", C["dim"], size=7.5, ha="left")
+txt(ax, 22.1, 14.75, "Milo  —  GitHub & harness (DevOps)", C["milo"], size=10, weight="bold", ha="left")
+txt(ax, 22.1, 14.35, "CI/CD · workflows · hooks · harness PRs", C["white"], size=8.5, ha="left")
+txt(ax, 22.1, 14.0,  "Nightly stats · registry · pipeline state", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 13.65, "written to swarm_memory/; no agent loads it", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 13.3,  "Dreaming not built (#176)", C["dim"], size=7.5, ha="left")
 
 # Neo4j
 box(ax, 14.5, 9.8, 6.0, 2.4, C["panel"], C["accent"], r=0.3, lw=2)
 icon(ax, 15.3, 11.0, "db", color=C["accent"])
 txt(ax, 15.9, 11.95, "Neo4j  —  bolt://localhost:7687", C["accent"], size=10, weight="bold", ha="left")
-txt(ax, 15.9, 11.55, "28+ accepted claims in graph", C["white"], size=8.5, ha="left")
+txt(ax, 15.9, 11.55, "29 accepted claims in graph", C["white"], size=8.5, ha="left")
 txt(ax, 15.9, 11.2,  "Cypher migrations 001+", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 10.85, "Graph assertions in CI (graph-health job)", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 10.5,  "APOC plugin · Counter nodes for IDs", C["dim"], size=7.5, ha="left")
@@ -329,45 +330,45 @@ txt(ax, 15.9, 10.5,  "APOC plugin · Counter nodes for IDs", C["dim"], size=7.5,
 # SQLite
 box(ax, 20.8, 9.8, 6.8, 2.4, C["panel"], C["yellow"], r=0.3, lw=2)
 icon(ax, 21.5, 11.0, "db", color=C["yellow"])
-txt(ax, 22.1, 11.95, "SQLite  —  data/swarm.db  [planned]", C["yellow"], size=10, weight="bold", ha="left")
+txt(ax, 22.1, 11.95, "SQLite  —  data/swarm.db  (lookup)", C["yellow"], size=10, weight="bold", ha="left")
 txt(ax, 22.1, 11.55, "papers(pmid,doi,title,status,issue#)", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 11.2,  "claims(pending_id,claim_id,triple,status)", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 10.85, "Triple index for semantic dedup", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 10.5,  "scripts/lookup.py CLI  —  JSON output", C["dim"], size=7.5, ha="left")
+txt(ax, 22.1, 11.2,  "papers only; no claims table", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 10.85, "Claim dedup uses Neo4j, not SQLite", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 10.5,  "scripts/lookup.py CLI · built by rebuild_db.py", C["dim"], size=7.5, ha="left")
 
 # GitHub
 box(ax, 14.5, 7.1, 6.0, 2.4, C["panel"], C["white"], r=0.3, lw=2)
 icon(ax, 15.3, 8.3, "github", color=C["white"])
 txt(ax, 15.9, 9.25, "GitHub  —  gwaybio/nf1-swarm", C["white"], size=10, weight="bold", ha="left")
 txt(ax, 15.9, 8.85, "Issues = task board (paper-queue, claims)", C["white"], size=8.5, ha="left")
-txt(ax, 15.9, 8.5,  "PRs: fast-path (Emily) + TCB (Gregory)", C["gray"], size=8, ha="left")
+txt(ax, 15.9, 8.5,  "PRs: agent harness + scientific governance", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 8.15, "CODEOWNERS: scientific-governance/ claim rules, harness, snapshots", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 7.8,  "CodeRabbit reviews all PRs", C["dim"], size=7.5, ha="left")
+txt(ax, 15.9, 7.8,  "Gregory dispatches review of every PR", C["dim"], size=7.5, ha="left")
 
 # Discord
 box(ax, 20.8, 7.1, 6.8, 2.4, C["panel"], C["purple"], r=0.3, lw=2)
 icon(ax, 21.5, 8.3, "discord", color=C["purple"])
 txt(ax, 22.1, 9.25, "Discord  —  nf1-swarm server", C["purple"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 8.85, "Graude bot live  ·  gateway running", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 8.5,  "CI failure + dream failure -> webhook", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 8.85, "Underused today (#166)", C["white"], size=8.5, ha="left")
+txt(ax, 22.1, 8.5,  "CI failure + nightly stats failure -> webhook", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 8.15, "PR-opened events -> notification", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 7.8,  "Gregory DMs Graude directly", C["dim"], size=7.5, ha="left")
+txt(ax, 22.1, 7.8,  "Gregory talks to agents in the Hermes app", C["dim"], size=7.5, ha="left")
 
-# TCB governance
+# Scientific governance
 box(ax, 14.5, 4.5, 6.0, 2.3, "#1a0a1a", C["purple"], r=0.3, lw=2)
 icon(ax, 15.3, 5.65, "lock", color=C["purple"])
-txt(ax, 15.9, 6.55, "TCB  —  Gregory-gated", C["purple"], size=10, weight="bold", ha="left")
+txt(ax, 15.9, 6.55, "Scientific governance  —  PR", C["purple"], size=10, weight="bold", ha="left")
 txt(ax, 15.9, 6.15, "scientific-governance/ rules  ·  harness", C["white"], size=8.5, ha="left")
 txt(ax, 15.9, 5.8,  "approved snapshots  ·  .github/CODEOWNERS", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 5.45, "claim_contract.yaml  ·  approval_checker.py", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 5.1,  "PRs require Gregory merge — never self-merge", C["dim"], size=7.5, ha="left")
+txt(ax, 15.9, 5.1,  "changes need a PR — never self-merge", C["dim"], size=7.5, ha="left")
 
 # Agent souls
 box(ax, 20.8, 4.5, 6.8, 2.3, "#0a1a0a", C["green"], r=0.3, lw=2)
 icon(ax, 21.5, 5.65, "person", color=C["green"])
 txt(ax, 22.1, 6.55, "Agent Souls  (9 agents)", C["green"], size=10, weight="bold", ha="left")
 txt(ax, 22.1, 6.15, "SOUL.md · profile.yaml · gitconfig", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 5.8,  ".hermes/profiles/<agent>/", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 5.8,  ".hermes/profiles/<agent>/  (live SOUL.md symlinks here)", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 5.45, "Co-authored-by: Gregory Way in every commit", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 5.1,  "Graude Dirk Otto Archie Stan Kim Rey Emily Milo", C["dim"], size=7.5, ha="left")
 
@@ -386,11 +387,11 @@ txt(ax, 15.9, 1.85, "source_type=review_extraction in swarm.db", C["dim"], size=
 box(ax, 20.8, 1.8, 6.8, 2.4, "#0d1a1a", C["teal"], r=0.3, lw=2)
 icon(ax, 21.5, 3.0, "arrow_cycle", color=C["teal"])
 txt(ax, 22.1, 3.95, "Swarm Memory", C["teal"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 3.55, "swarm_memory/episodes/  ·  registry.md", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 3.2,  "pruning_log.md  ·  performance/", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 2.85, "Scoring: I = alpha*R + beta*F + gamma*S", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 3.55, "swarm_memory/  ·  briefings  ·  registry.md", C["white"], size=8.5, ha="left")
+txt(ax, 22.1, 3.2,  "performance/claim_quality.json", C["gray"], size=8, ha="left")
+txt(ax, 22.1, 2.85, "Written nightly; no agent loads it", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 2.5,  "Git log = primary episodic memory store", C["dim"], size=7.5, ha="left")
-txt(ax, 22.1, 2.15, "Milo dreams nightly at 02:00 UTC", C["dim"], size=7.5, ha="left")
+txt(ax, 22.1, 2.15, "Nightly stats at 02:00 UTC (Milo)", C["dim"], size=7.5, ha="left")
 
 # separator line between infra halves
 ax.plot([20.75, 20.75], [1.2, 15.2], color=C["border"], lw=1, alpha=0.5, zorder=3)

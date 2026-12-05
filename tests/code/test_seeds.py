@@ -79,7 +79,7 @@ def test_mirdametinib_is_a_drug_node_with_its_approval():
     assert m
     sets = m.group(1)
     assert "mir.mechanism = 'MEK1/2 inhibitor'" in sets and "mir.brand_name = 'Gomekli'" in sets
-    # KIM_GUIDE: every new drug is stamped with its chebi_id when the node is created (ChEBI 88249 = PD 0325901 = mirdametinib)
+    # Kim's guide: every new drug is stamped with its chebi_id when the node is created (ChEBI 88249 = PD 0325901 = mirdametinib)
     assert "mir.chebi_id = 'CHEBI:88249'" in sets
     assert ("mir.approval_status = 'FDA approved 2025-02-11: adults and children 2 years and older with NF1 and "
             "symptomatic plexiform neurofibromas not amenable to complete resection'") in sets
