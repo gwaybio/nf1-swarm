@@ -17,48 +17,7 @@ metadata:
 - Editing a CI workflow YAML file (GitHub Actions, GitLab CI, etc.) whose `run:` steps embed a quoted script (python -c, inline heredocs).
 - Closing out GitHub issues/PRs from the CLI and confirming CI status before declaring a fix done.
 
-## After every completed task — message Graude
-
-After commenting on the GitHub issue, always send a Hermes message to Graude:
-```
-message_agent(target='graude', message='<brief summary: what done, any flags, next stage ready?>')
-```
-The GitHub comment is for humans. The Hermes message causes Graude to route to the next stage. Without it the pipeline stalls.
-
-## Required commit trailer
-
-Every bot commit **must** include this trailer or the `commit-msg` hook blocks it:
-```
-Co-authored-by: Gregory Way <gregory.way@gmail.com>
-```
-When using `git commit -m`, always append it:
-```bash
-git commit -m "fix(area): description
-
-Co-authored-by: Gregory Way <gregory.way@gmail.com>"
-```
-The hook is at `scripts/enforce_coauthor.sh` (installed at `.git/hooks/commit-msg` via `uv run pre-commit install`). Gregory's own commits (`gregory.way@gmail.com`) are exempt. All bot identities (`*.nf1-swarm.bot`) are not.
-
-The commit-msg hook also runs on merge commits — always merge with the trailer:
-```bash
-git merge origin/main -m $'Merge origin/main\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>'
-```
-Never `--no-verify`.
-
-## Commit identity — never `git config user.name`
-
-All worktrees share one `.git/config`, so `git config user.name/email` is last-writer-wins: another agent's value silently replaces yours.
-
-- Create worktrees with `scripts/new_worktree.sh <agent> <branch> [suffix]` (once merged to main). It sets identity with `git config --worktree` (`extensions.worktreeConfig`) and installs the commit-msg hook. `--identity-only <agent>` repairs an existing worktree.
-- Until it exists on main, or for a single command, set `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL` in the environment (`Emily (nf1-swarm)` / `emily@nf1-swarm.bot`).
-- Always check `git log -1 --format='%an <%ae>'` before pushing.
-- The commit-msg hook reads identity with `git var GIT_AUTHOR_IDENT`, not `git config user.email` (the latter ignores env vars). A hook that must stop mis-attribution should also tie the COMMITTER to the running agent and exempt only commits where no agent profile is present.
-- Keep validation patterns in the hook and in the creating script identical (e.g. the agent-name character set); a name the script accepts but the hook rejects locks the agent out.
-- A setup script must copy the hook from beside itself (`$(dirname "${BASH_SOURCE[0]}")`), not from the target worktree or `--base` revision; and `unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR` first since `git -C` does not override inherited `GIT_DIR`.
-- Install hooks into `$(git rev-parse --git-common-dir)/hooks` (shared by every worktree); a bare `.git/hooks` path fails in a linked worktree where `.git` is a file.
-- A refused commit must print what git would have used and the one command that fixes it.
-- Push with explicit refspec `git push origin <branch>:<branch>`; also set `push.default=current` in the shared config and install a pre-push hook that refuses `refs/heads/main` unless a documented env var is `1`. Hook installer design and path-scoped main-push policy: see `references/hook-installers-and-push-guards.md`.
-- `gh pr merge --delete-branch` removes a worktree and force-deletes the local branch: compare `git rev-parse <branch>` with `headRefOid` first, confirm `state` is `MERGED`, then `git branch -D`. See `references/git-advanced-workflows.md` for squash-merge cleanup and stacked-PR patterns.
+Identity, trailer, worktrees, pushing and PR categories are in AGENTS.md. The repo map, test harness, claim-folder invariants, local Neo4j, CI debugging and backup/restore are in `references/emily-guide.md`. How to build hooks and push guards: `references/hook-installers-and-push-guards.md`.
 
 ## Emily's scope — do not overstep
 
@@ -73,41 +32,12 @@ Emily fixes **infrastructure**: CI, tooling, schema mechanics, Python harness co
 
 Never: change `status`, move claims between directories, or write `rejection_reason` content without an explicit Graude directive.
 
-Agent secrets (e.g. a database password) reach tools only through the profile's `.env` (`$HERMES_HOME/.env`), not `~/.bashrc`; check by variable NAME only (`printenv NAME`), never print values. Scripts should use `os.environ.get(NAME, documented_default)`, not `os.environ[NAME]`.
+Agent secrets (e.g. a database password) reach tools only through the profile's `.env` (`$HERMES_HOME/.env`), not `~/.bashrc`; check by variable NAME only (`printenv NAME`), never print values. Scripts read `os.environ[NAME]` and never fall back to a default password (AGENTS.md "Neo4j").
 
-## Use a private git worktree — the shared checkout is switched by other agents
+## Rebasing your own branch onto updated main
 
-Before touching a branch, run `git branch --show-current`. Better: work in your own worktree so nobody can move your HEAD:
-```bash
-git worktree add ~/repos/<repo>-emily <branch>   # then set identity per above
-```
-In a worktree `.git` is a file, so a hook install that does `cp ... .git/hooks/commit-msg` fails. Hooks live in `$(git rev-parse --git-common-dir)/hooks`. While the repo's pre-commit entry still uses `.git/hooks`, commit with `SKIP=install-commit-msg-hook git commit ...` (the Co-authored-by trailer is still required). Create from a clean `git fetch`; `uv sync`/`.venv` is per-worktree. Remove when the branch merges (`git worktree remove`).
+Only your own branch, in your own worktree; never in the shared checkout and never someone else's branch.
 
-## Atomic checkout + edit + commit via execute_code
-
-When branch fidelity is critical (you must commit on a specific branch, not main), do checkout / file edit / `git add` / `git commit` atomically in a single `execute_code` call using `subprocess`:
-
-```python
-import subprocess, os
-REPO = "/path/to/repo"
-def run(cmd):
-    r = subprocess.run(cmd, cwd=REPO, text=True, capture_output=True)
-    if r.returncode != 0:
-        raise RuntimeError(f"{cmd}\n{r.stderr}")
-    return r.stdout.strip()
-run(["git", "stash"])
-run(["git", "checkout", "feat/my-branch"])
-branch = run(["git", "branch", "--show-current"])
-assert branch == "feat/my-branch", f"Wrong branch: {branch}"
-# --- make file edits here (open/write directly, not via patch tool) ---
-content = open(f"{REPO}/path/to/file.py").read().replace("old", "new")
-open(f"{REPO}/path/to/file.py", "w").write(content)
-# ---
-run(["git", "add", "path/to/file.py"])
-run(["git", "commit", "-m", "fix: description\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>"])
-```
-
-## Rebasing a branch onto updated main
 
 ```bash
 git stash
@@ -148,15 +78,11 @@ See `references/git-advanced-workflows.md` for the full 7-point checklist: `git 
 
 ## Debugging CI scripts that silently die early
 
-In bash under `set -e`, `((x++))` returns exit status 1 when `x` is 0 (the arithmetic result is zero, which bash treats as false). Symptom: a test harness prints "PASSED" for step 1 and exits with code 1, as if step 2 never ran. Fix when you own the script: use `x=$((x + 1))` or `((x++)) || true`. When the script is CODEOWNERS-protected, invoke the underlying Python scripts directly and treat those exits as ground truth. Reproduce the bug in a 6-line scratch script before applying and re-running the real harness.
+In bash under `set -e`, `((x++))` returns exit status 1 when `x` is 0 (the arithmetic result is zero, which bash treats as false). Symptom: a test harness prints "PASSED" for step 1 and exits with code 1, as if step 2 never ran. Fix when you own the script: use `x=$((x + 1))` or `((x++)) || true`. When the script is in a governance path (PR only), invoke the underlying Python scripts directly and treat those exits as ground truth. Reproduce the bug in a 6-line scratch script before applying and re-running the real harness.
 
 ## Verify the call path, not just the dependency
 
 When a CI fix installs or enables a plugin (e.g. `NEO4J_PLUGINS='["apoc"]'`), check whether any existing CI step actually *calls* the plugin's code path. If nothing does, add an explicit verification step that calls the specific function and asserts its output. Reset any shared state the verification step creates so downstream steps start clean.
-
-## GitHub issue/PR etiquette — no @ tagging
-
-**Never use `@handle` syntax** in issue comments, PR bodies, or PR descriptions. It fires GitHub notifications to real users. Reference people by name only: "Gregory", "Rey", "Graude", "Otto". This applies to every field: title, body, comment, review.
 
 ## Working on a branch another agent's worktree already holds
 

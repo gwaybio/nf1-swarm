@@ -17,7 +17,7 @@ Never tracked: `.env` (keys), `auth.lock`, `state.db*`, `memories/`, `sessions/`
 2. Link the live files: `SOUL.md` and `gitconfig` to the shared checkout, `config.yaml` and `profile.yaml` to the agent-skills worktree; set `GIT_CONFIG_GLOBAL=<profile>/gitconfig` in the profile's `.env`.
 3. Run `uv run python scripts/check_profiles.py` (must print "agree") and the tests.
 4. The profile must be loaded by the Hermes daemon before `message_agent` can reach the agent. A wrong model is the usual cause of "never answered: the request was cancelled".
-5. Keep AGENTS.md, the `.hermes/context.md` team table and the docs diagram consistent with every new agent.
+5. Keep AGENTS.md, the README and the docs diagram consistent with every new agent.
 
 ## First-message troubleshooting
 

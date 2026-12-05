@@ -83,6 +83,27 @@ def repo_problems(repo: Path = REPO) -> list[str]:
     return out
 
 
+SKILL_PATH = re.compile(r"`((?:scripts|literature|knowledge_graph|scientific-governance|claims|docs|tests|swarm_memory|\.github|\.hermes|references)/[^`\s]*)")
+NOT_TRACKED = ("literature/paywalled_pdfs/",)  # exists on the machine, gitignored
+
+
+def skill_path_problems(repo: Path = REPO) -> list[str]:
+    """Every repo path or references/ file a skill names in backticks must exist (rename and deletion drift)."""
+    out: list[str] = []
+    root = repo / HARNESS
+    for md in sorted(root.rglob("*.md")):
+        skill = next((p for p in md.parents if (p / "SKILL.md").exists() and root in p.parents), None)
+        for n, line in enumerate(md.read_text().splitlines(), 1):
+            for m in SKILL_PATH.finditer(line):
+                t = m.group(1).rstrip(".,;:)")
+                if not t or t == "references/" or any(c in t for c in "<*{$#") or t.startswith(NOT_TRACKED):
+                    continue
+                target = (skill / t) if t.startswith("references/") and skill else (repo / t)
+                if not target.exists():
+                    out.append(f"{md.relative_to(repo)}:{n}: names {t}, which does not exist")
+    return out
+
+
 def live_problems() -> list[str]:
     home = Path(os.environ.get("NF1_PROFILES_DIR", Path.home() / ".hermes" / "profiles"))
     checkout = Path(os.environ.get("NF1_SHARED_CHECKOUT", Path.home() / "repos" / "nf1-swarm"))
@@ -123,7 +144,7 @@ def live_problems() -> list[str]:
 
 
 def main() -> int:
-    problems = repo_problems()
+    problems = repo_problems() + skill_path_problems()
     if "--repo" not in sys.argv:
         problems += live_problems()
     for p in problems:

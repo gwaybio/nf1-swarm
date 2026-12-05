@@ -29,3 +29,15 @@ def test_a_differing_setting_is_reported(tmp_path):
     cfg = tmp_path / ".hermes" / "profiles" / "dirk" / "config.yaml"
     cfg.write_text(cfg.read_text() + "agent:\n  max_turns: 150\n")
     assert any("agent.max_turns" in p for p in check_profiles.repo_problems(tmp_path))
+
+
+def test_skills_name_only_paths_that_exist():
+    assert check_profiles.skill_path_problems(REPO) == []
+
+
+def test_a_dead_skill_path_is_reported(tmp_path):
+    skill = tmp_path / ".hermes" / "agentic_harness" / "skills" / "role_skills" / "x" / "s"
+    skill.mkdir(parents=True)
+    (skill / "SKILL.md").write_text("See `scripts/does_not_exist.py` and `references/missing.md`.\n")
+    problems = check_profiles.skill_path_problems(tmp_path)
+    assert len(problems) == 2

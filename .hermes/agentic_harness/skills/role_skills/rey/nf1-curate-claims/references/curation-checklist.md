@@ -160,14 +160,6 @@ Delphi consensus recommendations (e.g., Legius 2021 diagnostic criteria) are ver
 
 **Claim_text must not assert more than its source_quote supports.** When splitting a multi-criterion claim (e.g., 7 criteria into 6 + 1), the split claim's text should say only what its quote says. Context from a lead-in sentence that isn't in the quote (e.g., "two or more required", "for individuals without a parent with NF1") belongs in the notes field with a pointer to the sibling claim whose quote covers it, not in claim_text.
 
-## Scaling to 10x claim volume
-
-Three bottlenecks and fixes for high-throughput curation:
-
-1. **Manual claim-by-claim review** → batch auto-pass for structurally valid claims whose (subject_id, predicate, object_id) matches an existing accepted triple from the same PMID. Spot-check 20% sample. Script: `scripts/batch_prescreen.py`.
-2. **Serial grounding** → grounding cache (entity name + node label → CURIE). Cache hits skip RTX-KG2. Store in `data/grounding_cache.json` or SQLite.
-3. **Rejection-rework loops** → pre-flight validation before claims enter pending/. Dirk runs the full validator + domain/range checks on each claim JSON before committing. Script: `scripts/preflight_check.py`.
-
 ## Functional complementation claims
 
 Claims describing genetic complementation ("expression of X suppresses the phenotype of Y mutants") are claim-only — no existing predicate captures complementation correctly. ACTIVATES is wrong (complementation ≠ enzymatic activation). HOMOLOGOUS_TO captures sequence similarity but not functional substitution. When complementation claims accumulate (ClinVar/model organism data), revisit adding a complementation predicate.

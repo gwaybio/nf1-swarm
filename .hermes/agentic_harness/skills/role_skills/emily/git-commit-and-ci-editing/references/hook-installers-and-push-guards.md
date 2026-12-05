@@ -16,3 +16,12 @@ git hands the hook refs already on the remote in advertised (alphabetical) order
 3. Server detector: a job in the workflow that already runs on push to main; a commit counts as reviewed only when a merged PR's `merge_commit_sha` equals it (the `commits/<sha>/pulls` endpoint also matches PRs opened later). Fail loudly with commit, author, files and the revert recipe. It cannot see client env vars, so use a commit trailer for an approval record.
 4. Check what GitHub offers before recommending: `gh api repos/O/R/rulesets`, `.../branches/main/protection`. Push rulesets with file-path restriction are documented for Team/Enterprise private/internal repositories; mark availability UNVERIFIED unless a ruleset was actually created. Branch rulesets cannot scope by path, and when all agents share one token a bypass list lets every agent through.
 5. List bypasses per layer: `--no-verify`, other clones, `core.hooksPath`, API/web edits, spoofable author metadata.
+
+## Commit-hook and worktree-script design lessons
+
+- The commit-msg hook reads identity with `git var GIT_AUTHOR_IDENT`, not `git config user.email` (which ignores env vars). To stop mis-attribution it should also tie the COMMITTER to the running agent, and exempt only commits where no agent profile is present.
+- Keep validation patterns in the hook and in the creating script identical (for example the agent-name character set): a name the script accepts but the hook rejects locks the agent out.
+- A setup script copies the hook from beside itself (`$(dirname "${BASH_SOURCE[0]}")`), not from the target worktree or the `--base` revision, and starts with `unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR` because `git -C` does not override an inherited `GIT_DIR`.
+- Install hooks into `$(git rev-parse --git-common-dir)/hooks` (shared by every worktree); a bare `.git/hooks` path fails in a linked worktree where `.git` is a file.
+- A refused commit must print what git would have used and the one command that fixes it.
+- The merge commit also passes through the commit-msg hook: merge with the trailer (`git merge origin/main -m $'Merge origin/main\n\nCo-authored-by: Gregory Way <gregory.way@gmail.com>'`).

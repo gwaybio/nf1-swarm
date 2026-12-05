@@ -118,7 +118,6 @@ nf1-swarm/
 │   └── approved-graph-snapshots/  # Approval snapshots of known-good graph state
 │
 └── .hermes/
-    ├── context.md               # Repo context for agents (read on demand; no agent loads it automatically)
     ├── agentic_harness/skills/  # role_skills/<role>/ and agent_skills/<agent>/
     └── profiles/                # Agent identity files (SOUL.md, profile.yaml, gitconfig)
 ```

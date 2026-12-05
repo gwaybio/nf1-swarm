@@ -107,12 +107,6 @@ gh run view <run_id> --repo gwaybio/nf1-swarm --log | grep -i <step name or erro
 
 ## Pitfalls specific to this shared-checkout swarm
 
-- **Other agents' uncommitted work sits in the same working tree.** Before
-  `git add`, always check `git status --short` and stage only the files you
-  actually touched (`git add <specific paths>`, never `git add -A` or
-  `git commit -a`). A naive full-tree commit will bundle in whatever Dirk,
-  Kim, or Graude left staged/unstaged, including changes to the agent harness or scientific governance
-  you didn't intend to push.
 - **Pre-commit hooks can stash-and-modify files on a failed commit attempt**
   (trailing-whitespace / end-of-file-fixer). After any failed `git commit`,
   re-run `git status --short` before your next attempt — the hook may have
