@@ -50,6 +50,38 @@ GitHub issues are the audit trail — every agent comments their stage output on
 
 **Hermes `message_agent`** — all agent coordination flows through Graude. Agents do not message each other directly.
 
+## How an agent uses the harness
+
+```mermaid
+flowchart TD
+    subgraph P["In every session's prompt"]
+        direction LR
+        S["<b>SOUL.md</b><br/>who the agent is, its rules,<br/>which role skill to load"]
+        A["<b>AGENTS.md</b><br/>rules every agent shares"]
+        I["<b>Skills index</b><br/>name and one line each"]
+        M["<b>Memory</b><br/>per profile, not in git"]
+    end
+    subgraph D["Loaded when the task needs it"]
+        direction LR
+        R["<b>Role skill</b> and references<br/>the procedure; locked,<br/>changed by PR"]
+        G["<b>Agent skills</b><br/>what this agent learned;<br/>it writes them"]
+    end
+    subgraph E["Outside the prompt, enforced by tools"]
+        direction LR
+        C["<b>config.yaml</b><br/>model, skill folders, and the<br/>working directory that finds AGENTS.md"]
+        H["<b>gitconfig and git hooks</b><br/>identity, trailer, push guard"]
+        V["<b>Validator and governance specs</b><br/>what a valid claim is"]
+    end
+    S -->|names| R
+    I -->|lists| R
+    I -->|lists| G
+    R -->|says to run| V
+```
+
+- **In the prompt of every session:** the soul (identity and the agent's own rules), `AGENTS.md` (shared rules, found through the working directory set in `config.yaml`), a one-line index of the agent's skills, and the agent's memory. Memory belongs to one profile and is not in git.
+- **Loaded when needed:** the agent reads a skill's full text only when the index or its soul points to it. The role skill is the procedure and is changed by PR; agent skills are the agent's own lessons.
+- **Outside the prompt:** `config.yaml` and `gitconfig` configure Hermes and git; hooks and the validator enforce the rules whether or not an agent remembers them. `scripts/check_profiles.py` checks that the live profiles still match what is tracked here.
+
 ## Quick start
 
 ```bash
