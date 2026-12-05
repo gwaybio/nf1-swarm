@@ -72,7 +72,7 @@ was deprecated by NLM in December 2024 and is now incorporated into RTX-KG2.
    ```
    For **negative / null-result claims** ("does NOT stimulate X", "no change in Y"): never use a contradicting predicate (INHIBITS for "does not activate"). Use the SAME predicate with `result_polarity: negative` in the semantic_triple — but ONLY when the object is at the correct granularity. If the negative result is about a mutant protein and only gene-level CURIEs exist, leave `semantic_triple` null (claim-only) to avoid false contradictions with positive wild-type claims on the same gene pair. SPRINT-type null findings ("no correlation", "no change in visual acuity") are NOT result_polarity=negative — they are claim-only because they don't test a directional hypothesis about the primary relationship. See `references/curation-checklist.md` for the full taxonomy.
 
-5. **Fill `related_nodes`** — exactly one entry for the triple's subject (`"edge_type": "HAS_SUBJECT"`) and one for its object (`"HAS_OBJECT"`), with the node label (Drug, Disease, Gene, ...). `ABOUT` is retired. Never put biological predicates in related_nodes; a third entity goes in `notes` or the report, not in an invented edge type. See `literature/OTTO_GUIDE.md`.
+5. **Fill `related_nodes`** — exactly one entry for the triple's subject (`"edge_type": "HAS_SUBJECT"`) and one for its object (`"HAS_OBJECT"`), with the node label (Drug, Disease, Gene, ...). `ABOUT` is retired. Never put biological predicates in related_nodes; a third entity goes in `notes` or the report, not in an invented edge type. See `references/guide.md`.
 
 6. **Optional `bel_notation`** for molecular/pathway claims:
    `a(CHEBI:selumetinib) -| path(MONDO:"plexiform neurofibroma")`
@@ -100,7 +100,7 @@ uv run python scientific-governance/claim-validation-harness/claim_validator.py
 uv run python scripts/check_claim_folders.py
 ```
 
-Common CURIEs: `references/curie-registry.md`.
+Common CURIEs: `references/curie-registry.md`. Fuller guide (triples, `related_nodes`, validator checks, BEL, pitfalls): `references/guide.md`.
 
 ## Pitfalls
 

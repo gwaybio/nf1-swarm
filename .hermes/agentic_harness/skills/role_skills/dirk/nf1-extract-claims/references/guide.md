@@ -1,9 +1,7 @@
-# Dirk's Literature Guide
+# Dirk's literature guide (reference)
 
-> **Python environment:** Always use `uv run python` (or activate `.venv` first).
-> Never use bare `python3`, never `pip install`, never create a private venv.
-> If an import fails, the interpreter is wrong — not the package. Fix: `cd ~/repos/nf1-swarm && uv run python <script>`.
->
+The workflow is in `SKILL.md`; this file holds the detail behind it.
+
 > **Literature extras:** `literature/text_cleaner.py` requires `marker-pdf`. Install once with `uv sync --extra literature`. Model weights are licensed under datalab.to MODEL_LICENSE (NOT Apache 2.0) — do not redistribute.
 
 ## Fetching papers
@@ -54,17 +52,6 @@ Every `[DIRK] Read:` issue says which type the paper is. They are handled differ
 Why: a review restates other people's findings. A claim extracted from it is second-hand, repeats a single primary result under several citations, and inflates apparent independent support. 110 claims extracted from two review articles had to be rejected for exactly this reason. The primary papers the review cites are where claims come from. If a primary paper is paywalled, say so in the catalogue; do not fall back to the review's summary of it.
 
 If you cannot tell which type a paper is, ask Graude through `message_agent` before extracting.
-
-## Claim extraction workflow (primary research papers only)
-
-1. Read `paper.full_text` (or `paper.abstract` if that's all available)
-2. Extract claims, each a **single falsifiable statement**
-3. Create an ID for each: `from scripts.reserve_claim_id import generate_pending_id` then `claim["pending_id"] = generate_pending_id()`. This gives an 8-character hex string such as `a3f8c21b`. Do **not** assign a `C####` number and do **not** connect to Neo4j: `C####` is assigned only when Rey accepts a claim.
-4. Write JSON to `claims/pending/pending_<hex>.json` matching `claims/schema.json`
-5. Fill `source_quote` with one or two sentences **copied verbatim** from the paper that support the claim (max 1000 characters). Never paraphrase and never stitch distant sentences together. Rey and Archie use it to check your claim without re-reading the paper. It is **required** and the validator fails a new claim without one: see "source_quote" below.
-6. **Do not ground entities.** Leave `semantic_triple` null and do not write CURIEs, ontology IDs or `related_nodes`. Grounding is Otto's Stage 2 job; ungrounded IDs written from memory are how hallucinated identifiers get in. (The only CURIE-like fields Dirk leaves alone are listed under biological context below.)
-7. Run the validator: `uv run python scientific-governance/claim-validation-harness/claim_validator.py`
-8. Commit and reference the GitHub issue. Set your identity per commit with environment variables (`GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`), not `git config`, and work in your own worktree.
 
 ## What counts as a claim
 
@@ -150,13 +137,3 @@ claim["source_date"] = paper.pubdate     # "2020-03-11" (or None if not in PubMe
 ```
 
 `source_date` enables point-in-time graph queries ("knowledge graph as of 1995"). If PubMed returns only a year with no month/day, `pubdate` is `None` and `source_year` is sufficient.
-
-## GitHub commenting rules
-
-- **No `@handle` syntax anywhere** — not in issue comments, PR bodies, PR titles,
-  or review comments. It fires email notifications to real people. Refer to
-  teammates by name: Gregory, Rey, Graude, Otto, Dirk, Stan, Kim, Emily.
-- Comments are factual status records for Gregory to read. Keep them concise:
-  what was done, what IDs were assigned, what failed and why.
-- Use `message_agent` (Hermes) for all agent-to-agent coordination — GitHub is
-  for humans to track the science, not for agents to talk to each other.

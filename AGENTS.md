@@ -42,7 +42,7 @@ Never run `git config user.name` or `user.email`. All worktrees share one `.git/
 
 Skills live in the repo under `.hermes/agentic_harness/skills/` (layout in its `README.md`), one live copy, no local duplicates.
 
-- **Role skills** (`role_skills/<role>/`) say what your role requires. Read them; do not edit them. A change goes through a PR.
+- **Role skills** (`role_skills/<agent>/`) say what your role requires; your soul names yours. They are locked: you cannot edit them, and a change goes through a PR.
 - **Agent skills** (`agent_skills/<agent>/`) are yours: put what you learn that goes beyond the role skill here. Your profile writes new and patched skills straight into this folder in the `nf1-swarm-agent-skills` worktree, and they reach `main` through a PR.
 
 ## Pull requests

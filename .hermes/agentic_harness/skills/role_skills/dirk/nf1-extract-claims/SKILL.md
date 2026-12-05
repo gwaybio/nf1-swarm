@@ -72,6 +72,7 @@ For identifying knowledge gaps in the NF1 literature to prioritize reading, see 
 9. Report: STATUS comment on the GitHub issue (plain prose, no `@handles` anywhere in GitHub) AND a brief `message_agent` to Graude (what was done, flags, next stage ready). Graude routes on the message, not the comment. If the tool refuses because Graude's last message was "no reply needed", say so to the user and retry next turn.
 
 Details (fetching text, strength and type mapping, review articles): `references/stage1-extraction-details.md`.
+The literature guide (fetching, full-text availability, review versus primary papers, what counts as a claim, biological context fields, `source_quote` and `source_date`): `references/guide.md`.
 Reprocessing papers that already have claims, and the lessons from it: `references/reprocessing.md`.
 
 ## Quick reference

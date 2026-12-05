@@ -312,7 +312,7 @@ txt(ax, 15.9, 13.3,  "Neo4j health · concurrency fix (PR #61)", C["dim"], size=
 # Milo
 box(ax, 20.8, 12.5, 6.8, 2.5, C["panel"], C["milo"], r=0.3, lw=2)
 icon(ax, 21.5, 13.75, "arrow_cycle", color=C["milo"])
-txt(ax, 22.1, 14.75, "@milo  —  Memory & Context", C["milo"], size=10, weight="bold", ha="left")
+txt(ax, 22.1, 14.75, "Milo  —  Memory & Context", C["milo"], size=10, weight="bold", ha="left")
 txt(ax, 22.1, 14.35, "Nightly GitHub Action · being redesigned", C["white"], size=8.5, ha="left")
 txt(ax, 22.1, 14.0,  "per-agent briefings (planned)", C["gray"], size=8, ha="left")
 txt(ax, 22.1, 13.65, "issues_digest.md · pipeline_state.md", C["gray"], size=8, ha="left")

@@ -1,21 +1,12 @@
 # rey: only the settings that differ from Hermes defaults. Hermes merges its defaults under this file.
-# No secrets here (keys and tokens live in the profile's .env, which is never tracked).
+# Every agent has the same settings except model.default, the two skill paths and (Rey only) browser.use_real_profile;
+# tests/code/test_profiles_tracked.py enforces it. No secrets here: keys and tokens live in the untracked .env.
 _config_version: 56
-plugins:
-  enabled:
-  - agent-importers
-  disabled: []
 model:
   default: claude-opus-4-6
   provider: anthropic
   base_url: https://api.anthropic.com
   api_mode: anthropic_messages
-terminal:
-  cwd: /home/gway/repos/nf1-swarm
-  lifetime_seconds: 300
-browser:
-  use_real_profile: true
-group_sessions_per_user: true
 skills:
   creation_nudge_interval: 15
   disabled:
@@ -26,10 +17,12 @@ skills:
   - box
   - claude-code
   - claude-design
+  - codebase-inspection
   - codex
   - competitor-news-monitor
   - computer-use
   - design-md
+  - document-to-action-items
   - docx
   - dogfood
   - email-inbox-triage
@@ -41,116 +34,36 @@ skills:
   - inspecting-hermes-desktop-dom
   - manim-video
   - maps
+  - meeting-action-items
   - microsoft-office
   - node-inspect-debugger
+  - notion
   - obsidian
   - opencode
   - p5js
   - popular-web-designs
   - powerpoint
   - product-price-monitor
+  - python-debugpy
+  - requesting-code-review
   - simplify-code
   - songsee
   - songwriting-and-ai-music
   - spike
+  - systematic-debugging
   - teams-meeting-pipeline
   - test-driven-development
   - weekly-review-planning
+  - xlsx
   - xurl
   - youtube-content
   external_dirs:
   - /home/gway/repos/nf1-swarm/.hermes/agentic_harness/skills/role_skills/rey
   create_dir: /home/gway/repos/nf1-swarm-agent-skills/.hermes/agentic_harness/skills/agent_skills/rey
-agent:
-  max_turns: 150
-  verbose: false
-  reasoning_effort: medium
-  personalities: {}
-gateway:
-  service_install_choice: install
-platform_toolsets:
-  cli:
-  - hermes-cli
-  telegram:
-  - hermes-telegram
-  discord:
-  - hermes-discord
-  whatsapp:
-  - hermes-whatsapp
-  slack:
-  - hermes-slack
-  signal:
-  - hermes-signal
-  qqbot:
-  - hermes-qqbot
-  yuanbao:
-  - hermes-yuanbao
-  teams:
-  - hermes-teams
-  google_chat:
-  - hermes-google_chat
-code_execution:
-  timeout: 300
-  max_tool_calls: 50
-display:
-  cleanup_progress: false
-  streaming: true
-telemetry:
-  shared_metrics:
-    enabled: true
-    send: true
-    offer_version: 2
-updates:
-  pre_update_backup: false
-command_allowlist:
-- .venv/bin/sphinx-build -W --keep-going docs docs/_build/html
-- .venv/bin/sphinx-build -b html docs docs/_build/html
-- /home/gway/miniconda3/envs/gene_dependency_representations/bin/python
-- /home/gway/miniconda3/envs/gene_dependency_representations/bin/python -c "import umap; print\(umap.__version__\)"
-- /home/gway/miniconda3/envs/gene_dependency_representations/bin/python -c ' *
-- /home/gway/miniconda3/envs/gene_dependency_representations/bin/python scripts/2.construct_gene_dictionary.py
-- /home/gway/repos/cellgenerator/.venv/bin/sphinx-build -b html docs docs/_build/html
-- almanack --help
-- almanack table *
-- cat /tmp/sphinx-err-ltmolc5k.log
-- curl -s "https://api.figshare.com/v2/articles/25880521"
-- curl -s "https://api.github.com/repos/broadinstitute/cp_measure"
-- curl -s "https://zenodo.org/api/records/22231674"
-- curl -s "https://zenodo.org/api/records/22231675"
-- curl -sI "https://zenodo.org/api/records/22231674"
-- curl -sIL "https://doi.org/10.5281/zenodo.22231674"
-- curl -sL "https://ndownloader.figshare.com/files/46489021" -o CRISPRGeneDependency_24Q2.csv
-- curl -sL "https://ndownloader.figshare.com/files/46489063" -o CRISPRGeneEffect_24Q2.csv
-- gh repo *
-- git -C /home/gway/repos/cellgenerator add -A
-- git -C /home/gway/repos/cellgenerator commit -m 'Add CellProfiler feature extraction via isolated conda environment *
-- git -C /home/gway/repos/cellgenerator commit -m 'Migrate to uv, add Sphinx/Furo docs *
-- git -C /home/gway/repos/cellgenerator status
-- git -C /home/gway/repos/cellgenerator status --short
-- git -C /home/gway/repos/cp_measure log --oneline -5
-- git -C /home/gway/repos/cp_measure remote -v
-- git add *
-- git clone *
-- 'git commit -m ''Add tutorial notebook: CellProfiler feature extraction and rotation sensitivity *'
-- git mv *
-- grep -v '^$'
-- ln -sf ../../notebooks/tutorial_cellprofiler_features.ipynb tutorial_cellprofiler_features.ipynb
-- mamba install *
-- mkdir -p /tmp/gwaybio_cp_measure/schema
-- pip index *
-- pip install *
-- pip show *
-- python -c "import cellprofiler; print\(cellprofiler.__version__\)"
-- python -c "import cellprofiler_core; print\(cellprofiler_core.__version__\)"
-- python3 -c ' *
-- python3 -m json.tool
-- rm -f /tmp/claude-1000/-home-gway-repos-gene-dependency-representations/15a9b15a-d952-4a35-8b8a-46bd7bdd3c42/scratchpad/CRISPRGeneEffect_24Q2.csv /tmp/claude-1000/-home-gway-repos-gene-dependency-representations/15a9b15a-d952-4a35-8b8a-46bd7bdd3c42/scratchpad/CRISPRGeneDependency_24Q2.csv /tmp/claude-1000/-home-gway-repos-gene-dependency-representations/15a9b15a-d952-4a35-8b8a-46bd7bdd3c42/scratchpad/header_test*.csv /tmp/claude-1000/-home-gway-repos-gene-dependency-representations/15a9b15a-d952-4a35-8b8a-46bd7bdd3c42/scratchpad/Model_24Q2.csv 2>&1 *
-- uv run *
-- uv sync *
-- wait
-- which gh || find /home/gway -name "gh" -type f 2>/dev/null | head -3 *
-_left_core_installed:
-- agent-importers
 curator:
   consolidate: true
   interval_hours: 24
+terminal:
+  cwd: /home/gway/repos/nf1-swarm
+browser:
+  use_real_profile: true

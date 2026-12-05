@@ -7,7 +7,7 @@
 - The direct-edge writer path creates BARE nodes (key only, no CURIE) when none exists; the claim-only path cannot find those. Say so when asked why seeds are needed.
 
 ## Testing guide code for real
-Extract the python block from KIM_GUIDE.md and exec it per claim against a rolled-back transaction (patch `Session.begin_transaction` to return a shared tx whose `__exit__` does nothing). Compare the resulting state with the migration's. This found: duplicate keyword when claim JSON carries a key the writer also passes (merge into one dict, writer wins), missing optional params (source_doi), and the writer leaving a claim on its OLD edge after a predicate change (only polarity was handled).
+Extract the python block from references/kim-guide.md and exec it per claim against a rolled-back transaction (patch `Session.begin_transaction` to return a shared tx whose `__exit__` does nothing). Compare the resulting state with the migration's. This found: duplicate keyword when claim JSON carries a key the writer also passes (merge into one dict, writer wins), missing optional params (source_doi), and the writer leaving a claim on its OLD edge after a predicate change (only polarity was handled).
 
 ## Targeted regeneration
 `generate_graph_backfill.py --only IDS --claims-dir DIR --title ... --out FILE [--check]`. Test against claim JSON copies in a scratch dir when the real files have not changed yet or belong to an unmerged branch (`git show origin/<branch>:claims/accepted/X.json`). A migration generated from an unmerged branch only passes --check after that branch merges: say so.

@@ -113,7 +113,7 @@ nf1-swarm/
 │
 ├── scientific-governance/
 │   ├── scientific-claim-rules/  # TRUSTED: human-written scientific contract (PR)
-│   ├── claim-validation-harness/ # PROTECTED: the validator and its tests (PR)
+│   ├── claim-validation-harness/ # governance (PR): the validator and its tests
 │   ├── required-graph-assertions/ # Agent-writable test data tables
 │   └── approved-graph-snapshots/  # Approval snapshots of known-good graph state
 │

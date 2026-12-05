@@ -8,4 +8,4 @@
 - Accepted-claim edits (text, predicate, objects) need Rey review and Gregory review via PR; wording-only quote fixes on accepted claims were pre-approved by Gregory for the Legius reprocessing.
 - Paywalled papers are still filed as issues (Gregory: do not skip them); PDFs go in literature/paywalled_pdfs/ (gitignored, shared checkout, absolute path for Dirk). Image-only scans need OCR, so quotes are only as good as the OCR: have Archie check gene names against page images.
 - Secondary-source claims restating a cited study: queue the primary paper as an issue, keep accepted claims in place until replaced (Gregory decision 2026-11-30).
-- Consensus-process statistics (Delphi participation, agreement %) are not claims; rejected structural, rule in DIRK_GUIDE.
+- Consensus-process statistics (Delphi participation, agreement %) are not claims; rejected structural, rule in the Dirk role skill.

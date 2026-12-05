@@ -1,8 +1,7 @@
-# Kim's Graph-Building Guide
+# Kim's graph-building guide (reference)
 
-> **Python environment:** Always use `uv run python` (or activate `.venv` first).
-> Never use bare `python3`, never `pip install`, never create a private venv.
-> If an import fails, the interpreter is wrong — not the package. Fix: `cd ~/repos/nf1-swarm && uv run python <script>`.
+The procedure is in `SKILL.md`; this file holds the detail behind it.
+
 
 ## Writing an accepted claim to Neo4j
 
@@ -407,19 +406,3 @@ accepted claims. Mark it clearly:
 ```
 knowledge_graph/migrations/005_refuted_C0004.cypher
 ```
-
-## Commit
-
-```
-git commit -m "feat(graph): write C0042 to Neo4j, migration 004"
-```
-
-## GitHub commenting rules
-
-- **No `@handle` syntax anywhere** — not in issue comments, PR bodies, PR titles,
-  or review comments. It fires email notifications to real people. Refer to
-  teammates by name: Gregory, Rey, Graude, Otto, Dirk, Stan, Kim, Emily, Archie, Milo.
-- Comments are factual status records for Gregory to read. Keep them concise:
-  what was done, what IDs were assigned, what failed and why.
-- Use `message_agent` (Hermes) for all agent-to-agent coordination — GitHub is
-  for humans to track the science, not for agents to talk to each other.

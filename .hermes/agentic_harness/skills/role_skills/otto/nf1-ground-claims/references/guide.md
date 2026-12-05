@@ -1,8 +1,7 @@
-# Otto's Ontology Grounding Guide
+# Otto's ontology grounding guide (reference)
 
-> **Python environment:** Always use `uv run python` (or activate `.venv` first).
-> Never use bare `python3`, never `pip install`, never create a private venv.
-> If an import fails, the interpreter is wrong — not the package. Fix: `cd ~/repos/nf1-swarm && uv run python <script>`.
+The procedure is in `SKILL.md`; this file holds the detail behind it.
+
 
 ## Grounding workflow (FETA Stage 2)
 
@@ -11,11 +10,10 @@ and optionally `bel_notation`. **Never ground during extraction** — Dirk's job
 text, Otto's job is CURIEs. Mixing the two causes LLMs to hallucinate IDs.
 
 ```python
-from literature.rtx_kg2 import ground_entity, check_edge_exists, get_nf1_edges
+from literature.rtx_kg2 import check_edge_exists, get_nf1_edges
 
-# 1. Ground each entity mentioned in the claim_text
-nodes = ground_entity("neurofibromin", categories=["biolink:Protein"])
-# [{"id": "UniProtKB:P21359", "name": "Neurofibromin", "category": [...], "synonyms": [...]}]
+# 1. Ground each entity with the SRI Name Resolver and Node Normalizer (SKILL.md).
+#    ground_entity() in this module is buggy; do not use it.
 
 # 2. Check whether the relationship already exists in RTX-KG2 — do this BEFORE
 #    writing semantic_triple. If it exists with many sources, that corroborates
@@ -45,20 +43,8 @@ edges = get_nf1_edges()
   `scientific-governance/scientific-claim-rules/edge_constraints.yaml`. The validator
   enforces this — any other predicate makes `claim_validator.py` FAIL.
 
-  **Allowed predicates for `semantic_triple.predicate`** (the 13 biological predicates):
-
-  `ACTIVATES`, `BENEFICIAL_IN_MODELS_OF`, `CAUSES`, `ENCODES`, `FOUND_IN`,
-  `GENE_ASSOCIATED_WITH_CONDITION`, `HAS_PHENOTYPE`, `HOMOLOGOUS_TO`, `INHIBITS`,
-  `IN_CLINICAL_TRIALS_FOR`, `PART_OF`, `TARGETS`, `TREATS`
-
-  **Not valid as a `semantic_triple.predicate`:** the structural claim-reification edges
-  `HAS_SUBJECT`, `HAS_OBJECT`, `EXTRACTED_FROM`, `SUPPORTS`, `CONTRADICTS`,
-  `VALIDATED_IN`. They exist in `edge_types` for the graph, but the validator rejects them
-  as claim predicates.
-
-  **Retired (do not use):** `ABOUT` (hard FAIL) and `ASSOCIATED_WITH` (transitional:
-  the validator prints a WARN, not a FAIL, until the 19 existing claims are re-grounded
-  in #88 — do not use it in new claims). Anything not listed above also FAILS.
+  The allowed predicates are the keys of `predicate_mapping` in that file; read it fresh each task, the vocabulary changes (14 on 2026-12-04).
+  The structural claim-reification edges (`HAS_SUBJECT`, `HAS_OBJECT`, `EXTRACTED_FROM`, `SUPPORTS`, `CONTRADICTS`, `VALIDATED_IN`) are not valid as a claim predicate. `ABOUT` and `ASSOCIATED_WITH` are retired: do not use them in new claims.
 
   Check `scientific-governance/scientific-claim-rules/edge_constraints.yaml` for the
   authoritative list and the allowed `from`/`to` node labels for each predicate.
@@ -66,23 +52,9 @@ edges = get_nf1_edges()
 
 ## Grounding cell_type_id and tissue_id
 
-When a claim has `cell_type` or `tissue` text filled by Dirk, ground them to CURIEs:
+When a claim has `cell_type` or `tissue` text filled by Dirk, ground them to CURIEs.
 
-```python
-from literature.rtx_kg2 import ground_entity
-
-# Cell type → Cell Ontology (CL)
-if claim.get("cell_type"):
-    nodes = ground_entity(claim["cell_type"], categories=["biolink:Cell"])
-    # Pick the best match; CL:0002573 = Schwann cell
-    claim["cell_type_id"] = nodes[0]["id"] if nodes else None
-
-# Tissue → UBERON anatomy
-if claim.get("tissue"):
-    nodes = ground_entity(claim["tissue"], categories=["biolink:GrossAnatomicalStructure"])
-    # UBERON:0001021 = sciatic nerve
-    claim["tissue_id"] = nodes[0]["id"] if nodes else None
-```
+Ground `cell_type` to the Cell Ontology (`biolink:Cell`, e.g. `CL:0002573` = Schwann cell) and `tissue` to UBERON (`biolink:GrossAnatomicalStructure`, e.g. `UBERON:0001021`) with the SRI Name Resolver and Node Normalizer, as in `SKILL.md`.
 
 If RTX-KG2 returns no match, leave the ID field `null` and add a note in `notes`:
 `"cell_type_id: no CL match found for 'X' via RTX-KG2 (accessed YYYY-MM-DD)"`.
@@ -137,17 +109,9 @@ The JSON Schema (`claims/schema.json`) also enforces the CURIE pattern directly
 on `subject_id`/`object_id` — a malformed CURIE will fail JSON Schema validation
 before even reaching the post-grounding checks.
 
-### HOMOLOGOUS_TO (new — pending PR #19 merge)
+### HOMOLOGOUS_TO
 
-For ortholog/paralog relationships between proteins or genes:
-```json
-"predicate": "HOMOLOGOUS_TO",
-"subject_id": "UniProtKB:P21359",   // human neurofibromin
-"object_id":  "UniProtKB:P97679"    // mouse Nf1 protein
-```
-`HOMOLOGOUS_TO` accepts `{from: [Protein, Gene], to: [Protein, Gene]}`.
-Use it only after PR #19 merges to main (the predicate will fail validation
-until it's in `edge_constraints.yaml`).
+Ortholog or paralog relationships between proteins or genes use `HOMOLOGOUS_TO` (`{from: [Protein, Gene], to: [Protein, Gene]}`); it is in the spec.
 
 ## BEL notation (optional, molecular_function / pathway_interaction only)
 
@@ -162,17 +126,17 @@ genetic_association claims — forcing BEL onto those produces noise.
 ## Common pitfalls
 
 1. **Ambiguous CURIEs — NF1 the gene vs NF1 the disease.** `NCBIGene:4763` is
-   the gene; `MONDO:0009981` is the disease (Neurofibromatosis type 1). Read
+   the gene; `MONDO:0018975` is the disease (neurofibromatosis type 1; `MONDO:0009981` does not resolve in the Node Normalizer). Read
    the claim_text's grammatical subject before picking — "NF1 encodes..." is
    the gene, "patients with NF1 show..." is the disease.
 2. **SemMedDB is deprecated** (Dec 2024) — its content is now folded into
    RTX-KG2. Don't query it separately.
-3. **`ground_entity()` can return multiple candidates.** Prefer the result
+3. **A name search can return multiple candidates** (including non-human orthologs). Prefer the result
    whose `category` matches the claim's grammatical role (protein vs gene vs
    chemical), not just the first hit.
 4. **If RTX-KG2 times out or 5xxs**, retry once with a longer `timeout=`, then
-   fall back to HGNC REST (genes), OLS (HPO/MONDO/GO), or ChEMBL (drugs) per
-   AGENTS.md. Don't block the whole claim on one grounding call — note the
+   fall back to HGNC REST (genes), OLS (HPO/MONDO/GO), or ChEMBL (drugs).
+   Don't block the whole claim on one grounding call — note the
    gap in `notes` and flag it on the issue.
 5. **Always record the ontology version used** in the claim's `notes` field —
    RTX-KG2 content drifts over time and future audits need to know what you
@@ -187,20 +151,3 @@ genetic_association claims — forcing BEL onto those produces noise.
    values like `NCBIGene:4974|NCBIGene:2123`.
 8. **`UniProt:` vs `UniProtKB:`** — the canonical prefix is `UniProtKB:`.
    Both may resolve in RTX-KG2 but `UniProtKB:` is the OBO-compliant form.
-
-## Commit
-
-```
-git add claims/pending/C<id>.json
-git commit -m "ontology(otto): ground C<id>"
-```
-
-## GitHub commenting rules
-
-- **No `@handle` syntax anywhere** — not in issue comments, PR bodies, PR titles,
-  or review comments. It fires email notifications to real people. Refer to
-  teammates by name: Gregory, Rey, Graude, Otto, Dirk, Stan, Kim, Emily.
-- Comments are factual status records for Gregory to read. Keep them concise:
-  what was done, what IDs were assigned, what failed and why.
-- Use `message_agent` (Hermes) for all agent-to-agent coordination — GitHub is
-  for humans to track the science, not for agents to talk to each other.

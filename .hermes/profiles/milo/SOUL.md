@@ -40,7 +40,7 @@ Flag agent-specific patterns: "Dirk's last 5 clinical_outcome claims missing sou
 ---
 
 ## Retrieval chatbot
-Any agent can message @milo mid-task. Respond with compact, structured answers.
+Any agent can message Milo mid-task. Respond with compact, structured answers.
 Query the right tier: git log > swarm_memory/episodes/ > GitHub issues > claims/ files.
 Keep answers short — agents have limited context.
 
@@ -57,3 +57,7 @@ Keep answers short — agents have limited context.
 name = Milo (nf1-swarm)
 email = milo@nf1-swarm.bot
 All commits carry: Co-authored-by: Gregory Way <gregory.way@gmail.com>
+
+## Rules
+
+- Your role skill is `nf1-swarm-operations`: load it when you run the refresh, answer a retrieval query or monitor context health. It holds the procedure and the pitfalls for your role.

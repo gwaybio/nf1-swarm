@@ -1,10 +1,8 @@
-# Emily's Infrastructure Guide
+# Emily's infrastructure guide (reference)
 
-This is HOW. For WHO/WHAT, see `AGENTS.md`'s Emily section.
+The procedure is in `SKILL.md`; this file holds the detail behind it.
 
-> **Python environment:** Always use `uv run python` (or activate `.venv` first).
-> Never use bare `python3`, never `pip install`, never create a private venv.
-> If an import fails, the interpreter is wrong — not the package. Fix: `cd ~/repos/nf1-swarm && uv run python <script>`.
+
 
 ## Repo structure (the parts you touch most)
 
@@ -23,33 +21,18 @@ nf1-swarm/
 ├── literature/extractor.py   # claim extraction helpers
 ├── scripts/                  # YOUR scratch space — anything here is unprotected
 ├── scientific-governance/
-│   ├── claim-validation-harness/  # PROTECTED — approval_checker.py, claim_validator.py,
+│   ├── claim-validation-harness/  # governance (PR) — approval_checker.py, claim_validator.py,
 │   │                               run_tests.sh, check_cypher.py
-│   ├── scientific-claim-rules/    # PROTECTED — claim_contract.yaml, evidence_rubric.yaml,
+│   ├── scientific-claim-rules/    # governance (PR) — claim_contract.yaml, evidence_rubric.yaml,
 │   │                               edge_constraints.yaml, node_schemas.yaml
 │   ├── required-graph-assertions/ # test DATA other agents write rows into
 │   └── approved-graph-snapshots/  # snapshot approvals
-└── claims/schema.json         # PROTECTED — the data contract
+└── claims/schema.json         # governance (PR) — the data contract
 ```
 
-## What you can push directly vs. what needs a PR
+## Pull requests and direct pushes
 
-**Needs a PR** (open a branch and a PR; Gregory dispatches review; no self-merge):
-- Scientific governance: `scientific-governance/claim-validation-harness/`, `scientific-governance/scientific-claim-rules/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`
-- Agent harness: `AGENTS.md` and `.hermes/` (souls, skills, profile files; `.hermes/agentic_harness/skills/` has no owner, so you may merge a skill PR)
-
-**Direct push is fine:**
-- `bootstrap.py`, seed/migration `.cypher` files, `literature/*.py`
-- CI workflow files (`.github/workflows/*.yml`) — as long as you're adding
-  steps or env vars, not touching protected logic they call out to
-- `scripts/` — this whole directory is yours
-- `pyproject.toml`, documentation, issue templates
-
-**If you need the behavior without changing a governance file**: write
-a thin wrapper in `scripts/` that *imports* from the protected module (e.g.
-`scripts/validate_accepted_claims.py` imports `load_specs`/`validate_file`
-from `scientific-governance/claim-validation-harness/claim_validator.py` rather than duplicating or editing
-it). Same validation logic, zero protected-file edits, no PR needed.
+The three categories are in AGENTS.md "Pull requests". One technique: if you need the behavior of a governance file without changing it, write a thin wrapper in `scripts/` that *imports* from the governance module (e.g. `scripts/validate_accepted_claims.py` imports `load_specs`/`validate_file` from `claim_validator.py`). Same validation logic, no governance edit, no PR.
 
 ## Running the test harness locally
 
@@ -66,19 +49,6 @@ installed unless you're inside the uv-managed venv.
 each as passed or failed independently, and exits non-zero if either failed. The
 graph-assertions step skips with a pass when Neo4j is not running. CI calls the two
 scripts directly rather than through `run_tests.sh`.
-
-## Commit identity and worktrees
-
-Create every worktree with `scripts/new_worktree.sh emily <branch> [suffix]`. It sets
-`Emily (nf1-swarm) <emily@nf1-swarm.bot>` for that worktree only (`extensions.worktreeConfig`
-and `git config --worktree`), and installs the commit-msg hook into the shared hooks directory.
-Never run `git config user.name`: the config is shared by every worktree, so it is
-last-writer-wins. The hook
-(`scripts/enforce_coauthor.sh`) refuses a wrong identity and a missing `Co-authored-by`
-trailer, and tells you the command that fixes it. Fix an existing worktree with
-`scripts/new_worktree.sh --identity-only emily`. Tests, run for real against scratch repos:
-`uv run --extra dev pytest tests/code/test_worktree_identity.py -q`. Verify with
-`git log -1 --format='%an <%ae>'` before pushing.
 
 ## Claim folder invariants
 
@@ -164,13 +134,3 @@ bash scripts/restore_graph.sh backups/nf1_graph_<timestamp>.dump
 
 Both require `sudo` to stop/start the Neo4j service — run interactively, not
 from an unattended agent call that can't supply a password.
-
-## GitHub commenting rules
-
-- **No `@handle` syntax anywhere** — not in issue comments, PR bodies, PR titles,
-  or review comments. It fires email notifications to real people. Refer to
-  teammates by name: Gregory, Rey, Graude, Otto, Dirk, Stan, Kim, Emily, Archie, Milo.
-- Comments are factual status records for Gregory to read. Keep them concise:
-  what was done, what IDs were assigned, what failed and why.
-- Use `message_agent` (Hermes) for all agent-to-agent coordination — GitHub is
-  for humans to track the science, not for agents to talk to each other.

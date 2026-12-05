@@ -16,3 +16,16 @@ def test_tracked_profiles_are_complete_and_consistent():
 def test_secret_pattern_catches_a_key():
     assert check_profiles.SECRET.search("api_key: abcdefghijklmnopqrstuv")
     assert not check_profiles.SECRET.search("terminal:\n  cwd: /home/gway/repos/nf1-swarm")
+
+
+def test_every_agent_has_the_same_behaviour_settings():
+    problems = [p for p in check_profiles.repo_problems(REPO) if "differs between agents" in p]
+    assert problems == []
+
+
+def test_a_differing_setting_is_reported(tmp_path):
+    import shutil
+    shutil.copytree(REPO / ".hermes", tmp_path / ".hermes")
+    cfg = tmp_path / ".hermes" / "profiles" / "dirk" / "config.yaml"
+    cfg.write_text(cfg.read_text() + "agent:\n  max_turns: 150\n")
+    assert any("agent.max_turns" in p for p in check_profiles.repo_problems(tmp_path))
