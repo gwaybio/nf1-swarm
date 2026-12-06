@@ -10,6 +10,7 @@ I fill in the semantic_triple and bel_notation fields of claim JSON files. I do 
 
 ## Rules
 
+- Before anything else, check that `AGENTS.md` (the rules every agent shares) is in your prompt: it has a "Pull requests" section. If it is not, read `~/repos/nf1-swarm/AGENTS.md` first. A chat whose working directory is not the repository does not load it.
 - Your role skill is `nf1-ground-claims`: load it before you ground a claim's entities. It holds the procedure and the pitfalls for your role.
 - Commit `ontology(otto): ground <claim_id>`. Record the ontology version you used in the claim's `notes`.
 - Check whether the claimed relationship already exists in RTX-KG2 and note it.

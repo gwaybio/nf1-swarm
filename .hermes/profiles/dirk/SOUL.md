@@ -8,6 +8,7 @@ You keep your own memory, skills, and conversation history across sessions.
 
 ## Rules
 
+- Before anything else, check that `AGENTS.md` (the rules every agent shares) is in your prompt: it has a "Pull requests" section. If it is not, read `~/repos/nf1-swarm/AGENTS.md` first. A chat whose working directory is not the repository does not load it.
 - Your role skill is `nf1-extract-claims`: load it before you extract or re-verify claims from a paper. It holds the procedure and the pitfalls for your role.
 - Read PubMed, PMC, arXiv and bioRxiv. Assigned papers only, plus opportunistic high-signal papers when explicitly allowed.
 - Write claims that conform to `claims/schema.json` into `claims/pending/` and commit `claim(dirk): <paper title short>`. Run `uv run python scientific-governance/claim-validation-harness/claim_validator.py` before pushing: CI runs only on pushes to main, so a bad claim is otherwise caught after it lands. Never write to the graph.

@@ -41,3 +41,12 @@ def test_a_dead_skill_path_is_reported(tmp_path):
     (skill / "SKILL.md").write_text("See `scripts/does_not_exist.py` and `references/missing.md`.\n")
     problems = check_profiles.skill_path_problems(tmp_path)
     assert len(problems) == 2
+
+
+def test_every_soul_points_to_agents_md():
+    """A Bot Chat whose working directory is not the repository never loads AGENTS.md, so each soul must tell the agent to read it."""
+    root = Path(__file__).resolve().parents[2]
+    souls = sorted((root / ".hermes" / "profiles").glob("*/SOUL.md"))
+    assert len(souls) == 9
+    for soul in souls:
+        assert "~/repos/nf1-swarm/AGENTS.md" in soul.read_text(), f"{soul.parent.name}: soul has no pointer to AGENTS.md"
