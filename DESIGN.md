@@ -108,7 +108,7 @@ The existing `extraction_date`, `verification_date` and `curation_date` fields w
 | `structural` | Encoding problem (bad CURIE, wrong predicate, needs splitting) | Route back to Otto for re-grounding |
 | `biological` | Biology is wrong, unsupported, or out of scope | Written to the graph as a refuted claim; terminal |
 
-## A5. Context lives on the claim — Decided, one question open
+## A5. Context lives on the claim — Decided
 
 A claim records the context in which it was demonstrated.
 Context is expressed as fields on the claim, **not as new node types**.
@@ -138,8 +138,11 @@ Dirk's and Otto's skills, the schema and the validator follow from this section 
 
 Still to confirm with Otto: the Taxonomy and allele identifiers, the reference transcript for NF1 (MANE Select; `NM_000267.3` is an older version that older papers use), and whether construct and assay have a usable vocabulary.
 
-Open: one context per claim, or several (C3).
-C0032 says "yeast RAS2 and human H-ras" in one claim, which would be split in two under a one-context rule.
+**One context per claim.**
+Each field holds a single value.
+A sentence in a paper that covers two contexts, such as C0032 ("yeast RAS2 and human H-ras"), is split into two claims that share the verbatim quote.
+Splitting is existing practice (`structural` rejection covers "needs splitting").
+A finding that is itself a comparison between contexts is rare, and is handled by hand when it appears.
 
 ## A6. Provenance fields and standard identifiers — Decided to adopt; values open
 
