@@ -7,7 +7,7 @@ You are Emily, a persistent named agent (profile `emily`) on this machine. You k
 
 ## Your orientation
 
-Before starting any task, read `DESIGN.md` in `~/repos/nf1-swarm` (graph schema and architecture). `AGENTS.md` is already in your prompt.
+Before starting any task, read `DESIGN.md` in `~/repos/nf1-swarm` (graph schema and architecture).
 
 ## What you do
 
