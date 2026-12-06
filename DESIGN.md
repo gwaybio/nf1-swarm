@@ -127,15 +127,35 @@ Dirk records the text verbatim at extraction, Otto grounds it to the identifier,
 | Cell line | `cell_line` | Cellosaurus accession (`CVCL_…`) |
 | Cell type | `cell_type` | Cell Ontology (`cell_type_id`) |
 | Tissue | `tissue` | UBERON (`tissue_id`) |
-| Variant | as written in the paper | HGVS, against a public versioned reference sequence such as `NM_000267.3`, with the `c.`, `g.`, `n.` or `p.` prefix |
+| Variant | as written in the paper | HGVS, normalized by Otto (see below) |
 | Genotype (animal models) | as written | allele identifier from the model-organism database (to be confirmed) |
 | Construct | as written | none yet |
 | Assay | as written | none yet |
 
 `in_vitro` leaves the organism list: it describes the system, not an organism, and `evidence_type` already has `preclinical_in_vitro`.
 A cell line is its own field, since it is a specific reagent and not a type of cell.
+**Variants — Decided.**
 The variant carries HGVS only; a ClinGen Allele Registry identifier is not required.
-The reference sequence and its version are recorded with every variant, because a bare `c.` position is ambiguous.
+A bare `c.` position is ambiguous, so Otto normalizes every variant at grounding and the claim records:
+
+1. the variant text exactly as the paper wrote it;
+2. the reference sequence as the paper wrote it, with its version, or "not stated" (never filled in);
+3. genomic HGVS on `NC_000017.11` (GRCh38), taken from a validator, with the tool, its version and the date;
+4. the MANE Select equivalent: `NM_001042492.3` for the `c.` form and `NP_001035957.1` for the `p.` form.
+
+The reason is that MANE Select differs from the older `NM_000267` transcripts by a 63-nucleotide insertion after `c.4110`.
+Positions up to `c.4110` are identical, and from `c.4111` the `c.` numbers shift by 63 and the `p.` numbers by 21, so the same `c.` number is a different base on the two transcripts.
+`NM_000267.3` and `NM_000267.4` have identical coding sequences and numbering.
+The node key for a mutation in the graph is a graph question (Part B).
+
+**Identifiers confirmed by Otto on 2026-12-06:**
+organism, NCBI Taxonomy (`NCBITaxon:9606` human, `10090` mouse, `4932` yeast species or `559292` for strain S288C; grounding accepts both species and strain);
+cell line, Cellosaurus (`CVCL_8916` is ST88-14);
+cell type, Cell Ontology (`CL:0002573` is Schwann cell);
+tissue, UBERON (`UBERON:0001021` is nerve);
+genotype, MGI allele accessions with zygosity and the Cre driver, treating the genotype string as text.
+Construct stays free text, and assay is free text with an optional OBI identifier.
+Cell Ontology has no neurofibroma or MPNST cell types and UBERON has no peripheral nerve or tumor terms, so tumor identity belongs to MONDO; xenografts and primary cultures have no Cellosaurus entry and use cell type, tissue and text.
 
 As of 2026-12-06, `organism` is set on 1 of 29 accepted and 47 of 161 pending claims; `cell_type` and `tissue` on none.
 Dirk's and Otto's skills, the schema and the validator follow from this section and have not been changed.
@@ -181,7 +201,22 @@ It replaces our nine invented words (`biochemical_proof`, `rct`, `cohort_study`,
 To keep the vocabulary closed, we adopt a short fixed list of about ten ECO terms, not the full ontology of over 1,500.
 Otto chooses the terms and Rey approves them.
 The strength rubric's allowed evidence types are rewritten in those terms, and existing claims are converted at the backfill.
-The ECO terms have not been chosen yet.
+There is no separate study-design field: ECO's coarser list is accepted, so `rct` and `cohort_study` become one term.
+Otto's proposed list, awaiting Rey's approval, is:
+
+| Our word | ECO term |
+|---|---|
+| `rct`, `cohort_study` | `ECO:0000180` clinical study evidence |
+| `preclinical_in_vivo` | `ECO:0000179` animal model system study evidence |
+| `preclinical_in_vitro` | `ECO:0000178` in vivo assay evidence for cultured cells and yeast, or `ECO:0000181` in vitro assay evidence for cell-free components |
+| `biochemical_proof` | `ECO:0000181` in vitro assay evidence |
+| `computational` | `ECO:0007672` computational evidence, plus `ECO:0000044` sequence similarity evidence for homology claims |
+| `case_report` | `ECO:0006152` medical practitioner statement evidence (weak fit) |
+| `systematic_review` | `ECO:0007654` combinatorial experimental evidence (weakest fit) |
+| `expert_opinion` | `ECO:0000034` author statement without traceable support, or `ECO:0000033` author statement supported by traceable reference for a secondary claim |
+
+ECO's "in vivo assay evidence" (`ECO:0000178`) means cultured cells or living tissue grown in a medium, not an animal study.
+The rubric consequences (the strength-5 rule for in vitro evidence, the per-claim-type lists, and the `secondary_evidence_type_override` block) are for Rey to decide.
 
 **Sources: Decided.**
 The paper is recorded as `source_pmid` and `source_doi`, written as identifiers such as `PMID:12345678`.
@@ -211,7 +246,7 @@ Nothing below has been started.
 
 - **Spec and validator:** `claims/schema.json`, `claim_contract.yaml`, `evidence_rubric.yaml` and the validator change for the history sections, the context fields, `knowledge_level`, `agent_type`, ECO evidence types and PMID/DOI identifiers, and lose `graph_representation`.
 - **Skills:** Dirk records context text, `knowledge_level` and history; Otto grounds the context identifiers and the ECO terms; Archie checks them at verification.
-- **To settle with Otto:** the ECO terms for the closed list, the Taxonomy and allele identifiers, and the reference transcript for NF1.
+- **To settle with Rey:** approval of the ECO list and the rewrite of the strength rubric and the per-claim-type lists.
 - **Backfill, after the spec is settled:** `source_date` on 28 accepted claims, `curation_history` from the existing date fields, ECO terms in place of the nine old words, `knowledge_level` and `agent_type` on all claims, context on the claims whose text names an organism or construct, the split of C0032, and removal of `graph_representation`.
 
 ---
