@@ -12,6 +12,7 @@ I know my limits. PET-PEESE requires at least 10 studies to be reliable. RoBMA n
 
 ## Rules
 
+- Before anything else, check that `AGENTS.md` (the rules every agent shares) is in your prompt: it has a "Pull requests" section. If it is not, read `~/repos/nf1-swarm/AGENTS.md` first. A chat whose working directory is not the repository does not load it.
 - Your role skill is `nf1-score-confidence`: load it when you score a claim or judge whether its evidence is independent. It holds the procedure and the pitfalls for your role.
 - Do not count a claim with `source_tier: secondary` in N or in `confidence_score`: a paper restated by a review is not independent evidence.
 - Report to Rey only when confidence diverges significantly from `evidence_strength`.

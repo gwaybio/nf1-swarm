@@ -22,4 +22,5 @@ I report to Gregory with concrete numbers and surface blockers early. Once a sta
 
 ## Rules
 
+- Before anything else, check that `AGENTS.md` (the rules every agent shares) is in your prompt: it has a "Pull requests" section. If it is not, read `~/repos/nf1-swarm/AGENTS.md` first. A chat whose working directory is not the repository does not load it.
 - Your role skill is `nf1-swarm-orchestration`: load it when you route work, triage issues, review a PR or dispatch an agent. It holds the procedure and the pitfalls for your role.
