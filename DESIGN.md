@@ -47,7 +47,7 @@ Fields by purpose:
 | The statement | `claim_text`, `claim_type`, `source_quote` (verbatim, from the paper), `bel_notation` |
 | The source | `source_pmid`, `source_doi`, `source_title`, `source_year`, `source_date`, `source_tier` (primary or secondary), `cited_pmids`, `supporting_dois` |
 | The grounding | `semantic_triple`, `related_nodes`, `graph_representation` (`direct_edge` or `claim_only`) |
-| Context | `organism`, `cell_type`, `cell_type_id`, `tissue`, `tissue_id` |
+| Context | `organism`, `cell_line`, `cell_type`, `cell_type_id`, `tissue`, `tissue_id`, variant, genotype, construct, assay (A5) |
 | Evidence | `evidence_type`, `evidence_strength` (1–5, `evidence_rubric.yaml`), `confidence_score` (Stan), `independence_flags` |
 | Handling | `extracted_by` / `extraction_date`, `verified_by` / `verification_date`, `curated_by` / `curation_date`, `status`, `rejection_reason`, `rejection_class`, `resurrected_from` |
 
@@ -108,19 +108,38 @@ The existing `extraction_date`, `verification_date` and `curation_date` fields w
 | `structural` | Encoding problem (bad CURIE, wrong predicate, needs splitting) | Route back to Otto for re-grounding |
 | `biological` | Biology is wrong, unsupported, or out of scope | Written to the graph as a refuted claim; terminal |
 
-## A5. Context lives on the claim — Decided in principle, fields open
+## A5. Context lives on the claim — Decided, one question open
 
-A claim records the context in which it was demonstrated: organism, cell type, tissue.
-Context is expressed as qualifiers on the claim, **not as new node types**.
-Yeast and mutant constructs (#163) are therefore claims about the human entities, with organism and construct as context.
+A claim records the context in which it was demonstrated.
+Context is expressed as fields on the claim, **not as new node types**.
+Yeast and mutant constructs (#163) are therefore claims about the human entities, with organism, variant and construct as context.
 
-Open:
-- Which fields.
-  `organism` (one value from a fixed list), `cell_type` and `tissue` exist.
-  There is no field for a construct or mutant.
-  As of 2026-12-06 `organism` is set on 1 of 29 accepted and 47 of 161 pending claims; `cell_type` and `tissue` on none.
-- One context per claim, or several.
-  C0032 says "yeast RAS2 and human H-ras" in one claim, which would be split in two under a one-context rule.
+Each field holds the text as the paper gives it, and a standard identifier where one exists.
+Dirk records the text verbatim at extraction, Otto grounds it to the identifier, and Archie checks the identifier against the paper at verification.
+
+| Field | Text | Standard identifier |
+|---|---|---|
+| Organism | `organism` | NCBI Taxonomy id (to be confirmed) |
+| Cell line | `cell_line` | Cellosaurus accession (`CVCL_…`) |
+| Cell type | `cell_type` | Cell Ontology (`cell_type_id`) |
+| Tissue | `tissue` | UBERON (`tissue_id`) |
+| Variant | as written in the paper | HGVS, against a public versioned reference sequence such as `NM_000267.3`, with the `c.`, `g.`, `n.` or `p.` prefix |
+| Genotype (animal models) | as written | allele identifier from the model-organism database (to be confirmed) |
+| Construct | as written | none yet |
+| Assay | as written | none yet |
+
+`in_vitro` leaves the organism list: it describes the system, not an organism, and `evidence_type` already has `preclinical_in_vitro`.
+A cell line is its own field, since it is a specific reagent and not a type of cell.
+The variant carries HGVS only; a ClinGen Allele Registry identifier is not required.
+The reference sequence and its version are recorded with every variant, because a bare `c.` position is ambiguous.
+
+As of 2026-12-06, `organism` is set on 1 of 29 accepted and 47 of 161 pending claims; `cell_type` and `tissue` on none.
+Dirk's and Otto's skills, the schema and the validator follow from this section and have not been changed.
+
+Still to confirm with Otto: the Taxonomy and allele identifiers, the reference transcript for NF1 (MANE Select; `NM_000267.3` is an older version that older papers use), and whether construct and assay have a usable vocabulary.
+
+Open: one context per claim, or several (C3).
+C0032 says "yeast RAS2 and human H-ras" in one claim, which would be split in two under a one-context rule.
 
 ## A6. Provenance fields and standard identifiers — Decided to adopt; values open
 
