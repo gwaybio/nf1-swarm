@@ -394,7 +394,7 @@ def test_a_source_is_still_required(tmp_path):
 # ============================================================================ context (A5)
 CONTEXT_GOOD = {"organism": "mouse", "organism_id": "NCBITaxon:10090", "cell_line": "ST88-14", "cell_line_id": "CVCL_8916",
                 "cell_type": "Schwann cell", "cell_type_id": "CL:0002573", "tissue": "nerve", "tissue_id": "UBERON:0001021",
-                "genotype": "Nf1 flox/flox; Dhh-Cre", "genotype_id": "MGI:1861437", "construct": "NF1 GRD fragment",
+                "genotype": "Nr5a1 tm1Enl", "genotype_id": "MGI:1857712", "construct": "NF1 GRD fragment",
                 "assay": "GTPase assay", "assay_id": "OBI:0000070"}
 
 
