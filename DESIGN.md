@@ -199,22 +199,21 @@ As of 2026-12-06 no claim records a human: all 224 were extracted by Dirk, all 2
 **Evidence type: a closed list of ECO terms — Decided (C6).**
 `evidence_type` uses terms from the Evidence and Conclusion Ontology (ECO), the community standard for types of evidence, which Biolink also uses.
 It replaces our nine invented words (`biochemical_proof`, `rct`, `cohort_study`, `case_report`, `computational`, `preclinical_in_vivo`, `preclinical_in_vitro`, `systematic_review`, `expert_opinion`).
-To keep the vocabulary closed, we adopt a short fixed list of about ten ECO terms, not the full ontology of over 1,500.
+To keep the vocabulary closed, we adopt a short fixed list of eight ECO terms, not the full ontology of over 1,500.
 Otto chooses the terms and Rey approves them.
 The strength rubric's allowed evidence types are rewritten in those terms, and existing claims are converted at the backfill.
 There is no separate study-design field: ECO's coarser list is accepted, so `rct` and `cohort_study` become one term.
-The list, proposed by Otto and approved by Rey, is:
+The list, proposed by Otto and approved by Rey after she corrected two weak fits, is:
 
 | Our word | ECO term |
 |---|---|
-| `rct`, `cohort_study` | `ECO:0000180` clinical study evidence |
+| `rct`, `cohort_study`, `case_report` | `ECO:0000180` clinical study evidence |
 | `preclinical_in_vivo` | `ECO:0000179` animal model system study evidence |
 | `preclinical_in_vitro` | `ECO:0000178` in vivo assay evidence for cultured cells and yeast, or `ECO:0000181` in vitro assay evidence for cell-free components |
 | `biochemical_proof` | `ECO:0000181` in vitro assay evidence |
 | `computational` | `ECO:0007672` computational evidence, plus `ECO:0000044` sequence similarity evidence for homology claims |
-| `case_report` | `ECO:0006152` medical practitioner statement evidence (weak fit) |
-| `systematic_review` | `ECO:0007654` combinatorial experimental evidence (weakest fit) |
 | `expert_opinion` | `ECO:0000034` author statement without traceable support, or `ECO:0000033` author statement supported by traceable reference for a secondary claim |
+| `systematic_review` | dropped: a review is a secondary source, so a finding taken from one is a secondary claim with `ECO:0000033` |
 
 ECO's "in vivo assay evidence" (`ECO:0000178`) means cultured cells or living tissue grown in a medium, not an animal study.
 Dirk chooses between `ECO:0000178` and `ECO:0000181` from the methods section: living cells, including cultured cells and yeast, are `ECO:0000178`, and cell-free assays on purified components are `ECO:0000181`.
@@ -224,7 +223,7 @@ Dirk chooses between `ECO:0000178` and `ECO:0000181` from the methods section: l
 - `ECO:0000181` is allowed at strength 4.
 - Strength 5 depends on independent replication (two or more independent studies showing the same result), not on evidence type.
 - The lines that separated `rct` from `cohort_study` are dropped; `ECO:0000180` is allowed at strengths 2 to 5, and the curator assigns strength from study quality.
-- `secondary_evidence_type_override` is removed; a secondary claim uses `ECO:0000033`, and the existing strength cap of 2 and the rule that a secondary claim cannot be accepted stay.
+- `secondary_evidence_type_override` is removed; `ECO:0000033` is added to the allowed list of all seven claim types, and the validator checks both directions: a secondary claim must have `ECO:0000033`, and `ECO:0000033` must be on a secondary claim. The existing strength cap of 2 and the rule that a secondary claim cannot be accepted stay.
 - The rewritten rubric is guidance, enforced as a WARN, and promoted to a FAIL once a curator review of the accepted claims confirms their strength and type pairings.
 - All of this lands in one governance PR with the schema and contract changes.
 
