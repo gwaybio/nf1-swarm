@@ -2,235 +2,458 @@
 
 ## Overview
 
-This document records architectural decisions, their rationale, and the constraints they impose.
+nf1-swarm compiles the known history of NF1 biology and clinical outcomes into a knowledge graph.
 
-## Knowledge graph: Neo4j
+This document is a **record of our thinking, not ground truth.**
+We are improving it as we decide.
+Whatever is settled here becomes the design used to fill out the rest of the graph, and when a decision replaces a section, the section is rewritten.
+Each item below is marked:
 
-**Decision:** Neo4j Community 5.x, bolt://localhost:7687, Cypher query language.
+- **Decided**: Gregory has agreed.
+- **Proposed**: a recommendation that has not been agreed.
+- **Open**: not decided, with the options as we understand them.
 
-**Rationale:**
-- Official MCP server (26 tools) makes Neo4j directly agentic-queryable without custom tooling
-- GraphRAG for Python (`neo4j-graphrag`) enables semantic + graph retrieval in one pass
-- Graph Data Science (GDS) library supports centrality, community detection, link prediction on the NF1 network
-- Property graph model (nodes + edges + properties) cleanly maps to biological entity-relationship structure
-- Precedent: RareGraph-AgenticAI (2026, CHOP/UPenn) used this stack for a 15,280-disease rare disease KG
+## Two layers: claims and graph
 
-**Constraints:**
-- All schema changes require a migration file in `knowledge_graph/migrations/`
-- No agent may introduce a new node label or edge type without a GitHub issue and Rey approval
-- Production database URL: `bolt://localhost:7687` (dev default credentials changed on first run)
+Two different things happen here, and we design them separately.
 
-## Node types (13)
+| | Claim | Graph |
+|---|---|---|
+| What it is | One finding from one paper, as a validated JSON file in `claims/` | Neo4j database of entities and the relationships between them |
+| Job | Hold everything needed to check the finding: verbatim quote, evidence type, context, who handled it, when | Make accepted knowledge traversable and fast to query |
+| Shape | Expressive: free text, quotes, findings that do not fit a triple | Strict: every edge joins grounded, typed entities |
+| Written by | Dirk extracts; Otto grounds; Archie verifies; Stan scores; Rey curates | Kim, only from accepted claims |
+| Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, numbered migrations |
+| State of design | **Decided** (Part A) | **Not yet decided** (Part B) |
 
-| Label | Key properties | Example |
-|-------|---------------|---------|
-| `Gene` | hgnc_id, symbol, chromosome | NF1, 17q11.2 |
-| `Protein` | uniprot_id, name, function | Neurofibromin, RAS-GAP |
-| `Pathway` | name, kegg_id | RAS/MAPK |
-| `Mutation` | hgvs_cdna, clinvar_id, variant_class | NM_000267.3:c.2041C>T |
-| `Phenotype` | hpo_id, name, onset | HP:0000957, Café-au-lait spot |
-| `Disease` | omim_id, mondo_id, name | OMIM:162200, NF1 |
-| `Drug` | name, mechanism, approval_status | Selumetinib, MEK inhibitor, FDA approved |
-| `ClinicalTrial` | nct_id, phase, outcome | NCT01362803, Phase 3 |
-| `Publication` | pmid, doi, year, journal | 1281417, Cell 1990 |
-| `Claim` | claim_id, claim_text, evidence_strength | C0001 |
-| `CellLine` | cellosaurus_id, name, nf1_status | CVCL_0001 |
-| `AnimalModel` | name, background, nf1_genotype | Nf1+/- C57BL/6 |
-| `Dataset` | name, source_url | NF Data Portal |
+A claim moves Dirk → Otto → Rey → Kim, with Archie and Stan joining when a claim needs them.
+The claim file accumulates the record at each stop; the graph receives what Rey has accepted.
+The claim design has to let the graph populate, but the two are designed on their own terms.
 
-## Edge types (22)
+---
 
-```
-CAUSES              Mutation ──► Disease/Phenotype
-ENCODES             Gene ──► Protein
-ACTIVATES           Protein ──► Protein/Pathway
-INHIBITS            Drug/Protein ──► Protein/Pathway
-TREATS              Drug ──► Disease/Phenotype
-TARGETS             Drug ──► Gene/Protein
-ASSOCIATED_WITH     Gene/Mutation ──► Phenotype/Disease
-PART_OF             Gene/Protein ──► Pathway
-EXTRACTED_FROM      Claim ──► Publication
-SUPPORTS            Claim ──► Claim
-CONTRADICTS         Claim ──► Claim
-VALIDATED_IN        Claim ──► CellLine/AnimalModel
-FOUND_IN            Gene/Dataset ──► Dataset/Gene
-HOMOLOGOUS_TO       Protein/Gene ──► Protein/Gene
-HAS_SUBJECT         Claim ──► Gene/Protein/Pathway/Mutation/Phenotype/Disease/Drug/ClinicalTrial/CellLine/AnimalModel/Dataset
-HAS_OBJECT          Claim ──► Gene/Protein/Pathway/Mutation/Phenotype/Disease/Drug/ClinicalTrial/CellLine/AnimalModel/Dataset
-```
+# Part A — Claims
 
-> **Note:** `ABOUT` edges are retired as of v2.0. Claims now use `HAS_SUBJECT` / `HAS_OBJECT` to link to entities (reification layer), plus a coalesced typed direct edge between entities (e.g. `Drug -[:TREATS]-> Disease`). See `scientific-governance/scientific-claim-rules/edge_constraints.yaml` for the full dual-encoding spec.
+## A1. What a claim is — Decided
 
-## Testing architecture
+A claim is one falsifiable statement taken from one paper, stored as a JSON file in `claims/pending/`, `claims/accepted/` or `claims/rejected/` according to its status.
+It is the source record.
+Required fields: `claim_text`, `claim_type`, `evidence_strength`, `evidence_type`, `extracted_by`, `extraction_date`, `status` (`claims/schema.json`).
 
-### 1. Tests as Data (Vaccari, 2026)
+Fields by purpose:
+
+| Purpose | Fields |
+|---|---|
+| The statement | `claim_text`, `claim_type`, `source_quote` (verbatim, from the paper), `bel_notation` |
+| The source | `source_pmid`, `source_doi`, `source_title`, `source_year`, `source_date`, `source_tier` (primary or secondary), `cited_pmids`, `supporting_dois` |
+| The grounding | `semantic_triple` (optional), `related_nodes` |
+| Context | `organism`, `cell_line`, `cell_type`, `cell_type_id`, `tissue`, `tissue_id`, variant, genotype, construct, assay (A5) |
+| Evidence | `evidence_type`, `evidence_strength` (1–5, `evidence_rubric.yaml`), `confidence_score` (Stan), `independence_flags` |
+| Handling | `extracted_by` / `extraction_date`, `verified_by` / `verification_date`, `curated_by` / `curation_date`, `status`, `rejection_reason`, `rejection_class`, `resurrected_from` |
+
+## A2. The predicate says what the paper found; strength is a property — Decided
+
+The predicate of a claim's triple states the finding.
+How well supported the finding is lives in `evidence_strength`, `evidence_type` and `confidence_score`.
+No predicate is chosen by strength.
+Anyone who wants only strong evidence filters on strength.
+
+This matches the graphs we compared: Biolink and RTX-KG2 keep what a source says apart from how well supported it is.
+
+## A3. Every claim is dated by its paper — Decided
+
+Each claim carries the date its source was published (`source_date`, with `source_year` for coarse filtering).
+This is the claim's primary clock: it answers "what was known by year X".
+As of 2026-12-06 `source_date` is set on 1 of 29 accepted claims; the rest carry `source_year` only and need a backfill from PubMed.
+
+## A4. Claim history — Decided
+
+A claim keeps its own history, in two separate sections of the claim JSON.
+The two are never mixed, because they record different things, on different clocks, by different actors.
+
+| | `curation_history` (our process) | `literature_history` (what the science did) |
+|---|---|---|
+| Question it answers | What did we do with this claim? | What did later papers do to it? |
+| Who acts | Our agents and the human PI | Authors of later papers |
+| Clock | The date we acted | The date the paper was published |
+| Vocabulary | `extracted`, `grounded`, `verified`, `accepted`, `rejected`, `resurrected` | `reinforced_by`, `contradicted_by` |
+| Entry fields | event, date, agent, optional reason; for `rejected`, the `rejection_class` | event, PMID, the paper's date |
+
+The vocabularies are closed: no other terms are used, so that two terms never mean the same thing.
+`grounded` and `verified` may appear more than once, for example when a structurally rejected claim is re-grounded.
+`resurrected` is our act of reopening a rejected claim on new evidence, so it belongs to curation, and the new paper is cited in its reason.
+`status` is the current state, taken from the latest curation event.
+
+**`refuted` is no longer a curation term.**
+When we judge a claim biologically wrong, the event is `rejected` with `rejection_class: biological`.
+When a later paper contradicts a claim, the literature event is `contradicted_by`.
+The two can disagree: a claim we accepted can be contradicted by a later paper, and its status stays `accepted` while its literature history records the contradiction.
+
+**Literature entries are edits to the existing claim.**
+When a later paper reinforces or contradicts a claim, one entry is appended to that claim's `literature_history`.
+The entry carries the PMID and the paper's date, and nothing else.
+It does not point at another claim; if we have extracted a claim from that paper, its `source_pmid` is the join.
+`retracted` is not used.
+
+**Who appends a literature entry — Decided.**
+Dirk appends it, because he is the one reading the later paper and has its PMID and date.
+He adds the entry to the older claim while he extracts the new one, and Rey confirms it when she curates the new claim.
+The validator has no rule against editing an accepted claim and checks each file on its own, so the edit passes like any other; git records every change, and no further check is added.
+He finds the older claim through the existing triple index; how well that works for claims without a triple has not been checked.
+The schema, contract and validator changes follow from this section and have not been made.
+The existing `extraction_date`, `verification_date` and `curation_date` fields would be replaced by `curation_history`; when, and what happens to existing claims, is decided at the backfill.
+
+### Rejection classification — carried over
+
+`rejection_class` is set on a `rejected` event:
+
+| rejection_class | Meaning | Next action |
+|----------------|---------|-------------|
+| `structural` | Encoding problem (bad CURIE, wrong predicate, needs splitting) | Route back to Otto for re-grounding |
+| `biological` | Biology is wrong, unsupported, or out of scope | Written to the graph as a refuted claim; terminal |
+
+## A5. Context lives on the claim — Decided
+
+A claim records the context in which it was demonstrated.
+Context is expressed as fields on the claim, **not as new node types**.
+Yeast and mutant constructs (#163) are therefore claims about the human entities, with organism, variant and construct as context.
+
+Each field holds the text as the paper gives it, and a standard identifier where one exists.
+Dirk records the text verbatim at extraction, Otto grounds it to the identifier, and Archie checks the identifier against the paper at verification.
+
+| Field | Text | Standard identifier |
+|---|---|---|
+| Organism | `organism` | NCBI Taxonomy id (to be confirmed) |
+| Cell line | `cell_line` | Cellosaurus accession (`CVCL_…`) |
+| Cell type | `cell_type` | Cell Ontology (`cell_type_id`) |
+| Tissue | `tissue` | UBERON (`tissue_id`) |
+| Variant | as written in the paper | HGVS, normalized by Otto (see below) |
+| Genotype (animal models) | as written | allele identifier from the model-organism database (to be confirmed) |
+| Construct | as written | none yet |
+| Assay | as written | none yet |
+
+`in_vitro` leaves the organism list: it describes the system, not an organism, and `evidence_type` already has `preclinical_in_vitro`.
+A cell line is its own field, since it is a specific reagent and not a type of cell.
+**Variants — Decided.**
+The variant carries HGVS only; a ClinGen Allele Registry identifier is not required.
+A bare `c.` position is ambiguous, so Otto normalizes every variant at grounding, and Rey spot-checks 3 to 5 normalizations against NCBI Variation Viewer or Mutalyzer when the first variant-bearing claims arrive.
+The claim records:
+
+1. the variant text exactly as the paper wrote it;
+2. the reference sequence as the paper wrote it, with its version, or "not stated" (never filled in);
+3. genomic HGVS on `NC_000017.11` (GRCh38), taken from a validator, with the tool, its version and the date;
+4. the MANE Select equivalent: `NM_001042492.3` for the `c.` form and `NP_001035957.1` for the `p.` form.
+
+The reason is that MANE Select differs from the older `NM_000267` transcripts by a 63-nucleotide insertion after `c.4110`.
+Positions up to `c.4110` are identical, and from `c.4111` the `c.` numbers shift by 63 and the `p.` numbers by 21, so the same `c.` number is a different base on the two transcripts.
+`NM_000267.3` and `NM_000267.4` have identical coding sequences and numbering.
+The node key for a mutation in the graph is a graph question (Part B).
+
+**Identifiers confirmed by Otto on 2026-12-06:**
+organism, NCBI Taxonomy (`NCBITaxon:9606` human, `10090` mouse, `4932` yeast species or `559292` for strain S288C; grounding accepts both species and strain);
+cell line, Cellosaurus (`CVCL_8916` is ST88-14);
+cell type, Cell Ontology (`CL:0002573` is Schwann cell);
+tissue, UBERON (`UBERON:0001021` is nerve);
+genotype, MGI allele accessions with zygosity and the Cre driver, treating the genotype string as text.
+Construct stays free text, and assay is free text with an optional OBI identifier.
+Cell Ontology has no neurofibroma or MPNST cell types and UBERON has no peripheral nerve or tumor terms, so tumor identity belongs to MONDO; xenografts and primary cultures have no Cellosaurus entry and use cell type, tissue and text.
+
+As of 2026-12-06, `organism` is set on 1 of 29 accepted and 47 of 161 pending claims; `cell_type` and `tissue` on none.
+Dirk's and Otto's skills, the schema and the validator follow from this section and have not been changed.
+
+Still to confirm with Otto: the Taxonomy and allele identifiers, the reference transcript for NF1 (MANE Select; `NM_000267.3` is an older version that older papers use), and whether construct and assay have a usable vocabulary.
+
+**One context per claim.**
+Each field holds a single value.
+A sentence in a paper that covers two contexts, such as C0032 ("yeast RAS2 and human H-ras"), is split into two claims that share the verbatim quote.
+Splitting is existing practice (`structural` rejection covers "needs splitting").
+A finding that is itself a comparison between contexts is rare, and is handled by hand when it appears.
+
+## A6. Provenance fields and standard identifiers — Decided
+
+Claims carry `knowledge_level` and `agent_type`, using Biolink value lists, restricted to the values we use.
+Both are stored on the claim.
+
+**`knowledge_level`: Dirk sets it per claim from the wording of the claim.**
+There is no default by `evidence_type`: the same `evidence_type` spans several levels (a `cohort_study` claim can be an observation, a statistical association or an assertion).
+Rey checks it at curation.
+The allowed values are:
+
+| Value | Use it when the claim |
+|---|---|
+| `observation` | reports what was measured or observed in a specific study, for example "28 of 50 patients had a partial response" |
+| `statistical_association` | reports an association or correlation between variables in a cohort |
+| `knowledge_assertion` | states a conclusion, consensus or fact, for example "SPRED1 variants cause Legius syndrome" |
+| `prediction` | reports a computational or inferred result |
+| `not_provided` | cannot be determined |
+
+`text_co_occurrence` and `logical_entailment` are not used: we extract a paper's own statement, not a co-mention count or a derived conclusion.
+
+**`agent_type` rule.**
+Every claim is `text_mining_agent`: Dirk extracts it from a paper, and Rey and Archie are agents too, so their work does not change it.
+It becomes `manual_validation_of_automated_agent` only when a `human` verified or accepted event appears in `curation_history`, and the stored value is then updated.
+It is `manual_agent` if a person wrote the claim.
+(`computational_model` is Biolink's term for rule- or ML-based prediction, which is not what extraction is.)
+As of 2026-12-06 no claim records a human: all 224 were extracted by Dirk, all 29 accepted were curated by Rey, and none has a `verified_by`.
+
+**Evidence type: a closed list of ECO terms — Decided (C6).**
+`evidence_type` uses terms from the Evidence and Conclusion Ontology (ECO), the community standard for types of evidence, which Biolink also uses.
+It replaces our nine invented words (`biochemical_proof`, `rct`, `cohort_study`, `case_report`, `computational`, `preclinical_in_vivo`, `preclinical_in_vitro`, `systematic_review`, `expert_opinion`).
+To keep the vocabulary closed, we adopt a short fixed list of eight ECO terms, not the full ontology of over 1,500.
+Otto chooses the terms and Rey approves them.
+The strength rubric's allowed evidence types are rewritten in those terms, and existing claims are converted at the backfill.
+There is no separate study-design field: ECO's coarser list is accepted, so `rct` and `cohort_study` become one term.
+The list, proposed by Otto and approved by Rey after she corrected two weak fits, is:
+
+| Our word | ECO term |
+|---|---|
+| `rct`, `cohort_study`, `case_report` | `ECO:0000180` clinical study evidence |
+| `preclinical_in_vivo` | `ECO:0000179` animal model system study evidence |
+| `preclinical_in_vitro` | `ECO:0000178` in vivo assay evidence for cultured cells and yeast, or `ECO:0000181` in vitro assay evidence for cell-free components |
+| `biochemical_proof` | `ECO:0000181` in vitro assay evidence |
+| `computational` | `ECO:0007672` computational evidence, plus `ECO:0000044` sequence similarity evidence for homology claims |
+| `expert_opinion` | `ECO:0000034` author statement without traceable support, or `ECO:0000033` author statement supported by traceable reference for a secondary claim |
+| `systematic_review` | dropped: a review is a secondary source, so a finding taken from one is a secondary claim with `ECO:0000033` |
+
+ECO's "in vivo assay evidence" (`ECO:0000178`) means cultured cells or living tissue grown in a medium, not an animal study.
+Dirk chooses between `ECO:0000178` and `ECO:0000181` from the methods section: living cells, including cultured cells and yeast, are `ECO:0000178`, and cell-free assays on purified components are `ECO:0000181`.
+
+**Rubric rewrite — Decided by Rey.**
+- The strength rubric and the per-claim-type lists in the contract are rewritten in ECO terms.
+- `ECO:0000181` is allowed at strength 4.
+- Strength 5 depends on independent replication (two or more independent studies showing the same result), not on evidence type.
+- The lines that separated `rct` from `cohort_study` are dropped; `ECO:0000180` is allowed at strengths 2 to 5, and the curator assigns strength from study quality.
+- `secondary_evidence_type_override` is removed; `ECO:0000033` is added to the allowed list of all seven claim types, and the validator checks both directions: a secondary claim must have `ECO:0000033`, and `ECO:0000033` must be on a secondary claim. The existing strength cap of 2 and the rule that a secondary claim cannot be accepted stay.
+- The rewritten rubric is guidance, enforced as a WARN, and promoted to a FAIL once a curator review of the accepted claims confirms their strength and type pairings.
+- All of this lands in one governance PR with the schema and contract changes.
+
+**Sources: Decided.**
+The paper is recorded as `source_pmid` and `source_doi`, written as identifiers such as `PMID:12345678`.
+The `infores` identifier that Biolink uses for `primary_knowledge_source` names a resource, which for us is nf1-swarm itself.
+That is an export question and belongs with the graph (G6), not the claim.
+
+## A7. Claims without a triple — Decided
+
+A claim may have no `semantic_triple`.
+Its entities are listed in `related_nodes`, which must then be non-empty.
+There is no `graph_representation` field: the claim holds no instruction about how it enters the graph.
+A claim with a null triple after a `grounded` event in `curation_history` has no triple by design; before that event it has simply not been grounded yet.
+How such a claim is written to the graph is decided separately, outside the claim structure (G4).
+
+As of 2026-12-06, 9 of 29 accepted claims have no triple: seven selumetinib phase 2 outcome measures (C0011, C0013 to C0018), the yeast complementation experiment C0031 and the Legius diagnostic criteria C0036.
+156 of 161 pending claims have no triple yet because they have not been grounded.
+The `graph_representation` field and the contract rule that ties it to the triple are removed; the schema, contract, validator and Kim's writer follow from this and have not been changed.
+
+## A8. Current claim counts
+
+As of 2026-12-06: 224 claim files (29 accepted, 161 pending, 34 rejected).
+All pass the validator.
+
+## A9. Work that follows from Part A
+
+Nothing below has been started.
+
+- **Spec and validator:** `claims/schema.json`, `claim_contract.yaml`, `evidence_rubric.yaml` and the validator change for the history sections, the context fields, `knowledge_level`, `agent_type`, ECO evidence types and PMID/DOI identifiers, and lose `graph_representation`.
+- **Skills:** Dirk records context text, `knowledge_level` and history; Otto grounds the context identifiers and the ECO terms; Archie checks them at verification.
+- **Backfill, after the spec is settled:** `source_date` on 28 accepted claims, `curation_history` from the existing date fields, ECO terms in place of the nine old words, `knowledge_level` and `agent_type` on all claims, context on the claims whose text names an organism or construct, the split of C0032, and removal of `graph_representation`.
+
+---
+
+# Part B — The Graph
+
+Nothing in Part B has been settled except where marked.
+The sections below describe what exists, then the questions that remain.
+
+## B1. Database — Decided
+
+Neo4j Community 5.x, `bolt://localhost:7687`, Cypher.
+The property graph model maps cleanly to biological entities and relationships, and the Neo4j MCP server makes it agent-queryable.
+Only Kim writes to the live graph.
+
+Constraints (carried over): every schema change is a numbered migration in `knowledge_graph/migrations/`; no new node label or edge type without a GitHub issue and Rey's approval.
+
+## B2. What exists today — under review
+
+This is the current implementation, listed so we can see what we are deciding about.
+
+**13 node labels** (`node_schemas.yaml`): `Gene`, `Protein`, `Pathway`, `Mutation`, `Phenotype`, `Disease`, `Drug`, `ClinicalTrial`, `Publication`, `Claim`, `CellLine`, `AnimalModel`, `Dataset`.
+
+**19 edge types** (`edge_constraints.yaml`): the biological predicates `ENCODES`, `ACTIVATES`, `INHIBITS`, `TREATS`, `BENEFICIAL_IN_MODELS_OF`, `TARGETS`, `CAUSES`, `GENE_ASSOCIATED_WITH_CONDITION`, `HAS_PHENOTYPE`, `PART_OF`, `HOMOLOGOUS_TO`, `FOUND_IN`, `HAS_ADVERSE_EVENT`, each mapped to a Biolink predicate, and the claim structure edges `HAS_SUBJECT`, `HAS_OBJECT`, `EXTRACTED_FROM`, `SUPPORTS`, `CONTRADICTS`, `VALIDATED_IN`.
+
+**Two layers of representation.**
+An accepted claim with a triple becomes a `Claim` node with `HAS_SUBJECT` and `HAS_OBJECT` edges to its entities, plus one coalesced typed edge between the entities (for example `Drug -[:TREATS]-> Disease`).
+The coalesced edge is keyed on subject, predicate, object and `result_polarity`, and lists the supporting `claim_ids`.
+This is the RTX-KG2 pattern.
+A claim without a triple gets only the `Claim` node and `HAS_OBJECT` edges.
+The `ABOUT` edge is retired.
+
+**Seeds.**
+`knowledge_graph/seeds/` creates about 41 nodes and 17 relationships with no claim behind them: ontology scaffolding plus the two FDA approvals (selumetinib 2020-04-10, mirdametinib 2025-02-11), which were decided in #157 to stay as seed facts.
+
+**Context.**
+Context fields exist on the claim file but are not copied to the `Claim` node or the edge.
+
+## B3. Epistemic states — Proposed (earlier thinking)
+
+A missing edge is ambiguous: untested, tested with no effect, refuted, or a paper we have not processed.
+Treating all four as "no edge" destroys information.
+We distinguish:
+
+| State | Representation | When |
+|---|---|---|
+| **Asserted** | `Claim` node with `status: accepted`, entity links, coalesced direct edge | Rey accepts |
+| **Refuted** | `Claim` node with `status: refuted`, `CONTRADICTS` to any conflicting accepted claim | Rey rejects as `biological`, or Archie returns CONTRADICTED |
+| **Untested** | No claim. If RTX-KG2 also has no edge, genuinely untested; if it has one we have not processed, a pipeline gap | — |
+
+Biological rejections stay in the graph as refuted claims: they record what has been ruled out and what not to re-derive.
+Gap-map queries (every gene–disease pair: asserted, refuted, or silent) are a later use.
+
+## B4. What the graph is for
+
+The published biomedical graphs are used mainly to generate hypotheses and answer questions with evidence behind each answer.
+Demonstrated uses include drug repurposing (Hetionet's Rephetio scored 209,168 drug–disease pairs from path types; a literature-extended graph helped identify baricitinib for COVID-19), rare disease gene and drug prioritisation, and question answering over evidence-qualified edges (Translator).
+Two query shapes recur: a pattern query for drugs touching two hypothesised mechanisms, and path counts between a drug and a disease.
+Almost all existing graphs describe a current snapshot.
+What we add is history, which also allows a retrospective test: what would the graph have suggested before a later result?
+
+What the graph must support, as a working list: path queries over typed edges, evidence-qualified answers (every answer shows its claims and quotes), and "as of" queries (B6).
+
+## B5. Open graph questions
+
+**G1. Primary object.**
+Is the edge between entities the main thing, with claims as provenance, or is the claim primary with edges derived?
+The current design is both: a claim node and a coalesced edge.
+Statement-centric graphs (Biolink associations, nanopublications, Wikidata statements) keep the evidence on the statement.
+
+**G2. How claims combine into edges, and context in the graph.**
+Does the `Claim` node copy the context from the claim file?
+Does context affect which claims share an edge?
+Today two claims with the same subject, predicate, object and polarity share an edge regardless of organism.
+Context is carried by the claim (A5), and the edge is a summary, so a query for human-only evidence filters claims.
+
+**G3. Seeds and node identity.**
+Seed nodes are keyed by name; claims use CURIEs.
+A claim attaches to a seed node only if both resolve to the same node, and the two writer paths key nodes differently (#157).
+The expectation is that seeds are largely overwritten by claim-backed content once the structure is settled; #179 tracks it.
+The approval facts stay as seed facts.
+
+**G4. Claim-only representation.**
+How findings with no triple (A7) are made queryable, for example outcome measures, without new node types.
+
+**G5. Refutation and reinforcement.**
+How a biological rejection, `reinforced_by` and `contradicted_by` (A4) appear in the graph: an edge between claims, a property, or an event.
+
+**G6. Provenance on edges.**
+Biolink requires `knowledge_level`, `agent_type` and a primary knowledge source on every edge.
+We adopt the first two on claims (A6).
+Open: whether the edge carries them, and how an edge that merges an observation and an assertion records both.
+
+**G7. Further Biolink alignment.**
+Qualified predicates (predicate plus aspect and direction instead of a new predicate per case), the original wording of the source predicate, deprecation and replacement of nodes when terms merge or genes are renamed, and the schema version stored in the graph (RTX-KG2 does this).
+
+**G8. Graph versus lookup database.**
+Neo4j holds claims and entities; a SQLite lookup holds papers only.
+The line between them is implicit (#174).
+
+**G9. Can the graph be rebuilt from the claim files?**
+If re-running the migrations reproduces the graph, the claim files are the single source of truth and the graph is a derived view.
+This has not been verified.
+
+## B6. Time — Open, with one piece decided
+
+**Decided (A3):** every claim is dated by its paper.
+
+**Open: how do we answer "what did we have accepted on date D?"**
+The paper date says what was known by year X.
+It does not say when we accepted, rejected or resurrected a claim.
+Three candidates:
+
+1. **`ClaimEvent` nodes.**
+   A small record per state change, attached to the claim, with `event_type`, `date`, `agent`, an optional `reason` and the `pmid` that triggered it:
+   ```
+   (c:Claim)-[:HAD_EVENT]->(e:ClaimEvent {event_type, date, agent, reason, pmid})
+   ```
+   `event_type` takes the curation vocabulary of A4.
+   Example sequence: extracted → grounded → accepted → rejected (biological) → resurrected (new evidence).
+   The Claim node holds current state; the chain holds history.
+   This was an earlier proposal in this file and is not built.
+2. **Dated edge versions (THBKG).**
+   The temporal graph THBKG (arXiv 2608.05982, a preprint) puts a year on every evidence edge and writes a new edge only in years when the evidence changes, so the history is lossless; the value at year *y* is the latest edge before *y*.
+   The "as of" query is a filter on edge date.
+   Definitional edges (subtype, part-of) carry a sentinel date and are never filtered out; evidence edges without a resolvable dated source are not admitted.
+   It has no event nodes and no notion of refutation.
+   Its caveat applies to us: an edge is dated when the evidence entered the record, which is not always when the science was done.
+3. **Release snapshots.**
+   Tag the graph at each release so "what did the graph hold at D" is answered by the snapshot.
+   THBKG does this per Open Targets release; RTX-KG2 versions its builds (the major version increments on a schema change).
+
+These are not exclusive.
+What each costs against a claim that is accepted, rejected and then resurrected has not been worked out.
+
+Also open under this heading:
+- **Edge dates.**
+  Our edge has no date.
+  At least a derived `first_reported` is needed.
+- **Edge properties that hold today's value** (`opposing_claim_count`, confidence) cannot answer an "as of" question, because the value was computed today.
+  They need to be derived from claims as of a date, or versioned.
+- **Which clock an "as of" query uses by default**: the paper date, the acceptance date, or a choice per query. #169 prototypes a slice dated by approval date.
+- **Definitional versus evidential edges.**
+  Timeless edges versus edges that need a dated claim (relevant to G3).
+
+## B7. Reference graphs
+
+What we compared, and what each is useful for:
+
+| Graph | Useful for | Source |
+|---|---|---|
+| RTX-KG2 | Edge fields: `predicate`, `source_predicate`, `negated`, `primary_knowledge_source`, `publications`, qualified predicates; node `deprecated` and `replaced_by`; build versioning | github.com/RTXteam/RTX-KG2 (README "Schema of the JSON KG2", `docs/biolink-kg-schema.md`) |
+| Biolink Model / Monarch | `Association` with evidence, `knowledge_level`, `agent_type`, `primary_knowledge_source`, `negated`, qualifiers, context | biolink.github.io/biolink-model |
+| DisMech (Monarch) | Closest analogue: AI-curated from the literature under human review; every claim has a PMID, an exact quote validated against the source, and ontology-bound entities | dismech.monarchinitiative.org |
+| THBKG | Time on the edge, as-of queries, definitional edges | arxiv.org/html/2608.05982v1 |
+| Hetionet / Rephetio, SPOKE, PrimeKG | Typed-edge graphs built from databases; path-based drug repurposing | elifesciences.org/articles/26726; PMC9940622; PMC9893183 |
+| Nanopublications, Wikidata | Statement with provenance and qualifiers | nanopub.net |
+
+We found no existing NF1 knowledge graph in a limited search; the NF Data Portal is a repository, not a graph.
+
+---
+
+# Governance and testing
+
+## Tests as data (Vaccari, 2026)
 
 When agents write both production code and test code, the tests lose their protective value.
-The solution: move the contract into *data*, not code.
+The contract is moved into data, not code.
 
-- **`scientific-governance/scientific-claim-rules/`** — TRUSTED. Human-written YAML specs. Only Rey or Gregory may modify.
-- **`scientific-governance/required-graph-assertions/`** — TEST DATA. Agents add rows to CSV/YAML tables.
-- **`scientific-governance/claim-validation-harness/`** — PROTECTED. The validator and its tests. Changes need a PR.
-- **`scientific-governance/approved-graph-snapshots/`** — APPROVAL SNAPSHOTS. Require explicit human approval to change.
+- **`scientific-governance/scientific-claim-rules/`**: trusted, human-written YAML specs.
+  Only Rey or Gregory may modify.
+- **`scientific-governance/required-graph-assertions/`**: test data.
+  Agents add rows to CSV/YAML tables.
+- **`scientific-governance/claim-validation-harness/`**: protected.
+  The validator and its tests.
+  Changes need a PR.
+- **`scientific-governance/approved-graph-snapshots/`**: approval snapshots.
+  Require explicit human approval to change.
 
-### 2. Specification-first verification (AlphaProof Code, DeepMind, 2026)
+## Specification-first verification (AlphaProof Code, DeepMind, 2026)
 
-Humans write the *specification* (what correctness means). Agents write claims that must comply.
+Humans write the specification of correctness.
+Agents write claims that must comply.
 Claims failing the validator are rejected regardless of who wrote them.
-
-The specifications (the core of scientific governance):
+The specifications:
 - `scientific-governance/scientific-claim-rules/claim_contract.yaml`
 - `scientific-governance/scientific-claim-rules/evidence_rubric.yaml`
 - `scientific-governance/scientific-claim-rules/edge_constraints.yaml`
 - `scientific-governance/scientific-claim-rules/node_schemas.yaml`
 
-### Guard rails
+## Guard rails
 
-- Changes to `scientific-governance/` (rules, harness, snapshots) and `claims/schema.json` need a PR; the pre-push hook refuses a direct push to `main`
-- CI (`ci.yml`) runs `claim_validator.py` and `approval_checker.py` on every push to `main` and on manual dispatch; `daily-health.yml` re-runs them daily. There is currently **no pull-request-time validation gate** (the only PR-triggered workflow is the Discord notification), so run `scientific-governance/claim-validation-harness/run_tests.sh` locally before opening a PR
-- Agents write test DATA (new CSV rows, new YAML blocks) — never harness code
+- Changes to `scientific-governance/` and `claims/schema.json` need a PR; the pre-push hook refuses a direct push to `main`.
+- CI (`ci.yml`) runs `claim_validator.py` and `approval_checker.py` on every push to `main` and on manual dispatch; `daily-health.yml` re-runs them daily.
+  There is no pull-request-time validation gate (the only PR-triggered workflow is the Discord notification), so run `scientific-governance/claim-validation-harness/run_tests.sh` locally before opening a PR.
+- Agents write test DATA (new CSV rows, new YAML blocks), never harness code.
 
 ## Schema versioning
 
 All Neo4j schema changes are numbered Cypher migration files in `knowledge_graph/migrations/`.
-Migrations are idempotent (use MERGE/IF NOT EXISTS) and run in order by `bootstrap.py`.
-
----
-
-## Graph epistemics — representing what we know, what we've ruled out, and what's untested
-
-**Decision:** The graph distinguishes three epistemic states for any potential relationship.
-
-**Rationale:** A missing edge between two nodes is ambiguous. It could mean:
-1. Nobody has tested this relationship yet (untested)
-2. Someone tested it and found no effect (null result, unpublished)
-3. Someone tested it and it was explicitly refuted (falsified)
-4. We haven't processed the relevant paper yet (pipeline gap)
-
-Treating all four as "no edge" destroys information. Falsified claims have scientific value —
-they tell future agents and researchers what has been ruled out, prevent redundant work, and
-provide anchor points when knowledge evolves (a claim falsified with 1990 tools may warrant
-re-examination in 2026).
-
-**Three epistemic states:**
-
-| State | Graph representation | When |
-|-------|---------------------|------|
-| **Asserted** | Claim node with `status: accepted`, `HAS_SUBJECT`/`HAS_OBJECT` edges to entities + coalesced typed direct edge between entities | Rey accepts |
-| **Refuted** | Claim node with `status: refuted`, CONTRADICTS edge to any conflicting accepted Claim | Rey rejects as `biological`, Archie returns CONTRADICTED |
-| **Untested** | No Claim node — but discoverable: if RTX-KG2 also has no edge, it is genuinely untested; if RTX-KG2 has an edge we haven't processed, it is a pipeline gap |
-
-**Key principle:** Biological rejections do NOT remove claims from the graph. Kim writes refuted
-claims as Claim nodes with `status: refuted`. This creates a queryable record of what has been
-tested and found false — essential for gap analysis and for agents that need to know what NOT
-to re-derive.
-
-**Future: gap map queries**
-Milo will eventually run systematic gap queries: for every Gene-Disease pair in the graph,
-is there an asserted relationship? A refuted one? Or silence? High-value missing edges
-(entities that appear frequently but lack certain relationship types) surface as literature
-queue candidates for Graude.
-
-**Future: metadata annotation**
-As knowledge accumulates, existing nodes and edges gain new properties:
-- Stan updates `confidence_score` on Claim nodes as evidence accumulates
-- Kim writes `MATCH ... SET` migrations to add properties to existing nodes
-- Edges gain `{status: 'refuted', refuted_by: 'C0042'}` properties when contradicted
-The numbered migration pattern already supports this — no architectural change needed.
-
-## Temporal knowledge graph — point-in-time queries
-
-**Decision:** The temporal history of NF1 science is encoded entirely in claim source dates.
-No special event nodes, no bitemporal fields, no graph versioning infrastructure needed.
-
-**Rationale:** Every claim knows when its source paper was published (`source_year`,
-`source_date`). The graph state "as of year X" is simply the set of claims whose source
-publications existed at that point. A claim that was accepted consensus in 1995 and refuted
-in 2010 is correctly present in the 1995 graph and correctly qualified in the 2010 graph —
-the refuting claim's source date handles this automatically.
-
-**Point-in-time query:**
-```cypher
-MATCH (c:Claim)-[:EXTRACTED_FROM]->(p:Publication)
-WHERE p.year <= 1995
-RETURN c, p ORDER BY p.year
-```
-
-**Graph diff between two dates:**
-```cypher
-// What entered the graph between 1995 and 2010?
-MATCH (c:Claim)-[:EXTRACTED_FROM]->(p:Publication)
-WHERE p.year > 1995 AND p.year <= 2010
-RETURN c, p ORDER BY p.year
-```
-
-**Schema:** `source_date` (ISO date string, YYYY-MM-DD) is added to Claim nodes alongside
-the existing `source_year` integer. `source_year` is kept for fast year-level filtering.
-Publication nodes carry both `year` (integer) and `date` (ISO string) properties.
-
----
-
-## Temporal graph — tracking how knowledge changes over time
-
-**Decision:** Implement a `ClaimEvent` node type to record every state change in a Claim's
-lifecycle. The Claim node holds current state; the event chain holds history.
-
-**Rationale:** Knowledge evolves. A claim accepted in 2026 may be refuted in 2027 and
-resurrected in 2029 as new methods emerge. The git commit history provides transaction-time
-audit (when did we record it) but not queryable temporal graph state (what did the graph
-*believe* at a given point in time). We want to answer: "what did we know about NF1→RAS
-signaling on January 1, 2027?" — that requires event history in the graph, not just in git.
-
-**Two time dimensions:**
-- **Valid time** — when was the claim true in the world (the biology)
-- **Transaction time** — when did we record or change it (covered by git + ClaimEvent.date)
-
-**ClaimEvent node schema:**
-```
-(c:Claim)-[:HAD_EVENT]->(e:ClaimEvent)
-
-ClaimEvent properties:
-  event_type:  extracted | grounded | verified | accepted | rejected | refuted | resurrected
-  date:        ISO date
-  agent:       dirk | otto | archie | rey | stan | kim | graude | human
-  reason:      optional — reason for rejection/refutation/resurrection
-  pmid:        optional — paper that triggered the event
-```
-
-**Example lifecycle:**
-```
-C0001 -[:HAD_EVENT]-> {extracted,  2026-11-17, dirk}
-      -[:HAD_EVENT]-> {grounded,   2026-11-17, otto}
-      -[:HAD_EVENT]-> {accepted,   2026-11-18, rey}
-      -[:HAD_EVENT]-> {refuted,    2027-03-15, archie, 'contradicted by PMID:38291847'}
-      -[:HAD_EVENT]-> {resurrected,2028-01-10, rey,    'new evidence PMID:40112934'}
-```
-
-**Temporal query pattern:**
-```cypher
-// What claims were accepted as of a given date?
-MATCH (c:Claim)-[:HAD_EVENT]->(e:ClaimEvent {event_type: 'accepted'})
-WHERE e.date <= date('2027-01-01')
-AND NOT EXISTS {
-  MATCH (c)-[:HAD_EVENT]->(e2:ClaimEvent)
-  WHERE e2.event_type IN ['refuted', 'rejected']
-  AND e2.date <= date('2027-01-01')
-}
-RETURN c
-```
-
-**Implementation status:** Designed, not yet built. See GitHub issue for implementation tasks.
-Kim writes ClaimEvent nodes when changing Claim status. No breaking schema change required —
-ClaimEvent is additive.
-
-## Claim node: rejection classification
-
-Claim nodes carry a `rejection_class` property when `status` is `rejected` or `refuted`:
-
-| rejection_class | Meaning | Next action |
-|----------------|---------|-------------|
-| `structural` | Encoding problem (bad CURIE, wrong predicate, needs splitting) | Route back to Otto for re-grounding |
-| `biological` | Biology is wrong, unsupported, or out of scope | Kim writes to graph as `status: refuted`; terminal |
-
-Graude routes `structural` rejections back to Otto immediately.
-`biological` rejections are routed to Kim for graph insertion as refuted claims.
+Migrations are idempotent (MERGE / IF NOT EXISTS) and run in order by `bootstrap.py`.
+An applied migration is never edited; a change is a new migration.
