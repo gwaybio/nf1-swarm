@@ -12,8 +12,7 @@
 - Seeds stay (Gregory declined deleting them; two protected files assert six seed facts against a bootstrapped graph: NF1 gene, neurofibromin, RAS/MAPK pathway, NF1 disease with OMIM id, ENCODES, PART_OF). A seed fact that is wrong (an unsourced trial summary) is removed by editing the seed; there is no CURIE re-keying project.
 - Seed edge keys must match the key the migrations coalesce on (`result_polarity` is part of it, Disease merged by name then given its mondo_id), or bootstrap creates a second node or edge.
 
-## TREATS vs IN_CLINICAL_TRIALS_FOR
-- Drugs move from trials to approval; both edges coexist on one Drug-Disease pair. Single-arm trial claims are strength 3, so `treats_strength_threshold` (TREATS needs 4) moves them to IN_CLINICAL_TRIALS_FOR; the approval is a separate fact (seed edge with source and approval_date).
+## Consistency fixes and the temporal arc
 - Before relaying an agent's graph 'consistency fix', ask what it does to the temporal arc of knowledge: a fix that moved the only record of an approval to 'in trials' was a regression of knowledge.
 
 ## Applying changes to the live graph
