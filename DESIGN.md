@@ -66,30 +66,47 @@ Each claim carries the date its source was published (`source_date`, with `sourc
 This is the claim's primary clock: it answers "what was known by year X".
 As of 2026-12-06 `source_date` is set on 1 of 29 accepted claims; the rest carry `source_year` only and need a backfill from PubMed.
 
-## A4. Claim lifecycle — Decided vocabulary, details open
+## A4. Claim history — Decided
 
-A claim passes through these states, each with a date and an agent:
+A claim keeps its own history, in two separate sections of the claim JSON.
+The two are never mixed, because they record different things, on different clocks, by different actors.
 
-`extracted` → `grounded` → `verified` → `accepted` | `rejected` | `refuted` → `resurrected`
+| | `curation_history` (our process) | `literature_history` (what the science did) |
+|---|---|---|
+| Question it answers | What did we do with this claim? | What did later papers do to it? |
+| Who acts | Our agents and the human PI | Authors of later papers |
+| Clock | The date we acted | The date the paper was published |
+| Vocabulary | `extracted`, `grounded`, `verified`, `accepted`, `rejected`, `resurrected` | `reinforced_by`, `contradicted_by` |
+| Entry fields | event, date, agent, optional reason; for `rejected`, the `rejection_class` | event, PMID, the paper's date |
 
-`curation_date`, `verification_date` and `extraction_date` already record most of these on the claim file.
-Whether the full history is kept as a list of events on the claim file, or reconstructed, is part of the graph question (B6).
+The vocabularies are closed: no other terms are used, so that two terms never mean the same thing.
+`grounded` and `verified` may appear more than once, for example when a structurally rejected claim is re-grounded.
+`resurrected` is our act of reopening a rejected claim on new evidence, so it belongs to curation, and the new paper is cited in its reason.
+`status` is the current state, taken from the latest curation event.
 
-**Proposed addition: `reinforced_by`.**
-A later paper that supports an earlier claim.
-Two ways to model it: an explicit event pointing at the later paper, or derived, because a second paper asserting the same triple is already another claim on the same edge.
-Explicit is clearer; derived is cheaper.
-Open.
-The same question applies to `refuted`.
+**`refuted` is no longer a curation term.**
+When we judge a claim biologically wrong, the event is `rejected` with `rejection_class: biological`.
+When a later paper contradicts a claim, the literature event is `contradicted_by`.
+The two can disagree: a claim we accepted can be contradicted by a later paper, and its status stays `accepted` while its literature history records the contradiction.
+
+**Literature entries are edits to the existing claim.**
+When a later paper reinforces or contradicts a claim, one entry is appended to that claim's `literature_history`.
+The entry carries the PMID and the paper's date, and nothing else.
+It does not point at another claim; if we have extracted a claim from that paper, its `source_pmid` is the join.
+`retracted` is not used.
+
+Not yet decided: who appends a literature entry to an accepted claim, and how the validator treats an edit to an accepted file.
+The schema, contract and validator changes follow from this section and have not been made.
+The existing `extraction_date`, `verification_date` and `curation_date` fields would be replaced by `curation_history`; when, and what happens to existing claims, is decided at the backfill.
 
 ### Rejection classification — carried over
 
-`rejection_class` is set when `status` is `rejected` or `refuted`:
+`rejection_class` is set on a `rejected` event:
 
 | rejection_class | Meaning | Next action |
 |----------------|---------|-------------|
 | `structural` | Encoding problem (bad CURIE, wrong predicate, needs splitting) | Route back to Otto for re-grounding |
-| `biological` | Biology is wrong, unsupported, or out of scope | Written to the graph as `refuted`; terminal |
+| `biological` | Biology is wrong, unsupported, or out of scope | Written to the graph as a refuted claim; terminal |
 
 ## A5. Context lives on the claim — Decided in principle, fields open
 
@@ -211,7 +228,7 @@ The approval facts stay as seed facts.
 How findings with no triple (A7) are made queryable, for example outcome measures, without new node types.
 
 **G5. Refutation and reinforcement.**
-How `refuted` and `reinforced_by` (A4) appear in the graph: an edge between claims, a property, or a lifecycle event.
+How a biological rejection, `reinforced_by` and `contradicted_by` (A4) appear in the graph: an edge between claims, a property, or an event.
 
 **G6. Provenance on edges.**
 Biolink requires `knowledge_level`, `agent_type` and a primary knowledge source on every edge.
@@ -235,7 +252,7 @@ This has not been verified.
 
 **Open: how do we answer "what did we have accepted on date D?"**
 The paper date says what was known by year X.
-It does not say when we accepted, refuted or resurrected a claim.
+It does not say when we accepted, rejected or resurrected a claim.
 Three candidates:
 
 1. **`ClaimEvent` nodes.**
@@ -243,8 +260,8 @@ Three candidates:
    ```
    (c:Claim)-[:HAD_EVENT]->(e:ClaimEvent {event_type, date, agent, reason, pmid})
    ```
-   `event_type` takes the lifecycle vocabulary of A4.
-   Example sequence: extracted → grounded → accepted → refuted (a later paper contradicts it) → resurrected (new evidence).
+   `event_type` takes the curation vocabulary of A4.
+   Example sequence: extracted → grounded → accepted → rejected (biological) → resurrected (new evidence).
    The Claim node holds current state; the chain holds history.
    This was an earlier proposal in this file and is not built.
 2. **Dated edge versions (THBKG).**
@@ -258,7 +275,7 @@ Three candidates:
    THBKG does this per Open Targets release; RTX-KG2 versions its builds (the major version increments on a schema change).
 
 These are not exclusive.
-What each costs against a claim that is accepted, refuted and then resurrected has not been worked out.
+What each costs against a claim that is accepted, rejected and then resurrected has not been worked out.
 
 Also open under this heading:
 - **Edge dates.**
