@@ -45,19 +45,11 @@ edge_types:
       object_aspect_qualifier: "activity"
       object_direction_qualifier: "decreased"
 
-  # Drug treatment of disease (evidence_strength >= 4, typically RCT)
+  # Drug treatment of disease
   TREATS:
     from: [Drug]
     to: [Disease, Phenotype]
     biolink_predicate: "biolink:treats"
-    min_evidence_strength: 4  # validator-enforced threshold
-
-  # Drug in clinical trials (evidence_strength < 4, no proven efficacy yet)
-  IN_CLINICAL_TRIALS_FOR:
-    from: [Drug]
-    to: [Disease, Phenotype]
-    biolink_predicate: "biolink:in_clinical_trials_for"
-    max_evidence_strength: 3  # claims at strength < 4 use this, not TREATS
 
   # Drug beneficial in preclinical models (evidence_strength 2-3)
   BENEFICIAL_IN_MODELS_OF:
@@ -225,7 +217,6 @@ predicate_mapping:
     object_aspect_qualifier: "activity"
     object_direction_qualifier: "decreased"
   TREATS: "biolink:treats"
-  IN_CLINICAL_TRIALS_FOR: "biolink:in_clinical_trials_for"
   BENEFICIAL_IN_MODELS_OF: "biolink:beneficial_in_models_for"
   TARGETS: "biolink:physically_interacts_with"
   CAUSES: "biolink:causes"

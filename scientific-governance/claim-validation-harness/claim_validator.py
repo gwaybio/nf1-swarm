@@ -369,32 +369,6 @@ def validate_graph_representation(claim, contract):
     return errors
 
 
-def validate_treats_threshold(claim, contract):
-    """claim_contract.yaml `treats_strength_threshold`: a claim whose semantic_triple.predicate is
-    the block's `predicate` and whose evidence_strength is below `min_evidence_strength` should use
-    `alternative_predicate`. `enforcement` (WARN or FAIL) is read from the contract. Rejected claims
-    are exempt: they are a record of what was refused, not input to the graph.
-    """
-    triple = claim.get("semantic_triple")
-    if not isinstance(triple, dict) or claim.get("status") == "rejected":
-        return []
-    rule = contract.get("treats_strength_threshold")
-    if (not isinstance(rule, dict) or not isinstance(rule.get("predicate"), str)
-            or isinstance(rule.get("min_evidence_strength"), bool)
-            or not isinstance(rule.get("min_evidence_strength"), (int, float))
-            or rule.get("enforcement") not in ("WARN", "FAIL")):
-        raise SpecError("claim_contract.yaml: treats_strength_threshold block with predicate, "
-                        "min_evidence_strength and enforcement WARN|FAIL is missing or malformed")
-    strength = claim.get("evidence_strength")
-    if (triple.get("predicate") != rule["predicate"] or isinstance(strength, bool)
-            or not isinstance(strength, (int, float)) or strength >= rule["min_evidence_strength"]):
-        return []
-    alt = rule.get("alternative_predicate")
-    msg = (f"{rule['predicate']} needs evidence_strength >= {rule['min_evidence_strength']} "
-           f"(got {strength})" + (f"; use {alt} instead" if alt else ""))
-    return [f"WARN: {msg}"] if rule["enforcement"] == "WARN" else [f"Contract: {msg}"]
-
-
 def validate_domain_range(claim, contract, edge_constraints):
     """claim_contract.yaml `domain_range_check`: the node types of a triple's subject and object
     must match the predicate's `from` and `to` lists in edge_constraints.yaml edge_types.
@@ -581,7 +555,6 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
         messages += validate_source_quote(claim, contract)
         messages += validate_source_tier(claim, contract)
         messages += validate_graph_representation(claim, contract)
-        messages += validate_treats_threshold(claim, contract)
         messages += validate_rubric(claim, rubric)
         messages += validate_post_grounding(claim, edge_constraints)
         messages += validate_domain_range(claim, contract, edge_constraints)

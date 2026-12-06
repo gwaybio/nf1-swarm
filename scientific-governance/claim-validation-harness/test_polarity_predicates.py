@@ -276,7 +276,7 @@ def test_the_totals_line_is_still_last(capsys):
 class FakeBiolink:
     """The three answers BmtBiolink gives, from small tables, so these tests need no network."""
     PREDICATES = {"biolink:has_gene_product", "biolink:affects", "biolink:causes", "biolink:treats",
-                  "biolink:physically_interacts_with", "biolink:in_clinical_trials_for",
+                  "biolink:physically_interacts_with",
                   "biolink:beneficial_in_models_for", "biolink:gene_associated_with_condition",
                   "biolink:has_phenotype", "biolink:located_in", "biolink:orthologous_to",
                   "biolink:expressed_in", "biolink:participates_in", "biolink:interacts_with",
