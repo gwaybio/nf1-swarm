@@ -1,8 +1,9 @@
-"""Phase 1 of the outcome-representation rollout: graph_representation and the TREATS threshold.
+"""Phase 1 of the outcome-representation rollout: graph_representation. The predicate says what the paper
+found, evidence_strength stays a property of the claim: no predicate is chosen by strength.
 
 Run:  uv run --extra dev pytest scientific-governance -q
 Covers claims/schema.json (graph_representation) and claim_validator.py
-(validate_graph_representation, validate_treats_threshold). Offline.
+(validate_graph_representation). Offline.
 """
 import copy
 import json
@@ -160,100 +161,52 @@ def test_sprint_claim_only_claims_have_a_null_triple_and_every_null_triple_is_cl
     assert accepted
     nulls = {cid for cid, c in accepted.items() if c.get("semantic_triple") is None}
     assert set(CLAIM_ONLY) <= nulls, sorted(set(CLAIM_ONLY) - nulls)
-    assert not nulls & {"C0009", "C0010"}, "C0009/C0010 keep their IN_CLINICAL_TRIALS_FOR triple"
+    assert not nulls & {"C0009", "C0010"}, "C0009/C0010 keep their triple"
     no_related = sorted(cid for cid in nulls if not accepted[cid].get("related_nodes"))
     assert not no_related, f"claim-only claims need related_nodes: {no_related}"
 
 
-# ============================================================== treats_strength_threshold
-def treats(strength, status="accepted", predicate="TREATS"):
+# ============================================================== no strength-based predicate
+def treats(strength, status="accepted"):
     c = copy.deepcopy(ACCEPTED)
     c["status"] = status
     c["evidence_strength"] = strength
-    c["semantic_triple"] = {**c["semantic_triple"], "predicate": predicate}
+    c["semantic_triple"] = {**c["semantic_triple"], "predicate": "TREATS"}
     return c
 
 
-def with_enforcement(value):
-    contract = copy.deepcopy(CONTRACT)
-    contract["treats_strength_threshold"]["enforcement"] = value
-    return contract
+def test_the_contract_and_edge_constraints_carry_no_strength_gate_on_a_predicate():
+    assert "treats_strength_threshold" not in CONTRACT
+    assert "IN_CLINICAL_TRIALS_FOR" not in EDGES["edge_types"]
+    assert "IN_CLINICAL_TRIALS_FOR" not in EDGES["predicate_mapping"]
+    for name, spec in EDGES["edge_types"].items():
+        assert "min_evidence_strength" not in spec and "max_evidence_strength" not in spec, name
+    assert not hasattr(cv, "validate_treats_threshold")
 
 
-def test_the_contract_threshold_is_the_one_the_tests_assume():
-    rule = CONTRACT["treats_strength_threshold"]
-    assert (rule["predicate"], rule["min_evidence_strength"], rule["enforcement"]) == ("TREATS", 4, "WARN")
+@pytest.mark.parametrize("strength", [1, 2, 3, 4, 5])
+def test_a_treats_claim_is_not_flagged_at_any_strength(strength, tmp_path):
+    ok, msgs = run(treats(strength), tmp_path)
+    assert not [m for m in msgs if "needs evidence_strength" in m or "IN_CLINICAL_TRIALS_FOR" in m], msgs
 
 
-@pytest.mark.parametrize("strength, flagged", [(1, True), (2, True), (3, True), (4, False), (5, False)])
-def test_the_threshold_boundary_is_below_four(strength, flagged):
-    msgs = only(treats(strength), cv.validate_treats_threshold)
-    assert bool(msgs) is flagged, msgs
-    if flagged:
-        assert msgs[0].startswith("WARN: TREATS needs evidence_strength >= 4") and "IN_CLINICAL_TRIALS_FOR" in msgs[0]
-
-
-def test_the_default_enforcement_is_warn_and_the_claim_still_passes(tmp_path):
-    ok, msgs = run(treats(3), tmp_path)
-    assert ok and any("TREATS needs evidence_strength" in m for m in warns(msgs)), msgs
-
-
-def test_enforcement_fail_rejects_the_claim_without_the_warn_prefix(tmp_path):
-    contract = with_enforcement("FAIL")
-    msgs = only(treats(3), cv.validate_treats_threshold, contract)
-    assert len(msgs) == 1 and msgs[0].startswith("Contract: TREATS needs") and not msgs[0].startswith("WARN")
-    ok, full = run(treats(3), tmp_path, contract)
-    assert not ok and any("TREATS needs" in m for m in errors(full))
-    assert run(treats(4), tmp_path, contract)[0]
-
-
-def test_other_predicates_are_not_checked_whatever_the_strength():
-    for predicate in ("IN_CLINICAL_TRIALS_FOR", "INHIBITS", "TARGETS"):
-        assert only(treats(1, predicate=predicate), cv.validate_treats_threshold) == []
-
-
-def test_the_predicate_and_the_minimum_come_from_the_contract():
-    contract = copy.deepcopy(CONTRACT)
-    contract["treats_strength_threshold"].update({"predicate": "INHIBITS", "min_evidence_strength": 2})
-    assert only(treats(1, predicate="INHIBITS"), cv.validate_treats_threshold, contract)
-    assert only(treats(2, predicate="INHIBITS"), cv.validate_treats_threshold, contract) == []
-    assert only(treats(1), cv.validate_treats_threshold, contract) == []
-
-
-@pytest.mark.parametrize("status, flagged", [("accepted", True), ("pending", True), ("rejected", False)])
-def test_rejected_claims_are_exempt(status, flagged):
-    assert bool(only(treats(3, status=status), cv.validate_treats_threshold)) is flagged
-
-
-def test_a_null_triple_is_not_checked():
-    assert only({**treats(3), "semantic_triple": None}, cv.validate_treats_threshold) == []
-
-
-@pytest.mark.parametrize("bad", [None, {}, {"predicate": "TREATS", "min_evidence_strength": 4},
-                                 {"predicate": "TREATS", "min_evidence_strength": 4, "enforcement": "ERROR"},
-                                 {"predicate": "TREATS", "min_evidence_strength": "4", "enforcement": "WARN"},
-                                 {"predicate": "TREATS", "min_evidence_strength": True, "enforcement": "WARN"}])
-def test_a_contract_without_a_usable_threshold_block_is_a_spec_error(bad):
-    contract = {k: v for k, v in CONTRACT.items() if k != "treats_strength_threshold"}
-    if bad is not None:
-        contract["treats_strength_threshold"] = bad
-    with pytest.raises(cv.SpecError):
-        cv.validate_treats_threshold(treats(3), contract)
-    # a claim without a triple never needs it
-    assert cv.validate_treats_threshold({**ACCEPTED, "semantic_triple": None}, contract) == []
+@pytest.mark.parametrize("status", ["accepted", "pending", "rejected"])
+def test_a_treats_claim_at_strength_three_passes_the_predicate_checks_whatever_its_status(status, tmp_path):
+    ok, msgs = run(treats(3, status=status), tmp_path)
+    assert not [m for m in msgs if "TREATS" in m and "evidence_strength" in m], msgs
 
 
 # ================================================================================ corpus
-def test_the_corpus_has_zero_failures_and_no_treats_warns():
+def test_the_corpus_has_zero_failures_and_no_strength_warns():
     flagged, failures = [], []
     for f in sorted((REPO / "claims").glob("*/*.json")):
         ok, msgs = cv.validate_file(f, SCHEMA, CONTRACT, RUBRIC, EDGES)
         if not ok:
             failures.append((f.name, errors(msgs)))
-        if any("TREATS needs" in m for m in warns(msgs)):
+        if any("needs evidence_strength" in m for m in warns(msgs)):
             flagged.append(f.stem)
     assert failures == []
-    assert flagged == []        # phase 2: the nine SPRINT WARNs are gone
+    assert flagged == []
 
 
 def test_the_sprint_claims_have_their_phase2_representation_at_strength_three():
@@ -263,7 +216,7 @@ def test_the_sprint_claims_have_their_phase2_representation_at_strength_three():
         if cid in CLAIM_ONLY:
             assert c["semantic_triple"] is None and c["graph_representation"] == "claim_only"
         else:
-            assert c["semantic_triple"]["predicate"] == "IN_CLINICAL_TRIALS_FOR"
+            assert c["semantic_triple"]["predicate"] == "TREATS"
 
 
 # ==================================================================== predicate lists

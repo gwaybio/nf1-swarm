@@ -10,7 +10,6 @@
 | Disease→Phenotype without HAS_PHENOTYPE | NF1 disease → café-au-lait | Old ASSOCIATED_WITH didn't allow Disease as source | Use HAS_PHENOTYPE |
 | Positive predicate on negative result | ACTIVATES for "does NOT stimulate" | Misrepresents biology | Same predicate + result_polarity="negative" (if object is at correct granularity); claim-only if variant-level object needed |
 | Predicate contradicts claim_text | ACTIVATES for "does not activate" | Directly wrong | Same predicate + result_polarity="negative" |
-| TREATS at strength < 4 | SPRINT claims at strength 3 | Spec says TREATS >= 4 | Use IN_CLINICAL_TRIALS_FOR |
 | Summary safety on TREATS edge | C0017 toxicities as TREATS | Safety ≠ treatment | Claim-only (no direct edge); specific AEs use HAS_ADVERSE_EVENT |
 | Predicate not in predicate_mapping | Any unlisted predicate | Validator rejects | Check edge_constraints.yaml predicate_mapping (authoritative; allowed_predicates removed from contract in v2.5) |
 
@@ -26,7 +25,6 @@
 - `biochemical_proof` is only in allowed_evidence_types for strength 5 — abstract-only claims capped at 3 must use `preclinical_in_vitro` instead
 - `expert_opinion` is forbidden at strength ≥4
 - Phase 2 single-arm trials are `cohort_study` at strength 3, NOT strength 4 (no randomized control = not RCT)
-- **TREATS requires evidence_strength >= 4** (validator-enforced). Claims with strength < 4 must use IN_CLINICAL_TRIALS_FOR. All SPRINT claims are strength 3, so they use IN_CLINICAL_TRIALS_FOR.
 
 ### Domain/range violations
 
@@ -49,7 +47,7 @@ The validator enforces that subject and object node types (from `related_nodes` 
 
 ### bel_notation vs predicate
 
-`-|` in BEL is a causal decrease. A `bel_notation` written for TREATS (`a(drug) -| path(disease)`) overstates an IN_CLINICAL_TRIALS_FOR claim at strength 3 and BEL has no trial relation: propose a non-directional association (`--`) or null, and leave the decision to Rey. The contract does not require BEL for claim-only claims.
+`-|` in BEL is a causal decrease. A `bel_notation` written for TREATS (`a(drug) -| path(disease)`) overstates a strength-3 trial claim and BEL has no trial relation: propose a non-directional association (`--`) or null, and leave the decision to Rey. The contract does not require BEL for claim-only claims.
 
 ## Claim-only representation (issue #137)
 
@@ -214,7 +212,7 @@ Spec changes in scientific governance (`scientific-governance/scientific-claim-r
 5. Bump version and last_reviewed date on every spec change. Get today's date from `date +%F` in the shell — NEVER type a date from memory (this error has recurred: typed 2026-12-19, 2026-12-01 when actual dates were 2026-11-29, 2026-11-30).
 6. When writing spec for a design issue, state decisions with reasons and list exact changes for each downstream agent (Emily: validator/schema, Kim: migration, Otto: re-grounding). The commit message is the spec summary — make it complete enough that Gregory can review without reading the diff.
 7. When a spec change would break existing accepted claims (e.g., TREATS threshold), use a phased rollout: Phase 1 (Emily) adds schema fields and enforces the new rule as WARN (not FAIL). Phase 2 (Otto) re-grounds the affected accepted claims. Phase 3 (Kim) runs the graph migration. Phase 4 (Emily) promotes the rule to FAIL. Write the enforcement level as a machine-readable field (`enforcement: WARN`) so the validator reads it, not prose. List the exact accepted-claim changes in the PR body so Gregory sees them.
-7b. When adding a new validator check (e.g., domain_range_check), write a machine-readable contract block with an `enforcement` field (WARN or FAIL), following the same pattern as `treats_strength_threshold`. This allows Emily to read the enforcement level from the contract instead of hardcoding it. Include `applies_to` (which statuses are checked) and `missing_related_node` behavior.
+7b. When adding a new validator check (e.g., domain_range_check), write a machine-readable contract block with an `enforcement` field (WARN or FAIL). This allows Emily to read the enforcement level from the contract instead of hardcoding it. Include `applies_to` (which statuses are checked) and `missing_related_node` behavior.
 8. When a spec block needs both sides of a merge conflict (independent features landing on the same file), keep BOTH — resolve by concatenating in logical order, not by picking one side. Bump version past both contributors.
 
 ## Batch curation commit message format

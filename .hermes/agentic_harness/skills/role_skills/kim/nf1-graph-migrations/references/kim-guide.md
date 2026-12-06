@@ -169,8 +169,8 @@ with driver.session() as session:
             # in the MERGE pattern, so it is part of the match; claim_ids only accumulates same-polarity
             # claims. opposing_claim_count is Stan's - do not set it here.
             # A claim must leave every direct edge that is not its CURRENT (subject, predicate, object, polarity)
-            # first, or that edge keeps counting it: this covers a polarity flip AND a changed predicate
-            # (C0009 and C0010 moved from TREATS to IN_CLINICAL_TRIALS_FOR). Policy (Kim's proposal, Rey to
+            # first, or that edge keeps counting it: this covers a polarity flip AND a changed predicate.
+            # Policy (Kim's proposal, Rey to
             # confirm): an edge left with no claim_ids is KEPT with n_claims = 0 rather than deleted, because it
             # may be a curated seed edge. Filter n_claims > 0 when you want only supported edges.
             tx.run(match + """
