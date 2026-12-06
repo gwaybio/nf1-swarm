@@ -136,7 +136,8 @@ Dirk records the text verbatim at extraction, Otto grounds it to the identifier,
 A cell line is its own field, since it is a specific reagent and not a type of cell.
 **Variants — Decided.**
 The variant carries HGVS only; a ClinGen Allele Registry identifier is not required.
-A bare `c.` position is ambiguous, so Otto normalizes every variant at grounding and the claim records:
+A bare `c.` position is ambiguous, so Otto normalizes every variant at grounding, and Rey spot-checks 3 to 5 normalizations against NCBI Variation Viewer or Mutalyzer when the first variant-bearing claims arrive.
+The claim records:
 
 1. the variant text exactly as the paper wrote it;
 2. the reference sequence as the paper wrote it, with its version, or "not stated" (never filled in);
@@ -202,7 +203,7 @@ To keep the vocabulary closed, we adopt a short fixed list of about ten ECO term
 Otto chooses the terms and Rey approves them.
 The strength rubric's allowed evidence types are rewritten in those terms, and existing claims are converted at the backfill.
 There is no separate study-design field: ECO's coarser list is accepted, so `rct` and `cohort_study` become one term.
-Otto's proposed list, awaiting Rey's approval, is:
+The list, proposed by Otto and approved by Rey, is:
 
 | Our word | ECO term |
 |---|---|
@@ -216,7 +217,16 @@ Otto's proposed list, awaiting Rey's approval, is:
 | `expert_opinion` | `ECO:0000034` author statement without traceable support, or `ECO:0000033` author statement supported by traceable reference for a secondary claim |
 
 ECO's "in vivo assay evidence" (`ECO:0000178`) means cultured cells or living tissue grown in a medium, not an animal study.
-The rubric consequences (the strength-5 rule for in vitro evidence, the per-claim-type lists, and the `secondary_evidence_type_override` block) are for Rey to decide.
+Dirk chooses between `ECO:0000178` and `ECO:0000181` from the methods section: living cells, including cultured cells and yeast, are `ECO:0000178`, and cell-free assays on purified components are `ECO:0000181`.
+
+**Rubric rewrite — Decided by Rey.**
+- The strength rubric and the per-claim-type lists in the contract are rewritten in ECO terms.
+- `ECO:0000181` is allowed at strength 4.
+- Strength 5 depends on independent replication (two or more independent studies showing the same result), not on evidence type.
+- The lines that separated `rct` from `cohort_study` are dropped; `ECO:0000180` is allowed at strengths 2 to 5, and the curator assigns strength from study quality.
+- `secondary_evidence_type_override` is removed; a secondary claim uses `ECO:0000033`, and the existing strength cap of 2 and the rule that a secondary claim cannot be accepted stay.
+- The rewritten rubric is guidance, enforced as a WARN, and promoted to a FAIL once a curator review of the accepted claims confirms their strength and type pairings.
+- All of this lands in one governance PR with the schema and contract changes.
 
 **Sources: Decided.**
 The paper is recorded as `source_pmid` and `source_doi`, written as identifiers such as `PMID:12345678`.
@@ -246,7 +256,6 @@ Nothing below has been started.
 
 - **Spec and validator:** `claims/schema.json`, `claim_contract.yaml`, `evidence_rubric.yaml` and the validator change for the history sections, the context fields, `knowledge_level`, `agent_type`, ECO evidence types and PMID/DOI identifiers, and lose `graph_representation`.
 - **Skills:** Dirk records context text, `knowledge_level` and history; Otto grounds the context identifiers and the ECO terms; Archie checks them at verification.
-- **To settle with Rey:** approval of the ECO list and the rewrite of the strength rubric and the per-claim-type lists.
 - **Backfill, after the spec is settled:** `source_date` on 28 accepted claims, `curation_history` from the existing date fields, ECO terms in place of the nine old words, `knowledge_level` and `agent_type` on all claims, context on the claims whose text names an organism or construct, the split of C0032, and removal of `graph_representation`.
 
 ---
