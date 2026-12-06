@@ -144,7 +144,7 @@ A sentence in a paper that covers two contexts, such as C0032 ("yeast RAS2 and h
 Splitting is existing practice (`structural` rejection covers "needs splitting").
 A finding that is itself a comparison between contexts is rare, and is handled by hand when it appears.
 
-## A6. Provenance fields and standard identifiers — Decided, identifiers open (C6)
+## A6. Provenance fields and standard identifiers — Decided
 
 Claims carry `knowledge_level` and `agent_type`, using Biolink value lists, restricted to the values we use.
 Both are stored on the claim.
@@ -171,8 +171,18 @@ It is `manual_agent` if a person wrote the claim.
 (`computational_model` is Biolink's term for rule- or ML-based prediction, which is not what extraction is.)
 As of 2026-12-06 no claim records a human: all 224 were extracted by Dirk, all 29 accepted were curated by Rey, and none has a `verified_by`.
 
-**Open (C6):** which standard identifiers name evidence types and sources.
-Evidence and Conclusion Ontology and infores identifiers are candidates; how Monarch and DisMech handle literature-derived claims has not been checked.
+**Evidence type: a closed list of ECO terms — Decided (C6).**
+`evidence_type` uses terms from the Evidence and Conclusion Ontology (ECO), the community standard for types of evidence, which Biolink also uses.
+It replaces our nine invented words (`biochemical_proof`, `rct`, `cohort_study`, `case_report`, `computational`, `preclinical_in_vivo`, `preclinical_in_vitro`, `systematic_review`, `expert_opinion`).
+To keep the vocabulary closed, we adopt a short fixed list of about ten ECO terms, not the full ontology of over 1,500.
+Otto chooses the terms and Rey approves them.
+The strength rubric's allowed evidence types are rewritten in those terms, and existing claims are converted at the backfill.
+The ECO terms have not been chosen yet.
+
+**Sources: Decided.**
+The paper is recorded as `source_pmid` and `source_doi`, written as identifiers such as `PMID:12345678`.
+The `infores` identifier that Biolink uses for `primary_knowledge_source` names a resource, which for us is nf1-swarm itself.
+That is an export question and belongs with the graph (G6), not the claim.
 
 ## A7. Claim-only claims — Existing design, under review
 
