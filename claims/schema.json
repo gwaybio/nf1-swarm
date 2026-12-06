@@ -121,24 +121,6 @@
       ],
       "description": "The current state. Must equal the state the latest curation_history event leads to (claim_contract.yaml curation_history.status_after)."
     },
-    "rejection_reason": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "rejection_class": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "enum": [
-        "structural",
-        "biological",
-        null
-      ],
-      "description": "structural = encoding problem, route back to Otto for re-grounding. biological = biology wrong/unsupported, Kim writes to graph as refuted. Null when status is not rejected/refuted."
-    },
     "related_nodes": {
       "type": "array",
       "items": {
@@ -311,7 +293,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "description": "Why we acted. On a rejected event this is the rejection reason; on a resurrected event it is required and cites the new paper."
           },
           "rejection_class": {
             "type": "string",
@@ -319,7 +302,7 @@
               "structural",
               "biological"
             ],
-            "description": "Only on a rejected event."
+            "description": "Only on a rejected event, and there it is required: structural = encoding problem, route back to Otto for re-grounding. biological = biology wrong or unsupported. This is the only home of the rejection fields."
           }
         },
         "if": {

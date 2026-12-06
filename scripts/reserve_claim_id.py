@@ -160,8 +160,8 @@ def reject_claim(
     Reject a pending claim.
 
     Assigns the next R#### ID (via Neo4j 'rejection_id' counter), sets
-    status='rejected' and appends a `rejected` event (agent, date, rejection_class)
-    to curation_history, then moves the file to claims/rejected/R####.json.
+    status='rejected' and appends a `rejected` event (agent, date, rejection_class,
+    reason) to curation_history, then moves the file to claims/rejected/R####.json.
     rejection_date defaults to today.
 
     Uses the same atomic-rename lock as accept_claim.
@@ -187,12 +187,11 @@ def reject_claim(
         claim["claim_id"]        = rid
         claim["status"]          = "rejected"
         claim["pending_id"]      = None
-        claim["rejection_class"] = rejection_class
+        event = {"event": "rejected", "date": rejection_date or date.today().isoformat(), "agent": agent,
+                 "rejection_class": rejection_class}
         if rejection_reason:
-            claim["rejection_reason"] = rejection_reason
-        claim["curation_history"] = list(claim.get("curation_history") or []) + [
-            {"event": "rejected", "date": rejection_date or date.today().isoformat(), "agent": agent,
-             "rejection_class": rejection_class}]
+            event["reason"] = rejection_reason
+        claim["curation_history"] = list(claim.get("curation_history") or []) + [event]
 
         dest = REJECTED_DIR / f"{rid}.json"
         dest.write_text(json.dumps(claim, indent=2) + "\n")
@@ -226,9 +225,7 @@ def resurrect_claim(rejected_id: str, reason: str, agent: str = "rey",
     claim["resurrected_from"] = rejected_id
     claim["claim_id"]         = None
     claim["status"]           = "pending"
-    # Clear the rejection fields; the history keeps the rejected event and gains the resurrected one
-    for field in ("rejection_reason", "rejection_class"):
-        claim[field] = None
+    # The history keeps the rejected event (the only home of the rejection fields) and gains the resurrected one
     claim["curation_history"] = list(claim.get("curation_history") or []) + [
         {"event": "resurrected", "date": resurrection_date or date.today().isoformat(), "agent": agent,
          "reason": reason}]

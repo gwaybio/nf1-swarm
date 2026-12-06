@@ -94,7 +94,7 @@ global_rules:
   - curation_history must be present, start with an `extracted` event by a registered agent or "human", and every event carries a date and an agent (see curation_history)
   - evidence_strength must be consistent with evidence_type (see evidence_rubric.yaml)
   - semantic_triple.predicate must be a key in edge_constraints.yaml predicate_mapping (Biolink-validated)
-  - if status is 'rejected', rejection_class must be 'structural' or 'biological' (not null)
+  - if status is 'rejected', the latest `rejected` event in curation_history must carry rejection_class 'structural' or 'biological' (the only home of the rejection fields)
   - rejection_class structural = encoding problem, route back to Otto for re-grounding
   - rejection_class biological = biology wrong or unsupported, Kim writes to graph as a rejected claim
   - pending claims must have pending_id set (8-char hex); claim_id must be null
@@ -180,8 +180,8 @@ evidence_types:
 
 # Claim history (DESIGN.md A4). curation_history is what our agents did, in a closed vocabulary; the
 # date is the date we acted. `status` is the state the latest event leads to: status_after lists the
-# statuses each event allows. A rejected event carries rejection_class, which equals the claim's
-# rejection_class. A `resurrected` event needs a reason (it cites the new paper). The agent of an
+# statuses each event allows. A rejected event carries rejection_class (and its reason); there are no
+# top-level rejection fields. A `resurrected` event needs a reason (it cites the new paper). The agent of an
 # accepted event is rey or human. The first event is `extracted`, and dates never go backwards.
 curation_history:
   events: [extracted, grounded, verified, accepted, rejected, resurrected]

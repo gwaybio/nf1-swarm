@@ -197,7 +197,7 @@ def test_status_equals_the_result_of_the_latest_event(event, status, ok):
     extra = {"rejection_class": "structural"} if event == "rejected" else {"reason": "PMID:123456 reports it"} if event == "resurrected" else {}
     agent = {"grounded": "otto", "verified": "archie"}.get(event, "rey")
     c = with_history(PENDING, EXTRACT, (event, "2026-11-18", agent, extra))
-    c.update({"status": status, "rejection_class": "structural" if event == "rejected" else None})
+    c["status"] = status
     msgs = [m for m in cv.validate_curation_history(c, CONTRACT) if "does not follow" in m]
     assert (msgs == []) is ok, msgs
 
@@ -218,23 +218,40 @@ def test_status_accepted_needs_an_accepted_event_by_rey_or_a_human():
     assert cv.validate_curation_history(by_human, CONTRACT) == []
 
 
-def test_a_rejected_event_needs_its_class_and_it_equals_the_claims():
-    c = {**copy.deepcopy(PENDING), "status": "rejected", "claim_id": "R0099", "pending_id": None,
-         "rejection_class": "structural"}
-    c["curation_history"] = [dict(zip(("event", "date", "agent"), EXTRACT)),
-                             {"event": "rejected", "date": "2026-11-18", "agent": "rey", "rejection_class": "biological"}]
-    assert any("differs from the claim's" in m for m in cv.validate_curation_history(c, CONTRACT))
-    c["curation_history"][1]["rejection_class"] = "structural"
-    assert cv.validate_curation_history(c, CONTRACT) == []
+def rejected_claim(*events):
+    c = {**copy.deepcopy(PENDING), "status": "rejected", "claim_id": "R0099", "pending_id": None}
+    c["curation_history"] = [dict(zip(("event", "date", "agent"), EXTRACT))] + list(events)
+    return c
+
+
+REJECTED_EVENT = {"event": "rejected", "date": "2026-11-18", "agent": "rey", "rejection_class": "structural",
+                  "reason": "Extracted from a review, not the primary paper"}
+
+
+def test_the_rejection_fields_live_on_the_rejected_event_only(tmp_path):
+    for top in ("rejection_class", "rejection_reason"):
+        assert top not in SCHEMA["properties"]
+        ok, msgs = run({**rejected_claim(REJECTED_EVENT), top: "structural"}, tmp_path)
+        assert not ok and any(m.startswith("Schema:") for m in msgs), top
+    ok, msgs = run(rejected_claim(REJECTED_EVENT), tmp_path)
+    assert ok, msgs
+
+
+def test_a_rejected_status_reads_its_class_from_the_latest_rejected_event():
+    assert cv.rejection_class(rejected_claim(REJECTED_EVENT)) == "structural"
+    later = {**REJECTED_EVENT, "date": "2026-11-19", "rejection_class": "biological"}
+    assert cv.rejection_class(rejected_claim(REJECTED_EVENT, later)) == "biological"
+    assert cv.rejection_class(PENDING) is None
+    assert cv.validate_claim_contract(rejected_claim(REJECTED_EVENT), CONTRACT) == []
+    msgs = cv.validate_claim_contract(rejected_claim({**REJECTED_EVENT, "rejection_class": None}), CONTRACT)
+    assert any("requires rejection_class" in m for m in msgs)
 
 
 def test_the_schema_requires_rejection_class_on_a_rejected_event(tmp_path):
-    c = {**copy.deepcopy(PENDING), "status": "rejected", "claim_id": "R0099", "pending_id": None,
-         "rejection_class": "structural"}
-    c["curation_history"] = [dict(zip(("event", "date", "agent"), EXTRACT)),
-                             {"event": "rejected", "date": "2026-11-18", "agent": "rey"}]
-    ok, msgs = run(c, tmp_path)
+    ok, msgs = run(rejected_claim({"event": "rejected", "date": "2026-11-18", "agent": "rey"}), tmp_path)
     assert not ok and any(m.startswith("Schema:") and "rejection_class" in m for m in msgs)
+    ok, msgs = run(rejected_claim({**REJECTED_EVENT, "rejection_class": "unclear"}), tmp_path)
+    assert not ok and any(m.startswith("Schema:") for m in msgs)
 
 
 def test_a_rejection_class_on_another_event_fails():
@@ -485,3 +502,11 @@ def test_a_contract_without_the_context_blocks_is_a_spec_error(bad):
 
 def test_in_vitro_is_not_in_the_old_organism_enum_any_more():
     assert "enum" not in SCHEMA["properties"]["organism"]
+
+
+# ===================================================================== rubric at strength five
+def test_strength_five_allows_only_the_clinical_and_in_vitro_terms_the_old_rubric_allowed():
+    assert RUBRIC["evidence_strength"][5]["allowed_evidence_types"] == ["ECO:0000180", "ECO:0000181"]
+    assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000179", "evidence_strength": 5}, RUBRIC)
+    assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000180", "evidence_strength": 5}, RUBRIC) == []
+    assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000179", "evidence_strength": 4}, RUBRIC) == []

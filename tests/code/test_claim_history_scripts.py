@@ -73,8 +73,9 @@ def test_rejecting_appends_a_rejected_event_with_the_class(tree):
     rid = rci.reject_claim("dddddddd", FakeSession("R0007"), "structural", "bad CURIE", rejection_date="2026-12-03")
     out = json.loads((tree / "rejected" / f"{rid}.json").read_text())
     assert out["curation_history"][-1] == {"event": "rejected", "date": "2026-12-03", "agent": "rey",
-                                           "rejection_class": "structural"}
-    assert out["status"] == "rejected" and out["rejection_class"] == "structural"
+                                           "rejection_class": "structural", "reason": "bad CURIE"}
+    assert out["status"] == "rejected"
+    assert "rejection_class" not in out and "rejection_reason" not in out      # the event is their only home
 
 
 def test_rejecting_without_a_date_uses_today(tree):
@@ -92,7 +93,8 @@ def test_resurrecting_keeps_the_history_and_adds_a_reason(tree):
     assert [e["event"] for e in out["curation_history"]] == ["extracted", "rejected", "resurrected"]
     assert out["curation_history"][-1] == {"event": "resurrected", "date": "2026-12-04", "agent": "rey",
                                            "reason": "PMID:34567890 reports the missing control"}
-    assert out["status"] == "pending" and out["rejection_class"] is None and out["resurrected_from"] == rid
+    assert out["status"] == "pending" and out["resurrected_from"] == rid
+    assert out["curation_history"][1]["rejection_class"] == "structural"       # the history keeps the rejection
     assert not {"curated_by", "curation_date"} & set(out)
 
 

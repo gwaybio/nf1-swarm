@@ -80,10 +80,25 @@ def test_a_grounded_claim_with_no_triple_and_no_related_nodes_fails(nodes):
     assert len(msgs) == 1 and "non-empty related_nodes" in msgs[0]
 
 
-@pytest.mark.parametrize("status", ["pending", "accepted", "rejected"])
+@pytest.mark.parametrize("status", ["pending", "rejected"])
 def test_a_null_triple_before_any_grounded_event_is_not_checked(status):
     c = {**copy.deepcopy(ACCEPTED), "semantic_triple": None, "related_nodes": [], "status": status}
+    assert not any(e["event"] == "grounded" for e in c["curation_history"])
     assert cv.validate_no_triple(c) == []
+
+
+@pytest.mark.parametrize("nodes", [[], None])
+def test_an_accepted_claim_with_no_triple_and_no_related_nodes_fails_even_without_a_grounded_event(nodes, tmp_path):
+    c = {**copy.deepcopy(ACCEPTED), "semantic_triple": None}
+    assert not any(e["event"] == "grounded" for e in c["curation_history"])
+    if nodes is None:
+        c.pop("related_nodes", None)
+    else:
+        c["related_nodes"] = nodes
+    msgs = cv.validate_no_triple(c)
+    assert len(msgs) == 1 and "non-empty related_nodes" in msgs[0]
+    ok, full = run(c, tmp_path)
+    assert not ok and any("non-empty related_nodes" in m for m in errors(full))
 
 
 def test_a_claim_with_a_triple_is_not_checked():

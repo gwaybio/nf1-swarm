@@ -158,10 +158,10 @@ def validate_claim_contract(claim, contract):
                 f"R#### (new) or C#### (legacy), got {claim_id!r}"
             )
 
-    # Rejected claims must carry a rejection_class so the routing
+    # Rejected claims must carry a rejection_class (on the latest rejected event) so the routing
     # decision (structural→Otto, biological→Kim/graph) is unambiguous.
     if claim.get("status") == "rejected":
-        rc = claim.get("rejection_class")
+        rc = rejection_class(claim)
         if rc not in ("structural", "biological"):
             errors.append(
                 f"Contract: status='{claim['status']}' requires rejection_class "
@@ -175,6 +175,14 @@ def history_events(claim):
     """The well-formed entries of curation_history (dicts), in file order."""
     history = claim.get("curation_history")
     return [e for e in history if isinstance(e, dict)] if isinstance(history, list) else []
+
+
+def rejection_class(claim):
+    """The rejection_class of the claim's latest `rejected` event, or None. The only home of the rejection fields."""
+    for event in reversed(history_events(claim)):
+        if event.get("event") == "rejected":
+            return event.get("rejection_class")
+    return None
 
 
 def extracted_date(claim):
@@ -326,17 +334,17 @@ def validate_source_tier(claim, contract):
 def validate_no_triple(claim):
     """DESIGN.md A7: a claim may have no semantic_triple, and its entities are then in related_nodes.
 
-    FAIL: semantic_triple null (or absent) after a `grounded` event in curation_history with empty
-    or missing related_nodes: the claim was grounded, so it has no triple by design, and the
-    entities that replace the triple must be listed. Before a `grounded` event a null triple only
-    means the claim has not been grounded yet, and nothing is checked. There is no
+    FAIL: semantic_triple null (or absent) with empty or missing related_nodes, when the claim has a
+    `grounded` event in curation_history or its status is accepted: such a claim has no triple by
+    design, and the entities that replace the triple must be listed. A pending claim with no
+    `grounded` event only has not been grounded yet, and nothing is checked. There is no
     graph_representation field: the claim holds no instruction about how it enters the graph.
     """
     if claim.get("semantic_triple") is not None:
         return []
     grounded = any(e.get("event") == "grounded" for e in history_events(claim))
-    if grounded and not claim.get("related_nodes"):
-        return ["Contract: a grounded claim with semantic_triple null needs non-empty related_nodes "
+    if (grounded or claim.get("status") == "accepted") and not claim.get("related_nodes"):
+        return ["Contract: a grounded or accepted claim with semantic_triple null needs non-empty related_nodes "
                 "(its entities stand in for the triple)"]
     return []
 
@@ -359,8 +367,7 @@ def validate_curation_history(claim, contract):
     FAIL: the first event is not `extracted`; a date that is not a real YYYY-MM-DD or goes backwards;
           `status` not among the statuses the latest event allows (one rule: status is the result of
           the latest curation event); an `accepted` event by an agent outside accepted_by, or a status
-          accepted with no `accepted` event; a rejected event whose rejection_class differs from the
-          claim's rejection_class; a rejection_class on a non-rejected event; an event that needs a
+          accepted with no `accepted` event; a rejection_class on a non-rejected event; an event that needs a
           reason (`resurrected`) without one.
     The schema already fixes the vocabulary and the entry fields.
     """
@@ -390,9 +397,6 @@ def validate_curation_history(claim, contract):
             errors.append(f"Contract: a '{name}' event needs a reason")
         if name != "rejected" and event.get("rejection_class") is not None:
             errors.append(f"Contract: rejection_class belongs on a 'rejected' event, not on '{name}'")
-        if name == "rejected" and event.get("rejection_class") != claim.get("rejection_class"):
-            errors.append(f"Contract: the 'rejected' event's rejection_class {event.get('rejection_class')!r} "
-                          f"differs from the claim's {claim.get('rejection_class')!r}")
     latest = events[-1].get("event")
     allowed = rule["status_after"].get(latest)
     if allowed is not None and claim.get("status") not in allowed:
