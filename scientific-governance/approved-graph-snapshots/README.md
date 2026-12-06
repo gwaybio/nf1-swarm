@@ -11,9 +11,8 @@ Known-good knowledge graph states for approval testing.
 
 ## Workflow
 
-Order matters. `--check` compares the live graph with the **latest approved snapshot**, so it
-must run *before* a new snapshot is captured: once a new assertion has been captured into the
-latest snapshot, `--check` reports it as `PASS` instead of `NEW` and the review signal is lost.
+Order matters.
+`--check` compares the live graph with the **latest approved snapshot**, so it must run *before* a new snapshot is captured: once a new assertion has been captured into the latest snapshot, `--check` reports it as `PASS` instead of `NEW` and the review signal is lost.
 
 ```bash
 CHECKER=scientific-governance/claim-validation-harness/approval_checker.py
@@ -36,12 +35,9 @@ diff -u <(python3 -m json.tool --sort-keys "$latest") \
 cp "$TMPDIR/candidate.json" "$SNAPDIR/snapshot_$(date +%Y%m%d).json"
 ```
 
-Use `--output`, not shell redirection. `--capture > snapshot.json` truncates an existing
-snapshot before the checker even starts, so a failed capture would destroy it.
-`--output` writes a temp file in the same directory as the snapshot, validates it as JSON,
-and only then atomically replaces the target; if anything fails, the existing snapshot is
-left untouched.
+Use `--output`, not shell redirection.
+`--capture > snapshot.json` truncates an existing snapshot before the checker even starts, so a failed capture would destroy it.
+`--output` writes a temp file in the same directory as the snapshot, validates it as JSON, and only then atomically replaces the target; if anything fails, the existing snapshot is left untouched.
 
 `--capture` exits non-zero (code 2) with an error on stderr when Neo4j is not running.
-`--check` and the default mode still skip successfully in that case so CI without Neo4j
-stays green.
+`--check` and the default mode still skip successfully in that case so CI without Neo4j stays green.

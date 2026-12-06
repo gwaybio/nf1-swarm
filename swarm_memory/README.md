@@ -1,8 +1,8 @@
 # Swarm Memory Store
 
-Managed by Milo. This directory is the shared episodic and operational memory
-for the nf1-swarm. It is git-tracked — the commit history of this directory
-is itself episodic memory about memory management.
+Managed by Milo.
+This directory is the shared episodic and operational memory for the nf1-swarm.
+It is git-tracked — the commit history of this directory is itself episodic memory about memory management.
 
 ## Structure
 
@@ -22,4 +22,7 @@ Any agent can query this store by messaging @milo:
 
 ## Nightly stats
 
-Nightly at 02:00 UTC (`.github/workflows/nightly-stats.yml`, authored by Milo). Script: `swarm_memory/nightly_stats.py`. It writes `registry.md`, `pipeline_state.md`, `issues_digest.md`, `graude_briefing.md` and `performance/claim_quality.json` from git, `gh` and the claim files. It does not merge, score or prune; offline memory consolidation is not built (#176).
+Nightly at 02:00 UTC (`.github/workflows/nightly-stats.yml`, authored by Milo).
+Script: `swarm_memory/nightly_stats.py`.
+It writes `registry.md`, `pipeline_state.md`, `issues_digest.md`, `graude_briefing.md` and `performance/claim_quality.json` from git, `gh` and the claim files.
+It does not merge, score or prune; offline memory consolidation is not built (#176).

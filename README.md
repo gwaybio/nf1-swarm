@@ -10,9 +10,11 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 
 ## What this is
 
-NF1 is a rare genetic disease (OMIM #162200) caused by loss-of-function mutations in the *NF1* gene encoding neurofibromin, a RAS-GTPase activating protein. It is one of the most common single-gene disorders affecting the nervous system (1:3000 births), with broad phenotypic expression spanning skin, nervous system, eyes, bones, vasculature, and cognition.
+NF1 is a rare genetic disease (OMIM #162200) caused by loss-of-function mutations in the *NF1* gene encoding neurofibromin, a RAS-GTPase activating protein.
+It is one of the most common single-gene disorders affecting the nervous system (1:3000 births), with broad phenotypic expression spanning skin, nervous system, eyes, bones, vasculature, and cognition.
 
-This repository is the working home of an AI agent swarm that reads primary literature, extracts structured claims, grounds them to canonical ontology identifiers, verifies them against raw data, curates them through PI-level review, and deposits them into a Neo4j knowledge graph. All work is auditable, versioned, and traceable to source via git history.
+This repository is the working home of an AI agent swarm that reads primary literature, extracts structured claims, grounds them to canonical ontology identifiers, verifies them against raw data, curates them through PI-level review, and deposits them into a Neo4j knowledge graph.
+All work is auditable, versioned, and traceable to source via git history.
 
 ## The team
 
@@ -28,11 +30,13 @@ This repository is the working home of an AI agent swarm that reads primary lite
 | **Emily** | Scientific infrastructure engineer — validator and claim tooling, grounding and fetch code, seeds, databases |
 | **Milo** | GitHub and agentic-harness engineer (DevOps) — workflows, hooks, nightly stats, harness PRs; also episodic store, DACS registry, retrieval |
 
-All bot commits are co-authored by Gregory Way (PI). Each agent's git identity is in `.hermes/profiles/<agent>/gitconfig`.
+All bot commits are co-authored by Gregory Way (PI).
+Each agent's git identity is in `.hermes/profiles/<agent>/gitconfig`.
 
 ## Claim pipeline
 
-Claims flow through a strict per-claim lifecycle. Across papers and claims, agents work concurrently.
+Claims flow through a strict per-claim lifecycle.
+Across papers and claims, agents work concurrently.
 
 ```
 Dirk          →  Otto          →  [Archie]      →  Rey           →  Kim           →  [Stan]
@@ -42,13 +46,17 @@ falsifiable       CURIEs via        against raw      reject
 sentences         RTX-KG2           data
 ```
 
-GitHub issues are the audit trail — every agent comments their stage output on the originating paper issue. Hermes `message_agent` is how agents coordinate with each other (never GitHub comments).
+GitHub issues are the audit trail — every agent comments their stage output on the originating paper issue.
+Hermes `message_agent` is how agents coordinate with each other (never GitHub comments).
 
 ## Communication model
 
-**GitHub issues** — human-readable audit trail for Gregory. Factual STATUS updates only. No agent-to-agent routing.
+**GitHub issues** — human-readable audit trail for Gregory.
+Factual STATUS updates only.
+No agent-to-agent routing.
 
-**Hermes `message_agent`** — all agent coordination flows through Graude. Agents do not message each other directly.
+**Hermes `message_agent`** — all agent coordination flows through Graude.
+Agents do not message each other directly.
 
 ## How an agent uses the harness
 
@@ -78,9 +86,12 @@ flowchart TD
     R -->|says to run| V
 ```
 
-- **In the prompt of every session:** the soul (identity and the agent's own rules), `AGENTS.md` (shared rules, found through the working directory set in `config.yaml`), a one-line index of the agent's skills, and the agent's memory. Memory belongs to one profile and is not in git.
-- **Loaded when needed:** the agent reads a skill's full text only when the index or its soul points to it. The role skill is the procedure and is changed by PR; agent skills are the agent's own lessons.
-- **Outside the prompt:** `config.yaml` and `gitconfig` configure Hermes and git; hooks and the validator enforce the rules whether or not an agent remembers them. `scripts/check_profiles.py` checks that the live profiles still match what is tracked here.
+- **In the prompt of every session:** the soul (identity and the agent's own rules), `AGENTS.md` (shared rules, found through the working directory set in `config.yaml`), a one-line index of the agent's skills, and the agent's memory.
+  Memory belongs to one profile and is not in git.
+- **Loaded when needed:** the agent reads a skill's full text only when the index or its soul points to it.
+  The role skill is the procedure and is changed by PR; agent skills are the agent's own lessons.
+- **Outside the prompt:** `config.yaml` and `gitconfig` configure Hermes and git; hooks and the validator enforce the rules whether or not an agent remembers them.
+  `scripts/check_profiles.py` checks that the live profiles still match what is tracked here.
 
 ## Quick start
 
@@ -155,27 +166,35 @@ nf1-swarm/
 
 ## Knowledge graph
 
-Neo4j Community Edition, `bolt://localhost:7687`. Schema spans 13 node types and 20+ relationship types: Gene, Protein, Pathway, Mutation, Phenotype, Disease, Drug, ClinicalTrial, Publication, Claim, CellLine, AnimalModel, Dataset.
+Neo4j Community Edition, `bolt://localhost:7687`.
+Schema spans 13 node types and 20+ relationship types: Gene, Protein, Pathway, Mutation, Phenotype, Disease, Drug, ClinicalTrial, Publication, Claim, CellLine, AnimalModel, Dataset.
 
-RTX-KG2 (73+ integrated biomedical sources) is the external knowledge oracle for entity grounding and edge existence checks. See `METHODS.md` for full methodology.
+RTX-KG2 (73+ integrated biomedical sources) is the external knowledge oracle for entity grounding and edge existence checks.
+See `METHODS.md` for full methodology.
 
 ## Testing philosophy
 
 This project adopts two principles for agentic codebases:
 
-1. **Tests as data** (Vaccari, 2026): Acceptance tests live as tables and YAML files, not code. Agents write rows into test tables — they never modify the harness. `scientific-governance/claim-validation-harness/` is human-owned and CODEOWNERS-protected.
+1. **Tests as data** (Vaccari, 2026): Acceptance tests live as tables and YAML files, not code.
+   Agents write rows into test tables — they never modify the harness.
+   `scientific-governance/claim-validation-harness/` is human-owned and CODEOWNERS-protected.
 
-2. **Specification-first verification** (AlphaProof Code, DeepMind, 2026): Humans write the specifications (`scientific-governance/scientific-claim-rules/`). Agents prove compliance. A claim failing the validator is rejected regardless of who wrote it.
+2. **Specification-first verification** (AlphaProof Code, DeepMind, 2026): Humans write the specifications (`scientific-governance/scientific-claim-rules/`).
+   Agents prove compliance.
+   A claim failing the validator is rejected regardless of who wrote it.
 
 ## Pull requests and direct pushes
 
 Changes fall into three categories (details in `AGENTS.md`, "Pull requests"):
 
 1. **Agent harness** needs a PR: `AGENTS.md` and `.hermes/` (souls, skills, profile files).
-2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`. These define what a correct claim and graph are.
+2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`.
+   These define what a correct claim and graph are.
 3. **Everything else** is pushed directly to `main`.
 
-A pre-push hook refuses a direct push to `main` that touches categories 1 or 2. Gregory dispatches review of every PR.
+A pre-push hook refuses a direct push to `main` that touches categories 1 or 2.
+Gregory dispatches review of every PR.
 
 ## References
 
@@ -185,7 +204,8 @@ See `CITATION.cff` for the full reference list covering FETA extraction, RTX-KG2
 
 ## Evidence strength scale
 
-Every claim carries an `evidence_strength` (1–5) and `evidence_type`. These are assigned by Dirk at extraction and may be revised by Rey at curation.
+Every claim carries an `evidence_strength` (1–5) and `evidence_type`.
+These are assigned by Dirk at extraction and may be revised by Rey at curation.
 
 | Strength | Label | Meaning | Allowed evidence types |
 |----------|-------|---------|----------------------|
@@ -195,9 +215,14 @@ Every claim carries an `evidence_strength` (1–5) and `evidence_type`. These ar
 | **2** | Preliminary | Single small study, case reports, early-phase clinical observations, unvalidated computational predictions | `case_report`, `preclinical_in_vitro`, `computational`, `expert_opinion` |
 | **1** | Speculative | Expert opinion, theoretical framework, hypothesis not yet experimentally tested | `expert_opinion`, `computational` |
 
-**On `biochemical_proof`:** This evidence type measures mechanism directly — purified protein, direct assay, observed activity. It is not correlative. For molecular function claims (what does neurofibromin *do*?), biochemical proof is the gold standard and the only path to strength 5. Example: Xu et al. 1990 expressed the NF1 catalytic domain, added it to RAS-GTP, and directly measured GTP hydrolysis rate — that is biochemical proof.
+**On `biochemical_proof`:** This evidence type measures mechanism directly — purified protein, direct assay, observed activity.
+It is not correlative.
+For molecular function claims (what does neurofibromin *do*?), biochemical proof is the gold standard and the only path to strength 5.
+Example: Xu et al. 1990 expressed the NF1 catalytic domain, added it to RAS-GTP, and directly measured GTP hydrolysis rate — that is biochemical proof.
 
-**On convergent evidence:** `evidence_strength` reflects a single paper. As more supporting papers accumulate in `supporting_dois`, Stan computes a `confidence_score` (0–1) adjusted for publication bias, correlated evidence, and independence. A claim at strength 3 with five independent replications may carry a higher confidence_score than a strength 4 claim with a single study.
+**On convergent evidence:** `evidence_strength` reflects a single paper.
+As more supporting papers accumulate in `supporting_dois`, Stan computes a `confidence_score` (0–1) adjusted for publication bias, correlated evidence, and independence.
+A claim at strength 3 with five independent replications may carry a higher confidence_score than a strength 4 claim with a single study.
 
 ## Biological context fields
 
@@ -211,6 +236,9 @@ Claims carry optional biological context that scopes where the evidence was obta
 | `tissue` | free text | E.g. "peripheral nerve", "optic nerve", "skin" | Dirk (at extraction) |
 | `tissue_id` | UBERON CURIE | Anatomy ontology identifier. E.g. `UBERON:0001021` | Otto (at grounding) |
 
-These fields are optional — not all claims have cell-type or tissue specificity. When present, they make the graph queryable by biological context: "which claims about NF1 were demonstrated specifically in Schwann cells?" or "which drug response claims come from human tissue vs. mouse models?"
+These fields are optional — not all claims have cell-type or tissue specificity.
+When present, they make the graph queryable by biological context: "which claims about NF1 were demonstrated specifically in Schwann cells?" or "which drug response claims come from human tissue vs. mouse models?"
 
-NF1's phenotypic diversity is partly explained by cell-type-specific effects of neurofibromin loss. A claim true in Schwann cells may not hold in astrocytes. These fields make that distinction computable.
+NF1's phenotypic diversity is partly explained by cell-type-specific effects of neurofibromin loss.
+A claim true in Schwann cells may not hold in astrocytes.
+These fields make that distinction computable.
