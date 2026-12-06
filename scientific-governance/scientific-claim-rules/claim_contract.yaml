@@ -4,30 +4,31 @@
 # Corresponds to AlphaProof Code's "trusted specification" role.
 # Any claim failing these rules is rejected regardless of who wrote it.
 
-version: "2.5"
+version: "3.0"
 authority: "Gregory Way + Rey"
-last_reviewed: "2026-11-30"
+last_reviewed: "2026-12-06"
 
 claim_types:
   molecular_function:
     description: "What a molecule does (enzyme activity, binding, localization)"
     min_evidence_strength: 2
     allowed_evidence_types:
-      - biochemical_proof
-      - preclinical_in_vitro
-      - preclinical_in_vivo
-      - systematic_review
-      - computational
+      - ECO:0000181
+      - ECO:0000178
+      - ECO:0000179
+      - ECO:0007672
+      - ECO:0000044
+      - ECO:0000033
     required_related_node_labels: [Gene, Protein]
 
   pathway_interaction:
     description: "How molecules interact in a signaling pathway"
     min_evidence_strength: 2
     allowed_evidence_types:
-      - biochemical_proof
-      - preclinical_in_vitro
-      - preclinical_in_vivo
-      - systematic_review
+      - ECO:0000181
+      - ECO:0000178
+      - ECO:0000179
+      - ECO:0000033
     required_related_node_labels: [Pathway]
 
   clinical_outcome:
@@ -35,20 +36,18 @@ claim_types:
     min_evidence_strength: 2
     required_fields: [source_year]
     allowed_evidence_types:
-      - rct
-      - cohort_study
-      - case_report
-      - systematic_review
+      - ECO:0000180
+      - ECO:0000033
     required_related_node_labels: [Disease]
 
   genetic_association:
     description: "Genotype-phenotype association or mutation effect"
     min_evidence_strength: 2
     allowed_evidence_types:
-      - cohort_study
-      - systematic_review
-      - biochemical_proof
-      - preclinical_in_vivo
+      - ECO:0000180
+      - ECO:0000181
+      - ECO:0000179
+      - ECO:0000033
     required_related_node_labels: [Phenotype]
     notes: >
       Gene nodes are sufficient for gene-level epidemiological claims
@@ -62,50 +61,54 @@ claim_types:
     min_evidence_strength: 2
     required_fields: [source_year]
     allowed_evidence_types:
-      - rct
-      - cohort_study
-      - preclinical_in_vivo
-      - preclinical_in_vitro
-      - systematic_review
+      - ECO:0000180
+      - ECO:0000179
+      - ECO:0000178
+      - ECO:0000181
+      - ECO:0000033
     required_related_node_labels: [Drug]
 
   phenotype_association:
     description: "Clinical features, frequency, or severity"
     min_evidence_strength: 1
     allowed_evidence_types:
-      - cohort_study
-      - case_report
-      - systematic_review
-      - expert_opinion
+      - ECO:0000180
+      - ECO:0000034
+      - ECO:0000033
     required_related_node_labels: [Phenotype, Disease]
 
   model_validation:
     description: "Validity or utility of an NF1 model (cell line, mouse)"
     min_evidence_strength: 2
     allowed_evidence_types:
-      - preclinical_in_vivo
-      - preclinical_in_vitro
-      - biochemical_proof
+      - ECO:0000179
+      - ECO:0000178
+      - ECO:0000181
+      - ECO:0000033
     required_related_node_labels: [CellLine]
 
 global_rules:
   - claim_text must be a declarative, falsifiable statement
   - claim_text must not exceed 500 characters
   - at least one of source_pmid or source_doi must be present
-  - extracted_by must be a registered agent or "human"
+  - curation_history must be present, start with an `extracted` event by a registered agent or "human", and every event carries a date and an agent (see curation_history)
   - evidence_strength must be consistent with evidence_type (see evidence_rubric.yaml)
   - semantic_triple.predicate must be a key in edge_constraints.yaml predicate_mapping (Biolink-validated)
-  - if status is 'rejected' or 'refuted', rejection_class must be 'structural' or 'biological' (not null)
+  - if status is 'rejected', rejection_class must be 'structural' or 'biological' (not null)
   - rejection_class structural = encoding problem, route back to Otto for re-grounding
-  - rejection_class biological = biology wrong or unsupported, Kim writes to graph with status=refuted
+  - rejection_class biological = biology wrong or unsupported, Kim writes to graph as a rejected claim
   - pending claims must have pending_id set (8-char hex); claim_id must be null
   - accepted claims must have claim_id set (C#### pattern); pending_id should be null
   - rejected claims must have claim_id set (R#### pattern); pending_id should be null
-  - claims with extraction_date on or after source_quote.required_from must have a non-empty source_quote (see source_quote section)
+  - claims whose `extracted` event is dated on or after source_quote.required_from must have a non-empty source_quote (see source_quote section)
+  - evidence_type is one of the eight ECO terms in `evidence_types`; ECO:0000033 only on a secondary claim, and a secondary claim must have ECO:0000033 (see source_tier)
+  - source_date (the paper's publication date) is required on every claim
+  - status must equal the state the latest curation_history event leads to (see curation_history)
+  - agent_type must follow the agent_type rule
 
 # source_quote: the paper's own words, so a reviewer can check the claim against the source.
-# Required only for claims EXTRACTED on or after `required_from` (compared against the claim's
-# extraction_date, ISO YYYY-MM-DD). Claims extracted earlier are not required to have one: the
+# Required only for claims EXTRACTED on or after `required_from` (compared against the date of the claim's
+# first `extracted` curation_history event, ISO YYYY-MM-DD). Claims extracted earlier are not required to have one: the
 # validator WARNs (never FAILs) and they are NOT backfilled (that needs Dirk to re-read the papers). A quote that is present must pass
 # the sanity checks below whatever the date. Whether the quote really occurs in the paper text
 # is NOT checked: the validator has no paper text (see the Dirk role skill, references/guide.md, for a self-check).
@@ -126,42 +129,9 @@ source_quote:
 #     2. Claim node property in Neo4j (string, default "positive")
 #     3. Layer 1 coalesced direct edge property (part of MERGE key)
 
-# claim-only representation (issue #137):
-# An accepted claim MAY have semantic_triple set to null. Such a claim has
-# Layer 2 edges (HAS_OBJECT to each entity in related_nodes) but NO Layer 1
-# coalesced direct edge. This is valid for claims that describe measured
-# outcomes (PFS, pain, QoL), summary safety profiles, null statistical
-# findings, or any result that does not assert a typed relationship between
-# entities.
-#
-# How the validator tells claim-only apart from a claim that forgot its edge:
-#   - semantic_triple is explicitly null (not missing/undefined)
-#   - graph_representation must be set to "claim_only" (new required field
-#     when semantic_triple is null and status is accepted)
-#   - related_nodes must be non-empty (the claim references entities even
-#     though it does not assert a typed relationship between them)
-#   - If semantic_triple is non-null, graph_representation must be absent
-#     or "direct_edge" (default)
-#
-# Claim-only claims:
-#   - Are counted by Stan only within their own category (outcome, safety, null)
-#   - Are NOT written to Neo4j Layer 1 (no direct edge) by Kim
-#   - ARE written as Claim nodes with HAS_OBJECT edges to each related_node (Layer 2)
-#   - Kim reads related_nodes (not semantic_triple) to build HAS_OBJECT edges
-claim_only:
-  field: graph_representation
-  type: string
-  enum: [direct_edge, claim_only]
-  default: direct_edge
-  required_when: "semantic_triple is null and status is accepted"
-  rule: >
-    When graph_representation is claim_only, semantic_triple must be null
-    and related_nodes must be non-empty. When semantic_triple is non-null,
-    graph_representation must be absent or direct_edge.
-
 # source_tier: distinguishes primary (extracted from the original study) from secondary
 # (extracted from a review article restating another study's findings).
-# Design decision: issue #132, Gregory's Option B.
+# Design decision: issue #132, Gregory's Option B; ECO rule from DESIGN.md A6.
 source_tier:
   field: source_tier
   type: string
@@ -176,7 +146,7 @@ source_tier:
   # and a cited paper is the thing the review restates, not independent support.
   cited_pmids:
     type: array
-    items: string          # bare PMID, 6-8 digits (e.g. "32187457")
+    items: string          # PMID:12345678 (prefix, 6-8 digits)
     required_when: "source_tier == secondary"
     forbidden_when: "source_tier == primary or source_tier absent"
 
@@ -189,26 +159,68 @@ source_tier:
     accept_claim() must raise an error if source_tier == secondary.
 
   # Strength cap: unconfirmed secondary claims are capped at evidence_strength 2.
-  # evidence_type should be expert_opinion (the review author's restatement).
   strength_cap: 2
-  expected_evidence_type: expert_opinion
 
-# Secondary-source evidence_type override (issue #137 item 4a, approved by Gregory):
-# When source_tier is secondary, evidence_type expert_opinion is allowed for ANY
-# claim_type, overriding the per-type allowed_evidence_types list. The review
-# author's restatement of a cited study is an expert opinion regardless of the
-# underlying study's design (e.g. a drug_response claim from a review is
-# expert_opinion about drug response, not a cohort_study).
-# This does NOT affect primary claims: for source_tier primary (or absent),
-# the per-type allowed_evidence_types list is enforced as before.
-secondary_evidence_type_override:
-  when: "source_tier == secondary"
-  allow: expert_opinion
-  for_all_claim_types: true
-  note: >
-    The validator must: when source_tier is secondary, accept expert_opinion
-    for any claim_type without checking allowed_evidence_types. When source_tier
-    is primary or absent, enforce allowed_evidence_types as before.
+  # Two-way rule (DESIGN.md A6): a secondary claim must have evidence_type ECO:0000033
+  # (author statement supported by traceable reference: the review restates a cited paper),
+  # and ECO:0000033 is only allowed on a secondary claim. A claim with source_tier absent is primary.
+  secondary_evidence_type: ECO:0000033
+
+# Evidence types: a closed list of eight ECO (Evidence and Conclusion Ontology) terms, DESIGN.md A6.
+# evidence_type is one string. These ids and labels are exact; the validator checks the pair.
+evidence_types:
+  "ECO:0000180": clinical study evidence
+  "ECO:0000179": animal model system study evidence
+  "ECO:0000178": in vivo assay evidence          # living cells in culture, including yeast (not an animal study)
+  "ECO:0000181": in vitro assay evidence         # cell-free assays on purified components
+  "ECO:0007672": computational evidence
+  "ECO:0000044": sequence similarity evidence    # homology claims; a descendant of ECO:0007672
+  "ECO:0000034": author statement without traceable support
+  "ECO:0000033": author statement supported by traceable reference   # secondary claims only
+
+# Claim history (DESIGN.md A4). curation_history is what our agents did, in a closed vocabulary; the
+# date is the date we acted. `status` is the state the latest event leads to: status_after lists the
+# statuses each event allows. A rejected event carries rejection_class, which equals the claim's
+# rejection_class. A `resurrected` event needs a reason (it cites the new paper). The agent of an
+# accepted event is rey or human. The first event is `extracted`, and dates never go backwards.
+curation_history:
+  events: [extracted, grounded, verified, accepted, rejected, resurrected]
+  status_after:
+    extracted: [pending]
+    grounded: [pending, under_verification]
+    verified: [verified]
+    accepted: [accepted]
+    rejected: [rejected]
+    resurrected: [pending]
+  accepted_by: [rey, human]
+  reason_required_for: [resurrected]
+  # literature_history (reinforced_by, contradicted_by) is checked by claims/schema.json alone.
+
+# agent_type (Biolink, DESIGN.md A6): manual_agent if a person extracted the claim; else
+# manual_validation_of_automated_agent when a `human` verified or accepted event is in curation_history;
+# else text_mining_agent. The stored value must equal the result.
+agent_type:
+  default: text_mining_agent
+  human_checked: manual_validation_of_automated_agent
+  human_written: manual_agent
+
+# knowledge_level (Biolink, DESIGN.md A6): Dirk sets it per claim from the wording; there is no default.
+# Required only for claims extracted on or after `required_from`; earlier claims get a WARN until it is set.
+knowledge_level:
+  required_from: "2026-12-07"
+
+# Context fields (DESIGN.md A5). Each identifier needs its text; `in_vitro` is not an organism.
+context_pairs:
+  organism: organism_id
+  cell_line: cell_line_id
+  cell_type: cell_type_id
+  tissue: tissue_id
+  genotype: genotype_id
+  assay: assay_id
+variant_normalization:
+  # a normalized form (genomic or MANE) needs the tool, its version and the date
+  requires_when_normalized: [tool, tool_version, normalized_date]
+
 # Allowed predicates for semantic_triple.predicate.
 # AUTHORITATIVE LIST: edge_constraints.yaml predicate_mapping keys.
 # The validator checks against predicate_mapping (claim_validator.py line 165),

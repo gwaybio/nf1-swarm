@@ -13,7 +13,7 @@ import claim_validator as cv  # pytest puts this directory on sys.path
 
 REPO = Path(__file__).parent.parent.parent
 SCHEMA, CONTRACT, RUBRIC, EDGES = cv.load_specs()
-ACCEPTED = json.loads((REPO / "claims/accepted/C0001.json").read_text())    # NF1 ENCODES neurofibromin
+ACCEPTED = json.loads((REPO / "scientific-governance/claim-validation-harness/fixtures/accepted_encodes.json").read_text())    # NF1 ENCODES neurofibromin
 S_ID, O_ID = ACCEPTED["semantic_triple"]["subject_id"], ACCEPTED["semantic_triple"]["object_id"]
 
 

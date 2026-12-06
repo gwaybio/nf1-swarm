@@ -1,9 +1,8 @@
-"""Phase 1 of the outcome-representation rollout: graph_representation. The predicate says what the paper
-found, evidence_strength stays a property of the claim: no predicate is chosen by strength.
+"""A claim without a triple (DESIGN.md A7) and no strength-based predicate (A2). The predicate says what the
+paper found, evidence_strength stays a property of the claim: no predicate is chosen by strength.
 
 Run:  uv run --extra dev pytest scientific-governance -q
-Covers claims/schema.json (graph_representation) and claim_validator.py
-(validate_graph_representation). Offline.
+Covers claims/schema.json and claim_validator.py (validate_no_triple). Offline.
 """
 import copy
 import json
@@ -15,15 +14,16 @@ import claim_validator as cv  # pytest puts this directory on sys.path
 
 REPO = Path(__file__).parent.parent.parent
 SCHEMA, CONTRACT, RUBRIC, EDGES = cv.load_specs()
-ACCEPTED = json.loads((REPO / "claims/accepted/C0001.json").read_text())
+ACCEPTED = json.loads((REPO / "scientific-governance/claim-validation-harness/fixtures/accepted_encodes.json").read_text())
 # A grounded pending claim built from accepted C0001, not read from claims/pending/: claims in that
 # folder move to accepted/rejected, which must not break these tests.
 def _pending_from_accepted(accepted):
-    return {**accepted, "status": "pending", "claim_id": None, "pending_id": "035270cb"}
+    return {**accepted, "status": "pending", "claim_id": None, "pending_id": "035270cb",
+            "curation_history": accepted["curation_history"][:1]}
 PENDING = _pending_from_accepted(ACCEPTED)
 NODES = [{"label": "NF1", "identifier": "HGNC:7765"}]
 SPRINT = ["C0009", "C0010", "C0011", "C0013", "C0014", "C0015", "C0016", "C0017", "C0018"]
-CLAIM_ONLY = [c for c in SPRINT if c not in ("C0009", "C0010")]   # phase 2 (#137)
+NO_TRIPLE = [c for c in SPRINT if c not in ("C0009", "C0010")]
 
 
 def run(claim, tmp_path, contract=None):
@@ -44,126 +44,56 @@ def only(claim, fn, contract=None):
     return fn(claim, contract or CONTRACT)
 
 
-def claim_only(base=ACCEPTED, **kw):
+def grounded_without_triple(base=ACCEPTED, **kw):
+    """A claim with a `grounded` event and no triple: it has no triple by design."""
     c = copy.deepcopy(base)
-    c.update({"semantic_triple": None, "graph_representation": "claim_only", "related_nodes": copy.deepcopy(NODES)})
+    c["semantic_triple"] = None
+    c["related_nodes"] = copy.deepcopy(NODES)
+    c["curation_history"] = c["curation_history"][:1] + [
+        {"event": "grounded", "date": "2026-11-17", "agent": "otto"}] + c["curation_history"][1:]
     c.update(kw)
     return c
 
 
-# ============================================================================ schema
-def test_the_schema_declares_graph_representation_as_optional_with_the_contract_enum():
-    prop = SCHEMA["properties"]["graph_representation"]
-    assert prop["enum"] == CONTRACT["claim_only"]["enum"] == ["direct_edge", "claim_only"]
-    assert prop["default"] == CONTRACT["claim_only"]["default"] == "direct_edge"
-    assert "graph_representation" not in SCHEMA["required"]
-
-
-@pytest.mark.parametrize("bad", ["Claim_only", "edge", "", None, True, ["claim_only"]])
-def test_an_invalid_graph_representation_is_a_schema_error(tmp_path, bad):
-    ok, msgs = run({**ACCEPTED, "graph_representation": bad}, tmp_path)
+# ================================================ a claim without a triple (DESIGN.md A7)
+def test_graph_representation_is_gone_from_the_schema_and_the_contract(tmp_path):
+    assert "graph_representation" not in SCHEMA["properties"]
+    assert "claim_only" not in CONTRACT
+    assert not hasattr(cv, "validate_graph_representation")
+    ok, msgs = run({**ACCEPTED, "graph_representation": "direct_edge"}, tmp_path)
     assert not ok and any(m.startswith("Schema:") for m in msgs), msgs
 
 
-# ============================================================ graph_representation rules
-def test_a_claim_without_graph_representation_and_with_a_triple_is_unchanged(tmp_path):
-    assert ACCEPTED["semantic_triple"] and "graph_representation" not in ACCEPTED
-    ok, msgs = run(ACCEPTED, tmp_path)
+def test_a_grounded_claim_with_no_triple_and_related_nodes_passes(tmp_path):
+    ok, msgs = run(grounded_without_triple(), tmp_path)
     assert ok, msgs
-    assert only(ACCEPTED, cv.validate_graph_representation) == []
-
-
-@pytest.mark.parametrize("mode", [None, "direct_edge"])
-def test_a_non_null_triple_with_absent_or_direct_edge_passes(mode):
-    c = {**ACCEPTED, **({"graph_representation": mode} if mode else {})}
-    assert only(c, cv.validate_graph_representation) == []
-
-
-def test_a_well_formed_claim_only_claim_passes(tmp_path):
-    ok, msgs = run(claim_only(), tmp_path)
-    assert ok, msgs
-    assert only(claim_only(), cv.validate_graph_representation) == []
-
-
-def test_claim_only_with_a_non_null_triple_fails():
-    c = claim_only(semantic_triple=ACCEPTED["semantic_triple"])
-    msgs = only(c, cv.validate_graph_representation)
-    assert len(msgs) == 1 and "requires semantic_triple to be null" in msgs[0]
 
 
 @pytest.mark.parametrize("nodes", [[], None])
-def test_claim_only_with_empty_or_missing_related_nodes_fails(nodes):
-    c = claim_only()
+def test_a_grounded_claim_with_no_triple_and_no_related_nodes_fails(nodes):
+    c = grounded_without_triple()
     if nodes is None:
         del c["related_nodes"]
     else:
         c["related_nodes"] = nodes
-    msgs = only(c, cv.validate_graph_representation)
+    msgs = cv.validate_no_triple(c)
     assert len(msgs) == 1 and "non-empty related_nodes" in msgs[0]
 
 
-def test_claim_only_reports_both_problems_together():
-    msgs = only(claim_only(semantic_triple=ACCEPTED["semantic_triple"], related_nodes=[]), cv.validate_graph_representation)
-    assert len(msgs) == 2
+@pytest.mark.parametrize("status", ["pending", "accepted", "rejected"])
+def test_a_null_triple_before_any_grounded_event_is_not_checked(status):
+    c = {**copy.deepcopy(ACCEPTED), "semantic_triple": None, "related_nodes": [], "status": status}
+    assert cv.validate_no_triple(c) == []
 
 
-@pytest.mark.parametrize("extra", [{}, {"graph_representation": "direct_edge"}])
-def test_an_accepted_null_triple_claim_without_claim_only_fails(extra):
-    c = {**ACCEPTED, "semantic_triple": None, **extra}
-    msgs = only(c, cv.validate_graph_representation)
-    assert len(msgs) == 1 and "must set graph_representation to claim_only" in msgs[0]
+def test_a_claim_with_a_triple_is_not_checked():
+    assert cv.validate_no_triple(ACCEPTED) == []
 
 
-def test_an_accepted_claim_with_no_semantic_triple_key_is_treated_as_null():
-    c = {k: v for k, v in ACCEPTED.items() if k != "semantic_triple"}
-    assert len(only(c, cv.validate_graph_representation)) == 1
-
-
-@pytest.mark.parametrize("status", ["pending", "rejected"])
-def test_pending_and_rejected_null_triple_claims_are_exempt(status, tmp_path):
-    c = {**PENDING, "status": status, "semantic_triple": None}
-    assert only(c, cv.validate_graph_representation) == []
-
-
-def test_the_end_to_end_validator_reports_the_failure_for_an_accepted_null_triple_claim(tmp_path):
-    ok, msgs = run({**ACCEPTED, "semantic_triple": None}, tmp_path)
-    assert not ok and any("claim_only" in m for m in errors(msgs)), msgs
-
-
-def test_the_field_name_and_allowed_value_come_from_the_contract():
-    contract = copy.deepcopy(CONTRACT)
-    contract["claim_only"]["field"] = "graph_mode"
-    assert only({**ACCEPTED, "semantic_triple": None}, cv.validate_graph_representation, contract)[0].count("graph_mode") == 1
-
-
-@pytest.mark.parametrize("bad", [None, {}, {"field": "graph_representation"}, {"field": "graph_representation", "enum": ["direct_edge"]}])
-def test_a_contract_without_a_usable_claim_only_block_is_a_spec_error_when_it_is_needed(bad):
-    contract = {k: v for k, v in CONTRACT.items() if k != "claim_only"}
-    if bad is not None:
-        contract["claim_only"] = bad
-    with pytest.raises(cv.SpecError):
-        cv.validate_graph_representation({**ACCEPTED, "semantic_triple": None}, contract)
-    with pytest.raises(cv.SpecError):
-        cv.validate_graph_representation(claim_only(), contract)
-    # not needed: an ordinary claim never reads the block
-    assert cv.validate_graph_representation(ACCEPTED, contract) == []
-
-
-def test_sprint_claim_only_claims_have_a_null_triple_and_every_null_triple_is_claim_only():
-    """The phase 2 split (#137) and the claim-only rule, without a snapshot of which claims.
-
-    The old test pinned the exact set of null-triple claims, so every newly accepted
-    claim-only claim (C0031 in #149, C0036 the Legius criteria) broke CI. The property is:
-    the SPRINT outcome claims other than C0009/C0010 are claim-only, C0009/C0010 keep a
-    triple, and any accepted claim with no triple carries related_nodes (the claim_only rule).
-    """
-    accepted = {f.stem: json.loads(f.read_text()) for f in sorted((REPO / "claims" / "accepted").glob("*.json"))}
-    assert accepted
-    nulls = {cid for cid, c in accepted.items() if c.get("semantic_triple") is None}
-    assert set(CLAIM_ONLY) <= nulls, sorted(set(CLAIM_ONLY) - nulls)
-    assert not nulls & {"C0009", "C0010"}, "C0009/C0010 keep their triple"
-    no_related = sorted(cid for cid in nulls if not accepted[cid].get("related_nodes"))
-    assert not no_related, f"claim-only claims need related_nodes: {no_related}"
+def test_an_accepted_claim_with_no_triple_needs_no_marker(tmp_path):
+    c = {**copy.deepcopy(ACCEPTED), "semantic_triple": None}
+    ok, msgs = run(c, tmp_path)
+    assert ok, msgs
 
 
 # ============================================================== no strength-based predicate
@@ -213,8 +143,8 @@ def test_the_sprint_claims_have_their_phase2_representation_at_strength_three():
     for cid in SPRINT:
         c = json.loads((REPO / "claims" / "accepted" / f"{cid}.json").read_text())
         assert c["evidence_strength"] == 3
-        if cid in CLAIM_ONLY:
-            assert c["semantic_triple"] is None and c["graph_representation"] == "claim_only"
+        if cid in NO_TRIPLE:
+            assert c["semantic_triple"] is None
         else:
             assert c["semantic_triple"]["predicate"] == "TREATS"
 

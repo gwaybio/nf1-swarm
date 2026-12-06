@@ -1,0 +1,487 @@
+"""The claim structure of DESIGN.md Part A: history, dates, context, provenance, ECO evidence types.
+
+Run:  uv run --extra dev pytest scientific-governance -q
+Offline. Claims are built from fixtures/accepted_encodes.json, never from claims/.
+"""
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+import claim_validator as cv  # pytest puts this directory on sys.path
+
+HERE = Path(__file__).parent
+SCHEMA, CONTRACT, RUBRIC, EDGES = cv.load_specs()
+ACCEPTED = json.loads((HERE / "fixtures" / "accepted_encodes.json").read_text())
+PENDING = {**copy.deepcopy(ACCEPTED), "status": "pending", "claim_id": None, "pending_id": "035270cb",
+           "curation_history": ACCEPTED["curation_history"][:1]}
+
+ECO_LABELS = {"ECO:0000180": "clinical study evidence", "ECO:0000179": "animal model system study evidence",
+              "ECO:0000178": "in vivo assay evidence", "ECO:0000181": "in vitro assay evidence",
+              "ECO:0007672": "computational evidence", "ECO:0000044": "sequence similarity evidence",
+              "ECO:0000034": "author statement without traceable support",
+              "ECO:0000033": "author statement supported by traceable reference"}
+
+
+def run(claim, tmp_path, contract=None, rubric=None):
+    p = tmp_path / "claim.json"
+    p.write_text(json.dumps(claim))
+    return cv.validate_file(p, SCHEMA, contract or CONTRACT, rubric or RUBRIC, EDGES)
+
+
+def errors(msgs):
+    return [m for m in msgs if not m.startswith("WARN:")]
+
+
+def with_history(base, *events):
+    c = copy.deepcopy(base)
+    c["curation_history"] = [dict(zip(("event", "date", "agent"), e[:3]), **(e[3] if len(e) > 3 else {})) for e in events]
+    return c
+
+
+# ============================================================================ the ECO list
+def test_the_contract_lists_exactly_the_eight_eco_terms_with_their_exact_labels():
+    assert CONTRACT["evidence_types"] == ECO_LABELS
+
+
+def test_the_schema_enum_is_the_same_eight_ids():
+    assert set(SCHEMA["properties"]["evidence_type"]["enum"]) == set(ECO_LABELS)
+    assert SCHEMA["properties"]["evidence_type"]["type"] == "string"          # one value, not a list
+
+
+@pytest.mark.parametrize("old", ["biochemical_proof", "rct", "cohort_study", "case_report", "computational",
+                                 "preclinical_in_vivo", "preclinical_in_vitro", "systematic_review", "expert_opinion"])
+def test_the_nine_old_words_are_gone(tmp_path, old):
+    ok, msgs = run({**ACCEPTED, "evidence_type": old}, tmp_path)
+    assert not ok and any(m.startswith("Schema:") for m in msgs)
+
+
+def test_every_allowed_list_uses_only_listed_eco_terms_and_includes_0000033():
+    for name, rules in CONTRACT["claim_types"].items():
+        allowed = rules["allowed_evidence_types"]
+        assert set(allowed) <= set(ECO_LABELS), name
+        assert "ECO:0000033" in allowed, name
+        assert len(allowed) == len(set(allowed)), name
+
+
+def test_the_rubric_uses_only_listed_eco_terms():
+    used = set()
+    for level in RUBRIC["evidence_strength"].values():
+        used |= set(level["allowed_evidence_types"])
+    for rule in RUBRIC["consistency_rules"]:
+        used |= set(rule["forbidden_evidence_types"])
+    assert used <= set(ECO_LABELS)
+
+
+def test_the_validator_rejects_an_evidence_type_missing_from_the_contract_block():
+    contract = copy.deepcopy(CONTRACT)
+    del contract["evidence_types"]["ECO:0000178"]
+    msgs = cv.validate_claim_contract({**ACCEPTED, "evidence_type": "ECO:0000178", "claim_type": "pathway_interaction"}, contract)
+    assert any("not one of the ECO terms" in m for m in msgs)
+    contract2 = {k: v for k, v in CONTRACT.items() if k != "evidence_types"}
+    with pytest.raises(cv.SpecError):
+        cv.validate_claim_contract(ACCEPTED, contract2)
+
+
+# ============================================================================ the rubric (a WARN)
+def test_the_rubric_is_guidance_enforced_as_a_warn(tmp_path):
+    assert RUBRIC["enforcement"] == "WARN"
+    c = {**copy.deepcopy(ACCEPTED), "claim_type": "phenotype_association", "evidence_type": "ECO:0000034",
+         "evidence_strength": 4}
+    msgs = cv.validate_rubric(c, RUBRIC)
+    assert msgs and all(m.startswith("WARN:") and "ECO:0000034" in m for m in msgs)
+    ok, full = run(c, tmp_path)
+    assert ok and any("Rubric" in m for m in full), full
+
+
+def test_the_same_pairing_fails_when_the_rubric_is_promoted():
+    rubric = copy.deepcopy(RUBRIC)
+    rubric["enforcement"] = "FAIL"
+    c = {**copy.deepcopy(ACCEPTED), "evidence_type": "ECO:0000034", "evidence_strength": 5}
+    msgs = cv.validate_rubric(c, rubric)
+    assert msgs and not any(m.startswith("WARN:") for m in msgs)
+
+
+@pytest.mark.parametrize("bad", [None, "", "ERROR", "warn"])
+def test_a_rubric_without_a_usable_enforcement_is_a_spec_error(bad):
+    rubric = copy.deepcopy(RUBRIC)
+    if bad is None:
+        del rubric["enforcement"]
+    else:
+        rubric["enforcement"] = bad
+    with pytest.raises(cv.SpecError):
+        cv.validate_rubric(ACCEPTED, rubric)
+
+
+@pytest.mark.parametrize("strength", [2, 3, 4, 5])
+def test_eco_0000180_is_allowed_at_strengths_two_to_five(strength):
+    assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000180", "evidence_strength": strength}, RUBRIC) == []
+
+
+def test_eco_0000180_at_strength_one_and_eco_0000181_at_strength_four():
+    assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000180", "evidence_strength": 1}, RUBRIC)
+    assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000181", "evidence_strength": 4}, RUBRIC) == []
+    assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000181", "evidence_strength": 1}, RUBRIC)
+
+
+# ============================================================================ the history
+EXTRACT = ("extracted", "2026-11-17", "dirk")
+
+
+def test_the_fixture_is_valid(tmp_path):
+    ok, msgs = run(ACCEPTED, tmp_path)
+    assert ok, msgs
+
+
+@pytest.mark.parametrize("old", ["extracted_by", "extraction_date", "verified_by", "verification_date",
+                                 "curated_by", "curation_date", "graph_representation"])
+def test_the_retired_fields_are_schema_errors(tmp_path, old):
+    ok, msgs = run({**ACCEPTED, old: "dirk" if old.endswith("_by") else "2026-11-17"}, tmp_path)
+    assert not ok and any(m.startswith("Schema:") for m in msgs)
+
+
+@pytest.mark.parametrize("missing", ["curation_history", "source_date", "agent_type"])
+def test_the_new_required_fields(tmp_path, missing):
+    c = {k: v for k, v in ACCEPTED.items() if k != missing}
+    ok, msgs = run(c, tmp_path)
+    assert not ok and any(missing in m for m in msgs)
+
+
+def test_knowledge_level_is_not_required_by_the_schema():
+    assert "knowledge_level" not in SCHEMA["required"]
+
+
+def test_an_empty_history_is_a_schema_error(tmp_path):
+    ok, msgs = run({**ACCEPTED, "curation_history": []}, tmp_path)
+    assert not ok and any(m.startswith("Schema:") for m in msgs)
+
+
+@pytest.mark.parametrize("event", ["refuted", "retracted", "reviewed", "", None])
+def test_the_curation_vocabulary_is_closed(tmp_path, event):
+    c = with_history(PENDING, ("extracted", "2026-11-17", "dirk"), (event, "2026-11-18", "rey"))
+    ok, msgs = run(c, tmp_path)
+    assert not ok and any(m.startswith("Schema:") for m in msgs)
+
+
+@pytest.mark.parametrize("event", ["extracted", "grounded", "verified", "accepted", "rejected", "resurrected"])
+def test_each_curation_event_is_in_the_vocabulary(event):
+    props = SCHEMA["properties"]["curation_history"]["items"]["properties"]["event"]["enum"]
+    assert event in props and set(props) == set(CONTRACT["curation_history"]["events"])
+
+
+def test_the_first_event_must_be_extracted():
+    c = with_history(PENDING, ("grounded", "2026-11-17", "otto"))
+    assert any("first curation_history event must be 'extracted'" in m for m in cv.validate_curation_history(c, CONTRACT))
+
+
+def test_dates_must_be_real_and_never_go_backwards():
+    back = with_history(ACCEPTED, EXTRACT, ("accepted", "2026-11-16", "rey"))
+    assert any("dated before" in m for m in cv.validate_curation_history(back, CONTRACT))
+    bad = with_history(ACCEPTED, EXTRACT, ("accepted", "2026-02-30", "rey"))
+    assert any("not a valid YYYY-MM-DD" in m for m in cv.validate_curation_history(bad, CONTRACT))
+    same_day = with_history(ACCEPTED, EXTRACT, ("accepted", "2026-11-17", "rey"))
+    assert cv.validate_curation_history(same_day, CONTRACT) == []
+
+
+STATUS_CASES = [("extracted", "pending", True), ("extracted", "accepted", False), ("extracted", "rejected", False),
+                ("grounded", "pending", True), ("grounded", "under_verification", True), ("grounded", "accepted", False),
+                ("verified", "verified", True), ("verified", "pending", False),
+                ("accepted", "accepted", True), ("accepted", "pending", False),
+                ("rejected", "rejected", True), ("rejected", "accepted", False),
+                ("resurrected", "pending", True), ("resurrected", "rejected", False)]
+
+
+@pytest.mark.parametrize("event, status, ok", STATUS_CASES)
+def test_status_equals_the_result_of_the_latest_event(event, status, ok):
+    extra = {"rejection_class": "structural"} if event == "rejected" else {"reason": "PMID:123456 reports it"} if event == "resurrected" else {}
+    agent = {"grounded": "otto", "verified": "archie"}.get(event, "rey")
+    c = with_history(PENDING, EXTRACT, (event, "2026-11-18", agent, extra))
+    c.update({"status": status, "rejection_class": "structural" if event == "rejected" else None})
+    msgs = [m for m in cv.validate_curation_history(c, CONTRACT) if "does not follow" in m]
+    assert (msgs == []) is ok, msgs
+
+
+def test_only_the_latest_event_decides_the_status():
+    c = with_history(ACCEPTED, EXTRACT, ("accepted", "2026-11-18", "rey"))
+    assert not [m for m in cv.validate_curation_history(c, CONTRACT)]
+    again = with_history(PENDING, EXTRACT, ("grounded", "2026-11-18", "otto"), ("grounded", "2026-11-19", "otto"))
+    assert cv.validate_curation_history(again, CONTRACT) == []          # grounded may repeat
+
+
+def test_status_accepted_needs_an_accepted_event_by_rey_or_a_human():
+    no_event = with_history(ACCEPTED, EXTRACT, ("verified", "2026-11-18", "rey"))
+    assert any("needs an 'accepted' event" in m for m in cv.validate_curation_history(no_event, CONTRACT))
+    by_dirk = with_history(ACCEPTED, EXTRACT, ("accepted", "2026-11-18", "dirk"))
+    assert any("'accepted' event must be by" in m for m in cv.validate_curation_history(by_dirk, CONTRACT))
+    by_human = with_history({**ACCEPTED, "agent_type": "manual_validation_of_automated_agent"}, EXTRACT, ("accepted", "2026-11-18", "human"))
+    assert cv.validate_curation_history(by_human, CONTRACT) == []
+
+
+def test_a_rejected_event_needs_its_class_and_it_equals_the_claims():
+    c = {**copy.deepcopy(PENDING), "status": "rejected", "claim_id": "R0099", "pending_id": None,
+         "rejection_class": "structural"}
+    c["curation_history"] = [dict(zip(("event", "date", "agent"), EXTRACT)),
+                             {"event": "rejected", "date": "2026-11-18", "agent": "rey", "rejection_class": "biological"}]
+    assert any("differs from the claim's" in m for m in cv.validate_curation_history(c, CONTRACT))
+    c["curation_history"][1]["rejection_class"] = "structural"
+    assert cv.validate_curation_history(c, CONTRACT) == []
+
+
+def test_the_schema_requires_rejection_class_on_a_rejected_event(tmp_path):
+    c = {**copy.deepcopy(PENDING), "status": "rejected", "claim_id": "R0099", "pending_id": None,
+         "rejection_class": "structural"}
+    c["curation_history"] = [dict(zip(("event", "date", "agent"), EXTRACT)),
+                             {"event": "rejected", "date": "2026-11-18", "agent": "rey"}]
+    ok, msgs = run(c, tmp_path)
+    assert not ok and any(m.startswith("Schema:") and "rejection_class" in m for m in msgs)
+
+
+def test_a_rejection_class_on_another_event_fails():
+    c = with_history(PENDING, EXTRACT, ("grounded", "2026-11-18", "otto", {"rejection_class": "structural"}))
+    assert any("belongs on a 'rejected' event" in m for m in cv.validate_curation_history(c, CONTRACT))
+
+
+def test_a_resurrected_event_needs_a_reason():
+    c = with_history(PENDING, EXTRACT, ("resurrected", "2026-11-18", "rey"))
+    assert any("'resurrected' event needs a reason" in m for m in cv.validate_curation_history(c, CONTRACT))
+    c = with_history(PENDING, EXTRACT, ("resurrected", "2026-11-18", "rey", {"reason": "PMID:34567890 reports the missing control"}))
+    assert cv.validate_curation_history(c, CONTRACT) == []
+
+
+@pytest.mark.parametrize("bad", [None, {}, {"events": []}, "x"])
+def test_a_contract_without_a_usable_history_block_is_a_spec_error(bad):
+    contract = {k: v for k, v in CONTRACT.items() if k != "curation_history"}
+    if bad is not None:
+        contract["curation_history"] = bad
+    with pytest.raises(cv.SpecError):
+        cv.validate_curation_history(ACCEPTED, contract)
+
+
+def test_literature_history_is_pmid_and_date_only(tmp_path):
+    entry = {"event": "reinforced_by", "pmid": "PMID:34567890", "date": "2024-05-01"}
+    ok, msgs = run({**ACCEPTED, "literature_history": [entry]}, tmp_path)
+    assert ok, msgs
+    for bad in ({**entry, "event": "retracted"}, {**entry, "event": "refuted"}, {**entry, "pmid": "34567890"},
+                {**entry, "claim_id": "C0001"}, {"event": "contradicted_by", "pmid": "PMID:1"}):
+        ok, msgs = run({**ACCEPTED, "literature_history": [bad]}, tmp_path)
+        assert not ok and any(m.startswith("Schema:") for m in msgs), bad
+
+
+def test_literature_history_does_not_move_the_status(tmp_path):
+    entry = {"event": "contradicted_by", "pmid": "PMID:34567890", "date": "2024-05-01"}
+    ok, msgs = run({**ACCEPTED, "literature_history": [entry]}, tmp_path)
+    assert ok and ACCEPTED["status"] == "accepted"
+
+
+def test_refuted_is_no_longer_a_status(tmp_path):
+    ok, msgs = run({**ACCEPTED, "status": "refuted"}, tmp_path)
+    assert not ok and any(m.startswith("Schema:") for m in msgs)
+    assert SCHEMA["properties"]["status"]["enum"] == ["pending", "under_verification", "verified", "accepted", "rejected"]
+
+
+# ============================================================================ agent_type
+@pytest.mark.parametrize("history, expected", [
+    ([EXTRACT, ("accepted", "2026-11-18", "rey")], "text_mining_agent"),
+    ([EXTRACT, ("verified", "2026-11-18", "archie"), ("accepted", "2026-11-19", "rey")], "text_mining_agent"),
+    ([EXTRACT, ("verified", "2026-11-18", "human"), ("accepted", "2026-11-19", "rey")], "manual_validation_of_automated_agent"),
+    ([EXTRACT, ("accepted", "2026-11-18", "human")], "manual_validation_of_automated_agent"),
+    ([("extracted", "2026-11-17", "human"), ("accepted", "2026-11-18", "rey")], "manual_agent"),
+    ([("extracted", "2026-11-17", "human"), ("accepted", "2026-11-18", "human")], "manual_agent"),
+])
+def test_agent_type_follows_the_history(history, expected):
+    c = with_history(ACCEPTED, *history)
+    assert cv.expected_agent_type(c, CONTRACT) == expected
+
+
+def test_a_stored_agent_type_that_disagrees_with_the_history_fails():
+    human = with_history(ACCEPTED, EXTRACT, ("accepted", "2026-11-18", "human"))
+    assert any("does not match curation_history" in m for m in cv.validate_agent_type(human, CONTRACT))
+    assert cv.validate_agent_type({**human, "agent_type": "manual_validation_of_automated_agent"}, CONTRACT) == []
+    assert cv.validate_agent_type(ACCEPTED, CONTRACT) == []
+
+
+def test_the_schema_lists_only_the_three_values_we_use(tmp_path):
+    assert SCHEMA["properties"]["agent_type"]["enum"] == ["text_mining_agent", "manual_validation_of_automated_agent", "manual_agent"]
+    ok, msgs = run({**ACCEPTED, "agent_type": "computational_model"}, tmp_path)
+    assert not ok
+
+
+@pytest.mark.parametrize("bad", [None, {}, {"default": "text_mining_agent"}])
+def test_a_contract_without_the_agent_type_block_is_a_spec_error(bad):
+    contract = {k: v for k, v in CONTRACT.items() if k != "agent_type"}
+    if bad is not None:
+        contract["agent_type"] = bad
+    with pytest.raises(cv.SpecError):
+        cv.validate_agent_type(ACCEPTED, contract)
+
+
+# ============================================================================ knowledge_level
+def test_the_schema_lists_the_five_values(tmp_path):
+    assert SCHEMA["properties"]["knowledge_level"]["enum"] == [
+        "observation", "statistical_association", "knowledge_assertion", "prediction", "not_provided"]
+    for bad in ("text_co_occurrence", "logical_entailment", "Observation", ""):
+        ok, msgs = run({**ACCEPTED, "knowledge_level": bad}, tmp_path)
+        assert not ok and any(m.startswith("Schema:") for m in msgs), bad
+
+
+def late_claim(**kw):
+    c = copy.deepcopy(PENDING)
+    c["curation_history"][0]["date"] = CONTRACT["knowledge_level"]["required_from"]
+    c.update(kw)
+    return c
+
+
+def test_a_claim_extracted_on_or_after_the_cutoff_must_have_it(tmp_path):
+    c = late_claim()
+    del c["knowledge_level"]
+    assert any("knowledge_level is required" in m for m in cv.validate_knowledge_level(c, CONTRACT))
+    ok, msgs = run(c, tmp_path)
+    assert not ok
+    assert cv.validate_knowledge_level({**c, "knowledge_level": "not_provided"}, CONTRACT) == []
+
+
+def test_an_earlier_claim_without_it_only_gets_a_warn(tmp_path):
+    c = copy.deepcopy(ACCEPTED)
+    del c["knowledge_level"]
+    msgs = cv.validate_knowledge_level(c, CONTRACT)
+    assert len(msgs) == 1 and msgs[0].startswith("WARN:")
+    ok, full = run(c, tmp_path)
+    assert ok and any("knowledge_level not set" in m for m in full)
+
+
+def test_there_is_no_default_by_evidence_type():
+    assert not hasattr(cv, "default_knowledge_level")
+    assert "default" not in CONTRACT["knowledge_level"]
+
+
+def test_a_missing_or_malformed_cutoff_is_a_spec_error():
+    for bad in (None, {}, {"required_from": "soon"}):
+        contract = {k: v for k, v in CONTRACT.items() if k != "knowledge_level"}
+        if bad is not None:
+            contract["knowledge_level"] = bad
+        with pytest.raises(cv.SpecError):
+            cv.validate_knowledge_level(ACCEPTED, contract)
+
+
+# ============================================================================ identifiers and dates
+@pytest.mark.parametrize("field, good, bad", [
+    ("source_pmid", "PMID:2116237", ["2116237", "pmid:2116237", "PMID:", "PMID: 2116237", "PMID:21a"]),
+    ("source_doi", "DOI:10.1016/0092-8674(90)90024-9", ["10.1016/0092-8674(90)90024-9", "doi:10.1016/x", "DOI:11.1/x", "DOI:10.1016/a b"]),
+    ("source_date", "1990-07-13", ["1990", "1990-7-13", "13/07/1990", " 1990-07-13", "1990-07-13T00:00"]),
+])
+def test_identifier_and_date_forms(tmp_path, field, good, bad):
+    ok, msgs = run({**ACCEPTED, field: good}, tmp_path)
+    assert ok, msgs
+    for value in bad:
+        ok, msgs = run({**ACCEPTED, field: value}, tmp_path)
+        assert not ok and any(m.startswith("Schema:") for m in msgs), (field, value)
+
+
+def test_supporting_dois_take_either_prefixed_form(tmp_path):
+    ok, msgs = run({**ACCEPTED, "supporting_dois": ["PMID:123456", "DOI:10.1/x"]}, tmp_path)
+    assert ok, msgs
+    ok, msgs = run({**ACCEPTED, "supporting_dois": ["10.1/x"]}, tmp_path)
+    assert not ok
+
+
+def test_a_source_is_still_required(tmp_path):
+    c = {k: v for k, v in ACCEPTED.items() if k not in ("source_pmid", "source_doi")}
+    ok, msgs = run(c, tmp_path)
+    assert not ok
+
+
+# ============================================================================ context (A5)
+CONTEXT_GOOD = {"organism": "mouse", "organism_id": "NCBITaxon:10090", "cell_line": "ST88-14", "cell_line_id": "CVCL_8916",
+                "cell_type": "Schwann cell", "cell_type_id": "CL:0002573", "tissue": "nerve", "tissue_id": "UBERON:0001021",
+                "genotype": "Nf1 flox/flox; Dhh-Cre", "genotype_id": "MGI:1861437", "construct": "NF1 GRD fragment",
+                "assay": "GTPase assay", "assay_id": "OBI:0000070"}
+
+
+def test_every_context_field_validates_with_its_identifier(tmp_path):
+    ok, msgs = run({**ACCEPTED, **CONTEXT_GOOD}, tmp_path)
+    assert ok, msgs
+
+
+@pytest.mark.parametrize("field, bad", [
+    ("organism_id", "9606"), ("organism_id", "NCBITaxon:human"), ("cell_line_id", "8916"), ("cell_line_id", "CVCL:8916"),
+    ("cell_type_id", "UBERON:0002573"), ("cell_type_id", "CL:"), ("tissue_id", "CL:0001021"), ("tissue_id", "UBERON:nerve"),
+    ("genotype_id", "1861437"), ("assay_id", "EFO:0000001"), ("organism", 9606), ("construct", ["a", "b"])])
+def test_a_malformed_context_value_is_a_schema_error(tmp_path, field, bad):
+    ok, msgs = run({**ACCEPTED, **CONTEXT_GOOD, field: bad}, tmp_path)
+    assert not ok and any(m.startswith("Schema:") for m in msgs)
+
+
+@pytest.mark.parametrize("text, ident", [("organism", "organism_id"), ("cell_line", "cell_line_id"),
+                                          ("cell_type", "cell_type_id"), ("tissue", "tissue_id"),
+                                          ("genotype", "genotype_id"), ("assay", "assay_id")])
+def test_an_identifier_needs_its_text(text, ident):
+    c = {**copy.deepcopy(ACCEPTED), **CONTEXT_GOOD}
+    c[text] = None
+    msgs = cv.validate_context(c, CONTRACT)
+    assert len(msgs) == 1 and ident in msgs[0]
+    del c[text]
+    assert len(cv.validate_context(c, CONTRACT)) == 1
+    assert cv.validate_context({**c, ident: None}, CONTRACT) == []
+
+
+def test_text_without_an_identifier_is_fine():
+    assert cv.validate_context({**ACCEPTED, "organism": "yeast", "cell_line": "HeLa", "construct": "c.4110del"}, CONTRACT) == []
+
+
+@pytest.mark.parametrize("value", ["in_vitro", "in vitro", "In Vitro", "in-vitro", " IN_VITRO "])
+def test_in_vitro_is_not_an_organism(value):
+    msgs = cv.validate_context({**ACCEPTED, "organism": value}, CONTRACT)
+    assert len(msgs) == 1 and "not an organism" in msgs[0]
+
+
+def test_a_real_organism_with_vitro_in_the_text_is_fine():
+    assert cv.validate_context({**ACCEPTED, "organism": "human (primary cells cultured in vitro)"}, CONTRACT) == []
+
+
+VARIANT = {"text": "c.2970_2972del", "reference_sequence": "not stated"}
+NORMALIZED = {**VARIANT, "genomic_hgvs": "NC_000017.11:g.31235639_31235641del",
+              "mane_c_hgvs": "NM_001042492.3:c.2970_2972del", "mane_p_hgvs": "NP_001035957.1:p.Met990del",
+              "tool": "VariantValidator", "tool_version": "3.0.1", "normalized_date": "2026-12-06"}
+
+
+def test_a_variant_as_written_validates(tmp_path):
+    ok, msgs = run({**ACCEPTED, "variant": VARIANT}, tmp_path)
+    assert ok, msgs
+    ok, msgs = run({**ACCEPTED, "variant": NORMALIZED}, tmp_path)
+    assert ok, msgs
+
+
+@pytest.mark.parametrize("bad", [
+    {"text": "c.1del"}, {"reference_sequence": "NM_000267.3"}, {**VARIANT, "extra": 1},
+    {**VARIANT, "genomic_hgvs": "NC_000017.10:g.1del"}, {**VARIANT, "genomic_hgvs": "g.1del"},
+    {**VARIANT, "mane_c_hgvs": "NM_000267.3:c.1del"}, {**VARIANT, "mane_p_hgvs": "NP_000258.1:p.Met1del"},
+    {**VARIANT, "text": ""}, {**VARIANT, "normalized_date": "06/12/2026"}])
+def test_a_malformed_variant_is_a_schema_error(tmp_path, bad):
+    ok, msgs = run({**ACCEPTED, "variant": bad}, tmp_path)
+    assert not ok and any(m.startswith("Schema:") for m in msgs)
+
+
+@pytest.mark.parametrize("drop", ["tool", "tool_version", "normalized_date"])
+def test_a_normalized_variant_needs_its_tool_version_and_date(drop):
+    v = {k: x for k, x in NORMALIZED.items() if k != drop}
+    msgs = cv.validate_context({**ACCEPTED, "variant": v}, CONTRACT)
+    assert len(msgs) == 1 and drop in msgs[0]
+    assert cv.validate_context({**ACCEPTED, "variant": VARIANT}, CONTRACT) == []
+
+
+def test_the_reference_sequence_is_never_filled_in():
+    assert SCHEMA["properties"]["variant"]["required"] == ["text", "reference_sequence"]
+
+
+@pytest.mark.parametrize("bad", [None, {}, {"context_pairs": {}}])
+def test_a_contract_without_the_context_blocks_is_a_spec_error(bad):
+    contract = {k: v for k, v in CONTRACT.items() if k not in ("context_pairs", "variant_normalization")}
+    if bad:
+        contract.update(bad)
+    with pytest.raises(cv.SpecError):
+        cv.validate_context(ACCEPTED, contract)
+
+
+def test_in_vitro_is_not_in_the_old_organism_enum_any_more():
+    assert "enum" not in SCHEMA["properties"]["organism"]
