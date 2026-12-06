@@ -144,22 +144,35 @@ A sentence in a paper that covers two contexts, such as C0032 ("yeast RAS2 and h
 Splitting is existing practice (`structural` rejection covers "needs splitting").
 A finding that is itself a comparison between contexts is rare, and is handled by hand when it appears.
 
-## A6. Provenance fields and standard identifiers — Decided to adopt; values open
+## A6. Provenance fields and standard identifiers — Decided, identifiers open (C6)
 
-Claims carry `knowledge_level` and `agent_type`, using the Biolink value lists, plus standard identifiers wherever the other knowledge bases already use them.
+Claims carry `knowledge_level` and `agent_type`, using Biolink value lists, restricted to the values we use.
+Both are stored on the claim.
 
-- `knowledge_level` (Biolink): `knowledge_assertion`, `logical_entailment`, `prediction`, `statistical_association`, `text_co_occurrence`, `observation`, `not_provided`.
-  It depends on what the claim says: "34 of 50 had a partial response" is an `observation`; "selumetinib treats plexiform neurofibroma" is an assertion.
-- `agent_type` (Biolink): `manual_agent`, `automated_agent`, `data_analysis_pipeline`, `computational_model`, `text_mining_agent`, `image_processing_agent`, `manual_validation_of_automated_agent`, `not_provided`.
+**`knowledge_level`: Dirk sets it per claim from the wording of the claim.**
+There is no default by `evidence_type`: the same `evidence_type` spans several levels (a `cohort_study` claim can be an observation, a statistical association or an assertion).
+Rey checks it at curation.
+The allowed values are:
 
-**`agent_type` rule — Decided.**
+| Value | Use it when the claim |
+|---|---|
+| `observation` | reports what was measured or observed in a specific study, for example "28 of 50 patients had a partial response" |
+| `statistical_association` | reports an association or correlation between variables in a cohort |
+| `knowledge_assertion` | states a conclusion, consensus or fact, for example "SPRED1 variants cause Legius syndrome" |
+| `prediction` | reports a computational or inferred result |
+| `not_provided` | cannot be determined |
+
+`text_co_occurrence` and `logical_entailment` are not used: we extract a paper's own statement, not a co-mention count or a derived conclusion.
+
+**`agent_type` rule.**
 Every claim is `text_mining_agent`: Dirk extracts it from a paper, and Rey and Archie are agents too, so their work does not change it.
-It becomes `manual_validation_of_automated_agent` only when a `human` verified or accepted event appears in `curation_history`.
+It becomes `manual_validation_of_automated_agent` only when a `human` verified or accepted event appears in `curation_history`, and the stored value is then updated.
 It is `manual_agent` if a person wrote the claim.
 (`computational_model` is Biolink's term for rule- or ML-based prediction, which is not what extraction is.)
 As of 2026-12-06 no claim records a human: all 224 were extracted by Dirk, all 29 accepted were curated by Rey, and none has a `verified_by`.
-Open: whether `agent_type` is a stored field or is derived from `curation_history`.
-Open: the default `knowledge_level` per `evidence_type`, and which standard identifiers to use for evidence types and sources (Evidence and Conclusion Ontology and infores identifiers are candidates; how Monarch and DisMech handle literature-derived claims has not been checked).
+
+**Open (C6):** which standard identifiers name evidence types and sources.
+Evidence and Conclusion Ontology and infores identifiers are candidates; how Monarch and DisMech handle literature-derived claims has not been checked.
 
 ## A7. Claim-only claims — Existing design, under review
 
