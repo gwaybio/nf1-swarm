@@ -24,7 +24,7 @@ Two different things happen here, and we design them separately.
 | Shape | Expressive: free text, quotes, findings that do not fit a triple | Strict: every edge joins grounded, typed entities |
 | Written by | Dirk extracts; Otto grounds; Archie verifies; Stan scores; Rey curates | Kim, only from accepted claims |
 | Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, numbered migrations |
-| State of design | **Largely decided** (Part A) | **Not yet decided** (Part B) |
+| State of design | **Decided** (Part A) | **Not yet decided** (Part B) |
 
 A claim moves Dirk → Otto → Rey → Kim, with Archie and Stan joining when a claim needs them.
 The claim file accumulates the record at each stop; the graph receives what Rey has accepted.
@@ -46,7 +46,7 @@ Fields by purpose:
 |---|---|
 | The statement | `claim_text`, `claim_type`, `source_quote` (verbatim, from the paper), `bel_notation` |
 | The source | `source_pmid`, `source_doi`, `source_title`, `source_year`, `source_date`, `source_tier` (primary or secondary), `cited_pmids`, `supporting_dois` |
-| The grounding | `semantic_triple`, `related_nodes`, `graph_representation` (`direct_edge` or `claim_only`) |
+| The grounding | `semantic_triple` (optional), `related_nodes` |
 | Context | `organism`, `cell_line`, `cell_type`, `cell_type_id`, `tissue`, `tissue_id`, variant, genotype, construct, assay (A5) |
 | Evidence | `evidence_type`, `evidence_strength` (1–5, `evidence_rubric.yaml`), `confidence_score` (Stan), `independence_flags` |
 | Handling | `extracted_by` / `extraction_date`, `verified_by` / `verification_date`, `curated_by` / `curation_date`, `status`, `rejection_reason`, `rejection_class`, `resurrected_from` |
@@ -184,15 +184,32 @@ The paper is recorded as `source_pmid` and `source_doi`, written as identifiers 
 The `infores` identifier that Biolink uses for `primary_knowledge_source` names a resource, which for us is nf1-swarm itself.
 That is an export question and belongs with the graph (G6), not the claim.
 
-## A7. Claim-only claims — Existing design, under review
+## A7. Claims without a triple — Decided
 
-A claim with `graph_representation: claim_only` has a null `semantic_triple` and lists its entities in `related_nodes`. 9 of 29 accepted and about 156 of 161 pending claims have no triple today.
-Whether this stays a permanent category for findings no predicate fits (the SPRINT outcome measures) or a holding state is open.
+A claim may have no `semantic_triple`.
+Its entities are listed in `related_nodes`, which must then be non-empty.
+There is no `graph_representation` field: the claim holds no instruction about how it enters the graph.
+A claim with a null triple after a `grounded` event in `curation_history` has no triple by design; before that event it has simply not been grounded yet.
+How such a claim is written to the graph is decided separately, outside the claim structure (G4).
+
+As of 2026-12-06, 9 of 29 accepted claims have no triple: seven selumetinib phase 2 outcome measures (C0011, C0013 to C0018), the yeast complementation experiment C0031 and the Legius diagnostic criteria C0036.
+156 of 161 pending claims have no triple yet because they have not been grounded.
+The `graph_representation` field and the contract rule that ties it to the triple are removed; the schema, contract, validator and Kim's writer follow from this and have not been changed.
 
 ## A8. Current claim counts
 
 As of 2026-12-06: 224 claim files (29 accepted, 161 pending, 34 rejected).
 All pass the validator.
+
+## A9. Work that follows from Part A
+
+Nothing below has been started.
+
+- **Spec and validator:** `claims/schema.json`, `claim_contract.yaml`, `evidence_rubric.yaml` and the validator change for the history sections, the context fields, `knowledge_level`, `agent_type`, ECO evidence types and PMID/DOI identifiers, and lose `graph_representation`.
+- **Skills:** Dirk records context text, `knowledge_level` and history; Otto grounds the context identifiers and the ECO terms; Archie checks them at verification.
+- **To settle with Otto:** the ECO terms for the closed list, the Taxonomy and allele identifiers, and the reference transcript for NF1.
+- **To settle:** who appends a literature entry to an accepted claim, and how the validator treats that edit.
+- **Backfill, after the spec is settled:** `source_date` on 28 accepted claims, `curation_history` from the existing date fields, ECO terms in place of the nine old words, `knowledge_level` and `agent_type` on all claims, context on the claims whose text names an organism or construct, the split of C0032, and removal of `graph_representation`.
 
 ---
 
@@ -221,7 +238,7 @@ This is the current implementation, listed so we can see what we are deciding ab
 An accepted claim with a triple becomes a `Claim` node with `HAS_SUBJECT` and `HAS_OBJECT` edges to its entities, plus one coalesced typed edge between the entities (for example `Drug -[:TREATS]-> Disease`).
 The coalesced edge is keyed on subject, predicate, object and `result_polarity`, and lists the supporting `claim_ids`.
 This is the RTX-KG2 pattern.
-A claim-only claim gets only the `Claim` node and `HAS_OBJECT` edges.
+A claim without a triple gets only the `Claim` node and `HAS_OBJECT` edges.
 The `ABOUT` edge is retired.
 
 **Seeds.**
