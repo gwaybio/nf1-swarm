@@ -152,8 +152,13 @@ Claims carry `knowledge_level` and `agent_type`, using the Biolink value lists, 
   It depends on what the claim says: "34 of 50 had a partial response" is an `observation`; "selumetinib treats plexiform neurofibroma" is an assertion.
 - `agent_type` (Biolink): `manual_agent`, `automated_agent`, `data_analysis_pipeline`, `computational_model`, `text_mining_agent`, `image_processing_agent`, `manual_validation_of_automated_agent`, `not_provided`.
 
-Proposed defaults, to be settled by Rey: `text_mining_agent` for a claim extracted from a paper by an agent; `manual_validation_of_automated_agent` once a human has verified or curated it; `manual_agent` for a claim a person wrote.
+**`agent_type` rule — Decided.**
+Every claim is `text_mining_agent`: Dirk extracts it from a paper, and Rey and Archie are agents too, so their work does not change it.
+It becomes `manual_validation_of_automated_agent` only when a `human` verified or accepted event appears in `curation_history`.
+It is `manual_agent` if a person wrote the claim.
 (`computational_model` is Biolink's term for rule- or ML-based prediction, which is not what extraction is.)
+As of 2026-12-06 no claim records a human: all 224 were extracted by Dirk, all 29 accepted were curated by Rey, and none has a `verified_by`.
+Open: whether `agent_type` is a stored field or is derived from `curation_history`.
 Open: the default `knowledge_level` per `evidence_type`, and which standard identifiers to use for evidence types and sources (Evidence and Conclusion Ontology and infores identifiers are candidates; how Monarch and DisMech handle literature-derived claims has not been checked).
 
 ## A7. Claim-only claims — Existing design, under review
