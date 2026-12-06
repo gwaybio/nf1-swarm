@@ -95,7 +95,11 @@ The entry carries the PMID and the paper's date, and nothing else.
 It does not point at another claim; if we have extracted a claim from that paper, its `source_pmid` is the join.
 `retracted` is not used.
 
-Not yet decided: who appends a literature entry to an accepted claim, and how the validator treats an edit to an accepted file.
+**Who appends a literature entry — Decided.**
+Dirk appends it, because he is the one reading the later paper and has its PMID and date.
+He adds the entry to the older claim while he extracts the new one, and Rey confirms it when she curates the new claim.
+The validator has no rule against editing an accepted claim and checks each file on its own, so the edit passes like any other; git records every change, and no further check is added.
+He finds the older claim through the existing triple index; how well that works for claims without a triple has not been checked.
 The schema, contract and validator changes follow from this section and have not been made.
 The existing `extraction_date`, `verification_date` and `curation_date` fields would be replaced by `curation_history`; when, and what happens to existing claims, is decided at the backfill.
 
@@ -208,7 +212,6 @@ Nothing below has been started.
 - **Spec and validator:** `claims/schema.json`, `claim_contract.yaml`, `evidence_rubric.yaml` and the validator change for the history sections, the context fields, `knowledge_level`, `agent_type`, ECO evidence types and PMID/DOI identifiers, and lose `graph_representation`.
 - **Skills:** Dirk records context text, `knowledge_level` and history; Otto grounds the context identifiers and the ECO terms; Archie checks them at verification.
 - **To settle with Otto:** the ECO terms for the closed list, the Taxonomy and allele identifiers, and the reference transcript for NF1.
-- **To settle:** who appends a literature entry to an accepted claim, and how the validator treats that edit.
 - **Backfill, after the spec is settled:** `source_date` on 28 accepted claims, `curation_history` from the existing date fields, ECO terms in place of the nine old words, `knowledge_level` and `agent_type` on all claims, context on the claims whose text names an organism or construct, the split of C0032, and removal of `graph_representation`.
 
 ---
