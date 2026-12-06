@@ -46,7 +46,8 @@ def test_a_dead_skill_path_is_reported(tmp_path):
 
 AGENTS_PATH = "~/repos/nf1-swarm/AGENTS.md"
 READS_AGENTS = re.compile(r"\bread\s+`?" + re.escape(AGENTS_PATH), re.I)
-NEGATED_READ = re.compile(r"\b(?:not|never|don't)\s+read\s+`?" + re.escape(AGENTS_PATH), re.I)
+# A negator, then up to four plain words (no punctuation, so "If it is not, read ..." stays valid), then "read".
+NEGATED_READ = re.compile(r"\b(?:not|never|don't|dont)(?:\s+\w+){0,4}?\s+read\s+`?" + re.escape(AGENTS_PATH), re.I)
 
 
 def soul_tells_agent_to_read_agents_md(text: str) -> bool:
@@ -72,5 +73,7 @@ def test_the_agents_md_check_rejects_an_inverted_or_missing_instruction():
     assert soul_tells_agent_to_read_agents_md(ok)
     assert not soul_tells_agent_to_read_agents_md(ok.replace("read `", "do not read `"))
     assert not soul_tells_agent_to_read_agents_md(ok.replace("read `", "never read `"))
+    for gap in ("do not ever read `", "never ever read `", "do not under any circumstances read `", "don't read `"):
+        assert not soul_tells_agent_to_read_agents_md(ok.replace("read `", gap)), gap
     assert not soul_tells_agent_to_read_agents_md("Mention of `~/repos/nf1-swarm/AGENTS.md` only.\n")
     assert not soul_tells_agent_to_read_agents_md(ok.replace("## Rules", "## Other"))
