@@ -3,7 +3,6 @@
 ## Overview
 
 nf1-swarm compiles the known history of NF1 biology and clinical outcomes into a knowledge graph.
-Our edge over existing biomedical graphs is that history is the point: every statement is tied to the paper that made it and to a date, so the graph can say what was known, when.
 
 This document is a **record of our thinking, not ground truth.**
 We are improving it as we decide.
@@ -57,8 +56,6 @@ Fields by purpose:
 The predicate of a claim's triple states the finding.
 How well supported the finding is lives in `evidence_strength`, `evidence_type` and `confidence_score`.
 No predicate is chosen by strength.
-A phase 2 trial that reports a response is `TREATS` at strength 3, not a separate "in trials" predicate.
-(An earlier rule split `TREATS` from `IN_CLINICAL_TRIALS_FOR` by strength; it affected two accepted claims in all of NF1 and was removed in #182.)
 Anyone who wants only strong evidence filters on strength.
 
 This matches the graphs we compared: Biolink and RTX-KG2 keep what a source says apart from how well supported it is.
