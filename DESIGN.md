@@ -244,7 +244,7 @@ Three candidates:
    (c:Claim)-[:HAD_EVENT]->(e:ClaimEvent {event_type, date, agent, reason, pmid})
    ```
    `event_type` takes the lifecycle vocabulary of A4.
-   Example: `extracted 2026-11-17 dirk` → `grounded` → `accepted 2026-11-18 rey` → `refuted 2027-03-15 archie (contradicted by PMID:38291847)` → `resurrected 2028-01-10 rey (new evidence PMID:40112934)`.
+   Example sequence: extracted → grounded → accepted → refuted (a later paper contradicts it) → resurrected (new evidence).
    The Claim node holds current state; the chain holds history.
    This was an earlier proposal in this file and is not built.
 2. **Dated edge versions (THBKG).**
