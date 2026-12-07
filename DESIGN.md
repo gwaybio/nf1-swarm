@@ -110,7 +110,7 @@ The schema, contract and validator implement this section (PR #187, issue #186).
 | rejection_class | Meaning | Next action |
 |----------------|---------|-------------|
 | `structural` | Encoding problem (bad CURIE, wrong predicate, needs splitting) | Route back to Otto for re-grounding |
-| `biological` | Biology is wrong, unsupported, or out of scope | Written to the graph as a refuted claim; terminal |
+| `biological` | Biology is wrong, unsupported, or out of scope | Kept as a rejected claim; how the graph shows it is G5; terminal |
 
 ## A5. Context lives on the claim — Decided
 
@@ -123,16 +123,16 @@ Dirk records the text verbatim at extraction, Otto grounds it to the identifier,
 
 | Field | Text | Standard identifier |
 |---|---|---|
-| Organism | `organism` | NCBI Taxonomy id (to be confirmed) |
-| Cell line | `cell_line` | Cellosaurus accession (`CVCL_…`) |
+| Organism | `organism` | NCBI Taxonomy (`organism_id`) |
+| Cell line | `cell_line` | Cellosaurus accession (`cell_line_id`, `CVCL_…`) |
 | Cell type | `cell_type` | Cell Ontology (`cell_type_id`) |
 | Tissue | `tissue` | UBERON (`tissue_id`) |
 | Variant | as written in the paper | HGVS, normalized by Otto (see below) |
-| Genotype (animal models) | as written | allele identifier from the model-organism database (to be confirmed) |
-| Construct | as written | none yet |
-| Assay | as written | none yet |
+| Genotype (animal models) | `genotype`, as written | MGI allele accession (`genotype_id`) |
+| Construct | `construct`, as written | none |
+| Assay | `assay`, as written | optional OBI identifier (`assay_id`) |
 
-`in_vitro` leaves the organism list: it describes the system, not an organism, and `evidence_type` already has `preclinical_in_vitro`.
+`in_vitro` leaves the organism list: it describes the system, not an organism, and `evidence_type` says whether an assay used living cells or was cell-free (A6).
 A cell line is its own field, since it is a specific reagent and not a type of cell.
 **Variants — Decided.**
 The variant carries HGVS only; a ClinGen Allele Registry identifier is not required.
@@ -158,10 +158,9 @@ genotype, MGI allele accessions with zygosity and the Cre driver, treating the g
 Construct stays free text, and assay is free text with an optional OBI identifier.
 Cell Ontology has no neurofibroma or MPNST cell types and UBERON has no peripheral nerve or tumor terms, so tumor identity belongs to MONDO; xenografts and primary cultures have no Cellosaurus entry and use cell type, tissue and text.
 
-As of 2026-12-06, `organism` is set on 1 of 29 accepted and 47 of 161 pending claims; `cell_type` and `tissue` on none.
-Dirk's and Otto's skills, the schema and the validator follow from this section and have not been changed.
+Dirk's and Otto's skills, the schema and the validator implement this section (PR #187).
 
-Still to confirm with Otto: the Taxonomy and allele identifiers, the reference transcript for NF1 (MANE Select; `NM_000267.3` is an older version that older papers use), and whether construct and assay have a usable vocabulary.
+Still open: whether construct and assay have a usable vocabulary.
 
 **One context per claim.**
 Each field holds a single value.
@@ -237,7 +236,8 @@ That is an export question and belongs with the graph (G6), not the claim.
 A claim may have no `semantic_triple`.
 Its entities are listed in `related_nodes`, which must then be non-empty.
 There is no `graph_representation` field: the claim holds no instruction about how it enters the graph.
-A claim with a null triple after a `grounded` event in `curation_history` has no triple by design; before that event it has simply not been grounded yet.
+A claim with a null triple has no triple by design once it has a `grounded` event in `curation_history` or is accepted; before that it has simply not been grounded yet.
+Existing accepted claims carry no `grounded` event, because no date for one was recorded and none was invented.
 How such a claim is written to the graph is decided separately, outside the claim structure (G4).
 
 As of 2026-12-06, 9 of 29 accepted claims have no triple: seven selumetinib phase 2 outcome measures (C0011, C0013 to C0018), the yeast complementation experiment C0031 and the Legius diagnostic criteria C0036.
@@ -304,7 +304,7 @@ We distinguish:
 | State | Representation | When |
 |---|---|---|
 | **Asserted** | `Claim` node with `status: accepted`, entity links, coalesced direct edge | Rey accepts |
-| **Refuted** | `Claim` node with `status: refuted`, `CONTRADICTS` to any conflicting accepted claim | Rey rejects as `biological`, or Archie returns CONTRADICTED |
+| **Refuted** | `Claim` node (its own status is `rejected`; whether the graph shows it as refuted is G5), `CONTRADICTS` to any conflicting accepted claim | Rey rejects as `biological`, or Archie returns CONTRADICTED |
 | **Untested** | No claim. If RTX-KG2 also has no edge, genuinely untested; if it has one we have not processed, a pipeline gap | — |
 
 Biological rejections stay in the graph as refuted claims: they record what has been ruled out and what not to re-derive.
