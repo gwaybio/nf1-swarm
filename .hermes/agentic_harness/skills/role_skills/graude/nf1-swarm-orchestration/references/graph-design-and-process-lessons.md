@@ -8,7 +8,7 @@
 
 ## Keep rare facts simple (Gregory's standing steer)
 - When a thing exists a handful of times (two drug approvals for the whole disease), represent it as seed data with `source` and a date property on the edge. Do NOT propose a new evidence type, strength tuning, or harness for it. Count the instances before proposing machinery.
-- Check an agent's proposed `evidence_type` and `evidence_strength` against `evidence_rubric.yaml` before relaying: a regulatory decision is not a cohort study, strength 4 means an RCT, several independent cohorts or replicated preclinical work, and a DOI field must never carry a URL. Choosing the number that makes a rule pass is the failure.
+- Check an agent's proposed `evidence_type` and `evidence_strength` against `evidence_rubric.yaml` before relaying: a regulatory decision is not a clinical study, strength 4 means a single well-powered clinical study, several independent cohorts or replicated preclinical work (strength 5 needs independent replication), and a DOI field must never carry a URL. Choosing the number that makes a rule pass is the failure.
 - Seeds stay (Gregory declined deleting them; two protected files assert six seed facts against a bootstrapped graph: NF1 gene, neurofibromin, RAS/MAPK pathway, NF1 disease with OMIM id, ENCODES, PART_OF). A seed fact that is wrong (an unsourced trial summary) is removed by editing the seed; there is no CURIE re-keying project.
 - Seed edge keys must match the key the migrations coalesce on (`result_polarity` is part of it, Disease merged by name then given its mondo_id), or bootstrap creates a second node or edge.
 

@@ -77,7 +77,7 @@ It is an integrator, not a claim curator: it ETLs 70 upstream databases (many cu
 
 ## Contradiction handling
 
-Claim-level CONTRADICTS edges (from Archie's workflow) remain the primary mechanism. Dual-encoding does not require entity-level DOES_NOT_TREAT edges — the Claim node's `status: refuted` and CONTRADICTS relationship between Claims is sufficient and cleaner.
+Claim-level CONTRADICTS edges (from Archie's workflow) remain the primary mechanism. Dual-encoding does not require entity-level DOES_NOT_TREAT edges — the Claim node of a biologically rejected claim and the CONTRADICTS relationship between Claims is sufficient and cleaner.
 
 ## Validator WARN vs FAIL for transitional retired predicates
 

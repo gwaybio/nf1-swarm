@@ -1,7 +1,7 @@
 # Claim-only claims and re-grounding migrations
 
-## Claim-only writer path (graph_representation = claim_only)
-- semantic_triple is null: read `related_nodes`, never the triple. Write Claim node, EXTRACTED_FROM, one HAS_OBJECT per related node. No HAS_SUBJECT, no direct edge, result_polarity default positive.
+## Claim-only writer path (semantic_triple is null)
+- The writer takes this path when semantic_triple is null: read `related_nodes`, never the triple. Write Claim node, EXTRACTED_FROM, one HAS_OBJECT per related node. No HAS_SUBJECT, no direct edge, result_polarity default positive.
 - related_nodes has a CURIE but no name, and nodes are keyed on name/symbol. Resolve each node by the CURIE property it stores (Gene ncbi_gene_id bare, Protein uniprot_id bare, Disease mondo_id, Phenotype hpo_id, Drug chebi_id). If the node is missing, STOP with a clear error; never create a nameless node. Drug has no CURIE property in node_schemas (chembl_id only), so a migration must stamp chebi_id first.
 - Clear leftovers when a claim changes representation: delete HAS_SUBJECT, delete HAS_OBJECT to nodes no longer listed, null the flattened triple properties, remove the claim from every old direct edge.
 - The direct-edge writer path creates BARE nodes (key only, no CURIE) when none exists; the claim-only path cannot find those. Say so when asked why seeds are needed.

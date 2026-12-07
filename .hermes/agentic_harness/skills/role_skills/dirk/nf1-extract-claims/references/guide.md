@@ -63,13 +63,13 @@ If you cannot tell which type a paper is, ask Graude through `message_agent` bef
 - "NF1 is an interesting disease" (not falsifiable)
 - "Selumetinib may help some patients" (too vague)
 - "See Figure 3" (not standalone)
-- How a consensus was reached rather than what it concluded: Delphi participation rates, agreement percentages, panel sizes, survey response counts. These describe the process, not NF1 biology, and the graph has no node or edge type for them. Five such claims from Legius 2021 (PMID 34012067) were rejected on 2026-11-30 (rejection class `structural`; see issue #129). Extract what the panel adopted, not how it voted. If a "not adopted" outcome matters biologically, note it in the claim about the adopted criterion.
+- How a consensus was reached rather than what it concluded: Delphi participation rates, agreement percentages, panel sizes, survey response counts. These describe the process, not NF1 biology, and the graph has no node or edge type for them. Five such claims from Legius 2021 (PMID:34012067) were rejected on 2026-11-30 (rejection class `structural`; see issue #129). Extract what the panel adopted, not how it voted. If a "not adopted" outcome matters biologically, note it in the claim about the adopted criterion.
 
 ## Evidence strength quick guide
 
 | Strength | Assign when |
 |----------|-------------|
-| 5 | Consensus — this is in every textbook |
+| 5 | Independent replication (two or more independent studies show the same result); not decided by evidence type |
 | 4 | Phase 3 RCT, replicated across labs |
 | 3 | Phase 2, validated animal model |
 | 2 | Phase 1, single study, in vitro only |
@@ -77,19 +77,23 @@ If you cannot tell which type a paper is, ask Graude through `message_agent` bef
 
 When in doubt, go lower. Rey will upgrade if warranted.
 
-## Biological context fields (organism, cell_type, tissue)
+## Context fields (DESIGN.md A5)
 
-Three optional fields capture the biological setting of the claim. Dirk fills them as **free text** at extraction; Otto grounds the CURIE fields (`cell_type_id`, `tissue_id`) at Stage 2.
+The claim records the context in which it was demonstrated. Dirk fills the text fields at extraction, **as the paper gives them**; Otto grounds the identifier fields at Stage 2 and Archie checks them at verification.
 
 | Field | Who fills | Format |
 |-------|-----------|--------|
-| `organism` | Dirk | enum: `human`, `mouse`, `rat`, `zebrafish`, `drosophila`, `yeast`, `in_vitro`, `other`, or `null` |
+| `organism` | Dirk | free text as in the paper: `"human"`, `"mouse"`, `"Saccharomyces cerevisiae"` (not `in_vitro`: that is the system, not an organism) |
+| `cell_line` | Dirk | free text: `"ST88-14"` |
 | `cell_type` | Dirk | free text: `"Schwann cell"`, `"astrocyte"`, `"mast cell"` |
-| `cell_type_id` | Otto | CL CURIE: `"CL:0002573"` |
 | `tissue` | Dirk | free text: `"peripheral nerve"`, `"optic nerve"`, `"skin"` |
-| `tissue_id` | Otto | UBERON CURIE: `"UBERON:0001021"` |
+| `genotype` | Dirk | free text, animal models: the genotype string as written |
+| `construct` | Dirk | free text: the mutant or engineered construct as written |
+| `assay` | Dirk | free text: the assay as written |
+| `variant` | Dirk (`text`, `reference_sequence`), Otto (the rest) | the variant exactly as written; the reference sequence as written with its version, or `not stated` (never filled in) |
+| `organism_id`, `cell_line_id`, `cell_type_id`, `tissue_id`, `genotype_id`, `assay_id` | Otto | NCBITaxon, Cellosaurus `CVCL_`, Cell Ontology `CL:`, UBERON, MGI allele, OBI |
 
-Fill what you can from the abstract/methods. Leave `cell_type_id` and `tissue_id` as `null` — Otto fills those.
+Fill what you can from the abstract and methods. One value per field and one context per claim: split a sentence that covers two contexts into two claims that share the verbatim quote. Leave the identifier fields and the variant's normalized parts empty: Otto fills them.
 
 ## source_quote — the paper's own words (REQUIRED)
 
@@ -128,10 +132,11 @@ line break: copy from the cleaned text, not from the PDF viewer.
 
 ## source_date — ISO publication date
 
-Populate `source_date` (YYYY-MM-DD) from the PubMed efetch response alongside `source_year`:
+Populate `source_date` (YYYY-MM-DD, required) from the PubMed efetch response alongside `source_year`; the source is written as `PMID:`:
 
 ```python
 paper = fetcher.fetch(pmid="32187458")
+claim["source_pmid"] = f"PMID:{paper.pmid}"
 claim["source_year"] = paper.year        # 2020
 claim["source_date"] = paper.pubdate     # "2020-03-11" (or None if not in PubMed)
 ```
