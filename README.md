@@ -209,7 +209,7 @@ These are assigned by Dirk at extraction and may be revised by Rey at curation.
 
 | Strength | Label | Meaning | Allowed evidence types |
 |----------|-------|---------|----------------------|
-| **5** | Definitive | Two or more independent studies showing the same result (independent replication), or foundational biochemical proof accepted as scientific consensus. Strength 5 depends on replication, not on evidence type | `ECO:0000180`, `ECO:0000181` |
+| **5** | Definitive | Two or more independent studies showing the same result (independent replication), or foundational biochemical proof accepted as scientific consensus. Strength 5 depends on replication, not on evidence type | `ECO:0000180`, `ECO:0000181`, `ECO:0000179`, `ECO:0000178` |
 | **4** | Strong | Single well-powered clinical study, multiple independent cohort studies, or replicated preclinical studies in validated models | `ECO:0000180`, `ECO:0000181`, `ECO:0000179` |
 | **3** | Moderate | Preclinical evidence in validated NF1 models, small but well-designed clinical studies, or cross-validated computational predictions. Also: any claim extracted from abstract-only (no full text) is capped at 3 regardless of underlying evidence | `ECO:0000179`, `ECO:0000178`, `ECO:0000181`, `ECO:0000180`, `ECO:0007672`, `ECO:0000044` |
 | **2** | Preliminary | Single small study, case reports, early-phase clinical observations, or unvalidated computational predictions | `ECO:0000180`, `ECO:0000178`, `ECO:0000181`, `ECO:0007672`, `ECO:0000044`, `ECO:0000034`, `ECO:0000033` |
