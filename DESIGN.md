@@ -246,8 +246,9 @@ The `graph_representation` field and the contract rule that ties it to the tripl
 
 ## A8. Current claim counts
 
-As of 2026-12-07: 227 claim files (29 accepted, 164 pending, 34 rejected).
-Three are new from splits (`pending_f62915c2`, `pending_0080c706`, `pending_725863e5`).
+As of 2026-12-07: 228 claim files (24 accepted, 167 pending, 37 rejected).
+Splits added `pending_f62915c2`, `pending_0080c706` and `pending_ac50f3bd`; duplicates from the splits were rejected (R0032, R0033).
+C0025 to C0029 restated studies cited by the Legius 2021 consensus paper, so they were demoted: four are pending secondary leads again (with their history intact), and C0028, whose source is a book chapter with no PMID, was rejected (R0037).
 
 ## A9. Work that follows from Part A
 
@@ -257,7 +258,7 @@ This work is done in PR #187 (issue #186), in four steps and a set of claim judg
 - **Skills:** Dirk records context text, `knowledge_level` and history; Otto grounds the context identifiers and the ECO terms; Archie checks them at verification.
 - **Tooling:** `scripts/variant_normalizer.py` and `scripts/identifier_lookups.py`.
 - **Backfill:** `scripts/backfill/` rebuilt the history, `source_date`, `agent_type`, ECO terms, identifiers and organism text for every claim; Dirk then set `knowledge_level` on all claims and the evidence type and context where the text needed a judgment, and split C0032 and `pending_9f1fe472`.
-- **Review-derived claims:** 104 pending claims from the two review papers are secondary leads (issue #132), capped at strength 2 until they are checked against the cited primary paper.
+- **Review-derived claims:** 109 pending claims are secondary leads (issue #132): 53 from the ACMG guideline, 51 from the Gutmann Primer and 5 from the Legius consensus paper, capped at strength 2 until they are checked against the cited primary paper.
 
 ---
 
