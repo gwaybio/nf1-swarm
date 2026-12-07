@@ -50,7 +50,7 @@ def put(tree, pid, **fields):
 
 
 def test_accept_claim_refuses_a_secondary_claim_and_leaves_everything_as_it_was(tree):
-    path = put(tree, "aaaaaaaa", source_tier="secondary", cited_pmids=["32187457"])
+    path = put(tree, "aaaaaaaa", source_tier="secondary", cited_pmids=["PMID:32187457"])
     before = path.read_text()
     session = FakeSession()
     with pytest.raises(ValueError, match="source_tier is 'secondary'"):
@@ -72,6 +72,6 @@ def test_accept_claim_still_accepts_primary_and_untiered_claims(tree, fields):
 
 
 def test_a_secondary_claim_can_still_be_rejected(tree):
-    put(tree, "cccccccc", source_tier="secondary", cited_pmids=["32187457"])
+    put(tree, "cccccccc", source_tier="secondary", cited_pmids=["PMID:32187457"])
     rid = rci.reject_claim("cccccccc", FakeSession(), "structural", "cannot trace the citation")
     assert (tree / "rejected" / f"{rid}.json").exists()

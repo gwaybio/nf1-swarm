@@ -52,7 +52,7 @@ edges = get_nf1_edges()
 
 ## Grounding cell_type_id and tissue_id
 
-When a claim has `cell_type` or `tissue` text filled by Dirk, ground them to CURIEs.
+When a claim has `cell_type` or `tissue` text filled by Dirk, ground them to CURIEs (the other context identifiers and the variant: `SKILL.md` steps 5b and 5c).
 
 Ground `cell_type` to the Cell Ontology (`biolink:Cell`, e.g. `CL:0002573` = Schwann cell) and `tissue` to UBERON (`biolink:GrossAnatomicalStructure`, e.g. `UBERON:0001021`) with the SRI Name Resolver and Node Normalizer, as in `SKILL.md`.
 

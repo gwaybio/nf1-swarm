@@ -47,7 +47,7 @@ Output: small JSON object (`{"pmid": ..., "status": "done", "issue_number": 23}`
 
 ## reading_queue.json
 
-Captures review-extracted signals that don't become claims. Prevents polluting `claims/` with secondary-source pending files while preserving Otto's grounding work.
+Captures the primary papers that reviews cite, queued for reading so the review-sourced leads in `claims/pending/` can be fact-checked against them.
 
 ```json
 {
@@ -60,7 +60,7 @@ Captures review-extracted signals that don't become claims. Prevents polluting `
 }
 ```
 
-`status` cycles: `queued` → `assigned` → `extracted`. Graude populates when converting review catalogues to downstream paper-queue issues. Dirk checks this file (and the SQLite DB) before opening any paper-queue issue.
+`status` cycles: `queued` → `assigned` → `extracted`. Graude populates when converting a review's cited-paper list to downstream paper-queue issues. Dirk checks this file (and the SQLite DB) before opening any paper-queue issue.
 
 No scheduled job maintains `reading_queue.json`, and the file does not exist in the repo today.
 

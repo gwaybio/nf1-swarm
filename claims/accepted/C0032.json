@@ -1,18 +1,14 @@
 {
   "claim_id": "C0032",
-  "claim_text": "The GAP-related NF1 domain, purified as a GST fusion protein, strongly stimulates the GTPase activity of yeast RAS2 and human H-ras proteins.",
+  "claim_text": "The GAP-related NF1 domain, purified as a GST fusion protein, strongly stimulates the GTPase activity of human H-ras.",
   "claim_type": "molecular_function",
   "evidence_strength": 3,
-  "evidence_type": "preclinical_in_vitro",
-  "notes": "Full text unavailable, extracted from abstract. Capped at 3 per abstract-only rule; the underlying experiments are foundational and replicated for decades, so Rey may upgrade (strength 5 needs full-text/independent replication linked via supporting_dois). | Grounded by Otto via RTX-KG2c PloverDB + SRI Node Normalizer, accessed 2026-11-18. evidence_type changed from biochemical_proof to preclinical_in_vitro (abstract-only cap at strength 3; biochemical_proof requires 4-5). neurofibromin=UniProtKB:P21359; HRAS=NCBIGene:3265; yeast RAS2=NCBIGene:855625. ACTIVATES: NF1 GRD stimulates GTPase activity (Protein->Protein).",
-  "source_pmid": "2121369",
-  "source_doi": "10.1016/0092-8674(90)90149-9",
+  "evidence_type": "ECO:0000181",
+  "notes": "Full text unavailable, extracted from abstract. Capped at 3 per abstract-only rule; the underlying experiments are foundational and replicated for decades, so Rey may upgrade (strength 5 needs full-text/independent replication linked via supporting_dois). | Grounded by Otto via RTX-KG2c PloverDB + SRI Node Normalizer, accessed 2026-11-18. evidence_type changed from biochemical_proof to preclinical_in_vitro (abstract-only cap at strength 3; biochemical_proof requires 4-5). neurofibromin=UniProtKB:P21359; HRAS=NCBIGene:3265; yeast RAS2=NCBIGene:855625. ACTIVATES: NF1 GRD stimulates GTPase activity (Protein->Protein). | SPLIT 2026-12-07 (claim-structure rework, issue 186): the original claim covered two substrates, yeast RAS2 and human H-ras. This claim is the human H-ras claim, matching its triple (UniProtKB:P21359 ACTIVATES UniProtKB:P01112) and the graph edge written by migration 011; the yeast RAS2 half is pending_f62915c2. related_nodes still lists yeast RAS2 (NCBIGene:855625) from the original grounding; it is not part of this claim. pending_725863e5 and pending_9f1fe472 restated this finding and were rejected as duplicates. claim_text narrowed; source_quote, triple and grounding unchanged. | related_nodes: the yeast RAS2 gene (NCBIGene:855625) removed because the claim is now the human H-ras claim (issue 186); the graph edge needs a resync by Kim.",
+  "source_pmid": "PMID:2121369",
+  "source_doi": "DOI:10.1016/0092-8674(90)90149-9",
   "source_title": "The catalytic domain of the neurofibromatosis type 1 gene product stimulates ras GTPase and complements ira mutants of S. cerevisiae",
   "source_year": 1990,
-  "extracted_by": "dirk",
-  "extraction_date": "2026-11-17",
-  "verified_by": null,
-  "curated_by": "rey",
   "status": "accepted",
   "semantic_triple": {
     "subject": "neurofibromin (NF1 GAP-related domain)",
@@ -25,8 +21,6 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "curation_date": "2026-11-18",
-  "rejection_reason": null,
   "related_nodes": [
     {
       "label": "Protein",
@@ -47,13 +41,25 @@
       "label": "Protein",
       "identifier": "UniProtKB:P01112",
       "edge_type": "ABOUT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:855625",
-      "edge_type": "ABOUT"
     }
   ],
-  "rejection_class": null,
-  "source_quote": "Second, this NF1 domain, after purification as a glutathione S-transferase (GST) fusion protein, strongly stimulated the GTPase activity of yeast RAS2 and human H-ras proteins."
+  "source_quote": "Second, this NF1 domain, after purification as a glutathione S-transferase (GST) fusion protein, strongly stimulated the GTPase activity of yeast RAS2 and human H-ras proteins.",
+  "source_date": "1990-11-16",
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-11-17",
+      "agent": "dirk"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-11-18",
+      "agent": "rey"
+    }
+  ],
+  "agent_type": "text_mining_agent",
+  "knowledge_level": "observation",
+  "organism": "human",
+  "construct": "GST-NF1 fusion protein (NF1 catalytic domain, 364 residues; plasmid pGEX-BH2) acting on H-ras",
+  "assay": "GTPase-stimulating (GAP) filter-binding assay with purified proteins (Figure 5)"
 }

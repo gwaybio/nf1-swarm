@@ -6,15 +6,24 @@
 - Full text order: (1) NCBI `efetch db=pmc&id=<numeric>&retmode=xml` — works for OA papers, but some publishers embed only the abstract (look for the XML comment "does not allow downloading of the full text"); (2) Europe PMC `fullTextXML` (can return 500); (3) the PMC article HTML with a browser User-Agent via curl, parsed with `uv run --no-project --with beautifulsoup4 --with lxml python` (body paragraphs, tables, and the `ref-list` with PubMed/DOI hrefs). `web_extract` may truncate long pages.
 - Save text under the profile workspace, then read it with the file reader; don't paste into prompts.
 
+## The eight ECO evidence types (`claim_contract.yaml` `evidence_types`, exact ids and labels)
+- `ECO:0000180` clinical study evidence (trials, cohort studies, case reports)
+- `ECO:0000179` animal model system study evidence
+- `ECO:0000178` in vivo assay evidence: living cells in culture, including yeast (not an animal study)
+- `ECO:0000181` in vitro assay evidence: cell-free assays on purified components
+- `ECO:0007672` computational evidence; `ECO:0000044` sequence similarity evidence (homology claims)
+- `ECO:0000034` author statement without traceable support
+- `ECO:0000033` author statement supported by traceable reference: a secondary claim only, and a secondary claim must carry it
+
 ## Strength / type mapping that passes the validator
-- Check `scientific-governance/scientific-claim-rules/claim_contract.yaml`: each claim_type restricts evidence_type (e.g. `genetic_association` needs cohort/systematic_review/biochemical/in-vivo; `expert_opinion` only fits `phenotype_association`; `clinical_outcome` allows rct/cohort/case_report/systematic_review; `drug_response` allows rct/cohort/preclinical).
-- Gene-structure or sequence-homology findings: `molecular_function` + `computational`/`preclinical_in_vitro`, strength 3 max.
-- Abstract-only: cap 3. Single-arm phase 2 with external comparator: 3, not 4 (4 needs RCT or multiple independent cohorts). Expert/Delphi consensus recommendations: `expert_opinion`, strength 2 (rubric forbids it at 4-5). Data from conference abstracts/presentations: 2. Rubric lists `cohort_study` under 3-4 only but the validator accepts it at 2.
+- Check `scientific-governance/scientific-claim-rules/claim_contract.yaml`: each claim_type restricts evidence_type (e.g. `clinical_outcome` allows only `ECO:0000180`; `genetic_association` allows `ECO:0000180`, `ECO:0000181`, `ECO:0000179`; `phenotype_association` allows `ECO:0000180` and `ECO:0000034`; `ECO:0000033` is on all seven for secondary claims).
+- Gene-structure or sequence-homology findings: `molecular_function` + `ECO:0007672` (`ECO:0000044` for homology) or `ECO:0000181`, strength 3 max.
+- Abstract-only: cap 3. Single-arm phase 2 with external comparator: 3, not 4 (4 needs a single well-powered clinical study, several independent cohorts or replicated preclinical work; 5 needs independent replication). Expert/Delphi consensus recommendations: `ECO:0000034`, strength 2 (the rubric allows it only at 1 and 2). Data from conference abstracts/presentations: 2. The rubric is guidance and reports a WARN, not a FAIL (`evidence_rubric.yaml` `enforcement`); `ECO:0000180` is allowed at 2 to 5.
 - Do not inflate to match an issue's "expect strength N"; report why in the STATUS comment.
-- Rejected claims often fail because a claim_type requires a node label in `related_nodes` (phenotype_association needs a Phenotype). When fixing: look up HPO IDs in OLS (`https://www.ebi.ac.uk/ols4/api/search?q=<term>&ontology=hp&rows=3`) — never recall IDs; reset status to pending, clear rejection fields, null semantic triples Rey called wrong.
+- Rejected claims often fail because a claim_type requires a node label in `related_nodes` (phenotype_association needs a Phenotype). When fixing: look up HPO IDs in OLS (`https://www.ebi.ac.uk/ols4/api/search?q=<term>&ontology=hp&rows=3`) — never recall IDs; null semantic triples Rey called wrong. The `rejected` event stays in `curation_history`; Otto appends a `grounded` event when he re-grounds the claim.
 
 ## Review articles / consensus papers
-- Current rule: ONE output, the catalogue; write no claim JSON from a review (110 review-derived claims were rejected as second-hand and non-independent). If an old instruction asks for review claims, follow the current references/guide.md and flag the conflict. The catalogue is a cited-primary-study list posted as an issue comment: PMID/DOI from the PMC reference links (not memory), title, claim territory, conference abstracts listed separately (no IDs), non-NF1 items excluded, and a suggested queue order.
+- Current rule: A claim taken from a review stays in `claims/pending/` as a lead: `source_tier: secondary`, `evidence_type: ECO:0000033`, strength at most 2, and `cited_pmids` naming the primary paper (`PMID:...`), to be fact-checked against that paper later (issue 132). Follow references/guide.md. Also post the cited-primary-study list as an issue comment: PMID/DOI from the PMC reference links (not memory), title, claim territory, conference abstracts listed separately (no IDs), non-NF1 items excluded, and a suggested queue order.
 - Cross-check numbers against the primary paper you already read; report discrepancies instead of choosing silently.
 - Resolving a reference list to PMIDs: for PMC HTML use the `ref-list` hrefs; for PDFs, clean text first (`pdftotext` without `-layout` keeps column order; strip watermark lines), split on `N. Author` numbering, then esearch `Surname[1au] AND vol[vi] AND page[pg] AND year[dp]`, accept only if the PubMed title shares >=60% of its words with the citation, and fall back to a quoted title search for the rest. Parse the first author's SURNAME (not initials) and re-run on misses.
 - Re-read each drafted claim against the source sentence before committing: attribute results to the right trial/drug (one draft mixed two trials).

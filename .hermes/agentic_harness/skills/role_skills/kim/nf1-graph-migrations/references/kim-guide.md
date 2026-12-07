@@ -20,16 +20,16 @@ driver = GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ
 
 # 0. Validate BEFORE any graph write, so a rejected claim leaves nothing half-written.
 spec = yaml.safe_load(open("scientific-governance/scientific-claim-rules/edge_constraints.yaml"))
-# graph_representation decides which layers are written (claim_contract.yaml claim_only block).
-# Absent means direct_edge. A claim_only claim has semantic_triple null, so NEVER read semantic_triple for it.
-claim_only = claim.get("graph_representation", "direct_edge") == "claim_only"
-if claim_only:
-    if claim.get("semantic_triple") is not None or not claim.get("related_nodes"):
-        raise ValueError(f"{claim['claim_id']}: claim_only needs semantic_triple null and non-empty related_nodes")
+# The claim-only path is taken when semantic_triple is null (DESIGN.md A7). A claim without a triple has
+# nothing to read there, so NEVER read semantic_triple for it.
+no_triple = claim.get("semantic_triple") is None
+# the curator is the agent of the latest accepted event in curation_history
+accepted = [e for e in claim["curation_history"] if e["event"] == "accepted"][-1]
+if no_triple:
+    if not claim.get("related_nodes"):
+        raise ValueError(f"{claim['claim_id']}: semantic_triple is null and related_nodes is empty")
     triple, predicate, polarity, biolink, qualifiers = None, None, "positive", None, {}   # polarity is a default, there is no edge for it to key
 else:
-    if claim.get("semantic_triple") is None:
-        raise ValueError(f"{claim['claim_id']}: direct_edge claim has no semantic_triple - send back to Otto")
     triple = claim["semantic_triple"]            # subject/subject_id, predicate, object/object_id, result_polarity
     predicate = triple["predicate"]
     # result_polarity lives INSIDE semantic_triple, not at the top level of the claim JSON.
@@ -68,14 +68,13 @@ with driver.session() as session:
                 c.status = $status,
                 c.curated_by = $curated_by,
                 c.result_polarity = $polarity,
-                c.graph_representation = $graph_representation,
                 c.subject = $subject, c.subject_id = $subject_id, c.predicate = $predicate,
                 c.object = $object, c.object_id = $object_id
-        """, {**claim,    # claim JSON can carry graph_representation itself, so merge into one dict: the writer's values win
-              "polarity": polarity, "graph_representation": "claim_only" if claim_only else "direct_edge",
+        """, {**claim,    # merge into one dict: the writer's values win
+              "polarity": polarity, "curated_by": accepted["agent"],
               "subject": triple and triple["subject"], "subject_id": triple and triple["subject_id"],
               "predicate": predicate, "object": triple and triple["object"], "object_id": triple and triple["object_id"],
-              }).consume()      # a null parameter removes the property, so a claim that became claim_only is cleaned
+              }).consume()      # a null parameter removes the property, so a claim that lost its triple is cleaned
 
         # 2. Link it to its source publication (EXTRACTED_FROM)
         tx.run("""
@@ -83,11 +82,13 @@ with driver.session() as session:
             MERGE (p:Publication {pmid: $source_pmid})
             ON CREATE SET p.doi = $source_doi, p.year = $source_year
             MERGE (c)-[:EXTRACTED_FROM]->(p)
-        """, {"source_doi": None, "source_year": None, **claim}).consume()   # some claims omit source_doi: default the optional keys
+        """, {"source_year": None, **claim,       # some claims omit optional keys: default them
+              "source_pmid": claim["source_pmid"].removeprefix("PMID:"),   # the claim carries PMID:12345678; Publication.pmid stays the bare number
+              "source_doi": (claim.get("source_doi") or "").removeprefix("DOI:") or None}).consume()   # DOI:10.x on the claim, bare on Publication
 
-        # 3a. claim_only (Layer 2 only): HAS_OBJECT to EVERY related_nodes entry, no HAS_SUBJECT (there is no
+        # 3a. no triple (claim-only path, Layer 2 only): HAS_OBJECT to EVERY related_nodes entry, no HAS_SUBJECT (there is no
         #     subject/object distinction without a triple), NO Layer 1 edge, no polarity logic.
-        if claim_only:
+        if no_triple:
             # related_nodes carries a CURIE, not the node key, so find each node by the CURIE property it stores.
             # Strip the prefix where the graph stores a bare id (Gene.ncbi_gene_id, Protein.uniprot_id).
             # Drug: node_schemas.yaml has chembl_id only, but related_nodes carries CHEBI CURIEs, so Drug nodes carry
@@ -126,7 +127,7 @@ with driver.session() as session:
                       SET old.claim_ids = [x IN old.claim_ids WHERE x <> c.claim_id]
                       WITH old SET old.n_claims = size(old.claim_ids)""", cid=claim["claim_id"]).consume()
 
-        if not claim_only:
+        if not no_triple:
             # 3. Dual encoding (edge_constraints.yaml v2.0). Write BOTH layers from the claim's
             #    semantic_triple. related_nodes only tells you each entity's label; its edge_type
             #    is NOT a graph edge to write (ABOUT is retired, ASSOCIATED_WITH is transitional).
@@ -195,9 +196,9 @@ with driver.session() as session:
 driver.close()
 ```
 
-### Claim-only claims (claim_contract.yaml v2.4, issue 137)
+### Claim-only claims (issue 137, DESIGN.md A7)
 
-An accepted claim with `graph_representation: claim_only` has `semantic_triple: null`, so the writer reads
+An accepted claim with `semantic_triple: null` takes the claim-only path, so the writer reads
 `related_nodes` (never `semantic_triple`) and writes **Layer 2 only**: the Claim node, EXTRACTED_FROM, and one
 `HAS_OBJECT` to every related node. There is no `HAS_SUBJECT` (no subject/object distinction without a triple),
 no Layer 1 coalesced direct edge, and no polarity logic (`result_polarity` is stamped `positive` as a default
@@ -357,52 +358,55 @@ not a pip package — already enabled locally and in CI).
    Cypher change that only exists in the Neo4j instance you ran it in is
    invisible to CI's bootstrap and to anyone who re-clones the repo.
 
-## Writing refuted claims to Neo4j
+## Writing biologically rejected claims to Neo4j
 
-Claims with `rejection_class: biological` are **not discarded** — the biology
+Claims whose latest `rejected` event has `rejection_class: biological` are **not discarded** — the biology
 was judged wrong or unsupported, but that is itself a scientific fact worth
-preserving. Write them to the graph with `status: refuted`.
+preserving. The contract says Kim writes them to the graph as a rejected claim.
 
-**When to write:** Rey sets status=refuted and rejection_class=biological.
-Graude opens a `[KIM]` issue. Kim writes the node.
+**When to write:** Rey rejects the claim with `rejection_class: biological`.
+Graude opens a `[KIM]` issue. Kim writes the node. The rejection fields come from the
+latest `rejected` event in `curation_history`; the claim has no top-level rejection fields.
 
 **Pattern — same as accepted claims, with two differences:**
 
 ```python
-# 1. Set status=refuted on the Claim node (not "accepted")
+rejected = [e for e in claim["curation_history"] if e["event"] == "rejected"][-1]   # the only home of rejection_class and the reason
+# 1. Set the Claim node's status to the claim's own status (rejected), not "accepted"
 session.run("""
     MERGE (c:Claim {claim_id: $claim_id})
     SET c.claim_text   = $claim_text,
-        c.status       = 'refuted',
-        c.rejection_class = 'biological',
+        c.status       = $status,
+        c.rejection_class = $rejection_class,
         c.rejection_reason = $rejection_reason,
         c.curated_by   = $curated_by,
         c.curation_date = $curation_date
-""", **claim)
+""", **claim, rejection_class=rejected["rejection_class"], rejection_reason=rejected.get("reason"),
+   curated_by=rejected["agent"], curation_date=rejected["date"])
 
 # 2. EXTRACTED_FROM edge to Publication (same as accepted)
 session.run("""
     MATCH (c:Claim {claim_id: $cid})
     MERGE (p:Publication {pmid: $pmid})
     MERGE (c)-[:EXTRACTED_FROM]->(p)
-""", cid=claim["claim_id"], pmid=claim["source_pmid"])
+""", cid=claim["claim_id"], pmid=claim["source_pmid"].removeprefix("PMID:"))
 
 # 3. CONTRADICTS edge to any conflicting accepted Claim (optional but preferred)
 #    Only add if Rey identified a specific conflicting claim.
 session.run("""
-    MATCH (refuted:Claim {claim_id: $refuted_id})
+    MATCH (rejected:Claim {claim_id: $rejected_id})
     MATCH (accepted:Claim {claim_id: $accepted_id, status: 'accepted'})
-    MERGE (refuted)-[:CONTRADICTS]->(accepted)
-""", refuted_id="C0004", accepted_id="C0001")
+    MERGE (rejected)-[:CONTRADICTS]->(accepted)
+""", rejected_id="C0004", accepted_id="C0001")
 ```
 
-**Do NOT write HAS_SUBJECT / HAS_OBJECT or a direct entity edge** for refuted
-claims — they connect a claim to the entities it describes, and a refuted claim's
+**Do NOT write HAS_SUBJECT / HAS_OBJECT or a direct entity edge** for these
+claims — they connect a claim to the entities it describes, and a biologically rejected claim's
 entity links are scientifically unreliable. EXTRACTED_FROM (source) and
 CONTRADICTS (conflict) are sufficient. (ABOUT, which these replace, is retired.)
 
 **Migration file naming:** use the same `NNN_description.cypher` pattern as
 accepted claims. Mark it clearly:
 ```
-knowledge_graph/migrations/005_refuted_C0004.cypher
+knowledge_graph/migrations/NNN_rejected_C0004.cypher
 ```

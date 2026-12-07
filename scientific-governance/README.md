@@ -66,7 +66,7 @@ uv run --extra dev pytest scientific-governance -q
   The predicate stays the same; polarity inverts its meaning and is part of the coalescing key.
 - **Retired predicates** follow the `validator_behaviour` block of their `retired_edges` entry, by claim status.
   `ASSOCIATED_WITH`: accepted FAIL, pending FAIL, rejected EXEMPT (silent).
-  A status the block does not name (`under_verification`, `verified`, `refuted`) gets FAIL.
+  A status the block does not name (`under_verification`, `verified`) gets FAIL.
   An entry without the block keeps the v2.0 rule: `transitional: true` is WARN, otherwise FAIL.
 - **Every mapping must exist in Biolink.**
   `check_biolink_mappings.py` resolves each `biolink_predicate` and `qualified_predicate` and each qualifier value in bmt, and checks that `edge_types` and `predicate_mapping` state the same mapping.
@@ -79,9 +79,8 @@ uv run python scientific-governance/claim-validation-harness/check_biolink_mappi
 
 ## Secondary-source claims: source_tier and cited_pmids (claim_contract v2.2)
 
-- `source_tier` (`primary` | `secondary`, optional, absent = primary) and `cited_pmids` (array of 6-8 digit PMID strings) are top-level claim fields in `claims/schema.json`.
-- `claim_validator.py` FAILs: secondary without a non-empty `cited_pmids`; `cited_pmids` on a primary or untiered claim; an entry that is not 6-8 digits; a secondary claim with `status: accepted`; a secondary claim with `evidence_strength` (integer-valued floats such as 3.0 included) above the contract's `source_tier.strength_cap` (2).
-  It WARNs when a secondary claim's `evidence_type` is not `expected_evidence_type` (`expert_opinion`).
+- `source_tier` (`primary` | `secondary`, optional, absent = primary) and `cited_pmids` (array of `PMID:` plus 6-8 digit strings) are top-level claim fields in `claims/schema.json`.
+- `claim_validator.py` FAILs: secondary without a non-empty `cited_pmids`; `cited_pmids` on a primary or untiered claim; an entry that is not `PMID:` plus 6-8 digits; `evidence_type` other than `ECO:0000033` on a secondary claim, and `ECO:0000033` on a primary one; a secondary claim with `status: accepted`; a secondary claim with `evidence_strength` (integer-valued floats such as 3.0 included) above the contract's `source_tier.strength_cap` (2).
 - `accept_claim()` in `scripts/reserve_claim_id.py` raises `ValueError` for a secondary claim before it takes a C#### number, and puts the pending file back.
 - `check_cited_pmids.py` (network) checks that every `cited_pmids` entry resolves in PubMed, in the `cited-pmids.yml` workflow on pull requests that touch `claims/`.
   It makes no request when no claim cites a PMID.
@@ -91,16 +90,14 @@ uv run python scientific-governance/claim-validation-harness/check_biolink_mappi
 uv run python scientific-governance/claim-validation-harness/check_cited_pmids.py [--claims-dir DIR]
 ```
 
-### evidence_type for secondary claims (claim_contract v2.3+)
+### Claim structure (claim_contract v3.0, DESIGN.md Part A)
 
-`secondary_evidence_type_override.allow` (`expert_opinion`) is accepted as `evidence_type` for any `claim_type` when `source_tier` is `secondary`; the per-type `allowed_evidence_types` list is unchanged for primary or untiered claims, and any other disallowed type on a secondary claim still FAILs.
-The value is read from the contract; a contract without the block is a `SpecError` (exit 2) for secondary claims, never a silent pass.
-
-### graph_representation (claim_contract v2.4, phase 1)
-
-- `graph_representation` (`direct_edge` | `claim_only`, optional, absent = direct_edge) is a top-level claim field.
-  `claim_validator.py` FAILs: `claim_only` with a non-null `semantic_triple`; `claim_only` with empty or missing `related_nodes`; an ACCEPTED claim whose `semantic_triple` is null (or missing) and whose `graph_representation` is not `claim_only`.
-  Pending and rejected claims have null triples by design and are exempt.
+- **History.** `curation_history` (extracted, grounded, verified, accepted, rejected, resurrected; each entry has the date we acted and the agent) replaces `extracted_by`, `verified_by`, `curated_by` and their dates. `literature_history` (reinforced_by, contradicted_by) holds a PMID and the paper's date. `status` must equal the state the latest curation event leads to (`curation_history.status_after` in the contract); `refuted` is no longer a status. Dates must be real and not go backwards, the first event is `extracted`, an `accepted` event is by rey or human, a `rejected` event carries the claim's `rejection_class`, and a `resurrected` event carries a reason.
+- **Dates and identifiers.** `source_date` (the paper's publication date) is required. Sources are `PMID:12345678` and `DOI:10.xxxx/yyyy`, also in `cited_pmids` and `supporting_dois`.
+- **Evidence type.** `evidence_type` is one of eight ECO terms (`evidence_types` in the contract holds the exact labels). A secondary claim must have `ECO:0000033`, and `ECO:0000033` is only allowed on a secondary claim; the strength cap of 2 and "a secondary claim cannot be accepted" stay. The strength rubric is guidance reported as a WARN (`enforcement` in `evidence_rubric.yaml`).
+- **Provenance.** `agent_type` is stored and must follow `curation_history` (text_mining_agent; manual_validation_of_automated_agent once a human verified or accepted it; manual_agent if a person extracted it). `knowledge_level` (Dirk sets it from the wording; no default) is required on every claim.
+- **Context.** `organism`, `cell_line`, `cell_type`, `tissue`, `genotype`, `construct`, `assay` hold the paper's words; each has an identifier field where one exists, and an identifier needs its text. `organism` is not `in_vitro`. `variant` is an object (text and reference sequence as written, then Otto's normalized forms with tool, version and date).
+- **No triple.** A claim may have `semantic_triple` null. After a `grounded` event it then needs non-empty `related_nodes`. There is no `graph_representation` field.
 
 ### Domain/range check (claim_contract v2.5, issue #138)
 

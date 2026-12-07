@@ -1,7 +1,7 @@
 # Paper queue lessons
 
 - Show Gregory the proposed paper selection (and the selection rule) BEFORE filing queue issues; he treats new paper selection as his call.
-- Reviews/guidelines/meta-analyses are catalogue-only: Dirk lists cited primary papers, writes no claims. Say so in the issue (paper_read.yml has a Paper type dropdown).
+- Reviews/guidelines/meta-analyses: Dirk saves their claims as leads (`source_tier: secondary`, `evidence_type: ECO:0000033`, strength at most 2, `cited_pmids` naming the primary paper) and lists the cited primary papers. Say so in the issue (paper_read.yml has a Paper type dropdown).
 - Paywalled papers still get an issue: mark 'Full text status: NOT READY', Dirk waits for the `ready` label, PDF goes in literature/paywalled_pdfs/. Check PMC esearch, Europe PMC and Unpaywall first; Unpaywall 'free' publisher PDFs often 403 for scripts.
 - NCBI E-utilities reject bare curl; send a User-Agent. verify_paper.verify_pmid returns authors as a list: join before putting in titles/bodies.
 - Verify teammate reports against GitHub/git before accepting them or telling Gregory; a message_agent to an agent whose last message was 'no reply needed' can bounce, so re-send next turn.

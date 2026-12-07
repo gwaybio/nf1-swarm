@@ -24,7 +24,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 ESUMMARY = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
-PMID_RE = re.compile(r"[0-9]{6,8}")   # used with fullmatch: "$" would accept a trailing newline
+PMID_RE = re.compile(r"PMID:[0-9]{6,8}")   # used with fullmatch: "$" would accept a trailing newline
 BATCH = 100
 
 
@@ -33,7 +33,7 @@ class CannotRun(Exception):
 
 
 def collect(claims_dir):
-    """Return ({pmid: [file names that cite it]}, [problem strings]) for every claim file."""
+    """Return ({bare PMID: [file names that cite it]}, [problem strings]) for every claim file."""
     cited, problems = {}, []
     for f in sorted(Path(claims_dir).glob("*/*.json")):
         try:
@@ -49,9 +49,9 @@ def collect(claims_dir):
             continue
         for e in entries:
             if not isinstance(e, str) or not PMID_RE.fullmatch(e):
-                problems.append(f"{f.name}: cited_pmids entry {e!r} is not a 6-8 digit PMID")
+                problems.append(f"{f.name}: cited_pmids entry {e!r} is not PMID: plus 6-8 digits")
             else:
-                cited.setdefault(e, []).append(f.name)
+                cited.setdefault(e.split(":", 1)[1], []).append(f.name)   # PubMed is asked for the bare number
     return cited, problems
 
 

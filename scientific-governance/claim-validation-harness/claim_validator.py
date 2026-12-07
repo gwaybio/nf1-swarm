@@ -20,7 +20,7 @@ try:
     import jsonschema
     import yaml
 except ImportError:
-    print("ERROR: Run: pip install jsonschema pyyaml")
+    print("ERROR: jsonschema and pyyaml are missing. Run with: uv run python scientific-governance/claim-validation-harness/claim_validator.py")
     sys.exit(1)
 
 REPO_ROOT = Path(__file__).parent.parent.parent
@@ -107,26 +107,6 @@ def validate_json_schema(claim, schema):
     return errors
 
 
-def secondary_evidence_type_override(claim, contract):
-    """The evidence_type that is allowed for ANY claim_type on this claim, or None.
-
-    Read from claim_contract.yaml `secondary_evidence_type_override.allow`; it applies only when
-    the claim's source_tier is secondary (primary or absent: None, the per-type list is enforced
-    as before). A contract without a usable override block is a SpecError for a secondary claim,
-    never a silent fall-back to the per-type list or a silent pass.
-    """
-    if claim.get("source_tier", "primary") != "secondary":
-        return None
-    rule = contract.get("secondary_evidence_type_override")
-    if not isinstance(rule, dict) or not isinstance(rule.get("allow"), str) or not rule["allow"]:
-        raise SpecError("claim_contract.yaml: secondary_evidence_type_override block with an "
-                        "`allow` evidence_type is missing")
-    if rule.get("for_all_claim_types") is not True:
-        raise SpecError("claim_contract.yaml: secondary_evidence_type_override.for_all_claim_types "
-                        "must be true (per-claim-type overrides are not implemented)")
-    return rule["allow"]
-
-
 def validate_claim_contract(claim, contract):
     errors = []
     claim_type = claim.get("claim_type")
@@ -140,9 +120,14 @@ def validate_claim_contract(claim, contract):
         errors.append(f"Contract: evidence_strength {strength} below minimum {min_strength} for '{claim_type}'")
 
     evidence_type = claim.get("evidence_type")
+    labels = contract.get("evidence_types")
+    if not isinstance(labels, dict) or not labels:
+        raise SpecError("claim_contract.yaml: evidence_types block (ECO id: label) is missing")
+    if evidence_type is not None and evidence_type not in labels:
+        errors.append(f"Contract: evidence_type '{evidence_type}' is not one of the ECO terms in "
+                      f"claim_contract.yaml evidence_types: {sorted(labels)}")
     allowed = rules.get("allowed_evidence_types", [])
-    override = secondary_evidence_type_override(claim, contract)
-    if evidence_type and allowed and evidence_type not in allowed and evidence_type != override:
+    if evidence_type and allowed and evidence_type not in allowed:
         errors.append(f"Contract: evidence_type '{evidence_type}' not allowed for '{claim_type}'. Allowed: {allowed}")
 
     # ID lifecycle rules: pending claims have pending_id, accepted have claim_id
@@ -163,27 +148,20 @@ def validate_claim_contract(claim, contract):
     elif status == "accepted":
         if not claim_id:
             errors.append("Contract: accepted claim must have claim_id (C####) set")
-    elif status in ("rejected", "refuted"):
+    elif status == "rejected":
         # Accept both R#### (new system) and C#### (legacy — pre-two-stage-ID claims).
         # Legacy C#### rejected claims are left as-is per Gregory's direction; R####
         # will be used for all rejections going forward.
         if not claim_id or not re.match(r'^[CR][0-9]{4}$', str(claim_id)):
             errors.append(
-                f"Contract: rejected/refuted claim must have claim_id set to "
+                f"Contract: rejected claim must have claim_id set to "
                 f"R#### (new) or C#### (legacy), got {claim_id!r}"
             )
 
-    # Graude demands it: accepted claims must have curated_by and curation_date
-    if claim.get("status") == "accepted":
-        if claim.get("curated_by") not in ("rey", "human"):
-            errors.append("Contract: status='accepted' requires curated_by='rey' or 'human'")
-        if not claim.get("curation_date"):
-            errors.append("Contract: status='accepted' requires curation_date to be set")
-
-    # Rejected/refuted claims must carry a rejection_class so the routing
+    # Rejected claims must carry a rejection_class (on the latest rejected event) so the routing
     # decision (structural→Otto, biological→Kim/graph) is unambiguous.
-    if claim.get("status") in ("rejected", "refuted"):
-        rc = claim.get("rejection_class")
+    if claim.get("status") == "rejected":
+        rc = rejection_class(claim)
         if rc not in ("structural", "biological"):
             errors.append(
                 f"Contract: status='{claim['status']}' requires rejection_class "
@@ -191,6 +169,28 @@ def validate_claim_contract(claim, contract):
             )
 
     return errors
+
+
+def history_events(claim):
+    """The well-formed entries of curation_history (dicts), in file order."""
+    history = claim.get("curation_history")
+    return [e for e in history if isinstance(e, dict)] if isinstance(history, list) else []
+
+
+def rejection_class(claim):
+    """The rejection_class of the claim's latest `rejected` event, or None. The only home of the rejection fields."""
+    for event in reversed(history_events(claim)):
+        if event.get("event") == "rejected":
+            return event.get("rejection_class")
+    return None
+
+
+def extracted_date(claim):
+    """The date of the claim's first `extracted` event, or None when there is none or it is malformed."""
+    for event in history_events(claim):
+        if event.get("event") == "extracted":
+            return _parse_iso_date(event.get("date"))
+    return None
 
 
 def _norm_text(s):
@@ -204,8 +204,8 @@ _ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 def _parse_iso_date(value):
     """Strict YYYY-MM-DD -> date, else None.
 
-    The JSON Schema declares extraction_date as format "date" but Draft7Validator does not
-    enforce formats without a format_checker, so malformed values reach this code. Comparing
+    The JSON Schema checks the shape of a date with a pattern, not its calendar validity, so a
+    value such as 2026-13-45 reaches this code. Comparing
     them as raw strings is unsafe (" 2026-12-02" sorts before "2026-12-01" and would be
     treated as a legacy claim). date.fromisoformat alone is too lenient ("20261202").
     """
@@ -229,13 +229,13 @@ def _source_quote_cutoff(rule):
 def source_quote_required(claim, contract):
     """True if this claim must carry a source_quote (extracted on/after the contract cutoff).
 
-    A missing or malformed extraction_date is treated as NEW (strict), never as legacy, so a
-    bad date cannot be used to dodge the requirement. validate_source_quote reports it.
+    A missing or malformed `extracted` event date is treated as NEW (strict), never as legacy, so a
+    bad date cannot be used to dodge the requirement. validate_curation_history reports it.
     """
     rule = contract.get("source_quote")
     if not rule:
         return False
-    extracted = _parse_iso_date(claim.get("extraction_date"))
+    extracted = extracted_date(claim)
     return extracted is None or extracted >= _source_quote_cutoff(rule)
 
 
@@ -251,11 +251,6 @@ def validate_source_quote(claim, contract):
     quote = claim.get("source_quote")
     has_quote = isinstance(quote, str) and quote.strip() != ""
     date_errors = []
-    if "extraction_date" in claim and _parse_iso_date(claim["extraction_date"]) is None:
-        date_errors.append(
-            f"Contract: extraction_date {claim['extraction_date']!r} is not a valid YYYY-MM-DD "
-            f"date; it decides whether source_quote is required, so it is treated as a new claim"
-        )
     if not has_quote:
         if source_quote_required(claim, contract):
             return date_errors + [
@@ -283,35 +278,42 @@ def validate_source_quote(claim, contract):
     return errors
 
 
-PMID_RE = re.compile(r"[0-9]{6,8}")   # used with fullmatch: "$" would accept a trailing newline
+PMID_RE = re.compile(r"PMID:[0-9]{6,8}")   # used with fullmatch: "$" would accept a trailing newline
 
 
 def validate_source_tier(claim, contract):
     """source_tier / cited_pmids rules (claim_contract.yaml v2.2 source_tier block).
 
     FAIL: secondary without a non-empty cited_pmids; non-empty cited_pmids on a primary (or
-          absent source_tier) claim; an entry that is not a 6-8 digit PMID; a secondary claim
+          absent source_tier) claim; an entry that is not PMID: plus 6-8 digits; a secondary claim
           whose status is accepted (accept_claim() refuses it, and a file that got there some
-          other way is still wrong); a secondary claim with evidence_strength above strength_cap.
-    WARN: a secondary claim whose evidence_type is not expected_evidence_type.
-    Absent source_tier means primary, so claims written before v2.2 are unaffected.
+          other way is still wrong); a secondary claim with evidence_strength above strength_cap;
+          the two-way ECO rule: a secondary claim must have evidence_type `secondary_evidence_type`
+          (ECO:0000033), and that type is only allowed on a secondary claim.
+    Absent source_tier means primary.
     """
-    errors, warnings = [], []
+    errors = []
     tier = claim.get("source_tier", "primary")
     pmids = claim.get("cited_pmids")
     listed = pmids if isinstance(pmids, list) else []
 
     for entry in listed:
         if not isinstance(entry, str) or not PMID_RE.fullmatch(entry):
-            errors.append(f"Contract: cited_pmids entry {entry!r} is not a 6-8 digit PMID")
+            errors.append(f"Contract: cited_pmids entry {entry!r} is not PMID: plus 6-8 digits")
+    rule = contract.get("source_tier")
+    secondary_type = rule.get("secondary_evidence_type") if isinstance(rule, dict) else None
+    if not isinstance(secondary_type, str) or not secondary_type:
+        raise SpecError("claim_contract.yaml: source_tier block with secondary_evidence_type is missing")
     if tier == "secondary":
+        if claim.get("evidence_type") != secondary_type:
+            errors.append(f"Contract: a source_tier secondary claim must have evidence_type "
+                          f"{secondary_type} (got {claim.get('evidence_type')!r})")
         if not listed:
             errors.append("Contract: source_tier secondary requires a non-empty cited_pmids "
                           "(the primary paper(s) the review cites)")
         if claim.get("status") == "accepted":
             errors.append("Contract: a source_tier secondary claim cannot be accepted")
-        rule = contract.get("source_tier")
-        if not isinstance(rule, dict) or "strength_cap" not in rule:
+        if "strength_cap" not in rule:
             raise SpecError("claim_contract.yaml: source_tier block with strength_cap is missing")
         strength = claim.get("evidence_strength")
         # Real numbers, not only int: the schema (Draft 7) accepts the integer-valued 3.0 as an
@@ -320,52 +322,165 @@ def validate_source_tier(claim, contract):
                 and strength > rule["strength_cap"]:
             errors.append(f"Contract: source_tier secondary claims are capped at evidence_strength "
                           f"{rule['strength_cap']} until confirmed (got {strength})")
-        expected = rule.get("expected_evidence_type")
-        if expected and claim.get("evidence_type") != expected:
-            warnings.append(f"source_tier secondary claims should have evidence_type '{expected}' "
-                            f"(got '{claim.get('evidence_type')}')")
-    elif listed:
-        errors.append("Contract: cited_pmids is only allowed when source_tier is secondary")
-    return errors + [f"WARN: {w}" for w in warnings]
+    else:
+        if claim.get("evidence_type") == secondary_type:
+            errors.append(f"Contract: evidence_type {secondary_type} is only allowed on a "
+                          f"source_tier secondary claim")
+        if listed:
+            errors.append("Contract: cited_pmids is only allowed when source_tier is secondary")
+    return errors
 
 
-def _claim_only_rule(contract):
-    rule = contract.get("claim_only")
-    if (not isinstance(rule, dict) or not isinstance(rule.get("field"), str)
-            or not isinstance(rule.get("enum"), list) or "claim_only" not in rule["enum"]):
-        raise SpecError("claim_contract.yaml: claim_only block (field, enum with claim_only) is missing")
+def validate_no_triple(claim):
+    """DESIGN.md A7: a claim may have no semantic_triple, and its entities are then in related_nodes.
+
+    FAIL: semantic_triple null (or absent) with empty or missing related_nodes, when the claim has a
+    `grounded` event in curation_history or its status is accepted: such a claim has no triple by
+    design, and the entities that replace the triple must be listed. A pending claim with no
+    `grounded` event only has not been grounded yet, and nothing is checked. There is no
+    graph_representation field: the claim holds no instruction about how it enters the graph.
+    """
+    if claim.get("semantic_triple") is not None:
+        return []
+    grounded = any(e.get("event") == "grounded" for e in history_events(claim))
+    if (grounded or claim.get("status") == "accepted") and not claim.get("related_nodes"):
+        return ["Contract: a grounded or accepted claim with semantic_triple null needs non-empty related_nodes "
+                "(its entities stand in for the triple)"]
+    return []
+
+
+def _history_rule(contract):
+    rule = contract.get("curation_history")
+    if (not isinstance(rule, dict) or not isinstance(rule.get("events"), list)
+            or not isinstance(rule.get("status_after"), dict)
+            or not isinstance(rule.get("accepted_by"), list)
+            or not isinstance(rule.get("reason_required_for"), list)
+            or set(rule["status_after"]) != set(rule["events"])):
+        raise SpecError("claim_contract.yaml: curation_history block with events, status_after (one "
+                        "entry per event), accepted_by and reason_required_for is missing or malformed")
     return rule
 
 
-def validate_graph_representation(claim, contract):
-    """claim_contract.yaml `claim_only` rules (graph_representation).
+def validate_curation_history(claim, contract):
+    """claim_contract.yaml `curation_history` (DESIGN.md A4).
 
-    FAIL: graph_representation claim_only with a non-null semantic_triple, or with empty or
-          missing related_nodes; an ACCEPTED claim whose semantic_triple is null (or missing) and
-          whose graph_representation is not claim_only. Pending and rejected claims have null
-          triples by design and are exempt from the last rule.
-    A non-null semantic_triple with graph_representation absent or direct_edge is the default
-    and passes. The block is only required when a claim uses the field or is accepted with a
-    null triple.
+    FAIL: the first event is not `extracted`; a date that is not a real YYYY-MM-DD or goes backwards;
+          `status` not among the statuses the latest event allows (one rule: status is the result of
+          the latest curation event); an `accepted` event by an agent outside accepted_by, or a status
+          accepted with no `accepted` event; a rejection_class on a non-rejected event; an event that needs a
+          reason (`resurrected`) without one.
+    The schema already fixes the vocabulary and the entry fields.
     """
-    mode = claim.get("graph_representation")
-    triple = claim.get("semantic_triple")
-    accepted_without_triple = claim.get("status") == "accepted" and triple is None
-    if mode is None and not accepted_without_triple:
-        return []
-    rule = _claim_only_rule(contract)
-    field = rule["field"]
+    rule = _history_rule(contract)
+    events = history_events(claim)
+    if not events:
+        return []                         # the schema reports a missing or empty curation_history
     errors = []
-    if mode == "claim_only":
-        if triple is not None:
-            errors.append(f"Contract: {field} claim_only requires semantic_triple to be null "
-                          "(a claim with a triple is a direct_edge claim)")
-        if not claim.get("related_nodes"):
-            errors.append(f"Contract: {field} claim_only requires non-empty related_nodes "
-                          "(they become the HAS_OBJECT edges)")
-    elif accepted_without_triple:
-        errors.append(f"Contract: accepted claim with semantic_triple null must set {field} "
-                      "to claim_only (otherwise it looks like a claim that lost its edge)")
+    if events[0].get("event") != "extracted":
+        errors.append(f"Contract: the first curation_history event must be 'extracted' "
+                      f"(got {events[0].get('event')!r})")
+    previous = None
+    for i, event in enumerate(events):
+        when = _parse_iso_date(event.get("date"))
+        if when is not None:
+            if previous is not None and when < previous:
+                errors.append(f"Contract: curation_history[{i}] ({event.get('event')}, {event.get('date')}) "
+                              f"is dated before the event above it")
+            previous = when
+        name = event.get("event")
+        if name == "accepted" and event.get("agent") not in rule["accepted_by"]:
+            errors.append(f"Contract: an 'accepted' event must be by one of {rule['accepted_by']} "
+                          f"(got {event.get('agent')!r})")
+        if name in rule["reason_required_for"] and not str(event.get("reason") or "").strip():
+            errors.append(f"Contract: a '{name}' event needs a reason")
+        if name != "rejected" and event.get("rejection_class") is not None:
+            errors.append(f"Contract: rejection_class belongs on a 'rejected' event, not on '{name}'")
+    latest = events[-1].get("event")
+    allowed = rule["status_after"].get(latest)
+    if allowed is not None and claim.get("status") not in allowed:
+        errors.append(f"Contract: status {claim.get('status')!r} does not follow the latest curation_history "
+                      f"event {latest!r} (allowed: {allowed})")
+    if claim.get("status") == "accepted" and not any(e.get("event") == "accepted" for e in events):
+        errors.append("Contract: status 'accepted' needs an 'accepted' event in curation_history")
+    return errors
+
+
+def expected_agent_type(claim, contract):
+    """The agent_type the claim must store, from claim_contract.yaml `agent_type` and curation_history."""
+    rule = contract.get("agent_type")
+    if (not isinstance(rule, dict) or not all(isinstance(rule.get(k), str)
+                                              for k in ("default", "human_checked", "human_written"))):
+        raise SpecError("claim_contract.yaml: agent_type block with default, human_checked and "
+                        "human_written is missing or malformed")
+    events = history_events(claim)
+    first = next((e for e in events if e.get("event") == "extracted"), None)
+    if first is not None and first.get("agent") == "human":
+        return rule["human_written"]
+    if any(e.get("event") in ("verified", "accepted") and e.get("agent") == "human" for e in events):
+        return rule["human_checked"]
+    return rule["default"]
+
+
+def validate_agent_type(claim, contract):
+    """FAIL when the stored agent_type is not the one curation_history implies (DESIGN.md A6)."""
+    expected = expected_agent_type(claim, contract)
+    if claim.get("agent_type") is not None and claim["agent_type"] != expected:
+        return [f"Contract: agent_type {claim['agent_type']!r} does not match curation_history "
+                f"(expected {expected!r})"]
+    return []
+
+
+def validate_dates(claim):
+    """source_date and every curation_history and literature_history date must be a real calendar date.
+
+    The schema checks the shape (YYYY-MM-DD); this checks the calendar (2026-02-30 and 2026-13-45 fail).
+    """
+    errors = []
+    if claim.get("source_date") is not None and _parse_iso_date(claim["source_date"]) is None:
+        errors.append(f"Contract: source_date {claim['source_date']!r} is not a real YYYY-MM-DD date")
+    for field in ("curation_history", "literature_history"):
+        entries = claim.get(field)
+        for i, entry in enumerate(entries if isinstance(entries, list) else []):
+            if isinstance(entry, dict) and _parse_iso_date(entry.get("date")) is None:
+                errors.append(f"Contract: {field}[{i}] date {entry.get('date')!r} is not a real YYYY-MM-DD date")
+    return errors
+
+
+def validate_source_year(claim):
+    """source_year must equal the year of source_date."""
+    when = _parse_iso_date(claim.get("source_date"))
+    if when is not None and claim.get("source_year") is not None and claim["source_year"] != when.year:
+        return [f"Contract: source_year {claim['source_year']} does not equal the year of source_date {claim['source_date']}"]
+    return []
+
+
+def validate_context(claim, contract):
+    """DESIGN.md A5 context fields.
+
+    FAIL: an identifier (organism_id, cell_line_id, cell_type_id, tissue_id, genotype_id, assay_id)
+          without its text field; an organism that is `in_vitro` (a system, not an organism); a
+          variant with a normalized form (genomic or MANE) but no tool, tool_version and date.
+    One value per claim is the schema's: every context field is a single string (or one object).
+    """
+    pairs = contract.get("context_pairs")
+    norm = contract.get("variant_normalization")
+    if (not isinstance(pairs, dict) or not pairs or not isinstance(norm, dict)
+            or not isinstance(norm.get("requires_when_normalized"), list)):
+        raise SpecError("claim_contract.yaml: context_pairs and variant_normalization blocks are missing")
+    errors = []
+    for text_field, id_field in pairs.items():
+        if claim.get(id_field) and not str(claim.get(text_field) or "").strip():
+            errors.append(f"Contract: {id_field} is set but {text_field} is empty (the text is the paper's words)")
+    organism = claim.get("organism")
+    if isinstance(organism, str) and re.sub(r"[\s_-]+", "", organism).lower() == "invitro":
+        errors.append("Contract: organism 'in_vitro' is not an organism (it describes the system); "
+                      "use the organism the cells come from")
+    variant = claim.get("variant")
+    if isinstance(variant, dict):
+        normalized = any(variant.get(k) for k in ("genomic_hgvs", "mane_c_hgvs", "mane_p_hgvs"))
+        missing = [k for k in norm["requires_when_normalized"] if not variant.get(k)]
+        if normalized and missing:
+            errors.append(f"Contract: a normalized variant needs {missing} (the tool, its version and the date)")
     return errors
 
 
@@ -444,23 +559,36 @@ def validate_related_nodes_unique(claim, contract):
 
 
 def validate_rubric(claim, rubric):
-    errors = []
+    """evidence_rubric.yaml: the strength and the evidence_type must go together.
+
+    The rubric is guidance, enforced at its own `enforcement` level (WARN now, FAIL once a curator
+    review of the accepted claims confirms their strength and type pairings). Reports an
+    evidence_type the strength's consistency_rules forbid, and one outside the strength's
+    allowed_evidence_types.
+    """
+    level = rubric.get("enforcement")
+    if level not in ("WARN", "FAIL"):
+        raise SpecError("evidence_rubric.yaml: enforcement WARN|FAIL is missing or malformed")
     strength = claim.get("evidence_strength")
     evidence_type = claim.get("evidence_type")
     if strength is None or evidence_type is None:
-        return errors
+        return []
+    problems = []
     for rule in rubric.get("consistency_rules", []):
-        if rule["evidence_strength"] == strength:
-            if evidence_type in rule.get("forbidden_evidence_types", []):
-                errors.append(f"Rubric: '{evidence_type}' inconsistent with strength {strength}")
-    return errors
+        if rule["evidence_strength"] == strength and evidence_type in rule.get("forbidden_evidence_types", []):
+            problems.append(f"Rubric: '{evidence_type}' inconsistent with strength {strength}")
+    allowed = (rubric.get("evidence_strength", {}).get(strength) or {}).get("allowed_evidence_types")
+    if allowed and evidence_type not in allowed and not problems:
+        problems.append(f"Rubric: '{evidence_type}' is not an expected evidence type at strength {strength} "
+                        f"(expected {allowed})")
+    return [f"WARN: {m}" if level == "WARN" else m for m in problems]
 
 
 def retired_predicate_behaviour(retired, status):
     """FAIL / WARN / EXEMPT for a claim of `status` that uses a retired predicate.
 
     Driven by the entry's `validator_behaviour: {accepted, pending, rejected}` block. A status
-    that block does not name (under_verification, verified, refuted) gets FAIL, the strict
+    that block does not name (under_verification, verified) gets FAIL, the strict
     reading, so nothing slips through on a status the spec did not think about. Entries with no
     block keep the v2.0 rule: `transitional: true` is WARN, otherwise FAIL.
     """
@@ -554,7 +682,12 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
         messages += validate_claim_contract(claim, contract)
         messages += validate_source_quote(claim, contract)
         messages += validate_source_tier(claim, contract)
-        messages += validate_graph_representation(claim, contract)
+        messages += validate_no_triple(claim)
+        messages += validate_curation_history(claim, contract)
+        messages += validate_agent_type(claim, contract)
+        messages += validate_dates(claim)
+        messages += validate_source_year(claim)
+        messages += validate_context(claim, contract)
         messages += validate_rubric(claim, rubric)
         messages += validate_post_grounding(claim, edge_constraints)
         messages += validate_domain_range(claim, contract, edge_constraints)

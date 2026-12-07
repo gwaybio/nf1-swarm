@@ -16,7 +16,7 @@
 
 ## Claims that exist only on an unmerged branch
 - A decision to reject or edit claims that live only on an agent's branch cannot be executed against main. Tell the curator to do it after reviewing and merging that branch, with the exact rejection class and reason text, and to do nothing (and say so) if the branch is not yet merged.
-- Record a scope decision (e.g. a kind of statement that is not a claim) in three places: the extraction guide's "what counts as a claim" list (one line, so the extractor stops producing it), a comment on the tracking issue with the claim ids and how to reverse it (`resurrect_claim`), and each rejected file's `rejection_reason`. This is "documented, not prominent, findable".
+- Record a scope decision (e.g. a kind of statement that is not a claim) in three places: the extraction guide's "what counts as a claim" list (one line, so the extractor stops producing it), a comment on the tracking issue with the claim ids and how to reverse it (`resurrect_claim`), and the reason on each rejected file's `rejected` event. This is "documented, not prominent, findable".
 
 ## Work that landed on main outside a PR (incident handling)
 - The agent that did it usually reports it itself; verify with `git log --format='%h %an %ad %s' origin/main` and `git show --stat <sha>`. Do not ask for a revert or a force-push (main has no protection and rewriting it harms other agents). Check the CONTENT against the approved spec table field by field (3-dot diff against the prior main, script the json comparison), say what any test-file edit touched (harness files are scientific governance, so they need a PR), and give Gregory two options with a recommendation: keep and review retroactively, or revert by a revert commit and redo as a PR.

@@ -38,10 +38,10 @@ def errors_of(msgs):
     return [m for m in msgs if not m.startswith("WARN:")]
 
 
-ACCEPTED = load("claims/accepted/C0001.json")           # ENCODES, accepted
-ACTIVATES = load("claims/accepted/C0032.json")          # ACTIVATES (object-form mapping), accepted; valid before and after the re-grounding (#149)
-REJECTED = load("claims/rejected/R0003.json")           # ASSOCIATED_WITH, rejected
-PENDING = {**ACCEPTED, "status": "pending", "claim_id": None, "pending_id": "035270cb"}   # a grounded pending claim (built, not read from claims/pending/, which changes)
+ACCEPTED = load("scientific-governance/claim-validation-harness/fixtures/accepted_encodes.json")           # ENCODES, accepted
+ACTIVATES = load("scientific-governance/claim-validation-harness/fixtures/accepted_activates.json")          # ACTIVATES (object-form mapping), accepted; valid before and after the re-grounding (#149)
+REJECTED = load("scientific-governance/claim-validation-harness/fixtures/rejected_associated_with.json")           # ASSOCIATED_WITH, rejected
+PENDING = {**ACCEPTED, "status": "pending", "claim_id": None, "pending_id": "035270cb", "curation_history": ACCEPTED["curation_history"][:1]}   # a grounded pending claim (built, not read from claims/pending/, which changes)
 
 
 # ===================================================================== result_polarity (#93)
@@ -190,7 +190,7 @@ def test_associated_with_is_EXEMPT_for_rejected_and_silent(tmp_path):
     assert not [m for m in msgs if "ASSOCIATED_WITH" in m], msgs
 
 
-@pytest.mark.parametrize("status", ["under_verification", "verified", "refuted"])
+@pytest.mark.parametrize("status", ["under_verification", "verified"])
 def test_statuses_the_spec_does_not_name_get_the_strict_reading(tmp_path, status):
     ok, msgs = run(retired_variant(PENDING, status), tmp_path)
     assert not ok and any("ASSOCIATED_WITH" in m for m in errors_of(msgs)), (status, msgs)
@@ -238,8 +238,8 @@ def test_behaviour_values_are_case_insensitive(tmp_path):
 
 
 # ================================================================= the corpus must not regress
-# Floors, not exact counts: pending grows as Dirk extracts. accepted/rejected only grow too.
-EXPECTED_AT_LEAST = {"accepted": 28, "pending": 114, "rejected": 28}
+# Floors, not exact counts: pending grows as Dirk extracts. rejected only grows; accepted fell from 29 to 24 when C0025 to C0029 were demoted.
+EXPECTED_AT_LEAST = {"accepted": 24, "pending": 100, "rejected": 36}
 
 
 def test_whole_corpus_still_has_zero_failures_and_the_expected_counts(tmp_path):

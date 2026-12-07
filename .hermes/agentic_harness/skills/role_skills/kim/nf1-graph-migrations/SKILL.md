@@ -13,7 +13,7 @@ description: Use when writing accepted NF1 claims to Neo4j.
 ## Migration procedure
 1. Read claims/accepted/<id>.json. Only accepted claims.
 2. One migration per source paper: `knowledge_graph/migrations/NNN_<ids>_<paper>.cypher` (next number after highest). Use a throwaway generator script in the scratch dir; never edit a migration after it ran.
-3. Statements: MERGE Publication (pmid; ON CREATE SET title/year/journal/first_author/doi), MERGE Claim (SET all properties incl. curation_date), EXTRACTED_FROM edge, then HAS_SUBJECT/HAS_OBJECT edges to entities (step 7); ABOUT is retired.
+3. Statements: MERGE Publication (pmid; ON CREATE SET title/year/journal/first_author/doi; the claim carries `PMID:12345678` and `DOI:10.x`, Publication keeps the bare forms, so strip the prefixes), MERGE Claim (SET all properties; `curated_by` and `curation_date` come from the latest `accepted` event in `curation_history`), EXTRACTED_FROM edge, then HAS_SUBJECT/HAS_OBJECT edges to entities (step 7); ABOUT is retired.
 4. Entity MERGE keys come from `scientific-governance/scientific-claim-rules/node_schemas.yaml` `unique_on` (Gene.symbol, Disease.name, Phenotype.hpo_id, Drug.name, Protein.name), NOT the CURIE. Resolve CURIE to name via OLS4 and HGNC REST (rest.genenames.org); store the CURIE as a property (e.g. Disease.mondo_id). Reuse existing seed nodes.
 5. Claim-to-entity edges are HAS_SUBJECT/HAS_OBJECT; biological predicates such as ENCODES/FOUND_IN are not written from `related_nodes` (edge_constraints.yaml allows them only between entity types). Skip Mutation links whose identifier is a gene CURIE, and yeast Genes (Gene requires hgnc_id); report skips to Graude.
 6. No semicolon inside string literals or comments (bootstrap splits on semicolons; check_cypher.py flags strings).
@@ -59,5 +59,5 @@ When the user says they do not see why a file matters, add a module docstring co
 - A worktree you thought stale may hold uncommitted drafts from an earlier interrupted attempt: inspect (and copy aside) before `worktree remove --force`.
 - If a task asks for work already done and pushed, verify state (main head, claim files, live graph read-only) and report instead of redoing it.
 
-## Refuted claims
-Write status=refuted only for rejection_class biological, no ABOUT edges, EXTRACTED_FROM plus optional CONTRADICTS. C0004 was marked biological but its reasons were structural; ask Graude before writing.
+## Biologically rejected claims
+Write them only when the latest `rejected` event has `rejection_class: biological`, with the claim's own `status` (rejected), no ABOUT edges, EXTRACTED_FROM plus optional CONTRADICTS; the rejection fields come from that event. C0004 was marked biological but its reasons were structural; ask Graude before writing.

@@ -30,9 +30,9 @@ that, and do not ask Dirk to backfill them as part of curation.
 |---------|--------|
 | Quote supports the claim | Continue curation as normal |
 | Claim overstates the quote | Reject or ask Dirk to restate the claim and strength; do not fix the quote to fit |
-| Quote is a paraphrase, stitched, or from a cited paper | Reject with `rejection_class: structural` and say why in `rejection_reason`; Dirk re-extracts |
-| Quote does not mention the claim's entities at all | Reject with `rejection_class: structural` |
-| Quote is fine but the biology is wrong | Reject with `rejection_class: biological` as usual |
+| Quote is a paraphrase, stitched, or from a cited paper | Reject (`rejected` event, `rejection_class: structural`, reason on that event); Dirk re-extracts |
+| Quote does not mention the claim's entities at all | Reject with `rejection_class: structural` on the `rejected` event |
+| Quote is fine but the biology is wrong | Reject with `rejection_class: biological` on the `rejected` event |
 
-Record a mismatch in `rejection_reason` as `source_quote: <what did not match>` so the reason
-is searchable.
+Record a mismatch in the reason of the `rejected` event as `source_quote: <what did not match>` so the
+reason is searchable.

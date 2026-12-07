@@ -7,7 +7,7 @@ added. Run:  uv run python scripts/generate_graph_backfill.py [output.cypher]
 
 Options: --claims-dir DIR (default claims/accepted), --only C0009,C0010 (just those claims, no global
 statements, for a targeted migration), --out FILE, --check (exit 1 if FILE differs from regenerated output).
-Claims with graph_representation claim_only (claim_contract.yaml) have semantic_triple null: they are written
+Claims with semantic_triple null (a claim without a triple, DESIGN.md A7) are written
 from related_nodes as Claim nodes with HAS_OBJECT links and NO direct edge.
 Migration 009 was generated before claim_only existed and is frozen: do not regenerate it.
 
@@ -150,14 +150,12 @@ def main(out, claims_dir, only, check, title="", delete_empty=()):
         for r in c["related_nodes"]:
             if r["identifier"] in YEAST or r["identifier"] in NOT_IN_GRAPH:
                 skipped.append((cid, r["label"], r["identifier"]))
-        if c.get("graph_representation") == "claim_only":
-            if t is not None or not c.get("related_nodes"):
-                raise SystemExit(f"{cid}: claim_only needs semantic_triple null and non-empty related_nodes")
+        if t is None:
+            if not c.get("related_nodes"):
+                raise SystemExit(f"{cid}: semantic_triple is null and related_nodes is empty")
             stmts += claim_only_statements(c)
             report.append((cid, None, None, "claim only"))
             continue
-        if t is None:
-            raise SystemExit(f"{cid}: semantic_triple is null but graph_representation is not claim_only")
         pol = t.get("result_polarity", "positive")
         pred = t["predicate"]
         labels = {}

@@ -2,7 +2,7 @@
 
 Run:  uv run --extra dev pytest scientific-governance -q
 
-The rule lives in claim_contract.yaml (`source_quote:`): new claims (extraction_date on or
+The rule lives in claim_contract.yaml (`source_quote:`): new claims (the `extracted` event's date on or
 after `required_from`) must carry a sane verbatim quote; earlier claims may omit it.
 """
 import copy
@@ -25,9 +25,11 @@ GOOD_QUOTE = "In vitro, the GAP-related domain of neurofibromin stimulated RAS G
 
 def base_claim(extraction_date, **overrides):
     """A fully valid accepted claim (copied from the repo) with the fields under test replaced."""
-    claim = copy.deepcopy(json.loads((REPO / "claims" / "accepted" / "C0001.json").read_text()))
+    claim = copy.deepcopy(json.loads((REPO / "scientific-governance/claim-validation-harness/fixtures/accepted_encodes.json").read_text()))
     claim.pop("source_quote", None)
-    claim["extraction_date"] = extraction_date
+    # the `extracted` event carries the extraction date; the accepted event is dated after any date used here
+    claim["curation_history"] = [{"event": "extracted", "date": extraction_date, "agent": "dirk"},
+                                 {"event": "accepted", "date": "2099-01-01", "agent": "rey"}]
     claim.update(overrides)
     return claim
 
@@ -155,8 +157,8 @@ def test_legacy_claim_with_good_quote_passes(tmp_path):
     assert ok, msgs
 
 
-# ---- malformed extraction_date must never be a way to dodge the requirement ----------
-# Draft7Validator does not enforce format "date" without a format_checker, so these reach us.
+# ---- a malformed extracted date must never be a way to dodge the requirement ----------
+# The schema's date pattern catches most of these; the calendar-invalid ones reach the validator.
 MALFORMED_DATES = [" 2026-12-02", "2026-12-02 ", "\t2026-12-02", "20261202", "2026-12-2",
                    "12/02/2026", "2026-13-45", "2026-02-30", "2026-12-02T10:00:00", "", "tomorrow"]
 
@@ -172,19 +174,27 @@ def test_malformed_extraction_date_without_quote_fails(tmp_path, bad):
 def test_malformed_extraction_date_is_reported_even_with_a_good_quote(tmp_path, bad):
     ok, msgs = run(base_claim(bad, source_quote=GOOD_QUOTE), tmp_path)
     assert not ok
-    assert any("extraction_date" in m and "YYYY-MM-DD" in m for m in msgs), msgs
+    assert any(m.startswith("Schema:") or ("curation_history" in m and "YYYY-MM-DD" in m) for m in msgs), msgs
+
+
+@pytest.mark.parametrize("bad", ["2026-13-45", "2026-02-30"])
+def test_a_calendar_invalid_extracted_date_is_reported_by_the_history_check_and_counts_as_new(bad):
+    claim = base_claim(bad, source_quote=GOOD_QUOTE)
+    assert cv.source_quote_required(claim, CONTRACT)
+    assert any("real YYYY-MM-DD" in m for m in cv.validate_dates(claim)), bad
 
 
 def test_the_reported_bypass_leading_space_after_cutoff(tmp_path):
     """' 2026-12-02' sorts before '2026-12-01' as a string, so it used to pass as legacy."""
     ok, msgs = run(base_claim(" " + AFTER), tmp_path)
-    assert not ok and quote_errors(msgs)
+    assert not ok and (quote_errors(msgs) or any(m.startswith("Schema:") for m in msgs)), msgs
+    assert cv.source_quote_required(base_claim(" " + AFTER), CONTRACT)
 
 
 @pytest.mark.parametrize("bad", [None, 20261202, ["2026-12-02"], {"d": 1}])
 def test_non_string_extraction_date_is_treated_as_new(bad):
     claim = base_claim(AFTER)
-    claim["extraction_date"] = bad
+    claim["curation_history"][0]["date"] = bad
     assert cv.source_quote_required(claim, CONTRACT)
     assert quote_errors(cv.validate_source_quote(claim, CONTRACT))
 
@@ -233,9 +243,9 @@ def test_contract_without_the_section_changes_nothing():
     assert cv.validate_source_quote(base_claim(AFTER), stripped) == []
 
 
-def test_missing_extraction_date_is_treated_as_new_when_called_directly():
+def test_a_missing_extracted_event_is_treated_as_new_when_called_directly():
     claim = base_claim(AFTER)
-    del claim["extraction_date"]
+    del claim["curation_history"]
     assert cv.source_quote_required(claim, CONTRACT)
 
 

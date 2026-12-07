@@ -7,8 +7,8 @@ look across files and folders can catch. It is NOT part of the protected validat
 (scientific-governance/claim-validation-harness/); it is ordinary infrastructure.
 
 Invariants
-  pending/    pending_<pending_id>.json; status 'pending'; pending_id set; claim_id null
-  rejected/   R####.json; status 'rejected' (or 'refuted'); claim_id equals the file name;
+  pending/    pending_<pending_id>.json; status 'pending', 'under_verification' or 'verified'; pending_id set; claim_id null
+  rejected/   R####.json; status 'rejected'; claim_id equals the file name;
               pending_id null. Exception: the three legacy files in LEGACY_REJECTED_IDS may
               keep their old C#### name (see below); no other C#### is allowed here.
   accepted/   C####.json; status 'accepted'; claim_id equals the file name; pending_id null
@@ -33,6 +33,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = ("pending", "accepted", "rejected")
+PENDING_STATUSES = ("pending", "under_verification", "verified")
 
 # Claims rejected before R#### ids existed. They keep their original C#### ids, and are the only
 # C#### names allowed in rejected/. This is a closed list of exact ids, NOT a pattern, so a new
@@ -77,8 +78,8 @@ def _check_one(folder: str, path: Path, claim: dict) -> list[str]:
         m = PENDING_NAME.match(name)
         if not m:
             errs.append(f"file name must be pending_<8 hex>.json, got {name}")
-        if status != "pending":
-            errs.append(f"status is {status!r}, must be 'pending' in pending/")
+        if status not in PENDING_STATUSES:
+            errs.append(f"status is {status!r}, must be one of {list(PENDING_STATUSES)} in pending/")
         if not pending_id:
             errs.append("pending_id is not set")
         elif m and pending_id != m.group(1):
@@ -92,7 +93,7 @@ def _check_one(folder: str, path: Path, claim: dict) -> list[str]:
             m = legacy                              # allowlisted legacy id: same claim_id rule applies
         elif not m:
             errs.append(f"file name must be R####.json, got {name}")
-        if status not in ("rejected", "refuted"):
+        if status != "rejected":
             errs.append(f"status is {status!r}, must be 'rejected' in rejected/")
         if m and claim_id != m.group(1):
             errs.append(f"claim_id {claim_id!r} does not match the file name {name}")

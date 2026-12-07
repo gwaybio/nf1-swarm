@@ -13,7 +13,7 @@ import claim_validator as cv
 
 REPO = Path(__file__).parent.parent.parent
 SCHEMA, CONTRACT, RUBRIC, EDGES = cv.load_specs()
-BASE = json.loads((REPO / "claims/accepted/C0001.json").read_text())
+BASE = json.loads((REPO / "scientific-governance/claim-validation-harness/fixtures/accepted_encodes.json").read_text())
 
 
 def claim(status="accepted", nodes=None):

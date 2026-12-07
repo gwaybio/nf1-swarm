@@ -26,11 +26,11 @@ Emily fixes **infrastructure**: CI, tooling, schema mechanics, Python harness co
 **Default rule:** do not touch claim JSON files. Flag broken claims to Graude via `message_agent` and stop.
 
 **Exception — Graude-directed mechanical fixes** when the correct value is unambiguously determinable from existing claim content without reading the source paper:
-- Setting `rejection_class` based on existing `rejection_reason` text is a mechanical read.
+- Setting `rejection_class` on a `rejected` event based on that event's reason text is a mechanical read.
 - Changing `evidence_type` to match the rubric when the claim text alone confirms the assay type is acceptable.
 - Changing `evidence_strength` or `claim_text` requires reading the source paper — NOT Emily's call.
 
-Never: change `status`, move claims between directories, or write `rejection_reason` content without an explicit Graude directive.
+Never: change `status`, move claims between directories, or write a rejection reason without an explicit Graude directive.
 
 Agent secrets (e.g. a database password) reach tools only through the profile's `.env` (`$HERMES_HOME/.env`), not `~/.bashrc`; check by variable NAME only (`printenv NAME`), never print values. Scripts read `os.environ[NAME]` and never fall back to a default password (AGENTS.md "Neo4j").
 
