@@ -473,11 +473,12 @@ def test_in_vitro_is_not_in_the_old_organism_enum_any_more():
 
 
 # ===================================================================== rubric at strength five
-def test_strength_five_allows_only_the_clinical_and_in_vitro_terms_the_old_rubric_allowed():
-    assert RUBRIC["evidence_strength"][5]["allowed_evidence_types"] == ["ECO:0000180", "ECO:0000181"]
-    assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000179", "evidence_strength": 5}, RUBRIC)
-    assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000180", "evidence_strength": 5}, RUBRIC) == []
-    assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000179", "evidence_strength": 4}, RUBRIC) == []
+def test_strength_five_allows_the_clinical_and_experimental_types_because_it_depends_on_replication():
+    assert RUBRIC["evidence_strength"][5]["allowed_evidence_types"] == ["ECO:0000180", "ECO:0000181", "ECO:0000179", "ECO:0000178"]
+    for eco in ("ECO:0000180", "ECO:0000181", "ECO:0000179", "ECO:0000178"):
+        assert cv.validate_rubric({**ACCEPTED, "evidence_type": eco, "evidence_strength": 5}, RUBRIC) == [], eco
+    for eco in ("ECO:0000034", "ECO:0000033", "ECO:0007672", "ECO:0000044"):
+        assert cv.validate_rubric({**ACCEPTED, "evidence_type": eco, "evidence_strength": 5}, RUBRIC), eco
 
 
 # ===================================================================== calendar dates, source_year, null sources
