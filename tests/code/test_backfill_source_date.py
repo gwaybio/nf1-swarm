@@ -44,10 +44,16 @@ def test_a_paper_with_no_full_date_or_an_unknown_pmid_is_left_empty_and_reported
         assert "source_date" not in c and len(notes) == 1 and "left empty" in notes[0]["message"]
 
 
-def test_a_year_that_differs_from_the_date_is_reported_and_not_changed():
+def test_source_year_becomes_the_year_of_source_date_even_when_the_online_year_is_earlier():
     c, notes = run({"source_pmid": "PMID:25074460", "source_year": 2015})
-    assert c["source_year"] == 2015 and c["source_date"] == "2014-07-30"
-    assert any(n["field"] == "source_year" for n in notes)
+    assert c["source_year"] == 2014 and c["source_date"] == "2014-07-30" and notes == []
+    c, _ = run({"source_pmid": "PMID:2116237", "source_year": 1990})
+    assert c["source_year"] == 1990
+
+
+def test_source_year_is_not_touched_when_no_date_is_known():
+    c, _ = run({"source_pmid": "PMID:11111111", "source_year": 2019})
+    assert c["source_year"] == 2019
 
 
 def test_the_run_asks_pubmed_once_for_the_distinct_pmids_and_saves_the_answer(tmp_path):

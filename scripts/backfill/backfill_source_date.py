@@ -4,7 +4,11 @@
 The date is PubMed's `pubdate` when it has a day, else its `epubdate` when that has a day; a paper PubMed
 gives no full date for is reported and its claims are left without one (a day is never invented). This rule
 reproduces all 53 source_dates already in the corpus. An existing source_date is never overwritten: a
-difference from PubMed is reported. source_year is not touched.
+difference from PubMed is reported.
+
+source_year is set to the year of source_date, so the two never disagree. The rule: when the print date has no
+day, source_date is the online (epub) date, and its year can be earlier than the print year (PMID 25074460:
+print 2015 May, online 2014-07-30, so source_year 2014).
 
 The PubMed answer is saved to scripts/backfill/data/pubmed_esummary.json (with the retrieval time) so the
 run can be repeated offline: pass --pubmed-json to use a saved answer instead of the network.
@@ -64,9 +68,8 @@ def transform(claim, ctx):
     elif date and have != date:
         notes.append({"field": "source_date", "message": f"existing source_date {have} differs from PubMed {date}; kept"})
     sd = claim.get("source_date")
-    if sd and str(claim.get("source_year")) != sd[:4]:
-        notes.append({"field": "source_year", "message": f"source_year {claim.get('source_year')} differs from the year of "
-                                                          f"source_date {sd}; source_year not changed"})
+    if sd and claim.get("source_year") != int(sd[:4]):
+        claim["source_year"] = int(sd[:4])   # the year of the online date when the print date has no day
     return claim, notes
 
 
@@ -86,7 +89,8 @@ def main(argv=None, claims_dir=None, reports_dir=None, fetcher=fetch, data_path=
     if "--apply" in pre and not saved:
         data_path.parent.mkdir(parents=True, exist_ok=True)
         data_path.write_text(json.dumps(pubmed, indent=2) + "\n")
-    return run_backfill("backfill_source_date", transform, touches=["source_date"], fields=["source_date"], argv=argv,
+    return run_backfill("backfill_source_date", transform, touches=["source_date", "source_year"], fields=["source_date", "source_year"], argv=argv,
+                        counts={"source_year == year(source_date)": lambda c: bool(c.get("source_date")) and c.get("source_year") == int(c["source_date"][:4])},
                         claims_dir=cd, reports_dir=reports_dir or REPORTS, ctx={"pubmed": pubmed}, extra_args=extra)
 
 
