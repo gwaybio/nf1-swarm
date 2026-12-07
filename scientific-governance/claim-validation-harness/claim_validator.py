@@ -20,7 +20,7 @@ try:
     import jsonschema
     import yaml
 except ImportError:
-    print("ERROR: Run: pip install jsonschema pyyaml")
+    print("ERROR: jsonschema and pyyaml are missing. Run with: uv run python scientific-governance/claim-validation-harness/claim_validator.py")
     sys.exit(1)
 
 REPO_ROOT = Path(__file__).parent.parent.parent
@@ -382,9 +382,7 @@ def validate_curation_history(claim, contract):
     previous = None
     for i, event in enumerate(events):
         when = _parse_iso_date(event.get("date"))
-        if when is None:
-            errors.append(f"Contract: curation_history[{i}] date {event.get('date')!r} is not a valid YYYY-MM-DD date")
-        else:
+        if when is not None:
             if previous is not None and when < previous:
                 errors.append(f"Contract: curation_history[{i}] ({event.get('event')}, {event.get('date')}) "
                               f"is dated before the event above it")
@@ -432,22 +430,28 @@ def validate_agent_type(claim, contract):
     return []
 
 
-def validate_knowledge_level(claim, contract):
-    """knowledge_level is required for claims extracted on or after the contract's `required_from`.
+def validate_dates(claim):
+    """source_date and every curation_history and literature_history date must be a real calendar date.
 
-    Earlier claims get a WARN while it is empty, never a FAIL: Dirk sets it per claim from the
-    wording and there is no default. A missing or malformed extracted date counts as new (strict).
+    The schema checks the shape (YYYY-MM-DD); this checks the calendar (2026-02-30 and 2026-13-45 fail).
     """
-    rule = contract.get("knowledge_level")
-    cutoff = _parse_iso_date(str(rule.get("required_from"))) if isinstance(rule, dict) else None
-    if cutoff is None:
-        raise SpecError("claim_contract.yaml: knowledge_level block with required_from YYYY-MM-DD is missing")
-    if claim.get("knowledge_level") is not None:
-        return []
-    when = extracted_date(claim)
-    if when is None or when >= cutoff:
-        return [f"Contract: knowledge_level is required for claims extracted on or after {rule['required_from']}"]
-    return [f"WARN: knowledge_level not set yet (claim extracted before {rule['required_from']}; not required)"]
+    errors = []
+    if claim.get("source_date") is not None and _parse_iso_date(claim["source_date"]) is None:
+        errors.append(f"Contract: source_date {claim['source_date']!r} is not a real YYYY-MM-DD date")
+    for field in ("curation_history", "literature_history"):
+        entries = claim.get(field)
+        for i, entry in enumerate(entries if isinstance(entries, list) else []):
+            if isinstance(entry, dict) and _parse_iso_date(entry.get("date")) is None:
+                errors.append(f"Contract: {field}[{i}] date {entry.get('date')!r} is not a real YYYY-MM-DD date")
+    return errors
+
+
+def validate_source_year(claim):
+    """source_year must equal the year of source_date."""
+    when = _parse_iso_date(claim.get("source_date"))
+    if when is not None and claim.get("source_year") is not None and claim["source_year"] != when.year:
+        return [f"Contract: source_year {claim['source_year']} does not equal the year of source_date {claim['source_date']}"]
+    return []
 
 
 def validate_context(claim, contract):
@@ -681,7 +685,8 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
         messages += validate_no_triple(claim)
         messages += validate_curation_history(claim, contract)
         messages += validate_agent_type(claim, contract)
-        messages += validate_knowledge_level(claim, contract)
+        messages += validate_dates(claim)
+        messages += validate_source_year(claim)
         messages += validate_context(claim, contract)
         messages += validate_rubric(claim, rubric)
         messages += validate_post_grounding(claim, edge_constraints)

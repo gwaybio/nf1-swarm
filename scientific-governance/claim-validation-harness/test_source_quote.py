@@ -181,7 +181,7 @@ def test_malformed_extraction_date_is_reported_even_with_a_good_quote(tmp_path, 
 def test_a_calendar_invalid_extracted_date_is_reported_by_the_history_check_and_counts_as_new(bad):
     claim = base_claim(bad, source_quote=GOOD_QUOTE)
     assert cv.source_quote_required(claim, CONTRACT)
-    assert any("YYYY-MM-DD" in m for m in cv.validate_curation_history(claim, CONTRACT)), bad
+    assert any("real YYYY-MM-DD" in m for m in cv.validate_dates(claim)), bad
 
 
 def test_the_reported_bypass_leading_space_after_cutoff(tmp_path):

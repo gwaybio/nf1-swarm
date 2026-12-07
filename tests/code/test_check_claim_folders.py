@@ -122,9 +122,15 @@ def test_rejected_violations(tmp_path, mutate, expect):
     assert any(expect in m for m in problems[f"rejected/{name}"]), problems
 
 
-def test_refuted_status_is_allowed_in_rejected(tmp_path):
+def test_refuted_status_is_not_allowed_in_rejected(tmp_path):
     name, c = rejected("R0001", status="refuted")
-    assert run(build(tmp_path, rej=[(name, c)])) == {}
+    assert any("status is 'refuted'" in m for m in run(build(tmp_path, rej=[(name, c)]))[f"rejected/{name}"])
+
+
+@pytest.mark.parametrize("status", ["pending", "under_verification", "verified"])
+def test_a_pending_folder_claim_may_be_pending_under_verification_or_verified(tmp_path, status):
+    name, c = pending("aaaaaaaa", status=status)
+    assert run(build(tmp_path, pend=[(name, c)])) == {}
 
 
 def test_rejected_file_named_like_an_accepted_claim_is_flagged(tmp_path):

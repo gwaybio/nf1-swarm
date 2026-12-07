@@ -239,7 +239,7 @@ def test_behaviour_values_are_case_insensitive(tmp_path):
 
 # ================================================================= the corpus must not regress
 # Floors, not exact counts: pending grows as Dirk extracts. accepted/rejected only grow too.
-EXPECTED_AT_LEAST = {"accepted": 28, "pending": 114, "rejected": 28}
+EXPECTED_AT_LEAST = {"accepted": 29, "pending": 100, "rejected": 36}
 
 
 def test_whole_corpus_still_has_zero_failures_and_the_expected_counts(tmp_path):

@@ -11,7 +11,8 @@
     "status",
     "curation_history",
     "source_date",
-    "agent_type"
+    "agent_type",
+    "knowledge_level"
   ],
   "additionalProperties": false,
   "properties": {
@@ -76,18 +77,12 @@
       "description": "One term from the closed list of eight ECO terms in claim_contract.yaml evidence_types (exact labels there). ECO:0000033 only on a secondary claim, and a secondary claim must carry it (claim_validator.py)."
     },
     "source_pmid": {
-      "type": [
-        "string",
-        "null"
-      ],
+      "type": "string",
       "pattern": "^PMID:[0-9]+$",
       "description": "The source paper as PMID:12345678."
     },
     "source_doi": {
-      "type": [
-        "string",
-        "null"
-      ],
+      "type": "string",
       "pattern": "^DOI:10\\.\\S+$",
       "description": "The source paper as DOI:10.xxxx/yyyy."
     },
@@ -370,7 +365,7 @@
         "prediction",
         "not_provided"
       ],
-      "description": "Biolink knowledge_level, restricted to the values we use. Dirk sets it per claim from the wording; no default by evidence_type. Required only for claims extracted on or after claim_contract.yaml knowledge_level.required_from."
+      "description": "Biolink knowledge_level, restricted to the values we use. Dirk sets it per claim from the wording; no default by evidence_type."
     },
     "organism": {
       "type": [

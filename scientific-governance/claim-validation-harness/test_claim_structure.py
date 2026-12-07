@@ -148,8 +148,10 @@ def test_the_new_required_fields(tmp_path, missing):
     assert not ok and any(missing in m for m in msgs)
 
 
-def test_knowledge_level_is_not_required_by_the_schema():
-    assert "knowledge_level" not in SCHEMA["required"]
+def test_knowledge_level_is_required_by_the_schema(tmp_path):
+    assert "knowledge_level" in SCHEMA["required"]
+    ok, msgs = run({k: v for k, v in ACCEPTED.items() if k != "knowledge_level"}, tmp_path)
+    assert not ok and any("knowledge_level" in m for m in msgs)
 
 
 def test_an_empty_history_is_a_schema_error(tmp_path):
@@ -179,7 +181,7 @@ def test_dates_must_be_real_and_never_go_backwards():
     back = with_history(ACCEPTED, EXTRACT, ("accepted", "2026-11-16", "rey"))
     assert any("dated before" in m for m in cv.validate_curation_history(back, CONTRACT))
     bad = with_history(ACCEPTED, EXTRACT, ("accepted", "2026-02-30", "rey"))
-    assert any("not a valid YYYY-MM-DD" in m for m in cv.validate_curation_history(bad, CONTRACT))
+    assert any("real YYYY-MM-DD" in m for m in cv.validate_dates(bad))
     same_day = with_history(ACCEPTED, EXTRACT, ("accepted", "2026-11-17", "rey"))
     assert cv.validate_curation_history(same_day, CONTRACT) == []
 
@@ -342,43 +344,9 @@ def test_the_schema_lists_the_five_values(tmp_path):
         assert not ok and any(m.startswith("Schema:") for m in msgs), bad
 
 
-def late_claim(**kw):
-    c = copy.deepcopy(PENDING)
-    c["curation_history"][0]["date"] = CONTRACT["knowledge_level"]["required_from"]
-    c.update(kw)
-    return c
-
-
-def test_a_claim_extracted_on_or_after_the_cutoff_must_have_it(tmp_path):
-    c = late_claim()
-    del c["knowledge_level"]
-    assert any("knowledge_level is required" in m for m in cv.validate_knowledge_level(c, CONTRACT))
-    ok, msgs = run(c, tmp_path)
-    assert not ok
-    assert cv.validate_knowledge_level({**c, "knowledge_level": "not_provided"}, CONTRACT) == []
-
-
-def test_an_earlier_claim_without_it_only_gets_a_warn(tmp_path):
-    c = copy.deepcopy(ACCEPTED)
-    del c["knowledge_level"]
-    msgs = cv.validate_knowledge_level(c, CONTRACT)
-    assert len(msgs) == 1 and msgs[0].startswith("WARN:")
-    ok, full = run(c, tmp_path)
-    assert ok and any("knowledge_level not set" in m for m in full)
-
-
-def test_there_is_no_default_by_evidence_type():
-    assert not hasattr(cv, "default_knowledge_level")
-    assert "default" not in CONTRACT["knowledge_level"]
-
-
-def test_a_missing_or_malformed_cutoff_is_a_spec_error():
-    for bad in (None, {}, {"required_from": "soon"}):
-        contract = {k: v for k, v in CONTRACT.items() if k != "knowledge_level"}
-        if bad is not None:
-            contract["knowledge_level"] = bad
-        with pytest.raises(cv.SpecError):
-            cv.validate_knowledge_level(ACCEPTED, contract)
+def test_there_is_no_default_by_evidence_type_and_no_cutoff_any_more():
+    assert not hasattr(cv, "default_knowledge_level") and not hasattr(cv, "validate_knowledge_level")
+    assert "knowledge_level" not in CONTRACT
 
 
 # ============================================================================ identifiers and dates
@@ -457,8 +425,8 @@ def test_a_real_organism_with_vitro_in_the_text_is_fine():
 
 
 VARIANT = {"text": "c.2970_2972del", "reference_sequence": "not stated"}
-NORMALIZED = {**VARIANT, "genomic_hgvs": "NC_000017.11:g.31235639_31235641del",
-              "mane_c_hgvs": "NM_001042492.3:c.2970_2972del", "mane_p_hgvs": "NP_001035957.1:p.Met990del",
+NORMALIZED = {**VARIANT, "genomic_hgvs": "NC_000017.11:g.31229954_31229956del",
+              "mane_c_hgvs": "NM_001042492.3:c.2970_2972del", "mane_p_hgvs": "NP_001035957.1:p.Met992del",
               "tool": "VariantValidator", "tool_version": "3.0.1", "normalized_date": "2026-12-06"}
 
 
@@ -510,3 +478,35 @@ def test_strength_five_allows_only_the_clinical_and_in_vitro_terms_the_old_rubri
     assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000179", "evidence_strength": 5}, RUBRIC)
     assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000180", "evidence_strength": 5}, RUBRIC) == []
     assert cv.validate_rubric({**ACCEPTED, "evidence_type": "ECO:0000179", "evidence_strength": 4}, RUBRIC) == []
+
+
+# ===================================================================== calendar dates, source_year, null sources
+@pytest.mark.parametrize("claim", [
+    {"source_date": "2026-02-30"}, {"source_date": "2026-13-45"},
+    {"curation_history": [{"event": "extracted", "date": "2026-02-30", "agent": "dirk"}]},
+    {"literature_history": [{"event": "reinforced_by", "pmid": "PMID:34567890", "date": "2026-04-31"}]}])
+def test_every_date_must_be_a_real_calendar_date(claim, tmp_path):
+    c = {**copy.deepcopy(ACCEPTED), **claim}
+    assert len(cv.validate_dates(c)) == 1 and "real YYYY-MM-DD" in cv.validate_dates(c)[0]
+    ok, msgs = run(c, tmp_path)
+    assert not ok and any("real YYYY-MM-DD" in m for m in msgs)
+
+
+def test_real_dates_pass_and_a_leap_day_is_real():
+    assert cv.validate_dates({**ACCEPTED, "source_date": "2024-02-29"}) == []
+    assert cv.validate_dates(ACCEPTED) == []
+
+
+def test_source_year_must_equal_the_year_of_source_date(tmp_path):
+    assert cv.validate_source_year(ACCEPTED) == []
+    c = {**copy.deepcopy(ACCEPTED), "source_year": int(ACCEPTED["source_date"][:4]) + 1}
+    assert len(cv.validate_source_year(c)) == 1
+    ok, msgs = run(c, tmp_path)
+    assert not ok and any("source_year" in m for m in msgs)
+
+
+def test_a_claim_with_both_sources_null_fails_the_schema(tmp_path):
+    ok, msgs = run({**copy.deepcopy(ACCEPTED), "source_pmid": None, "source_doi": None}, tmp_path)
+    assert not ok and any(m.startswith("Schema:") for m in msgs)
+    assert not run({k: v for k, v in ACCEPTED.items() if k not in ("source_pmid", "source_doi")}, tmp_path)[0]
+    assert not run({**copy.deepcopy(ACCEPTED), "source_pmid": None}, tmp_path)[0]       # a null is not a source

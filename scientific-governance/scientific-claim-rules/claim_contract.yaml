@@ -167,7 +167,8 @@ source_tier:
   secondary_evidence_type: ECO:0000033
 
 # Evidence types: a closed list of eight ECO (Evidence and Conclusion Ontology) terms, DESIGN.md A6.
-# evidence_type is one string. These ids and labels are exact; the validator checks the pair.
+# evidence_type is one string. These ids and labels are exact. The validator checks that evidence_type is one of
+# these ids (and that the claim type allows it); scripts/identifier_lookups.py checks each id's label against ECO.
 evidence_types:
   "ECO:0000180": clinical study evidence
   "ECO:0000179": animal model system study evidence
@@ -204,11 +205,6 @@ agent_type:
   human_checked: manual_validation_of_automated_agent
   human_written: manual_agent
 
-# knowledge_level (Biolink, DESIGN.md A6): Dirk sets it per claim from the wording; there is no default.
-# Required only for claims extracted on or after `required_from`; earlier claims get a WARN until it is set.
-knowledge_level:
-  required_from: "2026-12-07"
-
 # Context fields (DESIGN.md A5). Each identifier needs its text; `in_vitro` is not an organism.
 context_pairs:
   organism: organism_id
@@ -223,7 +219,7 @@ variant_normalization:
 
 # Allowed predicates for semantic_triple.predicate.
 # AUTHORITATIVE LIST: edge_constraints.yaml predicate_mapping keys.
-# The validator checks against predicate_mapping (claim_validator.py line 165),
+# The validator checks against predicate_mapping in edge_constraints.yaml,
 # not this file. Do not duplicate the list here — it was removed in v2.5 to
 # prevent drift between two copies. See edge_constraints.yaml predicate_mapping
 # for the current set (14 predicates as of v2.2).
