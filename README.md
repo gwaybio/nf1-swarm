@@ -209,16 +209,16 @@ These are assigned by Dirk at extraction and may be revised by Rey at curation.
 
 | Strength | Label | Meaning | Allowed evidence types |
 |----------|-------|---------|----------------------|
-| **5** | Definitive | Scientific consensus — multiple independent replications, systematic review with meta-analysis, or foundational biochemical proof replicated across labs | `biochemical_proof`, `systematic_review`, `rct` |
-| **4** | Strong | Single well-powered RCT, multiple independent cohort studies, or replicated preclinical studies in validated models | `rct`, `cohort_study`, `systematic_review`, `preclinical_in_vivo` |
-| **3** | Moderate | Preclinical evidence in validated NF1 models, small but well-designed clinical studies, cross-validated computational predictions. Also: any claim extracted from abstract-only (no full text) is capped at 3 regardless of underlying evidence | `preclinical_in_vivo`, `preclinical_in_vitro`, `cohort_study`, `computational` |
-| **2** | Preliminary | Single small study, case reports, early-phase clinical observations, unvalidated computational predictions | `case_report`, `preclinical_in_vitro`, `computational`, `expert_opinion` |
-| **1** | Speculative | Expert opinion, theoretical framework, hypothesis not yet experimentally tested | `expert_opinion`, `computational` |
+| **5** | Definitive | Two or more independent studies showing the same result (independent replication), or foundational biochemical proof accepted as scientific consensus. Strength 5 depends on replication, not on evidence type | `ECO:0000180`, `ECO:0000181` |
+| **4** | Strong | Single well-powered clinical study, multiple independent cohort studies, or replicated preclinical studies in validated models | `ECO:0000180`, `ECO:0000181`, `ECO:0000179` |
+| **3** | Moderate | Preclinical evidence in validated NF1 models, small but well-designed clinical studies, or cross-validated computational predictions. Also: any claim extracted from abstract-only (no full text) is capped at 3 regardless of underlying evidence | `ECO:0000179`, `ECO:0000178`, `ECO:0000181`, `ECO:0000180`, `ECO:0007672`, `ECO:0000044` |
+| **2** | Preliminary | Single small study, case reports, early-phase clinical observations, or unvalidated computational predictions | `ECO:0000180`, `ECO:0000178`, `ECO:0000181`, `ECO:0007672`, `ECO:0000044`, `ECO:0000034`, `ECO:0000033` |
+| **1** | Speculative | Expert opinion, theoretical framework, single case report, or hypothesis not yet tested experimentally | `ECO:0000034`, `ECO:0000033`, `ECO:0007672`, `ECO:0000044` |
 
-**On `biochemical_proof`:** This evidence type measures mechanism directly — purified protein, direct assay, observed activity.
-It is not correlative.
-For molecular function claims (what does neurofibromin *do*?), biochemical proof is the gold standard and the only path to strength 5.
-Example: Xu et al. 1990 expressed the NF1 catalytic domain, added it to RAS-GTP, and directly measured GTP hydrolysis rate — that is biochemical proof.
+**On evidence types:** `evidence_type` is one of eight terms from the Evidence and Conclusion Ontology (ECO), listed with their labels in `claim_contract.yaml` (`evidence_types`).
+`ECO:0000178` is living cells, including cultured cells and yeast; `ECO:0000181` is a cell-free assay on purified components, such as the direct GTP hydrolysis measurement in Xu et al. 1990.
+`ECO:0000033` goes on a secondary claim only, and a secondary claim cannot be accepted.
+The rubric is guidance (`evidence_rubric.yaml`, version 2.0): a strength and type pairing that breaks it is reported as a WARN.
 
 **On convergent evidence:** `evidence_strength` reflects a single paper.
 As more supporting papers accumulate in `supporting_dois`, Stan computes a `confidence_score` (0–1) adjusted for publication bias, correlated evidence, and independence.
