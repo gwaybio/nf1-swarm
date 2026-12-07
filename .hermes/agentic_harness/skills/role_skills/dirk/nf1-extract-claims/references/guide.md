@@ -47,9 +47,9 @@ Every `[DIRK] Read:` issue says which type the paper is. They are handled differ
 | Type | What Dirk does | What Dirk does NOT do |
 |------|----------------|-----------------------|
 | **Primary research** (trial, cohort, case series, lab study, original data) | Extract falsifiable claims (workflow below) | |
-| **Review / guideline / GeneReviews / meta-analysis of other studies** | **Catalogue only**: list the primary papers it cites, grouped by topic, with resolved PMIDs and DOIs (`literature/cite_resolver.py`). Post the catalogue as a STATUS comment on the issue. | Write claim JSON. Nothing from a review goes in `claims/pending/`. |
+| **Review / guideline / GeneReviews / meta-analysis of other studies** | Extract claims as leads: a claim taken from a review stays in `claims/pending/` as a lead: `source_tier: secondary`, `evidence_type: ECO:0000033`, strength at most 2, and `cited_pmids` naming the primary paper (`PMID:...`), to be fact-checked against that paper later. Also list the primary papers it cites, with resolved PMIDs and DOIs (`literature/cite_resolver.py`), in a STATUS comment so they can be queued. | Accept or ground them: `accept_claim()` refuses a secondary claim, and Otto does not ground it. |
 
-Why: a review restates other people's findings. A claim extracted from it is second-hand, repeats a single primary result under several citations, and inflates apparent independent support. 110 claims extracted from two review articles had to be rejected for exactly this reason. The primary papers the review cites are where claims come from. If a primary paper is paywalled, say so in the catalogue; do not fall back to the review's summary of it.
+Why: a review restates other people's findings. A claim extracted from it is second-hand and must not count as independent support, so it is held as a lead (issue 132) and Rey confirms it once the primary paper is read. The primary papers the review cites are where accepted claims come from. If a primary paper is paywalled, say so in the catalogue; do not fall back to the review's summary of it.
 
 If you cannot tell which type a paper is, ask Graude through `message_agent` before extracting.
 

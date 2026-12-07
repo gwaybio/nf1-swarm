@@ -40,7 +40,7 @@ The validator enforces that subject and object node types (from `related_nodes` 
 | Gene used where Protein required (ACTIVATES/INHIBITS) | Change object to Protein CURIE (UniProt) — the claim describes protein function, the Gene CURIE was an extraction error. |
 | Gene CURIE labelled Mutation in `related_nodes` (C0026-type) | The triple is fine (GENE_ASSOCIATED_WITH_CONDITION accepts Gene); the label is wrong. Drop the entry if a Gene entry with the same CURIE exists, else relabel to Gene. A Mutation node needs a variant CURIE. |
 | Triple endpoint missing from `related_nodes`, or its label outside the predicate's `from`/`to` | Add the entry with the right label (Protein for a UniProt object). Dry-run before pushing: for each accepted claim with a triple, map `related_nodes` identifier -> labels; the endpoint CURIE must have exactly one label, in `edge_types[predicate].from/to`. |
-| Multi-object claim ("stimulates X AND Y") | Do NOT split if it is one experimental finding in one sentence. Keep the more disease-relevant object (human > yeast) in the triple; second object stays in `related_nodes` as context. Split only when the objects are truly independent findings. |
+| Multi-object claim ("stimulates X AND Y") | One context per claim: a sentence that covers two organisms or constructs is split into two claims at extraction (DESIGN.md A5); send an unsplit one back to Dirk. |
 
 ### Grounding failures
 
@@ -139,8 +139,8 @@ If Neo4j auth fails, do NOT hand-assign IDs. Report the blocker and wait for the
 When an accepted claim has a factual error (e.g., wrong number due to a published erratum), edit in place with an audit trail — no need to cycle through pending:
 
 1. Fix `claim_text` in the JSON.
-2. Add the correction source (e.g., the erratum as `PMID:...`) to `supporting_dois`.
-3. Append a dated CORRECTION note to `notes` with: what changed, the source, who verified.
+2. Do not add the erratum to `supporting_dois`: Stan counts that field as independent support, and an erratum is not.
+3. Append a dated CORRECTION note to `notes` with: what changed, the source (the erratum as `PMID:...`), who verified.
 4. Update the Neo4j Claim node (`claim_text` and `notes`) in the same commit.
 5. Commit as `fix(C####): <what changed> per <source>`.
 
