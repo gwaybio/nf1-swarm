@@ -213,7 +213,7 @@ These are assigned by Dirk at extraction and may be revised by Rey at curation.
 | **4** | Strong | Single well-powered clinical study, multiple independent cohort studies, or replicated preclinical studies in validated models | `ECO:0000180`, `ECO:0000181`, `ECO:0000179` |
 | **3** | Moderate | Preclinical evidence in validated NF1 models, small but well-designed clinical studies, or cross-validated computational predictions. Also: any claim extracted from abstract-only (no full text) is capped at 3 regardless of underlying evidence | `ECO:0000179`, `ECO:0000178`, `ECO:0000181`, `ECO:0000180`, `ECO:0007672`, `ECO:0000044` |
 | **2** | Preliminary | Single small study, case reports, early-phase clinical observations, or unvalidated computational predictions | `ECO:0000180`, `ECO:0000178`, `ECO:0000181`, `ECO:0007672`, `ECO:0000044`, `ECO:0000034`, `ECO:0000033` |
-| **1** | Speculative | Expert opinion, theoretical framework, single case report, or hypothesis not yet tested experimentally | `ECO:0000034`, `ECO:0000033`, `ECO:0007672`, `ECO:0000044` |
+| **1** | Speculative | Expert opinion, theoretical framework, or hypothesis not yet tested experimentally | `ECO:0000034`, `ECO:0000033`, `ECO:0007672`, `ECO:0000044` |
 
 **On evidence types:** `evidence_type` is one of eight terms from the Evidence and Conclusion Ontology (ECO), listed with their labels in `claim_contract.yaml` (`evidence_types`).
 `ECO:0000178` is living cells, including cultured cells and yeast; `ECO:0000181` is a cell-free assay on purified components, such as the direct GTP hydrolysis measurement in Xu et al. 1990.

@@ -38,7 +38,7 @@ The claim design has to let the graph populate, but the two are designed on thei
 
 A claim is one falsifiable statement taken from one paper, stored as a JSON file in `claims/pending/`, `claims/accepted/` or `claims/rejected/` according to its status.
 It is the source record.
-Required fields: `claim_text`, `claim_type`, `evidence_strength`, `evidence_type`, `extracted_by`, `extraction_date`, `status` (`claims/schema.json`).
+Required fields: `claim_text`, `claim_type`, `evidence_strength`, `evidence_type`, `status`, `curation_history`, `source_date`, `agent_type` (`claims/schema.json`).
 
 Fields by purpose:
 
@@ -47,9 +47,9 @@ Fields by purpose:
 | The statement | `claim_text`, `claim_type`, `source_quote` (verbatim, from the paper), `bel_notation` |
 | The source | `source_pmid`, `source_doi`, `source_title`, `source_year`, `source_date`, `source_tier` (primary or secondary), `cited_pmids`, `supporting_dois` |
 | The grounding | `semantic_triple` (optional), `related_nodes` |
-| Context | `organism`, `cell_line`, `cell_type`, `cell_type_id`, `tissue`, `tissue_id`, variant, genotype, construct, assay (A5) |
-| Evidence | `evidence_type`, `evidence_strength` (1–5, `evidence_rubric.yaml`), `confidence_score` (Stan), `independence_flags` |
-| Handling | `extracted_by` / `extraction_date`, `verified_by` / `verification_date`, `curated_by` / `curation_date`, `status`, `rejection_reason`, `rejection_class`, `resurrected_from` |
+| Context | `organism`, `cell_line`, `cell_type`, `tissue`, `genotype`, `construct`, `assay` as text, with `organism_id`, `cell_line_id`, `cell_type_id`, `tissue_id`, `genotype_id`, `assay_id`, and a `variant` object (A5) |
+| Evidence | `evidence_type` (ECO, A6), `evidence_strength` (1–5, `evidence_rubric.yaml`), `knowledge_level`, `agent_type`, `confidence_score` (Stan), `independence_flags` |
+| Handling | `curation_history`, `literature_history` (A4), `status`, `resurrected_from` |
 
 ## A2. The predicate says what the paper found; strength is a property — Decided
 
@@ -64,7 +64,7 @@ This matches the graphs we compared: Biolink and RTX-KG2 keep what a source says
 
 Each claim carries the date its source was published (`source_date`, with `source_year` for coarse filtering).
 This is the claim's primary clock: it answers "what was known by year X".
-As of 2026-12-06 `source_date` is set on 1 of 29 accepted claims; the rest carry `source_year` only and need a backfill from PubMed.
+`source_date` is set on every claim, from PubMed; the online date is used when the print date has no day, and `source_year` is the year of that date.
 
 ## A4. Claim history — Decided
 
@@ -100,8 +100,8 @@ Dirk appends it, because he is the one reading the later paper and has its PMID 
 He adds the entry to the older claim while he extracts the new one, and Rey confirms it when she curates the new claim.
 The validator has no rule against editing an accepted claim and checks each file on its own, so the edit passes like any other; git records every change, and no further check is added.
 He finds the older claim through the existing triple index; how well that works for claims without a triple has not been checked.
-The schema, contract and validator changes follow from this section and have not been made.
-The existing `extraction_date`, `verification_date` and `curation_date` fields would be replaced by `curation_history`; when, and what happens to existing claims, is decided at the backfill.
+The schema, contract and validator implement this section (PR #187, issue #186).
+`curation_history` replaces the old `extracted_by`, `verified_by`, `curated_by` and date fields; the backfill rebuilt it for every existing claim from those fields (`scripts/backfill/`).
 
 ### Rejection classification — carried over
 
@@ -242,20 +242,22 @@ How such a claim is written to the graph is decided separately, outside the clai
 
 As of 2026-12-06, 9 of 29 accepted claims have no triple: seven selumetinib phase 2 outcome measures (C0011, C0013 to C0018), the yeast complementation experiment C0031 and the Legius diagnostic criteria C0036.
 156 of 161 pending claims have no triple yet because they have not been grounded.
-The `graph_representation` field and the contract rule that ties it to the triple are removed; the schema, contract, validator and Kim's writer follow from this and have not been changed.
+The `graph_representation` field and the contract rule that ties it to the triple are removed from the schema, contract, validator and Kim's skill (PR #187).
 
 ## A8. Current claim counts
 
-As of 2026-12-06: 224 claim files (29 accepted, 161 pending, 34 rejected).
-All pass the validator.
+As of 2026-12-07: 227 claim files (29 accepted, 164 pending, 34 rejected).
+Three are new from splits (`pending_f62915c2`, `pending_0080c706`, `pending_725863e5`).
 
 ## A9. Work that follows from Part A
 
-Nothing below has been started.
+This work is done in PR #187 (issue #186), in four steps and a set of claim judgments.
 
-- **Spec and validator:** `claims/schema.json`, `claim_contract.yaml`, `evidence_rubric.yaml` and the validator change for the history sections, the context fields, `knowledge_level`, `agent_type`, ECO evidence types and PMID/DOI identifiers, and lose `graph_representation`.
+- **Spec and validator:** `claims/schema.json`, `claim_contract.yaml`, `evidence_rubric.yaml` and the validator carry the history sections, the context fields, `knowledge_level`, `agent_type`, ECO evidence types and PMID/DOI identifiers, and have no `graph_representation`.
 - **Skills:** Dirk records context text, `knowledge_level` and history; Otto grounds the context identifiers and the ECO terms; Archie checks them at verification.
-- **Backfill, after the spec is settled:** `source_date` on 28 accepted claims, `curation_history` from the existing date fields, ECO terms in place of the nine old words, `knowledge_level` and `agent_type` on all claims, context on the claims whose text names an organism or construct, the split of C0032, and removal of `graph_representation`.
+- **Tooling:** `scripts/variant_normalizer.py` and `scripts/identifier_lookups.py`.
+- **Backfill:** `scripts/backfill/` rebuilt the history, `source_date`, `agent_type`, ECO terms, identifiers and organism text for every claim; Dirk then set `knowledge_level` on all claims and the evidence type and context where the text needed a judgment, and split C0032 and `pending_9f1fe472`.
+- **Review-derived claims:** 104 pending claims from the two review papers are secondary leads (issue #132), capped at strength 2 until they are checked against the cited primary paper.
 
 ---
 
