@@ -6,7 +6,7 @@ run_backfill(). run_backfill:
     key outside the script's declared `touches` set (a script cannot change anything else by accident);
   * prints, per field, how many claims carry the field before and after;
   * with --apply writes the changed claims (the same indent=2 JSON the files already use);
-  * writes scripts/backfill/reports/<name>.json: the changed files and the notes (items nothing here may
+  * writes scripts/backfill/reports/<name>.json (not kept in git): the changed files and the notes (items nothing here may
     decide: they are for Dirk or Rey).
 A transform never invents a value: when the data does not give one it leaves the field alone and adds a note.
 """
