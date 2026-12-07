@@ -34,10 +34,6 @@ C0004, C0005, C0006, C0007, C0008, C0032, C0035, pending_057165c4, pending_0b128
 
 pending_7110ab01, pending_ad37ced7
 
-## for Rey or Dirk: source_year differs from the year of the PubMed source_date (source_year not changed) (10)
-
-pending_0d2d7f53, pending_21d44555, pending_2d8fe0c7, pending_32325101, pending_5b009565, pending_8311cb6e, pending_8cee5b41, pending_9d00dde1, pending_bbb3b414, pending_e77ba915
-
 ## for Rey: curation values with no event (pending claim) (1)
 
 pending_cb77579e

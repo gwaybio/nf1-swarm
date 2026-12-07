@@ -23,6 +23,8 @@ def main():
     by = defaultdict(set)
     for r in reports.values():
         for n in r["notes"]:
+            if n["field"] == "source_year":
+                continue   # settled by backfill_source_year: source_year now follows source_date
             msg = n["message"]
             if n["field"] == "evidence_type":
                 key = ("evidence_type: preclinical_in_vitro (ECO:0000178 or 0000181 by assay)" if "preclinical_in_vitro" in msg else
