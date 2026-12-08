@@ -51,8 +51,9 @@ YEAST = {"NCBIGene:852437", "NCBIGene:854073", "NCBIGene:855625"}  # no hgnc_id,
 
 
 def q(s):
-    # no semicolons in strings or comments: bootstrap.py splits on them
-    return "'" + str(s).replace("\\", "\\\\").replace("'", "\\'").replace(";", ",").replace("\n", " ") + "'"
+    # no literal semicolons in strings or comments, bootstrap.py splits on every one. A semicolon inside a value is written as the
+    # Cypher escape \u003B, which Neo4j turns back into a semicolon, so the stored text equals the claim file (it used to become a comma).
+    return "'" + str(s).replace("\\", "\\\\").replace("'", "\\'").replace(";", "\\u003B").replace("\n", " ") + "'"
 
 
 def node(label, curie):
@@ -104,7 +105,7 @@ def claim_only_statements(c):
         if n and (n[0], n[2]) not in seen:
             seen.add((n[0], n[2]))
             nodes.append(n)
-    out = [f"MATCH {cm}\nSET c.graph_representation = 'claim_only', c.result_polarity = 'positive',\n"
+    out = [f"MATCH {cm}\nSET c.result_polarity = 'positive',\n"
            "    c.subject = null, c.subject_id = null, c.predicate = null, c.object = null, c.object_id = null",
            f"MATCH {cm}-[h:HAS_SUBJECT]->()\nDELETE h"]
     keep = " AND ".join(f"NOT {test(n, 'n')}" for n in nodes)
@@ -121,19 +122,52 @@ def claim_only_statements(c):
     return out
 
 
-def main(out, claims_dir, only, check, title="", delete_empty=()):
+def curated_by(c):
+    """The curator is the agent of the latest accepted event in curation_history (the claim has no top-level field)."""
+    ev = [e for e in c.get("curation_history", []) if e["event"] == "accepted"]
+    if not ev:
+        raise SystemExit(f"{c['claim_id']}: no accepted event in curation_history")
+    return ev[-1]["agent"]
+
+
+def field_statement(c):
+    """The Claim-node fields the writer guide sets from a claim file (not the triple, which has its own statement)."""
+    return (f"MATCH (c:Claim {{claim_id: {q(c['claim_id'])}, status: 'accepted'}})\n"
+            f"SET c.claim_text = {q(c['claim_text'])}, c.evidence_strength = {int(c['evidence_strength'])},\n"
+            f"    c.claim_type = {q(c['claim_type'])}, c.evidence_type = {q(c['evidence_type'])}, c.curated_by = {q(curated_by(c))}")
+
+
+def removal_statements(cid):
+    """A claim that is no longer accepted leaves the graph: it comes off every direct edge, an edge it EMPTIED is deleted,
+    then the Claim node goes with all its links (EXTRACTED_FROM, HAS_SUBJECT, HAS_OBJECT, ABOUT). Only edges this removal
+    emptied are deleted, and never an edge carrying a seed property (source or approval_date), so a seed edge is kept
+    even if it also carried the claim. Entity and Publication nodes are never deleted."""
+    return [f"MATCH (c:Claim {{claim_id: {q(cid)}}})\nMATCH ()-[old]->()\nWHERE c.claim_id IN coalesce(old.claim_ids, [])\n"
+            "SET old.claim_ids = [x IN old.claim_ids WHERE x <> c.claim_id]\nWITH old\nSET old.n_claims = size(old.claim_ids)\n"
+            "WITH old\nWHERE old.n_claims = 0 AND old.source IS NULL AND old.approval_date IS NULL\nDELETE old",
+            f"MATCH (c:Claim {{claim_id: {q(cid)}}})\nDETACH DELETE c"]
+
+
+def main(out, claims_dir, only, check, title="", delete_empty=(), reconcile=False, remove=()):
     spec = yaml.safe_load(SPEC.read_text())
     edge_types = spec["edge_types"]
     stmts, report, created, skipped = [], [], set(), []
     types = ", ".join(q(t) for t in CHANGED_V21)
 
-    if not only:
+    if reconcile:
+        # claims that are no longer accepted. Refuse an id that is still accepted, that would delete live data.
+        still = [cid for cid in remove if (Path(claims_dir) / f"{cid}.json").exists()]
+        if still:
+            raise SystemExit(f"--remove-claims {still} are still in {claims_dir}")
+        for cid in remove:
+            stmts += removal_statements(cid)
+    if not only and not reconcile:
         # 1. every coalesced edge, and every edge of a changed-mapping type, gets the default polarity
         stmts.append(
             f"MATCH ()-[r]->()\nWHERE (r.claim_ids IS NOT NULL OR type(r) IN [{types}]) AND r.result_polarity IS NULL\n"
             "SET r.result_polarity = 'positive'")
-    # every accepted Claim node carries graph_representation (default direct_edge), claim_only claims override below
-    stmts.append("MATCH (c:Claim {status: 'accepted'})\nWHERE c.graph_representation IS NULL\nSET c.graph_representation = 'direct_edge'")
+    # graph_representation is retired (DESIGN.md A7): a claim is claim-only when its semantic_triple is null, nothing is
+    # stamped on the node, and a reconcile run removes the property from every Claim node (end of main).
 
     for f in sorted(glob.glob(str(Path(claims_dir) / "*.json"))):
         c = json.load(open(f))
@@ -142,6 +176,8 @@ def main(out, claims_dir, only, check, title="", delete_empty=()):
         if c["status"] != "accepted":
             raise SystemExit(f"{c['claim_id']} is in the claims folder but status is {c['status']}")
         cid, t = c["claim_id"], c["semantic_triple"]
+        if reconcile:
+            stmts.append(field_statement(c))
         for r in c["related_nodes"] + ([{"identifier": t["object_id"]}] if t else []):
             if r["identifier"] in CREATE_NODES and r["identifier"] not in created:
                 lab, key, val, cprop, cval = CREATE_NODES[r["identifier"]]
@@ -203,12 +239,26 @@ def main(out, claims_dir, only, check, title="", delete_empty=()):
         stmts.append(f"MATCH ()-[r:{t}]->()\nWHERE coalesce(size(r.claim_ids), 0) = 0\nDELETE r")
 
     # 3. Biolink fields on every edge of a type whose mapping changed in v2.1, including seed edges
-    for pred in ([] if only else CHANGED_V21):
+    for pred in ([] if only or reconcile else CHANGED_V21):
         bio, qual = mapping(spec, pred)
         stmts.append(f"MATCH ()-[r:{pred}]->()\nSET r.biolink_predicate = {q(bio)}\nSET r += {cypher_map(qual)}")
 
+    if reconcile:
+        stmts.append("MATCH (c:Claim)\nWHERE c.graph_representation IS NOT NULL\nREMOVE c.graph_representation")
     num = Path(out).name[:3]
-    if delete_empty:
+    if reconcile:
+        hdr = (f"// Migration {num}: {title or 'reconcile the graph with claims/accepted after the claim structure rework (issue 186, PR 187)'}\n"
+               "// GENERATED by scripts/generate_graph_backfill.py --reconcile from the claim files - regenerate, do not hand edit.\n"
+               "// Idempotent. One reconciling migration, not per-field patches. Per accepted claim: the Claim fields the writer guide sets\n"
+               "// (claim_text, evidence_strength, claim_type, evidence_type as the ECO id, curated_by), the flattened triple, HAS_SUBJECT and\n"
+               "// HAS_OBJECT matching the current claim, the claim off any direct edge that is not its current one, and the polarity-keyed edge.\n"
+               "// A claim with no semantic_triple is written claim-only (HAS_OBJECT to its related nodes, no direct edge).\n"
+               "// Claims " + ", ".join(remove) + " are no longer accepted: they come off every edge, an edge they emptied is deleted (never an edge\n"
+               "// with a source or approval_date), and the Claim node is deleted with its links. Entity and Publication nodes stay.\n"
+               "// The graph_representation property is removed from every Claim node. ABOUT edges of surviving claims are left alone.\n"
+               "// Nodes are only ever CREATED where the generator lists them (CREATE_NODES). Every other link is a MATCH.\n"
+               + "".join(f"// NOT IN GRAPH, link skipped: {c_} {l_} {i_}\n" for c_, l_, i_ in skipped) + "\n")
+    elif delete_empty:
         leave_line = ("// A claim that is no longer on a direct edge is removed from it. Edges of the retired type(s) " + ", ".join(delete_empty)
                       + " left with no claim_ids are then DELETED (explicit, --delete-empty-edges).\n"
                       "// Any other emptied edge is KEPT with n_claims 0, it may be a seed edge.\n")
@@ -219,7 +269,9 @@ def main(out, claims_dir, only, check, title="", delete_empty=()):
     cleanup_line = ("// --delete-empty-edges " + ",".join(delete_empty) + ": after the claim statements, every edge of that type with no claim_ids is DELETED\n"
                     "// (explicit, the claim path alone would keep it at n_claims 0). This overrides any 'kept with n_claims 0' remark above for that type.\n"
                     if delete_empty else "")
-    if only and title:
+    if reconcile:
+        pass   # the reconcile header was built above
+    elif only and title:
         hdr = (f"// Migration {num}: {title}\n"
                f"// GENERATED by scripts/generate_graph_backfill.py --only {','.join(sorted(only))} from the claim files - regenerate, do not hand edit.\n"
                "// Idempotent. Touches only the listed Claim nodes and only while their status is accepted. ABOUT edges are left alone.\n"
@@ -236,7 +288,7 @@ def main(out, claims_dir, only, check, title="", delete_empty=()):
             "// polarity-keyed edge.\n"
             "// claim_only claims: semantic_triple is null, so the Claim keeps HAS_OBJECT links to each related node, loses HAS_SUBJECT\n"
             "// and its flattened triple properties, is removed from every direct edge, and gets no direct edge.\n"
-            "// graph_representation direct_edge is stamped on every accepted Claim that has none. ABOUT edges are left alone.\n"
+            "// ABOUT edges are left alone.\n"
             + cleanup_line + "\n")
     else:
         hdr = (
@@ -269,7 +321,10 @@ if __name__ == "__main__":
     ap.add_argument("--only", default="", help="comma separated claim ids")
     ap.add_argument("--title", default="", help="header line for a targeted migration (default: the 010 SPRINT wording)")
     ap.add_argument("--delete-empty-edges", default="", help="comma separated relationship types: after the claim statements delete every edge of that type that has no claim_ids")
+    ap.add_argument("--reconcile", action="store_true", help="one reconciling migration for every accepted claim file (pair with --remove-claims)")
+    ap.add_argument("--remove-claims", default="", help="comma separated claim ids that are no longer accepted: removed from the graph (refused if the claim file is still in --claims-dir)")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     main(a.out, a.claims_dir, {x for x in a.only.split(",") if x}, a.check, a.title,
-         tuple(x for x in a.delete_empty_edges.split(",") if x))
+         tuple(x for x in a.delete_empty_edges.split(",") if x), a.reconcile,
+         tuple(x for x in a.remove_claims.split(",") if x))
