@@ -132,8 +132,12 @@ def main(out, claims_dir, only, check, title="", delete_empty=()):
         stmts.append(
             f"MATCH ()-[r]->()\nWHERE (r.claim_ids IS NOT NULL OR type(r) IN [{types}]) AND r.result_polarity IS NULL\n"
             "SET r.result_polarity = 'positive'")
-    # every accepted Claim node carries graph_representation (default direct_edge), claim_only claims override below
-    stmts.append("MATCH (c:Claim {status: 'accepted'})\nWHERE c.graph_representation IS NULL\nSET c.graph_representation = 'direct_edge'")
+    # every accepted Claim node carries graph_representation (default direct_edge), claim_only claims override below.
+    # A full run backfills every accepted claim. A targeted --only run is limited to the listed claims, because its
+    # header promises it touches only those (the global form was in migrations 010, 011 and 012, a no-op there
+    # because every accepted claim already had the property, but those files are applied and stay as they are).
+    only_filter = f" AND c.claim_id IN [{', '.join(q(x) for x in sorted(only))}]" if only else ""
+    stmts.append(f"MATCH (c:Claim {{status: 'accepted'}})\nWHERE c.graph_representation IS NULL{only_filter}\nSET c.graph_representation = 'direct_edge'")
 
     for f in sorted(glob.glob(str(Path(claims_dir) / "*.json"))):
         c = json.load(open(f))
