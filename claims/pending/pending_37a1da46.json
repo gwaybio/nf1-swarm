@@ -18,18 +18,40 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001642",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1785321 HTML (Am J Hum Genet 2007 Jan;80(1):140-151; Epub 2006-12-08); Erratum check: no ErratumIn on PMID:17160901. Paper writes c.2970-2972delAAT (and c.2970-2972 delAAT / p.990delM / delta-Met991) without stating a reference sequence. Table 2: 4/47 vs 25/2,332 in Lin et al. 2000 (PMID:11078559; one-tailed Z-test P < .0001). Assigned strength 2 because 3 of 4 cases (E3, E4, E5) clustered in family E (previously reported with NF1-Noonan syndrome phenotype, Stevenson et al. 2006 PMID:16542390) and the 4th case (N1) was originally referred with Watson syndrome (Castle et al. 2003 PMID:14569132).",
+  "notes": "Full text read from PMC1785321 HTML (Am J Hum Genet 2007 Jan;80(1):140-151; Epub 2006-12-08); Erratum check: no ErratumIn on PMID:17160901. Paper writes c.2970-2972delAAT (and c.2970-2972 delAAT / p.990delM / delta-Met991) without stating a reference sequence. Table 2: 4/47 vs 25/2,332 in Lin et al. 2000 (PMID:11078559; one-tailed Z-test P < .0001). Assigned strength 2 because 3 of 4 cases (E3, E4, E5) clustered in family E (previously reported with NF1-Noonan syndrome phenotype, Stevenson et al. 2006 PMID:16542390) and the 4th case (N1) was originally referred with Watson syndrome (Castle et al. 2003 PMID:14569132). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — comparative variant-cohort statistical excess finding [4/47 vs historical NF1 cohort], confounded by familial clustering of 3/4 cases in one family; no Biolink predicate expresses variant-cohort comparative excess relative to typical NF1). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), HP:0001642 (Pulmonic stenosis; HPO synonym 'Pulmonary stenosis', SRI NN clique leader MONDO:0009938); organism_id=NCBITaxon:9606 (Homo sapiens); clinical questionnaire + Z-test assay left without assay_id. Variant normalization: refused by variant_normalizer.py because reference_sequence is 'not stated' (bare c. notation is not normalized without a stated transcript). RTX-KG2c check: NCBIGene:4763 -> HP:0001642 has 1 edge (biolink:gene_associated_with_condition, 2 sources); MONDO:0018975 -> HP:0001642 returned 0 direct edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HP 2026-09-01, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, accessed 2026-12-10); UniProtKB REST API (P21359, accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "clinical questionnaire and Z-test for proportions against historical NF1 cohort",
   "variant": {
     "text": "c.2970-2972delAAT",

@@ -18,18 +18,45 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1785321 HTML (Am J Hum Genet 2007 Jan;80(1):140-151; Epub 2006-12-08); Erratum check: no ErratumIn on PMID:17160901. Paper writes c.2970-2972delAAT (and c.2970-2972 delAAT / p.990delM / delta-Met991) without stating a reference sequence. Table 2 compares major external plexiform neurofibromas in patients aged >=10 years: 0/41 in this cohort vs 7/115 in the Welsh NF1 cohort (Huson et al. 1988, PMID:3145091; one-tailed Z-test P = .0000). Caveat: asymptomatic internal plexiform neurofibromas could not be excluded because no body or spinal imaging was undertaken.",
+  "notes": "Full text read from PMC1785321 HTML (Am J Hum Genet 2007 Jan;80(1):140-151; Epub 2006-12-08); Erratum check: no ErratumIn on PMID:17160901. Paper writes c.2970-2972delAAT (and c.2970-2972 delAAT / p.990delM / delta-Met991) without stating a reference sequence. Table 2 compares major external plexiform neurofibromas in patients aged >=10 years: 0/41 in this cohort vs 7/115 in the Welsh NF1 cohort (Huson et al. 1988, PMID:3145091; one-tailed Z-test P = .0000). Caveat: asymptomatic internal plexiform neurofibromas could not be excluded because no body or spinal imaging was undertaken. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — variant-specific absence of clinically obvious plexiform neurofibromas in 47 NF1 c.2970-2972delAAT carriers; no normalized Mutation CURIE exists without a stated reference sequence, and a negative gene-level triple on NCBIGene:4763 would falsely contradict NF1's association with plexiform neurofibroma). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma; SRI NN clique leader MONDO:0003304); organism_id=NCBITaxon:9606 (Homo sapiens); composite clinical/mutation-analysis assay left without assay_id. Variant normalization: refused by variant_normalizer.py because reference_sequence is 'not stated' (bare c. notation is not normalized without a stated transcript). RTX-KG2c check: NCBIGene:4763 -> MONDO:0003304 / HP:0009732 has 4 edges (2 biolink:gene_associated_with_condition [PMIDs: 34050829, 20179923, 36139671], biolink:related_to [PMIDs: 10459349, 12448243, 16509508], biolink:affects); NCBIGene:4763 -> MONDO:0018975 returned 0 direct edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HP 2026-09-01, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, accessed 2026-12-10); UniProtKB REST API (P21359, accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "clinical examination and NF1 mutation analysis",
   "variant": {
     "text": "c.2970-2972delAAT",
