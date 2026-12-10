@@ -11,17 +11,50 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005023",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004953",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "Among women with NF1 diagnosed with breast cancer who had available tissue pathology (3 of 4 cases), all three tumors were of ductal origin, comprising two ductal carcinomas in situ and one invasive ductal carcinoma.",
@@ -30,6 +63,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "assay": "histopathologic tissue diagnosis",
+  "assay_id": "OBI:0002564",
   "source_quote": "The tissue diagnosis for three of the four women was available. All showed a ductal origin with two being ductal carcinoma in situ and one being invasive ductal carcinoma (Table III).",
-  "notes": "Full text PMC3507419 (Results, Table III); no ErratumIn on PMID:23165953. Table III details: Patient 1 unknown pathology (diagnosed at outside hospital before JHCNC intake); Patient 2 invasive ductal carcinoma, grade 1 (outside hospital, before intake); Patient 3 ductal carcinoma in situ, grade 3 (JHH, after intake); Patient 4 ductal carcinoma in situ with comedo necrosis (JHH, after intake). Strength 2 reflecting small case series (n=3 with available tissue diagnosis)."
+  "notes": "Full text PMC3507419 (Results, Table III); no ErratumIn on PMID:23165953. Table III details: Patient 1 unknown pathology (diagnosed at outside hospital before JHCNC intake); Patient 2 invasive ductal carcinoma, grade 1 (outside hospital, before intake); Patient 3 ductal carcinoma in situ, grade 3 (JHH, after intake); Patient 4 ductal carcinoma in situ with comedo necrosis (JHH, after intake). Strength 2 reflecting small case series (n=3 with available tissue diagnosis). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — descriptive multi-subtype histopathology breakdown [3/3 ductal: 2 DCIS, 1 invasive ductal carcinoma] in n=3 NF1 breast cancer cases; no faithful Biolink predicate; cf. C0102). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0007254 (breast cancer), MONDO:0005023 (ductal breast carcinoma in situ), MONDO:0004953 (invasive ductal breast carcinoma), HP:0003002 (Breast carcinoma; SRI Node Normalizer clique MONDO:0004989). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), assay_id=OBI:0002564 (histopathology assay). RTX-KG2c PloverDB check (2026-12-10): 0 edges for MONDO:0018975 -> MONDO:0007254, MONDO:0005023, MONDO:0004953, MONDO:0004989, or HP:0003002 (gene-level context for Stan: NCBIGene:4763 -> MONDO:0007254 has 10 biolink:gene_associated_with_condition edges across 127 PMIDs and NCBIGene:4763 -> HP:0003002 has 7 across 93 PMIDs, none citing PMID:23165953). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10)."
 }
