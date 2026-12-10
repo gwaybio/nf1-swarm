@@ -18,18 +18,35 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "same_cohort: Finnish NF Registry (n=1,471 in Uusitalo 2015 PMID:25354145), overlapping Uusitalo et al. 2016 (PMID:26926675) and Uusitalo et al. 2017 (PMID:27931045)"
   ],
-  "notes": "Full text from locally supplied PDF (J Invest Dermatol 2015;135:904–906; print pubdate 2015 Mar has no day, accepted article preview online 2014-10-29 -> source_date 2014-10-29 and source_year 2014 per DESIGN.md A3; published online 2014-12-04). Finnish total-population cohort (pop. 5.4M): 1,471 confirmed NF1 patients ascertained via electronic hospital registers across all Finnish secondary/tertiary centers since 1987 (plus 209 suspected NF1; 90 NF2 omitted as out of NF1 scope). Erratum check: no ErratumIn on PMID:25354145. Table 1 ('The SMR for deaths of individuals with NF1 for selected medical conditions of 214 deaths in 1987–2012', columns: Condition | ICD codes | Gender | Observed | Expected | SMR (95% CI); expected deaths computed from Statistics Finland sex-, age-, and calendar period–specific rates). Malignant neoplasms accounted for 102 of 214 (47.7%) NF1 deaths in 1987–2012.",
-  "organism": "human"
+  "notes": "Full text from locally supplied PDF (J Invest Dermatol 2015;135:904–906; print pubdate 2015 Mar has no day, accepted article preview online 2014-10-29 -> source_date 2014-10-29 and source_year 2014 per DESIGN.md A3; published online 2014-12-04). Finnish total-population cohort (pop. 5.4M): 1,471 confirmed NF1 patients ascertained via electronic hospital registers across all Finnish secondary/tertiary centers since 1987 (plus 209 suspected NF1; 90 NF2 omitted as out of NF1 scope). Erratum check: no ErratumIn on PMID:25354145. Table 1 ('The SMR for deaths of individuals with NF1 for selected medical conditions of 214 deaths in 1987–2012', columns: Condition | ICD codes | Gender | Observed | Expected | SMR (95% CI); expected deaths computed from Statistics Finland sex-, age-, and calendar period–specific rates). Malignant neoplasms accounted for 102 of 214 (47.7%) NF1 deaths in 1987–2012. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — cause-specific malignant neoplasm mortality SMR [overall SMR 6.14; males 5.45, females 6.81]; no Disease->Disease or mortality-ratio predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004992 (cancer; exact synonym 'malignant neoplasm (disease)', covering Table 1 ICD-10 C00–C97 malignant neoplasms). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 clinical/causal Disease-Disease edges for MONDO:0018975 <-> MONDO:0004992 (5 ontology mapping/hierarchy edges with 0 PMIDs: exact_match/close_match/subclass_of); at gene level, NCBIGene:4763 -> MONDO:0004992 has 460 edges (411 biolink:gene_associated_with_condition, 29 related_to, 12 affects, 3 causes, 2 predisposes_to_condition, 1 biomarker_for, 1 close_match, 1 has_part; 2,425 unique PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606"
 }
