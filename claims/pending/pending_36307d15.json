@@ -18,18 +18,56 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0030",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 714 col 2 and Fig. 3b-c: in HeLa cells, D1 immunoprecipitation + G1 immunoblotting detects NF1 GRP at Mr ~250,000 (250K). The paper also notes unpublished data (D. Marchuk and F.C.) finding no evidence for disruption of the NF1 coding sequence in ST 88-14, although ST 88-14 came from a tumor with a 17q11.2 translocation and no normal chr17 (Fletcher et al. 1991, ref. 14, PMID:1988828).",
+  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 714 col 2 and Fig. 3b-c: in HeLa cells, D1 immunoprecipitation + G1 immunoblotting detects NF1 GRP at Mr ~250,000 (250K). The paper also notes unpublished data (D. Marchuk and F.C.) finding no evidence for disruption of the NF1 coding sequence in ST 88-14, although ST 88-14 came from a tumor with a 17q11.2 translocation and no normal chr17 (Fletcher et al. 1991, ref. 14, PMID:1988828). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — quantitative protein expression observation: full-length ~250 kDa neurofibromin in ST 88-14 is ~2% of HeLa levels; no predicate in edge_constraints.yaml encodes cell-line protein abundance). Entities: UniProtKB:P21359 (neurofibromin), NCBIGene:4763 (NF1, HGNC:7765), CVCL_8916 (ST88-14), CVCL_0030 (HeLa comparator), MONDO:0017827 (MPNST), MONDO:0018975 (NF1); organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8916; composite IP+immunoblotting assay left without assay_id. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST 88-14",
+  "cell_line_id": "CVCL_8916",
   "assay": "D1 anti-NF1 C-terminus immunoprecipitation (5x10^7 ST 88-14 cells vs 10^7 HeLa cells) followed by G1 anti-NF1 catalytic-domain (residues 1,070-1,087) immunoblotting with 5x longer exposure (Fig. 3b,c)"
 }

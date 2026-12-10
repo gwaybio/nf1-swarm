@@ -18,18 +18,56 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 715 col 2 and Abstract (p. 713 col 1): directly refutes the alternative hypothesis that NF1 GRP is an essential downstream effector of a growth-inhibitory p21ras signal in Schwann-lineage tumor cells, supporting the model that NF1 acts upstream of Ras as a tumor suppressor.",
+  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 715 col 2 and Abstract (p. 713 col 1): directly refutes the alternative hypothesis that NF1 GRP is an essential downstream effector of a growth-inhibitory p21ras signal in Schwann-lineage tumor cells, supporting the model that NF1 acts upstream of Ras as a tumor suppressor. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — epistasis refutation concluding that neurofibromin is not an essential downstream effector of a growth-inhibitory p21ras signal in ST 88-14; no Biolink predicate in edge_constraints.yaml encodes non-essentiality as a downstream signaling effector). Entities: UniProtKB:P21359 (neurofibromin), NCBIGene:4763 (NF1, HGNC:7765), GO:0007265 (Ras protein signal transduction), CVCL_8916 (ST88-14), MONDO:0017827 (MPNST), MONDO:0018975 (NF1); organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8916; composite microinjection+immunoblot assay left without assay_id. RTX-KG2c check: UniProtKB:P21359 -> GO:0007265 has 2 edges (biolink:related_to, biolink:has_participant; 2 sources each). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST 88-14",
+  "cell_line_id": "CVCL_8916",
   "assay": "Microinjection of 1 mg/ml Y13-259 anti-p21ras monoclonal antibody vs control immunoglobulin in ST 88-14 cells with time-lapse video recording of mitoses (Fig. 4) combined with NF1 GRP immunoblot showing ~2% residual expression (Fig. 3c)"
 }

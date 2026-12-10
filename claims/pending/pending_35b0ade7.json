@@ -18,18 +18,65 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1B47",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_IU70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 713 col 2 and Fig. 1b: tested across three human NF1 neurofibrosarcoma cell lines (NF 90-8, NF 88-3, ST 88-14); GTP proportion dropped markedly upon incubation with recombinant NF1 catalytic domain, similar to wild-type endogenous p21ras from PHA-activated human T-lymphoblasts. Reinforces Xu et al. 1990 (PMID:2121369, C0032) on human p21ras GTPase stimulation by the NF1 catalytic domain.",
+  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 713 col 2 and Fig. 1b: tested across three human NF1 neurofibrosarcoma cell lines (NF 90-8, NF 88-3, ST 88-14); GTP proportion dropped markedly upon incubation with recombinant NF1 catalytic domain, similar to wild-type endogenous p21ras from PHA-activated human T-lymphoblasts. Reinforces Xu et al. 1990 (PMID:2121369, C0032) on human p21ras GTPase stimulation by the NF1 catalytic domain. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — in vitro sensitivity test showing endogenous tumor-derived pan-p21ras [Y13-259 IP across NF 90-8, NF 88-3, ST 88-14] responds to recombinant NF1 catalytic domain, ruling out GAP-insensitive activating Ras mutations; Y13-259 immunoprecipitates pan-Ras [HRAS/KRAS/NRAS] rather than a single protein CURIE, so no Protein->Protein triple is asserted). Entities: UniProtKB:P21359 (neurofibromin), NCBIGene:4763 (NF1, HGNC:7765), GO:0007265 (Ras protein signal transduction), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), CVCL_1B47 (NF90-8), CVCL_IU70 (ST88-3 / NF 88-3), CVCL_8916 (ST88-14); organism_id=NCBITaxon:9606 (Homo sapiens); composite IP+in-vitro GTP hydrolysis assay left without assay_id. RTX-KG2c check: UniProtKB:P21359 -> GO:0007265 has 2 edges (biolink:related_to, biolink:has_participant; 2 sources each); UniProtKB:P21359 -> UniProtKB:P01112 has 2 edges (biolink:physically_interacts_with PMID:26635368, biolink:colocalizes_with PMID:30194290; 2 sources each). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "construct": "bacterially expressed human NF1 catalytic domain in pGEX-2T",
   "assay": "In vitro GTP hydrolysis assay on washed Y13-259 p21ras immunoprecipitates exposed to 20 ug/ml purified recombinant NF1 catalytic domain for 100 min at 30 C (Fig. 1b, mean of three experiments)"
 }

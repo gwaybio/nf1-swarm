@@ -18,18 +18,42 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "ACTIVATES",
+    "object": "HRAS",
+    "object_id": "UniProtKB:P01112"
+  },
+  "bel_notation": "p(HGNC:NF1) -> gtp(p(HGNC:HRAS))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01112",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 713 col 2 - page 714 col 1 and Fig. 2: extends prior isolated catalytic-domain assays (Xu 1990 PMID:2121369 C0032/C0035, Martin 1990 PMID:2121370, Ballester 1990 PMID:2121371) to full-length endogenous human NF1 GRP immunoprecipitated from HeLa cells. Comparable D1-IP GAP activity was also observed in mouse NIH3T3 and transformed rat Schwann cells (Fig. 2). Note: the second clause of source_quote mentions Hattori et al. 1991 (ref. 12, PMID:1904223) on bovine brain; this claim captures Basu 1992 primary human HeLa evidence.",
+  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 713 col 2 - page 714 col 1 and Fig. 2: extends prior isolated catalytic-domain assays (Xu 1990 PMID:2121369 C0032/C0035, Martin 1990 PMID:2121370, Ballester 1990 PMID:2121371) to full-length endogenous human NF1 GRP immunoprecipitated from HeLa cells. Comparable D1-IP GAP activity was also observed in mouse NIH3T3 and transformed rat Schwann cells (Fig. 2). Note: the second clause of source_quote mentions Hattori et al. 1991 (ref. 12, PMID:1904223) on bovine brain; this claim captures Basu 1992 primary human HeLa evidence. | Grounded by Otto on 2026-12-10: UniProtKB:P21359 (neurofibromin, full-length endogenous human NF1 GRP; gene NCBIGene:4763, HGNC:7765) ACTIVATES UniProtKB:P01112 (HRAS / GTPase HRas; gene NCBIGene:3265, HGNC:5173) — Fig. 2 in vitro GAP assay explicitly uses added p21Ha-ras (0.25 ng) as substrate, and ACTIVATES (GTPase stimulation) matches accepted precedent C0032 (UniProtKB:P21359 ACTIVATES UniProtKB:P01112) and pending_0080c706 (Protein->Protein in edge_constraints.yaml; stimulates HRAS GTPase catalytic activity, thereby downregulating Ras-GTP signaling). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0030 (HeLa); composite IP+in-vitro GTP hydrolysis assay left without assay_id. RTX-KG2c check: UniProtKB:P21359 -> UniProtKB:P01112 has 2 edges (biolink:physically_interacts_with, 2 sources, PMID:26635368; biolink:colocalizes_with, 2 sources, PMID:30194290; 0 biolink:affects edges). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "HeLa",
+  "cell_line_id": "CVCL_0030",
   "assay": "In vitro hydrolysis of [alpha-32P]GTP bound to added p21Ha-ras (0.25 ng) by washed D1 anti-NF1 C-terminus immunoprecipitates (30 min at 30 C, duplicate IPs, Fig. 2)"
 }

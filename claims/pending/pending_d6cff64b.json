@@ -18,17 +18,64 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20936",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5921",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01112",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1B47",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_IU70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 713 col 2 and Fig. 2: tested across three human NF1 neurofibrosarcoma cell lines (NF 90-8, NF 88-3, ST 88-14) compared against HeLa, NIH3T3, and transformed rat Schwann cells.",
+  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 713 col 2 and Fig. 2: tested across three human NF1 neurofibrosarcoma cell lines (NF 90-8, NF 88-3, ST 88-14) compared against HeLa, NIH3T3, and transformed rat Schwann cells. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — comparative tumor-cell-line retention observation showing NF1 MPNST cell lines [NF 90-8, NF 88-3, ST 88-14] retain functional p120GAP [PW6-IP GAP activity toward p21Ha-ras comparable to control lines] alongside high overall lysate GAP activity; no predicate in edge_constraints.yaml captures cell-line retention of comparative enzyme activity). Entities: UniProtKB:P20936 (RASA1 / p120GAP), NCBIGene:5921 (RASA1, HGNC:9871), UniProtKB:P01112 (HRAS, p21Ha-ras substrate in Fig. 2), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), CVCL_1B47 (NF90-8), CVCL_IU70 (ST88-3 / NF 88-3), CVCL_8916 (ST88-14); organism_id=NCBITaxon:9606 (Homo sapiens); composite lysate/IP GTP hydrolysis assay left without assay_id. RTX-KG2c check: UniProtKB:P20936 -> UniProtKB:P01112 has 1 edge (biolink:directly_physically_interacts_with, 2 sources, PMID:9219684). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "In vitro hydrolysis of [alpha-32P]GTP bound to added p21Ha-ras (0.25 ng) by whole-cell lysates (50 ul) and PW6 anti-p120GAP (residues 350-702) immunoprecipitates (30 min at 30 C, duplicate IPs, Fig. 2)"
 }

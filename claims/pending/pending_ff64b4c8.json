@@ -18,19 +18,47 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0492",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 713 col 2 and Fig. 1b: negative-polarity biochemical specificity control (result_polarity: negative when grounded by Otto). Parallel finding to Xu et al. 1990 (PMID:2121369, pending_410bfca1 for H-rasVal-12); here demonstrated for the oncogenic Leu-61 ras mutant in Rat-1 cells.",
+  "notes": "Full text read from locally supplied scanned PDF (Nature 1992;356(6371):713-715) verified directly against rendered page images (200 dpi PNGs) due to OCR artifacts in the embedded PDF text layer; Erratum check: no ErratumIn on PMID:1570015 (CommentIn PMID:1570011 only). Page 713 col 2 and Fig. 1b: negative-polarity biochemical specificity control (result_polarity: negative when grounded by Otto). Parallel finding to Xu et al. 1990 (PMID:2121369, pending_410bfca1 for H-rasVal-12); here demonstrated for the oncogenic Leu-61 ras mutant in Rat-1 cells. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — negative-result biochemical specificity control on oncogenic mutant Leu-61 ras in Rat-1 cells; per mutant-granularity policy [matching pending_410bfca1 for H-rasVal-12], negative results on mutant Ras proteins stay claim-only rather than using result_polarity=negative on wild-type protein/gene CURIEs [which would create false contradictions with positive wild-type GAP claims], and additionally this is a cross-species human-NF1-on-rat-cell in vitro assay [matching pending_f62915c2] with unspecified Ras isoform). Entities: UniProtKB:P21359 (neurofibromin), NCBIGene:4763 (NF1, HGNC:7765), GO:0007265 (Ras protein signal transduction), CVCL_0492 (Rat1, synonym Rat-1); organism_id=NCBITaxon:10116 (Rattus norvegicus), cell_line_id=CVCL_0492; composite IP+in-vitro GTP hydrolysis assay left without assay_id. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "rat",
+  "organism_id": "NCBITaxon:10116",
   "cell_line": "Rat-1",
+  "cell_line_id": "CVCL_0492",
   "construct": "Leu-61 ras (activated ras mutant encoding leucine at position 61) tested with purified bacterially expressed human NF1 catalytic domain in pGEX-2T",
   "assay": "In vitro GTP hydrolysis assay on washed Y13-259 p21ras immunoprecipitates exposed to 20 ug/ml recombinant NF1 catalytic domain for 100 min at 30 C (Fig. 1b, mean of three experiments)"
 }
