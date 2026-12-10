@@ -18,19 +18,42 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "same_cohort: Finnish NF Registry (n=1,404), overlapping Uusitalo et al. 2015 (PMID:25354145) and Uusitalo et al. 2016 (PMID:26926675)"
   ],
-  "notes": "Full text PMC5243991 (Results, Risk for breast cancer in NF1 women; Table 1). Table 1 age >50 strata: 50–59 years SIR 2.13 (95% CI 0.92–4.20, P=0.0532, 8 obs vs 3.75 exp); >=60 years SIR 1.86 (95% CI 0.80–3.66, P=0.1231, 8 obs vs 4.30 exp). Confirms age-stratified pattern summarized in Carton 2023 secondary lead pending_344eb241. Erratum check: no ErratumIn on PMID:27931045.",
+  "notes": "Full text PMC5243991 (Results, Risk for breast cancer in NF1 women; Table 1). Table 1 age >50 strata: 50–59 years SIR 2.13 (95% CI 0.92–4.20, P=0.0532, 8 obs vs 3.75 exp); >=60 years SIR 1.86 (95% CI 0.80–3.66, P=0.1231, 8 obs vs 4.30 exp). Confirms age-stratified pattern summarized in Carton 2023 secondary lead pending_344eb241. Erratum check: no ErratumIn on PMID:27931045. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null age-stratified (>50 yr) SIR statistical finding; no Biolink predicate captures age-restricted non-significance and result_polarity=negative on HAS_PHENOTYPE would falsely contradict overall NF1 breast cancer risk). Entities: MONDO:0018975 (NF1), MONDO:0007254 (breast cancer), HP:0003002 (Breast carcinoma). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000310 (breast). RTX-KG2c check: 0 edges for MONDO:0018975 -> MONDO:0007254 / HP:0003002. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
-  "tissue": "breast"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "breast",
+  "tissue_id": "UBERON:0000310"
 }
