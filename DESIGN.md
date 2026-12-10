@@ -449,13 +449,15 @@ These were not exclusive; the decision above follows from G1 and G9 and chooses 
 
 Questions that were open under this heading, and how the decision answers them:
 - **Edge dates.**
-  Our edge has no date.
-  At least a derived `first_reported` is needed.
-- **Edge properties that hold today's value** (`opposing_claim_count`, confidence) cannot answer an "as of" question, because the value was computed today.
-  They need to be derived from claims as of a date, or versioned.
-- **Which clock an "as of" query uses by default**: the paper date, the acceptance date, or a choice per query. #169 prototypes a slice dated by approval date.
+  An edge has a derived `first_reported`, the earliest `source_date` among its claims.
+- **Edge properties that hold today's value** (`opposing_claim_count`, confidence).
+  They are recomputed from the claims when the graph is built, so a rebuild at an older commit gives the value as of then.
+  `opposing_claim_count` is described in the edge spec as set by Stan; no claim has an opposing claim yet, so it is left as it is until one does.
+- **Which clock an "as of" query uses by default.**
+  The graph carries the paper clock, and `scripts/graph_as_of.py` (#169, merged) slices it by year, with seed edges dated by `approval_date`.
+  The curation clock is a rebuild at a past commit.
 - **Definitional versus evidential edges.**
-  Timeless edges versus edges that need a dated claim (relevant to G3).
+  Timeless edges versus edges that need a dated claim: left to G3.
 
 ## B7. Reference graphs
 
