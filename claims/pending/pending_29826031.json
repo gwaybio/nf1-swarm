@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:67271",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "pending_id": "29826031",
@@ -29,8 +55,10 @@
   "knowledge_level": "observation",
   "source_quote": "We initially evaluated MK2206, an allosteric Akt inhibitor; however, this compound did not efficiently cross the blood–brain barrier (data not shown).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "genotype": "Nf1flox/mut; GFAP-Cre (FMC)",
   "assay": "In vivo preclinical evaluation in FMC mice (data not shown)",
-  "notes": "Full text from PMC4483119 (HTML). Strength 2 per Dirk extraction rules for 'data not shown' statement (note: evidence_rubric.yaml WARNs on ECO:0000179 at strength 2)."
+  "notes": "Full text from PMC4483119 (HTML). Strength 2 per Dirk extraction rules for 'data not shown' statement (note: evidence_rubric.yaml WARNs on ECO:0000179 at strength 2). | Grounded by Otto (2026-12-10, claim-only: semantic_triple=null — pharmacokinetic observation of poor blood-brain barrier penetration by MK2206 [data not shown]; no predicate in edge_constraints.yaml encodes BBB permeability). Entities: CHEBI:67271 (MK-2206), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:18015 (mouse Nf1). Context: NCBITaxon:10090 (Mus musculus), UBERON:0000955 (brain); genotype_id null (compound het FMC); assay_id null (unspecified preclinical PK evaluation). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, HP 2026-09-01, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:10459196",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62754",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "pending_id": "ad431244",
@@ -29,9 +55,12 @@
   "knowledge_level": "observation",
   "source_quote": "Furthermore, treatment with a specific p90RSK inhibitor (SL0101; 100 µM) reduced S6 phosphorylation (Ser235/236 and Ser240/244, 2.6- and 4.2-fold, respectively) (Supplementary Fig. S3C) and proliferation (Supplementary Fig. S3D) in Nf1-deficient astrocytes.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "astrocyte",
+  "cell_type_id": "CL:0000127",
   "tissue": "brainstem",
+  "tissue_id": "UBERON:0002298",
   "genotype": "Nf1-/-",
   "assay": "Western blot (pS6 Ser235/236 and Ser240/244) and BrdU Cell Proliferation ELISA after 100 uM SL0101 treatment (Supplementary Fig. S3C-D)",
-  "notes": "Full text from PMC4483119 (HTML). Inhibition of mTOR/p70S6K-specific S6 Ser240/244 sites supports p90RSK-mediated mTOR activation downstream of MEK/ERK."
+  "notes": "Full text from PMC4483119 (HTML). Inhibition of mTOR/p70S6K-specific S6 Ser240/244 sites supports p90RSK-mediated mTOR activation downstream of MEK/ERK. | Grounded by Otto (2026-12-10, claim-only: semantic_triple=null — multi-endpoint drug-response claim reporting SL0101 reduction of both RSK-dependent S6 Ser235/236 and mTOR/p70S6K-dependent S6 Ser240/244 phosphorylation plus astrocyte proliferation decrease; no single Biolink triple captures dual-site S6 phosphorylation and proliferation without over-narrowing). Entities: PUBCHEM.COMPOUND:10459196 (SL0101 / Kaempferol 3-(3'',4''-diacetylrhamnoside); eq CHEMBL.COMPOUND:CHEMBL240954, CAS:77307-50-7; note SRI Name Resolver returns unacetylated CHEBI:182383 which is NOT SL0101), UniProtKB:P62754 (RS6_MOUSE ribosomal protein S6), GO:0031929 (TOR signaling), NCBIGene:18015 (mouse Nf1). Context: NCBITaxon:10090 (Mus musculus), CL:0000127 (astrocyte), UBERON:0002298 (brainstem); genotype_id null; composite Western blot + BrdU ELISA left without assay_id. RTX-KG2c: 0 edges for PUBCHEM.COMPOUND:10459196 -> GO:0031929. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, HP 2026-09-01, GO 2026-07-26, ECO 2026-07-10); PubChem/ChEMBL REST API (accessed 2026-12-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
