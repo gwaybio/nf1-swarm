@@ -346,7 +346,11 @@ Evidence type, strength, context and history are properties of the claim, never 
 **G2. How claims combine into edges, and context in the graph.**
 Decided (2026-12-10): context does not affect which claims share an edge, so two claims with the same subject, predicate, object and polarity share one edge regardless of organism (G1 step 4).
 A query for human-only evidence filters the claims.
-Open: does the `Claim` node copy the context from the claim file, and are organism, cell type and tissue properties of the claim or nodes of their own?
+Decided (2026-12-10): context is carried as properties on the `Claim` node, copied from the claim file with the same identifiers.
+Biolink puts context on the statement as qualifier properties holding CURIEs (`species_context_qualifier`, `anatomical_context_qualifier`), not as nodes, and our Claim plays the role of the Biolink statement.
+`organism_id` corresponds to the species qualifier, and `tissue_id` and `cell_type_id` to the anatomical one.
+No new node type is added.
+Open: whether the summary edge shows the contexts of its claims (recommended: not until a query needs it).
 Open: the claim-to-entity link.
 `ABOUT` is retired in the schema, but the live graph still holds its links on the existing claims (66 after migration 013).
 
