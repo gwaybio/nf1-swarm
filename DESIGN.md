@@ -367,8 +367,14 @@ A claim attaches to a seed node only if both resolve to the same node, and the t
 The expectation is that seeds are largely overwritten by claim-backed content once the structure is settled; #179 tracks it.
 The approval facts stay as seed facts.
 
-**G4. Claim-only representation.**
-How findings with no triple (A7) are made queryable, for example outcome measures, without new node types.
+**G4. Claim-only representation — Decided (2026-12-10).**
+A claim without a triple stays a `Claim` node linked to its entities (G2c), found by entity or by `claim_type`, with its numbers in the text.
+As of this date 37 of 52 accepted claims are claim-only: 28 ERN GENTURIS guideline recommendations, 7 selumetinib outcome measures, the yeast rescue experiment C0031 and the Legius diagnostic criteria C0036.
+Most of the 189 pending claims without a triple are only ungrounded, so how many cannot form a triple is not known until grounding is done.
+Biolink models numbers as study results (`has_percentage`, `has_count`) attached to the statement they support, and has no standard place for guideline recommendations.
+Linking an outcome claim to the triple it quantifies, through the claim-to-claim `SUPPORTS` edge, is decided together with G5, because it is the same edge.
+Measurement fields on the claim (value, unit, n) wait until a query needs numbers.
+A claim-only claim that fits an existing predicate (for example C0017 and `HAS_ADVERSE_EVENT`) is looked at case by case, with no rule.
 
 **G5. Refutation and reinforcement.**
 How a biological rejection, `reinforced_by` and `contradicted_by` (A4) appear in the graph: an edge between claims, a property, or an event.
