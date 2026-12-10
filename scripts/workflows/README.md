@@ -1,0 +1,89 @@
+# Antigravity Claim Pipeline (`scripts/workflows/`)
+
+Hands-off multi-paper NF1 claim extraction orchestrated in Python via Antigravity's `run_workflow` tool, backed by the deterministic CLI in `scripts/claim_pipeline_queue.py`.
+
+## What It Does
+
+Runs bounded parallel waves of **`Dirk -> Otto -> [Archie] -> Rey`** up to `max_papers` without bloating any coordinator LLM context window and **without writing to the live Neo4j graph** (Kim is never called; live graph writes remain held per issue #180):
+
+1. **Wave selection:** `scripts/claim_pipeline_queue.py list-ready` picks up to `concurrency` open, unprocessed `[DIRK]` GitHub issues (OA/PMC-ready by default, or an explicit `issues` list).
+2. **Per-paper isolated pipeline** (wrapped in `try/except` so one failure never stops the wave):
+   - **Dirk:** Creates a fresh worktree (`scripts/new_worktree.sh`), checks PubMed for `ErratumIn`, extracts Stage-1 claims (primary claims, or `source_tier: secondary` leads + adopted `ECO:0000034` guidelines for reviews), validates, pushes via `push-worktree` (which updates `literature/processed.md` atomically after rebase), removes the worktree, posts `[Dirk] STATUS:`, and returns cited primary PMIDs.
+   - **Otto:** Creates a fresh worktree, grounds primary claims to canonical CURIEs (skipping `source_tier: secondary` leads), validates, pushes + cleans up worktree, and posts `[Otto] STATUS:`.
+   - **Archie (conditional):** Runs read-only verification if Dirk flagged an erratum or quote/number uncertainty; holds the paper for the PI if `CONTRADICTED`.
+   - **Rey:** Creates a fresh worktree, reviews every primary claim against its verbatim `source_quote`, runs `accept_claim()` / `reject_claim()` (`C####` / `R####`, skipping secondary leads), runs the full `pytest tests/code scientific-governance` + claim validators, pushes + cleans up worktree, and posts `[Rey] STATUS:`.
+3. **Deterministic cited-paper auto-queue (optional):** When `auto_queue_cited=True`, Python takes Dirk's `cited_primary_pmids`, deduplicates them against `claims/`, `literature/processed.md`, `literature/queue.md`, and all open/closed GitHub issues, verifies new PMIDs via `scripts/verify_paper.py`, and opens new `[DIRK] Read:` issues (capped by `max_new_issues_per_paper`). Dirk never opens issues directly.
+4. **Reproducible JSONL run log:** On every non-dry run (`log_run=True`), appends one compact JSON record to `swarm_memory/claim_pipeline_runs_log.jsonl` (recording `run_id`, timestamps, `start_sha`/`end_sha`, exact `args`, accepted/rejected IDs, newly queued issues, and per-paper outcomes) via an isolated Graude worktree so `/home/gway/repos/nf1-swarm` stays clean for the 5-minute sync cron.
+
+---
+
+## Prerequisites
+
+1. **Antigravity permissions:** Enable **Global Turbo** in Antigravity Settings before unattended runs. Under sandboxed `Request Review`, background subagents time out after 60s when creating sibling worktrees (`~/repos/nf1-swarm-*`), pushing over SSH, or hitting NCBI/OLS4/GitHub APIs. Repo-level hooks (`scripts/refuse_main_push.sh`, `scripts/enforce_coauthor.sh`) and claim validators remain active in Turbo.
+2. **Environment:** `NEO4J_PASSWORD` must be set in the environment so Rey's `accept_claim()` can reserve atomic `C####` IDs from the Neo4j counter (no Claim/Entity nodes or edges are written).
+3. **Shared checkout:** Confirm `/home/gway/repos/nf1-swarm` is on `main` and synced with `origin/main`.
+4. **Model choice:** Use your strongest reasoning model (e.g. Gemini 4 Neon High / Pro tier) and let `run_workflow` inherit it—fresh per-stage conversations keep context clean without dropping down to Flash for scientific extraction/grounding/curation.
+
+---
+
+## Usage
+
+### 1. Preview the queue from the terminal (`scripts/claim_pipeline_queue.py`)
+
+```bash
+# Preview the next 10 ready OA [DIRK] issues
+uv run python scripts/claim_pipeline_queue.py list-ready --limit 10
+
+# Preview specific issue numbers
+uv run python scripts/claim_pipeline_queue.py list-ready --issues 192 193 194
+
+# Check candidate PMIDs for duplicates across claims/, processed.md, queue.md, and GitHub issues
+uv run python scripts/claim_pipeline_queue.py dedup-check --pmids 27931045 25742481
+
+# Dry-run cited-paper queuing without opening issues
+uv run python scripts/claim_pipeline_queue.py queue-cited --pmids 25885768 --source-issue 192 --dry-run
+```
+
+### 2. Launch via Antigravity (`run_workflow`)
+
+Ask Graude in a fresh chat (use `/goal` for long overnight runs):
+
+- **Targeted 3-paper smoke test:**
+  > Run `scripts/workflows/claim_pipeline.py` via `run_workflow` with `issues=[195, 196, 197]`, `max_papers=3`, `concurrency=3`, `auto_queue_cited=True`, `max_new_issues_per_paper=5`, `log_run=True`.
+
+- **100-paper unattended run (overnight):**
+  > `/goal` Run `scripts/workflows/claim_pipeline.py` via `run_workflow` with `max_papers=100`, `concurrency=5`, `oa_only=True`, `auto_queue_cited=True`, `max_new_issues_per_paper=20`, `include_archie=True`, `log_run=True`. Report the final summary and any held/blocked issues when finished.
+
+### `claim_pipeline.py` Arguments (`Args`)
+
+| Arg | Default | Purpose |
+|---|---:|---|
+| `max_papers` | `100` | Maximum papers to attempt across all waves |
+| `concurrency` | `3` | Papers processed in parallel per wave |
+| `oa_only` | `True` | Only select PMC/ready OA `[DIRK]` issues (and only auto-queue OA papers when `auto_queue_cited=True`) |
+| `primary_only` | `False` | Skip review/guideline `[DIRK]` issues if `True` |
+| `auto_queue_cited` | `True` | Deduplicate, verify, and open `[DIRK]` issues for newly cited primary PMIDs |
+| `max_new_issues_per_paper` | `20` | Cap on new `[DIRK]` issues opened per completed paper |
+| `include_archie` | `True` | Run Archie read-only verification when Dirk flags an erratum or quote uncertainty |
+| `issues` | `[]` | Optional explicit GitHub issue numbers; empty list auto-picks from the open queue |
+| `dry_run` | `False` | List selected queue items without spawning agents or logging to git |
+| `log_run` | `True` | Append run summary to `swarm_memory/claim_pipeline_runs_log.jsonl` and push |
+
+---
+
+## Learnings & Benchmarks (2026-12-10 Smoke Test)
+
+First unattended smoke test (`run_id: 20261210T193840Z_ed24bd`, `68b5377 -> 829548f`):
+
+- **Throughput:** 3 dense primary OA papers (#192 Uusitalo 2017, #193 Seminog 2015, #194 Higham 2018) ran end-to-end through `Dirk -> Otto -> Rey` in **19m 20s** at `concurrency=3`, producing **51 accepted claims** (`C0065`–`C0115`, 0 rejected), opening **4** new OA issues (#214–#217), and skipping **18** duplicates.
+  - Projected wall-clock for **100 papers at `concurrency=5`**: **~6–7 hours**.
+- **Recommended concurrency (`4–6`, up to ~`8` max):**
+  - Git and Neo4j are not the bottleneck; **NCBI E-utilities** caps requests at **3 req/s** without an `NCBI_API_KEY` (10 req/s with a free key), and EBI OLS4 / SRI Node Normalizer throttle bursty traffic above ~6–8 concurrent Ottos.
+  - Use **`concurrency=4` or `5`** without `NCBI_API_KEY`, or **`6–8`** with `NCBI_API_KEY` set.
+- **Zero-conflict parallel git & `literature/processed.md`:**
+  - Distinct papers write distinct `claims/pending/pending_<hex>.json` files, but parallel Dirks would conflict if both appended adjacent rows to `literature/processed.md` before pushing, and concurrent pushes collide on `origin/main`.
+  - `claim_pipeline_queue.py push-worktree` solves both by holding an `flock` on `<git-common-dir>/nf1-swarm-push.lock`, running `git fetch origin main && git rebase origin/main`, **then** appending to `literature/processed.md` and amending before pushing `HEAD:refs/heads/main`. Verified live against 4 concurrent `DESIGN.md` commits pushed to `origin/main` mid-run: **0 conflicts, 0 failed pushes**.
+- **Safe `--no-track` worktree cleanup:**
+  - Worktrees created by `scripts/new_worktree.sh` use `--no-track`, so `git branch -d` checks the shared checkout's `HEAD` (which lags `origin/main` between 5-minute sync-cron runs). `push-worktree --remove` verifies `git merge-base --is-ancestor <branch> origin/main` before deleting the local branch, leaving **0 leftover worktrees**.
+- **Keep orchestration in code, not chat:**
+  - Running 100 papers through a single conversational Graude chat accumulates 300+ tool turns and degrades context quality; keeping the outer loop in `run_workflow` keeps every stage fresh and deterministic.
