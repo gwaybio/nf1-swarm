@@ -13,22 +13,46 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Malignant peripheral nerve sheath tumor",
+    "object_id": "HP:0100697"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Twenty-one individuals with neurofibromatosis 1 developed malignant peripheral nerve sheath tumors, corresponding to an annual incidence of 1.6 per 1,000 and a lifetime risk of 8-13%.",
   "claim_type": "phenotype_association",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "source_quote": "Twenty-one NF1 patients developed MPNST, equivalent to an annual incidence of 1.6 per 1000 and a lifetime risk of 8-13%.",
-  "notes": "Full text unavailable, extracted from abstract (PMC1735122 is PDF-only on PMC and gated by reCAPTCHA; no local PDF in literature/paywalled_pdfs; capped at strength 3 per abstract-only rule). Population-based longitudinal cohort from North West England (population 4.1 million, 1984-1996; ascertained from North West Regional NF1 Register and North West Regional Cancer Registry). Correction check: no ErratumIn in PubMed XML, but PMC XML links correction J Med Genet 2003;40(4):304 (DOI:10.1136/jmg.40.4.304, PMC1735411), which replaced the Kaplan-Meier survival curve figure (from birth vs from diagnosis) and did not alter incidence or lifetime risk estimates. Relevant to secondary leads pending_367aca96, pending_391f0a0a, pending_01dbd003, and R0018."
+  "notes": "Full text unavailable, extracted from abstract (PMC1735122 is PDF-only on PMC and gated by reCAPTCHA; no local PDF in literature/paywalled_pdfs; capped at strength 3 per abstract-only rule). Population-based longitudinal cohort from North West England (population 4.1 million, 1984-1996; ascertained from North West Regional NF1 Register and North West Regional Cancer Registry). Correction check: no ErratumIn in PubMed XML, but PMC XML links correction J Med Genet 2003;40(4):304 (DOI:10.1136/jmg.40.4.304, PMC1735411), which replaced the Kaplan-Meier survival curve figure (from birth vs from diagnosis) and did not alter incidence or lifetime risk estimates. Relevant to secondary leads pending_367aca96, pending_391f0a0a, pending_01dbd003, and R0018. | Grounded by Otto on 2026-12-10: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100697 (Malignant peripheral nerve sheath tumor; verified in OLS4 HPO — note Disease-level canonical term is MONDO:0017827, whereas SRI Node Normalizer maps HP:0100697 to obsolete MONDO:0002675). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym 'peripheral nerve' in UBERON). RTX-KG2c check: 0 existing edges for MONDO:0018975 -> HP:0100697 or MONDO:0018975 -> MONDO:0017827; at gene level, NCBIGene:4763 -> MONDO:0017827 has 11 edges (incl. biolink:gene_associated_with_condition) and NCBIGene:4763 -> HP:0100697 has 2 biolink:gene_associated_with_condition edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
