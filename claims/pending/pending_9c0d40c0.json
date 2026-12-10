@@ -13,21 +13,43 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005070",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Excluding female breast cancer (P = 0.013), total tumor-related deaths in the North West England NF1 cohort did not differ significantly between men (32 of 62 deaths, 52%) and women (42 of 68 deaths, 62%; P = 0.355).",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Tumour deaths, apart from female breast cancer (P=0.013), did not vary significantly between men (32/62, 52%) and women (42/68, 62%) (P=0.355).",
-  "notes": "Full text PMC3198144 (Results: Kaplan–Meier analysis). Note for Archie: 32+42=74 tumor deaths out of 62+68=130 known-cause deaths here, vs 75/130 tumor-related deaths printed in Table 2. Erratum PMC3746274 does not affect these numbers."
+  "notes": "Full text PMC3198144 (Results: Kaplan–Meier analysis). Note for Archie: 32+42=74 tumor deaths out of 62+68=130 known-cause deaths here, vs 75/130 tumor-related deaths printed in Table 2. Erratum PMC3746274 does not affect these numbers. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null statistical sex comparison of total tumor-related mortality excluding female breast cancer [men 32/62 vs women 42/68, P=0.355]; no Biolink predicate in edge_constraints.yaml captures sex-stratified mortality comparisons). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0005070 (neoplasm), MONDO:0007254 (breast cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: MONDO:0018975 -> MONDO:0005070 has 5 ontological mapping edges only (0 PMIDs); 0 direct edges for MONDO:0018975 -> MONDO:0007254 (at gene level, NCBIGene:4763 -> MONDO:0007254 has 11 edges, 131 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

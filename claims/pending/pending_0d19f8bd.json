@@ -13,21 +13,38 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Malignant peripheral nerve sheath tumor (MPNST) was the single most common cause of death in the North West England NF1 cohort, accounting for 34 of 131 deaths (26%), including 28 of 111 (25%) regional deaths and 6 of 19 (32%) non-regional deaths.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The most common cause of death was MPNST with 34/131 (26%) of deaths being due to this condition (Table 2). In comparison 6/19 (32%) of non-regional deaths (group 2) were due to MPNST and 28/111 (25%) of regional (group 1) deaths.",
-  "notes": "Full text PMC3198144 (Results, Table 2). Note for Archie: same paragraph earlier reports 109/1023 (10%) regional deaths whereas 28/111 uses 111 as regional denominator (111+19=130 known-cause deaths; 1 death unknown cause). Erratum PMC3746274 does not affect MPNST counts."
+  "notes": "Full text PMC3198144 (Results, Table 2). Note for Archie: same paragraph earlier reports 109/1023 (10%) regional deaths whereas 28/111 uses 111 as regional denominator (111+19=130 known-cause deaths; 1 death unknown cause). Erratum PMC3746274 does not affect MPNST counts. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — cause-of-death mortality ranking and proportion [MPNST most common cause of death: 34/131 = 26%]; no Biolink predicate in edge_constraints.yaml captures Disease-to-Disease fatal-complication mortality attribution). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0017827; at gene level, NCBIGene:4763 -> MONDO:0017827 has 11 edges (9 biolink:gene_associated_with_condition, 2 biolink:related_to; 99 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

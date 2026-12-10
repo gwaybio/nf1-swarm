@@ -13,21 +13,43 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Four of the six glioma deaths occurring before 20 years of age in the North West England NF1 cohort were caused by unusually aggressive optic gliomas in unirradiated individuals aged 1.5, 3.4, 3.9, and 14.5 years.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Four of the six glioma deaths <20 years of age were due to more aggressive than usual optic gliomas in persons aged 1.5, 3.4, 3.9 and 14.5 years. None had received radiotherapy.",
-  "notes": "Full text PMC3198144 (Results para 2). Strength 2 because n=4 (<=10). Discussion para 7 also notes three deaths before 4 years of age from very early-onset optic gliomas."
+  "notes": "Full text PMC3198144 (Results para 2). Strength 2 because n=4 (<=10). Discussion para 7 also notes three deaths before 4 years of age from very early-onset optic gliomas. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — pediatric cause-of-death subgroup observation [4/6 glioma deaths <20 y from aggressive unirradiated optic gliomas]; no Biolink predicate in edge_constraints.yaml captures subgroup mortality attribution). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma), MONDO:0021042 (glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0016167 or MONDO:0021042; at gene level, NCBIGene:4763 -> MONDO:0016167 has 3 edges (24 PMIDs) and NCBIGene:4763 -> MONDO:0021042 has 59 edges (430 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

@@ -13,21 +13,53 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005385",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "In the North West England NF1 cohort, nine deaths were likely attributable to prior radiotherapy for childhood optic glioma, comprising four MPNSTs arising 16–25 years post-radiotherapy, three high-grade gliomas, and two vascular deaths in males.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "There were nine deaths that are likely to have been related to radiotherapy for childhood optic glioma. Two vascular deaths aged 32 and 44 years in males, four MPNSTs occurring 16–25 years after radiotherapy and three high-grade gliomas.",
-  "notes": "Full text PMC3198144 (Results para 2). Strength 2 because n=9 (<=10). Note for Archie: an earlier sentence in the same paragraph lists the two childhood-radiotherapy vascular deaths as aged '34 and 44 years' vs '32 and 44 years' in this sentence; claim_text omits the inconsistent younger age."
+  "notes": "Full text PMC3198144 (Results para 2). Strength 2 because n=9 (<=10). Note for Archie: an earlier sentence in the same paragraph lists the two childhood-radiotherapy vascular deaths as aged '34 and 44 years' vs '32 and 44 years' in this sentence; claim_text omits the inconsistent younger age. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — multi-outcome post-radiotherapy mortality observation [9 deaths after childhood optic glioma radiotherapy: 4 MPNSTs, 3 high-grade gliomas, 2 vascular deaths]; radiotherapy is a procedure rather than a Drug so HAS_ADVERSE_EVENT [domain Drug] does not apply and no Biolink predicate in edge_constraints.yaml fits). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0100342 (malignant glioma; exact synonym 'high-grade glioma'), MONDO:0005385 (vascular disorder). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges from MONDO:0018975 to MONDO:0016167, MONDO:0017827, MONDO:0100342, or MONDO:0005385; at gene level, NCBIGene:4763 has biolink:gene_associated_with_condition edges to MONDO:0016167 (3 edges, 24 PMIDs), MONDO:0017827 (11 edges, 99 PMIDs), MONDO:0100342 (36 edges, 339 PMIDs), and MONDO:0005385 (3 edges, 40 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

@@ -13,21 +13,43 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Among deceased individuals with NF1 in the North West England cohort with death certification details, only 36% had NF1 recorded as a contributing cause on the death certificate, including only 29 of 48 (60%) deaths from NF1-associated glioma or MPNST.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "In our study only 36% of NF1 patients on whom we were able to obtain details of death certification had NF1 as a contributing cause on the death certificate. Even with complications such as glioma and MPNST, which would have clearly been secondary to NF1, only 29/48 (60%) had NF1 on the death certificate.",
-  "notes": "Full text PMC3198144 (Discussion para 4; Table 2 shows 47/131 = 36%). Paper also reports NF1 on death certificate in only 1/9 breast cancer deaths and in 12/50 (24%) deaths >50 years vs 34/79 (43%) deaths <=50 years."
+  "notes": "Full text PMC3198144 (Discussion para 4; Table 2 shows 47/131 = 36%). Paper also reports NF1 on death certificate in only 1/9 breast cancer deaths and in 12/50 (24%) deaths >50 years vs 34/79 (43%) deaths <=50 years. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — epidemiological death-certificate ascertainment clinical outcome [36% overall and 29/48 = 60% of glioma/MPNST deaths recorded NF1 on death certificate]; no Biolink predicate in edge_constraints.yaml captures registry ascertainment rates). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0021042 (glioma), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0021042 or MONDO:0017827; at gene level, NCBIGene:4763 -> MONDO:0021042 has 59 edges (430 PMIDs) and NCBIGene:4763 -> MONDO:0017827 has 11 edges (99 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

@@ -13,21 +13,38 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Malignant peripheral nerve sheath tumor (MPNST) was reported as the cause of death significantly more frequently than expected in both males with NF1 (PMR 3819.6, 95% CI 1971.4–6672.5; 12 observed vs 0.003 expected) and females with NF1 (PMR 7788.2, 95% CI 4355.7–12846.2; 15 observed vs 0.002 expected).",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "MPNST was reported as the cause of death significantly more often than expected in both NF1 males and NF1 females ((males PMR=3819.6; 95% CI, 1971.4–6672.5), (females PMR=7788.2; 95% CI, 4355.7–12 846.2)).",
-  "notes": "Full text PMC3198144 (Results: Expected regional deaths, Table 4). Observed and expected counts from Table 4 (ICD-10 C47, strict regional cohort): males 12 vs 0.003, females 15 vs 0.002 (total 27 vs 28 regional MPNST deaths mentioned in Results para 1). Erratum PMC3746274 does not affect MPNST PMRs."
+  "notes": "Full text PMC3198144 (Results: Expected regional deaths, Table 4). Observed and expected counts from Table 4 (ICD-10 C47, strict regional cohort): males 12 vs 0.003, females 15 vs 0.002 (total 27 vs 28 regional MPNST deaths mentioned in Results para 1). Erratum PMC3746274 does not affect MPNST PMRs. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — sex-stratified cause-specific proportionate mortality ratio clinical outcome [MPNST PMR 3819.6 males, 7788.2 females]; no Biolink predicate in edge_constraints.yaml captures cause-specific PMR). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0017827; at gene level, NCBIGene:4763 -> MONDO:0017827 has 11 edges (9 biolink:gene_associated_with_condition, 2 biolink:related_to; 99 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

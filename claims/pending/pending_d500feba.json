@@ -13,16 +13,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Brain tumor mortality was significantly elevated in females with NF1 in the strict regional North West England cohort compared with the general local population (Table 4: PMR 29.5, 95% CI 12.7–58.1; 8 observed vs 0.27 expected deaths).",
   "claim_type": "clinical_outcome",
   "evidence_strength": 2,
@@ -30,5 +47,6 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Brain tumours were also reported more often in NF1 females than the local population (Table 4) but not statistically significantly so in males (PMR=6.7; 95% CI, 0.8–24.1).",
   "tissue": "brain",
-  "notes": "Full text PMC3198144 (Results: Expected regional deaths, Table 4, ICD-10 C71). Strength conservatively assigned 2 because observed count n=8 (<=10); statistically significant vs general population (Rey may upgrade). Erratum PMC3746274 does not affect brain tumor PMRs."
+  "tissue_id": "UBERON:0000955",
+  "notes": "Full text PMC3198144 (Results: Expected regional deaths, Table 4, ICD-10 C71). Strength conservatively assigned 2 because observed count n=8 (<=10); statistically significant vs general population (Rey may upgrade). Erratum PMC3746274 does not affect brain tumor PMRs. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — sex-stratified cause-specific proportionate mortality ratio clinical outcome [female brain tumor PMR 29.5]; no Biolink predicate in edge_constraints.yaml captures sex-stratified PMR). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0021211 (brain neoplasm; exact synonym 'brain tumor'; Table 4 uses ICD-10 C71 malignant neoplasm of brain / MONDO:0001657 brain cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0021211; at gene level, NCBIGene:4763 -> MONDO:0021211 has 32 edges (31 biolink:gene_associated_with_condition, 1 biolink:related_to; 259 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

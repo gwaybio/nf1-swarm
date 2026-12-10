@@ -13,21 +13,38 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004995",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "In the North West England NF1 cohort, proportionate mortality from cardiovascular disease was not statistically significantly elevated in females with NF1 compared with the general local population (Table 4: PMR 1.7, 95% CI 0.7–3.5; 7 observed vs 4.1 expected deaths).",
   "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "We in common with the US study found an increased PMR from cardiovascular disease but this was only significant for males.",
-  "notes": "Full text PMC3198144 (Table 4 and Discussion para 5). Table 4 reports female cardiovascular deaths: 7 observed vs 4.1 expected, PMR 1.7 (95% CI 0.7–3.5). Strength 2 due to n=7 (<=10). Erratum PMC3746274 only modified the male cardiovascular row in Table 4."
+  "notes": "Full text PMC3198144 (Table 4 and Discussion para 5). Table 4 reports female cardiovascular deaths: 7 observed vs 4.1 expected, PMR 1.7 (95% CI 0.7–3.5). Strength 2 due to n=7 (<=10). Erratum PMC3746274 only modified the male cardiovascular row in Table 4. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null statistical sex-stratified cause-specific PMR finding [female cardiovascular disease PMR 1.7, 95% CI 0.7–3.5]; no Biolink predicate in edge_constraints.yaml captures non-significant PMR). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004995 (cardiovascular disorder). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0004995; at gene level, NCBIGene:4763 -> MONDO:0004995 has 56 edges (55 biolink:gene_associated_with_condition, 1 biolink:affects; 465 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
