@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003418",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002027",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,6 +60,7 @@
   "knowledge_level": "observation",
   "source_quote": "One patient developed two treatment-related grade 3 AEs (back and abdominal pain) simultaneously during course 1; the pain resolved upon holding the drug and did not recur at the protocol-mandated reduced dose. There were no grade 4 or 5 AEs.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "CTCAE v4.0",
-  "notes": "Full text (PMC8078274, XML). Safety/toxicity results in N=19 in NF106 phase II trial (NCT02096471); strength 3. Note: Results also states 'No patients discontinued treatment because of DLT' (the grade 3 pain met protocol DLT criteria for hold and dose reduction), whereas Discussion loosely writes 'No patients experienced a DLT.' No ErratumIn on PubMed."
+  "notes": "Full text (PMC8078274, XML). Safety/toxicity results in N=19 in NF106 phase II trial (NCT02096471); strength 3. Note: Results also states 'No patients discontinued treatment because of DLT' (the grade 3 pain met protocol DLT criteria for hold and dose reduction), whereas Discussion loosely writes 'No patients experienced a DLT.' No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — summary grade 3-5 toxicity/tolerability profile with two concurrent AEs has no single Biolink predicate). Entities: CHEBI:88249 (Mirdametinib), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), HP:0003418 (Back pain), HP:0002027 (Abdominal pain). organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for CTCAE v4.0). RTX-KG2 check: 0 existing biolink:has_adverse_event edges for CHEBI:88249 -> HP:0003418 or HP:0002027. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-10."
 }
