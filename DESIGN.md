@@ -407,9 +407,19 @@ Not verified yet: that a rebuild from empty reproduces the live graph (the repla
 A version is a git tag on the claim files and the builder, with the build deterministic, so a version is rebuilt from the tag; this borrows the RTX-KG2 convention of versioned builds.
 When to tag is not decided yet: the project is in alpha, and versioning is done simply when the time is right, with no trigger or harness now.
 
-## B6. Time — Open, with one piece decided
+## B6. Time — Decided (2026-12-10)
 
 **Decided (A3):** every claim is dated by its paper.
+
+**Decided (2026-12-10): two clocks, no history inside the graph.**
+The paper clock is in the graph: the `Claim` node carries `source_date` and `source_year` (G2d), an edge's `first_reported` is the earliest `source_date` among its claims, and values such as `opposing_claim_count` are recomputed from the claims at build time.
+The curation clock ("what had we accepted on date D") is answered by rebuilding the graph from the claim files as they were at the git commit of D (G9).
+A filter on `curation_history` dates alone is not exact, because claim files are edited in place and the old wording is not kept in the history.
+No `ClaimEvent` nodes, dated edge versions or snapshot storage are added.
+A claim's own history is read from its claim file.
+What this cannot do is a live query over how claims evolved, such as acceptances per month; that means building graphs at several dates or running a script over the claim files.
+Because the graph is rebuilt, `ClaimEvent` nodes can be added later without losing anything.
+The candidates below are kept as the record of what was considered.
 
 **Open: how do we answer "what did we have accepted on date D?"**
 The paper date says what was known by year X.
@@ -435,10 +445,9 @@ Three candidates:
    Tag the graph at each release so "what did the graph hold at D" is answered by the snapshot.
    THBKG does this per Open Targets release; RTX-KG2 versions its builds (the major version increments on a schema change).
 
-These are not exclusive.
-What each costs against a claim that is accepted, rejected and then resurrected has not been worked out.
+These were not exclusive; the decision above follows from G1 and G9 and chooses none of them.
 
-Also open under this heading:
+Questions that were open under this heading, and how the decision answers them:
 - **Edge dates.**
   Our edge has no date.
   At least a derived `first_reported` is needed.
