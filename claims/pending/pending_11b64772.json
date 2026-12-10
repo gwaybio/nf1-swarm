@@ -18,16 +18,38 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:5864",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC3003614 HTML (Ann Oncol 2011 Jan;22(1):207-214; Epub 2010-07-23; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check: no ErratumIn on PMID:20656792. Cohort limitation: retrospective pooled analysis of 12 randomized and nonrandomized EORTC STBSG trials; NF1 status was not recorded as a cofactor, so the MPNST cohort (n=175) pools sporadic and NF1-associated MPNST. Results (Prognostic factor analysis; Table 3; Figure 3A): DOX+IFO vs anthracyclines alone parameter estimate -0.21387, HR 0.807, 95% CI 0.480–1.358, P = 0.4199; 1-year PFS rate printed as '1-year survival time' 25.2 vs 14.8 (units % omitted in text). Note: the verbatim quote includes a prose typo in the ifosfamide-alone upper CI bound (3.327 vs Table 3 value 3.527).",
-  "organism": "human"
+  "notes": "Full text read from PMC3003614 HTML (Ann Oncol 2011 Jan;22(1):207-214; Epub 2010-07-23; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check: no ErratumIn on PMID:20656792. Cohort limitation: retrospective pooled analysis of 12 randomized and nonrandomized EORTC STBSG trials; NF1 status was not recorded as a cofactor, so the MPNST cohort (n=175) pools sporadic and NF1-associated MPNST. Results (Prognostic factor analysis; Table 3; Figure 3A): DOX+IFO vs anthracyclines alone parameter estimate -0.21387, HR 0.807, 95% CI 0.480–1.358, P = 0.4199; 1-year PFS rate printed as '1-year survival time' 25.2 vs 14.8 (units % omitted in text). Note: the verbatim quote includes a prose typo in the ifosfamide-alone upper CI bound (3.327 vs Table 3 value 3.527). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — two-drug combination regimen [doxorubicin plus ifosfamide] has no single drug CURIE and claim reports a measured comparative PFS outcome [26.9 vs 17 weeks] with a non-significant HR vs anthracycline monotherapy [0.807, 95% CI 0.480-1.358, P = 0.4199]; claim-only per DESIGN.md A7). Entities: CHEBI:28748 (Doxorubicin), CHEBI:5864 (Ifosfamide), MONDO:0017827 (malignant peripheral nerve sheath tumor); comparator chemical class anthracyclines (CHEBI:48120 / MESH:D018943) noted here rather than added as an individual Drug node. Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: CHEBI:28748 -> MONDO:0017827 has 1 biolink:treats_or_applied_or_studied_to_treat edge (2 sources; 4 PMIDs: PMID:20838322, PMID:22664653, PMID:31241238, PMID:32718998; 0 biolink:treats); CHEBI:5864 -> MONDO:0017827 has 1 biolink:treats_or_applied_or_studied_to_treat edge (2 sources; 5 PMIDs: PMID:19020190, PMID:20838322, PMID:22869889, PMID:28546782, PMID:32421444; 0 biolink:treats); PMID:20656792 not yet indexed in KG2. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606"
 }
