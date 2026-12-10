@@ -379,7 +379,9 @@ A claim-only claim that fits an existing predicate (for example C0017 and `HAS_A
 **G5. Refutation and reinforcement.**
 Decided (2026-12-10), G5a: only accepted claims enter the graph, so a biologically rejected claim stays in the claim files and git history and is not written to the graph.
 There are no biological rejections yet (all 37 rejected claims are structural), so nothing is lost; adding them later is a change to the builder and a rebuild (G9).
-Still open under G5: how `reinforced_by` and `contradicted_by` appear, and how an outcome claim links to the triple it quantifies (G4).
+Decided (2026-12-10), G5b: `reinforced_by` and `contradicted_by` are properties of the `Claim` node, lists of PMIDs copied from the claim file, with no new edge types.
+No claim has such an entry yet; edges to Publication nodes or between claims are considered if a query ever needs to traverse them, and not before.
+Still open under G5: how an outcome claim links to the triple it quantifies (G4).
 The original question: how a biological rejection, `reinforced_by` and `contradicted_by` (A4) appear in the graph: an edge between claims, a property, or an event.
 
 **G6. Provenance on edges.**
