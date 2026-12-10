@@ -323,16 +323,32 @@ What the graph must support, as a working list: path queries over typed edges, e
 
 ## B5. Open graph questions
 
-**G1. Primary object.**
-Is the edge between entities the main thing, with claims as provenance, or is the claim primary with edges derived?
-The current design is both: a claim node and a coalesced edge.
-Statement-centric graphs (Biolink associations, nanopublications, Wikidata statements) keep the evidence on the statement.
+**G1. Primary object — Decided (2026-12-10).**
+Both, with the claim as the record and the entity-to-entity edge as a summary derived from the claims.
+The claim files are the source of truth, and an edge is never edited by hand: if it disagrees with its claims, it is dropped and rebuilt.
+Edge-only graphs (Hetionet, RTX-KG2) cannot hold per-claim context, per-claim history or claims without a triple (Part A).
+Claim-only graphs (EvidenceNet, arXiv 2603.28325) make path queries between entities longer.
+The edge type is the predicate of the claim's triple.
+Evidence type, strength, context and history are properties of the claim, never of the edge.
+
+*The translation from claims to graph.*
+1. Only accepted claims enter the graph.
+2. Entities are nodes, merged by their grounded identifier, so the same identifier is always the same node.
+3. A claim with a triple produces one edge, typed by its predicate, between the subject and object nodes.
+   Claims with the same subject, predicate, object and polarity share that edge.
+   The edge lists its `claim_ids`, and any summary value on it (such as a claim count) is recomputed from the claims.
+   Neo4j cannot link a node to a relationship, so the list is how an edge points to its evidence.
+4. Context stays on the claim, not the edge.
+   Claims from different organisms or assays share an edge, and a query that cares about context filters the claims.
+5. A claim without a triple produces no edge and is linked only to its entities (G4).
+6. The whole graph can be rebuilt from the claim files (G9).
 
 **G2. How claims combine into edges, and context in the graph.**
-Does the `Claim` node copy the context from the claim file?
-Does context affect which claims share an edge?
-Today two claims with the same subject, predicate, object and polarity share an edge regardless of organism.
-Context is carried by the claim (A5), and the edge is a summary, so a query for human-only evidence filters claims.
+Decided (2026-12-10): context does not affect which claims share an edge, so two claims with the same subject, predicate, object and polarity share one edge regardless of organism (G1 step 4).
+A query for human-only evidence filters the claims.
+Open: does the `Claim` node copy the context from the claim file, and are organism, cell type and tissue properties of the claim or nodes of their own?
+Open: the claim-to-entity link.
+`ABOUT` is retired in the schema, but the live graph still holds its links on the existing claims (66 after migration 013).
 
 **G3. Seeds and node identity.**
 Seed nodes are keyed by name; claims use CURIEs.
