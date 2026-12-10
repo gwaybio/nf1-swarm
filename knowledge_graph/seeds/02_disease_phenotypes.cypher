@@ -1,10 +1,10 @@
 // Seed: NF1 disease and core phenotypes
 // Source: OMIM #162200, HPO, GeneReviews
-// Entity nodes are keyed by CURIE in `id` (DESIGN.md G3a). A phenotype node is named by the label of its HPO id,
+// Entity nodes are keyed by CURIE in `id` (DESIGN.md G3a). The disease keeps the capitalised name that migrations 003 to 008 merge and match on. A phenotype node is named by the label of its HPO id,
 // and keeps the bare-form hpo_id as a cross-reference property.
 
 MERGE (nf1d:Disease {id: 'MONDO:0018975'})
-SET nf1d.name = 'neurofibromatosis type 1', nf1d.mondo_id = 'MONDO:0018975', nf1d.omim_id = '162200', nf1d.orpha_id = '636',
+SET nf1d.name = 'Neurofibromatosis type 1', nf1d.mondo_id = 'MONDO:0018975', nf1d.omim_id = '162200', nf1d.orpha_id = '636',
     nf1d.icd10 = 'Q85.0', nf1d.prevalence = '1 in 3000 births';
 
 MERGE (calm:Phenotype {id: 'HP:0000957'})
