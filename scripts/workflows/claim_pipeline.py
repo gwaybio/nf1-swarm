@@ -119,6 +119,7 @@ async def process_one_paper(item: dict) -> dict:
     pmid = item["pmid"]
     paper_type = item["paper_type"]
     title = item["title"]
+    local_pdf = item.get("local_pdf")
 
     result = {
         "issue_number": issue_num,
@@ -144,7 +145,9 @@ Steps:
    `scripts/new_worktree.sh dirk {dirk_branch} i{issue_num} --base origin/main`
    Work strictly inside `{dirk_wt}`. NEVER touch `{REPO}`.
 3. Verify PMID:{pmid} is not already in `literature/processed.md` or `claims/`. Check PubMed XML for `ErratumIn`.
-4. Fetch full text (PMC XML / `literature/fetcher.py`). Extract claims following FETA Stage 1 and DESIGN.md Part A:
+4. Fetch full text:
+   {"- LOCAL PDF SUPPLIED (paywalled full text ready on disk): read `" + local_pdf + "` directly (e.g. `pdftotext` without `-layout` or `literature/text_cleaner.py`; never commit the PDF)." if local_pdf else "- Fetch PMC XML / `literature/fetcher.py` (or check `" + str(REPO / "literature" / "paywalled_pdfs") + "` if a local PDF exists)."}
+   Extract claims following FETA Stage 1 and DESIGN.md Part A:
    - Primary papers: primary claims (`semantic_triple: null`, `bel_notation: null`, `related_nodes: []`, verbatim `source_quote`, `source_date`, `curation_history` using `date +%F`).
    - Review/guideline papers: secondary lead claims (`source_tier: secondary`, `evidence_type: ECO:0000033`, strength <= 2, verified `cited_pmids`) plus any adopted consensus recommendations (`ECO:0000034`, strength <= 2).
    - Also extract all cited primary NF1 PMIDs (verified via PubMed) so the workflow can deduplicate and queue them.

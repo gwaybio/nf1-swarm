@@ -34,6 +34,24 @@ DEFAULT_RUN_LOG_REL = Path("swarm_memory") / "claim_pipeline_runs_log.jsonl"
 PMID_RE = re.compile(r"\bPMID[:\s]+(\d{5,9})\b", re.IGNORECASE)
 HEADER_PMID_RE = re.compile(r"###\s+PMID\s*\n+\s*(?:PMID:)?(\d{5,9})\b", re.IGNORECASE)
 PLAIN_PMID_RE = re.compile(r"^(\d{5,9})$")
+LOCAL_PDF_PMID_RE = re.compile(r"^PMID(\d{5,9})(?:[_\-. ]|$)", re.IGNORECASE)
+
+
+def collect_local_pdfs(repo_root: Path) -> dict[str, Path]:
+    """Map numeric PMID -> local PDF path in `literature/paywalled_pdfs/` (prefers non-_dup files)."""
+    pdf_dir = repo_root / "literature" / "paywalled_pdfs"
+    if not pdf_dir.is_dir():
+        return {}
+    found: dict[str, Path] = {}
+    for p in sorted(pdf_dir.glob("*.pdf")):
+        m = LOCAL_PDF_PMID_RE.match(p.stem)
+        if not m:
+            continue
+        pmid = m.group(1)
+        is_dup = p.stem.lower().endswith("_dup")
+        if pmid not in found or (not is_dup and found[pmid].stem.lower().endswith("_dup")):
+            found[pmid] = p.resolve()
+    return found
 
 
 def normalize_pmid(raw: str) -> str:
@@ -215,9 +233,10 @@ def list_ready_issues(
     include_reviews: bool = True,
     only_issues: set[int] | None = None,
 ) -> list[dict[str, Any]]:
-    """Filter open [DIRK] paper issues to unprocessed, ready candidates."""
+    """Filter open [DIRK] paper issues to unprocessed, ready candidates (PMC OA, `ready` label, or local PDF)."""
     claim_map = collect_claim_source_pmids(repo_root)
     processed_set = collect_markdown_pmids(repo_root / "literature" / "processed.md")
+    local_pdfs = collect_local_pdfs(repo_root)
 
     ready: list[dict[str, Any]] = []
     for iss in sorted(issues, key=lambda x: int(x["number"])):
@@ -237,7 +256,8 @@ def list_ready_issues(
         paper_type = _issue_paper_type(iss)
         if not include_reviews and paper_type == "review":
             continue
-        oa_ready = _issue_is_oa_ready(iss)
+        local_pdf = local_pdfs.get(pmid)
+        oa_ready = _issue_is_oa_ready(iss) or (local_pdf is not None)
         if oa_only and not oa_ready:
             continue
         ready.append(
@@ -247,6 +267,7 @@ def list_ready_issues(
                 "title": title,
                 "paper_type": paper_type,
                 "oa_ready": oa_ready,
+                "local_pdf": str(local_pdf) if local_pdf is not None else None,
                 "url": iss.get("url", ""),
             }
         )

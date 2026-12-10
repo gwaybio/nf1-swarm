@@ -83,6 +83,16 @@ def test_list_ready_filters_oa_processed_and_limits(tmp_path):
     explicit = cpq.list_ready_issues(root, issues, limit=10, oa_only=False, only_issues={11, 12})
     assert [i["issue_number"] for i in explicit] == [11, 12]
 
+    # Adding a local paywalled PDF makes #11 ready automatically (and prefers non-_dup file)
+    pdf_dir = root / "literature" / "paywalled_pdfs"
+    pdf_dir.mkdir(parents=True, exist_ok=True)
+    (pdf_dir / "PMID88888881_Author2020_dup.pdf").write_bytes(b"%PDF-1.4")
+    (pdf_dir / "PMID88888881_Author2020.pdf").write_bytes(b"%PDF-1.4")
+    with_pdf = cpq.list_ready_issues(root, issues, limit=10, oa_only=True)
+    assert [i["issue_number"] for i in with_pdf] == [11, 12, 13, 14]
+    item11 = next(i for i in with_pdf if i["issue_number"] == 11)
+    assert item11["local_pdf"].endswith("PMID88888881_Author2020.pdf")
+
 
 def test_queue_cited_dry_run_formats_without_at_tags_and_respects_caps(tmp_path):
     root = _make_fake_repo(tmp_path)
