@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -18,18 +34,24 @@
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Pheochromocytomas were a fatal NF1 complication in the French NF1 cohort, accounting for 2 deaths (reported as 3%) among deceased patients with a known cause of death.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The cause of death was known for 58 (86.6%) patients and was related to NF1 in 56 (96.6%) of them. These fatal complications of NF1 included MPNSTs (n = 33, 60%), central nervous system tumors (n = 8, 14%), spinal cord compression by neurofibromas (n = 2, 3%), organ compression by neurofibromas (n = 5, 9%), and pheochromocytomas (n = 2, 3%).",
-  "notes": "Full text (PMC3095535, XML; no ErratumIn on PubMed). Retrospective hospital-based cohort of 1,895 NF1 patients meeting NIH criteria referred to the National French Referral Center for Neurofibromatoses (1980-2006); vital status known for 1,226 (65%; knownVS had higher prevalence of MPNSTs [aOR 2.7] and freckles [aOR 1.7] than unknownVS). Strength 2 for small subgroup death count n = 2 (<=10). CAVEAT FOR ARCHIE: 2/56 = 3.6% (2/58 = 3.4%); the five itemized NF1 fatal complications sum to 50 rather than 56.",
+  "notes": "Full text (PMC3095535, XML; no ErratumIn on PubMed). Retrospective hospital-based cohort of 1,895 NF1 patients meeting NIH criteria referred to the National French Referral Center for Neurofibromatoses (1980-2006); vital status known for 1,226 (65%; knownVS had higher prevalence of MPNSTs [aOR 2.7] and freckles [aOR 1.7] than unknownVS). Strength 2 for small subgroup death count n = 2 (<=10). CAVEAT FOR ARCHIE: 2/56 = 3.6% (2/58 = 3.4%); the five itemized NF1 fatal complications sum to 50 rather than 56. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — cause-of-death clinical outcome (pheochromocytomas causing 2 deaths / reported 3% among NF1 decedents with known cause; no Biolink predicate in edge_constraints.yaml captures fatal-complication mortality attribution)). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), HP:0002666 (Pheochromocytoma; normalizes to MONDO:0008233 in SRI). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0008233 or MONDO:0018975 -> HP:0002666; at gene level, NCBIGene:4763 -> MONDO:0008233 has 6 edges (4 biolink:gene_associated_with_condition, 2 biolink:related_to). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ]
 }

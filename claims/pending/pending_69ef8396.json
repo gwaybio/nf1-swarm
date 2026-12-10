@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -18,18 +34,24 @@
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Malignant peripheral nerve sheath tumors (MPNSTs) were the leading fatal complication in the French NF1 cohort, causing 33 deaths (reported as 60%) among deceased patients with a known cause of death.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The cause of death was known for 58 (86.6%) patients and was related to NF1 in 56 (96.6%) of them. These fatal complications of NF1 included MPNSTs (n = 33, 60%), central nervous system tumors (n = 8, 14%), spinal cord compression by neurofibromas (n = 2, 3%), organ compression by neurofibromas (n = 5, 9%), and pheochromocytomas (n = 2, 3%).",
-  "notes": "Full text (PMC3095535, XML; no ErratumIn on PubMed). Retrospective hospital-based cohort of 1,895 NF1 patients meeting NIH criteria referred to the National French Referral Center for Neurofibromatoses (1980-2006); vital status known for 1,226 (65%; knownVS had higher prevalence of MPNSTs [aOR 2.7] and freckles [aOR 1.7] than unknownVS). Supersedes the mortality-cause portion of rejected secondary claim R0018 (de Blank 2022) and supports secondary leads pending_c154d4e8 (Gutmann 2017) and pending_aa9d9187 (Carton 2023). CAVEAT FOR ARCHIE: 33/56 = 58.9% and 33/58 = 56.9%, whereas the paper reports 60% (33/55 = 60.0%); also the five itemized NF1 fatal complications sum to 50 rather than 56 (6 NF1-related deaths unitemized).",
+  "notes": "Full text (PMC3095535, XML; no ErratumIn on PubMed). Retrospective hospital-based cohort of 1,895 NF1 patients meeting NIH criteria referred to the National French Referral Center for Neurofibromatoses (1980-2006); vital status known for 1,226 (65%; knownVS had higher prevalence of MPNSTs [aOR 2.7] and freckles [aOR 1.7] than unknownVS). Supersedes the mortality-cause portion of rejected secondary claim R0018 (de Blank 2022) and supports secondary leads pending_c154d4e8 (Gutmann 2017) and pending_aa9d9187 (Carton 2023). CAVEAT FOR ARCHIE: 33/56 = 58.9% and 33/58 = 56.9%, whereas the paper reports 60% (33/55 = 60.0%); also the five itemized NF1 fatal complications sum to 50 rather than 56 (6 NF1-related deaths unitemized). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — cause-of-death clinical outcome (MPNST causing 33 deaths / reported 60% among NF1 decedents with known cause; no Biolink predicate in edge_constraints.yaml captures fatal-complication mortality attribution)). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor; verified in OLS4 HPO — note SRI Node Normalizer maps HP:0100697 to obsolete MONDO:0002675). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0017827 or MONDO:0018975 -> HP:0100697; at gene level, NCBIGene:4763 -> MONDO:0017827 has 11 edges (9 biolink:gene_associated_with_condition, 2 biolink:related_to). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ]
 }

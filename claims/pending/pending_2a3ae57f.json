@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -18,18 +34,24 @@
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "In the French NF1 national referral cohort, breast cancer was not reported as a cause of death in any deceased patient, although overall breast cancer prevalence was not assessed.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "In our study, we did not assess the prevalence of breast cancer, which was not the reported cause of death in any of the patients.",
-  "notes": "Full text (PMC3095535, XML; no ErratumIn on PubMed). Retrospective hospital-based cohort of 1,895 NF1 patients meeting NIH criteria referred to the National French Referral Center for Neurofibromatoses (1980-2006); vital status known for 1,226 (65%; knownVS had higher prevalence of MPNSTs [aOR 2.7] and freckles [aOR 1.7] than unknownVS). Negative cohort observation (58 deaths with known cause; young cohort with median age 25.9 years at end of study). Strength 2 due to young age structure and small total number of deaths.",
+  "notes": "Full text (PMC3095535, XML; no ErratumIn on PubMed). Retrospective hospital-based cohort of 1,895 NF1 patients meeting NIH criteria referred to the National French Referral Center for Neurofibromatoses (1980-2006); vital status known for 1,226 (65%; knownVS had higher prevalence of MPNSTs [aOR 2.7] and freckles [aOR 1.7] than unknownVS). Negative cohort observation (58 deaths with known cause; young cohort with median age 25.9 years at end of study). Strength 2 due to young age structure and small total number of deaths. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — negative cohort cause-of-death natural-history observation (breast cancer not reported as cause of death in cohort; no Biolink predicate in edge_constraints.yaml captures absence of a cause of death)). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0007254 (breast cancer), HP:0003002 (Breast carcinoma; normalizes to MONDO:0004989 in SRI). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0007254 or MONDO:0018975 -> HP:0003002; at gene level, NCBIGene:4763 -> MONDO:0007254 has 11 edges (10 biolink:gene_associated_with_condition, 1 biolink:related_to). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ]
 }

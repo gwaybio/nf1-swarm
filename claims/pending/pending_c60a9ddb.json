@@ -10,7 +10,13 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -18,18 +24,24 @@
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Among deceased NF1 patients in the French national referral cohort, the median age at death was 31.7 years (range 0-79.9) and 46.3% of those who died were males.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The median age at death was 31.7 years [0-79.9], and 46.3% of patients who died were males.",
-  "notes": "Full text (PMC3095535, XML; no ErratumIn on PubMed). Retrospective hospital-based cohort of 1,895 NF1 patients meeting NIH criteria referred to the National French Referral Center for Neurofibromatoses (1980-2006); vital status known for 1,226 (65%; knownVS had higher prevalence of MPNSTs [aOR 2.7] and freckles [aOR 1.7] than unknownVS). Cohort was relatively young (median age 25.9 years [2-82] at end of study). CAVEAT FOR ARCHIE: Minor range discrepancy across sections — Results prints [0-79.9], Table 2 prints [0-80], and Discussion prints [0-77.9].",
+  "notes": "Full text (PMC3095535, XML; no ErratumIn on PubMed). Retrospective hospital-based cohort of 1,895 NF1 patients meeting NIH criteria referred to the National French Referral Center for Neurofibromatoses (1980-2006); vital status known for 1,226 (65%; knownVS had higher prevalence of MPNSTs [aOR 2.7] and freckles [aOR 1.7] than unknownVS). Cohort was relatively young (median age 25.9 years [2-82] at end of study). CAVEAT FOR ARCHIE: Minor range discrepancy across sections — Results prints [0-79.9], Table 2 prints [0-80], and Discussion prints [0-77.9]. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — cohort mortality age/sex natural-history observation (no Biolink predicate in edge_constraints.yaml captures median age at death or sex proportion among decedents)). Entities: MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: single-entity cohort mortality observation (no entity-pair edge applicable). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ]
 }
