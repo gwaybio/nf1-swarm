@@ -23,6 +23,9 @@ Invoke from Antigravity via `run_workflow`:
 """
 import json
 import subprocess
+import tempfile
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(WORKSPACES[0]) if WORKSPACES else Path("/home/gway/repos/nf1-swarm")
@@ -37,6 +40,18 @@ MAX_NEW_PER_PAPER = int(args.get("max_new_issues_per_paper", 20))
 INCLUDE_ARCHIE = bool(args.get("include_archie", True))
 EXPLICIT_ISSUES = [int(x) for x in args.get("issues", [])]
 DRY_RUN = bool(args.get("dry_run", False))
+LOG_RUN = bool(args.get("log_run", True))
+
+
+def git_rev_parse(ref: str) -> str:
+    res = subprocess.run(["git", "rev-parse", "--short", ref], cwd=REPO, capture_output=True, text=True, check=False)
+    return res.stdout.strip() or "unknown"
+
+
+RUN_ID = f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:6]}"
+STARTED_AT = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
+START_SHA = git_rev_parse("origin/main")
 
 
 def run_queue_cli(*cli_args: str) -> dict | list:
@@ -329,11 +344,61 @@ while len(all_results) < MAX_PAPERS:
             )
 
 phase("Summary")
+subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
+end_sha = git_rev_parse("origin/main")
+finished_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+accepted_ids = [
+    cid
+    for r in all_results
+    for cid in (r.get("stages", {}).get("rey", {}) or {}).get("accepted_ids", [])
+]
+rejected_ids = [
+    cid
+    for r in all_results
+    for cid in (r.get("stages", {}).get("rey", {}) or {}).get("rejected_ids", [])
+]
+
 summary = {
+    "run_id": RUN_ID,
+    "started_at": STARTED_AT,
+    "finished_at": finished_at,
+    "start_sha": START_SHA,
+    "end_sha": end_sha,
+    "args": {
+        "max_papers": MAX_PAPERS,
+        "concurrency": CONCURRENCY,
+        "oa_only": OA_ONLY,
+        "primary_only": PRIMARY_ONLY,
+        "auto_queue_cited": AUTO_QUEUE_CITED,
+        "max_new_issues_per_paper": MAX_NEW_PER_PAPER,
+        "include_archie": INCLUDE_ARCHIE,
+        "issues": EXPLICIT_ISSUES,
+        "dry_run": DRY_RUN,
+    },
     "papers_attempted": len(all_results),
     "completed_through_rey": sum(1 for r in all_results if r["final_status"] == "completed_through_rey"),
-    "held_or_blocked": [r for r in all_results if r["final_status"] not in ("completed_through_rey", "completed_catalogue_or_secondary_only", "dry_run")],
+    "accepted_ids": accepted_ids,
+    "rejected_ids": rejected_ids,
     "new_issues_queued": len(total_queued_issues),
+    "queued_issues": total_queued_issues,
+    "held_or_blocked": [
+        {"issue_number": r["issue_number"], "pmid": r["pmid"], "final_status": r["final_status"]}
+        for r in all_results
+        if r["final_status"] not in ("completed_through_rey", "completed_catalogue_or_secondary_only", "dry_run")
+    ],
     "results": all_results,
 }
+
+if LOG_RUN and not DRY_RUN:
+    with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=False) as tf:
+        json.dump(summary, tf, indent=2)
+        rec_path = tf.name
+    try:
+        log_res = run_queue_cli("log-run", "--record-file", rec_path, "--commit-push")
+        summary["run_log"] = log_res
+        log(f"Logged run {RUN_ID} to swarm_memory/claim_pipeline_runs_log.jsonl (commit {log_res.get('pushed_sha')})")
+    finally:
+        Path(rec_path).unlink(missing_ok=True)
+
 print(json.dumps(summary, indent=2))

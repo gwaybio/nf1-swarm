@@ -9,6 +9,8 @@ deterministically:
   - dedup-check:       check candidate PMIDs against claims/, processed.md, queue.md, and GitHub issues
   - queue-cited:       verify new cited primary PMIDs via PubMed and open deduped [DIRK] issues
   - record-processed:  idempotently append a paper row to literature/processed.md
+  - log-run:           append a reproducible run record to swarm_memory/claim_pipeline_runs_log.jsonl
+                       (and optionally commit + push it cleanly via an isolated Graude worktree)
   - push-worktree:     serialize fetch -> rebase origin/main -> push HEAD:main across parallel worktrees
                        (using a shared flock, never --force or --no-verify) and optionally remove the worktree
 """
@@ -22,11 +24,13 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import date
+import uuid
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_RUN_LOG_REL = Path("swarm_memory") / "claim_pipeline_runs_log.jsonl"
 PMID_RE = re.compile(r"\bPMID[:\s]+(\d{5,9})\b", re.IGNORECASE)
 HEADER_PMID_RE = re.compile(r"###\s+PMID\s*\n+\s*(?:PMID:)?(\d{5,9})\b", re.IGNORECASE)
 PLAIN_PMID_RE = re.compile(r"^(\d{5,9})$")
@@ -524,6 +528,75 @@ def push_worktree(
     }
 
 
+def append_run_log(log_path: Path, record: dict[str, Any]) -> dict[str, Any]:
+    """Append one compact JSON object line to the pipeline run log (JSONL)."""
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    enriched = dict(record)
+    enriched.setdefault("logged_at", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    line = json.dumps(enriched, sort_keys=True, separators=(",", ":")) + "\n"
+    with log_path.open("a", encoding="utf-8") as fh:
+        fh.write(line)
+    return {"log_path": str(log_path), "run_id": enriched.get("run_id"), "bytes_written": len(line.encode("utf-8"))}
+
+
+def log_run_and_push(
+    repo_root: Path,
+    record: dict[str, Any],
+    log_rel_path: Path = DEFAULT_RUN_LOG_REL,
+    remote: str = "origin",
+    target_branch: str = "main",
+) -> dict[str, Any]:
+    """Append a run record to `swarm_memory/claim_pipeline_runs_log.jsonl` in an isolated Graude worktree and push."""
+    run_id = str(record.get("run_id") or uuid.uuid4().hex[:8])
+    suffix = f"runlog-{re.sub(r'[^a-zA-Z0-9_-]', '', run_id)[:16]}"
+    branch = f"graude/pipeline-runlog-{suffix}"
+    new_wt_script = repo_root / "scripts" / "new_worktree.sh"
+
+    _git(repo_root, "fetch", remote, target_branch)
+    res = subprocess.run(
+        ["bash", str(new_wt_script), "graude", branch, suffix, "--base", f"{remote}/{target_branch}"],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    m = re.search(r"worktree:\s+(\S+)", res.stdout)
+    if not m:
+        raise RuntimeError(f"Could not parse worktree path from new_worktree.sh output: {res.stdout}")
+    wt = Path(m.group(1))
+
+    common_dir = Path(_git(wt, "rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip())
+    main_checkout = common_dir.parent
+    lock_path = common_dir / "nf1-swarm-push.lock"
+
+    with lock_path.open("w", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        _git(wt, "fetch", remote, target_branch)
+        _git(wt, "reset", "--hard", f"{remote}/{target_branch}")
+        log_file = wt / log_rel_path
+        append_run_log(log_file, {**record, "run_id": run_id})
+        _git(wt, "add", str(log_rel_path))
+        papers_n = record.get("papers_attempted", 0)
+        msg = (
+            f"chore(graude): log claim pipeline run {run_id} ({papers_n} papers)\n\n"
+            "Co-authored-by: Gregory Way <gregory.way@gmail.com>"
+        )
+        _git(wt, "commit", "-m", msg)
+        _git(wt, "push", remote, f"HEAD:refs/heads/{target_branch}")
+        pushed_sha = _git(wt, "rev-parse", "HEAD").stdout.strip()
+        _git(wt, "fetch", remote, target_branch)
+        _git(main_checkout, "worktree", "remove", str(wt))
+        anc = _git(main_checkout, "merge-base", "--is-ancestor", branch, f"{remote}/{target_branch}", check=False)
+        if anc.returncode == 0:
+            _git(main_checkout, "branch", "-D", branch)
+
+    return {
+        "run_id": run_id,
+        "log_path": str(log_rel_path),
+        "pushed_sha": pushed_sha,
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Deterministic queue, dedup, and serialized push CLI for the NF1 claim pipeline."
@@ -575,6 +648,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_push.add_argument("--record-claim-count", type=int, default=0, help="Claim count paired with --record-paper.")
     p_push.add_argument("--record-claim-ids", nargs="*", default=[], help="Claim IDs paired with --record-paper.")
     p_push.add_argument("--record-date", help="ISO date YYYY-MM-DD paired with --record-paper (default: today).")
+
+    p_log = sub.add_parser("log-run", help="Append a pipeline run record to swarm_memory/claim_pipeline_runs_log.jsonl.")
+    p_log.add_argument("--record-file", type=Path, required=True, help="JSON file containing the run summary record.")
+    p_log.add_argument("--log-file", type=Path, help="Local JSONL file path (used when --commit-push is not set).")
+    p_log.add_argument("--commit-push", action="store_true", help="Append in an isolated Graude worktree and push to origin/main.")
 
     return parser
 
@@ -660,6 +738,16 @@ def main(argv: list[str] | None = None) -> int:
             remove=ns.remove,
             record_meta=record_meta,
         )
+        print(json.dumps(result, indent=2))
+        return 0
+
+    if ns.command == "log-run":
+        record = json.loads(ns.record_file.read_text(encoding="utf-8"))
+        if ns.commit_push:
+            result = log_run_and_push(repo_root=repo_root, record=record)
+        else:
+            target = ns.log_file or (repo_root / DEFAULT_RUN_LOG_REL)
+            result = append_run_log(target, record)
         print(json.dumps(result, indent=2))
         return 0
 

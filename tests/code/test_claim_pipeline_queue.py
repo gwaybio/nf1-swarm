@@ -206,3 +206,23 @@ def test_push_worktree_serializes_concurrent_dirk_worktrees_without_processed_md
         ["git", "--git-dir", str(origin), "ls-tree", "-r", "--name-only", "main", "claims/pending"], text=True
     )
     assert "pending_11111111.json" in files and "pending_22222222.json" in files
+
+
+def test_append_run_log_writes_valid_jsonl_lines(tmp_path):
+    log_path = tmp_path / "swarm_memory" / "claim_pipeline_runs_log.jsonl"
+    rec1 = {"run_id": "20261210T190000Z_aaa111", "papers_attempted": 3, "completed_through_rey": 3}
+    rec2 = {"run_id": "20261210T200000Z_bbb222", "papers_attempted": 10, "completed_through_rey": 9}
+
+    r1 = cpq.append_run_log(log_path, rec1)
+    assert r1["run_id"] == rec1["run_id"]
+
+    rec_file = tmp_path / "rec2.json"
+    rec_file.write_text(json.dumps(rec2), encoding="utf-8")
+    rc = cpq.main(["--repo-root", str(tmp_path), "log-run", "--record-file", str(rec_file), "--log-file", str(log_path)])
+    assert rc == 0
+
+    lines = log_path.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 2
+    parsed = [json.loads(ln) for ln in lines]
+    assert [p["run_id"] for p in parsed] == [rec1["run_id"], rec2["run_id"]]
+    assert all("logged_at" in p for p in parsed)
