@@ -13,12 +13,38 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018327",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6000855",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -31,7 +57,9 @@
   "knowledge_level": "observation",
   "source_quote": "We report our multi-institutional experience with 15 individuals with NF1 and glomus tumors of the fingers or toes. The majority of individuals presented with at least two of the symptoms in the classic triad of localized tenderness, severe paroxysmal pain and sensitivity to cold.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "digit",
+  "tissue_id": "UBERON:0002544",
   "assay": "multi-institutional clinical case series review",
-  "notes": "Full text PMC3412429 (Abstract; History section). No ErratumIn on PMID:20530151. Multi-institutional cohort of 15 NF1 patients with pathologically confirmed digital glomus tumors (5 NIH, 8 Leuven/Belgium, 2 Hamburg). Primary clinical evidence underlying ERN GENTURIS clinical description C0061."
+  "notes": "Full text PMC3412429 (Abstract; History section). No ErratumIn on PMID:20530151. Multi-institutional cohort of 15 NF1 patients with pathologically confirmed digital glomus tumors (5 NIH, 8 Leuven/Belgium, 2 Hamburg). Primary clinical evidence underlying ERN GENTURIS clinical description C0061. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — multi-symptom classic triad presentation cluster 'at least two of' localized tenderness, severe paroxysmal pain, and cold sensitivity cannot be collapsed into one HAS_PHENOTYPE triple without losing criterion semantics, consistent with accepted C0061; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0018327 (glomus tumor; MONDO:0003341 subungual glomus tumor is narrower subtype), HP:0012531 (Pain), HP:6000855 (Cold intolerance; synonym Cold sensitivity); localized tenderness has only HPO clinical modifier HP:0025283 (Tender, not in SRI Node Normalizer) so omitted. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002544 (digit); assay_id left null (multi-institutional clinical case series review — no single OBI assay term). RTX-KG2c check: MONDO:0018975 -> MONDO:0018327 has 0 direct edges (NCBIGene:4763 -> MONDO:0018327 has 1 biolink:gene_associated_with_condition edge, 2 sources, PMID:20530151 not cited); MONDO:0018327 -> HP:0012531 has 6 edges (including biolink:has_phenotype and biolink:causes, 2 sources each; PMID:20530151 not cited); MONDO:0018975 -> HP:0012531, MONDO:0018975 -> HP:6000855, and MONDO:0018327 -> HP:6000855 have 0 direct edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

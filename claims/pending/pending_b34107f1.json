@@ -13,12 +13,28 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018327",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -31,7 +47,9 @@
   "knowledge_level": "observation",
   "source_quote": "Specifically, individuals with NF1 can present with multiple tumors in single or multiple fingers.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "finger",
+  "tissue_id": "UBERON:0002389",
   "assay": "multi-institutional clinical case series and surgical histopathology",
-  "notes": "Full text PMC3412429 (Summary and Recommendations; Imaging; Table 2; Table 3). No ErratumIn on PMID:20530151. Per Table 2, 5 of 15 patients in the total series had multifocal tumors (NIH-1: 4 tumors in 3 fingers including 2 synchronous in left F4; NIH-2: 7 tumors across 4 fingers; Leu-1: 2 fingers; Leu-2: 2 fingers; Leu-3: 4 tumors across 3 fingers including 2 in left F4), whereas 0 of 70 sporadic cases had multifocal tumors. Flag for Archie: Table 3 reports '3/15 (20%)' for 'Patients with multi-focal tumors' in the combined NIH/Belgian/Hamburg column, which appears to use the numerator excluding Leu-2 and Leu-3 (3: NIH-1, NIH-2, Leu-1) over the full denominator 15 rather than 3/13 (23%) or 5/15 (33%). Primary source for multifocality in secondary leads pending_c87b4ae6 and pending_b5e227f4."
+  "notes": "Full text PMC3412429 (Summary and Recommendations; Imaging; Table 2; Table 3). No ErratumIn on PMID:20530151. Per Table 2, 5 of 15 patients in the total series had multifocal tumors (NIH-1: 4 tumors in 3 fingers including 2 synchronous in left F4; NIH-2: 7 tumors across 4 fingers; Leu-1: 2 fingers; Leu-2: 2 fingers; Leu-3: 4 tumors across 3 fingers including 2 in left F4), whereas 0 of 70 sporadic cases had multifocal tumors. Flag for Archie: Table 3 reports '3/15 (20%)' for 'Patients with multi-focal tumors' in the combined NIH/Belgian/Hamburg column, which appears to use the numerator excluding Leu-2 and Leu-3 (3: NIH-1, NIH-2, Leu-1) over the full denominator 15 rather than 3/13 (23%) or 5/15 (33%). Primary source for multifocality in secondary leads pending_c87b4ae6 and pending_b5e227f4. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — multifocal clinical presentation observation [multiple glomus tumors across multiple fingers and within a single finger]; both NF1 and glomus tumor are Disease entities with no Disease->Disease predicate in edge_constraints.yaml, and HPO has no cutaneous/digital or multifocal glomus tumor term; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0018327 (glomus tumor; HP:0003001 is unrelated glomus jugular paraganglioma; flagged for Rey re phenotype_association required_related_node_labels). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002389 (manual digit); assay_id left null (compound clinical case series + surgical histopathology; OBI:0002564 histopathology assay covers only the pathology component). RTX-KG2c check: MONDO:0018975 -> MONDO:0018327 has 0 direct edges (NCBIGene:4763 -> MONDO:0018327 has 1 biolink:gene_associated_with_condition edge, 2 sources, PMID:20530151 not cited). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

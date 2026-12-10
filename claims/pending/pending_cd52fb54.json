@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018327",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012532",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -31,7 +52,9 @@
   "knowledge_level": "observation",
   "source_quote": "Paradoxically, patients may have lived with the pain for so long (in our series, up to 40 years) that they need to be specifically asked about these symptoms.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "finger",
+  "tissue_id": "UBERON:0002389",
   "assay": "multi-institutional clinical history review",
-  "notes": "Full text PMC3412429 (Presentation and Diagnosis - History; Table 2; Table 3). No ErratumIn on PMID:20530151. Symptom duration prior to diagnosis in the 15-patient series ranged from 1 to 40+ years (e.g., NIH-4: 40+ years, NIH-2: 20 years, NIH-5: 18 years); mean age at diagnosis in the deduplicated new series was 40 years (range 11-57)."
+  "notes": "Full text PMC3412429 (Presentation and Diagnosis - History; Table 2; Table 3). No ErratumIn on PMID:20530151. Symptom duration prior to diagnosis in the 15-patient series ranged from 1 to 40+ years (e.g., NIH-4: 40+ years, NIH-2: 20 years, NIH-5: 18 years); mean age at diagnosis in the deduplicated new series was 40 years (range 11-57). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — natural-history diagnostic delay observation [chronic fingertip pain up to 40 years prior to diagnosis and need for targeted questioning] cannot be collapsed into a simple HAS_PHENOTYPE triple; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0018327 (glomus tumor), HP:0012532 (Chronic pain). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002389 (manual digit); assay_id left null (multi-institutional clinical history review — no single OBI assay term). RTX-KG2c check: MONDO:0018327 -> HP:0012532 has 1 biolink:causes edge (2 sources, PMID:20530151 not cited); MONDO:0018975 -> HP:0012532 and MONDO:0018975 -> MONDO:0018327 have 0 direct edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

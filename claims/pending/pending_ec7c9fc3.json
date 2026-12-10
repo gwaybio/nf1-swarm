@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018327",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009771",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -31,7 +52,9 @@
   "knowledge_level": "observation",
   "source_quote": "Four of our patients (NIH–1, NIH–2, NIH–3, Leu-7) had plain radiographs of the hands. Of the eight fingers in these four patients harboring glomus tumors at the time of radiography, only two (NIH–2, right F1; Leu-7, left F5) had lytic lesions consistent with glomus tumors.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "finger",
+  "tissue_id": "UBERON:0002389",
   "assay": "plain hand radiography",
-  "notes": "Full text PMC3412429 (Presentation and Diagnosis - Imaging). No ErratumIn on PMID:20530151. Flag for Archie: note Leu-7 laterality discrepancy ('left F5' here and in Table 2 vs 'right fifth finger' in Belgian text and Figure 4)."
+  "notes": "Full text PMC3412429 (Presentation and Diagnosis - Imaging). No ErratumIn on PMID:20530151. Flag for Archie: note Leu-7 laterality discrepancy ('left F5' here and in Table 2 vs 'right fifth finger' in Belgian text and Figure 4). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — diagnostic radiography detection sensitivity observation [lytic bony lesions detected in 2/8 tumor-bearing fingers, 25%]; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0018327 (glomus tumor), HP:0009771 (Osteolytic defects of the phalanges of the hand; SRI Node Normalizer maps HP:0009771 to MONDO:0007056 acroosteolysis; HP:0002797 Osteolysis avoided because SRI maps it to MONDO:0043731 lytic metastatic bone lesion). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002389 (manual digit); assay_id left null (OBI has no plain radiography assay; OBI:0001085 is radiography instrument). RTX-KG2c check: MONDO:0018327 -> HP:0009771 and MONDO:0018975 -> MONDO:0018327 have 0 direct edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
