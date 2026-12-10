@@ -126,7 +126,7 @@ nf1-swarm/
 │
 ├── claims/
 │   ├── pending/                 # Claims awaiting curation (Dirk deposits, Otto grounds, Rey curates)
-│   ├── accepted/                # Rey-accepted claims awaiting graph insertion by Kim
+│   ├── accepted/                # Rey-accepted claims; the graph is built from these and the seeds
 │   └── schema.json              # JSON Schema for all claims
 │
 ├── literature/
@@ -226,15 +226,19 @@ A claim at strength 3 with five independent replications may carry a higher conf
 
 ## Biological context fields
 
-Claims carry optional biological context that scopes where the evidence was obtained:
+Claims carry optional biological context that scopes where the evidence was obtained.
+Each field holds the text as the paper gives it (Dirk, at extraction), and a standard identifier where one exists (Otto, at grounding). One context per claim (DESIGN.md A5).
 
-| Field | Type | Description | Grounded by |
-|-------|------|-------------|-------------|
-| `organism` | enum | `human`, `mouse`, `rat`, `zebrafish`, `drosophila`, `yeast`, `in_vitro`, `other` | Dirk (at extraction) |
-| `cell_type` | free text | E.g. "Schwann cell", "astrocyte", "mast cell" | Dirk (at extraction) |
-| `cell_type_id` | CL CURIE | Cell Ontology identifier. E.g. `CL:0002573` | Otto (at grounding) |
-| `tissue` | free text | E.g. "peripheral nerve", "optic nerve", "skin" | Dirk (at extraction) |
-| `tissue_id` | UBERON CURIE | Anatomy ontology identifier. E.g. `UBERON:0001021` | Otto (at grounding) |
+| Field | Text | Standard identifier |
+|-------|------|---------------------|
+| Organism | `organism` | NCBI Taxonomy (`organism_id`, e.g. `NCBITaxon:9606`) |
+| Cell line | `cell_line` | Cellosaurus (`cell_line_id`, `CVCL_...`) |
+| Cell type | `cell_type`, e.g. "Schwann cell" | Cell Ontology (`cell_type_id`, e.g. `CL:0002573`) |
+| Tissue | `tissue`, e.g. "peripheral nerve" | UBERON (`tissue_id`, e.g. `UBERON:0001021`) |
+| Genotype (animal models) | `genotype` | MGI allele accession (`genotype_id`) |
+| Construct | `construct` | none |
+| Assay | `assay` | optional OBI identifier (`assay_id`) |
+| Variant | `variant` object: the text as written, reference sequence, HGVS normalized by Otto | none |
 
 These fields are optional — not all claims have cell-type or tissue specificity.
 When present, they make the graph queryable by biological context: "which claims about NF1 were demonstrated specifically in Schwann cells?" or "which drug response claims come from human tissue vs. mouse models?"

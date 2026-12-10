@@ -141,16 +141,16 @@ When an accepted claim has a factual error (e.g., wrong number due to a publishe
 1. Fix `claim_text` in the JSON.
 2. Do not add the erratum to `supporting_dois`: Stan counts that field as independent support, and an erratum is not.
 3. Append a dated CORRECTION note to `notes` with: what changed, the source (the erratum as `PMID:...`), who verified.
-4. Update the Neo4j Claim node (`claim_text` and `notes`) in the same commit.
+4. Do not edit the Neo4j Claim node by hand: the graph is derived from the claim files and rebuilt from them (DESIGN.md G1, G9).
 5. Commit as `fix(C####): <what changed> per <source>`.
 
 ## Drug node schema
 
-Drug nodes in node_schemas.yaml require `name` and optionally carry `chembl_id` (ChEMBL) and `chebi_id` (ChEBI). Claims use ChEBI CURIEs from RTX-KG2 (e.g., CHEBI:90227 for selumetinib), so the graph writer needs `chebi_id` on the Drug node — not the same as `chembl_id`. node_schemas.yaml is under `scientific-governance/scientific-claim-rules/` (scientific governance), so adding properties is a PR.
+Drug nodes in node_schemas.yaml (v2.0) require `id` and `name`; `id` is the ChEBI CURIE a claim carries (e.g., `CHEBI:90227` for selumetinib), as every entity node's `id` is the CURIE of its label (DESIGN.md G3a). `chebi_id` and `chembl_id` are optional cross-references. node_schemas.yaml is under `scientific-governance/scientific-claim-rules/` (scientific governance), so adding properties is a PR.
 
 ## Seed edge management
 
-Seeds hold entity nodes and both ontological edges (ENCODES, PART_OF) and rare empirical edges that Gregory places there directly (drug approvals for NF1's two approved drugs). Do NOT propose moving empirical edges to claims unless Gregory asks — he decided rare facts go in seeds to avoid spec overhead.
+Seeds are scaffolding (DESIGN.md G3b): they hold entity nodes, the 7 definitional edges (1 ENCODES, 6 PART_OF) and the approval facts (drug approvals for NF1's two approved drugs). Every evidential relationship comes from a claim: each of the 10 evidential seed edges gets a claim extracted by Dirk and is removed from the seeds only after that claim is accepted (issue 179).
 
 Do NOT delete empty edges or change seeds without Gregory's approval. When a migration empties a direct edge (n_claims=0), the edge may come from migration 008 (not necessarily the seed). Gregory decides what the interim graph shows.
 
@@ -176,7 +176,7 @@ Claims describing genetic complementation ("expression of X suppresses the pheno
 
 ## Yeast / model-organism entities in related_nodes
 
-Yeast genes (e.g., IRA1 NCBIGene:852437, IRA2 NCBIGene:854073) have no HGNC id and cannot be Gene nodes under the current schema (issue 28). Keep them in `related_nodes` (the claim JSON is the source of truth) but the graph writer skips missing nodes with a warning. The writer should MATCH by CURIE, create HAS_OBJECT if found, log a warning if not, and continue — no error, no skip of the whole claim. When organism-tagged nodes are built, the writer re-processes.
+Yeast genes (e.g., IRA1 NCBIGene:852437, IRA2 NCBIGene:854073) are Gene nodes like any other: node_schemas.yaml v2.0 keys Gene on its NCBIGene `id` and `hgnc_id` is optional. Keep them in `related_nodes` (the claim JSON is the source of truth). How the graph builder treats an entity with no seed node is unknown until the builder exists (issue 218, step 2).
 
 ## Related_nodes unique identifier rule
 

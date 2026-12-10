@@ -20,8 +20,8 @@ Literature basis: Hetionet (Himmelstein et al. 2017), RTX-KG2 (Wood et al. 2022 
 ```
 
 - Edge type = `semantic_triple.predicate` from claim JSON (Otto fills this)
-- Edge properties: `claim_ids` (array), `best_confidence`, `knowledge_level`
-- **Coalescing rule (RTX-KG2 pattern):** when two Claims share the same `(subject_CURIE, predicate, object_CURIE)`, Kim writes ONE typed direct edge and appends to `claim_ids` array. No duplicate edges; evidence accumulates on the edge.
+- Edge properties: `claim_ids` (array). Summary values such as `first_reported` and the confidence are recomputed from the claims at build time; evidence type, strength, context and `knowledge_level` are properties of the claim, never of the edge (DESIGN.md G1, G6).
+- **Coalescing rule (RTX-KG2 pattern):** when two Claims share the same `(subject_CURIE, predicate, object_CURIE, result_polarity)`, ONE typed direct edge is written and the claim ids are appended to its `claim_ids` array. Context does not affect which claims share an edge (G2). No duplicate edges; evidence accumulates on the edge.
 - Predicate vocabulary: short uppercase Neo4j edge labels (TREATS, INHIBITS, ACTIVATES, ENCODES, GENE_ASSOCIATED_WITH_CONDITION) PLUS a `biolink_predicate` property carrying the full Biolink URI (`biolink:treats`, `biolink:gene_associated_with_condition`, etc.) on each edge. This is the RTX-KG2 / Monarch LPG pattern — readable labels for Cypher, full interoperability via the property. Validate `semantic_triple.predicate` against Biolink Model using `bmt.Toolkit().get_element(predicate)` in the validator (non-null = valid). `biolink-model-toolkit` must be in `pyproject.toml`.
 
 ### Layer 2 — Claim node as evidence mediator (provenance + aggregation)
@@ -33,14 +33,14 @@ Claim C0009.predicate = 'TREATS'
 ```
 
 - **HAS_SUBJECT / HAS_OBJECT replaces ABOUT** — Rey's correction: `(Drug)-[:TREATS]->(Claim)` reads as "drug treats a claim" which is semantically wrong. The Claim node is the evidence container; entities hang off it via typed subject/object edges.
-- Claim node carries: `confidence_score`, `evidence_strength`, `evidence_type`, `source_pmid`, `bel_notation`, `semantic_triple` JSON, `status`.
+- Claim node carries the claim-file fields listed under `Claim` in `node_schemas.yaml` v2.0 (including `source_date`, `source_year`, the context fields and their identifiers, `reinforced_by` and `contradicted_by`; DESIGN.md G2, G5b).
 
 ### Gap discovery query pattern (requires typed edges)
 
 ```cypher
 // NF1-adjacent targets with pathway evidence but no treatment claim
-MATCH (g:Gene {hgnc_id:'HGNC:7220'})-[:REGULATES|INTERACTS_WITH*1..3]-(target)
-WHERE NOT (target)<-[:TREATS]-(:Drug)-[:TREATS]->(:Disease {mondo_id:'MONDO:0018975'})
+MATCH (g:Gene {id:'NCBIGene:4763'})-[:REGULATES|INTERACTS_WITH*1..3]-(target)
+WHERE NOT (target)<-[:TREATS]-(:Drug)-[:TREATS]->(:Disease {id:'MONDO:0018975'})
 RETURN target.id, target.name, labels(target)
 ORDER BY target.degree DESC
 ```
@@ -51,7 +51,7 @@ This query is impossible with ABOUT edges. Typed edges are what make inference p
 
 ```cypher
 MATCH (c:Claim)-[:HAS_SUBJECT]->(s), (c)-[:HAS_OBJECT]->(o)
-WHERE s.curie = $drug AND o.curie = $disease AND c.predicate = 'TREATS'
+WHERE s.id = $drug AND o.id = $disease AND c.predicate = 'TREATS'
 RETURN c.claim_id, c.confidence_score, c.source_pmid, c.evidence_strength
 ```
 
@@ -59,7 +59,7 @@ This is a real graph query, not text parsing across claim node properties. Count
 
 ## Negative results and coalescing
 
-Migration 008 coalesces claims onto one direct edge keyed on `(subject, predicate, object)` with no polarity, so a claim asserting absence of an effect would merge into the positive edge and read as support. The `result_polarity` property in the spec only helps if polarity is part of the coalescing key and the claim schema can carry it. Recommended: partition by polarity (separate positive/negative edges); needs `schema.json` support (scientific governance, PR). Until decided, hold grounding of any pending claim that asserts "does not stimulate/affect/...": scan `claims/pending/` for negated claim text, do not assume none exist.
+Migration 008 coalesced claims onto one direct edge keyed on `(subject, predicate, object)` with no polarity. Migration 009 and `schema.json` (`result_polarity`) made polarity part of the coalescing key (DESIGN.md G1): a claim asserting absence of an effect ("does not stimulate/affect/...") lands on a separate negative edge and does not read as support.
 
 ## Vocabulary governance
 

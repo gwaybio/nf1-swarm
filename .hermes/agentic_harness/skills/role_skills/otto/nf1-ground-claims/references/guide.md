@@ -62,8 +62,9 @@ Do NOT invent CURIEs — a null ID is better than a wrong one.
 
 ## Filling `related_nodes` — use HAS_SUBJECT / HAS_OBJECT
 
-`related_nodes` lists the graph entities the claim connects. For the dual-encoding
-pattern use `HAS_SUBJECT` for the subject entity and `HAS_OBJECT` for the object entity.
+`related_nodes` lists the entities the claim names, and each entry's `edge_type` is the link
+from the Claim node to that entity (DESIGN.md G2c): `HAS_SUBJECT` for the triple's subject and
+`HAS_OBJECT` for every other entry. A claim with no triple gets `HAS_OBJECT` on every entry.
 Do not use `ABOUT` or `ASSOCIATED_WITH` (both retired).
 
 ```json
@@ -74,21 +75,13 @@ Do not use `ABOUT` or `ASSOCIATED_WITH` (both retired).
 ```
 
 Rules:
-- The subject and object of `semantic_triple` each get exactly one entry, with the
-  matching `edge_type`.
-- **Do not** put biological predicates (`ENCODES`, `ACTIVATES`, ...) in `related_nodes`.
-  Those are graph relationships Kim writes when inserting the claim into Neo4j, not
-  claim metadata Otto sets.
-- `edge_constraints.yaml` defines no edge type for any entity that is neither subject
-  nor object, so do not invent one. If the claim mentions a third entity (a pathway,
-  a disease) that matters, record it in `notes` and flag it to Graude.
-- Kim uses these entries, plus `semantic_triple.predicate`, to write the dual-encoding
-  edges to Neo4j.
+- The subject and object of `semantic_triple` each get exactly one entry. The subject's
+  `edge_type` is `HAS_SUBJECT`; the object's and any other entity's is `HAS_OBJECT`.
+- **Do not** put biological predicates (`ENCODES`, `ACTIVATES`, `FOUND_IN`, ...) in
+  `related_nodes`. The entity-to-entity edge comes from `semantic_triple.predicate`, not from this list.
 
-> Existing claims written before v2.0 still carry `ABOUT` in `related_nodes`
-> (the validator does not check `related_nodes[].edge_type`). Migration
-> `008_dual_encoding_backfill` handles the graph side; do not copy that older
-> pattern into new claims.
+> Rejected claim files may still carry `ABOUT` in `related_nodes` (the validator does not
+> check `related_nodes[].edge_type`); do not copy that older pattern into new claims.
 
 ## Validator requirements (run before every commit)
 
