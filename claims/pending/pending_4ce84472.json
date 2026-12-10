@@ -18,19 +18,37 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "same dataset/cohort as Seminog & Goldacre 2013 (PMID:23257896): all-England linked Hospital Episode Statistics and mortality statistics (1999-2011)"
   ],
-  "notes": "Full text PMC4453683 (Results and Table 1); erratum check done: no ErratumIn on PMID:25742481. All-England linked HES and mortality cohort (1999-2011; n=3,672 women hospitalised with NF1; 58 breast cancer cases). RR declines monotonically by age band: 6.53 (30-39), 4.37 (40-49), 2.62 (50-59), 1.91 (60-69), 0.76 (70-79).",
+  "notes": "Full text PMC4453683 (Results and Table 1); erratum check done: no ErratumIn on PMID:25742481. All-England linked HES and mortality cohort (1999-2011; n=3,672 women hospitalised with NF1; 58 breast cancer cases). RR declines monotonically by age band: 6.53 (30-39), 4.37 (40-49), 2.62 (50-59), 1.91 (60-69), 0.76 (70-79). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — comparative age-stratified relative risk pattern (higher RR in NF1 women aged 30-49 vs >=50); no Biolink predicate in edge_constraints.yaml represents between-stratum relative risk comparisons.) Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0007254 (breast cancer); organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, ECO 2026-07-10); NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-10 (0 edges for MONDO:0018975 <-> MONDO:0007254 or MONDO:0004989; 11 gene-level edges for NCBIGene:4763 -> MONDO:0007254 across 131 PMIDs, excluding PMID:25742481, though this study is disease-cohort epidemiology rather than gene-level).",
   "organism": "human",
-  "tissue": "breast"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "breast",
+  "tissue_id": "UBERON:0000310"
 }
