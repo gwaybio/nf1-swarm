@@ -362,6 +362,12 @@ If G4 shows `HAS_OBJECT` is misleading on claim-only claims, it changes there.
 Decided (2026-12-10): the `Claim` node also carries `source_date` and `source_year`, copied from the claim file, so "as of" queries by paper date (B6) filter claims directly and an edge's `first_reported` is derived from the earliest `source_date` among its claims.
 
 **G3. Seeds and node identity.**
+Decided (2026-12-10), G3a: every entity node is keyed by its CURIE in one `id` property, with its name or symbol as a plain property, as in Biolink and RTX-KG2.
+Today only Phenotype and ClinicalTrial are keyed by an identifier; Gene is keyed by symbol and the other entity labels by name.
+The change touches `unique_on` in `node_schemas.yaml` (a governance PR), the seeds and the builder, and is made before the builder is written.
+Seed nodes with no identifier, such as the RAS family and the PI3K/AKT/mTOR pathway, get one or are dropped, case by case.
+Open, G3b: what the seeds should hold.
+The original question:
 Seed nodes are keyed by name; claims use CURIEs.
 A claim attaches to a seed node only if both resolve to the same node, and the two writer paths key nodes differently (#157).
 The expectation is that seeds are largely overwritten by claim-backed content once the structure is settled; #179 tracks it.
