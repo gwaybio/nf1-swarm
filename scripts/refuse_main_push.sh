@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# pre-push hook: refuse a push to main on a remote that changes the agent harness (AGENTS.md or
-# anything under .hermes/: souls, skills, profile files) or scientific governance (the three
+# pre-push hook: refuse a push to main on a remote that changes the agent harness (AGENTS.md,
+# .agents/, or anything under .hermes/: souls, skills, profile files) or scientific governance (the three
 # scientific-governance/ directories that define a correct claim, claims/schema.json,
 # .github/CODEOWNERS), or that deletes main. Everything else may be pushed to main (Gregory,
 # 2026-12-04: trust the engineering harness; keep things loose). Keep HARNESS_RE and CODEOWNERS in step.
@@ -24,7 +24,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   [[ "${remote_ref:-}" == refs/heads/main ]] || continue
   if [[ "$local_sha" == "$ZERO" ]]; then refused+=("(delete) -> $remote_ref: deleting main"); continue; fi
   if [[ "$remote_sha" == "$ZERO" ]]; then refused+=("$local_ref -> $remote_ref: main does not exist on the remote"); continue; fi
-  if ! touched="$(git diff --name-only "$remote_sha" "$local_sha" 2>/dev/null)"; then
+  if ! touched="$(git diff --name-only --no-renames "$remote_sha" "$local_sha" 2>/dev/null)"; then
     refused+=("$local_ref -> $remote_ref: cannot compare with the remote main (fetch first)"); continue
   fi
   hit="$(grep -E "$HARNESS_RE" <<<"$touched" | head -3 | tr '\n' ' ')" || true
@@ -47,7 +47,7 @@ fi
   echo ""
   echo "ERROR: this push would update main on '${1:-the remote}': ${refused[*]}"
   echo ""
-  echo "  Changes to the agent harness (AGENTS.md, .hermes/) and to scientific governance"
+  echo "  Changes to the agent harness (AGENTS.md, .agents/, .hermes/) and to scientific governance"
   echo "  (scientific-governance/ rules, harness and snapshots, claims/schema.json, .github/CODEOWNERS)"
   echo "  reach main through a pull request. Everything else may be pushed to main."
   echo "  If you meant to push your branch: git push origin <branch>:<branch>"

@@ -158,6 +158,18 @@ def test_a_push_mixing_harness_and_other_files_is_refused(sb):
     assert push(sb, wt, env, "origin", "HEAD:main").returncode != 0
 
 
+def test_renaming_a_protected_file_out_of_harness_is_refused(sb):
+    wt, env = raw_worktree(sb, filename=".agents/skills.json")
+    assert push(sb, wt, env, "origin", "HEAD:main").returncode == 0
+    install(sb)
+    sb.run(["git", "mv", ".agents/skills.json", "skills.json"], cwd=wt, env=env)
+    sb.run(["git", "commit", "-q", "-m", "rename out", "--no-verify"], cwd=wt, env=env)
+    before = origin_ref(sb, "refs/heads/main")
+    p = push(sb, wt, env, "origin", "HEAD:main")
+    assert p.returncode != 0 and "agent harness or scientific governance" in p.stderr, p.stderr
+    assert origin_ref(sb, "refs/heads/main") == before
+
+
 def test_the_bare_push_is_refused_too(sb):
     install(sb)
     set_shared(sb, "push.default", "upstream")
