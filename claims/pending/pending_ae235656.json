@@ -14,7 +14,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +47,19 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
   "cell_line": "S462TY",
   "genotype": "nu/nu",
   "assay": "MECA-32 endothelial immunohistochemistry blood vessel quantification (10 x20 fields per MPNST xenograft, n = 5 per condition, 2-tailed Student's t test; Figure 3F)",
-  "notes": "Full text from PMC3533264 (HTML). Split by tumor model from Nf1fl/fl;Dhh-Cre mouse neurofibroma counterpart per DESIGN.md A5. No ErratumIn on PubMed."
+  "notes": "Full text from PMC3533264 (HTML). Split by tumor model from Nf1fl/fl;Dhh-Cre mouse neurofibroma counterpart per DESIGN.md A5. No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — histopathological microvascular density endpoint [reduced MECA-32+ blood vessels/HPF in human S462TY MPNST xenografts, P = 0.008]; no Biolink predicate in edge_constraints.yaml captures tumor blood vessel density reduction; MECA-32 murine endothelial marker is Plvap NCBIGene:84094, process GO:0001525 angiogenesis). Entities: CHEBI:88249 (Mirdametinib / PD0325901), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), CVCL_JK02 (S462.TY). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_JK02 (S462.TY), assay_id=OBI:0001986 (immunohistochemistry); genotype_id left null (nu/nu athymic nude stock without specific MGI allele stated). RTX-KG2c check: 0 direct edges for CHEBI:88249 -> MONDO:0017827. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy, Cellosaurus, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); HGNC REST API (accessed 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_JK02",
+  "assay_id": "OBI:0001986"
 }

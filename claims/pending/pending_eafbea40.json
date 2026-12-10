@@ -14,7 +14,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +47,20 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
   "tissue": "peripheral nerve",
   "genotype": "Nf1fl/fl;Dhh-Cre",
   "assay": "Ki67 immunohistochemistry quantification relative to hematoxylin-stained nuclei (Figure 3A)",
-  "notes": "Full text from PMC3533264 (HTML). Ki67/CNPase double-labeling (Figure 3C) confirmed many proliferating cells were Schwann cells. Apoptosis at end of experiment was reported as not observed ('not shown', excluded as separate claim per curation policy). No ErratumIn on PubMed."
+  "notes": "Full text from PMC3533264 (HTML). Ki67/CNPase double-labeling (Figure 3C) confirmed many proliferating cells were Schwann cells. Apoptosis at end of experiment was reported as not observed ('not shown', excluded as separate claim per curation policy). No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — cellular proliferation endpoint [significant reduction in %Ki67+ proliferating cells in Nf1fl/fl;Dhh-Cre mouse neurofibromas, P < 0.001]; per DESIGN.md A7 and C0286, measured histopathological/cellular endpoints stay claim-only rather than duplicating BENEFICIAL_IN_MODELS_OF, and GO:0008283 cell population proliferation is a BiologicalProcess outside INHIBITS range [Protein, Pathway]; Ki67 IHC marker is mouse Mki67 NCBIGene:17345). Entities: CHEBI:88249 (Mirdametinib / PD0325901), MONDO:0016755 (neurofibroma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001021 (nerve; synonym peripheral nerve), genotype_id=MGI:2176057 (Nf1<tm1Par>), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2c check: 0 direct edges for CHEBI:88249 -> MONDO:0016755. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy, Cellosaurus, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); HGNC REST API (accessed 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001021",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0001986"
 }

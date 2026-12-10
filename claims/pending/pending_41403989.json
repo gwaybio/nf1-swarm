@@ -14,7 +14,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +47,18 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "tissue": "peripheral nerve",
   "assay": "Immunohistochemistry for phosphorylated ERK (p-ERK) on archival paraffin-embedded human tissue (Supplemental Figure 2)",
-  "notes": "Full text from PMC3533264 (HTML). Split by species from mouse counterpart per DESIGN.md A5 (Abstract states 'ERK activation was sustained in mouse and human neurofibromas and MPNST'). ECO:0000181 for FFPE immunohistochemistry on human archival tissue; strength 2 conservative (sample count in Supplemental Figure 2 not listed in main text). No ErratumIn on PubMed."
+  "notes": "Full text from PMC3533264 (HTML). Split by species from mouse counterpart per DESIGN.md A5 (Abstract states 'ERK activation was sustained in mouse and human neurofibromas and MPNST'). ECO:0000181 for FFPE immunohistochemistry on human archival tissue; strength 2 conservative (sample count in Supplemental Figure 2 not listed in main text). No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — observational signaling-state finding that elevated p-ERK is sustained in human NF1 neurofibromas and MPNSTs despite negative feedback regulator upregulation; no Disease-to-Pathway predicate exists in edge_constraints.yaml). Entities: GO:0070371 (ERK1 and ERK2 cascade), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; synonym peripheral nerve), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2c check: 0 direct edges for NCBIGene:4763 -> GO:0070371. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy, Cellosaurus, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); HGNC REST API (accessed 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0001986"
 }

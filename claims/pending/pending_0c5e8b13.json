@@ -14,7 +14,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:67603",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +52,20 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
   "tissue": "sciatic nerve",
   "genotype": "Nf1fl/fl;Dhh-Cre",
   "assay": "qRT-PCR of DUSP6 mRNA calibrated to mouse tubulin using delta-delta-CT method (n = 3 mice per group; Figure 4I)",
-  "notes": "Full text from PMC3533264 (HTML). Split by target gene from SPRY4 counterpart so each claim targets one gene. Independent qRT-PCR confirmation of microarray finding (Supplemental Figure 1B). Methods specify WT sciatic nerve as normal nerve control. No ErratumIn on PubMed."
+  "notes": "Full text from PMC3533264 (HTML). Split by target gene from SPRY4 counterpart so each claim targets one gene. Independent qRT-PCR confirmation of microarray finding (Supplemental Figure 1B). Methods specify WT sciatic nerve as normal nerve control. No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — observational qRT-PCR mRNA overexpression of Dusp6 in Nf1fl/fl;Dhh-Cre mouse neurofibromas relative to wild-type mouse sciatic nerve; no Biolink predicate in edge_constraints.yaml captures tumor-vs-normal differential mRNA expression). Entities: NCBIGene:67603 (mouse Dusp6; human ortholog DUSP6 NCBIGene:1848 / HGNC:3072), GO:0070371 (ERK1 and ERK2 cascade), MONDO:0016755 (neurofibroma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001322 (sciatic nerve), genotype_id=MGI:2176057 (Nf1<tm1Par>), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay). RTX-KG2c check: 0 direct edges for CHEBI:88249 -> NCBIGene:67603 (or NCBIGene:1848). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy, Cellosaurus, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); HGNC REST API (accessed 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001322",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000911"
 }

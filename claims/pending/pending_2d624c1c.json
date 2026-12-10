@@ -14,7 +14,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +52,20 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
   "tissue": "peripheral nerve",
   "genotype": "Nf1fl/fl;Dhh-Cre",
   "assay": "Immunohistochemistry for phosphorylated S6 kinase (p-S6K) (Figure 3G-H)",
-  "notes": "Full text from PMC3533264 (HTML). Both Results text and Figure 3G-H caption concur that p-S6K decreases in PD0325901-treated Nf1fl/fl;Dhh-Cre mouse neurofibromas. NOTE FOR ARCHIE: Results text states p-S6K was reduced in neurofibromas 'but not MPNSTs', whereas Figure 3I-J caption contradicts this by stating 'p-S6K levels decrease in response to treatment with PD0325901 (H and J) relative to control (G and I)'; therefore no MPNST p-S6K claim was extracted pending Archie verification of Figure 3I-J. No ErratumIn on PubMed."
+  "notes": "Full text from PMC3533264 (HTML). Both Results text and Figure 3G-H caption concur that p-S6K decreases in PD0325901-treated Nf1fl/fl;Dhh-Cre mouse neurofibromas. NOTE FOR ARCHIE: Results text states p-S6K was reduced in neurofibromas 'but not MPNSTs', whereas Figure 3I-J caption contradicts this by stating 'p-S6K levels decrease in response to treatment with PD0325901 (H and J) relative to control (G and I)'; therefore no MPNST p-S6K claim was extracted pending Archie verification of Figure 3I-J. No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — indirect downstream decrease in p-S6K in Nf1fl/fl;Dhh-Cre mouse neurofibromas; consistent with C0280 and C0284, S6 kinase isoform [Rps6kb1 NCBIGene:72508 / UniProtKB:Q8BSK8 vs Rps6kb2] is not disambiguated in text/quote, and grounding to GO:0031929 TOR signaling alone would overstate direct mTOR inhibition and lose the specific S6K readout). Entities: CHEBI:88249 (Mirdametinib / PD0325901), GO:0031929 (TOR signaling), MONDO:0016755 (neurofibroma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001021 (nerve; synonym peripheral nerve), genotype_id=MGI:2176057 (Nf1<tm1Par>), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2c check: 0 direct edges for CHEBI:88249 -> NCBIGene:72508 (mouse Rps6kb1) and 0 for CHEBI:88249 -> NCBIGene:6198 (human RPS6KB1). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy, Cellosaurus, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); HGNC REST API (accessed 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001021",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0001986"
 }
