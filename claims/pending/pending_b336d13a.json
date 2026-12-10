@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,11 +50,12 @@
   "knowledge_level": "observation",
   "source_quote": "The affinity of ras·GDP for both mutant and wild-type NF1 GRD was approximately 100-fold lower than the affinity for ras·GTP (data not shown).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "construct": "KT3-tagged NF1 GRD (Lys-1423 to Glu, from cDNA clone FB15 in pAcC4) expressed in Sf9 insect cells",
   "assay": "competitive inhibition of NF1 GRD-stimulated hydrolysis of 32P-labeled ras-GTP (data not shown)",
   "variant": {
     "text": "Lys-1423 to Glu",
     "reference_sequence": "not stated"
   },
-  "notes": "Full text read from locally supplied image-only scanned PDF (Cell 1992;69(2):275-281; pdftotext yielded 7 bytes) verified directly against 200-dpi rendered page images; flagged for Archie verification of quotes and numbers against page images. Erratum check: no ErratumIn on PMID:1568247. Page 277 col 2: strength 2 because reported as data not shown. Split by variant/wild-type per DESIGN.md A5."
+  "notes": "Full text read from locally supplied image-only scanned PDF (Cell 1992;69(2):275-281; pdftotext yielded 7 bytes) verified directly against 200-dpi rendered page images; flagged for Archie verification of quotes and numbers against page images. Erratum check: no ErratumIn on PMID:1568247. Page 277 col 2: strength 2 because reported as data not shown. Split by variant/wild-type per DESIGN.md A5. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — mutant-specific nucleotide-state-dependent comparative binding affinity ratio [NF1 GRD Lys-1423->Glu binds ras-GDP with ~100-fold lower affinity than ras-GTP]; no ProteinVariant CURIE, no binding-affinity predicate in edge_constraints.yaml, and generic ras). Entities: UniProtKB:P21359 (Neurofibromin), NCBIGene:4763 (NF1, HGNC:7765), GO:0007265 (Ras protein signal transduction; generic ras-GDP/ras-GTP); organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null. Variant normalization: refused by variant_normalizer.py because reference_sequence is 'not stated'. RTX-KG2c check: UniProtKB:P21359 -> UniProtKB:P01111 (NRAS) has 1 edge (biolink:colocalizes_with, 2 sources, PMID:30194290). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HP 2026-09-01, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); UniProtKB REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

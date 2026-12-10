@@ -13,12 +13,48 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018881",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019454",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002863",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,11 +65,13 @@
   "knowledge_level": "observation",
   "source_quote": "The myelodysplasia DNA sample with the Lys to Glu mutation was from a peripheral blood specimen diagnosed as refractory anemia with excess of blasts. This DNA was screened for N-ras and K-ras mutations at codons 12, 13, and 61 by an allele-specific oligonucleotide hybridization assay, and no mutations were detected.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "allele-specific oligonucleotide hybridization assay for N-ras and K-ras codons 12, 13, and 61",
   "variant": {
     "text": "Lys-1423 to Glu",
     "reference_sequence": "not stated"
   },
-  "notes": "Full text read from locally supplied image-only scanned PDF (Cell 1992;69(2):275-281; pdftotext yielded 7 bytes) verified directly against 200-dpi rendered page images; flagged for Archie verification of quotes and numbers against page images. Erratum check: no ErratumIn on PMID:1568247. Page 279 col 1 (Experimental Procedures, Patient Tissues): n=1 MDS patient (56-year-old woman who subsequently developed acute myelogenous leukemia)."
+  "notes": "Full text read from locally supplied image-only scanned PDF (Cell 1992;69(2):275-281; pdftotext yielded 7 bytes) verified directly against 200-dpi rendered page images; flagged for Archie verification of quotes and numbers against page images. Erratum check: no ErratumIn on PMID:1568247. Page 279 col 1 (Experimental Procedures, Patient Tissues): n=1 MDS patient (56-year-old woman who subsequently developed acute myelogenous leukemia). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — multi-gene negative screening observation in n=1 MDS/RAEB sample showing absence of NRAS and KRAS codon 12/13/61 mutations alongside NF1 Lys-1423->Glu; no Biolink predicate in edge_constraints.yaml fits cleanly). Entities: NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:4893 (NRAS, HGNC:7989), NCBIGene:3845 (KRAS, HGNC:6407), MONDO:0018881 (myelodysplastic syndrome), MONDO:0019454 (myelodysplastic syndrome with excess blasts / RAEB), HP:0002863 (Myelodysplasia); organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000178 (blood, closest UBERON term for 'peripheral blood'); assay_id left null. Variant normalization: refused by variant_normalizer.py because reference_sequence is 'not stated'. RTX-KG2c check: NCBIGene:4763 -> MONDO:0018881 has 2 edges (biolink:gene_associated_with_condition, 2 sources; biolink:related_to, 2 sources). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HP 2026-09-01, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); UniProtKB REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
