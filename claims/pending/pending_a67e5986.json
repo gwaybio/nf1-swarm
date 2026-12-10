@@ -12,12 +12,38 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +56,6 @@
   "knowledge_level": "observation",
   "assay": "visual analog scale",
   "source_quote": "After treatment with sirolimus, there was no significant change in the subject's mean self-report of pain from baseline to course 3 (n = 21; 52.4–57.6; mean change = 5.2; t = 0.46, P = 0.6516) or baseline to course 6 (n = 21; 50.5–56.5; mean change = 6.1; t = 0.63; P = .5339). The parents' mean ratings of their children' pain also did not change significantly from baseline to course 3 (n = 23; 42.7–40.4; mean change = -2.3; t = -0.24, P = .8132) or baseline to course 6 (n = 19; 37.7–39.5; mean change = 1.9; t = 0.20, P = .8428).",
-  "notes": "Full text PMC4483073 (HTML; published online 2014-10-14, print Neuro Oncol 2015 Apr;17(4):596-603). Erratum check: Corrigendum PMID:26023102 (PMC4483130, DOI:10.1093/neuonc/nov068) corrected swapped Sirolimus/Placebo column headers in Table 1 only; does not affect this claim. Results: Pain intensity. Optional PRO subset with missing data -> conservative strength 2. Contrasts with case series of 3 pediatric patients in Hua 2014 (PMID:24864177; pending secondary lead pending_1311a854)."
+  "notes": "Full text PMC4483073 (HTML; published online 2014-10-14, print Neuro Oncol 2015 Apr;17(4):596-603). Erratum check: Corrigendum PMID:26023102 (PMC4483130, DOI:10.1093/neuonc/nov068) corrected swapped Sirolimus/Placebo column headers in Table 1 only; does not affect this claim. Results: Pain intensity. Optional PRO subset with missing data -> conservative strength 2. Contrasts with case series of 3 pediatric patients in Hua 2014 (PMID:24864177; pending secondary lead pending_1311a854). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; null measured pain PRO outcome on sirolimus, DESIGN.md A7). Entities: CHEBI:9168 (sirolimus), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), HP:0012531 (Pain). organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for visual analog scale). RTX-KG2 check: 0 edges for CHEBI:9168 -> MONDO:0003304. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }
