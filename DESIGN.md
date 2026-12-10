@@ -397,7 +397,8 @@ The migrations stay as the record of how the graph was built, and matter less on
 As new knowledge arrives the graph is rebuilt, and each build is a version, so the history of the graph is kept.
 This is the RTX-KG2 convention, where each build is versioned and regenerated.
 Not verified yet: that a rebuild from empty reproduces the live graph (the replay in migration 013 ran over a graph that already held everything), and that claims written one at a time by the writer are in any migration.
-Open: what triggers a new version, and where a version is kept (B6, option 3).
+A version is a git tag on the claim files and the builder, with the build deterministic, so a version is rebuilt from the tag; this borrows the RTX-KG2 convention of versioned builds.
+When to tag is not decided yet: the project is in alpha, and versioning is done simply when the time is right, with no trigger or harness now.
 
 ## B6. Time — Open, with one piece decided
 
