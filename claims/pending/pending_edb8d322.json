@@ -13,12 +13,73 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003306",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019087",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006976",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003001",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030153",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6001479",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,5 +90,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Seven patients had other malignancies diagnosed (1 cholangiocarcinoma, 3 gastrointestinal stromal tumors, 1 pheochromocytoma, 1 somatostatinoma, 1 seminoma).",
-  "notes": "Full text PMC5961015 (3-center retrospective NF1 ANF cohort: NCI, KU Leuven, GSTT; n=63 patients, 76 pathologically confirmed ANF). Erratum check done: no ErratumIn on PMID:29409029 (CommentIn editorial PMID:29788480 only). Results (Diagnosis of MPNST in Patients with ANF). Strength 2 (n=7 patients)."
+  "notes": "Full text PMC5961015 (3-center retrospective NF1 ANF cohort: NCI, KU Leuven, GSTT; n=63 patients, 76 pathologically confirmed ANF). Erratum check done: no ErratumIn on PMID:29409029 (CommentIn editorial PMID:29788480 only). Results (Diagnosis of MPNST in Patients with ANF). Strength 2 (n=7 patients). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — multi-malignancy cohort tally across five distinct non-MPNST cancer types; a single semantic triple cannot represent all five malignancies). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003306 (atypical neurofibroma), MONDO:0011719 / HP:0100723 (gastrointestinal stromal tumor), MONDO:0019087 / HP:0030153 (cholangiocarcinoma), MONDO:0008233 / HP:0002666 (pheochromocytoma), MONDO:0006976 / HP:6001479 (somatostatinoma; HP:6001479 verified in OLS4 HPO 2026-09-01, absent from Babel 2026jul22), MONDO:0003001 (seminoma; HPO has only HP:0100617 Testicular seminoma, omitted to avoid asserting site). Context: organism_id=NCBITaxon:9606 (Homo sapiens). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-10 (no direct Disease->Phenotype or Disease->Disease edges for MONDO:0018975/MONDO:0003306/MONDO:0017827/HP:0012531).",
+  "organism_id": "NCBITaxon:9606"
 }
