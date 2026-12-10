@@ -134,6 +134,7 @@ def test_an_ordinary_change_may_be_pushed_to_main(sb, filename):
 
 
 @pytest.mark.parametrize("filename", [
+    ".agents/rules/hermes-personas.md",
     ".hermes/skills/x/SKILL.md", ".hermes/profiles/dirk/SOUL.md",
     "scientific-governance/scientific-claim-rules/claim_contract.yaml",
     "scientific-governance/claim-validation-harness/claim_validator.py",

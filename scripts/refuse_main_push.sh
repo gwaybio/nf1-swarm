@@ -17,7 +17,7 @@
 # Bypass: `git push --no-verify` skips every pre-push hook; do not use it.
 set -u
 input="$(cat)"          # kept so a pre-push.local hook can receive the same refs
-HARNESS_RE='^(AGENTS\.md|\.hermes/|\.github/CODEOWNERS$|claims/schema\.json$|scientific-governance/(scientific-claim-rules|claim-validation-harness|approved-graph-snapshots)/)'
+HARNESS_RE='^(AGENTS\.md|\.agents/|\.hermes/|\.github/CODEOWNERS$|claims/schema\.json$|scientific-governance/(scientific-claim-rules|claim-validation-harness|approved-graph-snapshots)/)'
 ZERO=0000000000000000000000000000000000000000
 refused=()
 while read -r local_ref local_sha remote_ref remote_sha; do
