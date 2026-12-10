@@ -170,8 +170,8 @@ def test_push_worktree_serializes_concurrent_dirk_worktrees_without_processed_md
 
     wt1 = tmp_path / "wt-1"
     wt2 = tmp_path / "wt-2"
-    subprocess.run(["git", "-C", str(shared), "worktree", "add", "-q", "-b", "dirk/p1", str(wt1), "origin/main"], check=True)
-    subprocess.run(["git", "-C", str(shared), "worktree", "add", "-q", "-b", "dirk/p2", str(wt2), "origin/main"], check=True)
+    subprocess.run(["git", "-C", str(shared), "worktree", "add", "--no-track", "-q", "-b", "dirk/p1", str(wt1), "origin/main"], check=True)
+    subprocess.run(["git", "-C", str(shared), "worktree", "add", "--no-track", "-q", "-b", "dirk/p2", str(wt2), "origin/main"], check=True)
 
     # Both worktrees commit distinct claim files from the SAME base commit (classic parallel-Dirk race)
     (wt1 / "claims" / "pending").mkdir(parents=True, exist_ok=True)

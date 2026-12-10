@@ -505,8 +505,15 @@ def push_worktree(
 
         removed = False
         if remove:
+            _git(wt, "fetch", remote, target_branch)
             _git(main_checkout, "worktree", "remove", str(wt))
-            _git(main_checkout, "branch", "-d", branch)
+            # Branches made by scripts/new_worktree.sh use --no-track, so `git branch -d` checks
+            # shared-checkout HEAD (which may lag origin/main between cron syncs). Verify ancestry
+            # against `<remote>/<target_branch>` before deleting.
+            anc = _git(main_checkout, "merge-base", "--is-ancestor", branch, f"{remote}/{target_branch}", check=False)
+            if anc.returncode != 0:
+                raise RuntimeError(f"Refusing to delete {branch}: not an ancestor of {remote}/{target_branch}")
+            _git(main_checkout, "branch", "-D", branch)
             removed = True
 
     return {
