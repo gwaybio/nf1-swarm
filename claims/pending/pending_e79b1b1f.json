@@ -14,7 +14,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +42,18 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "tissue": "peripheral nerve",
   "assay": "longitudinal volumetric MRI analysis",
-  "notes": "Full text PMC6626667 (Pediatr Blood Cancer 2013 Jan;60(1):59-64; epub 2012-05-29; NCI NF1 natural history cohort). Erratum check: no ErratumIn on PMID:22645095. Results para 2, Tables I and II. Flag for Archie: Table II (no prior MPNST) reports 9 measurable annual volume changes ranging 10-538%/yr (median 70%/yr), whereas Table I (prior MPNST) lists -6%/yr for Patient 2 and NA for Patients 1, 3, and 4 (and NA for Patients 6 and 12 in Table II). Strength 2 for small single-center series."
+  "notes": "Full text PMC6626667 (Pediatr Blood Cancer 2013 Jan;60(1):59-64; epub 2012-05-29; NCI NF1 natural history cohort). Erratum check: no ErratumIn on PMID:22645095. Results para 2, Tables I and II. Flag for Archie: Table II (no prior MPNST) reports 9 measurable annual volume changes ranging 10-538%/yr (median 70%/yr), whereas Table I (prior MPNST) lists -6%/yr for Patient 2 and NA for Patients 1, 3, and 4 (and NA for Patients 6 and 12 in Table II). Strength 2 for small single-center series. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — longitudinal volumetric MRI growth-rate comparison of nodular target lesions vs surrounding/adjacent plexiform neurofibromas [10-538%/yr]; no Biolink predicate captures tumor growth velocity). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma; normalizes to MONDO:0003304 in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; synonym 'peripheral nerve' in UBERON 2026-11-05), assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c PloverDB check (2026-12-10): 0 direct edges for MONDO:0018975 -> MONDO:0003304 or HP:0009732 (gene-level context for Stan: NCBIGene:4763 -> MONDO:0003304 has 4 edges across 26 PMIDs, none citing PMID:22645095). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0002985"
 }
