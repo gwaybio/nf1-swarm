@@ -352,8 +352,13 @@ Biolink puts context on the statement as qualifier properties holding CURIEs (`s
 No new node type is added.
 Decided (2026-12-10): the summary edge shows no context and carries only its `claim_ids`.
 Edges are derived from the claim files, so a derived property can be added to the generator and rebuilt if a query ever needs it.
-Open: the claim-to-entity link.
-`ABOUT` is retired in the schema, but the live graph still holds its links on the existing claims (66 after migration 013).
+Decided (2026-12-10): the claim-to-entity link stays as built.
+A claim with a triple gets `HAS_SUBJECT` to its subject and `HAS_OBJECT` to its object.
+A claim without a triple gets `HAS_OBJECT` to every entity in its `related_nodes`.
+`ABOUT` stays retired.
+The 66 `ABOUT` links in the live graph are leftovers from migrations before 008, which added the new links and never removed them, and the `ABOUT` text in the `related_nodes` of 20 claim files is stale.
+Both are cleaned up in the one migration that follows Part B.
+If G4 shows `HAS_OBJECT` is misleading on claim-only claims, it changes there.
 
 **G3. Seeds and node identity.**
 Seed nodes are keyed by name; claims use CURIEs.
