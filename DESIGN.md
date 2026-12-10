@@ -366,7 +366,11 @@ Decided (2026-12-10), G3a: every entity node is keyed by its CURIE in one `id` p
 Today only Phenotype and ClinicalTrial are keyed by an identifier; Gene is keyed by symbol and the other entity labels by name.
 The change touches `unique_on` in `node_schemas.yaml` (a governance PR), the seeds and the builder, and is made before the builder is written.
 Seed nodes with no identifier, such as the RAS family and the PI3K/AKT/mTOR pathway, get one or are dropped, case by case.
-Open, G3b: what the seeds should hold.
+Decided (2026-12-10), G3b: the seeds are scaffolding, and every evidential relationship comes from a claim.
+The 7 definitional edges (1 `ENCODES`, 6 `PART_OF`) and the approval facts stay in the seeds.
+The 10 evidential seed edges (2 `ACTIVATES`, 3 `INHIBITS`, 5 `ASSOCIATED_WITH`) each get a claim extracted from a source paper by Dirk, and each is removed from the seeds only after its claim is accepted, so the graph loses no mechanism path on the way.
+Claim-backed edges have a quote and a date and so enter the "as of" slices.
+This is option 2 of #179, and is scheduled after Part B, together with the builder.
 The original question:
 Seed nodes are keyed by name; claims use CURIEs.
 A claim attaches to a seed node only if both resolve to the same node, and the two writer paths key nodes differently (#157).
