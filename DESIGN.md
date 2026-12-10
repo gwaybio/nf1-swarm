@@ -391,9 +391,13 @@ Qualified predicates (predicate plus aspect and direction instead of a new predi
 Neo4j holds claims and entities; a SQLite lookup holds papers only.
 The line between them is implicit (#174).
 
-**G9. Can the graph be rebuilt from the claim files?**
-If re-running the migrations reproduces the graph, the claim files are the single source of truth and the graph is a derived view.
-This has not been verified.
+**G9. Can the graph be rebuilt from the claim files? — Decided (2026-12-10), build details open.**
+Yes: the graph must be buildable from the claim files (with the seeds), so the claim files are the single source of truth and the graph is a derived view.
+The migrations stay as the record of how the graph was built, and matter less once the build process is established.
+As new knowledge arrives the graph is rebuilt, and each build is a version, so the history of the graph is kept.
+This is the RTX-KG2 convention, where each build is versioned and regenerated.
+Not verified yet: that a rebuild from empty reproduces the live graph (the replay in migration 013 ran over a graph that already held everything), and that claims written one at a time by the writer are in any migration.
+Open: what triggers a new version, and where a version is kept (B6, option 3).
 
 ## B6. Time — Open, with one piece decided
 
