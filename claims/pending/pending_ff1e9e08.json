@@ -12,18 +12,30 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "same_cohort: North West England NF1 Genetic Register (Manchester Regional Genetics Service), overlapping Evans et al. 2002 (PMID:12011145) and Evans et al. 2011 (PMID:21694737)"
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "ff1e9e08",
   "claim_text": "In the North West England NF1 genetic register covering a population of approximately 4.1 million (excluding Merseyside) as of 1 July 2005, 788 living patients with clinically confirmed NF1 corresponded to a population prevalence of 1 in 5,200.",
   "claim_type": "phenotype_association",
@@ -31,5 +43,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "A total of 788 living patients with NFI is equivalent to a population prevalence of 1 in 5200.",
-  "notes": "Full text PMC2597938 HTML (Methods, Results, Discussion); Epub 2007-03-16, print issue 2007-08; no ErratumIn on PMID:17369502. Register covers northwest England excluding Merseyside (~4.1 million population); all NF1 diagnoses confirmed by a clinical geneticist; 848 total patients on register (788 living as of 1 July 2005). Note: paper contains a typographical error 'NFI' for 'NF1' in this sentence, preserved verbatim in source_quote."
+  "notes": "Full text PMC2597938 HTML (Methods, Results, Discussion); Epub 2007-03-16, print issue 2007-08; no ErratumIn on PMID:17369502. Register covers northwest England excluding Merseyside (~4.1 million population); all NF1 diagnoses confirmed by a clinical geneticist; 848 total patients on register (788 living as of 1 July 2005). Note: paper contains a typographical error 'NFI' for 'NF1' in this sentence, preserved verbatim in source_quote. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — single-entity epidemiological population prevalence observation [788 living NF1 patients / ~4.1M population = 1 in 5,200]; no Biolink predicate in edge_constraints.yaml captures population prevalence). Entities: MONDO:0018975 (neurofibromatosis type 1); note for Rey: no HPO phenotype appears in claim_text so related_nodes contains Disease only despite claim_type=phenotype_association. Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c PloverDB check (2026-12-10): single-entity prevalence observation (no entity-pair edge applicable). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

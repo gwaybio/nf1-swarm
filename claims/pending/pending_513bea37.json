@@ -12,18 +12,35 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "same_cohort: North West England NF1 Genetic Register (Manchester Regional Genetics Service), overlapping Evans et al. 2002 (PMID:12011145) and Evans et al. 2011 (PMID:21694737)"
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "513bea37",
   "claim_text": "In the North West England population-based cohort of 304 women with NF1 aged 20 years or older, women aged under 50 years had a standardized incidence ratio (SIR) of 4.9 (95% CI 2.4 to 8.8; 11 observed vs 2.2 expected cases) for invasive breast cancer compared with the regional general population.",
   "claim_type": "clinical_outcome",
@@ -31,7 +48,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "population-based cohort person-years-at-risk standardized incidence ratio analysis",
   "source_quote": "The earlier average age of onset is reflected by the increased SIR of 4.9 (95% CI 2.4 to 8.8) up to age 50 years.",
-  "notes": "Full text PMC2597938 HTML (Abstract Results, Results, Table 1); Epub 2007-03-16, print issue 2007-08; no ErratumIn on PMID:17369502. Table 1: women with NF1 until age 50 years had 11 observed vs 2.2 expected invasive breast cancer cases (SIR 4.9, 95% CI 2.4 to 8.8). Primary source cited by secondary leads pending_77eb056f (Gutmann 2017) and pending_344eb241 (Carton 2023)."
+  "notes": "Full text PMC2597938 HTML (Abstract Results, Results, Table 1); Epub 2007-03-16, print issue 2007-08; no ErratumIn on PMID:17369502. Table 1: women with NF1 until age 50 years had 11 observed vs 2.2 expected invasive breast cancer cases (SIR 4.9, 95% CI 2.4 to 8.8). Primary source cited by secondary leads pending_77eb056f (Gutmann 2017) and pending_344eb241 (Carton 2023). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — age-stratified [<50 years] standardized incidence ratio [SIR 4.9, 95% CI 2.4-8.8] for invasive breast cancer in NF1; no Disease->Disease predisposition/SIR predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0007254 (breast cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast); assay_id omitted (no exact OBI match for 'population-based cohort person-years-at-risk standardized incidence ratio analysis'). RTX-KG2c PloverDB check (2026-12-10): 0 direct edges for MONDO:0018975 -> MONDO:0007254 (gene-level context for Stan: NCBIGene:4763 -> MONDO:0007254 has 11 edges [10 biolink:gene_associated_with_condition, 1 biolink:related_to] across 131 PMIDs, none citing PMID:17369502). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
