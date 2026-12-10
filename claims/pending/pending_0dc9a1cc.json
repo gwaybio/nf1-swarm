@@ -12,23 +12,46 @@
   "claim_type": "drug_response",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
-  "source_quote": "The median time to a PR was 3.57 months (IQR=1.76–5.36), which is notably shorter than that seen in stratum 1.",
+  "source_quote": "The median time to a PR was 3.57 months (IQR=1.76\u20135.36), which is notably shorter than that seen in stratum 1.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text (PMC6628202, NIHMS1035573). PBTC-029 Stratum 3 responder subgroup (n=10; strength 2 for n<=10). Stratum 1 (BRAF-aberrant pilocytic astrocytoma) median time to PR was 7.54 months (IQR 7.31-12.40). Supersedes the NF1-LGG half of rejected secondary claim R0006 (de Blank 2022 rounded to 3.6 months).",
+  "notes": "Full text (PMC6628202, NIHMS1035573). PBTC-029 Stratum 3 responder subgroup (n=10; strength 2 for n<=10). Stratum 1 (BRAF-aberrant pilocytic astrocytoma) median time to PR was 7.54 months (IQR 7.31-12.40). Supersedes the NF1-LGG half of rejected secondary claim R0006 (de Blank 2022 rounded to 3.6 months). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null \u2014 measured clinical response kinetics [median time to PR 3.57 months in n=10 responders] has no faithful Biolink predicate and must not duplicate TREATS). Entities: CHEBI:90227 (selumetinib), MONDO:0021637 (low grade glioma; MONDO:0859591), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c check: CHEBI:90227 -> MONDO:0021637 has 2 biolink:in_clinical_trials_for edges (0 biolink:treats). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "assay": "2-dimensional T2/FLAIR MRI"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "2-dimensional T2/FLAIR MRI",
+  "assay_id": "OBI:0002985"
 }
