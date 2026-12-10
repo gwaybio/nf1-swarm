@@ -305,10 +305,10 @@ We distinguish:
 | State | Representation | When |
 |---|---|---|
 | **Asserted** | `Claim` node with `status: accepted`, entity links, coalesced direct edge | Rey accepts |
-| **Refuted** | `Claim` node (its own status is `rejected`; whether the graph shows it as refuted is G5), `CONTRADICTS` to any conflicting accepted claim | Rey rejects as `biological`, or Archie returns CONTRADICTED |
+| **Refuted** | Not written to the graph for now (G5a); the claim stays in the claim files | Rey rejects as `biological`, or Archie returns CONTRADICTED |
 | **Untested** | No claim. If RTX-KG2 also has no edge, genuinely untested; if it has one we have not processed, a pipeline gap | — |
 
-Biological rejections stay in the graph as refuted claims: they record what has been ruled out and what not to re-derive.
+A biological rejection records what has been ruled out and what not to re-derive; it stays in the claim files, and G5a leaves it out of the graph until a case needs it.
 Gap-map queries (every gene–disease pair: asserted, refuted, or silent) are a later use.
 
 ## B4. What the graph is for
@@ -377,7 +377,10 @@ Measurement fields on the claim (value, unit, n) wait until a query needs number
 A claim-only claim that fits an existing predicate (for example C0017 and `HAS_ADVERSE_EVENT`) is looked at case by case, with no rule.
 
 **G5. Refutation and reinforcement.**
-How a biological rejection, `reinforced_by` and `contradicted_by` (A4) appear in the graph: an edge between claims, a property, or an event.
+Decided (2026-12-10), G5a: only accepted claims enter the graph, so a biologically rejected claim stays in the claim files and git history and is not written to the graph.
+There are no biological rejections yet (all 37 rejected claims are structural), so nothing is lost; adding them later is a change to the builder and a rebuild (G9).
+Still open under G5: how `reinforced_by` and `contradicted_by` appear, and how an outcome claim links to the triple it quantifies (G4).
+The original question: how a biological rejection, `reinforced_by` and `contradicted_by` (A4) appear in the graph: an edge between claims, a property, or an event.
 
 **G6. Provenance on edges.**
 Biolink requires `knowledge_level`, `agent_type` and a primary knowledge source on every edge.
