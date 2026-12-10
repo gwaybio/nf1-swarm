@@ -385,10 +385,11 @@ Decided (2026-12-10), G5c: an outcome claim is not linked to the triple it quant
 Outcome claims from the same paper already share the entity nodes of that triple (C0011 and C0013 to C0018 against C0009 and C0010), so one query returns them together; a link would need a new claim-file field, and none is added.
 The original question: how a biological rejection, `reinforced_by` and `contradicted_by` (A4) appear in the graph: an edge between claims, a property, or an event.
 
-**G6. Provenance on edges.**
+**G6. Provenance on edges — Decided (2026-12-10).**
 Biolink requires `knowledge_level`, `agent_type` and a primary knowledge source on every edge.
-We adopt the first two on claims (A6).
-Open: whether the edge carries them, and how an edge that merges an observation and an assertion records both.
+We adopt the first two on claims (A6), and the summary edge carries nothing new, as with context (G2b).
+If the graph is ever exported in a Biolink format, the exporter derives the three fields then: `primary_knowledge_source` is one fixed value for nf1-swarm, and the rule for an edge that merges an observation and an assertion is decided when an export exists.
+Biolink's knowledge levels have no strict order, so no merge rule is written before it is needed.
 
 **G7. Further Biolink alignment.**
 Qualified predicates (predicate plus aspect and direction instead of a new predicate per case), the original wording of the source predicate, deprecation and replacement of nodes when terms merge or genes are renamed, and the schema version stored in the graph (RTX-KG2 does this).
