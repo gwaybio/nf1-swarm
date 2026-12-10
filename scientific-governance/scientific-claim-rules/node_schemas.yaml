@@ -1,60 +1,83 @@
 # TRUSTED SPECIFICATION — HUMAN-OWNED
 # Only @gwaybio or Rey may modify this file.
 
-version: "1.0"
+version: "2.0"
 authority: "Gregory Way (@gwaybio) + Rey"
 
+# DESIGN.md G3a: every entity node is keyed by its CURIE in one `id` property, with its name or symbol as a plain
+# property, as in Biolink and RTX-KG2. Publication (pmid, doi) and Claim (claim_id) are not entities and keep their keys.
+#
+# The CURIE is the identifier a claim carries in related_nodes and semantic_triple (subject_id, object_id):
+#   Gene NCBIGene:4763 / Protein UniProtKB:P21359 / Disease MONDO:0018975 / Drug CHEBI:90227 / Phenotype HP:0000957.
+# The identifier properties that existed before (hgnc_id, ncbi_gene_id, uniprot_id, mondo_id, chebi_id, hpo_id, nct_id)
+# stay optional cross-references until the graph is rebuilt. The scheme of each label is a comment beside it;
+# Dataset has none yet and no node.
+# WARNING: the `id` key takes effect with the builder (issue 218, step 2). Until it lands, the incremental writer in
+# kim-guide.md, which keys on unique_on[0] and uses the entity name as the value, must not run: it would MERGE a
+# node {id: 'NF1'} beside the seeded Gene {symbol: 'NF1'} instead of using NCBIGene:4763. Graph writes are on hold (issue 218).
 node_schemas:
   Gene:
-    required: [symbol, hgnc_id]
-    optional: [chromosome, locus, description, ncbi_gene_id]
-    unique_on: [symbol]
+    required: [id, symbol]
+    optional: [hgnc_id, chromosome, locus, description, ncbi_gene_id]
+    unique_on: [id]
   Protein:
-    required: [name]
+    required: [id, name]
     optional: [uniprot_id, function_summary, molecular_weight_kda]
-    unique_on: [name]
+    unique_on: [id]
+  # id: the Reactome stable id as REACT:R-HSA-... (Biolink's prefix). kegg_id stays an optional property.
   Pathway:
-    required: [name]
+    required: [id, name]
     optional: [kegg_id, reactome_id, description]
-    unique_on: [name]
+    unique_on: [id]
+  # id: genomic HGVS on NC_000017.11, as variant.genomic_hgvs holds it in the claim file (DESIGN.md A5).
   Mutation:
-    required: [hgvs_cdna]
-    optional: [hgvs_protein, clinvar_id, variant_class, clinical_significance]
-    unique_on: [hgvs_cdna]
+    required: [id]
+    optional: [hgvs_cdna, hgvs_protein, clinvar_id, variant_class, clinical_significance]
+    unique_on: [id]
   Phenotype:
-    required: [hpo_id, name]
-    optional: [onset, frequency_in_nf1, severity]
-    unique_on: [hpo_id]
+    required: [id, name]
+    optional: [hpo_id, onset, frequency_in_nf1, severity]
+    unique_on: [id]
   Disease:
-    required: [name]
+    required: [id, name]
     optional: [omim_id, mondo_id, orpha_id, icd10, prevalence]
-    unique_on: [name]
+    unique_on: [id]
   Drug:
-    required: [name]
-    optional: [mechanism, approval_status, fda_indication, chembl_id, chebi_id]
-    unique_on: [name]
+    required: [id, name]
+    optional: [mechanism, approval_status, fda_indication, chembl_id, chebi_id, brand_name]
+    unique_on: [id]
+  # id: CLINICALTRIALS:NCT... (Biolink's prefix; a bare NCT number is not a CURIE).
   ClinicalTrial:
-    required: [nct_id, phase]
-    optional: [title, status, outcome_summary, enrollment, year_start]
-    unique_on: [nct_id]
+    required: [id, phase]
+    optional: [nct_id, title, status, outcome_summary, enrollment, year_start]
+    unique_on: [id]
   Publication:
     required: []
     optional: [pmid, doi, title, year, journal, first_author]
     unique_on: [pmid, doi]
     at_least_one_of: [pmid, doi]
+  # The Claim node copies these from the claim file (claims/schema.json) with the same names, except
+  # reinforced_by and contradicted_by (G5b): lists of PMIDs ("PMID:...") taken from the claim's literature_history.
+  # Context is carried here (G2b): the text as the paper gives it and its standard identifier.
   Claim:
-    required: [claim_id, claim_text, evidence_strength, claim_type, status]
-    optional: [evidence_type, extracted_by, curated_by, verified_by, notes]
+    required: [claim_id, claim_text, evidence_strength, evidence_type, claim_type, status, source_date, knowledge_level, agent_type]
+    optional: [source_year,
+               organism, organism_id, cell_line, cell_line_id, cell_type, cell_type_id, tissue, tissue_id,
+               genotype, genotype_id, construct, assay, assay_id,
+               reinforced_by, contradicted_by, notes]
     unique_on: [claim_id]
+  # id: the Cellosaurus accession CVCL_... exactly as cell_line_id holds it (DESIGN.md A5).
   CellLine:
-    required: [name]
+    required: [id, name]
     optional: [cellosaurus_id, nf1_status, tissue_origin, species]
-    unique_on: [name]
+    unique_on: [id]
+  # id: the MGI allele accession as genotype_id holds it (DESIGN.md A5).
   AnimalModel:
-    required: [name, nf1_genotype]
+    required: [id, name, nf1_genotype]
     optional: [background_strain, species, source]
-    unique_on: [name]
+    unique_on: [id]
+  # id: no scheme yet and no node; `id` stays required and the scheme is open.
   Dataset:
-    required: [name, source_url]
+    required: [id, name, source_url]
     optional: [description, version, access_type]
-    unique_on: [name]
+    unique_on: [id]

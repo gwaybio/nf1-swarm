@@ -32,8 +32,9 @@ QUALIFIERS = ("qualified_predicate", "object_aspect_qualifier", "object_directio
 # Predicates whose Biolink mapping changed in spec v2.1 (issue 92): refresh ALL edges of these types.
 CHANGED_V21 = ("ENCODES", "TARGETS", "ACTIVATES", "INHIBITS")
 
-# CURIE -> graph key. Node keys follow node_schemas.yaml unique_on (Gene symbol, Disease/Protein/Drug name,
-# Phenotype hpo_id). Names/symbols were resolved earlier through OLS4 and HGNC, and exist in the graph.
+# CURIE -> graph key. These are the name or symbol keys the live graph still uses (Gene symbol, Disease/Protein/Drug name,
+# Phenotype hpo_id). node_schemas.yaml now keys entity nodes on `id` (DESIGN.md G3a), which this generator does not write:
+# the builder that replaces it does. Names/symbols were resolved earlier through OLS4 and HGNC, and exist in the graph.
 GENE = {"NCBIGene:4763": "NF1", "NCBIGene:2124": "EVI2B", "NCBIGene:2123": "EVI2A", "NCBIGene:4974": "OMG",
         "NCBIGene:161742": "SPRED1", "NCBIGene:3265": "HRAS", "NCBIGene:5921": "RASA1"}
 DISEASE = {"MONDO:0018975": "Neurofibromatosis type 1", "MONDO:0003304": "Plexiform neurofibroma",
@@ -42,7 +43,7 @@ PHENO = {"HP:0000957", "HP:0001480", "HP:0009737", "HP:0001324", "HP:0000006", "
 DRUG = {"CHEBI:90227": "Selumetinib"}
 PROT = {"UniProtKB:P21359": "Neurofibromin", "UniProtKB:P01112": "HRAS"}
 # Nodes the migration may CREATE, because Otto's re-grounding (#138, #149) points a direct edge at them and nothing in the
-# graph has them yet. Keyed on the schema's unique_on (Protein name), CURIE property alongside. Anything not listed here is
+# graph has them yet. Keyed on the name the graph still uses (Protein name), CURIE property alongside. Anything not listed here is
 # never created: a node that is missing is reported and its link is skipped (MATCH finds nothing).
 CREATE_NODES = {"UniProtKB:P01112": ("Protein", "name", "HRAS", "uniprot_id", "P01112")}
 # Entities that must exist for a claim_only link but have no node (yet): IRA1 is not in the graph, see issue 28 for yeast genes.
