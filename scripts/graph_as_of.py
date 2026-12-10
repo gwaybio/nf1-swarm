@@ -15,10 +15,11 @@ as_of(year) rule, using only what the graph stores today:
     HAS_OBJECT, or it is an endpoint of an edge in the slice.
   * an edge with an approval_date property and NO claims (no claim_ids, or an empty list) is dated by that
     date: its year is the year of the approval_date, and it appears in every slice from that year on. This is
-    how a seed edge such as "Selumetinib TREATS Plexiform neurofibroma" (FDA approval 2020-04-10) enters the
+    how the seed edge "Mirdametinib TREATS Plexiform neurofibroma" (FDA approval 2025-02-11) enters the
     time view although no claim backs it. It is a different kind of date from a publication year, so the
     output marks these edges "dated by approval_date" and counts 0 claim slots for them. An edge that has
-    claims is always dated by its claims, whatever else it carries.
+    claims is always dated by its claims, whatever else it carries: the Selumetinib TREATS edge also has an
+    approval_date (2020-04-10) but carries claims C0009 and C0010, so it is dated by them.
   * all other seed edges and seed nodes have no claim and no approval_date, so they have no year. They are
     listed as "undated" and are NOT part of any slice.
 This is a first-publication view (a claim is valid from the year it was published). It has no valid-time
@@ -31,11 +32,9 @@ Writes nothing and changes no schema: one read transaction. NEO4J_PASSWORD must 
 import json
 import os
 import sys
-from pathlib import Path
 
 from neo4j import GraphDatabase
 
-ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CUTOFFS = (1995, 2019, 2020, 2021)
 NAME = "coalesce(x.name, x.symbol, x.hpo_id, x.nct_id, x.pmid)"
 SKIP_EDGES = ("ABOUT", "EXTRACTED_FROM", "HAS_SUBJECT", "HAS_OBJECT")
@@ -128,21 +127,12 @@ def undated(data):
 
 
 def arc(data, drug="Selumetinib", disease="Plexiform neurofibroma"):
-    """Every claim-backed edge between two nodes, with the year of each claim, plus the seed edges between them.
-    Also shows, for each claim, the predicate in claims/accepted (when it differs from the edge type) because the
-    graph can lag the claim files while a migration is held."""
+    """Every claim-backed edge between two nodes, with the year of each claim, plus the seed edges between them."""
     claims = data["claims"]
     out = {"edges": [], "seed_edges": [], "notes": []}
     for e in data["edges"]:
         if e["a"] == drug and e["b"] == disease:
-            per = []
-            for cid in e["claim_ids"]:
-                f = ROOT / "claims" / "accepted" / f"{cid}.json"
-                pred = None
-                if f.exists():
-                    t = json.loads(f.read_text()).get("semantic_triple")
-                    pred = t["predicate"] if t else "claim_only"
-                per.append({"claim": cid, "year": _year(claims, cid), "claim_file_predicate": pred})
+            per = [{"claim": cid, "year": _year(claims, cid)} for cid in e["claim_ids"]]
             out["edges"].append({"type": e["type"], "polarity": e["polarity"], "claims": per,
                                  "approval_date": e.get("approval_date")})
     for e in data["seed_edges"]:
@@ -197,16 +187,6 @@ def main(argv):
             print(f"  {e['type']}[{e['polarity']}]: no claims, dated by approval_date {e['approval_date']}")
             continue
         print(f"  {e['type']}[{e['polarity']}]: {len(e['claims'])} claim slots, years {years}, first {years[0] if years else None}")
-        diff = sorted({c["claim_file_predicate"] for c in e["claims"] if c["claim_file_predicate"] != e["type"]})
-        if diff:
-            print(f"    the graph lags the claim files (a held migration). Per claims/accepted, these claims say:")
-            by = {}
-            for c in e["claims"]:
-                by.setdefault(c["claim_file_predicate"], []).append(f"{c['claim']} ({c['year']})")
-            for pred, cl in sorted(by.items(), key=lambda kv: str(kv[0])):
-                print(f"      {pred}: {', '.join(cl)}")
-            if e["type"] not in by:
-                print(f"      so once that migration is applied the {e['type']} edge has NO supporting claim")
     for t in a["seed_edges"]:
         print(f"  {t}: seed edge, no claim behind it, no year")
     if not a["edges"] and not a["seed_edges"]:
