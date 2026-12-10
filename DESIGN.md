@@ -350,7 +350,8 @@ Decided (2026-12-10): context is carried as properties on the `Claim` node, copi
 Biolink puts context on the statement as qualifier properties holding CURIEs (`species_context_qualifier`, `anatomical_context_qualifier`), not as nodes, and our Claim plays the role of the Biolink statement.
 `organism_id` corresponds to the species qualifier, and `tissue_id` and `cell_type_id` to the anatomical one.
 No new node type is added.
-Open: whether the summary edge shows the contexts of its claims (recommended: not until a query needs it).
+Decided (2026-12-10): the summary edge shows no context and carries only its `claim_ids`.
+Edges are derived from the claim files, so a derived property can be added to the generator and rebuilt if a query ever needs it.
 Open: the claim-to-entity link.
 `ABOUT` is retired in the schema, but the live graph still holds its links on the existing claims (66 after migration 013).
 
