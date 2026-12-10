@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,5 +50,6 @@
   "knowledge_level": "observation",
   "source_quote": "Throughout all treatment cycles, doses were reduced as a result of dose-limiting toxic effects in 4 of 12 patients in the 20-mg group, in 4 of 6 patients in the 30-mg group, and in 3 of 6 patients in the 25-mg group. All dose-limiting toxic effects were reversible.",
   "organism": "human",
-  "notes": "Full text PMC5508592 (Results: Dose Escalations, Toxic Effects, and Duration of Treatment; NCT01362803, 11/24 patients total required dose reduction across 741 completed cycles). Erratum check done: no ErratumIn on PMID:28029918."
+  "notes": "Full text PMC5508592 (Results: Dose Escalations, Toxic Effects, and Duration of Treatment; NCT01362803, 11/24 patients total required dose reduction across 741 completed cycles). Erratum check done: no ErratumIn on PMID:28029918. | Grounded by Otto (2026-12-10): claim-only (semantic_triple null) — tolerability / dose-reduction summary across cohorts (parallel to C0018). Entities: CHEBI:90227 (Selumetinib), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: NCBITaxon:9606 (Homo sapiens). RTX-KG2c has 2 existing edges for CHEBI:90227 -> MONDO:0003304: biolink:treats_or_applied_or_studied_to_treat (n_sources=2, 5 PMIDs incl. PMID:32108293, PMID:32187457, PMID:32272491) and biolink:in_clinical_trials_for (n_sources=2); 1 edge for CHEBI:90227 -> MONDO:0018975 (biolink:in_clinical_trials_for, n_sources=2). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }

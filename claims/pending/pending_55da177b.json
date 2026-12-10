@@ -13,12 +13,34 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "Reduced left ventricular ejection fraction",
+    "object_id": "HP:0012664"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +53,7 @@
   "organism": "human",
   "tissue": "heart",
   "assay": "echocardiography",
-  "notes": "Full text PMC5508592 (Results: Dose Escalations, Toxic Effects, and Duration of Treatment; NCT01362803, Patient 7 in 30-mg/m2 group). LVEF recovered to 55% within 3 months after suspending selumetinib and initiating lisinopril, and remained normal upon restarting at a reduced dose. Erratum check done: no ErratumIn on PMID:28029918."
+  "notes": "Full text PMC5508592 (Results: Dose Escalations, Toxic Effects, and Duration of Treatment; NCT01362803, Patient 7 in 30-mg/m2 group). LVEF recovered to 55% within 3 months after suspending selumetinib and initiating lisinopril, and remained normal upon restarting at a reduced dose. Erratum check done: no ErratumIn on PMID:28029918. | Grounded by Otto (2026-12-10): CHEBI:90227 (Selumetinib) HAS_ADVERSE_EVENT HP:0012664 (Reduced left ventricular ejection fraction) — individual AE claim with reported incidence (1/24 patients). Clinical disease context: MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: NCBITaxon:9606 (Homo sapiens); UBERON:0000948 (heart); assay_id left null (no OBI match for 'echocardiography'). RTX-KG2c: 0 edges for CHEBI:90227 -> HP:0012664. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000948"
 }

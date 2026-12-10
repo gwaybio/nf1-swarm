@@ -13,12 +13,34 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +52,7 @@
   "source_quote": "Partial responses to selumetinib were observed in 5 of 9 patients (56%) who had documented progressive disease at enrollment, in 4 of 6 patients (67%) who had growing tumors at enrollment but did not meet the criteria for progressive disease as defined in the protocol, in 2 of 2 patients who had tumors that were assessed as stable at enrollment, and in 6 of 7 patients (86%) who did not have previous volumetric data available at enrollment (Table 2, and Table S3 in the Supplementary Appendix).",
   "organism": "human",
   "assay": "volumetric MRI analysis",
-  "notes": "Full text PMC5508592 (Results: Response Evaluation; NCT01362803, n=24, subgroup counts). Erratum check done: no ErratumIn on PMID:28029918."
+  "notes": "Full text PMC5508592 (Results: Response Evaluation; NCT01362803, n=24, subgroup counts). Erratum check done: no ErratumIn on PMID:28029918. | Grounded by Otto (2026-12-10): CHEBI:90227 (Selumetinib) TREATS MONDO:0003304 (plexiform neurofibroma) across baseline growth-status subgroups; third entity MONDO:0018975 (neurofibromatosis type 1) is disease context. Context: NCBITaxon:9606 (Homo sapiens); OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c has 2 existing edges for CHEBI:90227 -> MONDO:0003304: biolink:treats_or_applied_or_studied_to_treat (n_sources=2, 5 PMIDs incl. PMID:32108293, PMID:32187457, PMID:32272491) and biolink:in_clinical_trials_for (n_sources=2); 1 edge for CHEBI:90227 -> MONDO:0018975 (biolink:in_clinical_trials_for, n_sources=2). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

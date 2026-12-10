@@ -13,12 +13,38 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +56,7 @@
   "source_quote": "When selumetinib was restarted at a reduced dose after recovery of the LVEF, the plexiform neurofibroma volume had increased by 44% from the best response value and by 9.6% from baseline. Subsequent disease evaluations (blue open symbols) show responsive disease with a tumor volume reduction of 25% since the time of reinitiation of selumetinib at a reduced dose.",
   "organism": "human",
   "assay": "volumetric MRI analysis",
-  "notes": "Full text PMC5508592 (Figure 3C legend; Patient 7 in 30-mg/m2 group, n=1 observation). Demonstrates tumor regrowth upon treatment interruption and retained MEK-inhibitor sensitivity upon rechallenge. Erratum check done: no ErratumIn on PMID:28029918."
+  "notes": "Full text PMC5508592 (Figure 3C legend; Patient 7 in 30-mg/m2 group, n=1 observation). Demonstrates tumor regrowth upon treatment interruption and retained MEK-inhibitor sensitivity upon rechallenge. Erratum check done: no ErratumIn on PMID:28029918. | Grounded by Otto (2026-12-10): claim-only (semantic_triple null) — n=1 interruption-regrowth and reduced-dose rechallenge case observation; no single Biolink predicate captures paired interruption regrowth and rechallenge response. Entities: CHEBI:90227 (Selumetinib), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), HP:0012664 (Reduced left ventricular ejection fraction). Context: NCBITaxon:9606 (Homo sapiens); OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c has 2 existing edges for CHEBI:90227 -> MONDO:0003304: biolink:treats_or_applied_or_studied_to_treat (n_sources=2, 5 PMIDs incl. PMID:32108293, PMID:32187457, PMID:32272491) and biolink:in_clinical_trials_for (n_sources=2); 1 edge for CHEBI:90227 -> MONDO:0018975 (biolink:in_clinical_trials_for, n_sources=2). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

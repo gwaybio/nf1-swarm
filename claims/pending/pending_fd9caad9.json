@@ -13,12 +13,34 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "neurofibroma",
+    "object_id": "MONDO:0016755"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +53,8 @@
   "organism": "mouse",
   "genotype": "DhhCre;Nf1fl/fl",
   "assay": "volumetric MRI analysis",
-  "notes": "Full text PMC5508592 (Results: Preclinical Pharmacokinetics and Pharmacodynamics; Methods: Preclinical Trial of Selumetinib). Dosing: 10 mg/kg twice daily by oral gavage on a 5-days-on, 2-days-off schedule for 8 weeks. Strength 3 per rubric for validated NF1 animal model (ECO:0000179). Erratum check done: no ErratumIn on PMID:28029918."
+  "notes": "Full text PMC5508592 (Results: Preclinical Pharmacokinetics and Pharmacodynamics; Methods: Preclinical Trial of Selumetinib). Dosing: 10 mg/kg twice daily by oral gavage on a 5-days-on, 2-days-off schedule for 8 weeks. Strength 3 per rubric for validated NF1 animal model (ECO:0000179). Erratum check done: no ErratumIn on PMID:28029918. | Grounded by Otto (2026-12-10): CHEBI:90227 (Selumetinib) BENEFICIAL_IN_MODELS_OF MONDO:0016755 (neurofibroma) — preclinical GEMM efficacy (ECO:0000179, strength 3); third entity MONDO:0018975 (neurofibromatosis type 1) is disease context. Context: NCBITaxon:10090 (Mus musculus); MGI:2176057 (Nf1<tm1Par> floxed allele used in Ratner lab DhhCre;Nf1fl/fl model, Wu et al. 2008 / Zhu et al. 2001; zygosity and DhhCre driver kept in genotype text per DESIGN.md A5); OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c has 2 existing edges for CHEBI:90227 -> MONDO:0016755: biolink:treats_or_applied_or_studied_to_treat (n_sources=2, 5 PMIDs incl. PMID:32108293, PMID:32187457, PMID:32272491) and biolink:in_clinical_trials_for (n_sources=2). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy; Alliance of Genome Resources (MGI:2176057); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0002985"
 }
