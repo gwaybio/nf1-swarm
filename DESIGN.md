@@ -359,6 +359,7 @@ A claim without a triple gets `HAS_OBJECT` to every entity in its `related_nodes
 The 66 `ABOUT` links in the live graph are leftovers from migrations before 008, which added the new links and never removed them, and the `ABOUT` text in the `related_nodes` of 20 claim files is stale.
 Both are cleaned up in the one migration that follows Part B.
 If G4 shows `HAS_OBJECT` is misleading on claim-only claims, it changes there.
+Decided (2026-12-10): the `Claim` node also carries `source_date` and `source_year`, copied from the claim file, so "as of" queries by paper date (B6) filter claims directly and an edge's `first_reported` is derived from the earliest `source_date` among its claims.
 
 **G3. Seeds and node identity.**
 Seed nodes are keyed by name; claims use CURIEs.
