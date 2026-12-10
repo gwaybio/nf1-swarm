@@ -1,0 +1,75 @@
+{
+  "claim_id": "C0273",
+  "source_pmid": "PMID:25534823",
+  "source_doi": "DOI:10.1093/neuonc/nou329",
+  "source_title": "Akt- or MEK-mediated mTOR inhibition suppresses Nf1 optic glioma growth.",
+  "source_year": 2014,
+  "source_date": "2014-12-21",
+  "source_tier": "primary",
+  "status": "accepted",
+  "semantic_triple": null,
+  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:71954",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "supporting_dois": [],
+  "confidence_score": null,
+  "independence_flags": [],
+  "agent_type": "text_mining_agent",
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-12-10",
+      "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-10",
+      "agent": "rey"
+    }
+  ],
+  "pending_id": null,
+  "claim_text": "Treatment of Nf1flox/mut; GFAP-Cre (FMC) optic glioma mice with 20 mg/kg BKM120 for 4 weeks (n = 7-9 per group) does not change ERK phosphorylation relative to vehicle-treated controls.",
+  "claim_type": "drug_response",
+  "evidence_strength": 3,
+  "evidence_type": "ECO:0000179",
+  "knowledge_level": "observation",
+  "source_quote": "FMC mice were randomly assigned to receive either vehicle or 20 mg/kg BKM120 for 4 weeks (n = 7\u20139 mice/group). At the end of treatment, Akt phosphorylation (Thr308 and Ser473) and mTOR activation (S6-Ser240/244 phosphorylation) were inhibited in BKM120-treated mice relative to vehicle-treated controls (Fig. 3A), without any change in ERK phosphorylation (Supplementary Fig. S2C).",
+  "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
+  "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
+  "genotype": "Nf1flox/mut; GFAP-Cre (FMC)",
+  "assay": "Oral gavage 20 mg/kg BKM120 5 d/wk for 4 wk; Western blot for pERK (Supplementary Fig. S2C)",
+  "assay_id": "OBI:0000854",
+  "notes": "Full text from PMC4483119 (HTML). Negative result (no PI3K -> ERK cross-talk in vivo); Otto should evaluate result_polarity=negative if grounded to a triple. | Grounded by Otto (2026-12-10): CHEBI:71954 (Buparlisib / BKM120) INHIBITS GO:0070371 (ERK1 and ERK2 cascade) with result_polarity=negative \u2014 directional negative in vivo pharmacology result showing 20 mg/kg BKM120 does not alter brain ERK phosphorylation in FMC optic glioma mice (disease context MONDO:0016167, MONDO:0018975). Context: NCBITaxon:10090 (Mus musculus), UBERON:0000955 (brain), OBI:0000854 (western blot assay); genotype_id null (compound het FMC). RTX-KG2c: 0 edges for CHEBI:71954 -> GO:0070371. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, HP 2026-09-01, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10. | Curated by Rey (2026-12-10): Verbatim quote verified against PMC4483119. Mechanical fix: converted from INHIBITS (result_polarity=negative) to claim-only (semantic_triple=null) with full HAS_OBJECT related_nodes, because 'without affecting' / 'no change' / 'no effect' is a non-directional null cross-talk observation (rules out both inhibition and feedback activation) rather than a single-direction INHIBITS refutation (consistent with DESIGN.md A7 and pending_ba8ebbf3)."
+}
