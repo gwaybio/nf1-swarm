@@ -13,21 +13,44 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Peripheral neuropathy",
+    "object_id": "HP:0009830"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009830",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "In a clinical cohort of 600 individuals with neurofibromatosis 1, neurofibromatous neuropathy occurred in 1.3% of patients.",
   "claim_type": "phenotype_association",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Neurofibromatous neuropathy occurred in 1.3% of 600 patients with NF1.",
-  "notes": "Full text unavailable, extracted from abstract (PMC1735623 is PDF-only on PMC and its PDF endpoint is gated by a proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500; publisher jmg.bmj.com and Europe PMC web endpoints returned HTTP 403 anti-bot challenges; no local PDF in literature/paywalled_pdfs; capped at strength 3 per abstract-only rule). Eight individuals with neurofibromatous neuropathy were described out of 600 NF1 patients (8/600 = 1.3%). Erratum check: no ErratumIn in PubMed XML, no correction-forward link in PMC XML, and no Crossref update notices. Primary source for secondary lead pending_7a502689 (Stewart 2018 ACMG guideline citing PMID:15520408, which states 2-3% prevalence)."
+  "notes": "Full text unavailable, extracted from abstract (PMC1735623 is PDF-only on PMC and its PDF endpoint is gated by a proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500; publisher jmg.bmj.com and Europe PMC web endpoints returned HTTP 403 anti-bot challenges; no local PDF in literature/paywalled_pdfs; capped at strength 3 per abstract-only rule). Eight individuals with neurofibromatous neuropathy were described out of 600 NF1 patients (8/600 = 1.3%). Erratum check: no ErratumIn in PubMed XML, no correction-forward link in PMC XML, and no Crossref update notices. Primary source for secondary lead pending_7a502689 (Stewart 2018 ACMG guideline citing PMID:15520408, which states 2-3% prevalence). | Grounded by Otto on 2026-12-10: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0009830 (Peripheral neuropathy; neither HPO nor MONDO defines a dedicated term for neurofibromatous neuropathy, so HP:0009830 is the closest active HPO term, consistent with C0050; SRI Node Normalizer maps HP:0009830 to MONDO:0005244 peripheral neuropathy at Disease level). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0009830 or MONDO:0005244; at gene level, NCBIGene:4763 -> HP:0009830 (canonicalized to MONDO:0005244) has 3 biolink:gene_associated_with_condition edges (2 sources each; PMIDs include 35406107, 23381004, 35957525, 20077367, 8847098). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
