@@ -12,6 +12,9 @@ authority: "Gregory Way (@gwaybio) + Rey"
 # The identifier properties that existed before (hgnc_id, ncbi_gene_id, uniprot_id, mondo_id, chebi_id, hpo_id, nct_id)
 # stay optional cross-references until the graph is rebuilt. The scheme of each label is a comment beside it;
 # Dataset has none yet and no node.
+# WARNING: the `id` key takes effect with the builder (issue 218, step 2). Until it lands, the incremental writer in
+# kim-guide.md, which keys on unique_on[0] and uses the entity name as the value, must not run: it would MERGE a
+# node {id: 'NF1'} beside the seeded Gene {symbol: 'NF1'} instead of using NCBIGene:4763. Graph writes are on hold (issue 218).
 node_schemas:
   Gene:
     required: [id, symbol]
