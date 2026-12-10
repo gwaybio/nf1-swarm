@@ -69,3 +69,21 @@ def test_edge_with_claims_is_dated_by_claims_not_approval_date():
     data["edges"] = [dict(DATA["edges"][0], approval_date="1900-01-01")]
     e = g.as_of(1995, data)["edges"][0]
     assert e["dated_by"] == "claims" and e["first_year"] == 1990
+
+
+def test_claim_year_prefers_its_own_source_year_and_falls_back_to_the_publication_year():
+    claims = {"A": {"source_year": 2001, "year": 1990},      # own year wins over the publication year
+              "B": {"source_year": None, "year": 1995},      # today's graph: no source_year on the node, publication year
+              "C": {"year": 1999},                           # key absent, same fallback
+              "D": {"source_year": None, "year": None},      # neither: undated
+              "E": {"source_year": "2010", "year": None}}    # a string year is read as an integer
+    assert [g._year(claims, c) for c in "ABCDE"] == [2001, 1995, 1999, None, 2010]
+    assert g._year(claims, "missing") is None
+
+
+def test_slice_uses_own_source_year_when_present():
+    data = dict(DATA, claims={"C1": {"source_year": 2005, "year": 1990}, "C2": {"year": 2020}, "C3": {"year": None}, "C4": {"year": 2021}})
+    assert "Gene:A -ENCODES[positive]-> Protein:B" not in {e["edge"] for e in g.as_of(1995, data)["edges"]}
+    s = g.as_of(2005, data)
+    e = {x["edge"]: x for x in s["edges"]}["Gene:A -ENCODES[positive]-> Protein:B"]
+    assert e["first_year"] == 2005 and e["slots_in_slice"] == 1
