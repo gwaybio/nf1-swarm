@@ -146,7 +146,7 @@ Steps:
    Work strictly inside `{dirk_wt}`. NEVER touch `{REPO}`.
 3. Verify PMID:{pmid} is not already in `literature/processed.md` or `claims/`. Check PubMed XML for `ErratumIn`.
 4. Fetch full text:
-   {"- LOCAL PDF SUPPLIED (paywalled full text ready on disk): read `" + local_pdf + "` directly (e.g. `pdftotext` without `-layout` or `literature/text_cleaner.py`; never commit the PDF)." if local_pdf else "- Fetch PMC XML / `literature/fetcher.py` (or check `" + str(REPO / "literature" / "paywalled_pdfs") + "` if a local PDF exists)."}
+   {"- LOCAL PDF SUPPLIED (paywalled full text ready on disk): read `" + local_pdf + "` directly (never commit the PDF). First check `pdftotext '" + local_pdf + "' - | wc -c`: if >= 2000 chars use `uv run python literature/text_cleaner.py --input '" + local_pdf + "'` (or `pdftotext` without `-layout`); if < 2000 chars (image-only scan), run `uv run python literature/text_cleaner.py --input '" + local_pdf + "' --force-ocr` (or render pages via `pdftoppm` + `read_file`) AND set `needs_archie: true` with `archie_reason` noting scanned/OCR PDF so Archie verifies quotes and numbers against page images." if local_pdf else "- Fetch PMC XML / `literature/fetcher.py` (or check `" + str(REPO / "literature" / "paywalled_pdfs") + "` if a local PDF exists)."}
    Extract claims following FETA Stage 1 and DESIGN.md Part A:
    - Primary papers: primary claims (`semantic_triple: null`, `bel_notation: null`, `related_nodes: []`, verbatim `source_quote`, `source_date`, `curation_history` using `date +%F`).
    - Review/guideline papers: secondary lead claims (`source_tier: secondary`, `evidence_type: ECO:0000033`, strength <= 2, verified `cited_pmids`) plus any adopted consensus recommendations (`ECO:0000034`, strength <= 2).
@@ -220,6 +220,7 @@ Do NOT accept/reject claims, do NOT open a PR, and do NOT close issue #{issue_nu
 
 Task: Independently verify the flagged claims from Issue #{issue_num} (PMID:{pmid}).
 Reason flagged by Dirk: {dirk_out.get('archie_reason', 'erratum or quote/number verification needed')}
+{"Local PDF path (for scanned-page verification via pdftoppm + read_file): `" + local_pdf + "`" if local_pdf else ""}
 Claims: {ids_csv}
 
 Read-only verification: do NOT edit any files or switch branches. Post `[Archie] STATUS:` comment on issue #{issue_num} (ZERO `@` handles) reporting SUPPORTED or CONTRADICTED with verbatim evidence. Return the exact JSON via `finish`."""
