@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +30,16 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Among children with NF1-associated optic pathway glioma requiring frontline chemotherapy (n=115), more than 65% initiated treatment within 1 year of OPG diagnosis and approximately 85% initiated treatment within 3 years of diagnosis.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
@@ -30,5 +47,5 @@
   "knowledge_level": "observation",
   "source_quote": "Since more than65% of subjects initiated treatment within 1 year of diagnosis and approximately 85% within 3 years, we advocate that patients with newly diagnosed NF1-OPGs undergo neuro-ophthalmology and neuro-oncology evaluation every 3 months for the first year, every 6 months for the next 2 years, and yearly thereafter.",
   "tissue": "optic pathway",
-  "notes": "Full text (PMC3367846, HTML). Discussion (n=115). Typo 'than65%' in published PMC HTML preserved verbatim in source_quote. Authors advocate neuro-ophthalmology/neuro-oncology follow-up every 3 months in year 1, every 6 months in years 2-3, and yearly thereafter. No ErratumIn on PubMed."
+  "notes": "Full text (PMC3367846, HTML). Discussion (n=115). Typo 'than65%' in published PMC HTML preserved verbatim in source_quote. Authors advocate neuro-ophthalmology/neuro-oncology follow-up every 3 months in year 1, every 6 months in years 2-3, and yearly thereafter. No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — natural-history time-to-treatment distribution across heterogeneous frontline chemotherapy regimens has no single drug CURIE or faithful Biolink predicate). Entities: MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway: optic nerve UBERON:0000941, optic chiasm UBERON:0000959, optic tract UBERON:0001908, optic radiation UBERON:0022264). RTX-KG2c check: 0 direct edges between MONDO:0018975 and MONDO:0016167. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

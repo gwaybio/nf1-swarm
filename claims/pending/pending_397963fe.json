@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007663",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "In univariate analyses of children with NF1-associated optic pathway glioma treated with frontline chemotherapy, age at treatment was significantly associated with visual acuity outcome (P=0.04 per subject; P=0.02 per eye), with children aged 2 to 5 years less likely to experience visual acuity decline than those younger than 2 years or older than 5 years.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
@@ -31,5 +53,6 @@
   "source_quote": "Age was also a prognostic factor for poor acuity outcome (P = .04 per subject, P = .02 per eye); children 2 to 5 years of age were less likely to have a meaningful decline in acuity compared with subjects younger than2 or older than 5 years (Table 5).",
   "tissue": "optic pathway",
   "assay": "Fisher's exact test",
-  "notes": "Full text (PMC3367846, HTML). Results - Visual Acuity Outcome & Table 5 (n=88 subjects: <2 y [n=8] 50% worse, 2-5 y [n=38] 16% worse, >5 y [n=42] 36% worse). Typo 'than2' in published PMC HTML preserved verbatim in source_quote. No ErratumIn on PubMed."
+  "assay_id": "OBI:0200176",
+  "notes": "Full text (PMC3367846, HTML). Results - Visual Acuity Outcome & Table 5 (n=88 subjects: <2 y [n=8] 50% worse, 2-5 y [n=38] 16% worse, >5 y [n=42] 36% worse). Typo 'than2' in published PMC HTML preserved verbatim in source_quote. No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — univariate age-stratum prognostic association for post-chemotherapy visual acuity outcome has no faithful Biolink predicate). Entities: MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), HP:0007663 (Reduced visual acuity). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway: optic nerve UBERON:0000941, optic chiasm UBERON:0000959, optic tract UBERON:0001908, optic radiation UBERON:0022264); assay_id=OBI:0200176 (Fisher's exact test). RTX-KG2c check: 0 direct edges for MONDO:0016167 -> HP:0007663. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

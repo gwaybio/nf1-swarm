@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001085",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007663",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +45,16 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "In children with NF1-associated optic pathway glioma treated with frontline chemotherapy, sex, NF1 inheritance type (familial versus sporadic), carboplatin schedule (weekly versus monthly), optic disc edema at treatment initiation, and radiographic outcome were not risk factors for visual acuity deterioration in either per-subject or per-eye univariate analyses.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
@@ -31,5 +63,6 @@
   "source_quote": "Gender, NF1 type (familial versus sporadic), chemotherapy regimen (weekly versus monthly carboplatin), optic edema at the start of treatment, and radiographic outcome were not risk factors for visual deterioration in either per subject or per eye analyses.",
   "tissue": "optic pathway",
   "assay": "Fisher's exact test",
-  "notes": "Full text (PMC3367846, HTML). Results - Visual Acuity Outcome (null univariate findings across n=88 evaluable subjects and 168 eyes). Exact p-values for these null univariate tests were not reported. No ErratumIn on PubMed."
+  "assay_id": "OBI:0200176",
+  "notes": "Full text (PMC3367846, HTML). Results - Visual Acuity Outcome (null univariate findings across n=88 evaluable subjects and 168 eyes). Exact p-values for these null univariate tests were not reported. No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null univariate prognostic statistical findings across sex, NF1 inheritance type, carboplatin schedule, optic disc edema, and radiographic outcome are claim-only per DESIGN.md A7). Entities: MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), CHEBI:31355 (Carboplatin), HP:0001085 (Papilledema, defined as optic disc swelling in HPO; note SRI Node Normalizer conflates HP:0001085 to disease MONDO:0006879 optic papillitis), HP:0007663 (Reduced visual acuity). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway: optic nerve UBERON:0000941, optic chiasm UBERON:0000959, optic tract UBERON:0001908, optic radiation UBERON:0022264); assay_id=OBI:0200176 (Fisher's exact test). RTX-KG2c check: 0 edges for CHEBI:31355 -> MONDO:0016167, MONDO:0016167 -> HP:0001085, or MONDO:0016167 -> HP:0007663. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

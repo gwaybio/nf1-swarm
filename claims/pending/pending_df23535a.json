@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001123",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007663",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +40,16 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Among 115 children treated with frontline chemotherapy for NF1-associated optic pathway glioma, only 2 were treated for visual field loss without visual acuity loss, and only 3 of 28 patients with abnormal visual fields at treatment start had normal visual acuity.",
   "claim_type": "phenotype_association",
   "evidence_strength": 3,
@@ -31,5 +58,5 @@
   "source_quote": "Of note, only 2 subjects were treated for visual field loss without VA loss, and only 3 of 28 subjects with abnormal visual fields at the start of treatment had normal VA.",
   "tissue": "optic pathway",
   "assay": "visual field testing and visual acuity testing",
-  "notes": "Full text (PMC3367846, HTML). Results - Indications for Treatment (n=115 total cohort; n=28 with abnormal visual fields at start of treatment). No ErratumIn on PubMed."
+  "notes": "Full text (PMC3367846, HTML). Results - Indications for Treatment (n=115 total cohort; n=28 with abnormal visual fields at start of treatment). No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — baseline phenotype co-occurrence and treatment-indication breakdown comparing visual field loss vs visual acuity loss has no faithful Biolink predicate). Entities: MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), HP:0001123 (Visual field defect), HP:0007663 (Reduced visual acuity). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway: optic nerve UBERON:0000941, optic chiasm UBERON:0000959, optic tract UBERON:0001908, optic radiation UBERON:0022264); assay_id left null (no OBI term for composite visual field and visual acuity testing). RTX-KG2c check: 0 direct edges for MONDO:0016167 -> HP:0001123 or HP:0007663. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
