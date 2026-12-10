@@ -11,16 +11,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "Individuals with NF1 in the UK prospective cohort had an estimated cumulative risk of any malignancy of 20% (95% CI 14-29%) by age 50 years and 36% (95% CI 27-46%) by age 70 years, compared with approximately 18% by age 70 in the general population of England and Wales.",
@@ -30,5 +47,5 @@
   "knowledge_level": "statistical_association",
   "assay": "prospective cohort cumulative cancer risk estimation",
   "source_quote": "The cumulative risk of any malignancy in an NF1 patient by age 50 years was estimated to be 20% (95% CI 14–29%), with a 36% risk by age 70 years (95% CI 27–46%), as compared with a risk of around 18% in the general population of England and Wales.",
-  "notes": "Full text PMC2360616 XML (Br J Cancer 2006;95(2):233-238; Epub 2006-06-20, print 2006-07-17; no ErratumIn on PubMed). Prospective cohort of 448 UK NF1 patients (221 male, 227 female; recruited via UK NF1 patient support group LINK/Neurofibromatosis Association UK; 5,705 person-years, median follow-up 13.6 years; cross-referenced with UK Office of National Statistics cancer registries and mortality records; excluding non-melanoma skin cancers and benign tumors). Results para 8, Abstract, and Discussion (estimated by applying age-stratified SIRs to England and Wales 1992-1997 population incidence rates). Primary source for the 20% lower bound of secondary lead pending_df478249 (Gutmann 2017)."
+  "notes": "Full text PMC2360616 XML (Br J Cancer 2006;95(2):233-238; Epub 2006-06-20, print 2006-07-17; no ErratumIn on PubMed). Prospective cohort of 448 UK NF1 patients (221 male, 227 female; recruited via UK NF1 patient support group LINK/Neurofibromatosis Association UK; 5,705 person-years, median follow-up 13.6 years; cross-referenced with UK Office of National Statistics cancer registries and mortality records; excluding non-melanoma skin cancers and benign tumors). Results para 8, Abstract, and Discussion (estimated by applying age-stratified SIRs to England and Wales 1992-1997 population incidence rates). Primary source for the 20% lower bound of secondary lead pending_df478249 (Gutmann 2017). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — age-specific cumulative cancer risk estimates [20% by age 50, 36% by age 70 vs ~18% general population] in NF1; no Disease->Disease cumulative-risk predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004992 (cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (no exact OBI match for 'prospective cohort cumulative cancer risk estimation'). RTX-KG2c PloverDB check (2026-12-10): MONDO:0018975 -> MONDO:0004992 has 5 ontological mapping edges only (0 PMIDs); gene-level context for Stan: NCBIGene:4763 -> MONDO:0004992 has 460 edges (411 biolink:gene_associated_with_condition, 29 biolink:related_to, 12 biolink:affects, 3 biolink:causes, 2 biolink:predisposes_to_condition, 1 biolink:biomarker_for, 1 biolink:close_match, 1 biolink:has_part) across 2,425 PMIDs, none citing PMID:16786042. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

@@ -11,16 +11,43 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021581",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002714",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "Excluding connective tissue and brain/CNS tumors, overall cancer risk in the UK prospective NF1 cohort (n = 448) was not statistically significantly elevated compared with the general population (18 observed vs 13.0 expected, SIR = 1.38, 95% CI 0.82-2.18; text rounded 1.4 [0.8-2.2], P = 0.22).",
@@ -30,5 +57,5 @@
   "knowledge_level": "statistical_association",
   "assay": "prospective cohort cancer registry linkage standardized incidence ratio analysis",
   "source_quote": "Excluding connective tissue and brain/CNS tumours, the risk of cancer was not significantly higher than expected in the general population (SIR=1.4 (0.8–2.2) P=0.22).",
-  "notes": "Full text PMC2360616 XML (Br J Cancer 2006;95(2):233-238; Epub 2006-06-20, print 2006-07-17; no ErratumIn on PubMed). Prospective cohort of 448 UK NF1 patients (221 male, 227 female; recruited via UK NF1 patient support group LINK/Neurofibromatosis Association UK; 5,705 person-years, median follow-up 13.6 years; cross-referenced with UK Office of National Statistics cancer registries and mortality records; excluding non-melanoma skin cancers and benign tumors). Results para 3, Abstract, and Table 1 (All sites other than brain or connective tissue: 18 observed vs 13.0 expected, SIR 1.38 [0.82-2.18], P=0.22)."
+  "notes": "Full text PMC2360616 XML (Br J Cancer 2006;95(2):233-238; Epub 2006-06-20, print 2006-07-17; no ErratumIn on PubMed). Prospective cohort of 448 UK NF1 patients (221 male, 227 female; recruited via UK NF1 patient support group LINK/Neurofibromatosis Association UK; 5,705 person-years, median follow-up 13.6 years; cross-referenced with UK Office of National Statistics cancer registries and mortality records; excluding non-melanoma skin cancers and benign tumors). Results para 3, Abstract, and Table 1 (All sites other than brain or connective tissue: 18 observed vs 13.0 expected, SIR 1.38 [0.82-2.18], P=0.22). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null epidemiological SIR finding for non-connective-tissue, non-brain/CNS cancers combined [SIR 1.38, 95% CI 0.82-2.18, P=0.22] in NF1; no Biolink predicate in edge_constraints.yaml captures exclusion-subset null SIRs). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004992 (cancer), MONDO:0021581 (connective tissue neoplasm), MONDO:0002714 (central nervous system cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (no exact OBI match for 'prospective cohort cancer registry linkage standardized incidence ratio analysis'). RTX-KG2c PloverDB check (2026-12-10): MONDO:0018975 -> MONDO:0004992 has 5 ontological mapping edges only (0 PMIDs); 0 direct edges for MONDO:0018975 -> MONDO:0021581 or MONDO:0002714; gene-level context for Stan: NCBIGene:4763 -> MONDO:0004992 (460 edges, 2,425 PMIDs), MONDO:0021581 (15 edges, 139 PMIDs), MONDO:0002714 (97 edges, 673 PMIDs), none citing PMID:16786042. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

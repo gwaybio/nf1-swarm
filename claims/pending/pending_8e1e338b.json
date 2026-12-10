@@ -11,16 +11,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "Across all ages combined in the UK prospective NF1 cohort, female breast cancer incidence was not statistically significantly higher than expected in the general population (5 observed vs 2.67 expected, SIR = 1.87, 95% CI 0.61-4.37, P = 0.26; Table 1).",
@@ -29,7 +46,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "prospective cohort cancer registry linkage standardized incidence ratio analysis",
   "source_quote": "The 15 tumours in females comprised two colorectal cancers, four at unknown sites and five breast cancers, along with single case each of lip, ovarian, bladder and parathyroid cancer, none of which represented a statistically significant increase in risk.",
-  "notes": "Full text PMC2360616 XML (Br J Cancer 2006;95(2):233-238; Epub 2006-06-20, print 2006-07-17; no ErratumIn on PubMed). Prospective cohort of 448 UK NF1 patients (221 male, 227 female; recruited via UK NF1 patient support group LINK/Neurofibromatosis Association UK; 5,705 person-years, median follow-up 13.6 years; cross-referenced with UK Office of National Statistics cancer registries and mortality records; excluding non-melanoma skin cancers and benign tumors). Results para 3 and Table 1 (Breast female C50 all ages: 5 observed vs 2.67 expected, SIR 1.87 [0.61-4.37], P=0.26). Caveat on quoted sentence: although breast, colorectal, ovarian, bladder, lip/tonsil, and parathyroid/adrenal cancers were all non-significant in Table 1, Table 1 actually reports P=0.01 (SIR 5.71 [1.55-14.6]) for the 4 'Unknown' site cancers before excluding the 1 death-certificate-only case (after which P=0.07); also prose says 'lip'/'parathyroid' vs Table A1 C09.9 tonsil / C74.1 adrenal."
+  "notes": "Full text PMC2360616 XML (Br J Cancer 2006;95(2):233-238; Epub 2006-06-20, print 2006-07-17; no ErratumIn on PubMed). Prospective cohort of 448 UK NF1 patients (221 male, 227 female; recruited via UK NF1 patient support group LINK/Neurofibromatosis Association UK; 5,705 person-years, median follow-up 13.6 years; cross-referenced with UK Office of National Statistics cancer registries and mortality records; excluding non-melanoma skin cancers and benign tumors). Results para 3 and Table 1 (Breast female C50 all ages: 5 observed vs 2.67 expected, SIR 1.87 [0.61-4.37], P=0.26). Caveat on quoted sentence: although breast, colorectal, ovarian, bladder, lip/tonsil, and parathyroid/adrenal cancers were all non-significant in Table 1, Table 1 actually reports P=0.01 (SIR 5.71 [1.55-14.6]) for the 4 'Unknown' site cancers before excluding the 1 death-certificate-only case (after which P=0.07); also prose says 'lip'/'parathyroid' vs Table A1 C09.9 tonsil / C74.1 adrenal. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null all-ages female breast cancer SIR finding [SIR 1.87, 95% CI 0.61-4.37, P=0.26] in NF1; no Disease->Disease SIR predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0007254 (breast cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000310 (breast); assay_id omitted (no exact OBI match for 'prospective cohort cancer registry linkage standardized incidence ratio analysis'). RTX-KG2c PloverDB check (2026-12-10): 0 direct edges for MONDO:0018975 -> MONDO:0007254; gene-level context for Stan: NCBIGene:4763 -> MONDO:0007254 has 11 edges (10 biolink:gene_associated_with_condition, 1 biolink:related_to) across 131 PMIDs, none citing PMID:16786042. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

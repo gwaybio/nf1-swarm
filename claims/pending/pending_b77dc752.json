@@ -11,16 +11,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In the UK prospective NF1 cohort (n = 448), overall cancer incidence was significantly elevated in both females (23 observed vs 7.50 expected, SIR = 3.07, 95% CI 1.95-4.61, P < 0.0001) and males (13 observed vs 5.89 expected, SIR = 2.21, 95% CI 1.17-3.78, P = 0.015), with no statistically significant difference in SIR between sexes (P = 0.34).",
@@ -30,5 +47,5 @@
   "knowledge_level": "statistical_association",
   "assay": "prospective cohort cancer registry linkage standardized incidence ratio analysis",
   "source_quote": "Twenty-three of the tumours were in female (SIR=3.07, (1.9–4.6), P<0.0001) and 13 were in male (SIR=2.2 (1.2–3.8), P=0.015). The difference in the incidence ratios between the sexes was not significant (P=0.34).",
-  "notes": "Full text PMC2360616 XML (Br J Cancer 2006;95(2):233-238; Epub 2006-06-20, print 2006-07-17; no ErratumIn on PubMed). Prospective cohort of 448 UK NF1 patients (221 male, 227 female; recruited via UK NF1 patient support group LINK/Neurofibromatosis Association UK; 5,705 person-years, median follow-up 13.6 years; cross-referenced with UK Office of National Statistics cancer registries and mortality records; excluding non-melanoma skin cancers and benign tumors). Results para 1 and Table 1 (All sites male: 13 vs 5.89, SIR 2.21 [1.17-3.78], P=0.015; All sites female: 23 vs 7.50, SIR 3.07 [1.95-4.61], P<0.0001)."
+  "notes": "Full text PMC2360616 XML (Br J Cancer 2006;95(2):233-238; Epub 2006-06-20, print 2006-07-17; no ErratumIn on PubMed). Prospective cohort of 448 UK NF1 patients (221 male, 227 female; recruited via UK NF1 patient support group LINK/Neurofibromatosis Association UK; 5,705 person-years, median follow-up 13.6 years; cross-referenced with UK Office of National Statistics cancer registries and mortality records; excluding non-melanoma skin cancers and benign tumors). Results para 1 and Table 1 (All sites male: 13 vs 5.89, SIR 2.21 [1.17-3.78], P=0.015; All sites female: 23 vs 7.50, SIR 3.07 [1.95-4.61], P<0.0001). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — sex-stratified overall cancer standardized incidence ratios [females SIR 3.07 vs males SIR 2.21, sex difference P=0.34] in NF1; no Biolink predicate in edge_constraints.yaml captures sex-stratified SIR comparisons). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004992 (cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (no exact OBI match for 'prospective cohort cancer registry linkage standardized incidence ratio analysis'). RTX-KG2c PloverDB check (2026-12-10): MONDO:0018975 -> MONDO:0004992 has 5 ontological mapping edges only (0 PMIDs); gene-level context for Stan: NCBIGene:4763 -> MONDO:0004992 has 460 edges (411 biolink:gene_associated_with_condition, 29 biolink:related_to, 12 biolink:affects, 3 biolink:causes, 2 biolink:predisposes_to_condition, 1 biolink:biomarker_for, 1 biolink:close_match, 1 biolink:has_part) across 2,425 PMIDs, none citing PMID:16786042. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
