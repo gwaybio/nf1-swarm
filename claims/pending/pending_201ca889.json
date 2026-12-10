@@ -13,22 +13,46 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Plexiform neurofibroma",
+    "object_id": "HP:0009732"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "source_quote": "Using whole-body MRI, we found internal plexiform neurofibromas in 13 (50%) of 26 NF1 patients without MPNSTs. This figure underestimates the proportion of NF1 patients who have internal plexiform neurofibromas because lesions,<3 cm in greatest diameter, which include many spinal tumors, were excluded.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
   "assay": "1.5 T whole-body MRI with MEDx volumetric analysis (lesions >=3 cm in greatest diameter)",
-  "notes": "Full text read from PMC2666233 HTML (Neuro Oncol 2008 Aug;10(4):593-598; Epub 2008-06-17); erratum check: no ErratumIn on PMID:18559970. Verbatim comma typo 'lesions,<3 cm' preserved from published PMC HTML. Across the full 39-patient matched case-control cohort (13 MPNST cases + 26 controls, excluding 10 patients with constitutional NF1 whole-gene deletions), 22/39 (56%) had internal plexiform neurofibromas on whole-body MRI (Abstract; Table 2: 9/13 [69%] cases, 13/26 [50%] controls). Primary source for secondary leads pending_2118af7e (ACMG 2018) and pending_1715fbd4 (ERN GENTURIS 2023)."
+  "assay_id": "OBI:0002985",
+  "notes": "Full text read from PMC2666233 HTML (Neuro Oncol 2008 Aug;10(4):593-598; Epub 2008-06-17); erratum check: no ErratumIn on PMID:18559970. Verbatim comma typo 'lesions,<3 cm' preserved from published PMC HTML. Across the full 39-patient matched case-control cohort (13 MPNST cases + 26 controls, excluding 10 patients with constitutional NF1 whole-gene deletions), 22/39 (56%) had internal plexiform neurofibromas on whole-body MRI (Abstract; Table 2: 9/13 [69%] cases, 13/26 [50%] controls). Primary source for secondary leads pending_2118af7e (ACMG 2018) and pending_1715fbd4 (ERN GENTURIS 2023). | Grounded by Otto on 2026-12-10: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0009732 (Plexiform neurofibroma; active HPO term — SRI Node Normalizer maps HP:0009732 to Disease-level MONDO:0003304 plexiform neurofibroma). Cohort exclusion entities noted: MONDO:0017827 (malignant peripheral nerve sheath tumor) and NCBIGene:4763 (NF1, HGNC:7765, constitutional whole-gene deletions excluded). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c check: 0 direct biolink:has_phenotype edges for MONDO:0018975 -> HP:0009732 (and 0 edges for MONDO:0018975 -> MONDO:0003304); at gene level, NCBIGene:4763 -> HP:0009732 (and MONDO:0003304) has 4 edges including 2 biolink:gene_associated_with_condition edges (PMIDs include 34050829, 20179923, 36139671). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
