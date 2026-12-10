@@ -15,13 +15,40 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Multicenter archival cohort of 38 NF1-MPNST cases pools 27 previously published cases (12 Leroy et al. 2001 PMID:11453810, 8 Birindelli et al. 2001 PMID:11406645, 7 hypothesis-generating cases from Wu et al. 1999 PMID:10534774 by senior author Eric Legius) with 11 newly reported unpublished cases."
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "clinical age-at-diagnosis comparison by NF1 microdeletion status (Mann-Whitney U test)",
   "source_quote": "We observed a substantial difference in the median age at diagnosis between deletion and nondeletion cases: 22 years (microdeletion) versus 30 years (nonmicrodeletion). This difference of 8 years is not significant (P=.15; Mann-Whitney U test).",
   "curation_history": [
@@ -29,8 +56,13 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "statistical_association",
-  "notes": "Full text read from PMC1180281 HTML (Results/Discussion and Table 1); erratum check: no ErratumIn on PMID:12660952. Null/non-significant age-of-onset association across all patients with known age in Table 1: n=9 microdeletion cases (ages 15, 17, 18, 20, 22, 23, 27, 29, 58; median 22) vs n=28 non-microdeletion cases (range 14-60, median 30; 1 additional non-deletion case, NF 96-4, had unknown age '?'). The authors note that the microdeletion age distribution is non-normal because of outlier patient C12 (58 years)."
+  "notes": "Full text read from PMC1180281 HTML (Results/Discussion and Table 1); erratum check: no ErratumIn on PMID:12660952. Null/non-significant age-of-onset association across all patients with known age in Table 1: n=9 microdeletion cases (ages 15, 17, 18, 20, 22, 23, 27, 29, 58; median 22) vs n=28 non-microdeletion cases (range 14-60, median 30; 1 additional non-deletion case, NF 96-4, had unknown age '?'). The authors note that the microdeletion age distribution is non-normal because of outlier patient C12 (58 years). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null statistical finding [P = 0.15, Mann-Whitney U test] comparing median age at MPNST diagnosis between NF1 microdeletion [22 yr] and non-microdeletion [30 yr] subgroups; per DESIGN.md A7 and curation-checklist, null statistical subgroup comparisons are claim-only, not result_polarity=negative). Entities: NCBIGene:4763 (NF1; HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb; synonym 'NF1 microdeletion syndrome', OMIM:613675 / Orphanet:97685), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor; SRI Node Normalizer maps HP:0100697 to MONDO:0002675 neurofibrosarcoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (clinical age-at-diagnosis statistical comparison — no single OBI term). RTX-KG2c check: NCBIGene:4763 -> MONDO:0017827 has 11 edges (9 biolink:gene_associated_with_condition, 2 biolink:related_to; 2 sources each; PMID:12660952 not cited); NCBIGene:4763 -> HP:0100697 (MONDO:0002675) has 2 biolink:gene_associated_with_condition edges; MONDO:0018975 -> MONDO:0017827 / HP:0100697 and MONDO:0013357 -> MONDO:0017827 / HP:0100697 have 0 direct edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); HGNC REST API; NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

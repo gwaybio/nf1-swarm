@@ -15,13 +15,40 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Multicenter archival cohort of 38 NF1-MPNST cases pools 27 previously published cases (12 Leroy et al. 2001 PMID:11453810, 8 Birindelli et al. 2001 PMID:11406645, 7 hypothesis-generating cases from Wu et al. 1999 PMID:10534774 by senior author Eric Legius) with 11 newly reported unpublished cases."
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Bayes' theorem risk estimation from multicenter molecular genetic cohort (breakpoint PCR, FISH, marker analysis, semiquantitative PCR)",
   "source_quote": "Using these parameters, we estimate that the lifetime risk for MPNST in NF1 microdeletion patients is twice as high as in the general NF1 population.",
   "curation_history": [
@@ -29,8 +56,13 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "statistical_association",
-  "notes": "Full text read from PMC1180281 HTML (Results and Bayes' theorem equations DF1-DF2); erratum check: no ErratumIn on PMID:12660952. Conservative inputs stated immediately above the display equations: P(Del|MPNST, NF1) = 20% (vs observed 23.7% [9/38]) and P(Del|NF1) = 10% (upper end of literature 5%-10%), yielding P(MPNST|Del, NF1) = (0.20/0.10) * P(MPNST|NF1) = 2 * P(MPNST|NF1). Minor typographical slip in display formula DF1 image prints 'P(Del/MPNST1)' instead of 'P(Del/MPNST, NF1)'. Graded strength 2 conservatively as a Bayesian model estimate dependent on external NF1 microdeletion prevalence estimates. Primary source for secondary leads pending_5ed86910, pending_cc8f9268 (Gutmann 2017) and pending_87935293 (ACMG 2018)."
+  "notes": "Full text read from PMC1180281 HTML (Results and Bayes' theorem equations DF1-DF2); erratum check: no ErratumIn on PMID:12660952. Conservative inputs stated immediately above the display equations: P(Del|MPNST, NF1) = 20% (vs observed 23.7% [9/38]) and P(Del|NF1) = 10% (upper end of literature 5%-10%), yielding P(MPNST|Del, NF1) = (0.20/0.10) * P(MPNST|NF1) = 2 * P(MPNST|NF1). Minor typographical slip in display formula DF1 image prints 'P(Del/MPNST1)' instead of 'P(Del/MPNST, NF1)'. Graded strength 2 conservatively as a Bayesian model estimate dependent on external NF1 microdeletion prevalence estimates. Primary source for secondary leads pending_5ed86910, pending_cc8f9268 (Gutmann 2017) and pending_87935293 (ACMG 2018). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — conservative Bayesian relative-risk estimate finding a 2-fold higher lifetime MPNST risk in NF1 microdeletion patients vs the general NF1 population; no Biolink predicate expresses a comparative relative-risk multiplier between a contiguous-gene deletion subtype and the parent disorder). Entities: NCBIGene:4763 (NF1; HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb; synonym 'NF1 microdeletion syndrome', OMIM:613675 / Orphanet:97685), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor; SRI Node Normalizer maps HP:0100697 to MONDO:0002675 neurofibrosarcoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (composite Bayesian risk estimation + multi-method molecular assays — no single OBI term). RTX-KG2c check: NCBIGene:4763 -> MONDO:0017827 has 11 edges (9 biolink:gene_associated_with_condition, 2 biolink:related_to; 2 sources each; PMID:12660952 not cited); NCBIGene:4763 -> HP:0100697 (MONDO:0002675) has 2 biolink:gene_associated_with_condition edges (2 sources each); MONDO:0018975 -> MONDO:0017827 / HP:0100697 and MONDO:0013357 -> MONDO:0017827 / HP:0100697 have 0 direct edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); HGNC REST API; NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

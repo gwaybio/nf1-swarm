@@ -15,7 +15,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -23,6 +49,7 @@
     "Absolute lifetime risk range (16%-26%) depends on the external general-NF1 MPNST lifetime risk estimate (8%-13%) from Evans et al. 2002 (PMID:12011145)."
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Bayes' theorem lifetime risk estimation combining multicenter molecular cohort with population-based NF1 MPNST risk",
   "source_quote": "Our study indicates that NF1 microdeletion patients have a substantially higher risk for the development of MPNSTs compared with nonmicrodeletion NF1 individuals. If we assume that the lifetime risk of MPNST in NF1 individuals is 8%–13% (Evans et al. 2002), then NF1 microdeletion patients have a lifetime risk for MPNST of 16%–26%.",
   "curation_history": [
@@ -30,8 +57,13 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "statistical_association",
-  "notes": "Full text read from PMC1180281 HTML (Discussion); erratum check: no ErratumIn on PMID:12660952. Derived by applying the paper's conservative 2-fold Bayesian relative risk multiplier to the 8%-13% general-NF1 MPNST lifetime risk reported by Evans et al. 2002 (PMID:12011145). Graded strength 2 conservatively because the absolute range is conditional on an external baseline estimate and an archival multicenter case series (n=38). Primary source for secondary leads pending_5ed86910 (Gutmann 2017) and pending_87935293 (ACMG 2018)."
+  "notes": "Full text read from PMC1180281 HTML (Discussion); erratum check: no ErratumIn on PMID:12660952. Derived by applying the paper's conservative 2-fold Bayesian relative risk multiplier to the 8%-13% general-NF1 MPNST lifetime risk reported by Evans et al. 2002 (PMID:12011145). Graded strength 2 conservatively because the absolute range is conditional on an external baseline estimate and an archival multicenter case series (n=38). Primary source for secondary leads pending_5ed86910 (Gutmann 2017) and pending_87935293 (ACMG 2018). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — conditional Bayesian absolute lifetime-risk estimate [16%-26% vs 8%-13% general-NF1 baseline] comparing NF1 microdeletion vs non-microdeletion NF1 individuals; no Biolink predicate captures a quantitative lifetime-risk range or subgroup risk contrast). Entities: NCBIGene:4763 (NF1; HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb; synonym 'NF1 microdeletion syndrome', OMIM:613675 / Orphanet:97685), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor; SRI Node Normalizer maps HP:0100697 to MONDO:0002675 neurofibrosarcoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (statistical Bayesian lifetime risk estimation — no single OBI term). RTX-KG2c check: NCBIGene:4763 -> MONDO:0017827 has 11 edges (9 biolink:gene_associated_with_condition, 2 biolink:related_to; 2 sources each; PMID:12660952 not cited); NCBIGene:4763 -> HP:0100697 (MONDO:0002675) has 2 biolink:gene_associated_with_condition edges (2 sources each); MONDO:0018975 -> MONDO:0017827 / HP:0100697 and MONDO:0013357 -> MONDO:0017827 / HP:0100697 have 0 direct edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); HGNC REST API; NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
