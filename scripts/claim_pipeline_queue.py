@@ -1,0 +1,663 @@
+#!/usr/bin/env python3
+"""Deterministic queue, deduplication, and safe worktree-push CLI for the NF1 claim pipeline.
+
+Used both interactively from the terminal and by Antigravity's `run_workflow`
+orchestrator (`scripts/workflows/claim_pipeline.py`). Handles every non-LLM step
+deterministically:
+
+  - list-ready:        find open [DIRK] issues not yet processed, filtered by OA/ready
+  - dedup-check:       check candidate PMIDs against claims/, processed.md, queue.md, and GitHub issues
+  - queue-cited:       verify new cited primary PMIDs via PubMed and open deduped [DIRK] issues
+  - record-processed:  idempotently append a paper row to literature/processed.md
+  - push-worktree:     serialize fetch -> rebase origin/main -> push HEAD:main across parallel worktrees
+                       (using a shared flock, never --force or --no-verify) and optionally remove the worktree
+"""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+PMID_RE = re.compile(r"\bPMID[:\s]+(\d{5,9})\b", re.IGNORECASE)
+HEADER_PMID_RE = re.compile(r"###\s+PMID\s*\n+\s*(?:PMID:)?(\d{5,9})\b", re.IGNORECASE)
+PLAIN_PMID_RE = re.compile(r"^(\d{5,9})$")
+
+
+def normalize_pmid(raw: str) -> str:
+    """Strip optional 'PMID:' prefix and whitespace, returning digits only."""
+    s = str(raw).strip()
+    if s.upper().startswith("PMID:"):
+        s = s[5:].strip()
+    return s
+
+
+def extract_pmid_from_issue(issue: dict[str, Any]) -> str | None:
+    """Extract a PubMed ID from a GitHub issue's title or body."""
+    title = issue.get("title") or ""
+    body = issue.get("body") or ""
+    for pattern, text in (
+        (PMID_RE, title),
+        (HEADER_PMID_RE, body),
+        (PMID_RE, body),
+    ):
+        m = pattern.search(text)
+        if m:
+            return m.group(1)
+    return None
+
+
+def collect_claim_source_pmids(repo_root: Path) -> dict[str, list[str]]:
+    """Map numeric source_pmid -> list of claim paths across pending/accepted/rejected."""
+    found: dict[str, list[str]] = {}
+    for folder in ("pending", "accepted", "rejected"):
+        d = repo_root / "claims" / folder
+        if not d.is_dir():
+            continue
+        for p in sorted(d.glob("*.json")):
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            sp = data.get("source_pmid")
+            if not sp:
+                continue
+            pmid = normalize_pmid(str(sp))
+            if pmid.isdigit():
+                found.setdefault(pmid, []).append(str(p.relative_to(repo_root)))
+    return found
+
+
+def collect_markdown_pmids(path: Path) -> set[str]:
+    """Collect numeric PMIDs mentioned in a markdown file (processed.md or queue.md)."""
+    if not path.is_file():
+        return set()
+    text = path.read_text(encoding="utf-8")
+    pmids: set[str] = set()
+    for m in PMID_RE.finditer(text):
+        pmids.add(m.group(1))
+    # Table rows in literature/processed.md: | Paper | 25074460 | ... |
+    for line in text.splitlines():
+        if line.strip().startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 2:
+                candidate = normalize_pmid(cells[1])
+                if PLAIN_PMID_RE.match(candidate):
+                    pmids.add(candidate)
+    return pmids
+
+
+def fetch_github_issues(
+    repo_root: Path,
+    state: str = "all",
+    label: str | None = None,
+    limit: int = 1000,
+    issues_json: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Load GitHub issues via `gh issue list` (or from a local JSON file for offline tests)."""
+    if issues_json is not None:
+        return json.loads(issues_json.read_text(encoding="utf-8"))
+    cmd = [
+        "gh", "issue", "list",
+        "--state", state,
+        "--limit", str(limit),
+        "--json", "number,title,state,labels,body,url",
+    ]
+    if label:
+        cmd.extend(["--label", label])
+    res = subprocess.run(cmd, cwd=repo_root, capture_output=True, text=True, check=True)
+    return json.loads(res.stdout)
+
+
+def collect_issue_pmids(issues: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """Map numeric PMID -> list of GitHub issues mentioning it in title or body."""
+    by_pmid: dict[str, list[dict[str, Any]]] = {}
+    for iss in issues:
+        blob = f"{iss.get('title') or ''}\n{iss.get('body') or ''}"
+        seen: set[str] = set()
+        for pat in (HEADER_PMID_RE, PMID_RE):
+            for m in pat.finditer(blob):
+                seen.add(m.group(1))
+        for pmid in seen:
+            by_pmid.setdefault(pmid, []).append(
+                {
+                    "number": iss["number"],
+                    "state": iss.get("state", ""),
+                    "title": iss.get("title", ""),
+                }
+            )
+    return by_pmid
+
+
+def dedup_pmids(
+    pmids: list[str],
+    repo_root: Path,
+    issues: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Classify candidate PMIDs as `new` or `duplicate` with exact provenance reasons."""
+    norm_pmids = []
+    seen_input: set[str] = set()
+    for raw in pmids:
+        p = normalize_pmid(raw)
+        if p and p not in seen_input:
+            seen_input.add(p)
+            norm_pmids.append(p)
+
+    claim_map = collect_claim_source_pmids(repo_root)
+    processed_set = collect_markdown_pmids(repo_root / "literature" / "processed.md")
+    queue_set = collect_markdown_pmids(repo_root / "literature" / "queue.md")
+    issue_map = collect_issue_pmids(issues) if issues is not None else {}
+
+    new_pmids: list[str] = []
+    duplicates: list[dict[str, Any]] = []
+    for pmid in norm_pmids:
+        reasons: list[str] = []
+        if pmid in claim_map:
+            reasons.append(f"in_claims:{len(claim_map[pmid])}")
+        if pmid in processed_set:
+            reasons.append("in_processed_md")
+        if pmid in queue_set:
+            reasons.append("in_queue_md")
+        if pmid in issue_map:
+            nums = ",".join(f"#{i['number']}({i['state']})" for i in issue_map[pmid])
+            reasons.append(f"in_github_issue:{nums}")
+        if reasons:
+            duplicates.append({"pmid": pmid, "reasons": reasons})
+        else:
+            new_pmids.append(pmid)
+
+    return {
+        "checked": len(norm_pmids),
+        "new": new_pmids,
+        "duplicates": duplicates,
+    }
+
+
+def _issue_is_oa_ready(issue: dict[str, Any]) -> bool:
+    """Return True if a [DIRK] issue is OA/PMC-ready or explicitly carries the `ready` label."""
+    labels = {l["name"].lower() if isinstance(l, dict) else str(l).lower() for l in issue.get("labels", [])}
+    if "ready" in labels:
+        return True
+    title = (issue.get("title") or "").upper()
+    body = (issue.get("body") or "").upper()
+    if "PAYWALL" in title or "PUBLISHER-OA" in title or "FULL TEXT STATUS: NOT READY" in body or "**FULL TEXT STATUS:** NOT READY" in body:
+        return False
+    if "PMC" in body or "— OA" in title or "- OA" in title or "FULL TEXT STATUS: READY" in body or "**FULL TEXT STATUS:** READY" in body:
+        return True
+    return False
+
+
+def _issue_paper_type(issue: dict[str, Any]) -> str:
+    labels = {l["name"].lower() if isinstance(l, dict) else str(l).lower() for l in issue.get("labels", [])}
+    body = (issue.get("body") or "").lower()
+    if "review" in labels or "review / guideline" in body or "paper type: review" in body:
+        return "review"
+    return "primary"
+
+
+def list_ready_issues(
+    repo_root: Path,
+    issues: list[dict[str, Any]],
+    limit: int = 20,
+    oa_only: bool = True,
+    include_reviews: bool = True,
+    only_issues: set[int] | None = None,
+) -> list[dict[str, Any]]:
+    """Filter open [DIRK] paper issues to unprocessed, ready candidates."""
+    claim_map = collect_claim_source_pmids(repo_root)
+    processed_set = collect_markdown_pmids(repo_root / "literature" / "processed.md")
+
+    ready: list[dict[str, Any]] = []
+    for iss in sorted(issues, key=lambda x: int(x["number"])):
+        if (iss.get("state") or "OPEN").upper() != "OPEN":
+            continue
+        num = int(iss["number"])
+        if only_issues and num not in only_issues:
+            continue
+        title = iss.get("title") or ""
+        if not title.upper().startswith("[DIRK]"):
+            continue
+        pmid = extract_pmid_from_issue(iss)
+        if not pmid:
+            continue
+        if pmid in claim_map or pmid in processed_set:
+            continue
+        paper_type = _issue_paper_type(iss)
+        if not include_reviews and paper_type == "review":
+            continue
+        oa_ready = _issue_is_oa_ready(iss)
+        if oa_only and not oa_ready:
+            continue
+        ready.append(
+            {
+                "issue_number": num,
+                "pmid": pmid,
+                "title": title,
+                "paper_type": paper_type,
+                "oa_ready": oa_ready,
+                "url": iss.get("url", ""),
+            }
+        )
+        if len(ready) >= limit:
+            break
+    return ready
+
+
+def format_dirk_issue(
+    meta: dict[str, Any],
+    source_issue: int | None = None,
+) -> tuple[str, str, str]:
+    """Return (issue_title, issue_body, access_tag) matching .github/ISSUE_TEMPLATE/paper_read.yml."""
+    pmid = normalize_pmid(meta["pmid"])
+    title = (meta.get("title") or "").rstrip(".")
+    journal = meta.get("journal") or "Unknown journal"
+    year = meta.get("year") or "n.d."
+    doi = meta.get("doi") or "none"
+    pmcid = meta.get("pmcid")
+    authors_list = meta.get("authors") or []
+    authors = ", ".join(authors_list) + (" et al." if len(authors_list) >= 3 else "")
+    if not authors:
+        authors = "Unknown authors"
+
+    if pmcid:
+        access_tag = "OA"
+        ft_status = f"READY — PMC full text confirmed ({pmcid}, https://www.ncbi.nlm.nih.gov/pmc/articles/{pmcid}/)"
+        source = "PubMed / PMC"
+    else:
+        access_tag = "PAYWALLED"
+        ft_status = "NOT READY — Not in PMC (paywalled or publisher-hosted). Dirk waits for the ready label or PDF in literature/paywalled_pdfs/."
+        source = "PDF upload"
+
+    provenance = (
+        f"Auto-queued from cited primary literature in issue #{source_issue}."
+        if source_issue is not None
+        else "Queued via claim_pipeline_queue.py."
+    )
+    issue_title = f"[DIRK] Read: {authors} ({year}) — {journal} — PMID:{pmid} — {access_tag}"
+    body = f"""### Paper title
+
+{title}
+
+### PMID
+
+{pmid}
+
+### DOI
+
+{doi}
+
+### Source
+
+{source}
+
+### Paper type
+
+Primary research: extract claims
+
+### Priority
+
+Normal: standard queue
+
+### Focus (optional)
+
+{provenance}
+
+**Full text status:** {ft_status}
+
+### Directed by
+
+Graude
+
+### Dirk checklist
+
+- [ ] Check `literature/processed.md` — paper not already read
+- [ ] Fetch full text (PMC preferred) or wait for `ready` label / PDF if paywalled
+- [ ] PRIMARY ONLY: extract all relevant NF1 claims, each with a verbatim `source_quote`
+- [ ] PRIMARY ONLY: assign `evidence_strength` per `scientific-governance/scientific-claim-rules/evidence_rubric.yaml`
+- [ ] PRIMARY ONLY: ID from `generate_pending_id()` (`scripts/reserve_claim_id.py`), save as `claims/pending/pending_<hex>.json`, `semantic_triple` null (Otto grounds)
+- [ ] Run `uv run python scientific-governance/claim-validation-harness/claim_validator.py` — all PASS
+- [ ] Commit with message: `claim(dirk): short title`
+- [ ] Update `literature/processed.md` with paper + claim IDs
+- [ ] Comment on this issue (`[Dirk] STATUS:`) with claim IDs extracted
+"""
+    return issue_title, body, access_tag
+
+
+def queue_cited_pmids(
+    pmids: list[str],
+    repo_root: Path,
+    source_issue: int | None = None,
+    max_new: int = 25,
+    oa_only: bool = False,
+    dry_run: bool = False,
+    issues: list[dict[str, Any]] | None = None,
+    verifier: Any = None,
+    sleep_seconds: float = 0.4,
+) -> dict[str, Any]:
+    """Deduplicate, PubMed-verify, and open [DIRK] issues for newly cited primary PMIDs."""
+    dedup = dedup_pmids(pmids, repo_root=repo_root, issues=issues)
+    if verifier is None:
+        sys.path.insert(0, str(repo_root))
+        from scripts.verify_paper import verify_pmid  # noqa: PLC0415
+        verifier = verify_pmid
+
+    created: list[dict[str, Any]] = []
+    skipped_errors: list[dict[str, Any]] = []
+    skipped_non_oa: list[str] = []
+
+    for pmid in dedup["new"]:
+        if len(created) >= max_new:
+            break
+        meta = verifier(pmid)
+        if sleep_seconds > 0:
+            time.sleep(sleep_seconds)
+        if not meta or meta.get("error"):
+            skipped_errors.append({"pmid": pmid, "error": (meta or {}).get("error", "lookup failed")})
+            continue
+        if oa_only and not meta.get("pmcid"):
+            skipped_non_oa.append(pmid)
+            continue
+
+        issue_title, body, access_tag = format_dirk_issue(meta, source_issue=source_issue)
+        if dry_run:
+            created.append(
+                {
+                    "pmid": pmid,
+                    "access": access_tag,
+                    "title": issue_title,
+                    "dry_run": True,
+                }
+            )
+            continue
+
+        with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as tf:
+            tf.write(body)
+            tf_path = tf.name
+        try:
+            res = subprocess.run(
+                [
+                    "gh", "issue", "create",
+                    "--title", issue_title,
+                    "--label", "paper,dirk,pending",
+                    "--body-file", tf_path,
+                ],
+                cwd=repo_root,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            url = res.stdout.strip().splitlines()[-1]
+            created.append({"pmid": pmid, "access": access_tag, "title": issue_title, "url": url})
+        finally:
+            Path(tf_path).unlink(missing_ok=True)
+        if sleep_seconds > 0:
+            time.sleep(sleep_seconds)
+
+    return {
+        "checked": dedup["checked"],
+        "duplicates": dedup["duplicates"],
+        "created": created,
+        "skipped_non_oa": skipped_non_oa,
+        "skipped_errors": skipped_errors,
+    }
+
+
+def record_processed(
+    processed_path: Path,
+    paper: str,
+    pmid: str,
+    claim_count: int,
+    claim_ids: list[str],
+    processed_date: str | None = None,
+) -> dict[str, Any]:
+    """Idempotently append a paper entry to literature/processed.md."""
+    pmid_clean = normalize_pmid(pmid)
+    if pmid_clean in collect_markdown_pmids(processed_path):
+        return {"updated": False, "reason": "already_present", "pmid": pmid_clean}
+
+    d = processed_date or date.today().isoformat()
+    ids_text = ", ".join(claim_ids) if claim_ids else "0 claims"
+    row = f"| {paper} | {pmid_clean} | {claim_count} | {d} | {ids_text} |\n"
+    existing = processed_path.read_text(encoding="utf-8") if processed_path.is_file() else (
+        "# Processed Literature\n\n| Paper | PMID | Claims extracted | Date processed | Claim IDs |\n"
+        "|-------|------|-----------------|----------------|-----------|\n"
+    )
+    if existing and not existing.endswith("\n"):
+        existing += "\n"
+    processed_path.write_text(existing + row, encoding="utf-8")
+    return {"updated": True, "pmid": pmid_clean, "row": row.strip()}
+
+
+def _git(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["git", *args],
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        check=check,
+    )
+
+
+def push_worktree(
+    worktree: Path,
+    remote: str = "origin",
+    target_branch: str = "main",
+    max_retries: int = 5,
+    remove: bool = False,
+    record_meta: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Serialize fetch -> rebase origin/main -> push HEAD:main across concurrent worktrees.
+
+    Never uses --force or --no-verify. Holds an flock on `<git-common-dir>/nf1-swarm-push.lock`
+    so parallel agents never collide on origin/main. When `record_meta` is supplied, appends
+    to `literature/processed.md` AFTER rebasing onto fresh origin/main inside the lock and
+    amends the commit, preventing adjacent-line merge conflicts across parallel Dirk runs.
+    """
+    wt = worktree.resolve()
+    common_dir = Path(_git(wt, "rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip())
+    main_checkout = common_dir.parent
+    branch = _git(wt, "branch", "--show-current").stdout.strip()
+    if not branch or branch == target_branch:
+        raise RuntimeError(f"Refusing to run push-worktree on branch {branch!r} in {wt}")
+
+    lock_path = common_dir / "nf1-swarm-push.lock"
+    with lock_path.open("w", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        last_err = ""
+        pushed_sha = ""
+        for attempt in range(1, max_retries + 1):
+            _git(wt, "fetch", remote, target_branch)
+            rebase = _git(wt, "rebase", f"{remote}/{target_branch}", check=False)
+            if rebase.returncode != 0:
+                _git(wt, "rebase", "--abort", check=False)
+                raise RuntimeError(f"Rebase conflict on {wt} (attempt {attempt}): {rebase.stderr.strip()}")
+            if record_meta is not None:
+                rec = record_processed(
+                    processed_path=wt / "literature" / "processed.md",
+                    paper=record_meta["paper"],
+                    pmid=record_meta["pmid"],
+                    claim_count=record_meta["claim_count"],
+                    claim_ids=record_meta.get("claim_ids", []),
+                    processed_date=record_meta.get("processed_date"),
+                )
+                if rec.get("updated"):
+                    _git(wt, "add", "literature/processed.md")
+                    _git(wt, "commit", "--amend", "--no-edit")
+            push = _git(wt, "push", remote, f"HEAD:refs/heads/{target_branch}", check=False)
+            if push.returncode == 0:
+                pushed_sha = _git(wt, "rev-parse", "HEAD").stdout.strip()
+                break
+            last_err = (push.stderr or push.stdout).strip()
+            # Hook refusal (e.g. PR-only path) must never be retried
+            if "ERROR: this push would update main" in last_err or "pre-push" in last_err.lower():
+                raise RuntimeError(f"Pre-push hook refused push from {wt}: {last_err}")
+            time.sleep(min(2.0 * attempt, 5.0))
+        else:
+            raise RuntimeError(f"Failed to push {wt} after {max_retries} attempts: {last_err}")
+
+        removed = False
+        if remove:
+            _git(main_checkout, "worktree", "remove", str(wt))
+            _git(main_checkout, "branch", "-d", branch)
+            removed = True
+
+    return {
+        "pushed_sha": pushed_sha,
+        "branch": branch,
+        "target_branch": target_branch,
+        "removed": removed,
+    }
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Deterministic queue, dedup, and serialized push CLI for the NF1 claim pipeline."
+    )
+    parser.add_argument(
+        "--repo-root",
+        type=Path,
+        default=REPO_ROOT,
+        help="Path to the nf1-swarm checkout (default: auto-detected from script path).",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_list = sub.add_parser("list-ready", help="List open [DIRK] issues not yet processed.")
+    p_list.add_argument("--limit", type=int, default=20, help="Maximum issues to return (default: 20).")
+    p_list.add_argument("--include-non-oa", action="store_true", help="Include paywalled / non-PMC issues.")
+    p_list.add_argument("--primary-only", action="store_true", help="Exclude review/guideline issues.")
+    p_list.add_argument("--issues", type=int, nargs="*", help="Restrict to specific GitHub issue numbers.")
+    p_list.add_argument("--issues-json", type=Path, help="Read issues from JSON file instead of calling gh.")
+
+    p_dedup = sub.add_parser("dedup-check", help="Check PMIDs against claims/, processed.md, queue.md, and GitHub issues.")
+    p_dedup.add_argument("--pmids", nargs="+", required=True, help="PMIDs to check (with or without PMID: prefix).")
+    p_dedup.add_argument("--offline", action="store_true", help="Skip gh issue list check.")
+    p_dedup.add_argument("--issues-json", type=Path, help="Read issues from JSON file instead of calling gh.")
+
+    p_queue = sub.add_parser("queue-cited", help="Verify and open deduped [DIRK] issues for newly cited primary PMIDs.")
+    p_queue.add_argument("--pmids", nargs="+", required=True, help="Candidate cited primary PMIDs.")
+    p_queue.add_argument("--source-issue", type=int, help="Originating issue number for provenance.")
+    p_queue.add_argument("--max-new", type=int, default=25, help="Maximum new issues to open (default: 25).")
+    p_queue.add_argument("--oa-only", action="store_true", help="Only open issues for PMC open-access papers.")
+    p_queue.add_argument("--dry-run", action="store_true", help="Print planned issues without calling gh issue create.")
+    p_queue.add_argument("--issues-json", type=Path, help="Read existing issues from JSON file instead of calling gh.")
+
+    p_rec = sub.add_parser("record-processed", help="Idempotently append a paper row to literature/processed.md.")
+    p_rec.add_argument("--processed-file", type=Path, help="Path to processed.md (default: <repo-root>/literature/processed.md).")
+    p_rec.add_argument("--paper", required=True, help="Short citation, e.g. 'Uusitalo 2017 (Br J Cancer)'.")
+    p_rec.add_argument("--pmid", required=True, help="PubMed ID.")
+    p_rec.add_argument("--claim-count", type=int, required=True, help="Number of extracted claims.")
+    p_rec.add_argument("--claim-ids", nargs="*", default=[], help="Pending claim IDs extracted.")
+    p_rec.add_argument("--date", dest="processed_date", help="ISO date YYYY-MM-DD (default: today).")
+
+    p_push = sub.add_parser("push-worktree", help="Serialized fetch -> rebase origin/main -> push HEAD:main from a worktree.")
+    p_push.add_argument("--worktree", type=Path, required=True, help="Path to agent worktree.")
+    p_push.add_argument("--remote", default="origin", help="Git remote name (default: origin).")
+    p_push.add_argument("--target-branch", default="main", help="Destination branch (default: main).")
+    p_push.add_argument("--max-retries", type=int, default=5, help="Max rebase+push retries (default: 5).")
+    p_push.add_argument("--remove", action="store_true", help="Remove worktree and delete local branch after push.")
+    p_push.add_argument("--record-paper", help="Optional short citation to append to literature/processed.md after rebase inside the lock.")
+    p_push.add_argument("--record-pmid", help="Optional PMID paired with --record-paper.")
+    p_push.add_argument("--record-claim-count", type=int, default=0, help="Claim count paired with --record-paper.")
+    p_push.add_argument("--record-claim-ids", nargs="*", default=[], help="Claim IDs paired with --record-paper.")
+    p_push.add_argument("--record-date", help="ISO date YYYY-MM-DD paired with --record-paper (default: today).")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    ns = parser.parse_args(argv)
+    repo_root: Path = ns.repo_root.resolve()
+
+    if ns.command == "list-ready":
+        issues = fetch_github_issues(
+            repo_root,
+            state="open",
+            label="dirk",
+            limit=500,
+            issues_json=ns.issues_json,
+        )
+        result = list_ready_issues(
+            repo_root=repo_root,
+            issues=issues,
+            limit=ns.limit,
+            oa_only=not ns.include_non_oa,
+            include_reviews=not ns.primary_only,
+            only_issues=set(ns.issues) if ns.issues else None,
+        )
+        print(json.dumps(result, indent=2))
+        return 0
+
+    if ns.command == "dedup-check":
+        issues = None if ns.offline else fetch_github_issues(
+            repo_root, state="all", limit=1000, issues_json=ns.issues_json
+        )
+        result = dedup_pmids(ns.pmids, repo_root=repo_root, issues=issues)
+        print(json.dumps(result, indent=2))
+        return 0
+
+    if ns.command == "queue-cited":
+        issues = fetch_github_issues(
+            repo_root, state="all", limit=1000, issues_json=ns.issues_json
+        )
+        result = queue_cited_pmids(
+            pmids=ns.pmids,
+            repo_root=repo_root,
+            source_issue=ns.source_issue,
+            max_new=ns.max_new,
+            oa_only=ns.oa_only,
+            dry_run=ns.dry_run,
+            issues=issues,
+        )
+        print(json.dumps(result, indent=2))
+        return 0
+
+    if ns.command == "record-processed":
+        target = ns.processed_file or (repo_root / "literature" / "processed.md")
+        result = record_processed(
+            processed_path=target,
+            paper=ns.paper,
+            pmid=ns.pmid,
+            claim_count=ns.claim_count,
+            claim_ids=ns.claim_ids,
+            processed_date=ns.processed_date,
+        )
+        print(json.dumps(result, indent=2))
+        return 0
+
+    if ns.command == "push-worktree":
+        record_meta = None
+        if ns.record_paper or ns.record_pmid:
+            if not (ns.record_paper and ns.record_pmid):
+                parser.error("--record-paper and --record-pmid must be provided together.")
+            record_meta = {
+                "paper": ns.record_paper,
+                "pmid": ns.record_pmid,
+                "claim_count": ns.record_claim_count,
+                "claim_ids": ns.record_claim_ids,
+                "processed_date": ns.record_date,
+            }
+        result = push_worktree(
+            worktree=ns.worktree,
+            remote=ns.remote,
+            target_branch=ns.target_branch,
+            max_retries=ns.max_retries,
+            remove=ns.remove,
+            record_meta=record_meta,
+        )
+        print(json.dumps(result, indent=2))
+        return 0
+
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
