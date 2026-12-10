@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the knowledge graph from the seeds and claims/accepted/*.json (DESIGN.md G1, G9; issue 218, step 2).
 
-    NEO4J_PASSWORD=... [NEO4J_URI=bolt://localhost:7688] uv run python scripts/build_graph.py [--apply] [--schema] [--check]
+    NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python scripts/build_graph.py [--apply] [--schema] [--check]
 
 The claim files are the source of truth. A run REPLACES the whole graph content (every node except the Counter nodes)
 inside ONE transaction, then checks what it built against the files, and commits only with --apply and only when
@@ -21,7 +21,8 @@ What is built (DESIGN.md B5):
   * for a claim WITH a triple, one summary edge typed by the predicate between subject and object, merged on subject,
     predicate, object and result_polarity, carrying claim_ids and first_reported (the earliest source_date among its
     claims). A claim WITHOUT a triple has no edge (G4). Every edge of a type in edge_constraints.yaml, seed edges
-    included, gets that type's biolink_predicate and qualifier slots. The seed `approval_date` edges stay as they are.
+    included, gets that type's biolink_predicate and qualifier slots, and every edge between entities that lacks a
+    result_polarity gets 'positive' (the default). The seed `approval_date` edges stay as they are.
   * no ABOUT edge, no graph_representation, no flattened triple on the Claim node, no versioning.
 Counter nodes are kept; each is raised to the highest id found in the claim folders (accepted, rejected, pending),
 never lowered.
@@ -29,7 +30,8 @@ never lowered.
 --schema (with --apply) first runs knowledge_graph/schema/*.cypher (drops the old name/symbol constraints, creates the id ones).
 --check builds in a rolled-back transaction and exits 1 if the running graph differs from a fresh build.
 --apply on the live bolt port (7687) also needs NF1_BUILD_LIVE=1 in the environment: the rehearsal runs on a scratch instance.
-NEO4J_PASSWORD must be in the environment (no default); NEO4J_URI overrides bolt://localhost:7687.
+NEO4J_URI and NEO4J_PASSWORD must both be in the environment, neither has a default: a plain run with nothing set touches no
+database, not even in a rolled-back dry run. The live graph is bolt://localhost:7687.
 """
 from __future__ import annotations
 
@@ -200,6 +202,9 @@ def apply_plan(tx, plan):
     for f in plan["seed_files"]:
         for s in split_statements(f):
             run(s)
+    # result_polarity defaults to positive (the spec default) on every edge between entities that lacks it, so a seed edge
+    # a claim also supports is the same edge as the claim's summary edge (merged on polarity), never a second one.
+    run("MATCH ()-[r]->() WHERE NOT type(r) IN ['HAS_SUBJECT', 'HAS_OBJECT', 'EXTRACTED_FROM'] AND r.result_polarity IS NULL SET r.result_polarity = 'positive'")
     for name, floor in plan["counters"].items():
         run("MERGE (c:Counter {name: $n}) ON CREATE SET c.value = 0", n=name)
         run("MATCH (c:Counter {name: $n}) SET c.value = CASE WHEN c.value >= $v THEN c.value ELSE $v END", n=name, v=floor)
@@ -228,8 +233,6 @@ def apply_plan(tx, plan):
             run(f"MATCH (c:Claim {{claim_id: $id}}), (e {{id: $e}}) CREATE (c)-[:{lt}]->(e)", id=c["claim_id"], e=ident)
     for e in plan["edges"]:
         pred, sl, ol = e["predicate"], e["slabel"], e["olabel"]
-        if e["polarity"] == "positive":     # a seed edge written without a polarity is a positive one: reuse it, never double it
-            run(f"MATCH (a:{sl} {{id: $s}})-[r:{pred}]->(b:{ol} {{id: $o}}) WHERE r.result_polarity IS NULL SET r.result_polarity = 'positive'", s=e["subject"], o=e["object"])
         run(f"MATCH (a:{sl} {{id: $s}}), (b:{ol} {{id: $o}}) MERGE (a)-[r:{pred} {{result_polarity: $pol}}]->(b) "
             "SET r.claim_ids = $ids, r.first_reported = $first", s=e["subject"], o=e["object"], pol=e["polarity"], ids=e["claim_ids"], first=e["first_reported"])
     for pred, spec in plan["edge_types"].items():
@@ -273,6 +276,8 @@ def verify(tx, plan):
     add("no duplicate entity id", _scalar(tx, "MATCH (n) WHERE n.id IS NOT NULL WITH n.id AS i, count(*) AS k WHERE k > 1 RETURN count(*)") == 0)
     add("no duplicate edge on (subject, type, object, polarity)", _scalar(
         tx, "MATCH (a)-[e]->(b) WHERE type(e) <> 'HAS_SUBJECT' AND type(e) <> 'HAS_OBJECT' WITH a, b, type(e) AS t, e.result_polarity AS p, count(*) AS k WHERE k > 1 RETURN count(*)") == 0)
+    add("every edge between entities has a result_polarity", _scalar(
+        tx, "MATCH ()-[r]->() WHERE NOT type(r) IN ['HAS_SUBJECT', 'HAS_OBJECT', 'EXTRACTED_FROM'] AND r.result_polarity IS NULL RETURN count(r)") == 0)
     add("every entity node has an id", _scalar(tx, "MATCH (n) WHERE NOT n:Claim AND NOT n:Publication AND NOT n:Counter AND n.id IS NULL RETURN count(n)") == 0)
     ctr = {r["n"]: r["v"] for r in tx.run("MATCH (c:Counter) RETURN c.name AS n, c.value AS v").data()}
     add("counters at or above the highest id in the claim folders", all(ctr.get(k, -1) >= v for k, v in plan["counters"].items()), str(ctr))
@@ -318,7 +323,9 @@ def connect():
     pw = os.environ.get("NEO4J_PASSWORD")
     if not pw:
         sys.exit("NEO4J_PASSWORD is not set in the environment. There is no default, nothing was done.")
-    uri = os.environ.get("NEO4J_URI", "bolt://localhost:7687")
+    uri = os.environ.get("NEO4J_URI")
+    if not uri:
+        sys.exit("NEO4J_URI is not set. There is no default, so a plain run never touches the live graph. Nothing was done.")
     try:
         d = GraphDatabase.driver(uri, auth=("neo4j", pw))
         d.verify_connectivity()
@@ -337,7 +344,9 @@ def main(argv=None):
         plan = make_plan(load_inputs())
     except BuildError as e:
         sys.exit(f"cannot build:\n{e}")
-    if a.apply and os.environ.get("NEO4J_URI", "bolt://localhost:7687").rstrip("/").endswith(":7687") and os.environ.get("NF1_BUILD_LIVE") != "1":
+    if not os.environ.get("NEO4J_URI"):
+        sys.exit("NEO4J_URI is not set. There is no default, so a plain run never touches the live graph. Nothing was done.")
+    if a.apply and os.environ["NEO4J_URI"].rstrip("/").endswith(":7687") and os.environ.get("NF1_BUILD_LIVE") != "1":
         sys.exit("--apply on the live port 7687 needs NF1_BUILD_LIVE=1. Rehearse on the scratch instance first. Nothing was done.")
     d, uri = connect()
     print(f"target {uri}  mode: {'APPLY (commit)' if a.apply else 'check (rolled back)' if a.check else 'dry run (rolled back)'}")

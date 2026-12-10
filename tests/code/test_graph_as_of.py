@@ -87,3 +87,12 @@ def test_slice_uses_own_source_year_when_present():
     s = g.as_of(2005, data)
     e = {x["edge"]: x for x in s["edges"]}["Gene:A -ENCODES[positive]-> Protein:B"]
     assert e["first_year"] == 2005 and e["slots_in_slice"] == 1
+
+
+def test_entity_name_falls_back_to_id_and_claims_are_not_asked_for_a_predicate():
+    """An entity the builder made with its id only has no name, symbol, hpo_id, nct_id or pmid: its id names it.
+    Claim nodes no longer carry a predicate property, so the load query must not read one."""
+    assert g.NAME.split(",")[-1].strip().rstrip(")") == "x.id"
+    assert g._name("a").endswith("a.id)")
+    import inspect
+    assert "c.predicate" not in inspect.getsource(g.load)

@@ -145,3 +145,26 @@ def test_apply_on_the_live_port_stops_before_any_connection(monkeypatch):
     monkeypatch.setattr(B, "connect", lambda: (_ for _ in ()).throw(AssertionError("connected")))
     with pytest.raises(SystemExit, match="NF1_BUILD_LIVE"):
         B.main(["--apply"])
+
+
+def test_connect_without_a_uri_stops_before_creating_a_driver(monkeypatch):
+    monkeypatch.delenv("NEO4J_URI", raising=False)
+    monkeypatch.setenv("NEO4J_PASSWORD", "unused")
+    with pytest.raises(SystemExit, match="NEO4J_URI is not set"):
+        B.connect()
+
+
+def test_no_uri_means_no_connection_even_for_a_dry_run(monkeypatch):
+    """With NEO4J_URI unset a plain run touches no database: there is no default pointing at the live graph."""
+    monkeypatch.delenv("NEO4J_URI", raising=False)
+    monkeypatch.setattr(B, "make_plan", lambda inp: {})
+    monkeypatch.setattr(B, "load_inputs", lambda: {})
+    monkeypatch.setattr(B, "connect", lambda: (_ for _ in ()).throw(AssertionError("connected")))
+    for argv in ([], ["--check"], ["--apply"]):
+        with pytest.raises(SystemExit, match="NEO4J_URI is not set"):
+            B.main(argv)
+
+
+def test_every_edge_between_entities_is_stamped_positive_when_it_has_no_polarity():
+    src = (ROOT / "scripts" / "build_graph.py").read_text()
+    assert "r.result_polarity IS NULL SET r.result_polarity = 'positive'" in src

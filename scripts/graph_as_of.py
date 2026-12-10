@@ -36,7 +36,7 @@ import sys
 from neo4j import GraphDatabase
 
 DEFAULT_CUTOFFS = (1995, 2019, 2020, 2021)
-NAME = "coalesce(x.name, x.symbol, x.hpo_id, x.nct_id, x.pmid)"
+NAME = "coalesce(x.name, x.symbol, x.hpo_id, x.nct_id, x.pmid, x.id)"   # an entity built with its id only has none of the first five
 SKIP_EDGES = ("ABOUT", "EXTRACTED_FROM", "HAS_SUBJECT", "HAS_OBJECT")
 
 
@@ -48,7 +48,7 @@ def load(tx):
     """Everything as_of needs, in one read. Returns plain dicts and lists."""
     claims = {r["id"]: r for r in tx.run(
         "MATCH (c:Claim) OPTIONAL MATCH (c)-[:EXTRACTED_FROM]->(p:Publication) "
-        "RETURN c.claim_id AS id, c.status AS status, c.predicate AS predicate, "
+        "RETURN c.claim_id AS id, c.status AS status, "
         "p.pmid AS pmid, p.year AS year, c.source_year AS source_year").data()}
     edges = tx.run(
         f"MATCH (a)-[e]->(b) WHERE e.claim_ids IS NOT NULL OR e.approval_date IS NOT NULL "
