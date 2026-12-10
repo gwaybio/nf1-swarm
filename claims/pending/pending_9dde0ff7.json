@@ -15,11 +15,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002360",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "retrospective administrative health insurance claims analysis (2006-2010 MarketScan Commercial Claims and Encounters database; ICD-9-CM diagnosis codes requiring >=2 claims >=30 days apart; Wilcoxon two-sample test [T-approximation] for age at first claim)",
   "source_quote": "Individuals in the NF1 group were on average younger at their first administrative claim for headache (including migraine) (29.9 vs. 34.2 years, p<0.0001), migraine (31.1 vs. 36.4 years, p<0.0001), and sleep disturbances/disorders (41.2 vs. 44.5 years, P=0.0113), and older for UTIs than those in the non-NF1 group (35.2 vs. 32.4 years, p<0.0001).",
   "curation_history": [
@@ -27,8 +39,13 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "statistical_association",
-  "notes": "Full text read from PMC4257895 XML (NIHPA Author Manuscript; Genet Med 2015 Jan;17(1):36-42; Epub 2014-06-05; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check: no ErratumIn on PMID:24901347. Cohort: 2006-2010 Truven MarketScan Commercial Claims and Encounters database (privately insured US population aged 0-64, mean 24.4 +/- 19.3 y; NF1 n=8,579 defined by >=2 outpatient ICD-9-CM 237.70/237.71 claims >=30 days apart or 1 inpatient claim, excluding NF2 237.72; non-NF1 n=85,790 frequency-matched 10:1 on 1-year age group and enrollment length in months). Administrative claims limitation: diagnoses based on ICD-9-CM codes rather than clinical/molecular confirmation. Results paragraph 5 & Table 3: sleep disturbances/disorder n=311 NF1 vs n=1,499 non-NF1. FLAG FOR ARCHIE/REY (internal discrepancy): Results text reports 41.2 vs 44.5 years (P=0.0113), whereas Table 3 reports 41.2 +/- 17.4 vs 44.4 +/- 15.4 years (P=0.0416); both are statistically significant at p<=0.05."
+  "notes": "Full text read from PMC4257895 XML (NIHPA Author Manuscript; Genet Med 2015 Jan;17(1):36-42; Epub 2014-06-05; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check: no ErratumIn on PMID:24901347. Cohort: 2006-2010 Truven MarketScan Commercial Claims and Encounters database (privately insured US population aged 0-64, mean 24.4 +/- 19.3 y; NF1 n=8,579 defined by >=2 outpatient ICD-9-CM 237.70/237.71 claims >=30 days apart or 1 inpatient claim, excluding NF2 237.72; non-NF1 n=85,790 frequency-matched 10:1 on 1-year age group and enrollment length in months). Administrative claims limitation: diagnoses based on ICD-9-CM codes rather than clinical/molecular confirmation. Results paragraph 5 & Table 3: sleep disturbances/disorder n=311 NF1 vs n=1,499 non-NF1. FLAG FOR ARCHIE/REY (internal discrepancy): Results text reports 41.2 vs 44.5 years (P=0.0113), whereas Table 3 reports 41.2 +/- 17.4 vs 44.4 +/- 15.4 years (P=0.0416); both are statistically significant at p<=0.05. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — age-at-first-claim comparison [41.2 vs 44.5 y] for sleep disturbances/disorders in NF1 vs controls is a clinical onset/timing finding with no faithful Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0002360 (Sleep disturbance; MONDO:0100081 sleep disorder also corresponds at Disease level). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no suitable OBI term for retrospective administrative health insurance claims analysis). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0002360/MONDO:0100081 and 0 edges for NCBIGene:4763 -> HP:0002360/MONDO:0100081. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

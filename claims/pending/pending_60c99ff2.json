@@ -15,11 +15,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100338",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "retrospective administrative health insurance claims analysis (2006-2010 MarketScan Commercial Claims and Encounters database; ICD-9-CM diagnosis codes requiring >=1 claim for acute UTI; unconditional logistic regression adjusted for age, enrollment time, sex, and healthcare visits)",
   "source_quote": "While there was no association between NF1 and healthcare claims for acute UTIs (OR=1.0; 95% CI 0.96-1.1), individuals in the NF1 vs. the non-NF1 group exhibited a significantly lower odds of diabetes claims (OR=0.4, 95% CI 0.3-0.4).",
   "curation_history": [
@@ -27,8 +39,13 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "statistical_association",
-  "notes": "Full text read from PMC4257895 XML (NIHPA Author Manuscript; Genet Med 2015 Jan;17(1):36-42; Epub 2014-06-05; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check: no ErratumIn on PMID:24901347. Cohort: 2006-2010 Truven MarketScan Commercial Claims and Encounters database (privately insured US population aged 0-64, mean 24.4 +/- 19.3 y; NF1 n=8,579 defined by >=2 outpatient ICD-9-CM 237.70/237.71 claims >=30 days apart or 1 inpatient claim, excluding NF2 237.72; non-NF1 n=85,790 frequency-matched 10:1 on 1-year age group and enrollment length in months). Administrative claims limitation: diagnoses based on ICD-9-CM codes rather than clinical/molecular confirmation. Null negative-control association (Results paragraph 2 & Table 2): acute UTI (ICD-9-CM 590.0-590.9, 595.0, 595.89, 595.9, 597.0, 598.0x, 599.0; >=1 claim) crude prevalence 13.7% (1,171/8,579) in NF1 vs 9.4% (8,055/85,790) in non-NF1, null after adjustment for age, enrollment time, sex, and visits (OR=1.0, 95% CI 0.96-1.1). Age-stratified Table 2 differed slightly by age: <18y OR=0.7 (95% CI 0.6-0.8; 7.7% vs 6.5%); >=18y OR=1.2 (95% CI 1.1-1.3; 19.7% vs 12.3%). Table 3 UTI demographics: NF1 group had lower female % (77.5% vs 84.5%, p<0.0001) and older mean age at first claim (35.2 +/- 19.4 vs 32.4 +/- 19.4 y, p<0.0001). Authors interpret the overall null UTI result alongside inverse diabetes odds as evidence against pure healthcare-surveillance confounding."
+  "notes": "Full text read from PMC4257895 XML (NIHPA Author Manuscript; Genet Med 2015 Jan;17(1):36-42; Epub 2014-06-05; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check: no ErratumIn on PMID:24901347. Cohort: 2006-2010 Truven MarketScan Commercial Claims and Encounters database (privately insured US population aged 0-64, mean 24.4 +/- 19.3 y; NF1 n=8,579 defined by >=2 outpatient ICD-9-CM 237.70/237.71 claims >=30 days apart or 1 inpatient claim, excluding NF2 237.72; non-NF1 n=85,790 frequency-matched 10:1 on 1-year age group and enrollment length in months). Administrative claims limitation: diagnoses based on ICD-9-CM codes rather than clinical/molecular confirmation. Null negative-control association (Results paragraph 2 & Table 2): acute UTI (ICD-9-CM 590.0-590.9, 595.0, 595.89, 595.9, 597.0, 598.0x, 599.0; >=1 claim) crude prevalence 13.7% (1,171/8,579) in NF1 vs 9.4% (8,055/85,790) in non-NF1, null after adjustment for age, enrollment time, sex, and visits (OR=1.0, 95% CI 0.96-1.1). Age-stratified Table 2 differed slightly by age: <18y OR=0.7 (95% CI 0.6-0.8; 7.7% vs 6.5%); >=18y OR=1.2 (95% CI 1.1-1.3; 19.7% vs 12.3%). Table 3 UTI demographics: NF1 group had lower female % (77.5% vs 84.5%, p<0.0001) and older mean age at first claim (35.2 +/- 19.4 vs 32.4 +/- 19.4 y, p<0.0001). Authors interpret the overall null UTI result alongside inverse diabetes odds as evidence against pure healthcare-surveillance confounding. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null negative-control statistical finding [OR 1.0, 95% CI 0.96-1.1] showing no overall association between NF1 and acute urinary tract infection claims; per curation guidelines, null epidemiological associations are claim-only rather than result_polarity=negative). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0100338 (urinary tract infection; closest active MONDO term — HPO only defines HP:0000010 Recurrent urinary tract infections, which does not match acute UTI and was not substituted). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no suitable OBI term for retrospective administrative health insurance claims analysis). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0100338 and 0 edges for NCBIGene:4763 -> MONDO:0100338. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
