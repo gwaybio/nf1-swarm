@@ -381,7 +381,8 @@ Decided (2026-12-10), G5a: only accepted claims enter the graph, so a biological
 There are no biological rejections yet (all 37 rejected claims are structural), so nothing is lost; adding them later is a change to the builder and a rebuild (G9).
 Decided (2026-12-10), G5b: `reinforced_by` and `contradicted_by` are properties of the `Claim` node, lists of PMIDs copied from the claim file, with no new edge types.
 No claim has such an entry yet; edges to Publication nodes or between claims are considered if a query ever needs to traverse them, and not before.
-Still open under G5: how an outcome claim links to the triple it quantifies (G4).
+Decided (2026-12-10), G5c: an outcome claim is not linked to the triple it quantifies.
+Outcome claims from the same paper already share the entity nodes of that triple (C0011 and C0013 to C0018 against C0009 and C0010), so one query returns them together; a link would need a new claim-file field, and none is added.
 The original question: how a biological rejection, `reinforced_by` and `contradicted_by` (A4) appear in the graph: an edge between claims, a property, or an event.
 
 **G6. Provenance on edges.**
