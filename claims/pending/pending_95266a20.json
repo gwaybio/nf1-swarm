@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -18,6 +49,7 @@
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Prospective neurocognitive monitoring of individuals with NF1 aged 5 years and older receiving MEK inhibitor therapy for plexiform neurofibromas (N = 59; 92% selumetinib, 7% mirdametinib, 1% trametinib) found no evidence of neurotoxicity during the first 48 weeks of treatment.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
@@ -25,12 +57,17 @@
   "knowledge_level": "observation",
   "source_quote": "Given the mixed results of the NF1 murine model research regarding MEK inhibition and cognition/development, the most important finding of this study is the lack of evidence of neurotoxicity within the first 48 weeks of therapy in individuals with NF1 aged 5 years and older.",
   "assay": "Cogstate computerized cognitive battery and Behavior Rating Inventory of Executive Function (BRIEF)",
-  "notes": "Full text (PMC8351286, XML + Table 1). Overall primary safety/neurotoxicity conclusion of the multicenter single-arm ancillary study (N = 59 at 24w, n = 40 at 48w; 54 selumetinib, 4 mirdametinib, 1 trametinib) -> strength 3. Authors explicitly note children under 5 years of age were not evaluated and durability beyond 1 year was not assessed. Supersedes neurotoxicity portion of rejected secondary claim R0021 (de Blank 2022, PMID:35788692, ref 98). No ErratumIn on PubMed.",
+  "notes": "Full text (PMC8351286, XML + Table 1). Overall primary safety/neurotoxicity conclusion of the multicenter single-arm ancillary study (N = 59 at 24w, n = 40 at 48w; 54 selumetinib, 4 mirdametinib, 1 trametinib) -> strength 3. Authors explicitly note children under 5 years of age were not evaluated and durability beyond 1 year was not assessed. Supersedes neurotoxicity portion of rejected secondary claim R0021 (de Blank 2022, PMID:35788692, ref 98). No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — summary safety finding (absence of neurotoxicity over 48 weeks across a pooled multi-drug MEK inhibitor cohort: 92% selumetinib, 7% mirdametinib, 1% trametinib) is claim-only rather than a single-drug HAS_ADVERSE_EVENT or TREATS triple). Entities: CHEBI:90227 (Selumetinib), CHEBI:88249 (Mirdametinib), CHEBI:75998 (Trametinib), MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0100543 (Cognitive impairment; HPO has no generic neurotoxicity term). organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for Cogstate computerized cognitive battery and BRIEF). RTX-KG2 check: no generic MEK inhibitor class edge; 0 existing edges between CHEBI:90227/CHEBI:88249/CHEBI:75998 and HP:0033051/HP:0100543 (or MONDO:0018975->HP:0033051/HP:0100543); CHEBI:90227->MONDO:0003304 has 2 edges (treats_or_applied_or_studied_to_treat [2 sources: PMID:32108293, PMID:32187457, PMID:32272491], in_clinical_trials_for [2 sources]), CHEBI:75998->MONDO:0003304 has 2 edges (treats_or_applied_or_studied_to_treat [2 sources], in_clinical_trials_for [2 sources]), CHEBI:88249->MONDO:0003304 has 0 edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-10.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ]
 }

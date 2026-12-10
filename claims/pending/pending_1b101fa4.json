@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033051",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -18,6 +29,7 @@
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Among NF1 patients receiving MEK inhibitor therapy, pretreatment impairment on the BRIEF Behavioral Regulation Index was not significantly associated with RCI improvement compared with nonimpaired ratings at 24 weeks (33% vs 9%; chi2 = 3.01, p = 0.22, OR = 4.8) or 48 weeks (25% vs 14%; chi2 = 0.44, p = 0.80, OR = 2.1).",
   "claim_type": "clinical_outcome",
   "evidence_strength": 2,
@@ -25,12 +37,17 @@
   "knowledge_level": "statistical_association",
   "source_quote": "A 24 weeks, 33% of those with impaired pretreatment scores improved compared with 9% of those with nonimpaired pretreatment ratings (χ2 = 3.01, p = 0.22, OR = 4.8). At 48 weeks, 25% of those with impaired pretreatment scores improved compared with 14% of those with nonimpaired pretreatment ratings (χ2 = 0.44, p = 0.80, OR = 2.1).",
   "assay": "Behavior Rating Inventory of Executive Function (BRIEF) Behavioral Regulation Index",
-  "notes": "Full text (PMC8351286, XML + Table 2). Impaired pretreatment BRIEF BRI subgroup was n = 6 (10%) per Table 2 (n <= 10 -> strength 2). Minor typo 'A 24 weeks' in paper prose preserved verbatim in source_quote. No ErratumIn on PubMed.",
+  "notes": "Full text (PMC8351286, XML + Table 2). Impaired pretreatment BRIEF BRI subgroup was n = 6 (10%) per Table 2 (n <= 10 -> strength 2). Minor typo 'A 24 weeks' in paper prose preserved verbatim in source_quote. No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null baseline-impairment subgroup statistical predictor analysis for BRIEF BRI RCI improvement in a pooled MEK inhibitor drug-class cohort has no faithful Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0033051 (Impaired executive functioning; BRIEF BRI); pooled MEKi drug class (PN trial cohort MONDO:0003304) has no single Drug CURIE. organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for BRIEF Behavioral Regulation Index). RTX-KG2 check: no generic MEK inhibitor class edge; 0 existing edges between CHEBI:90227/CHEBI:88249/CHEBI:75998 and HP:0033051/HP:0100543 (or MONDO:0018975->HP:0033051/HP:0100543); CHEBI:90227->MONDO:0003304 has 2 edges (treats_or_applied_or_studied_to_treat [2 sources: PMID:32108293, PMID:32187457, PMID:32272491], in_clinical_trials_for [2 sources]), CHEBI:75998->MONDO:0003304 has 2 edges (treats_or_applied_or_studied_to_treat [2 sources], in_clinical_trials_for [2 sources]), CHEBI:88249->MONDO:0003304 has 0 edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-10.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ]
 }
