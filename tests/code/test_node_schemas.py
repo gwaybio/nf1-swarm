@@ -44,3 +44,7 @@ def test_every_claim_node_field_is_a_claim_file_field_except_the_two_derived_lis
 def test_what_the_claim_file_requires_the_claim_node_requires():
     claim_required = set(json.loads((ROOT / "claims" / "schema.json").read_text())["required"])
     assert claim_required - {"curation_history"} <= set(NODES["Claim"]["required"])
+
+
+def test_a_gene_grounded_only_with_its_ncbigene_curie_satisfies_the_schema():
+    assert set(NODES["Gene"]["required"]) == {"id", "symbol"} and "hgnc_id" in NODES["Gene"]["optional"]
