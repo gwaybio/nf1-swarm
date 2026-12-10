@@ -7,6 +7,7 @@ They guard four things the migration depends on:
   * the claim-only path is chosen by a null semantic_triple, not by a field.
 """
 import importlib.util
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,10 +15,57 @@ spec = importlib.util.spec_from_file_location("gen_backfill", ROOT / "scripts" /
 gen = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gen)
 
+FIXTURE_CLAIMS = (
+    {
+        "claim_id": "C0001",
+        "status": "accepted",
+        "claim_text": "NF1 encodes neurofibromin; loss of function activates RAS signalling.",
+        "claim_type": "molecular_mechanism",
+        "evidence_strength": 5,
+        "evidence_type": "ECO:0000181",
+        "curation_history": [{"event": "accepted", "date": "2026-12-06", "agent": "rey"}],
+        "semantic_triple": {
+            "subject": "NF1",
+            "subject_id": "NCBIGene:4763",
+            "predicate": "ENCODES",
+            "object": "Neurofibromin",
+            "object_id": "UniProtKB:P21359",
+            "result_polarity": "positive",
+        },
+        "related_nodes": [
+            {"label": "Gene", "identifier": "NCBIGene:4763"},
+            {"label": "Protein", "identifier": "UniProtKB:P21359"},
+        ],
+    },
+    {
+        "claim_id": "C0036",
+        "status": "accepted",
+        "claim_text": "Legius syndrome diagnostic criteria require cafe-au-lait macules without neurofibromas.",
+        "claim_type": "clinical",
+        "evidence_strength": 4,
+        "evidence_type": "ECO:0000180",
+        "curation_history": [{"event": "accepted", "date": "2026-12-06", "agent": "rey"}],
+        "semantic_triple": None,
+        "related_nodes": [
+            {"label": "Disease", "identifier": "MONDO:0012669"},
+            {"label": "Phenotype", "identifier": "HP:0000957"},
+        ],
+    },
+)
+
+
+def _write_fixture_claims(tmp_path):
+    claims_dir = tmp_path / "accepted"
+    claims_dir.mkdir(exist_ok=True)
+    for claim in FIXTURE_CLAIMS:
+        (claims_dir / f"{claim['claim_id']}.json").write_text(json.dumps(claim))
+    return claims_dir
+
 
 def _reconcile(tmp_path, remove=("C0025",)):
+    claims_dir = _write_fixture_claims(tmp_path)
     out = tmp_path / "099_reconcile_test.cypher"
-    gen.main(str(out), str(ROOT / "claims" / "accepted"), set(), False, "", (), True, tuple(remove))
+    gen.main(str(out), str(claims_dir), set(), False, "", (), True, tuple(remove))
     return out.read_text()
 
 
@@ -28,6 +76,7 @@ def test_semicolon_in_a_value_is_encoded_not_replaced():
 
 def test_reconcile_text_has_no_literal_semicolon_inside_a_statement(tmp_path):
     text = _reconcile(tmp_path)
+    assert "\\u003B" in text
     body = [s for s in text.split(";\n") if s.strip()]          # statements end with a semicolon and a newline
     assert all(";" not in s.replace("\\u003B", "") for s in body[:-1])
 
@@ -55,5 +104,6 @@ def test_reconcile_never_writes_graph_representation_and_removes_it(tmp_path):
 
 def test_claim_only_follows_a_null_triple(tmp_path):
     text = _reconcile(tmp_path)
-    # C0036 has semantic_triple null in claims/accepted: it gets HAS_OBJECT links and nothing subject-side
+    # C0036 has semantic_triple null: it gets HAS_OBJECT links and nothing subject-side
     assert "MATCH (c:Claim {claim_id: 'C0036', status: 'accepted'})-[h:HAS_SUBJECT]->()\nDELETE h" in text
+    assert "MATCH (c:Claim {claim_id: 'C0036', status: 'accepted'}), (o:Disease {name: 'Legius syndrome'})\nMERGE (c)-[:HAS_OBJECT]->(o)" in text
