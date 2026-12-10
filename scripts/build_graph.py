@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+"""Build the knowledge graph from the seeds and claims/accepted/*.json (DESIGN.md G1, G9; issue 218, step 2).
+
+    NEO4J_PASSWORD=... [NEO4J_URI=bolt://localhost:7688] uv run python scripts/build_graph.py [--apply] [--schema] [--check]
+
+The claim files are the source of truth. A run REPLACES the whole graph content (every node except the Counter nodes)
+inside ONE transaction, then checks what it built against the files, and commits only with --apply and only when
+every check passes. Without --apply the transaction is rolled back, so a plain run is a dry run. It is deterministic:
+files are read in sorted order, lists are sorted and nothing carries a time stamp, so two runs on one commit build
+one graph.
+
+What is built (DESIGN.md B5):
+  * the seed files, executed as they are (knowledge_graph/seeds/0*.cypher, entities keyed by CURIE in `id`, G3a);
+  * an entity node for every identifier in a claim's related_nodes, merged on `id` (so a seed node is reused). Its name
+    (symbol for a Gene) comes from the seed node, else knowledge_graph/seeds/entity_names.csv, else the node is created
+    with its id only and printed. A missing name never blocks a claim;
+  * a Publication per source paper, keyed by the bare PMID and DOI;
+  * a Claim node per accepted claim carrying exactly the properties node_schemas.yaml lists for Claim (copied from the
+    file), reinforced_by and contradicted_by (PMID lists from literature_history), EXTRACTED_FROM to its Publication, and
+    a HAS_SUBJECT or HAS_OBJECT link to every entity in related_nodes, of the type the file gives (G2c);
+  * for a claim WITH a triple, one summary edge typed by the predicate between subject and object, merged on subject,
+    predicate, object and result_polarity, carrying claim_ids and first_reported (the earliest source_date among its
+    claims). A claim WITHOUT a triple has no edge (G4). Every edge of a type in edge_constraints.yaml, seed edges
+    included, gets that type's biolink_predicate and qualifier slots. The seed `approval_date` edges stay as they are.
+  * no ABOUT edge, no graph_representation, no flattened triple on the Claim node, no versioning.
+Counter nodes are kept; each is raised to the highest id found in the claim folders (accepted, rejected, pending),
+never lowered.
+
+--schema (with --apply) first runs knowledge_graph/schema/*.cypher (drops the old name/symbol constraints, creates the id ones).
+--check builds in a rolled-back transaction and exits 1 if the running graph differs from a fresh build.
+--apply on the live bolt port (7687) also needs NF1_BUILD_LIVE=1 in the environment: the rehearsal runs on a scratch instance.
+NEO4J_PASSWORD must be in the environment (no default); NEO4J_URI overrides bolt://localhost:7687.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import importlib.util
+import json
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+SPECS = ROOT / "scientific-governance" / "scientific-claim-rules"
+LINK_TYPES = ("HAS_SUBJECT", "HAS_OBJECT")
+COMPUTED = ("reinforced_by", "contradicted_by")        # taken from literature_history, not copied
+STALE_NODE_PROPS = ("extracted_by", "extraction_date", "curation_date", "curated_by", "graph_representation")
+
+
+class BuildError(Exception):
+    pass
+
+
+# ---------------------------------------------------------------------------------------------------- inputs
+def split_statements(path):
+    """The statements of a Cypher file, as knowledge_graph/seeds/bootstrap.py splits them (on semicolons, comment lines dropped)."""
+    out = []
+    for chunk in Path(path).read_text().split(";"):
+        s = "\n".join(l for l in chunk.split("\n") if not l.strip().startswith("//")).strip()
+        if s:
+            out.append(s)
+    return out
+
+
+def _validator():
+    p = ROOT / "scientific-governance" / "claim-validation-harness" / "claim_validator.py"
+    spec = importlib.util.spec_from_file_location("claim_validator", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def load_inputs(root=ROOT, validate=True):
+    root = Path(root)
+    node_schemas = yaml.safe_load((SPECS / "node_schemas.yaml").read_text())["node_schemas"]
+    edge_types = yaml.safe_load((SPECS / "edge_constraints.yaml").read_text())["edge_types"]
+    claims = []
+    for f in sorted((root / "claims" / "accepted").glob("*.json")):
+        j = json.loads(f.read_text())
+        if j.get("status") != "accepted":
+            raise BuildError(f"{f.name}: status is {j.get('status')!r}, only accepted claims enter the graph (G5a)")
+        if j.get("claim_id") != f.stem:
+            raise BuildError(f"{f.name}: claim_id {j.get('claim_id')!r} does not match the file name")
+        claims.append(j)
+    if validate:
+        v = _validator()
+        schema, contract, rubric, edge_constraints = v.load_specs()
+        bad = []
+        for f in sorted((root / "claims" / "accepted").glob("*.json")):
+            ok, errors = v.validate_file(f, schema, contract, rubric, edge_constraints)
+            if not ok:
+                bad.append(f"{f.name}: {errors}")
+        if bad:
+            raise BuildError("claim files that do not validate:\n  " + "\n  ".join(bad))
+    names = {}
+    csv_path = root / "knowledge_graph" / "seeds" / "entity_names.csv"
+    if csv_path.exists():
+        with open(csv_path, newline="") as fh:
+            for row in csv.DictReader(fh):
+                if row["name"].strip():
+                    names[row["id"]] = row["name"].strip()
+    return {"root": root, "node_schemas": node_schemas, "edge_types": edge_types, "claims": claims, "names": names,
+            "seeds": sorted((root / "knowledge_graph" / "seeds").glob("0*.cypher")), "counters": counter_floor(root)}
+
+
+def counter_floor(root):
+    """Highest C#### and R#### found in the claim folders (file names and file contents), for the two Counter nodes."""
+    top = {"claim_id": 0, "rejection_id": 0}
+    for sub in ("accepted", "rejected", "pending"):
+        for f in sorted((Path(root) / "claims" / sub).glob("*.json")):
+            text = f.name + " " + f.read_text()
+            for m in re.finditer(r"\bC(\d{4})\b", text):
+                top["claim_id"] = max(top["claim_id"], int(m.group(1)))
+            for m in re.finditer(r"\bR(\d{4})\b", text):
+                top["rejection_id"] = max(top["rejection_id"], int(m.group(1)))
+    return top
+
+
+# ---------------------------------------------------------------------------------------------------- plan (no database)
+def bare(value, prefix):
+    return value[len(prefix):] if value and value.startswith(prefix) else value
+
+
+def make_plan(inp):
+    """Everything the build writes, computed from the files alone. Raises BuildError on a file that cannot be built."""
+    ns, et = inp["node_schemas"], inp["edge_types"]
+    entity_labels = {l for l, s in ns.items() if "id" in s.get("required", [])}
+    claim_fields = list(ns["Claim"]["required"]) + list(ns["Claim"]["optional"])
+    errors, entities, pubs, claims, edges = [], {}, {}, [], defaultdict(list)
+    for c in inp["claims"]:
+        cid, t = c["claim_id"], c.get("semantic_triple")
+        links = []
+        for r in c["related_nodes"]:
+            label, ident, lt = r["label"], r["identifier"], r["edge_type"]
+            if label not in entity_labels:
+                errors.append(f"{cid}: related node {ident} has label {label!r}, not an entity label")
+            if lt not in LINK_TYPES:
+                errors.append(f"{cid}: related node {ident} has edge_type {lt!r}")
+            if entities.setdefault(ident, label) != label:
+                errors.append(f"{cid}: {ident} is {label} here and {entities[ident]} elsewhere")
+            links.append((lt, ident))
+        if t:
+            ids = {(lt, i) for lt, i in links}
+            if ("HAS_SUBJECT", t["subject_id"]) not in ids or ("HAS_OBJECT", t["object_id"]) not in ids:
+                errors.append(f"{cid}: the triple's subject and object are not both in related_nodes with HAS_SUBJECT and HAS_OBJECT")
+            if sum(1 for lt, _ in links if lt == "HAS_SUBJECT") != 1:
+                errors.append(f"{cid}: a claim with a triple needs exactly one HAS_SUBJECT link")
+            pol = t.get("result_polarity") or "positive"
+            if t["predicate"] not in et or not et[t["predicate"]].get("biolink_predicate"):
+                errors.append(f"{cid}: predicate {t['predicate']} is not a typed edge in edge_constraints.yaml")
+            else:
+                s_label, o_label = entities.get(t["subject_id"]), entities.get(t["object_id"])
+                spec = et[t["predicate"]]
+                if s_label not in spec["from"] or o_label not in spec["to"]:
+                    errors.append(f"{cid}: {t['predicate']} from {s_label} to {o_label} is outside edge_constraints.yaml")
+            edges[(t["subject_id"], t["predicate"], t["object_id"], pol)].append((cid, c["source_date"]))
+        elif any(lt == "HAS_SUBJECT" for lt, _ in links):
+            errors.append(f"{cid}: a claim with no triple has a HAS_SUBJECT link")
+        props = {k: c[k] for k in claim_fields if k in c and c[k] is not None and k not in COMPUTED}
+        lit = c.get("literature_history") or []
+        props["reinforced_by"] = [e["pmid"] for e in lit if e["event"] == "reinforced_by"]
+        props["contradicted_by"] = [e["pmid"] for e in lit if e["event"] == "contradicted_by"]
+        pmid = bare(c.get("source_pmid"), "PMID:")
+        if not pmid:
+            errors.append(f"{cid}: no source_pmid")
+        else:
+            p = pubs.setdefault(pmid, {"pmid": pmid})
+            for key, val in (("doi", bare(c.get("source_doi"), "DOI:")), ("title", c.get("source_title")), ("year", c.get("source_year"))):
+                if val is None:
+                    continue
+                if p.setdefault(key, val) != val:
+                    errors.append(f"{cid}: Publication {pmid} {key} is {val!r} here and {p[key]!r} in another claim")
+        claims.append({"claim_id": cid, "props": props, "pmid": pmid, "links": sorted(links), "triple": bool(t)})
+    if errors:
+        raise BuildError("\n".join(errors))
+    summary = []
+    for (s, pred, o, pol), members in sorted(edges.items()):
+        summary.append({"subject": s, "predicate": pred, "object": o, "polarity": pol, "slabel": entities[s], "olabel": entities[o],
+                        "claim_ids": sorted(m[0] for m in members), "first_reported": min(m[1] for m in members)})
+    return {"entities": dict(sorted(entities.items())), "publications": dict(sorted(pubs.items())), "claims": claims,
+            "edges": summary, "entity_labels": entity_labels, "edge_types": et, "names": inp["names"],
+            "counters": inp["counters"], "seed_files": inp["seeds"]}
+
+
+# ---------------------------------------------------------------------------------------------------- database
+def name_key(label):
+    return "symbol" if label == "Gene" else "name"
+
+
+def apply_plan(tx, plan):
+    """Replace the graph content with the plan. Returns the report dict. Runs inside the caller's transaction."""
+    run = lambda q, **k: tx.run(q, **k).consume()
+    rep = {"names": {"seed": 0, "table": 0, "id only": []}}
+    run("MATCH (n) WHERE NOT n:Counter DETACH DELETE n")
+    for f in plan["seed_files"]:
+        for s in split_statements(f):
+            run(s)
+    for name, floor in plan["counters"].items():
+        run("MERGE (c:Counter {name: $n}) ON CREATE SET c.value = 0", n=name)
+        run("MATCH (c:Counter {name: $n}) SET c.value = CASE WHEN c.value >= $v THEN c.value ELSE $v END", n=name, v=floor)
+    existing = {r["id"]: (r["label"], r["name"]) for r in tx.run(
+        "MATCH (n) WHERE n.id IS NOT NULL RETURN n.id AS id, labels(n)[0] AS label, coalesce(n.name, n.symbol) AS name").data()}
+    for ident, label in plan["entities"].items():
+        if ident in existing:
+            if existing[ident][0] != label:
+                raise BuildError(f"{ident}: claims say {label}, the seeds hold {existing[ident][0]}")
+            if existing[ident][1]:
+                rep["names"]["seed"] += 1
+                continue
+        nm = plan["names"].get(ident)
+        q = f"MERGE (n:{label} {{id: $id}})" + (f" SET n.{name_key(label)} = $name" if nm else "")
+        run(q, id=ident, name=nm)
+        if nm:
+            rep["names"]["table"] += 1
+        else:
+            rep["names"]["id only"].append((ident, label))
+    for p in plan["publications"].values():
+        run("MERGE (p:Publication {pmid: $pmid}) SET p += $props", pmid=p["pmid"], props={k: v for k, v in p.items() if k != "pmid"})
+    for c in plan["claims"]:
+        run("CREATE (c:Claim) SET c = $props", props=c["props"])
+        run("MATCH (c:Claim {claim_id: $id}), (p:Publication {pmid: $pmid}) CREATE (c)-[:EXTRACTED_FROM]->(p)", id=c["claim_id"], pmid=c["pmid"])
+        for lt, ident in c["links"]:
+            run(f"MATCH (c:Claim {{claim_id: $id}}), (e {{id: $e}}) CREATE (c)-[:{lt}]->(e)", id=c["claim_id"], e=ident)
+    for e in plan["edges"]:
+        pred, sl, ol = e["predicate"], e["slabel"], e["olabel"]
+        if e["polarity"] == "positive":     # a seed edge written without a polarity is a positive one: reuse it, never double it
+            run(f"MATCH (a:{sl} {{id: $s}})-[r:{pred}]->(b:{ol} {{id: $o}}) WHERE r.result_polarity IS NULL SET r.result_polarity = 'positive'", s=e["subject"], o=e["object"])
+        run(f"MATCH (a:{sl} {{id: $s}}), (b:{ol} {{id: $o}}) MERGE (a)-[r:{pred} {{result_polarity: $pol}}]->(b) "
+            "SET r.claim_ids = $ids, r.first_reported = $first", s=e["subject"], o=e["object"], pol=e["polarity"], ids=e["claim_ids"], first=e["first_reported"])
+    for pred, spec in plan["edge_types"].items():
+        if spec.get("biolink_predicate") and pred not in LINK_TYPES:
+            props = {"biolink_predicate": spec["biolink_predicate"], **(spec.get("qualifier_slots") or {})}
+            run(f"MATCH ()-[r:{pred}]->() SET r += $props", props=props)
+    return rep
+
+
+def _scalar(tx, q, **k):
+    return tx.run(q, **k).single()[0]
+
+
+def verify(tx, plan):
+    """(name, ok, detail) for every check of the built graph against the plan. The plan is computed from the files."""
+    res = []
+    add = lambda n, ok, d="": res.append((n, bool(ok), d))
+    n_claims = len(plan["claims"])
+    add("Claim nodes equal accepted files", _scalar(tx, "MATCH (c:Claim) RETURN count(c)") == n_claims, f"{n_claims}")
+    bad = 0
+    for c in plan["claims"]:
+        got = tx.run("MATCH (c:Claim {claim_id: $id}) RETURN properties(c) AS p", id=c["claim_id"]).single()["p"]
+        bad += got != c["props"]
+    add("every Claim node holds exactly the schema properties of its file", bad == 0, f"{bad} differ")
+    n_links = sum(len(c["links"]) for c in plan["claims"])
+    add("HAS_SUBJECT + HAS_OBJECT links equal related_nodes entries", _scalar(tx, "MATCH (:Claim)-[r:HAS_SUBJECT|HAS_OBJECT]->() RETURN count(r)") == n_links, f"{n_links}")
+    add("one EXTRACTED_FROM per claim", _scalar(tx, "MATCH (:Claim)-[r:EXTRACTED_FROM]->(:Publication) RETURN count(r)") == n_claims)
+    add("Publication nodes equal source papers", _scalar(tx, "MATCH (p:Publication) RETURN count(p)") == len(plan["publications"]), f"{len(plan['publications'])}")
+    add("no ABOUT edge", _scalar(tx, "MATCH ()-[r]->() WHERE type(r) = 'ABOUT' RETURN count(r)") == 0)
+    add("no stale property on any node", _scalar(
+        tx, "MATCH (n) UNWIND keys(n) AS k WITH k WHERE k IN $stale OR k IN ['subject','subject_id','object','object_id','predicate'] RETURN count(*)",
+        stale=list(STALE_NODE_PROPS)) == 0)
+    claims_by_edge = {}
+    for r in tx.run("MATCH (a)-[e]->(b) WHERE e.claim_ids IS NOT NULL RETURN a.id AS s, type(e) AS t, e.result_polarity AS p, b.id AS o, e.claim_ids AS ids, e.first_reported AS fr").data():
+        claims_by_edge[(r["s"], r["t"], r["o"], r["p"])] = (r["ids"], r["fr"])
+    want = {(e["subject"], e["predicate"], e["object"], e["polarity"]): (e["claim_ids"], e["first_reported"]) for e in plan["edges"]}
+    add("summary edges carry exactly the claims that produce them", claims_by_edge == want, f"{len(want)} edges")
+    with_triple = {c["claim_id"] for c in plan["claims"] if c["triple"]}
+    listed = {cid for ids, _ in claims_by_edge.values() for cid in ids}
+    add("a claim with no triple is on no edge", listed == with_triple)
+    add("no duplicate entity id", _scalar(tx, "MATCH (n) WHERE n.id IS NOT NULL WITH n.id AS i, count(*) AS k WHERE k > 1 RETURN count(*)") == 0)
+    add("no duplicate edge on (subject, type, object, polarity)", _scalar(
+        tx, "MATCH (a)-[e]->(b) WHERE type(e) <> 'HAS_SUBJECT' AND type(e) <> 'HAS_OBJECT' WITH a, b, type(e) AS t, e.result_polarity AS p, count(*) AS k WHERE k > 1 RETURN count(*)") == 0)
+    add("every entity node has an id", _scalar(tx, "MATCH (n) WHERE NOT n:Claim AND NOT n:Publication AND NOT n:Counter AND n.id IS NULL RETURN count(n)") == 0)
+    ctr = {r["n"]: r["v"] for r in tx.run("MATCH (c:Counter) RETURN c.name AS n, c.value AS v").data()}
+    add("counters at or above the highest id in the claim folders", all(ctr.get(k, -1) >= v for k, v in plan["counters"].items()), str(ctr))
+    return res
+
+
+def canonical(tx):
+    """The whole graph as sorted JSON strings (nodes, then relationships), independent of Neo4j's internal ids."""
+    j = lambda x: json.dumps(x, sort_keys=True, default=str)
+    nodes = tx.run("MATCH (n) RETURN labels(n) AS l, properties(n) AS p").data()
+    rels = tx.run("MATCH (a)-[e]->(b) RETURN labels(a) AS al, properties(a) AS ap, type(e) AS t, properties(e) AS ep, labels(b) AS bl, properties(b) AS bp").data()
+    return {"nodes": sorted(j([sorted(n["l"]), n["p"]]) for n in nodes),
+            "rels": sorted(j([sorted(r["al"]), r["ap"], r["t"], r["ep"], sorted(r["bl"]), r["bp"]]) for r in rels)}
+
+
+def counts(tx):
+    r = lambda q: {x["k"]: x["n"] for x in tx.run(q).data()}
+    return {"nodes by label": r("MATCH (n) RETURN labels(n)[0] AS k, count(*) AS n ORDER BY k"),
+            "relationships by type": r("MATCH ()-[e]->() RETURN type(e) AS k, count(*) AS n ORDER BY k"),
+            "total": tx.run("MATCH (n) WITH count(n) AS nodes MATCH ()-[e]->() RETURN nodes, count(e) AS edges").single().data()}
+
+
+def print_report(plan, rep, checks, cnt):
+    print(f"built from {len(plan['claims'])} accepted claim files and {len(plan['seed_files'])} seed files")
+    print("entity names: from the seeds", rep["names"]["seed"], "| from entity_names.csv", rep["names"]["table"], "| id only", len(rep["names"]["id only"]))
+    for label, n in sorted(Counter(l for _, l in rep["names"]["id only"]).items()):
+        print(f"  id only, {label}: {n}")
+    by_label = defaultdict(list)
+    for ident, label in rep["names"]["id only"]:
+        by_label[label].append(ident)
+    for label, ids in sorted(by_label.items()):
+        print(f"    {label}: " + " ".join(ids))
+    for k, v in cnt.items():
+        print(f"{k}: {v}")
+    print("summary edges:", len(plan["edges"]), "| claims with a triple:", sum(c["triple"] for c in plan["claims"]), "| claim-only:", sum(not c["triple"] for c in plan["claims"]))
+    for name, ok, detail in checks:
+        print(f"  {'OK  ' if ok else 'FAIL'} {name}" + (f" ({detail})" if detail and not ok else ""))
+
+
+# ---------------------------------------------------------------------------------------------------- command line
+def connect():
+    from neo4j import GraphDatabase
+    pw = os.environ.get("NEO4J_PASSWORD")
+    if not pw:
+        sys.exit("NEO4J_PASSWORD is not set in the environment. There is no default, nothing was done.")
+    uri = os.environ.get("NEO4J_URI", "bolt://localhost:7687")
+    try:
+        d = GraphDatabase.driver(uri, auth=("neo4j", pw))
+        d.verify_connectivity()
+    except Exception as e:                                           # an auth failure ends the run, no retry
+        sys.exit(f"cannot connect to {uri}: {e}")
+    return d, uri
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--apply", action="store_true", help="commit (default: build, check, roll back)")
+    ap.add_argument("--schema", action="store_true", help="with --apply: run knowledge_graph/schema/*.cypher first")
+    ap.add_argument("--check", action="store_true", help="exit 1 if the running graph differs from a fresh build (rolled back)")
+    a = ap.parse_args(argv)
+    try:
+        plan = make_plan(load_inputs())
+    except BuildError as e:
+        sys.exit(f"cannot build:\n{e}")
+    if a.apply and os.environ.get("NEO4J_URI", "bolt://localhost:7687").rstrip("/").endswith(":7687") and os.environ.get("NF1_BUILD_LIVE") != "1":
+        sys.exit("--apply on the live port 7687 needs NF1_BUILD_LIVE=1. Rehearse on the scratch instance first. Nothing was done.")
+    d, uri = connect()
+    print(f"target {uri}  mode: {'APPLY (commit)' if a.apply else 'check (rolled back)' if a.check else 'dry run (rolled back)'}")
+    with d.session() as s:
+        if a.apply and a.schema:
+            for f in sorted((ROOT / "knowledge_graph" / "schema").glob("*.cypher")):
+                for st in split_statements(f):
+                    s.run(st).consume()
+                print("schema:", f.name)
+        tx = s.begin_transaction()
+        try:
+            before = canonical(tx) if a.check else None
+            rep = apply_plan(tx, plan)
+            checks = verify(tx, plan)
+            cnt = counts(tx)
+            print_report(plan, rep, checks, cnt)
+            ok = all(c[1] for c in checks)
+            if a.check:
+                after = canonical(tx)
+                same = before == after
+                print("running graph equals a fresh build:", same)
+                if not same:
+                    for k in ("nodes", "rels"):
+                        gone, new = sorted(set(before[k]) - set(after[k])), sorted(set(after[k]) - set(before[k]))
+                        print(f"  {k}: {len(gone)} only in the running graph, {len(new)} only in the build")
+                tx.rollback()
+                return 0 if (ok and same) else 1
+            if a.apply and ok:
+                tx.commit()
+                print("COMMITTED")
+                return 0
+            tx.rollback()
+            print("ROLLED BACK" + ("" if ok else " (a check failed)"))
+            return 0 if ok else 1
+        except Exception:
+            tx.rollback()
+            raise
+
+
+if __name__ == "__main__":
+    sys.exit(main())

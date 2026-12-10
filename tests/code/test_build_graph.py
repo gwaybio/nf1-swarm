@@ -1,0 +1,147 @@
+"""scripts/build_graph.py, the part that needs no database: reading the claim files and planning the graph (DESIGN.md G1, G9).
+
+The database half (replace, checks, --check) is rehearsed on a scratch Neo4j instance; see issue 218.
+Run:  uv run --extra dev pytest tests/code/test_build_graph.py -q
+"""
+import importlib.util
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("build_graph", ROOT / "scripts" / "build_graph.py")
+B = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(B)
+
+ACCEPTED = sorted((ROOT / "claims" / "accepted").glob("*.json"))
+
+
+def _copy_root(tmp_path, claim_ids):
+    for sub in ("accepted", "rejected", "pending"):
+        (tmp_path / "claims" / sub).mkdir(parents=True)
+    for cid in claim_ids:
+        shutil.copy(ROOT / "claims" / "accepted" / f"{cid}.json", tmp_path / "claims" / "accepted" / f"{cid}.json")
+    shutil.copytree(ROOT / "knowledge_graph" / "seeds", tmp_path / "knowledge_graph" / "seeds")
+    return tmp_path
+
+
+def _first(predicate):
+    return next(f.stem for f in ACCEPTED if predicate(json.loads(f.read_text())))
+
+
+def test_the_plan_is_the_same_every_time():
+    inp = B.load_inputs(ROOT, validate=False)
+    assert B.make_plan(inp) == B.make_plan(inp)
+
+
+def test_every_accepted_file_becomes_one_claim_with_a_link_for_each_related_node():
+    plan = B.make_plan(B.load_inputs(ROOT, validate=False))
+    files = [json.loads(f.read_text()) for f in ACCEPTED]
+    assert [c["claim_id"] for c in plan["claims"]] == [j["claim_id"] for j in files]
+    assert sum(len(c["links"]) for c in plan["claims"]) == sum(len(j["related_nodes"]) for j in files)
+
+
+def test_summary_edges_are_the_distinct_triples_and_claim_only_claims_have_none():
+    plan = B.make_plan(B.load_inputs(ROOT, validate=False))
+    files = {j["claim_id"]: j for j in (json.loads(f.read_text()) for f in ACCEPTED)}
+    keys = {(t["subject_id"], t["predicate"], t["object_id"], t.get("result_polarity") or "positive")
+            for j in files.values() if (t := j.get("semantic_triple"))}
+    assert {(e["subject"], e["predicate"], e["object"], e["polarity"]) for e in plan["edges"]} == keys
+    on_edges = {cid for e in plan["edges"] for cid in e["claim_ids"]}
+    assert on_edges == {cid for cid, j in files.items() if j.get("semantic_triple")}
+    for e in plan["edges"]:
+        assert e["claim_ids"] == sorted(e["claim_ids"])
+        assert e["first_reported"] == min(files[c]["source_date"] for c in e["claim_ids"])
+
+
+def test_claim_node_carries_only_schema_properties_and_no_flattened_triple():
+    plan = B.make_plan(B.load_inputs(ROOT, validate=False))
+    ns = B.load_inputs(ROOT, validate=False)["node_schemas"]["Claim"]
+    allowed = set(ns["required"]) | set(ns["optional"])
+    for c in plan["claims"]:
+        assert set(c["props"]) <= allowed, c["claim_id"]
+        assert not {"subject", "subject_id", "predicate", "object", "object_id", "result_polarity", "graph_representation"} & set(c["props"])
+        assert isinstance(c["props"]["reinforced_by"], list) and isinstance(c["props"]["contradicted_by"], list)
+
+
+def test_publication_keys_are_the_bare_pmid_and_doi():
+    plan = B.make_plan(B.load_inputs(ROOT, validate=False))
+    for pmid, p in plan["publications"].items():
+        assert pmid.isdigit() and p["pmid"] == pmid
+        assert "doi" not in p or not p["doi"].upper().startswith("DOI:")
+
+
+def test_literature_history_fills_reinforced_by_and_contradicted_by(tmp_path):
+    cid = _first(lambda j: True)
+    root = _copy_root(tmp_path, [cid])
+    f = root / "claims" / "accepted" / f"{cid}.json"
+    j = json.loads(f.read_text())
+    j["literature_history"] = [{"event": "reinforced_by", "pmid": "PMID:11", "date": "2020-01-01"},
+                               {"event": "contradicted_by", "pmid": "PMID:22", "date": "2021-01-01"},
+                               {"event": "reinforced_by", "pmid": "PMID:33", "date": "2022-01-01"}]
+    f.write_text(json.dumps(j))
+    plan = B.make_plan(B.load_inputs(root, validate=False))
+    assert plan["claims"][0]["props"]["reinforced_by"] == ["PMID:11", "PMID:33"]
+    assert plan["claims"][0]["props"]["contradicted_by"] == ["PMID:22"]
+
+
+def test_a_claim_that_is_not_accepted_stops_the_build(tmp_path):
+    cid = _first(lambda j: True)
+    root = _copy_root(tmp_path, [cid])
+    f = root / "claims" / "accepted" / f"{cid}.json"
+    j = json.loads(f.read_text()); j["status"] = "pending"; f.write_text(json.dumps(j))
+    with pytest.raises(B.BuildError, match="only accepted claims"):
+        B.load_inputs(root, validate=False)
+
+
+def test_a_triple_whose_subject_is_not_linked_stops_the_build(tmp_path):
+    cid = _first(lambda j: j.get("semantic_triple"))
+    root = _copy_root(tmp_path, [cid])
+    f = root / "claims" / "accepted" / f"{cid}.json"
+    j = json.loads(f.read_text())
+    for r in j["related_nodes"]:
+        if r["edge_type"] == "HAS_SUBJECT":
+            r["edge_type"] = "HAS_OBJECT"
+    f.write_text(json.dumps(j))
+    with pytest.raises(B.BuildError, match="HAS_SUBJECT"):
+        B.make_plan(B.load_inputs(root, validate=False))
+
+
+def test_an_identifier_with_two_labels_stops_the_build(tmp_path):
+    ids = [f.stem for f in ACCEPTED[:2]]
+    root = _copy_root(tmp_path, ids)
+    a = json.loads((root / "claims" / "accepted" / f"{ids[0]}.json").read_text())
+    f = root / "claims" / "accepted" / f"{ids[1]}.json"
+    b = json.loads(f.read_text())
+    b["related_nodes"].append({"label": "Pathway" if a["related_nodes"][0]["label"] != "Pathway" else "Gene",
+                               "identifier": a["related_nodes"][0]["identifier"], "edge_type": "HAS_OBJECT"})
+    f.write_text(json.dumps(b))
+    with pytest.raises(B.BuildError, match="elsewhere"):
+        B.make_plan(B.load_inputs(root, validate=False))
+
+
+def test_counter_floor_reads_names_and_contents_of_every_claim_folder(tmp_path):
+    root = _copy_root(tmp_path, [])
+    (root / "claims" / "accepted" / "C0007.json").write_text("{}")
+    (root / "claims" / "rejected" / "R0003.json").write_text('{"note": "see R0009"}')
+    (root / "claims" / "pending" / "pending_ab12.json").write_text('{"resurrected_from": "R0004", "x": "C0010"}')
+    assert B.counter_floor(root) == {"claim_id": 10, "rejection_id": 9}
+
+
+def test_names_come_only_from_non_empty_rows_of_the_table(tmp_path):
+    root = _copy_root(tmp_path, [])
+    (root / "knowledge_graph" / "seeds" / "entity_names.csv").write_text("id,label,name\nHP:1,Phenotype,\nHP:2,Phenotype,Tall stature\n")
+    assert B.load_inputs(root, validate=False)["names"] == {"HP:2": "Tall stature"}
+
+
+def test_apply_on_the_live_port_stops_before_any_connection(monkeypatch):
+    """--apply against bolt port 7687 needs NF1_BUILD_LIVE=1, and the refusal happens before the driver is created."""
+    monkeypatch.setenv("NEO4J_URI", "bolt://localhost:7687")
+    monkeypatch.delenv("NF1_BUILD_LIVE", raising=False)
+    monkeypatch.setattr(B, "make_plan", lambda inp: {})
+    monkeypatch.setattr(B, "load_inputs", lambda: {})
+    monkeypatch.setattr(B, "connect", lambda: (_ for _ in ()).throw(AssertionError("connected")))
+    with pytest.raises(SystemExit, match="NF1_BUILD_LIVE"):
+        B.main(["--apply"])
