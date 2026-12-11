@@ -18,20 +18,45 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:77954",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0014382",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC2673196 XML (Cell 2008 Oct 31;135(3):549-560; NIHMS78380 author manuscript; 129T2/SvEmsJ-C57BL/6 F1 hybrid background). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn/CommentsCorrections. Results > Neurofibromin regulates ERK-dependent GABA release and Figure 3B. FLAG FOR ARCHIE/OTTO: paper spells this MEK inhibitor 'PD98095' / 'PD 98095' throughout text and Figure 3B, which is almost certainly a typographical error for PD98059 (2'-amino-3'-methoxyflavone); Figure 3B legend also has NIHMS formatting artifact ('WT w/o PD98095, 1.790.057').",
+  "notes": "Full text PMC2673196 XML (Cell 2008 Oct 31;135(3):549-560; NIHMS78380 author manuscript; 129T2/SvEmsJ-C57BL/6 F1 hybrid background). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn/CommentsCorrections. Results > Neurofibromin regulates ERK-dependent GABA release and Figure 3B. FLAG FOR ARCHIE/OTTO: paper spells this MEK inhibitor 'PD98095' / 'PD 98095' throughout text and Figure 3B, which is almost certainly a typographical error for PD98059 (2'-amino-3'-methoxyflavone); Figure 3B legend also has NIHMS formatting artifact ('WT w/o PD98095, 1.790.057'). | Grounded by Otto (2026-12-10): claim-only (semantic_triple: null; paper spells the MEK inhibitor 'PD98095' / 'PD 98095' throughout text and Fig 3B — 0 hits for 'PD98095' in SRI Name Resolver/ChEBI; almost certainly a manuscript typo for PD98059 [CHEBI:77954], kept claim-only pending Archie verification against the published Cell PDF before asserting a direct Layer-1 drug-phenotype edge, DESIGN.md A7). Entities: CHEBI:77954 (PD-98059, provisional mapping for paper's 'PD98095'; equiv CHEMBL.COMPOUND:CHEMBL35482, DRUGBANK:DB17042, CAS:167869-21-8, MESH:C093973), NCBIGene:18015 (Nf1, Mus musculus), MP:0014382 (increased miniature inhibitory postsynaptic current frequency). Context: NCBITaxon:10090 (Mus musculus), CL:0020072 (CA1 pyramidal cell), UBERON:0003881 (CA1 field of hippocampus), OBI:0002178 (whole-cell patch clamp assay); genotype_id null (constitutive Nf1+/- allele accession not specified in Methods); evidence_type ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:77954 -> MP:0014382 or MONDO:0018975 (CHEBI:77954 -> NCBIGene:5604 MAP2K1 has 1 biolink:affects edge, n_sources=2, PMID:14747058, PMID:16930595). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, GO 2026-07-26, ChEBI 258, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "mouse",
   "cell_type": "CA1 pyramidal neuron",
   "tissue": "hippocampal CA1 region",
   "genotype": "Nf1+/−",
-  "assay": "whole-cell voltage-clamp recording of mIPSCs with bath perfusion of PD98095"
+  "assay": "whole-cell voltage-clamp recording of mIPSCs with bath perfusion of PD98095",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0020072",
+  "tissue_id": "UBERON:0003881",
+  "assay_id": "OBI:0002178"
 }
