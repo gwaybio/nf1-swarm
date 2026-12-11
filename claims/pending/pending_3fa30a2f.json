@@ -13,12 +13,38 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28445",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +56,6 @@
   "claim_type": "drug_response",
   "source_quote": "Initial treatment was chemotherapy in 11 patients and radiotherapy in 4 patients, per protocol guidelines based on patient age. During follow-up, four children initially treated with chemotherapy had further treatment.",
   "tissue": "optic pathway",
-  "notes": "Full text PMC1994100 (Neuro Oncol 2007 Oct;9(4):430-437; Epub 2007-08-17; source_date uses PubMed electronic date 2007-08-17 as print PubDate has no day). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn. Single-center consecutive referral cohort of 20 children with NIH-criteria NF1 and MRI-confirmed OPG at University Hospital of Padua (25 referred, 5 lost early to follow-up; 10 boys, 10 girls; 7 familial NF1; followed per SIOP-LGG1 guidelines; Abstract states referral period 1994-2004, Methods states Jan 1994-Dec 2005). Graded strength 2 as a small (N=20), highly selected single-institution referral series. Results (Treatment Strategy) and Patients and Methods. Protocol chemotherapy for children <5 years was carboplatin 550 mg/m2 IV + vincristine 1.5 mg/m2 IV (max 2 mg) per SIOP-LGG1 (10-week induction + 28-day continuation to week 53); children >=5 years received 54.0 Gy fractionated stereotactic radiotherapy (median age at RT 9y 1m). Of the 4 chemotherapy patients requiring further therapy: 2 received RT for progressive visual loss at 2 and 5 years post-therapy, 1 received RT for tumor enlargement at 6 months, and 1 received second-line chemotherapy then RT for tumor progression and visual deterioration."
+  "notes": "Full text PMC1994100 (Neuro Oncol 2007 Oct;9(4):430-437; Epub 2007-08-17; source_date uses PubMed electronic date 2007-08-17 as print PubDate has no day). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn. Single-center consecutive referral cohort of 20 children with NIH-criteria NF1 and MRI-confirmed OPG at University Hospital of Padua (25 referred, 5 lost early to follow-up; 10 boys, 10 girls; 7 familial NF1; followed per SIOP-LGG1 guidelines; Abstract states referral period 1994-2004, Methods states Jan 1994-Dec 2005). Graded strength 2 as a small (N=20), highly selected single-institution referral series. Results (Treatment Strategy) and Patients and Methods. Protocol chemotherapy for children <5 years was carboplatin 550 mg/m2 IV + vincristine 1.5 mg/m2 IV (max 2 mg) per SIOP-LGG1 (10-week induction + 28-day continuation to week 53); children >=5 years received 54.0 Gy fractionated stereotactic radiotherapy (median age at RT 9y 1m). Of the 4 chemotherapy patients requiring further therapy: 2 received RT for progressive visual loss at 2 and 5 years post-therapy, 1 received RT for tumor enlargement at 6 months, and 1 received second-line chemotherapy then RT for tumor progression and visual deterioration. | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; two-drug combination regimen [carboplatin + vincristine] has no single canonical Drug CURIE and 36% [4/11] retreatment rate is a measured clinical-outcome proportion rather than a single-agent TREATS edge, DESIGN.md A7). Entities: CHEBI:31355 (Carboplatin), CHEBI:28445 (vincristine), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway: optic nerve UBERON:0000941, optic chiasma UBERON:0000959, optic tract UBERON:0001908, optic radiation UBERON:0022264); evidence_type ECO:0000180 verified. RTX-KG2c check: 0 direct edges for CHEBI:31355 -> MONDO:0016167 or CHEBI:28445 -> MONDO:0016167 (broader context: CHEBI:28445 -> MONDO:0021637 low-grade glioma has 3 biolink:treats_or_applied_or_studied_to_treat edges, 13 unique PMIDs, PMID:17704361 not listed). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }
