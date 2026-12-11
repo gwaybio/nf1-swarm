@@ -10,7 +10,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1030",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003306",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In NF1-associated atypical neurofibromas (n = 16), chromosome 9p deletions occur in 15 of 16 tumors (94%), with chromosome band 9p21.3 being the most commonly deleted region (0.22–39.60 Mb; 0.16 Mb minimal overlapping region at 21.95–22.11 Mb, NCBI36, including CDKN2A and CDKN2B).",
@@ -31,5 +57,7 @@
   "organism": "human",
   "tissue": "atypical neurofibroma",
   "assay": "Agilent 244K oligonucleotide array comparative genomic hybridization (aCGH)",
-  "notes": "Full text read from locally supplied paywalled PDF (Genes Chromosomes Cancer 2011 Dec;50(12):1021-1032; Epub 2011-08-24; not in PMC; PDF text layer 51,651 chars via pdftotext; font ligatures and math glyphs verified visually against rendered page image). Erratum check on PubMed XML: no ErratumIn on PMID:21987445. Results (p. 1025, Atypical neurofibromas), Table 2 (15/16, 94%), and Fig. 1 (KCsmart 1000-permutation analysis: chromosome 9p peak is the only statistically significant recurrent copy number loss at Bonferroni-corrected P < 0.05 in the 16 atypical neurofibromas). Primary source for secondary lead pending_fbcf417b (ERN GENTURIS 2023)."
+  "notes": "Full text read from locally supplied paywalled PDF (Genes Chromosomes Cancer 2011 Dec;50(12):1021-1032; Epub 2011-08-24; not in PMC; PDF text layer 51,651 chars via pdftotext; font ligatures and math glyphs verified visually against rendered page image). Erratum check on PubMed XML: no ErratumIn on PMID:21987445. Results (p. 1025, Atypical neurofibromas), Table 2 (15/16, 94%), and Fig. 1 (KCsmart 1000-permutation analysis: chromosome 9p peak is the only statistically significant recurrent copy number loss at Bonferroni-corrected P < 0.05 in the 16 atypical neurofibromas). Primary source for secondary lead pending_fbcf417b (ERN GENTURIS 2023). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; multi-gene chromosome 9p / 9p21.3 minimal overlapping deletion encompassing both CDKN2A and CDKN2B in 15/16 atypical neurofibromas, DESIGN.md A7). Entities: NCBIGene:1029 (CDKN2A), NCBIGene:1030 (CDKN2B), MONDO:0003306 (atypical neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001393 (comparative genomic hybridization by array assay); tissue_id left null (tumor identity belongs to MONDO). RTX-KG2c check: NCBIGene:1029 -> MONDO:0003306 (1 biolink:gene_associated_with_condition edge, 20 PMIDs), NCBIGene:1030 -> MONDO:0003306 (1 biolink:gene_associated_with_condition edge, cites PMID:21987445, 11 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001393"
 }

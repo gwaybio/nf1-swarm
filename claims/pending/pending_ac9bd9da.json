@@ -10,7 +10,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003306",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "Bidirectional Sanger sequencing of CDKN2A and TP53 identifies no somatic mutations in 15 benign neurofibromas (0/15) or 16 atypical neurofibromas (0/16) from NF1 patients.",
@@ -31,5 +62,6 @@
   "organism": "human",
   "tissue": "neurofibroma",
   "assay": "PCR amplification and bidirectional Sanger sequencing of CDKN2A (all exons) and TP53 (exons 2-9)",
-  "notes": "Full text read from locally supplied paywalled PDF (Genes Chromosomes Cancer 2011 Dec;50(12):1021-1032; Epub 2011-08-24; not in PMC; PDF text layer 51,651 chars via pdftotext; font ligatures and math glyphs verified visually against rendered page image). Erratum check on PubMed XML: no ErratumIn on PMID:21987445. Results (p. 1025, CDKN2A and TP53 Mutation Analysis) and Methods (p. 1023)."
+  "notes": "Full text read from locally supplied paywalled PDF (Genes Chromosomes Cancer 2011 Dec;50(12):1021-1032; Epub 2011-08-24; not in PMC; PDF text layer 51,651 chars via pdftotext; font ligatures and math glyphs verified visually against rendered page image). Erratum check on PubMed XML: no ErratumIn on PMID:21987445. Results (p. 1025, CDKN2A and TP53 Mutation Analysis) and Methods (p. 1023). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; multi-gene, multi-tumor null somatic point-mutation screen for CDKN2A and TP53 in benign and atypical neurofibromas; negative GENE_ASSOCIATED_WITH_CONDITION would falsely contradict CDKN2A copy-number deletion in atypical neurofibroma, DESIGN.md A7). Entities: NCBIGene:1029 (CDKN2A), NCBIGene:7157 (TP53), MONDO:0016755 (neurofibroma), MONDO:0003306 (atypical neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs to MONDO); assay_id left null (composite PCR + bidirectional Sanger sequencing; no specific Sanger sequencing assay term in OBI). RTX-KG2c check: NCBIGene:1029 -> MONDO:0016755 (5 edges, cites PMID:21987445), NCBIGene:1029 -> MONDO:0003306 (1 edge), NCBIGene:7157 -> MONDO:0016755 (4 edges), NCBIGene:7157 -> MONDO:0003306 (1 edge). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }

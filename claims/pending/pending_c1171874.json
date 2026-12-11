@@ -10,7 +10,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:11200",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In 23 independent primary high-grade NF1-associated MPNSTs, chromosome 22q losses frequently delete tumor suppressor genes including CHEK2 (22q12.1) and NF2 (22q12.2), each deleted in 13 of 23 (57%) tumors.",
@@ -31,5 +57,7 @@
   "organism": "human",
   "tissue": "high-grade malignant peripheral nerve sheath tumor",
   "assay": "Agilent 244K oligonucleotide array comparative genomic hybridization (aCGH)",
-  "notes": "Full text read from locally supplied paywalled PDF (Genes Chromosomes Cancer 2011 Dec;50(12):1021-1032; Epub 2011-08-24; not in PMC; PDF text layer 51,651 chars via pdftotext; font ligatures and math glyphs verified visually against rendered page image). Erratum check on PubMed XML: no ErratumIn on PMID:21987445. Results (p. 1027, MPNSTs; n = 23 independent primary high-grade MPNSTs)."
+  "notes": "Full text read from locally supplied paywalled PDF (Genes Chromosomes Cancer 2011 Dec;50(12):1021-1032; Epub 2011-08-24; not in PMC; PDF text layer 51,651 chars via pdftotext; font ligatures and math glyphs verified visually against rendered page image). Erratum check on PubMed XML: no ErratumIn on PMID:21987445. Results (p. 1027, MPNSTs; n = 23 independent primary high-grade MPNSTs). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; multi-gene chromosome 22q deletions encompassing CHEK2 and NF2 in 23 high-grade MPNSTs, DESIGN.md A7). Entities: NCBIGene:11200 (CHEK2), NCBIGene:4771 (NF2), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001393 (comparative genomic hybridization by array assay); tissue_id left null (tumor identity belongs to MONDO). RTX-KG2c check: NCBIGene:4771 -> MONDO:0017827 (3 biolink:gene_associated_with_condition edges, 45 PMIDs); NCBIGene:11200 -> MONDO:0017827 (0 edges). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001393"
 }

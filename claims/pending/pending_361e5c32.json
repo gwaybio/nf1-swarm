@@ -10,7 +10,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1030",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "Both NF1-associated low-grade MPNSTs evaluated by aCGH (2/2) harbor copy number deletion of the CDKN2A/B gene region, heterozygous in LM1 and homozygous in LM2.",
@@ -31,5 +57,7 @@
   "organism": "human",
   "tissue": "low-grade malignant peripheral nerve sheath tumor",
   "assay": "Agilent 244K oligonucleotide array comparative genomic hybridization (aCGH)",
-  "notes": "Full text read from locally supplied paywalled PDF (Genes Chromosomes Cancer 2011 Dec;50(12):1021-1032; Epub 2011-08-24; not in PMC; PDF text layer 51,651 chars via pdftotext; font ligatures and math glyphs verified visually against rendered page image). Erratum check on PubMed XML: no ErratumIn on PMID:21987445. Results (p. 1026, MPNSTs; n = 2 low-grade MPNSTs). LM1 also carried somatic CDKN2A mutation c.203dupC; karyotyping of LM2 showed 9p deletions in 16/18 and i(7) in 2/18 cells (p. 1025)."
+  "notes": "Full text read from locally supplied paywalled PDF (Genes Chromosomes Cancer 2011 Dec;50(12):1021-1032; Epub 2011-08-24; not in PMC; PDF text layer 51,651 chars via pdftotext; font ligatures and math glyphs verified visually against rendered page image). Erratum check on PubMed XML: no ErratumIn on PMID:21987445. Results (p. 1026, MPNSTs; n = 2 low-grade MPNSTs). LM1 also carried somatic CDKN2A mutation c.203dupC; karyotyping of LM2 showed 9p deletions in 16/18 and i(7) in 2/18 cells (p. 1025). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; multi-gene CDKN2A/CDKN2B locus deletion in 2/2 low-grade MPNSTs LM1 and LM2, DESIGN.md A7). Entities: NCBIGene:1029 (CDKN2A), NCBIGene:1030 (CDKN2B), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001393 (comparative genomic hybridization by array assay); tissue_id left null (tumor identity belongs to MONDO). RTX-KG2c check: NCBIGene:1029 -> MONDO:0017827 (2 edges, 39 PMIDs), NCBIGene:1030 -> MONDO:0017827 (1 edge, 20 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001393"
 }

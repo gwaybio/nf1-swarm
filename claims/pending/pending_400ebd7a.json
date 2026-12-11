@@ -10,7 +10,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100698",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In 15 NF1-associated benign neurofibromas (4 subcutaneous and 11 plexiform), genome-wide copy number profiling detects no somatic copy number alterations except a single event in one plexiform neurofibroma.",
@@ -31,5 +57,7 @@
   "organism": "human",
   "tissue": "benign neurofibroma",
   "assay": "Agilent 244K oligonucleotide array comparative genomic hybridization (aCGH)",
-  "notes": "Full text read from locally supplied paywalled PDF (Genes Chromosomes Cancer 2011 Dec;50(12):1021-1032; Epub 2011-08-24; not in PMC; PDF text layer 51,651 chars via pdftotext; font ligatures and math glyphs verified visually against rendered page image). Erratum check on PubMed XML: no ErratumIn on PMID:21987445. Abstract (p. 1021) and Results (p. 1025, Benign neurofibromas). The single affected plexiform neurofibroma (PN10) harbored two chromosome 7p deletions (log2ratio = -0.5): 1.83 Mb (7p21.1-p15.3) and 31.97 Mb (7p15.3-p11.2), neither overlapping recurrent deletions in atypical neurofibromas or MPNSTs; karyotyping of 10/15 benign neurofibromas confirmed 7p15 deletion in PN10 and no clonal aberrations in the remaining tumors."
+  "notes": "Full text read from locally supplied paywalled PDF (Genes Chromosomes Cancer 2011 Dec;50(12):1021-1032; Epub 2011-08-24; not in PMC; PDF text layer 51,651 chars via pdftotext; font ligatures and math glyphs verified visually against rendered page image). Erratum check on PubMed XML: no ErratumIn on PMID:21987445. Abstract (p. 1021) and Results (p. 1025, Benign neurofibromas). The single affected plexiform neurofibroma (PN10) harbored two chromosome 7p deletions (log2ratio = -0.5): 1.83 Mb (7p21.1-p15.3) and 31.97 Mb (7p15.3-p11.2), neither overlapping recurrent deletions in atypical neurofibromas or MPNSTs; karyotyping of 10/15 benign neurofibromas confirmed 7p15 deletion in PN10 and no clonal aberrations in the remaining tumors. | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; genome-wide copy number stability across benign subcutaneous and plexiform neurofibromas, no single gene-disease Biolink predicate applies, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), MONDO:0003304 (plexiform neurofibroma), HP:0100698 (Subcutaneous neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001393 (comparative genomic hybridization by array assay); tissue_id left null (tumor identity belongs to MONDO, not UBERON). RTX-KG2c check: NCBIGene:4763 -> MONDO:0016755 (31 edges, cites PMID:21987445), NCBIGene:4763 -> MONDO:0003304 (4 edges). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001393"
 }
