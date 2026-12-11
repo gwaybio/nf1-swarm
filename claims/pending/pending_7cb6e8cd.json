@@ -17,6 +17,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -24,10 +29,27 @@
   "source_quote": "Three new patients with NF1 that developed multiple sclerosis are described and it is shown that the range of multiple sclerosis associated with NF1 includes the relapsing forms of the disease.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005301",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000451",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "notes": "Full text unavailable, extracted from abstract (PMC1737605 XML states BMJ Publishing Group does not allow downloading of the full text in XML form and is flagged pmc-prop-pdf-only=yes, pmc-prop-open-access=no; PMC article HTML displays only the abstract with a PDF link gated by a proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500 and Europe PMC PDF returned HTTP 403; no local PDF in literature/paywalled_pdfs; evidence_strength capped conservatively at 2 for a small case series / regional prevalence observation extracted from abstract only). Erratum check: no ErratumIn/CommentsCorrections in PubMed XML (PMID:11606684) and no CrossRef update-to/updated-by notices. Individual patient demographics, relapsing subtype details (e.g., relapsing-remitting vs secondary progressive), MRI, and CSF IgG findings are not given in the abstract and can be extracted if a local full-text PDF is added later."
+  "organism_id": "NCBITaxon:9606",
+  "notes": "Full text unavailable, extracted from abstract (PMC1737605 XML states BMJ Publishing Group does not allow downloading of the full text in XML form and is flagged pmc-prop-pdf-only=yes, pmc-prop-open-access=no; PMC article HTML displays only the abstract with a PDF link gated by a proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500 and Europe PMC PDF returned HTTP 403; no local PDF in literature/paywalled_pdfs; evidence_strength capped conservatively at 2 for a small case series / regional prevalence observation extracted from abstract only). Erratum check: no ErratumIn/CommentsCorrections in PubMed XML (PMID:11606684) and no CrossRef update-to/updated-by notices. Individual patient demographics, relapsing subtype details (e.g., relapsing-remitting vs secondary progressive), MRI, and CSF IgG findings are not given in the abstract and can be extracted if a local full-text PDF is added later. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null — clinical-spectrum observation about multiple sclerosis subtypes occurring in NF1 patients; edge_constraints.yaml v2.2 defines no Disease -> Disease comorbidity/clinical-course predicate, HAS_PHENOTYPE requires a Phenotype object, and neither multiple sclerosis [MONDO:0005301] nor primary progressive multiple sclerosis [MONDO:0000451] has an HPO Phenotype term). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0005301 (multiple sclerosis), MONDO:0000451 (primary progressive multiple sclerosis); 'relapsing forms of multiple sclerosis' is not mapped to a narrower subtype (e.g., MONDO:0005314 relapsing-remitting MS or MONDO:0000452 progressive relapsing MS) because MONDO lacks a single umbrella term for relapsing MS and the abstract does not specify subtypes. Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0005301 (both directions), MONDO:0018975 -> MONDO:0000451, or NCBIGene:4763 -> MONDO:0000451; at gene level, NCBIGene:4763 -> MONDO:0005301 has 1 biolink:gene_associated_with_condition edge (n_sources=2: infores:diseases, infores:rtx-kg2; 20 PMIDs e.g. PMID:35406107, PMID:19474313, PMID:34844463). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, ECO 2026-07-10); NCBI Taxonomy via identifier_lookups.py (2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }
