@@ -12,12 +12,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:141969",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +51,7 @@
   "knowledge_level": "statistical_association",
   "assay": "semiautomated 3D volumetric MRI analysis",
   "source_quote": "In a model removing the number of progressive PNs documented at enrollment, age, type of PN, and number of PNs known at enrollment remained significantly associated with time to progression on phase A (each P < .01), while the treatment arm was not associated with time to progression when adjusting for these factors (P = .58 in the presence of the other 3 factors).",
-  "notes": "Full text PMC3984559 (PMC HTML; Neuro Oncol 2014 May;16(5):707-718; epub 2014-02-04; NCT00021541). Erratum check: no ErratumIn on PubMed (1 CommentIn editorial PMID:24714524). Results: Time to Progression and Response. Multivariable Cox model on phase A (n = 60). In the full 5-factor model including number of progressive PNs at enrollment (P = 0.69), treatment arm was likewise non-significant (P = 0.59) while the other 3 factors each had P < 0.02."
+  "notes": "Full text PMC3984559 (PMC HTML; Neuro Oncol 2014 May;16(5):707-718; epub 2014-02-04; NCT00021541). Erratum check: no ErratumIn on PubMed (1 CommentIn editorial PMID:24714524). Results: Time to Progression and Response. Multivariable Cox model on phase A (n = 60). In the full 5-factor model including number of progressive PNs at enrollment (P = 0.69), treatment arm was likewise non-significant (P = 0.59) while the other 3 factors each had P < 0.02. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — multivariable Cox regression prognostic model of phase A TTP (age, PN type, and baseline PN count P < 0.01; null treatment arm P = 0.58) has no fitting Biolink predicate in edge_constraints.yaml v2.2; DESIGN.md A7). Entities: CHEBI:141969 (tipifarnib; equiv CHEMBL.COMPOUND:CHEMBL289228, DRUGBANK:DB04960), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=OBI:0002985 (magnetic resonance imaging assay); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c: 0 edges for CHEBI:141969 -> MONDO:0003304 and 0 edges for CHEBI:141969 -> MONDO:0018975. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }
