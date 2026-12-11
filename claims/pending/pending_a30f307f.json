@@ -7,7 +7,18 @@
   "source_date": "2015-10-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016752",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +49,7 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "Interestingly, the histopathological analyses of the eight BPNST (which showed a T/L SUVmax ratio ≥ 1.5) always revealed the presence of atypical scattered cells, with enlarged and hyperchromatic nuclei, but without any other changes, such as increased cellularity, mitoses, or necroses.",
   "assay": "18F-FDG PET/CT imaging and histopathological analysis of formalin-fixed paraffin-embedded tumor tissue",
-  "notes": "Full text from PMC4596851; no ErratumIn on PMID:26445379. Discussion para 5 (n = 8 confirmed BPNSTs after excluding the 1 false-negative biopsy that proved to be MPNST on resection). Authors describe these FDG-avid BPNSTs with nuclear atypia as 'borderline BPNST', proposed as a transition state between BPNST and MPNST. Strength 2 for small subgroup (n = 8)."
+  "notes": "Full text from PMC4596851; no ErratumIn on PMID:26445379. Discussion para 5 (n = 8 confirmed BPNSTs after excluding the 1 false-negative biopsy that proved to be MPNST on resection). Authors describe these FDG-avid BPNSTs with nuclear atypia as 'borderline BPNST', proposed as a transition state between BPNST and MPNST. Strength 2 for small subgroup (n = 8). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 — histopathological characterization of FDG-avid BPNSTs [T/L SUVmax >= 1.5] demonstrating nuclear atypia [NCIT:C35989] without increased cellularity, mitoses, or necrosis; no Biolink predicate in edge_constraints.yaml encodes FDG-stratified histopathological profiles). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016752 (benign peripheral nerve sheath tumor, exact synonym 'BPNST'). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym 'peripheral nerve'), assay_id omitted (composite 18F-FDG PET/CT [OBI:0002987, OBI:0002986] and histopathology assay [OBI:0002564]), evidence_type=ECO:0000180 verified. RTX-KG2c: MONDO:0018975 -> MONDO:0016752 has 5 ontological match/subclass edges (0 PMIDs); gene-level context for Stan: NCBIGene:4763 -> MONDO:0016752 has 31 edges, 130 PMIDs; PMID:26445379 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021"
 }
