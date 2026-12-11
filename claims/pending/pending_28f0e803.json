@@ -13,21 +13,58 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005098",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001297",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100735",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Among 27 adults with NF1 and pheochromocytoma or paraganglioma, 1 patient died from a post-adrenalectomy stroke and 2 young female patients suffered hypertensive crises during pregnancy or after delivery.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Another patient died as a result of post-adrenalectomy stroke and two young females suffered hypertensive crises during pregnancy/after delivery.",
-  "notes": "Full text PMC6785954 (Results: Adverse clinical outcomes; Table 2). Patient 16 (age 61 F, recurrent disease) died after post-operative stroke (second death in the cohort alongside metastatic Patient 13); Patient 24 (age 29 F) had post-partum hypertensive crisis and seizure; Patient 26 (age 22 F) had hypertensive crisis in pregnancy. Erratum check: no ErratumIn on PMID:31616500."
+  "notes": "Full text PMC6785954 (Results: Adverse clinical outcomes; Table 2). Patient 16 (age 61 F, recurrent disease) died after post-operative stroke (second death in the cohort alongside metastatic Patient 13); Patient 24 (age 29 F) had post-partum hypertensive crisis and seizure; Patient 26 (age 22 F) had hypertensive crisis in pregnancy. Erratum check: no ErratumIn on PMID:31616500. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — perioperative and pregnancy-associated complication outcome [1 fatal post-adrenalectomy stroke and 2 young female patients with pregnancy/post-partum hypertensive crises] has no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), MONDO:0000448 (paraganglioma), MONDO:0005098 (stroke disorder), HP:0001297 (Stroke; normalizes to MONDO:0005098 in SRI), HP:0100735 (Hypertensive crisis). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0008233 -> HP:0100735 has 3 edges (1 biolink:causes, 2 biolink:coexists_with; 39 PMIDs) and MONDO:0008233 -> MONDO:0005098 has 0 direct edges; 0 direct edges for MONDO:0018975 -> MONDO:0008233, MONDO:0000448, HP:0002666, or HP:0002668; at gene level, NCBIGene:4763 -> MONDO:0008233 has 6 edges (4 biolink:gene_associated_with_condition, 2 biolink:related_to; 51 PMIDs) and NCBIGene:4763 -> MONDO:0000448 has 2 edges (1 biolink:gene_associated_with_condition, 1 biolink:related_to; 20 PMIDs); PMID:31616500 not cited. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); SRI Name Resolver v1.7.0; EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API; NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

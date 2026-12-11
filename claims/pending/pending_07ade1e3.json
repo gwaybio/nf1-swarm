@@ -13,16 +13,58 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002668",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003334",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011976",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Among 23 adults with NF1 and pheochromocytoma or paraganglioma with available biochemical testing, all 23 had elevated plasma and/or urinary catecholamines (mean standard scores: plasma metanephrines 6.6 ± 7.6, n=20; plasma normetanephrines 7.5 ± 7.8, n=20; urinary normetanephrines 6.1 ± 9.7, n=6).",
   "claim_type": "phenotype_association",
   "evidence_strength": 2,
@@ -30,5 +72,5 @@
   "knowledge_level": "observation",
   "assay": "plasma free metanephrines (LC-MS/MS since 2010; prior plasma catecholamines) and urinary metanephrines (liquid chromatography with electrochemical detection since at least 2002)",
   "source_quote": "Biochemical results were availeable in 23/27 patients. All patients had plasma and/or urinary catecholamines elevated with mean standard score for plasma metanephrines (n=20) of 6.6 ± 7.6 (range 0–36), plasma normetanephrines (n=20) 7.5 ± 7.8 (range 0.0–25.6), urinary metanephrines (n=7) 7.5 ± 7.8 (range 0.0–25.6), and urinary normetanephrines (n=6) 6.1 ± 9.7 (range 0.21–25.7).",
-  "notes": "Full text PMC6785954 (Results: Diagnosis confirmation). Standard score defined in Methods as (current - upper limit of normal)/upper limit of normal. Note source spelling 'availeable' is verbatim. Internal discrepancy flagged for verification: Results text repeats plasma normetanephrines mean/SD/range '7.5 ± 7.8 (range 0.0-25.6)' for urinary metanephrines (n=7), whereas Table 1 SSUM values (n=7: 1.9, 0.04, 0, 9.5, 4.27, 1.6, 0.4) compute to mean 2.53 ± 3.42 (range 0-9.5); therefore urinary metanephrine mean is omitted from claim_text. Erratum check: no ErratumIn on PMID:31616500."
+  "notes": "Full text PMC6785954 (Results: Diagnosis confirmation). Standard score defined in Methods as (current - upper limit of normal)/upper limit of normal. Note source spelling 'availeable' is verbatim. Internal discrepancy flagged for verification: Results text repeats plasma normetanephrines mean/SD/range '7.5 ± 7.8 (range 0.0-25.6)' for urinary metanephrines (n=7), whereas Table 1 SSUM values (n=7: 1.9, 0.04, 0, 9.5, 4.27, 1.6, 0.4) compute to mean 2.53 ± 3.42 (range 0-9.5); therefore urinary metanephrine mean is omitted from claim_text. Erratum check: no ErratumIn on PMID:31616500. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — multi-analyte quantitative biochemical profile [23/23 elevated plasma/urinary catecholamines with mean standard scores for plasma metanephrines, plasma normetanephrines, and urinary normetanephrines] in an NF1 PPGL cohort has no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), MONDO:0000448 (paraganglioma), HP:0002666 (Pheochromocytoma), HP:0002668 (Paraganglioma), HP:0003334 (Elevated circulating catecholamine level), HP:0011976 (Elevated urinary catecholamine level); note OLS4 HPO 2026-09-01 also has HP:6001470 (Abnormal concentration of circulating metanephrines; not yet in SRI Babel 2026jul22). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left unset (composite historical clinical assays: plasma LC-MS/MS since 2010 [OBI:0003930 covers only this component], prior plasma catecholamines, and urinary LC-ECD; no single OBI term covers all); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0008233 -> HP:0003334 and HP:0011976 have 0 direct edges; 0 direct edges for MONDO:0018975 -> MONDO:0008233, MONDO:0000448, HP:0002666, or HP:0002668; at gene level, NCBIGene:4763 -> MONDO:0008233 has 6 edges (4 biolink:gene_associated_with_condition, 2 biolink:related_to; 51 PMIDs) and NCBIGene:4763 -> MONDO:0000448 has 2 edges (1 biolink:gene_associated_with_condition, 1 biolink:related_to; 20 PMIDs); PMID:31616500 not cited. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); SRI Name Resolver v1.7.0; EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API; NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

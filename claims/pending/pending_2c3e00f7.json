@@ -13,21 +13,68 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004974",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005033",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0006748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003005",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002668",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Among 23 adults with NF1 and available tumor histopathology, 21 had confirmed adrenal pheochromocytoma (including 2 composite pheochromocytoma-ganglioneuromas) and 2 had histologically confirmed paraganglioma.",
   "claim_type": "phenotype_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Adrenal PHAEO was confirmed in 21 patients (of which, two patients had composite PHAEO-ganglioneuroma). Paraganglioma was confirmed histologically in two patients.",
-  "notes": "Full text PMC6785954 (Results: Diagnosis confirmation). Histology was available for 23/27 patients; one additional patient with a pelvic neurofibroma was assumed to have intra-fibroma paraganglioma tissue after metanephrines normalized post-resection. All patients received alpha-blockade before surgery. Erratum check: no ErratumIn on PMID:31616500."
+  "notes": "Full text PMC6785954 (Results: Diagnosis confirmation). Histology was available for 23/27 patients; one additional patient with a pelvic neurofibroma was assumed to have intra-fibroma paraganglioma tissue after metanephrines normalized post-resection. All patients received alpha-blockade before surgery. Erratum check: no ErratumIn on PMID:31616500. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — multi-entity histopathological breakdown [21 adrenal pheochromocytoma including 2 composite pheochromocytoma-ganglioneuromas, 2 paraganglioma] in an NF1 PPGL cohort has no faithful single Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004974 (adrenal gland pheochromocytoma), MONDO:0008233 (pheochromocytoma), MONDO:0005033 (ganglioneuroma), MONDO:0000448 (paraganglioma), HP:0006748 (Adrenal pheochromocytoma; normalizes to MONDO:0004974 in SRI), HP:0003005 (Ganglioneuroma; normalizes to MONDO:0005033 in SRI), HP:0002668 (Paraganglioma); composite pheochromocytoma-ganglioneuroma has no dedicated MONDO/HPO term (UMLS:C5231203 only) and is represented via both component terms. Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0008233 -> MONDO:0005033 has 2 biolink:coexists_with edges (11 PMIDs); 0 direct edges for MONDO:0018975 -> MONDO:0008233, MONDO:0000448, HP:0002666, or HP:0002668; at gene level, NCBIGene:4763 -> MONDO:0008233 has 6 edges (4 biolink:gene_associated_with_condition, 2 biolink:related_to; 51 PMIDs) and NCBIGene:4763 -> MONDO:0000448 has 2 edges (1 biolink:gene_associated_with_condition, 1 biolink:related_to; 20 PMIDs); PMID:31616500 not cited. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); SRI Name Resolver v1.7.0; EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API; NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
