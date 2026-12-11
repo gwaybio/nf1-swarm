@@ -12,12 +12,34 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cafe-au-lait spot",
+    "object_id": "HP:0000957"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "pending_id": "b1977822",
@@ -34,5 +56,8 @@
   "independence_flags": [
     "same Ghent University / KU Leuven / UAB research group as De Schepper et al. 2006 (PMID:16479403), Maertens et al. 2006 (PMID:16941471, PMID:16962063), De Schepper et al. 2008 (PMID:17914445), and Brems et al. 2009 (PMID:19738042)"
   ],
-  "notes": "Full text read from PMC1950809 HTML (Am J Hum Genet 2007 Aug;81(2):243-251; Epub 2007-06-20; publisher disallows PMC XML download; source_date uses Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check on PubMed XML: no ErratumIn on PMID:17668375. Reference sequence stated in Methods: GenBank NM_000267. Abstract & Results (patients SNF1-2 and SNF1-3; n=2 mosaic NF1 patients with CALMs). Split from neurofibroma Schwann cells by cell_type/tissue per DESIGN.md A5. First demonstration of biallelic NF1 inactivation in CALM melanocytes; later replicated in classic NF1 patients by the same group (De Schepper et al. 2008, PMID:17914445; C0658). Strength 2 for small case series (n=3 mosaic NF1 patients total, n=2 with CALMs)."
+  "notes": "Full text read from PMC1950809 HTML (Am J Hum Genet 2007 Aug;81(2):243-251; Epub 2007-06-20; publisher disallows PMC XML download; source_date uses Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check on PubMed XML: no ErratumIn on PMID:17668375. Reference sequence stated in Methods: GenBank NM_000267. Abstract & Results (patients SNF1-2 and SNF1-3; n=2 mosaic NF1 patients with CALMs). Split from neurofibroma Schwann cells by cell_type/tissue per DESIGN.md A5. First demonstration of biallelic NF1 inactivation in CALM melanocytes; later replicated in classic NF1 patients by the same group (De Schepper et al. 2008, PMID:17914445; C0658). Strength 2 for small case series (n=3 mosaic NF1 patients total, n=2 with CALMs). | Grounded by Otto (2026-12-11): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION HP:0000957 (Cafe-au-lait spot) — biallelic NF1 inactivation demonstrated in primary melanocytes from NF1-related CALMs in mosaic NF1 patients (parallels C0658). Additional context entities kept in notes per dual-encoding 2-node rule: MONDO:0859763 (mosaic neurofibromatosis type 1), MONDO:0018975 (neurofibromatosis type 1), HP:0001442 (Typified by somatic mosaicism). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000148 (melanocyte), tissue_id=UBERON:0002097 (skin of body), assay_id=null (composite multi-method assay), evidence_type=ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> HP:0000957 has 2 biolink:gene_associated_with_condition edges (2 sources each; cites PMID:17914445, not PMID:17668375); 0 direct edges for NCBIGene:4763 -> MONDO:0859763 or MONDO:0018975 (RTX-KG2c maps NF1 disease to DOID:0111253 / OMIM:162200 with 13 edges, PMID:17668375 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, HGNC:17101; 2023-01-20); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000148",
+  "tissue_id": "UBERON:0002097"
 }

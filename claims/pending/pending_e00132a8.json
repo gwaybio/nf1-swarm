@@ -12,12 +12,34 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibroma",
+    "object_id": "MONDO:0016755"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "pending_id": "e00132a8",
@@ -38,5 +60,7 @@
   "independence_flags": [
     "same Ghent University / KU Leuven / UAB research group as De Schepper et al. 2006 (PMID:16479403), Maertens et al. 2006 (PMID:16941471, PMID:16962063), De Schepper et al. 2008 (PMID:17914445), and Brems et al. 2009 (PMID:19738042)"
   ],
-  "notes": "Full text read from PMC1950809 HTML (Am J Hum Genet 2007 Aug;81(2):243-251; Epub 2007-06-20; publisher disallows PMC XML download; source_date uses Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check on PubMed XML: no ErratumIn on PMID:17668375. Reference sequence stated in Methods: GenBank NM_000267. Results ('Pigmentary Defects and Neurofibromas (Patient SNF1-3)') & Table 3. Patient SNF1-3: 15yo girl with >6 scattered CALMs (>1.5 cm) and right-hand cutaneous/subcutaneous neurofibromas within an overlying CALM. qPCR c.2325+1G->A allele fractions: 88.8% +/- 8.7% (SC F-, >95% S100+) and 67.2% +/- 9.5% (SC F+, >95% S100+). Split from CALM melanocytes by cell_type/tissue per DESIGN.md A5. Strength 2 (n=1 patient)."
+  "notes": "Full text read from PMC1950809 HTML (Am J Hum Genet 2007 Aug;81(2):243-251; Epub 2007-06-20; publisher disallows PMC XML download; source_date uses Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check on PubMed XML: no ErratumIn on PMID:17668375. Reference sequence stated in Methods: GenBank NM_000267. Results ('Pigmentary Defects and Neurofibromas (Patient SNF1-3)') & Table 3. Patient SNF1-3: 15yo girl with >6 scattered CALMs (>1.5 cm) and right-hand cutaneous/subcutaneous neurofibromas within an overlying CALM. qPCR c.2325+1G->A allele fractions: 88.8% +/- 8.7% (SC F-, >95% S100+) and 67.2% +/- 9.5% (SC F+, >95% S100+). Split from CALM melanocytes by cell_type/tissue per DESIGN.md A5. Strength 2 (n=1 patient). | Grounded by Otto (2026-12-11): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0016755 (neurofibroma; subcutaneous neurofibroma also maps to HP:0100698) — biallelic NF1 inactivation (splice mutation c.2325+1G>A causing exon 14 skipping + deletion of other NF1 allele) in neurofibroma Schwann cells of mosaic NF1 patient SNF1-3 (GENE_ASSOCIATED_WITH_CONDITION used rather than CAUSES because CAUSES requires a normalized Mutation CURIE, matching C0664-C0666). Additional context entities: MONDO:0859763 (mosaic neurofibromatosis type 1), MONDO:0018975 (neurofibromatosis type 1), HP:0100698 (Subcutaneous neurofibroma), HP:0001442 (Typified by somatic mosaicism). Variant normalization: refused by variant_normalizer.py --claim (exit 1) because reference_sequence 'NM_000267' lacks a RefSeq version number (Dirk's verbatim text and reference_sequence preserved untouched; normalized HGVS fields left unset per nf1-ground-claims step 5c). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002573 (Schwann cell), tissue_id=null (UBERON has no tumor terms; tumor identity belongs to MONDO:0016755 / HP:0100698), assay_id=null (composite sequencing + MLPA + LOH assay), evidence_type=ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> MONDO:0016755 has 31 edges including biolink:gene_associated_with_condition (2 sources; PMID:17668375 not cited); 0 direct edges for NCBIGene:4763 -> MONDO:0859763 or MONDO:0018975 (RTX-KG2c maps NF1 disease to DOID:0111253 / OMIM:162200 with 13 edges, PMID:17668375 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, HGNC:17101; 2023-01-20); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573"
 }
