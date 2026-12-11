@@ -12,12 +12,29 @@
   "source_date": "2008-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text from PMC2597131 (HTML; Blood 2008 Dec 1;112(12):4646-4654, Epub 2008-09-02; NCBI PMC XML restricted by publisher). Erratum check on PubMed XML: no ErratumIn on PMID:18768391. Results: Figure 2C (representative of 3 independent experiments; preceding sentence identifies Ser298 as the direct Pak1 target residue).",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P31938",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text from PMC2597131 (HTML; Blood 2008 Dec 1;112(12):4646-4654, Epub 2008-09-02; NCBI PMC XML restricted by publisher). Erratum check on PubMed XML: no ErratumIn on PMID:18768391. Results: Figure 2C (representative of 3 independent experiments; preceding sentence identifies Ser298 as the direct Pak1 target residue). | Grounded by Otto (2026-12-11): UniProtKB:Q04690 (NF1_MOUSE neurofibromin; mouse gene NCBIGene:18015) INHIBITS UniProtKB:P31938 (MP2K1_MOUSE Mek1; mouse gene NCBIGene:26395, human ortholog UniProtKB:Q02750 / NCBIGene:5604), demonstrated by increased SCF-stimulated Mek1 Ser298 phosphorylation (direct Pak1 UniProtKB:O88643 target residue, specific to Mek1) in Nf1+/- vs WT BMMCs (pathway context GO:0070371 ERK1 and ERK2 cascade). Context: NCBITaxon:10090 (Mus musculus), CL:0000097 (mast cell), UBERON:0002371 (bone marrow), OBI:0000854 (western blot assay); genotype_id null (specific Nf1 allele accession not named in claim text); ECO:0000178 verified. RTX-KG2c: 0 edges for UniProtKB:Q04690 -> UniProtKB:P31938. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, GO 2026-07-26, ChEBI 258, ECO 2026-07-10, MONDO 2026-12-01), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:3834675 Pak1<tm1Cher>), RTX-KG2c PloverDB checked 2026-12-11.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "dual specificity mitogen-activated protein kinase kinase 1 (Mus musculus)",
+    "object_id": "UniProtKB:P31938"
+  },
   "source_quote": "Immunoblotting of lysates from SCF stimulated Nf1+/− BMMCs revealed increased phosphorylation of Mek1 at this established target residue of direct Pak1 kinase activity compared with WT controls (Figure 2C).",
   "bel_notation": null,
   "curation_history": [
@@ -25,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +55,9 @@
   "cell_type": "mast cell",
   "tissue": "bone marrow",
   "genotype": "Nf1+/-",
-  "assay": "Western blot for phospho-MEK1/2 (Ser298) and total MEK1 after 2 min SCF stimulation"
+  "assay": "Western blot for phospho-MEK1/2 (Ser298) and total MEK1 after 2 min SCF stimulation",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097",
+  "tissue_id": "UBERON:0002371",
+  "assay_id": "OBI:0000854"
 }
