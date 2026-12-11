@@ -15,7 +15,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000642",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008301",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008302",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,13 +46,23 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
-  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Results and Fig. 5e,f: observed in all five newborn Nf1nc pups examined.",
+  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Results and Fig. 5e,f: observed in all five newborn Nf1nc pups examined. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7 — multi-phenotype adrenal pathology combining three distinct structural phenotypes in one claim: enlarged adrenal glands MP:0000642, adrenal medulla hyperplasia MP:0008301 resembling pheochromocytoma [MONDO:0008233; noted rather than asserted as confirmed tumor], and thin/distorted adrenal cortex MP:0008302; one triple holds one object). Entities: NCBIGene:18015 (Nf1, Mus musculus), MP:0000642 (enlarged adrenal glands), MP:0008301 (adrenal medulla hyperplasia), MP:0008302 (thin adrenal cortex). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000336 (adrenal medulla chromaffin cell), tissue_id=UBERON:0002369 (adrenal gland), genotype_id=MGI:2176057 (Nf1<tm1Par>; Pax3-cre or Wnt1-cre drivers in genotype text), assay_id=OBI:0600020 (histological assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for mouse NCBIGene:18015 -> MP:0000642, MP:0008301, MP:0008302, or MONDO:0008233; human ortholog NCBIGene:4763 -> MONDO:0008233 (pheochromocytoma) has 6 edges including biolink:gene_associated_with_condition (2 sources, PMIDs incl. PMID:33304858, PMID:37414778, PMID:21106096, PMID:34885143). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, EBI OLS4 (MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), UniProtKB (Swiss-Prot), NCBI Taxonomy, Alliance of Genome Resources (MGI:2176057, MGI:1857444), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "cell_type": "adrenal medullary cell",
   "tissue": "adrenal gland",
   "genotype": "Nf1flox with Pax3-cre or Wnt1-cre (Nf1nc)",
-  "assay": "histology of newborn adrenal glands"
+  "assay": "histology of newborn adrenal glands",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000336",
+  "tissue_id": "UBERON:0002369",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0600020"
 }

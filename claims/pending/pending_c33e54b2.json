@@ -13,9 +13,26 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "abnormal sympathetic ganglion morphology",
+    "object_id": "MP:0001008"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001008",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,13 +42,22 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
-  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Results and Fig. 5c,d; enlarged sympathetic ganglia shown in Fig. 5d, while neurofilament (antibody 2H3) and tyrosine hydroxylase staining of the sympathetic ganglia was noted as data not shown (5/5 newborn Nf1nc pups examined).",
+  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Results and Fig. 5c,d; enlarged sympathetic ganglia shown in Fig. 5d, while neurofilament (antibody 2H3) and tyrosine hydroxylase staining of the sympathetic ganglia was noted as data not shown (5/5 newborn Nf1nc pups examined). | Grounded by Otto (2026-12-11): NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MP:0001008 (abnormal sympathetic ganglion morphology; MP has no unified general 'sympathetic ganglion hyperplasia' term — only paravertebral MP:0001009 and prevertebral MP:0001010 child terms — so MP:0001008 is the exact parent term for massively enlarged sympathetic ganglia seen in 5/5 newborn Nf1nc pups; IHC marker tyrosine hydroxylase UniProtKB:P24529 / NCBIGene:21823 omitted from related_nodes per dual-encoding rule). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0011012 (neural crest cell), tissue_id=UBERON:0001806 (sympathetic ganglion), genotype_id=MGI:2176057 (Nf1<tm1Par>; Pax3-cre or Wnt1-cre drivers in genotype text), assay_id null (composite histology OBI:0600020 and IHC OBI:0001986), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0001008. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, EBI OLS4 (MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), UniProtKB (Swiss-Prot), NCBI Taxonomy, Alliance of Genome Resources (MGI:2176057, MGI:1857444), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "cell_type": "neural crest cell",
   "tissue": "sympathetic ganglion",
   "genotype": "Nf1flox with Pax3-cre or Wnt1-cre (Nf1nc)",
-  "assay": "histology and immunohistochemistry for neurofilament (2H3) and tyrosine hydroxylase"
+  "assay": "histology and immunohistochemistry for neurofilament (2H3) and tyrosine hydroxylase",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0011012",
+  "tissue_id": "UBERON:0001806",
+  "genotype_id": "MGI:2176057"
 }

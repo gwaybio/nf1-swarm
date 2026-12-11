@@ -13,9 +13,26 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "ventricular septal defect",
+    "object_id": "MP:0010402"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0010402",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,13 +42,23 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
-  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Fig. 2 caption and Table 1: ventricular septal defect observed in 10/11 Nf1ec embryos, 10/10 Nf1-/- embryos, and 1/10 wild-type embryos at E13.5.",
+  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Fig. 2 caption and Table 1: ventricular septal defect observed in 10/11 Nf1ec embryos, 10/10 Nf1-/- embryos, and 1/10 wild-type embryos at E13.5. | Grounded by Otto (2026-12-11): NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MP:0010402 (ventricular septal defect; 10/11 Nf1ec embryos at E13.5; human disease counterpart MONDO:0002070 / HP:0001629). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000115 (endothelial cell), tissue_id=UBERON:0000948 (heart), genotype_id=MGI:2176057 (Nf1<tm1Par>; Tek-cre driver in genotype text), assay_id=OBI:0600020 (histological assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for mouse NCBIGene:18015 -> MP:0010402; human ortholog NCBIGene:4763 -> MONDO:0002070 has 1 biolink:gene_associated_with_condition edge (2 sources, PMIDs incl. PMID:18803326, PMID:20959622, PMID:29704429, PMID:33482860). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, EBI OLS4 (MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), UniProtKB (Swiss-Prot), NCBI Taxonomy, Alliance of Genome Resources (MGI:2176057, MGI:1857444), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "cell_type": "endothelial cell",
   "tissue": "heart",
   "genotype": "Tek-cre; Nf1flox (Nf1ec)",
-  "assay": "cardiac histology at E13.5"
+  "assay": "cardiac histology at E13.5",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000115",
+  "tissue_id": "UBERON:0000948",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0600020"
 }

@@ -15,7 +15,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O88942",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0033173",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,13 +41,23 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
-  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Fig. 3f,g caption and Results: Nfatc1 was prematurely localized to the nucleus in Nf1-/- endocardial cells at E9.5.",
+  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Fig. 3f,g caption and Results: Nfatc1 was prematurely localized to the nucleus in Nf1-/- endocardial cells at E9.5. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7 — premature nuclear translocation of transcription factor Nfatc1 in E9.5 Nf1-/- endocardial endothelial cells is a downstream subcellular localization observation rather than a direct neurofibromin INHIBITS Nfatc1 interaction; no Biolink predicate in edge_constraints.yaml v2.2 represents premature subcellular translocation). Entities: NCBIGene:18015 (Nf1, Mus musculus), UniProtKB:O88942 (NFAC1_MOUSE Nfatc1; SRI NN conflates to NCBIGene:18018), GO:0033173 (calcineurin-NFAT signaling cascade). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000115 (endothelial cell), tissue_id=UBERON:0002062 (endocardial cushion), genotype_id=MGI:1857444 (Nf1<tm1Fcr>, Brannan et al. 1994 ref. 4), assay_id=OBI:0002168 (subcellular protein immunohistochemistry assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> NCBIGene:18018 and human NCBIGene:4763 -> NCBIGene:4772. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, EBI OLS4 (MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), UniProtKB (Swiss-Prot), NCBI Taxonomy, Alliance of Genome Resources (MGI:2176057, MGI:1857444), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "cell_type": "endothelial cell",
   "tissue": "endocardial cushion",
   "genotype": "Nf1-/-",
-  "assay": "immunohistochemistry for Nfatc1 (monoclonal antibody 7A6) at E9.5"
+  "assay": "immunohistochemistry for Nfatc1 (monoclonal antibody 7A6) at E9.5",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000115",
+  "tissue_id": "UBERON:0002062",
+  "genotype_id": "MGI:1857444",
+  "assay_id": "OBI:0002168"
 }

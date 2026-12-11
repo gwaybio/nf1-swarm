@@ -15,7 +15,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O95644",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0033173",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,13 +41,21 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
-  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Split from Results sentence covering both mouse explants and HUVECs to keep one organism/context per claim (DESIGN.md A5). Methods: HUVECs co-transfected with 1 ug pCDNA3-Nfatc1 and 2 ug pCMV-rasV12 or pCMV, analyzed at 48 h (ECO:0000178, living cells in culture).",
+  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Split from Results sentence covering both mouse explants and HUVECs to keep one organism/context per claim (DESIGN.md A5). Methods: HUVECs co-transfected with 1 ug pCDNA3-Nfatc1 and 2 ug pCMV-rasV12 or pCMV, analyzed at 48 h (ECO:0000178, living cells in culture). | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7 — co-transfected constitutively active pCMV-rasV12 construct has unspecified Ras paralog [HRAS/KRAS/NRAS not stated], so no single Protein CURIE can serve as ACTIVATES subject, and the readout is NFATC1 nuclear translocation). Entities: GO:0007265 (Ras protein signal transduction), UniProtKB:O95644 (NFAC1_HUMAN NFATC1; SRI NN conflates to NCBIGene:4772 / HGNC:7775; construct pCDNA3-Nfatc1 species not stated in Methods, human UniProtKB:O95644 matches HUVEC organism context, mouse ortholog is UniProtKB:O88942), GO:0033173 (calcineurin-NFAT signaling cascade). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002618 (endothelial cell of umbilical vein), tissue_id=UBERON:0002066 (umbilical vein), assay_id null (composite Lipofectin co-transfection [OBI:0001152] + 48 h subcellular localization analysis), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for GO:0007265 -> NCBIGene:4772 or GO:0033173. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, EBI OLS4 (MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), UniProtKB (Swiss-Prot), NCBI Taxonomy, Alliance of Genome Resources (MGI:2176057, MGI:1857444), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
   "cell_type": "umbilical vein endothelial cell",
   "tissue": "umbilical vein",
   "construct": "pCDNA3-Nfatc1 plus pCMV-rasV12",
-  "assay": "Lipofectin co-transfection and Nfatc1 localization analysis at 48 h"
+  "assay": "Lipofectin co-transfection and Nfatc1 localization analysis at 48 h",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002618",
+  "tissue_id": "UBERON:0002066"
 }

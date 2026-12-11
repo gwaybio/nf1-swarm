@@ -15,7 +15,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001953",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +41,20 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
-  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Results and Fig. 5a,b.",
+  "notes": "Full text read from PMC3079412 HTML (Nat Genet 2003 Jan;33(1):75-79; Epub 2002-12-09); Erratum check: no ErratumIn on PMID:12469121. Results and Fig. 5a,b. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7 — multi-phenotype neonatal claim asserting two distinct phenotypes [smaller body size AND failure to initiate normal respiration]; one triple holds one object; flagged for Rey/Dirk if splitting into separate single-phenotype triples is preferred). Entities: NCBIGene:18015 (Nf1, Mus musculus), MP:0001265 (decreased body size), MP:0001953 (respiratory failure; MP def: 'cessation of or failure to commence breathing'). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0011012 (neural crest cell), genotype_id=MGI:2176057 (Nf1<tm1Par>; Pax3-cre or Wnt1-cre drivers in genotype text), assay_id null (no OBI term for neonatal gross morphological and behavioral observation), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0001265 or MP:0001953. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, EBI OLS4 (MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), UniProtKB (Swiss-Prot), NCBI Taxonomy, Alliance of Genome Resources (MGI:2176057, MGI:1857444), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "cell_type": "neural crest cell",
   "genotype": "Nf1flox with Pax3-cre or Wnt1-cre (Nf1nc)",
-  "assay": "neonatal gross morphological and behavioral observation"
+  "assay": "neonatal gross morphological and behavioral observation",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0011012",
+  "genotype_id": "MGI:2176057"
 }
