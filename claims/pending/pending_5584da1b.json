@@ -13,11 +13,32 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100007",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -33,5 +54,7 @@
   "knowledge_level": "statistical_association",
   "assay": "whole-body MRI (WBMRI) with three-dimensional computerized volumetry and multivariable linear regression",
   "source_quote": "In multivariable analysis, increased tumor volume was correlated with female gender (P = 0.05) and with presence of subcutaneous neurofibromas (P = 0.03) in NF1 patients, with the absence of cutaneous schwannomas in NF2 patients (P = 0.06), and with increasing age in schwannomatosis patients (P = 0.10).",
-  "notes": "Full text PMC3338705 XML (Results: Whole-body tumor count and volume; Methods; Discussion). Erratum check done: no ErratumIn on PMID:22558206. Multivariable linear regression on natural log-transformed whole-body tumor volume in n=84 NF1 adults with >=1 internal tumor (adjusted for age, gender, inheritance pattern, café-au-lait macules, skeletal abnormalities, gliomas, cutaneous neurofibromas, and subcutaneous neurofibromas). All other tested clinical factors in NF1 had p>0.10."
+  "notes": "Full text PMC3338705 XML (Results: Whole-body tumor count and volume; Methods; Discussion). Erratum check done: no ErratumIn on PMID:22558206. Multivariable linear regression on natural log-transformed whole-body tumor volume in n=84 NF1 adults with >=1 internal tumor (adjusted for age, gender, inheritance pattern, café-au-lait macules, skeletal abnormalities, gliomas, cutaneous neurofibromas, and subcutaneous neurofibromas). All other tested clinical factors in NF1 had p>0.10. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — within-NF1 multivariable linear regression association between increased whole-body internal nerve sheath tumor volume and female sex [p=0.05] has no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0002547 (nerve sheath neoplasm), HP:0100007 (Neoplasm of the peripheral nervous system). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left unset (no exact UBERON term for 'nerve sheath' — UBERON:0001031 is specifically 'sheath of Schwann'/neurolemma and UBERON:0001021 is broader 'nerve'); assay_id=OBI:0002985 (magnetic resonance imaging assay; grounds the WBMRI imaging component); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0002547 or HP:0100007 (only subclass expansion via MONDO:0016755); at gene level, NCBIGene:4763 -> MONDO:0002547 has 2 direct biolink:gene_associated_with_condition edges (22 unique PMIDs; 48 total with subclass expansion); PMID:22558206 not cited. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

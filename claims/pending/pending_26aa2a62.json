@@ -13,11 +13,72 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007039",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100007",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000924",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009733",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -33,5 +94,7 @@
   "knowledge_level": "statistical_association",
   "assay": "whole-body MRI (WBMRI) with agglomerative hierarchical clustering and Chi-square tests",
   "source_quote": "Clinical variables which did not differ significantly among clusters included diagnosis, numbers of café-au-lait macules, skeletal abnormalities, gender, number of cutaneous neurofibromas, and presence of gliomas (p>0.1).",
-  "notes": "Full text PMC3338705 XML (Results: Distribution analysis of internal nerve sheath tumors; Methods; Figure 4). Erratum check done: no ErratumIn on PMID:22558206. Post-hoc agglomerative hierarchical clustering of n=145 tumor-bearing adults (84 NF1, 25 NF2, 36 schwannomatosis) yielded six predominant-region clusters: leg-predominant 54/145 (37%), pelvis-predominant 32/145 (22%), thorax-predominant 22/145 (15%), head/neck-predominant 14/145 (10%), abdomen-predominant 13/145 (9%), arms-predominant 10/145 (7%). Clustering showed borderline associations with age (p=0.06) and inheritance pattern (p=0.1). Strength 2 assigned conservatively for post-hoc exploratory clustering."
+  "notes": "Full text PMC3338705 XML (Results: Distribution analysis of internal nerve sheath tumors; Methods; Figure 4). Erratum check done: no ErratumIn on PMID:22558206. Post-hoc agglomerative hierarchical clustering of n=145 tumor-bearing adults (84 NF1, 25 NF2, 36 schwannomatosis) yielded six predominant-region clusters: leg-predominant 54/145 (37%), pelvis-predominant 32/145 (22%), thorax-predominant 22/145 (15%), head/neck-predominant 14/145 (10%), abdomen-predominant 13/145 (9%), arms-predominant 10/145 (7%). Clustering showed borderline associations with age (p=0.06) and inheritance pattern (p=0.1). Strength 2 assigned conservatively for post-hoc exploratory clustering. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null post-hoc unsupervised hierarchical clustering association across diagnosis, cafe-au-lait macules, skeletal abnormalities, sex, cutaneous neurofibromas, and gliomas [p>0.1] has no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0007039 (NF2-related schwannomatosis), MONDO:0008075 (schwannomatosis), MONDO:0002547 (nerve sheath neoplasm), MONDO:0016755 (neurofibroma; closest MONDO term for cutaneous neurofibroma), MONDO:0021042 (glioma), HP:0100007 (Neoplasm of the peripheral nervous system), HP:0000957 (Cafe-au-lait spot), HP:0000924 (Abnormality of the skeletal system), HP:0001067 (Neurofibroma; HPO has no separate cutaneous neurofibroma term), HP:0009733 (Glioma; normalizes to MONDO:0021042 in SRI). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left unset (no exact UBERON term for 'nerve sheath' — UBERON:0001031 is specifically 'sheath of Schwann'/neurolemma and UBERON:0001021 is broader 'nerve'); assay_id=OBI:0002985 (magnetic resonance imaging assay; grounds the WBMRI imaging component); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0002547, HP:0000957, HP:0000924, or MONDO:0021042; at gene level, NCBIGene:4763 -> MONDO:0002547 has 2 direct edges (22 unique PMIDs), NCBIGene:4763 -> MONDO:0016755 has 7 direct edges (42 unique PMIDs), and NCBIGene:4763 -> MONDO:0021042 has 2 direct edges (5 unique PMIDs); PMID:22558206 not cited. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

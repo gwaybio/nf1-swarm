@@ -13,11 +13,42 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007039",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100007",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -33,5 +64,7 @@
   "knowledge_level": "statistical_association",
   "assay": "whole-body MRI (WBMRI) with three-dimensional computerized volumetry",
   "source_quote": "Schwannomatosis patients had the highest prevalence of tumors (P = 0.03), but NF1 patients had the highest median tumor volume (P = 0.02).",
-  "notes": "Full text PMC3338705 XML (Abstract; Results: Whole-body tumor count and volume; Table 3). Erratum check done: no ErratumIn on PMID:22558206. Table 3 (n=145 tumor-bearing adults, Kruskal-Wallis p=0.02): median whole-body tumor volume per patient was 107.9 ml in NF1 (n=84), 69.5 ml in NF2 (n=25), and 39.4 ml in schwannomatosis (n=36); overall median across all groups was 83.0 ml (range 1.2 to 9,106.1 ml). By subtype (Table 3): median circumscribed tumor volume 29.9 ml (NF1), 38.8 ml (NF2), 31.3 ml (schwannomatosis) (p=0.53); median plexiform tumor volume 205.2 ml (NF1), 124.6 ml (NF2), 107.5 ml (schwannomatosis) (p=0.76). Discussion notes the higher total volume in NF1 reflects the higher prevalence of larger plexiform tumors."
+  "notes": "Full text PMC3338705 XML (Abstract; Results: Whole-body tumor count and volume; Table 3). Erratum check done: no ErratumIn on PMID:22558206. Table 3 (n=145 tumor-bearing adults, Kruskal-Wallis p=0.02): median whole-body tumor volume per patient was 107.9 ml in NF1 (n=84), 69.5 ml in NF2 (n=25), and 39.4 ml in schwannomatosis (n=36); overall median across all groups was 83.0 ml (range 1.2 to 9,106.1 ml). By subtype (Table 3): median circumscribed tumor volume 29.9 ml (NF1), 38.8 ml (NF2), 31.3 ml (schwannomatosis) (p=0.53); median plexiform tumor volume 205.2 ml (NF1), 124.6 ml (NF2), 107.5 ml (schwannomatosis) (p=0.76). Discussion notes the higher total volume in NF1 reflects the higher prevalence of larger plexiform tumors. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — 3-group quantitative comparison of median whole-body internal nerve sheath tumor volume [NF1 107.9 ml vs NF2 69.5 ml vs schwannomatosis 39.4 ml, p=0.02] has no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0007039 (NF2-related schwannomatosis), MONDO:0008075 (schwannomatosis), MONDO:0002547 (nerve sheath neoplasm), HP:0100007 (Neoplasm of the peripheral nervous system). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left unset (no exact UBERON term for 'nerve sheath' — UBERON:0001031 is specifically 'sheath of Schwann'/neurolemma and UBERON:0001021 is broader 'nerve'); assay_id=OBI:0002985 (magnetic resonance imaging assay; grounds the WBMRI imaging component); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct edges for MONDO:0018975, MONDO:0007039, or MONDO:0008075 -> MONDO:0002547 (only subclass expansion via MONDO:0016755); at gene level, NCBIGene:4763 -> MONDO:0002547 has 2 direct biolink:gene_associated_with_condition edges (22 unique PMIDs; 48 total with subclass expansion) and NCBIGene:4771 -> MONDO:0002547 has 2 direct biolink:gene_associated_with_condition edges (21 unique PMIDs); PMID:22558206 not cited. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }
