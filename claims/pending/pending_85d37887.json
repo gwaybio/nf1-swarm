@@ -9,7 +9,13 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +25,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -30,5 +41,6 @@
   "knowledge_level": "observation",
   "assay": "quantitative scanning densitometry of Southern blot autoradiograms",
   "source_quote": "The ratio of the copy number of chromosome 17p between tumor and normal tissue was ≈1:2 for all neurofibrosarcomas that lost heterozygosity for loci on chromosome 17p, suggesting that these tumors are associated with \"true\" loss of chromosomal regions rather than with mitotic recombinations or chromosomal loss with subsequent reduplication of the remaining allele (data not shown).",
-  "notes": "Full text read from PMC54339 scanned page PNGs (pp. 5435-5439; Proc Natl Acad Sci USA 87(14):5435-5439, July 1990; PMC XML contains abstract only). Erratum check on PubMed XML: no ErratumIn on PMID:2142531. All specimens were primary tumors removed prior to chemotherapy or radiotherapy. Results: Neurofibrosarcomas (p. 5437) and Materials and Methods (p. 5436, LKB UltroScan XL densitometry normalized against control probes on other chromosomes). Strength 2 (n=7 LOH-positive neurofibrosarcomas, data not shown)."
+  "notes": "Full text read from PMC54339 scanned page PNGs (pp. 5435-5439; Proc Natl Acad Sci USA 87(14):5435-5439, July 1990; PMC XML contains abstract only). Erratum check on PubMed XML: no ErratumIn on PMID:2142531. All specimens were primary tumors removed prior to chemotherapy or radiotherapy. Results: Neurofibrosarcomas (p. 5437) and Materials and Methods (p. 5436, LKB UltroScan XL densitometry normalized against control probes on other chromosomes). Strength 2 (n=7 LOH-positive neurofibrosarcomas, data not shown). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; quantitative densitometry copy-number mechanism finding showing ~1:2 tumor-to-normal chr 17p copy number ratio across LOH-positive neurofibrosarcomas, distinguishing true chromosomal loss from mitotic recombination or reduplication; no Biolink predicate models LOH dosage mechanism, DESIGN.md A7). Entities: MONDO:0017827 (malignant peripheral nerve sheath tumor; replaces obsolete MONDO:0002675 'neurofibrosarcoma'). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no densitometry assay term in OBI 2026-11-03; OBI:0000892 Southern blot assay covers only the blotting step); evidence_type ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0017827; gene-level context: NCBIGene:4763 -> MONDO:0017827 (11 edges, 9 biolink:gene_associated_with_condition, 99 unique PMIDs, PMID:2142531 not listed). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }

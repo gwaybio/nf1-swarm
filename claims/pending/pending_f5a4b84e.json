@@ -9,7 +9,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -30,5 +46,7 @@
   "knowledge_level": "observation",
   "assay": "Southern blot analysis",
   "source_quote": "Southern blot analysis of the remaining p53 allele in the neurofibrosarcomas, which lost one copy of chromosome 17p, did not reveal any gross rearrangements of p53 (unpublished observation).",
-  "notes": "Full text read from PMC54339 scanned page PNGs (pp. 5435-5439; Proc Natl Acad Sci USA 87(14):5435-5439, July 1990; PMC XML contains abstract only). Erratum check on PubMed XML: no ErratumIn on PMID:2142531. All specimens were primary tumors removed prior to chemotherapy or radiotherapy. Results: Neurofibrosarcomas (p. 5438). Strength 2 (small series, reported as unpublished observation)."
+  "notes": "Full text read from PMC54339 scanned page PNGs (pp. 5435-5439; Proc Natl Acad Sci USA 87(14):5435-5439, July 1990; PMC XML contains abstract only). Erratum check on PubMed XML: no ErratumIn on PMID:2142531. All specimens were primary tumors removed prior to chemotherapy or radiotherapy. Results: Neurofibrosarcomas (p. 5438). Strength 2 (small series, reported as unpublished observation). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; negative Southern blot structural-rearrangement screen of the retained TP53 allele in 17p-LOH neurofibrosarcomas; negative GENE_ASSOCIATED_WITH_CONDITION would falsely contradict the somatic TP53 point mutations identified in the same tumors [pending_9754d61c, pending_a9de0541], DESIGN.md A7). Entities: NCBIGene:7157 (TP53, HGNC:11998, 17p13.1), MONDO:0017827 (malignant peripheral nerve sheath tumor; replaces obsolete MONDO:0002675 'neurofibrosarcoma'). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000892 (Southern blot assay); evidence_type ECO:0000180 verified. RTX-KG2c check: NCBIGene:7157 -> MONDO:0017827 exists (2 edges: 1 biolink:gene_associated_with_condition [n_sources=2], 1 biolink:related_to [n_sources=2]; 35 unique PMIDs, PMID:2142531 not listed). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000892"
 }

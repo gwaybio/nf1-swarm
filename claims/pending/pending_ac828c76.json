@@ -9,7 +9,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -30,5 +46,7 @@
   "knowledge_level": "observation",
   "assay": "restriction fragment length polymorphism (RFLP) Southern blot loss of heterozygosity analysis",
   "source_quote": "As shown in Table 2, 5 of the 6 neurofibrosarcomas (83%) from patients with NF1 lost heterozygosity for markers on chromosome 17 (tumors 2–5 and 10).",
-  "notes": "Full text read from PMC54339 scanned page PNGs (pp. 5435-5439; Proc Natl Acad Sci USA 87(14):5435-5439, July 1990; PMC XML contains abstract only). Erratum check on PubMed XML: no ErratumIn on PMID:2142531. All specimens were primary tumors removed prior to chemotherapy or radiotherapy. Results: Neurofibrosarcomas (p. 5436) and Table 2 (p. 5437). Strength 2 due to small cohort size (n=6 unambiguous NF1 patients meeting 1988 NIH criteria; tumors 2, 3, 4, 5, and 10 showed chromosome 17 LOH, whereas tumor 6 retained heterozygosity)."
+  "notes": "Full text read from PMC54339 scanned page PNGs (pp. 5435-5439; Proc Natl Acad Sci USA 87(14):5435-5439, July 1990; PMC XML contains abstract only). Erratum check on PubMed XML: no ErratumIn on PMID:2142531. All specimens were primary tumors removed prior to chemotherapy or radiotherapy. Results: Neurofibrosarcomas (p. 5436) and Table 2 (p. 5437). Strength 2 due to small cohort size (n=6 unambiguous NF1 patients meeting 1988 NIH criteria; tumors 2, 3, 4, 5, and 10 showed chromosome 17 LOH, whereas tumor 6 retained heterozygosity). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; chromosome 17 LOH frequency [5/6, 83%] in NF1-associated malignant neurofibrosarcomas; chromosome-level LOH has no single Gene/Mutation CURIE and no Biolink predicate in edge_constraints.yaml, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor; replaces obsolete MONDO:0002675 'neurofibrosarcoma' in MONDO 2026-12-01). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002693 (restriction fragment length polymorphism assay); evidence_type ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0017827; gene-level context: NCBIGene:4763 -> MONDO:0017827 (11 edges, 9 biolink:gene_associated_with_condition, 99 unique PMIDs, PMID:2142531 not listed). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002693"
 }
