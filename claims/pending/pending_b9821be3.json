@@ -18,17 +18,40 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "sorafenib",
+    "subject_id": "CHEBI:50924",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "hand-foot syndrome",
+    "object_id": "MONDO:0700048"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0700048",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC4165419 (Neuro Oncol 2014 Oct;16(10):1408-1416; epub 2014-05-06; NCT01338857). Erratum check: no ErratumIn on PMID:24803676. Results > Toxicity and Methods > Treatment (n=3 NF1 participants, strength 2). NF1 participants aged 6 to <18 years started at 80 mg/m2/dose (max 150 mg) with planned escalation to 200 mg/m2/dose (max 400 mg) because of prior grade >=3 pain DLT in NF1 plexiform neurofibroma patients (Kim et al. 2013, PMID:22961690); patients 2 and 8 tolerated escalation to full protocol dose, whereas patient 10 did not due to hand-foot skin reaction.",
+  "notes": "Full text PMC4165419 (Neuro Oncol 2014 Oct;16(10):1408-1416; epub 2014-05-06; NCT01338857). Erratum check: no ErratumIn on PMID:24803676. Results > Toxicity and Methods > Treatment (n=3 NF1 participants, strength 2). NF1 participants aged 6 to <18 years started at 80 mg/m2/dose (max 150 mg) with planned escalation to 200 mg/m2/dose (max 400 mg) because of prior grade >=3 pain DLT in NF1 plexiform neurofibroma patients (Kim et al. 2013, PMID:22961690); patients 2 and 8 tolerated escalation to full protocol dose, whereas patient 10 did not due to hand-foot skin reaction. | Grounded by Otto on 2026-12-10: CHEBI:50924 (Sorafenib) HAS_ADVERSE_EVENT MONDO:0700048 (hand-foot syndrome) (individual adverse-event claim with reported incidence 1/3 [33%] NF1 patients unable to tolerate dose escalation beyond 80 mg/m2/dose BID; matches accepted HAS_ADVERSE_EVENT precedents C0132, C0432, and C0496). Underlying disease context: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016685 (low-grade astrocytoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for NCI CTCAE v4.0 toxicity grading); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c: 2 edges for CHEBI:50924 -> MONDO:0700048 (biolink:causes [2 sources, 7 PMIDs] and biolink:treats_or_applied_or_studied_to_treat [2 sources, 9 PMIDs]; PMID:24803676 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26, ChEBI 258); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
-  "assay": "NCI CTCAE v4.0 toxicity grading"
+  "assay": "NCI CTCAE v4.0 toxicity grading",
+  "organism_id": "NCBITaxon:9606"
 }

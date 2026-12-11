@@ -18,18 +18,36 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC4165419 (Neuro Oncol 2014 Oct;16(10):1408-1416; epub 2014-05-06; NCT01338857). Erratum check: no ErratumIn on PMID:24803676. Figure 2 caption and Results > Progression-free Survival (n=1 case observation, strength 2). Per Tables 2 and 3, patient 8 was an 8.8-year-old female with NF1 and an optic pathway pilocytic astrocytoma (baseline volume 21.54 mL) whose tumor volume increased by +59% after 3 cycles of sorafenib.",
+  "notes": "Full text PMC4165419 (Neuro Oncol 2014 Oct;16(10):1408-1416; epub 2014-05-06; NCT01338857). Erratum check: no ErratumIn on PMID:24803676. Figure 2 caption and Results > Progression-free Survival (n=1 case observation, strength 2). Per Tables 2 and 3, patient 8 was an 8.8-year-old female with NF1 and an optic pathway pilocytic astrocytoma (baseline volume 21.54 mL) whose tumor volume increased by +59% after 3 cycles of sorafenib. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — single-patient radiological accelerated tumor progression observation has no disease-exacerbation predicate in edge_constraints.yaml v2.2; DESIGN.md A7). Entities: CHEBI:50924 (Sorafenib), MONDO:0016167 (optic pathway glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no exact UBERON term for 'optic pathway' — UBERON:0001908 'optic tract' is narrower); assay_id=OBI:0002985 (magnetic resonance imaging assay); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c: 0 edges for CHEBI:50924 -> MONDO:0016167. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26, ChEBI 258); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
   "tissue": "optic pathway",
-  "assay": "sequential gadolinium contrast-enhanced MRI"
+  "assay": "sequential gadolinium contrast-enhanced MRI",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }
