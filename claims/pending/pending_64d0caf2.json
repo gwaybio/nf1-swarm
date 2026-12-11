@@ -18,19 +18,63 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:21823",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P24529",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0042416",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC2957316 HTML (Hum Mol Genet 2010 Nov 15;19(22):4515-4528; epub 2010-09-07; inbred C57BL/6 background; littermate Nf1flox/flox controls). Erratum check: PubMed XML verified on 2026-12-11, no ErratumIn/CommentsCorrections. Results & Fig. 7B (P = 0.02; n = 7). FLAG FOR ARCHIE: Internal tissue/methods discrepancy — Abstract, Results, and Fig. 7B caption report qRT-PCR of Th mRNA in the corpus striatum of Nf1 OPG vs control mice, whereas Materials and Methods ('Real-time quantitative reverse transcription-PCR') states 'Total RNA was extracted from the hippocampus, freshly isolated from E15 mice... relative to Nf1+/+ hippocampus samples' — likely an author copy-paste error from their earlier paper (Brown et al. 2010 J Neurosci, PMID:20410111).",
+  "notes": "Full text PMC2957316 HTML (Hum Mol Genet 2010 Nov 15;19(22):4515-4528; epub 2010-09-07; inbred C57BL/6 background; littermate Nf1flox/flox controls). Erratum check: PubMed XML verified on 2026-12-11, no ErratumIn/CommentsCorrections. Results & Fig. 7B (P = 0.02; n = 7). FLAG FOR ARCHIE: Internal tissue/methods discrepancy \u2014 Abstract, Results, and Fig. 7B caption report qRT-PCR of Th mRNA in the corpus striatum of Nf1 OPG vs control mice, whereas Materials and Methods ('Real-time quantitative reverse transcription-PCR') states 'Total RNA was extracted from the hippocampus, freshly isolated from E15 mice... relative to Nf1+/+ hippocampus samples' \u2014 likely an author copy-paste error from their earlier paper (Brown et al. 2010 J Neurosci, PMID:20410111). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 \u2014 indirect tissue-level 40% reduction in striatal Th mRNA expression in compound Nf1+/-GFAPCKO mice; no gene-expression regulation predicate fits in edge_constraints.yaml since ACTIVATES/INHIBITS apply to Protein->Protein/Pathway activity; also flagged for Archie verification due to Methods hippocampus-vs-striatum discrepancy). Entities: NCBIGene:18015 (Nf1), NCBIGene:21823 (Th), UniProtKB:Q04690 (NF1_MOUSE), UniProtKB:P24529 (TY3H_MOUSE), GO:0042416 (dopamine biosynthetic process), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000369 (corpus striatum), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay), evidence_type=ECO:0000179 verified via identifier_lookups.py; genotype_id left null (compound heterozygote Nf1<tm1Par> MGI:2176057 + Nf1<tm1Fcr> MGI:1857444 + Tg(GFAP-cre)8Gtm MGI:2656248). RTX-KG2c: 0 edges on NCBIGene:18015 -> NCBIGene:21823 (or human orthologs NCBIGene:4763 -> NCBIGene:7054); PMID:20826448 not cited. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10, CHEBI v258), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources, RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "tissue": "corpus striatum",
   "genotype": "Nf1+/-GFAPCKO (Nf1 OPG, C57BL/6)",
-  "assay": "SYBR Green real-time quantitative RT-PCR of Th mRNA normalized to beta-actin (n = 7; Fig. 7B)"
+  "assay": "SYBR Green real-time quantitative RT-PCR of Th mRNA normalized to beta-actin (n = 7; Fig. 7B)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000369",
+  "assay_id": "OBI:0000911"
 }

@@ -18,18 +18,42 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Methylphenidate",
+    "subject_id": "CHEBI:6887",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "decreased vertical activity",
+    "object_id": "MP:0002757"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6887",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002757",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC2957316 HTML (Hum Mol Genet 2010 Nov 15;19(22):4515-4528; epub 2010-09-07; inbred C57BL/6 background; littermate Nf1flox/flox controls). Erratum check: PubMed XML verified on 2026-12-11, no ErratumIn/CommentsCorrections. Results & Fig. 6A-B (3-month-old mice, single IP injection 20 mg/kg MPH, n = 5). Primary evidence underlying secondary lead pending_34477e01 (Gutmann 2017 Primer citing Brown 2010).",
+  "notes": "Full text PMC2957316 HTML (Hum Mol Genet 2010 Nov 15;19(22):4515-4528; epub 2010-09-07; inbred C57BL/6 background; littermate Nf1flox/flox controls). Erratum check: PubMed XML verified on 2026-12-11, no ErratumIn/CommentsCorrections. Results & Fig. 6A-B (3-month-old mice, single IP injection 20 mg/kg MPH, n = 5). Primary evidence underlying secondary lead pending_34477e01 (Gutmann 2017 Primer citing Brown 2010). | Grounded by Otto (2026-12-11): CHEBI:6887 (Methylphenidate) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MP:0002757 (decreased vertical activity / attention-related rearing deficit selectively rescued in Nf1+/-GFAPCKO mice, P=0.05; total ambulations [MP:0001402] increased in both Nf1 OPG and control mice; related exploration phenotype MP:0001417, gene NCBIGene:18015, diseases MONDO:0016167 and MONDO:0018975). Context: organism_id=NCBITaxon:10090 (Mus musculus), assay_id=OBI:0003712 (assay of organismal behavior), evidence_type=ECO:0000179 verified via identifier_lookups.py; genotype_id left null (compound heterozygote Nf1<tm1Par> MGI:2176057 + Nf1<tm1Fcr> MGI:1857444 + Tg(GFAP-cre)8Gtm MGI:2656248). RTX-KG2c: 0 edges on CHEBI:6887 -> MP:0002757 (or MP:0001417 / MP:0001402); 2 existing edges on CHEBI:6887 -> MONDO:0018975 (biolink:treats, biolink:in_clinical_trials_for; n_sources=2 each, 0 PMIDs); PMID:20826448 not cited. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10, CHEBI v258), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources, RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "genotype": "Nf1+/-GFAPCKO (Nf1 OPG, C57BL/6)",
-  "assay": "1-hour locomotor activity/rearing test immediately following single intraperitoneal injection of methylphenidate (20 mg/kg vs saline; Fig. 6A-B)"
+  "assay": "1-hour locomotor activity/rearing test immediately following single intraperitoneal injection of methylphenidate (20 mg/kg vs saline; Fig. 6A-B)",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0003712"
 }
