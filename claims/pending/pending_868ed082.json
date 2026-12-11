@@ -14,17 +14,68 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62754",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P31750",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12578",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018078",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Western blot analysis of 1863 cells treated with PD325901 for 4 hours showed a decrease in phosphorylation of ERK (Figure 3B), with corresponding changes in phospho-S6 and phospho-AKT levels (Supplemental Figure 4).",
-  "notes": "Full text from PMC3825462 (Mol Cancer Ther 2013 Sep;12(9):1906-17; Epub 2013-07-15). Erratum check: PubMed XML lists no ErratumIn for PMID:23858101. Paper refers to MEK inhibitor PD0325901 (mirdametinib) as PD325901. Results, Fig 3B, Supp Fig 4.",
+  "notes": "Full text from PMC3825462 (Mol Cancer Ther 2013 Sep;12(9):1906-17; Epub 2013-07-15). Erratum check: PubMed XML lists no ErratumIn for PMID:23858101. Paper refers to MEK inhibitor PD0325901 (mirdametinib) as PD325901. Results, Fig 3B, Supp Fig 4. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 \u2014 multi-object Western blot signaling readout combining decreased pERK with directionally unspecified alterations in pS6 and pAKT in mouse sarcoma line 1863 after 4 h 50 nM PD0325901; single INHIBITS triple cannot capture all three signaling readouts). Entities: CHEBI:88249 (Mirdametinib / PD0325901), GO:0070371 (ERK1 and ERK2 cascade; mouse Mapk3 UniProtKB:Q63844, Mapk1 UniProtKB:P63085), GO:0031929 (TOR signaling), GO:0043491 (PI3K/protein kinase B signal transduction), UniProtKB:P62754 (mouse Rps6), UniProtKB:P31750 (mouse Akt1 / NCBIGene:11651), NCBIGene:18015 (mouse Nf1), NCBIGene:12578 (mouse Cdkn2a), MONDO:0018078 (soft tissue sarcoma). Context: NCBITaxon:10090 (Mus musculus), OBI:0000854 (western blot assay); cell_line_id left null (in-house primary mouse sarcoma line 1863 confirmed absent from Cellosaurus); genotype_id left null (compound Nf1 + Cdkn2a deletion); ECO:0000178 verified. RTX-KG2c: 0 edges for CHEBI:88249 -> GO:0070371 / GO:0031929 (4 edges for upstream target CHEBI:88249 -> NCBIGene:5604 MAP2K1). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, ECO 2026-07-10), UniProtKB (Swiss-Prot), Cellosaurus API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +83,7 @@
   "organism": "mouse",
   "cell_line": "1863",
   "genotype": "NF1flox/flox; Ink4a/Arfflox/flox",
-  "assay": "Western blot"
+  "assay": "Western blot",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000854"
 }

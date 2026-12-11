@@ -12,19 +12,41 @@
   "source_date": "2013-07-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib (PD0325901)",
+    "subject_id": "CHEBI:88249",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "soft tissue sarcoma",
+    "object_id": "MONDO:0018078"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018078",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "As predicted, treatment with PD325901 delayed tumor growth in a majority of the mice, with a partial response rate of 75% (Figure 3C).",
-  "notes": "Full text from PMC3825462 (Mol Cancer Ther 2013 Sep;12(9):1906-17; Epub 2013-07-15). Erratum check: PubMed XML lists no ErratumIn for PMID:23858101. Paper refers to MEK inhibitor PD0325901 (mirdametinib) as PD325901. Treatment started at 200-300 mm3; PD325901 n = 8 (6 responders, 2 non-responders) vs vehicle n = 5; RMS and UPS histologies were evenly distributed across vehicle, responder, and non-responder groups (Methods, Results, Fig 3C).",
+  "notes": "Full text from PMC3825462 (Mol Cancer Ther 2013 Sep;12(9):1906-17; Epub 2013-07-15). Erratum check: PubMed XML lists no ErratumIn for PMID:23858101. Paper refers to MEK inhibitor PD0325901 (mirdametinib) as PD325901. Treatment started at 200-300 mm3; PD325901 n = 8 (6 responders, 2 non-responders) vs vehicle n = 5; RMS and UPS histologies were evenly distributed across vehicle, responder, and non-responder groups (Methods, Results, Fig 3C). | Grounded by Otto (2026-12-11): CHEBI:88249 (Mirdametinib / PD0325901, paper calls PD325901) BENEFICIAL_IN_MODELS_OF MONDO:0018078 (soft tissue sarcoma) \u2014 preclinical in vivo efficacy (ECO:0000179, strength 3; oral 5 mg/kg 5 d/wk delays tumor growth with 75% partial response rate [6/8 treated vs 5 vehicle] in primary Nf1/Cdkn2a-deleted mouse myogenic sarcomas; parallels C0401/C0402/C0403). Specific histological subtypes represented in the cohort are MONDO:0005212 (rhabdomyosarcoma) and MONDO:0002142 (undifferentiated pleomorphic sarcoma), both verified subclasses of MONDO:0018078 in MONDO 2026-12-01; genetic background NCBIGene:18015 (mouse Nf1) and NCBIGene:12578 (mouse Cdkn2a). Context: NCBITaxon:10090 (Mus musculus), UBERON:0001134 (skeletal muscle tissue); genotype_id left null (compound conditional Nf1 + Cdkn2a genotype); assay_id left null (no exact OBI term for in vivo tumor volume measurement); ECO:0000179 verified. RTX-KG2c: 0 direct edges for CHEBI:88249 -> MONDO:0018078, MONDO:0005212, MONDO:0002142, or MONDO:0005089 (4 edges for upstream target CHEBI:88249 -> NCBIGene:5604 MAP2K1: 2 biolink:affects [PMID:26267534, PMID:26582713], 2 biolink:physically_interacts_with). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, ECO 2026-07-10), UniProtKB (Swiss-Prot), Cellosaurus API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +54,7 @@
   "organism": "mouse",
   "tissue": "skeletal muscle",
   "genotype": "NF1flox/flox; Ink4a/Arfflox/flox",
-  "assay": "in vivo tumor volume measurement"
+  "assay": "in vivo tumor volume measurement",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001134"
 }

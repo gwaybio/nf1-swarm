@@ -14,17 +14,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12578",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000324",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "In sarcomas from NF1flox/flox; Ink4aflox/flox mice, toludine blue staining shows significant infiltration of mast cells into both the sciatic nerve and intramuscular tumors. Mast cells were present at similar levels in both orthotopic injection models (Figure 2A).",
-  "notes": "Full text from PMC3825462 (Mol Cancer Ther 2013 Sep;12(9):1906-17; Epub 2013-07-15). Erratum check: PubMed XML lists no ErratumIn for PMID:23858101. Paper refers to MEK inhibitor PD0325901 (mirdametinib) as PD325901. Note paper's spelling 'toludine' and shorthand 'Ink4aflox/flox' preserved verbatim in quote (Results, Fig 2A).",
+  "notes": "Full text from PMC3825462 (Mol Cancer Ther 2013 Sep;12(9):1906-17; Epub 2013-07-15). Erratum check: PubMed XML lists no ErratumIn for PMID:23858101. Paper refers to MEK inhibitor PD0325901 (mirdametinib) as PD325901. Note paper's spelling 'toludine' and shorthand 'Ink4aflox/flox' preserved verbatim in quote (Results, Fig 2A). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 \u2014 stromal tumor-microenvironment comparison showing significant and comparable mast cell infiltration in both sciatic nerve MPNST-like and intramuscular myogenic sarcomas from compound Nf1/Cdkn2a-deleted mice; no Biolink predicate in edge_constraints.yaml captures comparative stromal immune infiltration). Entities: NCBIGene:18015 (mouse Nf1), NCBIGene:12578 (mouse Cdkn2a), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018078 (soft tissue sarcoma), MP:0000324 (increased mast cell number). Context: NCBITaxon:10090 (Mus musculus), CL:0000097 (mast cell); genotype_id left null (compound conditional Nf1 + Cdkn2a genotype); assay_id left null (no exact OBI term for toluidine blue histochemical staining); ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MONDO:0017827 / MONDO:0018078. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, ECO 2026-07-10), UniProtKB (Swiss-Prot), Cellosaurus API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,7 @@
   "organism": "mouse",
   "cell_type": "mast cell",
   "genotype": "NF1flox/flox; Ink4a/Arfflox/flox",
-  "assay": "toluidine blue staining"
+  "assay": "toluidine blue staining",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097"
 }
