@@ -9,7 +9,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20826",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P11276",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0002551",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "76ded079",
@@ -32,5 +63,9 @@
   "cell_type": "mast cell",
   "genotype": "Nf1+/-",
   "assay": "single-cell time-lapse videomicroscopy on fibronectin-coated coverslips in a 10 ng/ml rmKitL chemotactic gradient (1 hour)",
-  "notes": "Full text PMC296994, Methods (Dunn chemotaxis chamber; note Figure 4b legend writes Zigmond chamber), Results, and Figure 4b-c (n > 100 cells analyzed per genotype in one representative experiment; two additional experiments showed similar results)."
+  "notes": "Full text PMC296994, Methods (Dunn chemotaxis chamber; note Figure 4b legend writes Zigmond chamber), Results, and Figure 4b-c (n > 100 cells analyzed per genotype in one representative experiment; two additional experiments showed similar results). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 — single-cell chemotactic speed distribution of Nf1+/- vs wild-type mast cells in a 10 ng/ml rmKitL gradient on fibronectin; no Biolink predicate expresses single-cell migration velocity distributions). Entities: NCBIGene:18015 (mouse Nf1; human NCBIGene:4763 / HGNC:7765), UniProtKB:Q04690 (NF1_MOUSE), UniProtKB:P20826 (SCF_MOUSE KitL), UniProtKB:P11276 (FINC_MOUSE fibronectin), GO:0002551 (mast cell chemotaxis). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000097 (mast cell), genotype_id=MGI:1857478 (Nf1<tm1Tyj>), assay_id=OBI:0003820 (cell migration assay; time-lapse videomicroscopy, OBI:0002119 microscopy assay), evidence_type=ECO:0000178 verified. RTX-KG2c: PMID:14679180 appears only on NCBIGene:4763 biolink:located_in CL:0002573; 0 direct mouse Nf1 (NCBIGene:18015 / UniProtKB:Q04690) functional/pathway edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (GO 2026-07-26, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>, MGI:1856244 Kit<W-41J>, MGI:2149438 Pik3r1<tm1Dfr>, MGI:1857701 Rac2<tm1Mddw>); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097",
+  "genotype_id": "MGI:1857478",
+  "assay_id": "OBI:0003820"
 }

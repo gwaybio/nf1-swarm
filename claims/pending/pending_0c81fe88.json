@@ -9,7 +9,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20826",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P11276",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0097531",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "0c81fe88",
@@ -34,5 +70,9 @@
   "genotype": "Nf1+/-",
   "construct": "MSCV-NF1 GRD-pac (full-length human NF1 GTPase-activating protein-related domain)",
   "assay": "fibronectin-coated transwell haptotaxis assay in response to rmKitL after retroviral transduction of FLMCs",
-  "notes": "Full text PMC296994, Methods (Retroviral infection of FLMCs), Results, and Figure 6 (n = 3 independent experiments; Nf1+/- pac vs WT pac P < 0.05, whereas Nf1+/- NF1 GRD restored migration to WT levels). Discussion also notes similar rescue with Nf1-/- Schwann cell CM as unpublished results (not extracted)."
+  "notes": "Full text PMC296994, Methods (Retroviral infection of FLMCs), Results, and Figure 6 (n = 3 independent experiments; Nf1+/- pac vs WT pac P < 0.05, whereas Nf1+/- NF1 GRD restored migration to WT levels). Discussion also notes similar rescue with Nf1-/- Schwann cell CM as unpublished results (not extracted). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 — functional complementation/rescue assay expressing full-length human NF1 GRD in mouse Nf1+/- fetal liver-derived mast cells to normalize rmKitL-induced fibronectin haptotaxis; no Biolink predicate captures genetic/domain complementation of cellular migration). Entities: NCBIGene:18015 (mouse Nf1 host genotype), NCBIGene:4763 (human NF1, HGNC:7765 — retroviral GRD construct source), UniProtKB:P21359 (NF1_HUMAN neurofibromin), UniProtKB:P20826 (SCF_MOUSE rmKitL), UniProtKB:P11276 (FINC_MOUSE fibronectin), GO:0097531 (mast cell migration). Context: organism_id=NCBITaxon:10090 (Mus musculus host FLMCs), cell_type_id=CL:0000097 (mast cell; CL has no FLMC-specific term), tissue_id null (UBERON has UBERON:0002107 liver but no fetal liver term, matching pending_06e2a35b), genotype_id=MGI:1857478 (Nf1<tm1Tyj>), assay_id=OBI:0003820 (cell migration assay), evidence_type=ECO:0000178 verified. RTX-KG2c: PMID:14679180 appears only on NCBIGene:4763 biolink:located_in CL:0002573; 0 direct mouse Nf1 (NCBIGene:18015 / UniProtKB:Q04690) functional/pathway edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (GO 2026-07-26, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>, MGI:1856244 Kit<W-41J>, MGI:2149438 Pik3r1<tm1Dfr>, MGI:1857701 Rac2<tm1Mddw>); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097",
+  "genotype_id": "MGI:1857478",
+  "assay_id": "OBI:0003820"
 }
