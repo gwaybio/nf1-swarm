@@ -13,21 +13,38 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005165",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Among Italian NF1-associated deaths (1995-2003 and 2006), benign neoplasms (ICD-9 210-229; ICD-10 D10-D36) showed a statistically significant 9.2-fold excess as the underlying cause of death compared with the general population (PMR = 9.2, 95% CI 3.69-18.99; 7 observed vs 0.8 expected deaths).",
   "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "There were also significant excesses for benign neoplasms (PMR = 9.2, 95% CI: 3.69-18.99) and neoplasms of uncertain behavior and unspecified nature (other than neurofibromatosis) (PMR = 2.9, 95% CI: 1.72-4.72).",
-  "notes": "Full text PMC3079598 (Results: Excesses and deficits of underlying causes, para 2; Table 3). Strength 2 due to small observed count (n = 7 <= 10). Stratified by age in Table 4: <40y PMR = 11.0 (95% CI 1.23-39.54; n=2), >=40y PMR = 8.7 (95% CI 2.79-20.22; n=5)."
+  "notes": "Full text PMC3079598 (Results: Excesses and deficits of underlying causes, para 2; Table 3). Strength 2 due to small observed count (n = 7 <= 10). Stratified by age in Table 4: <40y PMR = 11.0 (95% CI 1.23-39.54; n=2), >=40y PMR = 8.7 (95% CI 2.79-20.22; n=5). | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null \u2014 epidemiological proportionate mortality ratio for benign neoplasms [PMR=9.2]; no Disease->Disease mortality-risk predicate in edge_constraints.yaml v2.2; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0005165 (benign neoplasm). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 disease-disease edges for MONDO:0018975 <-> MONDO:0005165; gene-level NCBIGene:4763 -> MONDO:0005165 has 56 edges across 555 PMIDs (PMID:21439034 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }

@@ -13,21 +13,38 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005070",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Among 531 Italian NF1-associated deaths with coded underlying causes (1995-2003 and 2006), approximately 72% (381/531) had an underlying cause coded as a pathology other than neurofibromatosis (only 150 coded as ICD-9 237.7 or ICD-10 Q85.0), and neoplasms excluding neurofibromatosis were the most frequent non-NF1 underlying cause, accounting for approximately one third (182/531, 34.3%) of NF1-associated deaths.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "For approximately 72% of the NF1-associated deaths, the underlying cause was coded as a pathology other than neurofibromatosis. Of these causes, neoplasms (ICD-9 140-239, excluding 237.7; ICD-10 C00-D48) were the most frequent, accounting for one third of all NF1-associated deaths.",
-  "notes": "Full text PMC3079598 (Results: Excesses and deficits of underlying causes, para 1; Table 3). Underlying cause was not coded in ISTAT National Mortality Database for 2004-2005 (101 of 632 deaths), leaving 531 deaths for underlying-cause PMR analysis (150 neurofibromatosis, 182 neoplasms excluding neurofibromatosis)."
+  "notes": "Full text PMC3079598 (Results: Excesses and deficits of underlying causes, para 1; Table 3). Underlying cause was not coded in ISTAT National Mortality Database for 2004-2005 (101 of 632 deaths), leaving 531 deaths for underlying-cause PMR analysis (150 neurofibromatosis, 182 neoplasms excluding neurofibromatosis). | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null \u2014 underlying-cause-of-death distribution among NF1 decedents [72% non-NF1; 34.3% neoplasms] has no Disease->Disease mortality-proportion predicate in edge_constraints.yaml v2.2; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0005070 (neoplasm). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 empirical disease-disease edges for MONDO:0018975 <-> MONDO:0005070 (10 ontology taxonomic/mapping edges, 0 PMIDs); gene-level NCBIGene:4763 -> MONDO:0005070 has 492 edges across 2,488 PMIDs (PMID:21439034 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }
