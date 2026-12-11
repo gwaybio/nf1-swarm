@@ -12,12 +12,34 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastrointestinal stroma tumor",
+    "object_id": "HP:0100723"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +53,8 @@
   "organism": "human",
   "tissue": "small intestine",
   "assay": "multi-detector computed tomography (MDCT) screening",
-  "notes": "Full text PMC4880630 XML (J Gastroenterol 2016 Jun;51(6):571-8; Epub 2015-10-29; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check done: no ErratumIn on PMID:26511941. Discussion para 1 & Results (MDCT screening, Table 1): offered to 158 NF1 patients (recommended >30 yrs or symptomatic, Osaka University Hospital, 2003-2012); 95 consented (35M/60F, median age 45, range 17-80). 6/95 (6.3%, 95% CI 2.35-13.2%) pathologically confirmed GISTs (1 patient [66M] had pre-screening anemia; 5/6 asymptomatic). Other radiographic Table 1 findings: 6 myoma uteri (6.3%), 3 adrenal tumors (3.2%), 3 suspected pelvic neurofibromas (3.2%), 1 mediastinal tumor (1.0%), 4 gallstones (4.2%), 1 renal artery aneurysm (1.0%)."
+  "notes": "Full text PMC4880630 XML (J Gastroenterol 2016 Jun;51(6):571-8; Epub 2015-10-29; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check done: no ErratumIn on PMID:26511941. Discussion para 1 & Results (MDCT screening, Table 1): offered to 158 NF1 patients (recommended >30 yrs or symptomatic, Osaka University Hospital, 2003-2012); 95 consented (35M/60F, median age 45, range 17-80). 6/95 (6.3%, 95% CI 2.35-13.2%) pathologically confirmed GISTs (1 patient [66M] had pre-screening anemia; 5/6 asymptomatic). Other radiographic Table 1 findings: 6 myoma uteri (6.3%), 3 adrenal tumors (3.2%), 3 suspected pelvic neurofibromas (3.2%), 1 mediastinal tumor (1.0%), 4 gallstones (4.2%), 1 renal artery aneurysm (1.0%). | Grounded by Otto on 2026-12-10: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100723 (Gastrointestinal stroma tumor; active HPO term — SRI Node Normalizer maps HP:0100723 to Disease-level MONDO:0011719 gastrointestinal stromal tumor, noted here per C0301/C0096 precedent). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002108 (small intestine), assay_id=OBI:0002986 (computed tomography imaging assay). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0100723 or MONDO:0011719; at gene level, NCBIGene:4763 -> MONDO:0011719 has 3 edges (2 biolink:gene_associated_with_condition, 1 biolink:related_to; 25 PMIDs, PMID:26511941 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, ChEBI 258); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002108",
+  "assay_id": "OBI:0002986"
 }

@@ -12,12 +12,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,5 +50,6 @@
   "knowledge_level": "observation",
   "source_quote": "Two of the 4 recurrent NF1-GIST patients received imatinib (400 mg/day), and both showed disease progression after 3 months of therapy.",
   "organism": "human",
-  "notes": "Full text PMC4880630 XML (J Gastroenterol 2016 Jun;51(6):571-8; Epub 2015-10-29; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check done: no ErratumIn on PMID:26511941. Results para 3: small clinical observation (n=2 treated patients out of 4 recurrent NF1-GISTs). Primary clinical evidence supporting the TKI-unresponsiveness component of secondary lead pending_76b875fe (Carton 2023), though n=2 is very small (strength 2)."
+  "notes": "Full text PMC4880630 XML (J Gastroenterol 2016 Jun;51(6):571-8; Epub 2015-10-29; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check done: no ErratumIn on PMID:26511941. Results para 3: small clinical observation (n=2 treated patients out of 4 recurrent NF1-GISTs). Primary clinical evidence supporting the TKI-unresponsiveness component of secondary lead pending_76b875fe (Carton 2023), though n=2 is very small (strength 2). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — n=2 observational disease progression after 3 months of imatinib in recurrent NF1-associated GIST; MONDO lacks a distinct NF1-GIST CURIE, so a negative TREATS triple on generic MONDO:0011719 would falsely contradict imatinib's established efficacy in sporadic KIT/PDGFRA-mutant GIST; DESIGN.md A7). Entities: CHEBI:45783 (Imatinib; CHEMBL.COMPOUND:CHEMBL941, DRUGBANK:DB00619), MONDO:0018975 (neurofibromatosis type 1), MONDO:0011719 (gastrointestinal stromal tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: CHEBI:45783 -> MONDO:0011719 has 3 treatment edges (biolink:treats_or_applied_or_studied_to_treat, biolink:applied_to_treat, biolink:in_clinical_trials_for; 5 PMIDs, PMID:26511941 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, ChEBI 258); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }
