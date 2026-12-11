@@ -17,20 +17,58 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Both mouse models had significant reductions in tumor burden when drugs were combined (7.5 tumors per animal in the NF1-asociated model, p <0.0001 and 11.8 tumors per animal in the spontaneous model, p=0.0474) (Figure 2C-D).",
-  "notes": "Full text from PMC4039227 (Oncotarget 2014 Mar 30;5(6):1502-1514). Erratum check: Published Erratum PMID:33062197 (PMC7533073, DOI:10.18632/oncotarget.27349) reported that in vivo RAD001 and PD0325901 doses in the original 2014 experiments were lower than intended due to dilution errors (corrected MTDs: 5 mg/kg RAD001 3x/wk and 0.5 mg/kg PD0325901 3x/wk), while stating that overall conclusions and trends were unchanged; original 2014 nominal drug doses are omitted from claim_text and source_quote. Results section 4, Figure 2D (DMSO baseline 15.4 tumors/animal). Split by mouse model per DESIGN.md A5.",
+  "notes": "Full text from PMC4039227 (Oncotarget 2014 Mar 30;5(6):1502-1514). Erratum check: Published Erratum PMID:33062197 (PMC7533073, DOI:10.18632/oncotarget.27349) reported that in vivo RAD001 and PD0325901 doses in the original 2014 experiments were lower than intended due to dilution errors (corrected MTDs: 5 mg/kg RAD001 3x/wk and 0.5 mg/kg PD0325901 3x/wk), while stating that overall conclusions and trends were unchanged; original 2014 nominal drug doses are omitted from claim_text and source_quote. Results section 4, Figure 2D (DMSO baseline 15.4 tumors/animal). Split by mouse model per DESIGN.md A5. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null — two-drug combination therapy [everolimus + PD-0325901 significantly reduces PNST burden to 11.8 tumors/animal, p=0.0474, in spontaneous Dhh-Cre; Pten fl/fl; CNPase-hEGFR MPNST mice]; a single-subject Biolink triple cannot encode combination efficacy; DESIGN.md A7). Entities: CHEBI:68478 (everolimus), CHEBI:88249 (mirdametinib / PD-0325901), MONDO:0017827 (MPNST), MONDO:0002547 (nerve sheath neoplasm / PNST), NCBIGene:19211 (mouse Pten), NCBIGene:1956 (human EGFR transgene). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001021 (nerve; exact synonym peripheral nerve); genotype_id null (multi-locus GEMM); assay_id null (no specific OBI term for necropsy tumor nodule enumeration); evidence_type=ECO:0000179 verified. RTX-KG2c check: 1 biolink:in_clinical_trials_for edge for CHEBI:68478 -> MONDO:0002547 (2 sources, 0 PMIDs); 0 edges for CHEBI:88249 -> MONDO:0002547. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "tissue": "peripheral nerve",
   "genotype": "Dhh-Cre; Pten fl/fl; CNPase-hEGFR",
-  "assay": "Necropsy enumeration of peripheral nerve sheath tumor nodules (>1 mm diameter) along the spinal cord (Figure 2D)"
+  "assay": "Necropsy enumeration of peripheral nerve sheath tumor nodules (>1 mm diameter) along the spinal cord (Figure 2D)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001021"
 }

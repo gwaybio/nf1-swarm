@@ -17,18 +17,76 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5605",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Similarly, PD-901 IC50s were 134.0μM- 147.1μM in the immortalized human Schwann cell lines versus 1.3- 127.8 μM in the MPNST cell lines (Figure 1A).",
-  "notes": "Full text from PMC4039227 (Oncotarget 2014 Mar 30;5(6):1502-1514). Erratum check: Published Erratum PMID:33062197 (PMC7533073, Oncotarget 2020;11(39):3618-3620, DOI:10.18632/oncotarget.27349) explicitly verified the in vitro findings (data not shown) while correcting in vivo dosing. Results section 1, Figure 1A. Panel includes S462, S462-TY, ST8814, T265, and STS-26T human MPNST cell lines vs iHSC1lambda and iHSC2lambda immortalized human Schwann cell lines.",
+  "notes": "Full text from PMC4039227 (Oncotarget 2014 Mar 30;5(6):1502-1514). Erratum check: Published Erratum PMID:33062197 (PMC7533073, Oncotarget 2020;11(39):3618-3620, DOI:10.18632/oncotarget.27349) explicitly verified the in vitro findings (data not shown) while correcting in vivo dosing. Results section 1, Figure 1A. Panel includes S462, S462-TY, ST8814, T265, and STS-26T human MPNST cell lines vs iHSC1lambda and iHSC2lambda immortalized human Schwann cell lines. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null — comparative in vitro IC50 growth-inhibition potency [1.3-127.8 uM in 5 human MPNST cell lines vs 134.0-147.1 uM in 2 immortalized NF1 wild-type human Schwann cell lines]; no Biolink predicate in edge_constraints.yaml v2.2 captures in vitro IC50 comparisons, and BENEFICIAL_IN_MODELS_OF is reserved for in vivo models; DESIGN.md A7). Entities: CHEBI:88249 (mirdametinib / PD-0325901), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:5604 (human MAP2K1 / MEK1), NCBIGene:5605 (human MAP2K2 / MEK2), NCBIGene:4763 (human NF1), CVCL_1Y70 (S462), CVCL_JK02 (S462.TY), CVCL_8916 (ST88-14), CVCL_S805 (T265), CVCL_8917 (STS-26T); iHSC1lambda and iHSC2lambda have no Cellosaurus entries. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003583 (cell viability assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 direct edges for CHEBI:88249 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
-  "assay": "48-hour MTS cell viability assay in quadruplicate with CalcuSyn IC50 calculation (Figure 1A)"
+  "assay": "48-hour MTS cell viability assay in quadruplicate with CalcuSyn IC50 calculation (Figure 1A)",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003583"
 }

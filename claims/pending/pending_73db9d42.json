@@ -17,19 +17,53 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P63085",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q63844",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Similarly, tumors from mice treated with PD-901 at early time points (day 25) have a reduced level of p-ERK (Figure 6B). At later time points (day 45), the level of p-ERK has strongly increased, again suggesting that long term PD-901 treatment results in the development of resistance (Figure 6B).",
-  "notes": "Full text from PMC4039227 (Oncotarget 2014 Mar 30;5(6):1502-1514). Erratum check: Published Erratum PMID:33062197 (PMC7533073, DOI:10.18632/oncotarget.27349) reported that in vivo RAD001 and PD0325901 doses in the original 2014 experiments were lower than intended due to dilution errors (corrected MTDs: 5 mg/kg RAD001 3x/wk and 0.5 mg/kg PD0325901 3x/wk), while stating that overall conclusions and trends were unchanged; original 2014 nominal drug doses are omitted from claim_text and source_quote. Results section 5, Figure 6B. Genotype left null because the text and Figure 6 legend do not explicitly state which of the two GEMMs provided the day 25 and day 45 DRG tumor lysates. Note: PMID:33062197 Figure 2 additionally confirmed acute dose-dependent p-ERK suppression with concomitant p-AKT elevation in trigeminal nerve tumors of Dhh-Cre; Pten fl/fl; Nf1 fl/fl mice.",
+  "notes": "Full text from PMC4039227 (Oncotarget 2014 Mar 30;5(6):1502-1514). Erratum check: Published Erratum PMID:33062197 (PMC7533073, DOI:10.18632/oncotarget.27349) reported that in vivo RAD001 and PD0325901 doses in the original 2014 experiments were lower than intended due to dilution errors (corrected MTDs: 5 mg/kg RAD001 3x/wk and 0.5 mg/kg PD0325901 3x/wk), while stating that overall conclusions and trends were unchanged; original 2014 nominal drug doses are omitted from claim_text and source_quote. Results section 5, Figure 6B. Genotype left null because the text and Figure 6 legend do not explicitly state which of the two GEMMs provided the day 25 and day 45 DRG tumor lysates. Note: PMID:33062197 Figure 2 additionally confirmed acute dose-dependent p-ERK suppression with concomitant p-AKT elevation in trigeminal nerve tumors of Dhh-Cre; Pten fl/fl; Nf1 fl/fl mice. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null — biphasic pharmacodynamic and acquired-resistance finding [early day-25 reduction of p-ERK followed by day-45 resistance with strongly increased p-ERK in DRG tumors]; a static INHIBITS triple on GO:0070371 would erase the acquired pathway reactivation/resistance component; DESIGN.md A7). Entities: CHEBI:88249 (mirdametinib / PD-0325901), GO:0070371 (ERK1 and ERK2 cascade), UniProtKB:P63085 (MK01_MOUSE / ERK2), UniProtKB:Q63844 (MK03_MOUSE / ERK1), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000044 (dorsal root ganglion), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for CHEBI:88249 -> GO:0070371, NCBIGene:26413/26417, or NCBIGene:5594/5595. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "tissue": "dorsal root ganglion",
-  "assay": "Western blot analysis of DRG tumor lysates for p-ERK normalized to GAPDH by ImageJ densitometry (Figure 6B)"
+  "assay": "Western blot analysis of DRG tumor lysates for p-ERK normalized to GAPDH by ImageJ densitometry (Figure 6B)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000044",
+  "assay_id": "OBI:0000854"
 }

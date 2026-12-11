@@ -17,20 +17,45 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "everolimus",
+    "subject_id": "CHEBI:68478",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "We show that survival is significantly increased in both mouse models when the mice are treated with Everolimus, PD-901, or the combination of both (Figure 2).",
-  "notes": "Full text from PMC4039227 (Oncotarget 2014 Mar 30;5(6):1502-1514). Erratum check: Published Erratum PMID:33062197 (PMC7533073, DOI:10.18632/oncotarget.27349) reported that in vivo RAD001 and PD0325901 doses in the original 2014 study were lower than intended due to dilution errors; repeat testing in Dhh-Cre; Pten fl/fl; Nf1 fl/fl mice at corrected doses (5 mg/kg RAD001 3x/wk, 0.5 mg/kg PD0325901 3x/wk) confirmed directional survival benefit with stronger magnitude (median survival 18 d control -> 24 d PD0325901 p=0.0006, 54 d RAD001 p<0.0001, 79 d combination p<0.0001). Erratum-superseded 2014 nominal doses and survival day counts are omitted. Results section 3, Figure 2A, Discussion. Split by model and drug (everolimus in Dhh-Cre; Nf1 fl/fl; Pten fl/fl) per DESIGN.md A5.",
+  "notes": "Full text from PMC4039227 (Oncotarget 2014 Mar 30;5(6):1502-1514). Erratum check: Published Erratum PMID:33062197 (PMC7533073, DOI:10.18632/oncotarget.27349) reported that in vivo RAD001 and PD0325901 doses in the original 2014 study were lower than intended due to dilution errors; repeat testing in Dhh-Cre; Pten fl/fl; Nf1 fl/fl mice at corrected doses (5 mg/kg RAD001 3x/wk, 0.5 mg/kg PD0325901 3x/wk) confirmed directional survival benefit with stronger magnitude (median survival 18 d control -> 24 d PD0325901 p=0.0006, 54 d RAD001 p<0.0001, 79 d combination p<0.0001). Erratum-superseded 2014 nominal doses and survival day counts are omitted. Results section 3, Figure 2A, Discussion. Split by model and drug (everolimus in Dhh-Cre; Nf1 fl/fl; Pten fl/fl) per DESIGN.md A5. | Grounded by Otto on 2026-12-11: CHEBI:68478 (everolimus / RAD001) BENEFICIAL_IN_MODELS_OF (biolink:beneficial_in_models_for) MONDO:0017827 (malignant peripheral nerve sheath tumor) — single-agent everolimus significantly increases survival in Dhh-Cre; Nf1 fl/fl; Pten fl/fl mice vs DMSO vehicle. Third entities omitted from related_nodes per dual-encoding rule: MONDO:0018975 (NF1), NCBIGene:18015 (mouse Nf1), NCBIGene:19211 (mouse Pten). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001021 (nerve; exact synonym peripheral nerve), assay_id=OBI:0200194 (survival analysis data transformation); genotype_id null (compound multi-locus GEMM Dhh-Cre; Nf1 fl/fl; Pten fl/fl combines two floxed loci; single-CURIE schema field); evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for CHEBI:68478 -> MONDO:0017827 (1 biolink:in_clinical_trials_for edge for CHEBI:68478 -> MONDO:0018975, 2 sources, 0 PMIDs). Sources: SRI Name Resolver & Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "tissue": "peripheral nerve",
   "genotype": "Dhh-Cre; Nf1 fl/fl; Pten fl/fl",
-  "assay": "Kaplan-Meier survival analysis from postnatal day 0 drug treatment (Figure 2A)"
+  "assay": "Kaplan-Meier survival analysis from postnatal day 0 drug treatment (Figure 2A)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0200194"
 }

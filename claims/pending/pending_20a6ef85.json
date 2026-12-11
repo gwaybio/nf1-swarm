@@ -17,20 +17,53 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Treatment with PD-901 did not change the fraction of high or low grade tumors.",
-  "notes": "Full text from PMC4039227 (Oncotarget 2014 Mar 30;5(6):1502-1514). Erratum check: Published Erratum PMID:33062197 (PMC7533073, DOI:10.18632/oncotarget.27349) reported that in vivo RAD001 and PD0325901 doses in the original 2014 experiments were lower than intended due to dilution errors (corrected MTDs: 5 mg/kg RAD001 3x/wk and 0.5 mg/kg PD0325901 3x/wk), while stating that overall conclusions and trends were unchanged; original 2014 nominal drug doses are omitted from claim_text and source_quote. Results section 3, Figure 5A.",
+  "notes": "Full text from PMC4039227 (Oncotarget 2014 Mar 30;5(6):1502-1514). Erratum check: Published Erratum PMID:33062197 (PMC7533073, DOI:10.18632/oncotarget.27349) reported that in vivo RAD001 and PD0325901 doses in the original 2014 experiments were lower than intended due to dilution errors (corrected MTDs: 5 mg/kg RAD001 3x/wk and 0.5 mg/kg PD0325901 3x/wk), while stating that overall conclusions and trends were unchanged; original 2014 nominal drug doses are omitted from claim_text and source_quote. Results section 3, Figure 5A. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null — null histologic tumor-grade endpoint [single-agent PD-0325901 leaves high- and low-grade PNST fractions unchanged in spontaneous Dhh-Cre; Pten fl/fl; CNPase-hEGFR MPNST mice despite extending survival]; per DESIGN.md A7 and pending_5bc7baf0, null individual efficacy endpoints stay claim-only). Entities: CHEBI:88249 (mirdametinib / PD-0325901), MONDO:0017827 (MPNST), MONDO:0002547 (nerve sheath neoplasm / PNST), NCBIGene:19211 (mouse Pten), NCBIGene:1956 (human EGFR transgene). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001021 (nerve; exact synonym peripheral nerve); genotype_id null (multi-locus GEMM); assay_id null (composite H&E + IHC grading; OBI:0001986 covers IHC only); evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for CHEBI:88249 -> MONDO:0017827 or MONDO:0002547. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "tissue": "peripheral nerve",
   "genotype": "Dhh-Cre; Pten fl/fl; CNPase-hEGFR",
-  "assay": "Histologic PNST grading by H&E staining, S100beta immunohistochemistry, and Ki67 immunohistochemistry (Figures 3B and 5A)"
+  "assay": "Histologic PNST grading by H&E staining, S100beta immunohistochemistry, and Ki67 immunohistochemistry (Figures 3B and 5A)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001021"
 }
