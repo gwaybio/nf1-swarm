@@ -18,17 +18,40 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Short term memory impairment",
+    "object_id": "HP:0033687"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033687",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text parsed from PMC HTML (PMC2919968; Proc Natl Acad Sci U S A 2010 Jul 20;107(29):13141-13146; PNAS restricts PMC XML full-text download). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn or CommentsCorrections. Results > Working Memory-Associated Corticostriatal Dysfunction in Human NF1 and Fig. 5A. Single-center UCLA case-control study (n=14 physician-diagnosed NF1 individuals without IQ < 70, n=12 demographically comparable controls); strength 2 reflects small single-study sample size.",
+  "notes": "Full text parsed from PMC HTML (PMC2919968; Proc Natl Acad Sci U S A 2010 Jul 20;107(29):13141-13146; PNAS restricts PMC XML full-text download). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn or CommentsCorrections. Results > Working Memory-Associated Corticostriatal Dysfunction in Human NF1 and Fig. 5A. Single-center UCLA case-control study (n=14 physician-diagnosed NF1 individuals without IQ < 70, n=12 demographically comparable controls); strength 2 reflects small single-study sample size. | Grounded by Otto (2026-12-10): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0033687 (Short term memory impairment; HPO lacks a dedicated 'spatial working memory impairment' term, and HP:0033687 — temporary short-term retention scratchpad deficit — is the closest canonical HPO term for human spatial working memory impairment, consistent with C0205-C0214). Context: NCBITaxon:9606 (Homo sapiens); assay_id null (no specific OBI term for computerized stMNM working memory task); evidence_type ECO:0000180 verified. RTX-KG2c: 0 edges for MONDO:0018975 -> HP:0033687 or HP:0100543 (PMID:20624961 not listed). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ChEBI 258, ECO 2026-07-10), HGNC REST API, UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
-  "assay": "spatial working memory maintenance and manipulation task (stMNM)"
+  "assay": "spatial working memory maintenance and manipulation task (stMNM)",
+  "organism_id": "NCBITaxon:9606"
 }
