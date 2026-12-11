@@ -7,9 +7,26 @@
   "source_date": "2009-09-17",
   "status": "pending",
   "source_tier": "primary",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib (PD0325901)",
+    "subject_id": "CHEBI:88249",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In mice, the MEK inhibitor PD0325901 has a maximally tolerated dose of 12.5 mg/kg/day, and doses exceeding 5 mg/kg/day reduce GM-CSF-stimulated ERK activation for 24 hours.",
@@ -31,5 +53,8 @@
   "organism": "mouse",
   "tissue": "bone marrow",
   "assay": "Western blotting",
-  "notes": "Full text PMC4119783 XML (NIHMS130836; Nature 2009 Sep 17;461(7262):411-4). Erratum check done: no ErratumIn on PMID:19727076. Results para 5, Supplementary Fig. 3a; pharmacodynamic characterization of PD0325901 (mirdametinib) in mice prior to NF1 AML efficacy studies."
+  "notes": "Full text PMC4119783 XML (NIHMS130836; Nature 2009 Sep 17;461(7262):411-4). Erratum check done: no ErratumIn on PMID:19727076. Results para 5, Supplementary Fig. 3a; pharmacodynamic characterization of PD0325901 (mirdametinib) in mice prior to NF1 AML efficacy studies. | Grounded by Otto (2026-12-10): CHEBI:88249 (mirdametinib / PD0325901; equiv UNII:86K0J5AK6M, CHEMBL.COMPOUND:CHEMBL507361, DRUGBANK:DB07101) INHIBITS GO:0070371 (ERK1 and ERK2 cascade; SRI NN biolink:Pathway, consistent with C0275 and C0413) — doses > 5 mg/kg/day reduce GM-CSF-stimulated (UniProtKB:P01587 / NCBIGene:12981) ERK activation (Mapk1 NCBIGene:26413 / UniProtKB:P63085, Mapk3 NCBIGene:26417 / UniProtKB:Q63844) for 24 h in mouse bone marrow (MTD 12.5 mg/kg/day). Context: NCBITaxon:10090 (Mus musculus), UBERON:0002371 (bone marrow), OBI:0000854 (western blot assay); evidence_type ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:88249 -> GO:0070371. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MONDO 2026-12-01, MP 2026-12-03, ChEBI 258, GO 2026-07-26, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002371",
+  "assay_id": "OBI:0000854"
 }

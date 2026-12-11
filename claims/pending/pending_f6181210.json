@@ -9,7 +9,33 @@
   "source_tier": "primary",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:79090",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91353",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P47811",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In MEK inhibitor-resistant Nf1-deficient AML #6537 cells (n = 5), addition of 2.5 µM of the p38alpha inhibitor SB202190 does not alter the inhibitory effect of 2.5 µM CI-1040 on blast colony growth.",
@@ -32,5 +63,8 @@
   "cell_type": "myeloid blast",
   "genotype": "Mx1-Cre, Nf1flox/flox",
   "assay": "methylcellulose colony-forming assay",
-  "notes": "Full text PMC4119783 XML (NIHMS130836; Nature 2009 Sep 17;461(7262):411-4). Erratum check done: no ErratumIn on PMID:19727076. Results para 8 and Fig. 4d caption; WT CFU-GM control (n = 8) similarly showed no effect of 2.5 µM SB202190 on 2.5 µM CI-1040 inhibition."
+  "notes": "Full text PMC4119783 XML (NIHMS130836; Nature 2009 Sep 17;461(7262):411-4). Erratum check done: no ErratumIn on PMID:19727076. Results para 8 and Fig. 4d caption; WT CFU-GM control (n = 8) similarly showed no effect of 2.5 µM SB202190 on 2.5 µM CI-1040 inhibition. | Grounded by Otto (2026-12-10): claim-only (semantic_triple: null; null drug-drug interaction finding — 2.5 uM SB202190 does not alter 2.5 uM CI-1040 blast colony inhibition in MEK inhibitor-resistant AML #6537 [n=5]; DESIGN.md A7). Entities: CHEBI:79090 (SB-202190; equiv CHEMBL.COMPOUND:CHEMBL278041), CHEBI:91353 (CI-1040), UniProtKB:P47811 (MK14_MOUSE / p38alpha), NCBIGene:18015 (Nf1, Mus musculus), MONDO:0018874 (acute myeloid leukemia). Context: NCBITaxon:10090 (Mus musculus), CL:0000835 (myeloblast), MGI:2176057 (Nf1<tm1Par>); assay_id null (no methylcellulose colony-forming assay in OBI); evidence_type ECO:0000178 verified. RTX-KG2c: 0 edges for CHEBI:79090 -> MONDO:0018874 (human CHEBI:79090 -> NCBIGene:1432 has 1 biolink:affects edge, n_sources=2, PMID:22951114). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MONDO 2026-12-01, MP 2026-12-03, ChEBI 258, GO 2026-07-26, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000835",
+  "genotype_id": "MGI:2176057"
 }
