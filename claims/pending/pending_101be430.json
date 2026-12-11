@@ -8,9 +8,26 @@
   "source_date": "1991-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Watson syndrome",
+    "subject_id": "MONDO:0008672",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Lisch nodules",
+    "object_id": "HP:0009737"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008672",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +53,7 @@
   "organism": "human",
   "tissue": "iris",
   "assay": "slit-lamp ophthalmological examination",
-  "notes": "Full text read from PMC1017110 scanned page images (pp. 753-756). Erratum check: no ErratumIn on PMID:1770531. Split from compound sentence covering both Lisch nodules and neurofibromas so each phenotype is a separate claim. Lisch nodules were observed in Family B II-2 (~20 per iris), 7 affected subjects in Family C, and IV-5 in Family D (Table 1 and Table 3: 58% in Watson syndrome vs 93% in classical NF1)."
+  "notes": "Full text read from PMC1017110 scanned page images (pp. 753-756). Erratum check: no ErratumIn on PMID:1770531. Split from compound sentence covering both Lisch nodules and neurofibromas so each phenotype is a separate claim. Lisch nodules were observed in Family B II-2 (~20 per iris), 7 affected subjects in Family C, and IV-5 in Family D (Table 1 and Table 3: 58% in Watson syndrome vs 93% in classical NF1). | Grounded by Otto (2026-12-11): MONDO:0008672 (Watson syndrome; MONDO:equivalentTo OMIM:193520) HAS_PHENOTYPE HP:0009737 (Lisch nodules; canonical biolink:PhenotypicFeature in SRI Node Normalizer; matches C0021 precedent). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001769 (iris); assay_id left null (no OBI term for slit-lamp ophthalmological examination); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 edges for MONDO:0008672 <-> HP:0009737 directly (Babel 2026jul22 does not conflate MONDO:0008672 with OMIM:193520); via OMIM:193520, OMIM:193520 <-> HP:0009737 has biolink:manifestation_of (n_sources=2, 0 PMIDs). Sources: SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001769"
 }

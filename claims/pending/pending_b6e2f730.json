@@ -8,9 +8,26 @@
   "source_date": "1991-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Watson syndrome",
+    "subject_id": "MONDO:0008672",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Intellectual disability",
+    "object_id": "HP:0001249"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008672",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001249",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,5 +52,6 @@
   "source_quote": "Borderline or reduced intelligence is seen in 68% of subjects with Watson syndrome compared to 33% in NF1.",
   "organism": "human",
   "assay": "clinical neurodevelopmental and IQ assessment",
-  "notes": "Full text read from PMC1017110 scanned page images (pp. 755-756; reference superscript '19' omitted in quote). Erratum check: no ErratumIn on PMID:1770531. Table 3 (p. 756) also lists reduced IQ as 68% in Watson syndrome (note minor internal discrepancy in the cited NF1 comparator figure: text p. 755 says 33% citing Huson et al. 1989, whereas Table 3 p. 756 lists 25%; only the primary Watson syndrome finding is claimed here)."
+  "notes": "Full text read from PMC1017110 scanned page images (pp. 755-756; reference superscript '19' omitted in quote). Erratum check: no ErratumIn on PMID:1770531. Table 3 (p. 756) also lists reduced IQ as 68% in Watson syndrome (note minor internal discrepancy in the cited NF1 comparator figure: text p. 755 says 33% citing Huson et al. 1989, whereas Table 3 p. 756 lists 25%; only the primary Watson syndrome finding is claimed here). | Grounded by Otto (2026-12-11): MONDO:0008672 (Watson syndrome; MONDO:equivalentTo OMIM:193520) HAS_PHENOTYPE HP:0001249 (Intellectual disability; HPO synonyms include 'Dull intelligence' and 'Low intelligence', encompassing both borderline intellectual disability [child HP:0006889] and more severe reduced IQ; SRI NN clique leader MONDO:0001071 — HP:0001249 retained as Phenotype to satisfy HAS_PHENOTYPE range [Phenotype], consistent with accepted precedent C0950). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for clinical neurodevelopmental and IQ assessment); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 edges for MONDO:0008672 or OMIM:193520 <-> HP:0001249, HP:0006889, or MONDO:0001071. Sources: SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

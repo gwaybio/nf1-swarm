@@ -8,9 +8,26 @@
   "source_date": "1991-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Watson syndrome",
+    "subject_id": "MONDO:0008672",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Valvular pulmonary stenosis",
+    "object_id": "HP:0034350"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008672",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0034350",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,5 +52,6 @@
   "source_quote": "Pulmonary stenosis is documented in 52% of patients with Watson syndrome, while cardiac anomalies do not occur with increased frequency among patients with NF1.",
   "organism": "human",
   "assay": "clinical cardiac evaluation",
-  "notes": "Full text read from PMC1017110 scanned page images (pp. 753-756; reference superscripts '16 18 20' omitted in quote). Erratum check: no ErratumIn on PMID:1770531. Note minor internal discrepancy between text p. 755 ('52%') and Table 3 p. 756 ('50%' for pulmonary valvular stenosis); additionally, one infant in Family C (III-1) died of pulmonary atresia (p. 753, Table 1). Only the primary Watson syndrome finding is claimed here; the NF1 cardiac comparator statement cites Huson 1988, Riccardi 1986, and Lin & Garver 1988."
+  "notes": "Full text read from PMC1017110 scanned page images (pp. 753-756; reference superscripts '16 18 20' omitted in quote). Erratum check: no ErratumIn on PMID:1770531. Note minor internal discrepancy between text p. 755 ('52%') and Table 3 p. 756 ('50%' for pulmonary valvular stenosis); additionally, one infant in Family C (III-1) died of pulmonary atresia (p. 753, Table 1). Only the primary Watson syndrome finding is claimed here; the NF1 cardiac comparator statement cites Huson 1988, Riccardi 1986, and Lin & Garver 1988. | Grounded by Otto (2026-12-11): MONDO:0008672 (Watson syndrome; MONDO:equivalentTo OMIM:193520) HAS_PHENOTYPE HP:0034350 (Valvular pulmonary stenosis; canonical biolink:PhenotypicFeature in SRI Node Normalizer; broader parent HP:0001642 Pulmonic stenosis maps to MONDO:0009938). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for clinical cardiac evaluation); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 edges for MONDO:0008672 <-> HP:0034350 directly; via OMIM:193520, OMIM:193520 <-> HP:0034350 (and HP:0001642/MONDO:0009938) has biolink:manifestation_of (n_sources=2, 0 PMIDs). Sources: SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
