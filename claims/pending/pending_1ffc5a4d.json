@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -30,5 +51,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Sixty two per cent of the children with VPG had neurofibromatosis type 1 (NF-1).",
-  "notes": "Full text unavailable, extracted from abstract (PMC1717103 is PDF-only on PMC behind a proof-of-work download gate; publisher disallows PMC XML download and returned HTTP 403; no local PDF in literature/paywalled_pdfs; strength capped <=3 per abstract-only rule and set to 2 for single-center retrospective chart review of n=21 children followed over 12 years). Erratum check on PubMed XML: no ErratumIn on PMID:9135269. Arch Dis Child 1997 Mar;76(3):259-263. Abstract Results (cohort n=21 children with VPG followed over 12 years)."
+  "notes": "Full text unavailable, extracted from abstract (PMC1717103 is PDF-only on PMC behind a proof-of-work download gate; publisher disallows PMC XML download and returned HTTP 403; no local PDF in literature/paywalled_pdfs; strength capped <=3 per abstract-only rule and set to 2 for single-center retrospective chart review of n=21 children followed over 12 years). Erratum check on PubMed XML: no ErratumIn on PMID:9135269. Arch Dis Child 1997 Mar;76(3):259-263. Abstract Results (cohort n=21 children with VPG followed over 12 years). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; cohort prevalence proportion relating two diseases \u2014 62% of pediatric visual pathway glioma patients had NF1; edge_constraints.yaml v2.2 has no Disease->Disease predicate, DESIGN.md A7). Entities: MONDO:0016167 (optic pathway glioma; exact synonym 'glioma of the visual pathway'), MONDO:0018975 (neurofibromatosis type 1), HP:0009734 (Optic nerve glioma / Optic glioma; closest HPO phenotype term included for phenotype_association contract alignment, though narrower than full visual pathway and normalized by SRI to MONDO:0003235). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id omitted: UBERON has no exact term for the entire visual pathway (UBERON:0001908 'optic tract' is strictly post-chiasmatic white matter; UBERON:0002104 'visual system' is broader); evidence_type ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0016167 or HP:0009734 / MONDO:0003235; gene-level context: NCBIGene:4763 -> MONDO:0016167 (3 biolink:gene_associated_with_condition edges, n_sources=2 each, 24 unique PMIDs, PMID:9135269 not listed). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, UBERON 2026-11-05, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }
