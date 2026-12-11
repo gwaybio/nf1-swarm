@@ -229,7 +229,7 @@ agents = [
       "Publication bias flags", "independence_flags on claims"]),
     ( 3.0, C["rey"],    "person",  "REY",    "Stage 5 — PI Curator",
      ["accept_claim() -> C#### assigned", "reject_claim() -> R####.json",
-      "ECO:0000034 for consensus stmts", "Policy: secondary claims never accepted"]),
+      "ECO:0000034 for consensus stmts", "Policy: secondary claims stay pending leads"]),
     ( 1.0, C["kim"],    "db",      "KIM",    "Stage 6 — Graph Builder",
      ["Writes accepted claims to Neo4j", "Cypher migrations 001+",
       "Validates graph assertions"]),

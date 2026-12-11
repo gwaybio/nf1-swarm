@@ -29,7 +29,8 @@ Literature basis: Hetionet (Himmelstein et al. 2017), RTX-KG2 (Wood et al. 2022 
 ```cypher
 (Claim C0009) -[:HAS_SUBJECT]-> (Drug: Selumetinib)
 (Claim C0009) -[:HAS_OBJECT]->  (Disease: Plexiform neurofibroma)
-Claim C0009.predicate = 'TREATS'
+(Drug: Selumetinib) -[:TREATS {claim_ids: [..., 'C0009', ...]}]-> (Disease: Plexiform neurofibroma)   // the predicate is the summary edge's type, not a Claim property
+(Claim C0009) -[:EXTRACTED_FROM]-> (Publication {pmid: <bare PMID>})
 ```
 
 - **HAS_SUBJECT / HAS_OBJECT replaces ABOUT** — Rey's correction: `(Drug)-[:TREATS]->(Claim)` reads as "drug treats a claim" which is semantically wrong. The Claim node is the evidence container; entities hang off it via typed subject/object edges.
@@ -50,9 +51,10 @@ This query is impossible with ABOUT edges. Typed edges are what make inference p
 ## Stan's aggregation query (typed edge layer)
 
 ```cypher
-MATCH (c:Claim)-[:HAS_SUBJECT]->(s), (c)-[:HAS_OBJECT]->(o)
-WHERE s.id = $drug AND o.id = $disease AND c.predicate = 'TREATS'
-RETURN c.claim_id, c.confidence_score, c.source_pmid, c.evidence_strength
+MATCH (s {id: $drug})-[e:TREATS]->(o {id: $disease})
+UNWIND e.claim_ids AS cid
+MATCH (c:Claim {claim_id: cid})-[:EXTRACTED_FROM]->(p:Publication)
+RETURN c.claim_id, p.pmid, c.evidence_strength
 ```
 
 This is a real graph query, not text parsing across claim node properties. Count independent studies (distinct source trials), not claims: several claims from one trial are one study.
