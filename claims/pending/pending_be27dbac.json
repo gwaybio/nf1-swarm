@@ -18,18 +18,42 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "myeloid neoplasm",
+    "object_id": "MONDO:0005170"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005170",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "tissue": "bone marrow",
   "assay": "Southern blot RFLP (probes AE25, EVI-2B) and PCR-based polymorphic repeat analysis (EVI-20, Xu Alu repeat, Andersen repeat) within NF1",
-  "notes": "Full text read from locally supplied paywalled scanned PDF (N Engl J Med 1994 Mar 3;330(9):597-601; not in PMC; raw pdftotext layer 970 chars < 2000, processed via text_cleaner.py --force-ocr and visually verified word-for-word against 200-dpi rendered PNG page images; flagged needs_archie=true for scanned-PDF verification). PubMed XML erratum check: no ErratumIn on PMID:8302341 (CommentIn PMID:8302348 editorial only). Results p. 598 col 2, Table 1 (p. 598), and Fig. 1 (p. 599). Cohort: 10 boys and 1 girl (aged 7 mo to 7 yr) with NF1 and MPS (5 JCML, 3 monosomy 7 MPS, 1 CMML) or AML (2 patients, 1 with monosomy 7). LOH cases: Patient 1 (JCML), Patient 2 (AML), Patient 6 (Mo 7 MPS), Patient 8 (CMML), Patient 11 (JCML). Heterozygous cases: Patients 3, 5 (Mo 7 MPS), Patient 4 (AML with Mo 7), Patients 7, 9, 10 (JCML)."
+  "notes": "Full text read from locally supplied paywalled scanned PDF (N Engl J Med 1994 Mar 3;330(9):597-601; not in PMC; raw pdftotext layer 970 chars < 2000, processed via text_cleaner.py --force-ocr and visually verified word-for-word against 200-dpi rendered PNG page images; flagged needs_archie=true for scanned-PDF verification). PubMed XML erratum check: no ErratumIn on PMID:8302341 (CommentIn PMID:8302348 editorial only). Results p. 598 col 2, Table 1 (p. 598), and Fig. 1 (p. 599). Cohort: 10 boys and 1 girl (aged 7 mo to 7 yr) with NF1 and MPS (5 JCML, 3 monosomy 7 MPS, 1 CMML) or AML (2 patients, 1 with monosomy 7). LOH cases: Patient 1 (JCML), Patient 2 (AML), Patient 6 (Mo 7 MPS), Patient 8 (CMML), Patient 11 (JCML). Heterozygous cases: Patients 3, 5 (Mo 7 MPS), Patient 4 (AML with Mo 7), Patients 7, 9, 10 (JCML). | Grounded by Otto on 2026-12-10: triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0005170 (myeloid neoplasm; exact synonym 'myeloid malignancy'). Cohort background disease and subgroup diagnoses (third entities, omitted from related_nodes per dual-encoding rule): MONDO:0018975 (neurofibromatosis type 1), MONDO:0020076 (myeloproliferative neoplasm), MONDO:0018874 (acute myeloid leukemia). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002371 (bone marrow); assay_id left null (composite Southern blot RFLP [OBI:0002693] + PCR genotyping [OBI:0003032]); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0005170 exists (1 biolink:gene_associated_with_condition edge, 20 PMIDs; PMID:8302341 not listed); NCBIGene:4763 -> MONDO:0020076 (12 edges, 7 gene_associated_with_condition, 92 PMIDs); NCBIGene:4763 -> MONDO:0018874 (3 edges, 2 gene_associated_with_condition, 26 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002371"
 }

@@ -18,18 +18,42 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020076",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "tissue": "bone marrow",
   "assay": "PCR-based polymorphic repeat analysis at NF1 (EVI-20) and flanking marker UT172",
-  "notes": "Full text read from locally supplied paywalled scanned PDF (N Engl J Med 1994 Mar 3;330(9):597-601; not in PMC; raw pdftotext layer 970 chars < 2000, processed via text_cleaner.py --force-ocr and visually verified word-for-word against 200-dpi rendered PNG page images; flagged needs_archie=true for scanned-PDF verification). PubMed XML erratum check: no ErratumIn on PMID:8302341 (CommentIn PMID:8302348 editorial only). Fig. 1C caption (p. 599), Table 1 (p. 598: Patient 6, male, 7 mo, Mo 7 MPS, mother with NF1, LOH at NF1, HZ at p53), and Methods p. 598 col 1 noting that Patient 6 (along with Patients 3, 4, and 5) had previously shown no LOH with linked probes in Shannon et al. 1992 (Blood 79:1311-8). Discussion p. 600 col 2 cites co-occurrence of monosomy 7 as evidence for multistep leukemogenesis. Assigned strength 2 (n = 1)."
+  "notes": "Full text read from locally supplied paywalled scanned PDF (N Engl J Med 1994 Mar 3;330(9):597-601; not in PMC; raw pdftotext layer 970 chars < 2000, processed via text_cleaner.py --force-ocr and visually verified word-for-word against 200-dpi rendered PNG page images; flagged needs_archie=true for scanned-PDF verification). PubMed XML erratum check: no ErratumIn on PMID:8302341 (CommentIn PMID:8302348 editorial only). Fig. 1C caption (p. 599), Table 1 (p. 598: Patient 6, male, 7 mo, Mo 7 MPS, mother with NF1, LOH at NF1, HZ at p53), and Methods p. 598 col 1 noting that Patient 6 (along with Patients 3, 4, and 5) had previously shown no LOH with linked probes in Shannon et al. 1992 (Blood 79:1311-8). Discussion p. 600 col 2 cites co-occurrence of monosomy 7 as evidence for multistep leukemogenesis. Assigned strength 2 (n = 1). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; single-patient [n=1, Patient 6] observation demonstrating co-occurrence of somatic NF1 LOH [retaining mutant maternal allele at intragenic EVI-20 and flanking UT172] and acquired bone marrow monosomy 7 in familial NF1 with myeloproliferative syndrome; no Biolink predicate captures co-occurrence of somatic LOH and a karyotypic abnormality, DESIGN.md A7). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0020076 (myeloproliferative neoplasm), MONDO:0018975 (neurofibromatosis type 1). Acquired bone marrow monosomy 7 has no exact MONDO or HPO CURIE (MONDO:0009646 is restricted to familial monosomy 7 myelodysplasia and leukemia syndrome 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002371 (bone marrow), assay_id=OBI:0003032 (genotyping by PCR assay); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0020076 exists (12 edges: 7 biolink:gene_associated_with_condition, 2 biolink:causes, 1 biolink:predisposes_to_condition, 1 biolink:related_to, 1 biolink:close_match; 92 PMIDs; PMID:8302341 not listed). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002371",
+  "assay_id": "OBI:0003032"
 }
