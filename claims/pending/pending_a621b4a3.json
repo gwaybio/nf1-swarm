@@ -9,7 +9,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12393",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008395",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "a621b4a3",
@@ -32,5 +63,9 @@
   "genotype": "Nf1Prx1",
   "tissue": "bone marrow",
   "assay": "radioactive in situ hybridisation",
-  "notes": "Extracted from PMC2516519 full text (Results, Day 7 post injury; Figure 4B; 32P-labelled cRNA probe; n = 3 per group)."
+  "notes": "Extracted from PMC2516519 full text (Results, Day 7 post injury; Figure 4B; 32P-labelled cRNA probe; n = 3 per group). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 — conditional Nf1 inactivation leading to decreased Runx2 mRNA expression in bone marrow cavity at day 7 post injury; no predicate in edge_constraints.yaml captures indirect genetic-loss mRNA downregulation, and ACTIVATES requires direct Protein -> Protein/Pathway regulation). Entities: NCBIGene:18015 (mouse Nf1), UniProtKB:Q04690 (mouse neurofibromin), NCBIGene:12393 (mouse Runx2; protein UniProtKB:Q08775), MP:0008395 (abnormal osteoblast differentiation), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090, genotype_id=MGI:2176057 (Nf1<tm1Par>), tissue_id=UBERON:0002371 (bone marrow), assay_id=OBI:0001686 (in-situ hybridization assay), evidence_type=ECO:0000179 verified via identifier_lookups.py. RTX-KG2c: 0 direct edges for NCBIGene:18015 -> NCBIGene:12393 (PMID:18671844 not in RTX-KG2c). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:2176057); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:2176057",
+  "tissue_id": "UBERON:0002371",
+  "assay_id": "OBI:0001686"
 }
