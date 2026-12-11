@@ -105,8 +105,9 @@ uv run pre-commit install
 # 3. Start Neo4j (bolt://localhost:7687, credentials: neo4j/<see secrets>)
 sudo systemctl start neo4j
 
-# 4. Bootstrap the knowledge graph
-uv run python knowledge_graph/seeds/bootstrap.py
+# 4. Bootstrap a scratch graph: the schema files, then scripts/build_graph.py --apply (not on the live port 7687).
+#    NEO4J_URI and NEO4J_PASSWORD come from the environment and have no default.
+NEO4J_URI=bolt://localhost:7688 uv run python knowledge_graph/seeds/bootstrap.py
 
 # 5. Run the test harness
 uv run python scientific-governance/claim-validation-harness/claim_validator.py

@@ -1,77 +1,42 @@
 #!/usr/bin/env python3
-"""Bootstrap the NF1-Swarm Neo4j knowledge graph.
+"""Bootstrap the NF1-Swarm Neo4j knowledge graph on an empty or scratch instance.
 
-Runs schema constraints, indexes, and seed Cypher files in order.
-Safe to re-run (all Cypher uses MERGE/IF NOT EXISTS).
+Runs, in order, and stops at the first error:
+  1. the schema files, knowledge_graph/schema/*.cypher (constraints, indexes), as scripts/build_graph.py --schema-only;
+  2. the builder, scripts/build_graph.py --apply: the seeds and the accepted claim files, committed in one transaction
+     only when every check passes.
+The frozen migrations are not replayed: the builder replaces them (issue 218, step 2).
 
-Usage:
-    python knowledge_graph/seeds/bootstrap.py [--uri bolt://localhost:7687] [--password nf1swarm]
+    NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python knowledge_graph/seeds/bootstrap.py
+
+NEO4J_URI and NEO4J_PASSWORD come from the environment and have no default; with either missing nothing is done.
+The builder's guard applies: on the live port 7687 the run also needs NF1_BUILD_LIVE=1.
 """
-import argparse
+import importlib.util
 import os
 import sys
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).parent.parent.parent
-SEEDS_DIR = REPO_ROOT / "knowledge_graph" / "seeds"
-SCHEMA_DIR = REPO_ROOT / "knowledge_graph" / "schema"
-MIGRATIONS_DIR = REPO_ROOT / "knowledge_graph" / "migrations"
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 
-def get_driver(uri, user, password):
-    try:
-        from neo4j import GraphDatabase
-        driver = GraphDatabase.driver(uri, auth=(user, password))
-        driver.verify_connectivity()
-        return driver
-    except ImportError:
-        print("ERROR: Run: pip install neo4j")
-        sys.exit(1)
-    except Exception as e:
-        print(f"ERROR: Cannot connect to {uri}: {e}")
-        sys.exit(1)
+def load_builder():
+    spec = importlib.util.spec_from_file_location("build_graph", ROOT / "scripts" / "build_graph.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
-def run_cypher_file(session, path):
-    print(f"  {path.name}...")
-    cypher = path.read_text()
-    # Split on semicolons, skip blank chunks
-    # Note: do NOT filter on startswith("//") here — a chunk may begin with
-    # file-level comments but still contain a valid statement. The per-line
-    # comment strip below handles that correctly.
-    statements = [s.strip() for s in cypher.split(";") if s.strip()]
-    for stmt in statements:
-        if stmt:
-            # Strip leading comment lines from each statement
-            stmt_lines = [l for l in stmt.split("\n") if not l.strip().startswith("//")]
-            stmt_clean = "\n".join(stmt_lines).strip()
-            if not stmt_clean:
-                continue
-            try:
-                session.run(stmt_clean)
-            except Exception as e:
-                print(f"    WARNING: {e}")
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--uri", default="bolt://localhost:7687")
-    parser.add_argument("--user", default="neo4j")
-    parser.add_argument("--password", default=os.environ.get("NEO4J_PASSWORD", "nf1swarm"))
-    args = parser.parse_args()
-
-    driver = get_driver(args.uri, args.user, args.password)
-    print(f"Connected to Neo4j at {args.uri}")
-
-    with driver.session() as session:
-        for f in sorted(SCHEMA_DIR.glob("*.cypher")):
-            run_cypher_file(session, f)
-        for f in sorted(SEEDS_DIR.glob("*.cypher")):
-            run_cypher_file(session, f)
-        for f in sorted(MIGRATIONS_DIR.glob("*.cypher")):
-            run_cypher_file(session, f)
-
-    driver.close()
+def main(builder=None):
+    missing = [v for v in ("NEO4J_URI", "NEO4J_PASSWORD") if not os.environ.get(v)]
+    if missing:
+        sys.exit(f"{' and '.join(missing)} must be set in the environment; there is no default. Nothing was done.")
+    builder = builder or load_builder()
+    for step, argv in (("schema", ["--schema-only"]), ("build", ["--apply"])):
+        print(f"bootstrap: {step}")
+        code = builder.main(argv)
+        if code:
+            sys.exit(f"bootstrap: {step} failed (exit {code}); stopping.")
     print("Bootstrap complete.")
 
 
