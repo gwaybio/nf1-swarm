@@ -18,17 +18,40 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "imatinib",
+    "subject_id": "CHEBI:45783",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "hyperglycemia",
+    "object_id": "MONDO:0002909"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002909",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC5380388 (NIHMS799245 author manuscript; published Lancet Oncol 2012 Dec;13(12):1218-24, Epub 2012-10-23; NCT01673009, listed as IU study 0512-25 in NIHMS; open-label single-arm phase 2 trial of oral imatinib mesylate 440 mg/m2/day [220 mg/m2 BID] in children and 800 mg/day [400 mg BID] in adults for NF1 plexiform neurofibromas; 36 enrolled Jun 2006-Mar 2009, 23 evaluable >=6 mo). source_date uses Epub 2012-10-23 per DESIGN.md A3 (print PubDate 2012 Dec has no day). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn (CommentIn PMID:23099008 only). Quote verbatim from published Lancet Oncol PubMed abstract (PMID:23099009), corroborated by PMC5380388 Table 4 ('Grade 4: hyperglycemia(1, diabetic patient)'); not mentioned in PMC5380388 NIHMS author manuscript abstract text. Single-patient event in a diabetic patient (n=1) -> strength 2.",
+  "notes": "Full text PMC5380388 (NIHMS799245 author manuscript; published Lancet Oncol 2012 Dec;13(12):1218-24, Epub 2012-10-23; NCT01673009, listed as IU study 0512-25 in NIHMS; open-label single-arm phase 2 trial of oral imatinib mesylate 440 mg/m2/day [220 mg/m2 BID] in children and 800 mg/day [400 mg BID] in adults for NF1 plexiform neurofibromas; 36 enrolled Jun 2006-Mar 2009, 23 evaluable >=6 mo). source_date uses Epub 2012-10-23 per DESIGN.md A3 (print PubDate 2012 Dec has no day). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn (CommentIn PMID:23099008 only). Quote verbatim from published Lancet Oncol PubMed abstract (PMID:23099009), corroborated by PMC5380388 Table 4 ('Grade 4: hyperglycemia(1, diabetic patient)'); not mentioned in PMC5380388 NIHMS author manuscript abstract text. Single-patient event in a diabetic patient (n=1) -> strength 2. | Grounded by Otto on 2026-12-10: semantic_triple CHEBI:45783 (Imatinib) HAS_ADVERSE_EVENT MONDO:0002909 (hyperglycemia; canonical in SRI Node Normalizer, equiv. HP:0003074 Hyperglycemia) — individual adverse event with reported incidence (grade 4 hyperglycaemia in 1/36 patients, diabetic patient). Additional disease context: MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no exact OBI match for NCI CTCAE v3.0 toxicity grading); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 check: 0 edges for CHEBI:45783 -> MONDO:0002909. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
-  "assay": "NCI CTCAE v3.0 toxicity grading"
+  "assay": "NCI CTCAE v3.0 toxicity grading",
+  "organism_id": "NCBITaxon:9606"
 }
