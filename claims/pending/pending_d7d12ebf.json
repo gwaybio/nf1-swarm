@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "The NF1 exon 12a missense mutation K583R alters one of the three cAMP-dependent protein kinase A (PKA) phosphorylation recognition sites within the neurofibromin cysteine/serine-rich domain and was identified in two unrelated NF1 families.",
@@ -33,5 +54,6 @@
     "reference_sequence": "GenBank M82814"
   },
   "source_quote": "Furthermore, this sequence harbors three potential cAMP-dependent protein kinase A (PKA) recognition sites (Marchuk et al. 1991). These are, indeed, subject to phosphorylation by PKA (Izawa et al. 1996), and one is mutated in two of our NF1 families (mutation K583R in exon 12a).",
-  "notes": "Full text PMC1288164 (HTML). Erratum check: PubMed XML lists no ErratumIn for PMID:10712197. Discussion (Second Functional Domain); Table 4 lists A1748G (K583R) in patients 1584 and 1700."
+  "notes": "Full text PMC1288164 (HTML). Erratum check: PubMed XML lists no ErratumIn for PMID:10712197. Discussion (Second Functional Domain); Table 4 lists A1748G (K583R) in patients 1584 and 1700. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — variant-level observation that NF1 exon 12a missense mutation K583R alters a CSRD PKA phosphorylation recognition site in 2 unrelated NF1 families; no Mutation-level node/CURIE exists and PKA [GO:0005952 cAMP-dependent protein kinase complex / GO:0004691 activity] is a multi-subunit kinase rather than a single isoform). Entities: NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (human neurofibromin), MONDO:0018975 (neurofibromatosis type 1). Variant normalization: variant_normalizer.py --claim refused 'K583R' on 'GenBank M82814' (not a versioned RefSeq accession and protein-level text; Dirk's text/reference_sequence preserved and normalized fields left empty per nf1-ground-claims step 5c). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 -> MONDO:0018975 because RTX-KG2c conflates NF1 disease under DOID:0111253 (equivalent to OMIM:162200/MESH:D009456/UMLS:C0027831), where 13 edges exist including 3 biolink:gene_associated_with_condition (infores:ncit, infores:diseases, infores:disgenet; n_sources=2 each) and 2 biolink:causes (infores:semmeddb; infores:uniprot citing PMID:10712197). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26); HGNC REST API (HGNC:7765, 2023-01-20), UniProtKB (P21359 Swiss-Prot; O01399 TrEMBL / GenBank AAB58976.1), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

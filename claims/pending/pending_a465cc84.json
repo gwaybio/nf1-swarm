@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O01399",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "Coincidence between NF1 patient missense-mutated residues and amino acids conserved between human and Drosophila neurofibromin indicates functional relevance for the upstream cysteine/serine-rich domain, particularly exons 12a, 15, and part of exon 16.",
@@ -29,5 +55,6 @@
   "knowledge_level": "prediction",
   "organism": "human",
   "source_quote": "The latter forms a so-called cysteine/serine-rich domain with three cysteine pairs suggestive of ATP binding, as well as three potential cAMP-dependent protein kinase (PKA) recognition sites obviously phosphorylated by PKA. Coincidence of mutated amino acids and those conserved between human and Drosophila strongly suggest significant functional relevance of this region, with major roles played by exons 12a and 15 and part of exon 16.",
-  "notes": "Full text PMC1288164 (HTML). Erratum check: PubMed XML lists no ErratumIn for PMID:10712197. Abstract and Discussion (Second Functional Domain): CSRD corresponds to neurofibromin residues 543–909 (exons 11–17)."
+  "notes": "Full text PMC1288164 (HTML). Erratum check: PubMed XML lists no ErratumIn for PMID:10712197. Abstract and Discussion (Second Functional Domain): CSRD corresponds to neurofibromin residues 543–909 (exons 11–17). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — domain-level conservation prediction highlighting functional relevance of the neurofibromin cysteine/serine-rich domain [residues 543-909, exons 11-17, especially exons 12a, 15, part of 16]). Entities: NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (human neurofibromin), UniProtKB:O01399 (Drosophila melanogaster neurofibromin, GenBank AAB58976.1, NCBIGene:43149 / FBgn0015269, NCBITaxon:7227), MONDO:0018975 (neurofibromatosis type 1); PKA complex/activity mentioned in quote corresponds to GO:0005952/GO:0004691 (not added as a Protein node because no single catalytic subunit is specified). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000044 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 <-> NCBIGene:43149 or UniProtKB:P21359 <-> UniProtKB:O01399; RTX-KG2c: 0 direct edges for NCBIGene:4763 -> MONDO:0018975 because RTX-KG2c conflates NF1 disease under DOID:0111253 (equivalent to OMIM:162200/MESH:D009456/UMLS:C0027831), where 13 edges exist including 3 biolink:gene_associated_with_condition (infores:ncit, infores:diseases, infores:disgenet; n_sources=2 each) and 2 biolink:causes (infores:semmeddb; infores:uniprot citing PMID:10712197). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26); HGNC REST API (HGNC:7765, 2023-01-20), UniProtKB (P21359 Swiss-Prot; O01399 TrEMBL / GenBank AAB58976.1), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

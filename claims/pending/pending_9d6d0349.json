@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "In NF1 patients, the silent substitution K354K and the missense substitutions Y489C, S574T, S574N, R1849Q, and A2420P definitely or presumably cause exon skipping, mostly by altering the terminal nucleotide of an exon within the splice donor.",
@@ -29,5 +45,6 @@
   "knowledge_level": "observation",
   "organism": "human",
   "source_quote": "However, in addition to the nonsense mutations, we identified a silent mutation (K354K) and several missense mutations (Y489C, S574T, S574N, R1849Q, and A2420P) that also cause exon skipping, presumably or definitely (see table 4). Most of these mutations affect the last base of the exon that is part of the splice donor and is usually a guanine (Krawczak et al. 1992).",
-  "notes": "Full text PMC1288164 (HTML). Erratum check: PubMed XML lists no ErratumIn for PMID:10712197. Results (Cryptic Splice Mutations). Table 4 indicates mRNA-confirmed exon skipping for K354K (G1062A, exon 7) and R1849Q (G5546A, exon 29), and predicted exon skipping for Y489C (A1466G), S574T (G1721C), S574N (G1721A), and A2420P (G7258C)."
+  "notes": "Full text PMC1288164 (HTML). Erratum check: PubMed XML lists no ErratumIn for PMID:10712197. Results (Cryptic Splice Mutations). Table 4 indicates mRNA-confirmed exon skipping for K354K (G1062A, exon 7) and R1849Q (G5546A, exon 29), and predicted exon skipping for Y489C (A1466G), S574T (G1721C), S574N (G1721A), and A2420P (G7258C). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — multi-variant exonic splice-donor exon-skipping observation for K354K, Y489C, S574T, S574N, R1849Q, A2420P; no Biolink predicate expresses variant-induced exon skipping). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 -> MONDO:0018975 because RTX-KG2c conflates NF1 disease under DOID:0111253 (equivalent to OMIM:162200/MESH:D009456/UMLS:C0027831), where 13 edges exist including 3 biolink:gene_associated_with_condition (infores:ncit, infores:diseases, infores:disgenet; n_sources=2 each) and 2 biolink:causes (infores:semmeddb; infores:uniprot citing PMID:10712197). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26); HGNC REST API (HGNC:7765, 2023-01-20), UniProtKB (P21359 Swiss-Prot; O01399 TrEMBL / GenBank AAB58976.1), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
