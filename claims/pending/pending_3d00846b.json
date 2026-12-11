@@ -18,19 +18,45 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SPRED1",
+    "subject_id": "UniProtKB:Q7Z699",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q7Z699",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from locally supplied paywalled PDF (Nat Genet 2007 Sep;39(9):1120-1126; published online 2007-08-19; not in PMC; source_date uses Epub date 2007-08-19 per DESIGN.md A3 since print PubDate has no day). Erratum check on PubMed XML: no ErratumIn on PMID:17704776. PDF embedded text layer has Symbol-font glyph corruption (> -> 4, = -> 1/4, < -> o, mu -> m, superscript minus dropped in SPRED1-/- and Spred1-/-); all quotes, variants, and statistics were visually verified against rendered page PNGs (pp. 1120-1124) and flagged for Archie image verification. Results (p. 1121), Fig. 3a (p. 1123; ANOVA P = 5.5 x 10^-4 for pMEK/MEK, P = 1.4 x 10^-3 for pERK/ERK; Tukey post hoc pairwise significant between all three genotypes; n=2 experiments), and Methods Biochemical analysis of melanocytes (p. 1125; 30 ng/ml SCF for 10 min). Strength 2 because n=2 technical/experimental replicates from one patient and one control.",
+  "notes": "Full text read from locally supplied paywalled PDF (Nat Genet 2007 Sep;39(9):1120-1126; published online 2007-08-19; not in PMC; source_date uses Epub date 2007-08-19 per DESIGN.md A3 since print PubDate has no day). Erratum check on PubMed XML: no ErratumIn on PMID:17704776. PDF embedded text layer has Symbol-font glyph corruption (> -> 4, = -> 1/4, < -> o, mu -> m, superscript minus dropped in SPRED1-/- and Spred1-/-); all quotes, variants, and statistics were visually verified against rendered page PNGs (pp. 1120-1124) and flagged for Archie image verification. Results (p. 1121), Fig. 3a (p. 1123; ANOVA P = 5.5 x 10^-4 for pMEK/MEK, P = 1.4 x 10^-3 for pERK/ERK; Tukey post hoc pairwise significant between all three genotypes; n=2 experiments), and Methods Biochemical analysis of melanocytes (p. 1125; 30 ng/ml SCF for 10 min). Strength 2 because n=2 technical/experimental replicates from one patient and one control. | Grounded by Otto (2026-12-10): UniProtKB:Q7Z699 (SPRED1, Swiss-Prot; human gene NCBIGene:161742, HGNC:20249) INHIBITS GO:0070371 (ERK1 and ERK2 cascade; gene-dosage-dependent increase in MEK1/2 and ERK1/2 phosphorylation across SPRED1+/+, SPRED1+/-, and SPRED1-/- melanocytes). Additional entities in text: GO:0007265 (Ras protein signal transduction), GO:0000165 (MAPK cascade), UniProtKB:Q02750 (MAP2K1/MEK1), UniProtKB:P36507 (MAP2K2/MEK2), UniProtKB:P27361 (MAPK3/ERK1), UniProtKB:P28482 (MAPK1/ERK2), HP:0000957 (Cafe-au-lait spot). Context: NCBITaxon:9606 (Homo sapiens), CL:2000000 (epidermal melanocyte), UBERON:0002097 (skin of body), OBI:0001978 (immunoblot assay). RTX-KG2c: 0 edges for UniProtKB:Q7Z699 -> GO:0070371 (and 0 for NCBIGene:161742 -> GO:0070371/GO:0000165). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MP 2026-12-03); HGNC REST API, UniProtKB REST API, Cellosaurus v57.0 (2026-10-22), and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
   "cell_type": "epidermal melanocyte",
   "tissue": "skin",
-  "assay": "immunoblotting of stem cell factor-stimulated melanocyte extracts"
+  "assay": "immunoblotting of stem cell factor-stimulated melanocyte extracts",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:2000000",
+  "tissue_id": "UBERON:0002097",
+  "assay_id": "OBI:0001978"
 }

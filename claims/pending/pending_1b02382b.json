@@ -18,16 +18,39 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SPRED1",
+    "subject_id": "NCBIGene:161742",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Legius syndrome",
+    "object_id": "MONDO:0012669"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0012669",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from locally supplied paywalled PDF (Nat Genet 2007 Sep;39(9):1120-1126; published online 2007-08-19; not in PMC; source_date uses Epub date 2007-08-19 per DESIGN.md A3 since print PubDate has no day). Erratum check on PubMed XML: no ErratumIn on PMID:17704776. PDF embedded text layer has Symbol-font glyph corruption (> -> 4, = -> 1/4, < -> o, mu -> m, superscript minus dropped in SPRED1-/- and Spred1-/-); all quotes, variants, and statistics were visually verified against rendered page PNGs (pp. 1120-1124) and flagged for Archie image verification. Conclusion (p. 1124) and Abstract (p. 1120). Primary source confirming the genetic and pigmentary portion of demoted secondary lead pending_d960e2b2 (formerly C0027, Legius 2021 ref 13).",
-  "organism": "human"
+  "notes": "Full text read from locally supplied paywalled PDF (Nat Genet 2007 Sep;39(9):1120-1126; published online 2007-08-19; not in PMC; source_date uses Epub date 2007-08-19 per DESIGN.md A3 since print PubDate has no day). Erratum check on PubMed XML: no ErratumIn on PMID:17704776. PDF embedded text layer has Symbol-font glyph corruption (> -> 4, = -> 1/4, < -> o, mu -> m, superscript minus dropped in SPRED1-/- and Spred1-/-); all quotes, variants, and statistics were visually verified against rendered page PNGs (pp. 1120-1124) and flagged for Archie image verification. Conclusion (p. 1124) and Abstract (p. 1120). Primary source confirming the genetic and pigmentary portion of demoted secondary lead pending_d960e2b2 (formerly C0027, Legius 2021 ref 13). | Grounded by Otto (2026-12-10): NCBIGene:161742 (SPRED1, HGNC:20249) GENE_ASSOCIATED_WITH_CONDITION MONDO:0012669 (Legius syndrome / NF1-like syndrome; gene-level predicate used rather than CAUSES which requires a Mutation CURIE). Additional phenotypes/conditions in text: HP:0000957 (Cafe-au-lait spot), HP:0000997 (Axillary freckling), HP:0000256 (Macrocephaly), HP:0000006 (Autosomal dominant inheritance), MONDO:0018997 (Noonan syndrome). Context: NCBITaxon:9606 (Homo sapiens). RTX-KG2c: 2 existing biolink:gene_associated_with_condition edges for NCBIGene:161742 -> MONDO:0012669 (n_sources=2 each; PMIDs include 24219368, 31213978, 23875798, 34175492, 35713653, 21649642). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MP 2026-12-03); HGNC REST API, UniProtKB REST API, Cellosaurus v57.0 (2026-10-22), and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606"
 }

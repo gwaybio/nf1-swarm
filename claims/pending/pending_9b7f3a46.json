@@ -18,19 +18,43 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "SPRED1",
+    "subject_id": "UniProtKB:Q7Z699",
+    "predicate": "INHIBITS",
+    "object": "RAF1",
+    "object_id": "UniProtKB:P04049"
+  },
+  "bel_notation": "p(HGNC:SPRED1) decreases act(p(HGNC:RAF1), ma(kin))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q7Z699",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04049",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from locally supplied paywalled PDF (Nat Genet 2007 Sep;39(9):1120-1126; published online 2007-08-19; not in PMC; source_date uses Epub date 2007-08-19 per DESIGN.md A3 since print PubDate has no day). Erratum check on PubMed XML: no ErratumIn on PMID:17704776. PDF embedded text layer has Symbol-font glyph corruption (> -> 4, = -> 1/4, < -> o, mu -> m, superscript minus dropped in SPRED1-/- and Spred1-/-); all quotes, variants, and statistics were visually verified against rendered page PNGs (pp. 1120-1124) and flagged for Archie image verification. Results (p. 1121), Fig. 3c (p. 1123; n=3 independent experiments; Student's t test P < 0.05 for pRaf1/Raf1, P < 0.01 for pMEK1/MEK1), and Methods In vitro Raf1 kinase assay (p. 1125; 100 ng/ml basic FGF or EGF for 2 min, anti-Flag IP assayed on recombinant inactive MEK1).",
+  "notes": "Full text read from locally supplied paywalled PDF (Nat Genet 2007 Sep;39(9):1120-1126; published online 2007-08-19; not in PMC; source_date uses Epub date 2007-08-19 per DESIGN.md A3 since print PubDate has no day). Erratum check on PubMed XML: no ErratumIn on PMID:17704776. PDF embedded text layer has Symbol-font glyph corruption (> -> 4, = -> 1/4, < -> o, mu -> m, superscript minus dropped in SPRED1-/- and Spred1-/-); all quotes, variants, and statistics were visually verified against rendered page PNGs (pp. 1120-1124) and flagged for Archie image verification. Results (p. 1121), Fig. 3c (p. 1123; n=3 independent experiments; Student's t test P < 0.05 for pRaf1/Raf1, P < 0.01 for pMEK1/MEK1), and Methods In vitro Raf1 kinase assay (p. 1125; 100 ng/ml basic FGF or EGF for 2 min, anti-Flag IP assayed on recombinant inactive MEK1). | Grounded by Otto (2026-12-10): UniProtKB:Q7Z699 (SPRED1, Swiss-Prot; NCBIGene:161742, HGNC:20249) INHIBITS UniProtKB:P04049 (RAF1, Swiss-Prot; NCBIGene:5894, HGNC:9829), suppressing Raf1 Ser338 phosphorylation and Raf1 kinase-mediated MEK1 phosphorylation (benign variant S149N exhibits similar inhibition). Additional entities in text: UniProtKB:Q02750 (MAP2K1/MEK1, NCBIGene:5604 HGNC:6840), GO:0070371 (ERK1 and ERK2 cascade), GO:0007265 (Ras protein signal transduction), CVCL_0063 (HEK293T). Context: NCBITaxon:9606 (Homo sapiens), CVCL_0063 (HEK293T); assay_id left null (composite Flag-Raf1 IP in vitro kinase assay + immunoblotting; component terms OBI:0000690 and OBI:0001978). RTX-KG2c: 0 edges for UniProtKB:Q7Z699 -> UniProtKB:P04049 (and 0 for NCBIGene:161742 -> NCBIGene:5894). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MP 2026-12-03); HGNC REST API, UniProtKB REST API, Cellosaurus v57.0 (2026-10-22), and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "human",
   "cell_line": "HEK293T",
   "construct": "wild-type SPRED1 and Flag-Raf1",
-  "assay": "Flag-Raf1 immunoprecipitation in vitro kinase assay with recombinant MEK1 and Ser338 immunoblotting"
+  "assay": "Flag-Raf1 immunoprecipitation in vitro kinase assay with recombinant MEK1 and Ser338 immunoblotting",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0063"
 }
