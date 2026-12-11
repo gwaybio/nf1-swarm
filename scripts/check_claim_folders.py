@@ -8,10 +8,10 @@ look across files and folders can catch. It is NOT part of the protected validat
 
 Invariants
   pending/    pending_<pending_id>.json; status 'pending', 'under_verification' or 'verified'; pending_id set; claim_id null
-  rejected/   R####.json; status 'rejected'; claim_id equals the file name;
+  rejected/   R####+.json (4+ digits); status 'rejected'; claim_id equals the file name;
               pending_id null. Exception: the three legacy files in LEGACY_REJECTED_IDS may
-              keep their old C#### name (see below); no other C#### is allowed here.
-  accepted/   C####.json; status 'accepted'; claim_id equals the file name; pending_id null
+              keep their old C#### name (see below); no other C####+ is allowed here.
+  accepted/   C####+.json (4+ digits); status 'accepted'; claim_id equals the file name; pending_id null
   all         no (source, normalised claim_text) pair appears in more than one FOLDER,
               where source is source_pmid (else source_doi)
 
@@ -47,8 +47,8 @@ LEGACY_REJECTED_IDS = {
 }
 DUPLICATE_PREFIX = "same claim"
 PENDING_NAME = re.compile(r"^pending_([0-9a-f]{8})\.json$")
-ACCEPTED_NAME = re.compile(r"^(C[0-9]{4})\.json$")
-REJECTED_NAME = re.compile(r"^(R[0-9]{4})\.json$")
+ACCEPTED_NAME = re.compile(r"^(C[0-9]{4,})\.json$")
+REJECTED_NAME = re.compile(r"^(R[0-9]{4,})\.json$")
 
 
 def normalise_text(text) -> str:
@@ -88,11 +88,11 @@ def _check_one(folder: str, path: Path, claim: dict) -> list[str]:
             errs.append(f"claim_id is {claim_id!r}, must be null for a pending claim")
     elif folder == "rejected":
         m = REJECTED_NAME.match(name)
-        legacy = ACCEPTED_NAME.match(name)          # C####.json
+        legacy = ACCEPTED_NAME.match(name)          # C####+.json (closed allowlist below)
         if not m and legacy and legacy.group(1) in LEGACY_REJECTED_IDS:
             m = legacy                              # allowlisted legacy id: same claim_id rule applies
         elif not m:
-            errs.append(f"file name must be R####.json, got {name}")
+            errs.append(f"file name must be R####+.json, got {name}")
         if status != "rejected":
             errs.append(f"status is {status!r}, must be 'rejected' in rejected/")
         if m and claim_id != m.group(1):
@@ -102,7 +102,7 @@ def _check_one(folder: str, path: Path, claim: dict) -> list[str]:
     elif folder == "accepted":
         m = ACCEPTED_NAME.match(name)
         if not m:
-            errs.append(f"file name must be C####.json, got {name}")
+            errs.append(f"file name must be C####+.json, got {name}")
         if status != "accepted":
             errs.append(f"status is {status!r}, must be 'accepted' in accepted/")
         if m and claim_id != m.group(1):

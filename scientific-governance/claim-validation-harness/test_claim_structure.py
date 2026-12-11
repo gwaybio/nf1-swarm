@@ -511,3 +511,44 @@ def test_a_claim_with_both_sources_null_fails_the_schema(tmp_path):
     assert not ok and any(m.startswith("Schema:") for m in msgs)
     assert not run({k: v for k, v in ACCEPTED.items() if k not in ("source_pmid", "source_doi")}, tmp_path)[0]
     assert not run({**copy.deepcopy(ACCEPTED), "source_pmid": None}, tmp_path)[0]       # a null is not a source
+
+
+# ===================================================================== sequential claim IDs (4+ digits, issue #480)
+@pytest.mark.parametrize("cid", ["C0001", "C9999", "C10000", "C1234567"])
+def test_accepted_claim_id_allows_four_or_more_digits(cid, tmp_path):
+    ok, msgs = run({**copy.deepcopy(ACCEPTED), "claim_id": cid}, tmp_path)
+    assert ok, msgs
+
+
+@pytest.mark.parametrize("rid", ["R0001", "R9999", "R10000", "R1234567"])
+def test_rejected_claim_id_allows_four_or_more_digits(rid, tmp_path):
+    c = {**rejected_claim(REJECTED_EVENT), "claim_id": rid}
+    ok, msgs = run(c, tmp_path)
+    assert ok, msgs
+
+
+@pytest.mark.parametrize("rid", ["R0001", "R9999", "R10000", "R1234567"])
+def test_resurrected_from_allows_four_or_more_digits(rid, tmp_path):
+    c = {**copy.deepcopy(ACCEPTED), "claim_id": "C10000", "resurrected_from": rid}
+    ok, msgs = run(c, tmp_path)
+    assert ok, msgs
+
+
+@pytest.mark.parametrize("bad_cid", ["C001", "C999", "R0001", "C10000\n", "C1000a"])
+def test_accepted_claim_rejects_short_or_malformed_claim_id(bad_cid, tmp_path):
+    ok, msgs = run({**copy.deepcopy(ACCEPTED), "claim_id": bad_cid}, tmp_path)
+    assert not ok, (bad_cid, msgs)
+
+
+@pytest.mark.parametrize("bad_rid", ["R001", "R123", "C001", "R10000\n", "R1000a"])
+def test_rejected_claim_rejects_short_or_malformed_claim_id(bad_rid, tmp_path):
+    c = {**rejected_claim(REJECTED_EVENT), "claim_id": bad_rid}
+    ok, msgs = run(c, tmp_path)
+    assert not ok, (bad_rid, msgs)
+
+
+@pytest.mark.parametrize("bad_res", ["R001", "R123", "C10000", "R10000\n"])
+def test_resurrected_from_rejects_short_or_malformed_id(bad_res, tmp_path):
+    c = {**copy.deepcopy(ACCEPTED), "resurrected_from": bad_res}
+    ok, msgs = run(c, tmp_path)
+    assert not ok, (bad_res, msgs)

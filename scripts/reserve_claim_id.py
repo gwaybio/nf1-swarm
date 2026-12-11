@@ -62,6 +62,13 @@ def pending_filename(pending_id: str) -> Path:
     return PENDING_DIR / f"{_PENDING_PREFIX}{pending_id}.json"
 
 
+def format_claim_id(prefix: str, value: int) -> str:
+    """Format a positive integer counter value as '<prefix><4+ zero-padded digits>'."""
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ValueError(f"Counter value must be a positive integer, got {value!r}")
+    return f"{prefix}{value:04d}"
+
+
 def _next_neo4j_counter(session: Session, counter_name: str, prefix: str) -> str:
     """Atomically increment a Neo4j counter and return the formatted ID."""
     result = session.run(
@@ -69,10 +76,9 @@ def _next_neo4j_counter(session: Session, counter_name: str, prefix: str) -> str
         MATCH (c:Counter {name: $name})
         CALL apoc.lock.nodes([c])
         SET c.value = c.value + 1
-        RETURN $prefix + right('0000' + toString(c.value), 4) AS id
+        RETURN c.value AS value
         """,
         name=counter_name,
-        prefix=prefix,
     )
     record = result.single()
     if record is None:
@@ -80,7 +86,7 @@ def _next_neo4j_counter(session: Session, counter_name: str, prefix: str) -> str
             f"Counter '{counter_name}' not found in Neo4j. "
             "Run bootstrap.py to initialise the counters."
         )
-    return record["id"]
+    return format_claim_id(prefix, record["value"])
 
 
 # ── Claim lifecycle ───────────────────────────────────────────────────────────

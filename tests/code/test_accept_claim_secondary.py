@@ -17,18 +17,19 @@ _SPEC.loader.exec_module(rci)
 
 
 class FakeSession:
-    """Stands in for a neo4j Session: hands out C0042 and records every counter request."""
+    """Stands in for a neo4j Session: returns counter value 42 and records every counter request."""
 
-    def __init__(self):
+    def __init__(self, value=42):
+        self.value = value
         self.calls = []
 
     def run(self, query, **params):
         self.calls.append(params)
-        outer = self
+        val = self.value
 
         class Result:
             def single(self_inner):
-                return {"id": "C0042"}
+                return {"value": val}
         return Result()
 
 
