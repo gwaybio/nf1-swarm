@@ -18,19 +18,47 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008219",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC2704746 HTML (Mol Cell Biol 2009 Jul;29(14):3964-3974; Epub 2009-05-04). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:19414599. Results Fig. 5C (legend reports P < 0.05 for apoptosis plus necrosis increase): split from dual-cell-line sentence for single-cell-line context (companion claim for S805).",
+  "notes": "Full text read from PMC2704746 HTML (Mol Cell Biol 2009 Jul;29(14):3964-3974; Epub 2009-05-04). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:19414599. Results Fig. 5C (legend reports P < 0.05 for apoptosis plus necrosis increase): split from dual-cell-line sentence for single-cell-line context (companion claim for S805). | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7) \u2014 cellular death phenotype (>2.5-fold increase in apoptosis plus necrosis) following NF1-GRD retroviral expression in human 94.3 MPNST cells; ACTIVATES is restricted to protein/pathway enzymatic activity rather than composite cell death rates. Entities: UniProtKB:P21359 (NF1_HUMAN neurofibromin), NCBIGene:4763 (human NF1; HGNC:7765), GO:0008219 (cell death), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003759 (cell death assay); cell_line_id left null (paper labels line '94.3' without 'sNF94.3' prefix; Cellosaurus CVCL_K164 unconfirmed alias); ECO:0000178 verified. RTX-KG2c: NCBIGene:4763 -> MONDO:0017827 has 11 edges (PMID:19414599 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, MONDO 2026-12-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), PubChem, ChEMBL, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "94.3",
   "construct": "NF1-GRD retrovirus",
-  "assay": "Cell death assay (apoptosis plus necrosis) at 48 h post-infection"
+  "assay": "Cell death assay (apoptosis plus necrosis) at 48 h post-infection",
+  "assay_id": "OBI:0003759"
 }

@@ -18,19 +18,57 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:56044",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P63321",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC2704746 HTML (Mol Cell Biol 2009 Jul;29(14):3964-3974; Epub 2009-05-04). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:19414599. Results Fig. 2A-B: 2 uM anti-RalA siRNA reduced RalA expression to ~30% of basal levels within 48-72 h (no effect on beta-actin); proliferation was significantly reduced on days 2 and 3 (P < 0.001) and returned to pre-siRNA levels on day 4 upon partial abrogation of Ral silencing.",
+  "notes": "Full text read from PMC2704746 HTML (Mol Cell Biol 2009 Jul;29(14):3964-3974; Epub 2009-05-04). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:19414599. Results Fig. 2A-B: 2 uM anti-RalA siRNA reduced RalA expression to ~30% of basal levels within 48-72 h (no effect on beta-actin); proliferation was significantly reduced on days 2 and 3 (P < 0.001) and returned to pre-siRNA levels on day 4 upon partial abrogation of Ral silencing. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7) \u2014 siRNA knockdown cellular proliferation phenotype in mouse 35-1-2 MPNST cells (48-72 h, P < 0.001); no Biolink predicate in edge_constraints.yaml models genetic silencing reducing cell-line proliferation rate. Entities: NCBIGene:56044 (mouse Rala), UniProtKB:P63321 (RALA_MOUSE), GO:0008283 (cell population proliferation), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53). Context: organism_id=NCBITaxon:10090 (Mus musculus), assay_id=OBI:0000891 (cell proliferation assay); cell_line_id left null (35-1-2 not in Cellosaurus v57.0); genotype_id left null (compound Nf1-/-;p53-/-); ECO:0000178 verified. RTX-KG2c: NCBIGene:56044 -> MONDO:0017827 has 0 edges (PMID:19414599 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, MONDO 2026-12-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), PubChem, ChEMBL, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "35-1-2",
   "genotype": "Nf1-/-;p53-/-",
-  "assay": "WST-1 cell proliferation assay following Ral-siRNA electroporation"
+  "assay": "WST-1 cell proliferation assay following Ral-siRNA electroporation",
+  "assay_id": "OBI:0000891"
 }

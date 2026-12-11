@@ -18,18 +18,50 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016477",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC2704746 HTML (Mol Cell Biol 2009 Jul;29(14):3964-3974; Epub 2009-05-04). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:19414599. Results Fig. 4B: Fig. 4B legend reports P < 0.05 for both proliferation and invasiveness reduction at 48 h post-infection.",
+  "notes": "Full text read from PMC2704746 HTML (Mol Cell Biol 2009 Jul;29(14):3964-3974; Epub 2009-05-04). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:19414599. Results Fig. 4B: Fig. 4B legend reports P < 0.05 for both proliferation and invasiveness reduction at 48 h post-infection. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7) \u2014 dual cellular phenotype outcomes (reduced proliferation and significantly reduced Matrigel invasiveness at MOI 1, 48 h) upon NF1-GRD retroviral expression in human 94.3 MPNST cells. Entities: UniProtKB:P21359 (NF1_HUMAN neurofibromin), NCBIGene:4763 (human NF1; HGNC:7765), GO:0008283 (cell population proliferation), GO:0016477 (cell migration), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens); cell_line_id left null (paper labels line '94.3' without 'sNF94.3' prefix; Cellosaurus CVCL_K164 unconfirmed alias); assay_id left null (composite WST-1 proliferation + Matrigel invasion); ECO:0000178 verified. RTX-KG2c: NCBIGene:4763 -> MONDO:0017827 has 11 edges (PMID:19414599 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, MONDO 2026-12-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), PubChem, ChEMBL, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "94.3",
   "construct": "NF1-GRD retrovirus",
   "assay": "WST-1 cell proliferation assay and Matrigel transwell cell invasion assay"

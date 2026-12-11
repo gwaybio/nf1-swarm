@@ -18,18 +18,60 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P63321",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:56044",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0032484",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC2704746 HTML (Mol Cell Biol 2009 Jul;29(14):3964-3974; Epub 2009-05-04). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:19414599. Results Fig. 1B: RalA-GTP elevated in all 5 mouse MPNST lines (6IE4, 37-3-18, 35-1-2, 38-2-18, 32-5-24-12) relative to SW10 under 10% FBS growth conditions. cell_line omitted because finding spans a 5-line panel.",
+  "notes": "Full text read from PMC2704746 HTML (Mol Cell Biol 2009 Jul;29(14):3964-3974; Epub 2009-05-04). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:19414599. Results Fig. 1B: RalA-GTP elevated in all 5 mouse MPNST lines (6IE4, 37-3-18, 35-1-2, 38-2-18, 32-5-24-12) relative to SW10 under 10% FBS growth conditions. cell_line omitted because finding spans a 5-line panel. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7) \u2014 comparative activation panel showing consistent RalA-GTP overactivation across all 5 mouse Nf1-/-;p53-/- MPNST lines vs SW10 Schwann cells despite Ras overactivation in only 2/5 lines; no Biolink predicate in edge_constraints.yaml models comparative protein activation state in tumor cell lines vs control. Entities: UniProtKB:P63321 (RALA_MOUSE Ras-related protein Ral-A), NCBIGene:56044 (mouse Rala; MGI:1927243), GO:0032484 (Ral protein signal transduction), GO:0007265 (Ras protein signal transduction), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53). Context: organism_id=NCBITaxon:10090 (Mus musculus); genotype_id left null (compound Nf1-/-;p53-/-); assay_id left null (composite Ral-GTP pulldown + Western blot); ECO:0000178 verified. RTX-KG2c: NCBIGene:56044 -> MONDO:0017827 has 0 edges (human ortholog NCBIGene:5898 -> MONDO:0017827 also 0 edges; PMID:19414599 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, MONDO 2026-12-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), PubChem, ChEMBL, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "genotype": "Nf1-/-;p53-/-",
   "assay": "Ral-GTP affinity pulldown assay (RalBP1-agarose) and Western blot for RalA"
 }

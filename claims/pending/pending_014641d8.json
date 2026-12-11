@@ -18,18 +18,45 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P11233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5898",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0032484",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC2704746 HTML (Mol Cell Biol 2009 Jul;29(14):3964-3974; Epub 2009-05-04). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:19414599. Results Fig. 4A (top right panel): ex vivo lysates from 3 human MPNST tumor tissue specimens (HuMPNST-1, -2, -3) compared with primary human nontransformed Schwann cells (HuSch).",
+  "notes": "Full text read from PMC2704746 HTML (Mol Cell Biol 2009 Jul;29(14):3964-3974; Epub 2009-05-04). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:19414599. Results Fig. 4A (top right panel): ex vivo lysates from 3 human MPNST tumor tissue specimens (HuMPNST-1, -2, -3) compared with primary human nontransformed Schwann cells (HuSch). | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7) \u2014 ex vivo biochemical observation of RalA overactivation in 3 human MPNST tumor tissue lysates (HuMPNST-1, -2, -3) compared to primary human nontransformed Schwann cells; no Biolink predicate in edge_constraints.yaml represents protein overactivation in tumor tissue lysates. Entities: UniProtKB:P11233 (RALA_HUMAN Ras-related protein Ral-A), NCBIGene:5898 (human RALA; HGNC:9839), GO:0032484 (Ral protein signal transduction), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (UBERON has no tumor terms; tumor identity belongs to MONDO:0017827 per SKILL.md 5b); assay_id left null (composite Ral-GTP pulldown + Western blot); ECO:0000181 verified. RTX-KG2c: UniProtKB:P11233 -> MONDO:0017827 and NCBIGene:5898 -> MONDO:0017827 have 0 edges. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, MONDO 2026-12-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), PubChem, ChEMBL, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "Ral-GTP affinity pulldown assay (RalBP1-agarose) and Western blot for RalA"
 }
