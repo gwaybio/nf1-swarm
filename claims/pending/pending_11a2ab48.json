@@ -18,18 +18,42 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis, familial spinal",
+    "subject_id": "MONDO:0008078",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Symmetric spinal nerve root neurofibromas",
+    "object_id": "HP:0006851"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0006851",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1050889 scanned page PNGs (J Med Genet 1997;34(3):184-187; PMC XML contains abstract only because publisher disallows XML full-text download). Erratum check on PubMed XML (2026-12-11): no ErratumIn on PMID:9132486. Single Finnish three-generation family with 7 affected members (4 adults I.2, II.2, II.3, II.5 who underwent brain and spine MRI on a Siemens Magnetom 1.0T, and 3 young children III.1, III.3, III.4 aged 3 months to 2 years 1 month who did not undergo MRI). All four adults showed symmetrically distributed extradural intraspinal neurofibromas across cervical, thoracic, and lumbar spine; patient II.3 had histopathologically verified typical neurofibromas (C5-C7) and patient II.2 had histopathologically verified typical plexiform neurofibromas (C7-C8). Strength 2 for a single-family clinical report (n=4 adults).",
+  "notes": "Full text read from PMC1050889 scanned page PNGs (J Med Genet 1997;34(3):184-187; PMC XML contains abstract only because publisher disallows XML full-text download). Erratum check on PubMed XML (2026-12-11): no ErratumIn on PMID:9132486. Single Finnish three-generation family with 7 affected members (4 adults I.2, II.2, II.3, II.5 who underwent brain and spine MRI on a Siemens Magnetom 1.0T, and 3 young children III.1, III.3, III.4 aged 3 months to 2 years 1 month who did not undergo MRI). All four adults showed symmetrically distributed extradural intraspinal neurofibromas across cervical, thoracic, and lumbar spine; patient II.3 had histopathologically verified typical neurofibromas (C5-C7) and patient II.2 had histopathologically verified typical plexiform neurofibromas (C7-C8). Strength 2 for a single-family clinical report (n=4 adults). | Grounded by Otto on 2026-12-11: semantic_triple MONDO:0008078 (neurofibromatosis, familial spinal; xrefs OMIM:162210, DOID:0070482) HAS_PHENOTYPE (biolink:has_phenotype) HP:0006851 (Symmetric spinal nerve root neurofibromas; exact HPO match for multiple neurofibromas symmetrically affecting all spinal nerve roots). Related contextual terms kept in notes per dual-encoding rule: HP:0009735 (Spinal neurofibroma), MONDO:0001789 (neurofibroma of spinal cord), MONDO:0003304 (plexiform neurofibroma; verified in patient II.2), MONDO:0016755 (neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0009623 (spinal nerve root); assay_id left null (compound assay combining 1.0T spinal MRI [OBI:0002985] and histopathological examination — no single OBI term covers both); evidence_type ECO:0000180 verified. RTX-KG2c check: MONDO:0008078 -> HP:0006851 returned 0 direct edges (Babel 2026jul22 does not conflate MONDO:0008078 with OMIM:162210); via xref OMIM:162210, OMIM:162210 -> HP:0006851 has 1 biolink:manifestation_of edge (n_sources=2, 0 PMIDs) and OMIM:162210 -> HP:0009735 has 1 biolink:manifestation_of edge (n_sources=2, 0 PMIDs); PMID:9132486 not listed. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, HGNC:7773, accessed 2026-12-11); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
   "tissue": "spinal nerve root",
-  "assay": "spinal magnetic resonance imaging (1.0T) and histopathological examination"
+  "assay": "spinal magnetic resonance imaging (1.0T) and histopathological examination",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0009623"
 }

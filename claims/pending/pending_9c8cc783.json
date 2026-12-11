@@ -18,17 +18,41 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF2",
+    "subject_id": "NCBIGene:4771",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis, familial spinal",
+    "object_id": "MONDO:0008078",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1050889 scanned page PNGs (J Med Genet 1997;34(3):184-187; PMC XML contains abstract only because publisher disallows XML full-text download). Erratum check on PubMed XML (2026-12-11): no ErratumIn on PMID:9132486. Results (p. 186) and Methods (p. 184). Three 22q12 markers assayed from blood leucocyte DNA: NF2CA-3, D22S280, and D22S281. Two-point LOD scores computed with MLINK v5.1 (LINKAGE package; NF2 gene frequency 0.0002, penetrance 95%). Negative linkage result (formal exclusion of NF2 linkage at LOD < -2.0 in this pedigree). Strength 2 for single-family study.",
+  "notes": "Full text read from PMC1050889 scanned page PNGs (J Med Genet 1997;34(3):184-187; PMC XML contains abstract only because publisher disallows XML full-text download). Erratum check on PubMed XML (2026-12-11): no ErratumIn on PMID:9132486. Results (p. 186) and Methods (p. 184). Three 22q12 markers assayed from blood leucocyte DNA: NF2CA-3, D22S280, and D22S281. Two-point LOD scores computed with MLINK v5.1 (LINKAGE package; NF2 gene frequency 0.0002, penetrance 95%). Negative linkage result (formal exclusion of NF2 linkage at LOD < -2.0 in this pedigree). Strength 2 for single-family study. | Grounded by Otto on 2026-12-11: semantic_triple NCBIGene:4771 (NF2, HGNC:7773) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition, result_polarity=negative) MONDO:0008078 (neurofibromatosis, familial spinal; xrefs OMIM:162210, DOID:0070482). Formal directional exclusion of linkage to the 22q12 NF2 locus (intragenic NF2CA-3 plus flanking D22S280 and D22S281) at LOD=-4.941 (theta=0, well below the LOD <= -2.0 exclusion threshold) in this pedigree; gene- and disease-level granularity is exact. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (OBI has no term for two-point DNA linkage analysis / MLINK); evidence_type ECO:0000180 verified. RTX-KG2c check: NCBIGene:4771 -> MONDO:0008078 and NCBIGene:4771 -> OMIM:162210 both returned 0 edges; PMID:9132486 not listed. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, HGNC:7773, accessed 2026-12-11); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
-  "assay": "two-point DNA linkage analysis (MLINK)"
+  "assay": "two-point DNA linkage analysis (MLINK)",
+  "organism_id": "NCBITaxon:9606"
 }

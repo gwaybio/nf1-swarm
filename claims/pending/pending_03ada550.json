@@ -18,17 +18,59 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007039",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000997",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1050889 scanned page PNGs (J Med Genet 1997;34(3):184-187; PMC XML contains abstract only because publisher disallows XML full-text download). Erratum check on PubMed XML (2026-12-11): no ErratumIn on PMID:9132486. Abstract (p. 184) and Results (pp. 184-186). Caveats noted in text vs Table 1: (1) patient I.2 had freckles in both axillary and inguinal regions in Results (p. 185); (2) patient II.3 had an abnormal brain MRI showing a 5 mm right frontal lobe tumour and a suspected cerebral peduncle hamartoma (Results p. 185, Discussion p. 186), plus mild macrocephaly (also slight macrocephaly and iris pigmented naevi in II.2); (3) possible dermal neurofibromas in II.5 and II.3 were not biopsied; (4) Table 1 reports denominators of 6 rather than 7 for clinical/ocular features (likely omitting 3-month-old III.4) and lists pooled freckles as 17% (1/6) instead of 9% (1/11). Strength 2 for single-family case series.",
+  "notes": "Full text read from PMC1050889 scanned page PNGs (J Med Genet 1997;34(3):184-187; PMC XML contains abstract only because publisher disallows XML full-text download). Erratum check on PubMed XML (2026-12-11): no ErratumIn on PMID:9132486. Abstract (p. 184) and Results (pp. 184-186). Caveats noted in text vs Table 1: (1) patient I.2 had freckles in both axillary and inguinal regions in Results (p. 185); (2) patient II.3 had an abnormal brain MRI showing a 5 mm right frontal lobe tumour and a suspected cerebral peduncle hamartoma (Results p. 185, Discussion p. 186), plus mild macrocephaly (also slight macrocephaly and iris pigmented naevi in II.2); (3) possible dermal neurofibromas in II.5 and II.3 were not biopsied; (4) Table 1 reports denominators of 6 rather than 7 for clinical/ocular features (likely omitting 3-month-old III.4) and lists pooled freckles as 17% (1/6) instead of 9% (1/11). Strength 2 for single-family case series. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null, DESIGN.md A7 — multi-phenotype, mixed-polarity clinical profile combining present features [cafe-au-lait macules, axillary freckling, possible dermal neurofibromas] and absent features [iris Lisch nodules, other classical signs of NF1 and NF2] in a single pedigree; no single Biolink predicate in edge_constraints.yaml v2.2 fits). Entities: MONDO:0008078 (neurofibromatosis, familial spinal; xrefs OMIM:162210, DOID:0070482), MONDO:0018975 (neurofibromatosis type 1), MONDO:0007039 (NF2-related schwannomatosis / neurofibromatosis type 2), MONDO:0016755 (neurofibroma; canonical in SRI Node Normalizer — HP has no dedicated dermal neurofibroma term, HP:0001067 normalizes to MONDO:0016755, UMLS:C0346057 is Cutaneous neurofibroma), HP:0000957 (Cafe-au-lait spot), HP:0000997 (Axillary freckling), HP:0009737 (Lisch nodules). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (compound assay combining clinical examination [OBI:0002441 physical examination] and ophthalmological examination — no single OBI term covers both); evidence_type ECO:0000180 verified. RTX-KG2c check: MONDO:0008078 and OMIM:162210 -> HP:0000957, HP:0000997, HP:0009737 each returned 0 direct edges; PMID:9132486 not listed. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, HGNC:7773, accessed 2026-12-11); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
-  "assay": "clinical examination and ophthalmological examination"
+  "assay": "clinical examination and ophthalmological examination",
+  "organism_id": "NCBITaxon:9606"
 }

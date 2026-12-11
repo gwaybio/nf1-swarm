@@ -18,17 +18,40 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis, familial spinal",
+    "object_id": "MONDO:0008078"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1050889 scanned page PNGs (J Med Genet 1997;34(3):184-187; PMC XML contains abstract only because publisher disallows XML full-text download). Erratum check on PubMed XML (2026-12-11): no ErratumIn on PMID:9132486. Results (p. 186) and Table 2 (p. 186). Five 17q11.2 markers assayed from blood leucocyte DNA: pHHH202/RsaI (D17S33; Zmax=0.882), EVI-20 (Zmax=0.882), IVS27AC28.4 (Zmax=1.763), IVS38GT53.0 (Zmax=0.882), and pEW206/MspI (D17S57; Zmax=0.882), all at θm=θf=0. Two-point LOD scores computed with MLINK v5.1 (LINKAGE package; NF1 gene frequency 0.003, penetrance 95%). Note that Zmax=1.763 in a single pedigree is suggestive rather than independently exceeding the Z>=3.0 threshold; strength 2.",
+  "notes": "Full text read from PMC1050889 scanned page PNGs (J Med Genet 1997;34(3):184-187; PMC XML contains abstract only because publisher disallows XML full-text download). Erratum check on PubMed XML (2026-12-11): no ErratumIn on PMID:9132486. Results (p. 186) and Table 2 (p. 186). Five 17q11.2 markers assayed from blood leucocyte DNA: pHHH202/RsaI (D17S33; Zmax=0.882), EVI-20 (Zmax=0.882), IVS27AC28.4 (Zmax=1.763), IVS38GT53.0 (Zmax=0.882), and pEW206/MspI (D17S57; Zmax=0.882), all at θm=θf=0. Two-point LOD scores computed with MLINK v5.1 (LINKAGE package; NF1 gene frequency 0.003, penetrance 95%). Note that Zmax=1.763 in a single pedigree is suggestive rather than independently exceeding the Z>=3.0 threshold; strength 2. | Grounded by Otto on 2026-12-11: semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0008078 (neurofibromatosis, familial spinal; xrefs OMIM:162210, DOID:0070482). Peak two-point LOD=1.763 at theta=0 was observed at intragenic NF1 microsatellite marker IVS27AC28.4 (with intragenic EVI-20 and IVS38GT53.0 and flanking D17S33/D17S57 each at Zmax=0.882, theta=0; suggestive single-family linkage reflected in evidence_strength=2). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (OBI has no term for two-point DNA linkage analysis / MLINK); evidence_type ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0008078 returned 0 direct edges (Babel 2026jul22 does not conflate MONDO:0008078 with OMIM:162210); via xref OMIM:162210, NCBIGene:4763 -> OMIM:162210 has 3 edges including biolink:gene_associated_with_condition (n_sources=2, PMID:11704931) and biolink:causes (n_sources=2, PMID:11704931); PMID:9132486 not listed. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, HGNC:7773, accessed 2026-12-11); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
-  "assay": "two-point DNA linkage analysis (MLINK)"
+  "assay": "two-point DNA linkage analysis (MLINK)",
+  "organism_id": "NCBITaxon:9606"
 }

@@ -18,18 +18,43 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Spinal neurofibroma",
+    "object_id": "HP:0009735"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009735",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1050889 scanned page PNGs (J Med Genet 1997;34(3):184-187; PMC XML contains abstract only because publisher disallows XML full-text download). Erratum check on PubMed XML (2026-12-11): no ErratumIn on PMID:9132486. Discussion (p. 186, right column). Preliminary cohort observation from the authors' own group ('Leisti et al, in preparation'; E-L Leisti and J Leisti are co-authors of PMID:9132486). Full cohort ascertainment and MRI protocol for this 42-patient adult NF1 series are not detailed in this paper, so assigned conservative evidence_strength 2.",
+  "notes": "Full text read from PMC1050889 scanned page PNGs (J Med Genet 1997;34(3):184-187; PMC XML contains abstract only because publisher disallows XML full-text download). Erratum check on PubMed XML (2026-12-11): no ErratumIn on PMID:9132486. Discussion (p. 186, right column). Preliminary cohort observation from the authors' own group ('Leisti et al, in preparation'; E-L Leisti and J Leisti are co-authors of PMID:9132486). Full cohort ascertainment and MRI protocol for this 42-patient adult NF1 series are not detailed in this paper, so assigned conservative evidence_strength 2. | Grounded by Otto on 2026-12-11: semantic_triple MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE (biolink:has_phenotype) HP:0009735 (Spinal neurofibroma; detected by spinal MRI in 16/42 [38%] adult NF1 patients in the authors' unpublished cohort). Additional contextual entities kept in notes per dual-encoding rule: HP:0100698 (Subcutaneous neurofibroma; extensive in the 2 patients with pan-spinal neurofibromas), MONDO:0001789 (neurofibroma of spinal cord), MONDO:0016755 (neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001130 (vertebral column; exact UBERON synonym 'spine'), assay_id=OBI:0002985 (magnetic resonance imaging assay); evidence_type ECO:0000180 verified. RTX-KG2c check: MONDO:0018975 -> HP:0009735 and DOID:0111253/OMIM:162200 -> HP:0009735 returned 0 direct edges (MONDO:0018975 -> MONDO:0001789 also 0 edges); at gene level, NCBIGene:4763 -> HP:0009735 has 2 biolink:gene_associated_with_condition edges (n_sources=2 each, 0 PMIDs); PMID:9132486 not listed. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, HGNC:7773, accessed 2026-12-11); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
   "tissue": "spine",
-  "assay": "spinal magnetic resonance imaging"
+  "assay": "spinal magnetic resonance imaging",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001130",
+  "assay_id": "OBI:0002985"
 }
