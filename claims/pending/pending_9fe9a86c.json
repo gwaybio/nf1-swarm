@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007663",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "In the European SIOP LGG-2004 pediatric NF1-associated optic pathway glioma cohort, age at which patients initiated treatment was not significantly associated with visual outcome (P=0.88).",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
@@ -30,5 +52,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Age at which patients started treatment was not associated with difference in visual outcome (P = 0.88).",
   "tissue": "optic pathway",
-  "notes": "Full text (PMC7850076, XML). Results - Visual Outcome & Discussion (Cohort Analysis of Visual Risk). Contrasts with Fisher 2012 (PMID:22474213, C0188/C0189); authors note cohort median age difference (4.7 y vs 2.66 y in Fisher) and small sample size. No ErratumIn on PubMed."
+  "notes": "Full text (PMC7850076, XML). Results - Visual Outcome & Discussion (Cohort Analysis of Visual Risk). Contrasts with Fisher 2012 (PMID:22474213, C0188/C0189); authors note cohort median age difference (4.7 y vs 2.66 y in Fisher) and small sample size. No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — null statistical association between age at treatment initiation and visual outcome [P=0.88] is claim-only per DESIGN.md A7). Entities: MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), HP:0007663 (Reduced visual acuity). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway: optic nerve UBERON:0000941, optic chiasm UBERON:0000959, optic tract UBERON:0001908, optic radiation UBERON:0022264). RTX-KG2c check: 0 direct edges for MONDO:0016167 -> HP:0007663. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

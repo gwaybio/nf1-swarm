@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007663",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000618",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +40,16 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Children with NF1-associated optic pathway glioma treated after initial observation less frequently developed >=0.2 LogMAR (2-line) visual acuity loss (12 eyes in 8/21 patients vs 19 eyes in 14/21) or dropped to near-blindness/blindness (2 eyes in 2/21 vs 11 eyes in 10/21) than children treated at diagnosis.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
@@ -31,5 +58,5 @@
   "source_quote": "Compared with patients treated at diagnosis, children treated after observation less frequently developed further vision loss of 2 lines (0.2 LogMAR) or more (12 eyes in 8/21 patients vs 19 in 14/21) or dropped to near-blindness/blindness (2 eyes in 2/21 patients vs 11 in 10/21), indicating a better overall visual status at end of treatment (Fig. 5B, C.",
   "tissue": "optic pathway",
   "assay": "visual acuity measurement (LogMAR)",
-  "notes": "Full text (PMC7850076, XML). Results - Visual Outcome (Fig. 5B, C; 21 evaluable patients per treatment timing subgroup). Note: missing closing parenthesis after 'Fig. 5B, C.' is verbatim from the published PMC text. No ErratumIn on PubMed."
+  "notes": "Full text (PMC7850076, XML). Results - Visual Outcome (Fig. 5B, C; 21 evaluable patients per treatment timing subgroup). Note: missing closing parenthesis after 'Fig. 5B, C.' is verbatim from the published PMC text. No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — comparative individual-eye LogMAR visual acuity loss and blindness outcomes between treatment-timing subgroups have no faithful Biolink predicate; DESIGN.md A7). Entities: MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), HP:0007663 (Reduced visual acuity), HP:0000618 (Blindness; SRI conflates to MONDO:0001941, HPO kept for Phenotype node). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway: optic nerve UBERON:0000941, optic chiasm UBERON:0000959, optic tract UBERON:0001908, optic radiation UBERON:0022264); assay_id left null (no OBI term for LogMAR visual acuity measurement). RTX-KG2c check: 0 direct edges for MONDO:0016167 -> HP:0007663 or HP:0000618. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

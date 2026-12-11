@@ -8,9 +8,26 @@
   "source_date": "2021-01-30",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "optic pathway glioma",
+    "subject_id": "MONDO:0016167",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Optic atrophy",
+    "object_id": "HP:0000648"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000648",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +36,16 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "At baseline evaluation of pediatric NF1-associated optic pathway glioma (n=83), 35% (29/83) of children had optic atrophy, comprising 14 unilateral and 15 bilateral cases.",
   "claim_type": "phenotype_association",
   "evidence_strength": 3,
@@ -30,6 +53,7 @@
   "knowledge_level": "observation",
   "source_quote": "About a third (29/83, 35%) had optic atrophy (14 unilateral and 15 bilateral).",
   "tissue": "optic nerve",
+  "tissue_id": "UBERON:0000941",
   "assay": "fundoscopic examination",
-  "notes": "Full text (PMC7850076, XML). Results - Visual Assessment at Baseline (n=83). No ErratumIn on PubMed."
+  "notes": "Full text (PMC7850076, XML). Results - Visual Assessment at Baseline (n=83). No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10: MONDO:0016167 (optic pathway glioma, Disease) HAS_PHENOTYPE HP:0000648 (Optic atrophy, Phenotype; SRI conflates to MONDO:0003608, HPO kept for Phenotype node matching HAS_PHENOTYPE range). Third entity (cohort context): MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000941 (cranial nerve II, optic nerve); assay_id left null (no OBI term for fundoscopic examination). RTX-KG2c check: 0 edges for MONDO:0016167 -> HP:0000648 (or MONDO:0003608). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

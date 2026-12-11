@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000505",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000529",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +40,16 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "At final follow-up in children with NF1-associated optic pathway glioma (n=83), clinician-assessed vision was improved or unchanged in 65% (54/83; 14 better, 40 same) and worsened in 35% (29/83; 5 in the observation group and 24 in the treatment group).",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
@@ -30,5 +57,5 @@
   "knowledge_level": "observation",
   "source_quote": "For overall visual changes, as assessed clinically (Fig. 3), at the end of follow-up/treatment 54 out of 83 patients (65%) had better (n = 14) or the same vision (n = 40) compared with baseline assessment and 29 (35%) became worse (5 in observation group and 24 in treatment group; Fig. 3).",
   "tissue": "optic pathway",
-  "notes": "Full text (PMC7850076, XML). Results - Visual Outcome (Fig. 3; clinical judgment by trial physicians). Note: Abstract states treatment improved vision in 10/45 treated patients by clinical assessment, whereas Fig. 4 risk-zone classification showed 9/45 (20%) moved up >=1 risk zone. No ErratumIn on PubMed."
+  "notes": "Full text (PMC7850076, XML). Results - Visual Outcome (Fig. 3; clinical judgment by trial physicians). Note: Abstract states treatment improved vision in 10/45 treated patients by clinical assessment, whereas Fig. 4 risk-zone classification showed 9/45 (20%) moved up >=1 risk zone. No ErratumIn on PubMed. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — overall clinician-assessed visual outcome distribution at final follow-up [65% improved/unchanged, 35% worsened] is a measured clinical outcome with no faithful Biolink predicate; DESIGN.md A7). Entities: MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), HP:0000505 (Visual impairment), HP:0000529 (Progressive visual loss). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway: optic nerve UBERON:0000941, optic chiasm UBERON:0000959, optic tract UBERON:0001908, optic radiation UBERON:0022264). RTX-KG2c check: 0 direct edges for MONDO:0016167 -> HP:0000505 or HP:0000529. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
