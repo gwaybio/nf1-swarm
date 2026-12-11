@@ -17,17 +17,45 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100698",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1918114 scanned page images (Am J Hum Genet 1994 Mar;54(3):424-436; no DOI; no XML full text; flagged for Archie verification against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:8116612. Results p. 429 col 1, Fig. 4B p. 431, Table 1 p. 426 (ages at exam: UWA123-3 age 5, UWA69-3 age 16).",
+  "notes": "Full text read from PMC1918114 scanned page images (Am J Hum Genet 1994 Mar;54(3):424-436; no DOI; no XML full text; flagged for Archie verification against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:8116612. Results p. 429 col 1, Fig. 4B p. 431, Table 1 p. 426 (ages at exam: UWA123-3 age 5, UWA69-3 age 16). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7) — multi-phenotype observation in 2 prepubertal/pubertal NF1 deletion patients (51-100 truncal cutaneous neurofibromas plus pebbly textured skin suggestive of numerous subcutaneous neurofibromas); multi-object phenotype claims remain claim-only rather than collapsing two distinct tumor phenotypes into one triple. related_nodes: MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1, HGNC:7765), HP:0001067 (Neurofibroma; canonical HPO term for cutaneous neurofibroma, normalizes to MONDO:0016755 in Babel), HP:0100698 (Subcutaneous neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body); evidence_type=ECO:0000180 verified. RTX-KG2c: OMIM:162200 <-> HP:0001067 has 30 edges (143 PMIDs); 0 edges for MONDO:0018975 or OMIM:162200 <-> HP:0100698; PMID:8116612 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
-  "tissue": "skin"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "skin",
+  "tissue_id": "UBERON:0002097"
 }

@@ -17,17 +17,45 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1918114 scanned page images (Am J Hum Genet 1994 Mar;54(3):424-436; no DOI; no XML full text; flagged for Archie verification against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:8116612. Results p. 429 cols 1-2, Table 1 p. 426 (optic glioma status undetermined in UWA123-3 and UWA69-3; none of the five patients had a slit-lamp examination for Lisch nodules).",
+  "notes": "Full text read from PMC1918114 scanned page images (Am J Hum Genet 1994 Mar;54(3):424-436; no DOI; no XML full text; flagged for Archie verification against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:8116612. Results p. 429 cols 1-2, Table 1 p. 426 (optic glioma status undetermined in UWA123-3 and UWA69-3; none of the five patients had a slit-lamp examination for Lisch nodules). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7) — small-cohort negative MRI screening observation (0/3 evaluated NF1 deletion patients had optic glioma); encoding as negative HAS_PHENOTYPE on MONDO:0018975 would falsely assert NF1 lacks optic glioma. related_nodes: MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1, HGNC:7765), MONDO:0016167 (optic pathway glioma), HP:0009734 (Optic nerve glioma; syn: Optic glioma; normalizes to MONDO:0003235 in Babel). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 <-> HP:0009734 or MONDO:0016167; via OMIM:162200, OMIM:162200 <-> HP:0009734 has 4 edges (25 PMIDs; 1 manifestation_of, 2 coexists_with, 1 related_to) and OMIM:162200 <-> MONDO:0016167 has 6 edges (35 PMIDs; 1 manifestation_of, 4 coexists_with, 1 related_to); PMID:8116612 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
-  "assay": "magnetic resonance imaging of the head"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "magnetic resonance imaging of the head",
+  "assay_id": "OBI:0002985"
 }

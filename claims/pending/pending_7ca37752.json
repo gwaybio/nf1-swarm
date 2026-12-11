@@ -17,18 +17,42 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1918114 scanned page images (Am J Hum Genet 1994 Mar;54(3):424-436; no DOI; no XML full text; flagged for Archie verification against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:8116612. Discussion p. 433 col 1 (also Summary p. 424: 'These data provide compelling evidence that the NF1 disorder results from haploid insufficiency of neurofibromin.'); supported by Fig. 2 (whole-gene deletion in 5 patients) and Fig. 3 (transcription of remaining allele in all 5 patients). Evidence strength conservatively set to 2 (n=5 deletion patients in a single small study).",
+  "notes": "Full text read from PMC1918114 scanned page images (Am J Hum Genet 1994 Mar;54(3):424-436; no DOI; no XML full text; flagged for Archie verification against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:8116612. Discussion p. 433 col 1 (also Summary p. 424: 'These data provide compelling evidence that the NF1 disorder results from haploid insufficiency of neurofibromin.'); supported by Fig. 2 (whole-gene deletion in 5 patients) and Fig. 3 (transcription of remaining allele in all 5 patients). Evidence strength conservatively set to 2 (n=5 deletion patients in a single small study). | Grounded by Otto (2026-12-11): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975 (neurofibromatosis type 1; MONDO exactMatch OMIM:162200). Additional entity referenced in text (recorded in notes per dual-encoding rule): UniProtKB:P21359 (neurofibromin, NF1_HUMAN); specific haploinsufficiency mechanism is preserved in claim_text as edge_constraints.yaml v2.2 has no haploinsufficiency qualifier on GENE_ASSOCIATED_WITH_CONDITION. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0017005 (lymphoblast); assay_id left null (compound two-assay workflow: Southern blot hybridization [OBI:0000892] + lymphoblast RT-PCR [OBI:0001170]); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 <-> MONDO:0018975; via OMIM:162200, NCBIGene:4763 <-> OMIM:162200 has 13 edges across 72 PMIDs (3 biolink:gene_associated_with_condition, 2 biolink:causes, 5 biolink:related_to, 1 biolink:affects, 1 biolink:biomarker_for, 1 biolink:close_match); UniProtKB:P21359 <-> OMIM:162200 resolves to the same 13 edges (72 PMIDs); PMID:8116612 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "lymphoblast",
+  "cell_type_id": "CL:0017005",
   "assay": "Southern blot hybridization with overlapping NF1 cDNA probes and lymphoblast RT-PCR"
 }
