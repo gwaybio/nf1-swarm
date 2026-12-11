@@ -7,17 +7,39 @@
   "source_date": "2001-07-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:77954",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PD-98059",
+    "subject_id": "CHEBI:77954",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +55,9 @@
   "tissue": "bone marrow",
   "genotype": "Nf1 +/-",
   "assay": "in vitro ERK kinase immune complex assay",
-  "notes": "Full text read from PMC2193446 XML (J Exp Med 2001 Jul 2;194(1):57-69). Erratum check on PubMed XML: no ErratumIn or CommentsCorrections on PMID:11435472. C57BL/6J background (Nf1+/- backcrossed 13 generations from Tyler Jacks C57BL/6.129; Rac2-/- backcrossed into C57BL/6J). Results section 2; 50 uM PD98059; data not shown (capped at strength 2)."
+  "notes": "Full text read from PMC2193446 XML (J Exp Med 2001 Jul 2;194(1):57-69). Erratum check on PubMed XML: no ErratumIn or CommentsCorrections on PMID:11435472. C57BL/6J background (Nf1+/- backcrossed 13 generations from Tyler Jacks C57BL/6.129; Rac2-/- backcrossed into C57BL/6J). Results section 2; 50 uM PD98059; data not shown (capped at strength 2). | Grounded by Otto (2026-12-11): semantic_triple CHEBI:77954 (PD-98059, MEK inhibitor) INHIBITS GO:0070371 (ERK1 and ERK2 cascade; completely blocks SCF-stimulated ERK activation in WT and Nf1+/- BMMCs, paralleling C0136/C0275). Additional entities in text: NCBIGene:18015 (Mus musculus Nf1), UniProtKB:P20826 (Mus musculus Kitl / SCF), UniProtKB:P31938 (Map2k1 / Mek1). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000097 (mast cell), tissue_id=UBERON:0002371 (bone marrow), genotype_id=MGI:1857478 (Nf1<tm1Tyj>); assay_id left null (no exact OBI term for in vitro immune complex ERK kinase assay); evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for CHEBI:77954 -> GO:0070371 (1 biolink:affects edge for CHEBI:77954 -> NCBIGene:5604 human MAP2K1, n_sources=2, 20 PMIDs; PMID:11435472 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, HP 2026-09-01, MONDO 2026-12-01, ECO 2026-07-10); UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097",
+  "tissue_id": "UBERON:0002371",
+  "genotype_id": "MGI:1857478"
 }

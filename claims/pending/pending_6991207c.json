@@ -7,17 +7,39 @@
   "source_date": "2001-07-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q99N57",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "Raf1 (Mus musculus)",
+    "object_id": "UniProtKB:Q99N57"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +55,9 @@
   "tissue": "bone marrow",
   "genotype": "Nf1 +/-",
   "assay": "Raf-1 immunoprecipitation and anti-phospho-Raf-1 Ser338 immunoblot",
-  "notes": "Full text read from PMC2193446 XML (J Exp Med 2001 Jul 2;194(1):57-69). Erratum check on PubMed XML: no ErratumIn or CommentsCorrections on PMID:11435472. C57BL/6J background (Nf1+/- backcrossed 13 generations from Tyler Jacks C57BL/6.129; Rac2-/- backcrossed into C57BL/6J). Discussion paragraph 6 and Materials & Methods (anti-phospho-Raf-1 338 antibody, 1:5,000); data not shown (capped at strength 2). Split from Mek1 Ser298 claim."
+  "notes": "Full text read from PMC2193446 XML (J Exp Med 2001 Jul 2;194(1):57-69). Erratum check on PubMed XML: no ErratumIn or CommentsCorrections on PMID:11435472. C57BL/6J background (Nf1+/- backcrossed 13 generations from Tyler Jacks C57BL/6.129; Rac2-/- backcrossed into C57BL/6J). Discussion paragraph 6 and Materials & Methods (anti-phospho-Raf-1 338 antibody, 1:5,000); data not shown (capped at strength 2). Split from Mek1 Ser298 claim. | Grounded by Otto (2026-12-11): semantic_triple UniProtKB:Q04690 (Mus musculus neurofibromin / NF1_MOUSE; NCBIGene:18015) INHIBITS UniProtKB:Q99N57 (Mus musculus Raf1 / RAF1_MOUSE; NCBIGene:110157; greatly increased SCF-stimulated Raf-1 Ser338 activating phosphorylation in Nf1+/- vs WT BMMCs, data not shown; exact parallel to C0789 Raf1 Ser338 phosphorylation readout). Additional entities: GO:0070371 (ERK1 and ERK2 cascade), UniProtKB:P20826 (Mus musculus Kitl / SCF). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000097 (mast cell), tissue_id=UBERON:0002371 (bone marrow), genotype_id=MGI:1857478 (Nf1<tm1Tyj>); assay_id left null (composite IP + phospho-immunoblot; component terms OBI:0001700 and OBI:0001978); evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for UniProtKB:Q04690 -> UniProtKB:Q99N57 (and 0 for human NCBIGene:4763 -> NCBIGene:5894). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, HP 2026-09-01, MONDO 2026-12-01, ECO 2026-07-10); UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097",
+  "tissue_id": "UBERON:0002371",
+  "genotype_id": "MGI:1857478"
 }

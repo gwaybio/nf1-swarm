@@ -7,17 +7,39 @@
   "source_date": "2001-07-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P31938",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "Map2k1 (Mus musculus)",
+    "object_id": "UniProtKB:P31938"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +55,9 @@
   "tissue": "bone marrow",
   "genotype": "Nf1 +/-",
   "assay": "Mek immunoprecipitation and anti-phospho-Mek Ser298 immunoblot",
-  "notes": "Full text read from PMC2193446 XML (J Exp Med 2001 Jul 2;194(1):57-69). Erratum check on PubMed XML: no ErratumIn or CommentsCorrections on PMID:11435472. C57BL/6J background (Nf1+/- backcrossed 13 generations from Tyler Jacks C57BL/6.129; Rac2-/- backcrossed into C57BL/6J). Discussion paragraph 6 and Materials & Methods (anti-phospho-Mek 298 antibody); data not shown (capped at strength 2). Split from Raf-1 Ser338 claim."
+  "notes": "Full text read from PMC2193446 XML (J Exp Med 2001 Jul 2;194(1):57-69). Erratum check on PubMed XML: no ErratumIn or CommentsCorrections on PMID:11435472. C57BL/6J background (Nf1+/- backcrossed 13 generations from Tyler Jacks C57BL/6.129; Rac2-/- backcrossed into C57BL/6J). Discussion paragraph 6 and Materials & Methods (anti-phospho-Mek 298 antibody); data not shown (capped at strength 2). Split from Raf-1 Ser338 claim. | Grounded by Otto (2026-12-11): semantic_triple UniProtKB:Q04690 (Mus musculus neurofibromin / NF1_MOUSE; NCBIGene:18015) INHIBITS UniProtKB:P31938 (Mus musculus Map2k1 / Mek1 / MP2K1_MOUSE; NCBIGene:26395; greatly increased SCF-stimulated Mek1 Ser298 Pak1-target phosphorylation in Nf1+/- vs WT BMMCs, data not shown; parallels C0789). Additional entities: GO:0070371 (ERK1 and ERK2 cascade), UniProtKB:P20826 (Mus musculus Kitl / SCF). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000097 (mast cell), tissue_id=UBERON:0002371 (bone marrow), genotype_id=MGI:1857478 (Nf1<tm1Tyj>); assay_id left null (composite IP + phospho-immunoblot; component terms OBI:0001700 and OBI:0001978); evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for UniProtKB:Q04690 -> UniProtKB:P31938 (and 0 for human NCBIGene:4763 -> NCBIGene:5604). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, HP 2026-09-01, MONDO 2026-12-01, ECO 2026-07-10); UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097",
+  "tissue_id": "UBERON:0002371",
+  "genotype_id": "MGI:1857478"
 }
