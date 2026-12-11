@@ -122,12 +122,25 @@ def test_an_identifier_with_two_labels_stops_the_build(tmp_path):
         B.make_plan(B.load_inputs(root, validate=False))
 
 
-def test_counter_floor_reads_names_and_contents_of_every_claim_folder(tmp_path):
+def test_counter_floor_reads_file_names_and_id_fields_never_free_text(tmp_path):
     root = _copy_root(tmp_path, [])
-    (root / "claims" / "accepted" / "C0007.json").write_text("{}")
-    (root / "claims" / "rejected" / "R0003.json").write_text('{"note": "see R0009"}')
-    (root / "claims" / "pending" / "pending_ab12.json").write_text('{"resurrected_from": "R0004", "x": "C0010"}')
-    assert B.counter_floor(root) == {"claim_id": 10, "rejection_id": 9}
+    acc = root / "claims" / "accepted"
+    # a claim whose text and related nodes mention NCIT:C9030 and a made-up R9999 must not raise the floors
+    (acc / "C0007.json").write_text(json.dumps({"claim_id": "C0007", "claim_text": "MPNST (NCIT:C9030), see R9999",
+                                                "related_nodes": [{"identifier": "NCIT:C9030"}]}))
+    (root / "claims" / "rejected" / "R0003.json").write_text(json.dumps({"claim_id": "C0012", "notes": "C9030 R9998"}))
+    (root / "claims" / "pending" / "pending_ab12.json").write_text(json.dumps({"claim_id": None, "resurrected_from": "R0004", "claim_text": "NCIT:C9030"}))
+    assert B.counter_floor(root) == {"claim_id": 12, "rejection_id": 4}
+    # a claim id field with no matching file name still counts; so does a file name with no field
+    (acc / "C0020.json").write_text("{}")
+    (acc / "C0030_other.json").write_text(json.dumps({"claim_id": "C0031"}))
+    assert B.counter_floor(root)["claim_id"] == 31
+
+
+def test_counter_floor_on_the_real_claim_files_ignores_ncit_c9030():
+    top = B.counter_floor(ROOT)
+    on_disk = max(int(f.stem[1:5]) for f in (ROOT / "claims").glob("*/C[0-9][0-9][0-9][0-9]*.json"))
+    assert top["claim_id"] >= on_disk and top["claim_id"] < 9000, top
 
 
 def test_names_come_only_from_non_empty_rows_of_the_table(tmp_path):

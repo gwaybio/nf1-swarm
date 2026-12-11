@@ -111,15 +111,27 @@ def load_inputs(root=ROOT, validate=True):
 
 
 def counter_floor(root):
-    """Highest C#### and R#### found in the claim folders (file names and file contents), for the two Counter nodes."""
+    """Highest claim id and rejection id in the claim folders, for the two Counter nodes.
+
+    Only structured places count: a file name C#### or R####, a claim's own claim_id field, and a pending claim's
+    resurrected_from field. Free text never counts, because it holds ontology ids such as NCIT:C9030 that look like
+    claim ids. Counters are only ever raised to this floor, never lowered."""
     top = {"claim_id": 0, "rejection_id": 0}
+    one = re.compile(r"(C|R)(\d{4})")
     for sub in ("accepted", "rejected", "pending"):
         for f in sorted((Path(root) / "claims" / sub).glob("*.json")):
-            text = f.name + " " + f.read_text()
-            for m in re.finditer(r"\bC(\d{4})\b", text):
-                top["claim_id"] = max(top["claim_id"], int(m.group(1)))
-            for m in re.finditer(r"\bR(\d{4})\b", text):
-                top["rejection_id"] = max(top["rejection_id"], int(m.group(1)))
+            found = [f.stem]
+            try:
+                data = json.loads(f.read_text())
+            except ValueError:
+                data = None
+            if isinstance(data, dict):
+                found += [data.get("claim_id"), data.get("resurrected_from")]
+            for v in found:
+                m = one.fullmatch(v) if isinstance(v, str) else None
+                if m:
+                    key = "claim_id" if m.group(1) == "C" else "rejection_id"
+                    top[key] = max(top[key], int(m.group(2)))
     return top
 
 
