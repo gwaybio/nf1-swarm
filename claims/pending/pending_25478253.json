@@ -18,19 +18,41 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4974",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000451",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "same Guy's Hospital group / potential cohort overlap with Ferner et al. 1995 (PMID:7745407)"
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Southern blot, dosage polymerase chain reaction, and chemical cleavage of mismatch",
-  "notes": "Full text unavailable, extracted from abstract. PMC1736936 XML is publisher-restricted (BMJ Publishing Group; pmc-prop-pdf-only: yes, pmc-prop-open-access: no), PMC article HTML displays abstract only, the PMC PDF endpoint is behind a proof-of-work download gate, and no local PDF is in literature/paywalled_pdfs/. Erratum check: no ErratumIn or CommentsCorrections in PubMed XML and no update notices in CrossRef. Abstract-only extraction; evidence_strength set to 2 (small n=4 patient series). Potential cohort overlap with Ferner et al. 1995 (PMID:7745407; same Guy's Hospital group reporting 5 NF1+PPMS patients including 2 siblings) flagged for Stan. Negative genetic conclusion from screening 4 unrelated patients with NF1 and PPMS across the entire OMgp coding sequence, introns, intron-exon boundaries, and 1 kb of flanking sequence; refutes the requirement for concurrent OMgp mutation in NF1-associated PPMS."
+  "notes": "Full text unavailable, extracted from abstract. PMC1736936 XML is publisher-restricted (BMJ Publishing Group; pmc-prop-pdf-only: yes, pmc-prop-open-access: no), PMC article HTML displays abstract only, the PMC PDF endpoint is behind a proof-of-work download gate, and no local PDF is in literature/paywalled_pdfs/. Erratum check: no ErratumIn or CommentsCorrections in PubMed XML and no update notices in CrossRef. Abstract-only extraction; evidence_strength set to 2 (small n=4 patient series). Potential cohort overlap with Ferner et al. 1995 (PMID:7745407; same Guy's Hospital group reporting 5 NF1+PPMS patients including 2 siblings) flagged for Stan. Negative genetic conclusion from screening 4 unrelated patients with NF1 and PPMS across the entire OMgp coding sequence, introns, intron-exon boundaries, and 1 kb of flanking sequence; refutes the requirement for concurrent OMgp mutation in NF1-associated PPMS. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null, DESIGN.md A7 — conditional non-necessity statement across three entities [PPMS in patients with NF1 can occur without concurrent OMG mutation] has no clean binary Biolink predicate; encoding as NCBIGene:4974 GENE_ASSOCIATED_WITH_CONDITION [result_polarity=negative] MONDO:0000451 was considered and declined because it drops the NF1 comorbidity condition MONDO:0018975 and overstates non-necessity as general absence of association — flagged for Rey). Entities: NCBIGene:4974 (OMG, HGNC:8135, alias OMgp, UniProtKB:P23515), MONDO:0018975 (neurofibromatosis type 1), MONDO:0000451 (primary progressive multiple sclerosis). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (composite protocol combining Southern blot, dosage PCR, and chemical cleavage of mismatch has no single OBI term); evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4974 -[biolink:gene_associated_with_condition]-> MONDO:0000451 has 1 edge (2 sources: infores:diseases, infores:rtx-kg2; 20 PMIDs, cites PMID:10766898 despite this paper's negative/non-necessity conclusion — flagged for Stan); NCBIGene:4974 <-> OMIM:162200 (DOID:0111253) has 1 gene_associated_with_condition edge (2 sources, 15 PMIDs, also cites PMID:10766898 and PMID:7745407); 0 edges for NCBIGene:4974 <-> MONDO:0018975 and MONDO:0018975 <-> MONDO:0000451. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API (HGNC:8135), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11."
 }
