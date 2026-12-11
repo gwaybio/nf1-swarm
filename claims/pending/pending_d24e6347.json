@@ -18,18 +18,56 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9516",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:29699",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0034976",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC3233475 (Results, Figure 1C). Mouse context split from human context per DESIGN.md A5. Figure 1C lists mouse MPNST lines 185-3 and 1A50 (Methods lists 1A50 and 237-1).",
+  "notes": "Full text PMC3233475 (Results, Figure 1C). Mouse context split from human context per DESIGN.md A5. Figure 1C lists mouse MPNST lines 185-3 and 1A50 (Methods lists 1A50 and 237-1). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 — multi-agent in vitro ER stress induction and selective cytotoxicity of thapsigargin and tunicamycin in mouse Nf1/p53-deficient MPNST cell lines; two drugs cannot share one triple). Entities: CHEBI:9516 (thapsigargin), CHEBI:29699 (tunicamycin), MONDO:0017827 (MPNST), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), GO:0034976 (response to endoplasmic reticulum stress). Context: organism_id=NCBITaxon:10090 (Mus musculus), genotype_id=null (compound Nf1/Trp53 model), assay_id=OBI:0003583 (cell viability assay), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 direct edges for CHEBI:9516 -> MONDO:0017827 and 0 for CHEBI:29699 -> MONDO:0017827 (PMID:21907929 not in RTX-KG2c). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "genotype": "Nf1/p53-deficient",
-  "assay": "cell viability assay"
+  "assay": "cell viability assay",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0003583"
 }

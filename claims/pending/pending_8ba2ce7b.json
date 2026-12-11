@@ -18,17 +18,54 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2539",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P11413",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:71975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006979",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006098",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC3233475 (Results, Figure 5L). Species/cell line not explicitly named in Figure 5L caption (construct is human G6PD in pLenti CMV/TO Puro).",
+  "notes": "Full text PMC3233475 (Results, Figure 5L). Species/cell line not explicitly named in Figure 5L caption (construct is human G6PD in pLenti CMV/TO Puro). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 — ectopic human G6PD overexpression suppressing IPI-504-induced oxidative cell death by 50% in MPNST cells; no Biolink predicate captures genetic rescue of drug-induced cytotoxicity). Entities: NCBIGene:2539 (human G6PD; matches construct pLenti CMV/TO Puro human G6PD), UniProtKB:P11413 (human G6PD protein), CHEBI:71975 (retaspimycin/IPI-504), MONDO:0017827 (MPNST), GO:0006979 (response to oxidative stress), GO:0006098 (pentose-phosphate shunt). Context: organism/cell_line omitted by Dirk (not explicitly named in Fig. 5L caption), assay_id=OBI:0003759 (cell death assay), evidence_type=ECO:0000178 verified. RTX-KG2c: no direct drug-rescue triple asserted. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "construct": "pLenti CMV/TO Puro human G6PD",
-  "assay": "cell death assay"
+  "assay": "cell death assay",
+  "assay_id": "OBI:0003759"
 }
