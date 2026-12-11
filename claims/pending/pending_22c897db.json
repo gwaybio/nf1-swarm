@@ -12,12 +12,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -33,5 +54,8 @@
   "tissue": "dorsal root ganglion",
   "genotype": "Krox20;Nf1flox/flox recipient with Nf1+/- donor bone marrow",
   "assay": "H&E, Masson's trichrome, alcian blue histopathology, immunohistochemistry, and transmission electron microscopy",
-  "notes": "Full text PMC2788814 (Results: Nf1+/- Bone Marrow Recipients Develop Plexiform Neurofibromas; Fig. 3A-C, S1, S2). Demonstrates that Nf1+/- bone marrow is sufficient to drive bona fide plexiform neurofibroma histopathology in mice with embryonic Schwann cell Nf1 deficiency."
+  "notes": "Full text PMC2788814 (Results: Nf1+/- Bone Marrow Recipients Develop Plexiform Neurofibromas; Fig. 3A-C, S1, S2). Demonstrates that Nf1+/- bone marrow is sufficient to drive bona fide plexiform neurofibroma histopathology in mice with embryonic Schwann cell Nf1 deficiency. | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null — histopathologic penetrance [21/22] and morphologic characterization of plexiform neurofibromas in chimeric Krox20;Nf1flox/flox + Nf1+/- BM mice; a bare GENE_ASSOCIATED_WITH_CONDITION edge would lose the two-compartment chimeric genetic sufficiency and multi-feature pathology per DESIGN.md A7, matching C0552-C0554). Entities: NCBIGene:18015 (mouse Nf1), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0000044 (dorsal root ganglion); genotype_id left null (chimeric multi-allele); assay_id left null (composite H&E, Masson's trichrome, alcian blue, IHC, and TEM); evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c check: 0 edges for mouse NCBIGene:18015 -> MONDO:0003304 (or MONDO:0018975); human ortholog NCBIGene:4763 -> MONDO:0003304 has 4 edges (incl. biolink:gene_associated_with_condition, n_sources=2, 20 PMIDs; PMID:18984156 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0000044"
 }

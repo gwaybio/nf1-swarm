@@ -12,12 +12,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +53,7 @@
   "tissue": "bone marrow",
   "genotype": "Krox20;Nf1flox/flox recipient with wild-type donor bone marrow",
   "assay": "bone marrow transplantation and 1-year Kaplan-Meier survival analysis",
-  "notes": "Full text PMC2788814 (Results, Fig. 2A). Control arm demonstrating that biallelic Nf1 ablation in ~10% of embryonic Schwann cells (Krox20;Nf1flox/flox) with wild-type bone marrow does not induce clinical plexiform neurofibromas or tumor-associated mortality (p < 0.002 vs Nf1+/- BM recipients)."
+  "notes": "Full text PMC2788814 (Results, Fig. 2A). Control arm demonstrating that biallelic Nf1 ablation in ~10% of embryonic Schwann cells (Krox20;Nf1flox/flox) with wild-type bone marrow does not induce clinical plexiform neurofibromas or tumor-associated mortality (p < 0.002 vs Nf1+/- BM recipients). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null — chimeric control-arm observation showing ~90% 1-year survival and absence of clinical plexiform neurofibroma in Krox20;Nf1flox/flox mice reconstituted with WT bone marrow; DESIGN.md A7). Entities: NCBIGene:18015 (mouse Nf1), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0002371 (bone marrow); genotype_id left null (chimeric Krox20;Nf1flox/flox + WT donor BM); assay_id left null (composite BMT + 1-year Kaplan-Meier survival analysis); evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c check: 0 edges for mouse NCBIGene:18015 -> MONDO:0003304 (or MONDO:0018975); human ortholog NCBIGene:4763 -> MONDO:0003304 has 4 edges (incl. biolink:gene_associated_with_condition, n_sources=2, 20 PMIDs; PMID:18984156 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002371"
 }

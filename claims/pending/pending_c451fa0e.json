@@ -12,12 +12,43 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16590",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +63,7 @@
   "tissue": "dorsal root ganglion",
   "genotype": "Krox20;Nf1flox/flox recipient with Nf1+/-;Wv/Wv or Nf1+/-;W41/W41 donor bone marrow",
   "assay": "gross dissection, H&E and alcian blue histopathology, and fluorescence cytometry",
-  "notes": "Full text PMC2788814 (Results, Fig. 4A-D). Mean DRG size was significantly smaller in Nf1+/-;W/W vs Nf1+/- bone marrow recipients (p < 0.01, Fig. 4C). Note: absence of invading hematopoietic cells by fluorescence cytometry is reported as data not shown."
+  "notes": "Full text PMC2788814 (Results, Fig. 4A-D). Mean DRG size was significantly smaller in Nf1+/-;W/W vs Nf1+/- bone marrow recipients (p < 0.01, Fig. 4C). Note: absence of invading hematopoietic cells by fluorescence cytometry is reported as data not shown. | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null — multi-endpoint negative pathology finding [no gross tumors, no neurofibroma histology, no invading hematopoietic cells] in Krox20;Nf1flox/flox mice transplanted with c-kit-mutant Nf1+/-;W marrow; DESIGN.md A7). Entities: NCBIGene:18015 (mouse Nf1), NCBIGene:16590 (mouse Kit / c-kit), MONDO:0003304 (plexiform neurofibroma), MONDO:0016755 (neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000044 (dorsal root ganglion; proximal peripheral nerves UBERON:0001021 also noted); genotype_id left null (chimeric multi-allele); assay_id left null (composite gross dissection, H&E/alcian blue histopathology, and flow cytometry); evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c check: 0 edges for mouse NCBIGene:18015 or NCBIGene:16590 -> MONDO:0003304; human orthologs NCBIGene:4763 -> MONDO:0003304 (4 edges) and NCBIGene:3815 -> MONDO:0003304 (1 edge: biolink:gene_associated_with_condition, n_sources=2, 20 PMIDs; PMID:18984156 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000044"
 }

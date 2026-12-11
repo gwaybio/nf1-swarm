@@ -12,12 +12,34 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "imatinib mesylate",
+    "subject_id": "CHEBI:45783",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +54,7 @@
   "tissue": "sciatic nerve",
   "genotype": "Krox20;Nf1flox/-",
   "assay": "[18F] FDG-PET and CT standardized volumetric ROI imaging",
-  "notes": "Full text PMC2788814 (Results: Pharmacologic Inhibition of c-kit Reduces Tumor Size and Metabolic Activity; Fig. 5A-B). Cohort of 12 8- to 9-month-old Krox20;Nf1flox/- mice with confirmed PET-positive uptake in the sciatic nerve region treated orally with 200 mg/kg/day imatinib mesylate or PBS placebo. FLAG FOR ARCHIE: internal treatment-duration discrepancy in the paper — Results text states representative Fig. 5A mice were imaged before and after treatment for '3 weeks', whereas the Fig. 5A/5B legend and Experimental Procedures (BrdU assay) specify '12 week' / '12 weeks' of treatment; duration is intentionally omitted from claim_text."
+  "notes": "Full text PMC2788814 (Results: Pharmacologic Inhibition of c-kit Reduces Tumor Size and Metabolic Activity; Fig. 5A-B). Cohort of 12 8- to 9-month-old Krox20;Nf1flox/- mice with confirmed PET-positive uptake in the sciatic nerve region treated orally with 200 mg/kg/day imatinib mesylate or PBS placebo. FLAG FOR ARCHIE: internal treatment-duration discrepancy in the paper — Results text states representative Fig. 5A mice were imaged before and after treatment for '3 weeks', whereas the Fig. 5A/5B legend and Experimental Procedures (BrdU assay) specify '12 week' / '12 weeks' of treatment; duration is intentionally omitted from claim_text. | Grounded by Otto on 2026-12-10: CHEBI:45783 (Imatinib; CHEBI:31690 imatinib mesylate normalizes to CHEBI:45783 in SRI Node Normalizer) BENEFICIAL_IN_MODELS_OF MONDO:0003304 (plexiform neurofibroma) — primary preclinical GEMM in vivo FDG-PET efficacy endpoint (mean 50% FDG-PET uptake reduction in emerging sciatic-nerve plexiform neurofibromas, p < 0.035 vs PBS; ECO:0000179, strength 3; biolink:beneficial_in_models_for; disease/gene context MONDO:0018975 neurofibromatosis type 1, NCBIGene:18015 mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001322 (sciatic nerve); genotype_id left null (compound-het Krox20;Nf1flox/- carries both Nf1flox and Nf1- alleles, matching C0274); assay_id left null (composite [18F] FDG-PET and CT imaging; OBI:0002987 covers PET alone, matching C0081/C0089); evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c check: 1 edge for CHEBI:45783 -> MONDO:0003304 (biolink:treats_or_applied_or_studied_to_treat, n_sources=2, 4 PMIDs: PMID:34230124, PMID:23099009, PMID:25340526, PMID:22722872; PMID:18984156 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001322"
 }

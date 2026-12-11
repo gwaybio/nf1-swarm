@@ -12,12 +12,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +52,7 @@
   "organism": "human",
   "tissue": "oropharynx",
   "assay": "gadolinium-enhanced T1-weighted MRI and NCI CTC version 3 toxicity assessment",
-  "notes": "Full text PMC2788814 (Results: Imatinib Mesylate Treatment Reduces Plexiform Neurofibroma Size and Associated Symptoms; Fig. 6, S7). Single-patient compassionate-use case report (n=1; strength 2): 3-year-old girl with NF1 and biopsy-confirmed unresectable plexiform neurofibroma of the left floor of the mouth, tongue, neck, and mastoid bone causing progressive upper airway compression, treated with 350 mg/m2/dose imatinib mesylate."
+  "notes": "Full text PMC2788814 (Results: Imatinib Mesylate Treatment Reduces Plexiform Neurofibroma Size and Associated Symptoms; Fig. 6, S7). Single-patient compassionate-use case report (n=1; strength 2): 3-year-old girl with NF1 and biopsy-confirmed unresectable plexiform neurofibroma of the left floor of the mouth, tongue, neck, and mastoid bone causing progressive upper airway compression, treated with 350 mg/m2/dose imatinib mesylate. | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null — single-patient n=1 compassionate-use case report combining quantitative MRI tumor volume reduction [~70% at 3 mo, stabilization at 6 mo] and absence of NCI CTC v3 side effects [strength 2]; insufficient for a clinical TREATS edge and combines measured volumetric outcome with safety summary per DESIGN.md A7). Entities: CHEBI:45783 (Imatinib), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001729 (oropharynx); assay_id left null (composite gadolinium-enhanced T1-weighted MRI [OBI:0002985] + NCI CTC v3 toxicity assessment, matching C0170/C0195); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 1 edge for CHEBI:45783 -> MONDO:0003304 (biolink:treats_or_applied_or_studied_to_treat, n_sources=2, 4 PMIDs: PMID:34230124, PMID:23099009, PMID:25340526, PMID:22722872; PMID:18984156 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001729"
 }
