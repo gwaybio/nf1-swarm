@@ -7,7 +7,33 @@
   "source_date": "2009-07-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070528",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "Human glioblastoma cell lines harboring biallelic NF1 loss-of-function mutations are highly sensitive to the mTORC1 inhibitor rapamycin despite being relatively insensitive to PKC inhibitors.",
@@ -30,5 +61,7 @@
   "source_quote": "While GBM cells that genetically lack NF1 exhibited a significantly decreased sensitivity to PKC inhibitors, we found that these cells were exquisitely sensitive to the mTOR (mTORC1) inhibitor rapamycin (Figure 5G).",
   "organism": "human",
   "assay": "rapamycin dose-response cell viability assay over 3 doubling periods in NF1-/- human GBM cell lines",
-  "notes": "Full text read from PMC2897249 (NIHMS120948 author manuscript; Cancer Cell 2009 Jul 7;16(1):44-54; source_date 2009-07-07 from PubMed PubDate). Erratum check on PubMed XML (PMID:19573811): no ErratumIn (CommentIn only: PMID:19705524). Results section 9, Fig. 5G. Extends prior findings on NF1-loss rapamycin sensitivity in other cell types (Dasgupta et al. 2005 PMID:15805275; Johannessen et al. 2005 PMID:15937108) to NF1-/- human GBM cell lines, with genetic rescue by DRNF1 in Fig. 5G. Strength 3."
+  "notes": "Full text read from PMC2897249 (NIHMS120948 author manuscript; Cancer Cell 2009 Jul 7;16(1):44-54; source_date 2009-07-07 from PubMed PubDate). Erratum check on PubMed XML (PMID:19573811): no ErratumIn (CommentIn only: PMID:19705524). Results section 9, Fig. 5G. Extends prior findings on NF1-loss rapamycin sensitivity in other cell types (Dasgupta et al. 2005 PMID:15805275; Johannessen et al. 2005 PMID:15937108) to NF1-/- human GBM cell lines, with genetic rescue by DRNF1 in Fig. 5G. Strength 3. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null per DESIGN.md A7 — in vitro genotype-specific pharmacogenomic vulnerability contrasting high rapamycin sensitivity vs relative PKC-inhibitor insensitivity in NF1-/- human GBM cell lines; BENEFICIAL_IN_MODELS_OF is reserved for in vivo ECO:0000179 disease models). Entities: CHEBI:9168 (sirolimus / rapamycin), NCBIGene:4763 (NF1), MONDO:0018177 (glioblastoma), GO:0038202 (TORC1 signaling), GO:0070528 (protein kinase C signaling). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003583 (cell viability assay), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 direct edges for CHEBI:9168 -> MONDO:0018177; 1 edge for CHEBI:9168 -> NCBIGene:4763 (biolink:affects, 2 sources, 1 PMID; PMID:19573811 not in RTX-KG2c). Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, ChEBI 258, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003583"
 }
