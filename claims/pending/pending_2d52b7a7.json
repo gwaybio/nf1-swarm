@@ -17,17 +17,40 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "source_quote": "A clinical study of patients on the North West Regional Genetic Register with neurofibromatosis type 1 (NF1) identified 523 affected cases from 304 families. In those for whom relevant information was available, 86.7% (383 of 442) had more than six café au lait patches, 83.8% (310 of 370) had axillary freckling, 42.3% (151 of 357) had inguinal freckling, and 63% (157 of 249) had Lisch nodules.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Lisch nodules",
+    "object_id": "HP:0009737"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "notes": "Full text unavailable, extracted from abstract (PMC1734324 XML states BMJ Publishing Group does not allow downloading of the full text in XML form and is flagged pmc-prop-pdf-only / pmc-prop-open-access=no; PMC HTML displays abstract and selected references only with a PDF link; PMC PDF download endpoint is gated by a proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule for a regional register cohort of n=523 NF1 patients from 304 families on the North West Regional Genetic Register, Manchester, UK). Erratum check: no ErratumIn/CommentsCorrections in PubMed XML (PMID:10204844) and no CrossRef update-to/updated-by notices (DOI:10.1136/jmg.36.3.197 verified via CrossRef). Split from multi-phenotype abstract sentence for atomic Lisch nodule grounding."
+  "notes": "Full text unavailable, extracted from abstract (PMC1734324 XML states BMJ Publishing Group does not allow downloading of the full text in XML form and is flagged pmc-prop-pdf-only / pmc-prop-open-access=no; PMC HTML displays abstract and selected references only with a PDF link; PMC PDF download endpoint is gated by a proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule for a regional register cohort of n=523 NF1 patients from 304 families on the North West Regional Genetic Register, Manchester, UK). Erratum check: no ErratumIn/CommentsCorrections in PubMed XML (PMID:10204844) and no CrossRef update-to/updated-by notices (DOI:10.1136/jmg.36.3.197 verified via CrossRef). Split from multi-phenotype abstract sentence for atomic Lisch nodule grounding. | Grounded by Otto (2026-12-11): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE [biolink:has_phenotype] HP:0009737 (Lisch nodules). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 edges between MONDO:0018975/DOID:0111253 and HP:0009737; NCBIGene:4763 -> HP:0009737 has 1 biolink:gene_associated_with_condition edge (0 PMIDs); PMID:10204844 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, ECO 2026-07-10, NCBITaxon 2026-11-09), NCBI Taxonomy (E-utilities via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

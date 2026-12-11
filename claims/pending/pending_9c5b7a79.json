@@ -17,17 +17,40 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "source_quote": "Some degree of scoliosis was reported for 11.7% (61), 1.9% (10) had pseudoarthrosis, 4.3% (23) had epilepsy, and 2.1% (11) had spinal neurofibromas.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Pseudoarthrosis",
+    "object_id": "HP:0005864"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005864",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "notes": "Full text unavailable, extracted from abstract (PMC1734324 XML states BMJ Publishing Group does not allow downloading of the full text in XML form and is flagged pmc-prop-pdf-only / pmc-prop-open-access=no; PMC HTML displays abstract and selected references only with a PDF link; PMC PDF download endpoint is gated by a proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule for a regional register cohort of n=523 NF1 patients from 304 families on the North West Regional Genetic Register, Manchester, UK). Erratum check: no ErratumIn/CommentsCorrections in PubMed XML (PMID:10204844) and no CrossRef update-to/updated-by notices (DOI:10.1136/jmg.36.3.197 verified via CrossRef). Split from multi-phenotype abstract sentence for atomic pseudoarthrosis grounding (10/523 = 1.91%)."
+  "notes": "Full text unavailable, extracted from abstract (PMC1734324 XML states BMJ Publishing Group does not allow downloading of the full text in XML form and is flagged pmc-prop-pdf-only / pmc-prop-open-access=no; PMC HTML displays abstract and selected references only with a PDF link; PMC PDF download endpoint is gated by a proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule for a regional register cohort of n=523 NF1 patients from 304 families on the North West Regional Genetic Register, Manchester, UK). Erratum check: no ErratumIn/CommentsCorrections in PubMed XML (PMID:10204844) and no CrossRef update-to/updated-by notices (DOI:10.1136/jmg.36.3.197 verified via CrossRef). Split from multi-phenotype abstract sentence for atomic pseudoarthrosis grounding (10/523 = 1.91%). | Grounded by Otto (2026-12-11): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE [biolink:has_phenotype] HP:0005864 (Pseudoarthrosis; anatomical site not specified in abstract, so general HP:0005864 used rather than HP:0009736 Tibial pseudarthrosis). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 edges on MONDO:0018975; under DOID:0111253 <-> HP:0005864 has manifestation_of and coexists_with (10 PMIDs), and NCBIGene:4763 -> HP:0005864 has 1 biolink:gene_associated_with_condition edge (1 PMID); PMID:10204844 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, ECO 2026-07-10, NCBITaxon 2026-11-09), NCBI Taxonomy (E-utilities via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
