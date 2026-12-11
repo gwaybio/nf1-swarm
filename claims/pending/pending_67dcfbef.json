@@ -15,7 +15,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:131793",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q61616",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007191",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008415",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0009939",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,14 +55,22 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Full text from PMC OA XML (PMC3608728 / NIHMS417932 author manuscript; Ann Neurol 2013 Feb;73(2):309-315, epub 2012-12-07). Erratum check on PubMed XML: no ErratumIn on PMID:23225063. Model: 3-4 month old inbred C57BL/6 Nf1+/-GFAPCKO (CKO; somatic Nf1 heterozygosity plus biallelic Nf1 loss in GFAP+ glial cells) vs Nf1flox/flox (CTL) littermate controls. Results para 5, Fig. 3D (p<0.05; Results para 5 also notes rescue in CKO primary hippocampal cultures, Supplementary Fig. 2). Split from dopamine treatment for single-drug grounding.",
+  "notes": "Full text from PMC OA XML (PMC3608728 / NIHMS417932 author manuscript; Ann Neurol 2013 Feb;73(2):309-315, epub 2012-12-07). Erratum check on PubMed XML: no ErratumIn on PMID:23225063. Model: 3-4 month old inbred C57BL/6 Nf1+/-GFAPCKO (CKO; somatic Nf1 heterozygosity plus biallelic Nf1 loss in GFAP+ glial cells) vs Nf1flox/flox (CTL) littermate controls. Results para 5, Fig. 3D (p<0.05; Results para 5 also notes rescue in CKO primary hippocampal cultures, Supplementary Fig. 2). Split from dopamine treatment for single-drug grounding. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7) — in vitro ECO:0000178 two-endpoint cellular morphometry rescue (dopamine D1 receptor agonist SKF38393 1 uM rescues neurite length and growth cone area in primary cultured Nf1+/- hippocampal neurons, p < 0.05; parallels PMID:20410111 in vitro neuron rescue claims pending_bfca68ec / pending_e686f52b). Entities: CHEBI:131793 (SKF 38393), NCBIGene:18015 (Nf1, Mus musculus), UniProtKB:Q61616 (DRD1_MOUSE; NCBIGene:13488), GO:0007191 (adenylate cyclase-activating dopamine receptor signaling pathway), MP:0008415 (abnormal neurite morphology), MP:0009939 (abnormal hippocampus neuron morphology). Context: NCBITaxon:10090 (Mus musculus), CL:0002608 (hippocampal neuron), UBERON:0002421 (hippocampal formation), genotype_id left null (Nf1+/- MGI allele accession not stated in Methods), assay_id left null (OBI:0001910 primary cell culture is a material entity, not an assay); ECO:0000178 verified. RTX-KG2c: 2 biolink:affects edges for CHEBI:131793 -> NCBIGene:1812 (human DRD1, n_sources=2 each); PMID:23225063 not cited. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MP 2026-12-03, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09, MONDO 2026-12-01, HPO 2026-12-09), HGNC REST API, UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "cell_type": "hippocampal neuron",
   "tissue": "hippocampus",
   "genotype": "Nf1+/-",
-  "assay": "primary hippocampal neuron culture"
+  "assay": "primary hippocampal neuron culture",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002608",
+  "tissue_id": "UBERON:0002421"
 }

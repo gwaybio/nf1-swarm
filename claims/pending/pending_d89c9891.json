@@ -15,7 +15,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19049",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q60829",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +45,19 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Full text from PMC OA XML (PMC3608728 / NIHMS417932 author manuscript; Ann Neurol 2013 Feb;73(2):309-315, epub 2012-12-07). Erratum check on PubMed XML: no ErratumIn on PMID:23225063. Model: 3-4 month old inbred C57BL/6 Nf1+/-GFAPCKO (CKO; somatic Nf1 heterozygosity plus biallelic Nf1 loss in GFAP+ glial cells) vs Nf1flox/flox (CTL) littermate controls. Results para 1, Fig. 1D (p<0.05). Note minor rounding phrasing: Results text states 61% reduction whereas Fig. 1D caption states 'reduced by 3-fold in the CA1 region' (~2.6-fold corresponds to 61% reduction).",
+  "notes": "Full text from PMC OA XML (PMC3608728 / NIHMS417932 author manuscript; Ann Neurol 2013 Feb;73(2):309-315, epub 2012-12-07). Erratum check on PubMed XML: no ErratumIn on PMID:23225063. Model: 3-4 month old inbred C57BL/6 Nf1+/-GFAPCKO (CKO; somatic Nf1 heterozygosity plus biallelic Nf1 loss in GFAP+ glial cells) vs Nf1flox/flox (CTL) littermate controls. Results para 1, Fig. 1D (p<0.05). Note minor rounding phrasing: Results text states 61% reduction whereas Fig. 1D caption states 'reduced by 3-fold in the CA1 region' (~2.6-fold corresponds to 61% reduction). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7) — quantitative 61% reduction in hippocampal DARPP32 (Ppp1r1b) phosphorylation in Nf1+/-GFAPCKO mice reflects indirect downstream loss of dopaminergic signaling rather than direct neurofibromin-DARPP32 enzymatic regulation (ACTIVATES/INHIBITS would misencode a multi-step intercellular pathway), and MP lacks a DARPP32 phosphorylation phenotype term. Entities: NCBIGene:18015 (Nf1, Mus musculus), UniProtKB:Q04690 (NF1_MOUSE neurofibromin), NCBIGene:19049 (Ppp1r1b, Mus musculus; human ortholog NCBIGene:84152 / HGNC:9287), UniProtKB:Q60829 (PPR1B_MOUSE / DARPP-32). Context: NCBITaxon:10090 (Mus musculus), UBERON:0002421 (hippocampal formation), genotype_id left null (MGI allele accessions not stated in Methods); ECO:0000179 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MP 2026-12-03, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09, MONDO 2026-12-01, HPO 2026-12-09), HGNC REST API, UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "mouse",
   "tissue": "hippocampus",
-  "genotype": "Nf1+/-GFAPCKO"
+  "genotype": "Nf1+/-GFAPCKO",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002421"
 }
