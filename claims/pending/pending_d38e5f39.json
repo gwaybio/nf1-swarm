@@ -8,7 +8,13 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +23,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,5 +40,6 @@
   "source_quote": "Because c11-2B, pHHH202, and p11-3C4 (loci 2, 3, and 5) showed no recombination among each other, their order could not be resolved (data not shown).",
   "organism": "human",
   "assay": "two-point and multipoint genetic linkage analysis (LINKAGE) in 59 human reference families",
-  "notes": "Full text read from PMC1715452 scanned page images (Am J Hum Genet 1989;44(1):51-57; publisher restricts XML download and PMC stores image-only scans; no DOI assigned in PubMed). Erratum check: PubMed XML lists no ErratumIn for PMID:2562822. Flagged for Archie verification of verbatim quotes and internal count discrepancies against scanned pages. Results ('Linkage Analysis', p. 55 col 2). Strength 2 because pairwise zero-recombination lod tables are 'data not shown'. Marker D17S84 is designated c11-3C4 in Fig. 3/Table 2A, p11-3C4 in this sentence, and subclone p11-3C4.2 in Table 1. Genotyped across 59 reference families (40 CEPH)."
+  "notes": "Full text read from PMC1715452 scanned page images (Am J Hum Genet 1989;44(1):51-57; publisher restricts XML download and PMC stores image-only scans; no DOI assigned in PubMed). Erratum check: PubMed XML lists no ErratumIn for PMID:2562822. Flagged for Archie verification of verbatim quotes and internal count discrepancies against scanned pages. Results ('Linkage Analysis', p. 55 col 2). Strength 2 because pairwise zero-recombination lod tables are 'data not shown'. Marker D17S84 is designated c11-3C4 in Fig. 3/Table 2A, p11-3C4 in this sentence, and subclone p11-3C4.2 in Table 1. Genotyped across 59 reference families (40 CEPH). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 — zero-recombination linkage observation among three anonymous 17q11.2 markers [D17S81, D17S33, D17S84] in human reference families preventing linear order resolution; no Biolink predicate in edge_constraints.yaml v2.2 models marker-marker recombination fractions). Entities: NCBIGene:4763 (NF1, HGNC:7765; canonical locus anchor for the 17q11.2 NF1 region because anonymous markers D17S81 [c11-2B], D17S33 [pHHH202], and D17S84 [p11-3C4/c11-3C4] have no HGNC/NCBIGene/SRI CURIEs). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no OBI term for genetic linkage analysis); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 <-> MONDO:0018975; via OMIM:162200, NCBIGene:4763 <-> OMIM:162200 has 26 edges (13 fwd, 13 rev; 72 PMIDs including gene_associated_with_condition and causes); PMID:2562822 not cited in RTX-KG2c. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, Cellosaurus API, NCBI Taxonomy & Gene (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

@@ -8,7 +8,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +28,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,5 +45,6 @@
   "source_quote": "Note that the use of the NF13 breakpoint allows us to position the NF1 gene on the normal map; two loci, TH17.19 and 11-2C11, show only 2.6% recombination across this breakpoint. There is a good chance that these are the most tightly linked flanking markers for the NF1 gene.",
   "organism": "human",
   "assay": "multipoint genetic linkage analysis (LINKAGE) in 59 human reference families (40 CEPH) anchored by hybrid NF13",
-  "notes": "Full text read from PMC1715452 scanned page images (Am J Hum Genet 1989;44(1):51-57; publisher restricts XML download and PMC stores image-only scans; no DOI assigned in PubMed). Erratum check: PubMed XML lists no ErratumIn for PMID:2562822. Flagged for Archie verification of verbatim quotes and internal count discrepancies against scanned pages. Discussion (p. 56 col 1) and Figure 3 (p. 55, theta = 0.026 between pTH17.19 in region 2 and c11-2C11 in region 3 spanning the NF13 translocation breakpoint)."
+  "notes": "Full text read from PMC1715452 scanned page images (Am J Hum Genet 1989;44(1):51-57; publisher restricts XML download and PMC stores image-only scans; no DOI assigned in PubMed). Erratum check: PubMed XML lists no ErratumIn for PMID:2562822. Flagged for Archie verification of verbatim quotes and internal count discrepancies against scanned pages. Discussion (p. 56 col 1) and Figure 3 (p. 55, theta = 0.026 between pTH17.19 in region 2 and c11-2C11 in region 3 spanning the NF13 translocation breakpoint). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 — multipoint genetic linkage interval localization placing NF1 between flanking markers pTH17.19 [D17S82, proximal] and c11-2C11 [D17S83, distal] across the NF13 breakpoint with 2.6% recombination; no Biolink predicate in edge_constraints.yaml v2.2 models genetic map intervals or recombination fractions). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1); anonymous flanking markers D17S82 (pTH17.19) and D17S83 (c11-2C11) have no HGNC/NCBIGene/SRI CURIEs. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no OBI term for genetic linkage analysis); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 <-> MONDO:0018975; via OMIM:162200, NCBIGene:4763 <-> OMIM:162200 has 26 edges (13 fwd, 13 rev; 72 PMIDs including gene_associated_with_condition and causes); PMID:2562822 not cited in RTX-KG2c. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, Cellosaurus API, NCBI Taxonomy & Gene (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
