@@ -13,12 +13,34 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glomus tumor",
+    "object_id": "MONDO:0018327"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018327",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -33,5 +55,6 @@
   "organism": "human",
   "cell_type": "glomus cell",
   "tissue": "glomus tumor",
-  "notes": "Full text PMC2747722 (Discussion summary; Results). ErratumIn Cancer Res 2009 Oct 15;69(20):8216 corrects author name spelling only ('Messia, Ludwine' -> 'Messiaen, Ludwine'); no data or text affected. Summarizes germline plus somatic inactivating NF1 mutations/LOH in 7/12 analyzed tumors (5/9 fresh cell cultures, 2/3 LCM paraffin-embedded tumors), trans haplotype phasing in NF1-G10, and cell-type specificity to αSMA-positive glomus cells."
+  "notes": "Full text PMC2747722 (Discussion summary; Results). ErratumIn Cancer Res 2009 Oct 15;69(20):8216 corrects author name spelling only ('Messia, Ludwine' -> 'Messiaen, Ludwine'); no data or text affected. Summarizes germline plus somatic inactivating NF1 mutations/LOH in 7/12 analyzed tumors (5/9 fresh cell cultures, 2/3 LCM paraffin-embedded tumors), trans haplotype phasing in NF1-G10, and cell-type specificity to αSMA-positive glomus cells. | Grounded by Otto (2026-12-11): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0018327 (glomus tumor; biallelic NF1 inactivation in alpha-SMA+ glomus cells in NF1-associated glomus tumors). Additional mentioned entities: MONDO:0018975 (neurofibromatosis type 1), ACTA2 / alpha-SMA (NCBIGene:59, UniProtKB:P62736). Context: NCBITaxon:9606 (Homo sapiens); cell_type_id left null (no CL term for cutaneous/digital vascular alpha-SMA+ glomus body cells; CL:0002292 is carotid body type I chemoreceptor cell); tissue_id left null (neoplasm, no UBERON term); ECO:0000180 verified. RTX-KG2c: 1 existing edge for NCBIGene:4763 -> MONDO:0018327 (biolink:gene_associated_with_condition, n_sources=2, 20 PMIDs; PMID:19738042 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API, UniProtKB (Swiss-Prot), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

@@ -13,12 +13,28 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018327",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -32,5 +48,7 @@
   "source_quote": "Glomus tumors of the fingers or toes should be considered as part of the tumor spectrum of NF1.",
   "organism": "human",
   "tissue": "digit",
-  "notes": "Full text PMC2747722 (Abstract; Discussion). ErratumIn Cancer Res 2009 Oct 15;69(20):8216 corrects author name spelling only ('Messia, Ludwine' -> 'Messiaen, Ludwine'); no data or text affected. Supported by clinical series (11 NF1 patients, 21 tumors), biallelic NF1 inactivation in 7/12 analyzed tumors, and RAS-MAPK hyperactivation in cultured NF1-/- glomus cells. Primary evidence behind ACMG secondary lead pending_c87b4ae6."
+  "notes": "Full text PMC2747722 (Abstract; Discussion). ErratumIn Cancer Res 2009 Oct 15;69(20):8216 corrects author name spelling only ('Messia, Ludwine' -> 'Messiaen, Ludwine'); no data or text affected. Supported by clinical series (11 NF1 patients, 21 tumors), biallelic NF1 inactivation in 7/12 analyzed tumors, and RAS-MAPK hyperactivation in cultured NF1-/- glomus cells. Primary evidence behind ACMG secondary lead pending_c87b4ae6. | Grounded by Otto (2026-12-11): claim-only (semantic_triple null, DESIGN.md A7) — both neurofibromatosis type 1 (MONDO:0018975) and glomus tumor (MONDO:0018327) are Disease nodes; edge_constraints.yaml has no Disease->Disease predicate and HPO has no digital glomus tumor term (HP:0003001 is Glomus jugular tumor / paraganglioma, biologically distinct). Context: NCBITaxon:9606 (Homo sapiens), UBERON:0002544 (digit); ECO:0000180 verified. RTX-KG2c: 0 edges for MONDO:0018975 -> MONDO:0018327; PMID:19738042 not cited. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API, UniProtKB (Swiss-Prot), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002544"
 }
