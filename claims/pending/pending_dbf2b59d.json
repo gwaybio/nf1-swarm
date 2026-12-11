@@ -13,12 +13,34 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -33,5 +55,8 @@
   "tissue": "peripheral nerve",
   "genotype": "NF1flox/-;Krox20-cre",
   "assay": "histological, immunohistochemical, ultrastructural, and PCR genotyping analyses",
-  "notes": "Full text from PMC3024710 (HTML; Science 2002 May 3;296(5569):920-922; NCBI PMC XML restricted by publisher; supplementary PDF gated by PMC download check). Erratum check on PubMed XML: no ErratumIn on PMID:11988578. Results paragraph 5 (n = 12 NF1flox/-;Krox20-cre mice)."
+  "notes": "Full text from PMC3024710 (HTML; Science 2002 May 3;296(5569):920-922; NCBI PMC XML restricted by publisher; supplementary PDF gated by PMC download check). Erratum check on PubMed XML: no ErratumIn on PMID:11988578. Results paragraph 5 (n = 12 NF1flox/-;Krox20-cre mice). | Grounded by Otto (2026-12-11): semantic_triple NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0003304 (plexiform neurofibroma; 100% penetrant plexiform neurofibroma initiation following Krox20-cre-mediated Nf1 ablation in Schwann cells on an Nf1+/- background; matches accepted C1188 pattern). Contextual terms kept in notes per dual-encoding rule: MONDO:0018975 (neurofibromatosis type 1), MP:0010314 (increased neurofibroma incidence), NCBIGene:13654 (Egr2 / Krox20 Cre driver). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0001021 (nerve; exact synonym peripheral nerve); genotype_id null (compound heterozygote Nf1<tm1Par> MGI:2176057 + unspecified Nf1 null allele); assay_id null (compound histological, immunohistochemical, ultrastructural, and PCR genotyping analyses); evidence_type ECO:0000179 verified. RTX-KG2c: 0 direct edges for mouse NCBIGene:18015 -> MONDO:0003304; human ortholog NCBIGene:4763 -> MONDO:0003304 has 4 edges (2 biolink:gene_associated_with_condition, 1 biolink:affects, 1 biolink:related_to; 26 PMIDs); PMID:11988578 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Taxonomy & Alliance of Genome Resources (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0001021"
 }

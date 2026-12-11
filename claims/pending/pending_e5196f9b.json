@@ -13,12 +13,38 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001077",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000351",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -33,5 +59,9 @@
   "tissue": "spinal nerve root",
   "genotype": "NF1flox/-;Krox20-cre",
   "assay": "hematoxylin and eosin histology",
-  "notes": "Full text from PMC3024710 (HTML; Science 2002 May 3;296(5569):920-922; NCBI PMC XML restricted by publisher; supplementary PDF gated by PMC download check). Erratum check on PubMed XML: no ErratumIn on PMID:11988578. Results paragraph 5, Fig. 1D-F (dorsal root ganglia / spinal nerve roots). Split by tissue (cranial nerve vs spinal nerve root) per DESIGN.md A5."
+  "notes": "Full text from PMC3024710 (HTML; Science 2002 May 3;296(5569):920-922; NCBI PMC XML restricted by publisher; supplementary PDF gated by PMC download check). Erratum check on PubMed XML: no ErratumIn on PMID:11988578. Results paragraph 5, Fig. 1D-F (dorsal root ganglia / spinal nerve roots). Split by tissue (cranial nerve vs spinal nerve root) per DESIGN.md A5. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7) — anatomically specific histopathological morphology finding in spinal nerve roots (extensive proliferation of delicate, elongated, bipolar cells identical to human neurofibromas; split from cranial nerve sibling pending_1ff91361). related_nodes: NCBIGene:18015 (mouse Nf1), MONDO:0016755 (neurofibroma), MP:0001077 (abnormal spinal nerve morphology), MP:0000351 (increased cell proliferation). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0009623 (spinal nerve root), assay_id=OBI:0002124 (H&E slide staining); genotype_id null (compound heterozygote Nf1<tm1Par> MGI:2176057 + unspecified Nf1 null allele); evidence_type ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MONDO:0016755 or MP:0001077; human ortholog NCBIGene:4763 -> MONDO:0016755 has 31 edges (130 PMIDs); PMID:11988578 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Taxonomy & Alliance of Genome Resources (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0009623",
+  "assay_id": "OBI:0002124"
 }
