@@ -18,17 +18,49 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q7Z699",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0481",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text from locally supplied JAMA PDF ('Reprinted with Corrections', 2010 erratum PMID:20571013). Results, Functional and In Silico Analysis of Missense Mutations (pp. 2114-2115). Note minor internal discrepancy in the paper: Clinical Cohort text (p. 2114) prints 'p.Cys74Arg' whereas Methods and Functional Analysis (p. 2114) print 'p.Cys74Phe'. Strength capped at 2 because supporting data are in online supplement eTable 4 and eFigures 2-4.",
+  "notes": "Full text from locally supplied JAMA PDF ('Reprinted with Corrections', 2010 erratum PMID:20571013). Results, Functional and In Silico Analysis of Missense Mutations (pp. 2114-2115). Note minor internal discrepancy in the paper: Clinical Cohort text (p. 2114) prints 'p.Cys74Arg' whereas Methods and Functional Analysis (p. 2114) print 'p.Cys74Phe'. Strength capped at 2 because supporting data are in online supplement eTable 4 and eFigures 2-4. | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; multi-variant benign functional classification of 7 SPRED1 missense variants without loss of function on RAS-MAPK inhibition, DESIGN.md A7). Entities: NCBIGene:161742 (SPRED1, HGNC:20249), UniProtKB:Q7Z699 (SPRED1 protein), GO:0007265 (Ras protein signal transduction), GO:0000165 (MAPK cascade), CVCL_0481 (PC12). Context: cell_line_id=CVCL_0481 (PC12, Rattus norvegicus pheochromocytoma); assay_id left null (composite of PC12 differentiation assay and Elk-1 reporter assay; no single OBI term); organism_id unset (human SPRED1 constructs assayed in rat PC12 cells). RTX-KG2c check: NCBIGene:161742 -> GO:0000165 (0 edges). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, GO 2026-07-26, UBERON 2026-11-05, ECO 2026-07-10); HGNC REST API, Cellosaurus, and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "cell_line": "PC12",
-  "assay": "PC12 differentiation assay and Elk-1 reporter assay"
+  "assay": "PC12 differentiation assay and Elk-1 reporter assay",
+  "cell_line_id": "CVCL_0481"
 }
