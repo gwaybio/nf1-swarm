@@ -29,7 +29,8 @@ never lowered.
 
 --schema (with --apply) first runs knowledge_graph/schema/*.cypher (drops the old name/symbol constraints, creates the id ones).
 --check builds in a rolled-back transaction and exits 1 if the running graph differs from a fresh build.
---apply on the live bolt port (7687) also needs NF1_BUILD_LIVE=1 in the environment: the rehearsal runs on a scratch instance.
+--schema-only runs the schema files alone (committed, no build) and prints what it dropped, created and kept.
+--apply and --schema-only on the live bolt port (7687) also need NF1_BUILD_LIVE=1 in the environment: the rehearsal runs on a scratch instance.
 NEO4J_URI and NEO4J_PASSWORD must both be in the environment, neither has a default: a plain run with nothing set touches no
 database, not even in a rolled-back dry run. The live graph is bolt://localhost:7687.
 """
@@ -67,6 +68,12 @@ def split_statements(path):
         if s:
             out.append(s)
     return out
+
+
+def schema_names(session):
+    """Names of the constraints and of the non-lookup indexes in the database (a uniqueness constraint also owns an index)."""
+    return {"constraints": {r["name"] for r in session.run("SHOW CONSTRAINTS YIELD name").data()},
+            "indexes": {r["name"] for r in session.run("SHOW INDEXES YIELD name, type WHERE type <> 'LOOKUP'").data()}}
 
 
 def _validator():
@@ -351,16 +358,34 @@ def main(argv=None):
     ap.add_argument("--apply", action="store_true", help="commit (default: build, check, roll back)")
     ap.add_argument("--schema", action="store_true", help="with --apply: run knowledge_graph/schema/*.cypher first")
     ap.add_argument("--check", action="store_true", help="exit 1 if the running graph differs from a fresh build (rolled back)")
+    ap.add_argument("--schema-only", action="store_true", help="run knowledge_graph/schema/*.cypher and nothing else (committed, no build), and list what it dropped and created")
     a = ap.parse_args(argv)
+    if a.schema_only and (a.apply or a.schema or a.check):
+        ap.error("--schema-only runs alone: do not combine it with --apply, --schema or --check")
     try:
         plan = make_plan(load_inputs())
     except BuildError as e:
         sys.exit(f"cannot build:\n{e}")
     if not os.environ.get("NEO4J_URI"):
         sys.exit("NEO4J_URI is not set. There is no default, so a plain run never touches the live graph. Nothing was done.")
-    if a.apply and os.environ["NEO4J_URI"].rstrip("/").endswith(":7687") and os.environ.get("NF1_BUILD_LIVE") != "1":
-        sys.exit("--apply on the live port 7687 needs NF1_BUILD_LIVE=1. Rehearse on the scratch instance first. Nothing was done.")
+    if (a.apply or a.schema_only) and os.environ["NEO4J_URI"].rstrip("/").endswith(":7687") and os.environ.get("NF1_BUILD_LIVE") != "1":
+        sys.exit("--apply and --schema-only on the live port 7687 need NF1_BUILD_LIVE=1. Rehearse on the scratch instance first. Nothing was done.")
     d, uri = connect()
+    if a.schema_only:
+        print(f"target {uri}  mode: SCHEMA ONLY (committed, no build)")
+        with d.session() as s:
+            before = schema_names(s)
+            for f in sorted((ROOT / "knowledge_graph" / "schema").glob("*.cypher")):
+                for st in split_statements(f):
+                    s.run(st).consume()
+                print("schema:", f.name)
+            after = schema_names(s)
+        for kind in ("constraints", "indexes"):
+            print(f"{kind} before {len(before[kind])}, after {len(after[kind])}")
+            print(f"  dropped: {sorted(before[kind] - after[kind])}")
+            print(f"  created: {sorted(after[kind] - before[kind])}")
+            print(f"  kept:    {sorted(before[kind] & after[kind])}")
+        return 0
     print(f"target {uri}  mode: {'APPLY (commit)' if a.apply else 'check (rolled back)' if a.check else 'dry run (rolled back)'}")
     with d.session() as s:
         if a.apply and a.schema:

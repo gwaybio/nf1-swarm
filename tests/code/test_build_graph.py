@@ -181,3 +181,48 @@ def test_no_uri_means_no_connection_even_for_a_dry_run(monkeypatch):
 def test_every_edge_between_entities_is_stamped_positive_when_it_has_no_polarity():
     src = (ROOT / "scripts" / "build_graph.py").read_text()
     assert "r.result_polarity IS NULL SET r.result_polarity = 'positive'" in src
+
+
+def test_schema_only_runs_alone_and_on_the_live_port_needs_the_live_flag(monkeypatch):
+    monkeypatch.setattr(B, "make_plan", lambda inp: {})
+    monkeypatch.setattr(B, "load_inputs", lambda: {})
+    monkeypatch.setattr(B, "connect", lambda: (_ for _ in ()).throw(AssertionError("connected")))
+    for extra in ("--apply", "--schema", "--check"):
+        with pytest.raises(SystemExit):
+            B.main(["--schema-only", extra])
+    monkeypatch.setenv("NEO4J_URI", "bolt://localhost:7687")
+    monkeypatch.delenv("NF1_BUILD_LIVE", raising=False)
+    with pytest.raises(SystemExit, match="NF1_BUILD_LIVE"):
+        B.main(["--schema-only"])
+    monkeypatch.delenv("NEO4J_URI")
+    with pytest.raises(SystemExit, match="NEO4J_URI is not set"):
+        B.main(["--schema-only"])
+
+
+def test_schema_only_runs_every_schema_statement_and_reports_the_difference(monkeypatch, capsys):
+    class FakeSession:
+        def __init__(self): self.ran, self.names = [], [{"a", "old"}, {"a", "new"}]
+        def run(self, q, **k):
+            self.ran.append(q)
+            outer = self
+            class R:
+                def consume(self): return None
+                def data(self):
+                    kind = "constraints" if "CONSTRAINTS" in q else "indexes"
+                    return [{"name": n} for n in outer.names[0 if not any(x.startswith(("DROP", "CREATE")) for x in outer.ran) else 1]]
+            return R()
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+    sess = FakeSession()
+    class FakeDriver:
+        def session(self): return sess
+    monkeypatch.setattr(B, "make_plan", lambda inp: {})
+    monkeypatch.setattr(B, "load_inputs", lambda: {})
+    monkeypatch.setattr(B, "connect", lambda: (FakeDriver(), "bolt://scratch:7688"))
+    monkeypatch.setenv("NEO4J_URI", "bolt://scratch:7688")
+    assert B.main(["--schema-only"]) == 0
+    stmts = [st for f in sorted((ROOT / "knowledge_graph" / "schema").glob("*.cypher")) for st in B.split_statements(f)]
+    assert [q for q in sess.ran if q.startswith(("DROP", "CREATE"))] == stmts
+    out = capsys.readouterr().out
+    assert "dropped: ['old']" in out and "created: ['new']" in out and "kept:    ['a']" in out
+    assert not any("MATCH (n)" in q or "DETACH" in q for q in sess.ran)
