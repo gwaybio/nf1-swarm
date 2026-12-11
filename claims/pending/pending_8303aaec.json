@@ -13,12 +13,48 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6662",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P48436",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +67,7 @@
   "tissue": "peripheral nerve sheath tumor",
   "assay": "Affymetrix GeneChip HU133 Plus 2.0 gene expression microarray (GSE14038)",
   "source_quote": "Our microarray data show over-expression of SOX9 in all NF1 tumour samples, ranging from 1.5- to 137-fold on the microarray. Average SOX9 expression values were at least two-fold higher in MPNST samples relative to NF samples (Fig 3A).",
-  "notes": "Full text PMC3378132 (Results: SOX9 is over-expressed in NF1-derived peripheral nerve tumours; Fig 3A). Fig 3B qPCR confirmed fold changes of 20- to 6,654-fold in NF samples and 1,448- to 172,950-fold in MPNST samples (typeset as '1,72,950-fold' in Fig 3B caption). No ErratumIn on PMID:20049725."
+  "notes": "Full text PMC3378132 (Results: SOX9 is over-expressed in NF1-derived peripheral nerve tumours; Fig 3A). Fig 3B qPCR confirmed fold changes of 20- to 6,654-fold in NF samples and 1,448- to 172,950-fold in MPNST samples (typeset as '1,72,950-fold' in Fig 3B caption). No ErratumIn on PMID:20049725. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null — quantitative comparative SOX9 mRNA overexpression across benign neurofibroma and MPNST vs normal human Schwann cells [1.5- to 137-fold; >=2-fold higher in MPNST than neurofibroma]; no Biolink predicate in edge_constraints.yaml captures quantitative comparative differential expression across tumor grades; DESIGN.md A7). Entities: NCBIGene:6662 (SOX9, HGNC:11204), UniProtKB:P48436 (SOX9 protein), MONDO:0018975 (neurofibromatosis type 1), MONDO:0002547 (nerve sheath neoplasm), MONDO:0016755 (neurofibroma), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id null (tumor identity 'peripheral nerve sheath tumor' belongs to MONDO, not UBERON), assay_id=OBI:0001463 (transcription profiling by array assay), evidence_type=ECO:0000181 verified. RTX-KG2c check: 1 biolink:gene_associated_with_condition edge for NCBIGene:6662 -> MONDO:0016755 (n_sources=2, PMIDs incl. 31888683, 19508838, 24303016, 35927240, 32164724) and 2 biolink:gene_associated_with_condition edges for NCBIGene:6662 -> MONDO:0002547 (n_sources=2); 0 edges for NCBIGene:6662 -> MONDO:0018975 or MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (local bmt 4.4.4); HGNC REST API (accessed 2026-12-11); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy via identifier_lookups.py (2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001463"
 }

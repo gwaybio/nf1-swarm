@@ -13,12 +13,53 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6662",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P48436",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2070",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1809",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2674",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +72,6 @@
   "cell_type": "MPNST cell",
   "assay": "lentiviral SOX9 shRNA knockdown (three independent shRNAs) and qPCR target gene expression analysis",
   "source_quote": "To provide preliminary evidence supporting predicted SOX9 transcriptional targets, we analysed the expression of six putative target genes in MPNST cells expressing three independent shSOX9 RNAs as compared to MPNST cells expressing control shRNA. Expression of four out of six (EYA4, DPYSL3, GFRA1 and FOSL2) genes tested were significantly changed in response to reduction in SOX9 expression (Table S9a of Supporting Information).",
-  "notes": "Full text PMC3378132 (Results; Table S9a). Preliminary validation of Genome TraFac-predicted SOX9 targets. No ErratumIn on PMID:20049725."
+  "notes": "Full text PMC3378132 (Results; Table S9a). Preliminary validation of Genome TraFac-predicted SOX9 targets. No ErratumIn on PMID:20049725. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null — multi-object, undirected 'significantly altered' transcriptional regulation of 4/6 putative SOX9 target genes [EYA4, DPYSL3, GFRA1, FOSL2] by SOX9 shRNA knockdown in human MPNST cells; single Biolink triple cannot represent four objects or unspecified up/down direction; DESIGN.md A7). Entities: NCBIGene:6662 (SOX9, HGNC:11204), UniProtKB:P48436 (SOX9 protein), NCBIGene:2070 (EYA4, HGNC:3522), NCBIGene:1809 (DPYSL3, HGNC:3015), NCBIGene:2674 (GFRA1, HGNC:4243), NCBIGene:2355 (FOSL2, HGNC:3798), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id null (Cell Ontology has no MPNST cell type; tumor identity is MONDO:0017827), assay_id null (composite lentiviral shRNA knockdown + qPCR [OBI:0000893]), evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 direct edges for NCBIGene:6662 -> NCBIGene:2070, NCBIGene:1809, NCBIGene:2674, NCBIGene:2355, or MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (local bmt 4.4.4); HGNC REST API (accessed 2026-12-11); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy via identifier_lookups.py (2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

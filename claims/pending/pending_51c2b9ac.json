@@ -13,12 +13,28 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Pathway",
+      "identifier": "GO:0001755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +47,7 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "Affymetrix GeneChip HU133 Plus 2.0 gene expression microarray (GSE14038), k-means clustering, and cross-species orthologue Fisher's exact test",
   "source_quote": "Genes up-regulated in MPNST (cluster C9) demonstrated significant over-representation of gene orthologues activated in migrating neural crest cells.",
-  "notes": "Full text PMC3378132 (Results; Table 1). Fisher's exact test vs mouse E9 migrating neural crest orthologues from Buchstaller et al. 2004 (PMID:15014110): C9 observed 31 vs expected 15 out of 69 mapped unique genes (p = 2.84e-05). No ErratumIn on PMID:20049725."
+  "notes": "Full text PMC3378132 (Results; Table 1). Fisher's exact test vs mouse E9 migrating neural crest orthologues from Buchstaller et al. 2004 (PMID:15014110): C9 observed 31 vs expected 15 out of 69 mapped unique genes (p = 2.84e-05). No ErratumIn on PMID:20049725. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null — statistical cross-species orthologue over-representation of MPNST up-regulated cluster C9 genes for migrating neural crest cell genes; no Biolink predicate in edge_constraints.yaml represents gene-cluster enrichment; DESIGN.md A7). Entities: GO:0001755 (neural crest cell migration), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id null (tumor identity 'malignant peripheral nerve sheath tumor' belongs to MONDO, not UBERON), assay_id=OBI:0001463 (transcription profiling by array assay), evidence_type=ECO:0000181 verified. RTX-KG2c check: N/A (claim-only gene-set enrichment). Sources: SRI Name Resolver & Node Normalizer v2.5.1 (local bmt 4.4.4); HGNC REST API (accessed 2026-12-11); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy via identifier_lookups.py (2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001463"
 }
