@@ -322,6 +322,7 @@ class TestPrAgentConfigAndWorkflow:
         assert gha["auto_describe"] is False
         assert gha["auto_improve"] is False
         assert "extra_instructions" in data["pr_reviewer"]
+        assert "sensitive_paths" not in data["pr_reviewer"]
 
     def test_pr_agent_workflow_is_strictly_on_demand_and_guarded(self) -> None:
         wf_path = REPO_ROOT / ".github" / "workflows" / "pr-agent.yml"
@@ -348,6 +349,10 @@ class TestPrAgentConfigAndWorkflow:
             "issues": "write",
             "pull-requests": "write",
         }
+        provider_step = next(s for s in job["steps"] if s.get("id") == "provider")
+        assert "gemini/gemini-3.5-pro" not in provider_step["run"]
+        assert 'model=gemini/gemini-3.8-flash' in provider_step["run"]
+        assert 'fallback=["gemini/gemini-2.5-flash"]' in provider_step["run"]
         # Verify no @-handles appear in YAML comments
         for line in raw.splitlines():
             if line.lstrip().startswith("#"):

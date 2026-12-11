@@ -12,7 +12,7 @@ name: PR Agent (On-Demand)
 #
 # Required repository secret (Settings -> Secrets and variables -> Actions):
 #   Add EITHER ONE of:
-#     - GEMINI_API_KEY     (Google AI Studio; uses gemini/gemini-3.5-pro, fallback gemini/gemini-3.8-flash)
+#     - GEMINI_API_KEY     (Google AI Studio; uses gemini/gemini-3.8-flash, fallback gemini/gemini-2.5-flash)
 #     - ANTHROPIC_API_KEY  (Anthropic Console; uses anthropic/claude-sonnet-4-6, fallback anthropic/claude-haiku-4-5-20251001)
 #   If both are set, GEMINI_API_KEY is preferred.
 
@@ -70,8 +70,8 @@ jobs:
           set -euo pipefail
           if [ "$HAS_GEMINI" = "true" ]; then
             echo "provider=gemini" >> "$GITHUB_OUTPUT"
-            echo "model=gemini/gemini-3.5-pro" >> "$GITHUB_OUTPUT"
-            echo 'fallback=["gemini/gemini-3.8-flash"]' >> "$GITHUB_OUTPUT"
+            echo "model=gemini/gemini-3.8-flash" >> "$GITHUB_OUTPUT"
+            echo 'fallback=["gemini/gemini-2.5-flash"]' >> "$GITHUB_OUTPUT"
             echo "Using Google AI Studio provider (GEMINI_API_KEY)"
           elif [ "$HAS_ANTHROPIC" = "true" ]; then
             echo "provider=anthropic" >> "$GITHUB_OUTPUT"
