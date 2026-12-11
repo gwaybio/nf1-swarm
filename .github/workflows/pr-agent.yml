@@ -1,14 +1,18 @@
-name: PR Agent (On-Demand)
+name: PR Agent
 
-# Strictly on-demand PR review via The-PR-Agent/pr-agent (MIT, BYOK).
-# Does NOT run automatically on PR open, reopen, ready_for_review, or push.
+# PR review via The-PR-Agent/pr-agent (MIT, BYOK).
 #
-# How to trigger on a pull request:
-#   1. Post a PR comment starting with /review, /improve, /describe, or /ask
-#      (restricted to OWNER, MEMBER, or COLLABORATOR on this public repo).
-#   2. Apply the `review` label to a same-repo PR (runs /review only).
-#      Note: the `review` label already exists on GitHub for literature review
-#      issues; `pull_request: [labeled]` only fires on pull requests, never issues.
+# Triggers:
+#   1. Automatic (/review once): fires on pull_request [opened, ready_for_review]
+#      for non-draft, same-repo PRs only. Never auto-runs on synchronize/push,
+#      reopened, draft PRs, or fork PRs.
+#   2. On-demand comment: post a PR comment starting with /review, /improve,
+#      /describe, or /ask (restricted to OWNER, MEMBER, or COLLABORATOR on this
+#      public repo).
+#   3. On-demand label: apply the `review` label to a same-repo PR (runs /review
+#      only). Note: the `review` label already exists on GitHub for literature
+#      review issues; `pull_request` triggers only fire on pull requests, never
+#      issues.
 #
 # Required repository secret (Settings -> Secrets and variables -> Actions):
 #   Add EITHER ONE of:
@@ -20,7 +24,7 @@ on:
   issue_comment:
     types: [created]
   pull_request:
-    types: [labeled]
+    types: [opened, ready_for_review, labeled]
 
 permissions:
   contents: read
@@ -33,7 +37,7 @@ concurrency:
 
 jobs:
   pr_agent:
-    name: On-demand PR-Agent review
+    name: PR-Agent review
     runs-on: ubuntu-latest
     timeout-minutes: 10
     if: >-
@@ -55,8 +59,17 @@ jobs:
         ) ||
         (
           github.event_name == 'pull_request' &&
-          github.event.label.name == 'review' &&
-          github.event.pull_request.head.repo.full_name == github.repository
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          (
+            (
+              (github.event.action == 'opened' || github.event.action == 'ready_for_review') &&
+              !github.event.pull_request.draft
+            ) ||
+            (
+              github.event.action == 'labeled' &&
+              github.event.label.name == 'review'
+            )
+          )
         )
       )
 
@@ -95,7 +108,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC.KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          github_action_config.pr_actions: '["labeled"]'
+          github_action_config.pr_actions: '["opened", "ready_for_review", "labeled"]'
           github_action_config.auto_review: "true"
           github_action_config.auto_describe: "false"
           github_action_config.auto_improve: "false"

@@ -92,14 +92,15 @@ First unattended smoke test (`run_id: 20261210T193840Z_ed24bd`, `68b5377 -> 8295
 
 ## PR Review (`scripts/workflows/review_pr.py` + PR-Agent)
 
-Two complementary, strictly on-demand PR review paths replace CodeRabbit (#177; zero automatic runs on PR open or push):
+Two complementary PR review paths replace CodeRabbit (#177; never auto-runs on pushes/`synchronize`, drafts, or fork PRs):
 
-### Option A — On-demand GitHub Action (`The-PR-Agent/pr-agent`)
+### Option A — GitHub Action (`The-PR-Agent/pr-agent`)
 
 Configured in `.pr_agent.toml` and `.github/workflows/pr-agent.yml` (MIT, BYOK via either `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` in GitHub Repository Secrets):
 
-- **Comment trigger:** Post a comment on any PR starting with `/review`, `/improve`, `/describe`, or `/ask <question>` (restricted to `OWNER`, `MEMBER`, or `COLLABORATOR`).
-- **Label trigger:** Add the `review` label to a same-repo PR (runs `/review` only; fork PRs are ignored, and `pull_request: [labeled]` never fires on `[DIRK]` literature issues).
+- **Automatic trigger (once per PR):** Runs `/review` automatically when a **non-draft, same-repo** PR is opened (`opened`) or marked ready for review (`ready_for_review`). Never runs on pushes (`synchronize`), reopens, drafts, or fork PRs.
+- **Comment trigger (on-demand):** Post a comment on any PR starting with `/review`, `/improve`, `/describe`, or `/ask <question>` (restricted to `OWNER`, `MEMBER`, or `COLLABORATOR`).
+- **Label trigger (on-demand):** Add the `review` label to a same-repo PR (runs `/review` only; fork PRs are ignored, and `pull_request` triggers never fire on `[DIRK]` literature issues).
 
 ### Option B — Local full-repo Antigravity (`agy`) PR reviewer
 

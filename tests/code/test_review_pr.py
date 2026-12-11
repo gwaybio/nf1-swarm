@@ -312,19 +312,54 @@ class TestEventAndRouting:
         assert "Out-of-hunk fallback." in out["payload"]["body"]
 
 
+def _eval_gha_job_if(expr: str, github_ctx: dict) -> bool:
+    """Evaluate the workflow job `if:` expression against a mock `github` context."""
+    import re
+    from types import SimpleNamespace
+
+    def _to_ns(obj):
+        if isinstance(obj, dict):
+            return SimpleNamespace(**{k: _to_ns(v) for k, v in obj.items()})
+        return obj
+
+    py_expr = expr
+    py_expr = re.sub(r"&&", " and ", py_expr)
+    py_expr = re.sub(r"\|\|", " or ", py_expr)
+    # Replace unary `!` (not `!=`) with Python `not `
+    py_expr = re.sub(r"!(?!=)", " not ", py_expr)
+
+    def starts_with(text: str, prefix: str) -> bool:
+        return str(text).startswith(str(prefix))
+
+    return bool(
+        eval(  # noqa: S307
+            py_expr,
+            {"__builtins__": {}},
+            {"github": _to_ns(github_ctx), "startsWith": starts_with},
+        )
+    )
+
+
 class TestPrAgentConfigAndWorkflow:
     def test_pr_agent_toml_is_valid_and_disables_auto_push(self) -> None:
         cfg_path = REPO_ROOT / ".pr_agent.toml"
-        data = tomllib.loads(cfg_path.read_text(encoding="utf-8"))
+        raw = cfg_path.read_text(encoding="utf-8")
+        data = tomllib.loads(raw)
         gha = data["github_action_config"]
-        assert gha["pr_actions"] == ["labeled"]
+        assert gha["pr_actions"] == ["opened", "ready_for_review", "labeled"]
+        assert "synchronize" not in gha["pr_actions"]
+        assert "reopened" not in gha["pr_actions"]
+        assert gha["auto_review"] is True
         assert gha["handle_push_trigger"] is False
         assert gha["auto_describe"] is False
         assert gha["auto_improve"] is False
         assert "extra_instructions" in data["pr_reviewer"]
         assert "sensitive_paths" not in data["pr_reviewer"]
+        for line in raw.splitlines():
+            if line.lstrip().startswith("#"):
+                assert not review_pr.find_at_handles(line), f"Disallowed @-handle in comment: {line}"
 
-    def test_pr_agent_workflow_is_strictly_on_demand_and_guarded(self) -> None:
+    def test_pr_agent_workflow_auto_review_on_open_and_guarded(self) -> None:
         wf_path = REPO_ROOT / ".github" / "workflows" / "pr-agent.yml"
         raw = wf_path.read_text(encoding="utf-8")
         wf = yaml.safe_load(raw)
@@ -332,15 +367,23 @@ class TestPrAgentConfigAndWorkflow:
         triggers = wf.get("on", wf.get(True))
         assert set(triggers.keys()) == {"issue_comment", "pull_request"}
         assert triggers["issue_comment"]["types"] == ["created"]
-        assert triggers["pull_request"]["types"] == ["labeled"]
+        pr_types = triggers["pull_request"]["types"]
+        assert pr_types == ["opened", "ready_for_review", "labeled"]
+        assert "synchronize" not in pr_types
+        assert "reopened" not in pr_types
         assert "pull_request_target" not in triggers
 
         job = wf["jobs"]["pr_agent"]
         cond = job["if"]
+        assert "github.event.sender.type != 'Bot'" in cond
         assert "author_association == 'OWNER'" in cond
         assert "author_association == 'MEMBER'" in cond
         assert "author_association == 'COLLABORATOR'" in cond
         assert "github.event.issue.pull_request" in cond
+        assert "!github.event.pull_request.draft" in cond
+        assert "github.event.action == 'opened'" in cond
+        assert "github.event.action == 'ready_for_review'" in cond
+        assert "github.event.action == 'labeled'" in cond
         assert "github.event.label.name == 'review'" in cond
         assert "github.event.pull_request.head.repo.full_name == github.repository" in cond
         assert "concurrency" in wf
@@ -353,7 +396,238 @@ class TestPrAgentConfigAndWorkflow:
         assert "gemini/gemini-3.5-pro" not in provider_step["run"]
         assert 'model=gemini/gemini-3.8-flash' in provider_step["run"]
         assert 'fallback=["gemini/gemini-2.5-flash"]' in provider_step["run"]
+
+        pragent_step = next(s for s in job["steps"] if s.get("id") == "pragent")
+        pragent_env = pragent_step["env"]
+        assert json.loads(pragent_env["github_action_config.pr_actions"]) == [
+            "opened",
+            "ready_for_review",
+            "labeled",
+        ]
+        assert pragent_env["github_action_config.auto_review"] == "true"
+        assert pragent_env["github_action_config.auto_describe"] == "false"
+        assert pragent_env["github_action_config.auto_improve"] == "false"
+        assert pragent_env["github_action_config.handle_push_trigger"] == "false"
+
         # Verify no @-handles appear in YAML comments
         for line in raw.splitlines():
             if line.lstrip().startswith("#"):
                 assert not review_pr.find_at_handles(line), f"Disallowed @-handle in comment: {line}"
+
+    @pytest.mark.parametrize(
+        ("ctx", "expected"),
+        [
+            # Non-draft, same-repo opened / ready_for_review -> auto-run
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "action": "opened",
+                        "label": {"name": ""},
+                        "pull_request": {
+                            "draft": False,
+                            "head": {"repo": {"full_name": "gwaybio/nf1-swarm"}},
+                        },
+                    },
+                },
+                True,
+            ),
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "action": "ready_for_review",
+                        "label": {"name": ""},
+                        "pull_request": {
+                            "draft": False,
+                            "head": {"repo": {"full_name": "gwaybio/nf1-swarm"}},
+                        },
+                    },
+                },
+                True,
+            ),
+            # Draft same-repo opened / ready_for_review -> blocked
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "action": "opened",
+                        "label": {"name": ""},
+                        "pull_request": {
+                            "draft": True,
+                            "head": {"repo": {"full_name": "gwaybio/nf1-swarm"}},
+                        },
+                    },
+                },
+                False,
+            ),
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "action": "ready_for_review",
+                        "label": {"name": ""},
+                        "pull_request": {
+                            "draft": True,
+                            "head": {"repo": {"full_name": "gwaybio/nf1-swarm"}},
+                        },
+                    },
+                },
+                False,
+            ),
+            # Fork PRs -> blocked across all pull_request actions
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "action": "opened",
+                        "label": {"name": ""},
+                        "pull_request": {
+                            "draft": False,
+                            "head": {"repo": {"full_name": "someone/nf1-swarm"}},
+                        },
+                    },
+                },
+                False,
+            ),
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "action": "ready_for_review",
+                        "label": {"name": ""},
+                        "pull_request": {
+                            "draft": False,
+                            "head": {"repo": {"full_name": "someone/nf1-swarm"}},
+                        },
+                    },
+                },
+                False,
+            ),
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "action": "labeled",
+                        "label": {"name": "review"},
+                        "pull_request": {
+                            "draft": False,
+                            "head": {"repo": {"full_name": "someone/nf1-swarm"}},
+                        },
+                    },
+                },
+                False,
+            ),
+            # Same-repo labeled with review vs other label
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "action": "labeled",
+                        "label": {"name": "review"},
+                        "pull_request": {
+                            "draft": False,
+                            "head": {"repo": {"full_name": "gwaybio/nf1-swarm"}},
+                        },
+                    },
+                },
+                True,
+            ),
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "action": "labeled",
+                        "label": {"name": "bug"},
+                        "pull_request": {
+                            "draft": False,
+                            "head": {"repo": {"full_name": "gwaybio/nf1-swarm"}},
+                        },
+                    },
+                },
+                False,
+            ),
+            # Push / synchronize / reopened -> blocked
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "action": "synchronize",
+                        "label": {"name": ""},
+                        "pull_request": {
+                            "draft": False,
+                            "head": {"repo": {"full_name": "gwaybio/nf1-swarm"}},
+                        },
+                    },
+                },
+                False,
+            ),
+            # Bot sender -> always blocked
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "pull_request",
+                    "event": {
+                        "sender": {"type": "Bot"},
+                        "action": "opened",
+                        "label": {"name": ""},
+                        "pull_request": {
+                            "draft": False,
+                            "head": {"repo": {"full_name": "gwaybio/nf1-swarm"}},
+                        },
+                    },
+                },
+                False,
+            ),
+            # On-demand PR slash comments by authorized vs unauthorized users
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "issue_comment",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "issue": {"pull_request": {"url": "https://api.github.com/repos/gwaybio/nf1-swarm/pulls/1"}},
+                        "comment": {"author_association": "OWNER", "body": "/review"},
+                    },
+                },
+                True,
+            ),
+            (
+                {
+                    "repository": "gwaybio/nf1-swarm",
+                    "event_name": "issue_comment",
+                    "event": {
+                        "sender": {"type": "User"},
+                        "issue": {"pull_request": {"url": "https://api.github.com/repos/gwaybio/nf1-swarm/pulls/1"}},
+                        "comment": {"author_association": "NONE", "body": "/review"},
+                    },
+                },
+                False,
+            ),
+        ],
+    )
+    def test_pr_agent_workflow_if_guard_semantics(self, ctx: dict, expected: bool) -> None:
+        wf_path = REPO_ROOT / ".github" / "workflows" / "pr-agent.yml"
+        wf = yaml.safe_load(wf_path.read_text(encoding="utf-8"))
+        cond = wf["jobs"]["pr_agent"]["if"]
+        assert _eval_gha_job_if(cond, ctx) is expected

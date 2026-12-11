@@ -1,4 +1,4 @@
-# PR-Agent configuration for gwaybio/nf1-swarm (MIT, BYOK, strictly on-demand)
+# PR-Agent configuration for gwaybio/nf1-swarm (MIT, BYOK)
 #
 # Model selection is intentionally left to .github/workflows/pr-agent.yml so the
 # workflow automatically uses whichever repository secret is configured
@@ -11,10 +11,11 @@ publish_output_progress = false
 verbosity_level = 0
 
 [github_action_config]
-# Strictly on-demand: never auto-review on PR open, reopen, ready_for_review, or push.
-# Labeling a same-repo PR with `review` runs /review only; manual /review, /improve,
-# /describe, and /ask PR comments from OWNER/MEMBER/COLLABORATOR are also supported.
-pr_actions = ["labeled"]
+# Auto-review once when a non-draft, same-repo PR is opened or marked ready for review;
+# never auto-run on push/synchronize, reopened, drafts, or fork PRs.
+# On-demand: labeling a same-repo PR with `review` runs /review only; manual /review,
+# /improve, /describe, and /ask PR comments from OWNER/MEMBER/COLLABORATOR are also supported.
+pr_actions = ["opened", "ready_for_review", "labeled"]
 auto_review = true
 auto_describe = false
 auto_improve = false
