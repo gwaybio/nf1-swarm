@@ -15,17 +15,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:64930",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62754",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000351",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "source_quote": "Whereas Nf1−/− (A) and Pten−/− (B) astrocytes exhibit increased mTOR activation (phospho-S6 Ser-240/244) and proliferation sensitive to 10 nM rapamycin inhibition (C and D), Tsc1-deficient (E) and Rheb-expressing (F) astrocytes exhibit robust mTOR activation but no increase in proliferation in vitro.",
-  "notes": "Extracted from PMC3179115 rendered HTML full text (publisher blocks XML download; Europe PMC fullTextXML returned HTTP 500). PubMed XML ErratumIn check clean (0 CommentsCorrections). Split from Fig. 1 legend sentence (Tsc1-/- comparator context directly contrasted with Nf1-/-).",
+  "source_quote": "Whereas Nf1\u2212/\u2212 (A) and Pten\u2212/\u2212 (B) astrocytes exhibit increased mTOR activation (phospho-S6 Ser-240/244) and proliferation sensitive to 10 nM rapamycin inhibition (C and D), Tsc1-deficient (E) and Rheb-expressing (F) astrocytes exhibit robust mTOR activation but no increase in proliferation in vitro.",
+  "notes": "Extracted from PMC3179115 rendered HTML full text (publisher blocks XML download; Europe PMC fullTextXML returned HTTP 500). PubMed XML ErratumIn check clean (0 CommentsCorrections). Split from Fig. 1 legend sentence (Tsc1-/- comparator context directly contrasted with Nf1-/-). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 \u2014 contrastive dissociation claim showing Tsc1-/- produces robust mTOR activation without increasing astrocyte proliferation in vitro, unlike Nf1-/-; no single Biolink predicate captures the mTOR-vs-proliferation dissociation). Entities: NCBIGene:64930 (mouse Tsc1; hamartin UniProtKB:Q9EP53), NCBIGene:18015 (mouse Nf1), GO:0031929 (TOR signaling), UniProtKB:P62754 (mouse Rps6), MP:0000351 (increased cell proliferation). Context: NCBITaxon:10090 (Mus musculus), CL:0000127 (astrocyte), UBERON:0001890 (forebrain); genotype_id left null (Tsc1-/- allele accession not stated in claim text; Tsc1<tm1Djk> is MGI:2656240); assay_id left null (composite Western blot [OBI:0000854] + [3H]thymidine incorporation [OBI:0000669]); ECO:0000178 verified. RTX-KG2c: 0 edges for UniProtKB:Q9EP53 -> GO:0031929 (and 0 for human NCBIGene:7248 -> GO:0031929). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, MP 2026-12-03, MONDO 2026-12-01, ChEBI 258, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources, RTX-KG2c PloverDB checked 2026-12-11.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -35,5 +66,8 @@
   "tissue": "forebrain",
   "genotype": "Tsc1-/-",
   "construct": "Ad5-Cre in Tsc1flox/flox primary astrocytes",
-  "assay": "Western blot for phospho-S6 (Ser-240/244) and [3H]thymidine incorporation proliferation assay (Fig. 1E)"
+  "assay": "Western blot for phospho-S6 (Ser-240/244) and [3H]thymidine incorporation proliferation assay (Fig. 1E)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000127",
+  "tissue_id": "UBERON:0001890"
 }

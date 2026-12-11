@@ -15,17 +15,53 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19744",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:14580",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62754",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000351",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0012065",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "However, similar to Tsc1GFAPCKO mice (17), Rheb overexpression resulted in increased mTOR signaling (number of S6 phospho-Ser-240/244-immunoreactive cells; Fig. 4B), proliferation (Fig. 4C), and astrocytes (GFAP-immunoreactive cells; Fig. 4D) without any change in apoptosis (Fig. S4).",
-  "notes": "Extracted from PMC3179115 rendered HTML full text (publisher blocks XML download; Europe PMC fullTextXML returned HTTP 500). PubMed XML ErratumIn check clean (0 CommentsCorrections). Similar results obtained with both independent LSL-Rheb transgenic strains (lines 13431 and 13433); unlike Tsc1GFAPCKO mice, RhebGFAP mice showed no increase in body or brain weight (Fig. 4A) and no seizures.",
+  "notes": "Extracted from PMC3179115 rendered HTML full text (publisher blocks XML download; Europe PMC fullTextXML returned HTTP 500). PubMed XML ErratumIn check clean (0 CommentsCorrections). Similar results obtained with both independent LSL-Rheb transgenic strains (lines 13431 and 13433); unlike Tsc1GFAPCKO mice, RhebGFAP mice showed no increase in body or brain weight (Fig. 4A) and no seizures. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 \u2014 multi-endpoint in vivo transgenic Rheb overexpression claim reporting increased brain mTOR/pS6, Ki67 proliferation, and GFAP+ astrocyte numbers without changing TUNEL apoptosis; no single Biolink triple captures all four endpoints). Entities: NCBIGene:19744 (mouse Rheb; HA-Rheb2 transgene), NCBIGene:14580 (mouse Gfap), GO:0031929 (TOR signaling), UniProtKB:P62754 (mouse Rps6), MP:0000351 (increased cell proliferation), MP:0012065 (increased astrocyte number); Ki67 marker NCBIGene:17345. Context: NCBITaxon:10090 (Mus musculus), CL:0000127 (astrocyte), UBERON:0000955 (brain); genotype_id left null (compound transgenic LSL-Rheb; GFAP-Cre [Tg(GFAP-cre)8Gtm MGI:2656248]); assay_id left null (composite IHC [OBI:0001986] + TUNEL labeling); ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:19744 -> MP:0000351 / MP:0012065. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, MP 2026-12-03, MONDO 2026-12-01, ChEBI 258, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources, RTX-KG2c PloverDB checked 2026-12-11.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -35,5 +71,8 @@
   "tissue": "brain",
   "genotype": "LSL-Rheb; GFAP-Cre (RhebGFAP)",
   "construct": "ROSA26 LSL-tTA-CMV*1-HA-Rheb2-IRES-eGFP (lines 13431 and 13433)",
-  "assay": "Immunohistochemistry for pS6 (Ser-240/244), Ki67, and GFAP, and TUNEL labeling (Fig. 4B-D and Fig. S4)"
+  "assay": "Immunohistochemistry for pS6 (Ser-240/244), Ki67, and GFAP, and TUNEL labeling (Fig. 4B-D and Fig. S4)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000127",
+  "tissue_id": "UBERON:0000955"
 }
