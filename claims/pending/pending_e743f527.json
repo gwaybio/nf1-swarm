@@ -17,18 +17,41 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "source_quote": "Over one-third of male patients (n = 41) and approximately 46% (n = 62) of female patients scored at or above the clinical cut-off score on the CES-D as compared with 19% in the general population.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis",
+    "subject_id": "MONDO:0021061",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Depression",
+    "object_id": "HP:0000716"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000716",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "assay": "Center for Epidemiologic Studies Depression Scale (CES-D)",
-  "notes": "Full text from OA PMC XML (PMC3982605; PubMed epub 2012-08-09, print Dec 2012; no ErratumIn/CommentsCorrections in PubMed XML). Cross-sectional survey of 248 adult patients (90% response rate of 276 eligible) at Massachusetts General Hospital's Family Center for Neurofibromatosis: 133 NF1 (54%: 54 men, 79 women), 94 NF2 (38%: 44 men, 50 women), and 21 schwannomatosis (8%: 15 men, 6 women). Methods define CES-D score >=16 (scale 0-60) as indicative of clinically significant symptoms of depression (not a structured psychiatric diagnosis). CES-D denominators from Table 2: males n=112 (41/112 = 36.6%), females n=134 (62/134 = 46.3%). One CES-D item ('I feel fearful') was imputed via mean replacement for the first 200 patients due to a typographical error."
+  "notes": "Full text from OA PMC XML (PMC3982605; PubMed epub 2012-08-09, print Dec 2012; no ErratumIn/CommentsCorrections in PubMed XML). Cross-sectional survey of 248 adult patients (90% response rate of 276 eligible) at Massachusetts General Hospital's Family Center for Neurofibromatosis: 133 NF1 (54%: 54 men, 79 women), 94 NF2 (38%: 44 men, 50 women), and 21 schwannomatosis (8%: 15 men, 6 women). Methods define CES-D score >=16 (scale 0-60) as indicative of clinically significant symptoms of depression (not a structured psychiatric diagnosis). CES-D denominators from Table 2: males n=112 (41/112 = 36.6%), females n=134 (62/134 = 46.3%). One CES-D item ('I feel fearful') was imputed via mean replacement for the first 200 patients due to a typographical error. | Grounded by Otto (2026-12-11): MONDO:0021061 (neurofibromatosis — MONDO parent covering the pooled cohort: MONDO:0018975 neurofibromatosis type 1 [n=133, 54%], MONDO:0007039 NF2-related schwannomatosis [n=94, 38%], MONDO:0008075 schwannomatosis [n=21, 8%]) HAS_PHENOTYPE HP:0000716 (Depression; CES-D >=16 clinical cut-off prevalence: 36.6% males, 46.3% females vs 19% population norm; OLS4 HPO label 'Depression', SRI NN clique leader MONDO:0002050 'depressive disorder' — HP:0000716 retained as Phenotype to match CES-D symptom measure and HAS_PHENOTYPE range, consistent with C0290). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 verified; assay_id left null (no exact OBI term for CES-D). RTX-KG2c: 0 direct edges for MONDO:0021061/MONDO:0018975/MONDO:0007039/MONDO:0008075 -> HP:0000716 or MONDO:0002050 (gene-level NCBIGene:4763 -> HP:0000716 has 1 biolink:gene_associated_with_condition edge, 2 sources; PMID:22878510 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

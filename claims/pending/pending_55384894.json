@@ -17,6 +17,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -24,11 +29,38 @@
   "source_quote": "Specifically, a higher number of medical visits in the past year was significantly related to increased symptoms of depression (rs = 0.19; P = 0.005) and anxiety (rs = 0.18; P = 0.006), higher levels of perceived stress (rs = 0.16; P = 0.015), and lower levels of self-esteem (rs = −0.13; P = 0.05).",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007039",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031469",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "assay": "Rosenberg Self-Esteem Scale (RSES) and self-reported medical visits in the past 12 months",
-  "notes": "Full text from OA PMC XML (PMC3982605; PubMed epub 2012-08-09, print Dec 2012; no ErratumIn/CommentsCorrections in PubMed XML). Cross-sectional survey of 248 adult patients (90% response rate of 276 eligible) at Massachusetts General Hospital's Family Center for Neurofibromatosis: 133 NF1 (54%: 54 men, 79 women), 94 NF2 (38%: 44 men, 50 women), and 21 schwannomatosis (8%: 15 men, 6 women). Median self-reported medical visits in the past 12 months was 4; Spearman rank order correlation across all NF patients (54% NF1). Strength conservatively set to 2 for weak, borderline cross-sectional correlation (rs=-0.13, P=0.05) with self-reported health-care utilization. Split from shared Results sentence so each emotional functioning measure has its own claim."
+  "notes": "Full text from OA PMC XML (PMC3982605; PubMed epub 2012-08-09, print Dec 2012; no ErratumIn/CommentsCorrections in PubMed XML). Cross-sectional survey of 248 adult patients (90% response rate of 276 eligible) at Massachusetts General Hospital's Family Center for Neurofibromatosis: 133 NF1 (54%: 54 men, 79 women), 94 NF2 (38%: 44 men, 50 women), and 21 schwannomatosis (8%: 15 men, 6 women). Median self-reported medical visits in the past 12 months was 4; Spearman rank order correlation across all NF patients (54% NF1). Strength conservatively set to 2 for weak, borderline cross-sectional correlation (rs=-0.13, P=0.05) with self-reported health-care utilization. Split from shared Results sentence so each emotional functioning measure has its own claim. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — cross-sectional Spearman correlation between self-reported 12-month medical visits and lower self-esteem [rs=-0.13, P=0.05] across pooled NF adults; no Biolink predicate in edge_constraints.yaml captures healthcare-utilization-to-phenotype correlation). Entities: MONDO:0021061 (neurofibromatosis), MONDO:0018975 (neurofibromatosis type 1), MONDO:0007039 (NF2-related schwannomatosis), MONDO:0008075 (schwannomatosis), HP:0031469 (Low self-esteem). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 verified; assay_id left null (no exact OBI term for RSES or self-reported medical visit count). RTX-KG2c: 0 direct edges for MONDO:0021061/MONDO:0018975 -> HP:0031469 (gene-level NCBIGene:4763 -> HP:0031469: 0 edges; PMID:22878510 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

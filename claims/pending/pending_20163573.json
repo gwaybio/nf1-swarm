@@ -17,18 +17,41 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "source_quote": "Both male and female patients with NF also reported significantly more symptoms of anxiety (P values <0.001), higher levels of perceived stress (P values <0.001), and lower levels of self-esteem (males: P < 0.05; females: P < 0.001) as compared with population norms.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis",
+    "subject_id": "MONDO:0021061",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Low self-esteem",
+    "object_id": "HP:0031469"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031469",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "assay": "Rosenberg Self-Esteem Scale (RSES)",
-  "notes": "Full text from OA PMC XML (PMC3982605; PubMed epub 2012-08-09, print Dec 2012; no ErratumIn/CommentsCorrections in PubMed XML). Cross-sectional survey of 248 adult patients (90% response rate of 276 eligible) at Massachusetts General Hospital's Family Center for Neurofibromatosis: 133 NF1 (54%: 54 men, 79 women), 94 NF2 (38%: 44 men, 50 women), and 21 schwannomatosis (8%: 15 men, 6 women). Table 2 RSES one-sample t-tests vs Sinclair et al. US probability sample norms: males n=113 mean 21.1 (SD 6.0) vs norm n=242 mean 22.4 (SD 6.2), t=-2.3, P=0.02; females n=134 mean 20.9 (SD 6.3) vs norm n=261 mean 22.8 (SD 5.4), t=-3.6, P<0.001. Split from shared Results sentence so anxiety, perceived stress, and self-esteem each have one phenotype per claim."
+  "notes": "Full text from OA PMC XML (PMC3982605; PubMed epub 2012-08-09, print Dec 2012; no ErratumIn/CommentsCorrections in PubMed XML). Cross-sectional survey of 248 adult patients (90% response rate of 276 eligible) at Massachusetts General Hospital's Family Center for Neurofibromatosis: 133 NF1 (54%: 54 men, 79 women), 94 NF2 (38%: 44 men, 50 women), and 21 schwannomatosis (8%: 15 men, 6 women). Table 2 RSES one-sample t-tests vs Sinclair et al. US probability sample norms: males n=113 mean 21.1 (SD 6.0) vs norm n=242 mean 22.4 (SD 6.2), t=-2.3, P=0.02; females n=134 mean 20.9 (SD 6.3) vs norm n=261 mean 22.8 (SD 5.4), t=-3.6, P<0.001. Split from shared Results sentence so anxiety, perceived stress, and self-esteem each have one phenotype per claim. | Grounded by Otto (2026-12-11): MONDO:0021061 (neurofibromatosis — MONDO parent covering the pooled cohort: MONDO:0018975 neurofibromatosis type 1 [n=133, 54%], MONDO:0007039 NF2-related schwannomatosis [n=94, 38%], MONDO:0008075 schwannomatosis [n=21, 8%]) HAS_PHENOTYPE HP:0031469 (Low self-esteem; canonical biolink:PhenotypicFeature in both OLS4 HPO and SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 verified; assay_id left null (no exact OBI term for RSES). RTX-KG2c: 0 direct edges for MONDO:0021061/MONDO:0018975 -> HP:0031469 (gene-level NCBIGene:4763 -> HP:0031469: 0 edges; PMID:22878510 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
