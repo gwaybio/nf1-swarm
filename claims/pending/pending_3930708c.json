@@ -12,12 +12,29 @@
   "source_date": "2005-06-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text from PMC1142482 (HTML; Proc Natl Acad Sci U S A 2005 Jun 14;102(24):8573-8578; epub 2005-06-03). Erratum check on PubMed XML: ErratumIn Proc Natl Acad Sci U S A 2005 Nov 1;102(44):16119 (PMC1276112, DOI:10.1073/pnas.0508351102) corrects only antibody vendor attribution (Cell Signaling Technologies), lentiviral vector name (pKO -> pLKO.1puro), and acknowledgments on p. 8574; no scientific results or numbers are altered. Results, Fig. 1A.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text from PMC1142482 (HTML; Proc Natl Acad Sci U S A 2005 Jun 14;102(24):8573-8578; epub 2005-06-03). Erratum check on PubMed XML: ErratumIn Proc Natl Acad Sci U S A 2005 Nov 1;102(44):16119 (PMC1276112, DOI:10.1073/pnas.0508351102) corrects only antibody vendor attribution (Cell Signaling Technologies), lentiviral vector name (pKO -> pLKO.1puro), and acknowledgments on p. 8574; no scientific results or numbers are altered. Results, Fig. 1A. | Grounded by Otto (2026-12-11): CHEBI:9168 (Sirolimus / rapamycin) INHIBITS GO:0031929 (TOR signaling; readout mouse S6K1/Rps6kb1 UniProtKB:Q8BSK8 / NCBIGene:72508 Thr389 phosphorylation inhibited by 20 nM rapamycin in Nf1-/- [NCBIGene:18015] MEFs, paralleling C0276). Context: NCBITaxon:10090 (Mus musculus), CL:2000042 (embryonic fibroblast), OBI:0000854 (western blot assay); genotype_id left null (specific Nf1-/- MGI allele accession not stated in genotype text); ECO:0000178 verified. RTX-KG2c: 0 edges for CHEBI:9168 -> GO:0031929; 6 edges for CHEBI:9168 -> NCBIGene:2475 (MTOR; incl. biolink:affects n_sources=2, PMIDs 33903099, 32235551, 36829922) and 6 edges for CHEBI:9168 -> NCBIGene:6198 (RPS6KB1; incl. biolink:affects n_sources=2, PMIDs 26048361, 21544240, 23437362). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "sirolimus",
+    "subject_id": "CHEBI:9168",
+    "predicate": "INHIBITS",
+    "object": "TOR signaling",
+    "object_id": "GO:0031929"
+  },
   "source_quote": "Notably, S6K1 was also hyperphosphorylated in these cells in the absence of any growth factors. The aberrant activation of S6K1 was inhibited by rapamycin, demonstrating its dependence on mTOR.",
   "bel_notation": null,
   "curation_history": [
@@ -25,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +54,8 @@
   "organism": "mouse",
   "cell_type": "embryonic fibroblast",
   "genotype": "Nf1-/-",
-  "assay": "Western blot analysis of p70S6K Thr389 phosphorylation after 20 nM rapamycin treatment for 30 min"
+  "assay": "Western blot analysis of p70S6K Thr389 phosphorylation after 20 nM rapamycin treatment for 30 min",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:2000042",
+  "assay_id": "OBI:0000854"
 }
