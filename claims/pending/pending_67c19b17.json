@@ -17,18 +17,39 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,5 +62,5 @@
   "assay": "MR imaging and medical chart review",
   "assay_id": null,
   "variant": null,
-  "notes": "Full text from PMC7973845 HTML + Tables 1-4 JPEG images (AJNR Am J Neuroradiol 2001 Nov-Dec;22(10):1963-1969; publisher restricts PMC XML download; no DOI assigned). No ErratumIn on PMID:11733333. Authors write 'NF' throughout for neurofibromatosis type 1 (NF1 gene/neurofibromin cited in Discussion). Two-center retrospective cohort (1985-1996): n=91 pediatric OPG (47 NF, 44 non-NF); blinded two-timepoint MRI review (kappa 0.84-1.0 at presentation except distal optic tracts 0.61-0.63). Results para 3 & Discussion para 6 (contrasts with non-NF group, where chiasmatic-hypothalamic mass correlated with nonvisual symptoms, P < .0016)."
+  "notes": "Full text from PMC7973845 HTML + Tables 1-4 JPEG images (AJNR Am J Neuroradiol 2001 Nov-Dec;22(10):1963-1969; publisher restricts PMC XML download; no DOI assigned). No ErratumIn on PMID:11733333. Authors write 'NF' throughout for neurofibromatosis type 1 (NF1 gene/neurofibromin cited in Discussion). Two-center retrospective cohort (1985-1996): n=91 pediatric OPG (47 NF, 44 non-NF); blinded two-timepoint MRI review (kappa 0.84-1.0 at presentation except distal optic tracts 0.61-0.63). Results para 3 & Discussion para 6 (contrasts with non-NF group, where chiasmatic-hypothalamic mass correlated with nonvisual symptoms, P < .0016). | Grounded by Otto (2026-12-10): claim-only (semantic_triple=null — null statistical correlation finding [no correlation between OPG anatomical location and presenting symptom type in NF1]; DESIGN.md A7). Entities: MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), HP:0009734 (Optic nerve glioma; SRI conflates to MONDO:0003235, kept as HPO Phenotype). RTX-KG2c: 0 direct edges for MONDO:0018975 -> MONDO:0016167 / HP:0009734 (MONDO:0003235). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id null (no single UBERON term spans the full optic pathway: optic nerve UBERON:0000941, optic chiasm UBERON:0000959, optic tract UBERON:0001908, optic radiation UBERON:0022264); assay_id null (composite assay: MRI OBI:0002985 + medical chart review [no OBI term]); evidence_type ECO:0000180 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ChEBI 258, ECO 2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-10."
 }
