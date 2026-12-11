@@ -12,12 +12,29 @@
   "source_date": "2012-09-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC3902639 (NIHMS521711; Clin Cancer Res 2012 Sep 15;18(18):5020-5030; epub 2012-07-18). PubMed XML checked 2026-12-11: no ErratumIn or CommentsCorrections. Provenance note: co-authors J.A. Ecsedy and M.G. Qian are affiliated with Millennium Pharmaceuticals, Inc., which provided MLN8237 (manuscript footnote lists Conflicts of Interest: None). Results section 4 (MLN8237 Inhibits MPNST Cell Growth In vivo), Fig. 4A-D. Dosing regimen (Methods): 20 mg/kg b.i.d. Mon-Fri and q.d. Sat-Sun starting at 250 mm3 up to 66 days; only 1/11 MLN8237-treated mice required sacrifice within 66 days vs. 9/11 vehicle reaching 2500 mm3; median survival was 41 days (vehicle) vs. undefined (MLN8237) (Fig. 4D). Parallel mouse PK (Fig. 4E) confirmed plasma MLN8237 reached 2.77 uM at 2 h and Cmax 2.9 uM at 4 h (exceeding the 1 uM AURKA-inhibitory threshold). Abstract and Discussion characterize the in vivo effect as tumor stabilization/stasis.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:125628",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC3902639 (NIHMS521711; Clin Cancer Res 2012 Sep 15;18(18):5020-5030; epub 2012-07-18). PubMed XML checked 2026-12-11: no ErratumIn or CommentsCorrections. Provenance note: co-authors J.A. Ecsedy and M.G. Qian are affiliated with Millennium Pharmaceuticals, Inc., which provided MLN8237 (manuscript footnote lists Conflicts of Interest: None). Results section 4 (MLN8237 Inhibits MPNST Cell Growth In vivo), Fig. 4A-D. Dosing regimen (Methods): 20 mg/kg b.i.d. Mon-Fri and q.d. Sat-Sun starting at 250 mm3 up to 66 days; only 1/11 MLN8237-treated mice required sacrifice within 66 days vs. 9/11 vehicle reaching 2500 mm3; median survival was 41 days (vehicle) vs. undefined (MLN8237) (Fig. 4D). Parallel mouse PK (Fig. 4E) confirmed plasma MLN8237 reached 2.77 uM at 2 h and Cmax 2.9 uM at 4 h (exceeding the 1 uM AURKA-inhibitory threshold). Abstract and Discussion characterize the in vivo effect as tumor stabilization/stasis. | Grounded by Otto (2026-12-11): triple CHEBI:125628 (alisertib / MLN8237) BENEFICIAL_IN_MODELS_OF (biolink:beneficial_in_models_for) MONDO:0017827 (malignant peripheral nerve sheath tumor) — preclinical in vivo xenograft efficacy (ECO:0000179, strength 3; oral MLN8237 20 mg/kg/dose diminishes tumor volume and increases survival p=0.0005 in S462TY MPNST xenografts, n=11/group; consistent with C0401/C0402; background disease MONDO:0018975 neurofibromatosis type 1 and cell line CVCL_JK02 S462.TY omitted from related_nodes per dual-encoding 2-node rule). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_JK02 (S462.TY), genotype_id=null (nu/nu athymic nude stock without specific MGI allele stated, matching C0401), assay_id=null (combined subcutaneous xenograft tumor volume and Kaplan-Meier survival study), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 direct edges for CHEBI:125628 -> MONDO:0017827 or MONDO:0018975 (3 biolink:affects edges for CHEBI:125628 -> NCBIGene:6790 AURKA, 2 sources). Sources: SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Taxonomy, Cellosaurus, Alliance of Genome Resources (via identifier_lookups.py), and RTX-KG2c PloverDB checked 2026-12-11.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "alisertib (MLN8237)",
+    "subject_id": "CHEBI:125628",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "source_quote": "To test the effect of Aurora kinase inhibition on MPNST in vivo, S462TY MPNST cells derived from an NF1 patient were implanted into nu/nu mice and treated with MLN8237 (n=11) or vehicle control (n=11), at 20 mg/kg/dose, a dose 50% of the MTD in most mouse strains. Inhibiting Aurora kinase with MLN8237 diminished tumor volume (Fig. 4A, B, C) and increased survival (p=0.0005) (Fig. 4D).",
   "bel_notation": null,
   "curation_history": [
@@ -25,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +54,7 @@
   "organism": "mouse",
   "cell_line": "S462TY",
   "genotype": "nu/nu",
-  "assay": "subcutaneous human S462TY MPNST xenograft tumor volume and Kaplan-Meier log-rank survival study (20 mg/kg oral gavage)"
+  "assay": "subcutaneous human S462TY MPNST xenograft tumor volume and Kaplan-Meier log-rank survival study (20 mg/kg oral gavage)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_JK02"
 }
