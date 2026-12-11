@@ -8,9 +8,26 @@
   "source_date": "1995-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "cafe au lait spots, multiple",
+    "object_id": "MONDO:0007245"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007245",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "Haplotype linkage analysis of 14 family members (10 with cafe-au-lait spots) using five NF1 intragenic polymorphic markers yielded a LOD score of 3.61 at recombination fraction theta = 0, supporting close linkage of the familial cafe-au-lait spot trait to the NF1 locus.",
@@ -31,5 +53,7 @@
   "organism": "human",
   "tissue": "peripheral blood",
   "assay": "haplotype linkage analysis with five NF1 intragenic polymorphic markers (LIPED)",
-  "notes": "Full text read from PMC1051784 scanned page images (J Med Genet 1995 Dec;32(12):985-986; NCBI PMC XML publisher-restricted; BMJ house style uses middle dot for decimals and pedigree IDs). Erratum check on PubMed XML: no ErratumIn on PMID:8825931. Methods and results (pp. 985-986): three-generation Jewish kindred of Iranian ancestry with 11 subjects with isolated CALS; DNA prepared from peripheral blood; 14 members (10 CALS+) typed with five NF1 intragenic polymorphic markers per Elyakim et al. 1994 (PMID:7864041); III-6 was uninformative; LOD score calculated using LIPED. Strength 2 for single kindred. Flagged for Archie visual verification against PMC1051784 scanned page images."
+  "notes": "Full text read from PMC1051784 scanned page images (J Med Genet 1995 Dec;32(12):985-986; NCBI PMC XML publisher-restricted; BMJ house style uses middle dot for decimals and pedigree IDs). Erratum check on PubMed XML: no ErratumIn on PMID:8825931. Methods and results (pp. 985-986): three-generation Jewish kindred of Iranian ancestry with 11 subjects with isolated CALS; DNA prepared from peripheral blood; 14 members (10 CALS+) typed with five NF1 intragenic polymorphic markers per Elyakim et al. 1994 (PMID:7864041); III-6 was uninformative; LOD score calculated using LIPED. Strength 2 for single kindred. Flagged for Archie visual verification against PMC1051784 scanned page images. | Grounded by Otto on 2026-12-11: semantic_triple NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0007245 (biolink:gene_associated_with_condition; haplotype linkage of familial isolated cafe-au-lait spots [MONDO:0007245 'cafe au lait spots, multiple', exact synonyms 'familial cafe-au-lait spots', 'NF6', OMIM:114030] to the NF1 locus [NCBIGene:4763, HGNC:7765], LOD=3.61 at theta=0). Contextual entities kept in notes per dual-encoding rule: HP:0000957 (Cafe-au-lait spot), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000178 (blood; closest UBERON term for 'peripheral blood'); assay_id left null (OBI has no term for haplotype linkage analysis); evidence_type ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0007245 has 1 existing biolink:gene_associated_with_condition edge (n_sources=2, 0 PMIDs; PMID:8825931 not listed); NCBIGene:4763 -> HP:0000957 has 2 existing biolink:gene_associated_with_condition edges (n_sources=2 each, 1 PMID:17914445; PMID:8825931 not listed); NCBIGene:4763 -> MONDO:0018975 returned 0 direct edges. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, accessed 2026-12-11); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }

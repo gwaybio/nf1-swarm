@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007245",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000997",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030052",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "In the NF1-linked familial cafe-au-lait spot kindred, prepubertal affected family members exhibited neonatal cafe-au-lait spots, and none of the affected family members had axillary freckling, inguinal freckling, or neurofibromas.",
@@ -31,5 +67,8 @@
   "organism": "human",
   "tissue": "skin",
   "assay": "clinical physical examination",
-  "notes": "Full text read from PMC1051784 scanned page images (J Med Genet 1995 Dec;32(12):985-986; no ErratumIn on PMID:8825931). Family report (p. 985): describes the 11 CALS-positive members of the NF1-linked three-generation Jewish kindred of Iranian ancestry (ages 1 to 70 y; 5 adults aged 30-70 y and 6 younger individuals aged 1-16 y; onset age unavailable for adults; proband III-1 and many affected relatives had >6 CALS >0.5 cm^2). Strength 2 for single kindred. Flagged for Archie visual verification against PMC1051784 scanned page images."
+  "notes": "Full text read from PMC1051784 scanned page images (J Med Genet 1995 Dec;32(12):985-986; no ErratumIn on PMID:8825931). Family report (p. 985): describes the 11 CALS-positive members of the NF1-linked three-generation Jewish kindred of Iranian ancestry (ages 1 to 70 y; 5 adults aged 30-70 y and 6 younger individuals aged 1-16 y; onset age unavailable for adults; proband III-1 and many affected relatives had >6 CALS >0.5 cm^2). Strength 2 for single kindred. Flagged for Archie visual verification against PMC1051784 scanned page images. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null, DESIGN.md A7 — multi-phenotype single-kindred clinical observation combining neonatal onset of cafe-au-lait spots in prepubertal carriers with absence of axillary freckling, inguinal freckling, and neurofibromas; no single Biolink predicate in edge_constraints.yaml v2.2 fits this mixed-polarity multi-entity observation). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0007245 (cafe au lait spots, multiple / familial cafe-au-lait spots, OMIM:114030), MONDO:0016755 (neurofibroma; canonical in SRI Node Normalizer, HP:0001067 normalizes here), HP:0000957 (Cafe-au-lait spot), HP:0000997 (Axillary freckling), HP:0030052 (Inguinal freckling); contextual disease MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0002097 (skin of body); assay_id=OBI:0002441 (physical examination of an organism); evidence_type ECO:0000180 verified. RTX-KG2c check: MONDO:0007245 -> HP:0000957 has subclass_of/related_to ontology edges (0 biolink:has_phenotype); MONDO:0018975 -> HP:0000957, HP:0000997, HP:0030052 returned 0 direct edges; MONDO:0018975 -> MONDO:0016755 has ontology match/subclass edges only (0 biolink:has_phenotype). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (HGNC:7765, accessed 2026-12-11); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097",
+  "assay_id": "OBI:0002441"
 }
