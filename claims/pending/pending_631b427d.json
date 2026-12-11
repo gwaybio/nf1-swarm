@@ -9,7 +9,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001328",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +29,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,5 +44,6 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Three quantitative traits were scored--number of café-au-lait patches, number of cutaneous neurofibromas, and head circumference; and five binary traits were scored--the presence or absence of plexiform neurofibromas, optic gliomas, scoliosis, epilepsy, and referral for remedial education. For café-au-lait patches and neurofibromas, correlation was highest between MZ twins, less high between first-degree relatives, and lower still between more distant relatives. The high correlation between MZ twins suggests a strong genetic component in variation of expression, but the low correlation between distant relatives suggests that the type of mutation at the NF1 locus itself plays only a minor role. All of the five binary traits, with the exception of plexiform neurofibromas, also showed significant familial clustering.",
   "organism": "human",
-  "notes": "Full text unavailable, extracted from abstract (Am J Hum Genet 1993 Aug;53(2):305-313; PMID:8328449; PMC1682337 is a scanned Elsevier back-issue with publisher XML download disabled [pmc-prop-open-access=no, pmc-prop-is-scanned-article=yes]; Europe PMC fullTextXML returned HTTP 500 and PDF returned HTTP 403; PMC web HTML and PDF endpoints are gated by Google reCAPTCHA / proof-of-work anti-bot challenges; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Cohort: 175 individuals in 48 NF1 families, including 6 monozygotic (MZ) twin pairs. Split from the four significant binary traits (optic gliomas, scoliosis, epilepsy, referral for remedial education) for atomic phenotype grounding. Abstract notes familial effects for these binary traits were consistent with polygenic effects, though data were insufficient to rule out other models including a significant effect of different NF1 mutations."
+  "notes": "Full text unavailable, extracted from abstract (Am J Hum Genet 1993 Aug;53(2):305-313; PMID:8328449; PMC1682337 is a scanned Elsevier back-issue with publisher XML download disabled [pmc-prop-open-access=no, pmc-prop-is-scanned-article=yes]; Europe PMC fullTextXML returned HTTP 500 and PDF returned HTTP 403; PMC web HTML and PDF endpoints are gated by Google reCAPTCHA / proof-of-work anti-bot challenges; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Cohort: 175 individuals in 48 NF1 families, including 6 monozygotic (MZ) twin pairs. Split from the four significant binary traits (optic gliomas, scoliosis, epilepsy, referral for remedial education) for atomic phenotype grounding. Abstract notes familial effects for these binary traits were consistent with polygenic effects, though data were insufficient to rule out other models including a significant effect of different NF1 mutations. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — statistical finding of significant familial clustering of referral for remedial education within NF1 families; no Biolink predicate in edge_constraints.yaml models familial clustering). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0001328 (Specific learning disability; SRI NN leader MONDO:0016225). Ambiguity note: HPO and MONDO have no exact phenotype class for the administrative/educational endpoint 'referral for remedial education' (UMLS:C0035051 'Remedial Teaching' is a biolink:Activity, not a phenotype); HP:0001328 is used as the closest HPO learning-difficulty proxy (cf. C1064 from the same south east Wales cohort; broader alternatives are MONDO:0004681 learning disability and HP:0100543 Cognitive impairment). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 <-> HP:0001328 and 0 for OMIM:162200 <-> HP:0001328 (via MONDO:0004681 learning disability, OMIM:162200 has 2 edges: biolink:coexists_with 5 PMIDs, biolink:manifestation_of n_sources=2); gene-level NCBIGene:4763 <-> HP:0001328 has 1 biolink:gene_associated_with_condition edge (0 PMIDs; NCBIGene:4763 <-> MONDO:0004681 has 2 edges, 21 unique PMIDs; PMID:8328449 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10), HGNC REST API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

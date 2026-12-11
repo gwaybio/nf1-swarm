@@ -9,7 +9,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,5 +59,6 @@
   "knowledge_level": "knowledge_assertion",
   "source_quote": "For café-au-lait patches and neurofibromas, correlation was highest between MZ twins, less high between first-degree relatives, and lower still between more distant relatives. The high correlation between MZ twins suggests a strong genetic component in variation of expression, but the low correlation between distant relatives suggests that the type of mutation at the NF1 locus itself plays only a minor role.",
   "organism": "human",
-  "notes": "Full text unavailable, extracted from abstract (Am J Hum Genet 1993 Aug;53(2):305-313; PMID:8328449; PMC1682337 is a scanned Elsevier back-issue with publisher XML download disabled [pmc-prop-open-access=no, pmc-prop-is-scanned-article=yes]; Europe PMC fullTextXML returned HTTP 500 and PDF returned HTTP 403; PMC web HTML and PDF endpoints are gated by Google reCAPTCHA / proof-of-work anti-bot challenges; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Cohort: 175 individuals in 48 NF1 families, including 6 monozygotic (MZ) twin pairs. Conclusion drawn from high MZ twin correlation contrasted with low correlation between distant relatives sharing the same familial NF1 mutation."
+  "notes": "Full text unavailable, extracted from abstract (Am J Hum Genet 1993 Aug;53(2):305-313; PMID:8328449; PMC1682337 is a scanned Elsevier back-issue with publisher XML download disabled [pmc-prop-open-access=no, pmc-prop-is-scanned-article=yes]; Europe PMC fullTextXML returned HTTP 500 and PDF returned HTTP 403; PMC web HTML and PDF endpoints are gated by Google reCAPTCHA / proof-of-work anti-bot challenges; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Cohort: 175 individuals in 48 NF1 families, including 6 monozygotic (MZ) twin pairs. Conclusion drawn from high MZ twin correlation contrasted with low correlation between distant relatives sharing the same familial NF1 mutation. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — genetic architecture / variance-partitioning conclusion contrasting a strong genetic component in cafe-au-lait patch and neurofibroma expressivity against a minor role of NF1 allelic mutation type; no Biolink predicate in edge_constraints.yaml models heritability vs allelic-effect partitioning). Entities: NCBIGene:4763 (NF1; HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), HP:0000957 (Cafe-au-lait spot), MONDO:0016755 (neurofibroma; SRI NN leader for HP:0001067), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 <-> MONDO:0018975 has 0 direct edges; NCBIGene:4763 <-> OMIM:162200 has 13 edges (including biolink:gene_associated_with_condition, n_sources=2); NCBIGene:4763 <-> HP:0000957 has 2 edges (1 unique PMID); NCBIGene:4763 <-> HP:0001067/MONDO:0016755 has 31 edges (130 unique PMIDs; PMID:8328449 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10), HGNC REST API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
