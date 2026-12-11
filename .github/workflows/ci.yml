@@ -150,16 +150,12 @@ jobs:
         run: uv sync
 
       - name: Bootstrap graph
+        env:
+          NEO4J_URI: bolt://localhost:7687
+          NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+          NF1_BUILD_LIVE: "1"   # the builder refuses port 7687 without it; this container is a throwaway
         run: |
-          uv run python knowledge_graph/seeds/bootstrap.py --password "${{ secrets.NEO4J_PASSWORD }}"
-          uv run python -c "
-          from neo4j import GraphDatabase
-          d = GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j','${{ secrets.NEO4J_PASSWORD }}'))
-          with d.session() as s:
-              s.run(\"MERGE (c:Counter {name: 'claim_id'}) ON CREATE SET c.value = 0\")
-              s.run(\"MERGE (c:Counter {name: 'rejection_id'}) ON CREATE SET c.value = 0\")
-          d.close()
-          "
+          uv run python knowledge_graph/seeds/bootstrap.py
 
       - name: Verify reserve_claim_id (APOC)
         run: |
@@ -168,11 +164,12 @@ jobs:
           from knowledge_graph.queries.reserve_claim_id import next_claim_id
           d = GraphDatabase.driver('bolt://localhost:7687', auth=('neo4j','${{ secrets.NEO4J_PASSWORD }}'))
           with d.session() as s:
+              before = s.run(\"MATCH (c:Counter {name: 'claim_id'}) RETURN c.value AS v\").single()['v']
               cid = next_claim_id(s)
-              assert cid == 'C0001', f'expected C0001, got {cid}'
+              assert cid == 'C%04d' % (before + 1), f'expected C%04d, got {cid}' % (before + 1)
               cid2 = next_claim_id(s)
-              assert cid2 == 'C0002', f'expected C0002, got {cid2}'
-              s.run(\"MATCH (c:Counter {name: 'claim_id'}) SET c.value = 0\")
+              assert cid2 == 'C%04d' % (before + 2), f'expected C%04d, got {cid2}' % (before + 2)
+              s.run(\"MATCH (c:Counter {name: 'claim_id'}) SET c.value = \" + str(before))
           d.close()
           print('reserve_claim_id end-to-end OK (apoc.lock.nodes succeeded)')
           "
