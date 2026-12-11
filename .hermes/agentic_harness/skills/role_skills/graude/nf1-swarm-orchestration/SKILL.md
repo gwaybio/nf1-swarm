@@ -23,8 +23,8 @@ Route immediately when a stage completes cleanly; do not ask Gregory whether to 
 |-------|--------|
 | Dirk commits claims to `pending/` | Message Otto to ground them |
 | Otto reports grounded claims ("Ready for Rey") | Message Rey with the whole batch |
-| Rey accepts claims | Message Kim to write them to the graph |
-| Kim commits a migration | Message Stan if a claim has 3 or more independent supporting DOIs; check the claim edges are `HAS_SUBJECT`/`HAS_OBJECT` (`ABOUT` is retired) |
+| Rey accepts claims | Nothing per claim. Accepted claims reach the graph at the next rebuild (`scripts/build_graph.py`, Kim runs it, Gregory approves the live apply); ask for a rebuild when a batch has accumulated or Gregory asks |
+| Kim rebuilds the graph | Message Stan if a claim has 3 or more independent supporting DOIs; the builder's own checks cover `HAS_SUBJECT`/`HAS_OBJECT` and the absence of `ABOUT` |
 | Rey rejects, the `rejected` event has `rejection_class: structural` | Message Otto to re-ground after any schema fix lands |
 | Rey rejects, the `rejected` event has `rejection_class: biological` | Nothing for Kim: only accepted claims enter the graph (DESIGN.md G5a); the claim stays in `claims/rejected/` and git history |
 | Rey rejects for a missing edge or node type | Open an Emily issue for the schema addition, then re-queue to Otto |
@@ -43,7 +43,7 @@ Route immediately when a stage completes cleanly; do not ask Gregory whether to 
 
 ## Paper issues
 
-A `[DIRK]` paper issue stays OPEN until every claim from that paper is `accepted` and Kim has written all of them to the graph, including structural-rejection loop-backs. Close it only then, after reading the deliverable and not just the last comment.
+A `[DIRK]` paper issue stays OPEN until every claim from that paper is `accepted` and a graph build contains them, including structural-rejection loop-backs. Close it only then, after reading the deliverable and not just the last comment.
 
 1. Check `literature/processed.md` and open and closed issues for duplicates. Verify the PMID/DOI before opening (`scripts/verify_paper.py --pmid <PMID>`, or `--doi`, `--search`); a mismatch means the PMID is wrong.
 2. A paywalled paper still gets an issue. Check PMC esearch, Europe PMC, Unpaywall in order; the body states the full-text status; Dirk waits for the `ready` label; the PDF goes in `literature/paywalled_pdfs/` (untracked). Recipe in `references/paper-queue-lessons.md`.
@@ -88,7 +88,7 @@ Read live state (`gh`, `git`) at session start; the nightly briefing files are s
 - **Paper deduplication uses SQLite (papers only, `scripts/lookup.py --pmid`); claim deduplication uses Neo4j.** No Paper nodes in Neo4j (`references/data-warehouse.md`).
 - **Per-file validation cannot catch cross-folder defects:** after bulk curation, check no claim is in both `pending/` and `rejected/`.
 - **Review articles are discovery tools, not claim sources** (`references/paper-queue-lessons.md`).
-- **Before anything touches the live graph, get a rolled-back dry run with before/after counts and ask Gregory;** never run bootstrap for one step. Rare facts get the simplest representation: count instances before proposing structure (`references/graph-design-and-process-lessons.md`).
+- **Before anything touches the live graph, get a rolled-back dry run with before/after counts and ask Gregory;** the builder's dry run is the default and the live port needs `NF1_BUILD_LIVE=1`; schema and data are separate steps (Neo4j cannot mix them), so ask for both. Rare facts get the simplest representation: count instances before proposing structure (`references/graph-design-and-process-lessons.md`).
 - **When dispatching grounding while a spec PR is open, name what is held:** tell Otto which pending claims to skip and to leave gaps rather than force the nearest predicate; scan the batch for negation words first.
 
 ### Working with Gregory

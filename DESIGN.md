@@ -357,7 +357,7 @@ A claim with a triple gets `HAS_SUBJECT` to its subject and `HAS_OBJECT` to its 
 A claim without a triple gets `HAS_OBJECT` to every entity in its `related_nodes`.
 `ABOUT` stays retired.
 The 66 `ABOUT` links in the live graph are leftovers from migrations before 008, which added the new links and never removed them, and the `ABOUT` text in the `related_nodes` of 20 claim files is stale.
-Both are cleaned up in the one migration that follows Part B.
+No migration cleans them up: the builder rebuilds the graph without them (`scripts/build_graph.py`, applied to the live graph on 2026-12-11), and the stale `related_nodes` text is fixed in the claim files.
 If G4 shows `HAS_OBJECT` is misleading on claim-only claims, it changes there.
 Decided (2026-12-10): the `Claim` node also carries `source_date` and `source_year`, copied from the claim file, so "as of" queries by paper date (B6) filter claims directly and an edge's `first_reported` is derived from the earliest `source_date` among its claims.
 
@@ -408,12 +408,13 @@ Qualified predicates (predicate plus aspect and direction instead of a new predi
 Neo4j holds claims and entities; a SQLite lookup holds papers only.
 The line between them is implicit (#174).
 
-**G9. Can the graph be rebuilt from the claim files? — Decided (2026-12-10), build details open.**
+**G9. Can the graph be rebuilt from the claim files? — Decided (2026-12-10), built (2026-12-11).**
 Yes: the graph must be buildable from the claim files (with the seeds), so the claim files are the single source of truth and the graph is a derived view.
 The migrations stay as the record of how the graph was built, and matter less once the build process is established.
 As new knowledge arrives the graph is rebuilt, and each build is a version, so the history of the graph is kept.
 This is the RTX-KG2 convention, where each build is versioned and regenerated.
-Not verified yet: that a rebuild from empty reproduces the live graph (the replay in migration 013 ran over a graph that already held everything), and that claims written one at a time by the writer are in any migration.
+Verified: two builds from an empty database are identical, `build_graph.py --check` reports whether the running graph equals a fresh build, and the live graph was replaced by the first build on 2026-12-11.
+A new accepted claim reaches the graph at the next rebuild; there is no incremental writer.
 A version is a git tag on the claim files and the builder, with the build deterministic, so a version is rebuilt from the tag; this borrows the RTX-KG2 convention of versioned builds.
 When to tag is not decided yet: the project is in alpha, and versioning is done simply when the time is right, with no trigger or harness now.
 
