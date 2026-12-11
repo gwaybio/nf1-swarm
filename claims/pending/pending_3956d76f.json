@@ -9,7 +9,83 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3417",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7994",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q92794",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1106",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O14647",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:57178",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9ULJ6",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:9611",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O75376",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:64324",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q96L73",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006325",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +95,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "3956d76f",
@@ -28,8 +109,10 @@
   "evidence_type": "ECO:0007672",
   "knowledge_level": "prediction",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "RGBM transcriptional regulatory network master regulator analysis",
   "source_quote": "The enrichment map network built from gene ontology categories and informed by the inferred targets of the 10 most active master regulators in ATRX mutant tumors shown in Fig. 6e indicated that chromatin and transcription regulation are among the most enriched functions (Fisher’s exact test q <0.01; see Fig. 6g and Supplementary Table 16a,b). This is consistent with the role of the most active master regulators in ATRX mutant gliomas (MYST3, CHD2, ZMIZ1, NCOR1, NSD1) as chromatin and epigenetic modifiers.",
-  "notes": "Computational master regulator inference comparing 8 ATRX-mutant vs 40 ATRX wild-type high-grade LGm6 IDH-wild-type TCGA gliomas."
+  "notes": "Computational master regulator inference comparing 8 ATRX-mutant vs 40 ATRX wild-type high-grade LGm6 IDH-wild-type TCGA gliomas. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null — multi-regulator computational GO enrichment prediction for inferred target regulons of top 10 active master regulators [including MYST3/KAT6A, CHD2, ZMIZ1, NCOR1, NSD1] in ATRX-mutant high-grade LGm6 IDH-wild-type gliomas [q<0.01]; multi-object prediction with no single Biolink predicate; DESIGN.md A7). Entities: NCBIGene:546 (ATRX, HGNC:886), NCBIGene:3417 (IDH1, HGNC:5382), NCBIGene:7994 / UniProtKB:Q92794 (KAT6A, HGNC:13013, previous symbol MYST3), NCBIGene:1106 / UniProtKB:O14647 (CHD2, HGNC:1917), NCBIGene:57178 / UniProtKB:Q9ULJ6 (ZMIZ1, HGNC:16493), NCBIGene:9611 / UniProtKB:O75376 (NCOR1, HGNC:7672), NCBIGene:64324 / UniProtKB:Q96L73 (NSD1, HGNC:14234), GO:0006325 (chromatin organization), GO:0006355 (regulation of DNA-templated transcription), MONDO:0100342 (malignant glioma / high-grade glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain); assay_id left null (no OBI term for RGBM master regulator network analysis). RTX-KG2c check (-> MONDO:0021042): KAT6A 2 edges (20 PMIDs), CHD2 0 edges, ZMIZ1 0 edges, NCOR1 4 edges (21 PMIDs), NSD1 3 edges (38 PMIDs; PMID:30531922 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26); HGNC REST API, UniProtKB REST API, and NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }
