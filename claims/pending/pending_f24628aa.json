@@ -9,7 +9,13 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -22,6 +28,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "pending_id": "f24628aa",
@@ -32,5 +43,6 @@
   "knowledge_level": "observation",
   "source_quote": "The genetic fitness of NF-1 sufferers was found to be reduced to 0.47, the effect being more marked in males than females (f = 0.31 and 0.60, respectively).",
   "assay": "Tanaka relative genetic fitness estimation from population-based family survey",
-  "notes": "Full text read from PMC1015740 scanned page images (p. 704 Summary / PubMed abstract; p. 706 Estimation of Fitness in NF-1; Appendix 2 p. 711: Ap = 29/130 = 0.223, Ao = 18/38 = 0.474, w = 0.470 overall, male w' = 0.307, female w'' = 0.597). Erratum check: no ErratumIn on PMID:2511318."
+  "notes": "Full text read from PMC1015740 scanned page images (p. 704 Summary / PubMed abstract; p. 706 Estimation of Fitness in NF-1; Appendix 2 p. 711: Ap = 29/130 = 0.223, Ao = 18/38 = 0.474, w = 0.470 overall, male w' = 0.307, female w'' = 0.597). Erratum check: no ErratumIn on PMID:2511318. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — population-genetics relative fitness measurement [0.470 overall; males 0.307, females 0.597]; no Biolink predicate in edge_constraints.yaml captures relative genetic fitness; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for Tanaka relative genetic fitness estimation), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0018975 has 0 direct edges in RTX-KG2c PloverDB (indexed under alias DOID:0111253, which has 13 edges from NCBIGene:4763 including 3 biolink:gene_associated_with_condition and 2 biolink:causes edges, plus 1 biolink:related_to edge to HP:0000006; none cite PMID:2511318). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }

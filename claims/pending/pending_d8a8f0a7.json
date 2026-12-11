@@ -9,7 +9,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -22,6 +33,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "pending_id": "d8a8f0a7",
@@ -32,5 +48,6 @@
   "knowledge_level": "observation",
   "source_quote": "Excluding the seven cases in whom details of inheritance were uncertain, five of 45 (11%) cases aged less than 20 years were new mutations (ratio 1:8.0), compared with 36 of 83 (43%) cases aged 20 years or over (ratio 1:1.3).",
   "assay": "population-based epidemiological survey and pedigree classification",
-  "notes": "Full text read from PMC1015740 scanned page images (p. 706, Disease Prevalence). Erratum check: no ErratumIn on PMID:2511318. Reflects underascertainment of mildly affected pediatric sporadic cases."
+  "notes": "Full text read from PMC1015740 scanned page images (p. 706, Disease Prevalence). Erratum check: no ErratumIn on PMID:2511318. Reflects underascertainment of mildly affected pediatric sporadic cases. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — age-stratified epidemiological proportion of probable new mutations [<20y 11% vs >=20y 43%]; no Biolink predicate in edge_constraints.yaml captures age-group mutation ascertainment proportions; DESIGN.md A7). Entities: NCBIGene:4763 (NF1 / HGNC:7765, canonical SRI NN biolink:Gene, grounding the NF1 locus in new-mutation classification); MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for population-based epidemiological survey and pedigree classification), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0018975 has 0 direct edges in RTX-KG2c PloverDB (indexed under alias DOID:0111253, which has 13 edges from NCBIGene:4763 including 3 biolink:gene_associated_with_condition and 2 biolink:causes edges, plus 1 biolink:related_to edge to HP:0000006; none cite PMID:2511318). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }

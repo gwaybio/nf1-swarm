@@ -9,7 +9,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -22,6 +33,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "pending_id": "3630d6d1",
@@ -32,5 +48,6 @@
   "knowledge_level": "observation",
   "source_quote": "We identified no families where apparently normal parents had more than one affected child and no parents of apparently isolated cases with variant expression of the NF-1 phenotype, although a few such occurrences are recorded in published reports.",
   "assay": "population-based clinical family survey and slit-lamp iris examination",
-  "notes": "Full text read from PMC1015740 scanned page images (p. 708, Discussion; Appendix 1 p. 711 details 15 sporadic cases with both parents examined, 4 with one parent examined, and slit-lamp examination in 20/34 examined parents). Erratum check: no ErratumIn on PMID:2511318."
+  "notes": "Full text read from PMC1015740 scanned page images (p. 708, Discussion; Appendix 1 p. 711 details 15 sporadic cases with both parents examined, 4 with one parent examined, and slit-lamp examination in 20/34 examined parents). Erratum check: no ErratumIn on PMID:2511318. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — negative pedigree observation reporting zero families with unaffected parents having multiple affected children and zero parents of sporadic cases with variant/limited NF1 expression; no Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: NCBIGene:4763 (NF1 / HGNC:7765, canonical SRI NN biolink:Gene, grounding the NF1 locus in new-mutation analysis); MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no single OBI term covering both clinical family survey and slit-lamp iris examination), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0018975 has 0 direct edges in RTX-KG2c PloverDB (indexed under alias DOID:0111253, which has 13 edges from NCBIGene:4763 including 3 biolink:gene_associated_with_condition and 2 biolink:causes edges, plus 1 biolink:related_to edge to HP:0000006; none cite PMID:2511318). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }
