@@ -18,16 +18,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000473",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "notes": "Full text PMC1226092 rendered HTML (Results paras 5 & 8, Tables 2 & 4). Table 4 CIs: 60–69y 0.57 (0.34–0.90), >=70y 0.78 (0.61–0.97); younger age groups non-significant (20–29y 2.48 [0.80–5.78]). Strength 2 due to PMR competing-cause caveat at older ages."
+  "notes": "Full text PMC1226092 rendered HTML (Results paras 5 & 8, Tables 2 & 4). Table 4 CIs: 60–69y 0.57 (0.34–0.90), >=70y 0.78 (0.61–0.97); younger age groups non-significant (20–29y 2.48 [0.80–5.78]). Strength 2 due to PMR competing-cause caveat at older ages. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — slightly reduced overall [PMR=0.78] and older-age [>=60 y] proportionate mortality ratio for diseases of arteries and arterioles; no Disease->Disease mortality-risk predicate in edge_constraints.yaml v2.2; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0000473 (arterial disorder; exact synonym 'arterial disease'). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 disease-disease edges for MONDO:0018975 <-> MONDO:0000473; gene-level NCBIGene:4763 -> MONDO:0000473 has 8 edges across 98 PMIDs (PMID:11283797 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }

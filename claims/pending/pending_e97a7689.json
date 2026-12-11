@@ -18,16 +18,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004643",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "notes": "Full text PMC1226092 rendered HTML (Results para 7, Tables 3 & 4, Discussion para 7). Table 4 confirms myeloid leukemia was not elevated in any age group >=10 years (PMRs 0.00–1.60, all 95% CIs span 1.0). Consistent with juvenile chronic myelogenous leukemia / JMML in young children with NF1."
+  "notes": "Full text PMC1226092 rendered HTML (Results para 7, Tables 3 & 4, Discussion para 7). Table 4 confirms myeloid leukemia was not elevated in any age group >=10 years (PMRs 0.00–1.60, all 95% CIs span 1.0). Consistent with juvenile chronic myelogenous leukemia / JMML in young children with NF1. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — age-restricted proportionate mortality ratio for myeloid leukemia [elevated <10 y PMR=10.4, null overall PMR=0.96]; no Disease->Disease mortality-risk predicate in edge_constraints.yaml v2.2; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004643 (myeloid leukemia). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 disease-disease edges for MONDO:0018975 <-> MONDO:0004643; gene-level NCBIGene:4763 -> MONDO:0004643 has 8 edges across 65 PMIDs (PMID:11283797 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }

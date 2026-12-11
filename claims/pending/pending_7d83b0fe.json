@@ -18,16 +18,43 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0024637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001657",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "notes": "Full text PMC1226092 rendered HTML (Results para 6, Table 3, Discussion para 6). Non-significant individual cancer sites in Table 3: stomach (PMR=0.94, 0.59–1.42), liver/intrahepatic bile ducts (0.68, 0.34–1.22), ovary (0.73, 0.45–1.11), body of uterus (0.92, 0.46–1.64). Authors note in Discussion that PMR <1 can reflect ratio mechanics when other causes of death are greatly increased, though SMOR gave similar results."
+  "notes": "Full text PMC1226092 rendered HTML (Results para 6, Table 3, Discussion para 6). Non-significant individual cancer sites in Table 3: stomach (PMR=0.94, 0.59–1.42), liver/intrahepatic bile ducts (0.68, 0.34–1.22), ovary (0.73, 0.45–1.11), body of uterus (0.92, 0.46–1.64). Authors note in Discussion that PMR <1 can reflect ratio mechanics when other causes of death are greatly increased, though SMOR gave similar results. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — composite exclusion proportionate mortality ratio [all malignant neoplasms excluding soft-tissue and brain, PMR=0.69]; no Disease->Disease mortality-risk predicate in edge_constraints.yaml v2.2; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004992 (cancer), MONDO:0024637 (malignant soft tissue neoplasm), MONDO:0001657 (brain cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: 0 empirical disease-disease edges for MONDO:0018975 <-> MONDO:0004992/MONDO:0024637/MONDO:0001657; gene-level NCBIGene:4763 has 460 edges to MONDO:0004992 (2,425 PMIDs), 0 to MONDO:0024637, and 23 to MONDO:0001657 (192 PMIDs; PMID:11283797 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }
