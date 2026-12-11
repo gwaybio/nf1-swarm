@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C1134718",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "In primary human MPNST cells (CMTRL-100), the oncolytic herpes simplex viruses rQLuc and rQT3 replicate efficiently (~4-5 log increase) to levels comparable with G207.",
@@ -32,5 +53,6 @@
   "cell_line": "CMTRL-100",
   "construct": "rQT3 (ICP6-/ICP34.5-/- oHSV expressing human TIMP3), rQLuc (ICP6-/ICP34.5-/- oHSV expressing firefly luciferase), and G207 (ICP6-/ICP34.5- oHSV)",
   "assay": "HSV virus replication assay",
-  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results Fig. 2A (left). Methods states CMTRL-100 primary MPNST cells were established from a human sporadic MPNST (primary culture, no Cellosaurus entry expected). Neuroblastoma LA-N-5 portion excluded as non-NF1 tumor model."
+  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results Fig. 2A (left). Methods states CMTRL-100 primary MPNST cells were established from a human sporadic MPNST (primary culture, no Cellosaurus entry expected). Neuroblastoma LA-N-5 portion excluded as non-NF1 tumor model. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null \u2014 in vitro viral replication kinetics comparing experimental oHSV constructs rQLuc and rQT3 against G207 in primary human MPNST cells; no Biolink predicate in edge_constraints.yaml v2.2 captures viral replication efficiency, and engineered constructs rQT3/rQLuc have no canonical CURIEs in SRI Node Normalizer, ChEBI, ChEMBL, UNII, or NCIT; DESIGN.md A7). Entities: UMLS:C1134718 (G207; canonical SRI/RTX-KG2c CURIE, corresponding to NCIT:C2676 'Oncolytic HSV-1 G207', Semantic_Type Pharmacologic Substance/Virus), NCBIGene:7078 (human TIMP3, HGNC:11822; transgene expressed by rQT3), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens); cell_line_id null (CMTRL-100 primary culture, 0 hits in Cellosaurus); assay_id null (no exact OBI term for HSV virus replication assay); evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 direct edges for UMLS:C1134718 -> MONDO:0017827 (UMLS:C1134718 has 13 other edges in RTX-KG2c) and 0 for NCBIGene:7078 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

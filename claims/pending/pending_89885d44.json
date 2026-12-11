@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P08253",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4313",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P14780",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4318",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "Conditioned medium and cell lysates from primary human MPNST cells and human MPNST cell lines contain both MMP-2 and MMP-9 activity by gelatin zymography.",
@@ -30,5 +61,6 @@
   "source_quote": "We documented MMP activity in primary human MPNST cells and human MPNST and neuroblastoma cell lines via gelatin zymography. Conditioned medium and cell lysates from human neuroblastoma and MPNST cells contained both MMP-2 and MMP-9 activity (Supplementary Fig. S2).",
   "organism": "human",
   "assay": "gelatin zymography of conditioned medium and cell lysates",
-  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results section 'Human neural tumor models contain MMP-2 and MMP-9 activity' (Supplementary Fig. S2). Methods lists primary human sporadic MPNST cells (CMTRL-100) and human MPNST cell lines (STS26T, S462, ST8814, T265p21); cell_line left null because observation spans multiple MPNST models. Non-NF1 neuroblastoma portion omitted from claim_text."
+  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results section 'Human neural tumor models contain MMP-2 and MMP-9 activity' (Supplementary Fig. S2). Methods lists primary human sporadic MPNST cells (CMTRL-100) and human MPNST cell lines (STS26T, S462, ST8814, T265p21); cell_line left null because observation spans multiple MPNST models. Non-NF1 neuroblastoma portion omitted from claim_text. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null \u2014 multi-enzyme gelatin zymography observation showing MMP-2 and MMP-9 activity in conditioned medium and cell lysates of primary human MPNST cells and MPNST cell lines; no Biolink predicate in edge_constraints.yaml v2.2 expresses enzyme activity presence in tumor cells/lysates; DESIGN.md A7). Entities: UniProtKB:P08253 / NCBIGene:4313 (human MMP2, HGNC:7166), UniProtKB:P14780 / NCBIGene:4318 (human MMP9, HGNC:7176), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id null (no specific OBI term for gelatin zymography in OBI 2026-11-03); evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 direct edges for NCBIGene:4313 -> MONDO:0017827 and 0 direct edges for NCBIGene:4318 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

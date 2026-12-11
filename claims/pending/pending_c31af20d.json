@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P35625",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "In mice bearing NF1-associated human MPNST (S462.TY) xenografts, intratumoral rQLuc prolongs mean survival by 124% versus saline (P < 0.02), whereas intratumoral rQT3 prolongs median survival by 280% compared with saline, including one cure (P < 0.001).",
@@ -32,5 +63,8 @@
   "cell_line": "S462.TY",
   "construct": "rQT3 (ICP6-/ICP34.5-/- oHSV expressing human TIMP3) vs rQLuc (control oHSV expressing firefly luciferase)",
   "assay": "Kaplan-Meier survival analysis (log-rank test)",
-  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results Fig. 3B (right), immediately following the S462.TY NF1-associated MPNST xenograft growth sentences. Flag for Archie: (1) verbatim source_quote preserves original paper typo 'mean survival of compared with saline'; (2) text reports 'mean survival' (124%) for rQLuc but 'median survival' (280%) for rQT3, and whether 'prolonged by 124%/280%' means 124%/280% of saline survival or +124%/+280% increase should be checked visually against Fig. 3B survival curve."
+  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results Fig. 3B (right), immediately following the S462.TY NF1-associated MPNST xenograft growth sentences. Flag for Archie: (1) verbatim source_quote preserves original paper typo 'mean survival of compared with saline'; (2) text reports 'mean survival' (124%) for rQLuc but 'median survival' (280%) for rQT3, and whether 'prolonged by 124%/280%' means 124%/280% of saline survival or +124%/+280% increase should be checked visually against Fig. 3B survival curve. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null \u2014 multi-arm mouse xenograft survival comparison of engineered oHSV constructs rQLuc and rQT3 vs saline in NF1-associated MPNST S462.TY xenografts; neither rQT3 nor rQLuc has a canonical Drug CURIE in SRI Node Normalizer, ChEBI, ChEMBL, UNII, or NCIT to populate BENEFICIAL_IN_MODELS_OF, and survival metrics are flagged for Archie verification; DESIGN.md A7). Entities: UniProtKB:P35625 / NCBIGene:7078 (human TIMP3, HGNC:11822; transgene of rQT3), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), CVCL_JK02 (S462.TY); no Drug node added because rQT3/rQLuc lack canonical CURIEs. Context: organism_id=NCBITaxon:10090 (Mus musculus); cell_line_id=CVCL_JK02 (S462.TY); assay_id=OBI:0200194 (survival analysis data transformation); evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:7078 -> MONDO:0017827 and 0 for NCBIGene:7078 -> MONDO:0018975. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_JK02",
+  "assay_id": "OBI:0200194"
 }

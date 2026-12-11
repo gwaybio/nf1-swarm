@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C1134718",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P35625",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "In mice bearing small (100 mm3) sporadic human MPNST (STS26T) xenografts, intratumoral rQT3 enhances tumor growth inhibition at day 24 compared with UV-inactivated G207 (62%), G207 (53%), and rQLuc (48%; P < 0.05), whereas rQLuc and G207 inhibit growth by 19% and 27% versus UV-inactivated G207.",
@@ -32,5 +63,7 @@
   "cell_line": "STS26T",
   "construct": "rQT3 (ICP6-/ICP34.5-/- oHSV expressing human TIMP3), rQLuc (control oHSV), G207, and UV-inactivated G207",
   "assay": "subcutaneous xenograft tumor volume measurement",
-  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results Fig. 3A (left); 5- to 6-week-old female athymic mice (Harlan) treated i.t. with 3 x 10^6 pfu every other day for 5-7 doses. Fig. 3D in vivo dsRed fluorescence imaging at day 41 qualitatively confirmed dramatic reduction in tumor burden in STS26T xenografts. Note: Mahller 2008 treated STS26T as sporadic MPNST (Cellosaurus CVCL_8917 later noted melanoma-like reclassification)."
+  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results Fig. 3A (left); 5- to 6-week-old female athymic mice (Harlan) treated i.t. with 3 x 10^6 pfu every other day for 5-7 doses. Fig. 3D in vivo dsRed fluorescence imaging at day 41 qualitatively confirmed dramatic reduction in tumor burden in STS26T xenografts. Note: Mahller 2008 treated STS26T as sporadic MPNST (Cellosaurus CVCL_8917 later noted melanoma-like reclassification). | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null \u2014 multi-arm mouse xenograft tumor-growth inhibition comparison whose primary experimental agent rQT3 has no canonical Drug CURIE in SRI Node Normalizer, ChEBI, ChEMBL, UNII, or NCIT; comparator G207 [UMLS:C1134718 / NCIT:C2676] is not the primary subject and lacks a reported P-value vs UV-inactivated G207, so forcing G207 BENEFICIAL_IN_MODELS_OF MPNST would misrepresent the claim; DESIGN.md A7). Entities: UMLS:C1134718 (G207; NCIT:C2676 'Oncolytic HSV-1 G207'), UniProtKB:P35625 / NCBIGene:7078 (human TIMP3, HGNC:11822; transgene of rQT3), MONDO:0017827 (malignant peripheral nerve sheath tumor), CVCL_8917 (STS-26T). Context: organism_id=NCBITaxon:10090 (Mus musculus); cell_line_id=CVCL_8917 (STS-26T); assay_id null (no exact OBI term for subcutaneous xenograft tumor volume measurement); evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for UMLS:C1134718 -> MONDO:0017827 and 0 for NCBIGene:7078 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8917"
 }

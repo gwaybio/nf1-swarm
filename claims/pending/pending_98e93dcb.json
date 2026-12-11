@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P35625",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "In mice bearing larger (~350 mm3) sporadic human MPNST (STS26T) xenografts, intratumoral rQT3 improves tumor growth inhibition by 44% compared with rQLuc by day 13.",
@@ -32,5 +58,7 @@
   "cell_line": "STS26T",
   "construct": "rQT3 (ICP6-/ICP34.5-/- oHSV expressing human TIMP3) vs rQLuc (control oHSV expressing firefly luciferase)",
   "assay": "subcutaneous xenograft tumor volume measurement",
-  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results Fig. 3A (right); preceding sentence and Fig. 3A caption specify sporadic MPNST (STS26T) xenografts in 5- to 6-week-old female athymic mice treated i.t. with 3 x 10^6 pfu/dose. Note: no P-value is reported in text for the day 13 comparison in large STS26T xenografts. Mahller 2008 treated STS26T as sporadic MPNST (Cellosaurus CVCL_8917 later noted melanoma-like reclassification)."
+  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results Fig. 3A (right); preceding sentence and Fig. 3A caption specify sporadic MPNST (STS26T) xenografts in 5- to 6-week-old female athymic mice treated i.t. with 3 x 10^6 pfu/dose. Note: no P-value is reported in text for the day 13 comparison in large STS26T xenografts. Mahller 2008 treated STS26T as sporadic MPNST (Cellosaurus CVCL_8917 later noted melanoma-like reclassification). | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null \u2014 mouse xenograft tumor-growth inhibition comparison of engineered oHSV rQT3 vs control virus rQLuc; neither experimental construct has a canonical Drug CURIE in SRI Node Normalizer, ChEBI, ChEMBL, UNII, or NCIT to populate BENEFICIAL_IN_MODELS_OF, and no P-value is reported in text; DESIGN.md A7). Entities: UniProtKB:P35625 / NCBIGene:7078 (human TIMP3, HGNC:11822; transgene of rQT3), MONDO:0017827 (malignant peripheral nerve sheath tumor), CVCL_8917 (STS-26T); no Drug node added because rQT3/rQLuc lack canonical CURIEs. Context: organism_id=NCBITaxon:10090 (Mus musculus); cell_line_id=CVCL_8917 (STS-26T); assay_id null (no exact OBI term for subcutaneous xenograft tumor volume measurement); evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:7078 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8917"
 }

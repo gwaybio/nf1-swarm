@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P35625",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "In primary human MPNST cells (CMTRL-100) infected at MOI 0.1, TIMP-3 expression via the oncolytic herpes simplex virus rQT3 enhances cytotoxicity by ~60% compared with the control virus rQLuc.",
@@ -32,5 +53,7 @@
   "cell_line": "CMTRL-100",
   "construct": "rQT3 (ICP6-/ICP34.5-/- oHSV expressing human TIMP3) vs rQLuc (control oHSV expressing firefly luciferase)",
   "assay": "MTS cell viability assay",
-  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results Fig. 2A (right). CMTRL-100 primary MPNST cells were established from a human sporadic MPNST (Methods). Split from S462 MPNST cell line per DESIGN.md A5 (one cell-line context per claim); neuroblastoma LA-N-5 excluded as non-NF1 tumor model. rQT3-mediated cytotoxicity was dose and time dependent."
+  "notes": "Full text read from PMC2855837 HTML (NIHMS188162 author manuscript; Cancer Res 2008 Feb 15;68(4):1170-1179; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18281493. Results Fig. 2A (right). CMTRL-100 primary MPNST cells were established from a human sporadic MPNST (Methods). Split from S462 MPNST cell line per DESIGN.md A5 (one cell-line context per claim); neuroblastoma LA-N-5 excluded as non-NF1 tumor model. rQT3-mediated cytotoxicity was dose and time dependent. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null \u2014 in vitro cytotoxicity comparison of engineered oHSV rQT3 expressing human TIMP-3 vs control virus rQLuc in primary human MPNST cells; BENEFICIAL_IN_MODELS_OF is reserved for in vivo models and requires a Drug CURIE, while experimental constructs rQT3/rQLuc have no canonical CURIEs in SRI Node Normalizer, ChEBI, ChEMBL, UNII, or NCIT; DESIGN.md A7). Entities: UniProtKB:P35625 / NCBIGene:7078 (human TIMP3, HGNC:11822), MONDO:0017827 (malignant peripheral nerve sheath tumor); no Drug node added because rQT3/rQLuc lack canonical CURIEs (matches accepted C1281/C1288 precedent). Context: organism_id=NCBITaxon:9606 (Homo sapiens); cell_line_id null (CMTRL-100 primary culture, 0 hits in Cellosaurus); assay_id=OBI:0003583 (cell viability assay); evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 direct edges for NCBIGene:7078 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003583"
 }
