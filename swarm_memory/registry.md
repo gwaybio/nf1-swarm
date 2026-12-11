@@ -1,40 +1,40 @@
 # Swarm Agent Registry
-Maintained by Milo. Last updated: 2026-12-10 16:22 UTC
-Graph: 24 accepted claims, 168 pending.
+Maintained by Milo. Last updated: 2026-12-11 17:39 UTC
+Graph: 2489 accepted claims, 529 pending.
 ---
 ## graude
-Last commit: 16b5025 ontology(graude): tissue_id for pending_f99fb113 is hippocampal formation, not Ammon's horn (issue 186)
-Context health: OK (committed 2d ago)
+Last commit: 7b47809e chore(graude): log claim pipeline run 20261211T033733Z_194a65 (40 papers)
+Context health: active (committed today)
 
 ## dirk
-Last commit: 1d0f107 claim(dirk): split pending_0080c706 into yeast RAS2 and human H-ras halves (issue 186)
-Context health: OK (committed 2d ago)
+Last commit: d6a73f55 claim(dirk): Rodriguez 2008 NF1 gliomas clinicopathologic study (PMID 18344915, issue #328)
+Context health: active (committed today)
 
 ## otto
-Last commit: 4735fd9 ontology(otto): ground pending_5eb3883d, drop human HRAS from pending_0080c706 (issue 186)
-Context health: OK (committed 2d ago)
+Last commit: 0f290acc ontology(otto): ground 34 claims from PMID 22811580 (issue #322)
+Context health: active (committed today)
 
 ## archie
 Last commit: (none yet)
 Context health: idle (no commits yet)
 
 ## stan
-Last commit: 7f3fa2d stat(stan): confidence assessment for C0009 (selumetinib TREATS plexiform neurofibroma)
-Context health: IDLE (12d since last commit)
+Last commit: 7f3fa2dd stat(stan): confidence assessment for C0009 (selumetinib TREATS plexiform neurofibroma)
+Context health: IDLE (13d since last commit)
 
 ## kim
-Last commit: 141be5c feat(graph): migration 013, reconcile the graph with the reworked claim files (issue 186, PR 187)
-Context health: OK (committed 2d ago)
+Last commit: 34efd118 feat(graph): build_graph.py --schema-only runs the schema files alone and lists what it dropped and created (issue 218)
+Context health: active (committed today)
 
 ## rey
-Last commit: 826bc95 claim(rey): demote C0025-C0029, restatements of cited primary studies (issues 132, 141-143, 188)
-Context health: quiet (3d since last commit)
+Last commit: b4ffd279 curation(rey): curate 34 claims from PMID 22811580 (issue #322)
+Context health: active (committed today)
 
 ## emily
-Last commit: 1a110c8 fix(spec): strength 5 allows the clinical and experimental ECO types (issue 186)
-Context health: quiet (3d since last commit)
+Last commit: 0508f4cd fix(bootstrap): run the schema files then the builder; stop on error; no default password or URI (issue 218)
+Context health: active (committed today)
 
 ## milo
-Last commit: f50bed1 chore(stats): update swarm progress 2026-12-09
-Context health: OK (committed 1d ago)
+Last commit: 077dde77 config(profiles): record the removed default plugin so Hermes does not reinstall it
+Context health: active (committed today)
 
