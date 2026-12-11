@@ -12,9 +12,26 @@
   "source_date": "2017-08-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "low grade glioma",
+    "object_id": "MONDO:0021637"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,9 +43,16 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "notes": "Full text PMC5570236 (Neuro Oncol 2017 Aug 1;19(8):1135-1144; PBTC-029 Phase I trial, n=38 eligible pediatric LGG patients including 5 NF1-associated LGGs). Erratum check: no ErratumIn on PMID:28339824. Phase I clinical trial -> strength 2. Abstract and Results > Responses: all 5 centrally confirmed sustained PRs occurred at 25 mg/m2/dose b.i.d. and none had NF1; among the 5 responders, 2 had KIAA1549-BRAF fusion, 1 had BRAF V600E mutation, 1 had both, and 1 had insufficient tissue (4 completed 26 courses, 1 stopped for toxicity after 13 cycles).",
-  "assay": "central neuroradiology T2/FLAIR MRI bidimensional tumor response assessment (>=50% reduction sustained >=8 weeks)"
+  "notes": "Full text PMC5570236 (Neuro Oncol 2017 Aug 1;19(8):1135-1144; PBTC-029 Phase I trial, n=38 eligible pediatric LGG patients including 5 NF1-associated LGGs). Erratum check: no ErratumIn on PMID:28339824. Phase I clinical trial -> strength 2. Abstract and Results > Responses: all 5 centrally confirmed sustained PRs occurred at 25 mg/m2/dose b.i.d. and none had NF1; among the 5 responders, 2 had KIAA1549-BRAF fusion, 1 had BRAF V600E mutation, 1 had both, and 1 had insufficient tissue (4 completed 26 courses, 1 stopped for toxicity after 13 cycles). | Grounded by Otto on 2026-12-10: CHEBI:90227 (Selumetinib) TREATS MONDO:0021637 (low grade glioma) — primary PBTC-029 phase I clinical efficacy endpoint (5/25 [20%] centrally confirmed sustained partial responses at RP2D, parallel to PBTC-029 phase II C0160). Third entity mentioned in responder breakdown: BRAF (NCBIGene:673, HGNC:1097; kept in notes per related_nodes dual-encoding rule). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=OBI:0002985 (magnetic resonance imaging assay); evidence_type=ECO:0000180 (clinical study evidence). bel_notation left null (clinical trial efficacy claim). RTX-KG2c: 0 biolink:treats edges for CHEBI:90227 -> MONDO:0021637 (2 biolink:in_clinical_trials_for edges, 0 PMIDs; PMID:28339824 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, GO 2026-07-26, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "assay": "central neuroradiology T2/FLAIR MRI bidimensional tumor response assessment (>=50% reduction sustained >=8 weeks)",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }
