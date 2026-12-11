@@ -13,12 +13,63 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002315",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001251",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001288",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002017",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001250",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031910",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001269",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +80,9 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Presenting clinical signs and symptoms included headache, nausea/vomiting, seizures, cranial nerve abnormalities, ataxia, hemiparesis, and gait abnormalities. Headache was the most common clinical symptom (56%), followed by ataxia and gait disturbances (22%).",
-  "notes": "Full text PMC7668552 HTML (Neurology 2020 Aug 25;95(8):e1052-e1059; Epub 2020-04-16). Erratum check: no ErratumIn on PMID:32300062. Single-institution retrospective cohort at St. Louis Children's Hospital (2000-2019; n=64 children with NF1, 34 female/30 male, median age at diagnosis 6.0 years [range 0.8-17.0], >=5 brain MRIs each, median follow-up 7.6 years). Results (Clinical signs/symptoms and treatment). Strength 2 for symptomatic subgroup (n=16). Authors also note no association between tumor location and specific presenting symptoms.",
+  "notes": "Full text PMC7668552 HTML (Neurology 2020 Aug 25;95(8):e1052-e1059; Epub 2020-04-16). Erratum check: no ErratumIn on PMID:32300062. Single-institution retrospective cohort at St. Louis Children's Hospital (2000-2019; n=64 children with NF1, 34 female/30 male, median age at diagnosis 6.0 years [range 0.8-17.0], >=5 brain MRIs each, median follow-up 7.6 years). Results (Clinical signs/symptoms and treatment). Strength 2 for symptomatic subgroup (n=16). Authors also note no association between tumor location and specific presenting symptoms. | Grounded by Otto (2026-12-10): claim-only (semantic_triple=null; multi-symptom presenting clinical profile across 7 distinct phenotypes in symptomatic pediatric NF1 non-OPTs cannot be reduced to a single triple, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0021211 (brain neoplasm), HP:0002315 (Headache), HP:0001251 (Ataxia; SRI conflates to MONDO:0000437, HPO kept for Phenotype node), HP:0001288 (Gait disturbance), HP:0002017 (Nausea and vomiting), HP:0001250 (Seizure; SRI conflates to MONDO:0005027, HPO kept for Phenotype node), HP:0031910 (Abnormal cranial nerve physiology), HP:0001269 (Hemiparesis). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain); assay_id omitted (composite assay 'clinical neurological examination and medical record review' has no single OBI term). RTX-KG2c check: 0 direct biolink:has_phenotype edges for MONDO:0018975 -> HP:0002315/HP:0001250; MONDO:0021211 biolink:has_phenotype descendant-expanded edges exist for HP:0002315 (45 edges, 0 PMIDs), HP:0001251 (18 edges, 0 PMIDs), HP:0001288 (18 edges, 0 PMIDs), HP:0002017 (22 edges, 0 PMIDs), HP:0001250 (22 edges, 0 PMIDs); 0 edges for HP:0001269 or HP:0031910 (none citing PMID:32300062). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "tissue": "brain",
-  "assay": "clinical neurological examination and medical record review"
+  "assay": "clinical neurological examination and medical record review",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955"
 }

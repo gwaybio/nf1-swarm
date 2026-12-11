@@ -13,12 +13,28 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +45,10 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Among the symptomatic progressive non-OPTs, there was a correlation between radiographic progression and clinical progression. Of the 16 patients with clinical signs/symptoms at presentation, changes on MRI were associated with worsening clinical signs/symptoms in all but 1 patient.",
-  "notes": "Full text PMC7668552 HTML (Neurology 2020 Aug 25;95(8):e1052-e1059; Epub 2020-04-16). Erratum check: no ErratumIn on PMID:32300062. Single-institution retrospective cohort at St. Louis Children's Hospital (2000-2019; n=64 children with NF1, 34 female/30 male, median age at diagnosis 6.0 years [range 0.8-17.0], >=5 brain MRIs each, median follow-up 7.6 years). Results para 1. Strength 2 for subgroup size (n=16 symptomatic patients). The single exception initially presented with developmental delay only.",
+  "notes": "Full text PMC7668552 HTML (Neurology 2020 Aug 25;95(8):e1052-e1059; Epub 2020-04-16). Erratum check: no ErratumIn on PMID:32300062. Single-institution retrospective cohort at St. Louis Children's Hospital (2000-2019; n=64 children with NF1, 34 female/30 male, median age at diagnosis 6.0 years [range 0.8-17.0], >=5 brain MRIs each, median follow-up 7.6 years). Results para 1. Strength 2 for subgroup size (n=16 symptomatic patients). The single exception initially presented with developmental delay only. | Grounded by Otto (2026-12-10): claim-only (semantic_triple=null; clinical-radiographic progression correlation [15/16 symptomatic progressive non-OPTs] has no faithful Biolink predicate, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0021211 (brain neoplasm). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0021211 or MONDO:0016167. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "tissue": "brain",
-  "assay": "brain MRI"
+  "assay": "brain MRI",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0002985"
 }
