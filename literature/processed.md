@@ -145,3 +145,4 @@
 | Perini 2001 (J Neurol Neurosurg Psychiatry — range of multiple sclerosis associated with NF1, abstract-only) | 11606684 | 2 | 2026-12-11 | pending_7cb6e8cd, pending_fd693e86 |
 | Johnson 2000 (J Neurol Neurosurg Psychiatry — OMgp gene analysis in NF1 and PPMS, abstract-only) | 10766898 | 3 | 2026-12-11 | pending_9691ecff, pending_25478253, pending_bd7f69d7 |
 | Ferner 1995 (J Neurol Neurosurg Psychiatry — NF1 and primary progressive multiple sclerosis) | 7745407 | 7 | 2026-12-11 | pending_b0663262, pending_ff7a7dac, pending_79a1a1cf, pending_dac3b273, pending_c66c678c, pending_e604c095, pending_11186546 |
+| Bennett et al. (2003) J Neurosci | 12904481 | 16 | 2026-12-11 | 51d4bf7f, d724520c, bbcdf76e, 07bab85b, 69031207, 95ff7979, cf79be9d, 2ff19b68, 8ad84996, 195b418b, 02504cdd, 9e90b40a, a046a8c3, 1ea461b7, 8afb0bfe, d793300a |
