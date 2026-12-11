@@ -12,7 +12,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -31,7 +47,14 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text PMC3524754 XML (Results: Analysis of growth of individual tumours; n=200 individual PNs in 95 NF1 patients). Erratum check: no ErratumIn on PMID:23035791. Null statistical association finding (exact rho and P-value not reported); contrasts with whole-body initial volume correlating with absolute whole-body growth rate in mL/year. Split from inverse age correlation (sharing verbatim quote). Strength 3 for single-center longitudinal cohort (200 tumours in 95 patients)."
+  "notes": "Full text PMC3524754 XML (Results: Analysis of growth of individual tumours; n=200 individual PNs in 95 NF1 patients). Erratum check: no ErratumIn on PMID:23035791. Null statistical association finding (exact rho and P-value not reported); contrasts with whole-body initial volume correlating with absolute whole-body growth rate in mL/year. Split from inverse age correlation (sharing verbatim quote). Strength 3 for single-center longitudinal cohort (200 tumours in 95 patients). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; null statistical association between individual internal plexiform neurofibroma growth rate and initial tumor volume — no Biolink predicate in edge_constraints.yaml fits). Related nodes: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0009732 or MONDO:0018975 -> MONDO:0003304 (gene-level NCBIGene:4763 -> HP:0009732 / MONDO:0003304 has 4 edges including 2 biolink:gene_associated_with_condition, PMIDs include 34050829, 20179923, 36139671, 32132106). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy via identifier_lookups.py (2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

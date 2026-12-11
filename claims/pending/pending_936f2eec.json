@@ -12,7 +12,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -31,7 +47,14 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text PMC3524754 XML (Results: Analysis of whole body tumour burden). Erratum check: no ErratumIn on PMID:23035791. Of 171 NF1 patients with serial WBMRI (375 scans; median follow-up 2.2 years, range 1.1-4.9 years; 30 of 201 baseline patients excluded due to lack of follow-up, intervening surgery, or inadequate imaging quality), 71 had internal PNs. Minor rounding difference vs Abstract, which prints upper range as '111%/year' instead of '111.1% per year'. Strength 3 for single-center longitudinal cohort (n=71)."
+  "notes": "Full text PMC3524754 XML (Results: Analysis of whole body tumour burden). Erratum check: no ErratumIn on PMID:23035791. Of 171 NF1 patients with serial WBMRI (375 scans; median follow-up 2.2 years, range 1.1-4.9 years; 30 of 201 baseline patients excluded due to lack of follow-up, intervening surgery, or inadequate imaging quality), 71 had internal PNs. Minor rounding difference vs Abstract, which prints upper range as '111%/year' instead of '111.1% per year'. Strength 3 for single-center longitudinal cohort (n=71). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; quantitative natural-history observation of baseline total-body tumor volume and relative annual whole-body tumor burden growth rate — no Biolink predicate in edge_constraints.yaml fits). Related nodes: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0009732 or MONDO:0018975 -> MONDO:0003304 (gene-level NCBIGene:4763 -> HP:0009732 / MONDO:0003304 has 4 edges including 2 biolink:gene_associated_with_condition, PMIDs include 34050829, 20179923, 36139671, 32132106). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy via identifier_lookups.py (2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

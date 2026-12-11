@@ -12,7 +12,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -31,7 +57,14 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text PMC3524754 XML (Results: Analysis of growth of individual tumours). Erratum check: no ErratumIn on PMID:23035791. Small subgroup observation (n=4 patients, 6 benign tumours; <=10) -> strength 2. Flag for Archie: Results prose lists four patients (1140, 1180, 1730, and 2490) with six benign tumours, whereas Figure 1 and Figure 3 captions list only three patients (1140, 1730, and 2490) for those six tumours, omitting Patient 1180. Note also that Patient 1890 (pediatric at entry) had a second benign tumour (tumour 1) that grew >20%/year."
+  "notes": "Full text PMC3524754 XML (Results: Analysis of growth of individual tumours). Erratum check: no ErratumIn on PMID:23035791. Small subgroup observation (n=4 patients, 6 benign tumours; <=10) -> strength 2. Flag for Archie: Results prose lists four patients (1140, 1180, 1730, and 2490) with six benign tumours, whereas Figure 1 and Figure 3 captions list only three patients (1140, 1730, and 2490) for those six tumours, omitting Patient 1180. Note also that Patient 1890 (pediatric at entry) had a second benign tumour (tumour 1) that grew >20%/year. | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; small-subgroup clinical outcome observation of benign internal plexiform neurofibroma growth rates in adult NF1 patients >30 years with prior treated MPNST — no Biolink predicate in edge_constraints.yaml fits). Related nodes: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0009732 (Plexiform neurofibroma), HP:0100697 (Malignant peripheral nerve sheath tumor; active HPO term, normalized to MONDO:0002675 neurofibrosarcoma in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0009732, MONDO:0018975 -> MONDO:0003304, MONDO:0018975 -> MONDO:0017827, MONDO:0018975 -> HP:0100697, or MONDO:0003304 -> MONDO:0017827 (gene-level NCBIGene:4763 -> MONDO:0017827 has 11 edges including biolink:gene_associated_with_condition, PMIDs include 21106096, 32132106, 34885143, 26824706; NCBIGene:4763 -> MONDO:0003304 has 4 edges). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy via identifier_lookups.py (2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }
