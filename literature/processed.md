@@ -140,3 +140,4 @@
 | Hattori 1992 (J Biol Chem — ras activates MAP kinase and its activator; seed edge RAS to MEK) | 1328197 | 3 | 2026-12-11 | pending_0de20a5f, pending_8a98cd53, pending_b323042c |
 | Zheng & Guan 1993 (J Biol Chem — properties of MEKs, abstract-only; seed edge MEK1 to ERK2) | 8226933 | 2 | 2026-12-11 | pending_69da8429, pending_b127e1ce |
 | Yeh 2007 (Clin Cancer Res — ARRY-142886/AZD6244 MEK1/2 inhibitor, abstract-only; seed edge selumetinib to MEK) | 17332304 | 2 | 2026-12-11 | pending_8ca45d3a, pending_e99be4da |
+| Bendell 2017 (Br J Cancer — binimetinib phase 1, skin pERK; seed edge binimetinib to MEK) | 28152546 | 1 | 2026-12-11 | pending_f88cc0ef |
