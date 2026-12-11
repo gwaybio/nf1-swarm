@@ -26,7 +26,7 @@ Route immediately when a stage completes cleanly; do not ask Gregory whether to 
 | Rey accepts claims | Message Kim to write them to the graph |
 | Kim commits a migration | Message Stan if a claim has 3 or more independent supporting DOIs; check the claim edges are `HAS_SUBJECT`/`HAS_OBJECT` (`ABOUT` is retired) |
 | Rey rejects, the `rejected` event has `rejection_class: structural` | Message Otto to re-ground after any schema fix lands |
-| Rey rejects, the `rejected` event has `rejection_class: biological` | Message Kim to write it as a rejected claim; never discard |
+| Rey rejects, the `rejected` event has `rejection_class: biological` | Nothing for Kim: only accepted claims enter the graph (DESIGN.md G5a); the claim stays in `claims/rejected/` and git history |
 | Rey rejects for a missing edge or node type | Open an Emily issue for the schema addition, then re-queue to Otto |
 | Archie returns SUPPORTED | Message Rey to proceed |
 | Archie returns CONTRADICTED | Hold and surface to Gregory |

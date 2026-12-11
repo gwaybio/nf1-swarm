@@ -217,7 +217,7 @@ agents = [
     # (y,    color,       icon_kind, name,    role_line,                   lines)
     (13.0, C["dirk"],   "book",    "DIRK",   "Stage 1 — Literature Reader",
      ["Reads PMC full text & local PDFs", "Extracts falsifiable claims",
-      "Deposits pending_<hex>.json", "Catalogues cited primary papers"]),
+      "Deposits pending_<hex>.json", "Secondary claims stay pending leads"]),
     (10.5, C["otto"],   "graph",   "OTTO",   "Stage 2 — Ontology Grounder",
      ["CURIEs via RTX-KG2 TRAPI", "Fills semantic_triple & bel_notation",
       "Populates related_nodes", "Checks lookup.py before grounding"]),
@@ -229,7 +229,7 @@ agents = [
       "Publication bias flags", "independence_flags on claims"]),
     ( 3.0, C["rey"],    "person",  "REY",    "Stage 5 — PI Curator",
      ["accept_claim() -> C#### assigned", "reject_claim() -> R####.json",
-      "expert_opinion for consensus stmts", "Policy: primary literature only"]),
+      "ECO:0000034 for consensus stmts", "Policy: secondary claims stay pending leads"]),
     ( 1.0, C["kim"],    "db",      "KIM",    "Stage 6 — Graph Builder",
      ["Writes accepted claims to Neo4j", "Cypher migrations 001+",
       "Validates graph assertions"]),
@@ -376,10 +376,10 @@ txt(ax, 22.1, 5.1,  "Graude Dirk Otto Archie Stan Kim Rey Emily Milo", C["dim"],
 box(ax, 14.5, 1.8, 6.0, 2.4, "#1a1a0a", C["yellow"], r=0.3, lw=2)
 icon(ax, 15.3, 3.0, "book", color=C["yellow"])
 txt(ax, 15.9, 3.95, "Reading Queue Policy", C["yellow"], size=10, weight="bold", ha="left")
-txt(ax, 15.9, 3.55, "Reviews -> catalogue cited papers only", C["white"], size=8.5, ha="left")
-txt(ax, 15.9, 3.2,  "No claims from reviews (Rey: primary-only)", C["gray"], size=8, ha="left")
+txt(ax, 15.9, 3.55, "Review claims -> pending leads (secondary)", C["white"], size=8.5, ha="left")
+txt(ax, 15.9, 3.2,  "ECO:0000033, strength at most 2 (issue 132)", C["gray"], size=8, ha="left")
 txt(ax, 15.9, 2.85, "Otto CURIEs -> grounding_hints in queue", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 2.5,  "Consensus stmts -> expert_opinion (primary)", C["dim"], size=7.5, ha="left")
+txt(ax, 15.9, 2.5,  "Consensus stmts -> ECO:0000034 (primary)", C["dim"], size=7.5, ha="left")
 txt(ax, 15.9, 2.15, "lookup.py dedup before opening paper issue", C["dim"], size=7.5, ha="left")
 txt(ax, 15.9, 1.85, "source_type=review_extraction in swarm.db", C["dim"], size=7.5, ha="left")
 
