@@ -12,12 +12,29 @@
   "source_date": "2010-04-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text from NCBI BioC PMC (PMC2864934 / NIHMS197616 author manuscript; J Neurosci 2010 Apr 21;30(16):5579-5589; NCBI efetch XML restricted by publisher, PMC HTML reCAPTCHA-gated). Erratum check on PubMed XML: no ErratumIn on PMID:20410111. Results section 6, Fig. 9B (Methods: >=4 mice per group, performed twice on independent cohorts with identical results; ECO:0000179, strength 3). Primary evidence corresponding to the rolipram arm of secondary lead pending_022bd23e (Gutmann 2017 Primer, PMID:28230061, which cited Brown 2010 PMID:20410111; note Brown 2010 tested rolipram, not lovastatin, for RGC apoptosis rescue).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:104872",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0030005",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text from NCBI BioC PMC (PMC2864934 / NIHMS197616 author manuscript; J Neurosci 2010 Apr 21;30(16):5579-5589; NCBI efetch XML restricted by publisher, PMC HTML reCAPTCHA-gated). Erratum check on PubMed XML: no ErratumIn on PMID:20410111. Results section 6, Fig. 9B (Methods: >=4 mice per group, performed twice on independent cohorts with identical results; ECO:0000179, strength 3). Primary evidence corresponding to the rolipram arm of secondary lead pending_022bd23e (Gutmann 2017 Primer, PMID:28230061, which cited Brown 2010 PMID:20410111; note Brown 2010 tested rolipram, not lovastatin, for RGC apoptosis rescue). | Grounded by Otto (2026-12-11): CHEBI:104872 (rolipram; PDE4 inhibitor) BENEFICIAL_IN_MODELS_OF MP:0030005 (increased retina apoptosis; oral rolipram 5 mg/kg/day for 30 days significantly attenuated optic glioma-associated RGC apoptosis in Nf1+/-GFAPCKO mice in vivo, p=0.0001, ECO:0000179 strength 3; object grounded to MP:0030005 rather than MONDO:0016167 because this experiment assayed RGC apoptosis rather than glioma tumor volume; parallels C1595). Additional context entities: MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:18015 (Nf1, Mus musculus), GO:0141156 (cAMP/PKA signal transduction), CHEBI:17489 (3',5'-cyclic AMP). Context: NCBITaxon:10090 (Mus musculus), CL:0000740 (retinal ganglion cell), UBERON:0000966 (retina), OBI:0003759 (cell death assay; TUNEL/DAPI), genotype_id left null (compound conditional model Nf1+/-GFAPCKO; specific MGI allele accessions not printed in Methods); ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:104872 -> MP:0030005, MONDO:0016167, or MONDO:0018975 (6 edges each for CHEBI:104872 -> NCBIGene:5142 PDE4B and NCBIGene:5144 PDE4D, n_sources=2 each). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, RTX-KG2c PloverDB checked 2026-12-11.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "rolipram",
+    "subject_id": "CHEBI:104872",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "increased retina apoptosis",
+    "object_id": "MP:0030005"
+  },
   "source_quote": "Following 30 days of rolipram treatment beginning at 2 months of age, RGC apoptosis was significantly attenuated (p=.0001; Fig. 9B). No significant change in the total number of cells was seen (data not shown).",
   "bel_notation": null,
   "curation_history": [
@@ -25,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +55,9 @@
   "cell_type": "retinal ganglion cell",
   "tissue": "retina",
   "genotype": "Nf1+/-GFAPCKO",
-  "assay": "in vivo oral rolipram treatment (5 mg/kg/day for 30 days) with retinal ganglion layer TUNEL and DAPI histology"
+  "assay": "in vivo oral rolipram treatment (5 mg/kg/day for 30 days) with retinal ganglion layer TUNEL and DAPI histology",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000740",
+  "tissue_id": "UBERON:0000966",
+  "assay_id": "OBI:0003759"
 }
