@@ -13,13 +13,44 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P15655",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20033",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008543",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0048008",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,9 +60,12 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "Colonies did not appear in large numbers when cells were maintained in the absence of growth factors or with PDGFAA alone. In contrast, large colonies appeared when FGF2 was present, and the combination of FGF2 and PDGFAA was not significantly different from FGF2 alone.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "glial progenitor cell",
   "tissue": "E12.5 embryonic spinal cord",
+  "tissue_id": "UBERON:0002240",
   "genotype": "Nf1-/- (C57BL/6)",
+  "genotype_id": "MGI:1857444",
   "assay": "daily colony number and size assay for 5 days in NEP medium with FGF2 (5 ng/ml) and/or PDGFAA (10 ng/ml) (Fig. 2)",
-  "notes": "Full text read (PMC HTML, PMC6740670). Erratum check: PubMed XML has no ErratumIn or CommentsCorrections on PMID:12904481. Fig. 2 sample sizes: wild-type n=9, Nf1+/- n=6, Nf1-/- n=2. Lack of PDGFAA responsiveness is consistent with absence of PDGFR-alpha expression in expanded cultures (Table 2)."
+  "notes": "Full text read (PMC HTML, PMC6740670). Erratum check: PubMed XML has no ErratumIn or CommentsCorrections on PMID:12904481. Fig. 2 sample sizes: wild-type n=9, Nf1+/- n=6, Nf1-/- n=2. Lack of PDGFAA responsiveness is consistent with absence of PDGFR-alpha expression in expanded cultures (Table 2). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — multi-condition growth factor requirement and null combination assay [FGF2 required; PDGFAA alone and no growth factor fail; PDGFAA+FGF2 not significantly different from FGF2 alone] for colony formation does not map cleanly onto a single Biolink predicate in edge_constraints.yaml v2.2). Entities: NCBIGene:18015 (mouse Nf1), UniProtKB:P15655 (mouse FGF2; NCBIGene:14173, MGI:95516), UniProtKB:P20033 (mouse PDGFA subunit of PDGF-AA homodimer; NCBIGene:18590, MGI:97527), GO:0008543 (fibroblast growth factor receptor signaling pathway), GO:0048008 (platelet-derived growth factor receptor signaling pathway). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id left null (no exact CL term for bipotent 'glial progenitor cell', paralleling C1406/C1665), tissue_id=UBERON:0002240 (spinal cord), genotype_id=MGI:1857444 (Nf1<tm1Fcr>), assay_id left null (no exact OBI term for daily colony number/size assay); evidence_type=ECO:0000178 verified. RTX-KG2c check: NCBIGene:18015 <-> GO:0008543 (0 edges), NCBIGene:18015 <-> NCBIGene:14173 (0 edges); human ortholog NCBIGene:2247 (FGF2) -> GO:0008543 has 3 edges (biolink:affects 2 sources/1 PMID, biolink:has_participant, biolink:related_to) and NCBIGene:5154 (PDGFA) -> GO:0048008 has 2 edges. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-07-10, NCBITaxon 2026-11-09), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857444 Nf1<tm1Fcr>, MGI:1856159 Mbp<shi>), RTX-KG2c PloverDB checked 2026-12-11."
 }

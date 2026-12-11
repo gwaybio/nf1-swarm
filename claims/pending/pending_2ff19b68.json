@@ -13,13 +13,35 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,9 +51,12 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "Wild-type cells had low levels of Ras-GTP in uninduced conditions and readily detectable levels after FGF stimulation (Fig. 4C). In contrast, Nf1+/- cells had elevated levels of Ras-GTP in uninduced conditions and showed super maximal stimulation during FGF stimulation (Fig. 4C).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "glial progenitor cell",
   "tissue": "E12.5 embryonic spinal cord",
+  "tissue_id": "UBERON:0002240",
   "genotype": "Nf1+/- (C57BL/6)",
+  "genotype_id": "MGI:1857444",
   "assay": "Raf1-RBD pull-down Ras activation assay with Ras10 immunoblot after 24 hr FGF2 starvation and 10 min 25 ng/ml FGF2 stimulation (Fig. 4C)",
-  "notes": "Full text read (PMC HTML, PMC6740670). Erratum check: PubMed XML has no ErratumIn or CommentsCorrections on PMID:12904481. Authors specifically tested Nf1+/- vs Nf1+/+ cells as a stringent test of Ras-GTP elevation under Nf1 haploinsufficiency."
+  "notes": "Full text read (PMC HTML, PMC6740670). Erratum check: PubMed XML has no ErratumIn or CommentsCorrections on PMID:12904481. Authors specifically tested Nf1+/- vs Nf1+/+ cells as a stringent test of Ras-GTP elevation under Nf1 haploinsufficiency. | Grounded by Otto (2026-12-11): semantic_triple UniProtKB:Q04690 (neurofibromin, Mus musculus; NCBIGene:18015, MGI:97306) -[INHIBITS]-> GO:0007265 (Ras protein signal transduction; biolink:affects with qualified_predicate=biolink:causes, object_aspect_qualifier=activity, object_direction_qualifier=decreased per edge_constraints.yaml v2.2; Protein -> Pathway matches domain/range, paralleling C0971/C1818/C1846). Haploinsufficient Nf1+/- E12.5 glial progenitors show elevated basal Ras-GTP and super-maximal FGF2-stimulated Ras-GTP in Raf1-RBD pull-down assays (pan-Ras antibody Ras10). Additional context entities (not in triple per single-subject/single-object rule): UniProtKB:P15655 (mouse FGF2; NCBIGene:14173) and GO:0008543 (fibroblast growth factor receptor signaling pathway). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id left null (no exact CL term for 'glial progenitor cell', paralleling C1406/C1665), tissue_id=UBERON:0002240 (spinal cord), genotype_id=MGI:1857444 (Nf1<tm1Fcr>), assay_id left null (no exact OBI term for Raf1-RBD pull-down Ras activation assay); evidence_type=ECO:0000178 verified. RTX-KG2c check: UniProtKB:Q04690 / NCBIGene:18015 -> GO:0007265 has 0 edges; human ortholog UniProtKB:P21359 / NCBIGene:4763 -> GO:0007265 has 2 edges (biolink:has_participant, biolink:related_to; 2 sources, 0 PMIDs). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-07-10, NCBITaxon 2026-11-09), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857444 Nf1<tm1Fcr>, MGI:1856159 Mbp<shi>), RTX-KG2c PloverDB checked 2026-12-11."
 }

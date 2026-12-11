@@ -13,13 +13,29 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P15655",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,9 +45,13 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "In the unstimulated condition, there were significantly fewer dying Nf1+/- mutant cells compared with wild-type cells (p = 0.03), suggesting that activated Ras-GTP promoted increased survival.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "glial progenitor cell",
   "tissue": "E12.5 embryonic spinal cord",
+  "tissue_id": "UBERON:0002240",
   "genotype": "Nf1+/- (C57BL/6)",
+  "genotype_id": "MGI:1857444",
   "assay": "fluorescein-FragEL TUNEL DNA fragmentation assay after 3 days without FGF2 (Fig. 5B)",
-  "notes": "Full text read (PMC HTML, PMC6740670). Erratum check: PubMed XML has no ErratumIn or CommentsCorrections on PMID:12904481. Fig. 5B: n=3 for Nf1+/- and wild-type (paired Student's t test); no significant difference was found when stimulated with 25 ng/ml FGF2. Nf1-/- (n=1 in TUNEL) showed an additional decrease in TUNEL-labeled cells in each condition."
+  "assay_id": "OBI:0002946",
+  "notes": "Full text read (PMC HTML, PMC6740670). Erratum check: PubMed XML has no ErratumIn or CommentsCorrections on PMID:12904481. Fig. 5B: n=3 for Nf1+/- and wild-type (paired Student's t test); no significant difference was found when stimulated with 25 ng/ml FGF2. Nf1-/- (n=1 in TUNEL) showed an additional decrease in TUNEL-labeled cells in each condition. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — cellular apoptosis reduction [TUNEL+, p=0.03] in unstimulated Nf1+/- glial progenitors without FGF2 does not map cleanly onto a Biolink predicate in edge_constraints.yaml v2.2). Entities: NCBIGene:18015 (mouse Nf1), UniProtKB:P15655 (mouse FGF2; NCBIGene:14173). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id left null (no exact CL term for 'glial progenitor cell', paralleling C1406/C1665), tissue_id=UBERON:0002240 (spinal cord), genotype_id=MGI:1857444 (Nf1<tm1Fcr>), assay_id=OBI:0002946 (fluorescence imaging-based apoptosis assay; fluorescein-FragEL TUNEL); evidence_type=ECO:0000178 verified. RTX-KG2c check: NCBIGene:18015 <-> NCBIGene:14173 has 0 edges. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-07-10, NCBITaxon 2026-11-09), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857444 Nf1<tm1Fcr>, MGI:1856159 Mbp<shi>), RTX-KG2c PloverDB checked 2026-12-11."
 }
