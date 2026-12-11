@@ -1,0 +1,67 @@
+{
+  "pending_id": null,
+  "claim_id": "C2105",
+  "claim_text": "The polymorphic glycine-to-aspartic acid alteration at codon 21 of the OMgp gene is neither necessary nor sufficient for the development of primary progressive multiple sclerosis.",
+  "claim_type": "genetic_association",
+  "evidence_strength": 2,
+  "evidence_type": "ECO:0000180",
+  "source_pmid": "PMID:10766898",
+  "source_doi": "DOI:10.1136/jnnp.68.5.643",
+  "source_title": "Detailed analysis of the oligodendrocyte myelin glycoprotein gene in four patients with neurofibromatosis 1 and primary progressive multiple sclerosis.",
+  "source_year": 2000,
+  "source_date": "2000-05-01",
+  "source_tier": "primary",
+  "source_quote": "The DNA from two patients was found to contain an alteration in the OMgp gene resulting in an amino acid change of glycine to aspartic acid at codon 21. It is concluded that PPMS in patients with NF1 can occur without concurrent mutation of the OMgp gene. The glycine to aspartic acid polymorphic alteration at codon 21 is neither sufficient nor necessary for the development of PPMS.",
+  "status": "accepted",
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-12-11",
+      "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
+    },
+    {
+      "event": "verified",
+      "date": "2026-12-11",
+      "agent": "archie"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-11",
+      "agent": "rey"
+    }
+  ],
+  "agent_type": "text_mining_agent",
+  "knowledge_level": "knowledge_assertion",
+  "semantic_triple": null,
+  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4974",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000451",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "supporting_dois": [],
+  "confidence_score": null,
+  "independence_flags": [
+    "same Guy's Hospital group / potential cohort overlap with Ferner et al. 1995 (PMID:7745407)"
+  ],
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606",
+  "assay": "Southern blot, dosage polymerase chain reaction, and chemical cleavage of mismatch",
+  "notes": "Full text unavailable, extracted from abstract. PMC1736936 XML is publisher-restricted (BMJ Publishing Group; pmc-prop-pdf-only: yes, pmc-prop-open-access: no), PMC article HTML displays abstract only, the PMC PDF endpoint is behind a proof-of-work download gate, and no local PDF is in literature/paywalled_pdfs/. Erratum check: no ErratumIn or CommentsCorrections in PubMed XML and no update notices in CrossRef. Abstract-only extraction; evidence_strength set to 2 (small n=4 patient series). Potential cohort overlap with Ferner et al. 1995 (PMID:7745407; same Guy's Hospital group reporting 5 NF1+PPMS patients including 2 siblings) flagged for Stan. Variant is in the embedded OMgp (OMG) gene within NF1 intron 27b, not the NF1 coding sequence. Caveat: the abstract concludes the codon 21 polymorphism is neither sufficient nor necessary for PPMS (2 of 4 NF1+PPMS patients lacked it, establishing non-necessity), while control-cohort or unaffected-carrier allele frequencies supporting non-sufficiency are not reported in the abstract and require the full-text PDF. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null, DESIGN.md A7 \u2014 variant-level non-necessity/non-sufficiency conclusion about the polymorphic OMG codon 21 Gly->Asp alteration cannot be encoded at gene granularity with GENE_ASSOCIATED_WITH_CONDITION without over-generalizing to the entire OMG gene, and lacks a normalized Mutation CURIE for CAUSES). Entities: NCBIGene:4974 (OMG, HGNC:8135, alias OMgp, UniProtKB:P23515, MANE Select NM_002544.5), MONDO:0000451 (primary progressive multiple sclerosis); study cohort context is NF1+PPMS (MONDO:0018975 not added to related_nodes because claim_text states PPMS development in general). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (composite protocol combining Southern blot, dosage PCR, and chemical cleavage of mismatch has no single OBI term); evidence_type=ECO:0000180 verified. Variant not normalized: variant_normalizer.py exited 1 because reference_sequence is 'not stated' (exact nucleotide change absent from abstract) and the variant is in OMG rather than NF1 (schema MANE Select fields pin NF1 NM_001042492.3/NP_001035957.1). RTX-KG2c check: NCBIGene:4974 -[biolink:gene_associated_with_condition]-> MONDO:0000451 has 1 edge (2 sources: infores:diseases, infores:rtx-kg2; 20 PMIDs, cites PMID:10766898 despite this paper's negative/non-necessity conclusion \u2014 flagged for Stan); NCBIGene:4974 <-> OMIM:162200 (DOID:0111253) has 1 gene_associated_with_condition edge (2 sources, 15 PMIDs, also cites PMID:10766898 and PMID:7745407); 0 edges for NCBIGene:4974 <-> MONDO:0018975 and MONDO:0018975 <-> MONDO:0000451. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API (HGNC:8135), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11. | Curated by Rey (2026-12-11): Archie independently verified SUPPORTED (2026-12-11) including external biological sanity check of rs11080149 (OMG p.Gly21Asp, common population polymorphism in gnomAD/1000G); source_quote confirmed exact verbatim substring of PubMed abstract. Accepted as primary abstract-only claim-only genetic_association knowledge_assertion (ECO:0000180, strength 2, n=4; variant-level non-necessity/non-sufficiency stays claim-only to avoid gene-level over-generalization; omission of MONDO:0018975 from related_nodes confirmed to match general PPMS phrasing in claim_text; abstract-only non-sufficiency control-frequency caveat and cohort overlap flag with PMID:7745407 retained).",
+  "variant": {
+    "text": "glycine to aspartic acid at codon 21",
+    "reference_sequence": "not stated"
+  }
+}
