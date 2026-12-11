@@ -9,7 +9,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "89f948b6",
@@ -33,7 +54,15 @@
   "assay": "genomic DNA direct sequencing and RT-PCR cDNA sequencing",
   "variant": {
     "text": "c.2002-14C>G",
-    "reference_sequence": "NM_000267.1"
+    "reference_sequence": "NM_000267.1",
+    "genomic_hgvs": "NC_000017.11:g.31226421C>G",
+    "mane_c_hgvs": "NM_001042492.3:c.2002-14C>G",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-11"
   },
-  "notes": "Full text from PMC11827916. Results ('Germline NF1 mutation'). Note: text writes 'c.2002–14, C > G' with en-dash/comma while Fig. 3b writes standard HGVS 'c.2002-14C>G'; subsequently confirmed in lymphocyte and MPNST genomic DNA. RefSeq NM_000267.1 stated in Methods. Single-patient case study (n=1); strength 2."
+  "notes": "Full text from PMC11827916. Results ('Germline NF1 mutation'). Note: text writes 'c.2002–14, C > G' with en-dash/comma while Fig. 3b writes standard HGVS 'c.2002-14C>G'; subsequently confirmed in lymphocyte and MPNST genomic DNA. RefSeq NM_000267.1 stated in Methods. Single-patient case study (n=1); strength 2. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null per DESIGN.md A7 — diagnostic-method comparison contrasting negative direct coding-region gDNA sequencing against RNA-based splice-mutation detection in dermal neurofibroma; no Biolink predicate captures assay detection sensitivity). Entities: NCBIGene:4763 (NF1 [HGNC:7765]), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma — canonical MONDO term covering dermal/cutaneous neurofibroma; UMLS:C0346057 in SRI). Variant normalized via variant_normalizer.py from NM_000267.1:c.2002-14C>G -> NC_000017.11:g.31226421C>G / NM_001042492.3:c.2002-14C>G / NP_001035957.1:p.?; Dirk's verbatim text and reference_sequence preserved untouched. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay_id=null (composite gDNA direct sequencing + RT-PCR cDNA sequencing), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 -> MONDO:0018975 (PMID:20229272 not in RTX-KG2c). Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, NCBI Taxonomy (via identifier_lookups.py 2026-12-11), VariantValidator 4.0.1.dev7+gbdab9c72f (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097"
 }

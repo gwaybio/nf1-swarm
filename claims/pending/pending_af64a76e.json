@@ -7,9 +7,26 @@
   "source_date": "2010-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "RB1",
+    "subject_id": "NCBIGene:5925",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5925",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "af64a76e",
@@ -31,5 +53,8 @@
   "organism": "human",
   "tissue": "peripheral nerve",
   "assay": "microsatellite LOH analysis",
-  "notes": "Full text from PMC11827916. Fig. 5 caption and Results ('Mutation analysis of tumor regions'), confirmed on DNA from three tissue biopsies per region; concordant with region 3 aCGH loss at 13q14.13-13q34 (68.50 Mb, Table 1). Split per tumor suppressor gene from TP53 and CDKN2A. Single-patient case study (n=1); strength 2."
+  "notes": "Full text from PMC11827916. Fig. 5 caption and Results ('Mutation analysis of tumor regions'), confirmed on DNA from three tissue biopsies per region; concordant with region 3 aCGH loss at 13q14.13-13q34 (68.50 Mb, Table 1). Split per tumor suppressor gene from TP53 and CDKN2A. Single-patient case study (n=1); strength 2. | Grounded by Otto (2026-12-11): semantic_triple NCBIGene:5925 (RB1 [HGNC:9884]) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (malignant peripheral nerve sheath tumor); benign comparator region MONDO:0003304 (plexiform neurofibroma, no LOH) and patient background MONDO:0018975 (neurofibromatosis type 1) noted here rather than in 2-node triple related_nodes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve), assay_id=OBI:0003032 (genotyping by PCR assay), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:5925 -> MONDO:0017827 (novel graph coverage; PMID:20229272 not in RTX-KG2c). Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, UniProtKB (Swiss-Prot), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0003032"
 }

@@ -7,9 +7,26 @@
   "source_date": "2010-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "TRPS1",
+    "subject_id": "NCBIGene:7227",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "3d99696a",
@@ -31,5 +53,8 @@
   "organism": "human",
   "tissue": "peripheral nerve",
   "assay": "Agilent 244K oligonucleotide array CGH",
-  "notes": "Full text from PMC11827916. Results ('Microarray CGH (aCGH)') and Discussion para 6. Paper text writes cytoband '8q24.12' without stating direction, whereas Table 1 lists a 236 kb Gain at 8q23.3 (116,490,914-116,726,990, Build 36), which corresponds to the TRPS1 locus. Caveat: FFPE-derived DNA yielded 'noisy' aCGH data. Single tumor (n=1); strength 2."
+  "notes": "Full text from PMC11827916. Results ('Microarray CGH (aCGH)') and Discussion para 6. Paper text writes cytoband '8q24.12' without stating direction, whereas Table 1 lists a 236 kb Gain at 8q23.3 (116,490,914-116,726,990, Build 36), which corresponds to the TRPS1 locus. Caveat: FFPE-derived DNA yielded 'noisy' aCGH data. Single tumor (n=1); strength 2. | Grounded by Otto (2026-12-11): semantic_triple NCBIGene:7227 (TRPS1 [HGNC:12340], 8q23.3) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (malignant peripheral nerve sheath tumor) for the focal single-gene somatic genomic imbalance (Table 1: 236 kb gain); patient background MONDO:0018975 (neurofibromatosis type 1) noted here rather than in 2-node triple related_nodes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve), assay_id=OBI:0001393 (comparative genomic hybridization by array assay), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:7227 -> MONDO:0017827 (novel candidate locus; PMID:20229272 not in RTX-KG2c). Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, UniProtKB (Swiss-Prot), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0001393"
 }
