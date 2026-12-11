@@ -4,11 +4,17 @@ The replay against Neo4j is done by hand in a rolled-back transaction.
 
 Run:  uv run --extra dev pytest tests/code/test_seeds.py -q
 """
+import json
 import re
 from pathlib import Path
 
-KG = Path(__file__).parent.parent.parent / "knowledge_graph"
+import yaml
+
+ROOT = Path(__file__).parent.parent.parent
+KG = ROOT / "knowledge_graph"
 SEED = (KG / "seeds" / "03_treatments.cypher")
+SEED_ASSERTIONS = ROOT / "scientific-governance" / "required-graph-assertions" / "graph_assertions" / "seed_state.yaml"
+APPROVED_SNAPSHOTS = ROOT / "scientific-governance" / "approved-graph-snapshots"
 DRUGS = {"CHEBI:90227": "Selumetinib", "CHEBI:88249": "Mirdametinib"}   # the two approvals, keyed by CHEBI id (DESIGN.md G3a)
 MIG_003 = next((KG / "migrations").glob("003_*.cypher"))
 MIG_008 = next((KG / "migrations").glob("008_*.cypher"))
@@ -118,3 +124,84 @@ def test_no_seed_comment_contains_a_semicolon_because_bootstrap_splits_on_every_
         for n, line in enumerate(p.read_text().splitlines(), 1):
             if line.strip().startswith("//"):
                 assert ";" not in line, f"{p.name}:{n} a semicolon in a comment splits the statement"
+
+
+def _parse_cypher_props(prop_block: str) -> dict[str, str]:
+    """Extract string properties `{k: 'v', ...}` from a Cypher property map."""
+    return dict(re.findall(r"(\w+)\s*:\s*'([^']*)'", prop_block))
+
+
+def _seeded_graph() -> tuple[list[tuple[str, dict[str, str]]], set[tuple[str, str, str, str, str]]]:
+    """Parse nodes (label, props) and directed edges (src_label, src_id, rel, dst_label, dst_id) from all seed files."""
+    nodes: dict[tuple[str, str], dict[str, str]] = {}
+    edges: set[tuple[str, str, str, str, str]] = set()
+    for p in sorted((KG / "seeds").glob("*.cypher")):
+        for stmt in statements(p):
+            m_node = re.match(r"MERGE\s*\((\w+):(\w+)\s*\{([^}]*)\}\)(?:\s*SET\s+(.*))?$", stmt, re.S)
+            if m_node:
+                var, label, key_block, set_block = m_node.groups()
+                props = _parse_cypher_props(key_block)
+                if set_block:
+                    for k, v in re.findall(rf"\b{re.escape(var)}\.(\w+)\s*=\s*'([^']*)'", set_block):
+                        props[k] = v
+                key = (label, props.get("id") or props.get("name") or "")
+                nodes.setdefault(key, {}).update(props)
+                continue
+            m_edge = re.match(
+                r"MATCH\s*\(\w+:(\w+)\s*\{id:\s*'([^']*)'\}\)\s*,\s*\(\w+:(\w+)\s*\{id:\s*'([^']*)'\}\)\s*"
+                r"MERGE\s*\(\w+\)-\[\w*:(\w+)(?:\s*\{[^}]*\})?\]->\(\w+\)",
+                stmt,
+                re.S,
+            )
+            if m_edge:
+                src_label, src_id, dst_label, dst_id, rel = m_edge.groups()
+                edges.add((src_label, src_id, rel, dst_label, dst_id))
+    return [(label, props) for (label, _), props in nodes.items()], edges
+
+
+def _matching_nodes(nodes: list[tuple[str, dict[str, str]]], label: str, props: dict[str, str]) -> list[dict[str, str]]:
+    return [nprops for nlabel, nprops in nodes if nlabel == label and all(nprops.get(k) == v for k, v in props.items())]
+
+
+def test_seed_state_assertions_match_seeded_nodes_and_edges():
+    """Every assertion in seed_state.yaml must match nodes/edges actually created by knowledge_graph/seeds/*.cypher."""
+    nodes, edges = _seeded_graph()
+    spec = yaml.safe_load(SEED_ASSERTIONS.read_text())
+    assert spec["assertions"], "seed_state.yaml has no assertions"
+    for assertion in spec["assertions"]:
+        cypher = assertion["cypher"]
+        m_edge = re.search(
+            r"MATCH\s*\(\w*:(\w+)\s*\{([^}]*)\}\)-\[:(\w+)\]->\(\w*:(\w+)\s*\{([^}]*)\}\)",
+            cypher,
+        )
+        if m_edge:
+            src_label, src_block, rel, dst_label, dst_block = m_edge.groups()
+            src_matches = _matching_nodes(nodes, src_label, _parse_cypher_props(src_block))
+            dst_matches = _matching_nodes(nodes, dst_label, _parse_cypher_props(dst_block))
+            matched = [
+                (s.get("id"), d.get("id"))
+                for s in src_matches
+                for d in dst_matches
+                if (src_label, s.get("id", ""), rel, dst_label, d.get("id", "")) in edges
+            ]
+            assert len(matched) >= assertion["expected_min"], (
+                f"assertion {assertion['id']} ({cypher}) matched {len(matched)} seeded edges"
+            )
+            continue
+        m_node = re.search(r"MATCH\s*\(\w*:(\w+)\s*\{([^}]*)\}\)", cypher)
+        assert m_node, f"assertion {assertion['id']} has unrecognised Cypher shape: {cypher}"
+        label, prop_block = m_node.groups()
+        matched_nodes = _matching_nodes(nodes, label, _parse_cypher_props(prop_block))
+        assert len(matched_nodes) >= assertion["expected_min"], (
+            f"assertion {assertion['id']} ({cypher}) matched {len(matched_nodes)} seeded nodes"
+        )
+
+
+def test_seed_state_assertion_ids_match_approved_snapshot():
+    """Assertion IDs in seed_state.yaml must stay aligned with the latest approved snapshot."""
+    spec = yaml.safe_load(SEED_ASSERTIONS.read_text())
+    assertion_ids = {a["id"] for a in spec["assertions"]}
+    snapshots = sorted(APPROVED_SNAPSHOTS.glob("snapshot_*.json"))
+    assert snapshots, "no approved graph snapshot found"
+    approved_ids = set(json.loads(snapshots[-1].read_text()).keys())
+    assert assertion_ids == approved_ids, f"mismatch with {snapshots[-1].name}: {assertion_ids ^ approved_ids}"
