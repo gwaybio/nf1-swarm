@@ -138,3 +138,4 @@
 | McGaughran 1999 (J Med Genet — clinical study of NF1 in north west England, abstract-only) | 10204844 | 15 | 2026-12-11 | pending_7e26ce9e, pending_46f33fa5, pending_9c94dcc3, pending_2d52b7a7, pending_4ca05700, pending_1bf29ead, pending_c4df8988, pending_c2a33219, pending_7a6ecb10, pending_b3c68398, pending_bf4f7929, pending_fbe86603, pending_9c5b7a79, pending_b1d1db08, pending_96be5398 |
 | Rasmussen 1998 (J Med Genet — constitutional and mosaic large NF1 gene deletions) | 9643287 | 6 | 2026-12-11 | pending_2987be77, pending_8a5b0328, pending_2811a7c3, pending_63d9dd1b, pending_ae7f82e4, pending_d3637bde |
 | Hattori 1992 (J Biol Chem — ras activates MAP kinase and its activator; seed edge RAS to MEK) | 1328197 | 3 | 2026-12-11 | pending_0de20a5f, pending_8a98cd53, pending_b323042c |
+| Zheng & Guan 1993 (J Biol Chem — properties of MEKs, abstract-only; seed edge MEK1 to ERK2) | 8226933 | 2 | 2026-12-11 | pending_69da8429, pending_b127e1ce |
