@@ -14,12 +14,43 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000256",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000316",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000766",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,5 +60,6 @@
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "source_quote": "Each minor disease feature was independently associated with the presence of NF1 at 6 years of age. Odds ratios varied from 2.1 for macrocephaly to 8.0 for short stature.",
-  "notes": "Full text read from PMC1051384 scanned page images (J Med Genet 1998 Aug;35(8):624-627; publisher blocks XML full text). Erratum check: no ErratumIn on PMID:9719365. 10-year prospective multidisciplinary cohort at Sophia Children's Hospital, Rotterdam (1985-1996). Results (Multivariate analysis, p. 626) and Table 4 (n=85 NF1+ vs n=42 NF1-): constant beta=-10.6; macrocephaly beta=0.73, OR=2.1 (95% CI 1.19-2.97); short stature beta=2.08, OR=8.0 (95% CI 6.45-9.59); hypertelorism beta=1.15, OR=3.1 (95% CI 2.26-4.03); thorax abnormality beta=1.73, OR=5.7 (95% CI 4.42-6.90). Note: Table 4 prints 95% CIs symmetric on the linear OR scale rather than log-OR scale (reported verbatim as published)."
+  "notes": "Full text read from PMC1051384 scanned page images (J Med Genet 1998 Aug;35(8):624-627; publisher blocks XML full text). Erratum check: no ErratumIn on PMID:9719365. 10-year prospective multidisciplinary cohort at Sophia Children's Hospital, Rotterdam (1985-1996). Results (Multivariate analysis, p. 626) and Table 4 (n=85 NF1+ vs n=42 NF1-): constant beta=-10.6; macrocephaly beta=0.73, OR=2.1 (95% CI 1.19-2.97); short stature beta=2.08, OR=8.0 (95% CI 6.45-9.59); hypertelorism beta=1.15, OR=3.1 (95% CI 2.26-4.03); thorax abnormality beta=1.73, OR=5.7 (95% CI 4.42-6.90). Note: Table 4 prints 95% CIs symmetric on the linear OR scale rather than log-OR scale (reported verbatim as published). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null; summary of multivariate logistic regression across all four minor disease features [OR 2.1-8.0]; one triple holds one object and individual top predictors are grounded in pending_8b2f95e6 and pending_4752191e, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000256 (Macrocephaly), HP:0004322 (Short stature), HP:0000316 (Hypertelorism), HP:0000766 (Abnormal sternum morphology; HPO exact synonym 'Pectus carinatum or pectus excavatum', matching Methods p. 625 definition of thorax abnormalities over broader parent HP:0000765). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> HP:0000256/HP:0004322/HP:0000316/HP:0000766 (gene-level NCBIGene:4763 -> HP:0000256 [2], HP:0004322 [2], HP:0000316 [1], HP:0000766 [3] biolink:gene_associated_with_condition edges). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, ECO 2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

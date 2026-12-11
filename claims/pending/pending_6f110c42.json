@@ -14,12 +14,43 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000256",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000316",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000766",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,5 +60,6 @@
   "evidence_strength": 3,
   "knowledge_level": "observation",
   "source_quote": "Children with three or more minor disease features were all diagnosed with NF1 under the age of 6 years.",
-  "notes": "Full text read from PMC1051384 scanned page images (J Med Genet 1998 Aug;35(8):624-627; publisher blocks XML full text). Erratum check: no ErratumIn on PMID:9719365. 10-year prospective multidisciplinary cohort at Sophia Children's Hospital, Rotterdam (1985-1996). Results (p. 626) and Table 3: in Group 1 NF1+ (n=85), 17 (20.0%) had 3 minor features and 2 (2.4%) had 4 minor features (19/85 = 22.4% with >=3); in Group 2 NF1- (n=42), 0/42 (0%) had 3 or 4 minor features (19/19 = 100% positive predictive value in this cohort across macrocephaly, short stature, hypertelorism, and thorax abnormalities)."
+  "notes": "Full text read from PMC1051384 scanned page images (J Med Genet 1998 Aug;35(8):624-627; publisher blocks XML full text). Erratum check: no ErratumIn on PMID:9719365. 10-year prospective multidisciplinary cohort at Sophia Children's Hospital, Rotterdam (1985-1996). Results (p. 626) and Table 3: in Group 1 NF1+ (n=85), 17 (20.0%) had 3 minor features and 2 (2.4%) had 4 minor features (19/85 = 22.4% with >=3); in Group 2 NF1- (n=42), 0/42 (0%) had 3 or 4 minor features (19/19 = 100% positive predictive value in this cohort across macrocephaly, short stature, hypertelorism, and thorax abnormalities). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null; diagnostic threshold observation across >=3 of four composite minor disease features; no Biolink predicate in edge_constraints.yaml models multi-feature diagnostic thresholds, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000256 (Macrocephaly), HP:0004322 (Short stature), HP:0000316 (Hypertelorism), HP:0000766 (Abnormal sternum morphology; HPO exact synonym 'Pectus carinatum or pectus excavatum', matching Methods p. 625 definition of thorax abnormalities over broader parent HP:0000765). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> HP:0000256/HP:0004322/HP:0000316/HP:0000766 (gene-level NCBIGene:4763 -> HP:0000256 [2], HP:0004322 [2], HP:0000316 [1], HP:0000766 [3] biolink:gene_associated_with_condition edges). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, ECO 2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

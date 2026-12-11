@@ -14,12 +14,34 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Short stature",
+    "object_id": "HP:0004322"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004322",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,5 +51,6 @@
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "source_quote": "Macrocephaly was present in 52.9% of children with NF1, short stature in 24.7%, hypertelorism in 63.5%, and thorax abnormalities in 37.6%. Comparison of the frequencies of minor disease features between both patient groups showed that macrocephaly, short stature, hypertelorism, and thorax abnormalities were significantly associated with the presence of NF1 at 6 years of age (table 2).",
-  "notes": "Full text read from PMC1051384 scanned page images (J Med Genet 1998 Aug;35(8):624-627; publisher blocks XML full text). Erratum check: no ErratumIn on PMID:9719365. 10-year prospective multidisciplinary cohort at Sophia Children's Hospital, Rotterdam (1985-1996). Results (Univariate analysis, pp. 625-626) and Table 2. Short stature defined as height <=3rd centile for age and sex (excluding n=6 with NF1 and endocrinological disorders leading to short stature). Table 2: 24.7% in Group 1 NF1+ (n=85) vs 4.8% in Group 2 NF1- (n=42), Fisher's exact p=0.001. Split from multi-phenotype sentence for atomic grounding. Prospective cohort n=127 analysed -> strength 3."
+  "notes": "Full text read from PMC1051384 scanned page images (J Med Genet 1998 Aug;35(8):624-627; publisher blocks XML full text). Erratum check: no ErratumIn on PMID:9719365. 10-year prospective multidisciplinary cohort at Sophia Children's Hospital, Rotterdam (1985-1996). Results (Univariate analysis, pp. 625-626) and Table 2. Short stature defined as height <=3rd centile for age and sex (excluding n=6 with NF1 and endocrinological disorders leading to short stature). Table 2: 24.7% in Group 1 NF1+ (n=85) vs 4.8% in Group 2 NF1- (n=42), Fisher's exact p=0.001. Split from multi-phenotype sentence for atomic grounding. Prospective cohort n=127 analysed -> strength 3. | Grounded by Otto (2026-12-11): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0004322 (Short stature). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> HP:0004322; at gene level, NCBIGene:4763 -> HP:0004322 has 2 biolink:gene_associated_with_condition edges (2 sources each). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, ECO 2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
