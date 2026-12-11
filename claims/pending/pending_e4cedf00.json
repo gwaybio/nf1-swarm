@@ -18,16 +18,53 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016820",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011834",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002266",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000980",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002329",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC10896037 XML (Sao Paulo Med J 2011 Mar;129(2):110-112; print PubDate has year/month only, PMC epub/pmc-release date 2011-03-03 -> source_date 2011-03-03 per DESIGN.md A3). Erratum check: PubMed XML verified on 2026-12-11, 0 CommentsCorrections / no ErratumIn on PMID:21603789. Single clinical case report (n=1); strength 2 per rubric. Case Report paragraph 1: seizures were afebrile ('No fever was observed at the time of the seizures') and a cerebrospinal fluid tap yielded normal results.",
-  "organism": "human"
+  "notes": "Full text read from PMC10896037 XML (Sao Paulo Med J 2011 Mar;129(2):110-112; print PubDate has year/month only, PMC epub/pmc-release date 2011-03-03 -> source_date 2011-03-03 per DESIGN.md A3). Erratum check: PubMed XML verified on 2026-12-11, 0 CommentsCorrections / no ErratumIn on PMID:21603789. Single clinical case report (n=1); strength 2 per rubric. Case Report paragraph 1: seizures were afebrile ('No fever was observed at the time of the seizures') and a cerebrospinal fluid tap yielded normal results. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null per DESIGN.md A7 — single-patient pediatric case-report [n=1] multi-phenotype acute seizure presentation in comorbid NF1 and moyamoya syndrome; a single semantic_triple holds only one object and cannot attribute acute ictal signs cleanly to NF1 alone vs moyamoya). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016820 (Moyamoya disease), HP:0011834 (Moyamoya phenomenon), HP:0002266 (Focal clonic seizure; canonical biolink:PhenotypicFeature for right-sided clonic convulsive seizures; note HP:0032713 'Focal impaired awareness motor seizure with version' was not used because ictal awareness impairment was not stated, and HP:0001250 'Seizure' normalizes to MONDO:0005027 epilepsy in SRI NN), HP:0000980 (Pallor; closest HPO term for mucosal pallor), HP:0002329 (Drowsiness; exact HPO synonym 'Somnolence', no postictal-specific HPO term). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0016820/HP:0011834/HP:0002266/HP:0000980/HP:0002329 or MONDO:0016820 -> HP:0001250; OMIM:162200 -> MONDO:0016820 has 1 biolink:coexists_with edge (n_sources=2, 13 PMIDs); gene-level NCBIGene:4763 -> MONDO:0016820 has 2 biolink:gene_associated_with_condition edges (21 PMIDs) and NCBIGene:4763 -> HP:0001250 has 4 edges (49 PMIDs; PMID:21603789 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606"
 }
