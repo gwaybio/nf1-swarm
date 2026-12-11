@@ -9,7 +9,23 @@
   "claim_id": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1950",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2335",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "pending_id": "ae41adf5",
@@ -30,5 +51,7 @@
   "organism": "human",
   "assay": "gene expression profiling",
   "source_quote": "Prior to initiation of this phase II study, gene expression profiling was performed on five snap frozen plexiform neurofibromas at Children’s National Medical Center, Washington, DC, and mRNA expression demonstrated over-expression of FGF, PDGF, EGF, and fibronectin (unpublished data).",
-  "notes": "Full text PMC7681788 (Pediatr Blood Cancer 2014 Sep;61(9):1598-1602; epub 2014-04-22; multi-center open-label single-arm phase II trial, n=36 eligible NF1 patients ages 3-18.8 y, median age 8.9 y, median baseline PN volume 349 mL [range 12-5629], 19/36 [53%] with prior PN medical therapy including 14 prior tipifarnib). Erratum check: no ErratumIn on PMID:24753394. Discussion paragraph 1: primary unpublished molecular profiling performed prior to trial initiation on n=5 snap-frozen plexiform neurofibromas at Children's National Medical Center. Small sample (n=5) and unpublished data / data not shown -> strength 2, cell-free RNA assay -> ECO:0000181."
+  "notes": "Full text PMC7681788 (Pediatr Blood Cancer 2014 Sep;61(9):1598-1602; epub 2014-04-22; multi-center open-label single-arm phase II trial, n=36 eligible NF1 patients ages 3-18.8 y, median age 8.9 y, median baseline PN volume 349 mL [range 12-5629], 19/36 [53%] with prior PN medical therapy including 14 prior tipifarnib). Erratum check: no ErratumIn on PMID:24753394. Discussion paragraph 1: primary unpublished molecular profiling performed prior to trial initiation on n=5 snap-frozen plexiform neurofibromas at Children's National Medical Center. Small sample (n=5) and unpublished data / data not shown -> strength 2, cell-free RNA assay -> ECO:0000181. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — multi-object unpublished mRNA overexpression observation across four targets [FGF, PDGF, EGF, fibronectin] in n=5 plexiform neurofibromas; edge_constraints.yaml v2.2 has no mRNA overexpression predicate, and FGF/PDGF are unspecified gene families with no single unambiguous gene CURIE; DESIGN.md A7). Entities: MONDO:0003304 (plexiform neurofibroma), NCBIGene:1950 (EGF; HGNC:3229), NCBIGene:2335 (FN1 / fibronectin 1; HGNC:3778). Ambiguous/ungrounded families: 'FGF' and 'PDGF' left ungrounded because the paper does not specify individual family member isoforms. Note for Rey: no Protein nodes added because the assay measured mRNA expression only (claim_type=molecular_function lists Gene+Protein in contract). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=OBI:0000424 (transcription profiling assay); evidence_type=ECO:0000181 (in vitro assay evidence). RTX-KG2c: 0 edges for NCBIGene:1950 -> MONDO:0003304 or NCBIGene:2335 -> MONDO:0003304. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000424"
 }

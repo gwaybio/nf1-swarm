@@ -9,7 +9,33 @@
   "claim_id": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:32016",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001475",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002018",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "pending_id": "695bde59",
@@ -30,5 +61,6 @@
   "organism": "human",
   "assay": "NCI CTCAE version 3",
   "source_quote": "Only three patients required a dose reduction for pirfenidone related toxicities consisting of: (1) recurrent grade 2 neutropenia in cycle 39, (2) grade 3 nausea in cycle 1, and (3) grade 3 neutropenia in cycle 1.",
-  "notes": "Full text PMC7681788 (Pediatr Blood Cancer 2014 Sep;61(9):1598-1602; epub 2014-04-22; multi-center open-label single-arm phase II trial, n=36 eligible NF1 patients ages 3-18.8 y, median age 8.9 y, median baseline PN volume 349 mL [range 12-5629], 19/36 [53%] with prior PN medical therapy including 14 prior tipifarnib). Erratum check: no ErratumIn on PMID:24753394. Results > Pirfenidone Toxicity (n=36 safety cohort; Abstract also confirms dose reduction in 3 patients). Cycle 1 week 1 used a reduced ramp-up dose to mitigate GI toxicity. Phase II safety cohort (n=36) -> strength 3."
+  "notes": "Full text PMC7681788 (Pediatr Blood Cancer 2014 Sep;61(9):1598-1602; epub 2014-04-22; multi-center open-label single-arm phase II trial, n=36 eligible NF1 patients ages 3-18.8 y, median age 8.9 y, median baseline PN volume 349 mL [range 12-5629], 19/36 [53%] with prior PN medical therapy including 14 prior tipifarnib). Erratum check: no ErratumIn on PMID:24753394. Results > Pirfenidone Toxicity (n=36 safety cohort; Abstract also confirms dose reduction in 3 patients). Cycle 1 week 1 used a reduced ramp-up dose to mitigate GI toxicity. Phase II safety cohort (n=36) -> strength 3. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — dose-reduction tolerability finding [3/36 patients across two distinct AEs: neutropenia and nausea]; tolerability/dose-reduction findings stay claim-only per DESIGN.md A7 and curation-checklist.md). Entities: CHEBI:32016 (Pirfenidone), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), MONDO:0001475 (neutropenia; SRI canonical for HP:0001875 Decreased total neutrophil count), HP:0002018 (Nausea). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for NCI CTCAE version 3 toxicity grading); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c: 0 edges for CHEBI:32016 -> MONDO:0001475, HP:0002018, or MONDO:0003304; 1 edge CHEBI:32016 biolink:in_clinical_trials_for MONDO:0018975 (2 sources, 0 PMIDs; PMID:24753394 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }
