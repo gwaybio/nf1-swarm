@@ -13,12 +13,34 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "plexiform neurofibroma",
+    "subject_id": "MONDO:0003304",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Pain",
+    "object_id": "HP:0012531"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +53,6 @@
   "knowledge_level": "observation",
   "assay": "visual analog scale",
   "source_quote": "At baseline, seven out of the nine subjects rated some level of pain on the VAS.",
-  "notes": "Full text from locally supplied paywalled PDF (Pediatr Blood Cancer 2014 Jun;61(6):982-986; published online 2013-11-25; not in PMC). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn/CommentsCorrections. Note on PDF text layer: Wiley PDF encodes math glyphs (=, +, -, >=) as non-standard characters in pdftotext; all quotes and signed statistics were verified visually against rendered PDF page images. Results: Pain Intensity (p. 985). Optional baseline PRO subset (n = 9: 6 children on PedsQL Pediatric Pain Questionnaire VAS and 3 adults on Short-Form McGill Pain Questionnaire VAS) -> strength 2."
+  "notes": "Full text from locally supplied paywalled PDF (Pediatr Blood Cancer 2014 Jun;61(6):982-986; published online 2013-11-25; not in PMC). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn/CommentsCorrections. Note on PDF text layer: Wiley PDF encodes math glyphs (=, +, -, >=) as non-standard characters in pdftotext; all quotes and signed statistics were verified visually against rendered PDF page images. Results: Pain Intensity (p. 985). Optional baseline PRO subset (n = 9: 6 children on PedsQL Pediatric Pain Questionnaire VAS and 3 adults on Short-Form McGill Pain Questionnaire VAS) -> strength 2. | Grounded by Otto on 2026-12-10: MONDO:0003304 (plexiform neurofibroma) HAS_PHENOTYPE HP:0012531 (Pain) (matches accepted precedents C0139 and C0430). Underlying disease context: MONDO:0018975 (neurofibromatosis type 1). organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for visual analog scale). RTX-KG2 check: 0 existing biolink:has_phenotype edges for MONDO:0003304 -> HP:0012531 (or MONDO:0018975 -> HP:0012531). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }
