@@ -12,12 +12,29 @@
   "source_date": "2008-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text from PMC2855168 (HTML; NIHMS187346; Mol Cancer Ther 2008 May;7(5):1237-1245). Erratum check on PubMed XML: no ErratumIn or CommentsCorrections on PMID:18483311. COI disclosure: H.A. Lane (former Novartis Pharma AG employee), S.C. Kozma (spouse of Novartis consultant), G. Thomas (Novartis consultant); RAD001 supplied by Novartis; erlotinib supplied by OSI Pharmaceuticals. Results, Fig. 6C (established STS26T xenografts treated daily days 16-19; tumors harvested 4 h after last dose).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text from PMC2855168 (HTML; NIHMS187346; Mol Cancer Ther 2008 May;7(5):1237-1245). Erratum check on PubMed XML: no ErratumIn or CommentsCorrections on PMID:18483311. COI disclosure: H.A. Lane (former Novartis Pharma AG employee), S.C. Kozma (spouse of Novartis consultant), G. Thomas (Novartis consultant); RAD001 supplied by Novartis; erlotinib supplied by OSI Pharmaceuticals. Results, Fig. 6C (established STS26T xenografts treated daily days 16-19; tumors harvested 4 h after last dose). | Grounded by Otto (2026-12-11): CHEBI:68478 (Everolimus / RAD001) INHIBITS GO:0031929 (TOR signaling; mTORC1 child term GO:0038202) — in vivo pharmacodynamic target engagement (ECO:0000179, strength 3; daily oral RAD001 10 mg/kg blocks S6K1 [human RPS6KB1 UniProtKB:P23443 / NCBIGene:6198] T389 phosphorylation in established STS-26T [CVCL_8917] MPNST [MONDO:0017827] xenograft lysates 4 h post-dose, whereas placebo and erlotinib [CHEBI:114785] have no effect; paralleling pending_936e8281). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_8917 (STS-26T), assay_id=OBI:0000854 (western blot assay); genotype_id left null (athymic nu/nu); evidence_type=ECO:0000179 verified. RTX-KG2c: 0 direct edges for CHEBI:68478 -> GO:0031929 and 0 for CHEBI:68478 -> UniProtKB:P23443/NCBIGene:6198 (6 edges exist for upstream target CHEBI:68478 -> NCBIGene:2475 MTOR, n_sources=2 each). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, HP 2026-09-01, ECO 2026-07-10); HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "everolimus (RAD001)",
+    "subject_id": "CHEBI:68478",
+    "predicate": "INHIBITS",
+    "object": "TOR signaling",
+    "object_id": "GO:0031929"
+  },
   "source_quote": "Phospho-S6K1 was easily detectable in placebo-treated tumor lysates, and as expected RAD001 treatment blocked the phosphorylation of S6K, whereas placebo or erlotinib had no effect (Fig. 6C).",
   "bel_notation": null,
   "curation_history": [
@@ -25,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +54,8 @@
   "organism": "mouse",
   "cell_line": "STS26T",
   "genotype": "athymic nu/nu",
-  "assay": "Western blot of xenograft tumor lysates for phospho-T389 S6K1"
+  "assay": "Western blot of xenograft tumor lysates for phospho-T389 S6K1",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8917",
+  "assay_id": "OBI:0000854"
 }

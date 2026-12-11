@@ -12,12 +12,29 @@
   "source_date": "2008-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text from PMC2855168 (HTML; NIHMS187346; Mol Cancer Ther 2008 May;7(5):1237-1245). Erratum check on PubMed XML: no ErratumIn or CommentsCorrections on PMID:18483311. COI disclosure: H.A. Lane (former Novartis Pharma AG employee), S.C. Kozma (spouse of Novartis consultant), G. Thomas (Novartis consultant); RAD001 supplied by Novartis; erlotinib supplied by OSI Pharmaceuticals. Results, Fig. 5A (linear mixed effects longitudinal analysis of log-transformed tumor volume in athymic nu/nu mice bearing established STS26T xenografts).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text from PMC2855168 (HTML; NIHMS187346; Mol Cancer Ther 2008 May;7(5):1237-1245). Erratum check on PubMed XML: no ErratumIn or CommentsCorrections on PMID:18483311. COI disclosure: H.A. Lane (former Novartis Pharma AG employee), S.C. Kozma (spouse of Novartis consultant), G. Thomas (Novartis consultant); RAD001 supplied by Novartis; erlotinib supplied by OSI Pharmaceuticals. Results, Fig. 5A (linear mixed effects longitudinal analysis of log-transformed tumor volume in athymic nu/nu mice bearing established STS26T xenografts). | Grounded by Otto (2026-12-11): CHEBI:68478 (Everolimus / RAD001) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor) — preclinical in vivo xenograft efficacy (ECO:0000179, strength 3; daily oral RAD001 10 mg/kg/day reduces established STS-26T [CVCL_8917] xenograft growth by 76% vs placebo, P < 0.00001; paralleling C0401). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_8917 (STS-26T); genotype_id left null (athymic nu/nu background host strain); assay_id left null (no exact OBI term for xenograft tumor volume measurement); evidence_type=ECO:0000179 verified. RTX-KG2c: 0 direct edges for CHEBI:68478 -> MONDO:0017827 (6 edges exist for upstream target CHEBI:68478 -> NCBIGene:2475 MTOR, n_sources=2 each). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, HP 2026-09-01, ECO 2026-07-10); HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "everolimus (RAD001)",
+    "subject_id": "CHEBI:68478",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "source_quote": "In contrast, tumor growth was decreased 76% in mice receiving RAD001 alone (P < 0.00001) as was tumor growth in mice receiving a one-time dose of doxorubicin in combination with RAD001.",
   "bel_notation": null,
   "curation_history": [
@@ -25,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +54,7 @@
   "organism": "mouse",
   "cell_line": "STS26T",
   "genotype": "athymic nu/nu",
-  "assay": "Subcutaneous MPNST xenograft tumor volume measurement (established tumors, starting day 16)"
+  "assay": "Subcutaneous MPNST xenograft tumor volume measurement (established tumors, starting day 16)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8917"
 }
