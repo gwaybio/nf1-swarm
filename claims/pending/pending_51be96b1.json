@@ -9,7 +9,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P09603",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016477",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "agent_type": "text_mining_agent",
@@ -18,6 +34,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "51be96b1",
@@ -32,5 +53,7 @@
   "tissue": "peripheral blood",
   "assay": "transwell migration assay through 8 um vitronectin-coated polycarbonate filter in response to M-CSF (30 ng/mL)",
   "independence_flags": [],
-  "notes": "Full text from PMC3080465 (Am J Med Genet A 2011 May;155A(5):1050-1059; Epub 2011-04-04; NIHMS273280). Erratum check: no ErratumIn on PMID:21465658. Results ('NF1 pre-osteoclasts hyperactively migrate and adhere') and Fig 3A-B legend: 6 HPFs scored per patient across 8 independent occasions. Minor text/legend discrepancies noted: PMC XML has missing space in '5-foldincrease' (preserved verbatim in source_quote); Results text reports *p<0.01 whereas Fig 3A legend reports *P < 0.05. Strength 2 (n = 8 independent occasions)."
+  "notes": "Full text from PMC3080465 (Am J Med Genet A 2011 May;155A(5):1050-1059; Epub 2011-04-04; NIHMS273280). Erratum check: no ErratumIn on PMID:21465658. Results ('NF1 pre-osteoclasts hyperactively migrate and adhere') and Fig 3A-B legend: 6 HPFs scored per patient across 8 independent occasions. Minor text/legend discrepancies noted: PMC XML has missing space in '5-foldincrease' (preserved verbatim in source_quote); Results text reports *p<0.01 whereas Fig 3A legend reports *P < 0.05. Strength 2 (n = 8 independent occasions). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — ex vivo transwell cell migration assay of clinical NF1 patient-derived pre-osteoclasts toward M-CSF; no Biolink predicate in edge_constraints.yaml fits). Entities: MONDO:0018975 (neurofibromatosis type 1), UniProtKB:P09603 (M-CSF/CSF1, NCBIGene:1435), GO:0016477 (cell migration; related process GO:0048246 macrophage chemotaxis). Context: NCBITaxon:9606 (Homo sapiens), cell_type_id left null (no Cell Ontology term for pre-osteoclast; CL:0000778 mononuclear osteoclast and CL:0000092 osteoclast are differentiated osteoclast stages), UBERON:0000178 (blood, peripheral blood), assay_id left null (OBI:0003820 cell migration assay is defined as a distance-measurement assay, whereas this transwell assay counts migrated cells per HPF); evidence_type ECO:0000178 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, HP 2026-09-01, MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }
