@@ -18,19 +18,45 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "everolimus (RAD001)",
+    "subject_id": "CHEBI:68478",
+    "predicate": "INHIBITS",
+    "object": "TOR signaling",
+    "object_id": "GO:0031929"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC3128176 XML (Pediatr Blood Cancer 2012 Feb;58(2):195-201; epub 2011-02-11; source_date/source_year use PubMed Electronic ArticleDate 2011-02-11 per DESIGN.md A3 because print PubDate 2012 Feb has no day; source_title preserves published PubMed typos 'Preclincial' and 'Nf(flox/flox) ;DhhCre'; mixed C57/129/FVBN strain background). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn/CommentsCorrections. Results > RAD001 (Figure 3B): confirms in vivo target engagement despite absence of tumor volume reduction. Note antibody nomenclature nuance in Methods vs Results/Fig 3B: Methods lists 'pS6K(ser240/244)' and 'total S6' (Ser240/244 is canonically on ribosomal protein S6 rather than S6K), while Results and Fig 3B caption state 'p70 S6 kinase'/'pS6K' and 'Total S6K'; claim_text follows the paper's Results wording.",
+  "notes": "Full text PMC3128176 XML (Pediatr Blood Cancer 2012 Feb;58(2):195-201; epub 2011-02-11; source_date/source_year use PubMed Electronic ArticleDate 2011-02-11 per DESIGN.md A3 because print PubDate 2012 Feb has no day; source_title preserves published PubMed typos 'Preclincial' and 'Nf(flox/flox) ;DhhCre'; mixed C57/129/FVBN strain background). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn/CommentsCorrections. Results > RAD001 (Figure 3B): confirms in vivo target engagement despite absence of tumor volume reduction. Note antibody nomenclature nuance in Methods vs Results/Fig 3B: Methods lists 'pS6K(ser240/244)' and 'total S6' (Ser240/244 is canonically on ribosomal protein S6 rather than S6K), while Results and Fig 3B caption state 'p70 S6 kinase'/'pS6K' and 'Total S6K'; claim_text follows the paper's Results wording. | Grounded by Otto on 2026-12-10: CHEBI:68478 (everolimus / RAD001; equiv UNII:9HW64Q8G6G, CHEMBL.COMPOUND:CHEMBL1908360, DRUGBANK:DB01590) INHIBITS GO:0031929 (TOR signaling; SRI NN biolink:Pathway, consistent with C0276) — pharmacodynamic inhibition of mTOR pathway activation in vivo in Nf1flox/flox;DhhCre mouse neurofibroma lysates (readout: decreased phosphorylation of p70 S6 kinase [mouse Rps6kb1 NCBIGene:72508 / UniProtKB:Q8BSK8; see Dirk note on Methods pS6K(ser240/244)/total S6 vs Results pS6K wording]; disease/gene context MONDO:0016755 neurofibroma, MONDO:0018975 neurofibromatosis type 1, NCBIGene:18015 mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001021 (nerve; synonym peripheral nerve), genotype_id=MGI:2176057 (Nf1<tm1Par>; zygosity and DhhCre driver kept in genotype text), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c check: 0 direct edges for CHEBI:68478 -> GO:0031929 (6 edges exist for upstream target CHEBI:68478 -> human MTOR NCBIGene:2475, including 4 biolink:affects [2 sources, 14 PMIDs] and 1 biolink:interacts_with [2 sources, 5 PMIDs]; PMID:21319287 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); UniProtKB REST API, NCBI Taxonomy, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "mouse",
   "tissue": "peripheral nerve",
   "genotype": "Nf1flox/flox;DhhCre",
-  "assay": "Western blot of neurofibroma tumor lysates collected 2 hours after final RAD001 dose (Figure 3B)"
+  "assay": "Western blot of neurofibroma tumor lysates collected 2 hours after final RAD001 dose (Figure 3B)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001021",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000854"
 }

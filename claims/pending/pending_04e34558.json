@@ -18,19 +18,33 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC3128176 XML (Pediatr Blood Cancer 2012 Feb;58(2):195-201; epub 2011-02-11; source_date/source_year use PubMed Electronic ArticleDate 2011-02-11 per DESIGN.md A3 because print PubDate 2012 Feb has no day; source_title preserves published PubMed typos 'Preclincial' and 'Nf(flox/flox) ;DhhCre'; mixed C57/129/FVBN strain background). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn/CommentsCorrections. Results > Sorafenib, Methods > Pharmacokinetic analysis, and Figure 4D caption (which specifies PK was performed in 'Nf1 flox/flox;DhhCre mouse wild type littermates', n=3 per time point). FLAG FOR ARCHIE: verify the reported upper range '945 μg/mL' against Figure 4D — 945 μg/mL is ~40-fold above the median 23.7 μg/mL and may be a decimal-point typo for 94.5 μg/mL or an extreme outlier; paper text preserved verbatim pending verification.",
+  "notes": "Full text PMC3128176 XML (Pediatr Blood Cancer 2012 Feb;58(2):195-201; epub 2011-02-11; source_date/source_year use PubMed Electronic ArticleDate 2011-02-11 per DESIGN.md A3 because print PubDate 2012 Feb has no day; source_title preserves published PubMed typos 'Preclincial' and 'Nf(flox/flox) ;DhhCre'; mixed C57/129/FVBN strain background). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn/CommentsCorrections. Results > Sorafenib, Methods > Pharmacokinetic analysis, and Figure 4D caption (which specifies PK was performed in 'Nf1 flox/flox;DhhCre mouse wild type littermates', n=3 per time point). FLAG FOR ARCHIE: verify the reported upper range '945 μg/mL' against Figure 4D — 945 μg/mL is ~40-fold above the median 23.7 μg/mL and may be a decimal-point typo for 94.5 μg/mL or an extreme outlier; paper text preserved verbatim pending verification. | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null — preclinical oral sorafenib plasma pharmacokinetic exposure profile in wild-type littermates; no pharmacokinetic predicate in edge_constraints.yaml v2.2, DESIGN.md A7). Entities: CHEBI:50924 (sorafenib); Nf1/tumor CURIEs omitted from related_nodes because PK sampling was performed in tumor-free wild-type littermates. Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001969 (blood plasma), genotype_id left null (wild-type littermates do not carry the Nf1<tm1Par> floxed allele), assay_id=OBI:0003930 (liquid chromatography-tandem mass spectrometry assay), evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c check: 0 edges for CHEBI:50924 -> MONDO:0003304 or MONDO:0018975. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); UniProtKB REST API, NCBI Taxonomy, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "organism": "mouse",
   "tissue": "blood plasma",
   "genotype": "Nf1flox/flox;DhhCre wild-type littermates",
-  "assay": "HPLC/MS/MS plasma pharmacokinetic assay on day 6 at 0.5, 1, 2, 4, and 8 hours post-dose (n=3 per time point, LLOQ 5 ng/mL; Figure 4D)"
+  "assay": "HPLC/MS/MS plasma pharmacokinetic assay on day 6 at 0.5, 1, 2, 4, and 8 hours post-dose (n=3 per time point, LLOQ 5 ng/mL; Figure 4D)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001969",
+  "assay_id": "OBI:0003930"
 }
