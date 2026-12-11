@@ -137,10 +137,34 @@ def test_counter_floor_reads_file_names_and_id_fields_never_free_text(tmp_path):
     assert B.counter_floor(root)["claim_id"] == 31
 
 
+def test_counter_floor_handles_five_and_more_digits_and_ignores_three_digit_ids(tmp_path):
+    root = _copy_root(tmp_path, [])
+    acc = root / "claims" / "accepted"
+    rej = root / "claims" / "rejected"
+    pend = root / "claims" / "pending"
+    (acc / "C001.json").write_text(json.dumps({"claim_id": "C001"}))
+    (rej / "R123.json").write_text(json.dumps({"claim_id": "R123"}))
+    assert B.counter_floor(root) == {"claim_id": 0, "rejection_id": 0}
+    (acc / "C10000.json").write_text(json.dumps({"claim_id": "C10000", "claim_text": "See C9999999"}))
+    (rej / "R10000.json").write_text(json.dumps({"claim_id": "R10000"}))
+    (pend / "pending_ab12cd34.json").write_text(json.dumps({"claim_id": None, "resurrected_from": "R10005"}))
+    assert B.counter_floor(root) == {"claim_id": 10000, "rejection_id": 10005}
+    (acc / "C1234567.json").write_text(json.dumps({"claim_id": "C1234567"}))
+    assert B.counter_floor(root) == {"claim_id": 1234567, "rejection_id": 10005}
+
+
 def test_counter_floor_on_the_real_claim_files_ignores_ncit_c9030():
+    import re
     top = B.counter_floor(ROOT)
-    on_disk = max(int(f.stem[1:5]) for f in (ROOT / "claims").glob("*/C[0-9][0-9][0-9][0-9]*.json"))
-    assert top["claim_id"] >= on_disk and top["claim_id"] < 9000, top
+    pat = re.compile(r"C([0-9]{4,})")
+    on_disk = max(
+        int(m.group(1))
+        for f in (ROOT / "claims").glob("*/*.json")
+        if (m := pat.fullmatch(f.stem))
+    )
+    assert top["claim_id"] >= on_disk, top
+    if on_disk < 9000:
+        assert top["claim_id"] < 9000, top
 
 
 def test_names_come_only_from_non_empty_rows_of_the_table(tmp_path):

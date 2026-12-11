@@ -157,6 +157,33 @@ def test_accepted_file_named_R_is_flagged(tmp_path):
     assert any("file name must be C####" in m for m in problems["accepted/R0001.json"])
 
 
+@pytest.mark.parametrize("cid", ["C9999", "C10000", "C1234567"])
+def test_accepted_accepts_four_or_more_digits(tmp_path, cid):
+    assert run(build(tmp_path, acc=[accepted(cid)])) == {}
+
+
+@pytest.mark.parametrize("rid", ["R9999", "R10000", "R1234567"])
+def test_rejected_accepts_four_or_more_digits(tmp_path, rid):
+    assert run(build(tmp_path, rej=[rejected(rid)])) == {}
+
+
+@pytest.mark.parametrize("bad_cid", ["C001", "C999", "C12"])
+def test_accepted_rejects_fewer_than_four_digits(tmp_path, bad_cid):
+    problems = run(build(tmp_path, acc=[accepted(bad_cid)]))
+    assert any("file name must be C####" in m for m in problems[f"accepted/{bad_cid}.json"]), problems
+
+
+@pytest.mark.parametrize("bad_rid", ["R001", "R123", "R9"])
+def test_rejected_rejects_fewer_than_four_digits(tmp_path, bad_rid):
+    problems = run(build(tmp_path, rej=[rejected(bad_rid)]))
+    assert any("file name must be R####" in m for m in problems[f"rejected/{bad_rid}.json"]), problems
+
+
+def test_five_digit_C_name_in_rejected_is_still_flagged(tmp_path):
+    problems = run(build(tmp_path, rej=[("C10000.json", rejected("C10000")[1])]))
+    assert any("file name must be R####" in m for m in problems["rejected/C10000.json"]), problems
+
+
 # ---- duplicates across folders -------------------------------------------------------
 def test_pending_copy_of_a_rejected_claim_is_flagged_on_the_pending_side_only(tmp_path):
     pn, pc = pending("aaaaaaaa")

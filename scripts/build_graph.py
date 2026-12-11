@@ -120,11 +120,11 @@ def load_inputs(root=ROOT, validate=True):
 def counter_floor(root):
     """Highest claim id and rejection id in the claim folders, for the two Counter nodes.
 
-    Only structured places count: a file name C#### or R####, a claim's own claim_id field, and a pending claim's
+    Only structured places count: a file name C####+ or R####+ (4 or more digits), a claim's own claim_id field, and a pending claim's
     resurrected_from field. Free text never counts, because it holds ontology ids such as NCIT:C9030 that look like
     claim ids. Counters are only ever raised to this floor, never lowered."""
     top = {"claim_id": 0, "rejection_id": 0}
-    one = re.compile(r"(C|R)(\d{4})")
+    one = re.compile(r"(C|R)(\d{4,})")
     for sub in ("accepted", "rejected", "pending"):
         for f in sorted((Path(root) / "claims" / sub).glob("*.json")):
             found = [f.stem]

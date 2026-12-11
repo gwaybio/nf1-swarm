@@ -98,8 +98,8 @@ global_rules:
   - rejection_class structural = encoding problem, route back to Otto for re-grounding
   - rejection_class biological = biology wrong or unsupported, Kim writes to graph as a rejected claim
   - pending claims must have pending_id set (8-char hex); claim_id must be null
-  - accepted claims must have claim_id set (C#### pattern); pending_id should be null
-  - rejected claims must have claim_id set (R#### pattern); pending_id should be null
+  - accepted claims must have claim_id set (C####+ pattern, 4 or more digits, zero-padded to at least 4); pending_id should be null
+  - rejected claims must have claim_id set (R####+ pattern, 4 or more digits, zero-padded to at least 4); pending_id should be null
   - claims whose `extracted` event is dated on or after source_quote.required_from must have a non-empty source_quote (see source_quote section)
   - evidence_type is one of the eight ECO terms in `evidence_types`; ECO:0000033 only on a secondary claim, and a secondary claim must have ECO:0000033 (see source_tier)
   - source_date (the paper's publication date) is required on every claim

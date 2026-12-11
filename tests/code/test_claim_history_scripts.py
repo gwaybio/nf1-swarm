@@ -18,15 +18,15 @@ EXTRACTED = {"event": "extracted", "date": "2026-12-01", "agent": "dirk"}
 
 
 class FakeSession:
-    def __init__(self, cid="C0042"):
-        self.cid = cid
+    def __init__(self, value=42):
+        self.value = value
 
     def run(self, query, **params):
-        cid = self.cid
+        val = self.value
 
         class Result:
             def single(self_inner):
-                return {"id": cid}
+                return {"value": val}
         return Result()
 
 
@@ -70,7 +70,7 @@ def test_a_claim_a_person_wrote_stays_manual_agent(tree):
 
 def test_rejecting_appends_a_rejected_event_with_the_class(tree):
     put(tree, "dddddddd")
-    rid = rci.reject_claim("dddddddd", FakeSession("R0007"), "structural", "bad CURIE", rejection_date="2026-12-03")
+    rid = rci.reject_claim("dddddddd", FakeSession(7), "structural", "bad CURIE", rejection_date="2026-12-03")
     out = json.loads((tree / "rejected" / f"{rid}.json").read_text())
     assert out["curation_history"][-1] == {"event": "rejected", "date": "2026-12-03", "agent": "rey",
                                            "rejection_class": "structural", "reason": "bad CURIE"}
@@ -80,14 +80,14 @@ def test_rejecting_appends_a_rejected_event_with_the_class(tree):
 
 def test_rejecting_without_a_date_uses_today(tree):
     put(tree, "eeeeeeee")
-    rid = rci.reject_claim("eeeeeeee", FakeSession("R0008"), "biological")
+    rid = rci.reject_claim("eeeeeeee", FakeSession(8), "biological")
     event = json.loads((tree / "rejected" / f"{rid}.json").read_text())["curation_history"][-1]
     assert event["date"] == rci.date.today().isoformat()
 
 
 def test_resurrecting_keeps_the_history_and_adds_a_reason(tree):
     put(tree, "ffffffff")
-    rid = rci.reject_claim("ffffffff", FakeSession("R0009"), "structural", "x", rejection_date="2026-12-03")
+    rid = rci.reject_claim("ffffffff", FakeSession(9), "structural", "x", rejection_date="2026-12-03")
     pid = rci.resurrect_claim(rid, "PMID:34567890 reports the missing control", resurrection_date="2026-12-04")
     out = json.loads((tree / "pending" / f"pending_{pid}.json").read_text())
     assert [e["event"] for e in out["curation_history"]] == ["extracted", "rejected", "resurrected"]
@@ -101,7 +101,7 @@ def test_resurrecting_keeps_the_history_and_adds_a_reason(tree):
 @pytest.mark.parametrize("reason", ["", "  ", None])
 def test_resurrecting_needs_a_reason_and_changes_nothing(tree, reason):
     put(tree, "99999999")
-    rid = rci.reject_claim("99999999", FakeSession("R0010"), "structural")
+    rid = rci.reject_claim("99999999", FakeSession(10), "structural")
     with pytest.raises(ValueError, match="needs a reason"):
         rci.resurrect_claim(rid, reason)
     assert (tree / "rejected" / f"{rid}.json").exists() and not list((tree / "pending").glob("*.json"))
@@ -117,5 +117,5 @@ def test_the_written_files_pass_the_claim_validator_history_check(tree):
     claim = json.loads((tree / "accepted" / f"{cid}.json").read_text())
     assert cv.validate_curation_history(claim, contract) == []
     put(tree, "22222222")
-    rid = rci.reject_claim("22222222", FakeSession("R0011"), "structural", "x", rejection_date="2026-12-03")
+    rid = rci.reject_claim("22222222", FakeSession(11), "structural", "x", rejection_date="2026-12-03")
     assert cv.validate_curation_history(json.loads((tree / "rejected" / f"{rid}.json").read_text()), contract) == []
