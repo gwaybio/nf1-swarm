@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28445",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In children with progressive low-grade glioma treated with carboplatin and vincristine in COG A9952, centrally reviewed end-of-chemotherapy tumor response rates were significantly better in NF1 patients than in non-NF1 patients (test for trend P=0.018), although 35% of NF1 (45/127) and 32% of non-NF1 (44/137) patients were not evaluable for response.",
@@ -30,5 +56,7 @@
   "knowledge_level": "statistical_association",
   "assay": "central neuroradiology MRI review (FLAIR and T2-weighted bi-dimensional tumor measurement)",
   "source_quote": "There were 44 (32%) patients on non-NF1-CV and 45 (35%) NF1-CV respectively who were not evaluable for response because they went off therapy for allergic reactions to carboplatin, parent/ physician choice, or did not submit MRI scans at the appropriate time point. The test for trend demonstrates significantly better response rate for patients with NF1 (p=0.018).",
-  "notes": "Full text PMC4892942 (Results: Tumor Response & Table 3). Central review response among evaluable patients (n=82 NF1 vs n=93 non-NF1): partial response 38 (46.3%) vs 33 (35.4%), minor response 16 (19.5%) vs 14 (15.1%), stable disease 16 (19.5%) vs 16 (17.2%), progressive disease/recurrence/off by PD 12 (14.6%) vs 30 (32.3%). Ophthalmological visual acuity evaluation was not mandated on COG A9952."
+  "notes": "Full text PMC4892942 (Results: Tumor Response & Table 3). Central review response among evaluable patients (n=82 NF1 vs n=93 non-NF1): partial response 38 (46.3%) vs 33 (35.4%), minor response 16 (19.5%) vs 14 (15.1%), stable disease 16 (19.5%) vs 16 (17.2%), progressive disease/recurrence/off by PD 12 (14.6%) vs 30 (32.3%). Ophthalmological visual acuity evaluation was not mandated on COG A9952. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — comparative MRI tumor response rate trend between NF1 and non-NF1 cohorts on a two-drug carboplatin+vincristine regimen cannot be faithfully forced onto a single-drug TREATS edge; DESIGN.md A7). Entities: CHEBI:31355 (carboplatin), CHEBI:28445 (vincristine), MONDO:0018975 (neurofibromatosis type 1), MONDO:0021637 (low grade glioma). Context verified via identifier_lookups.py: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: CHEBI:28445->MONDO:0021637 has 3 biolink:treats_or_applied_or_studied_to_treat edges (2 sources each, 15 PMIDs: e.g. PMID:11331324, PMID:12241109, PMID:12525516); CHEBI:31355->MONDO:0021637 has 0 edges. Ontology/service versions: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), bmt Biolink 4.4.4, EBI OLS4 (MONDO/HP/ChEBI/OBI/ECO), NCBI Taxonomy, RTX-KG2c (kg2cploverdb.transltr.io), accessed 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009733",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28445",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "Among children under 10 years with progressive low-grade glioma assigned to carboplatin and vincristine in COG A9952 (127 NF1 vs 137 non-NF1), sex, race, and age at diagnosis did not differ significantly by NF1 status, whereas amount of residual tumor, extent of resection, institutional pathology, and tumor site differed significantly between NF1 and non-NF1 patients (P<0.001).",
@@ -29,5 +60,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "There were no significant differences between the two groups with respect to sex, race, and age at diagnosis, but tumor characteristics, including amount of residual tumor, extent of resection, results of institutional pathology review, and tumor site, differed significantly between NF1 and non-NF1 patients (P<0.001).",
-  "notes": "Full text PMC4892942 (Cancer 2016;122(12):1928-1936; epub 2016-04-08; no ErratumIn on PMID:27061921). Results: Patient Characteristics & Table 1 (127 eligible NF1 vs 137 eligible non-NF1; 8 NF1 and 9 non-NF1 ineligible). Specific Table 1 differences (all P<0.001): optic chiasm/hypothalamic site 87% (110/127) vs 52% (71/137); no surgery 82% (104/127) vs 18% (24/137); residual tumor >3 cm2 33% (42/127) vs 58% (79/137); institutional pathology no surgery 87% (111/127) vs 29% (40/137) and pilocytic astrocytoma 9% (12/127) vs 44% (60/137). Non-significant: sex (P=0.47), age (P=0.57), race (P=0.26)."
+  "notes": "Full text PMC4892942 (Cancer 2016;122(12):1928-1936; epub 2016-04-08; no ErratumIn on PMID:27061921). Results: Patient Characteristics & Table 1 (127 eligible NF1 vs 137 eligible non-NF1; 8 NF1 and 9 non-NF1 ineligible). Specific Table 1 differences (all P<0.001): optic chiasm/hypothalamic site 87% (110/127) vs 52% (71/137); no surgery 82% (104/127) vs 18% (24/137); residual tumor >3 cm2 33% (42/127) vs 58% (79/137); institutional pathology no surgery 87% (111/127) vs 29% (40/137) and pilocytic astrocytoma 9% (12/127) vs 44% (60/137). Non-significant: sex (P=0.47), age (P=0.57), race (P=0.26). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — multi-variable baseline comparison of demographics and tumor characteristics between NF1 and non-NF1 pediatric LGG cohorts has no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0021637 (low grade glioma), HP:0009733 (Glioma; Phenotype label for phenotype_association contract), CHEBI:31355 (carboplatin), CHEBI:28445 (vincristine). Context verified via identifier_lookups.py: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0018975->MONDO:0021637 and MONDO:0018975->HP:0009733 have 0 direct edges; CHEBI:28445->MONDO:0021637 has 3 biolink:treats_or_applied_or_studied_to_treat edges (2 sources each); CHEBI:31355->MONDO:0021637 has 0 edges. Ontology/service versions: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), bmt Biolink 4.4.4, EBI OLS4 (MONDO/HP/ChEBI/OBI/ECO), NCBI Taxonomy, RTX-KG2c (kg2cploverdb.transltr.io), accessed 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }

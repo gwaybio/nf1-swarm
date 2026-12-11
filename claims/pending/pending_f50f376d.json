@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28445",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In children under 10 years with progressive low-grade glioma treated with carboplatin and vincristine in COG A9952, NF1 patients had significantly superior 5-year event-free survival compared with non-NF1 patients in univariate analysis (69% +/- 4% vs 39% +/- 4%, P<0.001).",
@@ -29,5 +55,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "NF1 patients had a better EFS than non-NF1 patients. In univariate analysis, five-year EFS ± SE was 69% ± 4% for NF1 patients and 39% ± 4% for non-NF patients (P<0.001, Figure 2).",
-  "notes": "Full text PMC4892942 (Results: Overall Outcome and Effect of NF1 Status, Figure 2). Prospective cooperative group trial COG A9952; non-randomized comparison of 127 eligible NF1 patients assigned to CV vs 137 eligible non-NF1 patients randomized to CV (intent-to-treat Kaplan-Meier analysis; Cox regression P<0.001)."
+  "notes": "Full text PMC4892942 (Results: Overall Outcome and Effect of NF1 Status, Figure 2). Prospective cooperative group trial COG A9952; non-randomized comparison of 127 eligible NF1 patients assigned to CV vs 137 eligible non-NF1 patients randomized to CV (intent-to-treat Kaplan-Meier analysis; Cox regression P<0.001). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — comparative 5-year event-free survival outcome between NF1 and non-NF1 cohorts on combination CV therapy is a measured clinical outcome without a Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0021637 (low grade glioma), CHEBI:31355 (carboplatin), CHEBI:28445 (vincristine). Context verified via identifier_lookups.py: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: CHEBI:28445->MONDO:0021637 has 3 biolink:treats_or_applied_or_studied_to_treat edges (2 sources each, 15 PMIDs); CHEBI:31355->MONDO:0021637 has 0 edges. Ontology/service versions: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), bmt Biolink 4.4.4, EBI OLS4 (MONDO/HP/ChEBI/OBI/ECO), NCBI Taxonomy, RTX-KG2c (kg2cploverdb.transltr.io), accessed 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }

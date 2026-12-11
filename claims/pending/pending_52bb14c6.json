@@ -10,7 +10,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72564",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28445",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005271",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "All three children with NF1 in COG A9952 who developed second malignant neoplasms after carboplatin and vincristine had received subsequent temozolomide-containing therapy for recurrent tumor (1 patient) or carboplatin allergy (2 patients), and none had received radiotherapy.",
@@ -29,5 +70,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "All three patients who developed SMNs had received additional therapy after CV for either recurrent tumor (1) and or carboplatin allergy (2) that included temozolomide, prior to development of their SMNs. None of these patients received radiotherapy.",
-  "notes": "Full text PMC4892942 (Results: Treatment Events & Table 2). Table 2 shows 10 NF1 patients received subsequent temozolomide (9 temozolomide alone [2 SMNs], 1 temozolomide + thalidomide [1 SMN]), while 0 SMNs occurred among patients receiving other subsequent therapies (including 8 who received radiation). The two patients with carboplatin allergy had SMN as first event, and one had recurrence as first event. Strength 2 due to small n=3 cases."
+  "notes": "Full text PMC4892942 (Results: Treatment Events & Table 2). Table 2 shows 10 NF1 patients received subsequent temozolomide (9 temozolomide alone [2 SMNs], 1 temozolomide + thalidomide [1 SMN]), while 0 SMNs occurred among patients receiving other subsequent therapies (including 8 who received radiation). The two patients with carboplatin allergy had SMN as first event, and one had recurrence as first event. Strength 2 due to small n=3 cases. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — descriptive exposure history of n=3 NF1 SMN cases who received subsequent temozolomide-containing therapy after CV for recurrence or carboplatin allergy without radiotherapy does not form a single causal/adverse-event triple; DESIGN.md A7). Entities: CHEBI:72564 (temozolomide), CHEBI:31355 (carboplatin), CHEBI:28445 (vincristine), MONDO:0018975 (neurofibromatosis type 1), MONDO:0021637 (low grade glioma), MONDO:0004992 (cancer / malignant neoplasm), MONDO:0005271 (allergic disease). Context verified via identifier_lookups.py: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: CHEBI:72564->MONDO:0004992 has 2 biolink:causes edges (2 sources each; e.g. PMID:11051264, PMID:20880848, PMID:25671301); CHEBI:31355->MONDO:0005271 has 3 edges (including biolink:causes with 2 sources, 16 PMIDs). Ontology/service versions: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), bmt Biolink 4.4.4, EBI OLS4 (MONDO/HP/ChEBI/OBI/ECO), NCBI Taxonomy, RTX-KG2c (kg2cploverdb.transltr.io), accessed 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }

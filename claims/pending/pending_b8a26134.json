@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006799",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28445",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "Among children with hypothalamic or optic chiasmal low-grade glioma treated with carboplatin and vincristine in COG A9952, NF1 patients had significantly better 5-year event-free survival (68% +/- 5% vs 38% +/- 6%, P<0.001) and 5-year overall survival (99% +/- 1% vs 86% +/- 4%, P=0.01) than non-NF1 patients.",
@@ -29,5 +65,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Among patients with hypothalamic/optic chiasmal tumors, five-year EFS was 68% ± 5% for NF1 and 38% ± 6% for non-NF1 (P<0.001), and five-year OS was 99% ± 1% for NF1 and 86% ± 4% for non-NF1 (P=0.01).",
-  "notes": "Full text PMC4892942 (Results: Overall Outcome and Effect of NF1 Status). Subgroup sample sizes from Table 1: n=110 NF1 (87%) vs n=71 non-NF1 (52%) with optic chiasm/hypothalamic tumors."
+  "notes": "Full text PMC4892942 (Results: Overall Outcome and Effect of NF1 Status). Subgroup sample sizes from Table 1: n=110 NF1 (87%) vs n=71 non-NF1 (52%) with optic chiasm/hypothalamic tumors. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — subgroup comparative 5-year EFS and OS survival outcomes in hypothalamic/optic chiasmal LGG on combination CV therapy have no Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0021637 (low grade glioma), MONDO:0016167 (optic pathway glioma), MONDO:0006799 (hypothalamic neoplasm), CHEBI:31355 (carboplatin), CHEBI:28445 (vincristine). Context verified via identifier_lookups.py: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: CHEBI:28445->MONDO:0021637 has 3 biolink:treats_or_applied_or_studied_to_treat edges (2 sources each); CHEBI:31355/CHEBI:28445->MONDO:0016167 and MONDO:0018975->MONDO:0016167 have 0 edges. Ontology/service versions: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), bmt Biolink 4.4.4, EBI OLS4 (MONDO/HP/ChEBI/OBI/ECO), NCBI Taxonomy, RTX-KG2c (kg2cploverdb.transltr.io), accessed 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }
