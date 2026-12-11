@@ -118,3 +118,4 @@
 | Abeliovich et al. 1995 (J Med Genet) | 8825931 | 5 | 2026-12-11 | pending_22591095, pending_25ace35d, pending_ebdb0f96, pending_e22ba4e9, pending_e4a663e2 |
 | D'Angelo et al. (2006) EMBO Rep | 16397625 | 15 | 2026-12-11 | 57416c4d, 751f5711, 00859c28, 332b6ba0, 1b2bbb21, 20461099, 90cc908d, 5137035f, 16878376, e94f61c8, 6e4927dd, b83e9ab7, 8530892d, fe1b46d3, 6d0a1132 |
 | Easton 1993 (Am J Hum Genet — NF1 phenotypic variation and modifying genes, abstract-only) | 8328449 | 10 | 2026-12-11 | pending_e84131bf, pending_e675a0fd, pending_b67c16d5, pending_f4a98ad0, pending_7ea97a76, pending_943e4a49, pending_631b427d, pending_ab0f6505, pending_600fa144, pending_721ac4f7 |
+| Poyhonen 1997 (J Med Genet — hereditary spinal neurofibromatosis linkage to NF1) | 9132486 | 6 | 2026-12-11 | pending_11a2ab48, pending_03ada550, pending_4ecb9491, pending_9c8cc783, pending_a35a0e32, pending_5d11dfdb |
