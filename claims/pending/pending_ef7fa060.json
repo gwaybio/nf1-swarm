@@ -17,6 +17,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -24,10 +29,27 @@
   "source_quote": "The distributions of stature and OFC are shifted and unimodal among NF1 patients; 13% of patients have short stature (>/=2 standard deviations below the population mean) and 24% have macrocephaly (OFC >/=2 standard deviations above the population mean). Alterations of stature and OFC are not limited to NF1 patients with frank short stature or macrocephaly.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0040194",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000256",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "notes": "Full text unavailable, extracted from abstract (PMC1734506 XML has publisher full-text download disabled by BMJ Publishing Group and is flagged pmc-prop-pdf-only / pmc-prop-open-access=no; PMC HTML displays abstract and selected references only with a PDF link; PMC PDF download endpoint is gated by a proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500; Europe PMC PDF and BMJ DOI 10.1136/jmg.37.12.933 returned HTTP 403; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule for a large multicenter cross-sectional database survey, n=569). Erratum check: no ErratumIn/CommentsCorrections in PubMed XML (PMID:11106357) and no CrossRef update-to/updated-by notices. Study context from abstract: National Neurofibromatosis Foundation International Database (NFDB) across 14 participating centers in North America; n=569 white North American children with NF1 (55% female, 45% male); stature and OFC compared to age- and sex-matched population norms using z-score standardisation and centile curves. Split from combined stature/OFC Results and Conclusions sentences for atomic OFC distribution grounding."
+  "organism_id": "NCBITaxon:9606",
+  "notes": "Full text unavailable, extracted from abstract (PMC1734506 XML has publisher full-text download disabled by BMJ Publishing Group and is flagged pmc-prop-pdf-only / pmc-prop-open-access=no; PMC HTML displays abstract and selected references only with a PDF link; PMC PDF download endpoint is gated by a proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500; Europe PMC PDF and BMJ DOI 10.1136/jmg.37.12.933 returned HTTP 403; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule for a large multicenter cross-sectional database survey, n=569). Erratum check: no ErratumIn/CommentsCorrections in PubMed XML (PMID:11106357) and no CrossRef update-to/updated-by notices. Study context from abstract: National Neurofibromatosis Foundation International Database (NFDB) across 14 participating centers in North America; n=569 white North American children with NF1 (55% female, 45% male); stature and OFC compared to age- and sex-matched population norms using z-score standardisation and centile curves. Split from combined stature/OFC Results and Conclusions sentences for atomic OFC distribution grounding. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7) because this is a quantitative population-distribution natural-history observation (shifted, unimodal OFC distribution affecting the whole NF1 cohort beyond frank macrocephaly) with no clean Biolink predicate in edge_constraints.yaml (and forcing HAS_PHENOTYPE HP:0000256 would lose the distributional semantics and duplicate pending_2483a4db). related_nodes (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0040194 (Increased head circumference; captures cohort-wide upward OFC shift beyond frank macrocephaly; HPO has no direction-agnostic 'Abnormal head circumference' term, only parent HP:0000240 Abnormality of skull size), HP:0000256 (Macrocephaly; explicitly referenced). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type ECO:0000180 (clinical study evidence) verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> HP:0040194 or HP:0000256; at gene level, NCBIGene:4763 -> HP:0040194 has 2 and NCBIGene:4763 -> HP:0000256 has 2 biolink:gene_associated_with_condition edges (2 sources each: infores:disgenet, infores:rtx-kg2; no PMIDs). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-09-01, ECO 2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11."
 }
