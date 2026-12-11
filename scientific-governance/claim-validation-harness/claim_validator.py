@@ -6,10 +6,12 @@ Validates claims in claims/pending/ against:
   - scientific-governance/scientific-claim-rules/claim_contract.yaml (claim type rules)
   - scientific-governance/scientific-claim-rules/evidence_rubric.yaml (strength/type consistency)
   - scientific-governance/scientific-claim-rules/edge_constraints.yaml (predicate + CURIE checks, post-grounding)
+  - scientific-governance/scientific-claim-rules/node_schemas.yaml (entity CURIE prefix allowlists)
 
 Agents write claims; this validator checks them. The validator is not modifiable
 by agents without a PR reviewed and approved by @gwaybio.
 """
+import copy
 import json
 import re
 import sys
@@ -28,6 +30,7 @@ SCHEMA_PATH = REPO_ROOT / "claims" / "schema.json"
 CONTRACT_PATH = REPO_ROOT / "scientific-governance" / "scientific-claim-rules" / "claim_contract.yaml"
 RUBRIC_PATH = REPO_ROOT / "scientific-governance" / "scientific-claim-rules" / "evidence_rubric.yaml"
 EDGE_CONSTRAINTS_PATH = REPO_ROOT / "scientific-governance" / "scientific-claim-rules" / "edge_constraints.yaml"
+NODE_SCHEMAS_PATH = REPO_ROOT / "scientific-governance" / "scientific-claim-rules" / "node_schemas.yaml"
 PENDING_DIR  = REPO_ROOT / "claims" / "pending"
 ACCEPTED_DIR = REPO_ROOT / "claims" / "accepted"
 REJECTED_DIR = REPO_ROOT / "claims" / "rejected"
@@ -97,6 +100,47 @@ def load_specs():
     edge_constraints = yaml.safe_load(EDGE_CONSTRAINTS_PATH.read_text())
     normalize_predicate_mapping(edge_constraints)      # a malformed spec stops everything here
     return schema, contract, rubric, edge_constraints
+
+
+_NODE_SCHEMAS_CACHE: dict[tuple[Path, int, int, int], dict] = {}
+
+
+def normalize_node_schemas(raw):
+    """Return the label -> schema mapping from node_schemas.yaml, validating allowed_id_prefixes."""
+    if not isinstance(raw, dict):
+        raise SpecError("node_schemas.yaml: root must be a mapping")
+    schemas = raw["node_schemas"] if "node_schemas" in raw else raw
+    if not isinstance(schemas, dict) or not schemas:
+        raise SpecError("node_schemas.yaml: node_schemas must be a non-empty mapping")
+    for label, spec in schemas.items():
+        if not isinstance(spec, dict):
+            raise SpecError(f"node_schemas.yaml node_schemas[{label}]: must be a mapping")
+        if "allowed_id_prefixes" in spec:
+            prefixes = spec["allowed_id_prefixes"]
+            if (not isinstance(prefixes, list) or not prefixes
+                    or not all(isinstance(p, str) and p and not any(ch.isspace() for ch in p) for p in prefixes)):
+                raise SpecError(
+                    f"node_schemas.yaml node_schemas[{label}].allowed_id_prefixes: "
+                    f"must be a non-empty list of non-empty strings without whitespace, got {prefixes!r}"
+                )
+    return schemas
+
+
+def _load_node_schemas_cached(path=None):
+    target = Path(path) if path is not None else NODE_SCHEMAS_PATH
+    st = target.stat()
+    key = (target.resolve(), st.st_mtime_ns, st.st_size, st.st_ino)
+    cached = _NODE_SCHEMAS_CACHE.get(key)
+    if cached is not None:
+        return cached
+    schemas = normalize_node_schemas(yaml.safe_load(target.read_text()))
+    _NODE_SCHEMAS_CACHE[key] = schemas
+    return schemas
+
+
+def load_node_schemas(path=None):
+    """Load and validate node_schemas.yaml (single source of truth for allowed_id_prefixes)."""
+    return copy.deepcopy(_load_node_schemas_cached(path))
 
 
 def validate_json_schema(claim, schema):
@@ -566,6 +610,40 @@ def validate_related_nodes_unique(claim, contract):
     return messages
 
 
+def validate_related_nodes_prefixes(claim, node_schemas):
+    """node_schemas.yaml `allowed_id_prefixes`: every related_nodes entry whose label declares
+    `allowed_id_prefixes` must carry an identifier starting with one of those exact prefixes
+    (case-sensitive, followed by at least one character).
+
+    Prefixes are read directly from node_schemas.yaml (single source of truth), in Biolink /
+    RTX-KG2 / Monarch canonical priority order. Labels without `allowed_id_prefixes` (e.g.
+    Dataset, Publication, Claim) are not restricted here. Applies to every claim status.
+    """
+    schemas = normalize_node_schemas(node_schemas)
+    errors = []
+    for node in claim.get("related_nodes") or []:
+        if not isinstance(node, dict):
+            continue
+        label = node.get("label")
+        identifier = node.get("identifier")
+        if not isinstance(label, str):
+            continue
+        spec = schemas.get(label)
+        if not isinstance(spec, dict) or "allowed_id_prefixes" not in spec:
+            continue
+        allowed = spec["allowed_id_prefixes"]
+        if not isinstance(identifier, str) or not any(
+            identifier.startswith(prefix) and len(identifier) > len(prefix)
+            for prefix in allowed
+        ):
+            errors.append(
+                f"Contract: related_nodes: {label} identifier {identifier!r} does not start with "
+                f"an allowed prefix for {label} (allowed in priority order: {', '.join(allowed)}; "
+                f"see node_schemas.yaml)"
+            )
+    return errors
+
+
 def validate_rubric(claim, rubric):
     """evidence_rubric.yaml: the strength and the evidence_type must go together.
 
@@ -680,11 +758,12 @@ def validate_post_grounding(claim, edge_constraints):
     return errors + [f"WARN: {w}" for w in warnings]
 
 
-def validate_file(path, schema, contract, rubric, edge_constraints):
+def validate_file(path, schema, contract, rubric, edge_constraints, node_schemas=None):
     try:
         claim = json.loads(path.read_text())
     except json.JSONDecodeError as e:
         return False, [f"JSON parse error: {e}"]
+    resolved_node_schemas = _load_node_schemas_cached() if node_schemas is None else node_schemas
     messages = validate_json_schema(claim, schema)
     if not messages:
         messages += validate_claim_contract(claim, contract)
@@ -700,6 +779,7 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
         messages += validate_post_grounding(claim, edge_constraints)
         messages += validate_domain_range(claim, contract, edge_constraints)
         messages += validate_related_nodes_unique(claim, contract)
+        messages += validate_related_nodes_prefixes(claim, resolved_node_schemas)
     errors = [m for m in messages if not m.startswith("WARN:")]
     return len(errors) == 0, messages
 
@@ -707,6 +787,7 @@ def validate_file(path, schema, contract, rubric, edge_constraints):
 def main():
     try:
         schema, contract, rubric, edge_constraints = load_specs()
+        node_schemas = load_node_schemas()
     except SpecError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
@@ -725,7 +806,9 @@ def main():
     passed = failed = 0
     for path in claim_files:
         try:
-            ok, errors = validate_file(path, schema, contract, rubric, edge_constraints)
+            ok, errors = validate_file(
+                path, schema, contract, rubric, edge_constraints, node_schemas=node_schemas
+            )
         except SpecError as e:       # a contract block this claim needs is missing or malformed
             print(f"ERROR: {path.name}: {e}", file=sys.stderr)
             return 2

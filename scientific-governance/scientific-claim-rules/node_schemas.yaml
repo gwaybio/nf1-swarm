@@ -1,7 +1,7 @@
 # TRUSTED SPECIFICATION — HUMAN-OWNED
 # Only @gwaybio or Rey may modify this file.
 
-version: "2.0"
+version: "2.1"
 authority: "Gregory Way (@gwaybio) + Rey"
 
 # DESIGN.md G3a: every entity node is keyed by its CURIE in one `id` property, with its name or symbol as a plain
@@ -9,48 +9,65 @@ authority: "Gregory Way (@gwaybio) + Rey"
 #
 # The CURIE is the identifier a claim carries in related_nodes and semantic_triple (subject_id, object_id):
 #   Gene NCBIGene:4763 / Protein UniProtKB:P21359 / Disease MONDO:0018975 / Drug CHEBI:90227 / Phenotype HP:0000957.
+# Each entity label with a defined identifier scheme declares `allowed_id_prefixes` in Biolink / RTX-KG2 / Monarch
+# canonical priority order (primary prefix first; fallbacks only when an entity is absent from higher-priority
+# vocabularies). claim_validator.py reads `allowed_id_prefixes` directly from this file (single source of truth)
+# and enforces case-sensitive prefix matching on every claim's `related_nodes`.
 # The identifier properties that existed before (hgnc_id, ncbi_gene_id, uniprot_id, mondo_id, chebi_id, hpo_id, nct_id)
-# stay optional cross-references until the graph is rebuilt. The scheme of each label is a comment beside it;
-# Dataset has none yet and no node.
+# stay optional cross-references until the graph is rebuilt. Dataset has no scheme yet and no node.
 # WARNING: the `id` key takes effect with the builder (issue 218, step 2). Until it lands, the incremental writer in
 # kim-guide.md, which keys on unique_on[0] and uses the entity name as the value, must not run: it would MERGE a
 # node {id: 'NF1'} beside the seeded Gene {symbol: 'NF1'} instead of using NCBIGene:4763. Graph writes are on hold (issue 218).
 node_schemas:
+  # id: NCBIGene primary; HGNC fallback only for multi-gene loci/clusters lacking an NCBIGene ID.
   Gene:
     required: [id, symbol]
     optional: [hgnc_id, chromosome, locus, description, ncbi_gene_id]
     unique_on: [id]
+    allowed_id_prefixes: ["NCBIGene:", "HGNC:"]
+  # id: UniProtKB primary; UMLS fallback only for multi-subunit complexes absent from UniProt.
   Protein:
     required: [id, name]
     optional: [uniprot_id, function_summary, molecular_weight_kda]
     unique_on: [id]
-  # id: the Reactome stable id as REACT:R-HSA-... (Biolink's prefix). kegg_id stays an optional property.
+    allowed_id_prefixes: ["UniProtKB:", "UMLS:"]
+  # id: Reactome pathways as REACT:R-HSA-... (primary) and Gene Ontology biological processes as GO:...; kegg_id stays an optional property.
   Pathway:
     required: [id, name]
     optional: [kegg_id, reactome_id, description]
     unique_on: [id]
-  # id: genomic HGVS on NC_000017.11, as variant.genomic_hgvs holds it in the claim file (DESIGN.md A5).
+    allowed_id_prefixes: ["REACT:", "GO:"]
+  # id: genomic HGVS on RefSeq NC_... (e.g. NC_000017.11:g....), as variant.genomic_hgvs holds it in the claim file (DESIGN.md A5).
   Mutation:
     required: [id]
     optional: [hgvs_cdna, hgvs_protein, clinvar_id, variant_class, clinical_significance]
     unique_on: [id]
+    allowed_id_prefixes: ["NC_"]
+  # id: Monarch/Biolink priority — HP human, MP mouse, ZP zebrafish, UPHENO cross-species, EFO/NCIT fallback only when absent from HPO.
   Phenotype:
     required: [id, name]
     optional: [hpo_id, onset, frequency_in_nf1, severity]
     unique_on: [id]
+    allowed_id_prefixes: ["HP:", "MP:", "ZP:", "UPHENO:", "EFO:", "NCIT:"]
+  # id: MONDO primary; UMLS fallback only for entities absent from MONDO (e.g. ANNUBP).
   Disease:
     required: [id, name]
     optional: [omim_id, mondo_id, orpha_id, icd10, prevalence]
     unique_on: [id]
+    allowed_id_prefixes: ["MONDO:", "UMLS:"]
+  # id: Biolink/RTX-KG2 Node Normalizer order — CHEBI primary, UNII for biologics/metabolites,
+  # PUBCHEM.COMPOUND for tool compounds, UMLS for viral/non-small-molecule therapeutics.
   Drug:
     required: [id, name]
     optional: [mechanism, approval_status, fda_indication, chembl_id, chebi_id, brand_name]
     unique_on: [id]
+    allowed_id_prefixes: ["CHEBI:", "UNII:", "PUBCHEM.COMPOUND:", "UMLS:"]
   # id: CLINICALTRIALS:NCT... (Biolink's prefix; a bare NCT number is not a CURIE).
   ClinicalTrial:
     required: [id, phase]
     optional: [nct_id, title, status, outcome_summary, enrollment, year_start]
     unique_on: [id]
+    allowed_id_prefixes: ["CLINICALTRIALS:"]
   Publication:
     required: []
     optional: [pmid, doi, title, year, journal, first_author]
@@ -66,16 +83,18 @@ node_schemas:
                genotype, genotype_id, construct, assay, assay_id,
                reinforced_by, contradicted_by, notes]
     unique_on: [claim_id]
-  # id: the Cellosaurus accession CVCL_... exactly as cell_line_id holds it (DESIGN.md A5).
+  # id: bare Cellosaurus accession CVCL_..., matching cell_line_id (DESIGN.md A5) — blocks CELLOSAURUS:, CLO:, EFO: drift.
   CellLine:
     required: [id, name]
     optional: [cellosaurus_id, nf1_status, tissue_origin, species]
     unique_on: [id]
+    allowed_id_prefixes: ["CVCL_"]
   # id: the MGI allele accession as genotype_id holds it (DESIGN.md A5).
   AnimalModel:
     required: [id, name, nf1_genotype]
     optional: [background_strain, species, source]
     unique_on: [id]
+    allowed_id_prefixes: ["MGI:"]
   # id: no scheme yet and no node; `id` stays required and the scheme is open.
   Dataset:
     required: [id, name, source_url]
