@@ -9,7 +9,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +29,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +49,7 @@
     "text": "42-bp tandem duplication in exon 28 (codons 1699-1713) with middle A of codon 1699 replaced by G in the insertion (Glu to Gly)",
     "reference_sequence": "not stated"
   },
-  "notes": "Full text read from PMC1682238 scanned page images (Am J Hum Genet 1993 Jul;53(1):90-95; no DOI; no XML full text; flagged for Archie verification against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:8317503. Page 92 col 2 (Results) and Fig 2 (p. 93). Normal 14-codon duplicated segment in Fig 2 is E(GAG)-H(CAT)-E(GAA)-Q(CAA)-Q(CAG)-K(AAA)-L(CTA)-P(CCT)-A(GCT)-A(GCC)-T(ACC)-L(TTG)-A(GCT)-L(TTA); inserted copy begins with G(GGG) followed by the same 13 codons (H-E-Q-Q-K-L-P-A-A-T-L-A-L). Note internal codon-index quirk in paper: Results p. 92 cites codon 1699 and codons 1700-1713, Fig 2 legend cites codons 1699-1713, and Discussion p. 93 states 14 additional amino acids of which 13 represent positions 1701-1713. Mutant neurofibromin protein was not directly assayed."
+  "notes": "Full text read from PMC1682238 scanned page images (Am J Hum Genet 1993 Jul;53(1):90-95; no DOI; no XML full text; flagged for Archie verification against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:8317503. Page 92 col 2 (Results) and Fig 2 (p. 93). Normal 14-codon duplicated segment in Fig 2 is E(GAG)-H(CAT)-E(GAA)-Q(CAA)-Q(CAG)-K(AAA)-L(CTA)-P(CCT)-A(GCT)-A(GCC)-T(ACC)-L(TTG)-A(GCT)-L(TTA); inserted copy begins with G(GGG) followed by the same 13 codons (H-E-Q-Q-K-L-P-A-A-T-L-A-L). Note internal codon-index quirk in paper: Results p. 92 cites codon 1699 and codons 1700-1713, Fig 2 legend cites codons 1699-1713, and Discussion p. 93 states 14 additional amino acids of which 13 represent positions 1701-1713. Mutant neurofibromin protein was not directly assayed. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — nucleotide-to-codon reading-frame characterization of the NF1 exon 28 42-bp tandem duplication showing middle A->G substitution in codon 1699 yielding an in-frame 14-residue insertion with Gly replacing Glu at the first inserted residue; no Biolink predicate in edge_constraints.yaml models coding-potential or reading-frame effects of a specific allele). Entities: NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (neurofibromin, NF1_HUMAN; normalizes to NCBIGene:4763 in SRI NN, retained as Protein for amino acid coding-potential specificity). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000695 (chain termination sequencing assay — Sequenase 2.0 dideoxy DNA sequencing); variant not normalized via variant_normalizer.py (reference_sequence 'not stated'); evidence_type=ECO:0000180 verified. RTX-KG2c: no variant-level coding-potential edge applicable (UniProtKB:P21359 normalizes to NCBIGene:4763 in Babel 2026jul22). Sources: SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API (HGNC:7765), UniProtKB (P21359), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000695"
 }
