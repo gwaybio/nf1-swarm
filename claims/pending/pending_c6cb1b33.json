@@ -17,19 +17,48 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "BRAF",
+    "subject_id": "NCBIGene:673",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "ganglioglioma",
+    "object_id": "MONDO:0016733"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016733",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "source_quote": "One of our patients was diagnosed with a cerebellar ganglioglioma and had molecular genetic analysis that revealed a V600E BRAF mutation.",
-  "notes": "Full text PMC5537330 (Discussion; also mentioned in Results: Histology as n=1). Strength 2 (single patient observation). Note for Otto: BRAF V600E is on chr7 (non-NF1 gene), so NF1-specific variant normalization fields are omitted. Erratum check done: no ErratumIn on PMID:28593402.",
+  "notes": "Full text PMC5537330 (Discussion; also mentioned in Results: Histology as n=1). Strength 2 (single patient observation). Note for Otto: BRAF V600E is on chr7 (non-NF1 gene), so NF1-specific variant normalization fields are omitted. Erratum check done: no ErratumIn on PMID:28593402. | Grounded by Otto on 2026-12-10 (semantic_triple NCBIGene:673 GENE_ASSOCIATED_WITH_CONDITION MONDO:0016733 (biolink:gene_associated_with_condition; somatic BRAF V600E mutation detected in cerebellar ganglioglioma from an NF1 patient; GENE_ASSOCIATED_WITH_CONDITION used per C0217 precedent because CAUSES requires a Mutation CURIE and schema variant normalization is NF1/NC_000017.11-specific; HP:0033664 Ganglioglioma included in related_nodes for genetic_association Phenotype coverage)). Entities: NCBIGene:673 (BRAF, HGNC:1097), MONDO:0016733 (ganglioglioma), HP:0033664 (Ganglioglioma; SRI conflates to MONDO:0016733, HPO kept for genetic_association Phenotype coverage); third entity (cohort context): MONDO:0018975 (neurofibromatosis type 1, kept in notes per dual-encoding related_nodes rule). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0002037 (cerebellum); assay_id left null (no exact OBI term for generic molecular genetic analysis). RTX-KG2c check: NCBIGene:673 -> MONDO:0016733 has 2 biolink:gene_associated_with_condition edges (2 sources each; PMIDs include 36157161, 24321241, 28912153, 34621585, 25461780) and 1 biolink:related_to edge (2 sources). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
   "tissue": "cerebellum",
   "assay": "molecular genetic analysis",
-  "knowledge_level": "observation"
+  "knowledge_level": "observation",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002037"
 }
