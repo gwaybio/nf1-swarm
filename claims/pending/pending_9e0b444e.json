@@ -7,7 +7,23 @@
   "source_date": "2008-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:14601",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P16043",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +34,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +53,9 @@
   "genotype": "BLBP-Cre; Nf1flox/flox (Nf1BLBPCKO)",
   "assay": "GHRH immunohistochemistry",
   "source_quote": "Since growth hormone releasing hormone (GHRH) is a critical factor in the development of the hypothalamic–pituitary axis (23), we analyzed GHRH expression by immunohistochemistry. We found a significant reduction in GHRH staining within the median eminence, the primary capillary network of the hypophyseal portal system (Fig. 2C).",
-  "notes": "Fig. 2C; at least 3 mice per genotype."
+  "notes": "Fig. 2C; at least 3 mice per genotype. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7) — downstream reduction in GHRH protein immunostaining in median eminence of Nf1BLBPCKO mice; no protein-abundance / expression-regulation predicate exists in edge_constraints.yaml (ACTIVATES applies to signaling/enzymatic activity, not tissue hormone abundance). Entities: NCBIGene:18015 (mouse Nf1), NCBIGene:14601 (mouse Ghrh), UniProtKB:P16043 (mouse somatoliberin / GHRH, SLIB_MOUSE). Context: NCBITaxon:10090 (Mus musculus), UBERON:0002197 (median eminence of neurohypophysis), MGI:2176057 (Nf1<tm1Par>), OBI:0001986 (immunohistochemistry); ECO:0000179 verified. RTX-KG2c: claim-only hormone immunostaining observation. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, HP 2026-09-01, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources, RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002197",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0001986"
 }
