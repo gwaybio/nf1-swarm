@@ -10,7 +10,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2123",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In NF1 patient 11573, the approximately 11 kb interstitial deletion lies distal to EVI2 (with 5' EVI2 probe An7 detecting the same 8.8 kb derivative EcoRI fragment as probe EE3.8 in addition to the normal 9 kb EcoRI fragment), spares all previously characterized genes in the region, and extends into the 3.8 kb EcoRI fragment defined by probe EE3.8.",
@@ -29,7 +50,9 @@
   "knowledge_level": "observation",
   "source_quote": "Probe An7 contains the 5' exon of the EVI2 gene (Cawthon et al., 1990) and detects the same 8.8 kb derivative EcoRI fragment as probe EE3.8 (Figure 2C, center panel) in addition to the normal 9 kb EcoRI fragment, consistent with a location outside the deletion. Therefore, the deletion is distal to EVI2, removing ~11 kb of genomic DNA but none of the genes known for the region, and continues into the EcoRI fragment identified by probe EE3.8.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "lymphoblastoid cell",
   "assay": "Southern blot hybridization of EcoRI-digested genomic DNA with probes An7 and EE3.8",
-  "notes": "Full text read from locally supplied image-only scanned PDF (PMID1694727_Viskochil1990.pdf, Cell 1990;62(1):187-192; pdftotext yielded 6 bytes) verified directly against 200-dpi rendered page images; flagged for Archie verification of quotes and numbers against page images. Erratum check: no ErratumIn on PMID:1694727. Page 189 col 1-2, Figure 2C: single NF1 patient (11573; strength 2). Probe RC1 also detected both polymorphic EcoRI alleles (A1 = 9.5 kb, A2 = 7.3 kb) in patient 11573, placing RC1 (EVI2B) as well as EVI2 (EVI2A) and OMGP (OMG) outside the deletion."
+  "assay_id": "OBI:0000892",
+  "notes": "Full text read from locally supplied image-only scanned PDF (PMID1694727_Viskochil1990.pdf, Cell 1990;62(1):187-192; pdftotext yielded 6 bytes) verified directly against 200-dpi rendered page images; flagged for Archie verification of quotes and numbers against page images. Erratum check: no ErratumIn on PMID:1694727. Page 189 col 1-2, Figure 2C: single NF1 patient (11573; strength 2). Probe RC1 also detected both polymorphic EcoRI alleles (A1 = 9.5 kb, A2 = 7.3 kb) in patient 11573, placing RC1 (EVI2B) as well as EVI2 (EVI2A) and OMGP (OMG) outside the deletion. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null per DESIGN.md A7 — single-patient [11573] ~11 kb deletion physical boundary mapping distal to EVI2/EVI2A and extending into the EE3.8 TBR/NF1 fragment; no Biolink predicate captures relative deletion boundary positioning). Entities: NCBIGene:4763 (NF1/TBR, HGNC:7765), NCBIGene:2123 (EVI2A/EVI2, HGNC:3499), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); cell_type_id omitted (no CL match for EBV-transformed 'lymphoblastoid cell'); assay_id=OBI:0000892 (Southern blot assay). RTX-KG2c PloverDB check (2026-12-10): 0 edges for NCBIGene:2123 -> MONDO:0018975 or OMIM:162200; 1 biolink:physically_interacts_with edge for NCBIGene:2123 -> NCBIGene:4763 (1 PMID, not PMID:1694727). RTX-KG2c PloverDB check (2026-12-10): 0 direct edges for NCBIGene:4763 -> MONDO:0018975 (separate Babel clique from OMIM:162200/DOID:0111253); under OMIM:162200 clique, NCBIGene:4763 -> OMIM:162200 has 13 edges (3 biolink:gene_associated_with_condition across infores:diseases/disgenet/ncit/rtx-kg2 with 21 PMIDs, 2 biolink:causes, 5 biolink:related_to, 1 biolink:affects, 1 biolink:biomarker_for, 1 biolink:close_match; 72 PMIDs total, none citing PMID:1694727). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (accessed 2026-12-10); EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }

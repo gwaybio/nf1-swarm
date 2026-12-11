@@ -10,7 +10,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "The 11 kb interstitial deletion in NF1 patient 11573 removes the 1.7 kb genomic EcoRI fragment that hybridizes to TBR (NF1) cDNA clones, deleting at least one internal exon of the TBR gene while leaving all other known genes in the region unaffected.",
@@ -29,7 +45,9 @@
   "knowledge_level": "observation",
   "source_quote": "A newly characterized 11 kb deletion found in an NF1 patient removes at least one exon internal to the TBR gene; hybridization of the TBR cDNAs to cosmids across the NF1 region shows that part of the TBR gene hybridizes to the 1.7 kb EcoRI fragment spanned by the 11 kb deletion. None of the other genes in the region is affected by this deletion.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "lymphoblastoid cell",
   "assay": "Southern blot hybridization of patient EcoRI-digested genomic DNA and NF1-region cosmids with TBR cDNA probes",
-  "notes": "Full text read from locally supplied image-only scanned PDF (PMID1694727_Viskochil1990.pdf, Cell 1990;62(1):187-192; pdftotext yielded 6 bytes) verified directly against 200-dpi rendered page images; flagged for Archie verification of quotes and numbers against page images. Erratum check: no ErratumIn on PMID:1694727. Page 190 col 2 (Discussion), corroborating Results p. 190 col 1 and Figures 2C, 3B, and 4: single NF1 patient (11573; strength 2). TBR = NF1 gene."
+  "assay_id": "OBI:0000892",
+  "notes": "Full text read from locally supplied image-only scanned PDF (PMID1694727_Viskochil1990.pdf, Cell 1990;62(1):187-192; pdftotext yielded 6 bytes) verified directly against 200-dpi rendered page images; flagged for Archie verification of quotes and numbers against page images. Erratum check: no ErratumIn on PMID:1694727. Page 190 col 2 (Discussion), corroborating Results p. 190 col 1 and Figures 2C, 3B, and 4: single NF1 patient (11573; strength 2). TBR = NF1 gene. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null per DESIGN.md A7 — single-patient [11573] 11 kb interstitial deletion exon-mapping observation showing deletion of the 1.7 kb EcoRI fragment containing at least one internal TBR/NF1 exon while sparing neighboring genes; gene-level disease association is grounded on pending_1ae77598). Entities: NCBIGene:4763 (NF1/TBR, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); cell_type_id omitted (no CL match for EBV-transformed 'lymphoblastoid cell'); assay_id=OBI:0000892 (Southern blot assay). RTX-KG2c PloverDB check (2026-12-10): 0 direct edges for NCBIGene:4763 -> MONDO:0018975 (separate Babel clique from OMIM:162200/DOID:0111253); under OMIM:162200 clique, NCBIGene:4763 -> OMIM:162200 has 13 edges (3 biolink:gene_associated_with_condition across infores:diseases/disgenet/ncit/rtx-kg2 with 21 PMIDs, 2 biolink:causes, 5 biolink:related_to, 1 biolink:affects, 1 biolink:biomarker_for, 1 biolink:close_match; 72 PMIDs total, none citing PMID:1694727). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (accessed 2026-12-10); EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
