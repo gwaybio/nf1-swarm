@@ -12,12 +12,38 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:52615",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q80U70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +58,8 @@
   "tissue": "lung",
   "genotype": "Suz12+/-",
   "assay": "H3K27me3 immunoblotting",
-  "notes": "Full text read from locally supplied Nature PDF (Nature 2014;514(7521):247-251; not in PMC; online 2014-08-13, print 2014-10-09). Erratum check on PubMed XML: no ErratumIn. Visual check against rendered PDF page PNGs confirmed Nature Type 1 math-font CMap renders '+'/'-' as '1'/'2' in pdftotext; genotype symbols in source_quote match the printed PDF. Page 249 col 2 and Fig. 4f (normal lung tissue immunoblots comparing WT, Nf1+/-;p53+/-, Suz12+/-, and Nf1+/-;p53+/-;Suz12+/- mice)."
+  "notes": "Full text read from locally supplied Nature PDF (Nature 2014;514(7521):247-251; not in PMC; online 2014-08-13, print 2014-10-09). Erratum check on PubMed XML: no ErratumIn. Visual check against rendered PDF page PNGs confirmed Nature Type 1 math-font CMap renders '+'/'-' as '1'/'2' in pdftotext; genotype symbols in source_quote match the printed PDF. Page 249 col 2 and Fig. 4f (normal lung tissue immunoblots comparing WT, Nf1+/-;p53+/-, Suz12+/-, and Nf1+/-;p53+/-;Suz12+/- mice). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; haploinsufficient Suz12+/- effect on chromatin mark H3K27me3 in normal mouse lung tissue; no Biolink predicate in edge_constraints.yaml models gene dosage -> histone PTM level, DESIGN.md A7). Entities: NCBIGene:52615 (mouse Suz12), UniProtKB:Q80U70 (mouse Polycomb protein Suz12), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0002048 (lung), assay_id=OBI:0001978 (immunoblot assay); genotype_id left null (specific MGI allele accession for Suz12+/- not stated). RTX-KG2c check: N/A (histone PTM level in normal mouse lung). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, UniProtKB REST API, Cellosaurus API, and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002048",
+  "assay_id": "OBI:0001978"
 }

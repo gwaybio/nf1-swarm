@@ -12,12 +12,43 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8726",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +62,6 @@
   "organism": "human",
   "tissue": "malignant peripheral nerve sheath tumour",
   "assay": "immunoblotting and H3K27me3 immunohistochemistry",
-  "notes": "Full text read from locally supplied Nature PDF (Nature 2014;514(7521):247-251; not in PMC; online 2014-08-13, print 2014-10-09). Erratum check on PubMed XML: no ErratumIn. Extended Data Fig. 1d (immunoblots of primary MPNSTs: PRC2 WT P8, P6, L23, L22, L15 vs PRC2 null L7, L11, L5, L16 [SUZ12] and P20 [EED]), Fig. 4h, Extended Data Fig. 4d, and Extended Data Table 1 (main text p. 249-250: H3K27me3 antibodies faithfully detected PRC2 defects in primary human tumours)."
+  "notes": "Full text read from locally supplied Nature PDF (Nature 2014;514(7521):247-251; not in PMC; online 2014-08-13, print 2014-10-09). Erratum check on PubMed XML: no ErratumIn. Extended Data Fig. 1d (immunoblots of primary MPNSTs: PRC2 WT P8, P6, L23, L22, L15 vs PRC2 null L7, L11, L5, L16 [SUZ12] and P20 [EED]), Fig. 4h, Extended Data Fig. 4d, and Extended Data Table 1 (main text p. 249-250: H3K27me3 antibodies faithfully detected PRC2 defects in primary human tumours). | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null; multi-gene SUZ12/EED homozygous loss associated with chromatin mark H3K27me3 loss in primary MPNSTs; no Biolink predicate in edge_constraints.yaml models gene loss -> histone PTM level, DESIGN.md A7). Entities: NCBIGene:23512 (SUZ12), NCBIGene:8726 (EED), NCBIGene:4763 (NF1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity in MONDO); assay_id left null (composite immunoblotting + IHC). RTX-KG2c check: NCBIGene:23512 -> MONDO:0017827 (5 edges), NCBIGene:8726 -> MONDO:0017827 (2 edges). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, UniProtKB REST API, Cellosaurus API, and NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606"
 }
