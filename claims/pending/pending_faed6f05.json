@@ -7,7 +7,28 @@
   "source_date": "1998-12-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:65329",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01139",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +60,9 @@
   "genotype": "wild-type",
   "construct": "CA ras V12 recombinant adenovirus",
   "assay": "phase-contrast neuronal survival count with anti-NGF neutralizing antibody (50 ng/ml)",
-  "notes": "Full text from PMC6793354 (PMC HTML; J Neurosci 1998 Dec 15;18(24):10420-10428). Erratum check on PubMed XML: no ErratumIn. Results: CA ras is unable to support neuron survival in the presence of LY294002 (Fig. 7A; n = 4, 2 x 10^5 pfu adenovirus, 50 ng/ml function-blocking anti-NGF antibodies). Split by genotype (wild-type vs NF1-/-) per DESIGN.md A5. Supports PI 3-kinase acting downstream of Ras in sensory neuron survival."
+  "notes": "Full text from PMC6793354 (PMC HTML; J Neurosci 1998 Dec 15;18(24):10420-10428). Erratum check on PubMed XML: no ErratumIn. Results: CA ras is unable to support neuron survival in the presence of LY294002 (Fig. 7A; n = 4, 2 x 10^5 pfu adenovirus, 50 ng/ml function-blocking anti-NGF antibodies). Split by genotype (wild-type vs NF1-/-) per DESIGN.md A5. Supports PI 3-kinase acting downstream of Ras in sensory neuron survival. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — pathway epistasis survival assay combining constitutively active Ras V12 adenovirus, 10 uM LY294002, and anti-NGF neutralizing antibody in wild-type sensory neurons; no predicate in edge_constraints.yaml captures pathway epistasis or neuronal survival blockade). Entities: CHEBI:65329 (LY294002), GO:0007265 (Ras protein signal transduction), GO:0043491 (phosphatidylinositol 3-kinase/protein kinase B signal transduction), UniProtKB:P01139 (Mus musculus beta-nerve growth factor / Ngf). Context: NCBITaxon:10090 (Mus musculus), CL:0000101 (sensory neuron), UBERON:0000044 (dorsal root ganglion), OBI:0003583 (cell viability assay); genotype_id null (wild-type); ECO:0000178 verified. RTX-KG2c: 0 edges for CHEBI:65329 -> GO:0043491. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000101",
+  "tissue_id": "UBERON:0000044",
+  "assay_id": "OBI:0003583"
 }
