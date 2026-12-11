@@ -14,22 +14,71 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:44616",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2100",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q92731",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2852",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q99527",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
-  "source_quote": "Further, ablation of ERβ or GPER expression did not impede tamoxifen-induced death (Fig. 4E), indicating that tamoxifen inhibits MPNST proliferation and survival via an ER-independent mechanism.",
+  "source_quote": "Further, ablation of ER\u03b2 or GPER expression did not impede tamoxifen-induced death (Fig. 4E), indicating that tamoxifen inhibits MPNST proliferation and survival via an ER-independent mechanism.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
   "organism": "human",
   "cell_line": "ST88-14",
   "assay": "calcein AM cleavage cell viability assay",
-  "notes": "Full text from PMC3018903 HTML (Neuro Oncol 2011 Jan;13(1):28-41; epub 2010-11-12). Erratum check on PubMed XML (2026-12-10): no ErratumIn. Results, Fig. 4E. Parent ST88-14 and stable sublines (nonsense control, ERbeta shRNA 583A, GPER shRNA 584A) challenged with vehicle or 10 uM 4-hydroxy-tamoxifen for 24 h."
+  "notes": "Full text from PMC3018903 HTML (Neuro Oncol 2011 Jan;13(1):28-41; epub 2010-11-12). Erratum check on PubMed XML (2026-12-10): no ErratumIn. Results, Fig. 4E. Parent ST88-14 and stable sublines (nonsense control, ERbeta shRNA 583A, GPER shRNA 584A) challenged with vehicle or 10 uM 4-hydroxy-tamoxifen for 24 h. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7) \u2014 in vitro mechanistic genetic epistasis assay showing stable ERbeta or GPER shRNA ablation does not impede 4-hydroxy-tamoxifen-induced death in ST88-14 cells (ER-independent mechanism); no Biolink predicate in edge_constraints.yaml captures genetic independence of drug cytotoxicity. Entities: CHEBI:44616 (afimoxifene / 4-hydroxy-tamoxifen), NCBIGene:2100 (ESR2), UniProtKB:Q92731 (ERbeta), NCBIGene:2852 (GPER1), UniProtKB:Q99527 (GPER1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), CVCL_8916 (ST88-14). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8916 (ST88-14), assay_id=OBI:0003583 (cell viability assay). RTX-KG2c check: 0 edges for CHEBI:44616 -> MONDO:0017827 (CHEBI:41774 -> ESR2 has 4 edges, -> GPER1 has 2 edges; PMID:21075781 not listed). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, UniProtKB, Cellosaurus, PubChem, NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0003583"
 }

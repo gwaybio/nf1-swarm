@@ -14,21 +14,54 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:44616",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
-  "source_quote": "We found that 0.01 and 0.1 μM 4-hydroxy-tamoxifen, which had no effect on the survival of STS-26T and ST88-14 cells, potently inhibited the proliferation of these lines (Fig. 1E).",
+  "source_quote": "We found that 0.01 and 0.1 \u03bcM 4-hydroxy-tamoxifen, which had no effect on the survival of STS-26T and ST88-14 cells, potently inhibited the proliferation of these lines (Fig. 1E).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "3H-thymidine incorporation DNA synthesis assay",
-  "notes": "Full text from PMC3018903 HTML (Neuro Oncol 2011 Jan;13(1):28-41; epub 2010-11-12). Erratum check on PubMed XML (2026-12-10): no ErratumIn. Results, Fig. 1E. 3H-thymidine incorporation assayed at 24 h in SCDM (triplicate experiments, 6 replicates/condition, one-way ANOVA with Tukey post-hoc test, P < 0.05)."
+  "notes": "Full text from PMC3018903 HTML (Neuro Oncol 2011 Jan;13(1):28-41; epub 2010-11-12). Erratum check on PubMed XML (2026-12-10): no ErratumIn. Results, Fig. 1E. 3H-thymidine incorporation assayed at 24 h in SCDM (triplicate experiments, 6 replicates/condition, one-way ANOVA with Tukey post-hoc test, P < 0.05). | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7) \u2014 in vitro DNA synthesis inhibition (0.01-0.1 uM 4-hydroxy-tamoxifen) in ST88-14 and STS-26T cells; no Biolink predicate in edge_constraints.yaml captures in vitro cellular antiproliferative activity. Entities: CHEBI:44616 (afimoxifene / 4-hydroxy-tamoxifen), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), CVCL_8916 (ST88-14), CVCL_8917 (STS-26T). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000669 (tritiated thymidine incorporation assay); cell_line_id unset (2-line panel). RTX-KG2c check: 0 edges for CHEBI:44616 -> MONDO:0017827. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, UniProtKB, Cellosaurus, PubChem, NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000669"
 }

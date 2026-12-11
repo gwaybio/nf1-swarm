@@ -12,9 +12,26 @@
   "source_date": "2011-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "tamoxifen",
+    "subject_id": "CHEBI:41774",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:41774",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
@@ -33,5 +55,8 @@
   "tissue": "sciatic nerve",
   "genotype": "NIH III",
   "assay": "orthotopic xenograft tumor weight measurement",
-  "notes": "Full text from PMC3018903 HTML (Neuro Oncol 2011 Jan;13(1):28-41; epub 2010-11-12). Erratum check on PubMed XML (2026-12-10): no ErratumIn. Results, Fig. 6C. Same cohort of 16 NIH III mice (8 tamoxifen-treated, 8 control) terminated 18 days post-treatment initiation due to rapid control graft growth."
+  "notes": "Full text from PMC3018903 HTML (Neuro Oncol 2011 Jan;13(1):28-41; epub 2010-11-12). Erratum check on PubMed XML (2026-12-10): no ErratumIn. Results, Fig. 6C. Same cohort of 16 NIH III mice (8 tamoxifen-treated, 8 control) terminated 18 days post-treatment initiation due to rapid control graft growth. | Grounded by Otto (2026-12-11): CHEBI:41774 (tamoxifen) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor) \u2014 preclinical in vivo orthotopic sciatic-nerve xenograft efficacy (ECO:0000179, strength 3; resected tumor graft weight reduced by half at day 18, n=8 vs n=8; third-entity disease context MONDO:0018975 neurofibromatosis type 1; xenograft cell line CVCL_8916 ST88-14). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_8916 (ST88-14), tissue_id=UBERON:0001322 (sciatic nerve); genotype_id left null (NIH III multi-locus immunodeficient stock); assay_id left null (no exact OBI term for resected xenograft tumor weight measurement). RTX-KG2c check: 0 edges for CHEBI:41774 -> MONDO:0017827 (and 0 for CHEBI:41774 -> MONDO:0018975). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, UniProtKB, Cellosaurus, PubChem, NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8916",
+  "tissue_id": "UBERON:0001322"
 }

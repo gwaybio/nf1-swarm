@@ -14,7 +14,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UMLS:C0054450",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0019722",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,9 +41,15 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
   "organism": "human",
-  "notes": "Full text from PMC3018903 HTML (Neuro Oncol 2011 Jan;13(1):28-41; epub 2010-11-12). Erratum check on PubMed XML (2026-12-10): no ErratumIn. Discussion, citing Supplementary Material Fig. S5 (supplement not hosted in PMC; Materials and Methods lists the calcineurin inhibitor cyclosporin A and CaMK inhibitor KN-93, but exact cell lines and concentrations are not stated in the main text)."
+  "notes": "Full text from PMC3018903 HTML (Neuro Oncol 2011 Jan;13(1):28-41; epub 2010-11-12). Erratum check on PubMed XML (2026-12-10): no ErratumIn. Discussion, citing Supplementary Material Fig. S5 (supplement not hosted in PMC; Materials and Methods lists the calcineurin inhibitor cyclosporin A and CaMK inhibitor KN-93, but exact cell lines and concentrations are not stated in the main text). | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null, DESIGN.md A7) \u2014 preliminary multi-enzyme class-level finding (calmodulin-regulated enzymes calcineurin and CaMK promote MPNST mitogenesis; Discussion citing Fig. S5); no Biolink predicate in edge_constraints.yaml captures enzyme-family mitogenesis promotion, calmodulin is encoded by three identical-protein human genes (CALM1 NCBIGene:801/UniProtKB:P0DP23, CALM2 NCBIGene:805/UniProtKB:P0DP24, CALM3 NCBIGene:808/UniProtKB:P0DP25), calcineurin (UMLS:C0054450; GO:0005955 calcineurin complex) is a heterodimeric phosphatase, and CaMK is a multi-member kinase family (CAMK1/2/4) with no single canonical gene CURIE. Entities: UMLS:C0054450 (Calcineurin, biolink:Protein in SRI Node Normalizer), GO:0019722 (calcium-mediated signaling, biolink:Pathway), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: claim-only multi-enzyme class-level finding. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, UniProtKB, Cellosaurus, PubChem, NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
