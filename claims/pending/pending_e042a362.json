@@ -13,23 +13,40 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "same_cohort: North West Regional Genetic Register, Manchester, UK (pop. 4.1M), extending follow-up of Evans et al. 2002 (PMID:12011145), Evans et al. 2011 (PMID:21694737), and Ingham et al. 2011 (PMID:21700447)"
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Within the strict North West England regional cohort of 1,059 individuals with NF1, the cumulative risk of developing a malignant peripheral nerve sheath tumor by age 70 years was 11.7% (95% CI 9.7–13.7%), with incidence estimates beyond age 70 influenced by a single case in a 77-year-old female among 34 patients living past age 70.",
   "claim_type": "clinical_outcome",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Within the strict regional population of 1059 individuals the cumulative risk of MPNST was 11.7% (95% CI 9.7–13.7%) by age 70 years (figure 1). The robustness of incidence beyond 70 years is influenced by a single case in a female aged 77 years in a population with only 34 patients living beyond 70 years.",
-  "notes": "Full text PMC3499223 (Results, 'NF1 MPNST lifetime risk'; Figure 1). North West Regional Genetic Register (Manchester, UK; pop. 4.1M), verified via North West Cancer Intelligence Service (NWCIS), follow-up censored 1 April 2010. Abstract Conclusion summarizes lifetime risk as 9–13%. Primary source cited as ref [76] by Carton et al. 2023 ERN GENTURIS guidelines (PMID:36684394, secondary lead pending_01dbd003). Erratum check: no ErratumIn on PMID:23036231."
+  "notes": "Full text PMC3499223 (Results, 'NF1 MPNST lifetime risk'; Figure 1). North West Regional Genetic Register (Manchester, UK; pop. 4.1M), verified via North West Cancer Intelligence Service (NWCIS), follow-up censored 1 April 2010. Abstract Conclusion summarizes lifetime risk as 9–13%. Primary source cited as ref [76] by Carton et al. 2023 ERN GENTURIS guidelines (PMID:36684394, secondary lead pending_01dbd003). Erratum check: no ErratumIn on PMID:23036231. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null per DESIGN.md A7 — actuarial cumulative MPNST risk by age 70 and post-70 incidence robustness in an NF1 cohort; no Disease->Disease or cumulative-risk predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c PloverDB check (2026-12-10): 0 direct edges for MONDO:0018975 <-> MONDO:0017827 (and 0 for MONDO:0018975 -> HP:0100697); gene-level context for Stan: NCBIGene:4763 -> MONDO:0017827 has 11 edges (9 biolink:gene_associated_with_condition, 2 biolink:related_to) across 99 unique PMIDs (PMID:23036231 not cited). Sources: SRI Node Normalizer v2.5.1 / Name Resolver v1.7.0 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10."
 }
