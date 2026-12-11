@@ -18,17 +18,39 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib (ARRY-142886, AZD6244)",
+    "subject_id": "CHEBI:90227",
+    "predicate": "INHIBITS",
+    "object": "MEK1 (MAP2K1)",
+    "object_id": "UniProtKB:Q02750"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q02750",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "construct": "ARRY-142886 (AZD6244) against purified MEK1",
   "assay": "purified MEK1 enzyme inhibition, IC50",
-  "notes": "Full text unavailable, extracted from abstract (AACR full text returned HTTP 403 (bot challenge, not bypassed)); evidence_strength capped at 3. Erratum check: PubMed has no ErratumIn or CommentsCorrections on this PMID. Seed-edge claim (issue 179, issue 218 step 4): selumetinib INHIBITS MEK. ARRY-142886 and AZD6244 are the names the paper uses for the compound now called selumetinib; that equivalence is not stated in the abstract, so it is for grounding (Otto). Organism of the purified MEK1 is not stated in the abstract."
+  "notes": "Full text unavailable, extracted from abstract (AACR full text returned HTTP 403 (bot challenge, not bypassed)); evidence_strength capped at 3. Erratum check: PubMed has no ErratumIn or CommentsCorrections on this PMID. Seed-edge claim (issue 179, issue 218 step 4): selumetinib INHIBITS MEK. ARRY-142886 and AZD6244 are the names the paper uses for the compound now called selumetinib; that equivalence is not stated in the abstract, so it is for grounding (Otto). Organism of the purified MEK1 is not stated in the abstract. | Otto 2026-12-11: ARRY-142886 and AZD6244 are earlier names of selumetinib: ChEBI lists both (ARRY-142886, AZD6244) as synonyms of CHEBI:90227 selumetinib (OLS4 ChEBI); the abstract itself does not state the equivalence. Species of the purified MEK1 is not stated in the abstract (PubMed MeSH Humans, Mice): the human reference entry UniProtKB:Q02750 is used and organism_id left empty. RTX-KG2 has affects edges between CHEBI:90227 and Q02750. Supports the seed edge selumetinib INHIBITS MEK."
 }
