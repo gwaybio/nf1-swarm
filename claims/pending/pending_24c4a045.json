@@ -17,12 +17,28 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +47,8 @@
   "knowledge_level": "statistical_association",
   "assay": "UPLC-tandem mass spectrometry whole-blood sirolimus assay (LLOQ 1.0 ng/mL) with iterative two-stage Bayesian population pharmacokinetic analysis (MW/Pharm v3.6)",
   "source_quote": "Age and body size (weight and BSA) were significantly associated with sirolimus clearance (r2 = 0.55, 0.65, and 0.67, respectively) (Figure 2).",
-  "notes": "Full text PMC3660960 XML (Ther Drug Monit 2013 Jun;35(3):332-337; NCT00634270, n=44 pediatric NF1 patients; covariate regression performed on initial 3 months of concentration-time data). Results (P18), Discussion (P22: BSA most highly correlated, r2=0.67), and Figure 2A/C/D. Strength 3 for full n=44 cohort. Erratum check: PubMed XML has ErratumIn PMID:26829601 (PMC4956590, DOI:10.1097/FTD.0000000000000275, Ther Drug Monit 2016 Apr;38(2):284), which revised three size-normalized rows of Table 2 (Clearance L/hr/70kg 0.17->23.7 [SD 6.7], L/hr/pop median wt 0.54->9.9 [SD 2.8], L/hr/1.85m2 6.4->21.9 [SD 5.4]) while leaving unscaled Clearance (L/hr: 11.8 +/- 4.6) and all three Therapeutic Dose rows unchanged. FLAG FOR ARCHIE: Abstract swaps the r2 values for total body weight and BSA (reporting 0.67 and 0.65, respectively), whereas Results (P18), Figure 2C/2D, and Discussion (P22) consistently report weight r2=0.65 and BSA r2=0.67."
+  "notes": "Full text PMC3660960 XML (Ther Drug Monit 2013 Jun;35(3):332-337; NCT00634270, n=44 pediatric NF1 patients; covariate regression performed on initial 3 months of concentration-time data). Results (P18), Discussion (P22: BSA most highly correlated, r2=0.67), and Figure 2A/C/D. Strength 3 for full n=44 cohort. Erratum check: PubMed XML has ErratumIn PMID:26829601 (PMC4956590, DOI:10.1097/FTD.0000000000000275, Ther Drug Monit 2016 Apr;38(2):284), which revised three size-normalized rows of Table 2 (Clearance L/hr/70kg 0.17->23.7 [SD 6.7], L/hr/pop median wt 0.54->9.9 [SD 2.8], L/hr/1.85m2 6.4->21.9 [SD 5.4]) while leaving unscaled Clearance (L/hr: 11.8 +/- 4.6) and all three Therapeutic Dose rows unchanged. FLAG FOR ARCHIE: Abstract swaps the r2 values for total body weight and BSA (reporting 0.67 and 0.65, respectively), whereas Results (P18), Figure 2C/2D, and Discussion (P22) consistently report weight r2=0.65 and BSA r2=0.67. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7) — pharmacokinetic covariate associations (age, total body weight, and BSA vs unscaled sirolimus clearance) have no faithful Biolink predicate in edge_constraints.yaml. Entities: CHEBI:9168 (Sirolimus), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood; exact synonym 'whole blood'), assay_id=OBI:0003930 (liquid chromatography-tandem mass spectrometry assay; covers UPLC-MS/MS bioassay component of PK analysis); ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (2026-12-11): 1 edge for CHEBI:9168 biolink:in_clinical_trials_for MONDO:0018975 (n_sources=2; PMID:23666574 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (ChEBI 258, MONDO 2026-12-01, UBERON 2026-11-05, NCBITaxon 2026-11-09, OBI 2026-11-03, ECO 2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178",
+  "assay_id": "OBI:0003930"
 }
