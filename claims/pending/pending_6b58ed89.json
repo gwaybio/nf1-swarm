@@ -18,17 +18,40 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis-Noonan syndrome",
+    "object_id": "MONDO:0011035"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "assay": "mutation screening of the entire NF1 coding sequence",
-  "notes": "Full text unavailable, extracted from abstract (Am J Hum Genet 2005 Dec;77(6):1092-1101; Epub 2005-10-26; PMID:16380919; DOI:10.1086/498454; PMC1285166 is an Elsevier back-issue with publisher XML download disabled [pmc-prop-open-access=no]; PaperFetcher PMC XML/OAI-PMH returned no body; Europe PMC fullTextXML returned HTTP 500 and PDF returned HTTP 403; PMC web HTML is gated by Google reCAPTCHA; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Cohort: 17 unrelated clinically well-characterized NFNS subjects."
+  "notes": "Full text unavailable, extracted from abstract (Am J Hum Genet 2005 Dec;77(6):1092-1101; Epub 2005-10-26; PMID:16380919; DOI:10.1086/498454; PMC1285166 is an Elsevier back-issue with publisher XML download disabled [pmc-prop-open-access=no]; PaperFetcher PMC XML/OAI-PMH returned no body; Europe PMC fullTextXML returned HTTP 500 and PDF returned HTTP 403; PMC web HTML is gated by Google reCAPTCHA; no local PDF in literature/paywalled_pdfs; evidence_strength capped at 3 per abstract-only rule). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Cohort: 17 unrelated clinically well-characterized NFNS subjects. | Grounded by Otto (2026-12-11): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0011035 (neurofibromatosis-Noonan syndrome; MONDO xrefs OMIM:601321, DOID:0111683, Orphanet:638); gene-level predicate used rather than CAUSES which requires a Mutation CURIE. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (abstract states generic 'mutation screening of the entire NF1 coding sequence' without specifying technique; no matching OBI term); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 <-> MONDO:0011035 (Babel 2026jul22 does not conflate MONDO:0011035 with DOID:0111683/OMIM:601321); via OMIM:601321 (DOID:0111683), NCBIGene:4763 <-> OMIM:601321 has 4 edges across 23 PMIDs (2 biolink:gene_associated_with_condition, 1 biolink:causes [n_sources=2, explicitly citing PMID:16380919], 1 biolink:close_match). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), HGNC REST API (HGNC:7765, HGNC:9644), UniProtKB REST API (P21359, rev 2026-11-04), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
