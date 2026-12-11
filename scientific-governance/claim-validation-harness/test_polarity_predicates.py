@@ -256,13 +256,17 @@ def test_whole_corpus_still_has_zero_failures_and_the_expected_counts(tmp_path):
     assert failures == []
 
 
-def test_no_existing_claim_carries_result_polarity_yet():
-    """Documents the baseline: the two held negative claims are ungrounded (semantic_triple null)."""
-    for f in (REPO / "claims").glob("*/*.json"):
-        t = json.loads(f.read_text()).get("semantic_triple")
-        assert not (t and "result_polarity" in t), f.name
-    for pid in ("pending_057165c4", "pending_410bfca1"):
-        assert load(f"claims/pending/{pid}.json")["semantic_triple"] is None
+def test_any_claim_carrying_result_polarity_uses_valid_schema_enum():
+    """Every corpus claim carrying result_polarity uses a valid schema enum value."""
+    allowed = set(SCHEMA["properties"]["semantic_triple"]["properties"]["result_polarity"]["enum"])
+    assert allowed
+    for f in sorted((REPO / "claims").glob("*/*.json")):
+        claim = json.loads(f.read_text())
+        triple = claim.get("semantic_triple")
+        if triple and "result_polarity" in triple:
+            val = triple["result_polarity"]
+            assert isinstance(val, str) and val in allowed, (f.name, val)
+            assert cv.claim_polarity(claim) == val, f.name
 
 
 def test_the_totals_line_is_still_last(capsys):
