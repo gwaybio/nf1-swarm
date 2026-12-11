@@ -1,0 +1,93 @@
+# PR-Agent configuration for gwaybio/nf1-swarm (MIT, BYOK, strictly on-demand)
+#
+# Model selection is intentionally left to .github/workflows/pr-agent.yml so the
+# workflow automatically uses whichever repository secret is configured
+# (GEMINI_API_KEY or ANTHROPIC_API_KEY). Set config.model here only if you want
+# to pin a specific model explicitly.
+
+[config]
+output_run_details = true
+publish_output_progress = false
+verbosity_level = 0
+
+[github_action_config]
+# Strictly on-demand: never auto-review on PR open, reopen, ready_for_review, or push.
+# Labeling a same-repo PR with `review` runs /review only; manual /review, /improve,
+# /describe, and /ask PR comments from OWNER/MEMBER/COLLABORATOR are also supported.
+pr_actions = ["labeled"]
+auto_review = true
+auto_describe = false
+auto_improve = false
+handle_push_trigger = false
+
+[pr_reviewer]
+require_score_review = false
+require_tests_review = true
+require_estimate_effort_to_review = true
+require_security_review = true
+require_can_be_split_review = false
+require_ticket_analysis_review = true
+inline_key_issues = true
+persistent_comment = true
+persistent_finding_state = true
+show_previous_findings_summary = true
+num_max_findings = 6
+min_finding_confidence = 7
+enable_help_text = false
+enable_review_labels_security = false
+enable_review_labels_effort = false
+
+sensitive_paths = [
+  ".github/workflows/**",
+  ".github/CODEOWNERS",
+  ".pr_agent.toml",
+  "AGENTS.md",
+  ".agents/**",
+  ".hermes/**",
+  "claims/schema.json",
+  "scientific-governance/scientific-claim-rules/**",
+  "scientific-governance/claim-validation-harness/**",
+  "scientific-governance/approved-graph-snapshots/**",
+  "scripts/refuse_main_push.sh",
+  "scripts/enforce_coauthor.sh",
+  "pyproject.toml",
+  "uv.lock",
+]
+
+extra_instructions = """\
+Focus on real bugs, security risks, and nf1-swarm invariant drift. Skip stylistic nitpicks.
+
+Check these nf1-swarm repository invariants whenever relevant:
+1. Three PR categories (see AGENTS.md and .github/CODEOWNERS):
+   - Category 1 (Agent Harness, PR required): AGENTS.md, .agents/, .hermes/ (skills under .hermes/agentic_harness/skills/ have no CODEOWNERS owner).
+   - Category 2 (Scientific Governance, PR required): scientific-governance/scientific-claim-rules/, scientific-governance/claim-validation-harness/, scientific-governance/approved-graph-snapshots/, claims/schema.json, .github/CODEOWNERS.
+   - Category 3 (Everything else): claims, graph scripts, CI, docs, seeds, tests.
+2. Cross-file synchronization: when a PR edits rules, guards, or schemas, verify AGENTS.md, .github/CODEOWNERS, scripts/refuse_main_push.sh, scientific-governance/scientific-claim-rules/claim_contract.yaml, claims/schema.json, claim_validator.py, and corresponding tests stay in sync.
+3. Python environment: all repo commands and CI steps must use `uv run python` or `uv run pytest`, never bare `python3`, private venvs, or `pip install`.
+4. Git worktree and bot identity hygiene: scripts/docs must never instruct agents to edit/pull in the shared checkout, run `git config user.name` or `user.email`, pass `--no-verify`, or force-push to `main`.
+5. No user or agent tagging: generated GitHub comments, workflow YAML comments, and scripts must not emit at-mentions (tagging handles sends email).
+6. Secrets hygiene: `NEO4J_PASSWORD` and API keys must only come from environment variables or GitHub secrets—never hardcoded and never given a fallback default value.
+"""
+
+[pr_code_suggestions]
+committable_code_suggestions = false
+extra_instructions = """\
+Only suggest concrete bug fixes, security fixes, or invariant-enforcement improvements.
+Skip formatting/style nitpicks, and never include at-mention handles in suggestions.
+"""
+
+[pr_description]
+publish_labels = false
+generate_ai_title = false
+add_original_user_description = true
+enable_help_text = false
+enable_help_comment = false
+
+[pr_questions]
+enable_help_text = false
+
+[ignore]
+glob = [
+  "uv.lock",
+  "claims/provenance.csv",
+]

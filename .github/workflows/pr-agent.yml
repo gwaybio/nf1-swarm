@@ -1,0 +1,102 @@
+name: PR Agent (On-Demand)
+
+# Strictly on-demand PR review via The-PR-Agent/pr-agent (MIT, BYOK).
+# Does NOT run automatically on PR open, reopen, ready_for_review, or push.
+#
+# How to trigger on a pull request:
+#   1. Post a PR comment starting with /review, /improve, /describe, or /ask
+#      (restricted to OWNER, MEMBER, or COLLABORATOR on this public repo).
+#   2. Apply the `review` label to a same-repo PR (runs /review only).
+#      Note: the `review` label already exists on GitHub for literature review
+#      issues; `pull_request: [labeled]` only fires on pull requests, never issues.
+#
+# Required repository secret (Settings -> Secrets and variables -> Actions):
+#   Add EITHER ONE of:
+#     - GEMINI_API_KEY     (Google AI Studio; uses gemini/gemini-3.5-pro, fallback gemini/gemini-3.8-flash)
+#     - ANTHROPIC_API_KEY  (Anthropic Console; uses anthropic/claude-sonnet-4-6, fallback anthropic/claude-haiku-4-5-20251001)
+#   If both are set, GEMINI_API_KEY is preferred.
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: pr-agent-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  pr_agent:
+    name: On-demand PR-Agent review
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: >-
+      github.event.sender.type != 'Bot' && (
+        (
+          github.event_name == 'issue_comment' &&
+          github.event.issue.pull_request &&
+          (
+            github.event.comment.author_association == 'OWNER' ||
+            github.event.comment.author_association == 'MEMBER' ||
+            github.event.comment.author_association == 'COLLABORATOR'
+          ) &&
+          (
+            startsWith(github.event.comment.body, '/review') ||
+            startsWith(github.event.comment.body, '/improve') ||
+            startsWith(github.event.comment.body, '/describe') ||
+            startsWith(github.event.comment.body, '/ask')
+          )
+        ) ||
+        (
+          github.event_name == 'pull_request' &&
+          github.event.label.name == 'review' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        )
+      )
+
+    steps:
+      - name: Select LLM provider from repository secrets
+        id: provider
+        env:
+          HAS_GEMINI: ${{ secrets.GEMINI_API_KEY != '' }}
+          HAS_ANTHROPIC: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          set -euo pipefail
+          if [ "$HAS_GEMINI" = "true" ]; then
+            echo "provider=gemini" >> "$GITHUB_OUTPUT"
+            echo "model=gemini/gemini-3.5-pro" >> "$GITHUB_OUTPUT"
+            echo 'fallback=["gemini/gemini-3.8-flash"]' >> "$GITHUB_OUTPUT"
+            echo "Using Google AI Studio provider (GEMINI_API_KEY)"
+          elif [ "$HAS_ANTHROPIC" = "true" ]; then
+            echo "provider=anthropic" >> "$GITHUB_OUTPUT"
+            echo "model=anthropic/claude-sonnet-4-6" >> "$GITHUB_OUTPUT"
+            echo 'fallback=["anthropic/claude-haiku-4-5-20251001"]' >> "$GITHUB_OUTPUT"
+            echo "Using Anthropic provider (ANTHROPIC_API_KEY)"
+          else
+            echo "::error::Neither GEMINI_API_KEY nor ANTHROPIC_API_KEY is set. Add one in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Run PR-Agent
+        id: pragent
+        # Pinned to The-PR-Agent/pr-agent release v0.51.0
+        uses: The-PR-Agent/pr-agent@e34269a5faca6de7c5ef29b0a8eee417ee3019d0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          config.model: ${{ steps.provider.outputs.model }}
+          config.fallback_models: ${{ steps.provider.outputs.fallback }}
+          GOOGLE_AI_STUDIO.GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC.KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_action_config.pr_actions: '["labeled"]'
+          github_action_config.auto_review: "true"
+          github_action_config.auto_describe: "false"
+          github_action_config.auto_improve: "false"
+          github_action_config.handle_push_trigger: "false"

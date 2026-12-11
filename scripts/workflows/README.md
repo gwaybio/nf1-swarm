@@ -87,3 +87,35 @@ First unattended smoke test (`run_id: 20261210T193840Z_ed24bd`, `68b5377 -> 8295
   - Worktrees created by `scripts/new_worktree.sh` use `--no-track`, so `git branch -d` checks the shared checkout's `HEAD` (which lags `origin/main` between 5-minute sync-cron runs). `push-worktree --remove` verifies `git merge-base --is-ancestor <branch> origin/main` before deleting the local branch, leaving **0 leftover worktrees**.
 - **Keep orchestration in code, not chat:**
   - Running 100 papers through a single conversational Graude chat accumulates 300+ tool turns and degrades context quality; keeping the outer loop in `run_workflow` keeps every stage fresh and deterministic.
+
+---
+
+## PR Review (`scripts/workflows/review_pr.py` + PR-Agent)
+
+Two complementary, strictly on-demand PR review paths replace CodeRabbit (#177; zero automatic runs on PR open or push):
+
+### Option A — On-demand GitHub Action (`The-PR-Agent/pr-agent`)
+
+Configured in `.pr_agent.toml` and `.github/workflows/pr-agent.yml` (MIT, BYOK via either `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` in GitHub Repository Secrets):
+
+- **Comment trigger:** Post a comment on any PR starting with `/review`, `/improve`, `/describe`, or `/ask <question>` (restricted to `OWNER`, `MEMBER`, or `COLLABORATOR`).
+- **Label trigger:** Add the `review` label to a same-repo PR (runs `/review` only; fork PRs are ignored, and `pull_request: [labeled]` never fires on `[DIRK]` literature issues).
+
+### Option B — Local full-repo Antigravity (`agy`) PR reviewer
+
+Reviews PRs opened by **either Hermes or Antigravity** with full local repo context, strictly read-only, posting native GitHub inline review threads (`event: "COMMENT"` only — never approves or merges, strictly rejects `@`-handles, and routes any outside-diff findings into the review summary body).
+
+- **One-line manual trigger in Antigravity chat (or `agy` CLI):**
+  > Run `scripts/workflows/review_pr.py` via `run_workflow` with `pr=<N>`, `post=True`, `dry_run=False`.
+
+  *(Set `dry_run=True` or `post=False` to inspect the validated review payload without posting to GitHub.)*
+
+- **Standalone CLI (`scripts/review_pr.py`):**
+
+  ```bash
+  # Fetch PR metadata, category classification, cross-check files, and diff
+  uv run python scripts/review_pr.py fetch --pr 190 --format markdown
+
+  # Validate a structured review JSON against the PR diff without posting
+  uv run python scripts/review_pr.py post --pr 190 --review-json review.json --dry-run
+  ```
