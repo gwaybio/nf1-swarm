@@ -18,17 +18,39 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004302",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002311",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text from PMC3235042 XML (NIHMS332873 author manuscript; Pediatr Phys Ther 2010 Winter;22(4):344-348; DOI:10.1097/PEP.0b013e3181f9dbc8). source_date=2010-11-12 uses PubMed/Entrez date because print PubDate (2010 Winter) has no month or day and no electronic ArticleDate (DESIGN.md A3). Erratum check on PubMed XML (verified 2026-12-11): no ErratumIn on PMID:21068634 (only CommentIn PMID:21110470). Single-center cross-sectional clinical study (University of Utah NF1 Clinic / CTF Utah support group; evaluated at Shriners Hospitals for Children Salt Lake City Movement Analysis Lab): N=26 children with NF1 fulfilling NIH clinical diagnostic criteria (13M, 13F; ages 4-15 y, mean 8.25 +/- 3.25 y; excluded visual impairment, orthopedic procedure within 6 months, tibial dysplasia, age <4 y) compared against BOT-2 age- and sex-matched normative scores (N=1,520). Strength 2 reflects small single-center sample (N=26), potential volunteer/parental-concern ascertainment bias noted by authors, norm-only comparator without concurrent controls, and internal NIHMS manuscript reporting discrepancies. Results para 2, Table 2, Table 3. Table 2 & Table 3 composite mean z-scores (SD; one-tailed p): Total Motor -1.62 (0.85; p=.05), Strength and agility -1.48 (0.93; p=.07), Body coordination -1.37 (0.88; p=.09), Manual coordination -0.95 (1.03; p=.18), Fine manual control -0.93 (0.78; p=.18). FLAG FOR ARCHIE: (1) Results prose misquotes Table 3 by shifting one column ('strength and agility mean composite z score was the lowest (-1.62) followed by body coordination mean composite z score (-1.48)'), whereas Tables 2 and 3 assign -1.62 to Total Motor, -1.48 to Strength and agility, and -1.37 to Body coordination (shifted prose sentence was not extracted as a standalone claim); (2) averaging the 26 individual Total Motor Composite z-scores printed in Table 3 gives -1.565 (SD 0.832) rather than the printed summary -1.62 (SD 0.85); (3) Table 2 appears to look up the group mean z-score directly in a one-tailed z-table (alpha=.05) rather than dividing by standard error of the mean.",
+  "notes": "Full text from PMC3235042 XML (NIHMS332873 author manuscript; Pediatr Phys Ther 2010 Winter;22(4):344-348; DOI:10.1097/PEP.0b013e3181f9dbc8). source_date=2010-11-12 uses PubMed/Entrez date because print PubDate (2010 Winter) has no month or day and no electronic ArticleDate (DESIGN.md A3). Erratum check on PubMed XML (verified 2026-12-11): no ErratumIn on PMID:21068634 (only CommentIn PMID:21110470). Single-center cross-sectional clinical study (University of Utah NF1 Clinic / CTF Utah support group; evaluated at Shriners Hospitals for Children Salt Lake City Movement Analysis Lab): N=26 children with NF1 fulfilling NIH clinical diagnostic criteria (13M, 13F; ages 4-15 y, mean 8.25 +/- 3.25 y; excluded visual impairment, orthopedic procedure within 6 months, tibial dysplasia, age <4 y) compared against BOT-2 age- and sex-matched normative scores (N=1,520). Strength 2 reflects small single-center sample (N=26), potential volunteer/parental-concern ascertainment bias noted by authors, norm-only comparator without concurrent controls, and internal NIHMS manuscript reporting discrepancies. Results para 2, Table 2, Table 3. Table 2 & Table 3 composite mean z-scores (SD; one-tailed p): Total Motor -1.62 (0.85; p=.05), Strength and agility -1.48 (0.93; p=.07), Body coordination -1.37 (0.88; p=.09), Manual coordination -0.95 (1.03; p=.18), Fine manual control -0.93 (0.78; p=.18). FLAG FOR ARCHIE: (1) Results prose misquotes Table 3 by shifting one column ('strength and agility mean composite z score was the lowest (-1.62) followed by body coordination mean composite z score (-1.48)'), whereas Tables 2 and 3 assign -1.62 to Total Motor, -1.48 to Strength and agility, and -1.37 to Body coordination (shifted prose sentence was not extracted as a standalone claim); (2) averaging the 26 individual Total Motor Composite z-scores printed in Table 3 gives -1.565 (SD 0.832) rather than the printed summary -1.62 (SD 0.85); (3) Table 2 appears to look up the group mean z-score directly in a one-tailed z-table (alpha=.05) rather than dividing by standard error of the mean. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative standardized motor function outcome on BOT-2 Total Motor Composite [mean z = -1.62, p < 0.05] spanning fine motor, gross motor, coordination, balance, agility, and strength with no 1:1 HPO term or Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0004302 (Functional motor deficit), HP:0002311 (Incoordination; synonym 'Poor motor coordination'). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (no exact OBI term for BOT-2; nearest broad parent OBI:0003501 functional assessment of individual), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c: 0 direct edges for MONDO:0018975 (or OMIM:162200/DOID:0111253) -> HP:0004302 or HP:0002311 (PMID:21068634 not in RTX-KG2c). Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
-  "assay": "Bruininks-Oseretsky Test of Motor Proficiency, Second Edition (BOT 2)"
+  "assay": "Bruininks-Oseretsky Test of Motor Proficiency, Second Edition (BOT 2)",
+  "organism_id": "NCBITaxon:9606"
 }
