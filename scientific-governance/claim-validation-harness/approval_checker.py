@@ -28,9 +28,14 @@ APPROVED_DIR = REPO_ROOT / "scientific-governance" / "approved-graph-snapshots"
 
 
 def get_driver():
+    uri, password = os.environ.get("NEO4J_URI"), os.environ.get("NEO4J_PASSWORD")
+    if not uri or not password:
+        missing = " and ".join(v for v, x in (("NEO4J_URI", uri), ("NEO4J_PASSWORD", password)) if not x)
+        print(f"WARNING: {missing} not set in the environment (no default): not connecting.", file=sys.stderr)
+        return None
     try:
         from neo4j import GraphDatabase
-        return GraphDatabase.driver("bolt://localhost:7687", auth=("neo4j", os.environ.get("NEO4J_PASSWORD", "nf1swarm")))
+        return GraphDatabase.driver(uri, auth=("neo4j", password))
     except Exception as e:
         print(f"WARNING: Neo4j unavailable: {e}")
         return None
