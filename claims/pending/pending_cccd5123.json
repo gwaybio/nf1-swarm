@@ -7,9 +7,26 @@
   "source_date": "1989-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Lisch nodules",
+    "object_id": "HP:0009737"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +43,17 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "tissue": "iris",
   "assay": "portable slit lamp examination",
-  "notes": "Full text read from PMC1015741 scanned page images (p. 715, Table 2; n=122). Table 2 Lisch nodule prevalence by age: 0-10y 79%, 11-20y 85%, 21-30y 90%, 31-40y 96%, 41-50y 88%, 51-60y 100%, 61-70y 88%, 71-85y 100%."
+  "notes": "Full text read from PMC1015741 scanned page images (p. 715, Table 2; n=122). Table 2 Lisch nodule prevalence by age: 0-10y 79%, 11-20y 85%, 21-30y 90%, 31-40y 96%, 41-50y 88%, 51-60y 100%, 61-70y 88%, 71-85y 100%. | Grounded by Otto on 2026-12-10: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0009737 (Lisch nodules; canonical SRI NN biolink:PhenotypicFeature; 104/122 [85%] overall, 71/76 [93%] >20y; matches C0021). Additional entities in unaffected-relative specificity clause: HP:0000957 (Cafe-au-lait spot) and HP:0001067 (Neurofibroma), omitted from related_nodes to keep triple endpoints strict. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001769 (iris), assay_id left null (no OBI term for slit lamp examination), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0009737; gene-level NCBIGene:4763 -> HP:0009737 has 1 biolink:gene_associated_with_condition edge (0 PMIDs; PMID:2511319 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001769"
 }

@@ -7,9 +7,26 @@
   "source_date": "1989-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +43,18 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "tissue": "skin",
   "assay": "clinical dermatological examination",
-  "notes": "Full text read from PMC1015741 scanned page images (p. 714, Table 2, Fig 2; n=155). Table 2 proportion with >=1 cutaneous neurofibroma: 0-10y 10% (1-10 lesions), 11-20y 57%, 21-30y 100%, and 100% in all older decades."
+  "notes": "Full text read from PMC1015741 scanned page images (p. 714, Table 2, Fig 2; n=155). Table 2 proportion with >=1 cutaneous neurofibroma: 0-10y 10% (1-10 lesions), 11-20y 57%, 21-30y 100%, and 100% in all older decades. | Grounded by Otto on 2026-12-10: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0001067 (Neurofibroma; defined in HPO as benign peripheral nerve sheath tumor appearing as a skin-colored papule or small subcutaneous nodule — HPO has no separate 'Cutaneous neurofibroma' term; SRI NN clique leader MONDO:0016755 retained as HP:0001067 Phenotype to satisfy HAS_PHENOTYPE range, per C0484 precedent). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay_id=OBI:0002441 (physical examination of an organism), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0018975 -> HP:0001067/MONDO:0016755 has 5 ontological mapping edges (exact_match/close_match/subclass_of, 0 PMIDs, no biolink:has_phenotype); gene-level NCBIGene:4763 -> HP:0001067/MONDO:0016755 has 31 edges (15 biolink:gene_associated_with_condition, 11 affects, 3 related_to, 1 has_part, 1 biomarker_for) across 130 unique PMIDs (PMID:2511319 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097",
+  "assay_id": "OBI:0002441"
 }

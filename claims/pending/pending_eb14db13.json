@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +47,17 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "tissue": "iris",
   "assay": "portable slit lamp examination",
-  "notes": "Full text read from PMC1015741 scanned page images (p. 715, Fig 2; n=122 evaluated for Lisch nodules)."
+  "notes": "Full text read from PMC1015741 scanned page images (p. 715, Fig 2; n=122 evaluated for Lisch nodules). | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — relative natural-history age-of-onset ordering across 3 hallmark NF1 features [CAL spots -> iris Lisch nodules -> cutaneous neurofibromas; youngest Lisch nodules at age 3y]; no Biolink predicate captures multi-phenotype onset ordering; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0009737 (Lisch nodules), HP:0000957 (Cafe-au-lait spot), HP:0001067 (Neurofibroma; HPO has no separate 'Cutaneous neurofibroma' term). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001769 (iris), assay_id left null (no OBI term for slit lamp examination), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct biolink:has_phenotype edges from MONDO:0018975; gene-level NCBIGene:4763 has 1 gene_associated_with_condition edge to HP:0009737 (0 PMIDs), 2 to HP:0000957 (1 PMID), and 31 edges (15 gene_associated_with_condition, 130 PMIDs) to HP:0001067/MONDO:0016755 (PMID:2511319 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001769"
 }
