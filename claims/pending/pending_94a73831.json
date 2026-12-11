@@ -9,9 +9,31 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "breast cancer",
+    "object_id": "MONDO:0007254"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "curation_history": [
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "Genomic qPCR analysis detected Nf1 deletions in 59 of 60 Mcm4Chaos3/Chaos3 mouse mammary tumors, with 51.6% appearing homozygous and 46.6% heterozygous.",
@@ -32,5 +59,9 @@
   "genotype": "Mcm4Chaos3/Chaos3",
   "assay": "quantitative PCR (qPCR)",
   "independence_flags": [],
-  "notes": "Full text PMC3454871 (Results; Table 3; Table S4). qPCR deletion call thresholds vs C3H wild-type DNA: heterozygous 15-80%, homozygous <15% at either Nf1 5' or Omg (intron near Nf1 3' end). Paper truncates percentages (31/60 = 51.67%, 28/60 = 46.67%, total 59/60 = 98.33%). Erratum check: no ErratumIn on PMID:22851646."
+  "notes": "Full text PMC3454871 (Results; Table 3; Table S4). qPCR deletion call thresholds vs C3H wild-type DNA: heterozygous 15-80%, homozygous <15% at either Nf1 5' or Omg (intron near Nf1 3' end). Paper truncates percentages (31/60 = 51.67%, 28/60 = 46.67%, total 59/60 = 98.33%). Erratum check: no ErratumIn on PMID:22851646. | Grounded by Otto on 2026-12-10: semantic_triple NCBIGene:18015 (mouse Nf1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0007254 (breast cancer; MONDO synonym 'mammary tumor'; animal-specific term MONDO:0025483 'mammary neoplasms, animal' noted for reference) \u2014 recurrent somatic Nf1 deletions detected in 59/60 Chaos3 mouse mammary tumors. HP:0003002 (Breast carcinoma) included in related_nodes for genetic_association Phenotype coverage. Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001911 (mammary gland), genotype_id=MGI:3696791 (Mcm4<chaos3>; homozygosity kept in genotype text), assay_id=OBI:0000893 (real time polymerase chain reaction assay), evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c check: 0 edges for NCBIGene:18015 -> MONDO:0007254 or MONDO:0025483 (human ortholog NCBIGene:4763 -> MONDO:0007254 has 10 biolink:gene_associated_with_condition edges + 1 biolink:related_to edge across 131 unique PMIDs, PMID:22851646 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (accessed 2026-12-10; local bmt Biolink v4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-07-10); HGNC REST API, UniProtKB REST API, NCBI Gene/Taxonomy, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001911",
+  "genotype_id": "MGI:3696791",
+  "assay_id": "OBI:0000893"
 }

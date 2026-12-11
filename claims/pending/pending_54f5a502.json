@@ -11,7 +11,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18377",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:78889",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16706",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "curation_history": [
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Mcm4Chaos3/Chaos3 mice, chromosome 11 deletions with nested breakpoints defining a commonly deleted region encompassing Nf1, Omg, Wsb1, and Ksr1 occur in Chaos3 mammary tumors but not in MMTV-Neu mammary tumors or Chaos3 nonmammary tumors.",
@@ -32,5 +68,9 @@
   "genotype": "Mcm4Chaos3/Chaos3",
   "assay": "array comparative genomic hybridization (aCGH)",
   "independence_flags": [],
-  "notes": "Full text PMC3454871 (Results, Nf1 is deleted in nearly all Chaos3 mammary tumors and a high proportion of human breast cancers; Table 1; Figure 3A-B). Examined 9 Chaos3 mammary tumors (8 primary tumors + cell line 2044B; 7/9 detected by aCGH and 2/9 [16168, 12352] confirmed by qPCR), 3 Chaos3 nonmammary tumors (0/3 deleted), and 2 MMTV-Neu mammary tumors (0/2 deleted). Erratum check: no ErratumIn on PMID:22851646."
+  "notes": "Full text PMC3454871 (Results, Nf1 is deleted in nearly all Chaos3 mammary tumors and a high proportion of human breast cancers; Table 1; Figure 3A-B). Examined 9 Chaos3 mammary tumors (8 primary tumors + cell line 2044B; 7/9 detected by aCGH and 2/9 [16168, 12352] confirmed by qPCR), 3 Chaos3 nonmammary tumors (0/3 deleted), and 2 MMTV-Neu mammary tumors (0/2 deleted). Erratum check: no ErratumIn on PMID:22851646. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null \u2014 multi-gene chr 11 commonly deleted region [Nf1, Omg, Wsb1, Ksr1] with comparative tumor-type/model specificity [Chaos3 mammary vs MMTV-Neu mammary and Chaos3 nonmammary]; cannot be collapsed into a single Biolink triple, DESIGN.md A7). Entities: NCBIGene:18015 (mouse Nf1), NCBIGene:18377 (mouse Omg), NCBIGene:78889 (mouse Wsb1), NCBIGene:16706 (mouse Ksr1), MONDO:0007254 (breast cancer; MONDO synonym 'mammary tumor'; animal-specific MeSH-mapped term MONDO:0025483 'mammary neoplasms, animal' noted for reference), HP:0003002 (Breast carcinoma; satisfies genetic_association Phenotype coverage). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001911 (mammary gland), genotype_id=MGI:3696791 (Mcm4<chaos3>; homozygosity kept in genotype text), assay_id=OBI:0001393 (comparative genomic hybridization by array assay), evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c check: 0 edges for NCBIGene:18015 -> MONDO:0007254 or MONDO:0025483 (human ortholog NCBIGene:4763 -> MONDO:0007254 has 10 biolink:gene_associated_with_condition edges + 1 biolink:related_to edge across 131 unique PMIDs, PMID:22851646 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (accessed 2026-12-10; local bmt Biolink v4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-07-10); HGNC REST API, UniProtKB REST API, NCBI Gene/Taxonomy, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001911",
+  "genotype_id": "MGI:3696791",
+  "assay_id": "OBI:0001393"
 }

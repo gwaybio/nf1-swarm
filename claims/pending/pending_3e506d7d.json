@@ -9,9 +9,26 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "curation_history": [
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "Mcm4Chaos3/Chaos3 mouse mammary tumor cells harboring Nf1 deletions exhibit dramatically elevated levels of activated RAS.",
@@ -32,5 +54,8 @@
   "genotype": "Mcm4Chaos3/Chaos3",
   "assay": "active RAS pull-down and Western blot",
   "independence_flags": [],
-  "notes": "Full text PMC3454871 (Results, Chaos3 mammary tumors have hyperactivated RAS; Figure 4A). Figure 4A caption confirms NF1 protein presence is inversely correlated with activated (GTP-bound) RAS across Chaos3 tumors (homozygously deleted mammary tumors vs Nf1-intact bone tumor and mammary tumor 22418). Erratum check: no ErratumIn on PMID:22851646."
+  "notes": "Full text PMC3454871 (Results, Chaos3 mammary tumors have hyperactivated RAS; Figure 4A). Figure 4A caption confirms NF1 protein presence is inversely correlated with activated (GTP-bound) RAS across Chaos3 tumors (homozygously deleted mammary tumors vs Nf1-intact bone tumor and mammary tumor 22418). Erratum check: no ErratumIn on PMID:22851646. | Grounded by Otto on 2026-12-10: semantic_triple UniProtKB:Q04690 (NF1_MOUSE neurofibromin; mouse gene NCBIGene:18015, human ortholog UniProtKB:P21359 / NCBIGene:4763 HGNC:7765) INHIBITS GO:0007265 (Ras protein signal transduction; SRI Node Normalizer biolink:Pathway \u2014 species-neutral representation of pan-activated GTP-bound RAS hyperactivation upon Nf1 deletion without over-specifying a single RAS isoform; matches C0260-C0262 mouse pathway_interaction precedent); disease context MONDO:0007254 (breast cancer / mammary tumor). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001911 (mammary gland), genotype_id=MGI:3696791 (Mcm4<chaos3>); assay_id left unset for composite 'active RAS pull-down and Western blot'; evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c check: 0 edges for UniProtKB:Q04690 -> GO:0007265 (human ortholog UniProtKB:P21359 / NCBIGene:4763 -> GO:0007265 has 2 edges: biolink:related_to and biolink:has_participant, n_sources=2 each). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (accessed 2026-12-10; local bmt Biolink v4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-07-10); HGNC REST API, UniProtKB REST API, NCBI Gene/Taxonomy, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001911",
+  "genotype_id": "MGI:3696791"
 }

@@ -9,9 +9,31 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "breast cancer",
+    "object_id": "MONDO:0007254"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "curation_history": [
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "claim_text": "In TCGA human breast cancer datasets, 27.7% of breast tumors harbor NF1 deletions or mutations, most of which are heterozygous.",
@@ -32,5 +59,7 @@
   "independence_flags": [
     "dataset: TCGA breast cancer (n=511, 2010/May 2012 TCGA cBioPortal release); overlaps Uusitalo et al. 2017 (PMID:27931045) TCGA breast cancer analysis (C0111-C0115)"
   ],
-  "notes": "Full text PMC3454871 (Results; Figure 5A; Methods, Array comparative genomic hybridization). Figure 5A analyzes 511 human breast tumors from publicly available TCGA data (2010 update / May 2012 cBioPortal). Methods note that genes between NOS2 and NF1 on chr17 are also hemizygously deleted at rates similar to NF1 in cBioPortal data. Erratum check: no ErratumIn on PMID:22851646."
+  "notes": "Full text PMC3454871 (Results; Figure 5A; Methods, Array comparative genomic hybridization). Figure 5A analyzes 511 human breast tumors from publicly available TCGA data (2010 update / May 2012 cBioPortal). Methods note that genes between NOS2 and NF1 on chr17 are also hemizygously deleted at rates similar to NF1 in cBioPortal data. Erratum check: no ErratumIn on PMID:22851646. | Grounded by Otto on 2026-12-10: semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0007254 (breast cancer; matches C0111 TCGA breast cancer grounding). HP:0003002 (Breast carcinoma) included in related_nodes for genetic_association Phenotype coverage. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: CORROBORATED \u2014 NCBIGene:4763 -> MONDO:0007254 has 10 biolink:gene_associated_with_condition edges + 1 biolink:related_to edge (n_sources=2 each, 131 unique PMIDs incl. 27231557, 33318517, 32091585, 33868231, 28893231; PMID:22851646 not cited). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (accessed 2026-12-10; local bmt Biolink v4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-07-10); HGNC REST API, UniProtKB REST API, NCBI Gene/Taxonomy, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000310"
 }
