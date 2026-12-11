@@ -51,13 +51,13 @@ This query is impossible with ABOUT edges. Typed edges are what make inference p
 ## Stan's aggregation query (typed edge layer)
 
 ```cypher
-MATCH (s {id: $drug})-[e:TREATS]->(o {id: $disease})
+MATCH (s {id: $drug})-[e:TREATS {result_polarity: 'positive'}]->(o {id: $disease})
 UNWIND e.claim_ids AS cid
 MATCH (c:Claim {claim_id: cid})-[:EXTRACTED_FROM]->(p:Publication)
 RETURN c.claim_id, p.pmid, c.evidence_strength
 ```
 
-This is a real graph query, not text parsing across claim node properties. Count independent studies (distinct source trials), not claims: several claims from one trial are one study.
+Filter on polarity before counting support: positive and negative claims coalesce onto separate edges, so negative claims sit on `{result_polarity: 'negative'}` and are never counted as positive support (on pre-rebuild edges where `result_polarity` may be unset, filter with `WHERE coalesce(e.result_polarity, 'positive') = 'positive'`). This is a real graph query, not text parsing across claim node properties. Count independent studies (distinct source trials), not claims: several claims from one trial are one study.
 
 ## Negative results and coalescing
 

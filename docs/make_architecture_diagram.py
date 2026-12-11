@@ -217,7 +217,7 @@ agents = [
     # (y,    color,       icon_kind, name,    role_line,                   lines)
     (13.0, C["dirk"],   "book",    "DIRK",   "Stage 1 — Literature Reader",
      ["Reads PMC full text & local PDFs", "Extracts falsifiable claims",
-      "Deposits pending_<hex>.json", "Review claims stay pending as leads"]),
+      "Deposits pending_<hex>.json", "Secondary claims stay pending leads"]),
     (10.5, C["otto"],   "graph",   "OTTO",   "Stage 2 — Ontology Grounder",
      ["CURIEs via RTX-KG2 TRAPI", "Fills semantic_triple & bel_notation",
       "Populates related_nodes", "Checks lookup.py before grounding"]),
