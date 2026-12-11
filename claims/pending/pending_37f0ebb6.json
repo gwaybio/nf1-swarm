@@ -18,13 +18,44 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9086",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007212",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0020875",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -33,6 +64,9 @@
   "organism": "mouse",
   "genotype": "Nf1+/-GFAPCKO (C57BL/6)",
   "assay": "[11C]-raclopride small-animal dynamic micro-PET imaging following intraperitoneal L-Deprenyl (10 mg/kg)",
-  "notes": "Full text read from PMC XML (PMC3202049 / NIHMS327985 author manuscript; Exp Neurol 2011 Dec;232(2):333-338, Epub 2011 Sep 22). Erratum check on PubMed XML (CommentsCorrections): 0 entries, no ErratumIn. Model: 3- to 4-month-old Nf1+/-GFAPCKO (CKO; Nf1+/- somatic heterozygosity with complete Nf1 loss in GFAP-expressing cells) vs control littermate Nf1flox/flox (WT) mice on inbred C57BL/6 background. Results section 2 and Fig. 2A-C; split from MPH (one drug per claim). Mice received i.p. L-Deprenyl (10 mg/kg) the day before and on the day of testing and were evaluated 45 min after the last injection.",
-  "tissue": "striatum"
+  "notes": "Full text read from PMC XML (PMC3202049 / NIHMS327985 author manuscript; Exp Neurol 2011 Dec;232(2):333-338, Epub 2011 Sep 22). Erratum check on PubMed XML (CommentsCorrections): 0 entries, no ErratumIn. Model: 3- to 4-month-old Nf1+/-GFAPCKO (CKO; Nf1+/- somatic heterozygosity with complete Nf1 loss in GFAP-expressing cells) vs control littermate Nf1flox/flox (WT) mice on inbred C57BL/6 background. Results section 2 and Fig. 2A-C; split from MPH (one drug per claim). Mice received i.p. L-Deprenyl (10 mg/kg) the day before and on the day of testing and were evaluated 45 min after the last injection. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null, DESIGN.md A7 — pharmacodynamic micro-PET imaging biomarker normalization showing L-Deprenyl reduces elevated striatal [11C]-raclopride [CHEBI:92070] binding to WT levels; parallels accepted C2228/C2229 rather than a behavioral BENEFICIAL_IN_MODELS_OF triple). Entities: CHEBI:9086 ((-)-selegiline / L-Deprenyl; SRI Node Normalizer label Selegiline), NCBIGene:18015 (Nf1, Mus musculus), GO:0007212 (G protein-coupled dopamine receptor signaling pathway), MP:0020875 (decreased nervous system dopamine level), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0002435 (striatum), assay_id=OBI:0002987 (positron emission tomography imaging assay), genotype_id left null (3-allele compound Nf1+/-GFAPCKO carrying Nf1<tm1Par> MGI:2176057 + Nf1<tm1Fcr> MGI:1857444 + Tg(GFAP-cre)8Gtm MGI:2656248); evidence_type=ECO:0000179 verified via identifier_lookups.py. RTX-KG2c: 0 edges on CHEBI:9086 -> MONDO:0018975 or MP:0020875. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10, CHEBI v258), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, RTX-KG2c PloverDB checked 2026-12-11.",
+  "tissue": "striatum",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002435",
+  "assay_id": "OBI:0002987"
 }

@@ -18,13 +18,35 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Selegiline",
+    "subject_id": "CHEBI:9086",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "decreased vertical activity",
+    "object_id": "MP:0002757"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9086",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002757",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -33,5 +55,7 @@
   "organism": "mouse",
   "genotype": "Nf1+/-GFAPCKO (C57BL/6)",
   "assay": "1-hour novel environment exploration assay (computerized photobeam instrumentation measuring total ambulations and vertical rearings)",
-  "notes": "Full text read from PMC XML (PMC3202049 / NIHMS327985 author manuscript; Exp Neurol 2011 Dec;232(2):333-338, Epub 2011 Sep 22). Erratum check on PubMed XML (CommentsCorrections): 0 entries, no ErratumIn. Model: 3- to 4-month-old Nf1+/-GFAPCKO (CKO; Nf1+/- somatic heterozygosity with complete Nf1 loss in GFAP-expressing cells) vs control littermate Nf1flox/flox (WT) mice on inbred C57BL/6 background. Results section 2 and Fig. 2D-E; note original spelling 'Bonferonni' preserved verbatim in source_quote. Total rearings (p = 0.0001) passed the Bonferroni-corrected threshold (p = 0.05/4 = 0.0125), whereas total ambulations showed nominal p = 0.02. Cohort includes PET-imaged mice plus additional independently generated WT and CKO mice."
+  "notes": "Full text read from PMC XML (PMC3202049 / NIHMS327985 author manuscript; Exp Neurol 2011 Dec;232(2):333-338, Epub 2011 Sep 22). Erratum check on PubMed XML (CommentsCorrections): 0 entries, no ErratumIn. Model: 3- to 4-month-old Nf1+/-GFAPCKO (CKO; Nf1+/- somatic heterozygosity with complete Nf1 loss in GFAP-expressing cells) vs control littermate Nf1flox/flox (WT) mice on inbred C57BL/6 background. Results section 2 and Fig. 2D-E; note original spelling 'Bonferonni' preserved verbatim in source_quote. Total rearings (p = 0.0001) passed the Bonferroni-corrected threshold (p = 0.05/4 = 0.0125), whereas total ambulations showed nominal p = 0.02. Cohort includes PET-imaged mice plus additional independently generated WT and CKO mice. | Grounded by Otto (2026-12-11): CHEBI:9086 (Selegiline / (-)-selegiline / L-Deprenyl) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MP:0002757 (decreased vertical activity — rearing behavior / non-selective attention, p=0.0001 passing Bonferroni correction alpha=0.0125; nominal p=0.02 for total ambulations / MP:0001417 decreased exploration in new environment) in Nf1+/-GFAPCKO (NCBIGene:18015; MONDO:0018975) mice; parallels accepted C2225 (Methylphenidate) and C2226 (Levodopa). Context: organism_id=NCBITaxon:10090 (Mus musculus), assay_id=OBI:0003712 (assay of organismal behavior), genotype_id left null (3-allele compound Nf1+/-GFAPCKO carrying Nf1<tm1Par> MGI:2176057 + Nf1<tm1Fcr> MGI:1857444 + Tg(GFAP-cre)8Gtm MGI:2656248); evidence_type=ECO:0000179 verified via identifier_lookups.py. RTX-KG2c: 0 edges on CHEBI:9086 -> MP:0002757 or MONDO:0018975. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10, CHEBI v258), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0003712"
 }

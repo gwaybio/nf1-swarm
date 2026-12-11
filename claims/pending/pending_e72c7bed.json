@@ -18,13 +18,35 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Lovastatin",
+    "subject_id": "CHEBI:40303",
+    "predicate": "INHIBITS",
+    "object": "MAPK cascade",
+    "object_id": "GO:0000165"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:40303",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -33,6 +55,9 @@
   "organism": "mouse",
   "genotype": "Nf1+/-GFAPCKO (C57BL/6)",
   "assay": "Western blot for p-MAPK normalized to total MAPK following single intraperitoneal lovastatin (10 mg/kg)",
-  "notes": "Full text read from PMC XML (PMC3202049 / NIHMS327985 author manuscript; Exp Neurol 2011 Dec;232(2):333-338, Epub 2011 Sep 22). Erratum check on PubMed XML (CommentsCorrections): 0 entries, no ErratumIn. Model: 3- to 4-month-old Nf1+/-GFAPCKO (CKO; Nf1+/- somatic heterozygosity with complete Nf1 loss in GFAP-expressing cells) vs control littermate Nf1flox/flox (WT) mice on inbred C57BL/6 background. Results section 3 and Fig. 3B; split by tissue (cortex vs hippocampus) per DESIGN.md A5. Demonstrates target engagement (MAPK activation used as a surrogate marker for RAS activity) after a single i.p. lovastatin injection 15 min before testing.",
-  "tissue": "cortex"
+  "notes": "Full text read from PMC XML (PMC3202049 / NIHMS327985 author manuscript; Exp Neurol 2011 Dec;232(2):333-338, Epub 2011 Sep 22). Erratum check on PubMed XML (CommentsCorrections): 0 entries, no ErratumIn. Model: 3- to 4-month-old Nf1+/-GFAPCKO (CKO; Nf1+/- somatic heterozygosity with complete Nf1 loss in GFAP-expressing cells) vs control littermate Nf1flox/flox (WT) mice on inbred C57BL/6 background. Results section 3 and Fig. 3B; split by tissue (cortex vs hippocampus) per DESIGN.md A5. Demonstrates target engagement (MAPK activation used as a surrogate marker for RAS activity) after a single i.p. lovastatin injection 15 min before testing. | Grounded by Otto (2026-12-11): CHEBI:40303 (Lovastatin) INHIBITS [biolink:affects + causes/activity/decreased] GO:0000165 (MAPK cascade; measured via p-MAPK/MAPK Western blot in cerebral cortex of Nf1+/-GFAPCKO mice, NCBIGene:18015 / MONDO:0018975, p=0.001, N=3). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000956 (cerebral cortex), assay_id=OBI:0000854 (western blot assay), genotype_id left null (3-allele compound Nf1+/-GFAPCKO carrying Nf1<tm1Par> MGI:2176057 + Nf1<tm1Fcr> MGI:1857444 + Tg(GFAP-cre)8Gtm MGI:2656248); evidence_type=ECO:0000179 verified via identifier_lookups.py. RTX-KG2c: 0 edges on CHEBI:40303 -> GO:0000165 (1 edge on CHEBI:40303 -> MONDO:0018975 biolink:in_clinical_trials_for n_sources=2; PMID:21963652 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, ECO 2026-07-10, CHEBI v258), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, RTX-KG2c PloverDB checked 2026-12-11.",
+  "tissue": "cortex",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000956",
+  "assay_id": "OBI:0000854"
 }
