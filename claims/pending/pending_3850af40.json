@@ -12,12 +12,38 @@
       "event": "extracted",
       "date": "2026-12-10",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +58,9 @@
   "tissue": "peripheral nerve",
   "genotype": "Nf1 flox/flox; Dhh-Cre",
   "assay": "Ki-67 immunohistochemistry in 4-month-old neurofibroma sections (Fig. 1D, cited in text as Fig. 2G)",
-  "notes": "Full text PMC4546559 XML (NIHMS674154 author manuscript; published Pediatr Blood Cancer 2015 Oct;62(10):1709-1716, Epub 2015-04-22; source_date uses Epub 2015-04-22 per DESIGN.md A3 since print PubDate 2015 Oct has no day). Erratum check on PubMed XML (PMID:25907661): no ErratumIn. Results (Prevention treatment). Text cites '(Fig. 2G)' (author-manuscript panel typo; displayed in Fig. 1D per Fig. 1 legend). The following sentence reports no significant differences in Iba1+ macrophages or metachromatic mast cells per HPF ('not shown'), which are excluded as standalone claims per curation policy on unquantified 'data not shown' results."
+  "notes": "Full text PMC4546559 XML (NIHMS674154 author manuscript; published Pediatr Blood Cancer 2015 Oct;62(10):1709-1716, Epub 2015-04-22; source_date uses Epub 2015-04-22 per DESIGN.md A3 since print PubDate 2015 Oct has no day). Erratum check on PubMed XML (PMID:25907661): no ErratumIn. Results (Prevention treatment). Text cites '(Fig. 2G)' (author-manuscript panel typo; displayed in Fig. 1D per Fig. 1 legend). The following sentence reports no significant differences in Iba1+ macrophages or metachromatic mast cells per HPF ('not shown'), which are excluded as standalone claims per curation policy on unquantified 'data not shown' results. | Grounded by Otto on 2026-12-10 (claim-only: semantic_triple=null — cellular proliferation endpoint [significant reduction in Ki-67+ proliferating cells in 4-month-old neurofibromas after 90-day preventive PD-0325901, p = 0.0002]; per DESIGN.md A7 and C0405, histopathological proliferation endpoints stay claim-only rather than duplicating BENEFICIAL_IN_MODELS_OF, GO:0008283 cell population proliferation is a BiologicalProcess outside INHIBITS range [Protein, Pathway], and Ki-67 IHC marker is mouse Mki67 NCBIGene:17345). Entities: CHEBI:88249 (Mirdametinib / PD-0325901), MONDO:0016755 (neurofibroma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001021 (nerve; synonym peripheral nerve), genotype_id=MGI:2176057 (Nf1<tm1Par>), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2c check: 0 direct edges for CHEBI:88249 -> MONDO:0016755. Sources: SRI Name Resolver v1.7.0; SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, MP 2026-12-03, ECO 2026-07-10); NCBI Taxonomy and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001021",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0001986"
 }
