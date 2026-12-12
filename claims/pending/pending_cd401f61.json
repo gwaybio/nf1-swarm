@@ -8,7 +8,18 @@
   "source_date": "2014-02-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -22,11 +33,18 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "pending_id": "cd401f61",
   "claim_text": "In this multicenter cohort of 113 NF1 patients (145 lesions) evaluated by 18F-FDG PET using a T/L ratio cut-off of 1.5, the single false-negative MPNST (1 of 41 MPNSTs) was a histological grade 1 tumor.",
   "claim_type": "clinical_outcome",
@@ -35,5 +53,5 @@
   "knowledge_level": "observation",
   "assay": "18F-FDG PET/CT (tumor-to-normal-liver uptake ratio, 60 min post-injection of 200-500 MBq 18F-FDG) with histopathological confirmation (S100, CD34, Ki67, claudin-1 immunohistochemistry; FNCLCC grading) or 3-10 year clinical follow-up",
   "source_quote": "Our only false-negative finding could not be explained by low tumor aggressiveness since the patient’s tumor was grade 1.",
-  "notes": "Full text from PMC3916322 (PLoS One 2014;9(2):e85954; Epub 2014-02-06). Erratum check on PubMed XML: no ErratumIn on PMID:24516522. Multicenter retrospective study across 4 French NF1 reference centers (Oct 2000-Jul 2012; n = 113 NIH-criteria NF1 patients, 63 M, 50 F, reported 'median age 31.3+/-17.1 yr [range 2-77]' [likely mean+/-SD]; 145 lesions; no prior MPNST; includes 38 patients from Bensaid et al. 2007, PMID:17978710). Single-patient observation (n = 1 -> strength 2). Flagged for Archie: the source sentence contains an internal logical contradiction ('could not be explained by low tumor aggressiveness since the patient's tumor was grade 1', whereas FNCLCC grade 1 is low-grade/low aggressiveness; likely a drafting/translation error in the original paper, preserved verbatim in source_quote). Discussion para 14."
+  "notes": "Full text from PMC3916322 (PLoS One 2014;9(2):e85954; Epub 2014-02-06). Erratum check on PubMed XML: no ErratumIn on PMID:24516522. Multicenter retrospective study across 4 French NF1 reference centers (Oct 2000-Jul 2012; n = 113 NIH-criteria NF1 patients, 63 M, 50 F, reported 'median age 31.3+/-17.1 yr [range 2-77]' [likely mean+/-SD]; 145 lesions; no prior MPNST; includes 38 patients from Bensaid et al. 2007, PMID:17978710). Single-patient observation (n = 1 -> strength 2). Flagged for Archie: the source sentence contains an internal logical contradiction ('could not be explained by low tumor aggressiveness since the patient's tumor was grade 1', whereas FNCLCC grade 1 is low-grade/low aggressiveness; likely a drafting/translation error in the original paper, preserved verbatim in source_quote). Discussion para 14. | Grounded by Otto (2026-12-12): claim-only (semantic_triple=null per DESIGN.md A7 — single-case clinical imaging observation that the sole false-negative MPNST on 18F-FDG PET [T/L <1.5] was histological grade 1; no Biolink predicate fits). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym 'peripheral nerve' in UBERON), assay_id omitted (composite multi-modality assay spanning hybrid 18F-FDG PET/CT [OBI:0002987, OBI:0002986], histopathology/IHC [OBI:0002564], and clinical follow-up with no single combined OBI term), evidence_type=ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0017827; MONDO:0018975 -> MONDO:0016755 has 5 ontological mapping edges (2 exact_match, 2 close_match, 1 subclass_of; 0 PMIDs); MONDO:0016755 -> MONDO:0017827 has 15 edges (12 PMIDs); gene-level context for Stan: NCBIGene:4763 -> MONDO:0017827 (11 edges, 99 PMIDs) and MONDO:0016755 (31 edges, 130 PMIDs); PMID:24516522 not cited on any checked edge. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12."
 }
