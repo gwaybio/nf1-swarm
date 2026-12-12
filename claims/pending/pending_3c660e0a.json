@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0012205",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "In P60 NSC-Cre p53/Nf1 mutant-MADM mice fed BrdU for 7 days, the green-to-red (mutant-to-wild-type) ratio of BrdU-positive cells in the adult subventricular zone (SVZ) is not significantly different from 1 (p=0.39), indicating that concurrent p53 and Nf1 inactivation does not cause over-expansion of adult neural stem cells.",
@@ -33,5 +54,8 @@
   "tissue": "subventricular zone",
   "genotype": "mutant-MADM (p53-/-;Nf1-/- GFP+ / WT RFP+ in p53+/-;Nf1+/- mouse, Hipp11 MADM, hGFAP-Cre or Nestin-Cre)",
   "assay": "7-day BrdU drinking-water labeling and MADM G/R ratio quantification",
-  "notes": "Full text from PMC3143261 (NIHMS305411 author manuscript; Cell 2011 Jul 22;146(2):209-221; epub 2011-07-07; DOI:10.1016/j.cell.2011.06.014). PubMed XML erratum check on 2026-12-12: no ErratumIn on PMID:21737130 (2 CommentIn: PMID:21784240, PMID:21863049). Results (Fig. 3F; N=3 mice; negative finding showing adult SVZ NSCs do not over-expand despite p53/Nf1 loss). Strength 3."
+  "notes": "Full text from PMC3143261 (NIHMS305411 author manuscript; Cell 2011 Jul 22;146(2):209-221; epub 2011-07-07; DOI:10.1016/j.cell.2011.06.014). PubMed XML erratum check on 2026-12-12: no ErratumIn on PMID:21737130 (2 CommentIn: PMID:21784240, PMID:21863049). Results (Fig. 3F; N=3 mice; negative finding showing adult SVZ NSCs do not over-expand despite p53/Nf1 loss). Strength 3. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical finding [G/R not different from 1, p=0.39] showing no over-expansion of adult SVZ NSCs in compound Trp53/Nf1 MADM mice; kept claim-only to avoid false contradiction and because no directional single-gene triple fits). Entities: mouse Nf1 (NCBIGene:18015), mouse Trp53 (NCBIGene:22059), abnormal neuronal stem cell self-renewal (MP:0012205). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000047 (neural stem cell), tissue_id=UBERON:0004922 (postnatal subventricular zone), evidence_type=ECO:0000179 verified; genotype_id and assay_id null. RTX-KG2c check: 0 direct edges for mouse NCBIGene:18015 (Nf1) or NCBIGene:22059 (Trp53) -> MONDO:0100342 / MONDO:0018177 / MP:0010892 / MP:0014318; human orthologs NCBIGene:4763 (NF1) -> MONDO:0100342 (36 edges, n_sources=2 each), MONDO:0018177 (9 edges, n_sources=2 each) and NCBIGene:7157 (TP53) -> MONDO:0100342 (43 edges, n_sources=2 each), MONDO:0018177 (21 edges, n_sources=2 each), MONDO:0000458 (1 edge, biolink:gene_associated_with_condition, n_sources=2); PMID:21737130 not cited in RTX-KG2c. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10; context/ECO verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000047",
+  "tissue_id": "UBERON:0004922"
 }
