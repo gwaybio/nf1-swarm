@@ -7,7 +7,48 @@
   "source_date": "2003-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:132742",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007186",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007169",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0048008",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007173",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0594",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +60,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "2ecde6b3",
@@ -32,5 +78,9 @@
   "cell_type": "fibroblast",
   "assay": "Western blot",
   "source_quote": "To identify which growth factors induce neurofibromin degradation, quiescent cells were treated with lysophosphatidic acid (LPA), platelet-derived growth factor (PDGF; Fig. 1D), or epidermal growth factor (EGF; Fig. 2A). In each case, neurofibromin levels were rapidly reduced, indicating that ligands that activate G protein-coupled receptors or receptor tyrosine kinases can transduce signals leading to neurofibromin degradation.",
-  "notes": "Full text from PMC195996 HTML (Genes Dev 2003 Feb 15;17(4):449-454). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:12600938. Fig. 1D and Fig. 2A; Materials and Methods specifies 6 uM LPA, 20 ng/mL PDGF, or 20 ng/mL EGF added to serum-starved NIH3T3 fibroblasts."
+  "notes": "Full text from PMC195996 HTML (Genes Dev 2003 Feb 15;17(4):449-454). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:12600938. Fig. 1D and Fig. 2A; Materials and Methods specifies 6 uM LPA, 20 ng/mL PDGF, or 20 ng/mL EGF added to serum-starved NIH3T3 fibroblasts. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null per DESIGN.md A7 — multi-ligand / multi-pathway claim covering LPA, PDGF, and EGF across GPCR and RTK signaling triggering proteolytic neurofibromin degradation; cannot be reduced to one triple and INHIBITS describes activity decrease rather than ligand-induced degradation). Entities: NCBIGene:18015 (mouse Nf1), UniProtKB:Q04690 (NF1_MOUSE neurofibromin), CHEBI:132742 (lysophosphatidic acid), GO:0007186 (G protein-coupled receptor signaling pathway), GO:0007169 (cell surface receptor protein tyrosine kinase signaling pathway), GO:0048008 (platelet-derived growth factor receptor signaling pathway), GO:0007173 (epidermal growth factor receptor signaling pathway), CVCL_0594 (NIH 3T3). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_0594 (NIH 3T3), cell_type_id=CL:0000057 (fibroblast), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178. RTX-KG2c: 0 direct edges for CHEBI:132742 -> NCBIGene:4763; PMID:12600938 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); UniProtKB (Swiss-Prot/TrEMBL), Cellosaurus v57.0 (2026-10-22), NCBI Gene & NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_0594",
+  "cell_type_id": "CL:0000057",
+  "assay_id": "OBI:0000854"
 }
