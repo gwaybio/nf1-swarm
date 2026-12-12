@@ -7,9 +7,36 @@
   "source_date": "2004-08-04",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "bucladesine (dibutyryl cAMP)",
+    "subject_id": "CHEBI:50095",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
+  "bel_notation": "a(CHEBI:bucladesine) -| bp(GO:\"ERK1 and ERK2 cascade\")",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50095",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P63086",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,9 +55,17 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "construct": "ΔRafER (NSΔRafER)",
   "assay": "Western blot",
-  "notes": "Figure 4Ai, lane 2. Discussed as a potential mechanism by which cAMP converts Ras signaling from cell cycle arrest to proliferation in Schwann cells."
+  "notes": "Figure 4Ai, lane 2. Discussed as a potential mechanism by which cAMP converts Ras signaling from cell cycle arrest to proliferation in Schwann cells. | Grounded by Otto (2026-12-12): CHEBI:50095 (bucladesine/dibutyryl cAMP) INHIBITS [biolink:affects + causes/activity/decreased qualifiers] GO:0070371 (ERK1 and ERK2 cascade; 1 mM db-cAMP alone without Tmx in Figure 4Ai lane 2 reduces endogenous phospho-ERK1/2 in primary rat Schwann cells; exact [Drug]->[Pathway] domain/range per edge_constraints.yaml v2.2; pathway_interaction requires Pathway label in related_nodes). Additional entities (HAS_OBJECT): UniProtKB:P21708 (Mapk3/ERK1, rat), UniProtKB:P63086 (Mapk1/ERK2, rat). Context: organism_id=NCBITaxon:10116, cell_type_id=CL:0002573, assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. RTX-KG2c PloverDB: CHEBI:50095 -> GO:0070371, GO:0000165, NCBIGene:5594 (MAPK1), and NCBIGene:5595 (MAPK3) have 0 existing edges. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4), EBI OLS4 (GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09, ChEBI v258), UniProtKB (Swiss-Prot/TrEMBL), NCBI Gene/Taxonomy (verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12 (PMID:15241478 not cited).",
+  "organism_id": "NCBITaxon:10116",
+  "cell_type_id": "CL:0002573",
+  "assay_id": "OBI:0000854"
 }
