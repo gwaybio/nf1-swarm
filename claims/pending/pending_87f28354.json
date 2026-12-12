@@ -7,9 +7,36 @@
   "source_date": "2008-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "erlotinib",
+    "subject_id": "CHEBI:114785",
+    "predicate": "INHIBITS",
+    "object": "epidermal growth factor receptor",
+    "object_id": "UniProtKB:P00533"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:114785",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01133",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -31,5 +63,7 @@
   "source_quote": "To determine if growth inhibition of erlotinib is actually mediated by inhibition of EGFR signaling, the effect of 5 μM erlotinib on EGF-induced EGFR phosphorylation was determined. Reduction of EGFR phosphorylation was achieved in 31002 and S462 but not in ST88-14 cells (Fig. 3C).",
   "cell_line": "31002",
   "assay": "phosphospecific EGFR Western blot after 24 h serum starvation, 1 h 5 μM erlotinib, and 10 min 100 ng/ml EGF stimulation",
-  "notes": "Full text read from PMC2719009 HTML (Neuro Oncol 2008 Dec;10(6):946-957; epub 2008-07-23; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18650488. Results (Effect of Receptor Tyrosine Kinase Inhibitors on MPNST Cells; Fig. 3C) and Materials and Methods: living cells treated with 5 μM erlotinib (1 h) then 100 ng/ml EGF (10 min). Split by cell line (S462 vs 31002) per DESIGN.md A5."
+  "notes": "Full text read from PMC2719009 HTML (Neuro Oncol 2008 Dec;10(6):946-957; epub 2008-07-23; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18650488. Results (Effect of Receptor Tyrosine Kinase Inhibitors on MPNST Cells; Fig. 3C) and Materials and Methods: living cells treated with 5 μM erlotinib (1 h) then 100 ng/ml EGF (10 min). Split by cell line (S462 vs 31002) per DESIGN.md A5. | Grounded by Otto (2026-12-12): CHEBI:114785 (erlotinib) INHIBITS UniProtKB:P00533 (epidermal growth factor receptor / EGFR; reduces EGF-induced EGFR phosphorylation in low-passage non-NF1 MPNST culture 31002; exact Drug->Protein match to edge_constraints.yaml v2.2 INHIBITS). Additional entities: UniProtKB:P01133 (EGF ligand), MONDO:0017827 (malignant peripheral nerve sheath tumor; non-NF1 patient so MONDO:0018975 omitted). Context: organism_id=NCBITaxon:9606 (Homo sapiens); cell_line_id left null (primary culture 31002 has no Cellosaurus entry); assay_id=OBI:0000854 (western blot assay); evidence_type=ECO:0000178 verified. RTX-KG2c check: 12 edges CHEBI:114785 -> UniProtKB:P00533 / NCBIGene:1956 (including biolink:affects and biolink:interacts_with, n_sources=2 each, PMIDs 19075865, 23377280, 19182243). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API (2026-12-12), EBI OLS4 (MONDO 2026-12-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10, NCIT 26.02d), Cellosaurus API & NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000854"
 }

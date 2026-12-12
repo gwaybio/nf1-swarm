@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2064",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -31,5 +57,7 @@
   "source_quote": "One patient contributed primary MPNST 21852 and corresponding relapse 22318 (resected 5 months later). The relapse had acquired a reduction of ERBB2 and CDKN2A.",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "multiplex ligation-dependent probe amplification (MLPA)",
-  "notes": "Full text read from PMC2719009 HTML (Neuro Oncol 2008 Dec;10(6):946-957; epub 2008-07-23; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18650488. Results (Table 4): single-patient longitudinal pair (n=1, NF1-associated MPNST 21852). Note: prose writes relapse ID as 22318 while Tables 4 and 5 list 22138 (quote preserved verbatim)."
+  "notes": "Full text read from PMC2719009 HTML (Neuro Oncol 2008 Dec;10(6):946-957; epub 2008-07-23; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18650488. Results (Table 4): single-patient longitudinal pair (n=1, NF1-associated MPNST 21852). Note: prose writes relapse ID as 22318 while Tables 4 and 5 list 22138 (quote preserved verbatim). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — longitudinal primary-vs-relapse tumor comparison acquiring copy-number reductions in two genes [ERBB2 and CDKN2A] in one NF1-MPNST patient; no single Biolink predicate captures relapse acquisition). Entities: NCBIGene:2064 (ERBB2; HGNC:3430), NCBIGene:1029 (CDKN2A; HGNC:1787), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity in MONDO); assay_id=OBI:0000537 (copy number variation profiling assay; closest OBI parent for MLPA); evidence_type=ECO:0000180 verified. RTX-KG2c check: existing biolink:gene_associated_with_condition edges for NCBIGene:2064 -> MONDO:0017827 (1 edge, n_sources=2) and NCBIGene:1029 -> MONDO:0017827 (2 edges, n_sources=2 each). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API (2026-12-12), EBI OLS4 (MONDO 2026-12-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10, NCIT 26.02d), Cellosaurus API & NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000537"
 }

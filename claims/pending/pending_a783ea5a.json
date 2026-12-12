@@ -7,9 +7,36 @@
   "source_date": "2008-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "EGFR",
+    "subject_id": "NCBIGene:1956",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C36331",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -31,5 +63,7 @@
   "source_quote": "FISH analysis revealed chromosome 7 polysomy in all samples. Moreover, MPNSTs 21914 and 24256 also harbored EGFR gene amplification in most cells (Table 5 and Fig. 1A).",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "fluorescence in situ hybridization (FISH) with LSI EGFR/CEP 7 probes",
-  "notes": "Full text read from PMC2719009 HTML (Neuro Oncol 2008 Dec;10(6):946-957; epub 2008-07-23; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18650488. Results (Genetic Alterations, Table 5): 5 MPNST tumor samples (21914, 21852, 22138/22318, 24772, 24256) and cell line S462 evaluated (60 tumor cells/sample). Cluster amplification (>=15 signals/nucleus) observed in 90% of cells in MPNST 21914 and 80% in MPNST 24256; borderline ratios in 21852 (1.6) and relapse 22138/22318 (2.0)."
+  "notes": "Full text read from PMC2719009 HTML (Neuro Oncol 2008 Dec;10(6):946-957; epub 2008-07-23; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18650488. Results (Genetic Alterations, Table 5): 5 MPNST tumor samples (21914, 21852, 22138/22318, 24772, 24256) and cell line S462 evaluated (60 tumor cells/sample). Cluster amplification (>=15 signals/nucleus) observed in 90% of cells in MPNST 21914 and 80% in MPNST 24256; borderline ratios in 21852 (1.6) and relapse 22138/22318 (2.0). | Grounded by Otto (2026-12-12): NCBIGene:1956 (EGFR; HGNC:3236) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (malignant peripheral nerve sheath tumor; FISH EGFR cluster amplification in NF1-associated MPNSTs 21914 and 24256 alongside chromosome 7 polysomy). Additional entities: MONDO:0018975 (neurofibromatosis type 1), NCIT:C36331 (Polysomy; absent from HPO, NCIT fallback per node_schemas.yaml). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity in MONDO); assay_id=OBI:0003094 (fluorescence in-situ hybridization assay); evidence_type=ECO:0000180 verified. RTX-KG2c check: 1 edge NCBIGene:1956 -> MONDO:0017827 (biolink:gene_associated_with_condition, n_sources=2, PMIDs 36033439, 19470767, 34844463). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API (2026-12-12), EBI OLS4 (MONDO 2026-12-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10, NCIT 26.02d), Cellosaurus API & NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003094"
 }

@@ -9,7 +9,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -31,5 +62,6 @@
   "source_quote": "Somatic mutations were not found, but polymorphisms were detected in exons 20, 21, and 23 of EGFR and in exon 17 of ERBB2 (Table 2). All EGFR variants were silent.",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "single-strand conformational polymorphism (SSCP) and bidirectional sequencing",
-  "notes": "Full text read from PMC2719009 HTML (Neuro Oncol 2008 Dec;10(6):946-957; epub 2008-07-23; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18650488. Results (Genetic Alterations): 34 patients (37 MPNSTs [29 NF1, 1 NF2, 7 non-NF1], 4 corresponding pNFs, and cell lines S462 and ST88-14; MPNST 24776 analyzed for ERBB2 only). Silent EGFR variants at codons 787 (CAG>CAA), 836 (CGC>CGT), and 903 (ACC>ACT) showed no significant allele-frequency difference vs dbSNP normal population (data not shown). Note: prose cites Table 2, which is a paper cross-reference typo for Table 3. Split from ERBB2 for clean single-gene grounding."
+  "notes": "Full text read from PMC2719009 HTML (Neuro Oncol 2008 Dec;10(6):946-957; epub 2008-07-23; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18650488. Results (Genetic Alterations): 34 patients (37 MPNSTs [29 NF1, 1 NF2, 7 non-NF1], 4 corresponding pNFs, and cell lines S462 and ST88-14; MPNST 24776 analyzed for ERBB2 only). Silent EGFR variants at codons 787 (CAG>CAA), 836 (CGC>CGT), and 903 (ACC>ACT) showed no significant allele-frequency difference vs dbSNP normal population (data not shown). Note: prose cites Table 2, which is a paper cross-reference typo for Table 3. Split from ERBB2 for clean single-gene grounding. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — exon-restricted negative somatic point-mutation screen of EGFR exons 18-24 across MPNSTs, pNFs, and cell lines; kept claim-only rather than result_polarity=negative on EGFR->MPNST to avoid falsely contradicting positive EGFR copy-number/amplification associations in MPNST). Entities: NCBIGene:1956 (EGFR; HGNC:3236, UniProtKB:P00533), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0003304 (plexiform neurofibroma), CVCL_1Y70 (S462), CVCL_8916 (ST88-14). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity in MONDO; UBERON has no tumor term); assay_id left null (composite assay: PCR-SSCP OBI:0302737 + bidirectional sequencing OBI:0600047); evidence_type=ECO:0000180 verified. RTX-KG2c check: 1 edge NCBIGene:1956 -> MONDO:0017827 (biolink:gene_associated_with_condition, n_sources=2, PMIDs 36033439, 19470767, 34844463). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API (2026-12-12), EBI OLS4 (MONDO 2026-12-01, ChEBI 258, OBI 2026-11-03, ECO 2026-07-10, NCIT 26.02d), Cellosaurus API & NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606"
 }
