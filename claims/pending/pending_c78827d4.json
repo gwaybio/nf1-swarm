@@ -18,18 +18,41 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neuroblastoma",
+    "object_id": "MONDO:0005072"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC2913027 (Figure 6C, Discussion). Five alterations out of 83 analyzed tumors: two sequence mutations (exon 34 5-bp frameshift deletion; exon 15 H553R missense mutation) and three structural/copy-number aberrations (one 390 kb heterozygous deletion and two chr17 translocations with NF1 breakpoints).",
+  "notes": "Full text read from PMC2913027 (Figure 6C, Discussion). Five alterations out of 83 analyzed tumors: two sequence mutations (exon 34 5-bp frameshift deletion; exon 15 H553R missense mutation) and three structural/copy-number aberrations (one 390 kb heterozygous deletion and two chr17 translocations with NF1 breakpoints). | Grounded by Otto on 2026-12-12: semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0005072 (neuroblastoma); domain/range Gene -> Disease matches edge_constraints.yaml v2.2 (bel_notation: null for genetic_association). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor tissue 'primary neuroblastoma' has no UBERON term; tumor identity in MONDO:0005072), assay_id=null (compound assay: full coding-region cDNA/genomic sequencing + SNP array), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 biolink:gene_associated_with_condition MONDO:0005072 exists (2 edges, n_sources=2, top PMIDs include 31213978, 27419830, 11156410, 33651160; PMID:20655465 not listed among returned PMIDs). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CHEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); HGNC REST API, Cellosaurus API, & NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "primary neuroblastoma",
   "assay": "full coding-region cDNA and genomic exon sequencing plus SNP array analysis"
 }

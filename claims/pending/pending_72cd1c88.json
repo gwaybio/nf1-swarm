@@ -18,19 +18,52 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:15367",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1441",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC2913027 (Figure 2C-D). Demonstrates that restoring NF1 RAS-GAP activity rescues RA sensitivity.",
+  "notes": "Full text read from PMC2913027 (Figure 2C-D). Demonstrates that restoring NF1 RAS-GAP activity rescues RA sensitivity. | Grounded by Otto on 2026-12-12: claim-only (semantic_triple: null, bel_notation: null per DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml v2.2 captures drug sensitization by an engineered protein domain construct (NF1-GRD). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (neurofibromin), CHEBI:15367 (all-trans-retinoic acid), MONDO:0005072 (neuroblastoma), CVCL_1441 (SJNB-10/SJ-NB-10). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_1441 (SJNB-10), cell_type_id=null (no CL term for 'neuroblastoma cell'), assay_id=null (no OBI term for colony formation assay), evidence_type=ECO:0000178 (in vivo assay evidence). RTX-KG2c check: NCBIGene:4763 <-> CHEBI:15367 has 0 direct edges. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CHEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); HGNC REST API, Cellosaurus API, & NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "SJ-NB-10",
+  "cell_line_id": "CVCL_1441",
   "cell_type": "neuroblastoma cell",
   "construct": "pQCXIP-NF1-GRD",
   "assay": "28-day colony formation assay with 100 nM retinoic acid and crystal violet quantification"

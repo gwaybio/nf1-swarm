@@ -18,18 +18,41 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23090",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC2913027. Strength 4 per evidence_rubric.yaml (replicated with p<0.001 across three independent patient cohorts).",
+  "notes": "Full text read from PMC2913027. Strength 4 per evidence_rubric.yaml (replicated with p<0.001 across three independent patient cohorts). | Grounded by Otto on 2026-12-12: claim-only (semantic_triple: null, bel_notation: null per DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml v2.2 captures tumor subgroup co-expression enrichment (ZNF423-low enriched for NF1-low, Wilcoxon p<0.001). Entities (HAS_OBJECT): NCBIGene:23090 (ZNF423, HGNC:16762), NCBIGene:4763 (NF1, HGNC:7765), MONDO:0005072 (neuroblastoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor tissue 'primary neuroblastoma' has no UBERON term), assay_id=OBI:0001463 (transcription profiling by array assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 <-> NCBIGene:23090 has 0 direct edges. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CHEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); HGNC REST API, Cellosaurus API, & NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "primary neuroblastoma",
-  "assay": "microarray gene expression profiling and Wilcoxon rank-sum test across AMC, CHLA, and Oberthuer cohorts"
+  "assay": "microarray gene expression profiling and Wilcoxon rank-sum test across AMC, CHLA, and Oberthuer cohorts",
+  "assay_id": "OBI:0001463"
 }
