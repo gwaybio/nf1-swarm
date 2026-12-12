@@ -12,8 +12,29 @@
   "source_date": "2003-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text from PMC HTML (PMC6740397; J Neurosci 2003 Oct 1;23(26):8949-8954; NCBI PMC efetch XML publisher-restricted, Europe PMC HTTP 500). Erratum check on PubMed XML: no ErratumIn on PMID:14523097. Results section 1, Fig. 1d (EGF RAS-activation confirmation noted as data not shown).",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01132",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0141156",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text from PMC HTML (PMC6740397; J Neurosci 2003 Oct 1;23(26):8949-8954; NCBI PMC efetch XML publisher-restricted, Europe PMC HTTP 500). Erratum check on PubMed XML: no ErratumIn on PMID:14523097. Results section 1, Fig. 1d (EGF RAS-activation confirmation noted as data not shown). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — astrocyte-specific null ligand-specificity finding reporting no EGF effect on cAMP production in Nf1-/- or Nf1+/+ astrocytes; asserting ACTIVATES with result_polarity=negative on UniProtKB:P01132 -> GO:0141156 would over-generalize a cell-type-specific null cAMP readout). Entities: UniProtKB:P01132 (EGF_MOUSE pro-epidermal growth factor; Egf NCBIGene:13645; human ortholog UniProtKB:P01133 / NCBIGene:1950 / HGNC:3229), NCBIGene:18015 (Nf1, Mus musculus), GO:0007265 (Ras protein signal transduction), GO:0141156 (cAMP/PKA signal transduction); second messenger CHEBI:17489. Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000127 (astrocyte), tissue_id=UBERON:0001950 (neocortex), genotype_id=MGI:2176057 (Nf1<tm1Par> per MGI J:120166), assay_id=OBI:0000661 (enzyme-linked immunosorbent assay; cAMP EIA); evidence_type ECO:0000178 verified. RTX-KG2c: 0 edges for NCBIGene:1950 (EGF) <-> GO:0141156; NCBIGene:4763 <-> GO:0007265 has 4 edges (max 2 sources). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy (via identifier_lookups.py 2026-12-12), Alliance of Genome Resources / MGI (J:120166), RTX-KG2c PloverDB checked 2026-12-12 (PMID:14523097 not cited).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +59,10 @@
   "cell_type": "astrocyte",
   "tissue": "neocortex",
   "genotype": "Nf1flox/flox (Ad5-Cre inactivated, Nf1-/-)",
-  "assay": "cAMP Enzyme Immunoassay (EIA) after 10 min EGF (1.6 x 10^-9 M) stimulation"
+  "assay": "cAMP Enzyme Immunoassay (EIA) after 10 min EGF (1.6 x 10^-9 M) stimulation",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000127",
+  "tissue_id": "UBERON:0001950",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000661"
 }
