@@ -34,9 +34,9 @@ For identifying knowledge gaps in the NF1 literature to prioritize reading, see 
 
 Before extracting claims, classify the paper into one of three scopes:
 
-- **`core_germline_nf1`**: Primary focus is germline NF1 in humans (any biological, genetic, clinical, or tumor aspect of people with NF1), neurofibromin biology/signaling, or *NF1* model systems.
+- **`core_germline_nf1`**: Primary focus is germline NF1 in humans (any biological, genetic, clinical, or tumor aspect of people with NF1), germline NF1-overlap RASopathies or differential diagnosis (e.g., Legius syndrome / *SPRED1*), neurofibromin biology/signaling, or *NF1* model systems.
 - **`somatic_or_peripheral`**: Primary focus is sporadic cancer in non-NF1 patients where *NF1* appears only as a somatic mutation, or an adjacent topic/method where NF1 is peripheral.
-- **`off_topic`**: No genuine NF1 biological or clinical content.
+- **`off_topic`**: No genuine NF1 or NF1-relevant RASopathy biological or clinical content.
 
 **Extraction rule:**
 - `core_germline_nf1`: extract all falsifiable NF1 claims as usual.
@@ -44,7 +44,7 @@ Before extracting claims, classify the paper into one of three scopes:
 - `off_topic` (or peripheral papers with 0 NF1 claims): extract 0 claims and note skipped in `literature/processed.md` so it is not re-read.
 
 **Citation boundary:**
-- Only nominate `cited_primary_pmids` for `core_germline_nf1` papers, selecting cited primary studies whose in-text citation context indicates germline NF1, neurofibromin biology/signaling, or *NF1* model systems (skipping incidental sporadic pan-cancer cohorts and generic methods references).
+- Only nominate `cited_primary_pmids` for `core_germline_nf1` papers, selecting cited primary studies whose in-text citation context indicates germline NF1, germline NF1-overlap RASopathies/differential diagnosis, neurofibromin biology/signaling, or *NF1* model systems (skipping incidental sporadic pan-cancer cohorts and generic methods references).
 - Always state `Scope: <core_germline_nf1|somatic_or_peripheral|off_topic>` in the `[Dirk] STATUS:` comment on the GitHub issue.
 
 ## Stage 1 — Extract (Dirk)
