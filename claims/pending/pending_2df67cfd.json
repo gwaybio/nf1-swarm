@@ -12,7 +12,23 @@
   "source_date": "2013-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,15 +37,22 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "notes": "Full text from PMC OA XML (PMC3589532; Genome Res 2013 Mar;23(3):431-439; epub 2012-12-05) and Table 1 image (431tbl1.jpg). Erratum check on PubMed XML: no ErratumIn on PMID:23222849. Results para 7; cnvHMM read-count analysis also showed no CNA in NF1 gene regions in any tumor (Supplemental Fig. 1), and none of the 921 (T01), 825 (T02), or 449 (T03) putative BreakDancer SVs validated. Strength 2 (n = 3).",
+  "notes": "Full text from PMC OA XML (PMC3589532; Genome Res 2013 Mar;23(3):431-439; epub 2012-12-05) and Table 1 image (431tbl1.jpg). Erratum check on PubMed XML: no ErratumIn on PMID:23222849. Results para 7; cnvHMM read-count analysis also showed no CNA in NF1 gene regions in any tumor (Supplemental Fig. 1), and none of the 921 (T01), 825 (T02), or 449 (T03) putative BreakDancer SVs validated. Strength 2 (n = 3). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — genome-wide negative somatic CNV/SV screening observation in n=3 NF1-PAs excluding CNA/SV at NF1 or its partners; negative polarity on GENE_ASSOCIATED_WITH_CONDITION would falsely contradict NF1-PA association). Entities: NCBIGene:4763 (NF1 [HGNC:7765]), MONDO:0016691 (pilocytic astrocytoma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=null (composite WGS CNV/SV + custom capture + PCR validation), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0016691 has 8 edges (max 2 sources). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4; edge_constraints.yaml v2.2), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, UniProtKB Swiss-Prot, NCBI Gene & Taxonomy (verified via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:23222849 not cited).",
   "source_quote": "None of the predicted somatic SVs were supported by reads containing a physical breakpoint identified by SquareDancer, no large deletions were accompanied by corresponding drops in coverage, and no SV events were validated by custom capture or PCR-based validation sequencing. In this analysis, no CNV or SV were confirmed in the NF1-PA tumors, thus excluding CNA and SV from possibly altering the NF1 locus or its partners.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "tissue": "brain",
-  "assay": "whole-genome sequencing copy number and structural variant analysis with custom capture and PCR validation"
+  "assay": "whole-genome sequencing copy number and structural variant analysis with custom capture and PCR validation",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955"
 }
