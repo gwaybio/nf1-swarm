@@ -9,7 +9,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P14679",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0030318",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1666",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "67e4c935",
@@ -32,5 +68,7 @@
   "cell_line": "RPMI-7951",
   "construct": "full-length NF1 cDNA in pGV16 vector",
   "assay": "morphology and anti-tyrosinase immunofluorescence",
-  "notes": "Full text read from PMC scanned article page images (PMC358413, Mol Cell Biol 1994 Jan;14(1):641-645; PMC XML contains metadata/abstract only because article is scanned). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:8264632. Results, p. 643 (split by cell line per DESIGN.md A5; Fig. 4 explicitly notes data shown only for the SK-MEL-28 line, so RPMI-7951 differentiation findings are text-reported/data not shown)."
+  "notes": "Full text read from PMC scanned article page images (PMC358413, Mol Cell Biol 1994 Jan;14(1):641-645; PMC XML contains metadata/abstract only because article is scanned). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:8264632. Results, p. 643 (split by cell line per DESIGN.md A5; Fig. 4 explicitly notes data shown only for the SK-MEL-28 line, so RPMI-7951 differentiation findings are text-reported/data not shown). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 multi-feature cellular differentiation readout [increased cell size, dendrite formation, and immunoreactive tyrosinase] in RPMI-7951 melanoma cells; text-reported/data not shown; no Biolink predicate in edge_constraints.yaml v2.2 fits compound morphological differentiation and protein immunoreactivity induction). Entities: NCBIGene:4763 (human NF1, HGNC:7765), UniProtKB:P21359 (human neurofibromin), UniProtKB:P14679 (human tyrosinase, TYR HGNC:12442 / NCBIGene:7299), GO:0030318 (melanocyte differentiation), MONDO:0005105 (melanoma), CVCL_1666 (RPMI-7951). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_1666 (RPMI-7951), assay_id=null (composite morphology and anti-tyrosinase immunofluorescence; no single exact OBI term); ECO:0000178 verified. RTX-KG2c: NCBIGene:4763 <-> MONDO:0005105 has 15 edges (including biolink:gene_associated_with_condition, n_sources=2; PMID:8264632 not cited); 0 edges for UniProtKB:P21359/NCBIGene:4763 <-> GO:0030318 or UniProtKB:P14679/NCBIGene:7299. Sources: SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (local bmt 4.4.4), HGNC REST API (2026-12-12), EBI OLS4 (GO 2026-07-26, CL 2026-11-13, MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10), Cellosaurus release 57.0 (2026-10-22), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_1666"
 }
