@@ -248,3 +248,4 @@
 | Parazzini 1995 (AJNR Am J Neuroradiol — spontaneous involution of NF1 optic pathway lesions, abstract-only) | 7502979 | 2 | 2026-12-12 | pending_a7cba89c, pending_a9406fa9 |
 | Brown 1987 (AJNR Am J Neuroradiol — MR imaging of optic pathways in neurofibromatosis, abstract-only) | 3120529 | 5 | 2026-12-12 | pending_0537e619, pending_4657c8af, pending_b25ecb0a, pending_24eb73db, pending_40da053d |
 | Muir 2001 (Am J Pathol — tumorigenic properties of neurofibromin-deficient human neurofibroma Schwann cells, abstract-only) | 11159187 | 9 | 2026-12-12 | pending_e2907097, pending_c881c4e8, pending_fb4c446d, pending_3a9662e8, pending_3858c475, pending_02b97385, pending_46a8ce66, pending_81c7ccb1, pending_6f4b6d57 |
+| Cunha 2008 (Clinics (Sao Paulo) — growth hormone receptor in NF1 plexiform neurofibromas) | 18297205 | 4 | 2026-12-12 | pending_0e772277, pending_327b302b, pending_9e12fb2a, pending_cda8ae4e |
