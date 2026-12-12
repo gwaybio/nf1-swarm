@@ -14,21 +14,23 @@ Known-good knowledge graph states for approval testing.
 Order matters.
 `--check` compares the live graph with the **latest approved snapshot**, so it must run *before* a new snapshot is captured: once a new assertion has been captured into the latest snapshot, `--check` reports it as `PASS` instead of `NEW` and the review signal is lost.
 
+Both `NEO4J_URI` and `NEO4J_PASSWORD` are required in the environment (neither has a default).
+
 ```bash
 CHECKER=scientific-governance/claim-validation-harness/approval_checker.py
 SNAPDIR=scientific-governance/approved-graph-snapshots
 
 # 1. Check the live graph against the latest approved snapshot.
 #    NEW lines = assertions not yet approved; FAIL lines = regressions.
-uv run python $CHECKER --check
+NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python $CHECKER --check
 
 # 2. Capture a CANDIDATE outside the approved directory (never straight over an approved snapshot).
-uv run python $CHECKER --capture --output "$TMPDIR/candidate.json"
+NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python $CHECKER --capture --output "$TMPDIR/candidate.json"
 
 # 3. Produce the diff a human reviews (--check does not produce a graph diff).
 latest=$(ls $SNAPDIR/snapshot_*.json | sort | tail -1)
-diff -u <(python3 -m json.tool --sort-keys "$latest") \
-        <(python3 -m json.tool --sort-keys "$TMPDIR/candidate.json")
+diff -u <(uv run python -m json.tool --sort-keys "$latest") \
+        <(uv run python -m json.tool --sort-keys "$TMPDIR/candidate.json")
 
 # 4. Only after review and approval, install it under today's name and commit it in a PR
 #    whose description includes the diff from step 3.

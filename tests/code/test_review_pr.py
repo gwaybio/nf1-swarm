@@ -77,6 +77,7 @@ class TestClassifyPrCategories:
     def test_scientific_governance_files(self) -> None:
         res = review_pr.classify_pr_categories([
             "claims/schema.json",
+            "DESIGN.md",
             ".github/CODEOWNERS",
             "scientific-governance/scientific-claim-rules/claim_contract.yaml",
             "scientific-governance/claim-validation-harness/claim_validator.py",
@@ -85,7 +86,7 @@ class TestClassifyPrCategories:
         assert res["categories"] == ["scientific_governance"]
         assert res["requires_pr"] is True
         assert res["requires_codeowners_review"] is True
-        assert len(res["files_by_category"]["scientific_governance"]) == 5
+        assert len(res["files_by_category"]["scientific_governance"]) == 6
 
     def test_category_3_files_including_required_graph_assertions(self) -> None:
         res = review_pr.classify_pr_categories([

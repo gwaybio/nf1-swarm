@@ -32,6 +32,7 @@ AGENT_HARNESS_RE = re.compile(r"^(AGENTS\.md|\.agents/|\.hermes/)")
 SKILLS_PATH_RE = re.compile(r"^\.hermes/agentic_harness/skills/")
 SCIENTIFIC_GOVERNANCE_RE = re.compile(
     r"^(\.github/CODEOWNERS$"
+    r"|DESIGN\.md$"
     r"|claims/schema\.json$"
     r"|scientific-governance/(scientific-claim-rules|claim-validation-harness|approved-graph-snapshots)/)"
 )
