@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P63000",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04049",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016601",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "7b39c44a",
@@ -34,5 +65,7 @@
   "construct": "RacN17",
   "assay": "soft agar colony formation assay",
   "source_quote": "Furthermore, RacN17, a dominant negative mutant of Rac, inhibited transformation by Ras but not v-Raf, an oncogenic mutant (Fig. 1 b and c).",
-  "notes": "Full text from PMC20227 HTML (Proc Natl Acad Sci U S A 1998 Apr 28;95(9):5139-5144; PMID:9560242; DOI:10.1073/pnas.95.9.5139). Erratum check on PubMed XML (2026-12-12): no ErratumIn or CommentsCorrections. Results, Fig. 1b and 1c (Ras expression plasmid is human K-ras4B per Materials and Methods; representative of 4 independent experiments for Ras and 2 for v-Raf). Strength 2 (single study, in vitro cell line)."
+  "notes": "Full text from PMC20227 HTML (Proc Natl Acad Sci U S A 1998 Apr 28;95(9):5139-5144; PMID:9560242; DOI:10.1073/pnas.95.9.5139). Erratum check on PubMed XML (2026-12-12): no ErratumIn or CommentsCorrections. Results, Fig. 1b and 1c (Ras expression plasmid is human K-ras4B per Materials and Methods; representative of 4 independent experiments for Ras and 2 for v-Raf). Strength 2 (single study, in vitro cell line). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 dominant-negative mutant RacN17 epistasis result in soft agar transformation comparing K-Ras vs oncogenic v-Raf; no Biolink predicate in edge_constraints.yaml v2.2 represents mutant-specific inhibition of oncogene-driven soft agar transformation). Entities: human RAC1 (UniProtKB:P63000, NCBIGene:5879; RacN17 dominant-negative construct), human KRAS (UniProtKB:P01116, NCBIGene:3845; K-ras4B plasmid), human RAF1 (UniProtKB:P04049, NCBIGene:5894; cellular homolog of viral v-Raf), Ras protein signal transduction (GO:0007265), Rac protein signal transduction (GO:0016601). Context: organism_id=NCBITaxon:10116 (Rattus norvegicus), cell_type_id=CL:0002573 (Schwann cell), cell_line_id left null (MT4H1 absent from Cellosaurus v57.0), assay_id left null (no exact OBI term for soft agar assay), evidence_type=ECO:0000178 verified. RTX-KG2c: claim-only transformation epistasis readout. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10116",
+  "cell_type_id": "CL:0002573"
 }

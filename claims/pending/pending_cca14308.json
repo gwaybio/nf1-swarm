@@ -8,9 +8,61 @@
   "source_date": "1998-04-28",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PAK1",
+    "subject_id": "UniProtKB:Q13153",
+    "predicate": "ACTIVATES",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13153",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5058",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +72,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "cca14308",
@@ -34,5 +91,8 @@
   "construct": "Pak1R299; Pak1L83,L86,R299",
   "assay": "Western blot (phospho-specific ERK and total ERK)",
   "source_quote": "We also observed that levels of phosphorylated ERK were reduced in extracts from cells expressing the dominant negative Pak mutants although the levels of total ERK were not affected (Fig. 3b).",
-  "notes": "Full text from PMC20227 HTML (Proc Natl Acad Sci U S A 1998 Apr 28;95(9):5139-5144; PMID:9560242; DOI:10.1073/pnas.95.9.5139). Erratum check on PubMed XML (2026-12-12): no ErratumIn or CommentsCorrections. Results, Fig. 3b (G418-selected stable ST88-14 cell lines expressing myc-tagged Pak1 constructs verified by anti-myc 9E10 Western blot in Fig. 3a). Strength 2 (single study, in vitro human NF1 MPNST/neurofibrosarcoma cell line)."
+  "notes": "Full text from PMC20227 HTML (Proc Natl Acad Sci U S A 1998 Apr 28;95(9):5139-5144; PMID:9560242; DOI:10.1073/pnas.95.9.5139). Erratum check on PubMed XML (2026-12-12): no ErratumIn or CommentsCorrections. Results, Fig. 3b (G418-selected stable ST88-14 cell lines expressing myc-tagged Pak1 constructs verified by anti-myc 9E10 Western blot in Fig. 3a). Strength 2 (single study, in vitro human NF1 MPNST/neurofibrosarcoma cell line). | Grounded by Otto (2026-12-12): triple UniProtKB:Q13153 (human PAK1, Protein; NCBIGene:5058, HGNC:8590) ACTIVATES GO:0070371 (ERK1 and ERK2 cascade, Pathway) inferred from dominant-negative Pak1 mutants (Pak1R299 [K299R] and Pak1L83,L86,R299 [H83L/H86L/K299R]) reducing endogenous phosphorylated ERK while leaving total ERK unaffected in human NF1-associated neurofibrosarcoma ST88-14 cells (domain/range Protein -> Pathway verified against edge_constraints.yaml v2.2; parallels accepted C4057 dominant-negative Rac1N17 -> STAT3 in ST88-14 and C1837 mouse Pak1 -> GO:0070371; constructs retained in construct field per DESIGN.md A5). Entities: human PAK1 (UniProtKB:Q13153, NCBIGene:5058), ERK1 and ERK2 cascade (GO:0070371), human MAPK3/ERK1 (UniProtKB:P27361), human MAPK1/ERK2 (UniProtKB:P28482), human NF1 (NCBIGene:4763), NF1 (MONDO:0018975), MPNST/neurofibrosarcoma (MONDO:0017827), ST88-14 (CVCL_8916). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8916 (ST88-14), cell_type_id left null (no Cell Ontology term for neurofibrosarcoma/MPNST cell; tumor identity in MONDO:0017827), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 direct edges for UniProtKB:Q13153 -> GO:0070371 or UniProtKB:P27361. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0000854"
 }
