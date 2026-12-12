@@ -11,7 +11,43 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:44616",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "Silencing of NF1 elevates active GTP-bound RAS (GTP-RAS) and phosphorylated ERK levels in human MCF7 breast cancer cells treated with 4-hydroxytamoxifen (4OHT).",
@@ -32,5 +73,9 @@
   "cell_line": "MCF7",
   "tissue": "breast",
   "assay": "immunoblotting",
-  "notes": "Full text from PMC3286962 HTML (PNAS 2012 Feb 21;109(8):2730-2735; Epub 2011-04-11). Erratum check on PubMed XML (2026-12-11): no ErratumIn. Results, Validation of Screen Effects and Fig. 4A caption: MCF7 cells were transfected with NF1 RNAi reagents and treated with 500 nM 4OHT for 24 h before immunoblotting for GTP-Ras and phosphorylated ERK. Strength 2 (cultured single human cell line, single study)."
+  "notes": "Full text from PMC3286962 HTML (PNAS 2012 Feb 21;109(8):2730-2735; Epub 2011-04-11). Erratum check on PubMed XML (2026-12-11): no ErratumIn. Results, Validation of Screen Effects and Fig. 4A caption: MCF7 cells were transfected with NF1 RNAi reagents and treated with 500 nM 4OHT for 24 h before immunoblotting for GTP-Ras and phosphorylated ERK. Strength 2 (cultured single human cell line, single study). | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null per DESIGN.md A7 — multi-object claim reporting elevation of both GTP-RAS and phosphorylated ERK upon NF1 silencing specifically in 4OHT-treated MCF7 cells; one triple holds one object, and splitting is Dirk's/Rey's decision if separate UniProtKB:P21359 INHIBITS GO:0007265 and GO:0070371 edges are desired). Entities: NCBIGene:4763 (human NF1, HGNC:7765), UniProtKB:P21359 (NF1_HUMAN neurofibromin), GO:0007265 (Ras protein signal transduction), GO:0070371 (ERK1 and ERK2 cascade), CHEBI:44616 (afimoxifene / 4-hydroxytamoxifen / 4-OHT; CHEMBL489, DB04468), MONDO:0007254 (breast cancer), CVCL_0031 (MCF-7). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0031 (MCF-7), tissue_id=UBERON:0000310 (breast), assay_id=OBI:0001978 (immunoblot assay), evidence_type=ECO:0000178. RTX-KG2c: UniProtKB:P21359 -> GO:0007265 has 2 edges (biolink:has_participant, biolink:related_to, 2 sources each; PMID:21482774 not cited); UniProtKB:P21359 -> GO:0070371 has 0 edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (accessed 2026-12-11); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0031",
+  "tissue_id": "UBERON:0000310",
+  "assay_id": "OBI:0001978"
 }

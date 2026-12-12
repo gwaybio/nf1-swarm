@@ -11,7 +11,43 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5894",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:44616",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:41774",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "Silencing of c-RAF (RAF1) in human MCF7 breast cancer cells with stable NF1 knockdown alleviates 4-hydroxytamoxifen (tamoxifen) resistance, supporting mediation at least in part through RAS/RAF signaling.",
@@ -32,5 +73,9 @@
   "cell_line": "MCF7",
   "tissue": "breast",
   "assay": "96-well arrayed siRNA cell viability assay",
-  "notes": "Full text from PMC3286962 HTML (PNAS 2012 Feb 21;109(8):2730-2735; Epub 2011-04-11). Erratum check on PubMed XML (2026-12-11): no ErratumIn. Results, Validation of Screen Effects and Fig. 4B caption: MCF7 cells were infected with NF1 shRNA, puromycin-selected, and transfected with nontargeting or RAF1 (c-RAF) siRNAs before measuring 4OHT response in a 96-well format assay. Strength 2 (cultured single human cell line, single study)."
+  "notes": "Full text from PMC3286962 HTML (PNAS 2012 Feb 21;109(8):2730-2735; Epub 2011-04-11). Erratum check on PubMed XML (2026-12-11): no ErratumIn. Results, Validation of Screen Effects and Fig. 4B caption: MCF7 cells were infected with NF1 shRNA, puromycin-selected, and transfected with nontargeting or RAF1 (c-RAF) siRNAs before measuring 4OHT response in a 96-well format assay. Strength 2 (cultured single human cell line, single study). | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null per DESIGN.md A7 — genetic epistasis / double-knockdown rescue of drug resistance has no Biolink predicate in edge_constraints.yaml v2.2). Entities: NCBIGene:5894 (human RAF1 / c-RAF, HGNC:9829), NCBIGene:4763 (human NF1, HGNC:7765), CHEBI:44616 (afimoxifene / 4-hydroxytamoxifen / 4-OHT; CHEMBL489, DB04468), CHEBI:41774 (tamoxifen; CHEMBL83, DB00675), REACT:R-HSA-5673001 (RAF/MAP kinase cascade (Homo sapiens)), MONDO:0007254 (breast cancer), CVCL_0031 (MCF-7). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0031 (MCF-7), tissue_id=UBERON:0000310 (breast), assay_id=OBI:0003583 (cell viability assay), evidence_type=ECO:0000178. RTX-KG2c: 0 direct edges for NCBIGene:4763 -> NCBIGene:5894, NCBIGene:4763 -> CHEBI:44616, and NCBIGene:4763 -> CHEBI:41774; PMID:21482774 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (accessed 2026-12-11); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0031",
+  "tissue_id": "UBERON:0000310",
+  "assay_id": "OBI:0003583"
 }

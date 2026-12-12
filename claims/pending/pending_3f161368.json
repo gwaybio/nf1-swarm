@@ -11,7 +11,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:44616",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "claim_text": "Silencing of NF1 with either shRNA or siRNAs causes resistance to 4-hydroxytamoxifen (4OHT) in estrogen receptor-positive human MCF7 breast cancer cells.",
@@ -32,5 +63,8 @@
   "cell_line": "MCF7",
   "tissue": "breast",
   "assay": "pooled shRNA screen and 96-well arrayed siRNA Cell Titer Glo viability assay",
-  "notes": "Full text from PMC3286962 HTML (PNAS 2012 Feb 21;109(8):2730-2735; Epub 2011-04-11; print date used per DESIGN.md A3). Erratum check on PubMed XML (2026-12-11): no ErratumIn. Results, Validation of Screen Effects (Figs. 2A-B and 3B): identified in pooled lentiviral GIPZ genome-wide shRNA screen (56,670 shRNAs targeting 16,487 genes; 500 nM 4OHT for 21 d, 3 biological replicates; hit by Z > 2, RIGER P < 0.05, and RSA) and validated by orthogonal non-overlapping siRNA duplexes (1 uM 4OHT and dose-response titration, 7 d Cell Titer Glo viability assay). Strength 2 (cultured single human cell line, single study). Note on author wording in verbatim quote: authors call NF1 a \"GTPase tumor suppressor protein\" (biochemically, neurofibromin is a RAS-GTPase activating protein / RAS-GAP). Main text states 4OHT resistance for NF1 without stating an ICI182,780 result."
+  "notes": "Full text from PMC3286962 HTML (PNAS 2012 Feb 21;109(8):2730-2735; Epub 2011-04-11; print date used per DESIGN.md A3). Erratum check on PubMed XML (2026-12-11): no ErratumIn. Results, Validation of Screen Effects (Figs. 2A-B and 3B): identified in pooled lentiviral GIPZ genome-wide shRNA screen (56,670 shRNAs targeting 16,487 genes; 500 nM 4OHT for 21 d, 3 biological replicates; hit by Z > 2, RIGER P < 0.05, and RSA) and validated by orthogonal non-overlapping siRNA duplexes (1 uM 4OHT and dose-response titration, 7 d Cell Titer Glo viability assay). Strength 2 (cultured single human cell line, single study). Note on author wording in verbatim quote: authors call NF1 a \"GTPase tumor suppressor protein\" (biochemically, neurofibromin is a RAS-GTPase activating protein / RAS-GAP). Main text states 4OHT resistance for NF1 without stating an ICI182,780 result. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null per DESIGN.md A7 — no Biolink predicate in edge_constraints.yaml v2.2 encodes gene-silencing-induced drug resistance). Entities: NCBIGene:4763 (human NF1, HGNC:7765), UniProtKB:P21359 (NF1_HUMAN neurofibromin), CHEBI:44616 (afimoxifene / 4-hydroxytamoxifen / 4-OHT; CHEMBL489, DB04468 — preferred canonical active metabolite over stereochemically unspecified CHEBI:95101), MONDO:0006512 (estrogen-receptor positive breast cancer), CVCL_0031 (MCF-7). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0031 (MCF-7), tissue_id=UBERON:0000310 (breast), assay_id=null (composite pooled shRNA screen and 96-well arrayed siRNA CellTiter-Glo viability assay), evidence_type=ECO:0000178. RTX-KG2c: 0 direct edges for NCBIGene:4763 -> CHEBI:44616 and NCBIGene:4763 -> MONDO:0006512 (NCBIGene:4763 -> MONDO:0007254 breast cancer has 11 edges: biolink:gene_associated_with_condition, biolink:related_to; PMID:21482774 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (accessed 2026-12-11); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0031",
+  "tissue_id": "UBERON:0000310"
 }
