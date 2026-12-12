@@ -15,23 +15,48 @@
   "source_tier": "primary",
   "source_quote": "GISTIC also identified 50 focal deletions (Figure 1d). The known tumor suppressor genes PTEN, RB1, and NF1 were in regions of homozygous deletions in at least 2% of tumors.",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "ovarian serous adenocarcinoma",
+    "object_id": "MONDO:0005211"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "dataset: TCGA ovarian carcinoma (HGS-OvCa; n=489 SCNAs)"
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ovary",
+  "tissue_id": "UBERON:0000992",
   "assay": "DNA copy number microarray",
-  "notes": "Full text from PMC3163504 (Copy number analysis) and Nature published article (DOI:10.1038/nature10166). Copy number analysis covered 489 HGS-OvCa genomes using GISTIC on CBS-segmented Agilent 1M feature copy number data; published Figure 1b annotates the focal deletion peak as NF1 [1] (single-gene peak). Note PMC author manuscript cites Figure 1d whereas published Nature article labels the focal deletion panel Fig. 1b/c. Erratum check: Nature 490, 292 (2012; DOI:10.1038/nature11453) corrects author names and omissions only.",
+  "assay_id": "OBI:0000537",
+  "notes": "Full text from PMC3163504 (Copy number analysis) and Nature published article (DOI:10.1038/nature10166). Copy number analysis covered 489 HGS-OvCa genomes using GISTIC on CBS-segmented Agilent 1M feature copy number data; published Figure 1b annotates the focal deletion peak as NF1 [1] (single-gene peak). Note PMC author manuscript cites Figure 1d whereas published Nature article labels the focal deletion panel Fig. 1b/c. Erratum check: Nature 490, 292 (2012; DOI:10.1038/nature11453) corrects author names and omissions only. | Grounded by Otto on 2026-12-11: triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0005211 (ovarian serous adenocarcinoma; canonical SRI NN for DOID:0050933/DOID:5744/NCIT:C7550; MONDO 2026-12-01 has no separate high-grade serous ovarian adenocarcinoma child [only low-grade MONDO:1060257], while grade-specific NCIT:C105555 normalizes to UMLS:C3642254 with 0 RTX-KG2 edges). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000992 (ovary), assay_id=OBI:0000537 (copy number variation profiling assay; covers array CGH / copy number microarrays), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0005211 exists (1 biolink:gene_associated_with_condition edge, n_sources=2 [infores:diseases, infores:rtx-kg2], 20 PMIDs including PMID:25772772, PMID:34446793, PMID:38124443, PMID:36611999, PMID:32898767; PMID:21720365 not listed among the 20). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, NCIT 26.02d/2026-03-19, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ]
 }
