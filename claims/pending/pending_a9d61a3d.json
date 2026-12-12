@@ -8,7 +8,23 @@
   "source_date": "1997-09-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +53,7 @@
   "source_quote": "Among the 15 neurofibromas with LOH, 10 tumors (CSG1-CSG5, CLJ1 and CLJ2, MIGS1, SLC1, and MOPT1) seem to lose the whole NF1 gene (or at least exons 5-38).",
   "tissue": "peripheral neurofibroma",
   "assay": "PCR-based intragenic NF1 RFLP and microsatellite LOH mapping",
-  "notes": "Full text read from PMC1715958 scanned page PNGs (pp. 512-519; Am J Hum Genet 61(3):512-519, Sep 1997; DOI:10.1086/515504; PMC XML contains abstract only). Erratum check on PubMed XML: no ErratumIn on PMID:9326316. Results (p. 514) and Fig. 1 (p. 514). Intragenic NF1 markers spanned exon 5 (RFLP exon 5), intron 27b (IVS27AAAT2.1, IVS27AC28.4, IVS27AC33.1), and intron 38 (IVS38GT53.0). Note minor internal discrepancy: Results (p. 514) explicitly enumerates 10 tumors, whereas Discussion (p. 515) writes 'at least in nine neurofibromas, it seems to be large, probably removing the whole gene'."
+  "notes": "Full text read from PMC1715958 scanned page PNGs (pp. 512-519; Am J Hum Genet 61(3):512-519, Sep 1997; DOI:10.1086/515504; PMC XML contains abstract only). Erratum check on PubMed XML: no ErratumIn on PMID:9326316. Results (p. 514) and Fig. 1 (p. 514). Intragenic NF1 markers spanned exon 5 (RFLP exon 5), intron 27b (IVS27AAAT2.1, IVS27AC28.4, IVS27AC33.1), and intron 38 (IVS38GT53.0). Note minor internal discrepancy: Results (p. 514) explicitly enumerates 10 tumors, whereas Discussion (p. 515) writes 'at least in nine neurofibromas, it seems to be large, probably removing the whole gene'. | Grounding (otto, 2026-12-11): claim-only (semantic_triple null per DESIGN.md A7 — intragenic deletion extent / fine-mapping observation within the 15 LOH-positive neurofibromas showing 10 tumors with deletions spanning at least NF1 exons 5-38; no Biolink predicate in edge_constraints.yaml v2.2 captures exon-span deletion boundaries). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0016755 (neurofibroma), MONDO:0018975 (neurofibromatosis type 1). RTX-KG2c check: NCBIGene:4763 -> MONDO:0016755 exists (31 edges total, 15 biolink:gene_associated_with_condition, 99 unique PMIDs on gene_associated_with_condition / 130 unique PMIDs across all predicates; PMID:9326316 not listed); MONDO:0018975 -> MONDO:0016755 has 5 ontological match/subclass edges (0 PMIDs); NCBIGene:4763 -> MONDO:0018975 returned 0 biolink:gene_associated_with_condition edges. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003032 (genotyping by PCR assay), tissue_id left unset (UBERON has no tumor terms; tumor identity belongs to MONDO:0016755), evidence_type=ECO:0000180 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, UBERON 2026-11-05), HGNC REST API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB (accessed 2026-12-11).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003032"
 }
