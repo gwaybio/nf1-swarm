@@ -506,6 +506,22 @@ def test_source_year_must_equal_the_year_of_source_date(tmp_path):
     assert not ok and any("source_year" in m for m in msgs)
 
 
+@pytest.mark.parametrize("year,date", [(1880, "1880-01-01"), (1882, "1882-01-01"), (1938, "1938-02-01")])
+def test_historical_source_year_from_1880_onward_passes_validation(year, date, tmp_path):
+    c = {**copy.deepcopy(ACCEPTED), "source_year": year, "source_date": date}
+    assert cv.validate_json_schema(c, SCHEMA) == []
+    ok, msgs = run(c, tmp_path)
+    assert ok, msgs
+
+
+def test_source_year_below_1880_fails_schema_validation(tmp_path):
+    c = {**copy.deepcopy(ACCEPTED), "source_year": 1879, "source_date": "1879-01-01"}
+    schema_errs = cv.validate_json_schema(c, SCHEMA)
+    assert schema_errs and any("1879" in m or "source_year" in m for m in schema_errs)
+    ok, msgs = run(c, tmp_path)
+    assert not ok and any(m.startswith("Schema:") for m in msgs)
+
+
 def test_a_claim_with_both_sources_null_fails_the_schema(tmp_path):
     ok, msgs = run({**copy.deepcopy(ACCEPTED), "source_pmid": None, "source_doi": None}, tmp_path)
     assert not ok and any(m.startswith("Schema:") for m in msgs)
