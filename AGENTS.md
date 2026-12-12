@@ -50,7 +50,7 @@ Skills live in the repo under `.hermes/agentic_harness/skills/` (layout in its `
 Changes fall into three categories:
 
 1. **Agent harness** needs a PR: `AGENTS.md`, `.agents/` (Antigravity rules and skill mappings), and `.hermes/` (souls, skills, profile files). Skills (`.hermes/agentic_harness/skills/`) have no CODEOWNERS owner, so whoever has the PR ready can merge it.
-2. **Scientific governance** needs a PR: what defines a correct claim and graph. That is `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json` and `.github/CODEOWNERS`. (`scientific-governance/required-graph-assertions/` is test data agents add to, and is not in this category.)
+2. **Scientific governance** needs a PR: what defines a correct claim and graph. That is `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `DESIGN.md` (Architecture Decision Record), and `.github/CODEOWNERS`. (`scientific-governance/required-graph-assertions/` is test data agents add to, and is not in this category.)
 3. **Everything else** may be pushed directly to `main`: claims, the graph, tooling, CI, docs, seeds, scripts. The engineering harness is there to catch problems.
 
 For a PR, describe what changed and why; Gregory dispatches review and approves. Keep a rule, the code that enforces it, its tests and any data it would fail in one commit or PR, so `main` does not go red.

@@ -23,8 +23,8 @@ Two different things happen here, and we design them separately.
 | Job | Hold everything needed to check the finding: verbatim quote, evidence type, context, who handled it, when | Make accepted knowledge traversable and fast to query |
 | Shape | Expressive: free text, quotes, findings that do not fit a triple | Strict: every edge joins grounded, typed entities |
 | Written by | Dirk extracts; Otto grounds; Archie verifies; Stan scores; Rey curates | Kim, only from accepted claims |
-| Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, numbered migrations |
-| State of design | **Decided** (Part A) | **Not yet decided** (Part B) |
+| Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, `scripts/build_graph.py` (migrations 001–013 frozen) |
+| State of design | **Decided** (Part A) | **Decided** (Part B: G1–G6, G9, B6; builder implemented 2026-12-11; G7–G8 open) |
 
 A claim moves Dirk → Otto → Rey → Kim, with Archie and Stan joining when a claim needs them.
 The claim file accumulates the record at each stop; the graph receives what Rey has accepted.
@@ -244,8 +244,9 @@ As of 2026-12-06, 9 of 29 accepted claims have no triple: seven selumetinib phas
 156 of 161 pending claims have no triple yet because they have not been grounded.
 The `graph_representation` field and the contract rule that ties it to the triple are removed from the schema, contract, validator and Kim's skill (PR #187).
 
-## A8. Current claim counts
+## A8. Baseline claim counts (Part A backfill, 2026-12-07)
 
+For live, auto-updated claim and graph counts, see `README.md`.
 As of 2026-12-07: 228 claim files (24 accepted, 167 pending, 37 rejected).
 Splits added `pending_f62915c2`, `pending_0080c706` and `pending_ac50f3bd`; duplicates from the splits were rejected (R0032, R0033).
 C0025 to C0029 restated studies cited by the Legius 2021 consensus paper, so they were demoted: four are pending secondary leads again (with their history intact), and C0028, whose source is a book chapter with no PMID, was rejected (R0037).
@@ -264,7 +265,7 @@ This work is done in PR #187 (issue #186), in four steps and a set of claim judg
 
 # Part B — The Graph
 
-Nothing in Part B has been settled except where marked.
+Core graph decisions (`G1`–`G6`, `G9`, `B6`) are settled and implemented in `scripts/build_graph.py`; remaining open items (`G7`, `G8`) are marked below.
 The sections below describe what exists, then the questions that remain.
 
 ## B1. Database — Decided
@@ -273,7 +274,7 @@ Neo4j Community 5.x, `bolt://localhost:7687`, Cypher.
 The property graph model maps cleanly to biological entities and relationships, and the Neo4j MCP server makes it agent-queryable.
 Only Kim writes to the live graph.
 
-Constraints (carried over): every schema change is a numbered migration in `knowledge_graph/migrations/`; no new node label or edge type without a GitHub issue and Rey's approval.
+Constraints (carried over): constraints and indexes live in `knowledge_graph/schema/`; the graph is rebuilt from seeds and accepted claims by `scripts/build_graph.py` (migrations 001–013 are frozen; G9); no new node label or edge type without a GitHub issue and Rey's approval.
 
 ## B2. What exists today — under review
 
@@ -294,7 +295,7 @@ The `ABOUT` edge is retired.
 `knowledge_graph/seeds/` creates about 41 nodes and 17 relationships with no claim behind them: ontology scaffolding plus the two FDA approvals (selumetinib 2020-04-10, mirdametinib 2025-02-11), which were decided in #157 to stay as seed facts.
 
 **Context.**
-Context fields exist on the claim file but are not copied to the `Claim` node or the edge.
+`scripts/build_graph.py` copies context fields from the claim file onto the `Claim` node (`G2b`, `node_schemas.yaml` v2.1); summary edges do not carry context.
 
 ## B3. Epistemic states — Proposed (earlier thinking)
 
@@ -517,13 +518,13 @@ The specifications:
 
 ## Guard rails
 
-- Changes to `scientific-governance/` and `claims/schema.json` need a PR; the pre-push hook refuses a direct push to `main`.
-- CI (`ci.yml`) runs `claim_validator.py` and `approval_checker.py` on every push to `main` and on manual dispatch; `daily-health.yml` re-runs them daily.
-  There is no pull-request-time validation gate (the only PR-triggered workflow is the Discord notification), so run `scientific-governance/claim-validation-harness/run_tests.sh` locally before opening a PR.
+- Changes to `scientific-governance/` (rules, validation harness, approved snapshots), `claims/schema.json`, `DESIGN.md`, and `.github/CODEOWNERS` need a PR; the pre-push hook (`scripts/refuse_main_push.sh`) refuses a direct push to `main`.
+- CI (`ci.yml`) runs `claim_validator.py`, pytest suites, and `approval_checker.py` on every push to `main` and on manual dispatch; `daily-health.yml` re-runs them daily.
+  Pull-request-triggered workflows run targeted checks (`pr-agent.yml` auto-review, `biolink-mappings.yml`, `cited-pmids.yml`, and Discord PR notification), while full `ci.yml` runs on push to `main`, so run `scientific-governance/claim-validation-harness/run_tests.sh` and `uv run pytest tests/code -q` locally before opening a PR.
 - Agents write test DATA (new CSV rows, new YAML blocks), never harness code.
 
 ## Schema versioning
 
-All Neo4j schema changes are numbered Cypher migration files in `knowledge_graph/migrations/`.
-Migrations are idempotent (MERGE / IF NOT EXISTS) and run in order by `bootstrap.py`.
-An applied migration is never edited; a change is a new migration.
+Numbered Cypher migrations `001`–`013` in `knowledge_graph/migrations/` are frozen historical records and are never replayed (`G9`, `knowledge_graph/migrations/README.md`).
+Current Neo4j constraints and indexes live in `knowledge_graph/schema/*.cypher` (idempotent `IF NOT EXISTS`).
+`knowledge_graph/seeds/bootstrap.py` applies `knowledge_graph/schema/*.cypher` (`scripts/build_graph.py --schema-only`) and then runs `scripts/build_graph.py --apply` to deterministically rebuild the graph from `knowledge_graph/seeds/` and `claims/accepted/*.json`.

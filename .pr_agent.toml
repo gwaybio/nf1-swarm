@@ -44,13 +44,14 @@ Focus on real bugs, security risks, and nf1-swarm invariant drift. Skip stylisti
 Check these nf1-swarm repository invariants whenever relevant:
 1. Three PR categories (see AGENTS.md and .github/CODEOWNERS):
    - Category 1 (Agent Harness, PR required): AGENTS.md, .agents/, .hermes/ (skills under .hermes/agentic_harness/skills/ have no CODEOWNERS owner).
-   - Category 2 (Scientific Governance, PR required): scientific-governance/scientific-claim-rules/, scientific-governance/claim-validation-harness/, scientific-governance/approved-graph-snapshots/, claims/schema.json, .github/CODEOWNERS.
+   - Category 2 (Scientific Governance, PR required): scientific-governance/scientific-claim-rules/, scientific-governance/claim-validation-harness/, scientific-governance/approved-graph-snapshots/, claims/schema.json, DESIGN.md, .github/CODEOWNERS.
    - Category 3 (Everything else): claims, graph scripts, CI, docs, seeds, tests.
 2. Cross-file synchronization: when a PR edits rules, guards, or schemas, verify AGENTS.md, .github/CODEOWNERS, scripts/refuse_main_push.sh, scientific-governance/scientific-claim-rules/claim_contract.yaml, claims/schema.json, claim_validator.py, and corresponding tests stay in sync.
 3. Python environment: all repo commands and CI steps must use `uv run python` or `uv run pytest`, never bare `python3`, private venvs, or `pip install`.
 4. Git worktree and bot identity hygiene: scripts/docs must never instruct agents to edit/pull in the shared checkout, run `git config user.name` or `user.email`, pass `--no-verify`, or force-push to `main`.
 5. No user or agent tagging: generated GitHub comments, workflow YAML comments, and scripts must not emit at-mentions (tagging handles sends email).
 6. Secrets hygiene: `NEO4J_PASSWORD` and API keys must only come from environment variables or GitHub secrets—never hardcoded and never given a fallback default value.
+7. Documentation drift: when a PR changes governance rules, schemas, workflows, or push guards, flag if human-facing docs (README.md, DESIGN.md, claims/README.md, scientific-governance/README.md) are left out of sync.
 """
 
 [pr_code_suggestions]

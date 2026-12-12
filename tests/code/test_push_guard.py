@@ -123,7 +123,7 @@ def test_the_hook_refuses_every_push_that_would_update_or_delete_main(sb, args):
 
 
 @pytest.mark.parametrize("filename", [
-    "claims/pending/x.json", "DESIGN.md", "scripts/x.py",
+    "claims/pending/x.json", "README.md", "scripts/x.py",
     "scientific-governance/required-graph-assertions/claim_tables/x.csv", "scientific-governance/README.md"])
 def test_an_ordinary_change_may_be_pushed_to_main(sb, filename):
     install(sb)
@@ -139,7 +139,7 @@ def test_an_ordinary_change_may_be_pushed_to_main(sb, filename):
     "scientific-governance/scientific-claim-rules/claim_contract.yaml",
     "scientific-governance/claim-validation-harness/claim_validator.py",
     "scientific-governance/approved-graph-snapshots/snapshot_x.json",
-    "claims/schema.json", ".github/CODEOWNERS"])
+    "claims/schema.json", "DESIGN.md", ".github/CODEOWNERS"])
 def test_any_agent_harness_or_governance_path_is_refused(sb, filename):
     install(sb)
     wt, env = raw_worktree(sb, filename=filename)
