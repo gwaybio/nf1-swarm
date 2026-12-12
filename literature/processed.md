@@ -301,3 +301,4 @@
 | Upadhyaya 1989 (Am J Hum Genet — close flanking markers for NF1 in 22 British families) | 2491781 | 13 | 2026-12-12 | pending_eacb052c, pending_a93bb8fe, pending_2ca9017c, pending_a2f653dd, pending_e0e7b7dd, pending_b994e375, pending_b4facd94, pending_e1ba6d4f, pending_00934208, pending_b9d3326a, pending_972344e4, pending_3a153da4, pending_558fe284 |
 | Upadhyaya 1990 (J Med Genet — 90 kb DNA deletion associated with neurofibromatosis type 1) | 2127432 | 8 | 2026-12-12 | pending_a4c5f21c, pending_4018790b, pending_e29888e7, pending_13f2be44, pending_426fab99, pending_03f41772, pending_cb042a5e, pending_868a01d2 |
 | Rodenhiser 1993 (J Med Genet — PCR-based molecular and prenatal linkage diagnosis of NF1 in south-western Ontario; abstract-only) | 8320697 | 1 | 2026-12-12 | pending_9aef9455 |
+| Stern 1992 (J Med Genet) | 1348094 | 3 | 2026-12-12 | pending_bfc570ab, pending_d0080cbf, pending_a118fafe |
