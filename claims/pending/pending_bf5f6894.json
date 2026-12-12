@@ -13,10 +13,41 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
-  "source_quote": "E13.5-tamoxifen-treated mutant mice developed tumors at a similar rate as the previously reported hGFAP-cre; Nf1flox/+;p53−/flox;Ptenflox/+ mouse strain (Kwon et al., 2008), with a median survival of around 16 weeks.",
+  "source_quote": "E13.5-tamoxifen-treated mutant mice developed tumors at a similar rate as the previously reported hGFAP-cre; Nf1flox/+;p53\u2212/flox;Ptenflox/+ mouse strain (Kwon et al., 2008), with a median survival of around 16 weeks.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016680",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0010277",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002083",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,6 +68,8 @@
   "tissue": "brain",
   "genotype": "nestin-creERT2; Nf1flox/+;p53flox/flox;Ptenflox/+ or nestin-creERT2; Nf1flox/flox;p53flox/flox",
   "assay": "Kaplan-Meier survival analysis",
-  "notes": "Full text from PMC2650425 XML (NIHMS88114 author manuscript; Cancer Cell 2009 Jan 6;15(1):45-56; PMID:19111880; DOI:10.1016/j.ccr.2008.12.006). Erratum check on PubMed XML (2026-12-12): ErratumIn present — Cancer Cell 2009 Mar 3;15(3):240 (DOI:10.1016/j.ccr.2009.02.008; PII:S1535-6108(09)00041-5). Publisher erratum page on cell.com returned HTTP 403 (bot-walled, not bypassed) and no open erratum text was available via PubMed, Europe PMC, OpenAlex, or Semantic Scholar; because PMC2650425 is an NIHMS author manuscript not updated after errata, flagged for Archie verification against the erratum. Results > Genetic Tumor Suppressor Targeting of Neural Stem/Progenitor Cells Induces Astrocytomas; Figure 1C (1 mg tamoxifen IP to pregnant dams at E13.5).",
-  "cell_type": "embryonic neural stem/progenitor cell"
+  "notes": "Full text from PMC2650425 XML (NIHMS88114 author manuscript; Cancer Cell 2009 Jan 6;15(1):45-56; PMID:19111880; DOI:10.1016/j.ccr.2008.12.006). Erratum check on PubMed XML (2026-12-12): ErratumIn present \u2014 Cancer Cell 2009 Mar 3;15(3):240 (DOI:10.1016/j.ccr.2009.02.008; PII:S1535-6108(09)00041-5). Publisher erratum page on cell.com returned HTTP 403 (bot-walled, not bypassed) and no open erratum text was available via PubMed, Europe PMC, OpenAlex, or Semantic Scholar; because PMC2650425 is an NIHMS author manuscript not updated after errata, flagged for Archie verification against the erratum. Results > Genetic Tumor Suppressor Targeting of Neural Stem/Progenitor Cells Induces Astrocytomas; Figure 1C (1 mg tamoxifen IP to pregnant dams at E13.5). | Grounded by Otto (2026-12-12): claim-only (semantic_triple=null per DESIGN.md A7; quantitative median survival ~16 weeks after embryonic E13.5 tamoxifen induction in compound nestin-creERT2 Nf1/Trp53/Pten mice compared with hGFAP-cre mice; no Biolink predicate in edge_constraints.yaml v2.2 captures survival latency comparisons in a compound genetic model). Related nodes (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus; MGI:97306; human ortholog NCBIGene:4763, HGNC:7765), NCBIGene:22059 (Trp53, Mus musculus; MGI:98834; human ortholog NCBIGene:7157, HGNC:11998), NCBIGene:19211 (Pten, Mus musculus; MGI:109583; human ortholog NCBIGene:5728, HGNC:9588), MONDO:0016680 (high grade astrocytic tumor), MP:0010277 (increased astrocytoma incidence), MP:0002083 (premature death). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000955 (brain), evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py; cell_type_id left null (composite 'embryonic neural stem/progenitor cell' spans CL:0000047 and CL:0011020); genotype_id left null (compound multi-allele genotype); assay_id left null (OBI has OBI:0200194 survival analysis data transformation, not a survival assay term). RTX-KG2c PloverDB check (2026-12-12): 0 direct edges on mouse NCBIGene:18015/22059/19211 -> MONDO:0016680 or MP:0010277; human orthologs -> MONDO:0016680 have biolink:gene_associated_with_condition edges for NCBIGene:4763 NF1 (3 edges, 41 PMIDs), NCBIGene:7157 TP53 (9 edges, 59 PMIDs), and NCBIGene:5728 PTEN (2 edges, 26 PMIDs); PMID:19111880 not cited. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "cell_type": "embryonic neural stem/progenitor cell",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000955"
 }
