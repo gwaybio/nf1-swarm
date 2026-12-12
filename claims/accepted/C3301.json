@@ -1,0 +1,75 @@
+{
+  "claim_id": "C3301",
+  "pending_id": null,
+  "claim_text": "Oral pirfenidone (500 mg/kg/day for up to 6 weeks) significantly lowers overall survival of human NF1 plexiform neurofibroma xenografts in SCID mice compared with untreated controls (76/106 [71.7%] vs 86/102 [84.3%]; P = 0.0215, reported as P = 0.02 in abstract).",
+  "claim_type": "drug_response",
+  "evidence_strength": 3,
+  "evidence_type": "ECO:0000179",
+  "source_pmid": "PMID:15240917",
+  "source_doi": "DOI:10.1155/S1110724304308107",
+  "source_title": "Survival of Human Neurofibroma in Immunodeficient Mice and Initial Results of Therapy With Pirfenidone",
+  "source_year": 2004,
+  "source_date": "2004-06-30",
+  "source_tier": "primary",
+  "status": "accepted",
+  "agent_type": "text_mining_agent",
+  "knowledge_level": "observation",
+  "semantic_triple": {
+    "subject": "pirfenidone",
+    "subject_id": "CHEBI:32016",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
+  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:32016",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "supporting_dois": [],
+  "confidence_score": null,
+  "independence_flags": [],
+  "source_quote": "Two hundred twelve human neurofibromas were transplanted into various locations in 59 experimental animals, and 30 mice with implants received oral pirfenidone for up to six weeks. Survival of neurofibromas in animals treated with pirfenidone was lower than in the control group (P=.02).",
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-12-11",
+      "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
+    },
+    {
+      "event": "verified",
+      "date": "2026-12-11",
+      "agent": "archie"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-11",
+      "agent": "rey"
+    }
+  ],
+  "notes": "Full text from PMC548804 XML (J Biomed Biotechnol 2004;2004(2):79-85; ppub 2004-06-30). Erratum check: PubMed XML verified on 2026-12-11, 0 CommentsCorrections / no ErratumIn on PMID:15240917. Model: 212 human plexiform neurofibroma fragments (2x2x2 mm, 1-2 mg) from 4 NF1 patients (1 nodular, 3 diffuse plexiform neurofibromas) transplanted into 59 SCID mice (30 in sciatic nerve epineurium, 182 subcutaneously in neck, back, and ear; 30 mice treated with oral pirfenidone 500 mg/kg/day for up to 6 weeks starting day 2 postimplantation, 29 untreated controls). Abstract, Results > Effects of pirfenidone, and Table 2 (all neurofibromas excluding 4 untreated 12-month ear grafts: treated 76/106 [71.7%] vs untreated 86/102 [84.3%], P = 0.0215; survival defined by positive histologic identification of neurofibroma). FLAG FOR ARCHIE: naive 2x2 Pearson chi-square on 76/106 vs 86/102 yields P = 0.0284 rather than 0.0215, and the chi-square analysis treats multiple fragments per mouse (~3.6 grafts/mouse) and 4 human donors as independent observations without clustering adjustment. | Grounded by Otto on 2026-12-11: CHEBI:32016 (Pirfenidone) BENEFICIAL_IN_MODELS_OF MONDO:0003304 (plexiform neurofibroma) [edge_constraints.yaml v2.2 -> biolink:beneficial_in_models_for; preclinical xenograft survival reduction 71.7% vs 84.3%, P=0.0215]; additional HAS_OBJECT MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), genotype_id=MGI:1857113 (Prkdc<scid>, DNA-PK deficient SCID mouse per Methods), assay_id=OBI:0600020 (histological assay), evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c: 0 edges for CHEBI:32016 -> MONDO:0003304; 0 edges for CHEBI:32016 -> MONDO:0016755; 1 edge CHEBI:32016 biolink:in_clinical_trials_for MONDO:0018975 (2 sources, 0 PMIDs; PMID:15240917 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & Alliance of Genome Resources (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11. | Curated by Rey on 2026-12-11 (accepted; Archie verified SUPPORTED 2026-12-11): sole grounded triple CHEBI:32016 BENEFICIAL_IN_MODELS_OF MONDO:0003304 (preclinical model benefit, not TREATS; Drug->Disease valid per edge_constraints.yaml v2.2) faithfully reflects printed counts (76/106 vs 86/102, Table 2 P = 0.0215 / Abstract P = 0.02). High-priority caveats for Stan confidence weighting: (1) P = 0.0215 matches undeclared 1-sided Yates (2-sided Yates P = 0.0429, Pearson P = 0.0284, Fisher P = 0.0309 -- still < 0.05 unclustered); (2) unadjusted within-mouse/donor clustering (208 fragments across 57 mice, m_bar = 3.65 grafts/mouse, 4 patients) is fragile under Rao-Scott DEFF (rho >= 0.094 pushes 2-sided Pearson P >= 0.05; rho >= 0.025 pushes 2-sided Yates P >= 0.05); (3) treatment started day 2 post-implantation and untreated xenografts did not enlarge, so this measures graft engraftment survival rather than shrinkage of growing tumors; subsequent Phase II clinical trial (C1076-C1082, Widemann et al. 2014, PMID:24753394, n = 36) showed no clinical efficacy in progressive NF1 plexiform neurofibromas (P = 0.92).",
+  "organism": "mouse",
+  "genotype": "SCID",
+  "assay": "histologic identification of surviving human neurofibroma xenografts and Chi-square test (Table 2)",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:1857113",
+  "assay_id": "OBI:0600020"
+}
