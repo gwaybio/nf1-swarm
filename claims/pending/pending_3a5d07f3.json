@@ -7,9 +7,36 @@
   "source_date": "1999-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased fibroblast proliferation",
+    "object_id": "MP:0011703"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0011703",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0048144",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "3a5d07f3",
@@ -32,5 +64,8 @@
   "cell_type": "embryonic fibroblast",
   "genotype": "Nf1-/-",
   "assay": "8-day primary embryonic fibroblast proliferation assay in DMEM with 10% FBS (passages 1-5)",
-  "notes": "Full text read from PMC2854506 HTML (J Invest Dermatol 1999 Jun;112(6):835-842; DOI:10.1046/j.1523-1747.1999.00609.x; NIHMS188579; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:10383727. Targeted Nf1 knockout mouse line (backcrossed 7-9 generations onto C57/BL6; citations: Brannan et al. 1994, Jacks et al. 1994; Ratner lab colony). Results ('Nf1+/- fibroblasts in vitro show abnormal proliferation', Fig. 5A) and Methods (fibroblasts isolated from E12.5 mice, passages 1-5, DMEM + 10% FBS). Split by genotype per DESIGN.md A5 (this claim covers Nf1-/-; companion claim covers Nf1+/-). Note PMC HTML spacing typo 'Nf1−/−embryonic' preserved verbatim in source_quote. Consistent with Rosenbaum et al. (1995, PMID:8582272)."
+  "notes": "Full text read from PMC2854506 HTML (J Invest Dermatol 1999 Jun;112(6):835-842; DOI:10.1046/j.1523-1747.1999.00609.x; NIHMS188579; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:10383727. Targeted Nf1 knockout mouse line (backcrossed 7-9 generations onto C57/BL6; citations: Brannan et al. 1994, Jacks et al. 1994; Ratner lab colony). Results ('Nf1+/- fibroblasts in vitro show abnormal proliferation', Fig. 5A) and Methods (fibroblasts isolated from E12.5 mice, passages 1-5, DMEM + 10% FBS). Split by genotype per DESIGN.md A5 (this claim covers Nf1-/-; companion claim covers Nf1+/-). Note PMC HTML spacing typo 'Nf1−/−embryonic' preserved verbatim in source_quote. Consistent with Rosenbaum et al. (1995, PMID:8582272). | Grounded by Otto (2026-12-12): triple NCBIGene:18015 (Nf1, Mus musculus; Gene; human ortholog NCBIGene:4763, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MP:0011703 (increased fibroblast proliferation, Phenotype; domain/range Gene -> Phenotype verified in edge_constraints.yaml v2.2) reflecting significantly greater 8-day serum proliferation of primary Nf1-/- vs Nf1+/+ mouse embryonic fibroblasts. Related nodes: NCBIGene:18015 (HAS_SUBJECT), MP:0011703 (increased fibroblast proliferation), UniProtKB:Q04690 (NF1_MOUSE neurofibromin; included for molecular_function contract compliance; human ortholog UniProtKB:P21359), GO:0048144 (fibroblast proliferation). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:2000042 (embryonic fibroblast), assay_id=OBI:0000891 (cell proliferation assay), evidence_type=ECO:0000178 verified via scripts/identifier_lookups.py; genotype_id left null (paper cites both Brannan et al. 1994 [Nf1<tm1Fcr>, MGI:1857444] and Jacks et al. 1994 [Nf1<tm1Tyj>, MGI:1857478] without specifying a single MGI allele). RTX-KG2c PloverDB check (2026-12-12): 0 direct edges for NCBIGene:18015 -> MP:0011703; PMID:10383727 not cited. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, ChEBI 258), NCBI Gene & Taxonomy (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:2000042",
+  "assay_id": "OBI:0000891"
 }
