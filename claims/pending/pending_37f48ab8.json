@@ -7,9 +7,36 @@
   "source_date": "1995-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased fibroblast proliferation",
+    "object_id": "MP:0011703"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0011703",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0048144",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "37f48ab8",
@@ -32,5 +64,9 @@
   "cell_type": "fibroblast",
   "genotype": "Nf1 (-/-)",
   "assay": "5-day primary mouse embryonic fibroblast growth assay",
-  "notes": "Full text read from PMC2854496 HTML (Development 1995 Nov;121(11):3583-3592; DOI:10.1242/dev.121.11.3583; NIHMS188576; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:8582272. C57BL/6J mice carrying targeted disruption of Nf1 by homologous recombination (Brannan et al., 1994, PMID:7926784). Results. Replicated across fibroblasts from >100 E12.5 Nf1 mouse embryos; strength 3 (replicated preclinical evidence in validated Nf1 knockout model)."
+  "notes": "Full text read from PMC2854496 HTML (Development 1995 Nov;121(11):3583-3592; DOI:10.1242/dev.121.11.3583; NIHMS188576; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:8582272. C57BL/6J mice carrying targeted disruption of Nf1 by homologous recombination (Brannan et al., 1994, PMID:7926784). Results. Replicated across fibroblasts from >100 E12.5 Nf1 mouse embryos; strength 3 (replicated preclinical evidence in validated Nf1 knockout model). | Grounded by Otto (2026-12-12): semantic_triple NCBIGene:18015 (Nf1, Mus musculus; human ortholog NCBIGene:4763) -[GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition)]-> MP:0011703 (increased fibroblast proliferation; Gene -> Phenotype matches edge_constraints.yaml v2.2 domain/range; replicated across >100 Nf1 mouse embryos with 80% penetrance in Nf1-/- primary embryonic fibroblasts). Additional related_nodes: UniProtKB:Q04690 (neurofibromin, Mus musculus; satisfies molecular_function [Gene, Protein] requirement), GO:0048144 (fibroblast proliferation). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000057 (fibroblast), genotype_id=MGI:1857444 (Nf1<tm1Fcr>), assay_id=OBI:0000891 (cell proliferation assay), evidence_type=ECO:0000178 (in vivo assay evidence) verified. RTX-KG2c: 0 edges for NCBIGene:18015 or NCBIGene:4763 <-> MP:0011703; human ortholog NCBIGene:4763 / UniProtKB:P21359 <-> GO:0048144 has 1 edge (biolink:has_participant, n_sources=2, 0 PMIDs). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, MP 2026-12-03, ECO 2026-07-10, NCBITaxon 2026-11-09); UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857444 Nf1<tm1Fcr>, Brannan et al. 1994 PMID:7926784) via scripts/identifier_lookups.py; RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000057",
+  "genotype_id": "MGI:1857444",
+  "assay_id": "OBI:0000891"
 }
