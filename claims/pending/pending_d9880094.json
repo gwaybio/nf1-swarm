@@ -13,12 +13,39 @@
   "source_date": "2012-07-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text PMC3396885 (Cancer Cell 2012 Jul 10;22(1):131-138; DOI:10.1016/j.ccr.2012.05.036). PubMed XML checked: no ErratumIn or CommentsCorrections on PMID:22789544. Results: lv-SVZ and TVZ NSCs exhibit unique cell-autonomous responses to glioma-causing genetic mutations (Figure S1E). PN1 Ptenflox/flox TVZ NSCs after Ad-Cre infection.",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O08586",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P31750",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text PMC3396885 (Cancer Cell 2012 Jul 10;22(1):131-138; DOI:10.1016/j.ccr.2012.05.036). PubMed XML checked: no ErratumIn or CommentsCorrections on PMID:22789544. Results: lv-SVZ and TVZ NSCs exhibit unique cell-autonomous responses to glioma-causing genetic mutations (Figure S1E). PN1 Ptenflox/flox TVZ NSCs after Ad-Cre infection. | Grounded by Otto (2026-12-12): UniProtKB:O08586 (PTEN, Mus musculus; gene NCBIGene:19211; human ortholog NCBIGene:5728 UniProtKB:P60484) INHIBITS GO:0043491 (phosphatidylinositol 3-kinase/protein kinase B signal transduction; biolink:affects + decreased activity qualifiers per edge_constraints.yaml v2.2; Protein -> Pathway domain/range verified) \u2014 Pten loss activates AKT (UniProtKB:P31750, AKT1_MOUSE) signaling in cultured mouse TVZ NSCs despite failing to increase proliferation. Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000047 (neural stem cell), tissue_id=UBERON:0036656 (wall of third ventricle), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified via identifier_lookups.py; genotype_id left null (specific Pten floxed allele accession deferred to Supplemental Experimental Procedures). RTX-KG2c check: 0 direct edges for mouse UniProtKB:O08586/NCBIGene:19211 -> GO:0043491; human ortholog UniProtKB:P60484/NCBIGene:5728 -> GO:0043491 has 2 edges (biolink:related_to, biolink:has_participant; n_sources=2 each; PMID:22789544 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10), NCBI Gene & Taxonomy, Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PTEN (Mus musculus)",
+    "subject_id": "UniProtKB:O08586",
+    "predicate": "INHIBITS",
+    "object": "phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "object_id": "GO:0043491"
+  },
   "source_quote": "These differential responses do not reflect a failure to activate AKT following Pten loss in TVZ NSCs or MEK following KIAA1549:BRAF expression in lv-SVZ NSCs (Figure S1E).",
   "bel_notation": null,
   "curation_history": [
@@ -26,6 +53,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +66,9 @@
   "cell_type": "neural stem cell",
   "tissue": "third ventricle zone (TVZ)",
   "genotype": "Ptenflox/flox",
-  "assay": "Western blotting for AKT activation"
+  "assay": "Western blotting for AKT activation",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000047",
+  "tissue_id": "UBERON:0036656",
+  "assay_id": "OBI:0000854"
 }
