@@ -13,13 +13,44 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:124914",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006914",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +62,6 @@
   "organism": "human",
   "construct": "ATG7 siRNA",
   "assay": "RT-PCR knockdown confirmation, LC3-II and PARP cleavage Western blot, and Annexin-V/PI FACS analysis (Fig 5B)",
-  "notes": "Full text read (PMC3416967). Erratum check: PubMed XML has no ErratumIn or CommentsCorrections on PMID:22848094. Split from Beclin1 into one-gene-per-claim context. Figure 5B legend confirms ATG7 knockdown by RT-PCR."
+  "notes": "Full text read (PMC3416967). Erratum check: PubMed XML has no ErratumIn or CommentsCorrections on PMID:22848094. Split from Beclin1 into one-gene-per-claim context. Figure 5B legend confirms ATG7 knockdown by RT-PCR. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — gene-drug synthetic-lethality/sensitization interaction [ATG7 siRNA knockdown blocks XL765-induced autophagy and sensitizes cells to apoptosis upon PI3K/mTOR inhibition]; no Biolink predicate in edge_constraints.yaml v2.2 captures genetic drug sensitization). XL765 grounded to CHEBI:124914 (voxtalisib / SAR245409, CAS 934493-76-2, UNII:CVL1685GPH, ChEMBL:CHEMBL3545366, DrugBank:DB12400; authentic Exelixis/Sanofi compound per PMC3416967 Methods — NOT CHEBI:71958, which carries the pre-disclosure misattributed quinoxaline-sulfonamide structure CAS 1123889-87-1). Entities: CHEBI:124914 (voxtalisib/XL765), NCBIGene:10533 (ATG7), GO:0006914 (autophagy), GO:0006915 (apoptotic process), MONDO:0017827 (MPNST). Context: NCBITaxon:9606 (Homo sapiens), assay_id=null (composite RT-PCR + WB + Annexin-V/PI FACS), ECO:0000178 verified. RTX-KG2c: 0 direct edges for CHEBI:124914 -> GO:0006914 or GO:0006915. Sources: SRI Name Resolver v1.7.0 (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API & UniProtKB (Swiss-Prot), Cellosaurus API, NCBI Taxonomy (via identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606"
 }

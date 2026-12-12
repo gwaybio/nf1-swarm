@@ -13,13 +13,40 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "voxtalisib (XL765)",
+    "subject_id": "CHEBI:124914",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:124914",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +59,8 @@
   "cell_line": "STS26T",
   "tissue": "lung",
   "assay": "tail-vein experimental pulmonary metastasis model in SCID mice (oral XL765 30 mg/kg twice daily started 10 days post-injection for ~3 weeks; macroscopic lesions, lung weight, and H&E histology; Fig 2C)",
-  "notes": "Full text read (PMC3416967). Erratum check: PubMed XML has no ErratumIn or CommentsCorrections on PMID:22848094. Internal paper discrepancy: opening sentence of the paragraph states '(control and treatment groups included 7 and 8 mice, respectively)', whereas the quoted sentence states 'all control mice (n=8)'; preserved verbatim. H&E confirmed large pulmonary tumor deposits in controls versus only small microscopic lesions in XL765-treated mice, with no significant body weight loss in treated mice."
+  "notes": "Full text read (PMC3416967). Erratum check: PubMed XML has no ErratumIn or CommentsCorrections on PMID:22848094. Internal paper discrepancy: opening sentence of the paragraph states '(control and treatment groups included 7 and 8 mice, respectively)', whereas the quoted sentence states 'all control mice (n=8)'; preserved verbatim. H&E confirmed large pulmonary tumor deposits in controls versus only small microscopic lesions in XL765-treated mice, with no significant body weight loss in treated mice. | Grounded by Otto (2026-12-12): CHEBI:124914 (voxtalisib/XL765) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor) [biolink:beneficial_in_models_for; edge_constraints.yaml v2.2 Drug -> Disease] — preclinical in vivo SCID mouse STS26T pulmonary metastasis suppression (ECO:0000179, strength 3). XL765 grounded to CHEBI:124914 (voxtalisib / SAR245409, CAS 934493-76-2, UNII:CVL1685GPH, ChEMBL:CHEMBL3545366, DrugBank:DB12400; authentic Exelixis/Sanofi compound per PMC3416967 Methods — NOT CHEBI:71958, which carries the pre-disclosure misattributed quinoxaline-sulfonamide structure CAS 1123889-87-1). Cellosaurus CVCL_8917 (STS-26T) is currently annotated with disease 'Melanoma' reflecting later reclassification, whereas Ghadimi et al. (2012) used it as a sporadic human MPNST line. Entities: CHEBI:124914 (voxtalisib/XL765), MONDO:0017827 (MPNST), CVCL_8917 (STS-26T). Context: NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_8917 (STS-26T), tissue_id=UBERON:0002048 (lung), assay_id=null (composite metastasis/lung weight/H&E study), ECO:0000179 verified. RTX-KG2c: 0 direct edges for CHEBI:124914 -> MONDO:0017827. Sources: SRI Name Resolver v1.7.0 (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API & UniProtKB (Swiss-Prot), Cellosaurus API, NCBI Taxonomy (via identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8917",
+  "tissue_id": "UBERON:0002048"
 }
