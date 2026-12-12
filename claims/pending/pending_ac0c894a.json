@@ -13,12 +13,49 @@
   "source_date": "2005-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text from PMC2854500 (NIHMS188733; Cancer Cell 2005 Jan;7(1):65-75; DOI:10.1016/j.ccr.2004.10.016). PubMed XML ErratumIn check: no ErratumIn on PMID:15652750. Results (CNPase-hEGFR nerves exhibit increased mast cell infiltration and fibrosis; Fig. 5A-C). Discussion notes that mast cells did not express hEGFR by Western blotting or immunostaining (data not shown).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000324",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12799",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008764",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043303",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text from PMC2854500 (NIHMS188733; Cancer Cell 2005 Jan;7(1):65-75; DOI:10.1016/j.ccr.2004.10.016). PubMed XML ErratumIn check: no ErratumIn on PMID:15652750. Results (CNPase-hEGFR nerves exhibit increased mast cell infiltration and fibrosis; Fig. 5A-C). Discussion notes that mast cells did not express hEGFR by Western blotting or immunostaining (data not shown). Grounding (otto, 2026-12-11): semantic_triple NCBIGene:1956 (human EGFR; Schwann-cell CNP-hEGFR transgene) GENE_ASSOCIATED_WITH_CONDITION MP:0000324 (increased mast cell number; edge_constraints.yaml v2.2 biolink:gene_associated_with_condition; Gene -> Phenotype; matches C2811 convention). Additional related_nodes: UniProtKB:P00533 (human EGFR), NCBIGene:12799 (mouse Cnp promoter), MP:0008764 (increased mast cell degranulation), GO:0043303 (mast cell degranulation). RTX-KG2c check: 0 direct edges for NCBIGene:1956 -> MP:0000324 (PMID:15652750 not cited). Context: NCBITaxon:10090 (Mus musculus), CL:0000097 (mast cell), UBERON:0002475 (saphenous nerve), MGI:5485351 (Tg(Cnp-EGFR)10Nrat); assay_id null (composite toluidine blue histology and TEM). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26), Alliance of Genome Resources (MGI), Cellosaurus, NCBI Taxonomy, RTX-KG2c PloverDB (accessed 2026-12-11).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "EGFR",
+    "subject_id": "NCBIGene:1956",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased mast cell number",
+    "object_id": "MP:0000324"
+  },
   "source_quote": "Mast cell numbers were significantly increased in adult transgenic mouse nerves compared to the wild-type counterpart (p = 0.004) (Figure 5C). Many mast cells were degranulating.",
   "bel_notation": null,
   "curation_history": [
@@ -26,6 +63,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -35,5 +77,9 @@
   "tissue": "saphenous nerve",
   "genotype": "CNPase-hEGFR",
   "construct": "CNP-hEGFR",
-  "assay": "toluidine blue histology and transmission electron microscopy"
+  "assay": "toluidine blue histology and transmission electron microscopy",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097",
+  "tissue_id": "UBERON:0002475",
+  "genotype_id": "MGI:5485351"
 }
