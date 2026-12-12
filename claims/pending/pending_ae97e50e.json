@@ -7,7 +7,23 @@
   "source_date": "2016-12-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0020119",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +54,7 @@
   "tissue": "retinal nerve fiber layer",
   "assay": "gadolinium contrast-enhanced high-resolution T1-weighted volumetric MRI with manual/automated anterior visual pathway segmentation; spectral-domain optical coherence tomography (Spectralis tabletop or Bioptigen handheld); multivariable GEE linear regression",
   "source_quote": "A greater volume of OPGs involving the optic nerve and chiasm, but not the tracts, was independently associated with a lower RNFL thickness (p < 0.05).",
-  "notes": "Full text from PMC5177678 HTML and Table 1 image (Neurology 2016 Dec 6;87(23):2403-2407; cross-sectional retrospective convenience sample of 38 children with NF1-OPG involving the optic nerve, 55 study eyes, mean age 5.78 years, range 2.65-12.90 years, 58% female). Erratum check on PubMed XML: no ErratumIn on PMID:27815398 (only CommentIn PMID:27815404). Results paragraph 2 and Table 1 (OPG most posterior location relative to optic nerve reference: optic chiasm unadjusted -14.35 [p < 0.05], adjusted -13.41 [95% CI -24.08 to -2.74, p = 0.015]; optic tract unadjusted -18.64 [p < 0.01], adjusted -8.00 [95% CI -21.64 to 5.63, p = 0.244]). Optic tract segmentation was limited to 10 mm posterior to the chiasm."
+  "notes": "Full text from PMC5177678 HTML and Table 1 image (Neurology 2016 Dec 6;87(23):2403-2407; cross-sectional retrospective convenience sample of 38 children with NF1-OPG involving the optic nerve, 55 study eyes, mean age 5.78 years, range 2.65-12.90 years, 58% female). Erratum check on PubMed XML: no ErratumIn on PMID:27815398 (only CommentIn PMID:27815404). Results paragraph 2 and Table 1 (OPG most posterior location relative to optic nerve reference: optic chiasm unadjusted -14.35 [p < 0.05], adjusted -13.41 [95% CI -24.08 to -2.74, p = 0.015]; optic tract unadjusted -18.64 [p < 0.01], adjusted -8.00 [95% CI -21.64 to 5.63, p = 0.244]). Optic tract segmentation was limited to 10 mm posterior to the chiasm. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null; location-stratified multivariable regression relating optic nerve/chiasm vs optic tract OPG tumor volume to circumpapillary RNFL thickness; no Biolink predicate in edge_constraints.yaml models anatomical-subregion quantitative regression, DESIGN.md A7). Entities: MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), HP:0020119 (Abnormal retinal nerve fiber layer morphology). Context: NCBITaxon:9606 (Homo sapiens), UBERON:0001793 (nerve fiber layer of retina); assay_id null (composite volumetric MRI [OBI:0002985] + spectral-domain OCT; OBI 2026-11-03 has no term for optical coherence tomography); evidence_type ECO:0000180 verified. RTX-KG2c: 0 edges for MONDO:0018975 -> MONDO:0016167, MONDO:0016167 -> HP:0020119, or MONDO:0018975 -> HP:0020119. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001793"
 }
