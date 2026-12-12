@@ -308,3 +308,4 @@
 | Kayes 1992 (J Med Genet — large de novo chromosome 17 NF1 deletion, abstract-only) | 1359144 | 4 | 2026-12-12 | pending_600436d9, pending_d41f3f8c, pending_da15a164, pending_ad2d0382 |
 | Viskochil 1991 (Mol Cell Biol — OMGP gene embedded within an NF1 intron, abstract-only) | 1899288 | 6 | 2026-12-12 | pending_9e7ce2d1, pending_fe3fd91e, pending_97d0372c, pending_c14b0855, pending_832de39f, pending_b7f66743 |
 | Littler & Morton 1990 (J Med Genet — segregation analysis of peripheral neurofibromatosis NF1, abstract-only) | 2112607 | 5 | 2026-12-12 | pending_b871e0cd, pending_e4a95c2b, pending_4bee2741, pending_820a9d78, pending_fb0d6f97 |
+| Nordlund 1993 (J Neurosci — neurofibromin enrichment in smooth ER of CNS neurons, abstract-only) | 8463837 | 7 | 2026-12-12 | pending_918f0416, pending_9232ba7f, pending_a1d49dc4, pending_2b156196, pending_6367b8b9, pending_299367bd, pending_2a103353 |
