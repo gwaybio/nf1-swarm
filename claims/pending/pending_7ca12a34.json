@@ -12,19 +12,51 @@
   "source_date": "2010-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "Stat3 (Mus musculus)",
+    "object_id": "UniProtKB:P42227"
+  },
+  "bel_notation": "p(MGI:Nf1) -| p(MGI:Stat3, pmod(Ph, Ser, 727))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20848",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Second, to directly demonstrate that neurofibromin regulates STAT3 activation, we examined STAT3 phosphorylation in Nf1−/− and WT astrocytes: STAT3 Ser-727 phosphorylation was increased 4.8-fold in Nf1−/− compared to WT astrocytes (Fig. 2A, top).",
-  "notes": "INTERNAL PAPER DISCREPANCY (flag for Archie): Results text states STAT3 Ser-727 phosphorylation is increased 4.8-fold in Nf1-/- vs WT astrocytes, whereas Figure 2A legend states it is increased 3-fold.",
+  "notes": "INTERNAL PAPER DISCREPANCY (flag for Archie): Results text states STAT3 Ser-727 phosphorylation is increased 4.8-fold in Nf1-/- vs WT astrocytes, whereas Figure 2A legend states it is increased 3-fold. | Grounded by Otto (2026-12-12): triple UniProtKB:Q04690 (mouse neurofibromin, Protein) INHIBITS UniProtKB:P42227 (mouse Stat3, Protein) reflecting loss-of-function hyperphosphorylation of STAT3 Ser-727 in Nf1-/- vs WT astrocytes (domain/range Protein -> Protein verified; human orthologs UniProtKB:P21359 -> UniProtKB:P40763). Entities: mouse Nf1 (NCBIGene:18015, UniProtKB:Q04690), mouse Stat3 (NCBIGene:20848, UniProtKB:P42227). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0012000 (astrocyte of the forebrain), genotype_id=MGI:2176057 (Nf1<tm1Par> per Methods), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 direct edges for UniProtKB:Q04690 -> UniProtKB:P42227 or UniProtKB:P21359 -> UniProtKB:P40763. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258), Cellosaurus API, NCBI Gene & Taxonomy, Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +64,9 @@
   "organism": "mouse",
   "cell_type": "forebrain astrocyte",
   "genotype": "Nf1-/- (Nf1flox/flox + Ad5-Cre) vs wild-type (Nf1flox/flox + Ad5-LacZ)",
-  "assay": "Western blot for phospho-STAT3 (Ser-727) (Figure 2A, top)"
+  "assay": "Western blot for phospho-STAT3 (Ser-727) (Figure 2A, top)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0012000",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000854"
 }

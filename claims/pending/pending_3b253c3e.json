@@ -12,19 +12,56 @@
   "source_date": "2010-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "cucurbitacin I",
+    "subject_id": "CHEBI:3947",
+    "predicate": "INHIBITS",
+    "object": "Stat3 (Mus musculus)",
+    "object_id": "UniProtKB:P42227"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:3947",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20848",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Cucurbitacin-I treatment of ST88-14 cells (Fig. 1D, top) or K1861 mouse glioma cells (Supplementary Fig. S3C) resulted in suppression of STAT3 activation, as reflected by reduced phosphorylation on Ser-727.",
-  "notes": null,
+  "notes": "Grounded by Otto (2026-12-12): triple CHEBI:3947 (cucurbitacin I, Drug) INHIBITS UniProtKB:P42227 (mouse Stat3, Protein; NCBIGene:20848, MGI:103038; human ortholog UniProtKB:P40763) reflecting suppression of STAT3 Ser-727 phosphorylation in mouse K1861 glioma cells (domain/range Drug -> Protein verified). Context: organism_id=NCBITaxon:10090, assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified; cell_line_id left null (no Cellosaurus entry for K1861); cell_type_id left null (no CL term for glioma cell); genotype_id left null (exact K1861 allele not stated). RTX-KG2c: 0 direct edges for CHEBI:3947 -> UniProtKB:P42227 or UniProtKB:P40763. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258), Cellosaurus API, NCBI Gene & Taxonomy, Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +70,7 @@
   "cell_line": "K1861",
   "cell_type": "low-grade glioma cell",
   "genotype": "Nf1-deficient",
-  "assay": "Western blot for phospho-STAT3 (Ser-727) (Supplementary Fig. S3C)"
+  "assay": "Western blot for phospho-STAT3 (Ser-727) (Supplementary Fig. S3C)",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000854"
 }

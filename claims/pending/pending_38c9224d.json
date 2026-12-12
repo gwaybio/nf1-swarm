@@ -12,19 +12,51 @@
   "source_date": "2010-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "Stat3 (Mus musculus)",
+    "object_id": "UniProtKB:P42227"
+  },
+  "bel_notation": "p(MGI:Nf1) -| p(MGI:Stat3, pmod(Ph, Ser, 727))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20848",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Similar results were observed using brain lysates from Nf1GFAPCKO mice lacking Nf1 expression in GFAP+ astrocytes: Compared to Nf1flox/flox (“WT”) mice, Nf1GFAPCKO mouse brains exhibited 5-fold greater STAT3 (Ser-727) phosphorylation in vivo (Fig. 2A, bottom).",
-  "notes": null,
+  "notes": "Grounded by Otto (2026-12-12): triple UniProtKB:Q04690 (mouse neurofibromin, Protein) INHIBITS UniProtKB:P42227 (mouse Stat3, Protein) reflecting 5-fold increased brain STAT3 Ser-727 phosphorylation in vivo in Nf1GFAPCKO mice (domain/range Protein -> Protein verified). Entities: mouse Nf1 (NCBIGene:18015, UniProtKB:Q04690), mouse Stat3 (NCBIGene:20848, UniProtKB:P42227). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000127 (astrocyte), tissue_id=UBERON:0000955 (brain), genotype_id=MGI:2176057 (Nf1<tm1Par>; GFAP-Cre driver retained in genotype text), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 direct edges for UniProtKB:Q04690 -> UniProtKB:P42227 or UniProtKB:P21359 -> UniProtKB:P40763. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258), Cellosaurus API, NCBI Gene & Taxonomy, Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +65,10 @@
   "cell_type": "astrocyte",
   "tissue": "brain",
   "genotype": "Nf1flox/flox; GFAP-Cre (Nf1GFAPCKO) vs Nf1flox/flox",
-  "assay": "Western blot of mouse brain lysates for phospho-STAT3 (Ser-727) (Figure 2A, bottom)"
+  "assay": "Western blot of mouse brain lysates for phospho-STAT3 (Ser-727) (Figure 2A, bottom)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000127",
+  "tissue_id": "UBERON:0000955",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000854"
 }

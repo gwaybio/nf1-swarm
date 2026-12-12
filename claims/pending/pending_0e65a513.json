@@ -12,19 +12,51 @@
   "source_date": "2010-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "Stat3 (Mus musculus)",
+    "object_id": "UniProtKB:P42227"
+  },
+  "bel_notation": "p(MGI:Nf1) -| p(MGI:Stat3, pmod(Ph, Ser, 727))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20848",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "In addition, primary Nf1−/− neocortical neural stem cells likewise exhibited increased STAT3 Ser-727 phosphorylation relative to their WT counterparts (Supplementary Fig. S4A).",
-  "notes": null,
+  "notes": "Grounded by Otto (2026-12-12): triple UniProtKB:Q04690 (mouse neurofibromin, Protein) INHIBITS UniProtKB:P42227 (mouse Stat3, Protein) reflecting elevated STAT3 Ser-727 phosphorylation in primary Nf1-/- neocortical NSCs (domain/range Protein -> Protein verified). Entities: mouse Nf1 (NCBIGene:18015, UniProtKB:Q04690), mouse Stat3 (NCBIGene:20848, UniProtKB:P42227). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000047 (neural stem cell — closest CL term; no narrower neocortical NSC term in CL), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified; genotype_id left null (exact allele for NSC culture not specified in main text). RTX-KG2c: 0 direct edges for UniProtKB:Q04690 -> UniProtKB:P42227. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258), Cellosaurus API, NCBI Gene & Taxonomy, Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +64,8 @@
   "organism": "mouse",
   "cell_type": "neocortical neural stem cell",
   "genotype": "Nf1-/- vs wild-type",
-  "assay": "Western blot for phospho-STAT3 (Ser-727) (Supplementary Fig. S4A)"
+  "assay": "Western blot for phospho-STAT3 (Ser-727) (Supplementary Fig. S4A)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000047",
+  "assay_id": "OBI:0000854"
 }

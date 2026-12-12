@@ -14,17 +14,53 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Consistent with TORC1 negative regulation of AKT activity, we also observed increased AKT Ser-473 phosphorylation (activation) in ST88-14 cells following both rapamycin (Fig. 3B, left) and raptor shRNAi knockdown (Fig. 3D).",
-  "notes": "Consistent with prior observation for RAD001 (everolimus) in ST88-14 cells (C1740, PMID:18483311).",
+  "notes": "Consistent with prior observation for RAD001 (everolimus) in ST88-14 cells (C1740, PMID:18483311). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — rapamycin increases AKT Ser-473 phosphorylation via relief of TORC1 negative feedback; ACTIVATES domain in edge_constraints.yaml v2.2 is Protein only [not Drug], matching accepted precedent C1740 for everolimus/RAD001 in ST88-14; pan-phospho-AKT antibody does not isolate AKT1 vs AKT2/3, so PI3K/AKT pathway GO:0043491 is used). Entities: sirolimus/rapamycin (CHEBI:9168), TORC1 signaling (GO:0038202), PI3K/AKT signaling (GO:0043491), human NF1 (NCBIGene:4763), MPNST (MONDO:0017827), ST88-14 (CVCL_8916). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_8916, assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified; cell_type_id left null (no CL term for MPNST cell). RTX-KG2c HIT (related): CHEBI:9168 biolink:affects UniProtKB:P31749 (AKT1, 2 sources; PMID:18708578); 0 edges for CHEBI:9168 -> GO:0043491. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258), Cellosaurus API, NCBI Gene & Taxonomy, Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +68,8 @@
   "organism": "human",
   "cell_line": "ST88-14",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
-  "assay": "Western blot for phospho-AKT (Ser-473) (Figure 3B, left)"
+  "assay": "Western blot for phospho-AKT (Ser-473) (Figure 3B, left)",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0000854"
 }

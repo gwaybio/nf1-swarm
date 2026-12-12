@@ -12,19 +12,71 @@
   "source_date": "2010-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "RAC1",
+    "subject_id": "UniProtKB:P63000",
+    "predicate": "ACTIVATES",
+    "object": "STAT3",
+    "object_id": "UniProtKB:P40763"
+  },
+  "bel_notation": "act(p(HGNC:RAC1)) -> p(HGNC:STAT3, pmod(Ph, Ser, 727))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P63000",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P40763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5879",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6774",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016601",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Fifth, based on our studies showing that mTOR regulates Nf1−/− astrocyte growth in a Rac1-dependent manner (16), we examined STAT3 Ser-727 phosphorylation in ST88-14 cells following the introduction of a constitutively-activate Rac1 mutant (Rac1V12) or a dominant-inhibitory Rac1 mutant (Rac1N17): Rac1V12 increased STAT3 Ser-727 phosphorylation (Fig. 4A), whereas Rac1N17 attenuated STAT3 Ser-727 phosphorylation (Fig. 4B).",
-  "notes": null,
+  "notes": "Grounded by Otto (2026-12-12): triple UniProtKB:P63000 (human RAC1, Protein) ACTIVATES UniProtKB:P40763 (human STAT3, Protein) inferred from dominant-inhibitory Rac1N17 loss-of-function attenuating STAT3 Ser-727 phosphorylation in ST88-14 cells (domain/range Protein -> Protein verified; dominant-negative construct retained in construct field per DESIGN.md A5). Entities: human RAC1 (NCBIGene:5879, UniProtKB:P63000), human STAT3 (NCBIGene:6774, UniProtKB:P40763), Rac signaling (GO:0016601), human NF1 (NCBIGene:4763), MPNST (MONDO:0017827), ST88-14 (CVCL_8916). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_8916, assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified; cell_type_id left null (no CL term for MPNST cell). RTX-KG2c HIT: UniProtKB:P63000 biolink:affects UniProtKB:P40763 (2 sources; sample PMIDs: 11470914, 15494521, 15705584, 16046413, 18172037). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258), Cellosaurus API, NCBI Gene & Taxonomy, Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +85,8 @@
   "cell_line": "ST88-14",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "construct": "MSCV dominant-negative Rac1 (Rac1N17)",
-  "assay": "Western blot for phospho-STAT3 (Ser-727) (Figure 4B)"
+  "assay": "Western blot for phospho-STAT3 (Ser-727) (Figure 4B)",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0000854"
 }

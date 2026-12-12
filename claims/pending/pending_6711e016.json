@@ -14,17 +14,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:3947",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "No effect of JSI-124 treatment on animal body weight (Supplementary Fig. 7B) or apoptosis in the liver (data not shown) was observed.",
-  "notes": "Safety negative finding (result_polarity: negative when grounded by Otto); body weight shown in Supplementary Fig. 7B and liver apoptosis reported as data not shown.",
+  "notes": "Safety negative finding (result_polarity: negative when grounded by Otto); body weight shown in Supplementary Fig. 7B and liver apoptosis reported as data not shown. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — multi-endpoint preclinical tolerability/safety negative finding [no observable effect on mouse body weight or liver apoptosis]; summary tolerability findings without a single adverse-event phenotype CURIE stay claim-only rather than forcing HAS_ADVERSE_EVENT with result_polarity: negative). Entities: cucurbitacin I / JSI-124 (CHEBI:3947), MPNST (MONDO:0017827), ST88-14 (CVCL_8916). Context: organism_id=NCBITaxon:10090, cell_line_id=CVCL_8916, tissue_id=UBERON:0002107 (liver), evidence_type=ECO:0000179 verified; genotype_id left null (athymic nu/nu stock allele not specified); assay_id left null (combines body weight monitoring and liver TUNEL assay). RTX-KG2c: claim-only preclinical safety/tolerability negative finding. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258), Cellosaurus API, NCBI Gene & Taxonomy, Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +54,8 @@
   "cell_line": "ST88-14",
   "tissue": "liver",
   "genotype": "athymic nu/nu",
-  "assay": "Mouse body weight monitoring (Supplementary Fig. 7B) and liver TUNEL apoptosis assay (data not shown)"
+  "assay": "Mouse body weight monitoring (Supplementary Fig. 7B) and liver TUNEL apoptosis assay (data not shown)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8916",
+  "tissue_id": "UBERON:0002107"
 }

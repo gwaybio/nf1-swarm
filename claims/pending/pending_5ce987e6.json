@@ -12,19 +12,61 @@
   "source_date": "2010-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "Rac1 (Mus musculus)",
+    "subject_id": "UniProtKB:P63001",
+    "predicate": "ACTIVATES",
+    "object": "Stat3 (Mus musculus)",
+    "object_id": "UniProtKB:P42227"
+  },
+  "bel_notation": "act(p(MGI:Rac1)) -> p(MGI:Stat3, pmod(Ph, Ser, 727))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P63001",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19353",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20848",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016601",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Similarly, Rac1N17 expression in Nf1−/− astrocytes reduced STAT3 Ser-727 phosphorylation (Supplementary Fig. S5C, bottom), whereas Rac1V12 expression in WT astrocytes increased STAT3 Ser-727 phosphorylation (Supplementary Fig. S5C, top).",
-  "notes": null,
+  "notes": "Grounded by Otto (2026-12-12): triple UniProtKB:P63001 (mouse Rac1, Protein; NCBIGene:19353, MGI:97845) ACTIVATES UniProtKB:P42227 (mouse Stat3, Protein; NCBIGene:20848) inferred from dominant-inhibitory Rac1N17 reducing STAT3 Ser-727 phosphorylation in primary mouse Nf1-/- forebrain astrocytes (domain/range Protein -> Protein verified; human orthologs UniProtKB:P63000 -> UniProtKB:P40763). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0012000 (astrocyte of the forebrain), genotype_id=MGI:2176057 (Nf1<tm1Par> per Methods), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 direct edges for UniProtKB:P63001 -> UniProtKB:P42227 (human ortholog UniProtKB:P63000 biolink:affects UniProtKB:P40763 has 2 sources). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258), Cellosaurus API, NCBI Gene & Taxonomy, Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +75,9 @@
   "cell_type": "forebrain astrocyte",
   "genotype": "Nf1-/-",
   "construct": "MSCV dominant-negative Rac1 (Rac1N17)",
-  "assay": "Western blot for phospho-STAT3 (Ser-727) (Supplementary Fig. S5C, bottom)"
+  "assay": "Western blot for phospho-STAT3 (Ser-727) (Supplementary Fig. S5C, bottom)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0012000",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000854"
 }
