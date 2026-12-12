@@ -720,7 +720,8 @@ def push_worktree(
     Never uses --force or --no-verify. Holds an flock on `<git-common-dir>/nf1-swarm-push.lock`
     so parallel agents never collide on origin/main. When `record_meta` is supplied, appends
     to `literature/processed.md` AFTER rebasing onto fresh origin/main inside the lock and
-    amends the commit, preventing adjacent-line merge conflicts across parallel Dirk runs.
+    amends the branch commit (or creates a new commit if 0 commits are ahead, e.g. a skipped
+    0-claim paper), preventing adjacent-line merge conflicts across parallel Dirk runs.
     """
     wt = worktree.resolve()
     common_dir = Path(_git(wt, "rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip())
@@ -751,7 +752,18 @@ def push_worktree(
                 )
                 if rec.get("updated"):
                     _git(wt, "add", "literature/processed.md")
-                    _git(wt, "commit", "--amend", "--no-edit")
+                    ahead = int(
+                        _git(wt, "rev-list", "--count", f"{remote}/{target_branch}..HEAD").stdout.strip() or "0"
+                    )
+                    if ahead > 0:
+                        _git(wt, "commit", "--amend", "--no-edit")
+                    else:
+                        pmid_clean = normalize_pmid(record_meta["pmid"])
+                        msg = (
+                            f"chore(literature): record 0-claim processed PMID {pmid_clean}\n\n"
+                            "Co-authored-by: Gregory Way <gregory.way@gmail.com>"
+                        )
+                        _git(wt, "commit", "-m", msg)
             push = _git(wt, "push", remote, f"HEAD:refs/heads/{target_branch}", check=False)
             if push.returncode == 0:
                 pushed_sha = _git(wt, "rev-parse", "HEAD").stdout.strip()

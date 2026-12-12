@@ -30,6 +30,23 @@ SUPPORT/REFUTE/NEI verification into a single end-to-end system.
 
 For identifying knowledge gaps in the NF1 literature to prioritize reading, see **GAPMAP** (Salem, White, Bada, Hunter, 2025, arXiv:2510.25055); example queries are in `references/gap-discovery-queries.md`.
 
+## Paper scope and citation boundary
+
+Before extracting claims, classify the paper into one of three scopes:
+
+- **`core_germline_nf1`**: Studies people with germline NF1 (clinical care, phenotypes, natural history, NF1-associated tumors such as neurofibroma, MPNST, OPG, JMML, pheochromocytoma, GIST), neurofibromin signaling, *NF1*/*Nf1*/*IRA1-2* model biology, or Legius/`SPRED1` differential biology.
+- **`somatic_or_peripheral`**: Primary focus is a sporadic non-NF1 cancer (e.g., sporadic melanoma, adult AML, sporadic GBM sequencing cohorts) or adjacent pathway/method where *NF1* appears only as a somatic mutation or minor finding.
+- **`off_topic`**: No genuine NF1 biological or clinical content.
+
+**Extraction rule:**
+- `core_germline_nf1`: extract all falsifiable NF1 claims as usual.
+- `somatic_or_peripheral`: still extract any genuine, falsifiable NF1-specific claims (explicitly stating the sporadic/somatic tumor context in `claim_text` so it is never conflated with germline NF1), and ignore unrelated genes/findings in the rest of the paper.
+- `off_topic` (or peripheral papers with 0 NF1 claims): extract 0 claims and note skipped in `literature/processed.md` so it is not re-read.
+
+**Citation boundary:**
+- Only nominate `cited_primary_pmids` for `core_germline_nf1` papers, selecting cited primary studies whose in-text citation context indicates germline NF1, neurofibromin, or NF1-model biology (skipping incidental sporadic pan-cancer cohorts and generic methods references).
+- Always state `Scope: <core_germline_nf1|somatic_or_peripheral|off_topic>` in the `[Dirk] STATUS:` comment on the GitHub issue.
+
 ## Stage 1 — Extract (Dirk)
 
 **Goal:** Identify falsifiable claim sentences. Do NOT ground to ontology yet.

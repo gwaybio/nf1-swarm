@@ -218,6 +218,77 @@ def test_push_worktree_serializes_concurrent_dirk_worktrees_without_processed_md
     assert "pending_11111111.json" in files and "pending_22222222.json" in files
 
 
+def test_push_worktree_records_zero_claim_skipped_paper_without_amending_origin(tmp_path):
+    """A 0-claim skipped worktree (0 commits ahead) creates a new commit instead of amending origin/main."""
+    origin = tmp_path / "origin.git"
+    shared = tmp_path / "nf1-swarm"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(origin)], check=True)
+    subprocess.run(["git", "clone", "-q", str(origin), str(shared)], check=True)
+    for k, v in (("user.name", "Dirk (nf1-swarm)"), ("user.email", "dirk@nf1-swarm.bot")):
+        _git_run(shared, "config", k, v)
+    (shared / "literature").mkdir()
+    (shared / "claims" / "pending").mkdir(parents=True)
+    (shared / "literature" / "processed.md").write_text(
+        "# Processed Literature\n\n"
+        "| Paper | PMID | Claims extracted | Date processed | Claim IDs |\n"
+        "|-------|------|-----------------|----------------|-----------|\n",
+        encoding="utf-8",
+    )
+    _git_run(shared, "add", "-A")
+    _git_run(shared, "commit", "-q", "-m", "init")
+    _git_run(shared, "push", "-q", "origin", "main")
+
+    wt_claims = tmp_path / "wt-claims"
+    wt_skip = tmp_path / "wt-skip"
+    _git_run(shared, "worktree", "add", "--no-track", "-q", "-b", "dirk/claims", str(wt_claims), "origin/main")
+    _git_run(shared, "worktree", "add", "--no-track", "-q", "-b", "dirk/skip", str(wt_skip), "origin/main")
+
+    # Parallel worker 1 commits a claim and pushes first
+    (wt_claims / "claims" / "pending").mkdir(parents=True, exist_ok=True)
+    (wt_claims / "claims" / "pending" / "pending_aaaaaaaa.json").write_text('{"id": 1}\n', encoding="utf-8")
+    _git_run(wt_claims, "add", "-A")
+    _git_run(wt_claims, "commit", "-q", "-m", "claim(dirk): core paper")
+    r_claims = cpq.push_worktree(
+        wt_claims,
+        remove=True,
+        record_meta={
+            "paper": "Core 2024 (J NF1)",
+            "pmid": "10000010",
+            "claim_count": 1,
+            "claim_ids": ["pending_aaaaaaaa"],
+            "processed_date": "2026-12-12",
+        },
+    )
+    assert r_claims["removed"] is True
+
+    # Parallel worker 2 extracts 0 claims (off_topic) and has 0 commits ahead of origin/main
+    r_skip = cpq.push_worktree(
+        wt_skip,
+        remove=True,
+        record_meta={
+            "paper": "OffTopic 2024 (J Example)",
+            "pmid": "10000099",
+            "claim_count": 0,
+            "claim_ids": ["0 claims — skipped (off_topic)"],
+            "processed_date": "2026-12-12",
+        },
+    )
+    assert r_skip["removed"] is True
+    assert not wt_skip.exists()
+
+    # Verify origin/main has 3 commits (init + claims + 0-claim record), neither prior commit amended
+    count = subprocess.check_output(["git", "--git-dir", str(origin), "rev-list", "--count", "main"], text=True).strip()
+    assert int(count) == 3
+    head_msg = subprocess.check_output(["git", "--git-dir", str(origin), "log", "-1", "--pretty=%B", "main"], text=True)
+    assert "10000099" in head_msg
+    assert "Co-authored-by: Gregory Way <gregory.way@gmail.com>" in head_msg
+    processed = subprocess.check_output(
+        ["git", "--git-dir", str(origin), "show", "main:literature/processed.md"], text=True
+    )
+    assert "| Core 2024 (J NF1) | 10000010 | 1 | 2026-12-12 | pending_aaaaaaaa |" in processed
+    assert "| OffTopic 2024 (J Example) | 10000099 | 0 | 2026-12-12 | 0 claims — skipped (off_topic) |" in processed
+
+
 def test_append_run_log_writes_valid_jsonl_lines(tmp_path):
     log_path = tmp_path / "swarm_memory" / "claim_pipeline_runs_log.jsonl"
     rec1 = {"run_id": "20261210T190000Z_aaa111", "papers_attempted": 3, "completed_through_rey": 3}

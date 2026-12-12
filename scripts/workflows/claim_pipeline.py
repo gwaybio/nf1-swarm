@@ -64,6 +64,7 @@ DIRK_SCHEMA = {
     "type": "object",
     "properties": {
         "status": {"type": "string", "enum": ["ok", "blocked", "skipped"]},
+        "paper_scope": {"type": "string", "enum": ["core_germline_nf1", "somatic_or_peripheral", "off_topic"]},
         "issue_number": {"type": "integer"},
         "pmid": {"type": "string"},
         "commit_sha": {"type": "string"},
@@ -75,11 +76,18 @@ DIRK_SCHEMA = {
         "summary": {"type": "string"},
     },
     "required": [
-        "status", "issue_number", "pmid", "commit_sha",
+        "status", "paper_scope", "issue_number", "pmid", "commit_sha",
         "primary_pending_ids", "secondary_pending_ids",
         "cited_primary_pmids", "needs_archie", "archie_reason", "summary",
     ],
 }
+
+
+def filter_cited_pmids_for_scope(paper_scope: str | None, cited_pmids: list[str] | None) -> list[str]:
+    """1-hop citation-drift circuit breaker: only core_germline_nf1 papers may expand the queue."""
+    if paper_scope != "core_germline_nf1":
+        return []
+    return list(cited_pmids or [])
 
 OTTO_SCHEMA = {
     "type": "object",
@@ -125,6 +133,7 @@ async def process_one_paper(item: dict) -> dict:
         "issue_number": issue_num,
         "pmid": pmid,
         "title": title,
+        "paper_scope": None,
         "stages": {},
         "cited_primary_pmids": [],
         "final_status": "unknown",
@@ -147,10 +156,10 @@ Steps:
 3. Verify PMID:{pmid} is not already in `literature/processed.md` or `claims/`. Check PubMed XML for `ErratumIn`.
 4. Fetch full text:
    {"- LOCAL PDF SUPPLIED (paywalled full text ready on disk): read `" + local_pdf + "` directly (never commit the PDF). First check `pdftotext '" + local_pdf + "' - | wc -c`: if >= 2000 chars use `uv run python literature/text_cleaner.py --input '" + local_pdf + "'` (or `pdftotext` without `-layout`); if < 2000 chars (image-only scan), run `uv run python literature/text_cleaner.py --input '" + local_pdf + "' --force-ocr` (or render pages via `pdftoppm` + `read_file`) AND set `needs_archie: true` with `archie_reason` noting scanned/OCR PDF so Archie verifies quotes and numbers against page images." if local_pdf else "- Fetch PMC XML / `literature/fetcher.py` (or check `" + str(REPO / "literature" / "paywalled_pdfs") + "` if a local PDF exists)."}
-   Extract claims following FETA Stage 1 and DESIGN.md Part A:
-   - Primary papers: primary claims (`semantic_triple: null`, `bel_notation: null`, `related_nodes: []`, verbatim `source_quote`, `source_date`, `curation_history` using `date +%F`).
-   - Review/guideline papers: secondary lead claims (`source_tier: secondary`, `evidence_type: ECO:0000033`, strength <= 2, verified `cited_pmids`) plus any adopted consensus recommendations (`ECO:0000034`, strength <= 2).
-   - Also extract all cited primary NF1 PMIDs (verified via PubMed) so the workflow can deduplicate and queue them.
+   Classify `paper_scope` per `SKILL.md` (`core_germline_nf1`, `somatic_or_peripheral`, or `off_topic`) and extract claims following FETA Stage 1 and DESIGN.md Part A:
+   - `core_germline_nf1`: extract all falsifiable NF1 claims (primary papers: `semantic_triple: null`, `bel_notation: null`, `related_nodes: []`, verbatim `source_quote`, `source_date`, `curation_history` using `date +%F`; review/guideline papers: `source_tier: secondary`, `evidence_type: ECO:0000033`, strength <= 2, verified `cited_pmids`, plus any adopted consensus recommendations `ECO:0000034`, strength <= 2). Populate `cited_primary_pmids` (verified via PubMed) ONLY on `core_germline_nf1` papers for cited primary studies whose in-text context indicates germline NF1 / neurofibromin / NF1-model biology.
+   - `somatic_or_peripheral`: still extract genuine, falsifiable NF1-specific claims (explicitly stating the sporadic/somatic tumor context in `claim_text`), ignore unrelated genes/findings, and return `cited_primary_pmids: []`.
+   - `off_topic` (or peripheral papers with 0 NF1 claims): write 0 claim files, return `status: "skipped"` with empty ID/citation lists, skip steps 5–6, and run step 7 with `--record-claim-count 0 --record-claim-ids "0 claims — skipped (<paper_scope>)"` so PMID:{pmid} is recorded in `literature/processed.md` and the worktree is removed.
 5. Validate:
    - `uv run python scientific-governance/claim-validation-harness/claim_validator.py`
    - `uv run python scientific-governance/claim-validation-harness/check_cited_pmids.py`
@@ -158,7 +167,7 @@ Steps:
 6. Commit ONLY your new claim files in `{dirk_wt}` (`claim(dirk): <short title> (PMID {pmid}, issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`). Do NOT edit `literature/processed.md` before step 7 (step 7 appends it after rebasing inside the push lock so parallel Dirk runs never conflict on `processed.md`).
 7. Push safely, append to `literature/processed.md` atomically after rebase, and clean up the worktree using the serialized helper (NEVER force-push):
    `uv run python {QUEUE_CLI} push-worktree --worktree {dirk_wt} --remove --record-paper "<ShortCitation>" --record-pmid {pmid} --record-claim-count <N> --record-claim-ids <ids...> --record-date $(date +%F)`
-8. Post `[Dirk] STATUS:` comment on issue #{issue_num} via `gh issue comment {issue_num} --body-file ...` (ZERO `@` handles anywhere).
+8. Post `[Dirk] STATUS:` comment on issue #{issue_num} via `gh issue comment {issue_num} --body-file ...` (ZERO `@` handles anywhere), including `Scope: <paper_scope>`.
 
 Do NOT ground entities, do NOT open a PR, do NOT close issue #{issue_num}, and do NOT open new GitHub issues yourself. Return the exact JSON via `finish`."""
 
@@ -169,7 +178,13 @@ Do NOT ground entities, do NOT open a PR, do NOT close issue #{issue_num}, and d
             workspace="inherit",
         )
         result["stages"]["dirk"] = dirk_out
-        result["cited_primary_pmids"] = dirk_out.get("cited_primary_pmids", [])
+        paper_scope = dirk_out.get("paper_scope")
+        result["paper_scope"] = paper_scope
+        raw_cited = dirk_out.get("cited_primary_pmids") or []
+        result["cited_primary_pmids"] = filter_cited_pmids_for_scope(paper_scope, raw_cited)
+        if paper_scope != "core_germline_nf1":
+            suffix = f" (dropped {len(raw_cited)} cited_primary_pmids)" if raw_cited else ""
+            log(f"Skipping auto-queue for #{issue_num} (paper_scope={paper_scope}){suffix}")
 
         if dirk_out["status"] != "ok":
             result["final_status"] = f"dirk_{dirk_out['status']}"
@@ -329,8 +344,8 @@ while len(all_results) < MAX_PAPERS:
     all_results.extend(wave_results)
 
     for r in wave_results:
-        log(f"  Issue #{r['issue_number']} (PMID:{r['pmid']}): {r['final_status']}")
-        if AUTO_QUEUE_CITED and r.get("cited_primary_pmids"):
+        log(f"  Issue #{r['issue_number']} (PMID:{r['pmid']}): {r['final_status']} (scope={r.get('paper_scope')})")
+        if AUTO_QUEUE_CITED and r.get("paper_scope") == "core_germline_nf1" and r.get("cited_primary_pmids"):
             q_args = [
                 "queue-cited",
                 "--source-issue", str(r["issue_number"]),
@@ -363,6 +378,11 @@ rejected_ids = [
     for cid in (r.get("stages", {}).get("rey", {}) or {}).get("rejected_ids", [])
 ]
 
+paper_scope_counts = {
+    scope: sum(1 for r in all_results if r.get("paper_scope") == scope)
+    for scope in ("core_germline_nf1", "somatic_or_peripheral", "off_topic")
+}
+
 summary = {
     "run_id": RUN_ID,
     "started_at": STARTED_AT,
@@ -382,6 +402,7 @@ summary = {
     },
     "papers_attempted": len(all_results),
     "completed_through_rey": sum(1 for r in all_results if r["final_status"] == "completed_through_rey"),
+    "paper_scope_counts": paper_scope_counts,
     "accepted_ids": accepted_ids,
     "rejected_ids": rejected_ids,
     "new_issues_queued": len(total_queued_issues),
@@ -389,7 +410,7 @@ summary = {
     "held_or_blocked": [
         {"issue_number": r["issue_number"], "pmid": r["pmid"], "final_status": r["final_status"]}
         for r in all_results
-        if r["final_status"] not in ("completed_through_rey", "completed_catalogue_or_secondary_only", "dry_run")
+        if r["final_status"] not in ("completed_through_rey", "completed_catalogue_or_secondary_only", "dirk_skipped", "dry_run")
     ],
     "results": all_results,
 }
