@@ -11,11 +11,12 @@ concurrency:
 
 jobs:
   update-stats:
-    name: Recompute and commit stats block
+    name: Recompute stats and scope drift figure
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     permissions:
-      contents: write   # push the README stats commit
+      contents: write   # push the README stats and scope drift figure commit
+      issues: read      # read [DIRK] Read: issues for scope drift monitoring
 
     steps:
       - uses: actions/checkout@v7
@@ -25,7 +26,20 @@ jobs:
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --extra docs
+
+      - name: Generate scope drift figure
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -f /tmp/scope_drift.png
+          if ! uv run --extra docs python scripts/plot_scope_drift.py \
+            --repo "${{ github.repository }}" \
+            --git-ref HEAD \
+            --output /tmp/scope_drift.png; then
+            echo "::warning::plot_scope_drift.py failed transiently (e.g. NCBI E-utilities outage); proceeding with README and provenance stats update only."
+            rm -f /tmp/scope_drift.png
+          fi
 
       - name: Update stats and push with retry
         run: |
@@ -40,7 +54,12 @@ jobs:
             fi
 
             uv run python scripts/update_stats.py
-            git add README.md claims/provenance.csv
+            if [ -f /tmp/scope_drift.png ]; then
+              cp /tmp/scope_drift.png docs/scope_drift.png
+              git add README.md claims/provenance.csv docs/scope_drift.png
+            else
+              git add README.md claims/provenance.csv
+            fi
 
             if git diff --cached --quiet; then
               echo "No changes to commit"

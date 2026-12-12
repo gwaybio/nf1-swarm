@@ -26,7 +26,7 @@ import tarfile
 import time
 import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass, field
-from datetime import date
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Mapping, Sequence
 
@@ -137,18 +137,61 @@ SPORADIC_CANCER_MESH: frozenset[str] = frozenset(
     }
 )
 
-ANIMAL_MODEL_MESH: frozenset[str] = frozenset(
+MODEL_SYSTEM_MESH: frozenset[str] = frozenset(
     {
         "mice",
-        "disease models, animal",
         "mice, knockout",
         "mice, transgenic",
+        "mice, mutant strains",
+        "disease models, animal",
+        "models, animal",
+        "models, genetic",
+        "drosophila",
+        "drosophila melanogaster",
+        "drosophila proteins",
+        "saccharomyces cerevisiae",
+        "saccharomyces cerevisiae proteins",
+        "yeasts",
+        "schizosaccharomyces",
+        "zebrafish",
+        "zebrafish proteins",
+        "rats",
+        "swine",
+    }
+)
+# Backwards-compatible alias for older callers/tests
+ANIMAL_MODEL_MESH: frozenset[str] = MODEL_SYSTEM_MESH
+
+# Germline RASopathy / differential-diagnosis MeSH descriptors that become
+# Core NF1 when paired with explicit NF1 / neurofibromin / SPRED1 / Legius signal.
+RASOPATHY_OVERLAP_MESH: frozenset[str] = frozenset(
+    {
+        "rasopathies",
+        "noonan syndrome",
+        "costello syndrome",
+        "leopard syndrome",
     }
 )
 
-# Canonical germline NF1 / RASopathy overlap terms in paper title
+_RASOPATHY_OVERLAP_RE = re.compile(
+    r"\b(?:rasopath(?:y|ies)|noonan|costello|leopard\s+syndrome|cardiofaciocutaneous)\b",
+    re.IGNORECASE,
+)
+
+_MODEL_SYSTEM_TEXT_RE = re.compile(
+    r"\b(?:drosophila|saccharomyces\s+cerevisiae|yeast\s+ira[12]|ira[12]\s+(?:homolog|mutant|gene|protein)s?|zebrafish|danio\s+rerio)\b",
+    re.IGNORECASE,
+)
+
+# Matches NF1 / NF-1 / Nf1 (with strict alphanumeric boundaries so HNF1 / NF1A /
+# DNF1 never match) plus Drosophila dNf1 / dNF1 shorthand.
+_NF1_TERM_RE = re.compile(
+    r"(?<![A-Za-z0-9])[Nn][Ff][- ]?1(?![A-Za-z0-9])|\bd[Nn][Ff]1\b"
+)
+
+# Canonical germline NF1 / RASopathy overlap / neurofibromin terms in paper title
 _TITLE_CORE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("NF1", re.compile(r"(?<![A-Za-z0-9])NF[- ]?1(?![A-Za-z0-9])", re.IGNORECASE)),
+    ("NF1", _NF1_TERM_RE),
     ("neurofibrom*", re.compile(r"\bneurofibrom\w*", re.IGNORECASE)),
     ("MPNST", re.compile(r"\bMPNSTs?\b", re.IGNORECASE)),
     ("nerve sheath", re.compile(r"\bnerve\s+sheath\b", re.IGNORECASE)),
@@ -157,14 +200,15 @@ _TITLE_CORE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("Legius", re.compile(r"\blegius\b", re.IGNORECASE)),
     ("SPRED1", re.compile(r"\bSPRED[- ]?1\b", re.IGNORECASE)),
     ("Watson syndrome", re.compile(r"\bwatson\s+syndrome\b", re.IGNORECASE)),
+    ("NFNS", re.compile(r"\bNFNS\b")),
     ("Lisch", re.compile(r"\blisch\s+nodules?\b", re.IGNORECASE)),
     ("cafe-au-lait", re.compile(r"\bcaf[eé][- ]au[- ]lait\b", re.IGNORECASE)),
     ("NPcis", re.compile(r"\bNPcis\b", re.IGNORECASE)),
 )
 
-# Explicit NF1 / neurofibromin / Legius terms in abstract or keywords
+# Explicit NF1 / neurofibromin / Legius / Watson terms in abstract or keywords
 _ABSTRACT_CORE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("NF1", re.compile(r"(?<![A-Za-z0-9])NF[- ]?1(?![A-Za-z0-9])", re.IGNORECASE)),
+    ("NF1", _NF1_TERM_RE),
     ("neurofibromin", re.compile(r"\bneurofibromin\b", re.IGNORECASE)),
     ("neurofibromatosis", re.compile(r"\bneurofibromatos[ie]s\b", re.IGNORECASE)),
     ("neurofibroma", re.compile(r"\bneurofibromas?\b", re.IGNORECASE)),
@@ -172,6 +216,8 @@ _ABSTRACT_CORE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("NPcis", re.compile(r"\bNPcis\b", re.IGNORECASE)),
     ("SPRED1", re.compile(r"\bSPRED[- ]?1\b", re.IGNORECASE)),
     ("Legius", re.compile(r"\blegius\b", re.IGNORECASE)),
+    ("Watson syndrome", re.compile(r"\bwatson\s+syndrome\b", re.IGNORECASE)),
+    ("NFNS", re.compile(r"\bNFNS\b")),
 )
 
 # NF1-adjacent model, pathway, or locus biology (broad_model_or_pathway)
@@ -613,20 +659,30 @@ def classify_paper(meta: PaperMeta) -> tuple[str, str]:
         if pattern.search(title):
             return ("core_nf1", f"title:{label}")
 
-    # 2b. Genetically engineered animal/mouse NF1 models (e.g. Lauchle 2009
-    #     Nf1 mouse leukemia, Reilly NPcis astrocytoma) where tumor-type MeSH
-    #     describes the modeled NF1 phenotype rather than a sporadic human cohort.
-    is_animal_model = any(
-        lower_desc in ANIMAL_MODEL_MESH for _, lower_desc in mesh_lower
-    )
+    combined_text = " ".join(part for part in (title, abstract_and_kw) if part)
+
+    # 2b. NF1 model systems (mouse, Drosophila, yeast IRA1/IRA2, zebrafish, rat, etc.)
+    #     where tumor-type MeSH describes the modeled NF1 phenotype rather than a
+    #     sporadic human cancer cohort.
+    is_model_system = any(
+        lower_desc in MODEL_SYSTEM_MESH for _, lower_desc in mesh_lower
+    ) or bool(_MODEL_SYSTEM_TEXT_RE.search(combined_text))
     abstract_core_match = next(
         (label for label, pattern in _ABSTRACT_CORE_PATTERNS if pattern.search(abstract_and_kw)),
         None,
     )
     if abstract_core_match is not None and (
-        is_animal_model or abstract_core_match == "NPcis"
+        is_model_system or abstract_core_match == "NPcis"
     ):
         return ("core_nf1", f"model_nf1_abstract:{abstract_core_match}")
+
+    # 2c. Germline NF1-overlap RASopathies or differential diagnosis
+    #     (e.g., RASopathy / Noonan / Costello differential diagnosis with NF1/SPRED1)
+    is_rasopathy_overlap = any(
+        lower_desc in RASOPATHY_OVERLAP_MESH for _, lower_desc in mesh_lower
+    ) or bool(_RASOPATHY_OVERLAP_RE.search(combined_text))
+    if abstract_core_match is not None and is_rasopathy_overlap:
+        return ("core_nf1", f"rasopathy_nf1_overlap:{abstract_core_match}")
 
     # 3. Check for sporadic non-NF1 cancer MeSH dominance (no NF1 MeSH & no NF1 title)
     sporadic_hits = [
@@ -647,7 +703,6 @@ def classify_paper(meta: PaperMeta) -> tuple[str, str]:
         if lower_desc in BROAD_MODEL_MESH:
             return ("broad_model_or_pathway", f"broad_mesh:{raw_desc}")
 
-    combined_text = " ".join(part for part in (title, abstract_and_kw) if part)
     for label, pattern in _BROAD_TEXT_PATTERNS:
         if pattern.search(combined_text):
             return ("broad_model_or_pathway", f"broad_text:{label}")
@@ -1043,7 +1098,7 @@ def render_figure(
 ) -> None:
     """Render the 2-panel scope drift health-check PNG."""
     mpatches, plt = _import_matplotlib()
-    stamp = as_of_date or date.today().isoformat()
+    stamp = as_of_date or datetime.now(timezone.utc).date().isoformat()
     total_q = sum(c.total for c in queue_cohorts)
     total_q_drift = sum(c.flagged_drift for c in queue_cohorts)
     q_drift_pct = (100.0 * total_q_drift / total_q) if total_q else 0.0
@@ -1156,23 +1211,23 @@ def render_figure(
     # Footer methodology note (wrapped cleanly inside [0.045, 0.975])
     fig.text(
         0.045,
-        0.022,
+        0.018,
         (
-            "Classification (PubMed MeSH-first + Title/Abstract/Keywords):  "
-            "Core NF1 = canonical NF1/neurofibromin/MPNST/OPG MeSH, NF1/Legius/SPRED1 title, NF1 mouse model, "
-            "or NF1 abstract without sporadic non-NF1 cancer MeSH.\n"
-            "Broad / Model = NF1-adjacent pathway/model/locus biology (Schwann cell, optic nerve, glioma, 17q11, RAS-GAP)  ·  "
+            "Core NF1 (PubMed MeSH + Title/Abstract/Keywords): germline NF1 in humans, "
+            "NF1-overlap RASopathies/differential diagnosis (Legius/SPRED1, NF1-Noonan, Watson),\n"
+            "  neurofibromin biology/signaling, or NF1 model systems (mouse, Drosophila, yeast IRA1/IRA2, etc.).\n"
+            "Broad / Model = adjacent pathway/locus biology without explicit NF1 signal  ·  "
             f"Flagged Drift = sporadic non-NF1 cancer or no NF1 signal  ·  ≥{threshold:g}% triggers human scope audit."
         ),
         color=PALETTE["muted"],
-        fontsize=7.7,
+        fontsize=7.6,
         ha="left",
         va="bottom",
-        linespacing=1.42,
+        linespacing=1.36,
         fontfamily=SANS,
     )
 
-    fig.subplots_adjust(left=0.065, right=0.975, top=0.765, bottom=0.19)
+    fig.subplots_adjust(left=0.065, right=0.975, top=0.765, bottom=0.205)
 
     outpath.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(
@@ -1181,6 +1236,7 @@ def render_figure(
         bbox_inches="tight",
         pad_inches=0.22,
         facecolor=fig.get_facecolor(),
+        metadata={"Software": "nf1-swarm"},
     )
     plt.close(fig)
 
@@ -1349,7 +1405,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         json_path = Path(args.json_out)
         json_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
-            "as_of_date": date.today().isoformat(),
+            "as_of_date": datetime.now(timezone.utc).date().isoformat(),
             "bin_size": args.bin_size,
             "threshold_pct": args.threshold,
             "queue_total_papers": len(queue_records),

@@ -281,6 +281,94 @@ def test_parse_accepted_claims_archive_orders_by_earliest_claim():
             "broad_model_or_pathway",
             "broad_text:17q11/Chr17",
         ),
+        # 12. NF1-overlap RASopathy differential diagnosis (RASopathies + SPRED1/NF1) -> core_nf1
+        (
+            psd.PaperMeta(
+                pmid="12",
+                title="Clinical spectrum and molecular differential diagnosis of RASopathies.",
+                abstract="We compare germline NF1, SPRED1 (Legius syndrome), and PTPN11 cohorts for diagnostic overlap.",
+                mesh_descriptors=("Humans", "RASopathies", "Noonan Syndrome", "Leukemia, Myeloid, Acute"),
+            ),
+            "core_nf1",
+            "rasopathy_nf1_overlap:NF1",
+        ),
+        # 13. NF1-Noonan syndrome overlap / Watson syndrome -> core_nf1
+        (
+            psd.PaperMeta(
+                pmid="13",
+                title="Neurofibromatosis-Noonan syndrome phenotype and genotype correlation.",
+                abstract="NF1-Noonan overlap and Watson syndrome share allelic mutations.",
+                mesh_descriptors=("Humans", "Noonan Syndrome"),
+            ),
+            "core_nf1",
+            "title:neurofibrom*",
+        ),
+        # 14. Pure standalone Noonan/RASopathy without NF1/SPRED1/Legius signal -> broad_model_or_pathway
+        (
+            psd.PaperMeta(
+                pmid="14",
+                title="PTPN11 gain-of-function mutations in Noonan syndrome.",
+                abstract="SHP2 phosphatase activation drives congenital heart defects in Noonan patients.",
+                mesh_descriptors=("Humans", "Noonan Syndrome", "RASopathies"),
+            ),
+            "broad_model_or_pathway",
+            "broad_mesh:Noonan Syndrome",
+        ),
+        # 15. Drosophila dNf1 model in title -> core_nf1
+        (
+            psd.PaperMeta(
+                pmid="15",
+                title="Circadian output and growth defects in Drosophila dNf1 mutants.",
+                abstract="Loss of dNf1 disrupts cAMP homeostasis.",
+                mesh_descriptors=("Animals", "Drosophila melanogaster", "Circadian Rhythm"),
+            ),
+            "core_nf1",
+            "title:NF1",
+        ),
+        # 16. Drosophila Nf1 model in abstract (non-NF1 title) -> core_nf1
+        (
+            psd.PaperMeta(
+                pmid="16",
+                title="Ras/cAMP signaling controls body size and tumor overgrowth in Drosophila.",
+                abstract="Inactivation of Drosophila neurofibromin (Nf1) causes hyperactive Ras signaling.",
+                mesh_descriptors=("Animals", "Drosophila melanogaster", "Sarcoma"),
+            ),
+            "core_nf1",
+            "model_nf1_abstract:NF1",
+        ),
+        # 17. Yeast IRA1/IRA2 model studying neurofibromin/NF1 -> core_nf1
+        (
+            psd.PaperMeta(
+                pmid="17",
+                title="Functional complementation of yeast IRA1 and IRA2 Ras-GAP mutants.",
+                abstract="The catalytic GAP-related domain of human neurofibromin rescues Saccharomyces cerevisiae ira1/ira2 loss.",
+                mesh_descriptors=("Saccharomyces cerevisiae", "Saccharomyces cerevisiae Proteins", "ras Proteins"),
+            ),
+            "core_nf1",
+            "model_nf1_abstract:neurofibromin",
+        ),
+        # 18. Pure yeast IRA1/IRA2 without explicit NF1/neurofibromin signal -> broad_model_or_pathway
+        (
+            psd.PaperMeta(
+                pmid="18",
+                title="IRA1, an inhibitory regulator of the RAS-cyclic AMP pathway in Saccharomyces cerevisiae.",
+                abstract="Disruption of IRA1 elevates intracellular cAMP in budding yeast.",
+                mesh_descriptors=("Saccharomyces cerevisiae", "Cyclic AMP"),
+            ),
+            "broad_model_or_pathway",
+            "broad_text:IRA1/IRA2",
+        ),
+        # 19. Word-boundary check: yeast DNF1 phospholipid flippase must NOT match dNf1/NF1
+        (
+            psd.PaperMeta(
+                pmid="19",
+                title="Phospholipid translocation by yeast DNF1 and DNF2 P4-ATPases.",
+                abstract="DNF1 mediates membrane asymmetry in budding yeast.",
+                mesh_descriptors=("Saccharomyces cerevisiae", "Adenosine Triphosphatases"),
+            ),
+            "flagged_drift",
+            "no_nf1_signal",
+        ),
     ],
 )
 def test_classify_paper_edge_cases(meta, expected_category, reason_prefix):
@@ -380,6 +468,7 @@ def test_render_figure_offline_smoke(tmp_path):
         ),
     ]
     outpath = tmp_path / "scope_drift.png"
+    outpath2 = tmp_path / "scope_drift_repeat.png"
     psd.render_figure(
         q_cohorts,
         c_cohorts,
@@ -388,7 +477,16 @@ def test_render_figure_offline_smoke(tmp_path):
         bin_size=100,
         as_of_date="2026-12-12",
     )
+    psd.render_figure(
+        q_cohorts,
+        c_cohorts,
+        outpath2,
+        threshold=15.0,
+        bin_size=100,
+        as_of_date="2026-12-12",
+    )
     assert outpath.is_file()
     raw = outpath.read_bytes()
     assert len(raw) > 10_000
     assert raw.startswith(b"\x89PNG\r\n\x1a\n")
+    assert raw == outpath2.read_bytes()

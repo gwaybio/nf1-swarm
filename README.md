@@ -41,6 +41,15 @@ Claims flow through a strict per-claim lifecycle while papers and claims move co
 
 **Dirk** extracts falsifiable claims with verbatim quotes (Stage 1), **Otto** grounds entities to canonical Biolink/RTX-KG2 CURIEs (Stage 2), **Archie** runs independent source fact-checks when flagged, **Rey** performs PI-level curation (`C####+` accepted or `R####+` rejected), **Kim** deterministically rebuilds the Neo4j graph from accepted claims (`scripts/build_graph.py`), and **Stan** scores confidence and publication bias as replications accumulate.
 
+## Corpus health and scope drift
+
+![nf1-swarm 100-Paper Scope Drift Health Check](docs/scope_drift.png)
+
+Because `nf1-swarm` autonomously queues cited primary papers, an unchecked citation graph could gradually drift two hops away from germline NF1 into sporadic pan-cancer cohorts or unrelated topics.
+Rather than applying brittle drop-filters that risk false negatives on landmark NF1 papers with non-obvious titles, we track scope drift quantitatively per 100-paper wave using PubMed MeSH headings, titles, abstracts, and keywords (`scripts/plot_scope_drift.py`, regenerated daily).
+Core NF1 covers germline NF1 in humans, germline NF1-overlap RASopathies and differential diagnosis (e.g., Legius syndrome / *SPRED1*, NF1-Noonan overlap, Watson syndrome), neurofibromin biology/signaling, and *NF1* model systems (mouse, *Drosophila*, yeast *IRA1*/*IRA2*, etc.).
+Keeping the drift curve flat well below the **15% threshold** confirms the swarm stays on mission, and any spike at or above 15% triggers a human-led review of flagged open issues.
+
 ## Communication model
 
 - **GitHub issues** — shared, human-readable durable audit trail for Gregory. Every stage posts factual `[AgentName] STATUS:` updates; no agent-to-agent routing or tagging happens in comments.
@@ -141,6 +150,7 @@ nf1-swarm/
 ├── scripts/
 │   ├── build_graph.py           # Deterministic full-graph rebuild from accepted claims + seeds
 │   ├── claim_pipeline_queue.py  # Queue selection, union deduplication, and serialized push helper
+│   ├── plot_scope_drift.py      # PubMed-MeSH 100-paper scope drift health-check figure generator
 │   ├── workflows/               # Antigravity batch pipeline (claim_pipeline.py) & PR review (review_pr.py)
 │   ├── verify_paper.py          # Pre-flight PMID/DOI verification (Graude uses before assigning)
 │   ├── enforce_coauthor.sh      # commit-msg hook — blocks bot commits missing co-author trailer
