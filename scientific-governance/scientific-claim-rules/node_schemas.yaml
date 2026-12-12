@@ -43,12 +43,13 @@ node_schemas:
     optional: [hgvs_cdna, hgvs_protein, clinvar_id, variant_class, clinical_significance]
     unique_on: [id]
     allowed_id_prefixes: ["NC_"]
-  # id: Monarch/Biolink priority — HP human, MP mouse, ZP zebrafish, UPHENO cross-species, EFO/NCIT fallback only when absent from HPO.
+  # id: Monarch/Biolink priority — HP human, MP mouse, ZP zebrafish, FBcv Drosophila, WBPhenotype C. elegans,
+  # APO budding yeast, FYPO fission yeast, UPHENO cross-species, EFO/NCIT fallback only when absent from HPO.
   Phenotype:
     required: [id, name]
     optional: [hpo_id, onset, frequency_in_nf1, severity]
     unique_on: [id]
-    allowed_id_prefixes: ["HP:", "MP:", "ZP:", "UPHENO:", "EFO:", "NCIT:"]
+    allowed_id_prefixes: ["HP:", "MP:", "ZP:", "FBcv:", "WBPhenotype:", "APO:", "FYPO:", "UPHENO:", "EFO:", "NCIT:"]
   # id: MONDO primary; UMLS fallback only for entities absent from MONDO (e.g. ANNUBP).
   Disease:
     required: [id, name]
