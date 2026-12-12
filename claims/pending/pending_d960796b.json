@@ -12,12 +12,34 @@
   "source_date": "2015-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text from PMC OA author manuscript XML (PMC4286430 / NIHMS642176; Cancer Res 2015 Jan 1;75(1):16-21; Epub 2014 Nov 7). Erratum check on PubMed XML: no ErratumIn on PMID:25381154. Results paragraph 2 & Table 1: n=236 NF1 patients passing QC (123 with OPG, 113 without OPG with negative MRI after age 10) from 4 clinical centers (WU, Toronto, Utah, NYU; GEO GSE62215); 2,761 unique SNPs in 22 cAMP pathway regulators analyzed under dominant logistic regression model controlling for biospecimen, cohort, and 4 PCA components. Table 1: rs724365 (Chr 8) Female OR=4.09, Male OR=0.31, M/F OR=0.0746 (95% CI 0.0233-0.239), LR P=6.35E-06, Permutated LR P=0.018, FDR LR P=0.014; rs4736688 (Chr 8) Female OR=2.59, Male OR=0.19, M/F OR=0.07474 (95% CI 0.0227-0.2457), LR P=9.31E-06, Permutated LR P=0.03, FDR LR P=0.014; rs1435446 (Chr 8) Female OR=3.13, Male OR=0.31, M/F OR=0.0982 (95% CI 0.0313-0.3076), LR P=4.33E-05, Permutated LR P=0.138, FDR LR P=0.043. No independent human replication cohort.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:114",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text from PMC OA author manuscript XML (PMC4286430 / NIHMS642176; Cancer Res 2015 Jan 1;75(1):16-21; Epub 2014 Nov 7). Erratum check on PubMed XML: no ErratumIn on PMID:25381154. Results paragraph 2 & Table 1: n=236 NF1 patients passing QC (123 with OPG, 113 without OPG with negative MRI after age 10) from 4 clinical centers (WU, Toronto, Utah, NYU; GEO GSE62215); 2,761 unique SNPs in 22 cAMP pathway regulators analyzed under dominant logistic regression model controlling for biospecimen, cohort, and 4 PCA components. Table 1: rs724365 (Chr 8) Female OR=4.09, Male OR=0.31, M/F OR=0.0746 (95% CI 0.0233-0.239), LR P=6.35E-06, Permutated LR P=0.018, FDR LR P=0.014; rs4736688 (Chr 8) Female OR=2.59, Male OR=0.19, M/F OR=0.07474 (95% CI 0.0227-0.2457), LR P=9.31E-06, Permutated LR P=0.03, FDR LR P=0.014; rs1435446 (Chr 8) Female OR=3.13, Male OR=0.31, M/F OR=0.0982 (95% CI 0.0313-0.3076), LR P=4.33E-05, Permutated LR P=0.138, FDR LR P=0.043. No independent human replication cohort. | Grounded by Otto (2026-12-12): semantic_triple NCBIGene:114 (ADCY8, HGNC:239) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0016167 (optic pathway glioma), capturing the 5% FDR-significant gene-level association across three ADCY8 SNPs (rs724365, rs4736688, rs1435446) in the NF1 patient cohort (MONDO:0018975, neurofibromatosis type 1); sex-specific opposing risk directions are captured separately on sibling claim pending_bb7afadd. bel_notation left null (genetic_association). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002031 (genotyping by SNP array assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:114 -> MONDO:0016167 has 0 edges (also 0 edges to MONDO:0003235, MONDO:0021042, MONDO:0018975, DOID:0111253; PMID:25381154 not cited); novel gene-disease edge relative to RTX-KG2c. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "ADCY8",
+    "subject_id": "NCBIGene:114",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "optic pathway glioma",
+    "object_id": "MONDO:0016167"
+  },
   "source_quote": "At the 5% statistical significance level on the FDR-adjusted P-values, we identified three SNPs in adenylate cyclase 8 (ADCY8: rs724365, FDR P=0.014; rs4736688, FDR P=0.014; rs1435446, FDR P=0.043) (Table 1). Linkage disequilibrium (LD) analysis indicated that recombination rarely occurred between rs724365 and rs1435446 in the population (R2=0.92) while the LDs between each of the loci with rs4736688 were medium with both R2 slightly above 0.5.",
   "bel_notation": null,
   "curation_history": [
@@ -25,10 +47,17 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "assay": "Affymetrix Genome-Wide Human SNP Array 6.0 genotyping and logistic regression SNP x Sex interaction analysis"
+  "assay": "Affymetrix Genome-Wide Human SNP Array 6.0 genotyping and logistic regression SNP x Sex interaction analysis",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002031"
 }

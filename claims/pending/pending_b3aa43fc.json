@@ -12,8 +12,24 @@
   "source_date": "2015-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text from PMC OA author manuscript XML (PMC4286430 / NIHMS642176; Cancer Res 2015 Jan 1;75(1):16-21; Epub 2014 Nov 7). Erratum check on PubMed XML: no ErratumIn on PMID:25381154. Results paragraph 10 & Fig 2E: Primary mouse Nf1-/- cortical astrocytes plated at 75,000 cells/well, serum-starved 24 h, treated with CXCL12 (0.1 ug/ml, 48 hrs) vs vehicle; cell number measured by Trypan Blue exclusion across three independent experiments, p<0.05 by two-tailed t-test. ECO:0000178 (living cells in culture); strength 3.",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P40224",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0141156",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text from PMC OA author manuscript XML (PMC4286430 / NIHMS642176; Cancer Res 2015 Jan 1;75(1):16-21; Epub 2014 Nov 7). Erratum check on PubMed XML: no ErratumIn on PMID:25381154. Results paragraph 10 & Fig 2E: Primary mouse Nf1-/- cortical astrocytes plated at 75,000 cells/well, serum-starved 24 h, treated with CXCL12 (0.1 ug/ml, 48 hrs) vs vehicle; cell number measured by Trypan Blue exclusion across three independent experiments, p<0.05 by two-tailed t-test. ECO:0000178 (living cells in culture); strength 3. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, bel_notation: null per DESIGN.md A7) because this reports a sex-restricted cellular growth response (CXCL12 promotes growth only in female, and not male, primary Nf1-/- astrocytes despite suppressing intracellular cAMP in both sexes); no predicate in edge_constraints.yaml v2.2 expresses sex-specific astrocyte proliferation promotion. Note on CXCL12 species: Methods specifies Peprotech recombinant CXCL12 (0.1 ug/ml) without stating murine vs human origin; grounded to mouse UniProtKB:P40224 (SDF1_MOUSE / Cxcl12, NCBIGene:20315) to match the Mus musculus astrocyte system (human ortholog UniProtKB:P48061 / NCBIGene:6387 / HGNC:10672). Entities (HAS_OBJECT): UniProtKB:P40224 (SDF1_MOUSE), NCBIGene:18015 (Nf1, Mus musculus), GO:0141156 (cAMP/PKA signal transduction); second messenger CHEBI:17489 (3',5'-cyclic AMP). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000127 (astrocyte), tissue_id=UBERON:0000956 (cerebral cortex), genotype_id=MGI:2176057 (Nf1<tm1Par>), assay_id=OBI:0000891 (cell proliferation assay; Trypan Blue exclusion cell count), evidence_type=ECO:0000178 (in vivo assay evidence). RTX-KG2c check: 0 edges for UniProtKB:P40224, UniProtKB:P48061, or NCBIGene:6387 -> CHEBI:17489 or GO:0141156 (PMID:25381154 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2); UniProtKB (Swiss-Prot); EBI OLS4 (GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); Alliance of Genome Resources / MGI & NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +54,10 @@
   "cell_type": "astrocyte",
   "tissue": "cerebral cortex",
   "genotype": "Nf1flox/flox; GFAP-Cre (Nf1-/-)",
-  "assay": "trypan blue exclusion cell count after CXCL12 (0.1 ug/ml, 48 hrs) treatment"
+  "assay": "trypan blue exclusion cell count after CXCL12 (0.1 ug/ml, 48 hrs) treatment",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000127",
+  "tissue_id": "UBERON:0000956",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000891"
 }
