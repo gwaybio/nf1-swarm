@@ -14,8 +14,30 @@
   "source_tier": "primary",
   "source_quote": "OMGP is similar in genomic structure to two other expressed genes, EVI2A and EVI2B, which lie approximately 20 and 5 kb telomeric of the OMGP locus, respectively. All three genes have the same transcriptional orientation and are contained within one intron of NF1, which is transcribed off the opposite strand.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2123",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4974",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "EVI2A",
+    "subject_id": "NCBIGene:2123",
+    "predicate": "FOUND_IN",
+    "object": "NF1",
+    "object_id": "NCBIGene:4763"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -27,10 +49,16 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "notes": "Full text unavailable, extracted from abstract (Mol Cell Biol 1991 Feb;11(2):906-912; PMID:1899288; PMCID:PMC359746; DOI:10.1128/mcb.11.2.906-912.1991). PMC359746 XML contains no full-text body (pmc-prop-open-access=no, pmc-prop-is-scanned-article=yes); PaperFetcher returns full_text_source=unavailable; Europe PMC fullTextXML returns HTTP 500 and web/PDF endpoints return Cloudflare HTTP 403 challenge; PMC web HTML returns reCAPTCHA and PMC PDF returns a proof-of-work challenge (not bypassed); no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-12, 0 CommentsCorrections / no ErratumIn. Evidence strength conservatively set to 2 (abstract-only, cap <=3; full methods/figures unavailable). Split per embedded gene (OMGP, EVI2A, EVI2B) to avoid multi-CURIE bundling (cf. rejected C0005 / accepted C0006-C0008). Reinforces accepted claim C0007 (PMID:2116237, same Utah lab) and adds physical distance (~20 kb telomeric of OMGP) and genomic-structure similarity."
+  "organism_id": "NCBITaxon:9606",
+  "notes": "Full text unavailable, extracted from abstract (Mol Cell Biol 1991 Feb;11(2):906-912; PMID:1899288; PMCID:PMC359746; DOI:10.1128/mcb.11.2.906-912.1991). PMC359746 XML contains no full-text body (pmc-prop-open-access=no, pmc-prop-is-scanned-article=yes); PaperFetcher returns full_text_source=unavailable; Europe PMC fullTextXML returns HTTP 500 and web/PDF endpoints return Cloudflare HTTP 403 challenge; PMC web HTML returns reCAPTCHA and PMC PDF returns a proof-of-work challenge (not bypassed); no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-12, 0 CommentsCorrections / no ErratumIn. Evidence strength conservatively set to 2 (abstract-only, cap <=3; full methods/figures unavailable). Split per embedded gene (OMGP, EVI2A, EVI2B) to avoid multi-CURIE bundling (cf. rejected C0005 / accepted C0006-C0008). Reinforces accepted claim C0007 (PMID:2116237, same Utah lab) and adds physical distance (~20 kb telomeric of OMGP) and genomic-structure similarity. | Grounded by Otto on 2026-12-12 via SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), local bmt Biolink v4.4.4, HGNC REST API, EBI OLS4 (ECO loaded 2026-12-12), NCBI Taxonomy E-utilities, and RTX-KG2c PloverDB (kg2cploverdb.transltr.io). Triple: EVI2A (NCBIGene:2123, HGNC:3499) FOUND_IN (biolink:has_sequence_location; Gene->Gene genomic containment per edge_constraints.yaml v2.2, matching accepted C0007) NF1 (NCBIGene:4763, HGNC:7765). Additional related_node: OMG (NCBIGene:4974, HGNC:8135, alias OMGP). Context verified: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000181 (in vitro assay evidence). RTX-KG2c check (2026-12-12): 0 biolink:has_sequence_location edges for NCBIGene:2123 -> NCBIGene:4763 (1 unrelated biolink:physically_interacts_with edge across 2 sources, PMID:33961781; PMID:1899288 not cited)."
 }
