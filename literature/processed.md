@@ -305,3 +305,4 @@
 | Egelhoff 1992 (AJNR Am J Neuroradiol — spinal MR findings in neurofibromatosis types 1 and 2, abstract-only) | 1636515 | 6 | 2026-12-12 | pending_ed230885, pending_cd1e0f1a, pending_57be7f05, pending_934167c2, pending_c0211675, pending_9a58d48c |
 | Ainsworth 1991 (Am J Hum Genet — rapid nonradioactive PCR detection of NF1-linked pHHH202/RsaI RFLP) | 1681728 | 2 | 2026-12-12 | pending_a5face3a, pending_ed5396b0 |
 | Xu 1991 (Nucleic Acids Res — intragenic Alu polymorphism GXAlu in NF1) | 1906608 | 5 | 2026-12-12 | pending_bd9848b5, pending_fa9b8731, pending_9546bb48, pending_d4a47e9a, pending_f60aac89 |
+| Kayes 1992 (J Med Genet — large de novo chromosome 17 NF1 deletion, abstract-only) | 1359144 | 4 | 2026-12-12 | pending_600436d9, pending_d41f3f8c, pending_da15a164, pending_ad2d0382 |
