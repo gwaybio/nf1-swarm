@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}" />
+  <meta name="theme-color" content="#0d1117" />
+
+  <!-- OpenGraph / Social previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{{PAGE_TITLE}}" />
+  <meta property="og:description" content="{{META_DESCRIPTION}}" />
+  <meta property="og:url" content="{{SITE_URL}}" />
+  <meta property="og:image" content="{{OG_IMAGE_URL}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{PAGE_TITLE}}" />
+  <meta name="twitter:description" content="{{META_DESCRIPTION}}" />
+  <meta name="twitter:image" content="{{OG_IMAGE_URL}}" />
+
+  <link rel="icon" type="image/svg+xml" href="{{FAVICON_DATA_URI}}" />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("nf1-swarm-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="{{TITLE_PLAIN}} home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <rect width="32" height="32" rx="8" fill="#131922" stroke="#30363d" stroke-width="1.25" />
+            <line x1="16" y1="16" x2="9" y2="10" stroke="#39c5cf" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+            <line x1="16" y1="16" x2="23.5" y2="10.5" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+            <line x1="16" y1="16" x2="10.5" y2="23" stroke="#bc8cff" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+            <line x1="16" y1="16" x2="23" y2="22" stroke="#3fb950" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+            <circle cx="9" cy="10" r="2.5" fill="#39c5cf" />
+            <circle cx="23.5" cy="10.5" r="2.5" fill="#58a6ff" />
+            <circle cx="10.5" cy="23" r="2.3" fill="#bc8cff" />
+            <circle cx="23" cy="22" r="2.3" fill="#3fb950" />
+            <circle cx="16" cy="16" r="3.4" fill="#f0f6fc" stroke="#39c5cf" stroke-width="1.5" />
+          </svg>
+        </span>
+        <span class="brand-name">{{TITLE_PLAIN}}</span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="{{REPO_URL}}/tree/main/claims/accepted" target="_blank" rel="noopener noreferrer">Claims</a>
+        <a href="{{REPO_URL}}/blob/main/METHODS.md" target="_blank" rel="noopener noreferrer">Methods</a>
+        <a href="{{REPO_URL}}/tree/main/scientific-governance" target="_blank" rel="noopener noreferrer">Governance</a>
+      </nav>
+
+      <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to light theme"
+        title="Toggle light / dark theme"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>Open NF1 Knowledge Graph &middot; Live from README.md</span>
+      </div>
+      <h1 id="hero-title" class="hero-title">{{HERO_TITLE_HTML}}</h1>
+      {{HERO_LEAD_HTML}}
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.03 11.03 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+          <span>Explore on GitHub</span>
+        </a>
+        <a class="btn btn-secondary" href="{{REPO_URL}}/tree/main/claims/accepted" target="_blank" rel="noopener noreferrer">
+          <span>Browse Accepted Claims</span>
+        </a>
+        <a class="btn btn-ghost" href="{{REPO_URL}}/blob/main/METHODS.md" target="_blank" rel="noopener noreferrer">
+          <span>Read Methods</span>
+        </a>
+      </div>
+      {{HERO_STATS}}
+    </div>
+  </section>
+
+  <main id="main-content" class="page-layout">
+    <div class="content-column">
+      {{MOBILE_TOC}}
+      <article class="prose">
+        {{CONTENT}}
+      </article>
+    </div>
+
+    {{DESKTOP_TOC}}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>Rendered automatically from <code>README.md</code> &middot; Single source of truth</span>
+      </div>
+      <div class="footer-links">
+        <a href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="{{REPO_URL}}/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md</a>
+        <a href="{{REPO_URL}}/blob/main/CITATION.cff" target="_blank" rel="noopener noreferrer">CITATION.cff</a>
+        <a href="{{REPO_URL}}/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">BSD-3-Clause</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Figure lightbox modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure preview" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close enlarged figure">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

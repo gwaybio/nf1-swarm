@@ -1,0 +1,221 @@
+"""Tests for scripts/build_pages.py and the GitHub Pages build pipeline."""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import build_pages as bp  # noqa: E402
+
+
+def test_build_site_from_repo_readme(tmp_path: Path):
+    """Real README.md builds cleanly into a complete static site with all assets."""
+    out = tmp_path / "_site"
+    index_path = bp.build_site(
+        readme_path=REPO_ROOT / "README.md",
+        template_path=REPO_ROOT / "site" / "template.html",
+        assets_dir=REPO_ROOT / "site" / "assets",
+        output_dir=out,
+        repo="gwaybio/nf1-swarm",
+    )
+
+    assert index_path == out / "index.html"
+    assert index_path.is_file()
+    assert (out / ".nojekyll").is_file()
+    assert (out / "assets" / "style.css").is_file()
+    assert (out / "assets" / "app.js").is_file()
+    assert (out / "docs" / "architecture.png").is_file()
+    assert (out / "docs" / "scope_drift.png").is_file()
+
+    html_text = index_path.read_text(encoding="utf-8")
+    assert "{{" not in html_text
+    assert "}}" not in html_text
+    assert "data:image/svg+xml," in html_text
+    assert 'property="og:image" content="https://gwaybio.github.io/nf1-swarm/docs/architecture.png"' in html_text
+    assert 'data-lightbox-src="docs/architecture.png"' in html_text
+    assert 'data-lightbox-src="docs/scope_drift.png"' in html_text
+
+
+def test_hero_kpi_cards_reflect_live_readme_stats_without_duplication(tmp_path: Path):
+    """Hero KPI cards mirror README.md STATS_START..STATS_END and omit the raw table from body."""
+    readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    expected_stats, _ = bp.parse_stats_block(readme_text)
+    assert len(expected_stats) == 4
+
+    out = tmp_path / "_site"
+    index_path = bp.build_site(output_dir=out)
+    html_text = index_path.read_text(encoding="utf-8")
+
+    # Extract hero and article sections
+    hero_match = re.search(r'<section class="hero".*?</section>', html_text, re.DOTALL)
+    article_match = re.search(r'<article class="prose">.*?</article>', html_text, re.DOTALL)
+    assert hero_match and article_match
+    hero_html = hero_match.group(0)
+    article_html = article_match.group(0)
+
+    for stat in expected_stats:
+        assert stat.label in hero_html
+        assert stat.value in hero_html
+        if stat.raw_value.isdigit() and int(stat.raw_value) >= 1000:
+            assert "," in stat.value
+
+    # Stats table and markers must not leak into prose body
+    assert "STATS_START" not in html_text
+    assert "STATS_END" not in html_text
+    assert "Accepted claims</th>" not in article_html
+    assert "Papers processed</th>" not in article_html
+
+
+def test_all_h2_headings_anchored_and_in_toc(tmp_path: Path):
+    """Every ## heading in README.md becomes an anchored h2 and appears in desktop + mobile TOC."""
+    readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    # Strip fenced code blocks before scanning for ## headings
+    no_fences = re.sub(r"```.*?```", "", readme_text, flags=re.DOTALL)
+    h2_titles = [
+        bp.strip_inline_markdown(m.group(1).strip())
+        for m in re.finditer(r"^##\s+(.+?)\s*$", no_fences, re.MULTILINE)
+    ]
+    assert len(h2_titles) >= 10
+
+    out = tmp_path / "_site"
+    html_text = bp.build_site(output_dir=out).read_text(encoding="utf-8")
+
+    toc_match = re.search(r'<aside class="toc-rail".*?</aside>', html_text, re.DOTALL)
+    mobile_toc_match = re.search(r'<details class="mobile-toc">.*?</details>', html_text, re.DOTALL)
+    assert toc_match and mobile_toc_match
+
+    seen: dict[str, int] = {}
+    for title in h2_titles:
+        slug = bp.slugify(title, seen)
+        assert f'<h2 id="{slug}" class="doc-heading">' in html_text
+        assert f'href="#{slug}"' in toc_match.group(0)
+        assert f'href="#{slug}"' in mobile_toc_match.group(0)
+
+
+def test_mermaid_block_escaped_and_preserved_for_theme_toggle():
+    """Mermaid blocks escape HTML labels cleanly while preserving raw source in data-mermaid."""
+    readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    doc = bp.render_markdown_document(readme_text)
+
+    assert '<div class="mermaid-card">' in doc.body_html
+    assert '<pre class="mermaid" data-mermaid="' in doc.body_html
+    # HTML labels inside Mermaid nodes must be entity-escaped so .textContent preserves <b>/<br/>
+    assert "&lt;b&gt;SOUL.md&lt;/b&gt;&lt;br/&gt;" in doc.body_html
+    assert "<b>SOUL.md</b>" not in doc.body_html
+    assert "S --&gt;|names| R" in doc.body_html
+
+
+def test_readme_tables_lists_blockquotes_and_no_unrendered_markdown():
+    """Key README structures render cleanly with zero leftover bold/heading syntax."""
+    readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    doc = bp.render_markdown_document(readme_text)
+
+    # All 3 prose tables rendered (team, evidence strength, biological context)
+    assert doc.body_html.count('<div class="table-wrap">') == 3
+    assert "<td><strong>Graude</strong></td>" in doc.body_html
+    assert "<code>ECO:0000180</code>" in doc.body_html
+    assert "<code>NCBITaxon:9606</code>" in doc.body_html
+    assert "<code>CVCL_...</code>" in doc.body_html
+
+    # Testing philosophy loose ordered list with multi-line continuations stays one <ol> of 2 <li>s
+    testing_sec = re.search(
+        r'<section class="doc-section" aria-labelledby="testing-philosophy">.*?</section>',
+        doc.body_html,
+        re.DOTALL,
+    )
+    assert testing_sec is not None
+    assert testing_sec.group(0).count("<ol>") == 1
+    assert testing_sec.group(0).count("<li>") == 2
+    assert "Agents write rows into test tables" in testing_sec.group(0)
+    assert "A claim failing the validator is rejected" in testing_sec.group(0)
+
+    # Blockquote callout
+    assert '<blockquote class="callout">' in doc.body_html
+    assert "<strong>Always use <code>uv run python</code></strong>" in doc.body_html
+
+    # Bare snake_case outside backticks is NOT italicized
+    assert "higher confidence_score than" in doc.body_html
+    assert "<em>score</em>" not in doc.body_html
+
+    # Adjacent italics like *IRA1*/*IRA2* render cleanly
+    assert "<em>IRA1</em>/<em>IRA2</em>" in doc.body_html
+
+    # No unrendered bold markers in prose outside code blocks
+    without_code = re.sub(r"<pre>.*?</pre>", "", doc.body_html, flags=re.DOTALL)
+    assert "**" not in without_code
+    assert "## " not in without_code
+
+
+def test_inline_code_protects_underscores_and_asterisks():
+    """Underscores and asterisks inside inline code spans are never converted to emphasis."""
+    rendered = bp.render_inline(
+        "Use `*not_italic*` and `**not_bold**` and `foo_bar_baz` alongside *real italic* and **real bold**."
+    )
+    assert "<code>*not_italic*</code>" in rendered
+    assert "<code>**not_bold**</code>" in rendered
+    assert "<code>foo_bar_baz</code>" in rendered
+    assert "<em>real italic</em>" in rendered
+    assert "<strong>real bold</strong>" in rendered
+
+
+def test_relative_link_rewriting():
+    """Relative markdown links rewrite to GitHub blob URLs; anchors and absolute URLs stay intact."""
+    rendered = bp.render_inline(
+        "Read [Methods](METHODS.md), browse [claims](claims/accepted/), "
+        "jump to [section](#quick-start), visit [GitHub](https://github.com/gwaybio/nf1-swarm), "
+        "and check [Neurofibromin](https://en.wikipedia.org/wiki/Neurofibromin_(protein)).",
+        repo="gwaybio/nf1-swarm",
+    )
+    assert 'href="https://github.com/gwaybio/nf1-swarm/blob/main/METHODS.md"' in rendered
+    assert 'href="https://github.com/gwaybio/nf1-swarm/blob/main/claims/accepted/"' in rendered
+    assert 'href="#quick-start"' in rendered
+    assert 'href="#quick-start" target="_blank"' not in rendered
+    assert 'href="https://github.com/gwaybio/nf1-swarm" target="_blank"' in rendered
+    assert 'href="https://en.wikipedia.org/wiki/Neurofibromin_(protein)"' in rendered
+
+
+def test_graceful_fallback_without_stats_markers(tmp_path: Path):
+    """A README without STATS_START/STATS_END builds cleanly without hero KPI cards."""
+    sample_readme = tmp_path / "README.md"
+    sample_readme.write_text(
+        "# Demo Project\n\n"
+        "A short lead description.\n\n"
+        "## Overview\n\n"
+        "See [Guide](GUIDE.md) for details.\n",
+        encoding="utf-8",
+    )
+    out = tmp_path / "_site"
+    index_path = bp.build_site(
+        readme_path=sample_readme,
+        template_path=REPO_ROOT / "site" / "template.html",
+        assets_dir=REPO_ROOT / "site" / "assets",
+        output_dir=out,
+        repo="gwaybio/nf1-swarm",
+    )
+    html_text = index_path.read_text(encoding="utf-8")
+    assert "Demo Project" in html_text
+    assert "A short lead description." in html_text
+    assert 'class="kpi-grid"' not in html_text
+    assert 'href="https://github.com/gwaybio/nf1-swarm/blob/main/GUIDE.md"' in html_text
+    assert '<h2 id="overview" class="doc-heading">' in html_text
+
+
+def test_pages_workflow_yaml_valid_and_synced_with_stats():
+    """Verify .github/workflows/pages.yml parses cleanly and chains off Update README stats."""
+    wf_path = REPO_ROOT / ".github" / "workflows" / "pages.yml"
+    data = yaml.safe_load(wf_path.read_text(encoding="utf-8"))
+    on_block = data.get("on", data.get(True))
+    assert isinstance(on_block, dict)
+    assert "push" in on_block
+    assert "workflow_run" in on_block
+    assert on_block["workflow_run"]["workflows"] == ["Update README stats"]
+    assert "workflow_dispatch" in on_block
+    assert "build" in data["jobs"]
+    assert "deploy" in data["jobs"]
+    build_steps = data["jobs"]["build"]["steps"]
+    assert any("scripts/build_pages.py" in (step.get("run") or "") for step in build_steps)
