@@ -9,7 +9,33 @@
   "source_date": "2006-03-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012053",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +60,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "serum",
+  "tissue_id": "UBERON:0001977",
   "assay": "automated chemiluminescence protein binding assay for serum 25-hydroxyvitamin D (Nichols Institute Diagnostics) and patient-reported dermal neurofibroma count questionnaire",
+  "assay_id": null,
   "source_quote": "We also observed a very strong and highly significant inverse correlation between the serum vitamin D concentration and the number of dermal neurofibromas reported by the patients with NF1 (fig 2) (Spearman's ρ = −0.572, p<0.00001).",
-  "notes": "Full text from PMC HTML (PMC2563168; BMJ disables PMC XML full-text download; J Med Genet 2006 Oct;43(10):810-813; Epub 2006-03-29; DOI:10.1136/jmg.2006.041095). source_date 2006-03-29 and source_year 2006 follow DESIGN.md A3 (PubMed Electronic ArticleDate used because print date 2006 Oct has no day). Erratum check: no ErratumIn/CommentsCorrections in PubMed XML (PMID:16571643). Results & Fig 2: primary study evidence corresponding to secondary lead claim pending_c53f44e5 (ACMG 2018 adult NF1 practice resource PMID:30006586). Dermal neurofibroma counts ranged from 14 to 'more than a thousand', categorized as 10-99, 100-999, and >=1000, and agreed well with physical examination counts by one author (ML) in 19 patients. Internal sample-size discrepancy in source paper: Methods states 45 of 55 autumn/winter NF1 patients completed the questionnaire, whereas Results text, Fig 2, and Table 2 (16 + 24 + 7 = 47; ANOVA F2,44 and age-adjusted F2,43) consistently report n = 47. Inclusion of the 14 summer-tested NF1 patients with seasonal adjustment yielded very similar results."
+  "notes": "Full text from PMC HTML (PMC2563168; BMJ disables PMC XML full-text download; J Med Genet 2006 Oct;43(10):810-813; Epub 2006-03-29; DOI:10.1136/jmg.2006.041095). source_date 2006-03-29 and source_year 2006 follow DESIGN.md A3 (PubMed Electronic ArticleDate used because print date 2006 Oct has no day). Erratum check: no ErratumIn/CommentsCorrections in PubMed XML (PMID:16571643). Results & Fig 2: primary study evidence corresponding to secondary lead claim pending_c53f44e5 (ACMG 2018 adult NF1 practice resource PMID:30006586). Dermal neurofibroma counts ranged from 14 to 'more than a thousand', categorized as 10-99, 100-999, and >=1000, and agreed well with physical examination counts by one author (ML) in 19 patients. Internal sample-size discrepancy in source paper: Methods states 45 of 55 autumn/winter NF1 patients completed the questionnaire, whereas Results text, Fig 2, and Table 2 (16 + 24 + 7 = 47; ANOVA F2,44 and age-adjusted F2,43) consistently report n = 47. Inclusion of the 14 summer-tested NF1 patients with seasonal adjustment yielded very similar results. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — strong inverse statistical correlation [Spearman's rho = -0.572, p < 0.00001] between serum 25-hydroxyvitamin D concentration and dermal neurofibroma count within NF1 patients; no Biolink predicate in edge_constraints.yaml v2.2 expresses a quantitative correlation between biomarker concentration and tumor burden). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), UMLS:C0346057 (Cutaneous neurofibroma; canonical SRI NN biolink:Disease; absent from MONDO), MONDO:0016755 (neurofibroma), HP:0012053 (Decreased circulating calcifediol concentration), HP:0001067 (Neurofibroma; HPO has no dermal/cutaneous neurofibroma child; HP:0100698 is specifically subcutaneous). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001977 (blood serum), assay_id=null (composite of chemiluminescent assay [OBI:0003779] and patient-reported questionnaire [OBI:0003725]; no single OBI term covers both), evidence_type=ECO:0000180 verified. RTX-KG2c check: DOID:0111253 -> MONDO:0016755 (30 edges, 143 PMIDs) and DOID:0111253 -> UMLS:C0346057 (1 biolink:coexists_with edge, 15 PMIDs), neither citing PMID:16571643; 0 edges for MONDO:0018975/DOID:0111253 -> HP:0012053 and 0 edges for HP:0012053/HP:0100512/MONDO:0100471 -> MONDO:0016755 or UMLS:C0346057. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4); EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12."
 }
