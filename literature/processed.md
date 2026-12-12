@@ -303,3 +303,4 @@
 | Rodenhiser 1993 (J Med Genet — PCR-based molecular and prenatal linkage diagnosis of NF1 in south-western Ontario; abstract-only) | 8320697 | 1 | 2026-12-12 | pending_9aef9455 |
 | Stern 1992 (J Med Genet) | 1348094 | 3 | 2026-12-12 | pending_bfc570ab, pending_d0080cbf, pending_a118fafe |
 | Egelhoff 1992 (AJNR Am J Neuroradiol — spinal MR findings in neurofibromatosis types 1 and 2, abstract-only) | 1636515 | 6 | 2026-12-12 | pending_ed230885, pending_cd1e0f1a, pending_57be7f05, pending_934167c2, pending_c0211675, pending_9a58d48c |
+| Ainsworth 1991 (Am J Hum Genet — rapid nonradioactive PCR detection of NF1-linked pHHH202/RsaI RFLP) | 1681728 | 2 | 2026-12-12 | pending_a5face3a, pending_ed5396b0 |
