@@ -19,20 +19,65 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "pictilisib (GDC-0941)",
+    "subject_id": "CHEBI:65326",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "increased melanocyte number",
+    "object_id": "MP:0012022"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:65326",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0012022",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0030926",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:109880",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Figure 2E and Methods (150 mg/kg oral gavage daily for 8 weeks after Tyr::CreER induction).",
+  "notes": "Figure 2E and Methods (150 mg/kg oral gavage daily for 8 weeks after Tyr::CreER induction). | Grounding (otto, 2026-12-12): semantic_triple CHEBI:65326 (pictilisib / GDC-0941) BENEFICIAL_IN_MODELS_OF MP:0012022 (increased melanocyte number / melanocytic hyperplasia) per edge_constraints.yaml v2.2 (Drug -> Phenotype, preclinical mouse model ECO:0000179, strength 3; matches primary phenotype in source_quote). Additional entities: MP:0030926 (increased skin pigmentation), NCBIGene:18015 (mouse Nf1), NCBIGene:109880 (mouse Braf), GO:0043491 (PI3K/AKT signal transduction). Context: NCBITaxon:10090 (Mus musculus), CL:0000148 (melanocyte), UBERON:0002097 (skin of body), genotype_id null (compound 3-allele genotype; component MGI alleles verified via Alliance of Genome Resources: MGI:2176057 Nf1<tm1Par> [Ref 30], MGI:3711771 Braf<tm1Mmcm> [Ref 31], MGI:3641203 Tg(Tyr-cre/ERT2)13Bos [Ref 32]); assay_id null (general in vivo pharmacological inhibition). RTX-KG2c: 0 edges for CHEBI:65326 -> MP:0012022 or MONDO:0005105. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, MP 2026-12-03, GO 2026-07-26, CHEBI 258); UniProtKB (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI); NCBI Taxonomy; RTX-KG2c PloverDB (accessed 2026-12-12).",
   "organism": "mouse",
   "cell_type": "melanocyte",
   "tissue": "skin",
   "genotype": "Tyr::CreER; BrafCA/+; Nf1flox/flox",
-  "assay": "in vivo pharmacological inhibition"
+  "assay": "in vivo pharmacological inhibition",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000148",
+  "tissue_id": "UBERON:0002097"
 }

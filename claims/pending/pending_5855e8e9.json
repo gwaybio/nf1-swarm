@@ -19,19 +19,52 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90295",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:109880",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Figure 4B (24-hour incubation with 0, 100, and 1000 nM PLX4720).",
+  "notes": "Figure 4B (24-hour incubation with 0, 100, and 1000 nM PLX4720). | Grounding (otto, 2026-12-12): claim-only (semantic_triple=null per DESIGN.md A7 — differential pharmacodynamic comparison of PLX4720 phospho-ERK suppression in Braf-mutant vs Braf/Nf1-mutant mouse melanoma cells; no Biolink predicate in edge_constraints.yaml v2.2 encodes genotype-conditional resistance). Entities: CHEBI:90295 (PLX-4720), MONDO:0005105 (melanoma), NCBIGene:18015 (mouse Nf1), NCBIGene:109880 (mouse Braf), GO:0070371 (ERK1 and ERK2 cascade). Context: NCBITaxon:10090 (Mus musculus), cell_type_id null (no CL match for tumor cell type 'melanoma cell'), genotype_id null (compound 3-allele genotype; component MGI alleles verified via Alliance of Genome Resources: MGI:2176057 Nf1<tm1Par> [Ref 30], MGI:3711771 Braf<tm1Mmcm> [Ref 31], MGI:3641203 Tg(Tyr-cre/ERT2)13Bos [Ref 32]), OBI:0001978 (immunoblot assay). RTX-KG2c: 0 edges for CHEBI:90295 -> MONDO:0005105. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, MP 2026-12-03, GO 2026-07-26, CHEBI 258); UniProtKB (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI); NCBI Taxonomy; RTX-KG2c PloverDB (accessed 2026-12-12).",
   "organism": "mouse",
   "cell_type": "melanoma cell",
   "genotype": "Tyr::CreER; BrafCA/+; Nf1flox/flox",
-  "assay": "immunoblot"
+  "assay": "immunoblot",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0001978"
 }

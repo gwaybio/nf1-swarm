@@ -19,19 +19,56 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90295",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:109880",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Figure 4C-D.",
+  "notes": "Figure 4C-D. | Grounding (otto, 2026-12-12): claim-only (semantic_triple=null per DESIGN.md A7 — dual-clause claim combining comparative two-drug tumor sensitivity [PD0325901 more active than PLX4720] and in vivo tumor phospho-ERK suppression in Braf/Nf1 melanoma allografts; no single Biolink predicate in edge_constraints.yaml v2.2 captures both clauses without dropping comparative or pharmacodynamic content). Entities: CHEBI:88249 (mirdametinib / PD0325901), CHEBI:90295 (PLX-4720), MONDO:0005105 (melanoma), NCBIGene:18015 (mouse Nf1), NCBIGene:109880 (mouse Braf), GO:0070371 (ERK1 and ERK2 cascade). Context: NCBITaxon:10090 (Mus musculus), tissue_id null (tumor identity in MONDO:0005105), genotype_id null (compound 3-allele genotype; component MGI alleles verified via Alliance of Genome Resources: MGI:2176057 Nf1<tm1Par> [Ref 30], MGI:3711771 Braf<tm1Mmcm> [Ref 31], MGI:3641203 Tg(Tyr-cre/ERT2)13Bos [Ref 32]); assay_id null (composite allograft growth and pharmacodynamic immunoblot). RTX-KG2c: 0 edges for CHEBI:88249 -> MONDO:0005105 or GO:0070371. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, MP 2026-12-03, GO 2026-07-26, CHEBI 258); UniProtKB (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI); NCBI Taxonomy; RTX-KG2c PloverDB (accessed 2026-12-12).",
   "organism": "mouse",
   "tissue": "melanoma",
   "genotype": "Tyr::CreER; BrafCA/+; Nf1flox/flox",
-  "assay": "subcutaneous allograft tumor growth and pharmacodynamic immunoblot"
+  "assay": "subcutaneous allograft tumor growth and pharmacodynamic immunoblot",
+  "organism_id": "NCBITaxon:10090"
 }

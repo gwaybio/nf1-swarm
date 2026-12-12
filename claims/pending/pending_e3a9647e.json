@@ -19,18 +19,60 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01112",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01111",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Figure 7A (figure legend identifies the neurofibromin-retaining melanoma cell line as WM1976).",
+  "notes": "Figure 7A (figure legend identifies the neurofibromin-retaining melanoma cell line as WM1976). | Grounding (otto, 2026-12-12): claim-only (semantic_triple=null per DESIGN.md A7 — multi-object isoform-specificity claim: RNAi suppression of neurofibromin activates HRAS and KRAS [positive] without activating NRAS [negative] in WM1976 melanoma cells; single triple cannot represent three isoforms with opposite outcomes; flag for Rey on whether to keep claim-only or split per isoform). Entities: UniProtKB:P21359 (neurofibromin), NCBIGene:4763 (NF1), UniProtKB:P01112 (HRAS), UniProtKB:P01116 (KRAS), UniProtKB:P01111 (NRAS), MONDO:0005105 (melanoma), GO:0007265 (Ras protein signal transduction). Context: NCBITaxon:9606 (Homo sapiens), cell_line_id null (WM1976 not found in Cellosaurus API), assay_id null (no OBI term for RAS-GTP pull-down assay). RTX-KG2c: 1 edge for NCBIGene:4763 -> NCBIGene:3265 (n_sources=2, PMID:26635368); 0 edges for NCBIGene:4763 -> NCBIGene:3845 or NCBIGene:4893. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, MP 2026-12-03, GO 2026-07-26, CHEBI 258); UniProtKB (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI); NCBI Taxonomy; RTX-KG2c PloverDB (accessed 2026-12-12).",
   "organism": "human",
   "cell_line": "WM1976",
-  "assay": "isoform-specific RAS-GTP pull-down assay"
+  "assay": "isoform-specific RAS-GTP pull-down assay",
+  "organism_id": "NCBITaxon:9606"
 }
