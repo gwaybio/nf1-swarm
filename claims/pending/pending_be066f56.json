@@ -12,16 +12,63 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002668",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000822",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002615",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001278",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
@@ -29,5 +76,5 @@
   "claim_type": "phenotype_association",
   "claim_text": "Among 17 patients with NF1-associated pheochromocytoma or paraganglioma, 9 had hypertension (5 of whom were treated with 1–4 antihypertensive medications) and 1 had low blood pressure with orthostatic hypotension.",
   "source_quote": "Nine patients had hypertension, and one patient had low blood pressure with orthostatic hypotension. Five of the hypertensive patients were treated with antihypertensive medications; all were taking 1–2 medications except for one patient taking 4 antihypertensive medications.",
-  "notes": "Full text PMC6013983 (Results; Table 1: Hypertension yes/no/unknown 9/8/0; antihypertensive medications average 1, range 0–4). No ErratumIn on PMID:29977594."
+  "notes": "Full text PMC6013983 (Results; Table 1: Hypertension yes/no/unknown 9/8/0; antihypertensive medications average 1, range 0–4). No ErratumIn on PMID:29977594. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null — multi-phenotype blood-pressure prevalence [9/17 hypertension with 5 treated on 1-4 antihypertensive medications; 1/17 low blood pressure with orthostatic hypotension] has no single faithful Biolink predicate in edge_constraints.yaml, and generic drug class 'antihypertensive medications' has no single Drug CURIE; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), MONDO:0000448 (paraganglioma), HP:0002666 (Pheochromocytoma), HP:0002668 (Paraganglioma), HP:0000822 (Hypertension; normalizes to MONDO:0005044 in SRI), HP:0002615 (Hypotension; normalizes to MONDO:0005468 in SRI), HP:0001278 (Orthostatic hypotension; normalizes to MONDO:0005469 in SRI). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0008233 -> HP:0000822 has 10 edges (132 PMIDs), MONDO:0000448 -> HP:0000822 has 4 edges (26 PMIDs), MONDO:0008233 -> HP:0001278 has 0 edges; PMID:29977594 not cited. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); SRI Name Resolver v1.7.0; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }

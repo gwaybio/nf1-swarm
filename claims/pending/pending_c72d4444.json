@@ -12,16 +12,63 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000745",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005068",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6000321",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001649",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
@@ -29,5 +76,5 @@
   "claim_type": "clinical_outcome",
   "claim_text": "In a retrospective cohort of 17 NF1 patients with pheochromocytoma or paraganglioma, 6 patients (35%) experienced one or more cardiovascular crises—including cardiac arrest, myocardial infarction, intraoperative labile blood pressures, and extreme tachycardia during spinal anesthesia at vaginal delivery—with 3 episodes occurring during elective neurofibroma removal surgeries.",
   "source_quote": "Importantly, six patients experienced one or more cardiovascular crises including cardiac arrest, myocardial infarction (MI), intraoperative labile blood pressures, and extreme tachycardia during spinal anesthesia at the time of vaginal delivery. Three of these episodes occurred during elective surgeries for neurofibroma removal.",
-  "notes": "Full text PMC6013983 (Results; Table 1: Presence of cardiovascular crisis 6 patients; Table S1 Patients 1, 4, 6, 9, 13, 15). Abstract and Discussion additionally specify that 1 of the 6 crises occurred during labor and delivery (Patient 6: HR 200 during spinal anesthesia). No ErratumIn on PMID:29977594."
+  "notes": "Full text PMC6013983 (Results; Table 1: Presence of cardiovascular crisis 6 patients; Table S1 Patients 1, 4, 6, 9, 13, 15). Abstract and Discussion additionally specify that 1 of the 6 crises occurred during labor and delivery (Patient 6: HR 200 during spinal anesthesia). No ErratumIn on PMID:29977594. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null — perioperative/peripartum clinical outcome incidence [6/17 (35%) cardiovascular crises including cardiac arrest, myocardial infarction, intraoperative labile blood pressures, and extreme tachycardia during spinal anesthesia; 3 during elective neurofibroma removal] has no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), MONDO:0000448 (paraganglioma), MONDO:0016755 (neurofibroma), MONDO:0000745 (cardiac arrest; canonical SRI CURIE for HP:0001695), MONDO:0005068 (myocardial infarction; canonical SRI CURIE for HP:0001658), HP:6000321 (Labile Hypertension; closest HPO term for labile blood pressures), HP:0001649 (Tachycardia). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0008233 -> HP:0001649 has 1 biolink:coexists_with edge (4 PMIDs); 0 direct edges for MONDO:0008233 -> MONDO:0005068 or MONDO:0000745; MONDO:0018975 -> MONDO:0016755 has 5 ontology-mapping edges; PMID:29977594 not cited. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); SRI Name Resolver v1.7.0; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }

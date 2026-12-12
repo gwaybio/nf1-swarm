@@ -12,16 +12,73 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004974",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000550",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006239",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0006748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002668",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002864",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
@@ -29,5 +86,5 @@
   "claim_type": "phenotype_association",
   "claim_text": "In a cohort of 17 NF1 patients with pheochromocytoma or paraganglioma, mean tumor size was 3.9 cm (range 1.5–6.8 cm), with 20 reported tumors comprising 18 adrenal pheochromocytomas, 1 extra-adrenal abdominal paraganglioma, and 1 head and neck paraganglioma.",
   "source_quote": "The average PCC/PGL tumor size was 3.9 cm, with a range of 1.5–6.8 cm (Table 2). There were 20 total tumors, 18 were located in the adrenal gland, one was an extra-adrenal abdominal PGL, and one was a head and neck PGL (HNPG).",
-  "notes": "Full text PMC6013983 (Results; Table 2). No ErratumIn on PMID:29977594. Note internal paper discrepancy: Table S1 lists 13 unilateral adrenal PCC patients (13 tumors), 3 bilateral adrenal PCC patients (Patients 12, 13, 15 = 6 adrenal tumors, plus 1 skull base HNPG in Patient 15), and 1 abdominal PGL patient (Patient 3 = 1 tumor), summing to 21 tumors (19 adrenal, 1 abdominal PGL, 1 HNPG) vs 20 reported in Results and Table 2. Also Patient 17 tumor size is listed in grams (140 g) rather than cm in Table S1."
+  "notes": "Full text PMC6013983 (Results; Table 2). No ErratumIn on PMID:29977594. Note internal paper discrepancy: Table S1 lists 13 unilateral adrenal PCC patients (13 tumors), 3 bilateral adrenal PCC patients (Patients 12, 13, 15 = 6 adrenal tumors, plus 1 skull base HNPG in Patient 15), and 1 abdominal PGL patient (Patient 3 = 1 tumor), summing to 21 tumors (19 adrenal, 1 abdominal PGL, 1 HNPG) vs 20 reported in Results and Table 2. Also Patient 17 tumor size is listed in grams (140 g) rather than cm in Table S1. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null — tumor size [mean 3.9 cm, range 1.5-6.8 cm] and anatomical subtype distribution [20 reported tumors: 18 adrenal PCC, 1 extra-adrenal abdominal PGL, 1 head and neck PGL] have no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), MONDO:0004974 (adrenal gland pheochromocytoma), MONDO:0000448 (paraganglioma), MONDO:0000550 (extra-adrenal sympathetic paraganglioma; closest MONDO term for extra-adrenal abdominal PGL), MONDO:0006239 (head and neck paraganglioma), HP:0002666 (Pheochromocytoma), HP:0006748 (Adrenal pheochromocytoma; normalizes to MONDO:0004974 in SRI), HP:0002668 (Paraganglioma), HP:0002864 (Paraganglioma of head and neck; normalizes to MONDO:0006239 in SRI). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0008233, MONDO:0000448, HP:0002666, or HP:0002668; at gene level, NCBIGene:4763 -> MONDO:0008233 has 6 edges (4 biolink:gene_associated_with_condition, 2 biolink:related_to; 51 PMIDs) and NCBIGene:4763 -> MONDO:0000448 has 2 edges (1 biolink:gene_associated_with_condition, 1 biolink:related_to; 20 PMIDs); PMID:29977594 not cited. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); SRI Name Resolver v1.7.0; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }

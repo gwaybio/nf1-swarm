@@ -12,16 +12,53 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004974",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006288",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033608",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
@@ -29,5 +66,5 @@
   "claim_type": "clinical_outcome",
   "claim_text": "Among 17 patients with NF1-associated pheochromocytoma or paraganglioma, 2 had confirmed metastatic disease—including 1 with a unilateral adrenal pheochromocytoma that was metastatic at initial diagnosis—and a third had possible metastatic nonspecific pulmonary nodules without completed follow-up workup.",
   "source_quote": "Two patients had confirmed metastatic disease; a third patient had possible metastatic disease (nonspecific pulmonary nodules) at presentation, but did not follow up for completion of workup to determine etiology. The first had metastatic disease at the time of initial diagnosis, with the primary tumor a unilateral adrenal PCC.",
-  "notes": "Full text PMC6013983 (Results; Table 2: Malignant yes/unknown 2/1; Discussion). Results and Discussion further specify that the second confirmed metastatic patient progressed after recurrence of an extra-adrenal abdominal PGL (Table S1 Patient 3, age 44), while the first (Patient 17, age 48) had persistent post-operative catecholamine elevation and metastatic disease in abdomen, liver, and mediastinum; both were diagnosed in their fifth decade (ages 44 and 48). No ErratumIn on PMID:29977594."
+  "notes": "Full text PMC6013983 (Results; Table 2: Malignant yes/unknown 2/1; Discussion). Results and Discussion further specify that the second confirmed metastatic patient progressed after recurrence of an extra-adrenal abdominal PGL (Table S1 Patient 3, age 44), while the first (Patient 17, age 48) had persistent post-operative catecholamine elevation and metastatic disease in abdomen, liver, and mediastinum; both were diagnosed in their fifth decade (ages 44 and 48). No ErratumIn on PMID:29977594. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null — metastatic disease clinical outcome incidence [2/17 confirmed metastatic including 1 unilateral adrenal PCC metastatic at initial diagnosis, plus 1 possible metastatic nonspecific pulmonary nodules without follow-up] has no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), MONDO:0004974 (adrenal gland pheochromocytoma), MONDO:0006288 (malignant adrenal gland pheochromocytoma), MONDO:0000448 (paraganglioma), HP:0033608 (Pulmonary nodule). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0008233, MONDO:0000448, HP:0002666, or HP:0002668; at gene level, NCBIGene:4763 -> MONDO:0008233 has 6 edges (4 biolink:gene_associated_with_condition, 2 biolink:related_to; 51 PMIDs) and NCBIGene:4763 -> MONDO:0000448 has 2 edges (1 biolink:gene_associated_with_condition, 1 biolink:related_to; 20 PMIDs); PMID:29977594 not cited. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); SRI Name Resolver v1.7.0; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }
