@@ -13,8 +13,19 @@
   "source_date": "2012-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text PMC3299925 (Mamm Genome 2012 Apr;23(3-4):277-285; epub 2011-12-08; DOI:10.1007/s00335-011-9380-0). Erratum check on PubMed XML: no ErratumIn on PMID:22160242. Results (Genes within the Scram1 locus are differentially expressed in B6 and 129 mouse brains; Fig 6). Caveat: derived from normal wild-type 10-12 week old male brain microarray data (PhenoGen) rather than spinal cord or NPcis tumors, as spinal cord strain expression data were unavailable. Strength 3 (ECO:0000179 minimum in rubric).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003174",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0010277",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text PMC3299925 (Mamm Genome 2012 Apr;23(3-4):277-285; epub 2011-12-08; DOI:10.1007/s00335-011-9380-0). Erratum check on PubMed XML: no ErratumIn on PMID:22160242. Results (Genes within the Scram1 locus are differentially expressed in B6 and 129 mouse brains; Fig 6). Caveat: derived from normal wild-type 10-12 week old male brain microarray data (PhenoGen) rather than spinal cord or NPcis tumors, as spinal cord strain expression data were unavailable. Strength 3 (ECO:0000179 minimum in rubric). | Grounded by Otto (2026-12-12): claim-only (semantic_triple=null per DESIGN.md A7; aggregate differential-expression count across 313 genes within mouse QTL Scram1 [MGI:5435591; no single NCBIGene CURIE] in normal C57BL/6J vs 129/SvImJ mouse brains [124 genes >=1.5-fold, 26 higher in 129/SvImJ] — no Biolink predicate in edge_constraints.yaml v2.2 captures multi-gene strain expression counts). Related nodes (HAS_OBJECT): MONDO:0003174 (spinal cord astrocytoma — disease context of Scram1 modifier locus), MP:0010277 (increased astrocytoma incidence). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0001463 (transcription profiling by array assay), evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-12): multi-gene QTL expression survey has no single-gene triple to query (PMID:22160242 not cited in RTX-KG2c). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), HGNC REST API, EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Gene & Taxonomy, MGI / Alliance of Genome Resources, RTX-KG2c PloverDB checked 2026-12-12.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +37,19 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
   "tissue": "brain",
-  "assay": "microarray gene expression strain survey (PhenoGen, 10-12 week old male mouse brains)"
+  "assay": "microarray gene expression strain survey (PhenoGen, 10-12 week old male mouse brains)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0001463"
 }
