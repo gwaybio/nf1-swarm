@@ -12,7 +12,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0030005",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,10 +49,15 @@
   "organism": "mouse",
   "pending_id": "c0b604fd",
   "claim_text": "At 3 months of age, mice lacking Nf1 expression exclusively in GFAP-positive cells (Nf1GFAPCKO mice, which do not develop optic gliomas) do not exhibit elevated apoptosis in the retinal ganglion cell layer.",
-  "source_quote": "This elevated level of apoptosis was not observed in mice lacking Nf1 expression in GFAP+ cells only (Nf1GFAPCKO mice without optic glioma) or in Nf1+/− mice at 3 months of age (data not shown).",
-  "notes": "Full text from PMC2746323 (NIHMS131746 author manuscript; J Neuropathol Exp Neurol 2009 May;68(5):542-551). PubMed XML erratum check: no ErratumIn on PMID:19525901. C57BL/6 background; n>=4 animals from >=2 independent litters per experiment; unpaired t-test with Welch's correction (p < 0.05). Results section 5 (reported as data not shown). Negative finding: split by genotype context from the companion Nf1+/- negative control claim; demonstrates that glial Nf1 loss alone without optic glioma formation does not induce retinal ganglion cell layer apoptosis.",
+  "source_quote": "This elevated level of apoptosis was not observed in mice lacking Nf1 expression in GFAP+ cells only (Nf1GFAPCKO mice without optic glioma) or in Nf1+/\u2212 mice at 3 months of age (data not shown).",
+  "notes": "Full text from PMC2746323 (NIHMS131746 author manuscript; J Neuropathol Exp Neurol 2009 May;68(5):542-551). PubMed XML erratum check: no ErratumIn on PMID:19525901. C57BL/6 background; n>=4 animals from >=2 independent litters per experiment; unpaired t-test with Welch's correction (p < 0.05). Results section 5 (reported as data not shown). Negative finding: split by genotype context from the companion Nf1+/- negative control claim; demonstrates that glial Nf1 loss alone without optic glioma formation does not induce retinal ganglion cell layer apoptosis. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 genotype-specific negative control in glial-restricted Nf1GFAPCKO mice lacking germline heterozygosity and optic glioma; grounding as result_polarity=negative on NCBIGene:18015 -> MP:0030005 would falsely contradict the positive Nf1+/-GFAPCKO retinal apoptosis edge pending_1d9b9f24 under the gene-phenotype coalescing key). Entities: NCBIGene:18015 (Nf1, Mus musculus), MP:0030005 (increased retina apoptosis), MONDO:0016167 (optic pathway glioma). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000740 (retinal ganglion cell), tissue_id=UBERON:0000966 (retina), genotype_id=MGI:2176057 (Nf1<tm1Par> floxed allele, Zhu et al. 2001 Ref 18; homozygosity and Tg(GFAP-cre)8Gtm MGI:2656248 driver stay in genotype text), assay_id=OBI:0003855 (fluorescence microscopy assay; OBI has no TUNEL-specific tissue-section subclass); evidence_type ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 -> MP:0030005. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4; edge_constraints.yaml v2.2), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, MONDO 2026-12-01, ECO 2026-07-10), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:2176057, MGI:1857444, MGI:2656248; verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12 (PMID:19525901 not cited).",
   "cell_type": "retinal ganglion cell",
   "tissue": "retina",
   "genotype": "Nf1GFAPCKO",
-  "assay": "TUNEL immunofluorescence staining of retinal paraffin sections"
+  "assay": "TUNEL immunofluorescence staining of retinal paraffin sections",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000740",
+  "tissue_id": "UBERON:0000966",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0003855"
 }

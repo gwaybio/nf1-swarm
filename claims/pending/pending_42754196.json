@@ -12,7 +12,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001330",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0005404",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +50,12 @@
   "pending_id": "42754196",
   "claim_text": "Nf1+/-GFAPCKO mice exhibit no loss in total retrobulbar optic nerve axon count compared with wild-type mice at either 6 weeks or 3 months of age.",
   "source_quote": "There was no loss of axons at either 6 weeks or 3 months of age by automated axon counting (Fig. 2B).",
-  "notes": "Full text from PMC2746323 (NIHMS131746 author manuscript; J Neuropathol Exp Neurol 2009 May;68(5):542-551). PubMed XML erratum check: no ErratumIn on PMID:19525901. C57BL/6 background; n>=4 animals from >=2 independent litters per experiment; unpaired t-test with Welch's correction (p < 0.05). Results section 2, Fig. 2B. Negative finding: total myelinated axon counts in retrobulbar optic nerve cross sections (1 mm behind eyeball) were unchanged at 6 weeks and 3 months.",
+  "notes": "Full text from PMC2746323 (NIHMS131746 author manuscript; J Neuropathol Exp Neurol 2009 May;68(5):542-551). PubMed XML erratum check: no ErratumIn on PMID:19525901. C57BL/6 background; n>=4 animals from >=2 independent litters per experiment; unpaired t-test with Welch's correction (p < 0.05). Results section 2, Fig. 2B. Negative finding: total myelinated axon counts in retrobulbar optic nerve cross sections (1 mm behind eyeball) were unchanged at 6 weeks and 3 months. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 null morphometric axon-count finding in the retrobulbar optic nerve of Nf1+/-GFAPCKO mice at 6 weeks and 3 months; MP lacks a specific decreased optic nerve axon number term, and grounding as result_polarity=negative on broader MP:0006219 optic nerve degeneration or MP:0001330 abnormal optic nerve morphology would falsely contradict positive optic nerve degeneration/axonopathy claims from the same model). Entities: NCBIGene:18015 (Nf1, Mus musculus), MP:0001330 (abnormal optic nerve morphology), MP:0005404 (abnormal axon morphology). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), assay_id=OBI:0600020 (histological assay; no narrower OBI term for automated PPD cross-section axon counting), genotype_id left null (compound heterozygote Nf1+/-GFAPCKO: Nf1<tm1Par> MGI:2176057 + Nf1<tm1Fcr> MGI:1857444 + Tg(GFAP-cre)8Gtm MGI:2656248); evidence_type ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 -> MP:0001330 or MP:0005404. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4; edge_constraints.yaml v2.2), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, MONDO 2026-12-01, ECO 2026-07-10), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:2176057, MGI:1857444, MGI:2656248; verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12 (PMID:19525901 not cited).",
   "tissue": "optic nerve",
   "genotype": "Nf1+/-GFAPCKO",
-  "assay": "automated axon counting on paraphenylenediamine-stained semi-thin retrobulbar optic nerve cross sections"
+  "assay": "automated axon counting on paraphenylenediamine-stained semi-thin retrobulbar optic nerve cross sections",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000941",
+  "genotype_id": null,
+  "assay_id": "OBI:0600020"
 }
