@@ -12,12 +12,34 @@
   "source_date": "2014-09-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from NCBI PMC OA JATS XML (PMC4249650 / NIHMS623924; Nat Genet 2014 Nov;46(11):1227-1232; Epub 2014-09-21). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:25240281. Results para 11 & Fig. 3d: Fisher's exact test comparing H3K27me3 loss across NF1-associated (19/34, 56%) versus sporadic and radiotherapy-associated (>90%) MPNSTs.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C186438",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from NCBI PMC OA JATS XML (PMC4249650 / NIHMS623924; Nat Genet 2014 Nov;46(11):1227-1232; Epub 2014-09-21). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:25240281. Results para 11 & Fig. 3d: Fisher's exact test comparing H3K27me3 loss across NF1-associated (19/34, 56%) versus sporadic and radiotherapy-associated (>90%) MPNSTs. | Grounded by Otto (2026-12-12): semantic_triple MONDO:0017827 (malignant peripheral nerve sheath tumor; Disease) HAS_PHENOTYPE (biolink:has_phenotype) NCIT:C186438 (Loss or Reduction of Nuclear Histone H3 K28me3 Expression; exact synonym 'Loss or Reduction of Nuclear H3K27me3 Expression', biolink:PhenotypicFeature in SRI NN; NCIT fallback per node_schemas.yaml as HPO lacks this term) quantifying H3K27me3 loss in 56% (19/34) of NF1-associated and >90% of sporadic/radiotherapy-associated MPNSTs; bel_notation: null (phenotype_association). Additional HAS_OBJECT: MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id omitted (tumor in MONDO); assay_id=OBI:0001986 (immunohistochemistry; Fisher's exact test is downstream statistical analysis); evidence_type=ECO:0000180 verified. RTX-KG2c check: MONDO:0017827 -> NCIT:C186438 has 0 edges (novel relative to RTX-KG2c). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); HGNC REST API & UniProtKB (Swiss-Prot, accessed 2026-12-12); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, NCIT 26.02d/2026-03-19, GO 2026-07-26, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); Cellosaurus v57.0 (2026-10-22) & NCBI Taxonomy verified via scripts/identifier_lookups.py (2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "malignant peripheral nerve sheath tumor",
+    "subject_id": "MONDO:0017827",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Loss or Reduction of Nuclear Histone H3 K28me3 Expression",
+    "object_id": "NCIT:C186438"
+  },
   "source_quote": "Indeed, 56% (19/34) of the NF1-associated MPNSTs have lost H3K27me3 (Fig. 3d). Curiously, a significantly greater percentage (>90%) of sporadic and radiotherapy-associated MPNSTs have lost H3K27me3 staining (Fig. 3d), suggesting that the progression of disease and sequence of genetic inactivation of NF1, CDKN2A and PRC2 may be different in MPNST that arise in different clinical settings.",
   "bel_notation": null,
   "curation_history": [
@@ -25,11 +47,18 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
   "tissue": "malignant peripheral nerve sheath tumor",
-  "assay": "H3K27me3 immunohistochemistry and Fisher's exact test"
+  "assay": "H3K27me3 immunohistochemistry and Fisher's exact test",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }
