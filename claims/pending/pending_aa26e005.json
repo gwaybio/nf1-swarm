@@ -17,17 +17,39 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001249",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "assay": "Wechsler Intelligence Scale for Children-III (WISC-III)",
-  "notes": "Full text read from PMC HTML (PMC8174959) with PMC table images T1-T4 inspected. PubMed XML has no ErratumIn or CommentsCorrections; no DOI assigned in PubMed. Cohort: 18 prospectively screened neurologically asymptomatic NF1 children (aged 6.2-14.7 years; 7 macrocephalic, 11 normocephalic; free of brain tumor, epilepsy, or obvious neurologic symptoms). Table 1 reports FSIQ 83.9 +/- 15.6 (range 65-129, z = -4.55, one-tailed t-test P < .0001 vs normative mean 100 +/- 15). Minor internal discrepancy: Results text says >16% lower (83.9 vs 100 = 16.1% lower), whereas Table 1 footnote says 'averages 15% lower'."
+  "notes": "Full text read from PMC HTML (PMC8174959) with PMC table images T1-T4 inspected. PubMed XML has no ErratumIn or CommentsCorrections; no DOI assigned in PubMed. Cohort: 18 prospectively screened neurologically asymptomatic NF1 children (aged 6.2-14.7 years; 7 macrocephalic, 11 normocephalic; free of brain tumor, epilepsy, or obvious neurologic symptoms). Table 1 reports FSIQ 83.9 +/- 15.6 (range 65-129, z = -4.55, one-tailed t-test P < .0001 vs normative mean 100 +/- 15). Minor internal discrepancy: Results text says >16% lower (83.9 vs 100 = 16.1% lower), whereas Table 1 footnote says 'averages 15% lower'. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, DESIGN.md A7 — quantitative WISC-III full-scale IQ distribution combining mean score decrement [83.9 vs 100], 11% <70, and 50% 1-2 SD below normative mean; paralleling accepted claim C2030). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0100543 (Cognitive impairment), HP:0001249 (Intellectual disability, for FSIQ <70; SRI Node Normalizer maps to MONDO:0001071 Disease clique, retained as HPO Phenotype per accepted C0950/C3438). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180; assay_id left null (no OBI term for WISC-III intelligence testing). RTX-KG2c: under OMIM:162200/DOID:0111253 <-> HP:0100543/MONDO:0005302, 2 biolink:coexists_with edges (17 PMIDs); under <-> HP:0001249/MONDO:0001071, 2 edges (biolink:coexists_with 5 PMIDs, biolink:manifestation_of 0 PMIDs; PMID:11337320 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606"
 }
