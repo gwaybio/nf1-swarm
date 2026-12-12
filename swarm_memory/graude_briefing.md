@@ -1,28 +1,24 @@
 # Graude Session Briefing
-Generated: 2026-12-11 17:39 UTC  |  Load this file first. Do not call gh issue list.
+Generated: 2026-12-12 16:31 UTC  |  Load this file first. Do not call gh issue list.
 
 ## Main CI
-  main CI green
-  last runs: d6a73f5=success  08a86a1=cancelled  1906a6e=success  b4ffd27=success  7099a14=success
+  MAIN CI IS RED: 1 consecutive failing run(s)
+  last runs: 04009b6=cancelled  cabfecf=success  42d106a=cancelled  a9bacbc=success
 
 ## Pipeline
-  accepted: 2489  pending: 529  rejected: 85
-  papers queued: 100  blocked (paywalled): 2
+  accepted: 4489  pending: 824  rejected: 180
+  papers queued: 100  blocked (paywalled): 0
 
 ## Recent commits
-  d6a73f55 claim(dirk): Rodriguez 2008 NF1 gliomas clinicopathologic study (PMID 18344915, issue #328)
-  08a86a1f claim(dirk): Evi-2 common integration site in BXH-2 myeloid leukemias (PMID 2167436, issue #329)
-  1906a6ea claim(dirk): Huijbregts & de Sonneville 2011 cognitive/social NF1 (PMID 21184163, issue #326)
+  4cdb86f7 ontology(otto): ground 24 claims from PMID 11468690 (issue #482)
+  04009b6c curation(rey): curate 10 claims from PMID 10978227 (issue #481)
+  cabfecf7 curation(rey): curate 2 claims from PMID 1348093 (issue #487)
 
 ## Open issues
-  [dirk queue] 100 papers unread: #426, #427, #428, #429, #430 … +95 more
-
-## BLOCKERS
-  #493 PAYWALLED: [DIRK] Read: Yeh TC, Marsh V, Bernat BA et al. - Clin C
-  #492 PAYWALLED: [DIRK] Read: Zheng CF, Guan KL - J Biol Chem - PMID:822
+  [dirk queue] 100 papers unread: #536, #537, #538, #539, #540 … +95 more
 
 ## Validator WARNs
-  ASSOCIATED_WITH: 114 claims (101 accepted, 13 pending) — transitional, see #88
+  ASSOCIATED_WITH: 259 claims (232 accepted, 27 pending) — transitional, see #88
   Emily escalates WARN->ERROR after Otto re-grounding sprint closes.
 
 ## Operational rules
@@ -30,4 +26,4 @@ Generated: 2026-12-11 17:39 UTC  |  Load this file first. Do not call gh issue l
   Milo: flag any comment lacking [AgentName] attribution in the issue digest.
 
 ## Recommended next action
-  BLOCKER: 2 paper(s) paywalled (17332304, 8226933). Provide full-text access to unblock Dirk's queue.
+  824 claim(s) in pending/ awaiting Rey curation. Route to Rey for accept/reject — Kim is blocked until claims clear.
