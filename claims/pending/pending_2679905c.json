@@ -15,22 +15,50 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neural crest tumor",
+    "object_id": "UMLS:C2931189"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C2931189",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Same research group (Laboratory of Cellular Oncology, NCI; Johnson MR, DeClue JE, Lowy DR) as PMID:1568246 and PMID:8264632"
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "2679905c",
   "claim_text": "Some human neural crest-derived tumors not associated with neurofibromatosis acquire somatically inactivated NF1 genes.",
   "claim_type": "molecular_function",
   "knowledge_level": "knowledge_assertion",
   "source_quote": "These results demonstrate that some neural crest tumors not associated with neurofibromatosis have acquired somatically inactivated NF1 genes and suggest a tumor-suppressor function for neurofibromin that is independent of Ras GTPase activation.",
-  "notes": "Full text unavailable, extracted from abstract. Extracted from the demonstrated conclusion in abstract sentence 5 (somatic NF1 gene inactivation in non-NF1 neural crest-derived tumors, namely the melanoma and neuroblastoma cell lines analyzed in this study). The speculative second clause ('suggest a tumor-suppressor function for neurofibromin that is independent of Ras GTPase activation') was not elevated to a standalone assertion because it is framed as a hypothesis in the abstract."
+  "notes": "Full text unavailable, extracted from abstract. Extracted from the demonstrated conclusion in abstract sentence 5 (somatic NF1 gene inactivation in non-NF1 neural crest-derived tumors, namely the melanoma and neuroblastoma cell lines analyzed in this study). The speculative second clause ('suggest a tumor-suppressor function for neurofibromin that is independent of Ras GTPase activation') was not elevated to a standalone assertion because it is framed as a hypothesis in the abstract. | Grounded by Otto (2026-12-12): semantic_triple NCBIGene:4763 (NF1, HGNC:7765, Gene) GENE_ASSOCIATED_WITH_CONDITION UMLS:C2931189 (Neural crest tumor, MESH:C536408, Disease — UMLS fallback per node_schemas.yaml because MONDO has no exact 'neural crest tumor' term; MONDO:0021635 'neurocristopathy' is broader and includes non-neoplastic disorders). UniProtKB:P21359 (neurofibromin, Protein, HAS_OBJECT) is included as the encoded product referenced in source_quote and required by the molecular_function contract; neurofibromatosis is omitted from related_nodes because 'not associated with neurofibromatosis' is an exclusion qualifier. Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000178 (in vivo assay evidence) verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-12): NCBIGene:4763 -> UMLS:C2931189 returned 0 direct edges (RTX-KG2c indexes specific neural crest tumors individually: MONDO:0005105 melanoma 13 edges/165 PMIDs; MONDO:0005072 neuroblastoma 2 edges/39 PMIDs; PMID:8516298 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4), HGNC REST API (HGNC:7765), EBI OLS4 (MONDO 2026-12-01, ECO 2026-07-10, NCBITaxon 2026-11-09), NCBI Taxonomy via scripts/identifier_lookups.py, RTX-KG2c PloverDB accessed 2026-12-12."
 }
