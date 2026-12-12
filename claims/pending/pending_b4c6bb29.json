@@ -13,11 +13,27 @@
   "source_year": 2013,
   "source_date": "2013-06-30",
   "source_tier": "primary",
-  "source_quote": "Three tumors were associated with Neurofibromatosis Type 1. This is fewer than would be expected for prospective cohorts (5–10%), since material for biological studies from these typically optic pathway-associated tumors is limited.",
+  "source_quote": "Three tumors were associated with Neurofibromatosis Type 1. This is fewer than would be expected for prospective cohorts (5\u201310%), since material for biological studies from these typically optic pathway-associated tumors is limited.",
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,12 +42,20 @@
   "organism": "human",
   "tissue": "central nervous system",
   "assay": "whole-genome sequencing",
-  "notes": "From main text paragraph P7 of PMC3951336. Total cohort size n=96 pilocytic astrocytomas (3/96 = 3.1% NF1-associated) is established in P5 and Figure 4.",
+  "notes": "From main text paragraph P7 of PMC3951336. Total cohort size n=96 pilocytic astrocytomas (3/96 = 3.1% NF1-associated) is established in P5 and Figure 4. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null per DESIGN.md A7 and edge_constraints.yaml v2.2 \u2014 cohort prevalence / ascertainment observation comparing 3/96 NF1-associated pilocytic astrocytomas against expected 5-10% in prospective cohorts; no Disease->Disease predicate fits cleanly and HP:0033680 normalizes to MONDO:0016691 in SRI NN). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016691 (pilocytic astrocytoma), MONDO:0016167 (optic pathway glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id=OBI:0002117 (whole genome sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0016691 (and 0 for MONDO:0018975 -> HP:0033680); gene-level context for Stan: RTX-KG2c check: NCBIGene:4763 -> MONDO:0016691 exists (8 edges: 7 biolink:gene_associated_with_condition [5 infores:diseases+infores:rtx-kg2 with 20 PMIDs each including PMID:23817572, 2 infores:disgenet+infores:rtx-kg2 with 0-1 PMIDs] + 1 biolink:related_to [infores:semmeddb+infores:rtx-kg2, 5 PMIDs]; 98 distinct PMIDs total, PMID:23817572 already listed). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001017",
+  "assay_id": "OBI:0002117"
 }

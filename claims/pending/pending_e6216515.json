@@ -15,9 +15,46 @@
   "source_tier": "primary",
   "source_quote": "Strikingly, all of the pilocytic astrocytomas in our cohort harbored a MAPK pathway alteration. BRAF, FGFR1, KRAS and NF1 were the only genes found to be significantly mutated using the Genome MuSiC algorithm (URL below, Supplementary Table 4).",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pilocytic astrocytoma",
+    "object_id": "MONDO:0016691"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2260",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,12 +63,19 @@
   "organism": "human",
   "tissue": "central nervous system",
   "assay": "whole-genome sequencing and Genome MuSiC significantly mutated gene analysis",
-  "notes": "From main text paragraph P14 of PMC3951336. Genome MuSiC v0.3 smg module run with max-fdr 0.05 on high-confidence somatic SNVs and InDels across n=96 pilocytic astrocytomas; all SNVs/InDels in FGFR1, PTPN11, BRAF, KRAS, NF1, and H3F3A were verified by PCR and Sanger sequencing.",
+  "notes": "From main text paragraph P14 of PMC3951336. Genome MuSiC v0.3 smg module run with max-fdr 0.05 on high-confidence somatic SNVs and InDels across n=96 pilocytic astrocytomas; all SNVs/InDels in FGFR1, PTPN11, BRAF, KRAS, NF1, and H3F3A were verified by PCR and Sanger sequencing. | Grounded by Otto on 2026-12-11: triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0016691 (pilocytic astrocytoma) for Genome MuSiC statistically significant mutation of NF1 in human pilocytic astrocytomas (matching C3142 pattern). Additional co-mentioned entities as HAS_OBJECT: NCBIGene:673 (BRAF, HGNC:1097), NCBIGene:2260 (FGFR1, HGNC:3688), NCBIGene:3845 (KRAS, HGNC:6407), GO:0000165 (MAPK cascade; canonical biolink:Pathway in SRI NN). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id=null (composite WGS + Genome MuSiC SMG analysis; OBI:0002117 covers WGS alone), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0016691 exists (8 edges: 7 biolink:gene_associated_with_condition [5 infores:diseases+infores:rtx-kg2 with 20 PMIDs each including PMID:23817572, 2 infores:disgenet+infores:rtx-kg2 with 0-1 PMIDs] + 1 biolink:related_to [infores:semmeddb+infores:rtx-kg2, 5 PMIDs]; 98 distinct PMIDs total, PMID:23817572 already listed). Also in RTX-KG2c with PMID:23817572: NCBIGene:673 -> MONDO:0016691 (11 edges), NCBIGene:2260 -> MONDO:0016691 (6 edges), NCBIGene:3845 -> MONDO:0016691 (4 edges). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001017"
 }

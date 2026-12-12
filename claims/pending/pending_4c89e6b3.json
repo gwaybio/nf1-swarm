@@ -17,7 +17,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2260",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3020",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006033",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,12 +57,20 @@
   "organism": "human",
   "tissue": "brain",
   "assay": "whole-exome sequencing",
-  "notes": "From main text paragraph P15 of PMC3951336 (n=3 cases; strength 2). Note: 'gliomas5,53.' in source_quote reflects PMC3951336 XML superscript references [5] and [53] (PMID:22286061, PMID:22661320).",
+  "notes": "From main text paragraph P15 of PMC3951336 (n=3 cases; strength 2). Note: 'gliomas5,53.' in source_quote reflects PMC3951336 XML superscript references [5] and [53] (PMID:22286061, PMID:22661320). | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null per DESIGN.md A7 and edge_constraints.yaml v2.2 \u2014 comparative wild-type TP53 status in triple-mutant [H3-3A K27M + somatic NF1 + FGFR1-activated] pediatric glioblastomas vs most K27M-mutant GBM/DIPG; no Biolink predicate expresses wild-type status within a multi-gene molecular subgroup). Entities: NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:2260 (FGFR1, HGNC:3688), NCBIGene:3020 (H3-3A, HGNC:4764; formerly H3F3A), NCBIGene:7157 (TP53, HGNC:11998), MONDO:0018177 (glioblastoma), MONDO:0006033 (diffuse intrinsic pontine glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0018177 exists (9 edges: 7 biolink:gene_associated_with_condition [4 infores:diseases+infores:rtx-kg2 with 20 PMIDs each, 1 infores:ncit+infores:rtx-kg2 with 0 PMIDs, 2 infores:disgenet+infores:rtx-kg2 with 1 PMID each] + 2 biolink:related_to; 77 distinct PMIDs total, PMID:23817572 not listed on NF1->GBM, though PMID:23817572 is listed on NCBIGene:3020 [H3-3A] -> MONDO:0018177). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0002118"
 }

@@ -17,7 +17,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2260",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,12 +62,19 @@
   "organism": "human",
   "tissue": "central nervous system",
   "assay": "whole-genome sequencing and permutation test",
-  "notes": "From main text paragraph P14 and Figure 4 of PMC3951336 (permutation test on 10,000 iterations across n=96 WGS pilocytic astrocytomas).",
+  "notes": "From main text paragraph P14 and Figure 4 of PMC3951336 (permutation test on 10,000 iterations across n=96 WGS pilocytic astrocytomas). | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null per DESIGN.md A7 and edge_constraints.yaml v2.2 \u2014 statistical mutual exclusivity across MAPK pathway alterations and selective FGFR1/PTPN11 co-occurrence in pilocytic astrocytomas; no Biolink predicate captures multi-gene mutual exclusivity). Entities: NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:673 (BRAF, HGNC:1097), NCBIGene:2260 (FGFR1, HGNC:3688), NCBIGene:3845 (KRAS, HGNC:6407), NCBIGene:5781 (PTPN11, HGNC:9644), GO:0000165 (MAPK cascade), MONDO:0016691 (pilocytic astrocytoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id=null (composite WGS + permutation test; OBI:0002117 covers WGS alone), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0016691 exists (8 edges: 7 biolink:gene_associated_with_condition [5 infores:diseases+infores:rtx-kg2 with 20 PMIDs each including PMID:23817572, 2 infores:disgenet+infores:rtx-kg2 with 0-1 PMIDs] + 1 biolink:related_to [infores:semmeddb+infores:rtx-kg2, 5 PMIDs]; 98 distinct PMIDs total, PMID:23817572 already listed). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001017"
 }
