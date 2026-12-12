@@ -19,13 +19,49 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:13363",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12799",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012645",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -34,5 +70,8 @@
   "tissue": "peripheral nerve",
   "genotype": "Dhh-Cre; Pten flox/+; Cnp-EGFR",
   "assay": "hematoxylin-eosin histology and immunohistochemistry grading",
-  "notes": "Full text from PMC3539440 XML (Sarcoma 2012:620834; epub 2012-12-18; Keng VW, Watson AL, Rahrmann EP, Li H, Tschida BR, Moriarity BS, Choi K, Rizvi TA, Collins MH, Wallace MR, Ratner N, Largaespada DA). Erratum check on PubMed XML: no ErratumIn on PMID:23319880. Results Section 3.2, Table 1 (split from multi-genotype sentence per DESIGN.md A5; Pten-het/C-EGFR n=5 examined: BP 100%, TN 100%, SN 80%, LP 20%)."
+  "notes": "Full text from PMC3539440 XML (Sarcoma 2012:620834; epub 2012-12-18; Keng VW, Watson AL, Rahrmann EP, Li H, Tschida BR, Moriarity BS, Choi K, Rizvi TA, Collins MH, Wallace MR, Ratner N, Largaespada DA). Erratum check on PubMed XML: no ErratumIn on PMID:23319880. Results Section 3.2, Table 1 (split from multi-genotype sentence per DESIGN.md A5; Pten-het/C-EGFR n=5 examined: BP 100%, TN 100%, SN 80%, LP 20%). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — compound two-gene Pten-het/C-EGFR cohort graded across a spectrum from hyperplasia to low-grade PNST). Entities (HAS_OBJECT): NCBIGene:19211 (Pten), NCBIGene:1956 (EGFR), NCBIGene:13363 (Dhh), NCBIGene:12799 (Cnp), MONDO:0002547 (nerve sheath neoplasm), HP:0012645 (Enlarged peripheral nerve). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0002573, tissue_id=UBERON:0001021 (nerve), genotype_id left null (compound MGI:2679886 + MGI:5485351), assay_id left null (composite H&E histology and IHC grading), ECO:0000179 verified. RTX-KG2c PloverDB: human NCBIGene:5728 -> MONDO:0002547 (6 edges, 56 PMIDs) and NCBIGene:1956 -> MONDO:0002547 (6 edges, 53 PMIDs). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, NCBITaxon 2026-11-09), UniProtKB (Swiss-Prot), NCBI Gene/Taxonomy & Alliance of Genome Resources (MGI:2679886 Pten<tm2.1Ppp>, MGI:5485351 Tg(Cnp-EGFR)10Nrat; verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12 (PMID:23319880 not cited).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0001021"
 }
