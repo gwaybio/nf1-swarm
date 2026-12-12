@@ -8,9 +8,26 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Hypertelorism",
+    "object_id": "HP:0000316"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000316",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "8df715b9",
@@ -32,5 +54,6 @@
   "source_quote": "We have determined interpupillary distances in 44 patients (including the 15 described in this report) and found hypertelorism in 61% (27 of 44).",
   "organism": "human",
   "assay": "interpupillary distance measurement",
-  "notes": "Full text read directly from 8 scanned page PNGs embedded on PMC article page (PMC1051455, J Med Genet 1998 Oct;35(10):813-820, jmedgene00239-0021.png through jmedgene00239-0028.png; NCBI PMC XML is publisher-restricted abstract-only; flagged for Archie verification of verbatim quotes, variant annotations, and numbers against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:9783703. Reference sequence stated in Table 2 footnote (p. 815): gb/M82814/HUMNF1AB (translation start site = nt 1). Discussion — Phenotypic features (p. 819 col 2). Cites ref 46 (Pivnick EK et al. 1997, Am J Hum Genet 61:A110, conference abstract by co-author). Evidence strength capped at 2 (overlapping cohort / conference abstract data)."
+  "notes": "Full text read directly from 8 scanned page PNGs embedded on PMC article page (PMC1051455, J Med Genet 1998 Oct;35(10):813-820, jmedgene00239-0021.png through jmedgene00239-0028.png; NCBI PMC XML is publisher-restricted abstract-only; flagged for Archie verification of verbatim quotes, variant annotations, and numbers against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:9783703. Reference sequence stated in Table 2 footnote (p. 815): gb/M82814/HUMNF1AB (translation start site = nt 1). Discussion \u2014 Phenotypic features (p. 819 col 2). Cites ref 46 (Pivnick EK et al. 1997, Am J Hum Genet 61:A110, conference abstract by co-author). Evidence strength capped at 2 (overlapping cohort / conference abstract data). | Grounded by Otto (2026-12-12): semantic_triple MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE (biolink:has_phenotype) HP:0000316 (Hypertelorism; exact HPO synonyms 'Ocular hypertelorism', 'Increased interpupillary distance') \u2014 observed in 27/44 (61%) NF1 patients. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id omitted (no OBI term for 'interpupillary distance measurement'); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> HP:0000316; under OMIM:162200/DOID:0111253 -> HP:0000316, 1 biolink:manifestation_of edge exists (0 PMIDs); at gene level, NCBIGene:4763 -> HP:0000316 has 1 biolink:gene_associated_with_condition edge (0 PMIDs; PMID:9783703 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4), HGNC REST API (HGNC:7765, modified 2023-01-20), UniProtKB (P21359 Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606"
 }

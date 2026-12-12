@@ -10,7 +10,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008380",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "2242a0c3",
@@ -32,5 +53,8 @@
   "cell_type": "leucocyte",
   "tissue": "peripheral blood",
   "assay": "RT-PCR protein truncation test (PTT) and cDNA sequencing",
-  "notes": "Full text read directly from 8 scanned page PNGs embedded on PMC article page (PMC1051455, J Med Genet 1998 Oct;35(10):813-820, jmedgene00239-0021.png through jmedgene00239-0028.png; NCBI PMC XML is publisher-restricted abstract-only; flagged for Archie verification of verbatim quotes, variant annotations, and numbers against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:9783703. Reference sequence stated in Table 2 footnote (p. 815): gb/M82814/HUMNF1AB (translation start site = nt 1). Results (p. 816 col 2, para 2). Exons skipped: exon 10b in 96-21 (in-frame 1393-1527del), exon 4c in 96-62 (587-654del), exon 35 in 96-42 (6580-6641del), and complex multi-exon skipping including exon 4b in 95-15."
+  "notes": "Full text read directly from 8 scanned page PNGs embedded on PMC article page (PMC1051455, J Med Genet 1998 Oct;35(10):813-820, jmedgene00239-0021.png through jmedgene00239-0028.png; NCBI PMC XML is publisher-restricted abstract-only; flagged for Archie verification of verbatim quotes, variant annotations, and numbers against scanned pages). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:9783703. Reference sequence stated in Table 2 footnote (p. 815): gb/M82814/HUMNF1AB (translation start site = nt 1). Results (p. 816 col 2, para 2). Exons skipped: exon 10b in 96-21 (in-frame 1393-1527del), exon 4c in 96-62 (587-654del), exon 35 in 96-42 (6580-6641del), and complex multi-exon skipping including exon 4b in 95-15. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, DESIGN.md A7 \u2014 molecular-consequence breakdown of four NF1 splicing aberrations [all exon skipping; 3/4 frameshift with premature termination]; edge_constraints.yaml v2.2 has no predicate for splicing-aberration consequence classes, and cohort gene-disease association is grounded on pending_4459eee4). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), GO:0008380 (RNA splicing). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000738 (leukocyte), tissue_id=UBERON:0000178 (blood), assay_id omitted (composite PTT + cDNA sequencing); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 -> MONDO:0018975 because RTX-KG2c indexes NF1 disease under DOID:0111253/OMIM:162200, where 13 edges exist (3 biolink:gene_associated_with_condition, 2 biolink:causes, 5 biolink:related_to, 1 biolink:affects, 1 biolink:biomarker_for, 1 biolink:close_match; 72 unique PMIDs; PMID:9783703 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4), HGNC REST API (HGNC:7765, modified 2023-01-20), UniProtKB (P21359 Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000738",
+  "tissue_id": "UBERON:0000178"
 }
