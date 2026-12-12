@@ -13,9 +13,31 @@
   "source_tier": "primary",
   "status": "pending",
   "source_quote": "Using a related cre-activated plasmid to express HA-GRD in Cos cells (pCCALL2–HA-GRD), we showed that cre-mediated expression of GRD reduced Ras-GTP levels (Figure 2A).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +46,18 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Full text from PMC1533876 HTML plus Table 1/2 images (J Clin Invest 2006 Sep;116(9):2378-2384; PMID:16906226; DOI:10.1172/JCI28341; epub 2006-08-10, ppub 2006-09-01). PubMed XML erratum check (2026-12-12): no ErratumIn / 0 CommentsCorrections. Results para 2, Fig 2A, and Methods (Cell culture expression): Cos7 cells cotransfected with wild-type Ras, pCCALL2-HA-GRD, and pTurboCre. Graded strength 2 (cultured cell line, single study).",
+  "notes": "Full text from PMC1533876 HTML plus Table 1/2 images (J Clin Invest 2006 Sep;116(9):2378-2384; PMID:16906226; DOI:10.1172/JCI28341; epub 2006-08-10, ppub 2006-09-01). PubMed XML erratum check (2026-12-12): no ErratumIn / 0 CommentsCorrections. Results para 2, Fig 2A, and Methods (Cell culture expression): Cos7 cells cotransfected with wild-type Ras, pCCALL2-HA-GRD, and pTurboCre. Graded strength 2 (cultured cell line, single study). | Grounded by Otto (2026-12-12): triple UniProtKB:P21359 INHIBITS GO:0007265 (Ras protein signal transduction; edge_constraints.yaml v2.2 [Protein]->[Pathway]; Cre-mediated expression of isolated human NF1 HA-GRD construct reduces pan-Ras-GTP levels in Cos7 cells; construct specificity preserved in construct field per DESIGN.md A5). Entities: UniProtKB:P21359 (human neurofibromin, HAS_SUBJECT), GO:0007265 (Ras protein signal transduction, HAS_OBJECT), NCBIGene:4763 (human NF1, HGNC:7765). Context: cell_line_id=CVCL_0224 (COS-7, Chlorocebus aethiops), assay_id null (compound raf-1 RBD affinity pulldown + anti-Ras Western blot OBI:0000854), evidence_type=ECO:0000178 verified. RTX-KG2c check: UniProtKB:P21359 <-> GO:0007265 has 2 edges (biolink:has_participant, biolink:related_to; max 2 sources). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4; edge_constraints.yaml v2.2), EBI OLS4 (GO 2026-07-26, MP 2026-12-03, MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, UniProtKB Swiss-Prot, NCBI Gene & Taxonomy, Cellosaurus API, Alliance of Genome Resources / MGI (J:114455; verified via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:16906226 not cited).",
   "cell_line": "Cos7",
   "construct": "pCCALL2-HA-GRD (human NF1 HA-GRD) with pTurboCre",
-  "assay": "raf-1 RBD pulldown and anti-Ras Western blot"
+  "assay": "raf-1 RBD pulldown and anti-Ras Western blot",
+  "cell_line_id": "CVCL_0224"
 }
