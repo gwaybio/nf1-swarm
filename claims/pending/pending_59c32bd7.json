@@ -8,7 +8,18 @@
   "claim_id": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "agent_type": "text_mining_agent",
@@ -17,6 +28,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -31,5 +47,6 @@
     "Baylor NF Program patient cohort (Houston, TX; through July 1987); partially overlaps with Baylor NF1 series reported in Riccardi & Eichner (1986) monograph and earlier Baylor NF Program publications."
   ],
   "source_quote": "In our family NF82-315 (fig. 1C), a half-brother and a half-sister were affected with NF-1 (see Riccardi and Eichner 1986, p. 224), whereas their common mother showed no evidence of the mutation, according to results of our comprehensive evaluation protocol.",
-  "notes": "Full text read from PMC1715266 scanned page images (Am J Hum Genet 1988 Feb;42(2):284-289; no DOI; publisher restricts PMC XML full text; flagged for Archie visual verification against scanned pages). PubMed XML erratum check on PMID:3124613: 0 CommentsCorrections / no ErratumIn. Page 286 col 2 (Affected Half-Sibling), Fig. 1C. Subsequent sentences on p. 286 col 2 note that the half-sister's father (age 23 at birth) had normal skin and ocular examinations, the half-brother's father (age 54 at birth, deceased) was apparently unaffected by history, a chromosome translocation was excluded (data not shown), and neither germinal mosaicism nor two independent new mutations could be logically excluded. Strength 2 for single-family case report."
+  "notes": "Full text read from PMC1715266 scanned page images (Am J Hum Genet 1988 Feb;42(2):284-289; no DOI; publisher restricts PMC XML full text; flagged for Archie visual verification against scanned pages). PubMed XML erratum check on PMID:3124613: 0 CommentsCorrections / no ErratumIn. Page 286 col 2 (Affected Half-Sibling), Fig. 1C. Subsequent sentences on p. 286 col 2 note that the half-sister's father (age 23 at birth) had normal skin and ocular examinations, the half-brother's father (age 54 at birth, deceased) was apparently unaffected by history, a chromosome translocation was excluded (data not shown), and neither germinal mosaicism nor two independent new mutations could be logically excluded. Strength 2 for single-family case report. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — single-family pedigree observation of two affected maternal half-siblings whose shared mother showed no clinical evidence of the NF1 mutation, compatible with germinal mosaicism, nonpenetrance, or independent new mutations; no Biolink predicate in edge_constraints.yaml v2.2 captures this transmission observation). Entities: MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease), NCBIGene:4763 (NF1 / HGNC:7765, canonical SRI NN biolink:Gene). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI assay term for composite comprehensive clinical evaluation protocol and karyotype analysis; OBI:0002769 karyotype information is an information entity rather than an assay); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (indexed under alias DOID:0111253 with 13 edges including 3 biolink:gene_associated_with_condition and 2 biolink:causes); PMID:3124613 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (2026-12-12); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:3124613 not cited).",
+  "organism_id": "NCBITaxon:9606"
 }

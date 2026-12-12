@@ -8,7 +8,18 @@
   "claim_id": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "agent_type": "text_mining_agent",
@@ -17,6 +28,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -32,5 +48,7 @@
     "Baylor NF Program patient cohort (Houston, TX; through July 1987); partially overlaps with Baylor NF1 series reported in Riccardi & Eichner (1986) monograph and earlier Baylor NF Program publications."
   ],
   "source_quote": "In our family NF84-519 (fig. 1E), two brothers manifested unequivocal NF-1 and both parents were entirely normal according to results of our comprehensive evaluation protocol, except that the mother demonstrated more than 100 iris Lisch nodules in each eye (fig. 2) that were similar to those seen in her sons (fig. 3A, 3B). The maternal grandparents also had normal findings on skin and ocular examinations.",
-  "notes": "Full text read from PMC1715266 scanned page images (Am J Hum Genet 1988 Feb;42(2):284-289; no DOI; publisher restricts PMC XML full text; flagged for Archie visual verification against scanned pages). PubMed XML erratum check on PMID:3124613: 0 CommentsCorrections / no ErratumIn. Page 286 col 2 (Affected Sibling), Fig. 1E, Fig. 2, Fig. 3A-B. Immediately following sentence notes that paternity testing (courtesy of R. E. Ferrell) documented paternity as reported in the family history. Strength 2 for single-family clinical case report."
+  "notes": "Full text read from PMC1715266 scanned page images (Am J Hum Genet 1988 Feb;42(2):284-289; no DOI; publisher restricts PMC XML full text; flagged for Archie visual verification against scanned pages). PubMed XML erratum check on PMID:3124613: 0 CommentsCorrections / no ErratumIn. Page 286 col 2 (Affected Sibling), Fig. 1E, Fig. 2, Fig. 3A-B. Immediately following sentence notes that paternity testing (courtesy of R. E. Ferrell) documented paternity as reported in the family history. Strength 2 for single-family clinical case report. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — single-family clinical genetics case observation showing extreme minimal parental variable expressivity [isolated bilateral iris Lisch nodules >100/eye in the mother of two NF1 sons] mimicking nonpenetrance; flattening to MONDO:0018975 HAS_PHENOTYPE HP:0009737 would lose the minimal-expressivity / apparent-nonpenetrance finding). Entities: MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease), HP:0009737 (Lisch nodules, canonical SRI NN biolink:PhenotypicFeature). HPO clinical modifiers HP:0003828 (Variable expressivity) and HP:0003829 (Typified by incomplete penetrance) are unnormalized in SRI Babel and omitted. Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0001769 (iris); assay_id left null (no single OBI term covers composite clinical/slit-lamp evaluation and genetic paternity testing); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: MONDO:0018975/DOID:0111253/OMIM:162200 -> HP:0009737 has 0 edges; gene-level NCBIGene:4763 -> HP:0009737 has 1 biolink:gene_associated_with_condition edge (2 sources, 0 PMIDs); PMID:3124613 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (2026-12-12); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:3124613 not cited).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001769"
 }

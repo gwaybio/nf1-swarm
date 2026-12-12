@@ -8,7 +8,13 @@
   "claim_id": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "agent_type": "text_mining_agent",
@@ -17,6 +23,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -31,5 +42,6 @@
     "Pooled 3-generation chain series combining Baylor NF Program cases (111; Riccardi & Eichner 1986), South East Wales cases (37; S. Huson personal communication, overlapping later Huson 1989 PMID:2511318), Crowe et al. (1956; 17 cases), and Sergeyev (1975; PMID:125227; 6 cases)."
   ],
   "source_quote": "Investigators using this approach identified no broken chains (i.e., skipped generations) in a combined total of 165 cases—17 by Crowe et al. (1956), six by Sergeyev (1975), 111 by Riccardi and Eichner (1986), and 37 by S. Huson (personal communication). Spence et al. (1983) have reported one apparently bona fide broken chain; a second case, reported by Carey et al. (1979), has since been disqualified, the original NF-1 diagnosis having been revised to an alternative form of NF (J. Carey, personal communication).",
-  "notes": "Full text read from PMC1715266 scanned page images (Am J Hum Genet 1988 Feb;42(2):284-289; no DOI; publisher restricts PMC XML full text; flagged for Archie visual verification against scanned pages). PubMed XML erratum check on PMID:3124613: 0 CommentsCorrections / no ErratumIn. Page 287 col 1-2 (Affected Offspring). NOTE ARITHMETIC DISCREPANCY IN PAPER: the component counts 17 + 6 + 111 + 37 sum to 171, whereas the text prints '165 cases' (retained verbatim in source_quote). The immediately following sentence concludes: 'Hence, this approach demonstrates NF-1 penetrance to be very near 100%.' Strength 3 for multi-cohort pedigree synthesis."
+  "notes": "Full text read from PMC1715266 scanned page images (Am J Hum Genet 1988 Feb;42(2):284-289; no DOI; publisher restricts PMC XML full text; flagged for Archie visual verification against scanned pages). PubMed XML erratum check on PMID:3124613: 0 CommentsCorrections / no ErratumIn. Page 287 col 1-2 (Affected Offspring). NOTE ARITHMETIC DISCREPANCY IN PAPER: the component counts 17 + 6 + 111 + 37 sum to 171, whereas the text prints '165 cases' (retained verbatim in source_quote). The immediately following sentence concludes: 'Hence, this approach demonstrates NF-1 penetrance to be very near 100%.' Strength 3 for multi-cohort pedigree synthesis. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — pooled multigenerational pedigree transmission observation showing no skipped generations across four NF1 cohorts and near-100% penetrance in descendants; no Biolink predicate in edge_constraints.yaml v2.2 captures penetrance percentage or absence of skipped generations; consistent with accepted C1457, C1458, C3225). Entities: MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease). HPO has no exact complete-penetrance term and clinical modifiers (HP:0003829 Typified by incomplete penetrance, HP:4000158 Typified by high penetrance) are unnormalized in SRI Babel and omitted (consistent with C1457/C3225). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for three-generation clinical pedigree analysis); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: MONDO:0018975 has 0 direct gene edges (indexed under alias DOID:0111253 with 13 NCBIGene:4763 edges); PMID:3124613 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (2026-12-12); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:3124613 not cited).",
+  "organism_id": "NCBITaxon:9606"
 }
