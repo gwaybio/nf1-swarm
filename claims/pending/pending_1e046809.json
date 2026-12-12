@@ -7,9 +7,36 @@
   "source_date": "2013-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "sorafenib",
+    "subject_id": "CHEBI:50924",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "Pain",
+    "object_id": "HP:0012531"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "1e046809",
@@ -30,5 +62,6 @@
   "source_quote": "At the starting 115 mg/m2/dose (n = 5), two experienced dose-limiting grade 3 pain in their PN.",
   "organism": "human",
   "assay": "NCI CTCAE v3.0 toxicity grading",
-  "notes": "Full text PMC6309697 (Pediatr Blood Cancer 2013 Mar;60(3):396-401; epub 2012-09-07; phase I 3+3 trial of oral sorafenib BID in 28-day cycles in children aged 3-18 years with NF1 and inoperable plexiform neurofibromas, n=9 enrolled). Erratum check: no ErratumIn on PMID:22961690. Abstract Results and Results > Toxicity (Table II): 3 of 5 patients at 115 mg/m2/dose were evaluable for MTD; 2 of 3 evaluable patients had grade 3 PN pain DLT (patient 1 on cycle 1 day 7 requiring hospitalization for IV analgesia; patient 5 on cycle 1 day 4 with grade 2 facial edema, recurring 6 weeks after dose reduction to 80 mg/m2/dose). Phase I trial (n=5 at dose level), strength 2."
+  "notes": "Full text PMC6309697 (Pediatr Blood Cancer 2013 Mar;60(3):396-401; epub 2012-09-07; phase I 3+3 trial of oral sorafenib BID in 28-day cycles in children aged 3-18 years with NF1 and inoperable plexiform neurofibromas, n=9 enrolled). Erratum check: no ErratumIn on PMID:22961690. Abstract Results and Results > Toxicity (Table II): 3 of 5 patients at 115 mg/m2/dose were evaluable for MTD; 2 of 3 evaluable patients had grade 3 PN pain DLT (patient 1 on cycle 1 day 7 requiring hospitalization for IV analgesia; patient 5 on cycle 1 day 4 with grade 2 facial edema, recurring 6 weeks after dose reduction to 80 mg/m2/dose). Phase I trial (n=5 at dose level), strength 2. | Grounded by Otto (2026-12-11): CHEBI:50924 (Sorafenib) HAS_ADVERSE_EVENT HP:0012531 (Pain) for individual DLT incidence (2/5 enrolled at 115 mg/m2/dose BID); context organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for NCI CTCAE v3.0 toxicity grading). RTX-KG2c: 0 edges for CHEBI:50924 -> HP:0012531 (PMID:22961690 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }

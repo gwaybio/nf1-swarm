@@ -7,9 +7,46 @@
   "source_date": "2013-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "sorafenib",
+    "subject_id": "CHEBI:50924",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "Suicidal ideation",
+    "object_id": "HP:0031589"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031589",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025766",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004985",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "5071a77d",
@@ -30,5 +72,6 @@
   "source_quote": "Patient 7 had a history of bipolar disease, and in cycle 3, she developed dose-limiting grade 4 mood alteration, suicidal ideation, which required immediate psychiatric care. She was taken off therapy and returned to baseline within 2 weeks.",
   "organism": "human",
   "assay": "NCI CTCAE v3.0 toxicity grading",
-  "notes": "Full text PMC6309697 (Pediatr Blood Cancer 2013 Mar;60(3):396-401; epub 2012-09-07; phase I 3+3 trial of oral sorafenib BID in 28-day cycles in children aged 3-18 years with NF1 and inoperable plexiform neurofibromas, n=9 enrolled). Erratum check: no ErratumIn on PMID:22961690. Results > Toxicity and Table II (n=4 at 80 mg/m2/dose BID). Phase I individual DLT observation, strength 2."
+  "notes": "Full text PMC6309697 (Pediatr Blood Cancer 2013 Mar;60(3):396-401; epub 2012-09-07; phase I 3+3 trial of oral sorafenib BID in 28-day cycles in children aged 3-18 years with NF1 and inoperable plexiform neurofibromas, n=9 enrolled). Erratum check: no ErratumIn on PMID:22961690. Results > Toxicity and Table II (n=4 at 80 mg/m2/dose BID). Phase I individual DLT observation, strength 2. | Grounded by Otto (2026-12-11): CHEBI:50924 (Sorafenib) HAS_ADVERSE_EVENT HP:0031589 (Suicidal ideation) for individual grade 4 mood alteration DLT (1/4 at 80 mg/m2/dose BID); additional related_nodes include HP:0025766 (Abnormal affect) and MONDO:0004985 (bipolar disorder, patient baseline history). Context organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for NCI CTCAE v3.0 toxicity grading). RTX-KG2c: 0 edges for CHEBI:50924 -> HP:0031589 (PMID:22961690 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
