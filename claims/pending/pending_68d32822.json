@@ -7,9 +7,46 @@
   "source_date": "1993-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "ACTIVATES",
+    "object": "GTPase NRas",
+    "object_id": "UniProtKB:P01111"
+  },
+  "bel_notation": "p(HGNC:NF1) -> gtp(p(HGNC:NRAS))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01111",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:78408",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:15996",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "68d32822",
@@ -31,5 +73,7 @@
   "organism": "human",
   "construct": "N-terminally EYMPME-tagged full-length human neurofibromin (2818 aa, Sf9-expressed) and E. coli-purified human N-Ras",
   "assay": "in vitro Ras GAP [gamma-32P]GTP hydrolysis assay (phosphate release) and N-Ras-GppNHp competitive binding assay",
-  "notes": "Full text read from PMC413413 scanned page PNGs (EMBO J 1993 May;12(5):1923-1927, pp. 1923-1927; NCBI PMC XML full text is publisher-restricted and PMC PDF is PoW-gated). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:8491185. Results (p. 1923 col 2 - p. 1924 col 1) and Materials and methods (p. 1926-1927): purified recombinant human full-length neurofibromin and human N-Ras."
+  "notes": "Full text read from PMC413413 scanned page PNGs (EMBO J 1993 May;12(5):1923-1927, pp. 1923-1927; NCBI PMC XML full text is publisher-restricted and PMC PDF is PoW-gated). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:8491185. Results (p. 1923 col 2 - p. 1924 col 1) and Materials and methods (p. 1926-1927): purified recombinant human full-length neurofibromin and human N-Ras. | Grounded by Otto (2026-12-12): UniProtKB:P21359 (NF1_HUMAN neurofibromin; gene NCBIGene:4763, HGNC:7765) ACTIVATES UniProtKB:P01111 (RASN_HUMAN GTPase NRas; gene NCBIGene:4893, HGNC:7989) — full-length human neurofibromin constitutively stimulates N-Ras GTPase hydrolysis (~20 pmol GTP/min/pmol; KD ~200 nM for N-Ras-GppNHp), matching accepted precedent C0032 and pending_c58cf81f (Protein -> Protein ACTIVATES for direct Ras GTPase stimulation; biolink:affects with causes/activity/increased qualifiers). Additional entities: CHEBI:78408 (Guanylyl Imidodiphosphate / GppNHp), CHEBI:15996 (Guanosine-5'-Triphosphate / GTP). Context: NCBITaxon:9606 (Homo sapiens), assay_id null (no exact OBI term for Ras GAP GTP hydrolysis / competitive binding assay); ECO:0000181 verified. RTX-KG2c: UniProtKB:P21359 -> UniProtKB:P01111 (and NCBIGene:4763 -> NCBIGene:4893) has 1 edge (biolink:colocalizes_with, n_sources=2, PMID:30194290; 0 biolink:affects edges). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (ChEBI 258, GO 2026-07-26, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-12); UniProtKB Swiss-Prot (accessed 2026-12-12); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }

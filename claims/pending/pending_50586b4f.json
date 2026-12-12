@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UMLS:C0041348",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0549",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "50586b4f",
@@ -32,5 +58,8 @@
   "cell_line": "Sf9",
   "construct": "N-terminally EYMPME-tagged full-length human neurofibromin (2818 aa, baculovirus AcNF1D / pAcC14-NFL22)",
   "assay": "immunoaffinity chromatography and 8% SDS-PAGE with Coomassie blue staining",
-  "notes": "Full text read from PMC413413 scanned page PNGs (EMBO J 1993 May;12(5):1923-1927, pp. 1923-1927; NCBI PMC XML full text is publisher-restricted and PMC PDF is PoW-gated). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:8491185. Results (p. 1923 col 2) and Fig. 1 (p. 1924): 55 kDa doublet identified by N-terminal sequencing as alpha- and beta-tubulin; gel scanning estimated a 2:1 stoichiometry between neurofibromin and total tubulin. Cross-species system: human recombinant neurofibromin expressed in Sf9 insect cells binding endogenous insect tubulin."
+  "notes": "Full text read from PMC413413 scanned page PNGs (EMBO J 1993 May;12(5):1923-1927, pp. 1923-1927; NCBI PMC XML full text is publisher-restricted and PMC PDF is PoW-gated). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:8491185. Results (p. 1923 col 2) and Fig. 1 (p. 1924): 55 kDa doublet identified by N-terminal sequencing as alpha- and beta-tubulin; gel scanning estimated a 2:1 stoichiometry between neurofibromin and total tubulin. Cross-species system: human recombinant neurofibromin expressed in Sf9 insect cells binding endogenous insect tubulin. | Grounded by Otto (2026-12-12): claim-only (semantic_triple null per DESIGN.md A7) — biochemical co-purification / physical association between human neurofibromin and endogenous Sf9 insect alpha-/beta-tubulin; no protein-protein physical binding predicate exists in edge_constraints.yaml (TARGETS is Drug -> Gene/Protein only). Entities: NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (NF1_HUMAN neurofibromin), UMLS:C0041348 (Tubulin, biolink:Protein in SRI Node Normalizer — UMLS fallback per node_schemas.yaml for multi-subunit alpha/beta-tubulin heterodimer absent from a single UniProtKB entry), CVCL_0549 (Sf9). Context: NCBITaxon:7108 (Spodoptera frugiperda), CVCL_0549 (Sf9), assay_id null (compound immunoaffinity chromatography + SDS-PAGE assay; no exact OBI term); ECO:0000181 verified. RTX-KG2c: UMLS:C0041348 <-> UniProtKB:P21359 / NCBIGene:4763 has 0 edges. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (ChEBI 258, GO 2026-07-26, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-12); UniProtKB Swiss-Prot (accessed 2026-12-12); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:7108",
+  "cell_line_id": "CVCL_0549",
+  "assay_id": null
 }

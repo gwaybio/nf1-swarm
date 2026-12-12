@@ -9,7 +9,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27882",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UMLS:C0041348",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0549",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "08bd5e28",
@@ -30,5 +61,6 @@
   "source_quote": "Curiously, while 1 mM colchicine facilitates dissociation of neurofibromin from tubulin in cell extracts (Figure 1), even 10 mM colchicine has a <2-fold effect on the ability of tubulin to inhibit purified neurofibromin; perhaps there is a cellular factor that competes with tubulin in the presence of colchicine.",
   "construct": "purified full-length human neurofibromin, E. coli-purified human N-Ras, and bovine brain tubulin with 10 mM colchicine",
   "assay": "in vitro Ras GAP [gamma-32P]GTP hydrolysis assay",
-  "notes": "Full text read from PMC413413 scanned page PNGs (EMBO J 1993 May;12(5):1923-1927, pp. 1923-1927; NCBI PMC XML full text is publisher-restricted and PMC PDF is PoW-gated). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:8491185. Results (p. 1924 col 2): text-only quantitative control (data not shown), hence evidence_strength 2. Cross-species cell-free assay (organism left unset)."
+  "notes": "Full text read from PMC413413 scanned page PNGs (EMBO J 1993 May;12(5):1923-1927, pp. 1923-1927; NCBI PMC XML full text is publisher-restricted and PMC PDF is PoW-gated). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:8491185. Results (p. 1924 col 2): text-only quantitative control (data not shown), hence evidence_strength 2. Cross-species cell-free assay (organism left unset). | Grounded by Otto (2026-12-12): claim-only (semantic_triple null per DESIGN.md A7) — second-order comparison of colchicine activity in purified reconstituted assays (10 mM colchicine has <2-fold effect on tubulin inhibition of neurofibromin) versus Sf9 cell extracts (1 mM colchicine dissociates tubulin); no Biolink predicate in edge_constraints.yaml captures modulation of a protein-protein inhibitory interaction. Entities: CHEBI:27882 (Colchicine), NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (neurofibromin), UMLS:C0041348 (Tubulin), CVCL_0549 (Sf9). Context: organism unset (cross-species cell-free assay), assay_id null (no exact OBI term); ECO:0000181 verified. RTX-KG2c: CHEBI:27882 -> UniProtKB:P21359 has 0 edges; CHEBI:27882 -> UMLS:C0041348 has 7 edges (including biolink:affects and biolink:interacts_with). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (ChEBI 258, GO 2026-07-26, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-12); UniProtKB Swiss-Prot (accessed 2026-12-12); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "assay_id": null
 }

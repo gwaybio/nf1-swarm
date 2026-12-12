@@ -9,7 +9,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16337",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "8d9ee8bc",
@@ -31,5 +52,7 @@
   "organism": "human",
   "construct": "full-length human neurofibromin (8 nM), NF1-GRD (8 nM, aa 1095-1569), and NΔ-NF1-GRD (8 nM, aa 1176-1569) with human N-Ras",
   "assay": "in vitro Ras GAP [gamma-32P]GTP hydrolysis assay with 0-160 uM phosphatidic acid in PEM buffer containing 0.25 mg/ml BSA, 0.1% NP-40, and 12.5 uM GTP (Fig. 4B)",
-  "notes": "Full text read from PMC413413 scanned page PNGs (EMBO J 1993 May;12(5):1923-1927, pp. 1923-1927; NCBI PMC XML full text is publisher-restricted and PMC PDF is PoW-gated). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:8491185. Results (p. 1925 col 1-2) and Fig. 4B: purified human neurofibromin constructs assayed with human N-Ras and 1-palmitoyl-2-arachidonoyl-sn-glycero-3-phosphate (phosphatidic acid)."
+  "notes": "Full text read from PMC413413 scanned page PNGs (EMBO J 1993 May;12(5):1923-1927, pp. 1923-1927; NCBI PMC XML full text is publisher-restricted and PMC PDF is PoW-gated). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:8491185. Results (p. 1925 col 1-2) and Fig. 4B: purified human neurofibromin constructs assayed with human N-Ras and 1-palmitoyl-2-arachidonoyl-sn-glycero-3-phosphate (phosphatidic acid). | Grounded by Otto (2026-12-12): claim-only (semantic_triple null per DESIGN.md A7) — multi-construct comparative sensitivity finding showing full-length human neurofibromin is considerably less sensitive to phosphatidic acid inhibition than truncated NF1-GRD and NDelta-NF1-GRD; no Biolink predicate in edge_constraints.yaml captures relative inhibitor sensitivity across protein truncations. Entities: CHEBI:16337 (phosphatidic acid, MESH:D010712 / UMLS:C0031612; exact molecular species in Methods is CHEBI:73262 1-hexadecanoyl-2-(5Z,8Z,11Z,14Z-eicosatetraenoyl)-sn-glycero-3-phosphate), NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (neurofibromin). Context: NCBITaxon:9606 (Homo sapiens), assay_id null (no exact OBI term); ECO:0000181 verified. RTX-KG2c: CHEBI:16337 (and CHEBI:73262) -> UniProtKB:P21359 / NCBIGene:4763 has 0 edges. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (ChEBI 258, GO 2026-07-26, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-12); UniProtKB Swiss-Prot (accessed 2026-12-12); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }
