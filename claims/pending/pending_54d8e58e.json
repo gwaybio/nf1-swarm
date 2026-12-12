@@ -14,7 +14,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:28996",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033680",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,9 +47,15 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "assay": "array-based copy number assessment (aCGH), HIPK2 copy number analysis, and BRAF rearrangement analysis",
-  "notes": "Full text unavailable, extracted from abstract (Neurology 2009 Nov 10;73(19):1526-1531; epub 2009-09-30; PMID:19794125; PMCID:PMC2777068; DOI:10.1212/WNL.0b013e3181c0664a). PMC2777068 XML has publisher full-text download disabled (pmc-prop-open-access=no); PaperFetcher returns full_text_source=unavailable; Europe PMC fullTextXML returns HTTP 500; PMC web page returns a reCAPTCHA challenge (not bypassed); no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-12 (0 ErratumIn; only CommentIn PMID:19812379); CrossRef update-to: None. Evidence strength capped <=3 per abstract-only rule. Strength 2 (conservative for n=36 evaluable subset in abstract-only extraction; full text unavailable to inspect assay breakdown across the 36 tested BRAF-rearranged tumors)."
+  "notes": "Full text unavailable, extracted from abstract (Neurology 2009 Nov 10;73(19):1526-1531; epub 2009-09-30; PMID:19794125; PMCID:PMC2777068; DOI:10.1212/WNL.0b013e3181c0664a). PMC2777068 XML has publisher full-text download disabled (pmc-prop-open-access=no); PaperFetcher returns full_text_source=unavailable; Europe PMC fullTextXML returns HTTP 500; PMC web page returns a reCAPTCHA challenge (not bypassed); no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-12 (0 ErratumIn; only CommentIn PMID:19812379); CrossRef update-to: None. Evidence strength capped <=3 per abstract-only rule. Strength 2 (conservative for n=36 evaluable subset in abstract-only extraction; full text unavailable to inspect assay breakdown across the 36 tested BRAF-rearranged tumors). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — conditional two-gene co-occurrence/partial-discordance stratification showing HIPK2 amplification in 22/36 [61%] and absence in 14/36 [39%] of BRAF-rearranged PAs; no Biolink predicate in edge_constraints.yaml v2.2 expresses conditional co-alteration/discordance across two genes). Entities: NCBIGene:673 (BRAF, HGNC:1097), NCBIGene:28996 (HIPK2, HGNC:14402), MONDO:0016691 (pilocytic astrocytoma), HP:0033680 (Pilocytic astrocytoma; included for genetic_association Phenotype label). Context: organism_id=NCBITaxon:9606 (Homo sapiens) and evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py; assay_id left null (composite assay combining aCGH [OBI:0001393], HIPK2 copy number analysis, and BRAF rearrangement analysis). RTX-KG2c check: NCBIGene:673 -> MONDO:0016691 has 8 biolink:gene_associated_with_condition edges (2 sources each, 93 unique PMIDs); NCBIGene:28996 -> MONDO:0016691 has 1 biolink:gene_associated_with_condition edge (2 sources, 20 PMIDs). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), HGNC REST API, EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10), NCBI Taxonomy (verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12 (PMID:19794125 not cited).",
+  "organism_id": "NCBITaxon:9606"
 }

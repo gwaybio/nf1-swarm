@@ -12,9 +12,31 @@
   "source_date": "2009-11-10",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "BRAF",
+    "subject_id": "NCBIGene:673",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pilocytic astrocytoma",
+    "object_id": "MONDO:0016691"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033680",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,9 +48,15 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "assay": "BRAF rearrangement and mutation analysis",
-  "notes": "Full text unavailable, extracted from abstract (Neurology 2009 Nov 10;73(19):1526-1531; epub 2009-09-30; PMID:19794125; PMCID:PMC2777068; DOI:10.1212/WNL.0b013e3181c0664a). PMC2777068 XML has publisher full-text download disabled (pmc-prop-open-access=no); PaperFetcher returns full_text_source=unavailable; Europe PMC fullTextXML returns HTTP 500; PMC web page returns a reCAPTCHA challenge (not bypassed); no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-12 (0 ErratumIn; only CommentIn PMID:19812379); CrossRef update-to: None. Evidence strength capped <=3 per abstract-only rule. Strength 2 for small mutation-positive count (n=2) in a single study; exact nucleotide/amino acid coordinates of the novel 3-base BRAF insertion are not reported in the abstract."
+  "notes": "Full text unavailable, extracted from abstract (Neurology 2009 Nov 10;73(19):1526-1531; epub 2009-09-30; PMID:19794125; PMCID:PMC2777068; DOI:10.1212/WNL.0b013e3181c0664a). PMC2777068 XML has publisher full-text download disabled (pmc-prop-open-access=no); PaperFetcher returns full_text_source=unavailable; Europe PMC fullTextXML returns HTTP 500; PMC web page returns a reCAPTCHA challenge (not bypassed); no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-12 (0 ErratumIn; only CommentIn PMID:19812379); CrossRef update-to: None. Evidence strength capped <=3 per abstract-only rule. Strength 2 for small mutation-positive count (n=2) in a single study; exact nucleotide/amino acid coordinates of the novel 3-base BRAF insertion are not reported in the abstract. | Grounded by Otto (2026-12-12): triple NCBIGene:673 (BRAF, HGNC:1097) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition; Gene -> Disease domain/range verified) MONDO:0016691 (pilocytic astrocytoma); HP:0033680 (Pilocytic astrocytoma) included in related_nodes for genetic_association Phenotype label. Gene-level grounding used because exact HGVS coordinates for the novel 3-base BRAF insertion are absent from the abstract. Context: organism_id=NCBITaxon:9606 (Homo sapiens) and evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py; assay_id left null (composite/unspecified BRAF rearrangement and mutation analysis in abstract). RTX-KG2c check: NCBIGene:673 -> MONDO:0016691 exists with 8 biolink:gene_associated_with_condition edges (2 sources each, 93 unique PMIDs including PMID:18651562, PMID:19016743, PMID:19164945). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), HGNC REST API, EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10), NCBI Taxonomy (verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12 (PMID:19794125 not cited).",
+  "organism_id": "NCBITaxon:9606"
 }

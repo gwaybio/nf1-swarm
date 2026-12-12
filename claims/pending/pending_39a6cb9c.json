@@ -14,7 +14,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033680",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,9 +47,15 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "assay": "BRAF rearrangement and mutation analysis",
-  "notes": "Full text unavailable, extracted from abstract (Neurology 2009 Nov 10;73(19):1526-1531; epub 2009-09-30; PMID:19794125; PMCID:PMC2777068; DOI:10.1212/WNL.0b013e3181c0664a). PMC2777068 XML has publisher full-text download disabled (pmc-prop-open-access=no); PaperFetcher returns full_text_source=unavailable; Europe PMC fullTextXML returns HTTP 500; PMC web page returns a reCAPTCHA challenge (not bypassed); no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-12 (0 ErratumIn; only CommentIn PMID:19812379); CrossRef update-to: None. Evidence strength capped <=3 per abstract-only rule. Cohort: 79 PAs total (70 sporadic, 9 NF1-associated). Strength 2 for small NF1 subgroup (n=9) in a single study (abstract-only)."
+  "notes": "Full text unavailable, extracted from abstract (Neurology 2009 Nov 10;73(19):1526-1531; epub 2009-09-30; PMID:19794125; PMCID:PMC2777068; DOI:10.1212/WNL.0b013e3181c0664a). PMC2777068 XML has publisher full-text download disabled (pmc-prop-open-access=no); PaperFetcher returns full_text_source=unavailable; Europe PMC fullTextXML returns HTTP 500; PMC web page returns a reCAPTCHA challenge (not bypassed); no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-12 (0 ErratumIn; only CommentIn PMID:19812379); CrossRef update-to: None. Evidence strength capped <=3 per abstract-only rule. Cohort: 79 PAs total (70 sporadic, 9 NF1-associated). Strength 2 for small NF1 subgroup (n=9) in a single study (abstract-only). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — negative BRAF rearrangement/mutation finding is specific to the NF1-associated PA subgroup [0/9 tumors]; MONDO has no distinct CURIE for NF1-associated pilocytic astrocytoma, so grounding NCBIGene:673 -> MONDO:0016691 with result_polarity=negative would create a false contradiction with positive BRAF-PA associations in sporadic PAs). Entities: NCBIGene:673 (BRAF, HGNC:1097), MONDO:0016691 (pilocytic astrocytoma), HP:0033680 (Pilocytic astrocytoma; included for genetic_association Phenotype label), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens) and evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py; assay_id left null (composite/unspecified BRAF rearrangement and mutation analysis in abstract). RTX-KG2c check: NCBIGene:673 -> MONDO:0016691 has 8 biolink:gene_associated_with_condition edges (2 sources each, 93 unique PMIDs, reflecting sporadic PA); NCBIGene:673 -> MONDO:0018975 has 0 edges. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), HGNC REST API, EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10), NCBI Taxonomy (verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12 (PMID:19794125 not cited).",
+  "organism_id": "NCBITaxon:9606"
 }
