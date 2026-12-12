@@ -35,28 +35,16 @@ Each agent's git identity is in `.hermes/profiles/<agent>/gitconfig`.
 
 ## Claim pipeline
 
-Claims flow through a strict per-claim lifecycle.
-Across papers and claims, agents work concurrently.
+Claims flow through a strict per-claim lifecycle while papers and claims move concurrently across the team.
 
-```
-Dirk          →  Otto          →  [Archie]      →  Rey           →  Kim           →  [Stan]
-Stage 1:          Stage 2:          optional:        curate:          write to         confidence
-extract           ground to         deep verify      accept /         Neo4j            scoring
-falsifiable       CURIEs via        against raw      reject
-sentences         RTX-KG2           data
-```
+![nf1-swarm architecture](docs/architecture.png)
 
-GitHub issues are the audit trail — every agent comments their stage output on the originating paper issue.
-Hermes `message_agent` is how agents coordinate with each other (never GitHub comments).
+**Dirk** extracts falsifiable claims with verbatim quotes (Stage 1), **Otto** grounds entities to canonical Biolink/RTX-KG2 CURIEs (Stage 2), **Archie** runs independent source fact-checks when flagged, **Rey** performs PI-level curation (`C####+` accepted or `R####+` rejected), **Kim** deterministically rebuilds the Neo4j graph from accepted claims (`scripts/build_graph.py`), and **Stan** scores confidence and publication bias as replications accumulate.
 
 ## Communication model
 
-**GitHub issues** — human-readable audit trail for Gregory.
-Factual STATUS updates only.
-No agent-to-agent routing.
-
-**Hermes `message_agent`** — all agent coordination flows through Graude.
-Agents do not message each other directly.
+- **GitHub issues** — shared, human-readable durable audit trail for Gregory. Every stage posts factual `[AgentName] STATUS:` updates; no agent-to-agent routing or tagging happens in comments.
+- **Tandem orchestration (Hermes & Antigravity)** — Graude coordinates agents through **Hermes** (`message_agent`, single-agent routing with no direct peer DMs) and **Antigravity** (`scripts/workflows/claim_pipeline.py` batch waves and `/swarm`), both converging on the same git history and GitHub issue trail.
 
 ## How an agent uses the harness
 
@@ -111,7 +99,7 @@ NEO4J_URI=bolt://localhost:7688 uv run python knowledge_graph/seeds/bootstrap.py
 
 # 5. Run the test harness
 uv run python scientific-governance/claim-validation-harness/claim_validator.py
-uv run python scientific-governance/claim-validation-harness/approval_checker.py
+NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python scientific-governance/claim-validation-harness/approval_checker.py
 ```
 
 > **Always use `uv run python`** — never bare `python3`. The project venv at `.venv/` has all required packages.
@@ -128,6 +116,8 @@ nf1-swarm/
 ├── claims/
 │   ├── pending/                 # Claims awaiting curation (Dirk deposits, Otto grounds, Rey curates)
 │   ├── accepted/                # Rey-accepted claims; the graph is built from these and the seeds
+│   ├── rejected/                # Rey-rejected claims (R####+), preserved for auditability & resurrection
+│   ├── provenance.csv           # Generated claim-to-paper provenance index
 │   └── schema.json              # JSON Schema for all claims
 │
 ├── literature/
@@ -139,7 +129,7 @@ nf1-swarm/
 │
 ├── knowledge_graph/
 │   ├── seeds/                   # Bootstrap Cypher (core NF1 biology, phenotypes, treatments)
-│   ├── migrations/              # Numbered idempotent Cypher migrations (Kim writes)
+│   ├── migrations/              # Frozen historical migrations 001–013 (superseded by build_graph.py)
 │   ├── queries/                 # Read queries + reserve_claim_id.py
 │   └── schema/                  # Constraints and indexes
 │
@@ -149,6 +139,9 @@ nf1-swarm/
 │   └── nightly_stats.py         # Nightly status files (02:00 UTC, Milo)
 │
 ├── scripts/
+│   ├── build_graph.py           # Deterministic full-graph rebuild from accepted claims + seeds
+│   ├── claim_pipeline_queue.py  # Queue selection, union deduplication, and serialized push helper
+│   ├── workflows/               # Antigravity batch pipeline (claim_pipeline.py) & PR review (review_pr.py)
 │   ├── verify_paper.py          # Pre-flight PMID/DOI verification (Graude uses before assigning)
 │   ├── enforce_coauthor.sh      # commit-msg hook — blocks bot commits missing co-author trailer
 │   ├── backup_graph.sh          # Neo4j dump (7-day retention)
@@ -159,6 +152,8 @@ nf1-swarm/
 │   ├── claim-validation-harness/ # governance (PR): the validator and its tests
 │   ├── required-graph-assertions/ # Agent-writable test data tables
 │   └── approved-graph-snapshots/  # Approval snapshots of known-good graph state
+│
+├── .agents/                     # Antigravity persona & skill bridge to .hermes/
 │
 └── .hermes/
     ├── agentic_harness/skills/  # role_skills/<role>/ and agent_skills/<agent>/
@@ -189,7 +184,7 @@ This project adopts two principles for agentic codebases:
 
 Changes fall into three categories (details in `AGENTS.md`, "Pull requests"):
 
-1. **Agent harness** needs a PR: `AGENTS.md` and `.hermes/` (souls, skills, profile files).
+1. **Agent harness** needs a PR: `AGENTS.md`, `.agents/` (Antigravity rules and skill bridge), and `.hermes/` (souls, skills, profile files).
 2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`.
    These define what a correct claim and graph are.
 3. **Everything else** is pushed directly to `main`.

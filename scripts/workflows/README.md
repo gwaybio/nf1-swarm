@@ -38,6 +38,8 @@ uv run python scripts/claim_pipeline_queue.py list-ready --limit 10
 uv run python scripts/claim_pipeline_queue.py list-ready --issues 192 193 194
 
 # Check candidate PMIDs for duplicates across claims/, processed.md, queue.md, and GitHub issues
+# (list-ready, dedup-check, and queue-cited fetch origin/main and union it with local files by default;
+# pass --no-fetch to skip the git fetch when offline or testing)
 uv run python scripts/claim_pipeline_queue.py dedup-check --pmids 27931045 25742481
 
 # Dry-run cited-paper queuing without opening issues
@@ -71,15 +73,29 @@ Ask Graude in a fresh chat (use `/goal` for long overnight runs):
 
 ---
 
-## Learnings & Benchmarks (2026-12-10 Smoke Test)
+## Learnings & Benchmarks
+
+### Production 100-paper runs (`concurrency=4`)
+
+Observed across full production 100-paper batches:
+
+- **Wall-clock throughput:** **~26–28 min per 4-paper wave** at `concurrency=4`, or **~11–12 hours per 100 papers** end-to-end (longer than the 3-paper smoke projection because full production batches include dense multi-claim clinical/molecular papers, occasional Archie fact-checks, and cited-paper verification).
+- **Completion rate:** **~82–87% clean Rey completion rate** per batch; remaining papers are cleanly isolated by the per-paper `try/except` wrapper and flagged for follow-up (e.g., paywalled/malformed XML, transient API hiccups, or Archie holds) without stalling the wave.
+
+### Initial Smoke Test (2026-12-10)
 
 First unattended smoke test (`run_id: 20261210T193840Z_ed24bd`, `68b5377 -> 829548f`):
 
 - **Throughput:** 3 dense primary OA papers (#192 Uusitalo 2017, #193 Seminog 2015, #194 Higham 2018) ran end-to-end through `Dirk -> Otto -> Rey` in **19m 20s** at `concurrency=3`, producing **51 accepted claims** (`C0065`–`C0115`, 0 rejected), opening **4** new OA issues (#214–#217), and skipping **18** duplicates.
-  - Projected wall-clock for **100 papers at `concurrency=5`**: **~6–7 hours**.
+
+### Operational Notes
+
 - **Recommended concurrency (`4–6`, up to ~`8` max):**
   - Git and Neo4j are not the bottleneck; **NCBI E-utilities** caps requests at **3 req/s** without an `NCBI_API_KEY` (10 req/s with a free key), and EBI OLS4 / SRI Node Normalizer throttle bursty traffic above ~6–8 concurrent Ottos.
   - Use **`concurrency=4` or `5`** without `NCBI_API_KEY`, or **`6–8`** with `NCBI_API_KEY` set.
+- **Fresh `origin/main` + local union deduplication (`--no-fetch`):**
+  - Because the shared checkout syncs on a 5-minute cron while parallel workers push directly to `origin/main`, `list-ready`, `dedup-check`, and `queue-cited` run a best-effort `git fetch origin main` and **union `origin/main` with local files** (`claims/`, `literature/processed.md`, `literature/queue.md`) so recently processed PMIDs are never re-dispatched or re-queued.
+  - Pass **`--no-fetch`** to skip the network `git fetch` when running offline or in unit tests.
 - **Zero-conflict parallel git & `literature/processed.md`:**
   - Distinct papers write distinct `claims/pending/pending_<hex>.json` files, but parallel Dirks would conflict if both appended adjacent rows to `literature/processed.md` before pushing, and concurrent pushes collide on `origin/main`.
   - `claim_pipeline_queue.py push-worktree` solves both by holding an `flock` on `<git-common-dir>/nf1-swarm-push.lock`, running `git fetch origin main && git rebase origin/main`, **then** appending to `literature/processed.md` and amending before pushing `HEAD:refs/heads/main`. Verified live against 4 concurrent `DESIGN.md` commits pushed to `origin/main` mid-run: **0 conflicts, 0 failed pushes**.

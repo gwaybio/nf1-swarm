@@ -1,430 +1,859 @@
-# Regenerate: uv run --extra docs python docs/make_architecture_diagram.py --output docs/architecture.png
+#!/usr/bin/env python3
+"""Generate the human-facing nf1-swarm architecture diagram (docs/architecture.png).
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
-from matplotlib.patches import FancyBboxPatch
-from matplotlib.textpath import TextPath
-from matplotlib.font_manager import FontProperties
-import numpy as np
+Regenerate:
+    uv run --extra docs python docs/make_architecture_diagram.py --output docs/architecture.png
+"""
+
+from __future__ import annotations
+
+import argparse
 from pathlib import Path
 
-fig, ax = plt.subplots(figsize=(28, 20))
-ax.set_xlim(0, 28)
-ax.set_ylim(0, 20)
-ax.axis("off")
-fig.patch.set_facecolor("#0d1117")
-ax.set_facecolor("#0d1117")
+import matplotlib
 
-C = {
-    "bg": "#0d1117", "panel": "#161b22", "border": "#30363d",
-    "accent": "#58a6ff", "green": "#3fb950", "orange": "#f78166",
-    "purple": "#bc8cff", "yellow": "#e3b341", "teal": "#39d353",
-    "red": "#f85149", "gray": "#8b949e", "white": "#e6edf3",
-    "dim": "#484f58",
-    "dirk": "#1f6feb", "otto": "#388bfd", "archie": "#da3633",
-    "stan": "#bf8700", "kim": "#238636", "rey": "#8957e5",
-    "emily": "#db61a2", "milo": "#1b7c83", "graude": "#f78166",
+matplotlib.use("Agg")
+import matplotlib.patches as mpatches
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
+
+# High-contrast GitHub-native palette (readable on both GitHub light & dark themes)
+PALETTE = {
+    "bg": "#0d1117",
+    "surface": "#161b22",
+    "surface_alt": "#131922",
+    "band": "#0f151e",
+    "border": "#30363d",
+    "text": "#f0f6fc",
+    "subtext": "#c9d1d9",
+    "muted": "#8b949e",
+    "blue": "#58a6ff",
+    "cyan": "#39c5cf",
+    "amber": "#f0883e",
+    "purple": "#bc8cff",
+    "green": "#3fb950",
+    "gold": "#e3b341",
+    "coral": "#ff8b6a",
 }
 
-MONO = "DejaVu Sans Mono"
 SANS = "DejaVu Sans"
+MONO = "DejaVu Sans Mono"
 
-def box(ax, x, y, w, h, fc, ec, alpha=1.0, r=0.3, lw=1.8):
-    b = FancyBboxPatch((x, y), w, h,
-                       boxstyle=f"round,pad=0,rounding_size={r}",
-                       fc=fc, ec=ec, lw=lw, alpha=alpha, zorder=3)
-    ax.add_patch(b)
 
-def txt(ax, x, y, s, color, size=9, weight="normal", ha="center", va="center",
-        font=MONO, zorder=5, alpha=1.0):
-    ax.text(x, y, s, color=color, fontsize=size, fontweight=weight,
-            ha=ha, va=va, zorder=zorder, fontfamily=font, alpha=alpha)
+def draw_box(
+    ax: plt.Axes,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    *,
+    fc: str,
+    ec: str,
+    lw: float = 1.8,
+    radius: float = 0.16,
+    ls: str = "-",
+    alpha: float = 1.0,
+    zorder: int = 3,
+) -> None:
+    patch = FancyBboxPatch(
+        (x, y),
+        w,
+        h,
+        boxstyle=f"round,pad=0,rounding_size={radius}",
+        facecolor=fc,
+        edgecolor=ec,
+        linewidth=lw,
+        linestyle=ls,
+        alpha=alpha,
+        zorder=zorder,
+    )
+    ax.add_patch(patch)
 
-def arr(ax, x1, y1, x2, y2, color, lw=1.5, alpha=0.75, rad=0.0):
-    style = f"arc3,rad={rad}" if rad else "arc3,rad=0"
-    ax.annotate("", xy=(x2, y2), xytext=(x1, y1),
-                arrowprops=dict(arrowstyle="-|>", color=color,
-                                lw=lw, alpha=alpha,
-                                connectionstyle=style,
-                                mutation_scale=12),
-                zorder=4)
 
-# ── Icon renderer using matplotlib markers + text ────────────────────────────
-def icon(ax, x, y, kind, size=320, color="#58a6ff"):
-    """Draw a symbolic icon using shapes. kind in:
-       db, brain, dna, lock, person, book, graph, gear, cloud, arrow_cycle,
-       checklist, flask, discord, github
-    """
-    ms = size
-    if kind == "db":          # cylinder stack
-        for dy in [0, 0.18, 0.36]:
-            e = mpatches.Ellipse((x, y+dy), 0.38, 0.14,
-                                  fc=color, ec=color, alpha=0.85, zorder=6)
-            ax.add_patch(e)
-        r = mpatches.Rectangle((x-0.19, y), 0.38, 0.36,
-                                 fc=color, ec="none", alpha=0.5, zorder=5)
-        ax.add_patch(r)
-    elif kind == "brain":     # two circles
-        for dx in [-0.12, 0.12]:
-            c = mpatches.Circle((x+dx, y), 0.17, fc=color, ec=color,
-                                  alpha=0.8, zorder=6)
-            ax.add_patch(c)
-        ax.plot([x, x], [y-0.17, y+0.17], color=color, lw=2, alpha=0.6, zorder=6)
-    elif kind == "dna":       # double helix (sine waves)
-        t = np.linspace(0, 2*np.pi, 40)
-        xs = x + 0.18*np.sin(t)
-        ys = y - 0.3 + 0.6*(t/(2*np.pi))
-        ax.plot(xs,  ys, color=color, lw=2.5, alpha=0.9, zorder=6)
-        ax.plot(-xs+2*x, ys, color=color, lw=2.5, alpha=0.5, zorder=6)
-    elif kind == "lock":      # padlock
-        c = mpatches.Arc((x, y+0.15), 0.3, 0.3, angle=0,
-                          theta1=0, theta2=180, color=color, lw=3, zorder=6)
-        ax.add_patch(c)
-        r = mpatches.FancyBboxPatch((x-0.17, y-0.15), 0.34, 0.3,
-                                     boxstyle="round,pad=0.02",
-                                     fc=color, ec=color, alpha=0.8, zorder=6)
-        ax.add_patch(r)
-    elif kind == "person":    # stick figure head+body
-        c = mpatches.Circle((x, y+0.22), 0.13, fc=color, ec=color,
-                              alpha=0.85, zorder=6)
-        ax.add_patch(c)
-        ax.plot([x, x], [y+0.09, y-0.15], color=color, lw=2.5, alpha=0.85, zorder=6)
-        ax.plot([x-0.15, x+0.15], [y, y], color=color, lw=2.5, alpha=0.85, zorder=6)
-        ax.plot([x, x-0.12], [y-0.15, y-0.35], color=color, lw=2.5, alpha=0.85, zorder=6)
-        ax.plot([x, x+0.12], [y-0.15, y-0.35], color=color, lw=2.5, alpha=0.85, zorder=6)
-    elif kind == "book":      # open book
-        for dx, sign in [(-0.18, -1), (0.18, 1)]:
-            r = mpatches.FancyBboxPatch((x+sign*0.02, y-0.2), 0.22, 0.4,
-                                         boxstyle="round,pad=0.02",
-                                         fc=color, ec=C["bg"], lw=1.5,
-                                         alpha=0.75, zorder=6)
-            ax.add_patch(r)
-        ax.plot([x, x], [y-0.2, y+0.2], color=C["bg"], lw=2, zorder=7)
-    elif kind == "graph":     # nodes + edges
-        nodes = [(x-0.2, y+0.15), (x+0.2, y+0.15), (x, y-0.2), (x, y+0.35)]
-        edges = [(0,1),(0,2),(1,2),(0,3),(1,3)]
-        for i,j in edges:
-            ax.plot([nodes[i][0], nodes[j][0]],
-                    [nodes[i][1], nodes[j][1]],
-                    color=color, lw=1.5, alpha=0.6, zorder=5)
-        for nx, ny in nodes:
-            c = mpatches.Circle((nx, ny), 0.07, fc=color, ec=C["bg"],
-                                  lw=1, zorder=7)
-            ax.add_patch(c)
-    elif kind == "gear":      # simplified gear (circle + teeth)
-        c = mpatches.Circle((x, y), 0.18, fc=color, ec=C["bg"],
-                              lw=1.5, alpha=0.8, zorder=6)
-        ax.add_patch(c)
-        for angle in np.linspace(0, 2*np.pi, 8, endpoint=False):
-            tx = x + 0.26*np.cos(angle)
-            ty = y + 0.26*np.sin(angle)
-            sq = mpatches.Circle((tx, ty), 0.07, fc=color, ec="none",
-                                   alpha=0.8, zorder=6)
-            ax.add_patch(sq)
-        c2 = mpatches.Circle((x, y), 0.08, fc=C["panel"], ec="none", zorder=7)
-        ax.add_patch(c2)
-    elif kind == "arrow_cycle":   # circular arrows
-        for start, end in [(30, 150), (210, 330)]:
-            arc = mpatches.Arc((x, y), 0.42, 0.42,
-                                theta1=start, theta2=end,
-                                color=color, lw=3, zorder=6)
-            ax.add_patch(arc)
-        for angle in [150, 330]:
-            rad = np.radians(angle)
-            ax.annotate("", xy=(x+0.21*np.cos(rad), y+0.21*np.sin(rad)),
-                        xytext=(x+0.21*np.cos(rad-0.3), y+0.21*np.sin(rad-0.3)),
-                        arrowprops=dict(arrowstyle="-|>", color=color,
-                                        lw=2, mutation_scale=10), zorder=7)
-    elif kind == "flask":     # chemistry flask
-        ax.plot([x-0.1, x+0.1], [y+0.3, y+0.3], color=color, lw=3, zorder=6)
-        ax.plot([x-0.08, x-0.18, x+0.18, x+0.08],
-                [y+0.1, y-0.25, y-0.25, y+0.1],
-                color=color, lw=2.5, alpha=0.8, zorder=6)
-        liquid = mpatches.Wedge((x, y-0.18), 0.18, 180, 360,
-                                  fc=color, alpha=0.4, ec="none", zorder=5)
-        ax.add_patch(liquid)
-    elif kind == "checklist":
-        for i, (checked, label) in enumerate([(True,"accept"),(True,"ground"),
-                                               (False,"pending")]):
-            yy = y + 0.2 - i*0.22
-            sym = "+" if checked else "o"
-            col = C["green"] if checked else C["yellow"]
-            ax.text(x-0.2, yy, sym, color=col, fontsize=9,
-                    ha="center", va="center", zorder=7, fontfamily=MONO)
-            ax.text(x+0.0, yy, label, color=color, fontsize=6.5,
-                    ha="left", va="center", zorder=7, fontfamily=MONO)
-    elif kind == "discord":   # simplified D shape
-        c = mpatches.Circle((x, y), 0.22, fc=color, ec="none",
-                              alpha=0.85, zorder=6)
-        ax.add_patch(c)
-        txt(ax, x, y, "DC", C["bg"], size=9, weight="bold", zorder=8)
-    elif kind == "github":
-        c = mpatches.Circle((x, y), 0.22, fc=color, ec="none",
-                              alpha=0.85, zorder=6)
-        ax.add_patch(c)
-        txt(ax, x, y, "GH", C["bg"], size=9, weight="bold", zorder=8)
+def draw_pill(
+    ax: plt.Axes,
+    cx: float,
+    cy: float,
+    w: float,
+    h: float,
+    label: str,
+    *,
+    fc: str,
+    ec: str,
+    text_color: str,
+    fontsize: float = 7.4,
+    font: str = SANS,
+    zorder: int = 6,
+) -> None:
+    draw_box(
+        ax,
+        cx - w / 2,
+        cy - h / 2,
+        w,
+        h,
+        fc=fc,
+        ec=ec,
+        lw=1.1,
+        radius=h / 2,
+        zorder=zorder,
+    )
+    ax.text(
+        cx,
+        cy,
+        label,
+        color=text_color,
+        fontsize=fontsize,
+        fontweight="bold",
+        ha="center",
+        va="center",
+        fontfamily=font,
+        zorder=zorder + 1,
+    )
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# TITLE BAR
-# ═══════════════════════════════════════════════════════════════════════════════
-box(ax, 0.2, 18.8, 27.6, 1.0, "#0a0f1a", C["accent"], r=0.4, lw=2)
-icon(ax, 1.0, 19.3, "dna", color=C["green"])
-txt(ax, 14, 19.38, "nf1-swarm  —  NF1 Knowledge Graph Pipeline", C["white"],
-    size=16, weight="bold")
-txt(ax, 14, 19.0, "Agentic framework  ·  Routing  ·  Engineering infrastructure  ·  Evidence-graded NF1 biology & clinical outcomes",
-    C["gray"], size=9.5)
-icon(ax, 27.0, 19.3, "graph", color=C["accent"])
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# GRAUDE — ORCHESTRATOR
-# ═══════════════════════════════════════════════════════════════════════════════
-box(ax, 9.5, 16.5, 5.5, 2.0, "#1a0a00", C["graude"], r=0.4, lw=3)
-icon(ax, 10.3, 17.5, "brain", color=C["graude"])
-txt(ax, 12.25, 18.2, "GRAUDE  —  Orchestrator", C["graude"], size=12, weight="bold")
-txt(ax, 12.25, 17.85, "Routes tasks  ·  Tracks state  ·  Makes decisions", C["white"], size=9)
-txt(ax, 12.25, 17.55, "GitHub Issues = task board  ·  Hermes message_agent = coordination", C["gray"], size=8.5)
+def draw_arrow(
+    ax: plt.Axes,
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+    *,
+    color: str,
+    lw: float = 2.0,
+    ls: str = "-",
+    alpha: float = 0.9,
+    scale: float = 13,
+    zorder: int = 5,
+) -> None:
+    ax.annotate(
+        "",
+        xy=(x2, y2),
+        xytext=(x1, y1),
+        arrowprops=dict(
+            arrowstyle="-|>",
+            color=color,
+            lw=lw,
+            linestyle=ls,
+            alpha=alpha,
+            mutation_scale=scale,
+            shrinkA=0,
+            shrinkB=0,
+        ),
+        zorder=zorder,
+    )
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# PUBLIC GOAL
-# ═══════════════════════════════════════════════════════════════════════════════
-box(ax, 20.5, 16.5, 7.2, 2.0, "#0a1a0a", C["green"], r=0.4, lw=2.5)
-icon(ax, 21.3, 17.5, "dna", color=C["green"])
-txt(ax, 24.1, 18.2, "PUBLIC GOAL", C["green"], size=12, weight="bold")
-txt(ax, 24.1, 17.85, "NF1 Knowledge Graph", C["white"], size=10, weight="bold")
-txt(ax, 24.1, 17.5, "Evidence-graded claims: biology & clinical outcomes", C["gray"], size=8.5)
-arr(ax, 15.0, 17.5, 20.5, 17.5, C["green"], lw=2)
-txt(ax, 17.75, 17.75, "curates toward", C["gray"], size=8)
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# HERMES MESSAGE LAYER
-# ═══════════════════════════════════════════════════════════════════════════════
-box(ax, 0.2, 15.5, 9.0, 0.8, "#0a0a1a", C["purple"], r=0.3, lw=1.8)
-icon(ax, 0.75, 15.9, "arrow_cycle", color=C["purple"])
-txt(ax, 5.1, 15.95, "Hermes  message_agent  —  all inter-agent coordination  (fire-and-forget DM)", C["purple"], size=8.5, weight="bold")
-txt(ax, 5.1, 15.65, "GitHub Issues = durable record  ·  never tag anyone  ·  agents message Graude on completion", C["dim"], size=8)
+def draw_polyline_arrow(
+    ax: plt.Axes,
+    points: list[tuple[float, float]],
+    *,
+    color: str,
+    lw: float = 1.9,
+    ls: str = "-",
+    alpha: float = 0.88,
+    scale: float = 13,
+    zorder: int = 5,
+) -> None:
+    """Draw a clean orthogonal polyline ending in an arrowhead."""
+    if len(points) < 2:
+        return
+    if len(points) > 2:
+        xs = [p[0] for p in points[:-1]]
+        ys = [p[1] for p in points[:-1]]
+        ax.plot(xs, ys, color=color, lw=lw, ls=ls, alpha=alpha, solid_capstyle="round", zorder=zorder)
+    x1, y1 = points[-2]
+    x2, y2 = points[-1]
+    draw_arrow(ax, x1, y1, x2, y2, color=color, lw=lw, ls=ls, alpha=alpha, scale=scale, zorder=zorder)
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# FETA PIPELINE — left column
-# ═══════════════════════════════════════════════════════════════════════════════
-box(ax, 0.2, 1.0, 1.1, 14.3, "#0d1520", C["border"], r=0.3, lw=1, alpha=0.6)
-txt(ax, 0.75, 8.15, "F E T A", C["accent"], size=9, weight="bold", alpha=0.7)
-txt(ax, 0.75, 7.75, "P I P E", C["accent"], size=9, weight="bold", alpha=0.7)
-txt(ax, 0.75, 7.35, "L I N E", C["accent"], size=9, weight="bold", alpha=0.7)
 
-agents = [
-    # (y,    color,       icon_kind, name,    role_line,                   lines)
-    (13.0, C["dirk"],   "book",    "DIRK",   "Stage 1 — Literature Reader",
-     ["Reads PMC full text & local PDFs", "Extracts falsifiable claims",
-      "Deposits pending_<hex>.json", "Secondary claims stay pending leads"]),
-    (10.5, C["otto"],   "graph",   "OTTO",   "Stage 2 — Ontology Grounder",
-     ["CURIEs via RTX-KG2 TRAPI", "Fills semantic_triple & bel_notation",
-      "Populates related_nodes", "Checks lookup.py before grounding"]),
-    ( 8.0, C["archie"], "flask",   "ARCHIE", "Stage 3 — Fact-Checker",
-     ["Deep-dives on disputed claims", "Archival cross-check",
-      "Flags contradictions for Gregory"]),
-    ( 5.5, C["stan"],   "checklist","STAN",  "Stage 4 — Statistician",
-     ["confidence_score via PET-PEESE", "RoBMA-PSMA when N>=3",
-      "Publication bias flags", "independence_flags on claims"]),
-    ( 3.0, C["rey"],    "person",  "REY",    "Stage 5 — PI Curator",
-     ["accept_claim() -> C#### assigned", "reject_claim() -> R####.json",
-      "ECO:0000034 for consensus stmts", "Policy: secondary claims stay pending leads"]),
-    ( 1.0, C["kim"],    "db",      "KIM",    "Stage 6 — Graph Builder",
-     ["Writes accepted claims to Neo4j", "Cypher migrations 001+",
-      "Validates graph assertions"]),
-]
+def build_diagram(outpath: Path) -> None:
+    fig, ax = plt.subplots(figsize=(16, 9.7))
+    ax.set_xlim(0, 16)
+    ax.set_ylim(0, 9.7)
+    ax.axis("off")
+    fig.patch.set_facecolor(PALETTE["bg"])
+    ax.set_facecolor(PALETTE["bg"])
 
-for (y, color, ik, name, role, lines) in agents:
-    box(ax, 1.4, y, 6.5, 2.2, C["panel"], color, r=0.3, lw=2)
-    icon(ax, 2.2, y+1.1, ik, color=color)
-    txt(ax, 2.75, y+1.9, f"@{name.lower()}", color, size=10, weight="bold", ha="left")
-    txt(ax, 2.75, y+1.55, role, C["white"], size=8.5, ha="left")
-    for i, line in enumerate(lines):
-        txt(ax, 2.75, y+1.18-i*0.28, f"• {line}", C["gray"], size=7.8, ha="left")
+    # ------------------------------------------------------------------
+    # HEADER
+    # ------------------------------------------------------------------
+    ax.text(
+        0.5,
+        9.28,
+        "nf1-swarm — Agentic NF1 Knowledge Graph Architecture",
+        color=PALETTE["text"],
+        fontsize=19,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
+    ax.text(
+        0.5,
+        8.88,
+        "From primary NF1 biomedical literature to a human-governed, evidence-graded Neo4j knowledge graph",
+        color=PALETTE["muted"],
+        fontsize=10.6,
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
+    ax.plot([0.5, 15.5], [8.62, 8.62], color=PALETTE["border"], lw=1.2, zorder=2)
 
-# Pipeline flow arrows
-for y_from, y_to in [(13.0, 10.5+2.2), (10.5, 8.0+2.2),
-                      (8.0, 5.5+2.2), (5.5, 3.0+2.2), (3.0, 1.0+2.2)]:
-    arr(ax, 4.65, y_from, 4.65, y_to, C["accent"], lw=2)
+    # ------------------------------------------------------------------
+    # BAND 1: INPUTS & EXTERNAL ORACLES
+    # ------------------------------------------------------------------
+    ax.text(
+        0.5,
+        8.38,
+        "1 · INPUTS & EXTERNAL ORACLES",
+        color=PALETTE["muted"],
+        fontsize=9.2,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# CLAIMS LIFECYCLE — center column
-# ═══════════════════════════════════════════════════════════════════════════════
-box(ax, 8.2, 1.0, 5.8, 14.3, "#0d0d1a", C["border"], r=0.3, lw=1, alpha=0.4)
-txt(ax, 11.1, 15.1, "CLAIMS LIFECYCLE", C["accent"], size=11, weight="bold")
+    # Left card: Biomedical Literature
+    draw_box(ax, 0.5, 7.20, 7.25, 1.00, fc=PALETTE["surface"], ec=PALETTE["blue"], lw=1.8)
+    ax.text(
+        0.78,
+        7.92,
+        "NF1 Biomedical Literature",
+        color=PALETTE["blue"],
+        fontsize=11.6,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
+    ax.text(
+        0.78,
+        7.52,
+        "PubMed & PMC Open Access full text  ·  Local historical PDFs + OCR\nVerified PMID / DOI reading queue tracked via GitHub Issues",
+        color=PALETTE["subtext"],
+        fontsize=8.9,
+        ha="left",
+        va="center",
+        linespacing=1.42,
+        fontfamily=SANS,
+    )
 
-states = [
-    (12.8, C["dirk"],   "pending_<hex>.json",        "Dirk deposits · no C#### yet"),
-    (10.6, C["otto"],   "grounded (pending)",         "Otto fills CURIEs · triple set"),
-    ( 8.2, C["rey"],    "C####.json  accepted",       "Rey accepts · moved to accepted/"),
-    ( 6.5, C["red"],    "R####.json  rejected",       "Rey rejects · preserved + traceable"),
-    ( 4.4, C["kim"],    "Neo4j node",                 "Kim writes Cypher migration"),
-    ( 2.4, C["stan"],   "confidence_score",           "Stan scores · bias checked"),
-    ( 1.0, C["green"],  "KNOWLEDGE GRAPH",            "Queryable NF1 evidence store"),
-]
+    # Right card: Ontology & KG Oracles
+    draw_box(ax, 8.25, 7.20, 7.25, 1.00, fc=PALETTE["surface"], ec=PALETTE["cyan"], lw=1.8)
+    ax.text(
+        8.53,
+        7.92,
+        "External Ontology & KG Oracles",
+        color=PALETTE["cyan"],
+        fontsize=11.6,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
+    ax.text(
+        8.53,
+        7.52,
+        "SRI Name Resolver & Node Normalizer  (Biolink / Monarch CURIEs)\nRTX-KG2 TRAPI  (73+ biomedical sources for checks & corroboration)",
+        color=PALETTE["subtext"],
+        fontsize=8.9,
+        ha="left",
+        va="center",
+        linespacing=1.42,
+        fontfamily=SANS,
+    )
 
-for (y, color, title, desc) in states:
-    box(ax, 8.4, y, 5.4, 1.5, C["panel"], color, r=0.25, lw=2)
-    txt(ax, 11.1, y+1.15, title, color, size=9, weight="bold")
-    txt(ax, 11.1, y+0.65, desc, C["gray"], size=8.5)
-    # small icon
-    if color == C["dirk"]:    icon(ax, 8.9,  y+0.75, "book",    color=color)
-    elif color == C["otto"]:  icon(ax, 8.9,  y+0.75, "graph",   color=color)
-    elif color == C["kim"]:   icon(ax, 8.9,  y+0.75, "db",      color=color)
-    elif color == C["stan"]:  icon(ax, 8.9,  y+0.75, "checklist", color=color)
-    elif color == C["green"]: icon(ax, 8.9,  y+0.75, "dna",     color=color)
+    # ------------------------------------------------------------------
+    # BAND 2: CORE CLAIM PIPELINE (6 stages, left to right)
+    # ------------------------------------------------------------------
+    draw_box(ax, 0.35, 4.18, 15.30, 2.66, fc=PALETTE["band"], ec=PALETTE["border"], lw=1.2, radius=0.20, zorder=1)
+    ax.text(
+        0.55,
+        6.60,
+        "2 · CLAIM PIPELINE",
+        color=PALETTE["muted"],
+        fontsize=9.2,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
+    # Positioned cleanly in the open zone between Archie (6.72) and Stan (14.36)
+    ax.text(
+        10.55,
+        6.60,
+        "Strict per-claim lifecycle  ·  Multiple papers run concurrently",
+        color=PALETTE["muted"],
+        fontsize=8.6,
+        ha="center",
+        va="center",
+        fontfamily=SANS,
+    )
 
-# flow arrows
-for (y_from, y_to) in [(12.8, 10.6+1.5),(10.6, 8.2+1.5),(8.2, 4.4+1.5),
-                        (4.4, 2.4+1.5),(2.4, 1.0+1.5)]:
-    arr(ax, 11.1, y_from, 11.1, y_to, C["accent"], lw=1.8)
+    stages = [
+        {
+            "num": "1",
+            "name": "Dirk",
+            "role": "Extract",
+            "color": PALETTE["blue"],
+            "dashed": False,
+            "badge": None,
+            "lines": [
+                "Falsifiable claims",
+                "+ verbatim quotes",
+                "from full text / PDFs",
+            ],
+            "foot": "pending_<hex>.json",
+        },
+        {
+            "num": "2",
+            "name": "Otto",
+            "role": "Ground",
+            "color": PALETTE["cyan"],
+            "dashed": False,
+            "badge": None,
+            "lines": [
+                "Map entities to",
+                "Biolink / RTX-KG2",
+                "canonical CURIEs",
+            ],
+            "foot": "semantic_triple",
+        },
+        {
+            "num": "3",
+            "name": "Archie",
+            "role": "Fact-Check",
+            "color": PALETTE["amber"],
+            "dashed": True,
+            "badge": "WHEN FLAGGED",
+            "lines": [
+                "Independent source",
+                "& page-image audit",
+                "for disputed claims",
+            ],
+            "foot": "verify / flag PI",
+        },
+        {
+            "num": "4",
+            "name": "Rey",
+            "role": "PI Curate",
+            "color": PALETTE["purple"],
+            "dashed": False,
+            "badge": None,
+            "lines": [
+                "Audit evidence,",
+                "quote & strength",
+                "accept → C####+",
+            ],
+            "foot": "reject → R####+",
+        },
+        {
+            "num": "5",
+            "name": "Kim",
+            "role": "Build Graph",
+            "color": PALETTE["green"],
+            "dashed": False,
+            "badge": None,
+            "lines": [
+                "Deterministic full",
+                "rebuild from",
+                "accepted claims",
+            ],
+            "foot": "build_graph.py",
+        },
+        {
+            "num": "6",
+            "name": "Stan",
+            "role": "Score Bias",
+            "color": PALETTE["gold"],
+            "dashed": True,
+            "badge": "ACCUMULATING",
+            "lines": [
+                "Publication bias",
+                "& independence",
+                "confidence score",
+            ],
+            "foot": "across replications",
+        },
+    ]
 
-# accept / reject split — rejected routes right to avoid crossing accepted→Neo4j path
-arr(ax, 11.1, 10.6, 11.1, 8.2+1.5, C["green"], lw=1.5)   # accepted: straight down
-arr(ax, 11.1, 10.6, 14.5, 10.6,    C["red"],   lw=1.5)   # rejected: right then down
-arr(ax, 14.5, 10.6, 14.5, 6.5+1.5, C["red"],   lw=1.5)
-txt(ax, 10.1, 9.5,  "accept", C["green"], size=8)
-txt(ax, 12.5, 11.1, "reject", C["red"],   size=8)
+    card_w = 2.18
+    card_h = 1.96
+    card_y = 4.34
+    gap = 0.364  # 6*2.18 + 5*0.364 = 14.90 -> 0.55..15.45
+    x0 = 0.55
 
-# resurrection arc
-ax.annotate("", xy=(8.4, 12.8+0.75), xytext=(8.4, 6.5+0.75),
-            arrowprops=dict(arrowstyle="-|>", color=C["purple"], lw=1.5,
-                            alpha=0.7, connectionstyle="arc3,rad=0.5",
-                            mutation_scale=12), zorder=4)
-txt(ax, 7.5, 9.8, "resurrect\nR->pending", C["purple"], size=7.5)
+    card_centers: list[float] = []
+    for idx, st in enumerate(stages):
+        cx = x0 + idx * (card_w + gap)
+        center_x = cx + card_w / 2
+        card_centers.append(center_x)
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# INFRASTRUCTURE — right column
-# ═══════════════════════════════════════════════════════════════════════════════
-box(ax, 14.3, 1.0, 13.5, 14.3, "#0d0d0d", C["border"], r=0.3, lw=1, alpha=0.4)
-txt(ax, 21.05, 15.1, "INFRASTRUCTURE & MEMORY", C["accent"], size=11, weight="bold")
+        draw_box(
+            ax,
+            cx,
+            card_y,
+            card_w,
+            card_h,
+            fc=PALETTE["surface"],
+            ec=st["color"],
+            lw=2.0,
+            ls="--" if st["dashed"] else "-",
+            radius=0.14,
+            zorder=3,
+        )
 
-# Emily
-box(ax, 14.5, 12.5, 6.0, 2.5, C["panel"], C["emily"], r=0.3, lw=2)
-icon(ax, 15.3, 13.75, "gear", color=C["emily"])
-txt(ax, 15.9, 14.75, "Emily  —  Scientific infrastructure", C["emily"], size=10, weight="bold", ha="left")
-txt(ax, 15.9, 14.35, "Validator + claim tooling · seeds · bootstrap", C["white"], size=8.5, ha="left")
-txt(ax, 15.9, 14.0,  "SQLite lookup layer · PDF text cleaner", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 13.65, "Citation resolver · source_quote schema", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 13.3,  "Neo4j health · concurrency fix (PR #61)", C["dim"], size=7.5, ha="left")
+        # Stage number circle (lowered slightly for breathing room under top badges)
+        top_offset = 0.36 if st["badge"] else 0.32
+        num_circle = mpatches.Circle(
+            (cx + 0.28, card_y + card_h - top_offset),
+            0.16,
+            facecolor=st["color"],
+            edgecolor="none",
+            zorder=5,
+        )
+        ax.add_patch(num_circle)
+        ax.text(
+            cx + 0.28,
+            card_y + card_h - top_offset,
+            st["num"],
+            color=PALETTE["bg"],
+            fontsize=9.2,
+            fontweight="bold",
+            ha="center",
+            va="center",
+            fontfamily=SANS,
+            zorder=6,
+        )
 
-# Milo
-box(ax, 20.8, 12.5, 6.8, 2.5, C["panel"], C["milo"], r=0.3, lw=2)
-icon(ax, 21.5, 13.75, "arrow_cycle", color=C["milo"])
-txt(ax, 22.1, 14.75, "Milo  —  GitHub & harness (DevOps)", C["milo"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 14.35, "CI/CD · workflows · hooks · harness PRs", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 14.0,  "Nightly stats · registry · pipeline state", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 13.65, "written to swarm_memory/; no agent loads it", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 13.3,  "Dreaming not built (#176)", C["dim"], size=7.5, ha="left")
+        # Agent name & short role
+        ax.text(
+            cx + 0.52,
+            card_y + card_h - top_offset + 0.06,
+            st["name"],
+            color=PALETTE["text"],
+            fontsize=11.6,
+            fontweight="bold",
+            ha="left",
+            va="center",
+            fontfamily=SANS,
+            zorder=5,
+        )
+        ax.text(
+            cx + 0.52,
+            card_y + card_h - top_offset - 0.18,
+            st["role"],
+            color=st["color"],
+            fontsize=8.9,
+            fontweight="bold",
+            ha="left",
+            va="center",
+            fontfamily=SANS,
+            zorder=5,
+        )
 
-# Neo4j
-box(ax, 14.5, 9.8, 6.0, 2.4, C["panel"], C["accent"], r=0.3, lw=2)
-icon(ax, 15.3, 11.0, "db", color=C["accent"])
-txt(ax, 15.9, 11.95, "Neo4j  —  bolt://localhost:7687", C["accent"], size=10, weight="bold", ha="left")
-txt(ax, 15.9, 11.55, "29 accepted claims in graph", C["white"], size=8.5, ha="left")
-txt(ax, 15.9, 11.2,  "Cypher migrations 001+", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 10.85, "Graph assertions in CI (graph-health job)", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 10.5,  "APOC plugin · Counter nodes for IDs", C["dim"], size=7.5, ha="left")
+        # Optional badge straddling top edge
+        if st["badge"]:
+            draw_pill(
+                ax,
+                center_x,
+                card_y + card_h + 0.02,
+                1.44,
+                0.24,
+                st["badge"],
+                fc=PALETTE["bg"],
+                ec=st["color"],
+                text_color=st["color"],
+                fontsize=7.1,
+                zorder=6,
+            )
 
-# SQLite
-box(ax, 20.8, 9.8, 6.8, 2.4, C["panel"], C["yellow"], r=0.3, lw=2)
-icon(ax, 21.5, 11.0, "db", color=C["yellow"])
-txt(ax, 22.1, 11.95, "SQLite  —  data/swarm.db  (lookup)", C["yellow"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 11.55, "papers(pmid,doi,title,status,issue#)", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 11.2,  "papers only; no claims table", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 10.85, "Claim dedup uses Neo4j, not SQLite", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 10.5,  "scripts/lookup.py CLI · built by rebuild_db.py", C["dim"], size=7.5, ha="left")
+        # Body lines
+        body_text = "\n".join(st["lines"])
+        ax.text(
+            center_x,
+            card_y + 0.87,
+            body_text,
+            color=PALETTE["subtext"],
+            fontsize=8.8,
+            ha="center",
+            va="center",
+            linespacing=1.35,
+            fontfamily=SANS,
+            zorder=5,
+        )
 
-# GitHub
-box(ax, 14.5, 7.1, 6.0, 2.4, C["panel"], C["white"], r=0.3, lw=2)
-icon(ax, 15.3, 8.3, "github", color=C["white"])
-txt(ax, 15.9, 9.25, "GitHub  —  gwaybio/nf1-swarm", C["white"], size=10, weight="bold", ha="left")
-txt(ax, 15.9, 8.85, "Issues = task board (paper-queue, claims)", C["white"], size=8.5, ha="left")
-txt(ax, 15.9, 8.5,  "PRs: agent harness + scientific governance", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 8.15, "CODEOWNERS: scientific-governance/ claim rules, harness, snapshots", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 7.8,  "Gregory dispatches review of every PR", C["dim"], size=7.5, ha="left")
+        # Footer code/status tag
+        draw_box(
+            ax,
+            cx + 0.13,
+            card_y + 0.13,
+            card_w - 0.26,
+            0.30,
+            fc=PALETTE["bg"],
+            ec=PALETTE["border"],
+            lw=0.9,
+            radius=0.07,
+            zorder=4,
+        )
+        ax.text(
+            center_x,
+            card_y + 0.28,
+            st["foot"],
+            color=st["color"],
+            fontsize=7.9,
+            fontweight="bold",
+            ha="center",
+            va="center",
+            fontfamily=MONO,
+            zorder=5,
+        )
 
-# Discord
-box(ax, 20.8, 7.1, 6.8, 2.4, C["panel"], C["purple"], r=0.3, lw=2)
-icon(ax, 21.5, 8.3, "discord", color=C["purple"])
-txt(ax, 22.1, 9.25, "Discord  —  nf1-swarm server", C["purple"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 8.85, "Underused today (#166)", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 8.5,  "CI failure + nightly stats failure -> webhook", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 8.15, "PR-opened events -> notification", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 7.8,  "Gregory talks to agents in the Hermes app", C["dim"], size=7.5, ha="left")
+        # Arrow to next stage
+        if idx < len(stages) - 1:
+            ax_x1 = cx + card_w + 0.04
+            ax_x2 = cx + card_w + gap - 0.04
+            ax_y = card_y + card_h / 2
+            draw_arrow(
+                ax,
+                ax_x1,
+                ax_y,
+                ax_x2,
+                ax_y,
+                color=PALETTE["muted"],
+                lw=2.0,
+                scale=13,
+            )
 
-# Scientific governance
-box(ax, 14.5, 4.5, 6.0, 2.3, "#1a0a1a", C["purple"], r=0.3, lw=2)
-icon(ax, 15.3, 5.65, "lock", color=C["purple"])
-txt(ax, 15.9, 6.55, "Scientific governance  —  PR", C["purple"], size=10, weight="bold", ha="left")
-txt(ax, 15.9, 6.15, "scientific-governance/ rules  ·  harness", C["white"], size=8.5, ha="left")
-txt(ax, 15.9, 5.8,  "approved snapshots  ·  .github/CODEOWNERS", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 5.45, "claim_contract.yaml  ·  approval_checker.py", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 5.1,  "changes need a PR — never self-merge", C["dim"], size=7.5, ha="left")
+    # Clean orthogonal connectors from Band 1 -> Band 2 (ZERO text overlap!)
+    # Literature -> Dirk (drops at x=2.45, cleanly right of "2 · CLAIM PIPELINE")
+    draw_arrow(
+        ax,
+        2.45,
+        7.20,
+        2.45,
+        card_y + card_h + 0.03,
+        color=PALETTE["blue"],
+        lw=2.0,
+    )
+    # Literature -> Archie (dashed straight drop for source verification)
+    draw_arrow(
+        ax,
+        card_centers[2],
+        7.20,
+        card_centers[2],
+        card_y + card_h + 0.17,
+        color=PALETTE["amber"],
+        lw=1.5,
+        ls="--",
+        alpha=0.78,
+        scale=11,
+    )
+    # Oracles -> Otto (clean orthogonal elbow in corridor y=7.00 above Band 2)
+    draw_polyline_arrow(
+        ax,
+        [
+            (9.20, 7.20),
+            (9.20, 7.00),
+            (card_centers[1], 7.00),
+            (card_centers[1], card_y + card_h + 0.03),
+        ],
+        color=PALETTE["cyan"],
+        lw=2.0,
+    )
+    # Oracles -> Stan (dashed straight drop, cleanly right of subtitle)
+    draw_arrow(
+        ax,
+        card_centers[5],
+        7.20,
+        card_centers[5],
+        card_y + card_h + 0.17,
+        color=PALETTE["gold"],
+        lw=1.5,
+        ls="--",
+        alpha=0.78,
+        scale=11,
+    )
 
-# Agent souls
-box(ax, 20.8, 4.5, 6.8, 2.3, "#0a1a0a", C["green"], r=0.3, lw=2)
-icon(ax, 21.5, 5.65, "person", color=C["green"])
-txt(ax, 22.1, 6.55, "Agent Souls  (9 agents)", C["green"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 6.15, "SOUL.md · profile.yaml · gitconfig", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 5.8,  ".hermes/profiles/<agent>/  (live SOUL.md symlinks here)", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 5.45, "Co-authored-by: Gregory Way in every commit", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 5.1,  "Graude Dirk Otto Archie Stan Kim Rey Emily Milo", C["dim"], size=7.5, ha="left")
+    # ------------------------------------------------------------------
+    # BAND 3: TWO-LAYER STORAGE
+    # ------------------------------------------------------------------
+    ax.text(
+        0.5,
+        3.82,
+        "3 · TWO-LAYER STORAGE",
+        color=PALETTE["muted"],
+        fontsize=9.2,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
 
-# Reading queue policy
-box(ax, 14.5, 1.8, 6.0, 2.4, "#1a1a0a", C["yellow"], r=0.3, lw=2)
-icon(ax, 15.3, 3.0, "book", color=C["yellow"])
-txt(ax, 15.9, 3.95, "Reading Queue Policy", C["yellow"], size=10, weight="bold", ha="left")
-txt(ax, 15.9, 3.55, "Review claims -> pending leads (secondary)", C["white"], size=8.5, ha="left")
-txt(ax, 15.9, 3.2,  "ECO:0000033, strength at most 2 (issue 132)", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 2.85, "Otto CURIEs -> grounding_hints in queue", C["gray"], size=8, ha="left")
-txt(ax, 15.9, 2.5,  "Consensus stmts -> ECO:0000034 (primary)", C["dim"], size=7.5, ha="left")
-txt(ax, 15.9, 2.15, "lookup.py dedup before opening paper issue", C["dim"], size=7.5, ha="left")
-txt(ax, 15.9, 1.85, "source_type=review_extraction in swarm.db", C["dim"], size=7.5, ha="left")
+    storage_y = 2.08
+    storage_h = 1.50
 
-# Swarm memory
-box(ax, 20.8, 1.8, 6.8, 2.4, "#0d1a1a", C["teal"], r=0.3, lw=2)
-icon(ax, 21.5, 3.0, "arrow_cycle", color=C["teal"])
-txt(ax, 22.1, 3.95, "Swarm Memory", C["teal"], size=10, weight="bold", ha="left")
-txt(ax, 22.1, 3.55, "swarm_memory/  ·  briefings  ·  registry.md", C["white"], size=8.5, ha="left")
-txt(ax, 22.1, 3.2,  "performance/claim_quality.json", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 2.85, "Written nightly; no agent loads it", C["gray"], size=8, ha="left")
-txt(ax, 22.1, 2.5,  "Git log = primary episodic memory store", C["dim"], size=7.5, ha="left")
-txt(ax, 22.1, 2.15, "Nightly stats at 02:00 UTC (Milo)", C["dim"], size=7.5, ha="left")
+    # Layer 1: Git JSON Claims
+    l1_x, l1_w = 0.50, 6.75
+    draw_box(ax, l1_x, storage_y, l1_w, storage_h, fc=PALETTE["surface"], ec=PALETTE["purple"], lw=2.0)
+    ax.text(
+        l1_x + 0.26,
+        storage_y + 1.20,
+        "Git JSON Claims  (claims/)",
+        color=PALETTE["purple"],
+        fontsize=11.6,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
+    draw_pill(
+        ax,
+        l1_x + l1_w - 1.15,
+        storage_y + 1.20,
+        1.85,
+        0.27,
+        "SOURCE OF TRUTH",
+        fc="#211833",
+        ec=PALETTE["purple"],
+        text_color=PALETTE["purple"],
+        fontsize=7.3,
+    )
+    ax.text(
+        l1_x + 0.26,
+        storage_y + 0.56,
+        "• Folders: pending/ · accepted/ (C####+) · rejected/ (R####+)\n"
+        "• Verbatim quotes, ECO grades, bio context & curation history\n"
+        "• Every bot commit attributed & co-authored by the human PI",
+        color=PALETTE["subtext"],
+        fontsize=8.6,
+        ha="left",
+        va="center",
+        linespacing=1.52,
+        fontfamily=SANS,
+    )
 
-# separator line between infra halves
-ax.plot([20.75, 20.75], [1.2, 15.2], color=C["border"], lw=1, alpha=0.5, zorder=3)
+    # Layer 2: Derived Neo4j Knowledge Graph
+    l2_x, l2_w = 8.75, 6.75
+    draw_box(ax, l2_x, storage_y, l2_w, storage_h, fc=PALETTE["surface"], ec=PALETTE["green"], lw=2.0)
+    ax.text(
+        l2_x + 0.26,
+        storage_y + 1.20,
+        "Derived Neo4j Knowledge Graph",
+        color=PALETTE["green"],
+        fontsize=11.6,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
+    draw_pill(
+        ax,
+        l2_x + l2_w - 1.15,
+        storage_y + 1.20,
+        1.85,
+        0.27,
+        "REBUILT FROM JSON",
+        fc="#112618",
+        ec=PALETTE["green"],
+        text_color=PALETTE["green"],
+        fontsize=7.3,
+    )
+    ax.text(
+        l2_x + 0.26,
+        storage_y + 0.56,
+        "• 13 node types (Gene, Protein, Pathway, Phenotype, Drug, ...)\n"
+        "• Typed coalesced Biolink edges with full claim provenance\n"
+        "• Rebuilt deterministically from accepted claims + NF1 seeds",
+        color=PALETTE["subtext"],
+        fontsize=8.6,
+        ha="left",
+        va="center",
+        linespacing=1.52,
+        fontfamily=SANS,
+    )
 
-# ── Graude routing arrows to pipeline ────────────────────────────────────────
-for y_target in [14.1, 11.6, 9.1, 6.6, 4.1, 2.1]:
-    arr(ax, 9.5, 17.0, 7.9, y_target, C["graude"], lw=1.0, alpha=0.3)
+    # Bold connector Layer 1 -> Layer 2
+    mid_y = storage_y + storage_h / 2
+    draw_arrow(ax, l1_x + l1_w + 0.08, mid_y, l2_x - 0.08, mid_y, color=PALETTE["green"], lw=2.8, scale=16)
+    ax.text(
+        (l1_x + l1_w + l2_x) / 2,
+        mid_y + 0.22,
+        "build_graph.py",
+        color=PALETTE["green"],
+        fontsize=8.1,
+        fontweight="bold",
+        ha="center",
+        va="center",
+        fontfamily=MONO,
+    )
+    ax.text(
+        (l1_x + l1_w + l2_x) / 2,
+        mid_y - 0.24,
+        "deterministic\nrebuild",
+        color=PALETTE["muted"],
+        fontsize=7.9,
+        ha="center",
+        va="center",
+        linespacing=1.22,
+        fontfamily=SANS,
+    )
 
-# Graude routing to Emily/Milo
-arr(ax, 14.5, 17.5, 17.5, 15.0, C["emily"], lw=1.0, alpha=0.35)
-arr(ax, 14.5, 17.2, 24.0, 15.0, C["milo"],  lw=1.0, alpha=0.35)
+    # Vertical connectors Band 2 -> Band 3
+    # Rey -> claims/ (clean elbow in corridor y=3.94)
+    draw_polyline_arrow(
+        ax,
+        [
+            (card_centers[3], card_y),
+            (card_centers[3], 3.94),
+            (5.50, 3.94),
+            (5.50, storage_y + storage_h + 0.03),
+        ],
+        color=PALETTE["purple"],
+        lw=2.0,
+    )
+    ax.text(
+        7.38,
+        4.01,
+        "curated claims",
+        color=PALETTE["purple"],
+        fontsize=8.1,
+        fontweight="bold",
+        ha="center",
+        va="bottom",
+        fontfamily=SANS,
+    )
 
-# Pipeline -> Neo4j
-arr(ax, 7.9, 1.6, 15.5, 9.8, C["kim"], lw=1.5, alpha=0.5)
+    # Kim -> Neo4j (straight drop)
+    draw_arrow(
+        ax,
+        card_centers[4],
+        card_y,
+        card_centers[4],
+        storage_y + storage_h + 0.03,
+        color=PALETTE["green"],
+        lw=2.0,
+    )
+    ax.text(
+        card_centers[4] + 0.14,
+        3.92,
+        "materializes graph",
+        color=PALETTE["green"],
+        fontsize=8.1,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
 
-# SQLite lookup (Dirk checks before depositing)
-arr(ax, 8.2, 13.9, 20.8, 11.0, C["yellow"], lw=1.2, alpha=0.4, rad=-0.2)
-txt(ax, 15.5, 13.2, "lookup.py check", C["yellow"], size=7.5, alpha=0.7)
+    # ------------------------------------------------------------------
+    # BAND 4: ORCHESTRATION, OPS & SCIENTIFIC GOVERNANCE
+    # ------------------------------------------------------------------
+    ax.text(
+        0.5,
+        1.78,
+        "4 · ORCHESTRATION, ENGINEERING & GOVERNANCE",
+        color=PALETTE["muted"],
+        fontsize=9.2,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
 
-# Neo4j -> Knowledge Graph (goal)
-arr(ax, 20.5, 11.0, 23.0, 16.5, C["green"], lw=1.8, alpha=0.6)
+    foot_y = 0.28
+    foot_h = 1.32
 
-plt.tight_layout(pad=0.3)
-import argparse as _ap, sys as _sys
-_p = _ap.ArgumentParser(add_help=False)
-_p.add_argument("--output", default=None)
-_args, _ = _p.parse_known_args()
-if _args.output:
-    outpath = _args.output
-else:
-    outpath = str(Path(__file__).parent / "nf1_swarm_diagram.png")
-Path(outpath).parent.mkdir(parents=True, exist_ok=True)
-plt.savefig(outpath, dpi=150, bbox_inches="tight",
-            facecolor=fig.get_facecolor())
-plt.close()
-print(outpath)
+    # Left card: Orchestration & Engineering
+    draw_box(ax, 0.50, foot_y, 7.25, foot_h, fc=PALETTE["surface_alt"], ec=PALETTE["coral"], lw=1.8)
+    ax.text(
+        0.76,
+        foot_y + 1.03,
+        "Orchestration & Engineering",
+        color=PALETTE["coral"],
+        fontsize=11.5,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
+    ax.text(
+        0.76,
+        foot_y + 0.48,
+        "• Graude (Orchestrator): Hermes + Antigravity · GitHub Issues\n"
+        "• Emily & Milo (Infra / DevOps): tooling, CI/CD & nightly stats",
+        color=PALETTE["subtext"],
+        fontsize=8.8,
+        ha="left",
+        va="center",
+        linespacing=1.55,
+        fontfamily=SANS,
+    )
+
+    # Right card: Human-Owned Scientific Governance (PR-only)
+    draw_box(ax, 8.25, foot_y, 7.25, foot_h, fc="#181224", ec=PALETTE["purple"], lw=1.8)
+    ax.text(
+        8.51,
+        foot_y + 1.03,
+        "Human-Owned Scientific Governance",
+        color=PALETTE["purple"],
+        fontsize=11.5,
+        fontweight="bold",
+        ha="left",
+        va="center",
+        fontfamily=SANS,
+    )
+    draw_pill(
+        ax,
+        8.25 + 7.25 - 0.76,
+        foot_y + 1.03,
+        1.06,
+        0.26,
+        "PR-ONLY",
+        fc="#2a1942",
+        ec=PALETTE["purple"],
+        text_color=PALETTE["purple"],
+        fontsize=7.5,
+    )
+    ax.text(
+        8.51,
+        foot_y + 0.48,
+        "• YAML Specs: claim contract, CURIE allowlists & edge rules\n"
+        "• Guardrails: claim_validator.py, CI checks & PR-Agent review",
+        color=PALETTE["subtext"],
+        fontsize=8.8,
+        ha="left",
+        va="center",
+        linespacing=1.55,
+        fontfamily=SANS,
+    )
+
+    outpath.parent.mkdir(parents=True, exist_ok=True)
+    plt.savefig(
+        outpath,
+        dpi=180,
+        bbox_inches="tight",
+        pad_inches=0.18,
+        facecolor=fig.get_facecolor(),
+    )
+    plt.close(fig)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate the nf1-swarm architecture diagram.")
+    parser.add_argument(
+        "--output",
+        default=str(Path(__file__).parent / "architecture.png"),
+        help="Output PNG path (default: docs/architecture.png).",
+    )
+    args = parser.parse_args()
+    outpath = Path(args.output)
+    build_diagram(outpath)
+    print(outpath)
+
+
+if __name__ == "__main__":
+    main()

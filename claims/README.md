@@ -6,14 +6,16 @@ The folder says where the claim is in its life.
 | Folder | File name | `status` | `claim_id` | `pending_id` |
 |--------|-----------|----------|------------|--------------|
 | `pending/` | `pending_<8 hex>.json` | `pending` | `null` | set, equal to the hex in the file name |
-| `accepted/` | `C####.json` | `accepted` | the same `C####` as the file name | `null` |
-| `rejected/` | `R####.json` | `rejected` (or `refuted`) | the same `R####` as the file name | `null` |
+| `accepted/` | `C####+.json` (`C0001`–`C9999`, `C10000+`) | `accepted` | the same `C####+` as the file name (`^[CR][0-9]{4,}$`) | `null` |
+| `rejected/` | `R####+.json` (`R0001`–`R9999`, `R10000+`) | `rejected` | the same `R####+` as the file name (`^[CR][0-9]{4,}$`) | `null` |
+
+Permanent claim IDs use 4 or more digits (`^[CR][0-9]{4,}$`, zero-padded to at least 4 digits: `C0001`–`C9999`, then `C10000+`; same for `R####+`, PR #484).
 
 **Legacy exception.**
-Three claims were rejected before `R####` ids existed and keep their original ids: `rejected/C0004.json`, `C0005.json` and `C0012.json`.
-They are named in `LEGACY_REJECTED_IDS` in `scripts/check_claim_folders.py`, which is a closed list of exact ids and not a pattern, so any other `C####` file in `rejected/` still fails.
+Three claims were rejected before `R####+` ids existed and keep their original ids: `rejected/C0004.json`, `C0005.json` and `C0012.json`.
+They are named in `LEGACY_REJECTED_IDS` in `scripts/check_claim_folders.py`, which is a closed list of exact ids and not a pattern, so any other `C####+` file in `rejected/` still fails.
 Renaming them would break provenance (migration 002 refers to `C0005` by text in the graph).
-Do not add to the list: every new rejection gets an `R####`.
+Do not add to the list: every new rejection gets an `R####+`.
 
 A claim lives in **exactly one** folder.
 No `(source_pmid, claim_text)` pair may appear in more than one folder; text is compared after lower-casing, collapsing whitespace and dropping a final period.
@@ -36,7 +38,7 @@ For a duplicate it reports the copy in `pending/` (the stale one, since an accep
 
 ## Moving a claim: `accept_claim()` and `reject_claim()` MOVE the file
 
-`scripts/reserve_claim_id.py` renames the pending file to a lock, writes the new `C####.json` / `R####.json`, then deletes the lock.
+`scripts/reserve_claim_id.py` renames the pending file to a lock, writes the new `C####+.json` / `R####+.json`, then deletes the lock.
 After a successful call the pending file is **gone from disk**.
 That is a deletion git still has to be told about:
 

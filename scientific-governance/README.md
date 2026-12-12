@@ -105,3 +105,9 @@ For accepted and pending claims (rejected exempt) with a non-null `semantic_trip
 The type of a CURIE is the `label` of the `related_nodes` entry whose `identifier` equals it (never a CURIE prefix); a node with several labels passes if any is allowed.
 A CURIE with no matching `related_nodes` entry is a FAIL (`missing_related_node`); a type outside `from`/`to` is a WARN or FAIL by the contract's `enforcement` (WARN until the re-grounding of C0027, C0031 and C0032 lands).
 A contract without the `domain_range_check` block is a `SpecError` (exit 2).
+
+## Recent governance upgrades
+
+- **CURIE prefix allowlists (`node_schemas.yaml` v2.1, PRs #548 & #617):** Each entity label with a defined identifier scheme declares `allowed_id_prefixes` in Biolink / RTX-KG2 / Monarch canonical priority order, enforced case-sensitively by `claim_validator.py` on every claim's `related_nodes` (including model-organism phenotypes: `MP:`, `ZP:`, `FBcv:`, `WBPhenotype:`, `APO:`, and `FYPO:` alongside `HP:`, `UPHENO:`, `EFO:`, and `NCIT:`).
+- **Sequential claim IDs (`claims/schema.json`, PR #484):** Permanent IDs accept 4 or more digits (`^[CR][0-9]{4,}$`, zero-padded to at least 4: `C0001`–`C9999`, `C10000+`, and `R0001`–`R9999`, `R10000+`), with `resurrected_from` matching `^R[0-9]{4,}$`.
+- **Historical `source_year` (`claims/schema.json`, PR #547):** `source_year` minimum lowered to `>= 1880` so foundational NF1 literature from von Recklinghausen (1882) onward validates cleanly.

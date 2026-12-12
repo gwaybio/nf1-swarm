@@ -11,14 +11,21 @@ pipeline and situates our approach relative to the state of the art.
 
 The extraction protocol follows FETA (First Extract, Tag Afterwards) [1].
 
-Stage 1 (Dirk) identifies candidate claim sentences from full text using
-heuristic pattern matching followed by LLM review. No ontology grounding
-at this stage — LLMs hallucinate ontology identifiers when asked to extract
-and ground simultaneously [1].
+Stage 1 (Dirk) identifies candidate claim sentences from full text (PubMed/PMC
+Open Access XML or local PDFs) using heuristic pattern matching followed by LLM
+review. For scanned historical PDFs lacking selectable text, extraction runs
+through `marker-pdf` OCR, and Archie can audit disputed quotes or numbers
+directly against rendered PDF page images. No ontology grounding happens at
+Stage 1 — LLMs hallucinate ontology identifiers when asked to extract and ground
+simultaneously [1].
 
-Stage 2 (Otto) grounds each extracted entity to a canonical CURIE using
-RTX-KG2 [3] as the primary oracle, with a self-verification step to confirm
-the CURIE resolves to the intended concept.
+Stage 2 (Otto) grounds each extracted entity to a canonical CURIE using the
+**SRI Name Resolver** and **SRI Node Normalizer** — constrained by the
+priority-ordered Biolink/RTX-KG2/Monarch prefix allowlists in
+`scientific-governance/scientific-claim-rules/node_schemas.yaml` (v2.1) —
+alongside **RTX-KG2 TRAPI** [3] for edge-existence and corroborating source-count
+checks, with a self-verification step to confirm every CURIE resolves to the
+intended concept.
 
 ### Evidence retrieval and verification
 
@@ -40,9 +47,9 @@ agents (Dirk, Otto, Archie, Rey) for each stage rather than a single model.
 ### Pipeline design
 
 The pipeline couples FETA extraction (Dirk/Otto) with claim verification
-(Archie), statistical confidence assessment (Stan), PI-level curation (Rey),
-and graph insertion (Kim). Each step is logged to Git and tracked via GitHub
-issues.
+(Archie), PI-level curation (Rey), deterministic full-graph rebuild from
+accepted claims via `scripts/build_graph.py` (Kim), and statistical confidence
+assessment (Stan). Each step is logged to Git and tracked via GitHub issues.
 
 
 ---
@@ -59,10 +66,9 @@ RTX-KG2 integrates 73+ sources (SemMedDB, UniProt, DrugBank, ChEMBL, DisGeNET,
 OMIM, Orphanet, HPO, Reactome, GO, GTEx, STRING, and more) into a single
 Biolink-compliant graph queryable via TRAPI at `https://kg2cploverdb.transltr.io/query`.
 
-**We use RTX-KG2 for three distinct purposes:**
-1. **Otto:** Entity grounding (name → canonical CURIE)
-2. **Otto / Kim:** Edge existence check — before writing a Claim edge to our graph,
-   check whether RTX-KG2 already has this relationship and how many sources support it
+**We use external knowledge oracles for three distinct purposes:**
+1. **Otto:** Entity grounding (name → canonical Biolink/Monarch CURIE via SRI Name Resolver + SRI Node Normalizer, enforced by `node_schemas.yaml` v2.1 prefix allowlists)
+2. **Otto / Kim:** Edge existence check — querying RTX-KG2 TRAPI to check whether RTX-KG2 already has a claimed relationship and how many sources support it
 3. **Stan:** Corroborating source enumeration for publication bias analysis —
    how many independent sources in RTX-KG2 support a claimed relationship?
 
