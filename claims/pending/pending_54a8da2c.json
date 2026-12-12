@@ -14,7 +14,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:26417",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:26413",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000689",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,9 @@
   "tissue": "spleen",
   "genotype": "Mx1Cre+Nf1flox/floxErk1-/-Erk2flox/flox",
   "assay": "competitive bone marrow transplantation and histology",
-  "notes": "Figure 3B-C; all control and Nf1-Erk1/2-KO comparisons vs Nf1-KO P < 0.05 to P < 0.001, all other comparisons P > 0.05 (1-way ANOVA with Bonferroni's correction)."
+  "notes": "Figure 3B-C; all control and Nf1-Erk1/2-KO comparisons vs Nf1-KO P < 0.05 to P < 0.001, all other comparisons P > 0.05 (1-way ANOVA with Bonferroni's correction). | Grounded by Otto (2026-12-12): claim-only (semantic_triple null per DESIGN.md A7) — three-gene genetic epistasis (combined Nf1/Mapk3/Mapk1 deletion prevents Nf1-deficient splenomegaly and preserves splenic architecture); no Biolink predicate in edge_constraints.yaml captures multi-gene epistatic rescue. Entities: NCBIGene:18015 (Nf1; human NCBIGene:4763 / HGNC:7765), NCBIGene:26417 (Mapk3/Erk1; human NCBIGene:5595 / HGNC:6877), NCBIGene:26413 (Mapk1/Erk2; human NCBIGene:5594 / HGNC:6871), MP:0000691 (enlarged spleen), MP:0000689 (abnormal spleen morphology). Context: NCBITaxon:10090 (Mus musculus), UBERON:0002106 (spleen); genotype_id null (multi-gene compound genotype); assay_id null (compound assay: competitive bone marrow transplantation and histology). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-12); NCBI Taxonomy (accessed 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002106",
+  "genotype_id": null,
+  "assay_id": null
 }

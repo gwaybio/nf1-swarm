@@ -14,7 +14,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:26417",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:26413",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000333",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0013662",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +58,9 @@
   "tissue": "bone marrow",
   "genotype": "Mx1Cre+Erk1-/-Erk2flox/flox",
   "assay": "histology and flow cytometry",
-  "notes": "Figure 1A-B (n = 4-6; 1-way and 2-way ANOVA with Bonferroni's correction). Single Erk1-KO and Erk2-KO mice did not exhibit these deficiencies."
+  "notes": "Figure 1A-B (n = 4-6; 1-way and 2-way ANOVA with Bonferroni's correction). Single Erk1-KO and Erk2-KO mice did not exhibit these deficiencies. | Grounded by Otto (2026-12-12): claim-only (semantic_triple null per DESIGN.md A7) — dual Mapk3/Mapk1 (Erk1/2) knockout requirement (neither single KO produces this phenotype) and multi-component marrow cellularity/lineage-shift outcome; no single Biolink triple fits without misrepresenting single-gene sufficiency. Entities: NCBIGene:26417 (Mapk3/Erk1, Mus musculus; human ortholog NCBIGene:5595 / HGNC:6877), NCBIGene:26413 (Mapk1/Erk2, Mus musculus; human ortholog NCBIGene:5594 / HGNC:6871), MP:0000333 (decreased bone marrow cell number), MP:0013662 (decreased myeloid cell number). Context: NCBITaxon:10090 (Mus musculus), UBERON:0002371 (bone marrow); genotype_id null (multi-gene compound genotype Mx1Cre+Erk1-/-Erk2flox/flox); assay_id null (compound assay: histology and flow cytometry). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-12); NCBI Taxonomy (accessed 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002371",
+  "genotype_id": null,
+  "assay_id": null
 }

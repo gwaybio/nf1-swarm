@@ -12,9 +12,36 @@
   "source_date": "2012-12-10",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "myeloproliferative neoplasm",
+    "object_id": "MONDO:0020076"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020076",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000689",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +64,9 @@
   "tissue": "spleen",
   "genotype": "Mx1Cre+Nf1flox/flox",
   "assay": "competitive bone marrow transplantation and histology",
-  "notes": "Figure 3A-C; recipients were injected with poly(I:C) 4 months post-transplant and sacrificed approximately 6 months later."
+  "notes": "Figure 3A-C; recipients were injected with poly(I:C) 4 months post-transplant and sacrificed approximately 6 months later. | Grounded by Otto (2026-12-12): NCBIGene:18015 (Nf1, Mus musculus; human ortholog NCBIGene:4763 / HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0020076 (myeloproliferative neoplasm); accompanying splenic phenotypes MP:0000691 (enlarged spleen) and MP:0000689 (abnormal spleen morphology) recorded in related_nodes. Context: NCBITaxon:10090 (Mus musculus), UBERON:0002106 (spleen), MGI:2176057 (Nf1<tm1Par> floxed allele cited via Zhu et al. 2002 in Methods; Mx1Cre driver and zygosity stay in genotype text per DESIGN.md A5); assay_id null (compound assay: competitive bone marrow transplantation and histology). RTX-KG2c: 0 edges for mouse NCBIGene:18015 -> MONDO:0020076; 12 edges for human ortholog NCBIGene:4763 -> MONDO:0020076 (incl. biolink:causes n_sources=2 [PMID:10678181, PMID:14982883, PMID:17222906] and biolink:predisposes_to_condition n_sources=2 [PMID:10979983, PMID:15988004, PMID:20015894]). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10); HGNC REST API (accessed 2026-12-12); NCBI Taxonomy (accessed 2026-12-12); Alliance of Genome Resources (accessed 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002106",
+  "genotype_id": "MGI:2176057",
+  "assay_id": null
 }
