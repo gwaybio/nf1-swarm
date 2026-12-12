@@ -185,7 +185,7 @@ This project adopts two principles for agentic codebases:
 Changes fall into three categories (details in `AGENTS.md`, "Pull requests"):
 
 1. **Agent harness** needs a PR: `AGENTS.md`, `.agents/` (Antigravity rules and skill bridge), and `.hermes/` (souls, skills, profile files).
-2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `.github/CODEOWNERS`.
+2. **Scientific governance** needs a PR: `scientific-governance/scientific-claim-rules/`, `scientific-governance/claim-validation-harness/`, `scientific-governance/approved-graph-snapshots/`, `claims/schema.json`, `DESIGN.md`, `.github/CODEOWNERS`.
    These define what a correct claim and graph are.
 3. **Everything else** is pushed directly to `main`.
 
