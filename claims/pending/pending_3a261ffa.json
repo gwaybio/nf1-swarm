@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:31000",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0000358",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007508",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Drosophila NF1 mutants, pan-neuronal elav-GAL4-driven UAS-NF1 expression strongly rescues both pupal size and adult wing size defects, whereas UAS-NF1 expression in the posterior wing imaginal disc does not alter wing disc growth or the relative size of anterior and posterior wing compartments.",
@@ -34,5 +60,8 @@
   "genotype": "NF1E1/NF1E2",
   "construct": "elav-GAL4 > UAS-NF1 vs en-GAL4 > UAS-NF1",
   "assay": "transgenic GAL4/UAS rescue (pupal length and adult wing area measurement)",
-  "notes": "Full text read from PMC1686607 HTML (Genes Dev 2006 Dec 1;20(23):3311-3323; epub 2006-11-17; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:17114577. Results (NF1 functions in larval neurons to regulate growth non-cell-autonomously, Table 1, Supp. Fig. 1). Table 1 footnote confirms pupal length difference between w1118 and elav-GAL4/+; UAS-NF1, NF1E1/NF1E2 was not significant (p = 0.46, n = 25), whereas en-GAL4/+; UAS-NF1, NF1E1/NF1E2 remained significantly smaller than w1118 (p < 0.0001)."
+  "notes": "Full text read from PMC1686607 HTML (Genes Dev 2006 Dec 1;20(23):3311-3323; epub 2006-11-17; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:17114577. Results (NF1 functions in larval neurons to regulate growth non-cell-autonomously, Table 1, Supp. Fig. 1). Table 1 footnote confirms pupal length difference between w1118 and elav-GAL4/+; UAS-NF1, NF1E1/NF1E2 was not significant (p = 0.46, n = 25), whereas en-GAL4/+; UAS-NF1, NF1E1/NF1E2 remained significantly smaller than w1118 (p < 0.0001). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — tissue-specific transgenic GAL4/UAS rescue contrast showing pan-neuronal elav-GAL4 rescue of pupal/wing size vs absence of posterior wing disc rescue; no Biolink predicate in edge_constraints.yaml v2.2 captures non-cell-autonomous transgenic rescue). Entities: NCBIGene:43149 (Nf1), NCBIGene:31000 (elav), FBcv:0000358 (decreased body size), FBcv:0007508 (decreased size). Context: organism_id=NCBITaxon:7227 (Drosophila melanogaster); cell_type_id=CL:0000540 (neuron); tissue_id=UBERON:6001919 (insect embryonic/larval central nervous system); genotype_id null (Drosophila alleles; schema restricts genotype_id to MGI); assay_id null (no exact OBI term or compound assay); evidence_type ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149 <-> FBcv:0000358. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, FBcv 2026-11-27, UPHENO 2026-10-19, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot/TrEMBL), NCBI Gene & Taxonomy (via identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12 (PMID:17114577 not cited).",
+  "organism_id": "NCBITaxon:7227",
+  "cell_type_id": "CL:0000540",
+  "tissue_id": "UBERON:6001919"
 }

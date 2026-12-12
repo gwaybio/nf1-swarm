@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007508",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0000360",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007049",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "Drosophila NF1 mutant wing imaginal discs are reduced in size and composed of smaller cells while maintaining normal fractions of cells in the G1, S, and G2 phases of the cell cycle, indicating a proportional growth reduction across all cell-cycle phases.",
@@ -32,5 +58,8 @@
   "tissue": "wing imaginal disc",
   "genotype": "NF1E1",
   "assay": "flow cytometry forward scatter and propidium iodide DNA content cell-cycle analysis",
-  "notes": "Full text read from PMC1686607 HTML (Genes Dev 2006 Dec 1;20(23):3311-3323; epub 2006-11-17; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:17114577. Results (Characterization of new NF1 mutants, Fig. 1E–F). Fig. 1E caption specifies mean forward scatter of dissociated NF1E1 third instar wing disc cells was 86% of wild-type."
+  "notes": "Full text read from PMC1686607 HTML (Genes Dev 2006 Dec 1;20(23):3311-3323; epub 2006-11-17; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:17114577. Results (Characterization of new NF1 mutants, Fig. 1E–F). Fig. 1E caption specifies mean forward scatter of dissociated NF1E1 third instar wing disc cells was 86% of wild-type. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — compound phenotype observation combining reduced wing imaginal disc size and smaller cell size with unchanged G1/S/G2 cell-cycle phase fractions). Entities: NCBIGene:43149 (Nf1), FBcv:0007508 (decreased size), FBcv:0000360 (decreased cell size), GO:0007049 (cell cycle). Context: organism_id=NCBITaxon:7227 (Drosophila melanogaster); tissue_id=UBERON:6001778 (insect wing disc); genotype_id null (Drosophila alleles; schema restricts genotype_id to MGI); assay_id=OBI:0000916 (flow cytometry assay); evidence_type ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149 <-> FBcv:0007508/FBcv:0000360. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, FBcv 2026-11-27, UPHENO 2026-10-19, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot/TrEMBL), NCBI Gene & Taxonomy (via identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12 (PMID:17114577 not cited).",
+  "organism_id": "NCBITaxon:7227",
+  "tissue_id": "UBERON:6001778",
+  "assay_id": "OBI:0000916"
 }

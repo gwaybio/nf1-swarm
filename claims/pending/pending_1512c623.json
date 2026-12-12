@@ -8,9 +8,26 @@
   "source_date": "2006-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Drosophila melanogaster)",
+    "subject_id": "NCBIGene:43149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased body size",
+    "object_id": "FBcv:0000358"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0000358",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "Drosophila melanogaster NF1 is haploinsufficient for growth regulation, as both male and female NF1E1/+ and NF1E2/+ heterozygous pupae exhibit a ~4% reduction in pupal length compared with isogenic wild-type controls (Student t-test p < 0.0001, n = 45).",
@@ -31,5 +53,6 @@
   "organism": "Drosophila melanogaster",
   "genotype": "NF1E1/+ and NF1E2/+",
   "assay": "pupal length measurement",
-  "notes": "Full text read from PMC1686607 HTML (Genes Dev 2006 Dec 1;20(23):3311-3323; epub 2006-11-17; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:17114577. Results (Characterization of new NF1 mutants; data not shown, n = 45, Student t-test p < 0.0001). Strength 3 per evidence_rubric.yaml (ECO:0000179 minimum is 3; Rey may consider data-not-shown caveat)."
+  "notes": "Full text read from PMC1686607 HTML (Genes Dev 2006 Dec 1;20(23):3311-3323; epub 2006-11-17; NCBI PMC XML full text restricted by publisher). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:17114577. Results (Characterization of new NF1 mutants; data not shown, n = 45, Student t-test p < 0.0001). Strength 3 per evidence_rubric.yaml (ECO:0000179 minimum is 3; Rey may consider data-not-shown caveat). | Grounded by Otto (2026-12-12): triple NCBIGene:43149 GENE_ASSOCIATED_WITH_CONDITION FBcv:0000358 (edge_constraints.yaml v2.2; Gene->Phenotype; haploinsufficiency context in genotype). Entities: NCBIGene:43149 (Drosophila melanogaster Nf1, FlyBase:FBgn0015269), FBcv:0000358 (decreased body size; parent UPHENO:0069254). Context: organism_id=NCBITaxon:7227 (Drosophila melanogaster); genotype_id null (Drosophila alleles; schema restricts genotype_id to MGI); assay_id null (no exact OBI term or compound assay); evidence_type ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149 <-> FBcv:0000358/UPHENO:0069254; human NCBIGene:4763 <-> HP:0001510 has 2 edges (max 2 sources). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, FBcv 2026-11-27, UPHENO 2026-10-19, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot/TrEMBL), NCBI Gene & Taxonomy (via identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12 (PMID:17114577 not cited).",
+  "organism_id": "NCBITaxon:7227"
 }
