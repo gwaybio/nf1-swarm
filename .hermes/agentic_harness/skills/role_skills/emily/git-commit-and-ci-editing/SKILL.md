@@ -84,6 +84,12 @@ In bash under `set -e`, `((x++))` returns exit status 1 when `x` is 0 (the arith
 
 When a CI fix installs or enables a plugin (e.g. `NEO4J_PLUGINS='["apoc"]'`), check whether any existing CI step actually *calls* the plugin's code path. If nothing does, add an explicit verification step that calls the specific function and asserts its output. Reset any shared state the verification step creates so downstream steps start clean.
 
+## When a script's interface changes, fix every workflow that calls it
+
+- Grep `.github/workflows` for the script name (CI and the scheduled health job each carry their own copy of a step); a caller that still passes a removed flag fails only in CI.
+- Re-read the inline `python -c` steps around the call: a step that only seeded state the script now creates is removed, and an assertion that assumed fresh state (counter starts at 0, first id `C0001`) must read the starting value and restore it instead.
+- If CI needs a Docker service you cannot start locally, extract each changed step with `yaml.safe_load`, compile the inline script, and say in the PR what you checked and what only a CI run can prove.
+
 ## Working on a branch another agent's worktree already holds
 
 Never touch that agent's files or threads. Before every push: `git fetch`, merge `origin/<branch>` (fast-forward when possible; never rebase or force-push), push with `git push origin HEAD:<branch>`, one push per review round. Re-run the full test set on the new head and rewrite the PR body so it describes the final diff, attributing others' commits to them.
