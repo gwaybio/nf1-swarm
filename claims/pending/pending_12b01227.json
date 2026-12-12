@@ -11,12 +11,28 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +47,9 @@
   "cell_type": "lymphocyte",
   "tissue": "peripheral blood",
   "assay": "junction-fragment PCR and Sanger dideoxy direct sequencing",
-  "notes": "Full text read from PMC1801366 scanned pages (Am J Hum Genet 1995 Nov;57(5):1044-1049; PMID:7485153, no DOI). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:7485153. Results p. 1046, Figure 2b, and Discussion pp. 1047-1048 (5' breakpoint also interrupts an Alu-repeat in intron 31 near a previously mapped t(17;22) translocation breakpoint; authors discuss homologous unequal recombination involving the 5' Alu-repeat or nonhomologous recombination involving the 7-bp TATTTTA motif as candidate mechanisms). Strength 2 (single NF1 deletion junction)."
+  "notes": "Full text read from PMC1801366 scanned pages (Am J Hum Genet 1995 Nov;57(5):1044-1049; PMID:7485153, no DOI). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:7485153. Results p. 1046, Figure 2b, and Discussion pp. 1047-1048 (5' breakpoint also interrupts an Alu-repeat in intron 31 near a previously mapped t(17;22) translocation breakpoint; authors discuss homologous unequal recombination involving the 5' Alu-repeat or nonhomologous recombination involving the 7-bp TATTTTA motif as candidate mechanisms). Strength 2 (single NF1 deletion junction). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, DESIGN.md A7 — junction sequence microarchitecture describing a 19-bp intron 31 direct repeat and 7-bp TATTTTA motif at the family XAT27 NF1 deletion breakpoints; no Biolink predicate in edge_constraints.yaml v2.2 represents sequence motif or breakpoint repeat architecture). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000542 (lymphocyte), tissue_id=UBERON:0000178 (blood), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified via identifier_lookups.py. RTX-KG2c: 0 direct edges for NCBIGene:4763 <-> MONDO:0018975 because RTX-KG2c indexes NF1 disease under OMIM:162200/DOID:0111253, where 13 edges exist (3 biolink:gene_associated_with_condition, 2 biolink:causes, 5 biolink:related_to, 1 biolink:affects, 1 biolink:biomarker_for, 1 biolink:close_match; 72 unique PMIDs; PMID:7485153 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4), HGNC REST API (HGNC:7765, date_modified 2023-01-20), UniProtKB (P21359 Swiss-Prot, lastAnnotationUpdateDate 2026-11-04), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09), NCBI Taxonomy E-utilities (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000542",
+  "tissue_id": "UBERON:0000178",
+  "assay_id": "OBI:0000626"
 }
