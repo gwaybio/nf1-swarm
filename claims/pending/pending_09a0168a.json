@@ -13,13 +13,39 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10912",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +57,7 @@
   "evidence_type": "ECO:0000180",
   "tissue": "localised neurofibroma",
   "source_quote": "Nine of the 10 group B patients (patients with NF1 who had localised neurofibromas) had at least one neurofibroma that was immunopositive for GHR.",
-  "notes": "Full text read from PMC1770079 HTML (J Clin Pathol 2003 Oct;56(10):758-763; PMID:14514779; DOI:10.1136/jcp.56.10.758; PMC XML efetch blocked by BMJ Publishing Group, Europe PMC fullTextXML HTTP 500). Erratum check: 0 CommentsCorrections / no ErratumIn in PubMed XML (PMID:14514779). Group B comprised 10 NF1 patients (NIH 1987 diagnostic criteria; 9F, 1M; ages 8-49 yr) contributing 18 non-coincidental localised neurofibroma biopsies (17 skin, 1 intraosseous mandibular lesion in an 8-year-old boy). Table 5 shows 16/18 (88.9%) NF1 localised neurofibromas were GHR-immunopositive (15/17 cutaneous + 1/1 mandibular): Patient 2 (33F) showed intra-patient heterogeneity (lesion 5 negative, lesion 6 positive) and Patient 5 (31F) had the sole lesion from a GHR-negative NF1 patient. Positive controls: normal fetal bone marrow and internal epidermis/dermal appendages/endothelial cells; negative control: primary antibody omission. Strength 2 (small single-center retrospective IHC series, n=10 NF1 patients)."
+  "notes": "Full text read from PMC1770079 HTML (J Clin Pathol 2003 Oct;56(10):758-763; PMID:14514779; DOI:10.1136/jcp.56.10.758; PMC XML efetch blocked by BMJ Publishing Group, Europe PMC fullTextXML HTTP 500). Erratum check: 0 CommentsCorrections / no ErratumIn in PubMed XML (PMID:14514779). Group B comprised 10 NF1 patients (NIH 1987 diagnostic criteria; 9F, 1M; ages 8-49 yr) contributing 18 non-coincidental localised neurofibroma biopsies (17 skin, 1 intraosseous mandibular lesion in an 8-year-old boy). Table 5 shows 16/18 (88.9%) NF1 localised neurofibromas were GHR-immunopositive (15/17 cutaneous + 1/1 mandibular): Patient 2 (33F) showed intra-patient heterogeneity (lesion 5 negative, lesion 6 positive) and Patient 5 (31F) had the sole lesion from a GHR-negative NF1 patient. Positive controls: normal fetal bone marrow and internal epidermis/dermal appendages/endothelial cells; negative control: primary antibody omission. Strength 2 (small single-center retrospective IHC series, n=10 NF1 patients). | Grounded by Otto on 2026-12-12 (claim-only: semantic_triple=null — immunohistochemical protein expression prevalence observation (9/10 NF1 patients, 90%, with >=1 GHR-immunopositive localised neurofibroma); no Biolink predicate in edge_constraints.yaml v2.2 represents IHC protein detection prevalence in tumors (GENE_ASSOCIATED_WITH_CONDITION is genetic association, not protein expression)). Entities: UniProtKB:P10912 (growth hormone receptor, GHR_HUMAN; HGNC:4263 / NCBIGene:2690), MONDO:0016755 (neurofibroma; no separate localised/solitary neurofibroma MONDO term), MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry), tissue_id null (tumor identity 'localised neurofibroma' belongs to MONDO:0016755, no UBERON term), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c: UniProtKB:P10912/NCBIGene:2690 <-> MONDO:0016755/HP:0001067/MONDO:0018975 has 0 edges (bidirectional); MONDO:0018975 <-> MONDO:0016755/HP:0001067 has 5 edges (max 2 sources); PMID:14514779 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, UBERON 2026-11-05); HGNC REST API (HGNC:4263 / NCBIGene:2690) & UniProtKB Swiss-Prot (UniProtKB:P10912); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:14514779 not cited).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }

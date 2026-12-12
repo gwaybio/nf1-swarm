@@ -13,13 +13,39 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10912",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +57,7 @@
   "evidence_type": "ECO:0000180",
   "tissue": "neurofibroma",
   "source_quote": "Six of the 16 group A patients (patients without NF1 who had solitary neurofibroma) had neurofibromas that stained positively for GHR. Nine of the 10 group B patients (patients with NF1 who had localised neurofibromas) had at least one neurofibroma that was immunopositive for GHR.",
-  "notes": "Full text read from PMC1770079 HTML (Results: Immunohistochemical analyses in neurofibromas; Tables 1, 2, 4, 5; PMID:14514779; DOI:10.1136/jcp.56.10.758). Erratum check: 0 CommentsCorrections / no ErratumIn in PubMed XML (PMID:14514779). Group A: 16 non-NF1 patients with solitary neurofibromas (16 lesions: 14 skin, 2 vertebral canal; ages 41-81 where available; 6/16 [37.5%] GHR-positive in Table 4). Group B: 10 NF1 patients with localised neurofibromas (18 lesions: 16/18 [88.9%] GHR-positive in Table 5; 9/10 [90%] patients with >=1 positive lesion). Overall across both groups: 22/34 neurofibromas GHR-positive. Descriptive proportion comparison without formal statistical testing (knowledge_level: observation); age/sex distributions also differed between groups (Group B 9/10 female, ages 8-49; Group A older where known, 41-81). Strength 2 (small single-center retrospective IHC series without statistical testing)."
+  "notes": "Full text read from PMC1770079 HTML (Results: Immunohistochemical analyses in neurofibromas; Tables 1, 2, 4, 5; PMID:14514779; DOI:10.1136/jcp.56.10.758). Erratum check: 0 CommentsCorrections / no ErratumIn in PubMed XML (PMID:14514779). Group A: 16 non-NF1 patients with solitary neurofibromas (16 lesions: 14 skin, 2 vertebral canal; ages 41-81 where available; 6/16 [37.5%] GHR-positive in Table 4). Group B: 10 NF1 patients with localised neurofibromas (18 lesions: 16/18 [88.9%] GHR-positive in Table 5; 9/10 [90%] patients with >=1 positive lesion). Overall across both groups: 22/34 neurofibromas GHR-positive. Descriptive proportion comparison without formal statistical testing (knowledge_level: observation); age/sex distributions also differed between groups (Group B 9/10 female, ages 8-49; Group A older where known, 41-81). Strength 2 (small single-center retrospective IHC series without statistical testing). | Grounded by Otto on 2026-12-12 (claim-only: semantic_triple=null — descriptive between-group IHC positivity proportion comparison (9/10 NF1 localised vs 6/16 non-NF1 solitary neurofibroma patients, no statistical test reported); no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities: UniProtKB:P10912 (growth hormone receptor, GHR_HUMAN; HGNC:4263 / NCBIGene:2690), MONDO:0016755 (neurofibroma; no separate localised/solitary neurofibroma MONDO term), MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry), tissue_id null (tumor identity 'neurofibroma' belongs to MONDO:0016755, no UBERON term), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c: UniProtKB:P10912/NCBIGene:2690 <-> MONDO:0016755/HP:0001067/MONDO:0018975 has 0 edges (bidirectional); MONDO:0018975 <-> MONDO:0016755/HP:0001067 has 5 edges (max 2 sources); PMID:14514779 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, UBERON 2026-11-05); HGNC REST API (HGNC:4263 / NCBIGene:2690) & UniProtKB Swiss-Prot (UniProtKB:P10912); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:14514779 not cited).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }
