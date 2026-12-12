@@ -2,7 +2,7 @@
   "claim_id": null,
   "pending_id": "18adfb49",
   "resurrected_from": null,
-  "claim_text": "Median NF1 mRNA expression in 23 NF1-associated plexiform neurofibroma Schwann cell cultures is 53% (range 16–107%) of normal human Schwann cells, and tumors in the lower half of NF1 expression harbor more total or partial gene deletions (6 vs 1), frame-shifting indels (8 vs 5), and nonsense mutations (7 vs 5).",
+  "claim_text": "Median NF1 mRNA expression in 23 NF1-associated plexiform neurofibroma Schwann cell cultures is 53% (range 16\u2013107%) of normal human Schwann cells, and tumors in the lower half of NF1 expression harbor more total or partial gene deletions (6 vs 1), frame-shifting indels (8 vs 5), and nonsense mutations (7 vs 5).",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
@@ -13,8 +13,24 @@
   "source_date": "2017-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text PMC6689395 (Oncogene 2017 Jun 1;36(22):3165-3173; epub 2017-01-09; DOI:10.1038/onc.2016.464; NIH/NCI/NHGRI study of 23 low-passage NF1-/- Schwann cell cultures from surgical plexiform neurofibromas in 21 independent NF1 subjects with matched germline DNA). Erratum check done on PubMed XML: no ErratumIn on PMID:28068329. Results (NF1 expression in PN and normal schwann cells; Figure 2; 23 PN Schwann cell cultures vs 2 normal adult human Schwann cell RNA-seq samples). Authors note consistency with nonsense-mediated decay triggered by nonsense and frame-shifting mutations. Strength 2 (n=2 normal Schwann cell RNA-seq controls).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text PMC6689395 (Oncogene 2017 Jun 1;36(22):3165-3173; epub 2017-01-09; DOI:10.1038/onc.2016.464; NIH/NCI/NHGRI study of 23 low-passage NF1-/- Schwann cell cultures from surgical plexiform neurofibromas in 21 independent NF1 subjects with matched germline DNA). Erratum check done on PubMed XML: no ErratumIn on PMID:28068329. Results (NF1 expression in PN and normal schwann cells; Figure 2; 23 PN Schwann cell cultures vs 2 normal adult human Schwann cell RNA-seq samples). Authors note consistency with nonsense-mediated decay triggered by nonsense and frame-shifting mutations. Strength 2 (n=2 normal Schwann cell RNA-seq controls). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, bel_notation: null per DESIGN.md A7) because the claim reports quantitative NF1 mRNA expression distribution (median 53%, range 16-107%) and mutation-class enrichment in lower-half expressors; no predicate in edge_constraints.yaml v2.2 captures expression-level stratification. Entities: NCBIGene:4763 (NF1), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0001021 (nerve), assay_id=OBI:0001271 (transcription profiling by RNA sequencing assay). RTX-KG2c check: NCBIGene:4763 -> MONDO:0003304 has 4 edges (2 biolink:gene_associated_with_condition [20 PMIDs], 1 biolink:related_to [6 PMIDs], 1 biolink:affects [0 PMIDs]; 26 unique PMIDs; PMID:28068329 not cited); NCBIGene:4763 -> MONDO:0018975 has 0 direct edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -22,13 +38,18 @@
     "cohort_overlap: 23 primary NF1-/- plexiform neurofibroma Schwann cell culture RNA-seq datasets from this cohort were subsequently reused as the PN comparator in Pemov et al. 2019 (PMID:30722027)"
   ],
   "semantic_triple": null,
-  "source_quote": "Compared with normal Schwann cells (100%), median NF1 expression in PN was 53% (range: 16–107%; Figure 2). Samples with lower expression values of NF1 (lower half of samples in Figure 2a) had a higher number of total/partial gene deletions (6 vs 1), as well as frame-shifting indels (8 vs 5) and nonsense mutations (7 vs 5) compared with the samples with higher expression values of the gene.",
+  "source_quote": "Compared with normal Schwann cells (100%), median NF1 expression in PN was 53% (range: 16\u2013107%; Figure 2). Samples with lower expression values of NF1 (lower half of samples in Figure 2a) had a higher number of total/partial gene deletions (6 vs 1), as well as frame-shifting indels (8 vs 5) and nonsense mutations (7 vs 5) compared with the samples with higher expression values of the gene.",
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +57,9 @@
   "organism": "human",
   "cell_type": "Schwann cell",
   "tissue": "peripheral nerve",
-  "assay": "whole-transcriptome RNA sequencing"
+  "assay": "whole-transcriptome RNA sequencing",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0001271"
 }

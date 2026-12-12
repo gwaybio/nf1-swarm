@@ -13,8 +13,44 @@
   "source_date": "2017-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text PMC6689395 (Oncogene 2017 Jun 1;36(22):3165-3173; epub 2017-01-09; DOI:10.1038/onc.2016.464; NIH/NCI/NHGRI study of 23 low-passage NF1-/- Schwann cell cultures from surgical plexiform neurofibromas in 21 independent NF1 subjects with matched germline DNA). Erratum check done on PubMed XML: no ErratumIn on PMID:28068329. Abstract and Results (11,293 expressed genes across 23 PN Schwann cell cultures vs 2 normal adult human Schwann cell cultures; 8 gene sets up-regulated and 4 down-regulated in PN; Figure 3 also notes MYC/E2F target sets and KRAS-downregulated gene sets; 5000 permutations by gene set). Typed pathway_interaction + ECO:0000178 (living cultured human Schwann cells per DESIGN.md A6). Strength 2 (n=2 normal Schwann cell controls).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006260",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000723",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007049",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text PMC6689395 (Oncogene 2017 Jun 1;36(22):3165-3173; epub 2017-01-09; DOI:10.1038/onc.2016.464; NIH/NCI/NHGRI study of 23 low-passage NF1-/- Schwann cell cultures from surgical plexiform neurofibromas in 21 independent NF1 subjects with matched germline DNA). Erratum check done on PubMed XML: no ErratumIn on PMID:28068329. Abstract and Results (11,293 expressed genes across 23 PN Schwann cell cultures vs 2 normal adult human Schwann cell cultures; 8 gene sets up-regulated and 4 down-regulated in PN; Figure 3 also notes MYC/E2F target sets and KRAS-downregulated gene sets; 5000 permutations by gene set). Typed pathway_interaction + ECO:0000178 (living cultured human Schwann cells per DESIGN.md A6). Strength 2 (n=2 normal Schwann cell controls). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, bel_notation: null per DESIGN.md A7) because the claim summarizes multi-pathway GSEA enrichment across 12 altered gene sets spanning 5 biological processes in PN vs normal Schwann cells; no Disease -> Pathway predicate exists in edge_constraints.yaml v2.2. Entities: MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), GO:0006260 (DNA replication), GO:0000723 (telomere maintenance), GO:0007049 (cell cycle), GO:0007165 (signal transduction), GO:0008283 (cell population proliferation). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0001021 (nerve), assay_id=OBI:0001271 (transcription profiling by RNA sequencing assay). RTX-KG2c check: multi-pathway GSEA summary (no single entity-pair edge applicable). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API and NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -22,13 +58,18 @@
     "cohort_overlap: 23 primary NF1-/- plexiform neurofibroma Schwann cell culture RNA-seq datasets from this cohort were subsequently reused as the PN comparator in Pemov et al. 2019 (PMID:30722027)"
   ],
   "semantic_triple": null,
-  "source_quote": "Gene Set Enrichment Analysis of transcriptome-wide tumor RNA sequencing identified five significant (FDR < 0.01) and seven trending (0.01 ≤ FDR < 0.02) gene sets related to DNA replication, telomere maintenance and elongation, cell cycle progression, signal transduction and cell proliferation.",
+  "source_quote": "Gene Set Enrichment Analysis of transcriptome-wide tumor RNA sequencing identified five significant (FDR < 0.01) and seven trending (0.01 \u2264 FDR < 0.02) gene sets related to DNA replication, telomere maintenance and elongation, cell cycle progression, signal transduction and cell proliferation.",
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +77,9 @@
   "organism": "human",
   "cell_type": "Schwann cell",
   "tissue": "peripheral nerve",
-  "assay": "whole-transcriptome RNA sequencing with Gene Set Enrichment Analysis (GSEA)"
+  "assay": "whole-transcriptome RNA sequencing with Gene Set Enrichment Analysis (GSEA)",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0001271"
 }
