@@ -18,19 +18,31 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Segregation analysis pooling four published NF1 cohorts (references cite Crowe et al. 1956, Samuelsson 1981, Huson et al. 1988/1989 [PMID:3145091, PMID:2511318], and Riccardi & Lewis 1988 [PMID:3124613]); not independent of those underlying cohorts."
   ],
-  "notes": "Full text unavailable, extracted from abstract (PMC1017081 publisher BMJ Publishing Group disallows XML download; pmc-prop-open-access=no, pmc-prop-is-scanned-article=yes; PMC OAI-PMH returns no body; Europe PMC fullTextXML returns HTTP 500; PMC, Europe PMC, and BMJ web/PDF endpoints are gated by reCAPTCHA/Cloudflare; no local PDF in literature/paywalled_pdfs; capped at strength <=3 per abstract-only rule). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:2112607; CrossRef update-to/updated-by: None. J Med Genet 1990 May;27(5):307-310 (DOI:10.1136/jmg.27.5.307; PMC1017081). Strength 3 (pooled segregation analysis across four clinical/population NF1 studies; capped at 3 per abstract-only rule).",
+  "notes": "Full text unavailable, extracted from abstract (PMC1017081 publisher BMJ Publishing Group disallows XML download; pmc-prop-open-access=no, pmc-prop-is-scanned-article=yes; PMC OAI-PMH returns no body; Europe PMC fullTextXML returns HTTP 500; PMC, Europe PMC, and BMJ web/PDF endpoints are gated by reCAPTCHA/Cloudflare; no local PDF in literature/paywalled_pdfs; capped at strength <=3 per abstract-only rule). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:2112607; CrossRef update-to/updated-by: None. J Med Genet 1990 May;27(5):307-310 (DOI:10.1136/jmg.27.5.307; PMC1017081). Strength 3 (pooled segregation analysis across four clinical/population NF1 studies; capped at 3 per abstract-only rule). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative epidemiological population prevalence [0.0003] and birth carrier incidence [0.0004] estimates across four NF1 studies; no Biolink predicate in edge_constraints.yaml v2.2 captures disease prevalence or birth carrier incidence; consistent with accepted C1461/C1463/C1464). Entities: MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease, verified non-obsolete in OLS4 MONDO). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for segregation analysis in OBI 2026-11-03); evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check (2026-12-12): NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (indexed under equivalent CURIEs DOID:0111253 / OMIM:162200 with 13 edges across 72 unique PMIDs; get_nf1_edges() returned 1531 edges with 0 citing PMID:2112607). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (HGNC:7765, date_modified 2023-01-20); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "segregation analysis"
 }
