@@ -18,20 +18,71 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P26450",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P25446",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P48023",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20826",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0036337",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC1615352 HTML (Am J Pathol 2004 Apr;164(4):1471-1479; NCBI PMC XML restricted by publisher). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:15039234. Mice: Nf1+/- (Tyler Jacks allele on C57BL/6.129 backcrossed 13 generations into C57BL/6J). Results section 3 and Figure 3B/C (mean +/- SEM of 5 independent experiments; *P < 0.05 for FasL vs DMSO vehicle within each genotype by Student's paired t-test; 72 h kit-L followed by 16 h FasL). Note panel lettering discrepancy in paper: Results text cites Figure 3B for apoptosis while Figure 3 caption labels the TUNEL bar graph as 'C' and the FACS overlay as 'B'; also Methods/caption specify E13.5 FLMCs while Results text writes 'BMMCs'.",
+  "notes": "Full text read from PMC1615352 HTML (Am J Pathol 2004 Apr;164(4):1471-1479; NCBI PMC XML restricted by publisher). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:15039234. Mice: Nf1+/- (Tyler Jacks allele on C57BL/6.129 backcrossed 13 generations into C57BL/6J). Results section 3 and Figure 3B/C (mean +/- SEM of 5 independent experiments; *P < 0.05 for FasL vs DMSO vehicle within each genotype by Student's paired t-test; 72 h kit-L followed by 16 h FasL). Note panel lettering discrepancy in paper: Results text cites Figure 3B for apoptosis while Figure 3 caption labels the TUNEL bar graph as 'C' and the FACS overlay as 'B'; also Methods/caption specify E13.5 FLMCs while Results text writes 'BMMCs'. | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 — two-locus genetic epistasis rescue [Nf1+/-; Pik3r1-/-] restoring sensitivity to recombinant human FasL-mediated TUNEL apoptosis in E13.5 FLMCs; no Biolink predicate in edge_constraints.yaml v2.2 captures digenic epistasis rescue of cellular apoptosis sensitivity). Entities: NCBIGene:18015 (mouse Nf1), NCBIGene:18708 (mouse Pik3r1 / p85alpha), UniProtKB:P26450 (mouse P85A_MOUSE / p85alpha), UniProtKB:P25446 (mouse Fas / CD95), UniProtKB:P48023 (human FASLG / recombinant human Fas ligand), UniProtKB:P20826 (mouse Kitl / kit-L), GO:0043491 (phosphatidylinositol 3-kinase/protein kinase B signal transduction), GO:0036337 (Fas signaling pathway). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000097 (mast cell), tissue_id=null (UBERON has UBERON:0002107 liver but no fetal liver term, per C2859), genotype_id=null (compound double mutant combining Nf1<tm1Tyj> MGI:1857478 and Pik3r1<tm1Dfr> MGI:2149438, per C1820/C2859), assay_id=OBI:0000916 (flow cytometry assay; OBI has no TUNEL-specific flow cytometry subclass), evidence_type=ECO:0000178 verified. RTX-KG2c: N/A (claim-only digenic epistasis rescue). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26, MP 2026-12-03, ChEBI 258); UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI, via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11 (PMID:15039234 not cited).",
   "organism": "mouse",
   "cell_type": "fetal liver-derived mast cell",
   "tissue": "fetal liver",
   "genotype": "Nf1+/-; p85alpha-/-",
-  "assay": "TUNEL DNA fragmentation flow cytometry assay"
+  "assay": "TUNEL DNA fragmentation flow cytometry assay",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097",
+  "tissue_id": null,
+  "genotype_id": null,
+  "assay_id": "OBI:0000916"
 }
