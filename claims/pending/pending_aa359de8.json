@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -23,6 +34,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "aa359de8",
@@ -36,5 +52,8 @@
     "text": "c.7123G>C",
     "reference_sequence": "CCDS42292.1"
   },
-  "notes": "Present in Supplementary Table 2 (all 7,241 somatic mutations across 100 breast cancer exomes) and excluded from Supplementary Table 4 (likely drivers), consistent with Methods criteria excluding missense variants in recessive cancer genes not previously observed in COSMIC. Per Supplementary Table 1, PD4106a is a Grade III ductal carcinoma (ER+, PR+, HER2+, age 68)."
+  "notes": "Present in Supplementary Table 2 (all 7,241 somatic mutations across 100 breast cancer exomes) and excluded from Supplementary Table 4 (likely drivers), consistent with Methods criteria excluding missense variants in recessive cancer genes not previously observed in COSMIC. Per Supplementary Table 1, PD4106a is a Grade III ductal carcinoma (ER+, PR+, HER2+, age 68). | Grounded by Otto (2026-12-11): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 somatic NF1 missense substitution c.7123G>C / p.D2375H in primary breast cancer PD4106a explicitly NOT classified as a likely driver mutation in Supplementary Table 4; asserting GENE_ASSOCIATED_WITH_CONDITION would overstate an unclassified/non-driver variant, while result_polarity=negative on gene-level CURIEs would falsely contradict the cohort's somatic NF1 driver alterations). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0007254 (breast cancer). Variant normalization: scripts/variant_normalizer.py --claim refused 'c.7123G>C' on 'CCDS42292.1' ('reference sequence CCDS42292.1 is not a RefSeq accession with a version'); Dirk's verbatim text and reference_sequence preserved untouched and normalized fields left empty per nf1-ground-claims step 5c. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0007254 exists (11 edges: 10 biolink:gene_associated_with_condition [9 infores:diseases+infores:rtx-kg2, n_sources=2, 20 PMIDs each; 1 infores:disgenet+infores:rtx-kg2, n_sources=2, 0 PMIDs] and 1 biolink:related_to [infores:semmeddb+infores:rtx-kg2, n_sources=2, 4 PMIDs]; PMID:22722201 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (HGNC:7765, modified 2023-01-20, accessed 2026-12-11); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000310",
+  "assay_id": "OBI:0002118"
 }
