@@ -13,7 +13,28 @@
   "source_date": "2011-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:14580",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P03995",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001106",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -27,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -37,5 +63,9 @@
   "genotype": "PlpCre;Nf1fl/fl",
   "construct": "Plp-Cre-ERT",
   "assay": "transmission electron microscopy and EGFP/GFAP immunofluorescence",
-  "notes": "Full text read from PMC3464476 XML (Cancer Res 2011 Jul 1; epub 2011-05-06). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:21551249. Mouse strain: Nf1 flox/+ on mixed 129/Bl/6 background crossed to tamoxifen-inducible Plp-Cre-ERT (C57Bl6) and CMV-beta-actin loxP-CAT-EGFP reporter. Discussion synthesis of Figure 5 (Remak bundle disruption by EM) and Figure 6C (0% EGFP+/GFAP+ recombination in sciatic nerve and neurofibromas)."
+  "notes": "Full text read from PMC3464476 XML (Cancer Res 2011 Jul 1; epub 2011-05-06). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:21551249. Mouse strain: Nf1 flox/+ on mixed 129/Bl/6 background crossed to tamoxifen-inducible Plp-Cre-ERT (C57Bl6) and CMV-beta-actin loxP-CAT-EGFP reporter. Discussion synthesis of Figure 5 (Remak bundle disruption by EM) and Figure 6C (0% EGFP+/GFAP+ recombination in sciatic nerve and neurofibromas). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7) -- conditional cell-lineage necessity claim (Nf1 loss within GFAP+ non-myelinating Schwann cells is not necessary to induce Remak bundle disruption in PlpCre;Nf1fl/fl mice; result_polarity=negative on Nf1->MP:0001106 would be biologically false since Nf1 loss DOES disrupt Remak bundles here). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1), NCBIGene:14580 (Gfap), UniProtKB:P03995 (GFAP, Mus musculus), MP:0001106 (abnormal Schwann cell morphology). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0002376 (non-myelinating Schwann cell), tissue_id=UBERON:0001021 (nerve), genotype_id=MGI:2176057 (Nf1<tm1Par>), assay_id left null (composite TEM and EGFP/GFAP IF), ECO:0000179 verified. RTX-KG2c PloverDB: NCBIGene:18015 -> MP:0001106 has 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4); EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); UniProtKB (Swiss-Prot Mus musculus); NCBI Gene/Taxonomy & Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002376",
+  "tissue_id": "UBERON:0001021",
+  "genotype_id": "MGI:2176057"
 }

@@ -13,13 +13,30 @@
   "source_date": "2011-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Ratner laboratory (Cincinnati Children's Hospital Medical Center); uses Nf1fl/fl allele and Plp-Cre-ERT mouse line also studied in Mayes et al. 2013 (PMID:24035394) and related to Wu et al. 2008 DhhCre;Nf1fl/fl model (PMID:18242511). Co-submitted companion study by Le et al. 2011 (PMID:21551250) independently confirmed perinatal and adult neurofibroma formation using a distinct Plp-CreERT2 driver."
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "nerve sheath neoplasm",
+    "object_id": "MONDO:0002547"
+  },
   "bel_notation": null,
   "source_quote": "Gross dissections were performed on the neuroaxis of 20 PlpCre;Nf1fl/fl animals. All had tumors associated with peripheral nerves and DRGs (Supplemental Table 1), and cranial-facial nerves.",
   "curation_history": [
@@ -27,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +58,8 @@
   "genotype": "PlpCre;Nf1fl/fl",
   "construct": "Plp-Cre-ERT",
   "assay": "gross neuroaxis dissection",
-  "notes": "Full text read from PMC3464476 XML (Cancer Res 2011 Jul 1; epub 2011-05-06). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:21551249. Mouse strain: Nf1 flox/+ on mixed 129/Bl/6 background crossed to tamoxifen-inducible Plp-Cre-ERT (C57Bl6) and CMV-beta-actin loxP-CAT-EGFP reporter. Results section 4 (Figure 3B, Supplemental Table 1). Representative spinal and peripheral nerve tumors were confirmed histologically as GEM Grade I neurofibromas (Figure 3C)."
+  "notes": "Full text read from PMC3464476 XML (Cancer Res 2011 Jul 1; epub 2011-05-06). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:21551249. Mouse strain: Nf1 flox/+ on mixed 129/Bl/6 background crossed to tamoxifen-inducible Plp-Cre-ERT (C57Bl6) and CMV-beta-actin loxP-CAT-EGFP reporter. Results section 4 (Figure 3B, Supplemental Table 1). Representative spinal and peripheral nerve tumors were confirmed histologically as GEM Grade I neurofibromas (Figure 3C). | Grounded by Otto (2026-12-12): NCBIGene:18015 (Nf1, Mus musculus; human ortholog NCBIGene:4763) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0002547 (nerve sheath neoplasm; 20/20 [100%] adult tamoxifen-treated PlpCre;Nf1fl/fl mice develop peripheral nerve, DRG, and cranial-facial nerve tumors on gross neuroaxis dissection). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0001021 (nerve), genotype_id=MGI:2176057 (Nf1<tm1Par>), assay_id left null (gross neuroaxis dissection), ECO:0000179 verified. RTX-KG2c PloverDB: NCBIGene:18015 -> MONDO:0002547 has 0 direct edges; human ortholog NCBIGene:4763 -> MONDO:0002547 has 48 existing edges (incl. biolink:gene_associated_with_condition, 247 PMIDs; PMID:21551249 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4); EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); UniProtKB (Swiss-Prot Mus musculus); NCBI Gene/Taxonomy & Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001021",
+  "genotype_id": "MGI:2176057"
 }
