@@ -13,12 +13,34 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased hematopoietic precursor cell number",
+    "object_id": "MP:0014400"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0014400",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,10 +50,15 @@
   "evidence_type": "ECO:0000179",
   "source_quote": "Based on cultures established in agar before treatment with the MEK inhibitor, 1,850 LPP-CFCs ± 10 SEM and 260 HPP-CFC ± 40 SEM per well were present in the input Nf1 −/− cells, and 825 LPP-CFC ± 205 SEM and 100 HPP-CFC ± 40 SEM were present in input Nf1 +/+ cells.",
   "knowledge_level": "observation",
-  "notes": "Full text read from NCBI PMC XML (PMC2212307; J Exp Med 1998 Jun 1;187(11):1893-1902). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:9607929. Mouse model: targeted disruption of murine Nf1 exon 31 (neomycin insertion; Jacks allele) on C57Bl/6J background. Fig. 7 legend (4 x 10^4 input c-kit+ bone marrow cells per well isolated from irradiated C57Bl/6J recipients 18-30 weeks after reconstitution with day 13.5 Nf1-/- or Nf1+/+ fetal liver cells).",
+  "notes": "Full text read from NCBI PMC XML (PMC2212307; J Exp Med 1998 Jun 1;187(11):1893-1902). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:9607929. Mouse model: targeted disruption of murine Nf1 exon 31 (neomycin insertion; Jacks allele) on C57Bl/6J background. Fig. 7 legend (4 x 10^4 input c-kit+ bone marrow cells per well isolated from irradiated C57Bl/6J recipients 18-30 weeks after reconstitution with day 13.5 Nf1-/- or Nf1+/+ fetal liver cells). | Grounded by Otto (2026-12-12): triple NCBIGene:18015 (Nf1, Gene) GENE_ASSOCIATED_WITH_CONDITION MP:0014400 (increased hematopoietic precursor cell number, Phenotype; edge_constraints.yaml v2.2 domain/range Gene->Phenotype verified; biolink:gene_associated_with_condition). Elevated input LPP-CFC and HPP-CFC progenitor numbers in c-kit+ bone marrow of irradiated recipients reconstituted with Nf1-/- fetal liver cells. Context: NCBITaxon:10090, CL:0008001 (hematopoietic precursor cell), UBERON:0002371 (bone marrow), MGI:1857478 (Nf1<tm1Tyj>), assay_id=null (no exact OBI term for two-layer agar LPP-CFC/HPP-CFC colony assay); ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0014400. Sources: SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, MP 2026-12-03, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>), RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "mouse",
   "cell_type": "c-kit+ hematopoietic progenitor cell",
   "tissue": "bone marrow",
   "genotype": "Nf1-/-",
-  "assay": "two-layer agar LPP-CFC and HPP-CFC colony-forming assay"
+  "assay": "two-layer agar LPP-CFC and HPP-CFC colony-forming assay",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0008001",
+  "tissue_id": "UBERON:0002371",
+  "genotype_id": "MGI:1857478",
+  "assay_id": null
 }

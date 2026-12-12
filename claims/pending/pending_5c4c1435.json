@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:77954",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,10 +49,15 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "Similarly, addition of the MEK inhibitor to liquid cultures of c-kit+ cells for 48 h before plating in methylcellulose markedly decreased the growth of differentiated cells, differentiated progenitor cells (LPP-CFC), and primitive hematopoietic progenitors (HPP-CFC) as compared with cultures containing the vehicle only. A reduced biochemical and cellular response to the MEK inhibitor was noted in the Nf1 +/+ hematopoietic cells.",
   "knowledge_level": "observation",
-  "notes": "Full text read from NCBI PMC XML (PMC2212307; J Exp Med 1998 Jun 1;187(11):1893-1902). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:9607929. Mouse model: targeted disruption of murine Nf1 exon 31 (neomycin insertion; Jacks allele) on C57Bl/6J background. Results para 6, Fig. 7, and Methods ('Liquid Cultures'). Methods specifies PD 98059 (50 uM) or DMSO vehicle in liquid culture containing 100 ng/ml rmSCF and 50 U/ml rmIL-3 for 48 h (4 x 10^4 c-kit+ cells/well). Note minor terminology discrepancy in paper text: Results para 6 writes 'before plating in methylcellulose' whereas Methods and Fig. 7 legend specify agar cultures for LPP-CFC and HPP-CFC.",
+  "notes": "Full text read from NCBI PMC XML (PMC2212307; J Exp Med 1998 Jun 1;187(11):1893-1902). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:9607929. Mouse model: targeted disruption of murine Nf1 exon 31 (neomycin insertion; Jacks allele) on C57Bl/6J background. Results para 6, Fig. 7, and Methods ('Liquid Cultures'). Methods specifies PD 98059 (50 uM) or DMSO vehicle in liquid culture containing 100 ng/ml rmSCF and 50 U/ml rmIL-3 for 48 h (4 x 10^4 c-kit+ cells/well). Note minor terminology discrepancy in paper text: Results para 6 writes 'before plating in methylcellulose' whereas Methods and Fig. 7 legend specify agar cultures for LPP-CFC and HPP-CFC. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — ex vivo primary progenitor colony growth inhibition by PD-98059 in liquid culture followed by agar colony assay; cellular growth readout is outside BENEFICIAL_IN_MODELS_OF and not a direct pathway enzyme assay, matching accepted C1809). Entities: CHEBI:77954 (PD-98059), NCBIGene:18015 (Nf1), GO:0000165 (MAPK cascade). Context: NCBITaxon:10090, CL:0008001 (hematopoietic precursor cell), UBERON:0002371 (bone marrow), MGI:1857478 (Nf1<tm1Tyj>), assay_id=null (no exact OBI term for liquid culture + agar LPP-CFC/HPP-CFC colony assay); ECO:0000178 verified. RTX-KG2c: 0 edges for CHEBI:77954 -> GO:0000165 (CHEBI:77954 -> human MAP2K1 NCBIGene:5604 has 1 biolink:affects edge, n_sources=2, 20 PMIDs). Sources: SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, MP 2026-12-03, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>), RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "mouse",
   "cell_type": "c-kit+ hematopoietic progenitor cell",
   "tissue": "bone marrow",
   "genotype": "Nf1-/-",
-  "assay": "liquid culture with PD 98059 followed by LPP-CFC and HPP-CFC colony-forming assay"
+  "assay": "liquid culture with PD 98059 followed by LPP-CFC and HPP-CFC colony-forming assay",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0008001",
+  "tissue_id": "UBERON:0002371",
+  "genotype_id": "MGI:1857478",
+  "assay_id": null
 }

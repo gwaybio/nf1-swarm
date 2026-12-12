@@ -13,12 +13,58 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01587",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01586",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20826",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038156",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038109",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,10 +74,15 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "Fig. 3 summarizes the results of three independent experiments examining the number of CFU-GM colonies seen when either anti–GM-CSF or an isotype control antibody was added to cultures containing IL-3 + SCF. These data indicate that the abnormal pattern of CFU-GM colony formation observed in Nf1 −/− Sca1+lin−/dim cells is maintained in the presence of anti–GM-CSF antibody, and therefore we conclude that hypersensitive growth in the presence of IL-3 + SCF is not due to autocrine GM-CSF production by Nf1 −/− cells.",
   "knowledge_level": "observation",
-  "notes": "Full text read from NCBI PMC XML (PMC2212307; J Exp Med 1998 Jun 1;187(11):1893-1902). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:9607929. Mouse model: targeted disruption of murine Nf1 exon 31 (neomycin insertion; Jacks allele) on C57Bl/6J background. Results para 3 and Fig. 3. Neutralizing anti-GM-CSF antibody concentration was previously verified in pilot experiments to completely block CFU-GM colony formation induced by 10 U/ml GM-CSF (maximum stimulating activity; pilot data not shown). Cultures contained varying mIL-3 plus 10 ng/ml SCF.",
+  "notes": "Full text read from NCBI PMC XML (PMC2212307; J Exp Med 1998 Jun 1;187(11):1893-1902). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:9607929. Mouse model: targeted disruption of murine Nf1 exon 31 (neomycin insertion; Jacks allele) on C57Bl/6J background. Results para 3 and Fig. 3. Neutralizing anti-GM-CSF antibody concentration was previously verified in pilot experiments to completely block CFU-GM colony formation induced by 10 U/ml GM-CSF (maximum stimulating activity; pilot data not shown). Cultures contained varying mIL-3 plus 10 ng/ml SCF. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — negative mechanistic control using neutralizing anti-GM-CSF antibody excluding autocrine GM-CSF mediation of IL-3 + SCF CFU-GM colony hypersensitivity; no Biolink predicate fits). Entities: NCBIGene:18015 (Nf1), UniProtKB:Q04690 (neurofibromin), UniProtKB:P01587 (Csf2/GM-CSF), UniProtKB:P01586 (Il3/IL-3), UniProtKB:P20826 (Kitlg/SCF), GO:0038157 (GM-CSF signaling pathway), GO:0038156 (IL-3-mediated signaling pathway), GO:0038109 (Kit signaling pathway). Context: NCBITaxon:10090, CL:0008001 (hematopoietic precursor cell), tissue_id=null (no dedicated fetal liver term in UBERON), MGI:1857478 (Nf1<tm1Tyj>), assay_id=null (no exact OBI term for methylcellulose CFU-GM colony assay); ECO:0000178 verified. RTX-KG2c: 0 edges for NCBIGene:18015 <-> GO:0038157, GO:0038156, or GO:0038109. Sources: SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, MP 2026-12-03, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>), RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "mouse",
   "cell_type": "Sca1+lin-/dim hematopoietic progenitor cell",
   "tissue": "fetal liver",
   "genotype": "Nf1-/-",
-  "assay": "CFU-GM methylcellulose colony-forming assay with neutralizing anti-GM-CSF antibody"
+  "assay": "CFU-GM methylcellulose colony-forming assay with neutralizing anti-GM-CSF antibody",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0008001",
+  "tissue_id": null,
+  "genotype_id": "MGI:1857478",
+  "assay_id": null
 }

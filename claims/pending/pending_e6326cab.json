@@ -13,12 +13,43 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01586",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038156",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,10 +59,15 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "Kinase activity increased significantly in Nf1 −/− cells after exposure to IL-3, SCF, or SCF + IL-3, and persisted above baseline at 60 min.",
   "knowledge_level": "observation",
-  "notes": "Full text read from NCBI PMC XML (PMC2212307; J Exp Med 1998 Jun 1;187(11):1893-1902). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:9607929. Mouse model: targeted disruption of murine Nf1 exon 31 (neomycin insertion; Jacks allele) on C57Bl/6J background. Results para 5 and Fig. 5 (three independent experiments). Split by cytokine stimulus context (IL-3 alone) per DESIGN.md A5. Contrasts with Nf1+/+ c-kit+ cells, which showed a much smaller MAP kinase increase at 5 min and returned to baseline by 60 min, and contrasts with the absence of CFU-GM colony hypersensitivity to IL-3 alone in Fig. 2b.",
+  "notes": "Full text read from NCBI PMC XML (PMC2212307; J Exp Med 1998 Jun 1;187(11):1893-1902). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:9607929. Mouse model: targeted disruption of murine Nf1 exon 31 (neomycin insertion; Jacks allele) on C57Bl/6J background. Results para 5 and Fig. 5 (three independent experiments). Split by cytokine stimulus context (IL-3 alone) per DESIGN.md A5. Contrasts with Nf1+/+ c-kit+ cells, which showed a much smaller MAP kinase increase at 5 min and returned to baseline by 60 min, and contrasts with the absence of CFU-GM colony hypersensitivity to IL-3 alone in Fig. 2b. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — IL-3-stimulated sustained 60-min MAP kinase activation kinetics conditioned on the Nf1-/- background; multi-factor gene x cytokine kinetic persistence not cleanly captured by a single binary Biolink edge, while basal neurofibromin MAPK inhibition is captured on pending_c1ad190b). Entities: NCBIGene:18015 (Nf1), UniProtKB:Q04690 (neurofibromin), UniProtKB:P01586 (Il3/IL-3), GO:0000165 (MAPK cascade), GO:0038156 (IL-3-mediated signaling pathway). Context: NCBITaxon:10090, CL:0008001 (hematopoietic precursor cell), UBERON:0002371 (bone marrow), MGI:1857478 (Nf1<tm1Tyj>), assay_id=null (no exact OBI term for MBP phosphorylation MAP kinase assay); ECO:0000178 verified. RTX-KG2c: 0 edges for UniProtKB:Q04690/NCBIGene:18015 -> GO:0000165 or GO:0038156. Sources: SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, MP 2026-12-03, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>), RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "mouse",
   "cell_type": "c-kit+ hematopoietic progenitor cell",
   "tissue": "bone marrow",
   "genotype": "Nf1-/-",
-  "assay": "myelin basic protein (MBP) phosphorylation MAP kinase assay"
+  "assay": "myelin basic protein (MBP) phosphorylation MAP kinase assay",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0008001",
+  "tissue_id": "UBERON:0002371",
+  "genotype_id": "MGI:1857478",
+  "assay_id": null
 }
