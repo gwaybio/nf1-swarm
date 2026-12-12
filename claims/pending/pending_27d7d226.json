@@ -8,9 +8,26 @@
   "source_date": "2010-07-04",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pleomorphic liposarcoma",
+    "object_id": "MONDO:0020562"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020562",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "Somatic mutations in NF1 occur in 8.3% (reported as 8% in text; 2 of 24 tumors) of human pleomorphic liposarcomas.",
@@ -30,5 +52,6 @@
   "source_quote": "The next most frequently mutated genes observed within specific sarcoma subtypes were PIK3CA, in 18% of myxoid/round cell liposarcomas, TP53 in 17% of pleomorphic liposarcomas (interestingly, the only subtype in which mutations of this gene were found), and NF1 in 10.5% of myxofibrosarcomas and 8% of pleomorphic liposarcomas (Table 2 and Figure 1).",
   "organism": "human",
   "assay": "targeted exon sequencing and mass spectrometry-based genotyping of tumor and matched normal DNA",
-  "notes": "Full text from PMC OA XML (PMC2911503; Nat Genet 2010 Aug;42(8):715-721; Epub 2010-07-04). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:20601955. Results para 2 and Table 1-2 (n = 24 pleomorphic liposarcoma cases; 2 affected tumors: PT176PL with Q369* and PT179PL with Q1336*; text reports 8%, Table 2 reports 8.3%). Split by sarcoma subtype from shared verbatim sentence per DESIGN.md A5."
+  "notes": "Full text from PMC OA XML (PMC2911503; Nat Genet 2010 Aug;42(8):715-721; Epub 2010-07-04). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:20601955. Results para 2 and Table 1-2 (n = 24 pleomorphic liposarcoma cases; 2 affected tumors: PT176PL with Q369* and PT179PL with Q1336*; text reports 8%, Table 2 reports 8.3%). Split by sarcoma subtype from shared verbatim sentence per DESIGN.md A5. | Grounded by Otto (2026-12-12): semantic_triple NCBIGene:4763 (NF1 [HGNC:7765]) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition, exact [Gene]->[Disease] domain/range) MONDO:0020562 (pleomorphic liposarcoma) — somatic NF1 mutations in 8.3% (2/24) of human pleomorphic liposarcomas. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (composite targeted exon sequencing + mass spectrometry genotyping assay; single-CURIE field), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0020562 has 2 biolink:gene_associated_with_condition edges (2 sources each: one with 20 PMIDs including 32132106, 28666118, 18784837, 31892977, 17008869, and a second edge citing PMID:20601955 directly). Sources: SRI Name Resolver (Babel 2026jul22), SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2), EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API (HGNC:7765, accessed 2026-12-12), NCBI Gene & Taxonomy (verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606"
 }

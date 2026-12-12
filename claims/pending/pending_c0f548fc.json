@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020562",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018078",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "Integrated DNA copy-number and sequence profiling of human soft-tissue sarcomas identifies six distinct somatic NF1 point mutations and twelve genomic deletions encompassing the NF1 locus, occurring in both myxofibrosarcoma and pleomorphic liposarcoma.",
@@ -30,5 +56,6 @@
   "source_quote": "We detected six point mutations and twelve genomic deletions encompassing the NF1 locus, occurring in both myxofibrosarcoma and pleomorphic liposarcoma (Table 2 and Figure 1, 2A–B; copy number analysis discussed further below).",
   "organism": "human",
   "assay": "250K SNP array somatic copy number analysis and targeted exon sequencing",
-  "notes": "Full text from PMC OA XML (PMC2911503; Nat Genet 2010 Aug;42(8):715-721; Epub 2010-07-04). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:20601955. Results NF1 paragraph, Table 2, and Figures 1 and 2A-B. Per-subtype breakdown of the 12 NF1 genomic deletions is not separately tabulated in the main text; the 6 distinct point mutations correspond to 7 total mutation events in Table 2 because R304* occurred in two myxofibrosarcomas (PT127MF and PT134MF)."
+  "notes": "Full text from PMC OA XML (PMC2911503; Nat Genet 2010 Aug;42(8):715-721; Epub 2010-07-04). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:20601955. Results NF1 paragraph, Table 2, and Figures 1 and 2A-B. Per-subtype breakdown of the 12 NF1 genomic deletions is not separately tabulated in the main text; the 6 distinct point mutations correspond to 7 total mutation events in Table 2 because R304* occurred in two myxofibrosarcomas (PT127MF and PT134MF). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — multi-subtype integrated copy-number and sequencing summary reporting 6 distinct NF1 point mutations and 12 NF1-locus genomic deletions across both myxofibrosarcoma and pleomorphic liposarcoma without per-subtype deletion breakdown; single-subtype gene-disease edges are carried by pending_34bf17dc and pending_27d7d226). Entities: NCBIGene:4763 (NF1 [HGNC:7765]), MONDO:0019202 (myxofibrosarcoma), MONDO:0020562 (pleomorphic liposarcoma), MONDO:0018078 (soft tissue sarcoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (composite 250K SNP array copy-number analysis + targeted exon sequencing; single-CURIE field), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0019202 has 1 biolink:gene_associated_with_condition edge (2 sources, 20 PMIDs; PMID:20601955 not cited); NCBIGene:4763 -> MONDO:0020562 has 2 biolink:gene_associated_with_condition edges (2 sources each, including 1 edge citing PMID:20601955). NCBIGene:4763 <-> MONDO:0018078 has 0 exact direct edges (45 subtype-expanded edges). Sources: SRI Name Resolver (Babel 2026jul22), SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2), EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API (HGNC:7765, accessed 2026-12-12), NCBI Gene & Taxonomy (verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606"
 }
