@@ -306,3 +306,4 @@
 | Ainsworth 1991 (Am J Hum Genet — rapid nonradioactive PCR detection of NF1-linked pHHH202/RsaI RFLP) | 1681728 | 2 | 2026-12-12 | pending_a5face3a, pending_ed5396b0 |
 | Xu 1991 (Nucleic Acids Res — intragenic Alu polymorphism GXAlu in NF1) | 1906608 | 5 | 2026-12-12 | pending_bd9848b5, pending_fa9b8731, pending_9546bb48, pending_d4a47e9a, pending_f60aac89 |
 | Kayes 1992 (J Med Genet — large de novo chromosome 17 NF1 deletion, abstract-only) | 1359144 | 4 | 2026-12-12 | pending_600436d9, pending_d41f3f8c, pending_da15a164, pending_ad2d0382 |
+| Viskochil 1991 (Mol Cell Biol — OMGP gene embedded within an NF1 intron, abstract-only) | 1899288 | 6 | 2026-12-12 | pending_9e7ce2d1, pending_fe3fd91e, pending_97d0372c, pending_c14b0855, pending_832de39f, pending_b7f66743 |
