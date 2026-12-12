@@ -12,13 +12,39 @@
   "source_date": "2012-01-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021636",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0010277",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0014235",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "semantic_triple": null,
   "bel_notation": null,
   "agent_type": "text_mining_agent",
-  "notes": "Full text from PMC3266387 HTML (Neuro Oncol 2012 Feb;14(2):160-174; Epub 2012 Jan 10). Erratum check on PubMed XML: no ErratumIn on PMID:22234937. Results (Fig. 1A-C). F1(B6X129)-NPcispat n=25 males, 32 females; B6X(B6X129)-NPcispat n=28 males, 30 females. Authors interpret increased F1 incidence as evidence that B6 carries recessive astrocytoma resistance alleles. ECO:0000179 strength 3 (validated NPcis mouse model).",
+  "notes": "Full text from PMC3266387 HTML (Neuro Oncol 2012 Feb;14(2):160-174; Epub 2012 Jan 10). Erratum check on PubMed XML: no ErratumIn on PMID:22234937. Results (Fig. 1A-C). F1(B6X129)-NPcispat n=25 males, 32 females; B6X(B6X129)-NPcispat n=28 males, 30 females. Authors interpret increased F1 incidence as evidence that B6 carries recessive astrocytoma resistance alleles. ECO:0000179 strength 3 (validated NPcis mouse model). | Grounded by Otto (2026-12-12): claim-only (semantic_triple=null, bel_notation=null per DESIGN.md A7; multi-cross comparison of F1(B6X129) and backcross B6X(B6X129) astrocytoma-free survival and incidence relative to parental C57BL/6J and 129S4/SvJae NPcis pat mice). Related nodes (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus; MGI:97306), NCBIGene:22059 (Trp53, Mus musculus; MGI:98834), MONDO:0021636 (astrocytic tumor), MP:0010277 (increased astrocytoma incidence), MP:0014235 (abnormal tumor-free survival time). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001017 (central nervous system), evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py; genotype_id null (compound NPcis alleles MGI:1857478 + MGI:1857263 across F1 and backcross backgrounds); assay_id null (combined histological grading and survival analysis). RTX-KG2c PloverDB check (2026-12-12): 0 direct edges for mouse NCBIGene:18015 (Nf1) or NCBIGene:22059 (Trp53) -> MONDO:0021636 (astrocytic tumor); human orthologs have existing edges (NCBIGene:4763 NF1 -> MONDO:0021636 [28 edges, 236 PMIDs], MONDO:0018177 [9 edges, 77 PMIDs]; NCBIGene:7157 TP53 -> MONDO:0021636 [42 edges, 287 PMIDs]); PMID:22234937 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; UniProtKB (Swiss-Prot); EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, EFO 3.96.0, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Gene & Taxonomy, MGI / MouseMine / Alliance of Genome Resources via scripts/identifier_lookups.py; RTX-KG2c PloverDB checked 2026-12-12.",
   "independence_flags": [
     "F1(B6X129)-NPcispat cohort (n=25 males, 32 females) includes 23 F1 mice previously reported in PMID:15319471"
   ],
@@ -28,11 +54,18 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
   "organism": "mouse",
   "tissue": "brain and spinal cord",
   "genotype": "F1(B6X129)-NPcis pat and B6X(B6X129)-NPcis pat (Nf1-/+; Trp53-/+cis)",
-  "assay": "histological astrocytoma grading (WHO grades II-IV) and survival analysis"
+  "assay": "histological astrocytoma grading (WHO grades II-IV) and survival analysis",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001017"
 }
