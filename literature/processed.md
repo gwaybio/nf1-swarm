@@ -362,3 +362,4 @@
 | Seizinger 1989 (Am J Hum Genet — Flanking markers for the gene causing von Recklinghausen neurofibromatosis (NF1)) | 2491778 | 11 | 2026-12-12 | pending_1c4d4739, pending_c62ccb1c, pending_f4355124, pending_e841bf48, pending_20b5fecd, pending_9b5f3a2d, pending_b0d4ae0c, pending_2e9628ad, pending_cfc178d6, pending_c30baae8, pending_0a535630 |
 | Beroukhim 2007 (Proc Natl Acad Sci U S A — GISTIC glioma CNA methodology; out of scope, no NF1 findings) | 18077431 | 0 | 2026-12-12 | 0 claims |
 | Parsons 2008 (Science — An integrated genomic analysis of human glioblastoma multiforme) | 18772396 | 3 | 2026-12-12 | pending_86813693, pending_a0b944de, pending_ec3e5b85 |
+| Fain 1989 (Am J Hum Genet — pericentric chr17 physical and genetic breakpoints) | 2491785 | 9 | 2026-12-12 | pending_dbd40cff, pending_33f26596, pending_bad4efcc, pending_ce0cd678, pending_5f8ccd11, pending_73acb9bd, pending_9ed33ada, pending_1d173fba, pending_2d9a8c45 |
