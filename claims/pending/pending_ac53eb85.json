@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:852437",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P18963",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "ac53eb85",
@@ -29,13 +55,15 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "Saccharomyces cerevisiae",
+  "organism_id": "NCBITaxon:4932",
   "genotype": "ira1::LEU2 (strain KT27-2D)",
   "construct": "NF1-GRD (residues 1172 to 1538) K1423E in pKP22",
   "assay": "Western blotting (immunoblotting) with an anti-NF1 antibody",
+  "assay_id": "OBI:0000854",
   "variant": {
     "text": "K1423E",
     "reference_sequence": "not stated"
   },
   "source_quote": "Western blotting (immunoblotting) with an anti-NF1 antibody revealed that the levels of K1423Q and K1423E proteins were comparable to that of the wild-type protein (data not shown).",
-  "notes": "Full text read visually from all 7 scanned PMC page images (PMC358429, Mol Cell Biol 1994 Jan;14(1):815-821; PMID:8264648; DOI:10.1128/mcb.14.1.815-821.1994; publisher does not allow XML full-text download; flagged for Archie verification of quotes and Table 1/Figure numbers against page images). Erratum check on PubMed XML (2026-12-12): no ErratumIn or CommentsCorrections. Paper references 2,818-residue NF1 protein (Marchuk et al. 1991, Ref 9) without stating an explicit sequence accession. Pages 816 col 2 - 817 col 1, Results (Complementation of ira1 mutants). Strength 2 because Western blot is data not shown. Directly addresses protein stability hypothesis from Wiesmuller & Wittinghofer 1992 (PMID:1587809, Ref 19; see Discussion p. 819 col 2). Split by variant per DESIGN.md A5."
+  "notes": "Full text read visually from all 7 scanned PMC page images (PMC358429, Mol Cell Biol 1994 Jan;14(1):815-821; PMID:8264648; DOI:10.1128/mcb.14.1.815-821.1994; publisher does not allow XML full-text download; flagged for Archie verification of quotes and Table 1/Figure numbers against page images). Erratum check on PubMed XML (2026-12-12): no ErratumIn or CommentsCorrections. Paper references 2,818-residue NF1 protein (Marchuk et al. 1991, Ref 9) without stating an explicit sequence accession. Pages 816 col 2 - 817 col 1, Results (Complementation of ira1 mutants). Strength 2 because Western blot is data not shown. Directly addresses protein stability hypothesis from Wiesmuller & Wittinghofer 1992 (PMID:1587809, Ref 19; see Discussion p. 819 col 2). Split by variant per DESIGN.md A5. | Grounded by Otto on 2026-12-12 (claim-only: semantic_triple=null — mutant-specific protein stability/expression level finding (NF1-GRD K1423E steady-state protein level comparable to wild type in yeast ira1 cells); no protein-expression-level predicate in edge_constraints.yaml and no ProteinVariant CURIE). Entities: UniProtKB:P21359 (Neurofibromin), NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:852437 (S. cerevisiae IRA1), UniProtKB:P18963 (IRA1). Context: organism_id=NCBITaxon:4932 (Saccharomyces cerevisiae); assay_id=OBI:0000854 (western blot assay); genotype_id left null (yeast genotype; MGI is mouse-only). Variant normalization: refused by variant_normalizer.py because reference_sequence is 'not stated' (protein-level substitution on 2,818-aa NF1 without stated RefSeq accession). RTX-KG2c check: UniProtKB:P21359 -> UniProtKB:P18963 (and NCBIGene:4763 -> NCBIGene:852437) has 0 existing edges. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (ECO 2026-07-10, OBI 2026-11-03); HGNC REST API, UniProtKB REST API, NCBI Gene & Taxonomy E-utilities (via identifier_lookups.py), RTX-KG2c PloverDB (accessed 2026-12-12)."
 }
