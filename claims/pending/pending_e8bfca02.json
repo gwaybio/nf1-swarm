@@ -13,12 +13,34 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -33,5 +55,7 @@
   "knowledge_level": "observation",
   "assay": "FACS-sorted AML blast TaqMan qRT-PCR for NF1 mRNA normalized to PGK1",
   "source_quote": "Interestingly, this analysis disclosed three AML cases with heterozygous NF1 deletions (including case # 7) and three AML cases without NF1 deletions with absent NF1 expression and thus complete loss of NF1 activity (in addition to cases with low relative NF1 expression), and further, reduced mean NF1 expression in the remaining AML cases with heterozygous NF1 deletion (N=7) compared with all AML cases without NF1 deletion (N=77; delta CT mean NF1-PGK1 of 6.3 versus 5.0 in heterozygously deleted NF1 versus undeleted NF1 blasts, p<0.001).",
-  "notes": "Full text read from PMC XML (PMC2921448 / NIHMS210184; Clin Cancer Res 2010 Aug 15;16(16):4135-4147). Erratum check on PubMed XML (CommentsCorrections): 1 CommentOn entry (PMID:20587590), no ErratumIn or RetractionIn. Results (Detection of microdeletions spanning the NF1 tumor suppressor gene on 17q in AML; Fig. 2A, Table 2). The 6 cases with absent NF1 mRNA expression were #7, #59, #87 (1N NF1 deletion) and #9, #73, #110 (2N NF1, no deletion), demonstrating that complete loss of NF1 expression in adult AML occurs both with and without 17q copy-number loss."
+  "notes": "Full text read from PMC XML (PMC2921448 / NIHMS210184; Clin Cancer Res 2010 Aug 15;16(16):4135-4147). Erratum check on PubMed XML (CommentsCorrections): 1 CommentOn entry (PMID:20587590), no ErratumIn or RetractionIn. Results (Detection of microdeletions spanning the NF1 tumor suppressor gene on 17q in AML; Fig. 2A, Table 2). The 6 cases with absent NF1 mRNA expression were #7, #59, #87 (1N NF1 deletion) and #9, #73, #110 (2N NF1, no deletion), demonstrating that complete loss of NF1 expression in adult AML occurs both with and without 17q copy-number loss. | Grounded by Otto (2026-12-11): NCBIGene:4763 (NF1, HGNC:7765; Gene) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0018874 (acute myeloid leukemia; Disease) — complete absence of NF1 mRNA expression in 6 adult AML cases (3 with heterozygous NF1 deletion, 3 without deletion; domain/range Gene -> Disease verified against edge_constraints.yaml v2.2). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay); cell_type_id left null (no CL term for neoplastic AML blast); evidence_type=ECO:0000180. RTX-KG2c: NCBIGene:4763 -> MONDO:0018874 has 3 existing edges (2 biolink:gene_associated_with_condition [n_sources=2; 20 PMIDs incl. 36951163, 36010971, 34301788, 37147424; and n_sources=2, 1 PMID: 15988004] and 1 biolink:related_to [n_sources=2, 5 PMIDs incl. 19727076, 23077663]); PMID:20505189 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4); HGNC REST API (2026-12-11); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000911"
 }

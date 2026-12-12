@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -34,5 +55,7 @@
   "knowledge_level": "observation",
   "assay": "7-day cytokine-supplemented methylcellulose colony formation assay with escalating rapamycin (0-100 nM)",
   "source_quote": "Furthermore, cells from all informative NF1 null cases or 1N NF1 cases with retained NF1 expression and, to a lesser degree, cells from the 2 informative NF1 non-aberrant cases displayed sensitivity to low dose rapamycin ex vivo.",
-  "notes": "Full text read from PMC XML (PMC2921448 / NIHMS210184; Clin Cancer Res 2010 Aug 15;16(16):4135-4147). Erratum check on PubMed XML (CommentsCorrections): 1 CommentOn entry (PMID:20587590), no ErratumIn or RetractionIn. Results (Ex vivo colony formation of NF1 null AML-derived CD34+/CD38- cells is inhibited by rapamycin; Fig. 4B) and Discussion. Contrasts with 24-hour bulk blast apoptosis assays (Fig. 4A), in which heterozygous 1N NF1-expressed blasts were resistant to rapamycin-induced apoptosis, whereas their CD34+/CD38- progenitors (3 informative cases out of 4 tested) were growth-inhibited by 0-100 nM rapamycin over 7 days. Strength 2 (ex vivo assay, n=3 informative 1N cases and n=2 informative non-aberrant cases)."
+  "notes": "Full text read from PMC XML (PMC2921448 / NIHMS210184; Clin Cancer Res 2010 Aug 15;16(16):4135-4147). Erratum check on PubMed XML (CommentsCorrections): 1 CommentOn entry (PMID:20587590), no ErratumIn or RetractionIn. Results (Ex vivo colony formation of NF1 null AML-derived CD34+/CD38- cells is inhibited by rapamycin; Fig. 4B) and Discussion. Contrasts with 24-hour bulk blast apoptosis assays (Fig. 4A), in which heterozygous 1N NF1-expressed blasts were resistant to rapamycin-induced apoptosis, whereas their CD34+/CD38- progenitors (3 informative cases out of 4 tested) were growth-inhibited by 0-100 nM rapamycin over 7 days. Strength 2 (ex vivo assay, n=3 informative 1N cases and n=2 informative non-aberrant cases). | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null per DESIGN.md A7 — comparative genotype-stratified ex vivo methylcellulose colony inhibition by low-dose rapamycin across 1N NF1-deleted and NF1 non-aberrant CD34+/CD38- AML bone marrow cells [ECO:0000178]; neither TREATS nor BENEFICIAL_IN_MODELS_OF applies to ex vivo colony assays). Entities: CHEBI:9168 (sirolimus/rapamycin), NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018874 (acute myeloid leukemia). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002371 (bone marrow); cell_type_id left null (no CL term for neoplastic CD34+/CD38- leukemia-initiating cell); assay_id left null (no OBI term for methylcellulose colony formation assay); evidence_type=ECO:0000178. RTX-KG2c: CHEBI:9168 -> MONDO:0018874 has 1 existing edge (biolink:treats_or_applied_or_studied_to_treat, n_sources=2, 18 PMIDs incl. 19458359, 19892307, 25823922, 31537694); PMID:20505189 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4); HGNC REST API (2026-12-11); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002371"
 }

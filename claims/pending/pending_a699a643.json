@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -33,5 +54,7 @@
   "knowledge_level": "observation",
   "assay": "24-hour 20 nM rapamycin treatment with annexin V/PI flow cytometry apoptosis assay",
   "source_quote": "Blasts with preserved NF1 expression independent of NF1 copy number status did not undergo rapamycin-induced apoptosis in agreement with prior observations (40).",
-  "notes": "Full text read from PMC XML (PMC2921448 / NIHMS210184; Clin Cancer Res 2010 Aug 15;16(16):4135-4147). Erratum check on PubMed XML (CommentsCorrections): 1 CommentOn entry (PMID:20587590), no ErratumIn or RetractionIn. Discussion and Fig. 4A. Negative drug-response finding across n=18 primary adult AML blast samples with preserved NF1 mRNA expression (12 NF1-WT 2N + 6 heterozygous NF1-deleted 1N) treated with 20 nM rapamycin for 24 h."
+  "notes": "Full text read from PMC XML (PMC2921448 / NIHMS210184; Clin Cancer Res 2010 Aug 15;16(16):4135-4147). Erratum check on PubMed XML (CommentsCorrections): 1 CommentOn entry (PMID:20587590), no ErratumIn or RetractionIn. Discussion and Fig. 4A. Negative drug-response finding across n=18 primary adult AML blast samples with preserved NF1 mRNA expression (12 NF1-WT 2N + 6 heterozygous NF1-deleted 1N) treated with 20 nM rapamycin for 24 h. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null per DESIGN.md A7 — negative ex vivo drug-response finding specific to NF1-expressing adult AML blasts [2N or 1N] showing resistance to overnight rapamycin-induced apoptosis [ECO:0000178]; neither TREATS nor BENEFICIAL_IN_MODELS_OF applies to ex vivo cell-culture assays, and a disease-level negative triple would falsely contradict NF1-null AML blast sensitivity in pending_1f3861f6). Entities: CHEBI:9168 (sirolimus/rapamycin), NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018874 (acute myeloid leukemia). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000916 (flow cytometry assay); cell_type_id left null (no CL term for neoplastic AML blast); evidence_type=ECO:0000178. RTX-KG2c: CHEBI:9168 -> MONDO:0018874 has 1 existing edge (biolink:treats_or_applied_or_studied_to_treat, n_sources=2, 18 PMIDs incl. 19458359, 19892307, 25823922, 31537694); PMID:20505189 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt 4.4.4); HGNC REST API (2026-12-11); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000916"
 }
