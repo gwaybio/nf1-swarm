@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "Conventional gel electrophoresis screening of peripheral blood DNA from 125 unrelated neurofibromatosis type 1 patients detected no anomalous restriction fragments at the NF1 locus.",
@@ -31,5 +47,8 @@
   "organism": "human",
   "tissue": "peripheral blood",
   "assay": "conventional agarose gel electrophoresis and Southern blot hybridization of EcoRI, HindIII, PvuII, PstI, BglII, and TaqI-digested peripheral blood DNA with probes 17L1A, NF1c2, pEH1, pDV1.9, PRC 9.4 (EVI2), 2B/B35I, and 1F10",
-  "notes": "Full text read from PMC1017276 scanned page PNGs (J Med Genet 1990 Dec;27(12):738-741; NCBI PMC XML full text restricted by publisher; PMC PDF behind PoW gate; 4 full-page scanned PNGs served directly on PMC HTML); flagged for Archie verification of quotes and numbers against scanned page images. PubMed XML erratum check: no ErratumIn / 0 CommentsCorrections on PMID:2127432. Patients and methods (p. 738 col 2 - p. 739 col 2) and Results (p. 739 col 2): cohort of 125 unrelated NF1 patients meeting NIH diagnostic criteria (45 new mutations), screened for smaller-scale deletions/rearrangements with six restriction enzymes and seven NF1-region probes."
+  "notes": "Full text read from PMC1017276 scanned page PNGs (J Med Genet 1990 Dec;27(12):738-741; NCBI PMC XML full text restricted by publisher; PMC PDF behind PoW gate; 4 full-page scanned PNGs served directly on PMC HTML); flagged for Archie verification of quotes and numbers against scanned page images. PubMed XML erratum check: no ErratumIn / 0 CommentsCorrections on PMID:2127432. Patients and methods (p. 738 col 2 - p. 739 col 2) and Results (p. 739 col 2): cohort of 125 unrelated NF1 patients meeting NIH diagnostic criteria (45 new mutations), screened for smaller-scale deletions/rearrangements with six restriction enzymes and seven NF1-region probes. | Grounded by Otto (2026-12-12): claim-only (semantic_triple=null per DESIGN.md A7) — null cohort screening finding reporting no anomalous restriction fragments at the NF1 locus by conventional gel electrophoresis / Southern blot across 125 unrelated NF1 patients; no Biolink predicate in edge_constraints.yaml v2.2 captures absence of Southern-blot restriction-fragment anomalies. Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000178 (blood, closest UBERON term for 'peripheral blood'); assay_id=OBI:0000892 (Southern blot assay); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB checked 2026-12-12: 0 direct edges for NCBIGene:4763 -> MONDO:0018975 (separate Babel clique from OMIM:162200; under OMIM:162200 clique, NCBIGene:4763 -> OMIM:162200 has 13 edges including biolink:gene_associated_with_condition, none citing PMID:2127432). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-12); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178",
+  "assay_id": "OBI:0000892"
 }

@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "In the NF1 patient with the 90 kb deletion, probes 17L1A (proximal HTF island) and H1BEOJ are not deleted and distal probe 1F10 (distal to the second HTF island) does not detect the altered 200 kb fragment, mapping the deletion completely within the interval bounded by the two NF1-region HTF islands and excluding the region between 17L1A and H1BEOJ.",
@@ -31,5 +47,8 @@
   "organism": "human",
   "tissue": "peripheral blood",
   "assay": "pulsed-field gel electrophoresis (CHEF) and Southern blot hybridization of NotI- and SacII-digested peripheral blood DNA with probes 17L1A, H1BEOJ, and 1F10",
-  "notes": "Full text read from PMC1017276 scanned page PNGs (J Med Genet 1990 Dec;27(12):738-741; NCBI PMC XML full text restricted by publisher; PMC PDF behind PoW gate; 4 full-page scanned PNGs served directly on PMC HTML); flagged for Archie verification of quotes and numbers against scanned page images. PubMed XML erratum check: no ErratumIn / 0 CommentsCorrections on PMID:2127432. Results (p. 740 col 1) and Discussion (p. 740 col 2, Fig. 1): single-patient deletion boundary mapping (strength 2). In Results (p. 740 col 1), probe 1F10 detected a normal 90 kb NotI fragment in the proband and her children rather than the 200 kb variant band (note typographical variant 'IF10' once on p. 740 col 1)."
+  "notes": "Full text read from PMC1017276 scanned page PNGs (J Med Genet 1990 Dec;27(12):738-741; NCBI PMC XML full text restricted by publisher; PMC PDF behind PoW gate; 4 full-page scanned PNGs served directly on PMC HTML); flagged for Archie verification of quotes and numbers against scanned page images. PubMed XML erratum check: no ErratumIn / 0 CommentsCorrections on PMID:2127432. Results (p. 740 col 1) and Discussion (p. 740 col 2, Fig. 1): single-patient deletion boundary mapping (strength 2). In Results (p. 740 col 1), probe 1F10 detected a normal 90 kb NotI fragment in the proband and her children rather than the 200 kb variant band (note typographical variant 'IF10' once on p. 740 col 1). | Grounded by Otto (2026-12-12): claim-only (semantic_triple=null per DESIGN.md A7) — single-patient physical deletion-boundary mapping relative to anonymous NF1-region probes (17L1A, H1BEOJ, 1F10) and HTF islands; no Biolink predicate in edge_constraints.yaml v2.2 captures physical marker deletion-boundary localization and anonymous probes have no canonical gene/entity CURIEs. Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000178 (blood, closest UBERON term for 'peripheral blood'); assay_id=OBI:0000892 (Southern blot assay); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB checked 2026-12-12: 0 direct edges for NCBIGene:4763 -> MONDO:0018975 (separate Babel clique from OMIM:162200; under OMIM:162200 clique, NCBIGene:4763 -> OMIM:162200 has 13 edges including biolink:gene_associated_with_condition, none citing PMID:2127432). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API (accessed 2026-12-12); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178",
+  "assay_id": "OBI:0000892"
 }
