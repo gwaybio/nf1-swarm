@@ -13,25 +13,44 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "cohort: Tumour Sequencing Project (TSP) human lung adenocarcinoma collection (n=188 resequenced; n=383 SNP array overlapping Weir et al. 2007 PMID:17982442)"
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "claim_text": "Among human primary lung adenocarcinomas with somatic NF1 mutations, three tumours each harboured two NF1 mutations (cis or trans phasing undetermined), suggesting potential biallelic NF1 inactivation in those three patients.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "assay": "PCR amplification and bidirectional Sanger sequencing of coding exons and splice sites of 623 candidate cancer genes with orthogonal somatic mutation validation",
+  "assay_id": "OBI:0000626",
   "source_quote": "Three tumours harboured two mutations each, although it is not known whether these mutations are in cis or in trans. This suggests potential bi-allelic inactivation of NF1 in these three patients.",
-  "notes": "Full text read from PMC XML (PMC2694412 / NIHMS106788 author manuscript; Nature 2008 Oct 23;455(7216):1069-1075). Erratum check on PubMed XML: no ErratumIn. Results (Bona fide and putative tumour suppressor genes): 3 of the 13 NF1-mutated tumours (from 188 sequenced primary lung adenocarcinomas) carried two somatic NF1 mutations each; allelic phasing (cis vs trans) was not determined. Strength set to 2 for small subgroup count (n=3) and unconfirmed biallelic phase."
+  "notes": "Full text read from PMC XML (PMC2694412 / NIHMS106788 author manuscript; Nature 2008 Oct 23;455(7216):1069-1075). Erratum check on PubMed XML: no ErratumIn. Results (Bona fide and putative tumour suppressor genes): 3 of the 13 NF1-mutated tumours (from 188 sequenced primary lung adenocarcinomas) carried two somatic NF1 mutations each; allelic phasing (cis vs trans) was not determined. Strength set to 2 for small subgroup count (n=3) and unconfirmed biallelic phase. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null — subgroup observation of allelic multiplicity [two somatic NF1 mutations per tumour with undetermined cis/trans phase, suggesting potential biallelic inactivation] among NF1-mutated lung adenocarcinomas; no Biolink predicate in edge_constraints.yaml v2.2 encodes double-hit/biallelic phasing; DESIGN.md A7). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0005061 (lung adenocarcinoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002048 (lung), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0005061 exists (1 biolink:gene_associated_with_condition edge, n_sources=2 [infores:diseases, infores:rtx-kg2], 20 PMIDs). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }

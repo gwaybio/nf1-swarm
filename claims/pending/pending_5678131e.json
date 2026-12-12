@@ -13,25 +13,54 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "cohort: Tumour Sequencing Project (TSP) human lung adenocarcinoma collection (n=188 resequenced; n=383 SNP array overlapping Weir et al. 2007 PMID:17982442)"
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "claim_text": "In 188 sequenced human primary lung adenocarcinomas, 289 somatic mutations were identified across 56 MAPK pathway genes—including NF1, KRAS, and EGF, FGF, and NTRK receptor family members—with 132 tumours harbouring at least one MAPK pathway mutation.",
   "claim_type": "genetic_association",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "assay": "PCR amplification and bidirectional Sanger sequencing of coding exons and splice sites of 623 candidate cancer genes mapped to KEGG pathways",
+  "assay_id": "OBI:0000626",
   "source_quote": "In the MAPK pathway we found 289 mutations in 56 genes, including members of EGF, FGF and NTRK receptor families, and KRAS and NF1 (Fig. 6). Notably, 132 of the 188 tumours sequenced have at least one mutation in the MAPK pathway, underscoring its pivotal role in lung cancer.",
-  "notes": "Full text read from PMC XML (PMC2694412 / NIHMS106788 author manuscript; Nature 2008 Oct 23;455(7216):1069-1075). Erratum check on PubMed XML: no ErratumIn. Results (Integrated analysis of significantly mutated pathways; Fig. 6; Supplementary Tables 11-13). Pathway-level somatic mutation burden across 188 human primary lung adenocarcinomas placing somatic NF1 mutations within the MAPK signalling pathway."
+  "notes": "Full text read from PMC XML (PMC2694412 / NIHMS106788 author manuscript; Nature 2008 Oct 23;455(7216):1069-1075). Erratum check on PubMed XML: no ErratumIn. Results (Integrated analysis of significantly mutated pathways; Fig. 6; Supplementary Tables 11-13). Pathway-level somatic mutation burden across 188 human primary lung adenocarcinomas placing somatic NF1 mutations within the MAPK signalling pathway. | Grounded by Otto on 2026-12-11: claim-only (semantic_triple=null — multi-gene pathway-level somatic mutation burden across 56 MAPK pathway genes in 132/188 lung adenocarcinomas; no Biolink predicate in edge_constraints.yaml v2.2 encodes Pathway -> Disease mutation burden [GENE_ASSOCIATED_WITH_CONDITION domain is Gene/Mutation only]; DESIGN.md A7). Entities: GO:0000165 (MAPK cascade, canonical SRI NN biolink:Pathway used across nf1-swarm; paper maps to KEGG hsa04010 MAPK signaling pathway, cf. Reactome REACT:R-HSA-5683057), NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:3845 (KRAS, HGNC:6407), MONDO:0005061 (lung adenocarcinoma). Generic receptor gene families (EGF, FGF, NTRK receptor families) have no single gene CURIE and are omitted from related_nodes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002048 (lung), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0005061 (1 biolink:gene_associated_with_condition edge, n_sources=2, 20 PMIDs), NCBIGene:3845 -> MONDO:0005061 (17 edges incl. 6 biolink:gene_associated_with_condition edges across infores:diseases/ncit/disgenet/rtx-kg2), NCBIGene:4763 -> GO:0000165 (2 edges: biolink:related_to, biolink:has_participant; 0 PMIDs). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }

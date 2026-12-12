@@ -13,25 +13,50 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "lung adenocarcinoma",
+    "object_id": "MONDO:0005061"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "cohort: Tumour Sequencing Project (TSP) human lung adenocarcinoma collection (n=188 resequenced; n=383 SNP array overlapping Weir et al. 2007 PMID:17982442)"
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "claim_text": "SNP array copy-number analysis of human primary lung adenocarcinomas identified homozygous deletion of NF1 in one tumour.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "assay": "Affymetrix 250K StyI SNP array copy-number analysis",
+  "assay_id": "OBI:0000537",
   "source_quote": "Conversely, we found NF1 to be homozygously deleted in one tumour (Supplementary Fig. 4).",
-  "notes": "Full text read from PMC XML (PMC2694412 / NIHMS106788 author manuscript; Nature 2008 Oct 23;455(7216):1069-1075). Erratum check on PubMed XML: no ErratumIn. Results (Integration with copy number and gene expression data; Supplementary Fig. 4). SNP array analysis covered n=383 Tumour Sequencing Project primary lung adenocarcinomas (including all 188 resequenced tumours; citing Weir et al. 2007 PMID:17982442). Strength set to 2 for single-tumour observation (n=1)."
+  "notes": "Full text read from PMC XML (PMC2694412 / NIHMS106788 author manuscript; Nature 2008 Oct 23;455(7216):1069-1075). Erratum check on PubMed XML: no ErratumIn. Results (Integration with copy number and gene expression data; Supplementary Fig. 4). SNP array analysis covered n=383 Tumour Sequencing Project primary lung adenocarcinomas (including all 188 resequenced tumours; citing Weir et al. 2007 PMID:17982442). Strength set to 2 for single-tumour observation (n=1). | Grounded by Otto on 2026-12-11: triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0005061 (lung adenocarcinoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002048 (lung), assay_id=OBI:0000537 (copy number variation profiling assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0005061 exists (1 biolink:gene_associated_with_condition edge, n_sources=2 [infores:diseases, infores:rtx-kg2], 20 PMIDs including PMID:33868231, PMID:28666118, PMID:29449895, PMID:32361787, PMID:31417310; PMID:18948947 not listed among the 20). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11."
 }
