@@ -12,12 +12,38 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:14083",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P34152",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -33,5 +59,8 @@
   "construct": "GST-NF1-CD (aa 2205-2785)",
   "assay": "GST pull-down assay on MEF cell extracts and Western blotting",
   "source_quote": "The pull-down assay showed binding of GST-NF1-CD with endogenous FAK protein in FAK+/+ MEF cells, but not in FAK−/− MEF cells (Figure 4D). Thus, C-terminal domain of NF1 specifically interacts with endogenous FAK.",
-  "notes": "Full text PMC2783617 (Results: C-terminal domain of neurofibromin directly interacts with FAK in Vitro, Figure 4D). FAK-/- MEF extracts served as negative specificity control. Erratum check done: no ErratumIn on PMID:19479903."
+  "notes": "Full text PMC2783617 (Results: C-terminal domain of neurofibromin directly interacts with FAK in Vitro, Figure 4D). FAK-/- MEF extracts served as negative specificity control. Erratum check done: no ErratumIn on PMID:19479903. | Grounded by Otto (2026-12-11): claim-only (semantic_triple=null per DESIGN.md A7 — domain-specific protein-protein pull-down of endogenous mouse FAK by recombinant human GST-NF1-CD [aa 2205-2785]; edge_constraints.yaml v2.2 has no Protein->Protein physical interaction predicate). Entities: NCBIGene:4763 (human NF1, HGNC:7765; GST-NF1-CD construct), UniProtKB:P21359 (NF1_HUMAN neurofibromin), NCBIGene:14083 (mouse Ptk2; endogenous MEF FAK), UniProtKB:P34152 (FAK1_MOUSE focal adhesion kinase 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:2000042 (embryonic fibroblast), genotype_id=null (wild-type FAK+/+, no mutant MGI allele), assay_id=OBI:0000288 (protein-protein interaction detection assay), evidence_type=ECO:0000181. RTX-KG2c PloverDB: 0 edges between NCBIGene:4763 (NF1) and NCBIGene:5747 (PTK2/FAK) in either direction (108 biolink:interacts_with edges for NF1, none to PTK2/FAK and none citing PMID:19479903); 0 edges between UniProtKB:P21359 and UniProtKB:Q05397; 0 edges between mouse NCBIGene:18015 and NCBIGene:14083. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), NCBI Gene & NCBI Taxonomy (verified via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:2000042",
+  "assay_id": "OBI:0000288"
 }
