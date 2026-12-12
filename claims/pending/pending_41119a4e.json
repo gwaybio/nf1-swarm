@@ -18,16 +18,48 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6716",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:59826",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C3887662",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "notes": "Full text from PMC549555 XML (BMC Cancer 2005;5:16; Results para 3, Tables 1-2). Erratum check on PubMed XML (PMID:15703081): no ErratumIn. Captures the specific anatomical finding of intraspinal tumor growth in addition to neurofibromas in 1 of the 2 Depot-Clinovir cases from the 59-patient survey. Single-patient retrospective self-report; strength 2."
+  "notes": "Full text from PMC549555 XML (BMC Cancer 2005;5:16; Results para 3, Tables 1-2). Erratum check on PubMed XML (PMID:15703081): no ErratumIn. Captures the specific anatomical finding of intraspinal tumor growth in addition to neurofibromas in 1 of the 2 Depot-Clinovir cases from the 59-patient survey. Single-patient retrospective self-report; strength 2. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null — single-patient [n=1] retrospective self-report of strong growth/exacerbation of two tumor categories [neurofibromas and intraspinal tumors — multi-object] immediately after starting Depot-Clinovir; no Biolink predicate in edge_constraints.yaml v2.2 encodes tumor-growth exacerbation [HAS_ADVERSE_EVENT would misrepresent exacerbation of pre-existing NF1 tumors as de novo drug-induced neoplasms]; DESIGN.md A7). Entities: CHEBI:6716 (medroxyprogesterone acetate, canonical SRI NN / ChEBI 258 [Babel displays label 'medroxyprogesterone' for CHEBI:6716, eq PUBCHEM.COMPOUND:6279, CHEMBL717, DRUGBANK:DB00603, MESH:D017258]; PubChem CID 6279 confirms brand synonyms Clinovir/Depo-clinovir = medroxyprogesterone acetate; note paper Results/Table 2 erroneously state 'and 200 mg norethisterone enanthate' [CHEBI:34894] whereas Background says 'or'), CHEBI:59826 (progestin / synthetic progestogen, canonical SRI NN / ChEBI 258), MONDO:0016755 (neurofibroma), UMLS:C3887662 (Intraspinal Neoplasm, canonical SRI NN biolink:Disease, eq NCIT:C3382 'A benign or malignant neoplasm that occurs within the spinal canal' — preferred over MONDO:0021234 spinal cord neoplasm because NF1 intraspinal tumors are typically extramedullary spinal canal neoplasms), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 edges between CHEBI:6716/CHEBI:59826 and MONDO:0016755/HP:0001067/UMLS:C3887662/MONDO:0021234/MONDO:0018975/DOID:0111253. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, NCIT 26.02d, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); PubChem REST API (CID 6279 checked 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606"
 }
