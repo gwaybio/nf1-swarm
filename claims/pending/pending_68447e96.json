@@ -18,13 +18,49 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001330",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002182",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0005404",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0010047",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,6 +68,9 @@
   "genotype": "Nf1+/-GFAPCKO (C57BL/6)",
   "tissue": "pre-chiasmatic optic nerve",
   "assay": "transmission electron microscopy and toluidine blue mosaic imaging",
-  "notes": "Full text read from PMC2926211 (Results; Fig. 1V-W, Supplementary Fig. 1). Erratum check: no ErratumIn on PMID:20600672.",
-  "cell_type": "astrocyte"
+  "notes": "Full text read from PMC2926211 (Results; Fig. 1V-W, Supplementary Fig. 1). Erratum check: no ErratumIn on PMID:20600672. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, DESIGN.md A7 — multi-feature ultrastructural pathology combining hypercellular neoplastic astrocyte tumor nests, loss of glial-axonal orientation, focal axon bundle disruption, axonal swelling/voids, and lamellar spheroid arrays; no single binary triple captures all ultrastructural features). Entities: NCBIGene:18015 (Nf1, Mus musculus), MONDO:0016167 (optic pathway glioma), MP:0001330 (abnormal optic nerve morphology), MP:0002182 (abnormal astrocyte morphology), MP:0005404 (abnormal axon morphology), MP:0010047 (axonal spheroids). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000127 (astrocyte), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py; genotype_id left null (3-allele compound Nf1+/-GFAPCKO: MGI:2176057 + MGI:1857444 + MGI:2656248); assay_id left null (composite TEM + toluidine blue mosaic imaging; no general TEM term in OBI via OLS4). RTX-KG2c check: 0 direct edges for NCBIGene:18015 -> MONDO:0016167, MP:0001330, MP:0002182, or MP:0005404 (human ortholog NCBIGene:4763 -> MONDO:0016167 has 3 biolink:gene_associated_with_condition edges, n_sources=2 each). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Gene & Taxonomy, Alliance of Genome Resources (via identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "cell_type": "astrocyte",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000127",
+  "tissue_id": "UBERON:0000941"
 }

@@ -18,13 +18,40 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased retina ganglion cell number",
+    "object_id": "MP:0006309"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0006309",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,6 +59,9 @@
   "genotype": "Nf1+/-GFAPCKO (C57BL/6)",
   "tissue": "retina",
   "assay": "retrograde FluoroGold labeling and mosaic confocal microscopy",
-  "notes": "Full text read from PMC2926211 (Results: RGC loss in Nf1+/-GFAPCKO Mice; Fig. 6, Fig. 7, Table 1). Table 1 mean ± SD RGC densities (neurons/mm2, *P < 0.05 vs WT): Nf1+/-GFAPCKO central 3500 ± 338 vs WT 5225 ± 156, middle 3000 ± 192 vs WT 4350 ± 82, peripheral 1400 ± 129 vs WT 2400 ± 189; Discussion summarizes this as a 36% reduction in total RGC neurons. Note minor internal sample-size discrepancy: Methods and Table 1 state n = 6 retinal flat-mounts/mouse/group, whereas Fig. 7 caption states n = 4. Erratum check: no ErratumIn on PMID:20600672.",
-  "cell_type": "retinal ganglion cell"
+  "notes": "Full text read from PMC2926211 (Results: RGC loss in Nf1+/-GFAPCKO Mice; Fig. 6, Fig. 7, Table 1). Table 1 mean ± SD RGC densities (neurons/mm2, *P < 0.05 vs WT): Nf1+/-GFAPCKO central 3500 ± 338 vs WT 5225 ± 156, middle 3000 ± 192 vs WT 4350 ± 82, peripheral 1400 ± 129 vs WT 2400 ± 189; Discussion summarizes this as a 36% reduction in total RGC neurons. Note minor internal sample-size discrepancy: Methods and Table 1 state n = 6 retinal flat-mounts/mouse/group, whereas Fig. 7 caption states n = 4. Erratum check: no ErratumIn on PMID:20600672. | Grounded by Otto (2026-12-12): NCBIGene:18015 (Nf1, Mus musculus; human ortholog NCBIGene:4763 HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MP:0006309 (decreased retina ganglion cell number; biolink:gene_associated_with_condition, edge_constraints.yaml v2.2; Gene -> Phenotype domain/range verified) in 9-month-old Nf1+/-GFAPCKO mice with optic glioma (MONDO:0016167). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000740 (retinal ganglion cell), tissue_id=UBERON:0000966 (retina), evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py; genotype_id left null (3-allele compound Nf1+/-GFAPCKO: MGI:2176057 + MGI:1857444 + MGI:2656248); assay_id left null (composite retrograde FluoroGold labeling + mosaic confocal microscopy [OBI:0003857]). RTX-KG2c check: 0 direct edges for NCBIGene:18015 -> MP:0006309 or NCBIGene:4763 -> MP:0006309. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Gene & Taxonomy, Alliance of Genome Resources (via identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "cell_type": "retinal ganglion cell",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000740",
+  "tissue_id": "UBERON:0000966"
 }
