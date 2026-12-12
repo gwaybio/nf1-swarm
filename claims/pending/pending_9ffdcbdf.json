@@ -13,8 +13,35 @@
   "source_tier": "primary",
   "source_quote": "Using loss of heterozygosity analysis, a method designed to detect moderate to large gene deletions, we have identified a new-mutation neurofibromatosis type 1 (NF1) patient who is somatically mosaic for a large maternally derived deletion in the NF1 gene region.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001442",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mosaic neurofibromatosis type 1",
+    "object_id": "MONDO:0859763"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -24,11 +51,18 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "notes": "Full text unavailable, extracted from abstract (Am J Hum Genet 1996 Mar;58(3):484-490; PMID:8644707; PMCID:PMC1914580; no DOI assigned in PubMed or CrossRef). PMC1914580 XML has publisher full-text download disabled (pmc-prop-open-access=no, pmc-prop-is-scanned-article=yes); PaperFetcher returns full_text_source=unavailable; Europe PMC fullTextXML returns HTTP 500; PMC PDF download is gated by an NCBI proof-of-work/reCAPTCHA challenge and Europe PMC PDF is behind a Cloudflare bot challenge (not bypassed); no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-12, no ErratumIn or CommentsCorrections. Evidence strength set to 2 (single case report, n=1; also capped <=3 per abstract-only rule). Authors state this report provides the first molecular evidence of somatic mosaicism in NF1. Note for downstream cohort-overlap awareness: this patient was later included as patient UF161 in Rasmussen et al. 1998 (PMID:9643287).",
-  "assay": "loss of heterozygosity analysis"
+  "organism_id": "NCBITaxon:9606",
+  "notes": "Full text unavailable, extracted from abstract (Am J Hum Genet 1996 Mar;58(3):484-490; PMID:8644707; PMCID:PMC1914580; no DOI assigned in PubMed or CrossRef). PMC1914580 XML has publisher full-text download disabled (pmc-prop-open-access=no, pmc-prop-is-scanned-article=yes); PaperFetcher returns full_text_source=unavailable; Europe PMC fullTextXML returns HTTP 500; PMC PDF download is gated by an NCBI proof-of-work/reCAPTCHA challenge and Europe PMC PDF is behind a Cloudflare bot challenge (not bypassed); no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-12, no ErratumIn or CommentsCorrections. Evidence strength set to 2 (single case report, n=1; also capped <=3 per abstract-only rule). Authors state this report provides the first molecular evidence of somatic mosaicism in NF1. Note for downstream cohort-overlap awareness: this patient was later included as patient UF161 in Rasmussen et al. 1998 (PMID:9643287). | Grounded by Otto (2026-12-12): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0859763 (mosaic neurofibromatosis type 1; canonical Disease in SRI Node Normalizer and OLS4 MONDO, Orphanet:634461 exact match; maternal origin, large deletion class, and new-mutation n=1 case specifics retained in claim_text/notes; CAUSES not used because no HGVS Mutation CURIE exists). Additional related_nodes: MONDO:0018975 (neurofibromatosis type 1), HP:0001442 (Typified by somatic mosaicism; exact HPO synonym 'Somatic mosaicism', not in SRI NN Babel clique, verified via EBI OLS4 HP). MONDO:0013357 (1.4 Mb deletion syndrome) intentionally omitted because the abstract reports a >=100 kb deletion without establishing a 1.4 Mb recurrent microdeletion. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000435 (genotyping assay; OBI has no specific LOH assay term and the abstract does not specify PCR vs RFLP Southern blot), evidence_type=ECO:0000180 (clinical study evidence) verified via identifier_lookups.py. RTX-KG2c: NCBIGene:4763 <-> OMIM:162200 / DOID:0111253 has 13 edges across 72 PMIDs (including biolink:gene_associated_with_condition, n_sources=2); 0 edges for NCBIGene:4763 <-> MONDO:0018975, MONDO:0859763, or HP:0001442, and 0 edges for MONDO:0018975/OMIM:162200/MONDO:0859763 <-> HP:0001442; PMID:8644707 not cited in RTX-KG2c. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); HGNC REST API (HGNC:7765, date_modified 2023-01-20); NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "assay": "loss of heterozygosity analysis",
+  "assay_id": "OBI:0000435"
 }
