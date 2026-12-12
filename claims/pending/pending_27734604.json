@@ -17,13 +17,40 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased astrocyte number",
+    "object_id": "MP:0012065"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0012065",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0014009",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +59,9 @@
   "tissue": "brain",
   "genotype": "GFAP-Cre Nf1flox/flox (Nf1(GFAP)CKO)",
   "source_quote": "Successive intercrossing with mice bearing a conditional Nf1 allele (Nf1flox) resulted in GFAP-Cre Nf1flox/flox (Nf1(GFAP)CKO) animals. No astrocytoma formation or neurological impairment was observed in Nf1(GFAP)CKO mice after 20 months, but increased numbers of proliferating astrocytes were observed in several brain regions.",
-  "notes": "Full text unavailable, extracted from abstract (Mol Cell Biol 2002 Jul;22(14):5100-5113; PMID:12077339; DOI:10.1128/MCB.22.14.5100-5113.2002; PMC139771 XML has publisher full-text download disabled and pmc-prop-open-access=no; Europe PMC fullTextXML returned HTTP 500; PMC HTML is gated by reCAPTCHA [not bypassed]; WashU Digital Commons repository PDF returned HTTP 403 [not bypassed]; no local PDF in literature/paywalled_pdfs; evidence_strength capped at <=3 per abstract-only rule). Erratum check: PubMed XML has 0 CommentsCorrections / no ErratumIn on PMID:12077339. GFAP-Cre recombinase is expressed specifically in astrocytes by embryonic day 14.5."
+  "notes": "Full text unavailable, extracted from abstract (Mol Cell Biol 2002 Jul;22(14):5100-5113; PMID:12077339; DOI:10.1128/MCB.22.14.5100-5113.2002; PMC139771 XML has publisher full-text download disabled and pmc-prop-open-access=no; Europe PMC fullTextXML returned HTTP 500; PMC HTML is gated by reCAPTCHA [not bypassed]; WashU Digital Commons repository PDF returned HTTP 403 [not bypassed]; no local PDF in literature/paywalled_pdfs; evidence_strength capped at <=3 per abstract-only rule). Erratum check: PubMed XML has 0 CommentsCorrections / no ErratumIn on PMID:12077339. GFAP-Cre recombinase is expressed specifically in astrocytes by embryonic day 14.5. | Grounded by Otto (2026-12-12): NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION MP:0012065 (increased astrocyte number; biolink:gene_associated_with_condition per edge_constraints.yaml v2.2; consistent with accepted C1390, C1537, C1539, C1545). Secondary entity GO:0014009 (glial cell proliferation) captures astrocyte proliferation in related_nodes. Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000127 (astrocyte), tissue_id=UBERON:0000955 (brain), genotype_id=MGI:2176057 (Nf1<tm1Par> per MGI J:77208; zygosity and GFAP-Cre driver stay in genotype text); evidence_type ECO:0000179 verified. RTX-KG2c check: 0 edges for mouse NCBIGene:18015 -> MP:0012065 or GO:0014009; human ortholog NCBIGene:4763 -> GO:0014009 has 1 edge (biolink:has_participant; 2 sources). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, Alliance of Genome Resources / MGI (J:77208), RTX-KG2c PloverDB checked 2026-12-12 (PMID:12077339 not cited).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000127",
+  "tissue_id": "UBERON:0000955",
+  "genotype_id": "MGI:2176057"
 }
