@@ -13,12 +13,23 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +41,7 @@
   "knowledge_level": "observation",
   "assay": "Kaplan-Meier survival analysis",
   "source_quote": "The overall and disease-free five-year survival rates of the MPNST patients were 46 and 39%, respectively.",
-  "notes": "Full text PMC3416905 (Results, Table 1, Discussion). Single-center retrospective cohort from National Institute of Cancer (INCA), Rio de Janeiro, Brazil (1996-2005): n = 28 MPNST patients (15 NF1-associated, 13 non-NF1/sporadic). Strength 2 reflecting small retrospective cohort (n = 28) and author-noted censoring bias (7 censored patients had recurrence or metastasis and 3 were lost to follow-up at terminal disease, so overall survival may be overestimated). Erratum check: no ErratumIn on PMID:22948467."
+  "notes": "Full text PMC3416905 (Results, Table 1, Discussion). Single-center retrospective cohort from National Institute of Cancer (INCA), Rio de Janeiro, Brazil (1996-2005): n = 28 MPNST patients (15 NF1-associated, 13 non-NF1/sporadic). Strength 2 reflecting small retrospective cohort (n = 28) and author-noted censoring bias (7 censored patients had recurrence or metastasis and 3 were lost to follow-up at terminal disease, so overall survival may be overestimated). Erratum check: no ErratumIn on PMID:22948467. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null — measured clinical survival outcomes [5-year OS 46%, 5-year DFS 39%] have no direct predicate in edge_constraints.yaml v2.2; DESIGN.md A7). Entities: MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0200088 (Kaplan Meier), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: N/A (single-entity cohort survival outcome). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, NCIT 26.02d/2026-03-19, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & UniProtKB REST API (accessed 2026-12-11); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0200088"
 }
