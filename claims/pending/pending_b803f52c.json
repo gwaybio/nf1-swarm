@@ -17,13 +17,39 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005043",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0014010",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +57,7 @@
   "cell_type": "Schwann cell",
   "genotype": "Nf1 mutant",
   "source_quote": "Removal of serum from the culture medium also stimulates hyperplasia, but only in some mutant cells. After serum removal, clones of hyperproliferating Schwann cells lose contact with axons in vitro, develop growth factor-independent proliferation, and exhibit decreased expression of the cell differentiation marker P0 protein; hyperproliferating cells develop after a 1-week lag in Schwann cells heterozygous at Nf1.",
-  "notes": "Full text unavailable, extracted from abstract (Mol Cell Biol 1997 Feb;17(2):862-872; PMID:9001241; DOI:10.1128/MCB.17.2.862; PMC231813 XML has publisher full-text download disabled and is flagged pmc-prop-pdf-only=yes; PMC HTML displays abstract and Selected References only; PMC PDF endpoint is gated by an NCBI CloudPMC proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500 and PDF returned HTTP 403; no local PDF in literature/paywalled_pdfs; evidence_strength conservatively set to 2 per abstract-only cap and single-study primary cultured cells). Erratum check: PubMed XML has 0 CommentsCorrections / no ErratumIn on PMID:9001241. Exact clone frequencies and assay conditions require full text."
+  "notes": "Full text unavailable, extracted from abstract (Mol Cell Biol 1997 Feb;17(2):862-872; PMID:9001241; DOI:10.1128/MCB.17.2.862; PMC231813 XML has publisher full-text download disabled and is flagged pmc-prop-pdf-only=yes; PMC HTML displays abstract and Selected References only; PMC PDF endpoint is gated by an NCBI CloudPMC proof-of-work challenge; Europe PMC fullTextXML returned HTTP 500 and PDF returned HTTP 403; no local PDF in literature/paywalled_pdfs; evidence_strength conservatively set to 2 per abstract-only cap and single-study primary cultured cells). Erratum check: PubMed XML has 0 CommentsCorrections / no ErratumIn on PMID:9001241. Exact clone frequencies and assay conditions require full text. Grounding (otto, 2026-12-11): claim-only (semantic_triple null per DESIGN.md A7 — culture-condition perturbation [serum removal] inducing multiple cellular outcomes [hyperplasia, loss of axonal contact, growth factor-independent proliferation] in a subset of Nf1-mutant mouse Schwann cells; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities: NCBIGene:18015 (mouse Nf1), UniProtKB:Q04690 (mouse neurofibromin), MONDO:0005043 (hyperplasia), GO:0014010 (Schwann cell proliferation). RTX-KG2c check: 0 edges for NCBIGene:18015 -> MONDO:0005043 or GO:0014010 (PMID:9001241 not cited). Context: NCBITaxon:10090 (Mus musculus), CL:0002573 (Schwann cell); genotype_id null (specific MGI Nf1 allele not stated in abstract). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, ECO 2026-07-10, GO 2026-07-26, MONDO 2026-12-01), NCBI Taxonomy, RTX-KG2c PloverDB (accessed 2026-12-11).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573"
 }
