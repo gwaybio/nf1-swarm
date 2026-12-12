@@ -12,12 +12,33 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0020956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -33,5 +54,10 @@
   "genotype": "Nf1flox/flox; Synapsin I-Cre (Nf1SynIKO)",
   "assay": "plantar pinch test",
   "source_quote": "Despite the apparent recovery of proprioceptive function by the Nf1-deficient mutants, all injured animals show permanent nociceptive sensory loss, failing to respond to plantar pinch stimulation.",
-  "notes": "Full text from PMC6673560 HTML (J Neurosci 2007 Feb 21;27(8):2124-2134; NCBI PMC XML restricted by publisher). PubMed XML erratum check (2026-12-12): no ErratumIn (only CommentIn PMID:17522298). Results > Spontaneous proprioceptive recovery of Nf1SynIKO mice after dorsal rhizotomy. Consistent with Fig. 1G showing that Synapsin I-Cre does not recombine CGRP+ nociceptive DRG neurons."
+  "notes": "Full text from PMC6673560 HTML (J Neurosci 2007 Feb 21;27(8):2124-2134; NCBI PMC XML restricted by publisher). PubMed XML erratum check (2026-12-12): no ErratumIn (only CommentIn PMID:17522298). Results > Spontaneous proprioceptive recovery of Nf1SynIKO mice after dorsal rhizotomy. Consistent with Fig. 1G showing that Synapsin I-Cre does not recombine CGRP+ nociceptive DRG neurons. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null — negative post-injury rescue finding showing neuron-specific Nf1 deletion does not prevent permanent nociceptive sensory loss after L4-L6 dorsal rhizotomy; no Biolink/edge_constraints predicate captures absence of protection against surgical denervation). Entities: NCBIGene:18015 (mouse Nf1), MP:0020956 (absent mechanical nociception), MP:0002734 (abnormal mechanical nociception). Context: NCBITaxon:10090 (Mus musculus), CL:0000540 (neuron), UBERON:0002261 (dorsal root of spinal cord), MGI:2176057 (Nf1<tm1Par>; Synapsin I-Cre in text); assay_id left null (no OBI match for plantar pinch test); evidence_type ECO:0000179 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, GO 2026-07-26, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, HGNC REST API, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000540",
+  "tissue_id": "UBERON:0002261",
+  "genotype_id": "MGI:2176057",
+  "assay_id": null
 }

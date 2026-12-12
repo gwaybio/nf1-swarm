@@ -12,12 +12,38 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q99JA0",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000968",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0004297",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -33,5 +59,10 @@
   "genotype": "Nf1flox/flox; Synapsin I-Cre (Nf1SynIKO)",
   "assay": "transganglionic CTB tract-tracing and CGRP immunofluorescence",
   "source_quote": "Compared with controls (Fig. 5A–C, G–I), mice lacking neuronal Nf1 show no visible difference in the labeling of pain fibers by CGRP (Fig. 5D–F) or proprioceptive fibers by CTB (Fig. 5J–L) in the lumbar–sacral spinal cord. Both the staining intensity and afferent distribution are indistinguishable from the aged-matched normal controls.",
-  "notes": "Full text from PMC6673560 HTML (J Neurosci 2007 Feb 21;27(8):2124-2134; NCBI PMC XML restricted by publisher). PubMed XML erratum check (2026-12-12): no ErratumIn (only CommentIn PMID:17522298). Results > Spared Nf1-/- proprioceptive primary afferents sprout into the denervated spinal cord (Fig. 5A-L). Baseline negative control showing no spontaneous aberrant sprouting without injury."
+  "notes": "Full text from PMC6673560 HTML (J Neurosci 2007 Feb 21;27(8):2124-2134; NCBI PMC XML restricted by publisher). PubMed XML erratum check (2026-12-12): no ErratumIn (only CommentIn PMID:17522298). Results > Spared Nf1-/- proprioceptive primary afferents sprout into the denervated spinal cord (Fig. 5A-L). Baseline negative control showing no spontaneous aberrant sprouting without injury. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null — uninjured baseline negative control showing unaltered CGRP+ nociceptive and CTB-labeled proprioceptive primary afferent distribution in adult Nf1SynIKO spinal cord; kept claim-only so it does not create a false negative-polarity contradiction with post-injury collateral sprouting in pending_4ee08559). Entities: NCBIGene:18015 (mouse Nf1), UniProtKB:Q99JA0 (CALCA_MOUSE calcitonin gene-related peptide 1 / CGRP; mouse gene NCBIGene:12310), MP:0000968 (abnormal sensory neuron innervation pattern), MP:0004297 (abnormal proprioceptive neuron morphology). Context: NCBITaxon:10090 (Mus musculus), CL:0000101 (sensory neuron), UBERON:0002240 (spinal cord), MGI:2176057 (Nf1<tm1Par>; Synapsin I-Cre in text); assay_id left null (no single OBI term for composite transganglionic CTB tract-tracing and CGRP immunofluorescence); evidence_type ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0000968. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, GO 2026-07-26, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, HGNC REST API, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000101",
+  "tissue_id": "UBERON:0002240",
+  "genotype_id": "MGI:2176057",
+  "assay_id": null
 }

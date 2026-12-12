@@ -12,12 +12,43 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P19246",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002183",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0003354",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031103",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +63,9 @@
   "genotype": "Nf1flox/flox; Synapsin I-Cre (Nf1SynIKO)",
   "assay": "immunohistochemistry",
   "source_quote": "Visualization of the DREZ-reactive astrocytes in the lumbar spinal cord confirmed that, in contrast to sham injured controls, all mutant and control surgically injured mice (crushed, or cut and ligated) exhibit a typical gliotic scar that correlates with the absence of NF200-positive fibers penetrating through (supplemental data 6, available at www.jneurosci.org as supplemental material). Thus, permanent denervation occurs in all animals after dorsal rhizotomy, and injured Nf1-deficient neurons show no significant regenerative advantage after this type of injury.",
-  "notes": "Full text from PMC6673560 HTML (J Neurosci 2007 Feb 21;27(8):2124-2134; NCBI PMC XML restricted by publisher). PubMed XML erratum check (2026-12-12): no ErratumIn (only CommentIn PMID:17522298). Results > Spared Nf1-/- proprioceptive primary afferents sprout into the denervated spinal cord (Supplemental data 6). Negative finding establishing that proprioceptive recovery is not mediated by direct regeneration of injured L4-L5 afferents across the DREZ."
+  "notes": "Full text from PMC6673560 HTML (J Neurosci 2007 Feb 21;27(8):2124-2134; NCBI PMC XML restricted by publisher). PubMed XML erratum check (2026-12-12): no ErratumIn (only CommentIn PMID:17522298). Results > Spared Nf1-/- proprioceptive primary afferents sprout into the denervated spinal cord (Supplemental data 6). Negative finding establishing that proprioceptive recovery is not mediated by direct regeneration of injured L4-L5 afferents across the DREZ. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null — negative post-injury mechanistic finding covering two outcomes: Nf1SynIKO deletion neither prevents DREZ gliotic scar formation nor enables injured NF200+ axons to regenerate across the DREZ; no Biolink/edge_constraints predicate fits cleanly). Entities: NCBIGene:18015 (mouse Nf1), UniProtKB:P19246 (NFH_MOUSE neurofilament heavy polypeptide / NF200 axonal marker; mouse gene NCBIGene:380684), MP:0002183 (gliosis), MP:0003354 (astrocytosis), GO:0031103 (axon regeneration). Context: NCBITaxon:10090 (Mus musculus), UBERON:0002792 (lumbar spinal cord), MGI:2176057 (Nf1<tm1Par>; Synapsin I-Cre in text), OBI:0001986 (immunohistochemistry); evidence_type ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0002183 and NCBIGene:18015 -> MP:0003354. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, GO 2026-07-26, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, HGNC REST API, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002792",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0001986"
 }

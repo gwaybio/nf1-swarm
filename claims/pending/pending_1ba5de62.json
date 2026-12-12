@@ -12,12 +12,38 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0003651",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0048675",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -33,5 +59,10 @@
   "genotype": "Nf1flox/flox; Synapsin I-Cre (Nf1SynIKO)",
   "assay": "adult DRG explant neurite outgrowth assay",
   "source_quote": "Quantitative analysis of total axon length, visualized by phase-contrast microscopy and traced over several focal planes, showed a significant increase in axonal growth of adult Nf1SynIKO sensory neurons (278.5 ± 6.8 μm) compared with that of control mice (235.6 ± 6.6 μm; p ≤ 0.0001).",
-  "notes": "Full text from PMC6673560 HTML (J Neurosci 2007 Feb 21;27(8):2124-2134; NCBI PMC XML restricted by publisher). PubMed XML erratum check (2026-12-12): no ErratumIn (only CommentIn PMID:17522298). Results > Increased axonal growth and collateral branching in Nf1-/- neurons (Fig. 2). Adult DRG explants embedded in Matrigel in Neurobasal-A/B27/L-glutamine without neurotrophins for 48 h; ~50 axons/explant, 4 explants/genotype across 2 independent experiments; analyst blinded to genotype."
+  "notes": "Full text from PMC6673560 HTML (J Neurosci 2007 Feb 21;27(8):2124-2134; NCBI PMC XML restricted by publisher). PubMed XML erratum check (2026-12-12): no ErratumIn (only CommentIn PMID:17522298). Results > Increased axonal growth and collateral branching in Nf1-/- neurons (Fig. 2). Adult DRG explants embedded in Matrigel in Neurobasal-A/B27/L-glutamine without neurotrophins for 48 h; ~50 axons/explant, 4 explants/genotype across 2 independent experiments; analyst blinded to genotype. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null — quantitative ex vivo axonal outgrowth measurement in adult Nf1SynIKO DRG explants without neurotrophins; GO:0048675 is a biolink:BiologicalProcess rather than a signaling Pathway/Protein for INHIBITS activity qualifiers, and no edge_constraints predicate cleanly encodes knockout-enhanced neurite length). Entities: NCBIGene:18015 (mouse Nf1), UniProtKB:Q04690 (NF1_MOUSE neurofibromin), MP:0003651 (abnormal axon extension), GO:0048675 (axon extension). Context: NCBITaxon:10090 (Mus musculus), CL:0000101 (sensory neuron), UBERON:0000044 (dorsal root ganglion), MGI:2176057 (Nf1<tm1Par>; Synapsin I-Cre in text), OBI:0003750 (neurite outgrowth assay); evidence_type ECO:0000178 verified. RTX-KG2c: 0 edges for UniProtKB:Q04690 -> GO:0048675 and NCBIGene:18015 -> MP:0003651. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, GO 2026-07-26, ECO 2026-07-10), UniProtKB (Swiss-Prot), NCBI Gene & Taxonomy, HGNC REST API, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000101",
+  "tissue_id": "UBERON:0000044",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0003750"
 }
