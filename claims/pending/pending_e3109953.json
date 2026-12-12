@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007179",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0048144",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "e3109953",
@@ -32,5 +58,8 @@
   "cell_type": "fibroblast",
   "genotype": "Nf1+/-",
   "assay": "[3H]thymidine incorporation proliferation assay",
-  "notes": "Full text from PMC3024714 (NIHMS263649). Fig. 2B: ~10^4 starved WT or Nf1+/- fibroblasts stimulated with TGF-beta and measured by [3H]thymidine incorporation (3 replicates from 1 of 5 independent experiments with similar results; *P < 0.01 for Nf1+/- vs WT fibroblast proliferation)."
+  "notes": "Full text from PMC3024714 (NIHMS263649). Fig. 2B: ~10^4 starved WT or Nf1+/- fibroblasts stimulated with TGF-beta and measured by [3H]thymidine incorporation (3 replicates from 1 of 5 independent experiments with similar results; *P < 0.01 for Nf1+/- vs WT fibroblast proliferation). Grounding (otto, 2026-12-11): claim-only (semantic_triple null per DESIGN.md A7 — genotype-dependent hyper-proliferation of Nf1+/- vs WT fibroblasts under TGF-beta stimulation; GO:0048144 is biolink:BiologicalProcess and a binary TGFB1->proliferation triple omits the Nf1+/- contrast). Entities: NCBIGene:18015 (mouse Nf1), UniProtKB:P04202 (mouse TGFB1), GO:0007179 (transforming growth factor beta receptor signaling pathway), GO:0048144 (fibroblast proliferation). RTX-KG2c check: 0 edges for UniProtKB:P04202 -> GO:0048144. Context: NCBITaxon:10090 (Mus musculus), CL:0000057 (fibroblast), OBI:0000669 (tritiated thymidine incorporation assay); genotype_id null. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, GO 2026-07-26), NCBI Taxonomy, RTX-KG2c PloverDB (accessed 2026-12-11).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000057",
+  "assay_id": "OBI:0000669"
 }
