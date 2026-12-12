@@ -8,9 +8,31 @@
   "source_date": "1972-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormality of the skeletal system",
+    "object_id": "HP:0000924"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000924",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000925",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "2804c63c",
@@ -31,5 +58,7 @@
   "source_quote": "In this series, 47.1% patients had osseous involvement (Table 9). The major site was the vertebral column resulting in a number of vertebral deformities.",
   "organism": "human",
   "tissue": "vertebral column",
-  "notes": "Prose on p. 100 prints '47.1%' while Table 9 on the same page reports 52/110 (47.2%); both reflect 52 affected patients; p. 100."
+  "notes": "Prose on p. 100 prints '47.1%' while Table 9 on the same page reports 52/110 (47.2%); both reflect 52 affected patients; p. 100. | Grounded by Otto on 2026-12-11 (semantic_triple: MONDO:0018975 HAS_PHENOTYPE HP:0000924 (biolink:has_phenotype; Disease -> Phenotype domain/range verified against edge_constraints.yaml v2.2; predominant vertebral deformity subset HP:0000925 also linked as HAS_OBJECT)). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000924 (Abnormality of the skeletal system), HP:0000925 (Abnormality of the vertebral column). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001130 (vertebral column), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0018975 -> HP:0000924 has 0 direct edges; RTX-KG2c alias DOID:0111253 -> HP:0000924 has 11 edges (75 PMIDs; biolink:causes/coexists_with/manifestation_of) and -> HP:0000925 has 5 edges (44 PMIDs); NCBIGene:4763 -> HP:0000924 has 28 edges (200 PMIDs); PMID:4621893 not cited. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001130"
 }

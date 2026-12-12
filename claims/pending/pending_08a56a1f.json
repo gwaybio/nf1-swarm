@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015075",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "pending_id": "08a56a1f",
@@ -31,5 +47,7 @@
   "source_quote": "Four patients had thyroidectomy for carcinoma of the thyroid.",
   "organism": "human",
   "tissue": "thyroid gland",
-  "notes": "n=4 of 110 NF1 patients (3.6% in Table 11); p. 102."
+  "notes": "n=4 of 110 NF1 patients (3.6% in Table 11); p. 102. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null \u2014 cohort clinical occurrence/surgical treatment (4/110 underwent thyroidectomy for thyroid carcinoma); Disease->Disease relation with no fitting predicate in edge_constraints.yaml v2.2; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0015075 (thyroid gland carcinoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002046 (thyroid gland), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 disease-level edges for MONDO:0018975/DOID:0111253 -> MONDO:0015075; gene-level NCBIGene:4763 -> MONDO:0015075 has 2 edges (33 PMIDs); PMID:4621893 not cited. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002046"
 }
