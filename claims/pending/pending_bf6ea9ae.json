@@ -19,18 +19,40 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16653",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002020",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "mouse",
-  "notes": "Full text from PMC2765459 (Gregorian et al., PNAS 2009). Fig. 1B caption additionally notes 2 to 25 tumors per animal; majority located on back and sides, locally confined and solid. Split by genotype context per DESIGN.md A5.",
+  "notes": "Full text from PMC2765459 (Gregorian et al., PNAS 2009). Fig. 1B caption additionally notes 2 to 25 tumors per animal; majority located on back and sides, locally confined and solid. Split by genotype context per DESIGN.md A5. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, DESIGN.md A7 — digenic cooperation requiring both Pten haploinsufficiency and KrasG12D activation; neither single allele causes tumors in mGFAP-Cre mice, so a binary single-gene triple would misattribute 100% penetrant tumorigenesis to one gene). Entities: NCBIGene:19211 (Pten, Mus musculus), NCBIGene:16653 (Kras, Mus musculus), MP:0002020 (increased tumor incidence). Context: organism_id=NCBITaxon:10090 (Mus musculus), evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py; genotype_id left null (3-allele compound: Tg(Gfap-cre)77.6Mvs MGI:3838840 + Pten<tm1Hwu> MGI:2156086 + Kras<tm4Tyj> MGI:2429948); assay_id left null (no exact OBI term for tumor monitoring). RTX-KG2c check: 0 direct edges for mouse NCBIGene:19211/16653 -> MP:0002020. Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), UniProtKB Swiss-Prot (2026-12-12), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Gene & Taxonomy, Alliance of Genome Resources (via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
   "genotype": "mGFAP-Cre+; Ptenloxp/+; LSL-K-rasG12D/+",
-  "assay": "tumor monitoring"
+  "assay": "tumor monitoring",
+  "organism_id": "NCBITaxon:10090"
 }
