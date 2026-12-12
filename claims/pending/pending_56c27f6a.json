@@ -7,17 +7,49 @@
   "source_date": "2013-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0005425",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O70200",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased macrophage cell number",
+    "object_id": "MP:0005425"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +65,10 @@
   "tissue": "peripheral nerve",
   "genotype": "Dhh-Cre;Nf1flox/flox",
   "assay": "Iba1 immunohistochemistry",
-  "notes": "Full text read from PMC XML (PMC3547628; Acta Neuropathol 2013;125(1):159-168; epub 2012-10-26). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results: Macrophages accumulate in Nf1 mutant peripheral nerve neurofibroma and MPNST (Fig. 1a). Hematopoietic cells are wild type in this Schwann-cell-specific Nf1 knockout model."
+  "notes": "Full text read from PMC XML (PMC3547628; Acta Neuropathol 2013;125(1):159-168; epub 2012-10-26). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results: Macrophages accumulate in Nf1 mutant peripheral nerve neurofibroma and MPNST (Fig. 1a). Hematopoietic cells are wild type in this Schwann-cell-specific Nf1 knockout model. Grounding (otto, 2026-12-12): semantic_triple NCBIGene:18015 (mouse Nf1) GENE_ASSOCIATED_WITH_CONDITION MP:0005425 (increased macrophage cell number) per edge_constraints.yaml v2.2. Additional entities: MONDO:0016755 (neurofibroma), UniProtKB:O70200 (mouse Aif1/Iba1). RTX-KG2c check: 0 edges for NCBIGene:18015 -> MP:0005425; human ortholog NCBIGene:4763 -> MONDO:0016755 has 31 edges (62 sources; PMID:23099891 not cited). Context: NCBITaxon:10090 (Mus musculus), CL:0000235 (macrophage), UBERON:0001021 (nerve), MGI:2176057 (Nf1<tm1Par>; Dhh-Cre driver and zygosity stay in genotype text), OBI:0001986 (immunohistochemistry). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, MP 2026-12-03, ChEBI 258), UniProtKB, Alliance of Genome Resources / MGI, NCBI Taxonomy, RTX-KG2c PloverDB (accessed 2026-12-12; PMID:23099891 not cited).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000235",
+  "tissue_id": "UBERON:0001021",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0001986"
 }

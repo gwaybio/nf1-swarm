@@ -7,7 +7,28 @@
   "source_date": "2013-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:11629",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O70200",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +59,7 @@
   "tissue": "neurofibroma",
   "genotype": "Dhh-Cre; Nf1flox/flox; CMVβ actin lox-stop-lox EGFP",
   "assay": "EGFP and Iba1 double-label immunofluorescence",
-  "notes": "Full text read from PMC XML (PMC3547628; Acta Neuropathol 2013;125(1):159-168; epub 2012-10-26). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results: Fig. 1c sciatic nerve/neurofibroma sections confirming infiltrating Iba1+ cells are distinct from Dhh-Cre-labeled Nf1-deficient Schwann cells."
+  "notes": "Full text read from PMC XML (PMC3547628; Acta Neuropathol 2013;125(1):159-168; epub 2012-10-26). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results: Fig. 1c sciatic nerve/neurofibroma sections confirming infiltrating Iba1+ cells are distinct from Dhh-Cre-labeled Nf1-deficient Schwann cells. Grounding (otto, 2026-12-12): claim-only (semantic_triple null per DESIGN.md A7 — cell-type marker exclusion showing EGFP+ Schwann cells are Iba1-negative; no predicate in edge_constraints.yaml v2.2 encodes absence of protein expression in a cell type). Entities: NCBIGene:18015 (mouse Nf1), NCBIGene:11629 (mouse Aif1), UniProtKB:O70200 (mouse Aif1/Iba1), MONDO:0016755 (neurofibroma). Context: NCBITaxon:10090 (Mus musculus), CL:0002573 (Schwann cell); tissue_id null (tumor 'neurofibroma' belongs to MONDO); genotype_id null (compound multi-allele with CMV-beta-actin lox-stop-lox EGFP reporter; Nf1<tm1Par> is MGI:2176057); assay_id null (no general double-label immunofluorescence term in OBI). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, MP 2026-12-03, ChEBI 258), UniProtKB, Alliance of Genome Resources / MGI, NCBI Taxonomy, RTX-KG2c PloverDB (accessed 2026-12-12; PMID:23099891 not cited).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573"
 }

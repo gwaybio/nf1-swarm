@@ -7,7 +7,28 @@
   "source_date": "2013-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:145373",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0005408",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P05532",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +58,8 @@
   "cell_type": "melanocyte",
   "genotype": "Dhh-Cre; Nf1flox/flox",
   "assay": "gross fur pigmentation observation",
-  "notes": "Full text read from PMC XML (PMC3547628; Acta Neuropathol 2013;125(1):159-168; epub 2012-10-26). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results: Early PLX3397 chow trial (145 mg PLX3397/kg chow, 1-4 months of age; Fig. 2b, c)."
+  "notes": "Full text read from PMC XML (PMC3547628; Acta Neuropathol 2013;125(1):159-168; epub 2012-10-26). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results: Early PLX3397 chow trial (145 mg PLX3397/kg chow, 1-4 months of age; Fig. 2b, c). Grounding (otto, 2026-12-12): claim-only (semantic_triple null per DESIGN.md A7 — preclinical pharmacodynamic fur depigmentation readout indicating indirect in vivo c-Kit inhibition without reported AE incidence rate; not clinical HAS_ADVERSE_EVENT and not a direct kinase assay). Entities: CHEBI:145373 (Pexidartinib/PLX3397), MP:0005408 (hypopigmentation; narrower coat term MP:0005171 absent coat pigmentation), UniProtKB:P05532 (mouse Kit/c-Kit), NCBIGene:18015 (mouse Nf1). RTX-KG2c check: 0 edges for CHEBI:145373 -> MP:0005408; 5 edges for human CHEBI:145373 -> NCBIGene:3815 (KIT). Context: NCBITaxon:10090 (Mus musculus), CL:0000148 (melanocyte), MGI:2176057 (Nf1<tm1Par>); assay_id null (gross fur pigmentation observation). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, MP 2026-12-03, ChEBI 258), UniProtKB, Alliance of Genome Resources / MGI, NCBI Taxonomy, RTX-KG2c PloverDB (accessed 2026-12-12; PMID:23099891 not cited).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000148",
+  "genotype_id": "MGI:2176057"
 }
