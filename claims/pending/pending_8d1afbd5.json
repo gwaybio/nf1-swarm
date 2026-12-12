@@ -14,7 +14,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0021",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +47,20 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
   "assay": "intracranial xenograft bioluminescence imaging and survival analysis",
-  "notes": "Full text PMC4128256 (Cancer Res 2012 Jul 1;72(13):3350-3359; epub 2012-05-09; NIHMS610025). Erratum check on PubMed XML: no ErratumIn on PMID:22573716. Results section 3 (Fig. 4B, C; 10 mg/kg oral PD0325901 daily for 4 weeks starting day 21 post-injection; PD0325901 n = 7 vs vehicle n = 7; log-rank test). Split from LN229 xenograft context (shared verbatim quote) per DESIGN.md A5.",
+  "notes": "Full text PMC4128256 (Cancer Res 2012 Jul 1;72(13):3350-3359; epub 2012-05-09; NIHMS610025). Erratum check on PubMed XML: no ErratumIn on PMID:22573716. Results section 3 (Fig. 4B, C; 10 mg/kg oral PD0325901 daily for 4 weeks starting day 21 post-injection; PD0325901 n = 7 vs vehicle n = 7; log-rank test). Split from LN229 xenograft context (shared verbatim quote) per DESIGN.md A5. | Grounded by Otto on 2026-12-12 (claim-only: semantic_triple=null — model-specific null preclinical efficacy in intrinsically MEK inhibitor-resistant U251 intracranial xenografts; kept claim-only rather than setting result_polarity=negative on disease-level BENEFICIAL_IN_MODELS_OF MONDO:0018177 to avoid false disease-level contradiction with sensitive LN229 xenografts in pending_e84a1888, consistent with C0572/C2346/C2350). Entities: CHEBI:88249 (mirdametinib / PD0325901), MONDO:0018177 (glioblastoma), NCBIGene:4763 (NF1), CVCL_0021 (U-251MG). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_0021 (U-251MG), tissue_id=UBERON:0000955 (brain), genotype_id null (outbred Charles River nu/nu stock), assay_id null (composite in vivo bioluminescence imaging and survival analysis), evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c: 0 edges for CHEBI:88249 -> MONDO:0018177. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, ChEBI 258); HGNC REST API & UniProtKB (Swiss-Prot); Cellosaurus API; NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:22573716 not cited).",
   "cell_line": "U251",
   "tissue": "brain",
-  "genotype": "nu/nu"
+  "genotype": "nu/nu",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_0021",
+  "tissue_id": "UBERON:0000955"
 }

@@ -12,9 +12,31 @@
   "source_date": "2012-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib (PD0325901)",
+    "subject_id": "CHEBI:88249",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,9 +48,16 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "assay": "immunoblot analysis",
-  "notes": "Full text PMC4128256 (Cancer Res 2012 Jul 1;72(13):3350-3359; epub 2012-05-09; NIHMS610025). Erratum check on PubMed XML: no ErratumIn on PMID:22573716. Results section 1 (Fig. 2A). Abstract and Results para 2 note similar phospho-ERK suppression in NF1-proficient GBM cell lines (data not shown)."
+  "notes": "Full text PMC4128256 (Cancer Res 2012 Jul 1;72(13):3350-3359; epub 2012-05-09; NIHMS610025). Erratum check on PubMed XML: no ErratumIn on PMID:22573716. Results section 1 (Fig. 2A). Abstract and Results para 2 note similar phospho-ERK suppression in NF1-proficient GBM cell lines (data not shown). | Grounded by Otto on 2026-12-12: CHEBI:88249 (mirdametinib / PD0325901, Drug) INHIBITS GO:0070371 (ERK1 and ERK2 cascade, Pathway; canonical single entity for ERK1/2 phosphorylation, matching C0136/C0275); additional entity: MONDO:0018177 (glioblastoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 (in vivo assay evidence). RTX-KG2c: 0 edges for CHEBI:88249 -> GO:0070371; 4 edges for CHEBI:88249 -> NCBIGene:5604 (MAP2K1). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, ChEBI 258); HGNC REST API & UniProtKB (Swiss-Prot); Cellosaurus API; NCBI Taxonomy (via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:22573716 not cited).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000854"
 }
