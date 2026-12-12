@@ -12,12 +12,48 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5358351",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:50846",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8643",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +67,7 @@
   "knowledge_level": "observation",
   "assay": "real-time quantitative RT-PCR (ABI Prism 7700, SYBR Green and TaqMan, normalized to TBP and RPLP0/36B4)",
   "source_quote": "The others down-regulated genes were involved in extracellular matrix remodeling (ITGB4, TIMP4) and in the Hedgehog-Gli signaling pathway (DHH, PTCH2).",
-  "notes": "Full text PMC493279 (Results; Table 3). Individual RT-PCR in 9 MPNSTs vs 14 plexiform neurofibromas: DHH median 0.05 [0.01-0.15] vs 0.84 [0.12-10.8], P < 0.01, ROC-AUC 0.992; PTCH2 median 0.05 [0.01-0.24] vs 0.95 [0.07-4.66], P < 0.01, ROC-AUC 0.980. ITGB4 and TIMP4 downregulation are captured in separate claims. No ErratumIn on PMID:15255999."
+  "notes": "Full text PMC493279 (Results; Table 3). Individual RT-PCR in 9 MPNSTs vs 14 plexiform neurofibromas: DHH median 0.05 [0.01-0.15] vs 0.84 [0.12-10.8], P < 0.01, ROC-AUC 0.992; PTCH2 median 0.05 [0.01-0.24] vs 0.95 [0.07-4.66], P < 0.01, ROC-AUC 0.980. ITGB4 and TIMP4 downregulation are captured in separate claims. No ErratumIn on PMID:15255999. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — multi-gene differential mRNA downregulation of Hedgehog-Gli pathway genes DHH and PTCH2 in MPNST vs plexiform neurofibroma). Entities (HAS_OBJECT): REACT:R-HSA-5358351 (Signaling by Hedgehog [Homo sapiens]; GO equivalent GO:0007224 smoothened signaling pathway), NCBIGene:50846 (DHH, HGNC:2865), NCBIGene:8643 (PTCH2, HGNC:9586), MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0003304 (plexiform neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (UBERON has no tumor terms), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay), ECO:0000181 verified. RTX-KG2c PloverDB: DHH and PTCH2 -> MONDO:0017827 have 0 edges; DHH -> GO:0007224 has 2 edges (0 PMIDs) and PTCH2 -> GO:0007224 has 1 edge (0 PMIDs). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4), HGNC REST API, EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO 2026-07-10, UBERON 2026-11-05, NCBITaxon 2026-11-09), Reactome (via SRI Babel 2026jul22), UniProtKB Swiss-Prot, NCBI Taxonomy (verified via scripts/identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000911"
 }
