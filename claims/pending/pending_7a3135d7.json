@@ -17,13 +17,44 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +63,8 @@
   "tissue": "neurofibroma",
   "assay": "double-label immunohistochemistry (anti-S100 and anti-EGF-R 31G7 on paraffin sections)",
   "source_quote": "All showed both S100+ cells (Schwann cells) and distinct EGF-R+ cells (likely fibroblasts) (Figure 2g). In nine of nine neurofibroma specimens, occasional cells appeared to express both antigens.",
-  "notes": "Full text from PMC315438 HTML and Table 1 image (J Clin Invest 2000 May;105(9):1233-1241; PMID:10791998; DOI:10.1172/JCI7610; ppub 2000-05-01). Erratum check on PubMed XML (2026-12-12): no ErratumIn / 0 CommentsCorrections. Results (Figure 2g) and Methods (Patient information). Specimen breakdown: 4 cutaneous neurofibromas (1 NF1, 3 non-NF1) and 5 plexiform neurofibromas (4 NF1 dx, 1 segmental NF1)."
+  "notes": "Full text from PMC315438 HTML and Table 1 image (J Clin Invest 2000 May;105(9):1233-1241; PMID:10791998; DOI:10.1172/JCI7610; ppub 2000-05-01). Erratum check on PubMed XML (2026-12-12): no ErratumIn / 0 CommentsCorrections. Results (Figure 2g) and Methods (Patient information). Specimen breakdown: 4 cutaneous neurofibromas (1 NF1, 3 non-NF1) and 5 plexiform neurofibromas (4 NF1 dx, 1 segmental NF1). | Grounded by Otto on 2026-12-12 (claim-only: semantic_triple=null — double-label IHC cell-population and co-expression prevalence across 9/9 benign human neurofibromas (no Biolink predicate in edge_constraints.yaml v2.2 captures IHC cellular co-expression prevalence). Entities: UniProtKB:P00533 / NCBIGene:1956 (EGFR; HGNC:3236), MONDO:0016755 (neurofibroma), HP:0001067 (Neurofibroma), MONDO:0018975 (neurofibromatosis type 1); polyclonal anti-S100 targets S100 protein family (not a single gene CURIE). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002573 (Schwann cell), tissue_id=null (tumor identity belongs to MONDO:0016755), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000180. RTX-KG2c: NCBIGene:1956 -> MONDO:0016755 (2 biolink:gene_associated_with_condition edges, max 2 sources). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, ChEBI v258); HGNC REST API, UniProtKB Swiss-Prot, Cellosaurus API & NCBI Taxonomy (verified via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:10791998 not cited).)",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573",
+  "assay_id": "OBI:0001986"
 }

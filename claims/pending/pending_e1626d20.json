@@ -17,13 +17,59 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:92063",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75404",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1B47",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +77,7 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "cell proliferation assay in 2% FBS without exogenous EGF",
   "source_quote": "Whereas the 88-14 line grew much more robustly than 90-8 under these conditions (Figure 4, c and d), the growth of both lines was significantly inhibited by the addition of tyrphostin A-25 and to a lesser extent by tyrphostin AG-1478.",
-  "notes": "Full text from PMC315438 HTML and Table 1 image (J Clin Invest 2000 May;105(9):1233-1241; PMID:10791998; DOI:10.1172/JCI7610; ppub 2000-05-01). Erratum check on PubMed XML (2026-12-12): no ErratumIn / 0 CommentsCorrections. Results (Figure 4c-d). Two-line human NF1 MPNST panel (88-14 and 90-8); cell_line left unset. Doses (10 uM tyrphostin A-25, 400 nM tyrphostin AG-1478) from Figure 4c-d legend; cells re-fed every 2 days and counted in duplicate every 3 days."
+  "notes": "Full text from PMC315438 HTML and Table 1 image (J Clin Invest 2000 May;105(9):1233-1241; PMID:10791998; DOI:10.1172/JCI7610; ppub 2000-05-01). Erratum check on PubMed XML (2026-12-12): no ErratumIn / 0 CommentsCorrections. Results (Figure 4c-d). Two-line human NF1 MPNST panel (88-14 and 90-8); cell_line left unset. Doses (10 uM tyrphostin A-25, 400 nM tyrphostin AG-1478) from Figure 4c-d legend; cells re-fed every 2 days and counted in duplicate every 3 days. | Grounded by Otto on 2026-12-12 (claim-only: semantic_triple=null — two-drug, two-cell-line in vitro serum-supported proliferation inhibition assay (tyrphostin A-25 and tyrphostin AG-1478 in 88-14 and 90-8 in 2% FBS without exogenous EGF; ECO:0000178). Entities: CHEBI:92063 (tyrphostin 25 / tyrphostin A-25; ChEMBL:CHEMBL310798), CHEBI:75404 (tyrphostin AG 1478; ChEMBL:CHEMBL7917), UniProtKB:P00533 (EGFR), GO:0008283 (cell population proliferation), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), CVCL_8916 (ST88-14), CVCL_1B47 (NF90-8). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity belongs to MONDO:0017827), assay_id=OBI:0000891 (cell proliferation assay), evidence_type=ECO:0000178. RTX-KG2c: CHEBI:92063 -> NCBIGene:1956/MONDO:0017827 (0 edges); CHEBI:75404 -> NCBIGene:1956 (1 biolink:affects edge, 2 sources). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, ChEBI v258); HGNC REST API, UniProtKB Swiss-Prot, Cellosaurus API & NCBI Taxonomy (verified via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:10791998 not cited).)",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000891"
 }

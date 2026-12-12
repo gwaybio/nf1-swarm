@@ -17,13 +17,34 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01133",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +53,7 @@
   "genotype": "Nf1+/-",
   "assay": "endogenous MAP kinase activity assay (32Pi incorporation into myelin basic protein)",
   "source_quote": "Schwann cells from wild-type (+/+) or heterozygous (+/–) embryos failed to respond to EGF (data not shown).",
-  "notes": "Full text from PMC315438 HTML and Table 1 image (J Clin Invest 2000 May;105(9):1233-1241; PMID:10791998; DOI:10.1172/JCI7610; ppub 2000-05-01). Erratum check on PubMed XML (2026-12-12): no ErratumIn / 0 CommentsCorrections. Results (data not shown). Wild-type (+/+) mouse embryonic Schwann cells likewise failed to respond to EGF; claim scoped to Nf1+/- genotype per DESIGN.md A5."
+  "notes": "Full text from PMC315438 HTML and Table 1 image (J Clin Invest 2000 May;105(9):1233-1241; PMID:10791998; DOI:10.1172/JCI7610; ppub 2000-05-01). Erratum check on PubMed XML (2026-12-12): no ErratumIn / 0 CommentsCorrections. Results (data not shown). Wild-type (+/+) mouse embryonic Schwann cells likewise failed to respond to EGF; claim scoped to Nf1+/- genotype per DESIGN.md A5. | Grounded by Otto on 2026-12-12 (claim-only: semantic_triple=null — cell-state-specific negative finding in nontransformed Egfr-negative Nf1+/- mouse Schwann cells (leaving triple null avoids a false global result_polarity=negative contradiction with EGF->MAPK activation in EGFR+ MPNST and TXF cells). Entities: UniProtKB:P01133 (recombinant human EGF), NCBIGene:18015 (mouse Nf1), GO:0000165 (MAPK cascade). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0002573 (Schwann cell), genotype_id=null (specific targeted Nf1 mouse allele not named in DeClue 2000 text), assay_id=null (no OBI term for endogenous MAP kinase MBP assay), evidence_type=ECO:0000178. RTX-KG2c: UniProtKB:P01133 -> GO:0000165 (0 edges). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, ChEBI v258); HGNC REST API, UniProtKB Swiss-Prot, Cellosaurus API & NCBI Taxonomy (verified via identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:10791998 not cited).)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573"
 }
