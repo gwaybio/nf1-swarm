@@ -18,17 +18,45 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021100",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC4021739 (Discussion summary). Author clinical recommendation/expert opinion based on single case report and review of 63 prior English-language NF1 breast cancer cases (64 total; 36 with follow-up: 17 alive, 16 dead of breast cancer, 3 dead of other causes). Typed ECO:0000034 at strength 1 per evidence_rubric.yaml. PubMed XML erratum check: no ErratumIn on PMID:24876981.",
+  "notes": "Full text PMC4021739 (Discussion summary). Author clinical recommendation/expert opinion based on single case report and review of 63 prior English-language NF1 breast cancer cases (64 total; 36 with follow-up: 17 alive, 16 dead of breast cancer, 3 dead of other causes). Typed ECO:0000034 at strength 1 per evidence_rubric.yaml. PubMed XML erratum check: no ErratumIn on PMID:24876981. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null — author clinical screening recommendation [breast tumor screening in NF1 patients for early identification and improved prognosis]; no clinical screening/guideline predicate in edge_constraints.yaml v2.2; DESIGN.md A7; matches C0055). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0021100 (breast neoplasm), MONDO:0007254 (breast cancer), HP:0003002 (Breast carcinoma; SRI Node Normalizer maps HP:0003002 to MONDO:0004989; included for phenotype_association matching C0055). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), evidence_type=ECO:0000034 (author statement without traceable support). RTX-KG2c check: MONDO:0018975 <-> MONDO:0007254 and MONDO:0018975 <-> MONDO:0021100 each have 0 edges; gene-level NCBIGene:4763 <-> MONDO:0007254 and NCBIGene:4763 <-> MONDO:0021100 each have 11 edges (131 PMIDs); PMID:24876981 not cited. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, NCIT 26.02d/2026-03-19, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & UniProtKB (accessed 2026-12-11); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
-  "tissue": "breast"
+  "tissue": "breast",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000310"
 }

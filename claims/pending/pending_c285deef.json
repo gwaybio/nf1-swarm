@@ -18,18 +18,52 @@
       "event": "extracted",
       "date": "2026-12-11",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-11",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006043",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005023",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004953",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC4021739 (Case Report; Figure 2(c)-(f) H&E). Single-patient case report (n=1; 53-year-old woman with NF1). Discussion describes the tumor as high histological grade with a very scarce epithelial component. PubMed XML erratum check: no ErratumIn on PMID:24876981.",
+  "notes": "Full text PMC4021739 (Case Report; Figure 2(c)-(f) H&E). Single-patient case report (n=1; 53-year-old woman with NF1). Discussion describes the tumor as high histological grade with a very scarce epithelial component. PubMed XML erratum check: no ErratumIn on PMID:24876981. | Grounded by Otto on 2026-12-11 (claim-only: semantic_triple=null — single-patient multi-feature histopathological morphology description of a mastectomy specimen; no histopathology composition predicate in edge_constraints.yaml v2.2; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0006043 (metaplastic breast carcinoma), MONDO:0005023 (ductal breast carcinoma in situ), MONDO:0004953 (invasive ductal breast carcinoma), HP:0003002 (Breast carcinoma; SRI Node Normalizer maps HP:0003002 to MONDO:0004989; included as Phenotype node for phenotype_association matching C0909); squamous differentiation, sarcomatoid/hemangiopericytic architecture, and osteoclast-like giant cells (cf. NCIT:C36827 biolink:Cell) lack canonical HPO/MONDO terms. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), assay_id=OBI:0002564 (histopathology assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: MONDO:0018975 <-> MONDO:0006043 has 0 edges; NCBIGene:4763 <-> MONDO:0004989 has 7 edges (93 PMIDs); PMID:24876981 not cited. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, NCIT 26.02d/2026-03-19, ChEBI 258, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & UniProtKB (accessed 2026-12-11); NCBI Taxonomy (via identifier_lookups.py 2026-12-11); RTX-KG2c PloverDB checked 2026-12-11.",
   "organism": "human",
   "tissue": "breast",
-  "assay": "histopathological analysis"
+  "assay": "histopathological analysis",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000310",
+  "assay_id": "OBI:0002564"
 }
