@@ -236,3 +236,190 @@ def test_append_run_log_writes_valid_jsonl_lines(tmp_path):
     parsed = [json.loads(ln) for ln in lines]
     assert [p["run_id"] for p in parsed] == [rec1["run_id"], rec2["run_id"]]
     assert all("logged_at" in p for p in parsed)
+
+
+def _git_run(cwd: Path, *args: str) -> None:
+    subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True, text=True)
+
+
+def test_stale_checkout_dedups_and_lists_against_origin_main_and_local_union(tmp_path):
+    """Regression test: a stale local checkout behind origin/main must still exclude origin/main PMIDs."""
+    origin = tmp_path / "origin.git"
+    stale = tmp_path / "stale-checkout"
+    updater = tmp_path / "updater-checkout"
+
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(origin)], check=True)
+    subprocess.run(["git", "clone", "-q", str(origin), str(stale)], check=True)
+    for k, v in (("user.name", "Test"), ("user.email", "test@example.com")):
+        _git_run(stale, "config", k, v)
+
+    # Initial commit: only C0001 and processed.md (no claims/pending, no claims/rejected, no queue.md)
+    (stale / "claims" / "accepted").mkdir(parents=True)
+    (stale / "literature").mkdir(parents=True)
+    (stale / "claims" / "accepted" / "C0001.json").write_text(
+        json.dumps({"source_pmid": "PMID:22222222"}), encoding="utf-8"
+    )
+    (stale / "literature" / "processed.md").write_text(
+        "# Processed Literature\n\n"
+        "| Paper | PMID | Claims extracted | Date processed | Claim IDs |\n"
+        "|-------|------|-----------------|----------------|-----------|\n"
+        "| Base 2020 | 33333333 | 1 | 2026-12-01 | C0001 |\n",
+        encoding="utf-8",
+    )
+    _git_run(stale, "add", "-A")
+    _git_run(stale, "commit", "-q", "-m", "init")
+    _git_run(stale, "push", "-q", "origin", "main")
+
+    # Separate clone pushes newer commits to origin/main while `stale` is never pulled
+    subprocess.run(["git", "clone", "-q", str(origin), str(updater)], check=True)
+    for k, v in (("user.name", "Test"), ("user.email", "test@example.com")):
+        _git_run(updater, "config", k, v)
+    (updater / "claims" / "pending").mkdir(parents=True, exist_ok=True)
+    (updater / "claims" / "rejected").mkdir(parents=True, exist_ok=True)
+    (updater / "claims" / "accepted" / "C0002.json").write_text(
+        json.dumps({"source_pmid": "PMID:91111111"}), encoding="utf-8"
+    )
+    (updater / "claims" / "pending" / "pending_12345678.json").write_text(
+        json.dumps({"source_pmid": "92222222"}), encoding="utf-8"
+    )
+    (updater / "claims" / "rejected" / "R0001.json").write_text(
+        json.dumps({"source_pmid": "PMID:93333333"}), encoding="utf-8"
+    )
+    with (updater / "literature" / "processed.md").open("a", encoding="utf-8") as fh:
+        fh.write("| Newer 2024 | 94444444 | 3 | 2026-12-10 | C0002 |\n")
+    (updater / "literature" / "queue.md").write_text(
+        "- `[PENDING]` Queued on origin — PMID:95555555\n", encoding="utf-8"
+    )
+    _git_run(updater, "add", "-A")
+    _git_run(updater, "commit", "-q", "-m", "remote wave processed")
+    _git_run(updater, "push", "-q", "origin", "main")
+
+    # Add an uncommitted local claim + local gitignored PDF in `stale` to verify union semantics
+    (stale / "claims" / "pending").mkdir(parents=True, exist_ok=True)
+    (stale / "claims" / "pending" / "pending_local001.json").write_text(
+        json.dumps({"source_pmid": "PMID:96666666"}), encoding="utf-8"
+    )
+    pdf_dir = stale / "literature" / "paywalled_pdfs"
+    pdf_dir.mkdir(parents=True, exist_ok=True)
+    (pdf_dir / "PMID97777777_LocalOnly.pdf").write_bytes(b"%PDF-1.4")
+
+    # Sanity check: none of the remote files exist in stale's working tree
+    assert not (stale / "claims" / "accepted" / "C0002.json").exists()
+    assert not (stale / "literature" / "queue.md").exists()
+    assert "94444444" not in (stale / "literature" / "processed.md").read_text(encoding="utf-8")
+
+    # 1. dedup_pmids fetches origin/main and catches all remote + local PMIDs without double-counting C0001
+    dedup = cpq.dedup_pmids(
+        [
+            "22222222",
+            "91111111",
+            "92222222",
+            "93333333",
+            "94444444",
+            "95555555",
+            "96666666",
+            "98888888",
+        ],
+        repo_root=stale,
+        issues=[],
+    )
+    assert dedup["new"] == ["98888888"]
+    by_pmid = {d["pmid"]: d["reasons"] for d in dedup["duplicates"]}
+    assert by_pmid["22222222"] == ["in_claims:1"]
+    assert by_pmid["91111111"] == ["in_claims:1"]
+    assert by_pmid["92222222"] == ["in_claims:1"]
+    assert by_pmid["93333333"] == ["in_claims:1"]
+    assert "in_processed_md" in by_pmid["94444444"]
+    assert "in_queue_md" in by_pmid["95555555"]
+    assert by_pmid["96666666"] == ["in_claims:1"]
+
+    # 2. list_ready_issues excludes remote claims/processed + local claims, keeps queued/local-PDF/new OA
+    issues = [
+        {"number": 290, "state": "OPEN", "title": "[DIRK] Read: Remote accepted — PMID:91111111 — OA", "body": "PMC1", "labels": [{"name": "dirk"}]},
+        {"number": 291, "state": "OPEN", "title": "[DIRK] Read: Remote pending — PMID:92222222 — OA", "body": "PMC2", "labels": [{"name": "dirk"}]},
+        {"number": 292, "state": "OPEN", "title": "[DIRK] Read: Remote rejected — PMID:93333333 — OA", "body": "PMC3", "labels": [{"name": "dirk"}]},
+        {"number": 293, "state": "OPEN", "title": "[DIRK] Read: Remote processed — PMID:94444444 — OA", "body": "PMC4", "labels": [{"name": "dirk"}]},
+        {"number": 294, "state": "OPEN", "title": "[DIRK] Read: Remote queued — PMID:95555555 — OA", "body": "PMC5", "labels": [{"name": "dirk"}]},
+        {"number": 295, "state": "OPEN", "title": "[DIRK] Read: Local pending — PMID:96666666 — OA", "body": "PMC6", "labels": [{"name": "dirk"}]},
+        {"number": 296, "state": "OPEN", "title": "[DIRK] Read: Local PDF — PMID:97777777 — PAYWALLED", "body": "**Full text status:** NOT READY", "labels": [{"name": "dirk"}]},
+        {"number": 297, "state": "OPEN", "title": "[DIRK] Read: Brand new OA — PMID:98888888 — OA", "body": "PMC8", "labels": [{"name": "dirk"}]},
+    ]
+    ready = cpq.list_ready_issues(stale, issues, limit=50, oa_only=True)
+    assert [r["issue_number"] for r in ready] == [294, 296, 297]
+    item296 = next(r for r in ready if r["issue_number"] == 296)
+    assert item296["local_pdf"].endswith("PMID97777777_LocalOnly.pdf")
+
+    # 3. queue_cited_pmids skips origin/main claims, processed, and queue.md PMIDs
+    fake_meta = {
+        "98888888": {
+            "pmid": "98888888",
+            "title": "New primary study.",
+            "journal": "Genet Med",
+            "year": "2025",
+            "authors": ["Alpha A"],
+            "doi": "10.1000/new",
+            "pmcid": "PMC9999999",
+        }
+    }
+    queued = cpq.queue_cited_pmids(
+        ["91111111", "94444444", "95555555", "98888888"],
+        repo_root=stale,
+        dry_run=True,
+        issues=[],
+        verifier=lambda p: fake_meta[p],
+        sleep_seconds=0,
+    )
+    assert [c["pmid"] for c in queued["created"]] == ["98888888"]
+    assert {d["pmid"] for d in queued["duplicates"]} == {"91111111", "94444444", "95555555"}
+
+    # 4. collect_claim_source_pmids called directly also unions origin/main + local cleanly
+    direct_claims = cpq.collect_claim_source_pmids(stale, fetch=False)
+    assert direct_claims["22222222"] == ["claims/accepted/C0001.json"]
+    assert direct_claims["91111111"] == ["claims/accepted/C0002.json"]
+    assert direct_claims["96666666"] == ["claims/pending/pending_local001.json"]
+
+    # 5. --no-fetch skips git fetch; default fetch picks up a brand-new remote commit
+    (updater / "claims" / "accepted" / "C0003.json").write_text(
+        json.dumps({"source_pmid": "PMID:99999999"}), encoding="utf-8"
+    )
+    _git_run(updater, "add", "-A")
+    _git_run(updater, "commit", "-q", "-m", "second remote wave")
+    _git_run(updater, "push", "-q", "origin", "main")
+
+    no_fetch = cpq.dedup_pmids(["99999999"], repo_root=stale, issues=[], fetch=False)
+    assert no_fetch["new"] == ["99999999"]
+    with_fetch = cpq.dedup_pmids(["99999999"], repo_root=stale, issues=[], fetch=True)
+    assert with_fetch["new"] == []
+    assert with_fetch["duplicates"][0]["reasons"] == ["in_claims:1"]
+
+
+def test_git_repo_without_origin_and_nested_non_git_dir_fallback(tmp_path, capsys):
+    """Non-git dirs, subdirs inside a git repo, and git repos without origin/main work without error."""
+    # Git repo with no origin remote and no claims/ or queue.md
+    local_git = tmp_path / "no-origin"
+    local_git.mkdir()
+    _git_run(local_git, "init", "-q", "-b", "main")
+    for k, v in (("user.name", "Test"), ("user.email", "test@example.com")):
+        _git_run(local_git, "config", k, v)
+    (local_git / "literature").mkdir()
+    (local_git / "literature" / "processed.md").write_text("| Solo 2021 | 12121212 | 1 | 2026-12-01 | C1 |\n", encoding="utf-8")
+    _git_run(local_git, "add", "-A")
+    _git_run(local_git, "commit", "-q", "-m", "local only")
+
+    res = cpq.dedup_pmids(["12121212", "34343434"], repo_root=local_git, issues=[])
+    assert res["new"] == ["34343434"]
+    assert res["duplicates"] == [{"pmid": "12121212", "reasons": ["in_processed_md"]}]
+
+    # Non-git subdirectory nested inside a git repo must not inherit the enclosing repo's git refs
+    nested = local_git / "isolated_subdir"
+    nested.mkdir()
+    nested_res = cpq.dedup_pmids(["12121212"], repo_root=nested, issues=[])
+    assert nested_res["new"] == ["12121212"]
+
+    # CLI smoke test with --offline and --no-fetch
+    rc = cpq.main(
+        ["--repo-root", str(local_git), "dedup-check", "--offline", "--no-fetch", "--pmids", "12121212", "34343434"]
+    )
+    assert rc == 0
+    cli_out = json.loads(capsys.readouterr().out)
+    assert cli_out["new"] == ["34343434"]

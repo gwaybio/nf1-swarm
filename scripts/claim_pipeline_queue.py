@@ -18,19 +18,35 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import io
 import json
+import os
 import re
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import uuid
 from datetime import date, datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_RUN_LOG_REL = Path("swarm_memory") / "claim_pipeline_runs_log.jsonl"
+DEFAULT_REMOTE = "origin"
+DEFAULT_TARGET_BRANCH = "main"
+DEFAULT_FETCH_TIMEOUT_SECONDS = 30
+_REMOTE_CLAIM_PATHS = (
+    "claims/pending",
+    "claims/accepted",
+    "claims/rejected",
+)
+_REMOTE_DEDUP_PATHS = (
+    *_REMOTE_CLAIM_PATHS,
+    "literature/processed.md",
+    "literature/queue.md",
+)
 PMID_RE = re.compile(r"\bPMID[:\s]+(\d{5,9})\b", re.IGNORECASE)
 HEADER_PMID_RE = re.compile(r"###\s+PMID\s*\n+\s*(?:PMID:)?(\d{5,9})\b", re.IGNORECASE)
 PLAIN_PMID_RE = re.compile(r"^(\d{5,9})$")
@@ -77,32 +93,242 @@ def extract_pmid_from_issue(issue: dict[str, Any]) -> str | None:
     return None
 
 
-def collect_claim_source_pmids(repo_root: Path) -> dict[str, list[str]]:
-    """Map numeric source_pmid -> list of claim paths across pending/accepted/rejected."""
-    found: dict[str, list[str]] = {}
+def _extract_source_pmid_from_json_bytes(raw: bytes) -> str | None:
+    """Parse `source_pmid` from raw claim JSON bytes, returning digits only or None."""
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    sp = data.get("source_pmid")
+    if not sp:
+        return None
+    pmid = normalize_pmid(str(sp))
+    return pmid if pmid.isdigit() else None
+
+
+def _is_git_repo_root(repo_root: Path) -> bool:
+    """Return True only when `repo_root` is itself the top-level directory of a git checkout."""
+    if not repo_root.is_dir():
+        return False
+    try:
+        res = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=False,
+            stdin=subprocess.DEVNULL,
+            timeout=10,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    if res.returncode != 0 or not res.stdout.strip():
+        return False
+    try:
+        return Path(res.stdout.strip()).resolve() == repo_root.resolve()
+    except OSError:
+        return False
+
+
+def _best_effort_fetch_ref(
+    repo_root: Path,
+    remote: str = DEFAULT_REMOTE,
+    branch: str = DEFAULT_TARGET_BRANCH,
+    timeout: int = DEFAULT_FETCH_TIMEOUT_SECONDS,
+) -> bool:
+    """Quietly fetch `<remote> <branch>` if `repo_root` is a git repo with `<remote>` configured."""
+    if not _is_git_repo_root(repo_root):
+        return False
+    try:
+        has_remote = subprocess.run(
+            ["git", "remote", "get-url", remote],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=False,
+            stdin=subprocess.DEVNULL,
+            timeout=10,
+        )
+        if has_remote.returncode != 0:
+            return False
+        env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+        res = subprocess.run(
+            ["git", "fetch", remote, branch, "--quiet"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=False,
+            stdin=subprocess.DEVNULL,
+            env=env,
+            timeout=timeout,
+        )
+        return res.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def _collect_git_ref_state(
+    repo_root: Path,
+    ref: str = f"{DEFAULT_REMOTE}/{DEFAULT_TARGET_BRANCH}",
+    paths: tuple[str, ...] = _REMOTE_DEDUP_PATHS,
+) -> tuple[dict[str, set[str]], set[str], set[str]]:
+    """Read claim source_pmids, processed.md PMIDs, and queue.md PMIDs from a git ref."""
+    claim_map: dict[str, set[str]] = {}
+    processed_set: set[str] = set()
+    queue_set: set[str] = set()
+
+    if not _is_git_repo_root(repo_root):
+        return claim_map, processed_set, queue_set
+
+    try:
+        verify = subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=False,
+            stdin=subprocess.DEVNULL,
+            timeout=10,
+        )
+        if verify.returncode != 0:
+            return claim_map, processed_set, queue_set
+
+        ls_res = subprocess.run(
+            ["git", "ls-tree", "--name-only", ref, "--", *paths],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=False,
+            stdin=subprocess.DEVNULL,
+            timeout=30,
+        )
+        if ls_res.returncode != 0:
+            return claim_map, processed_set, queue_set
+        existing_paths = [ln.strip() for ln in ls_res.stdout.splitlines() if ln.strip()]
+        if not existing_paths:
+            return claim_map, processed_set, queue_set
+
+        arch = subprocess.run(
+            ["git", "archive", "--format=tar", ref, "--", *existing_paths],
+            cwd=repo_root,
+            capture_output=True,
+            check=False,
+            stdin=subprocess.DEVNULL,
+            timeout=60,
+        )
+        if arch.returncode != 0 or not arch.stdout:
+            return claim_map, processed_set, queue_set
+    except (OSError, subprocess.SubprocessError):
+        return claim_map, processed_set, queue_set
+
+    try:
+        with tarfile.open(fileobj=io.BytesIO(arch.stdout), mode="r:") as tf:
+            for member in tf.getmembers():
+                if not member.isfile():
+                    continue
+                rel = PurePosixPath(member.name)
+                parts = rel.parts
+                extracted = tf.extractfile(member)
+                if extracted is None:
+                    continue
+                raw = extracted.read()
+                if (
+                    len(parts) == 3
+                    and parts[0] == "claims"
+                    and parts[1] in ("pending", "accepted", "rejected")
+                    and rel.suffix == ".json"
+                ):
+                    pmid = _extract_source_pmid_from_json_bytes(raw)
+                    if pmid:
+                        claim_map.setdefault(pmid, set()).add(rel.as_posix())
+                elif rel.as_posix() == "literature/processed.md":
+                    processed_set.update(
+                        collect_markdown_pmids_from_text(raw.decode("utf-8", errors="replace"))
+                    )
+                elif rel.as_posix() == "literature/queue.md":
+                    queue_set.update(
+                        collect_markdown_pmids_from_text(raw.decode("utf-8", errors="replace"))
+                    )
+    except tarfile.TarError:
+        return claim_map, processed_set, queue_set
+
+    return claim_map, processed_set, queue_set
+
+
+def _collect_local_claim_source_pmids(repo_root: Path) -> dict[str, set[str]]:
+    """Map numeric source_pmid -> set of relative claim paths in the local working tree."""
+    found: dict[str, set[str]] = {}
     for folder in ("pending", "accepted", "rejected"):
         d = repo_root / "claims" / folder
         if not d.is_dir():
             continue
         for p in sorted(d.glob("*.json")):
             try:
-                data = json.loads(p.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+                raw = p.read_bytes()
+            except OSError:
                 continue
-            sp = data.get("source_pmid")
-            if not sp:
-                continue
-            pmid = normalize_pmid(str(sp))
-            if pmid.isdigit():
-                found.setdefault(pmid, []).append(str(p.relative_to(repo_root)))
+            pmid = _extract_source_pmid_from_json_bytes(raw)
+            if pmid:
+                found.setdefault(pmid, set()).add(p.relative_to(repo_root).as_posix())
     return found
 
 
-def collect_markdown_pmids(path: Path) -> set[str]:
-    """Collect numeric PMIDs mentioned in a markdown file (processed.md or queue.md)."""
-    if not path.is_file():
-        return set()
-    text = path.read_text(encoding="utf-8")
+def _collect_repo_pmid_state(
+    repo_root: Path,
+    *,
+    fetch: bool = True,
+    remote: str = DEFAULT_REMOTE,
+    target_branch: str = DEFAULT_TARGET_BRANCH,
+) -> tuple[dict[str, list[str]], set[str], set[str]]:
+    """Return `(claim_map, processed_set, queue_set)` unioning `<remote>/<target_branch>` and local files."""
+    if fetch:
+        _best_effort_fetch_ref(repo_root, remote=remote, branch=target_branch)
+
+    remote_claims, remote_processed, remote_queue = _collect_git_ref_state(
+        repo_root, ref=f"{remote}/{target_branch}"
+    )
+    local_claims = _collect_local_claim_source_pmids(repo_root)
+    local_processed = collect_markdown_pmids(repo_root / "literature" / "processed.md")
+    local_queue = collect_markdown_pmids(repo_root / "literature" / "queue.md")
+
+    merged_claims: dict[str, set[str]] = {
+        pmid: set(paths) for pmid, paths in remote_claims.items()
+    }
+    for pmid, paths in local_claims.items():
+        merged_claims.setdefault(pmid, set()).update(paths)
+
+    claim_map: dict[str, list[str]] = {
+        pmid: sorted(paths) for pmid, paths in merged_claims.items()
+    }
+    return claim_map, remote_processed | local_processed, remote_queue | local_queue
+
+
+def collect_claim_source_pmids(
+    repo_root: Path,
+    *,
+    fetch: bool = True,
+    remote: str = DEFAULT_REMOTE,
+    target_branch: str = DEFAULT_TARGET_BRANCH,
+) -> dict[str, list[str]]:
+    """Map numeric source_pmid -> list of claim paths across pending/accepted/rejected (origin/main + local)."""
+    if fetch:
+        _best_effort_fetch_ref(repo_root, remote=remote, branch=target_branch)
+    remote_claims, _, _ = _collect_git_ref_state(
+        repo_root,
+        ref=f"{remote}/{target_branch}",
+        paths=_REMOTE_CLAIM_PATHS,
+    )
+    local_claims = _collect_local_claim_source_pmids(repo_root)
+    merged: dict[str, set[str]] = {pmid: set(paths) for pmid, paths in remote_claims.items()}
+    for pmid, paths in local_claims.items():
+        merged.setdefault(pmid, set()).update(paths)
+    return {pmid: sorted(paths) for pmid, paths in merged.items()}
+
+
+def collect_markdown_pmids_from_text(text: str) -> set[str]:
+    """Collect numeric PMIDs mentioned in markdown text (processed.md or queue.md)."""
     pmids: set[str] = set()
     for m in PMID_RE.finditer(text):
         pmids.add(m.group(1))
@@ -115,6 +341,13 @@ def collect_markdown_pmids(path: Path) -> set[str]:
                 if PLAIN_PMID_RE.match(candidate):
                     pmids.add(candidate)
     return pmids
+
+
+def collect_markdown_pmids(path: Path) -> set[str]:
+    """Collect numeric PMIDs mentioned in a markdown file (processed.md or queue.md)."""
+    if not path.is_file():
+        return set()
+    return collect_markdown_pmids_from_text(path.read_text(encoding="utf-8"))
 
 
 def fetch_github_issues(
@@ -163,6 +396,8 @@ def dedup_pmids(
     pmids: list[str],
     repo_root: Path,
     issues: list[dict[str, Any]] | None = None,
+    *,
+    fetch: bool = True,
 ) -> dict[str, Any]:
     """Classify candidate PMIDs as `new` or `duplicate` with exact provenance reasons."""
     norm_pmids = []
@@ -173,9 +408,7 @@ def dedup_pmids(
             seen_input.add(p)
             norm_pmids.append(p)
 
-    claim_map = collect_claim_source_pmids(repo_root)
-    processed_set = collect_markdown_pmids(repo_root / "literature" / "processed.md")
-    queue_set = collect_markdown_pmids(repo_root / "literature" / "queue.md")
+    claim_map, processed_set, queue_set = _collect_repo_pmid_state(repo_root, fetch=fetch)
     issue_map = collect_issue_pmids(issues) if issues is not None else {}
 
     new_pmids: list[str] = []
@@ -232,10 +465,11 @@ def list_ready_issues(
     oa_only: bool = True,
     include_reviews: bool = True,
     only_issues: set[int] | None = None,
+    *,
+    fetch: bool = True,
 ) -> list[dict[str, Any]]:
     """Filter open [DIRK] paper issues to unprocessed, ready candidates (PMC OA, `ready` label, or local PDF)."""
-    claim_map = collect_claim_source_pmids(repo_root)
-    processed_set = collect_markdown_pmids(repo_root / "literature" / "processed.md")
+    claim_map, processed_set, _ = _collect_repo_pmid_state(repo_root, fetch=fetch)
     local_pdfs = collect_local_pdfs(repo_root)
 
     ready: list[dict[str, Any]] = []
@@ -366,9 +600,11 @@ def queue_cited_pmids(
     issues: list[dict[str, Any]] | None = None,
     verifier: Any = None,
     sleep_seconds: float = 0.4,
+    *,
+    fetch: bool = True,
 ) -> dict[str, Any]:
     """Deduplicate, PubMed-verify, and open [DIRK] issues for newly cited primary PMIDs."""
-    dedup = dedup_pmids(pmids, repo_root=repo_root, issues=issues)
+    dedup = dedup_pmids(pmids, repo_root=repo_root, issues=issues, fetch=fetch)
     if verifier is None:
         sys.path.insert(0, str(repo_root))
         from scripts.verify_paper import verify_pmid  # noqa: PLC0415
@@ -636,11 +872,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_list.add_argument("--primary-only", action="store_true", help="Exclude review/guideline issues.")
     p_list.add_argument("--issues", type=int, nargs="*", help="Restrict to specific GitHub issue numbers.")
     p_list.add_argument("--issues-json", type=Path, help="Read issues from JSON file instead of calling gh.")
+    p_list.add_argument("--no-fetch", action="store_true", help="Skip best-effort git fetch origin main.")
 
     p_dedup = sub.add_parser("dedup-check", help="Check PMIDs against claims/, processed.md, queue.md, and GitHub issues.")
     p_dedup.add_argument("--pmids", nargs="+", required=True, help="PMIDs to check (with or without PMID: prefix).")
     p_dedup.add_argument("--offline", action="store_true", help="Skip gh issue list check.")
     p_dedup.add_argument("--issues-json", type=Path, help="Read issues from JSON file instead of calling gh.")
+    p_dedup.add_argument("--no-fetch", action="store_true", help="Skip best-effort git fetch origin main.")
 
     p_queue = sub.add_parser("queue-cited", help="Verify and open deduped [DIRK] issues for newly cited primary PMIDs.")
     p_queue.add_argument("--pmids", nargs="+", required=True, help="Candidate cited primary PMIDs.")
@@ -649,6 +887,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_queue.add_argument("--oa-only", action="store_true", help="Only open issues for PMC open-access papers.")
     p_queue.add_argument("--dry-run", action="store_true", help="Print planned issues without calling gh issue create.")
     p_queue.add_argument("--issues-json", type=Path, help="Read existing issues from JSON file instead of calling gh.")
+    p_queue.add_argument("--no-fetch", action="store_true", help="Skip best-effort git fetch origin main.")
 
     p_rec = sub.add_parser("record-processed", help="Idempotently append a paper row to literature/processed.md.")
     p_rec.add_argument("--processed-file", type=Path, help="Path to processed.md (default: <repo-root>/literature/processed.md).")
@@ -698,6 +937,7 @@ def main(argv: list[str] | None = None) -> int:
             oa_only=not ns.include_non_oa,
             include_reviews=not ns.primary_only,
             only_issues=set(ns.issues) if ns.issues else None,
+            fetch=not ns.no_fetch,
         )
         print(json.dumps(result, indent=2))
         return 0
@@ -706,7 +946,7 @@ def main(argv: list[str] | None = None) -> int:
         issues = None if ns.offline else fetch_github_issues(
             repo_root, state="all", limit=1000, issues_json=ns.issues_json
         )
-        result = dedup_pmids(ns.pmids, repo_root=repo_root, issues=issues)
+        result = dedup_pmids(ns.pmids, repo_root=repo_root, issues=issues, fetch=not ns.no_fetch)
         print(json.dumps(result, indent=2))
         return 0
 
@@ -722,6 +962,7 @@ def main(argv: list[str] | None = None) -> int:
             oa_only=ns.oa_only,
             dry_run=ns.dry_run,
             issues=issues,
+            fetch=not ns.no_fetch,
         )
         print(json.dumps(result, indent=2))
         return 0
