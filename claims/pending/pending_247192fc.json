@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003235",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,6 +53,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "Heterozygous PTEN (10q23) deletions were detected by FISH in 2 of 25 (8%) evaluable human optic nerve gliomas, comprising 1 tumor with concurrent BRAF duplication and 1 NF1-associated tumor, both lacking CDKN2A (p16) deletions.",
@@ -31,5 +67,8 @@
   "knowledge_level": "observation",
   "assay": "fluorescence in situ hybridization (FISH) for PTEN (10q23) and CEP10",
   "source_quote": "Conversely, heterozygous PTEN deletions were present in 2 of 25 cases (8%), whereas CDKN2A and NF1 deletions were absent in all cases successfully tested (n = 29 and 23, respectively) (Fig. 2b–d). Both cases with PTEN deletions lacked p16 deletions, 1 had a concurrent BRAF duplication and another was associated with NF1.",
-  "notes": "Full text from PMC3429698 (Results; Table 1 Cases 4 and 14; Table 2). Cutoff for heterozygous deletion defined as target/control ratio <0.80 across >=50 non-overlapping nuclei. Case 4 was a 2-year-old male with NF1 (p16/NF1 FISH normal, pERK 0); Case 14 was a 6-year-old female with unknown NF1 status (BRAF duplicated, p16 FISH normal, pERK +++). PubMed XML erratum check: no ErratumIn on PMID:22892521. Graded strength 2 (small FISH cohort, n=25)."
+  "notes": "Full text from PMC3429698 (Results; Table 1 Cases 4 and 14; Table 2). Cutoff for heterozygous deletion defined as target/control ratio <0.80 across >=50 non-overlapping nuclei. Case 4 was a 2-year-old male with NF1 (p16/NF1 FISH normal, pERK 0); Case 14 was a 6-year-old female with unknown NF1 status (BRAF duplicated, p16 FISH normal, pERK +++). PubMed XML erratum check: no ErratumIn on PMID:22892521. Graded strength 2 (small FISH cohort, n=25). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, DESIGN.md A7 — compound multi-gene observation of heterozygous PTEN 10q23 deletions in 2/25 [8%] optic nerve gliomas [1 with concurrent BRAF duplication, 1 NF1-associated, both lacking CDKN2A deletions] has no single binary Biolink predicate in edge_constraints.yaml v2.2). Entities: NCBIGene:5728 (PTEN, HGNC:9588), NCBIGene:673 (BRAF, HGNC:1097), NCBIGene:1029 (CDKN2A, HGNC:1787), MONDO:0018975 (neurofibromatosis type 1), MONDO:0003235 (optic nerve glioma), HP:0009734 (Optic nerve glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), assay_id=OBI:0003094 (fluorescence in-situ hybridization assay), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c check: 0 direct edges in either direction between NCBIGene:5728 (PTEN) and MONDO:0003235/MONDO:0016167; 0 direct edges between NCBIGene:1029 (CDKN2A) and MONDO:0003235/MONDO:0016167. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26), NCBI Taxonomy (via identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000941",
+  "assay_id": "OBI:0003094"
 }

@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3417",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O75874",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003235",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "Mutant IDH1 (R132H) protein immunoreactivity was very rare in human optic nerve gliomas, detected in only 1 of 53 (2%) evaluable tumors (in which FISH studies failed).",
@@ -31,5 +57,8 @@
   "knowledge_level": "observation",
   "assay": "immunohistochemistry for mutant IDH1R132H protein (clone H09)",
   "source_quote": "Conversely, only 1 case of 53 expressed IDH1R132H mutant protein (Fig. 3c, d), but FISH studies failed in that case.",
-  "notes": "Full text from PMC3429698 (Results; Table 1 Case 19: 13-year-old female with right optic nerve glioma, unknown NF1 status, GFAP +++, pERK +++, diffuse moderate IDH1R132H positivity; Table 2: 52/53 [98%] negative, 1/53 [2%] positive). PubMed XML erratum check: no ErratumIn on PMID:22892521. Graded strength 3 (n=53 evaluable IHC cases in well-characterized archival cohort)."
+  "notes": "Full text from PMC3429698 (Results; Table 1 Case 19: 13-year-old female with right optic nerve glioma, unknown NF1 status, GFAP +++, pERK +++, diffuse moderate IDH1R132H positivity; Table 2: 52/53 [98%] negative, 1/53 [2%] positive). PubMed XML erratum check: no ErratumIn on PMID:22892521. Graded strength 3 (n=53 evaluable IHC cases in well-characterized archival cohort). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, DESIGN.md A7 — rarity observation of mutant IDH1 p.R132H protein immunoreactivity by IHC [1/53, 2%] in optic nerve gliomas cannot be faithfully reduced to a binary gene-level GENE_ASSOCIATED_WITH_CONDITION triple in edge_constraints.yaml v2.2). Entities: NCBIGene:3417 (IDH1, HGNC:5382), UniProtKB:O75874 (IDHC_HUMAN, Isocitrate dehydrogenase [NADP] cytoplasmic, human Swiss-Prot), MONDO:0003235 (optic nerve glioma), HP:0009734 (Optic nerve glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c check: 0 direct edges in either direction between NCBIGene:3417 (IDH1) and MONDO:0003235/MONDO:0016167. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26), NCBI Taxonomy (via identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000941",
+  "assay_id": "OBI:0001986"
 }

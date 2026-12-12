@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003235",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "All 11 human optic nerve gliomas with a BRAF duplication were positive for phospho-ERK (pERK) by immunohistochemistry, including 9 with strong (+++) and 2 with weak (+) immunoreactivity.",
@@ -31,5 +62,7 @@
   "knowledge_level": "observation",
   "assay": "immunohistochemistry for phospho-ERK (clone D13.14.4E) and BRAF FISH",
   "source_quote": "pERK was also positive in all cases with BRAF duplication (11 of 11); in this group 9 were +++ and 2 were +.",
-  "notes": "Full text from PMC3429698 (Results; Table 1 Cases 7-17). Includes 1 NF1 patient with concurrent BRAF duplication (Case 7, pERK +++). PubMed XML erratum check: no ErratumIn on PMID:22892521. Graded strength 2 (small BRAF-duplicated subgroup, n=11)."
+  "notes": "Full text from PMC3429698 (Results; Table 1 Cases 7-17). Includes 1 NF1 patient with concurrent BRAF duplication (Case 7, pERK +++). PubMed XML erratum check: no ErratumIn on PMID:22892521. Graded strength 2 (small BRAF-duplicated subgroup, n=11). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null, DESIGN.md A7 — immunohistochemical phospho-ERK positivity [11/11; 9 +++, 2 +] in BRAF-duplicated optic nerve gliomas is a subgroup biomarker frequency observation with no matching Biolink predicate in edge_constraints.yaml v2.2). Entities: NCBIGene:673 (BRAF, HGNC:1097), MONDO:0003235 (optic nerve glioma), HP:0009734 (Optic nerve glioma), UniProtKB:P27361 (MAPK3 / ERK1; gene NCBIGene:5595 / HGNC:6877), UniProtKB:P28482 (MAPK1 / ERK2; gene NCBIGene:5594 / HGNC:6871). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), assay_id left null (composite: pERK immunohistochemistry and BRAF FISH), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c check: NCBIGene:673 -> MONDO:0003235 has 1 biolink:gene_associated_with_condition edge (2 sources, 20 PMIDs including PMID:22892521); 0 direct edges for NCBIGene:5594/NCBIGene:5595 -> MONDO:0003235. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26), NCBI Taxonomy (via identifier_lookups.py 2026-12-12), RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000941"
 }
