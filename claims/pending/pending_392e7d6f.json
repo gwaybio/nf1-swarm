@@ -9,7 +9,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005659",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005121",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "392e7d6f",
@@ -31,5 +52,7 @@
   "organism": "human",
   "tissue": "thoracic vertebra",
   "assay": "spinal radiography",
-  "notes": "Case 1 (p. 345 col 2, Fig. 1a and 1b p. 346). Patient had no complaint referable to the spine."
+  "notes": "Case 1 (p. 345 col 2, Fig. 1a and 1b p. 346). Patient had no complaint referable to the spine. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7) — single-case multi-phenotype radiographic observation (Case 1: thoracic kyphoscoliosis + posterior scalloping of lower seven thoracic vertebral bodies + absence of spinal cord or nerve root involvement); cannot be reduced to a single directional triple without dropping co-occurring phenotypes and negative neurological finding. Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0005659 (Thoracic kyphoscoliosis), HP:0005121 (Posterior scalloping of vertebral bodies). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002347 (thoracic vertebra), assay_id=null (no OBI assay term for spinal radiography; OBI:0001085 is radiography instrument), evidence_type=ECO:0000180 verified. RTX-KG2c: MONDO:0018975 -> HP:0005659 and HP:0005121 each have 0 edges (0 via OMIM:162200; PMID:21610910 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCIT 26.02d); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002347"
 }
