@@ -8,9 +8,36 @@
   "source_date": "1993-07-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "neurofibromin (NF1-GRD, pKP11)",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "ACTIVATES",
+    "object": "HRAS",
+    "object_id": "UniProtKB:P01112"
+  },
+  "bel_notation": "p(HGNC:NF1, frag(\"GAP-related domain\")) -> gtp(p(HGNC:HRAS))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01112",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "pending_id": "445d0706",
@@ -32,5 +64,6 @@
   "construct": "pKP11 (wild-type human NF1-GRD aa 1063-1651 expressed in S. cerevisiae RAY-3A-D)",
   "assay": "in vitro nitrocellulose-filter [gamma-32P]GTPase-stimulating (GAP) assay on recombinant [Gly12]c-Ha-Ras (Fig. 4A)",
   "source_quote": "Two mutant NF1-GRDs, NF201 and NF204, stimulated the GTPase activity of [Gly12]c-Ha-Ras to the same extent as wild-type NF1-GRD (Fig. 4).",
-  "notes": "Full text read visually from all 5 scanned PMC page images (PMC47001, Proc Natl Acad Sci U S A 1993 Jul 15;90(14):6706-6710; PMID:8341688; DOI:10.1073/pnas.90.14.6706; publisher does not allow XML full-text download; flagged for Archie verification of verbatim quotes, Table 1/Table 2 counts and ratios, and codon/amino acid substitutions against page images). Erratum check on PubMed XML (2026-12-13): no ErratumIn or CommentsCorrections. Paper uses 2,818-aa NF1 numbering from Marchuk et al. 1991 (Ref. 26) without stating an explicit RefSeq accession. Page 6709 col 1, Results and Discussion (Fig. 4A). Reinforces accepted claim C5780 (Xu et al. 1990, PMID:2121369); flagged for Rey to consider recording reinforced_by PMID:8341688 on C5780 literature_history."
+  "notes": "Full text read visually from all 5 scanned PMC page images (PMC47001, Proc Natl Acad Sci U S A 1993 Jul 15;90(14):6706-6710; PMID:8341688; DOI:10.1073/pnas.90.14.6706; publisher does not allow XML full-text download; flagged for Archie verification of verbatim quotes, Table 1/Table 2 counts and ratios, and codon/amino acid substitutions against page images). Erratum check on PubMed XML (2026-12-13): no ErratumIn or CommentsCorrections. Paper uses 2,818-aa NF1 numbering from Marchuk et al. 1991 (Ref. 26) without stating an explicit RefSeq accession. Page 6709 col 1, Results and Discussion (Fig. 4A). Reinforces accepted claim C5780 (Xu et al. 1990, PMID:2121369); flagged for Rey to consider recording reinforced_by PMID:8341688 on C5780 literature_history. | Grounded by Otto on 2026-12-13: UniProtKB:P21359 (neurofibromin, wild-type NF1-GRD on pKP11; gene NCBIGene:4763, HGNC:7765) ACTIVATES UniProtKB:P01112 (HRAS / GTPase HRas; gene NCBIGene:3265, HGNC:5173) \u2014 same-species human-on-human wild-type GTPase stimulation matching accepted precedents C0032, C5703, and C5780 (Protein->Protein in edge_constraints.yaml v2.2; Biolink biolink:affects with qualified_predicate=biolink:causes, object_aspect_qualifier=activity, object_direction_qualifier=increased). Context: organism_id=NCBITaxon:9606 (Homo sapiens) and ECO:0000181 verified; assay_id omitted. RTX-KG2c check: UniProtKB:P21359 -> UniProtKB:P01112 has 2 edges (biolink:physically_interacts_with, 2 sources, PMID:26635368; biolink:colocalizes_with, 2 sources, PMID:30194290; 0 biolink:affects edges). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB Swiss-Prot, OLS4 (ECO 2026-07-10, OBI 2026-11-03), NCBI Taxonomy & Cellosaurus API (via identifier_lookups.py), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }

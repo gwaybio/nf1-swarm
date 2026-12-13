@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01112",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "pending_id": "22987cec",
@@ -36,5 +62,6 @@
     "reference_sequence": "not stated"
   },
   "source_quote": "Two mutant NF1-GRDs, NF201 and NF204, stimulated the GTPase activity of [Gly12]c-Ha-Ras to the same extent as wild-type NF1-GRD (Fig. 4).",
-  "notes": "Full text read visually from all 5 scanned PMC page images (PMC47001, Proc Natl Acad Sci U S A 1993 Jul 15;90(14):6706-6710; PMID:8341688; DOI:10.1073/pnas.90.14.6706; publisher does not allow XML full-text download; flagged for Archie verification of verbatim quotes, Table 1/Table 2 counts and ratios, and codon/amino acid substitutions against page images). Erratum check on PubMed XML (2026-12-13): no ErratumIn or CommentsCorrections. Paper uses 2,818-aa NF1 numbering from Marchuk et al. 1991 (Ref. 26) without stating an explicit RefSeq accession. Page 6709 col 1, Results and Discussion (Fig. 4A); NF204 substitution K1436R defined on p. 6708 col 1 (Fig. 2). Split by construct and Ras substrate per DESIGN.md A5."
+  "notes": "Full text read visually from all 5 scanned PMC page images (PMC47001, Proc Natl Acad Sci U S A 1993 Jul 15;90(14):6706-6710; PMID:8341688; DOI:10.1073/pnas.90.14.6706; publisher does not allow XML full-text download; flagged for Archie verification of verbatim quotes, Table 1/Table 2 counts and ratios, and codon/amino acid substitutions against page images). Erratum check on PubMed XML (2026-12-13): no ErratumIn or CommentsCorrections. Paper uses 2,818-aa NF1 numbering from Marchuk et al. 1991 (Ref. 26) without stating an explicit RefSeq accession. Page 6709 col 1, Results and Discussion (Fig. 4A); NF204 substitution K1436R defined on p. 6708 col 1 (Fig. 2). Split by construct and Ras substrate per DESIGN.md A5. | Grounded by Otto on 2026-12-13: claim-only (semantic_triple=null) \u2014 variant-specific in vitro GAP assay showing engineered mutant human NF1-GRD NF204 (K1436R) retains wild-type-level GTPase-stimulating activity toward normal [Gly12]c-Ha-Ras; no ProteinVariant CURIE exists in the schema, so grounding on wild-type UniProtKB:P21359 would conflate engineered mutant K1436R with wild-type neurofibromin (wild-type GAP activation from this paper is represented by pending_445d0706; matches C0225-C0233 mutant-NF1 precedent). Entities: human NF1 (NCBIGene:4763, HGNC:7765; UniProtKB:P21359), human HRAS (NCBIGene:3265, HGNC:5173; UniProtKB:P01112). Context: organism_id=NCBITaxon:9606 (Homo sapiens) and ECO:0000181 verified; assay_id omitted. Variant normalization: refused by variant_normalizer.py (reference_sequence 'not stated', protein-level K1436R). RTX-KG2c check: UniProtKB:P21359 -> UniProtKB:P01112 has 2 edges (biolink:physically_interacts_with, 2 sources, PMID:26635368; biolink:colocalizes_with, 2 sources, PMID:30194290; 0 biolink:affects edges). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, UniProtKB Swiss-Prot, OLS4 (ECO 2026-07-10, OBI 2026-11-03), NCBI Taxonomy & Cellosaurus API (via identifier_lookups.py), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }
