@@ -18,18 +18,52 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "A second class comprised sun-exposed melanomas with wild-type BRAF and NRAS with few copy number alterations but a high load of mutations, which typically originated in older patients (Fig. 3a). Notably, 30% of the melanomas in this class (10 out of 33 samples) harbored deleterious mutations in NF1 (Fig. 3b).",
-  "notes": "Full text read from PMC3432702 XML (Nat Genet 2012 Sep;44(9):1006-1014, epub 2012-07-29; PMID:22842228; DOI:10.1038/ng.2359). PubMed XML erratum check: no ErratumIn found. Results (Melanoma classification by mutations and SCNAs; Fig. 3a-b; n = 10 of 33 sun-exposed BRAF/NRAS wild-type melanomas).",
+  "notes": "Full text read from PMC3432702 XML (Nat Genet 2012 Sep;44(9):1006-1014, epub 2012-07-29; PMID:22842228; DOI:10.1038/ng.2359). PubMed XML erratum check: no ErratumIn found. Results (Melanoma classification by mutations and SCNAs; Fig. 3a-b; n = 10 of 33 sun-exposed BRAF/NRAS wild-type melanomas). | Grounded by Otto on 2026-12-13: triple NCBIGene:4763 (NF1, HGNC:7765, Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition, edge_constraints.yaml v2.2; Gene -> Disease domain/range verified) MONDO:0005105 (melanoma, Disease) for 30% (10/33) prevalence of deleterious somatic NF1 mutations in the human sun-exposed BRAF/NRAS-wild-type melanoma molecular class (bel_notation null for genetic_association). Subgroup-defining wild-type genes named in claim_text included as HAS_OBJECT in related_nodes: NCBIGene:673 (BRAF, HGNC:1097, Gene) and NCBIGene:4893 (NRAS, HGNC:7989, Gene). MONDO has no specific term for 'sun-exposed melanoma' (MONDO:0005012 cutaneous melanoma also includes sun-shielded acral melanoma), so canonical MONDO:0005105 is used. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 (clinical study evidence) — all verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-13): NCBIGene:4763 -> MONDO:0005105 exists (15 total edges: 13 biolink:gene_associated_with_condition [n_sources=2 each, 165 unique PMIDs] + 2 biolink:related_to, 179 unique PMIDs overall; PMID:22842228 not cited); co-mentioned background genes: NCBIGene:673 -> MONDO:0005105 (36 total edges, 21 biolink:gene_associated_with_condition [284 unique PMIDs], 434 unique PMIDs overall; PMID:22842228 not cited), NCBIGene:4893 -> MONDO:0005105 (24 total edges, 20 biolink:gene_associated_with_condition [262 unique PMIDs], 292 unique PMIDs overall; PMID:22842228 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (HGNC:7765, HGNC:1097, HGNC:7989, modified 2023-01-20); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-13); RTX-KG2c PloverDB accessed 2026-12-13.",
   "organism": "human",
-  "assay": "whole-exome sequencing"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "whole-exome sequencing",
+  "assay_id": "OBI:0002118"
 }
