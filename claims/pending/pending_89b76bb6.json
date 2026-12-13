@@ -12,7 +12,23 @@
   "source_date": "1989-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025039",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "These lesions did not exhibit mass effect, edema, or enhancement with gadolinium-DTPA.",
@@ -24,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +52,8 @@
   "organism": "human",
   "tissue": "basal ganglia",
   "assay": "MR imaging with gadolinium-DTPA",
-  "notes": "Full text unavailable, extracted from abstract (AJNR Am J Neuroradiol 1989 Nov-Dec;10(6):1159-1163; PMID:2512777; PMCID:PMC8332421; no DOI assigned in PubMed, PMC, OpenAlex, or Crossref; source_date 1989-11-01 from PubMed Nov-Dec 1989 / sortpubdate 1989/11/01). PMC8332421 XML has publisher full-text download disabled (pmc-prop-open-access=no, pmc-prop-pdf-only=yes); PMC HTML shows abstract only; PMC PDF download is gated by a proof-of-work challenge, and Europe PMC PDF and AJNR publisher PDF are gated by Cloudflare challenges; no local PDF in literature/paywalled_pdfs. Erratum check: 0 CommentsCorrections / no ErratumIn in PubMed XML (PMID:2512777). Dual-publication note: identical authors, title, and word-for-word abstract were also published in AJR Am J Roentgenol 1990 Feb;154(2):369-373 (PMID:2105032, DOI:10.2214/ajr.154.2.2105032) — not independent replication. Evidence strength set to 2 (single small descriptive 1989 clinical MRI case series, n=7; capped <=3 per abstract-only rule). Paper writes 'documented neurofibromatosis' (PubMed MeSH indexed under Neurofibromatosis 1, Child, Child Preschool, Adolescent). Abstract antecedent sentence defining \"These lesions\"/\"They\": \"Basal ganglia lesions, characterized on MR by increased signal intensity on T1-weighted images, were observed in seven patients with documented neurofibromatosis.\" Exact subset of the 7 patients who received gadolinium-DTPA is not stated in the abstract."
+  "notes": "Full text unavailable, extracted from abstract (AJNR Am J Neuroradiol 1989 Nov-Dec;10(6):1159-1163; PMID:2512777; PMCID:PMC8332421; no DOI assigned in PubMed, PMC, OpenAlex, or Crossref; source_date 1989-11-01 from PubMed Nov-Dec 1989 / sortpubdate 1989/11/01). PMC8332421 XML has publisher full-text download disabled (pmc-prop-open-access=no, pmc-prop-pdf-only=yes); PMC HTML shows abstract only; PMC PDF download is gated by a proof-of-work challenge, and Europe PMC PDF and AJNR publisher PDF are gated by Cloudflare challenges; no local PDF in literature/paywalled_pdfs. Erratum check: 0 CommentsCorrections / no ErratumIn in PubMed XML (PMID:2512777). Dual-publication note: identical authors, title, and word-for-word abstract were also published in AJR Am J Roentgenol 1990 Feb;154(2):369-373 (PMID:2105032, DOI:10.2214/ajr.154.2.2105032) — not independent replication. Evidence strength set to 2 (single small descriptive 1989 clinical MRI case series, n=7; capped <=3 per abstract-only rule). Paper writes 'documented neurofibromatosis' (PubMed MeSH indexed under Neurofibromatosis 1, Child, Child Preschool, Adolescent). Abstract antecedent sentence defining \"These lesions\"/\"They\": \"Basal ganglia lesions, characterized on MR by increased signal intensity on T1-weighted images, were observed in seven patients with documented neurofibromatosis.\" Exact subset of the 7 patients who received gadolinium-DTPA is not stated in the abstract. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- multi-feature negative radiographic characterization of T1-hyperintense basal ganglia lesions (absence of mass effect, edema, and gadolinium-DTPA contrast enhancement; no Biolink predicate in edge_constraints.yaml v2.2 captures absence of multiple radiographic features on contrast-enhanced MRI, and HPO 2026-12-09 has no dedicated term for mass effect or absent parenchymal gadolinium enhancement). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1; paper writes 'documented neurofibromatosis', PubMed MeSH indexed under Neurofibromatosis 1), HP:0410263 (Brain imaging abnormality), HP:0025039 (Basal ganglia edema; explicitly evaluated and reported absent; HP:0002181 normalizes to MONDO:0006684 in SRI Babel). Gadolinium-DTPA (gadopentetate dimeglumine, CHEBI:31797 / CHEBI:35778) is an MRI contrast reagent recorded in assay rather than a therapeutic Drug node. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0010011 (collection of basal ganglia; exact synonym basal ganglia), assay_id=OBI:0002985 (magnetic resonance imaging assay; closest OBI assay parent, as OBI:0003342 is a data set rather than an assay), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB: MONDO:0018975/OMIM:162200/NCBIGene:4763 -> HP:0410263 and HP:0025039 all have 0 direct edges (PMID:2512777 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0010011",
+  "assay_id": "OBI:0002985"
 }
