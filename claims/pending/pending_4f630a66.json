@@ -15,7 +15,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Pathway",
+      "identifier": "GO:0001525",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "knowledge_level": "observation",
@@ -25,11 +41,18 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "independence_flags": [],
-  "notes": "Full text read from PMC4837895 XML (Clin Cancer Res 2010 Oct 15;16(20):5048-5057; epub 2010-08-25; NIHMS763673). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:20739432. Results (NF1-associated MPNST serum-free conditioned medium stimulates HUVEC tube formation; Fig. 4D) and Materials and Methods: conditioned medium was collected from the sporadic non-NF1 human MPNST cell line 26T (STS26T) after 48 h in serum-free DMEM and tested on primary HUVECs (Lonza) on Matrigel (18 h, 3 wells/condition, 3 independent experiments). Negative angiogenic finding contrasting with NF1-associated 8814 MPNST CM.",
+  "notes": "Full text read from PMC4837895 XML (Clin Cancer Res 2010 Oct 15;16(20):5048-5057; epub 2010-08-25; NIHMS763673). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:20739432. Results (NF1-associated MPNST serum-free conditioned medium stimulates HUVEC tube formation; Fig. 4D) and Materials and Methods: conditioned medium was collected from the sporadic non-NF1 human MPNST cell line 26T (STS26T) after 48 h in serum-free DMEM and tested on primary HUVECs (Lonza) on Matrigel (18 h, 3 wells/condition, 3 independent experiments). Negative angiogenic finding contrasting with NF1-associated 8814 MPNST CM. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7 — negative/null functional angiogenesis finding showing sporadic 26T MPNST serum-free conditioned medium does not stimulate HUVEC Matrigel tube formation vs. DMEM; conditioned medium has no single entity CURIE). Entities: GO:0001525 (angiogenesis), MONDO:0017827 (malignant peripheral nerve sheath tumor), CVCL_8917 (STS-26T / 26T CM donor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002618 (endothelial cell of umbilical vein; HUVEC), assay_id left null (no exact OBI term for Matrigel endothelial tube formation assay); evidence_type ECO:0000178 verified. RTX-KG2c check: N/A (conditioned medium has no single Biolink entity CURIE). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4); HGNC REST API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (verified via identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "organism": "human",
   "cell_type": "human umbilical vascular endothelial cell",
-  "assay": "Matrigel HUVEC endothelial tube formation assay (18-hour, calcein-AM stained, ImageJ area quantification)"
+  "assay": "Matrigel HUVEC endothelial tube formation assay (18-hour, calcein-AM stained, ImageJ area quantification)",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002618"
 }
