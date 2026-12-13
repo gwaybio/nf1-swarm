@@ -8,9 +8,26 @@
   "source_date": "2001-09-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased B cell proliferation",
+    "object_id": "MP:0005154"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0005154",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +55,10 @@
   "cell_type": "B lymphocyte",
   "tissue": "peripheral blood",
   "assay": "competitive repopulation assay (two-color FACS for CD45.2 and B220)",
-  "notes": "Figure 3e (*P < 0.05 comparing Nf1-/- vs Nf1+/+)."
+  "notes": "Figure 3e (*P < 0.05 comparing Nf1-/- vs Nf1+/+). | Grounded by Otto (2026-12-13): triple NCBIGene:18015 (Nf1, Gene) GENE_ASSOCIATED_WITH_CONDITION MP:0005154 (increased B cell proliferation, Phenotype; edge_constraints.yaml v2.2 domain/range Gene->Phenotype verified; biolink:gene_associated_with_condition). Captures the in vivo proliferative advantage of Nf1-/- B lymphocytes over Nf1+/+ cells (comparable in magnitude to myeloid lineages). Context: NCBITaxon:10090 (Mus musculus), MGI:1857478 (Nf1<tm1Tyj>), CL:0000236 (B cell, exact synonym 'B lymphocyte'), UBERON:0000178 (blood), assay_id=null; ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0005154. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; TRAPI 1.5.0; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>), RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:1857478",
+  "cell_type_id": "CL:0000236",
+  "tissue_id": "UBERON:0000178",
+  "assay_id": null
 }

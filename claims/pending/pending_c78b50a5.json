@@ -8,9 +8,26 @@
   "source_date": "2001-09-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased common myeloid progenitor cell number",
+    "object_id": "MP:0013891"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0013891",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +55,10 @@
   "cell_type": "colony-forming unit granulocyte, macrophage, erythroid, and megakaryocyte (CFU-GEMM) progenitor",
   "tissue": "spleen",
   "assay": "hematopoietic progenitor colony assay",
-  "notes": "Reported as data not shown. Split by tissue (bone marrow vs spleen) and progenitor type (BFU-E vs CFU-GEMM) per single-context rule."
+  "notes": "Reported as data not shown. Split by tissue (bone marrow vs spleen) and progenitor type (BFU-E vs CFU-GEMM) per single-context rule. | Grounded by Otto (2026-12-13): triple NCBIGene:18015 (Nf1, Gene) GENE_ASSOCIATED_WITH_CONDITION MP:0013891 (increased common myeloid progenitor cell number, Phenotype; exact OLS4 synonym 'increased cfu-gemm number'; edge_constraints.yaml v2.2 domain/range Gene->Phenotype verified; biolink:gene_associated_with_condition). Context: NCBITaxon:10090 (Mus musculus), MGI:1857478 (Nf1<tm1Tyj>), CL:0000049 (common myeloid progenitor, exact synonym 'CFU-GEMM'), UBERON:0002106 (spleen), assay_id=null; ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0013891. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; TRAPI 1.5.0; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>), RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:1857478",
+  "cell_type_id": "CL:0000049",
+  "tissue_id": "UBERON:0002106",
+  "assay_id": null
 }

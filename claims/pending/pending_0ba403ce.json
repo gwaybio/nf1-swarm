@@ -8,9 +8,26 @@
   "source_date": "2001-09-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased hematopoietic precursor cell number",
+    "object_id": "MP:0014400"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0014400",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +55,10 @@
   "cell_type": "high proliferating potential colony-forming cell (HPP-CFC)",
   "tissue": "spleen",
   "assay": "two-layer agar myeloid progenitor colony assay (day 14 HPP-CFC multiplied by low-density spleen cell count)",
-  "notes": "Figure 2 (*P < 0.01 comparing Nf1-/- vs Nf1+/+). Demonstrates organ-specific permissiveness of spleen (unlike bone marrow) for primitive Nf1-/- HPP-CFC expansion."
+  "notes": "Figure 2 (*P < 0.01 comparing Nf1-/- vs Nf1+/+). Demonstrates organ-specific permissiveness of spleen (unlike bone marrow) for primitive Nf1-/- HPP-CFC expansion. | Grounded by Otto (2026-12-13): triple NCBIGene:18015 (Nf1, Gene) GENE_ASSOCIATED_WITH_CONDITION MP:0014400 (increased hematopoietic precursor cell number, Phenotype; edge_constraints.yaml v2.2 domain/range Gene->Phenotype verified; biolink:gene_associated_with_condition; matches C4158/C4166 precedent for HPP-CFC expansion). Context: NCBITaxon:10090 (Mus musculus), MGI:1857478 (Nf1<tm1Tyj>), cell_type_id=null (no exact Cell Ontology term for functionally defined HPP-CFC), UBERON:0002106 (spleen), assay_id=null (no exact OBI term for two-layer agar HPP-CFC colony assay); ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0014400. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; TRAPI 1.5.0; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), NCBI Gene & Taxonomy, Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>), RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:1857478",
+  "cell_type_id": null,
+  "tissue_id": "UBERON:0002106",
+  "assay_id": null
 }
