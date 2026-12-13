@@ -3,10 +3,14 @@
 An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1) biology and clinical outcomes into a structured, traversable knowledge graph.
 
 <!-- STATS_START -->
-| 🧬 Accepted claims | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
-|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 6588 | 562 | 443 | 2026-12-13 UTC |
+| 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
+|:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
+| 7173 | 440 | 596 | 482 | 2026-12-13 UTC |
 <!-- STATS_END -->
+
+> **What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
+>
+> **What is a triple?** A simple `(subject → relationship → object)` link between two biological entities — for example, *NF1* → `GENE_ASSOCIATED_WITH_CONDITION` → *Neurofibromatosis type 1* — attached to an accepted claim when the finding maps cleanly onto a standard Biolink relationship. **Unique triples** counts distinct relationships in the knowledge graph: multiple accepted claims from independent papers can support the same triple, strengthening confidence in that link.
 
 ## What this is
 

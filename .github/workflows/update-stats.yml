@@ -53,7 +53,7 @@ jobs:
               git reset --hard origin/main
             fi
 
-            uv run python scripts/update_stats.py
+            uv run python scripts/update_stats.py | tee /tmp/update_stats.out
             if [ -f /tmp/scope_drift.png ]; then
               cp /tmp/scope_drift.png docs/scope_drift.png
               git add README.md claims/provenance.csv docs/scope_drift.png
@@ -63,7 +63,7 @@ jobs:
 
             if git diff --cached --quiet; then
               echo "No changes to commit"
-              exit 0
+              break
             fi
 
             git commit \
@@ -71,15 +71,25 @@ jobs:
               -m "Co-authored-by: Gregory Way <gregory.way@gmail.com>"
 
             if git push origin HEAD:main; then
-              exit 0
+              break
             fi
 
             if [ "$attempt" -lt "$max_attempts" ]; then
               delay=$((attempt * 2))
               echo "Push failed on attempt ${attempt}/${max_attempts}; retrying in ${delay}s..."
               sleep "$delay"
+            else
+              echo "ERROR: failed to push stats update to main after ${max_attempts} attempts" >&2
+              exit 1
             fi
           done
 
-          echo "ERROR: failed to push stats update to main after ${max_attempts} attempts" >&2
-          exit 1
+          if [ -f /tmp/update_stats.out ]; then
+            {
+              echo "## README stats update"
+              echo ""
+              echo '```text'
+              cat /tmp/update_stats.out
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi

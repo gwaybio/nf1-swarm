@@ -3,6 +3,8 @@
 
 Sources of truth:
   - Accepted/pending claim counts: filesystem (claims/accepted/*.json, claims/pending/*.json)
+  - Unique triples: distinct (subject_id, predicate, object_id, result_polarity) edges across
+    accepted claims that carry a non-null semantic_triple (matches scripts/build_graph.py)
   - Papers processed: unique source_pmid / source_doi values across ALL claim files
     (ground truth — derived from the claims themselves, not from queue.md)
   - Provenance: claims/provenance.csv maps each paper to the accepted claims it generated
@@ -63,6 +65,24 @@ def unique_papers(claims: list[dict]) -> int:
     return len(seen)
 
 
+def unique_triples(claims: list[dict]) -> int:
+    """Count distinct (subject_id, predicate, object_id, polarity) triples across accepted claims."""
+    seen: set[tuple[str, str, str, str]] = set()
+    for c in claims:
+        if c.get("status") != "accepted":
+            continue
+        t = c.get("semantic_triple")
+        if not isinstance(t, dict):
+            continue
+        subj = t.get("subject_id")
+        pred = t.get("predicate")
+        obj = t.get("object_id")
+        if subj and pred and obj:
+            pol = t.get("result_polarity") or "positive"
+            seen.add((subj, pred, obj, pol))
+    return len(seen)
+
+
 def write_provenance(rows: list[tuple]) -> None:
     with open(PROVENANCE_CSV, "w", newline="", encoding="utf-8") as fh:
         writer = csv.writer(fh, lineterminator="\n")
@@ -70,12 +90,14 @@ def write_provenance(rows: list[tuple]) -> None:
         writer.writerows(rows)
 
 
-def build_stats_block(accepted: int, pending: int, papers: int, updated: str) -> str:
+def build_stats_block(
+    accepted: int, triples: int, pending: int, papers: int, updated: str
+) -> str:
     return (
         "<!-- STATS_START -->\n"
-        "| 🧬 Accepted claims | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |\n"
-        "|:-----------------:|:-----------------:|:-------------------:|:----------:|\n"
-        f"| {accepted} | {pending} | {papers} | {updated} |\n"
+        "| 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |\n"
+        "|:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|\n"
+        f"| {accepted} | {triples} | {pending} | {papers} | {updated} |\n"
         "<!-- STATS_END -->"
     )
 
@@ -92,11 +114,12 @@ def main() -> int:
     write_provenance(provenance)
 
     accepted = count_json(CLAIMS_ACCEPTED)
+    triples  = unique_triples(claims)
     pending  = count_json(CLAIMS_PENDING)
     papers   = unique_papers(claims)
     updated  = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
 
-    new_block = build_stats_block(accepted, pending, papers, updated)
+    new_block = build_stats_block(accepted, triples, pending, papers, updated)
     new_text  = re.sub(
         r"<!-- STATS_START -->.*?<!-- STATS_END -->",
         new_block,
@@ -105,7 +128,7 @@ def main() -> int:
     )
 
     README.write_text(new_text)
-    print(f"README: accepted={accepted} pending={pending} papers={papers} date={updated}")
+    print(f"README: accepted={accepted} triples={triples} pending={pending} papers={papers} date={updated}")
     print(f"Provenance: {len(provenance)} rows → {PROVENANCE_CSV}")
     return 0
 

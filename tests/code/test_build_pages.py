@@ -45,7 +45,7 @@ def test_hero_kpi_cards_reflect_live_readme_stats_without_duplication(tmp_path: 
     """Hero KPI cards mirror README.md STATS_START..STATS_END and omit the raw table from body."""
     readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     expected_stats, _ = bp.parse_stats_block(readme_text)
-    assert len(expected_stats) == 4
+    assert len(expected_stats) == 5
 
     out = tmp_path / "_site"
     index_path = bp.build_site(output_dir=out)
@@ -68,6 +68,7 @@ def test_hero_kpi_cards_reflect_live_readme_stats_without_duplication(tmp_path: 
     assert "STATS_START" not in html_text
     assert "STATS_END" not in html_text
     assert "Accepted claims</th>" not in article_html
+    assert "Unique triples</th>" not in article_html
     assert "Papers processed</th>" not in article_html
 
 

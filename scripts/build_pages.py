@@ -751,7 +751,7 @@ def render_hero_stats_html(stats: list[StatItem]) -> str:
     for idx, stat in enumerate(stats):
         val_cls = "kpi-value" if stat.is_numeric else "kpi-value kpi-value-text"
         cards.append(
-            f'      <div class="kpi-card kpi-accent-{idx % 4}">\n'
+            f'      <div class="kpi-card kpi-accent-{idx % 5}">\n'
             '        <div class="kpi-label">\n'
             '          <span class="kpi-dot" aria-hidden="true"></span>\n'
             f"          <span>{html.escape(stat.label, quote=False)}</span>\n"
