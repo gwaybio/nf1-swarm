@@ -15,7 +15,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,10 +42,17 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "slit-lamp ophthalmologic examination and Southern blot proximal RFLP DNA linkage analysis",
-  "notes": "Full text read directly from all 7 scanned page PNGs embedded on PMC article page (PMC1683585, Am J Hum Genet 1990 May;46(5):943-949, ajhg00102-0091.png through ajhg00102-0097.png; PMC XML is publisher-restricted scanned-article abstract-only, Europe PMC fullTextXML returned HTTP 503 and PDF returned Cloudflare challenge HTTP 403, PMC PDF endpoint is gated by a proof-of-work challenge, and no local PDF exists in literature/paywalled_pdfs/). Erratum check: PubMed XML (efetch db=pubmed&id=1971145&retmode=xml) lists 0 CommentsCorrections / no ErratumIn. No DOI is assigned to this 1990 AJHG article. Flagged for Archie verification of verbatim quotes, Table 1, and Table 2 numbers against the scanned PMC page PNGs. Results — Family Examples, Kindred 14 (pp. 946-947). Strength 2 for single-family case example (n=1 at-risk sibling examined 1 month before his 10th birthday). Preceding sentences (p. 947 col 1) note the boy had only a single 2-3 mm pigmented macule, no other cutaneous NF1 signs, and two Lisch nodules in each eye on slit-lamp exam; proband had multiple café au lait spots and developed an intracranial tumor at age 15 years, and mother met NF1 diagnostic criteria."
+  "assay_id": "OBI:0002693",
+  "notes": "Full text read directly from all 7 scanned page PNGs embedded on PMC article page (PMC1683585, Am J Hum Genet 1990 May;46(5):943-949, ajhg00102-0091.png through ajhg00102-0097.png; PMC XML is publisher-restricted scanned-article abstract-only, Europe PMC fullTextXML returned HTTP 503 and PDF returned Cloudflare challenge HTTP 403, PMC PDF endpoint is gated by a proof-of-work challenge, and no local PDF exists in literature/paywalled_pdfs/). Erratum check: PubMed XML (efetch db=pubmed&id=1971145&retmode=xml) lists 0 CommentsCorrections / no ErratumIn. No DOI is assigned to this 1990 AJHG article. Flagged for Archie verification of verbatim quotes, Table 1, and Table 2 numbers against the scanned PMC page PNGs. Results — Family Examples, Kindred 14 (pp. 946-947). Strength 2 for single-family case example (n=1 at-risk sibling examined 1 month before his 10th birthday). Preceding sentences (p. 947 col 1) note the boy had only a single 2-3 mm pigmented macule, no other cutaneous NF1 signs, and two Lisch nodules in each eye on slit-lamp exam; proband had multiple café au lait spots and developed an intracranial tumor at age 15 years, and mother met NF1 diagnostic criteria. | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 — single-case clinical linkage carrier prediction [>98% probability in an at-risk sibling with isolated iris hamartomas / Lisch nodules, Kindred 14] describes diagnostic linkage confirmation rather than a general Disease->Phenotype assertion, so HAS_PHENOTYPE would misstate the claim). Entities: NCBIGene:4763 (NF1; HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), HP:0009737 (Lisch nodules; HPO synonym: Iris hamartomas). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=OBI:0002693 (restriction fragment length polymorphism assay, covering the Southern blot RFLP linkage component; Southern blot specifically OBI:0000892; no OBI term for slit-lamp ophthalmologic examination); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0018975 returns 0 direct edges (RTX-KG2c indexes NF1 disease under equivalent CURIEs DOID:0111253 / OMIM:162200, where NCBIGene:4763 -> DOID:0111253 has 13 edges [3 biolink:gene_associated_with_condition, 2 biolink:causes, 5 biolink:related_to, 1 biolink:affects, 1 biolink:biomarker_for, 1 biolink:close_match] across 72 unique PMIDs; PMID:1971145 not cited). Also checked RTX-KG2c for Lisch nodules: MONDO:0018975 / DOID:0111253 / OMIM:162200 <-> HP:0009737 returns 0 edges in either direction. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1; claim_contract.yaml v3.0); HGNC REST API (HGNC:7765, modified 2023-01-20); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, ECO 2026-07-10, OBI 2026-11-03); NCBI Taxonomy (via identifier_lookups.py); RTX-KG2c PloverDB."
 }
