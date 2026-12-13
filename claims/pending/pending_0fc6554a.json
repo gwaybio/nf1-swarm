@@ -13,12 +13,54 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -34,5 +76,7 @@
     "reference_sequence": "not stated"
   },
   "source_quote": "In this individual, the germline NF1 gene mutation was identified (nonsense mutation; R440*), based on its presence in both the blood and tumor specimens (Fig 1G).",
-  "notes": "Full text read from NCBI PMC XML (PMC4573781; Clin Cancer Res 2015 Sep 15;21(18):4201-4211, Epub 2015 Apr 29). Erratum check on PubMed XML (efetch db=pubmed&id=25925892&retmode=xml, 2026-12-13): 0 CommentsCorrections / no ErratumIn. Single discovery patient (female NF1 patient followed 14 years from age 12 to 26). Genome alignment used GRCh37-lite-build37; no NF1 transcript reference sequence was stated for R440*."
+  "notes": "Full text read from NCBI PMC XML (PMC4573781; Clin Cancer Res 2015 Sep 15;21(18):4201-4211, Epub 2015 Apr 29). Erratum check on PubMed XML (efetch db=pubmed&id=25925892&retmode=xml, 2026-12-13): 0 CommentsCorrections / no ErratumIn. Single discovery patient (female NF1 patient followed 14 years from age 12 to 26). Genome alignment used GRCh37-lite-build37; no NF1 transcript reference sequence was stated for R440*. | Grounded by Otto (2026-12-13): triple NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975 (neurofibromatosis type 1) for germline NF1 nonsense mutation (R440*) in an NF1 patient progressing from plexiform neurofibroma (MONDO:0003304, HP:0009732) to metastatic MPNST (MONDO:0017827, HP:0100697). Variant normalization: scripts/variant_normalizer.py refused R440* because reference_sequence is 'not stated' (protein-level shorthand without stated RefSeq transcript; left unnormalized per SKILL.md 5c). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB: NCBIGene:4763 -> MONDO:0018975 (0 edges), NCBIGene:4763 -> MONDO:0003304 (4 edges, max_src=2), NCBIGene:4763 -> MONDO:0017827 (11 edges, max_src=2); PMID:25925892 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB (Swiss-Prot / mouse reference proteome UP000000589); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Gene & Taxonomy; Cellosaurus API; context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002118"
 }

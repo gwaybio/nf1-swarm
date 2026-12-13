@@ -13,12 +13,44 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SPTBN2",
+    "subject_id": "NCBIGene:6712",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6712",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O15020",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +62,7 @@
   "organism": "human",
   "assay": "whole-exome and targeted hybrid-capture sequencing",
   "source_quote": "Given that this gene was the most frequently mutated gene in the MPNSTs examined (5/16 tumors), albeit at low variant allele frequencies, we next sought to determine whether de-regulated βIII-spectrin expression was observed in these cancers.",
-  "notes": "Full text read from NCBI PMC XML (PMC4573781; Clin Cancer Res 2015 Sep 15;21(18):4201-4211, Epub 2015 Apr 29). Erratum check on PubMed XML (efetch db=pubmed&id=25925892&retmode=xml, 2026-12-13): 0 CommentsCorrections / no ErratumIn. Mutation spectrum across MPNSTs (Fig 3B, Supplemental Table S5): 5 missense, 3 silent, 1 predicted exon-skipping, and 1 5'-UTR mutation; one MPNST harbored several different SPTBN2 mutations. Low VAFs noted by authors."
+  "notes": "Full text read from NCBI PMC XML (PMC4573781; Clin Cancer Res 2015 Sep 15;21(18):4201-4211, Epub 2015 Apr 29). Erratum check on PubMed XML (efetch db=pubmed&id=25925892&retmode=xml, 2026-12-13): 0 CommentsCorrections / no ErratumIn. Mutation spectrum across MPNSTs (Fig 3B, Supplemental Table S5): 5 missense, 3 silent, 1 predicted exon-skipping, and 1 5'-UTR mutation; one MPNST harbored several different SPTBN2 mutations. Low VAFs noted by authors. | Grounded by Otto (2026-12-13): triple NCBIGene:6712 (SPTBN2) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (malignant peripheral nerve sheath tumor) for recurrent somatic SPTBN2 mutations in 5/16 human MPNSTs (HP:0100697; encoded protein UniProtKB:O15020, SPTN2_HUMAN beta-III spectrin). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180. RTX-KG2c PloverDB: NCBIGene:6712 -> MONDO:0017827 (0 edges; novel association relative to RTX-KG2c); PMID:25925892 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB (Swiss-Prot / mouse reference proteome UP000000589); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Gene & Taxonomy; Cellosaurus API; context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000626"
 }

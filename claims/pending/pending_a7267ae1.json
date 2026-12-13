@@ -13,12 +13,54 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "TP53",
+    "subject_id": "NCBIGene:7157",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +72,7 @@
   "organism": "human",
   "assay": "whole-exome copy number alteration analysis (CopyCAT2)",
   "source_quote": "Copy number variations, including loss of one copy of the TP53 gene, were identified in the primary tumor and the metastatic lesion, but not in benign precursor lesions.",
-  "notes": "Full text read from NCBI PMC XML (PMC4573781; Clin Cancer Res 2015 Sep 15;21(18):4201-4211, Epub 2015 Apr 29). Erratum check on PubMed XML (efetch db=pubmed&id=25925892&retmode=xml, 2026-12-13): 0 CommentsCorrections / no ErratumIn. Main Results and Fig 2 localize this shared high-confidence deletion to chromosome 17p encompassing TP53, absent in Plexiform 1, Plexiform 2, Plexiform 3, and Low-Grade MPNST within Plexiform, and present as hemizygous loss in primary and metastatic MPNST (no biallelic TP53 inactivation detected)."
+  "notes": "Full text read from NCBI PMC XML (PMC4573781; Clin Cancer Res 2015 Sep 15;21(18):4201-4211, Epub 2015 Apr 29). Erratum check on PubMed XML (efetch db=pubmed&id=25925892&retmode=xml, 2026-12-13): 0 CommentsCorrections / no ErratumIn. Main Results and Fig 2 localize this shared high-confidence deletion to chromosome 17p encompassing TP53, absent in Plexiform 1, Plexiform 2, Plexiform 3, and Low-Grade MPNST within Plexiform, and present as hemizygous loss in primary and metastatic MPNST (no biallelic TP53 inactivation detected). | Grounded by Otto (2026-12-13): triple NCBIGene:7157 (TP53) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (malignant peripheral nerve sheath tumor) for somatic single-copy TP53 loss present in primary and metastatic MPNST and absent in matched benign plexiform neurofibroma precursors (MONDO:0003304, HP:0009732; NF1 MONDO:0018975; HP:0100697). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000537 (copy number variation profiling assay), evidence_type=ECO:0000180. RTX-KG2c PloverDB: NCBIGene:7157 -> MONDO:0017827 (2 edges: biolink:gene_associated_with_condition, biolink:related_to; max_src=2; sample PMIDs 10452514, 10591652, 11135438; PMID:25925892 not cited). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB (Swiss-Prot / mouse reference proteome UP000000589); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Gene & Taxonomy; Cellosaurus API; context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000537"
 }
