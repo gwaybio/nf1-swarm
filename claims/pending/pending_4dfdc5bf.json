@@ -13,11 +13,53 @@
   "source_date": "2011-05-20",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "LY294002",
+    "subject_id": "CHEBI:65329",
+    "predicate": "INHIBITS",
+    "object": "phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "object_id": "GO:0043491"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:65329",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021636",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "source_quote": "We blocked the Akt pathway with 20 μM of PI3K-specific inhibitor LY294002 and the MAPK pathway with 10 μM of MEK-specific inhibitor U0126 (Fig. 4A) and found that phosphorylation of Akt and MAPK was blocked in all of the tumor lines regardless of differences in strain background or tumor grade. At the concentrations used, the PI3K inhibitor did not block MEK signaling, and the MEK inhibitor did not block PI3K signaling, as expected.",
-  "notes": "Full text read from PMC3107099 HTML (OUP publisher restricts PMC full-text XML; Europe PMC returned HTTP 500). PubMed XML erratum check on PMID:21636709: 0 CommentsCorrections / no ErratumIn. Publication dates: epub 2011-05-20 (PMC XML), print issue 2011 Jun (Neuro Oncol 13(6):610-621). Fig. 4A; split from U0126 finding sharing the same verbatim source_quote so each inhibitor is an atomic claim.",
+  "notes": "Full text read from PMC3107099 HTML (OUP publisher restricts PMC full-text XML; Europe PMC returned HTTP 500). PubMed XML erratum check on PMID:21636709: 0 CommentsCorrections / no ErratumIn. Publication dates: epub 2011-05-20 (PMC XML), print issue 2011 Jun (Neuro Oncol 13(6):610-621). Fig. 4A; split from U0126 finding sharing the same verbatim source_quote so each inhibitor is an atomic claim. | Grounded by Otto (2026-12-13): triple CHEBI:65329 (LY294002) INHIBITS GO:0043491 (phosphatidylinositol 3-kinase/protein kinase B signal transduction) for 20 uM LY294002 blockade of Akt phosphorylation across NPcis astrocytoma lines without blocking MEK/MAPK signaling (GO:0000165, GO:0070371). Domain/range verified against edge_constraints.yaml v2.2 (INHIBITS: Drug -> Pathway). Additional related_nodes (HAS_OBJECT): GO:0000165 (MAPK cascade), GO:0070371 (ERK1 and ERK2 cascade), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), MONDO:0021636 (astrocytic tumor). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=null (no CL term for 'astrocytoma cell'), genotype_id=null (compound cis Nf1;Trp53 genotype), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178. RTX-KG2c PloverDB: 0 direct edges for CHEBI:65329 -> GO:0043491; upstream/pathway target edges exist for CHEBI:65329 -> NCBIGene:5290 (PIK3CA, 1 biolink:affects edge, max_src=2) and CHEBI:65329 -> NCBIGene:207 (AKT1, 1 biolink:affects edge, max_src=2; PMID:21636709 not cited). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); UniProtKB (Swiss-Prot mouse reference proteome); NCBI Gene & Taxonomy; Cellosaurus v57.0 (2026-10-22); context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +68,17 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "astrocytoma cell",
@@ -42,6 +89,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "Western blot",
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "variant": null
 }

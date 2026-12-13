@@ -15,9 +15,50 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90524",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q8BSK8",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021636",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "source_quote": "PI-103 reaches maximum inhibition around 10 µM, consistent with data that phosphorylation of both Akt (downstream of PI3K) and p70S6K (downstream of mTor) are inhibited to basal levels at 1 µM of PI-103 (IC50=5 nM) (Fig. 5, Supplemental Fig. S4A).",
-  "notes": "Full text read from PMC3107099 HTML (OUP publisher restricts PMC full-text XML; Europe PMC returned HTTP 500). PubMed XML erratum check on PMID:21636709: 0 CommentsCorrections / no ErratumIn. Publication dates: epub 2011-05-20 (PMC XML), print issue 2011 Jun (Neuro Oncol 13(6):610-621). Fig. 5A, Table 2 (pAKT/pS6K IC50 = 0.005 μM, Max 100%), Supplemental Fig. S4A; phospho-Akt (Ser473) and phospho-p70S6K (Thr389) assessed in KR158 cells.",
+  "notes": "Full text read from PMC3107099 HTML (OUP publisher restricts PMC full-text XML; Europe PMC returned HTTP 500). PubMed XML erratum check on PMID:21636709: 0 CommentsCorrections / no ErratumIn. Publication dates: epub 2011-05-20 (PMC XML), print issue 2011 Jun (Neuro Oncol 13(6):610-621). Fig. 5A, Table 2 (pAKT/pS6K IC50 = 0.005 μM, Max 100%), Supplemental Fig. S4A; phospho-Akt (Ser473) and phospho-p70S6K (Thr389) assessed in KR158 cells. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-object pharmacodynamic and growth-inhibition claim combining inhibition of both Akt [PI3K] and p70S6K [mTOR] phosphorylation [IC50=5 nM] plus maximal growth inhibition around 10 uM by PI-103 in KR158 cells; one triple holds one object). Entities (HAS_OBJECT): CHEBI:90524 (PI-103), GO:0043491 (PI3K/Akt signal transduction), GO:0031929 (TOR signaling), UniProtKB:Q8BSK8 (KS6B1_MOUSE/Rps6kb1/p70S6K), GO:0008283 (cell population proliferation), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), MONDO:0021636 (astrocytic tumor). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=null (KR158 absent from Cellosaurus v57.0), cell_type_id=null (no CL term for 'astrocytoma cell'), genotype_id=null (compound cis Nf1;Trp53 genotype), assay_id=null (composite Western blot + Alamar Blue assay), evidence_type=ECO:0000178. RTX-KG2c PloverDB: 0 direct edges for CHEBI:90524 -> GO:0043491, GO:0031929, NCBIGene:207 (AKT1), or NCBIGene:6198 (RPS6KB1); upstream target edges exist for CHEBI:90524 -> NCBIGene:5290 (PIK3CA, 2 biolink:affects) and NCBIGene:2475 (MTOR, 1 biolink:affects; PMID:21636709 not cited). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); UniProtKB (Swiss-Prot mouse reference proteome); NCBI Gene & Taxonomy; Cellosaurus v57.0 (2026-10-22); context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +67,17 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "KR158",
   "cell_line_id": null,
   "cell_type": "astrocytoma cell",
