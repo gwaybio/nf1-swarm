@@ -17,13 +17,44 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:13866",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P70424",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:112400",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17528",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -34,5 +65,10 @@
   "genotype": "P0-GGFβ3 (line 33 progeny)",
   "construct": "P0-GGFβ3 transgene (rat GGFβ3 cDNA in mP0TOTA)",
   "assay": "immunoblot analysis detecting 185 kDa ErbB2 protein in GEM MPNST and 5- and 7-month-old P0-GGFβ3 trigeminal nerve lysates (Fig. 6H, left)",
-  "notes": "Full text read from PMC6740435 HTML (J Neurosci 2003;23(19):7269-7280; PMC XML full text restricted by publisher). Erratum check: no ErratumIn or CommentsCorrections in PubMed XML for PMID:12917360. Results p. 7276 and Fig. 6H (left panel); split from ErbB3 claim so each receptor subunit has one clean context/entity claim sharing the verbatim quote."
+  "notes": "Full text read from PMC6740435 HTML (J Neurosci 2003;23(19):7269-7280; PMC XML full text restricted by publisher). Erratum check: no ErratumIn or CommentsCorrections in PubMed XML for PMID:12917360. Results p. 7276 and Fig. 6H (left panel); split from ErbB3 claim so each receptor subunit has one clean context/entity claim sharing the verbatim quote. | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 — differential protein overexpression of ErbB2 in GEM MPNSTs vs non-neoplastic trigeminal nerves by immunoblot; no Biolink predicate in edge_constraints.yaml v2.2 captures tumor protein overexpression). Entities: NCBIGene:13866 (mouse Erbb2, biolink:Gene), UniProtKB:P70424 (ERBB2_MOUSE Receptor tyrosine-protein kinase erbB-2, biolink:Protein), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:112400 (rat Nrg1 transgene), NCBIGene:17528 (mouse Mpz promoter). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0001675 (trigeminal ganglion), genotype_id=MGI:3514148 (Tg(Mpz-Nrg1)33Slca), assay_id=OBI:0001978 (immunoblot assay), evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:13866 -> MONDO:0017827; human ortholog NCBIGene:2064 -> MONDO:0017827 has 1 biolink:gene_associated_with_condition edge (2 sources; PMIDs include 18803326, 19470767); PMID:12917360 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26); Alliance of Genome Resources / MGI (MouseMine J:84874); NCBI Taxonomy & UniProtKB (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0001675",
+  "genotype_id": "MGI:3514148",
+  "assay_id": "OBI:0001978"
 }

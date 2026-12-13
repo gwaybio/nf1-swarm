@@ -17,13 +17,50 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nrg1",
+    "subject_id": "NCBIGene:112400",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased Schwann cell proliferation",
+    "object_id": "MP:0011906"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:112400",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0011906",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P43322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17528",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0014010",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -34,5 +71,10 @@
   "genotype": "P0-GGFβ3 (line 33)",
   "construct": "P0-GGFβ3 transgene (rat GGFβ3 cDNA in mP0TOTA)",
   "assay": "in vivo BrdU/5-FU pulse labeling (60 mg/kg BrdU + 6 mg/kg 5-FU i.p. for 90 min) with anti-BrdU immunofluorescence and bisbenzamide nuclear counterstain (Fig. 8A-G)",
-  "notes": "Full text read from PMC6740435 HTML (J Neurosci 2003;23(19):7269-7280; PMC XML full text restricted by publisher). Erratum check: no ErratumIn or CommentsCorrections in PubMed XML for PMID:12917360. Results p. 7277-7278 and Fig. 8A-G. Statistical significance reported in Fig. 8G caption: p << 0.001 relative to nontransgenic controls at 1 and 2 months (one-way ANOVA followed by Tukey's posthoc test); jejunum crypts served as positive BrdU delivery control."
+  "notes": "Full text read from PMC6740435 HTML (J Neurosci 2003;23(19):7269-7280; PMC XML full text restricted by publisher). Erratum check: no ErratumIn or CommentsCorrections in PubMed XML for PMID:12917360. Results p. 7277-7278 and Fig. 8A-G. Statistical significance reported in Fig. 8G caption: p << 0.001 relative to nontransgenic controls at 1 and 2 months (one-way ANOVA followed by Tukey's posthoc test); jejunum crypts served as positive BrdU delivery control. | Grounded by Otto on 2026-12-13: semantic_triple NCBIGene:112400 (rat Nrg1 / GGFbeta3 transgene, biolink:Gene) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition, edge_constraints.yaml v2.2; Gene -> Phenotype] MP:0011906 (increased Schwann cell proliferation, biolink:PhenotypicFeature; sciatic nerve BrdU labeling indices significantly elevated at 1 and 2 months, p << 0.001, Fig. 8G). Additional related_nodes: UniProtKB:P43322 (NRG1_RAT), NCBIGene:17528 (mouse Mpz promoter), GO:0014010 (Schwann cell proliferation). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0001322 (sciatic nerve), genotype_id=MGI:3514148 (Tg(Mpz-Nrg1)33Slca), assay_id=OBI:0000664 (BrdU incorporation assay), evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:112400, NCBIGene:211323, or NCBIGene:3084 -> MP:0011906 (PMID:12917360 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26); Alliance of Genome Resources / MGI (MouseMine J:84874); NCBI Taxonomy & UniProtKB (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0001322",
+  "genotype_id": "MGI:3514148",
+  "assay_id": "OBI:0000664"
 }

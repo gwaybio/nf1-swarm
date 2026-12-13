@@ -17,13 +17,49 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:112400",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P43322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17528",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003383",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002651",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0022011",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -34,5 +70,10 @@
   "genotype": "P0-GGFβ3 (line 33)",
   "construct": "P0-GGFβ3 transgene (rat GGFβ3 cDNA in mP0TOTA)",
   "assay": "light microscopy of toluidine blue-stained 1 um plastic semithin cross sections of sciatic nerves at 1 and 2 months (Fig. 3A-B)",
-  "notes": "Full text read from PMC6740435 HTML (J Neurosci 2003;23(19):7269-7280; PMC XML full text restricted by publisher). Erratum check: no ErratumIn or CommentsCorrections in PubMed XML for PMID:12917360. Results p. 7272-7273 and Fig. 3A-B. Sample sizes: 1 month (n = 7 transgenic, 2 wild-type; control comparison noted as data not shown); 2 months (n = 8 transgenic, 2 wild-type)."
+  "notes": "Full text read from PMC6740435 HTML (J Neurosci 2003;23(19):7269-7280; PMC XML full text restricted by publisher). Erratum check: no ErratumIn or CommentsCorrections in PubMed XML for PMID:12917360. Results p. 7272-7273 and Fig. 3A-B. Sample sizes: 1 month (n = 7 transgenic, 2 wild-type; control comparison noted as data not shown); 2 months (n = 8 transgenic, 2 wild-type). | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 — longitudinal age-of-onset histological observation comparing normal myelination at 1 month with emerging rudimentary onion bulbs at 2 months; no Biolink predicate in edge_constraints.yaml v2.2 captures developmental time-course onset). Entities: NCBIGene:112400 (rat Nrg1 transgene), UniProtKB:P43322 (NRG1_RAT), NCBIGene:17528 (mouse Mpz promoter), HP:0003383 (Onion bulb formation), MP:0002651 (abnormal sciatic nerve morphology), GO:0022011 (myelination in peripheral nervous system). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000218 (myelinating Schwann cell), tissue_id=UBERON:0001322 (sciatic nerve), genotype_id=MGI:3514148 (Tg(Mpz-Nrg1)33Slca), assay_id=OBI:0003854 (light microscopy assay), evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:112400/NCBIGene:3084 -> HP:0003383 (PMID:12917360 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26); Alliance of Genome Resources / MGI (MouseMine J:84874); NCBI Taxonomy & UniProtKB (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000218",
+  "tissue_id": "UBERON:0001322",
+  "genotype_id": "MGI:3514148",
+  "assay_id": "OBI:0003854"
 }
