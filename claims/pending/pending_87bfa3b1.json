@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:854073",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P19158",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:855143",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P38011",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10399",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P63244",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +68,6 @@
   "genotype": "his3 leu2 met15 ura3 IRA2-TAP::HIS3",
   "construct": "Ira2-TAP",
   "assay": "tandem affinity purification and liquid chromatography-tandem mass spectrometry",
-  "notes": "Full text from PMC2863595 HTML (Mol Cell Biol 2010 May;30(9):2264-2279; epub 2010-02-16; PMID:20160012; DOI:10.1128/MCB.01450-08; publisher does not permit PMC XML full-text download). Erratum check on PubMed XML (2026-12-13): 0 CommentsCorrections, no ErratumIn. Results > Analysis of Ira2-TAP fusion protein and purification of Ira2 binding partners; Fig. 1C, Table 2 (21% coverage for prohibitin, 19% coverage for RACK1/Asc1 across two independent MS experiments)."
+  "notes": "Full text from PMC2863595 HTML (Mol Cell Biol 2010 May;30(9):2264-2279; epub 2010-02-16; PMID:20160012; DOI:10.1128/MCB.01450-08; publisher does not permit PMC XML full-text download). Erratum check on PubMed XML (2026-12-13): 0 CommentsCorrections, no ErratumIn. Results > Analysis of Ira2-TAP fusion protein and purification of Ira2 binding partners; Fig. 1C, Table 2 (21% coverage for prohibitin, 19% coverage for RACK1/Asc1 across two independent MS experiments). | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 — physical protein-protein binding (TAP-MS) with two partners has no Protein->Protein interaction predicate in edge_constraints.yaml (TARGETS is Drug-only)). Entities: NCBIGene:854073 (yeast IRA2), UniProtKB:P19158 (IRA2_YEAST), NCBIGene:855143 (yeast ASC1), UniProtKB:P38011 (GBLP_YEAST/Asc1), NCBIGene:10399 (human RACK1), UniProtKB:P63244 (RACK1_HUMAN); 'prohibitin' in yeast is ambiguous between PHB1 (NCBIGene:853033/UniProtKB:P40961) and PHB2 (NCBIGene:853146/UniProtKB:P50085) and Table 2 does not disambiguate, so omitted rather than guessed. Context: organism_id=NCBITaxon:4932 (Saccharomyces cerevisiae), genotype_id=null (yeast genotype; genotype_id is MGI mouse only), assay_id=null (composite TAP + LC-MS/MS), evidence_type=ECO:0000178 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (GO 2026-07-26, APO 2026-11-30, OBI 2026-11-03, ECO 2026-07-10, ChEBI 258); HGNC REST API, UniProtKB (Swiss-Prot), NCBI Taxonomy & Cellosaurus (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13 (0 existing edges for FAF2/ETEA-NF1, GPB1/GPB2-IRA2, GPB1-RAS2, and FAF2-Ras/ERK/AKT pairs).",
+  "organism_id": "NCBITaxon:4932"
 }

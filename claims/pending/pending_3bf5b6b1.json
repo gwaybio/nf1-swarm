@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23197",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q96CS3",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0063",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,7 @@
   "cell_line": "293T",
   "construct": "TAP-ETEA; Flag-NF1 fragments 1-8",
   "assay": "co-immunoprecipitation and immunoblotting",
-  "notes": "Full text from PMC2863595 HTML (Mol Cell Biol 2010 May;30(9):2264-2279; epub 2010-02-16; PMID:20160012; DOI:10.1128/MCB.01450-08; publisher does not permit PMC XML full-text download). Erratum check on PubMed XML (2026-12-13): 0 CommentsCorrections, no ErratumIn. Results > ETEA binds and negatively regulates neurofibromin; Fig. 7D-F (note: the following sentence in the paper has an author typo writing 'bind to neurofibromin' instead of 'bind to ETEA' and '239T cells' instead of '293T cells')."
+  "notes": "Full text from PMC2863595 HTML (Mol Cell Biol 2010 May;30(9):2264-2279; epub 2010-02-16; PMID:20160012; DOI:10.1128/MCB.01450-08; publisher does not permit PMC XML full-text download). Erratum check on PubMed XML (2026-12-13): 0 CommentsCorrections, no ErratumIn. Results > ETEA binds and negatively regulates neurofibromin; Fig. 7D-F (note: the following sentence in the paper has an author typo writing 'bind to neurofibromin' instead of 'bind to ETEA' and '239T cells' instead of '293T cells'). | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 — domain-mapping physical protein-protein interaction (TAP-ETEA with Flag-NF1 fragments aa 372-1552, strongest with GRD fragment 4); no Protein->Protein interaction predicate in edge_constraints.yaml). Entities: NCBIGene:23197 (human FAF2/ETEA, HGNC:24666), UniProtKB:Q96CS3 (FAF2_HUMAN), NCBIGene:4763 (human NF1, HGNC:7765), UniProtKB:P21359 (NF1_HUMAN), CVCL_0063 (HEK293T). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0063 (HEK293T), assay_id=null (composite co-IP and immunoblotting), evidence_type=ECO:0000178 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (GO 2026-07-26, APO 2026-11-30, OBI 2026-11-03, ECO 2026-07-10, ChEBI 258); HGNC REST API, UniProtKB (Swiss-Prot), NCBI Taxonomy & Cellosaurus (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13 (0 existing edges for FAF2/ETEA-NF1, GPB1/GPB2-IRA2, GPB1-RAS2, and FAF2-Ras/ERK/AKT pairs).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0063"
 }
