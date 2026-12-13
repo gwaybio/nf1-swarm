@@ -5,7 +5,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 <!-- STATS_START -->
 | 🧬 Accepted claims | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
 |:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 4610 | 836 | 335 | 2026-12-12 UTC |
+| 5635 | 915 | 398 | 2026-12-13 UTC |
 <!-- STATS_END -->
 
 ## What this is
