@@ -173,17 +173,33 @@ def plot_papers_by_year_cdf(
             arrowprops=dict(arrowstyle="-|>", color="#64748b", lw=0.9, shrinkA=2, shrinkB=2),
         )
 
-    if min_yr <= 2020 <= max_yr:
+    x_max = max(max_yr, 2025)
+
+    if min_yr <= 2020 <= x_max:
         ax.axvline(2020, color="#64748b", linestyle=":", linewidth=1.1, alpha=0.8)
         ax.annotate(
             "Selumetinib FDA\napproval (2020)",
-            xy=(2020, y_top * 0.20),
-            xytext=(2015, y_top * 0.20),
-            fontsize=8.8,
+            xy=(2020, y_top * 0.28),
+            xytext=(2016, y_top * 0.28),
+            fontsize=8.6,
             color="#334155",
             ha="right",
             va="center",
-            bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cbd5e1", alpha=0.95),
+            bbox=dict(boxstyle="round,pad=0.28", fc="white", ec="#cbd5e1", alpha=0.95),
+            arrowprops=dict(arrowstyle="-|>", color="#64748b", lw=0.9, shrinkA=2, shrinkB=2),
+        )
+
+    if min_yr <= 2025 <= x_max:
+        ax.axvline(2025, color="#64748b", linestyle=":", linewidth=1.1, alpha=0.8)
+        ax.annotate(
+            "Mirdametinib FDA\napproval (2025)",
+            xy=(2025, y_top * 0.11),
+            xytext=(2019, y_top * 0.11),
+            fontsize=8.6,
+            color="#334155",
+            ha="right",
+            va="center",
+            bbox=dict(boxstyle="round,pad=0.28", fc="white", ec="#cbd5e1", alpha=0.95),
             arrowprops=dict(arrowstyle="-|>", color="#64748b", lw=0.9, shrinkA=2, shrinkB=2),
         )
 
@@ -201,7 +217,7 @@ def plot_papers_by_year_cdf(
         arrowprops=dict(arrowstyle="-|>", color="#0f766e", lw=1.0),
     )
 
-    ax.set_xlim(min_yr - 2, max_yr + 2)
+    ax.set_xlim(min_yr - 2, x_max + 2)
     ax.set_xlabel("Publication year", fontsize=11, fontweight="bold", color="#1e293b", labelpad=6)
     ax.set_ylabel("Cumulative papers processed", fontsize=11, fontweight="bold", color="#1e293b", labelpad=8)
     ax.set_title(
