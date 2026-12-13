@@ -12,12 +12,43 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:34385",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-MMU-1296072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0071805",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "organism": "mouse",
@@ -35,5 +66,10 @@
   "source_quote": "However, Nf1−/− SCs showed a significant increase (∼1.5-fold) in a 4-aminopyridine-sensitive transient outward K+ current (IA).",
   "genotype": "Nf1-/-",
   "assay": "whole-cell patch-clamp electrophysiology",
-  "notes": "Full text read from PMC6758039 HTML (J Neurosci 2002 Nov 1;22(21):9194-9202; DOI:10.1523/JNEUROSCI.22-21-09194.2002; publisher disallows PMC XML full-text download). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:12417644. Abstract and Results (Fig. 1, n = 25 cells per genotype; significant at step potentials > +20 mV, p < 0.05; mean cell capacitance did not differ significantly between Nf1+/+ 15.1 +/- 3.3 pF and Nf1-/- 16 +/- 4.5 pF, n = 25, p = NS). Strength 2 (single study in cultured primary Nf1-/- mouse SCs; ECO:0000178)."
+  "notes": "Full text read from PMC6758039 HTML (J Neurosci 2002 Nov 1;22(21):9194-9202; DOI:10.1523/JNEUROSCI.22-21-09194.2002; publisher disallows PMC XML full-text download). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:12417644. Abstract and Results (Fig. 1, n = 25 cells per genotype; significant at step potentials > +20 mV, p < 0.05; mean cell capacitance did not differ significantly between Nf1+/+ 15.1 +/- 3.3 pF and Nf1-/- 16 +/- 4.5 pF, n = 25, p = NS). Strength 2 (single study in cultured primary Nf1-/- mouse SCs; ECO:0000178). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- knockout electrophysiology observation (~1.5-fold increase in 4-AP-sensitive transient I_A current density in Nf1-/- vs Nf1+/+ SCs at > +20 mV); the specific Kv channel subunit is unidentified, and broad K+ channel terms (REACT:R-MMU-1296072, GO:0071805) would over-generalize across the unchanged sustained I_SS current. Entities (HAS_OBJECT): NCBIGene:18015 (Nf1), UniProtKB:Q04690 (NF1_MOUSE), CHEBI:34385 (4-aminopyridine / Dalfampridine), REACT:R-MMU-1296072 (Voltage gated Potassium channels, Mus musculus), GO:0071805 (potassium ion transmembrane transport). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0000044 (dorsal root ganglion), genotype_id=MGI:1857444 (Nf1<tm1Fcr>, Brannan et al. 1994), assay_id=OBI:0002178 (whole-cell patch clamp assay), evidence_type=ECO:0000178 (in vivo assay evidence) verified. RTX-KG2c PloverDB: NCBIGene:18015 -> GO:0071805 (0 edges), NCBIGene:4763 -> GO:0071805 (0 edges); PMID:12417644 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (GO 2026-07-26, ChEBI v258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); PubChem; UniProtKB (Swiss-Prot); NCBI Gene & Taxonomy; Alliance of Genome Resources (MGI:1857444); context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0000044",
+  "genotype_id": "MGI:1857444",
+  "assay_id": "OBI:0002178"
 }
