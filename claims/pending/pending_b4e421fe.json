@@ -14,7 +14,7 @@
   "claim_type": "phenotype_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000034",
-  "notes": "Full text from locally supplied PDF (Genet Med 2018;20:671-682; not in PMC). ACMG practice resource recommendation derived by work-group consensus from the literature and the authors' expertise; the authors state evidence is limited. Capped at 2 (expert_opinion).",
+  "notes": "Full text from locally supplied PDF (Genet Med 2018;20:671-682; not in PMC). ACMG practice resource recommendation derived by work-group consensus from the literature and the authors' expertise; the authors state evidence is limited. Capped at 2 (expert_opinion). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null, DESIGN.md A7 \u2014 ACMG expert-opinion recommendation for vitamin D supplementation in NF1 to achieve sufficient serum 25-hydroxyvitamin D concentrations while explicitly noting published efficacy evidence is lacking; TREATS is inappropriate because supplementation targets biomarker sufficiency rather than treating NF1 itself and efficacy evidence is explicitly absent). Entities: MONDO:0018975 (neurofibromatosis type 1), CHEBI:27300 (vitamin D; ChEBI 258 generic class, SRI NN canonical ID CHEBI:27300), HP:0012053 (Decreased circulating calcifediol concentration; calcifediol = 25-hydroxyvitamin D). Context: legacy pre-schema-rework claim (no organism text); evidence_type=ECO:0000034 verified. RTX-KG2c check: CHEBI:27300 -> MONDO:0018975 (0 edges), MONDO:0018975 -> HP:0012053 (0 edges; PMID:30006586 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, ChEBI 258, ECO 2026-07-10); scripts/identifier_lookups.py (2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "independence_flags": [
     "expert consensus recommendation; not an empirical finding"
   ],
@@ -24,8 +24,30 @@
       "event": "extracted",
       "date": "2026-11-20",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "knowledge_level": "knowledge_assertion"
+  "knowledge_level": "knowledge_assertion",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27300",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012053",
+      "edge_type": "HAS_OBJECT"
+    }
+  ]
 }
