@@ -14,7 +14,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2123",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -23,6 +34,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,5 +46,6 @@
   "source_quote": "The CA-repeat polymorphism, EVI-20 (approximate position 33200 in GenBank Accession no. L05367), was identified from a genomic clone, cosmid EVI20, which spans NF1 exons 28-31. The CA repeat lies 440 bp telomeric to exon 1 of the embedded EVI2A gene and 3.7 kb centromeric to NF1 exon 28.",
   "organism": "human",
   "assay": "genomic cosmid clone (EVI20) sequence analysis and physical mapping of NF1 intron 27b",
-  "notes": "Full text read directly from all 8 scanned page PNGs embedded on PMC article page (PMC1915086, Am J Hum Genet 1996 Jul;59(1):159-166, ajhg00020-0165.png through ajhg00020-0172.png; PMC XML is publisher-restricted scanned-article abstract-only, PMC PDF and Europe PMC PDF endpoints returned HTML challenge pages, no local PDF in literature/paywalled_pdfs/, and no DOI assigned in PubMed). Erratum check: PubMed XML (efetch db=pubmed&id=8659521&retmode=xml) lists 0 CommentsCorrections / no ErratumIn. Flagged for Archie verification of verbatim quotes and Table 1-3 values against scanned PMC page PNGs. Results p. 162 col 2 and Fig. 1 (p. 160). Cosmid EVI20 spans NF1 exons 28-31; EVI-20 lies 31 kb telomeric to GXAlu and 11 kb centromeric to DV1.9 (Fig. 1, p. 160; Table 2, p. 163)."
+  "notes": "Full text read directly from all 8 scanned page PNGs embedded on PMC article page (PMC1915086, Am J Hum Genet 1996 Jul;59(1):159-166, ajhg00020-0165.png through ajhg00020-0172.png; PMC XML is publisher-restricted scanned-article abstract-only, PMC PDF and Europe PMC PDF endpoints returned HTML challenge pages, no local PDF in literature/paywalled_pdfs/, and no DOI assigned in PubMed). Erratum check: PubMed XML (efetch db=pubmed&id=8659521&retmode=xml) lists 0 CommentsCorrections / no ErratumIn. Flagged for Archie verification of verbatim quotes and Table 1-3 values against scanned PMC page PNGs. Results p. 162 col 2 and Fig. 1 (p. 160). Cosmid EVI20 spans NF1 exons 28-31; EVI-20 lies 31 kb telomeric to GXAlu and 11 kb centromeric to DV1.9 (Fig. 1, p. 160; Table 2, p. 163). | Grounded by Otto (2026-12-13): Claim-only (semantic_triple: null per DESIGN.md A7) because physical mapping of the NF1 intron 27b CA-repeat polymorphism EVI-20 relative to EVI2A exon 1 (440 bp telomeric) and NF1 exon 28 (3.7 kb centromeric) has no Biolink predicate in edge_constraints.yaml v2.2 and EVI-20 has no canonical CURIE (not encoded as EVI2A FOUND_IN NF1 because the claim's subject is the EVI-20 marker's physical position, not discovery of EVI2A containment). Related nodes (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:2123 (EVI2A, HGNC:3499). Context & ECO verified via identifier_lookups.py: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id omitted (composite cosmid clone sequence analysis and physical mapping has no single OBI term), evidence_type=ECO:0000181 (in vitro assay evidence). RTX-KG2c PloverDB checked 2026-12-13: NCBIGene:4763 <-> NCBIGene:2123 has 1 biolink:physically_interacts_with edge (2 sources, 1 PMID; PMID:8659521 not cited) and no genomic-mapping edge for EVI-20. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4); HGNC REST API (2026-12-13); EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy E-utilities (2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606"
 }
