@@ -619,14 +619,14 @@ def plot_access_by_year_stacked(
         nih_x = (2008 - (start_bin + bin_years / 2.0)) / bin_years
         ax.axvline(nih_x, color="#64748b", linestyle=":", linewidth=1.2, alpha=0.85)
         ax.annotate(
-            "NIH Public Access\nPolicy (2008)",
-            xy=(nih_x, y_top * 0.86),
-            xytext=(nih_x - 2.3, y_top * 0.86),
-            fontsize=8.6,
+            "NIH Public Access Policy (2008)\nMandates PMC deposit for NIH-funded papers",
+            xy=(nih_x, y_top * 0.85),
+            xytext=(nih_x - 1.8, y_top * 0.85),
+            fontsize=8.3,
             color="#334155",
             ha="right",
             va="center",
-            bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cbd5e1", alpha=0.95),
+            bbox=dict(boxstyle="round,pad=0.32", fc="white", ec="#cbd5e1", alpha=0.95),
             arrowprops=dict(arrowstyle="-|>", color="#64748b", lw=0.9, shrinkA=2, shrinkB=2),
         )
 
@@ -664,21 +664,108 @@ def plot_access_by_year_stacked(
     }
 
 
+def _shorten_subfield(name: str, max_len: int = 28) -> str:
+    """Shorten overly long OpenAlex subfield names cleanly for direct line labels."""
+    abbrevs = {
+        "Cellular and Molecular Neuroscience": "Cell. & Mol. Neuroscience",
+        "Developmental Neuroscience": "Devel. Neuroscience",
+        "Radiology, Nuclear Medicine and Imaging": "Radiology & Imaging",
+        "Pediatrics, Perinatology and Child Health": "Pediatrics & Child Health",
+    }
+    if name in abbrevs:
+        return abbrevs[name]
+    return name if len(name) <= max_len else (name[: max_len - 1].rstrip() + "…")
+
+
+def _place_direct_labels(
+    ax,
+    items: list[tuple[float, str, str, bool]],
+    x_end: float,
+    x_label: float,
+    *,
+    min_frac_gap: float = 0.085,
+) -> None:
+    """Place non-overlapping color-matched direct labels at the right edge of an axes.
+
+    Computes spacing in axes-fraction space (works cleanly for both linear and symlog y-axes).
+    Each item is `(y_data, text, color, is_bold)`.
+    """
+    if not items:
+        return
+    # Map data y -> axes fraction [0, 1] using the current axes y-scale transform
+    to_disp = ax.transData.transform
+    to_axes = ax.transAxes.inverted().transform
+
+    mapped = []
+    for y_val, text, color, is_bold in items:
+        y_frac = float(to_axes(to_disp((x_end, y_val)))[1])
+        mapped.append([y_frac, y_val, text, color, is_bold])
+
+    # Sort ascending by axes-fraction y, then enforce minimum vertical gap
+    mapped.sort(key=lambda r: (r[0], r[1]))
+    placed = [r[0] for r in mapped]
+
+    # Forward pass (push up)
+    for i in range(1, len(placed)):
+        if placed[i] - placed[i - 1] < min_frac_gap:
+            placed[i] = placed[i - 1] + min_frac_gap
+
+    # Keep inside [0.03, 0.97] via backward pass if overflowed top
+    if placed[-1] > 0.97:
+        shift = placed[-1] - 0.97
+        placed = [y - shift for y in placed]
+        for i in range(len(placed) - 2, -1, -1):
+            if placed[i + 1] - placed[i] < min_frac_gap:
+                placed[i] = placed[i + 1] - min_frac_gap
+    if placed[0] < 0.03:
+        shift = 0.03 - placed[0]
+        placed = [min(0.97, y + shift) for y in placed]
+
+    x_mid = x_end + (x_label - x_end) * 0.45
+    from_axes = ax.transAxes.transform
+    to_data = ax.transData.inverted().transform
+
+    for y_placed_frac, (_, y_val, text, color, is_bold) in zip(placed, mapped):
+        y_placed_data = float(to_data(from_axes((0.0, y_placed_frac)))[1])
+        # Subtle leader line connecting curve endpoint to its direct label
+        ax.plot(
+            [x_end, x_mid, x_label - (x_label - x_end) * 0.08],
+            [y_val, y_placed_data, y_placed_data],
+            color=color,
+            linewidth=0.95,
+            alpha=0.55,
+            clip_on=False,
+        )
+        ax.text(
+            x_label,
+            y_placed_data,
+            text,
+            color=color,
+            fontsize=8.6,
+            fontweight="bold" if is_bold else "normal",
+            va="center",
+            ha="left",
+            clip_on=False,
+        )
+
+
 def plot_fields_cdf(
     papers: list[dict],
     output_path: Path,
     *,
-    top_n_subfields: int = 4,
+    top_n_subfields: int = 8,
     title: str = "Processed NF1 Literature by Research Field Over Time",
 ) -> dict:
     """Plot a clean two-panel cumulative distribution (CDF) of processed papers by field.
 
     Top panel:    NIH iCite Triangle of Biomedicine (Human / Clinical, Molecular / Cellular, Animal Model).
-    Bottom panel: OpenAlex Primary Subfield (top N subfields + Other subfields).
+    Bottom panel: OpenAlex Primary Subfield (top N subfields + Other subfields, symlog y-axis
+                  with direct right-edge line labels for effortless readability).
     """
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import FixedFormatter, FixedLocator
     import numpy as np
 
     dated = [p for p in papers if p.get("year") is not None]
@@ -688,6 +775,7 @@ def plot_fields_cdf(
     years = [p["year"] for p in dated]
     min_yr, max_yr = min(years), max(years)
     grid = np.arange(min_yr, max_yr + 1)
+    span = max(10, max_yr - min_yr)
 
     plt.rcParams.update(
         {
@@ -700,12 +788,15 @@ def plot_fields_cdf(
     fig, (ax_top, ax_bot) = plt.subplots(
         2,
         1,
-        figsize=(9.5, 7.2),
+        figsize=(10.8, 7.8),
         dpi=200,
         sharex=True,
-        gridspec_kw={"hspace": 0.22},
+        gridspec_kw={"hspace": 0.24, "height_ratios": [1.0, 1.35]},
     )
     fig.patch.set_facecolor("white")
+
+    x_end = float(max_yr)
+    x_label = float(max_yr) + max(2.2, span * 0.032)
 
     # ── Panel A: NIH iCite Translational Domain ────────────────────────────────
     ax_top.set_facecolor("#fafcff")
@@ -716,23 +807,19 @@ def plot_fields_cdf(
     ]
     icite_totals: dict[str, int] = {}
     icite_classified = sum(1 for p in dated if p.get("icite_domain") in {s[0] for s in icite_specs})
+    top_labels: list[tuple[float, str, str, bool]] = []
     for domain, color, ls, lw in icite_specs:
         yc = Counter(p["year"] for p in dated if p.get("icite_domain") == domain)
         cum = np.cumsum([yc.get(int(y), 0) for y in grid])
         tot = int(cum[-1])
         icite_totals[domain] = tot
         pct = (100.0 * tot / icite_classified) if icite_classified else 0.0
-        ax_top.step(
-            grid,
-            cum,
-            where="post",
-            color=color,
-            linestyle=ls,
-            linewidth=lw,
-            label=f"{domain} (n = {tot:,}, {pct:.1f}%)",
-        )
+        ax_top.step(grid, cum, where="post", color=color, linestyle=ls, linewidth=lw)
+        ax_top.scatter([x_end], [tot], color=color, s=22, zorder=5, clip_on=False)
+        top_labels.append((float(tot), f"{domain} ({tot:,}, {pct:.0f}%)", color, True))
 
-    ax_top.set_ylim(0, max(5, max(icite_totals.values(), default=1) * 1.14))
+    ax_top.set_ylim(0, max(5, max(icite_totals.values(), default=1) * 1.12))
+    ax_top.set_xlim(min_yr - 2, max_yr + 1)
     ax_top.set_ylabel("Cumulative papers", fontsize=10.5, fontweight="bold", color="#1e293b", labelpad=8)
     ax_top.set_title(
         "A. Translational Domain (NIH iCite — Triangle of Biomedicine)",
@@ -746,9 +833,8 @@ def plot_fields_cdf(
     ax_top.spines["top"].set_visible(False)
     ax_top.spines["right"].set_visible(False)
     ax_top.tick_params(axis="both", colors="#334155", labelsize=9.3)
-    ax_top.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=9.1)
 
-    # ── Panel B: OpenAlex Primary Subfield ─────────────────────────────────────
+    # ── Panel B: OpenAlex Primary Subfield (Top N + Other, symlog + direct labels)
     ax_bot.set_facecolor("#fafcff")
     sf_counts = Counter(
         p.get("openalex_subfield") or "Unclassified"
@@ -756,10 +842,22 @@ def plot_fields_cdf(
         if (p.get("openalex_subfield") or "Unclassified") != "Unclassified"
     )
     top_subfields = [sf for sf, _ in sf_counts.most_common(top_n_subfields)]
-    sf_palette = ["#0f766e", "#dc2626", "#7c3aed", "#0284c7", "#ca8a04"]
+    sf_palette = [
+        "#0f766e",  # teal
+        "#dc2626",  # crimson
+        "#7c3aed",  # violet
+        "#0284c7",  # sky blue
+        "#d97706",  # amber
+        "#db2777",  # magenta
+        "#16a34a",  # green
+        "#4f46e5",  # indigo
+        "#0891b2",  # cyan
+        "#b45309",  # ochre
+    ]
     oa_classified = sum(sf_counts.values())
 
     subfield_totals: dict[str, int] = {}
+    bot_labels: list[tuple[float, str, str, bool]] = []
     max_bot_y = 1
     for idx, sf in enumerate(top_subfields):
         yc = Counter(p["year"] for p in dated if p.get("openalex_subfield") == sf)
@@ -767,44 +865,41 @@ def plot_fields_cdf(
         tot = int(cum[-1])
         subfield_totals[sf] = tot
         max_bot_y = max(max_bot_y, tot)
-        pct = (100.0 * tot / oa_classified) if oa_classified else 0.0
-        ax_bot.step(
-            grid,
-            cum,
-            where="post",
-            color=sf_palette[idx % len(sf_palette)],
-            linewidth=2.2,
-            label=f"{sf} (n = {tot:,}, {pct:.1f}%)",
-        )
+        color = sf_palette[idx % len(sf_palette)]
+        ax_bot.step(grid, cum, where="post", color=color, linewidth=2.1 if idx < 3 else 1.7)
+        ax_bot.scatter([x_end], [tot], color=color, s=18, zorder=5, clip_on=False)
+        bot_labels.append((float(tot), f"{_shorten_subfield(sf)} ({tot:,})", color, idx < 3))
 
     other_sfs = [p for p in dated if p.get("openalex_subfield") not in set(top_subfields)]
     if other_sfs:
-        n_other_cats = len({p.get("openalex_subfield") for p in other_sfs if p.get("openalex_subfield") != "Unclassified"})
+        n_other_cats = len(
+            {p.get("openalex_subfield") for p in other_sfs if p.get("openalex_subfield") != "Unclassified"}
+        )
         yc_other = Counter(p["year"] for p in other_sfs)
         cum_other = np.cumsum([yc_other.get(int(y), 0) for y in grid])
         tot_other = int(cum_other[-1])
         subfield_totals["Other"] = tot_other
         max_bot_y = max(max_bot_y, tot_other)
-        pct_other = (100.0 * tot_other / len(dated)) if dated else 0.0
         other_lbl = (
-            f"Other ({n_other_cats} subfields; n = {tot_other:,}, {pct_other:.1f}%)"
+            f"Other ({n_other_cats} subfields; {tot_other:,})"
             if n_other_cats > 1
-            else f"Other (n = {tot_other:,}, {pct_other:.1f}%)"
+            else f"Other ({tot_other:,})"
         )
-        ax_bot.step(
-            grid,
-            cum_other,
-            where="post",
-            color="#64748b",
-            linestyle="--",
-            linewidth=1.8,
-            label=other_lbl,
-        )
+        ax_bot.step(grid, cum_other, where="post", color="#64748b", linestyle="--", linewidth=1.6)
+        ax_bot.scatter([x_end], [tot_other], color="#64748b", s=16, zorder=5, clip_on=False)
+        bot_labels.append((float(tot_other), other_lbl, "#475569", False))
 
-    ax_bot.set_ylim(0, max(5, max_bot_y * 1.14))
-    ax_bot.set_xlim(min_yr - 2, max_yr + 2)
+    ax_bot.set_yscale("symlog", linthresh=2, linscale=0.6)
+    y_top_bot = max(10, max_bot_y * 1.35)
+    ax_bot.set_ylim(0, y_top_bot)
+    cand_ticks = [0, 1, 2, 5, 10, 25, 50, 100, 250, 500, 1000]
+    ticks = [t for t in cand_ticks if t <= y_top_bot]
+    ax_bot.yaxis.set_major_locator(FixedLocator(ticks))
+    ax_bot.yaxis.set_major_formatter(FixedFormatter([f"{t:,}" for t in ticks]))
+
+    ax_bot.set_xlim(min_yr - 2, max_yr + 1)
     ax_bot.set_xlabel("Publication year", fontsize=11, fontweight="bold", color="#1e293b", labelpad=6)
-    ax_bot.set_ylabel("Cumulative papers", fontsize=10.5, fontweight="bold", color="#1e293b", labelpad=8)
+    ax_bot.set_ylabel("Cumulative papers (log scale)", fontsize=10.2, fontweight="bold", color="#1e293b", labelpad=8)
     ax_bot.set_title(
         f"B. Research Subfield (OpenAlex Primary Subfield — Top {len(top_subfields)} + Other)",
         fontsize=11.0,
@@ -817,18 +912,21 @@ def plot_fields_cdf(
     ax_bot.spines["top"].set_visible(False)
     ax_bot.spines["right"].set_visible(False)
     ax_bot.tick_params(axis="both", colors="#334155", labelsize=9.3)
-    ax_bot.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=9.0)
 
     fig.suptitle(
         f"{title}\nProcessed corpus (n = {len(dated):,} papers; {min_yr}–{max_yr})",
         fontsize=12.6,
         fontweight="bold",
         color="#0f172a",
-        y=0.98,
+        y=0.975,
     )
 
+    fig.subplots_adjust(top=0.89, bottom=0.08, left=0.08, right=0.72)
+    # Place direct labels AFTER subplots_adjust so axes transforms are finalized
+    _place_direct_labels(ax_top, top_labels, x_end=x_end, x_label=x_label, min_frac_gap=0.14)
+    _place_direct_labels(ax_bot, bot_labels, x_end=x_end, x_label=x_label, min_frac_gap=0.095)
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.subplots_adjust(top=0.88, bottom=0.09, left=0.09, right=0.97)
     fig.savefig(output_path, dpi=200, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
