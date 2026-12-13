@@ -17,20 +17,42 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5327",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Single large American Caucasian NF1 pedigree shared with Pericak-Vance et al. 1987 (J Med Genet 24:530-532, PMID:3118033); Duke/UNC/Michigan collaboration."
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "two-point genetic linkage analysis (LIPED)",
   "source_quote": "Lod scores estimating linkage between each of the DNA markers and NF and between the two DNA markers are presented in the table. Linkage to NF can be excluded up to a recombination fraction of 0·21 for the TG locus and 0·04 for the PLAT locus. Additional analyses indicated that inclusion of apparently unaffected prepubescent subjects and the assumption of 100% penetrance for NF among adults had only small effects on lod scores. TABLE Lod scores testing linkage of chromosome 8 DNA markers to the NF locus and each other. Loci θ 0·0 0·05 0·1 0·2 0·3 0·4 NF TG -∞ -5·93 -4·35 -2·23 -1·01 -0·31 NF PLAT -10·32 -1·88 -0·88 0·07 0·16 0·13 TG PLAT -∞ -0·69 -0·23 0·12 0·17 0·09",
-  "notes": "Full text read from scanned 3-page OA PDF (UNC Chapel Hill repository copy via Unpaywall; J Med Genet 1987 Sep;24(9):532-534; PMC1050261). Erratum check on PubMed XML (2026-12-13): no ErratumIn / 0 CommentsCorrections. Single large American Caucasian peripheral NF1 pedigree (originally described in Pericak-Vance et al. 1987, PMID:3118033); DNA isolated from venous blood or EBV-transformed B lymphocyte cultures. Two-point LIPED linkage analysis assumed NF allele frequency 0.0003, 95% penetrance for post-pubescent subjects, equal male/female recombination fractions, and LOD <= -2.0 exclusion threshold (adults of uncertain NF diagnosis and prepubescents excluded from NF linkage). PLAT locus (8p12) genotyped in 36 subjects (19 affected) using cDNA clone pTPA detecting a two-allele EcoRI RFLP (allele frequency 0.5 for both alleles). Results and Table (p. 533-534); Summary (p. 532) reports 4 cM. Authors note the smaller exclusion range for PLAT compared with TG was due to smaller sample size and fewer informative heterozygotes. Sensitivity analyses including apparently unaffected prepubescents and assuming 100% adult penetrance had only small effects on LOD scores. Split from TG marker into separate claim sharing verbatim Results + Table quote. Historical context: NF1 was subsequently mapped to chromosome 17q11.2."
+  "notes": "Full text read from scanned 3-page OA PDF (UNC Chapel Hill repository copy via Unpaywall; J Med Genet 1987 Sep;24(9):532-534; PMC1050261). Erratum check on PubMed XML (2026-12-13): no ErratumIn / 0 CommentsCorrections. Single large American Caucasian peripheral NF1 pedigree (originally described in Pericak-Vance et al. 1987, PMID:3118033); DNA isolated from venous blood or EBV-transformed B lymphocyte cultures. Two-point LIPED linkage analysis assumed NF allele frequency 0.0003, 95% penetrance for post-pubescent subjects, equal male/female recombination fractions, and LOD <= -2.0 exclusion threshold (adults of uncertain NF diagnosis and prepubescents excluded from NF linkage). PLAT locus (8p12) genotyped in 36 subjects (19 affected) using cDNA clone pTPA detecting a two-allele EcoRI RFLP (allele frequency 0.5 for both alleles). Results and Table (p. 533-534); Summary (p. 532) reports 4 cM. Authors note the smaller exclusion range for PLAT compared with TG was due to smaller sample size and fewer informative heterozygotes. Sensitivity analyses including apparently unaffected prepubescents and assuming 100% adult penetrance had only small effects on LOD scores. Split from TG marker into separate claim sharing verbatim Results + Table quote. Historical context: NF1 was subsequently mapped to chromosome 17q11.2. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7 -- two-point chromosomal linkage exclusion LOD scores across theta=0.0-0.4 between NF1 and the chromosome 8p12 [modern 8p11.21] tissue plasminogen activator [PLAT] marker locus test genomic co-localization rather than biological gene-disease causality/association, so GENE_ASSOCIATED_WITH_CONDITION with result_polarity=negative does not fit cleanly and no Biolink predicate in edge_constraints.yaml v2.2 captures linkage exclusion distances/LOD scores). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, neurofibromin 1, HGNC:7765, 17q11.2), NCBIGene:5327 (PLAT, plasminogen activator, tissue type, HGNC:9051, 8p11.21), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (no OBI term covers two-point genetic linkage analysis / LIPED; underlying RFLP genotyping is OBI:0002693); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB check: 0 direct edges for NCBIGene:5327 -> MONDO:0018975, NCBIGene:5327 -> DOID:0111253, or NCBIGene:5327 -> NCBIGene:4763; NCBIGene:4763 -> MONDO:0018975 returns 0 direct edges (RTX-KG2c indexes NF1 disease under equivalent CURIE DOID:0111253, where NCBIGene:4763 -> DOID:0111253 has 13 edges across 72 unique PMIDs; PMID:3118034 not cited). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (HGNC:7765, HGNC:9051); EBI OLS4 (MONDO 2026-12-01, ECO 2026-07-10, OBI 2026-11-03, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB."
 }
