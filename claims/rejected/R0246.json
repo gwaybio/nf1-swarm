@@ -1,0 +1,57 @@
+{
+  "claim_id": "R0246",
+  "pending_id": null,
+  "claim_text": "Following oral administration of sorafenib (45 mg/kg/day, sampled on day 6) in wild-type littermates of Nf1flox/flox;DhhCre mice (n=3 per time point), sorafenib is readily absorbed with a median plasma concentration of 23.7 ug/mL (range 16.6 to 945 ug/mL), reaching peak exposure at 1 hour and remaining measurable through 8 hours.",
+  "claim_type": "drug_response",
+  "evidence_strength": 3,
+  "evidence_type": "ECO:0000179",
+  "source_pmid": "PMID:21319287",
+  "source_doi": "DOI:10.1002/pbc.23015",
+  "source_title": "Preclincial testing of sorafenib and RAD001 in the Nf(flox/flox) ;DhhCre mouse model of plexiform neurofibroma using magnetic resonance imaging",
+  "source_year": 2011,
+  "source_date": "2011-02-11",
+  "source_tier": "primary",
+  "source_quote": "We monitored plasma drug concentration at various times after oral Sorafenib administration. Sorafenib was readily absorbed and measurable. The median Sorafenib concentration was 23.7 \u03bcg/mL (range 16.6 to 945 \u03bcg/mL) (Figure 4D). Peak exposure was at 1 hour and drug was maintained through 8 hours (Figure 4D) as previously described [24].",
+  "status": "rejected",
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-12-10",
+      "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-13",
+      "agent": "rey",
+      "rejection_class": "biological",
+      "reason": "[Mode 3b Option A: source-paper internal contradiction \u2014 flagged for PI manual review on #692] Archie audit (2026-12-10) proved Results prose and claim_text reporting oral Sorafenib plasma concentration range '16.6 to 945 ug/mL' in Wu et al. (2012, PMID:21319287 / PMC3128176) are mathematically contradicted by Figure 4D (nihms259037f4.jpg; y-axis 0-80 ug/mL; n=3 mice per time point, mean +/- SEM; digitized peak at t=1 h = 46.9 +/- 24.3 ug/mL, 0.5 h = 18.0 +/- 6.9, 2 h = 29.4 +/- 4.3, 4 h = 32.4 +/- 9.8, 8 h = 18.1 +/- 2.6 ug/mL). With n=3 per time point, even a single sample of 945 ug/mL forces that time point's mean to >= 945/3 = 315.0 ug/mL (~4x above the 80 ug/mL y-axis top); given t=1 h sum ~140.7 ug/mL and overall minimum 16.6 ug/mL, the maximum mathematically possible single observation at t=1 h is <= 107.5 ug/mL. Three t=1 h values of [20.0, 26.0, 94.5] or [23.7, 23.7, 94.5] yield mean 46.8 +/- 23.9 or 47.3 +/- 23.6 ug/mL SEM, matching Figure 4D within ~0.5 ug/mL and confirming '945 ug/mL' is a missing-decimal manuscript typo for 94.5 ug/mL (no erratum published)."
+    }
+  ],
+  "agent_type": "text_mining_agent",
+  "knowledge_level": "observation",
+  "semantic_triple": null,
+  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "supporting_dois": [],
+  "confidence_score": null,
+  "independence_flags": [],
+  "notes": "Full text PMC3128176 XML (Pediatr Blood Cancer 2012 Feb;58(2):195-201; epub 2011-02-11; source_date/source_year use PubMed Electronic ArticleDate 2011-02-11 per DESIGN.md A3 because print PubDate 2012 Feb has no day; source_title preserves published PubMed typos 'Preclincial' and 'Nf(flox/flox) ;DhhCre'; mixed C57/129/FVBN strain background). Erratum check: PubMed XML verified on 2026-12-10, no ErratumIn/CommentsCorrections. Results > Sorafenib, Methods > Pharmacokinetic analysis, and Figure 4D caption (which specifies PK was performed in 'Nf1 flox/flox;DhhCre mouse wild type littermates', n=3 per time point). FLAG FOR ARCHIE: verify the reported upper range '945 \u03bcg/mL' against Figure 4D \u2014 945 \u03bcg/mL is ~40-fold above the median 23.7 \u03bcg/mL and may be a decimal-point typo for 94.5 \u03bcg/mL or an extreme outlier; paper text preserved verbatim pending verification. | Grounded by Otto on 2026-12-10: claim-only (semantic_triple=null \u2014 preclinical oral sorafenib plasma pharmacokinetic exposure profile in wild-type littermates; no pharmacokinetic predicate in edge_constraints.yaml v2.2, DESIGN.md A7). Entities: CHEBI:50924 (sorafenib); Nf1/tumor CURIEs omitted from related_nodes because PK sampling was performed in tumor-free wild-type littermates. Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001969 (blood plasma), genotype_id left null (wild-type littermates do not carry the Nf1<tm1Par> floxed allele), assay_id=OBI:0003930 (liquid chromatography-tandem mass spectrometry assay), evidence_type=ECO:0000179 (animal model system study evidence). RTX-KG2c check: 0 edges for CHEBI:50924 -> MONDO:0003304 or MONDO:0018975. Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ChEBI 258, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); UniProtKB REST API, NCBI Taxonomy, and Alliance of Genome Resources (via identifier_lookups.py 2026-12-10); RTX-KG2c PloverDB checked 2026-12-10. | Verified CONTRADICTED by Archie on 2026-12-10 against PMC3128176 XML/HTML, PubMed XML, CrossRef API, and Figure 4D (nihms259037f4.jpg; issue #229; no erratum exists). Results prose and claim_text report Sorafenib plasma concentration range '16.6 to 945 ug/mL', which is mathematically impossible given Figure 4D (y-axis 0-80 ug/mL; n=3 per time point, mean +/- SEM; peak t=1 h digitized at ~46.9 +/- 24.3 ug/mL): a single 945 ug/mL value with n=3 would force mean >= 945/3 = 315.0 ug/mL (~4x above the y-axis ceiling), and with t=1 h sum ~140.7 ug/mL and overall minimum 16.6 ug/mL, the maximum possible single sample at t=1 h is <= 107.5 ug/mL. Three t=1 h samples of [20.0, 26.0, 94.5] (or [23.7, 23.7, 94.5]) reproduce mean 46.8 +/- 23.9 (or 47.3 +/- 23.6) ug/mL SEM, confirming '945 ug/mL' is a missing-decimal manuscript typo for '94.5 ug/mL'. Rejected by Rey (2026-12-13) as biological under Mode 3b Option A (truth over prose; tracked under #692).",
+  "organism": "mouse",
+  "tissue": "blood plasma",
+  "genotype": "Nf1flox/flox;DhhCre wild-type littermates",
+  "assay": "HPLC/MS/MS plasma pharmacokinetic assay on day 6 at 0.5, 1, 2, 4, and 8 hours post-dose (n=3 per time point, LLOQ 5 ng/mL; Figure 4D)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001969",
+  "assay_id": "OBI:0003930"
+}
