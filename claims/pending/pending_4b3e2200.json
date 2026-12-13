@@ -15,7 +15,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +48,7 @@
   "organism": "human",
   "tissue": "skin",
   "assay": "dermatological physical examination and family history inquiry",
-  "notes": "Full text read from all 4 scanned page PNGs of PMC2019578. PubMed XML erratum check on 2026-12-13: no ErratumIn. Results (p. 317 col 1): the Black child with 4 café-au-lait spots came from a 3-generation family in which both the mother (at least 5 spots seen on limited examination) and maternal grandmother had multiple similar spots distributed over their bodies, without known tumors or other neurofibromatosis signs; classified as Weber (1909) forme fruste (noted by '*' in Table). Strength 2 (single child/family observation)."
+  "notes": "Full text read from all 4 scanned page PNGs of PMC2019578. PubMed XML erratum check on 2026-12-13: no ErratumIn. Results (p. 317 col 1): the Black child with 4 café-au-lait spots came from a 3-generation family in which both the mother (at least 5 spots seen on limited examination) and maternal grandmother had multiple similar spots distributed over their bodies, without known tumors or other neurofibromatosis signs; classified as Weber (1909) forme fruste (noted by '*' in Table). Strength 2 (single child/family observation). | Grounded by Otto (2026-12-13): claim-only (semantic_triple=null per DESIGN.md A7 — single-family clinical classification as Weber 1909 forme fruste of neurofibromatosis based on 4 cafe-au-lait spots and familial spots without tumors; left claim-only rather than asserting HAS_PHENOTYPE on an unconfirmed 1966 forme fruste case). Entities: neurofibromatosis type 1 (MONDO:0018975; historical pre-1987 'neurofibromatosis' = classical von Recklinghausen disease / NF1); Cafe-au-lait spot (HP:0000957). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), ECO:0000180 verified via identifier_lookups.py; assay_id omitted (no single OBI term covers composite dermatological physical examination and family history inquiry). RTX-KG2c check: MONDO:0018975 -> HP:0000957 returns 0 edges directly, while NF1 equivalent DOID:0111253/OMIM:162200 -> HP:0000957 has 4 edges (2 biolink:coexists_with [n_sources=2, 7 and 16 PMIDs], biolink:manifestation_of [n_sources=2], biolink:biomarker_for [n_sources=2]; PMID:4957366 not cited). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1; claim_contract.yaml v3.0), EBI OLS4 (HPO 2026-12-09, MONDO 2026-12-01, ECO 2026-07-10, UBERON 2026-11-05, OBI 2026-11-03), NCBI Taxonomy, RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097"
 }
