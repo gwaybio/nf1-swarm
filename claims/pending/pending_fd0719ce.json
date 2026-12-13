@@ -14,7 +14,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P08581",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +52,18 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "tissue": "peripheral nerve",
   "assay": "tissue microarray immunohistochemistry and multivariable Cox proportional hazards survival analysis",
-  "notes": "Full text read from PMC XML (PMC3117912 / NIHMS293403; Clin Cancer Res 2011 Jun 15;17(12):3943-3955, Epub 2011-05-03). Erratum check on PubMed XML (verified 2026-12-13): 0 CommentsCorrections / no ErratumIn. Results section 1: tumor size >=10 cm and decreased S100 expression lost independent prognostic status when pMET was included in the multivariable Cox model (n=55 localized MPNST)."
+  "notes": "Full text read from PMC XML (PMC3117912 / NIHMS293403; Clin Cancer Res 2011 Jun 15;17(12):3943-3955, Epub 2011-05-03). Erratum check on PubMed XML (verified 2026-12-13): 0 CommentsCorrections / no ErratumIn. Results section 1: tumor size >=10 cm and decreased S100 expression lost independent prognostic status when pMET was included in the multivariable Cox model (n=55 localized MPNST). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7 — clinical prognostic disease-specific survival outcome in localized MPNST; no survival/prognosis predicate in edge_constraints.yaml). Entities: UniProtKB:P08581 (MET), NCBIGene:4233 (MET), UniProtKB:P04637 (TP53/p53), NCBIGene:7157 (TP53), MONDO:0017827 (malignant peripheral nerve sheath tumor); polyclonal clinical IHC marker 'S100' denotes the S100 protein family without a single gene CURIE and is omitted from related_nodes rather than over-grounding to S100B alone. Context: organism_id=NCBITaxon:9606; tissue_id=UBERON:0001021 (nerve, synonym peripheral nerve); assay_id=OBI:0001986 (immunohistochemistry; composite TMA IHC + multivariable Cox survival analysis); evidence_type ECO:0000180 verified. RTX-KG2c PloverDB: NCBIGene:4233 -> MONDO:0017827 has 1 existing edge (biolink:gene_associated_with_condition, 2 sources, 20 PMIDs; PMID:21540237 not cited). Sources: SRI Name Resolver v1.7.0 (Babel 2026jul22), SRI Node Normalizer v2.5.1 (local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CHEBI 258, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, NCIT 26.02d), Cellosaurus API, NCBI Taxonomy (verified via scripts/identifier_lookups.py 2026-12-13), RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0001986"
 }

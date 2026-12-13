@@ -12,9 +12,31 @@
   "source_date": "2011-06-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "cabozantinib (XL184)",
+    "subject_id": "CHEBI:72317",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72317",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +48,17 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
   "cell_line": "STS26T",
   "assay": "SCID mouse subcutaneous xenograft efficacy assay",
-  "notes": "Full text read from PMC XML (PMC3117912 / NIHMS293403; Clin Cancer Res 2011 Jun 15;17(12):3943-3955, Epub 2011-05-03). Erratum check on PubMed XML (verified 2026-12-13): 0 CommentsCorrections / no ErratumIn. Results section 5 (Fig 6A upper): STS26T is a sporadic human MPNST cell line; n=8 XL184 (30 mg/kg/d oral) vs n=7 vehicle per Fig 6A caption; regimen was well tolerated with no significant weight loss."
+  "notes": "Full text read from PMC XML (PMC3117912 / NIHMS293403; Clin Cancer Res 2011 Jun 15;17(12):3943-3955, Epub 2011-05-03). Erratum check on PubMed XML (verified 2026-12-13): 0 CommentsCorrections / no ErratumIn. Results section 5 (Fig 6A upper): STS26T is a sporadic human MPNST cell line; n=8 XL184 (30 mg/kg/d oral) vs n=7 vehicle per Fig 6A caption; regimen was well tolerated with no significant weight loss. | Grounded by Otto (2026-12-13): triple CHEBI:72317 (cabozantinib/XL184, Drug) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor, Disease) — domain/range Drug -> Disease matches edge_constraints.yaml v2.2 (biolink:beneficial_in_models_for; preclinical mouse xenograft model, ECO:0000179, strength 3). Additional related_nodes: CVCL_8917 (STS-26T). Context: organism_id=NCBITaxon:10090 (Mus musculus); cell_line_id=CVCL_8917 (STS-26T); assay_id left null (no single OBI assay term for subcutaneous xenograft efficacy assay); evidence_type ECO:0000179 verified. RTX-KG2c PloverDB: 0 existing edges for CHEBI:72317 -> MONDO:0017827 (novel preclinical drug-disease relationship relative to RTX-KG2). Sources: SRI Name Resolver v1.7.0 (Babel 2026jul22), SRI Node Normalizer v2.5.1 (local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API, UniProtKB (Swiss-Prot), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CHEBI 258, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, NCIT 26.02d), Cellosaurus API, NCBI Taxonomy (verified via scripts/identifier_lookups.py 2026-12-13), RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8917"
 }
