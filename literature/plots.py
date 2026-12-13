@@ -26,12 +26,35 @@ def find_repo_root(start: Path | None = None) -> Path:
     raise FileNotFoundError(f"Could not find nf1-swarm repo root from {cur}")
 
 
+def _load_processed_authors(repo_root: Path) -> dict[str, str]:
+    """Map bare numeric PMID -> short author label parsed from literature/processed.md."""
+    processed_path = repo_root / "literature" / "processed.md"
+    if not processed_path.is_file():
+        return {}
+    authors: dict[str, str] = {}
+    for line in processed_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not line.startswith("|"):
+            continue
+        cols = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cols) < 2 or not cols[1].isdigit():
+            continue
+        citation, pmid = cols[0], cols[1]
+        # Strip journal parenthetical and trailing year, e.g. "Klaber 1938 (...)" -> "Klaber",
+        # "Xu et al. 1990 (...)" -> "Xu et al."
+        head = citation.split("(", 1)[0].strip()
+        head = re.sub(r"\s+\b(18|19|20)\d{2}[a-z]?\b.*$", "", head).strip(" ,;-–—")
+        if head:
+            authors[pmid] = head
+    return authors
+
+
 def load_processed_papers(repo_root: Path) -> list[dict]:
     """Load unique processed papers across claims/{accepted,pending,rejected}.
 
     Deduplicates by source_pmid (preferred) or source_doi and extracts the
     earliest publication year from source_date.
     """
+    author_map = _load_processed_authors(repo_root)
     papers: dict[str, dict] = {}
     for folder in ("accepted", "pending", "rejected"):
         d = repo_root / "claims" / folder
@@ -48,6 +71,7 @@ def load_processed_papers(repo_root: Path) -> list[dict]:
             sd = str(claim.get("source_date") or "")
             ym = re.match(r"^(\d{4})", sd)
             year = int(ym.group(1)) if ym else None
+            bare_pmid = re.sub(r"^PMID:\s*", "", str(claim.get("source_pmid") or ""), flags=re.IGNORECASE).strip()
 
             rec = papers.setdefault(
                 key,
@@ -55,6 +79,7 @@ def load_processed_papers(repo_root: Path) -> list[dict]:
                     "key": key,
                     "source_pmid": claim.get("source_pmid"),
                     "source_doi": claim.get("source_doi"),
+                    "author": author_map.get(bare_pmid, ""),
                     "year": year,
                     "has_accepted": False,
                     "claim_count": 0,
@@ -144,11 +169,19 @@ def plot_papers_by_year_cdf(
     ax_pct.spines["top"].set_visible(False)
     ax_pct.spines["right"].set_color("#cbd5e1")
 
+    oldest_paper = min(dated, key=lambda p: (p["year"], p.get("key", "")))
+    oldest_author = (oldest_paper.get("author") or "").strip()
+    oldest_label = (
+        f"Oldest paper\n{oldest_author} ({min_yr})"
+        if oldest_author
+        else f"Oldest paper\n({min_yr})"
+    )
+
     if min_yr <= max_yr:
         ax.axvline(min_yr, color="#64748b", linestyle=":", linewidth=1.1, alpha=0.8)
         ax.scatter([min_yr], [cum_all[0]], color="#64748b", s=24, zorder=5)
         ax.annotate(
-            f"Oldest paper\n({min_yr})",
+            oldest_label,
             xy=(min_yr, cum_all[0] + max(1, total_all * 0.008)),
             xytext=(min_yr + max(2, (max_yr - min_yr) * 0.06), y_top * 0.17),
             fontsize=8.8,

@@ -27,13 +27,23 @@ def test_load_processed_papers_deduplicates_and_tracks_accepted(tmp_path: Path):
         json.dumps({"source_doi": "10.1/x", "source_date": "2020-04-01"}), encoding="utf-8"
     )
 
+    (tmp_path / "literature" / "processed.md").write_text(
+        "| Paper | PMID | Claims | Date | IDs |\n"
+        "|---|---|---|---|---|\n"
+        "| Klaber 1938 (Proc R Soc Med) | 2 | 5 | 2026-12-11 | x |\n"
+        "| Xu et al. 1990 (Cell) | 1 | 6 | 2026-12-11 | y |\n",
+        encoding="utf-8",
+    )
+
     papers = lp.load_processed_papers(tmp_path)
     assert len(papers) == 3
     assert [p["year"] for p in papers] == [1938, 1990, 2020]
     by_key = {p["key"]: p for p in papers}
     assert by_key["PMID:1"]["has_accepted"] is True
     assert by_key["PMID:1"]["claim_count"] == 2
+    assert by_key["PMID:1"]["author"] == "Xu et al."
     assert by_key["PMID:2"]["has_accepted"] is False
+    assert by_key["PMID:2"]["author"] == "Klaber"
     assert by_key["10.1/x"]["has_accepted"] is False
 
 
