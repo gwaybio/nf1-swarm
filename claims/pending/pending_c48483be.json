@@ -8,9 +8,41 @@
   "source_date": "2015-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "optic pathway glioma",
+    "subject_id": "MONDO:0016167",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormal microglia morphology",
+    "object_id": "HP:0100708"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P55008",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "In human optic pathway glioma autopsy specimens (n = 5, including one from a child with NF1), tumor-associated Iba1+ microglia harbor shorter or absent processes compared with ramified resident microglia in pathologically normal human optic nerve specimens (n = 4).",
@@ -32,5 +69,9 @@
   "cell_type": "microglia",
   "tissue": "optic nerve",
   "assay": "Iba1 immunofluorescence and ImageJ process length quantification",
-  "notes": "Full text read from PMC XML (PMC4656811; Neoplasia 2015;17(10):776-788). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results section 1, Methods (Human Tissue Samples), Fig. 1c-d. Small autopsy cohort (n = 5 optic gliomas, 1 confirmed NF1; n = 4 normal optic nerves; patients aged 3 days to 17 years); strength 2."
+  "notes": "Full text read from PMC XML (PMC4656811; Neoplasia 2015;17(10):776-788). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results section 1, Methods (Human Tissue Samples), Fig. 1c-d. Small autopsy cohort (n = 5 optic gliomas, 1 confirmed NF1; n = 4 normal optic nerves; patients aged 3 days to 17 years); strength 2. | Grounded by Otto (2026-12-12): semantic_triple MONDO:0016167 (optic pathway glioma; Disease) HAS_PHENOTYPE (biolink:has_phenotype) HP:0100708 (Abnormal microglia morphology; Phenotype) \u2014 human OPG autopsy specimens (n=5, 1 confirmed NF1) exhibit shorter or absent microglial processes compared with ramified resident microglia in normal human optic nerves (n=4). Additional entities: MONDO:0018975 (neurofibromatosis type 1), HP:0009734 (Optic nerve glioma), UniProtKB:P55008 (human AIF1/Iba1; HGNC:352, NCBIGene:199). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000129 (microglial cell), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0016167 -> HP:0100708. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258); HGNC REST API & UniProtKB Swiss-Prot (2026-12-12); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:26585233 not cited).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000129",
+  "tissue_id": "UBERON:0000941",
+  "assay_id": "OBI:0001986"
 }

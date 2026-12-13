@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6352",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "In the human pilocytic astrocytoma transcriptomic dataset GSE42656 (n = 14 pilocytic astrocytomas), CCL5 RNA expression is increased across both independent CCL5 probe sets relative to normal brain controls (n = 16).",
@@ -31,5 +47,7 @@
   "organism": "human",
   "tissue": "pilocytic astrocytoma",
   "assay": "microarray gene expression analysis (GEO dataset GSE42656)",
-  "notes": "Full text read from PMC XML (PMC4656811; Neoplasia 2015;17(10):776-788). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Fig. 4d caption (P < 0.0001, two-way ANOVA with Bonferroni post-test correction) and Methods (Human CCL5 Expression Analysis). Note paper discrepancy for Archie: the Results prose mistypes GSE42656 as 'GSE42556' and swaps GSE44971/GSE42656 between Fig. 4c and Fig. 4d; Methods, Fig. 4d caption, and NCBI GEO (GSE42656 = Henriquez et al. 2013 PMID:23887970) confirm Fig. 4d is GSE42656."
+  "notes": "Full text read from PMC XML (PMC4656811; Neoplasia 2015;17(10):776-788). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Fig. 4d caption (P < 0.0001, two-way ANOVA with Bonferroni post-test correction) and Methods (Human CCL5 Expression Analysis). Note paper discrepancy for Archie: the Results prose mistypes GSE42656 as 'GSE42556' and swaps GSE44971/GSE42656 between Fig. 4c and Fig. 4d; Methods, Fig. 4d caption, and NCBI GEO (GSE42656 = Henriquez et al. 2013 PMID:23887970) confirm Fig. 4d is GSE42656. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 transcriptomic microarray differential expression observation [CCL5 RNA increased across 2 probe sets in human pilocytic astrocytomas vs normal brain in GEO GSE42656]; no Biolink predicate in edge_constraints.yaml v2.2 encodes tumor-vs-normal transcript upregulation). Entities: NCBIGene:6352 (human CCL5; HGNC:10632), MONDO:0016691 (pilocytic astrocytoma). No Protein node added because claim reports RNA microarray expression only. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor 'pilocytic astrocytoma' belongs to MONDO, not UBERON), assay_id=OBI:0001463 (transcription profiling by array assay), evidence_type=ECO:0000181 verified. RTX-KG2c: 0 direct edges for NCBIGene:6352 -> MONDO:0016691. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258); HGNC REST API & UniProtKB Swiss-Prot (2026-12-12); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:26585233 not cited).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001463"
 }

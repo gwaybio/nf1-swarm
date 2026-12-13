@@ -10,7 +10,58 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16193",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16153",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17311",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:15234",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19242",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16449",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16000",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +71,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "In cDNA-Capture RNA sequencing of FACS-isolated Nf1+/- microglia from Nf1flox/mut; GFAP-Cre (FMC) mouse optic gliomas, previously reported microglial factors (IL-6, IL-10, stem cell factor, TGF-beta, hyaluronidase, hepatocyte growth factor, pleiotrophin, jagged-1, and IGF-1) are not uniquely expressed relative to non-neoplastic Nf1+/- (FM) optic nerve microglia.",
@@ -27,11 +83,15 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
-  "source_quote": "Other transcripts previously identified in studies using either high-grade glioma-associated or non–tumor-associated Nf1 +/− brain microglia maintained in vitro, including interleukin-6, interleukin-10 [51], [52], stem cell factor [53], transforming growth factor beta [54], hyaluronidase, hepatocyte growth factor [55], pleiotrophin, jagged-1, and insulin-like growth factor–1 [22], were not uniquely expressed by optic glioma–associated microglia relative to their nonneoplastic Nf1 +/− optic nerve microglia counterparts.",
+  "source_quote": "Other transcripts previously identified in studies using either high-grade glioma-associated or non\u2013tumor-associated Nf1 +/\u2212 brain microglia maintained in vitro, including interleukin-6, interleukin-10 [51], [52], stem cell factor [53], transforming growth factor beta [54], hyaluronidase, hepatocyte growth factor [55], pleiotrophin, jagged-1, and insulin-like growth factor\u20131 [22], were not uniquely expressed by optic glioma\u2013associated microglia relative to their nonneoplastic Nf1 +/\u2212 optic nerve microglia counterparts.",
   "organism": "mouse",
   "cell_type": "microglia",
   "tissue": "optic nerve",
   "genotype": "Nf1flox/mut; GFAP-Cre (FMC)",
   "assay": "cDNA-Capture RNA sequencing of FACS-isolated CD11b+/CD45low microglia",
-  "notes": "Full text read from PMC XML (PMC4656811; Neoplasia 2015;17(10):776-788). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results section 2, para 1 (negative finding comparing in vivo optic glioma-associated microglia against previously published high-grade glioma or in vitro Nf1+/- brain microglia candidates)."
+  "notes": "Full text read from PMC XML (PMC4656811; Neoplasia 2015;17(10):776-788). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results section 2, para 1 (negative finding comparing in vivo optic glioma-associated microglia against previously published high-grade glioma or in vitro Nf1+/- brain microglia candidates). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 negative multi-gene transcriptomic comparison by cDNA-Capture RNA-seq showing 9 previously reported microglial candidate factors are not uniquely expressed in FMC optic glioma microglia vs FM controls). Entities: NCBIGene:18015 (mouse Nf1), NCBIGene:16193 (Il6), NCBIGene:16153 (Il10), NCBIGene:17311 (Kitl / stem cell factor), NCBIGene:15234 (Hgf), NCBIGene:19242 (Ptn / pleiotrophin), NCBIGene:16449 (Jag1), NCBIGene:16000 (Igf1), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1). Ambiguous gene families omitted from related_nodes rather than guessed: 'TGF-beta' (Tgfb1/Tgfb2/Tgfb3) and 'hyaluronidase' (Hyal gene family). No Protein node added because claim reports mRNA transcriptomic profiling only. Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000129 (microglial cell), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), genotype_id=null (compound multi-allele FMC), assay_id=OBI:0001271 (transcription profiling by RNA sequencing assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 direct edges for NCBIGene:18015 -> MONDO:0016167 (human NCBIGene:4763 -> MONDO:0016167 has 3 edges, 24 PMIDs). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258); HGNC REST API & UniProtKB Swiss-Prot (2026-12-12); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:26585233 not cited).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000129",
+  "tissue_id": "UBERON:0000941",
+  "assay_id": "OBI:0001271"
 }

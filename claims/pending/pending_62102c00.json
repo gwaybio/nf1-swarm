@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63608",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12774",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P51682",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "Pharmacological Ccr5 antagonism using maraviroc has no effect on murine Nf1 optic glioma growth in vivo (data not shown).",
@@ -31,5 +67,7 @@
   "organism": "mouse",
   "tissue": "optic nerve",
   "assay": "in vivo Nf1 optic glioma growth assessment (data not shown)",
-  "notes": "Full text read from PMC XML (PMC4656811; Neoplasia 2015;17(10):776-788). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results and Discussion, section 4, penultimate paragraph (negative finding, data not shown; strength 2; specific mouse strain/dose not stated in text)."
+  "notes": "Full text read from PMC XML (PMC4656811; Neoplasia 2015;17(10):776-788). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results and Discussion, section 4, penultimate paragraph (negative finding, data not shown; strength 2; specific mouse strain/dose not stated in text). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 negative/null preclinical drug-efficacy statement [maraviroc had no effect on murine Nf1 optic glioma growth in vivo; data not shown, strain/dose unspecified]; consistent with C4236 and pending_5bc7baf0, null preclinical efficacy findings stay claim-only; if Rey prefers a negative BENEFICIAL_IN_MODELS_OF triple, CHEBI:63608 -> MONDO:0016167 with result_polarity='negative' is verified). Entities: CHEBI:63608 (Maraviroc; equiv UNII:MD6P741W8A, CHEMBL.COMPOUND:CHEMBL1201187, DRUGBANK:DB04835), NCBIGene:12774 / UniProtKB:P51682 (mouse Ccr5), NCBIGene:18015 (mouse Nf1), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), assay_id=null (specific in vivo growth readout not stated), evidence_type=ECO:0000179 verified (advisory rubric WARN at strength 2 retained per data-not-shown grading). RTX-KG2c: 0 direct edges for CHEBI:63608 -> MONDO:0016167, MONDO:0021637, or mouse NCBIGene:12774 (human CCR5 NCBIGene:1234 has 5 edges: 4 biolink:affects, 1 biolink:physically_interacts_with; 23 unique PMIDs). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258); HGNC REST API & UniProtKB Swiss-Prot (2026-12-12); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:26585233 not cited).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000941"
 }

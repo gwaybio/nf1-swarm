@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C0666173",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000351",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "claim_text": "Fourteen-day intraperitoneal administration of MET-RANTES in Nf1flox/mut; GFAP-Cre (FMC) optic glioma mice paradoxically increases optic glioma proliferation (BrdU incorporation) compared with PBS vehicle-treated controls.",
@@ -27,10 +63,13 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
-  "source_quote": "MET-RANTES or vehicle (PBS) was injected into FMC mice, and 14 days after the injections, optic nerves were dissected. MET-RANTES–treated animals displayed an increase in (A) proliferation, as measured by BrdU incorporation, and (B) the percentage of Iba1+ microglia relative to animals treated with vehicle alone.",
+  "source_quote": "MET-RANTES or vehicle (PBS) was injected into FMC mice, and 14 days after the injections, optic nerves were dissected. MET-RANTES\u2013treated animals displayed an increase in (A) proliferation, as measured by BrdU incorporation, and (B) the percentage of Iba1+ microglia relative to animals treated with vehicle alone.",
   "organism": "mouse",
   "tissue": "optic nerve",
   "genotype": "Nf1flox/mut; GFAP-Cre (FMC)",
   "assay": "in vivo BrdU incorporation immunohistochemistry",
-  "notes": "Full text read from PMC XML (PMC4656811; Neoplasia 2015;17(10):776-788). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results section 4, para 4 and Supplementary Fig. 2A (P = 0.0132 vs PBS vehicle). Authors attribute the paradoxical pro-proliferative effect to MET-RANTES acting as a partial agonist."
+  "notes": "Full text read from PMC XML (PMC4656811; Neoplasia 2015;17(10):776-788). Erratum check on PubMed XML (2026-12-12): no ErratumIn. Results section 4, para 4 and Supplementary Fig. 2A (P = 0.0132 vs PBS vehicle). Authors attribute the paradoxical pro-proliferative effect to MET-RANTES acting as a partial agonist. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 paradoxical pro-proliferative agonist response to MET-RANTES increasing optic glioma BrdU incorporation in FMC mice; no Biolink predicate in edge_constraints.yaml v2.2 encodes drug-induced exacerbation of preclinical tumor proliferation). Entities: UMLS:C0666173 (RANTES, Met- / MET-RANTES; equiv MESH:C108335; UMLS allowed for non-small-molecule biologic therapeutics per node_schemas.yaml v2.1), NCBIGene:18015 (mouse Nf1), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), GO:0008283 (cell population proliferation), MP:0000351 (increased cell proliferation). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), genotype_id=null (compound multi-allele FMC), assay_id=OBI:0000664 (BrdU incorporation assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 direct edges for UMLS:C0666173 -> MONDO:0016167. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, ChEBI 258); HGNC REST API & UniProtKB Swiss-Prot (2026-12-12); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12 (PMID:26585233 not cited).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000941",
+  "assay_id": "OBI:0000664"
 }
