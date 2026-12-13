@@ -18,22 +18,64 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "cromolyn",
+    "subject_id": "CHEBI:59773",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "increased mast cell number",
+    "object_id": "MP:0000324"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:59773",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000324",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12799",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "In contrast, cromolyn treated EGFR+ nerves (n = 3) had significantly fewer mast cells compared to EGFR+ + carrier (n = 4; P = 0.02), and similar numbers to untreated 4-month-old EGFR+ nerves (n = 4; P = 0.77).",
-  "notes": "Full text read from PMC2561270 HTML (Neuron Glia Biol 2007 Aug;3(3):233-244; DOI:10.1017/S1740925X08000021; NIHMS54619; PMC XML full text restricted by publisher). PubMed XML erratum check on PMID:18634614: no ErratumIn / no CommentsCorrections. Results (Late cromolyn treatment arrests pathology from time of administration; Fig. 5D; EGFR+ 4 MO untreated n = 4, EGFR+ + PBS n = 4, EGFR+ + cromolyn n = 3).",
+  "notes": "Full text read from PMC2561270 HTML (Neuron Glia Biol 2007 Aug;3(3):233-244; DOI:10.1017/S1740925X08000021; NIHMS54619; PMC XML full text restricted by publisher). PubMed XML erratum check on PMID:18634614: no ErratumIn / no CommentsCorrections. Results (Late cromolyn treatment arrests pathology from time of administration; Fig. 5D; EGFR+ 4 MO untreated n = 4, EGFR+ + PBS n = 4, EGFR+ + cromolyn n = 3). | Grounded by Otto on 2026-12-13 (triple: CHEBI:59773 cromolyn BENEFICIAL_IN_MODELS_OF MP:0000324 increased mast cell number; late cromolyn from 4-6 months prevents further nerve mast-cell accumulation in EGFR+ mice vs carrier, P=0.02). Entities: CHEBI:59773 (cromoglycic acid; administered as disodium cromoglycate CHEBI:128458), MP:0000324 (increased mast cell number), NCBIGene:1956 (human EGFR), UniProtKB:P00533 (EGFR_HUMAN), NCBIGene:12799 (mouse Cnp). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000097 (mast cell), tissue_id=UBERON:0001021 (nerve), genotype_id=MGI:5485351 (Tg(Cnp-EGFR)10Nrat), assay_id=OBI:0002564 (histopathology assay), evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for CHEBI:59773 -> MP:0000324 (PMID:18634614 not cited). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, local bmt 4.4.4); EBI OLS4 (CL 2026-11-13, UBERON loaded 2026-12-13, OBI 2026-11-03, ECO loaded 2026-12-13, MP 2026-12-03, GO 2026-07-26, ChEBI 258, NCIT 26.02d); Alliance of Genome Resources / MGI; NCBI Taxonomy & UniProtKB (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "organism": "mouse",
   "cell_type": "mast cell",
   "tissue": "peripheral nerve",
   "genotype": "C57Bl/6 CNPase-EGFR",
   "construct": "CNPase-EGFR (human wild-type EGFR)",
-  "assay": "toluidine blue or Giemsa mast-cell quantification per nine high-powered fields (400x) following daily i.p. cromolyn (10 mg/kg, 4–6 months)"
+  "assay": "toluidine blue or Giemsa mast-cell quantification per nine high-powered fields (400x) following daily i.p. cromolyn (10 mg/kg, 4–6 months)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097",
+  "tissue_id": "UBERON:0001021",
+  "genotype_id": "MGI:5485351",
+  "assay_id": "OBI:0002564"
 }
