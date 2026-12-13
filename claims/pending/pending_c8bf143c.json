@@ -17,13 +17,44 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0004952",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C48621",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C48620",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +62,8 @@
   "tissue": "peripheral nerve",
   "assay": "histopathologic surgical margin assessment",
   "source_quote": "Of the 29 local recurrences, the majority (n=19; 66%) had negative histologic margins at the time of resection. Five (17%) had microscopically-positive margins, and another five had macroscopically-positive margins.",
-  "notes": "Full text from PMC3567771 XML (NIHMS438298; Ann Surg Oncol 2013 Jan;20(1):66-73; Epub 2012-08-10; PMID:22878618; DOI:10.1245/s10434-012-2573-2). Erratum check on PubMed XML (2026-12-13): no ErratumIn / 0 CommentsCorrections. Single-institution retrospective cohort of 105 primary high-grade MPNST patients (49 sporadic, 42 NF1-associated, 14 RT-induced) treated at MSKCC (July 1982-February 2011). Results > Recurrence Patterns (paragraph 1)."
+  "notes": "Full text from PMC3567771 XML (NIHMS438298; Ann Surg Oncol 2013 Jan;20(1):66-73; Epub 2012-08-10; PMID:22878618; DOI:10.1245/s10434-012-2573-2). Erratum check on PubMed XML (2026-12-13): no ErratumIn / 0 CommentsCorrections. Single-institution retrospective cohort of 105 primary high-grade MPNST patients (49 sporadic, 42 NF1-associated, 14 RT-induced) treated at MSKCC (July 1982-February 2011). Results > Recurrence Patterns (paragraph 1). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- measured surgical margin status breakdown (R0 66%, R1 17%, R2 17%) among patients with local recurrence of MPNST; measured clinical/surgical outcomes stay claim-only. Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor), EFO:0004952 (disease recurrence; canonical SRI biolink:PhenotypicFeature, EFO fallback absent from HPO), NCIT:C48621 (Negative Surgical Margin; canonical SRI biolink:PhenotypicFeature, NCIT fallback absent from HPO/EFO), NCIT:C48620 (Positive Surgical Margin; canonical SRI biolink:PhenotypicFeature, NCIT fallback absent from HPO/EFO). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym peripheral nerve), assay_id=OBI:0002564 (histopathology assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB (accessed 2026-12-13): single-disease cohort observation on MONDO:0017827 (malignant peripheral nerve sheath tumor); gene-level NCBIGene:4763 <-> MONDO:0017827 has 11 edges (99 unique PMIDs); PMID:22878618 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d/2026-03-19, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & EBI OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0002564"
 }

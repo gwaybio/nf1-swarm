@@ -17,13 +17,39 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0004134",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C94504",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +57,8 @@
   "tissue": "peripheral nerve",
   "assay": "multivariate Cox proportional hazards regression",
   "source_quote": "Multivariate analysis confirmed that larger size (hazard ratio [HR] 1.08; 95% confidence interval [CI] 1.04–1.13; P<0.001) and positive margins (HR 3.30; 95% CI 1.74–6.28; P<0.001) were associated with a decreased DSS (Table 2).",
-  "notes": "Full text from PMC3567771 XML (NIHMS438298; Ann Surg Oncol 2013 Jan;20(1):66-73; Epub 2012-08-10; PMID:22878618; DOI:10.1245/s10434-012-2573-2). Erratum check on PubMed XML (2026-12-13): no ErratumIn / 0 CommentsCorrections. Single-institution retrospective cohort of 105 primary high-grade MPNST patients (49 sporadic, 42 NF1-associated, 14 RT-induced) treated at MSKCC (July 1982-February 2011). Results > Survival Analysis (paragraph 4; Table 2) and Abstract. Univariate size (continuous): HR 1.08 (95% CI 1.04-1.12, P < 0.001). Categorical size (<=10 cm vs >10 cm) was also independently associated with reduced DSS on multivariate analysis (P = 0.001)."
+  "notes": "Full text from PMC3567771 XML (NIHMS438298; Ann Surg Oncol 2013 Jan;20(1):66-73; Epub 2012-08-10; PMID:22878618; DOI:10.1245/s10434-012-2573-2). Erratum check on PubMed XML (2026-12-13): no ErratumIn / 0 CommentsCorrections. Single-institution retrospective cohort of 105 primary high-grade MPNST patients (49 sporadic, 42 NF1-associated, 14 RT-induced) treated at MSKCC (July 1982-February 2011). Results > Survival Analysis (paragraph 4; Table 2) and Abstract. Univariate size (continuous): HR 1.08 (95% CI 1.04-1.12, P < 0.001). Categorical size (<=10 cm vs >10 cm) was also independently associated with reduced DSS on multivariate analysis (P = 0.001). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- multivariate Cox proportional hazards prognostic finding for larger tumor diameter and worse disease-specific survival (HR 1.08, P < 0.001); measured clinical prognostic associations stay claim-only. Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor), EFO:0004134 (tumor size; canonical SRI biolink:PhenotypicFeature, eq NCIT:C120284, EFO fallback absent from HPO), NCIT:C94504 (Disease-specific Survival Rate; EBI OLS4 NCIT 26.02d fallback absent from HPO/EFO/Babel). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym peripheral nerve), assay_id=OBI:0200195 (proportional hazards model estimation), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB (accessed 2026-12-13): single-disease cohort observation on MONDO:0017827 (malignant peripheral nerve sheath tumor); gene-level NCBIGene:4763 <-> MONDO:0017827 has 11 edges (99 unique PMIDs); PMID:22878618 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d/2026-03-19, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & EBI OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0200195"
 }

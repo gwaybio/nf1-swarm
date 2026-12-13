@@ -17,13 +17,44 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5236145",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C94504",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +62,8 @@
   "tissue": "peripheral nerve",
   "assay": "Kaplan-Meier survival analysis and log-rank test",
   "source_quote": "The 3-year DSS was 66% for sporadic (CI 0.54–0.82), 60% for NF1-associated (CI 0.46–0.78), and 49% for RT-induced MPNST (CI 0.25–0.96; Figure 2A). As there was no difference between median and 3-year DSS for NF1 and sporadic cases (P=0.91), sporadic and NF1-associated tumors were grouped for the analysis, yielding a combined 3-year DSS of 64% (Figure 2B).",
-  "notes": "Full text from PMC3567771 XML (NIHMS438298; Ann Surg Oncol 2013 Jan;20(1):66-73; Epub 2012-08-10; PMID:22878618; DOI:10.1245/s10434-012-2573-2). Erratum check on PubMed XML (2026-12-13): no ErratumIn / 0 CommentsCorrections. Single-institution retrospective cohort of 105 primary high-grade MPNST patients (49 sporadic, 42 NF1-associated, 14 RT-induced) treated at MSKCC (July 1982-February 2011). Results > Survival Analysis (paragraph 2; Figure 2A, 2B). Three-year DSS was chosen as the endpoint because only one survivor remained at 5 years in the RT-induced group. Contrasts with Porter et al. 2009 (PMID:19360115; C7247/C7250), which reported worse 5-year survival for NF1-associated vs sporadic MPNST."
+  "notes": "Full text from PMC3567771 XML (NIHMS438298; Ann Surg Oncol 2013 Jan;20(1):66-73; Epub 2012-08-10; PMID:22878618; DOI:10.1245/s10434-012-2573-2). Erratum check on PubMed XML (2026-12-13): no ErratumIn / 0 CommentsCorrections. Single-institution retrospective cohort of 105 primary high-grade MPNST patients (49 sporadic, 42 NF1-associated, 14 RT-induced) treated at MSKCC (July 1982-February 2011). Results > Survival Analysis (paragraph 2; Figure 2A, 2B). Three-year DSS was chosen as the endpoint because only one survivor remained at 5 years in the RT-induced group. Contrasts with Porter et al. 2009 (PMID:19360115; C7247/C7250), which reported worse 5-year survival for NF1-associated vs sporadic MPNST. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- measured 3-year disease-specific survival rates across MPNST etiologies and null NF1 vs sporadic comparison (P = 0.91); measured clinical survival outcomes stay claim-only. Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), UMLS:C5236145 (Radiation-Induced Malignant Peripheral Nerve Sheath Tumor; canonical SRI biolink:Disease, eq NCIT:C164316, UMLS fallback absent from MONDO), HP:0100697 (Malignant peripheral nerve sheath tumor), NCIT:C94504 (Disease-specific Survival Rate; EBI OLS4 NCIT 26.02d fallback absent from HPO/EFO/Babel). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym peripheral nerve), assay_id=OBI:0200088 (Kaplan Meier), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB (accessed 2026-12-13): 0 direct edges for MONDO:0018975 <-> MONDO:0017827 or HP:0100697; OMIM:162200 <-> MONDO:0017827 has 10 edges (1 biolink:causes, 2 biolink:coexists_with, 1 biolink:manifestation_of, 1 biolink:correlated_with, 5 biolink:related_to; 18 unique PMIDs), OMIM:162200 <-> MONDO:0002675 (SRI clique for HP:0100697) has 3 edges (2 biolink:coexists_with, 1 biolink:manifestation_of; 19 unique PMIDs), and NCBIGene:4763 <-> MONDO:0017827 has 11 edges (9 biolink:gene_associated_with_condition, 2 biolink:related_to; 99 unique PMIDs); UMLS:C5236145 <-> MONDO:0017827 has 1 biolink:subclass_of edge (0 PMIDs); PMID:22878618 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d/2026-03-19, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & EBI OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0200088"
 }

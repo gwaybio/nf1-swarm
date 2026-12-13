@@ -17,13 +17,39 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5236145",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +57,7 @@
   "tissue": "peripheral nerve",
   "assay": "retrospective clinical cohort analysis",
   "source_quote": "RT-induced tumors were most common in the trunk (n=8, 57%) and sporadic and NF1-associated were most common in the extremity (41% and 48%, respectively). This difference is not significant (P=0.12; Table 1), but the statistical analysis may be limited by the small sample size.",
-  "notes": "Full text from PMC3567771 XML (NIHMS438298; Ann Surg Oncol 2013 Jan;20(1):66-73; Epub 2012-08-10; PMID:22878618; DOI:10.1245/s10434-012-2573-2). Erratum check on PubMed XML (2026-12-13): no ErratumIn / 0 CommentsCorrections. Single-institution retrospective cohort of 105 primary high-grade MPNST patients (49 sporadic, 42 NF1-associated, 14 RT-induced) treated at MSKCC (July 1982-February 2011). Results > Patient and Tumor Characteristics (paragraph 2; Table 1). Table 1 counts: extremity (20 sporadic, 20 NF1, 2 RT), abdomen/RP (15, 12, 3), trunk (11, 7, 8), head and neck (3, 3, 1)."
+  "notes": "Full text from PMC3567771 XML (NIHMS438298; Ann Surg Oncol 2013 Jan;20(1):66-73; Epub 2012-08-10; PMID:22878618; DOI:10.1245/s10434-012-2573-2). Erratum check on PubMed XML (2026-12-13): no ErratumIn / 0 CommentsCorrections. Single-institution retrospective cohort of 105 primary high-grade MPNST patients (49 sporadic, 42 NF1-associated, 14 RT-induced) treated at MSKCC (July 1982-February 2011). Results > Patient and Tumor Characteristics (paragraph 2; Table 1). Table 1 counts: extremity (20 sporadic, 20 NF1, 2 RT), abdomen/RP (15, 12, 3), trunk (11, 7, 8), head and neck (3, 3, 1). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- anatomical site breakdown by MPNST etiology and null statistical comparison (P = 0.12); natural-history/null statistical findings stay claim-only. Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), UMLS:C5236145 (Radiation-Induced Malignant Peripheral Nerve Sheath Tumor; canonical SRI biolink:Disease, eq NCIT:C164316, UMLS fallback absent from MONDO), HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym peripheral nerve), assay_id=null (no exact OBI term for retrospective clinical cohort analysis), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB (accessed 2026-12-13): 0 direct edges for MONDO:0018975 <-> MONDO:0017827 or HP:0100697; OMIM:162200 <-> MONDO:0017827 has 10 edges (1 biolink:causes, 2 biolink:coexists_with, 1 biolink:manifestation_of, 1 biolink:correlated_with, 5 biolink:related_to; 18 unique PMIDs), OMIM:162200 <-> MONDO:0002675 (SRI clique for HP:0100697) has 3 edges (2 biolink:coexists_with, 1 biolink:manifestation_of; 19 unique PMIDs), and NCBIGene:4763 <-> MONDO:0017827 has 11 edges (9 biolink:gene_associated_with_condition, 2 biolink:related_to; 99 unique PMIDs); UMLS:C5236145 <-> MONDO:0017827 has 1 biolink:subclass_of edge (0 PMIDs); PMID:22878618 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d/2026-03-19, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & EBI OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021"
 }
