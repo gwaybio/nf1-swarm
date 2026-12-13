@@ -416,3 +416,4 @@
 | Bax 2009 (PLoS One — Paediatric glioma cell line SF188 NF1 focal deletion) | 19365568 | 2 | 2026-12-13 | pending_e9d47036, pending_8f5f70cd |
 | Krauthammer 2012 (Nat Genet — Exome sequencing identifies recurrent somatic RAC1 mutations in melanoma) | 22842228 | 2 | 2026-12-13 | pending_2679d710, pending_941eccb7 |
 | Warrington 2010 (Cancer Res — Cyclic AMP suppression is sufficient to induce gliomagenesis in a mouse model of neurofibromatosis-1) | 20551058 | 17 | 2026-12-13 | pending_904af163, pending_b8a76bee, pending_76341fef, pending_52762a9d, pending_97fd93bf, pending_036961ca, pending_1b5b378f, pending_f785ff6d, pending_33a9814c, pending_ed2733eb, pending_01993e54, pending_55d763e8, pending_2c5244e9, pending_aa270b17, pending_dfd2a091, pending_079adae7, pending_d3ae2163 |
+| Hodis 2012 (Cell — A landscape of driver mutations in melanoma) | 22817889 | 2 | 2026-12-13 | pending_55c91756, pending_cca0830c |
