@@ -18,18 +18,36 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K280",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text from PMC3594500 (NIHMS443107; Cell 2013 Feb 28;152(5):1077-1090; Epub 2013-02-21). Erratum check on PubMed XML: no ErratumIn on PMID:23434321 (1 CommentIn: PMID:23518344). Results: Pharmacological inhibition of CXCR4 arrests MPNST proliferation and tumor growth. Strength capped at 2 (data not shown).",
+  "notes": "Full text from PMC3594500 (NIHMS443107; Cell 2013 Feb 28;152(5):1077-1090; Epub 2013-02-21). Erratum check on PubMed XML: no ErratumIn on PMID:23434321 (1 CommentIn: PMID:23518344). Results: Pharmacological inhibition of CXCR4 arrests MPNST proliferation and tumor growth. Strength capped at 2 (data not shown). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- model_validation finding that human MPNST cell line sNF02.2 fails to establish xenograft tumors in mice (data not shown); no Biolink predicate represents xenograft tumorigenicity failure. Entities (HAS_OBJECT): CVCL_K280 (sNF02.2), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090 (Mus musculus; host organism for xenograft), cell_line_id=CVCL_K280 (sNF02.2), evidence_type=ECO:0000179 verified (rubric WARN at strength 2 is expected because finding is 'data not shown' in an animal xenograft assay; retained ECO:0000179 and strength 2 per SKILL.md); assay_id unset (no exact OBI term for xenograft tumor initiation assay). RTX-KG2c PloverDB: not applicable for cell-line xenograft engraftment. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API, UniProtKB Swiss-Prot, NCBI Gene/Taxonomy & Cellosaurus API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-13).",
   "organism": "mouse",
   "cell_line": "SNF02.2",
-  "assay": "xenograft tumor initiation assay"
+  "assay": "xenograft tumor initiation assay",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_K280"
 }

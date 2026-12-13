@@ -18,19 +18,58 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "C-X-C chemokine receptor type 4 (Mus musculus)",
+    "subject_id": "UniProtKB:P70658",
+    "predicate": "ACTIVATES",
+    "object": "canonical Wnt signaling pathway",
+    "object_id": "GO:0060070"
+  },
+  "bel_notation": "p(MGI:Cxcr4) -> bp(GO:\"canonical Wnt signaling pathway\")",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P70658",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0060070",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12767",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q02248",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text from PMC3594500 (NIHMS443107; Cell 2013 Feb 28;152(5):1077-1090; Epub 2013-02-21). Erratum check on PubMed XML: no ErratumIn on PMID:23434321 (1 CommentIn: PMID:23518344). Results: CXCR4 activates the AKT/GSK-3beta/beta-catenin network (Figure 4B).",
+  "notes": "Full text from PMC3594500 (NIHMS443107; Cell 2013 Feb 28;152(5):1077-1090; Epub 2013-02-21). Erratum check on PubMed XML: no ErratumIn on PMID:23434321 (1 CommentIn: PMID:23518344). Results: CXCR4 activates the AKT/GSK-3beta/beta-catenin network (Figure 4B). | Grounded by Otto (2026-12-13): grounded to ACTIVATES (UniProtKB:P70658 [Protein] -> GO:0060070 [Pathway]; edge_constraints.yaml v2.2 biolink:affects + qualified_predicate=biolink:causes, object_aspect_qualifier=activity, object_direction_qualifier=increased): CXCR4 depletion decreases TCF/beta-catenin transcriptional reporter activity by 57% in mouse SMPNST cells, directly demonstrating CXCR4-mediated activation of canonical Wnt/beta-catenin signaling (TCF is family-level and captured via GO:0060070). Entities: UniProtKB:P70658 (HAS_SUBJECT, mouse CXCR4), GO:0060070 (HAS_OBJECT, canonical Wnt signaling pathway), NCBIGene:12767 (mouse Cxcr4), UniProtKB:Q02248 (mouse beta-catenin), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090 (Mus musculus), assay_id=OBI:0002082 (reporter gene assay), evidence_type=ECO:0000178 verified; genotype_id unset (compound Nf1-/-;p53-/-). RTX-KG2c PloverDB: UniProtKB:P70658 -> GO:0060070 and human NCBIGene:7852 -> GO:0060070 have 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API, UniProtKB Swiss-Prot, NCBI Gene/Taxonomy & Cellosaurus API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-13).",
   "organism": "mouse",
   "genotype": "Nf1-/-;p53-/-",
   "construct": "pLKO-mCXCR4 / pLKO-mCXCR4-UTR shRNA",
-  "assay": "TCF promoter luciferase transcriptional reporter assay"
+  "assay": "TCF promoter luciferase transcriptional reporter assay",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0002082"
 }

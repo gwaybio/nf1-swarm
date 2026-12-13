@@ -18,18 +18,55 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:125354",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P70658",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005212",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005058",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002334",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text from PMC3594500 (NIHMS443107; Cell 2013 Feb 28;152(5):1077-1090; Epub 2013-02-21). Erratum check on PubMed XML: no ErratumIn on PMID:23434321 (1 CommentIn: PMID:23518344). Results: Pharmacological inhibition of CXCR4 arrests MPNST proliferation and tumor growth (Figure 6F, 6G, S6F-M). By contrast, 6/9 control mice died of CXCR4-expressing lethal sarcomas (5 MPNSTs, 1 malignant triton tumor); Mantel-Cox survival p=0.0017 (Figure 6G).",
+  "notes": "Full text from PMC3594500 (NIHMS443107; Cell 2013 Feb 28;152(5):1077-1090; Epub 2013-02-21). Erratum check on PubMed XML: no ErratumIn on PMID:23434321 (1 CommentIn: PMID:23518344). Results: Pharmacological inhibition of CXCR4 arrests MPNST proliferation and tumor growth (Figure 6F, 6G, S6F-M). By contrast, 6/9 control mice died of CXCR4-expressing lethal sarcomas (5 MPNSTs, 1 malignant triton tumor); Mantel-Cox survival p=0.0017 (Figure 6G). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- histopathological cause-of-death breakdown in the cisNF/p53 GEMM AMD3100 trial across multiple tumor types (0 MPNSTs, 1 CXCR4-low rhabdomyosarcoma, 1 CXCR4-positive leiomyosarcoma after excluding primary hematopoietic tumors); multi-tumor mortality spectrum stays claim-only. Entities (HAS_OBJECT): CHEBI:125354 (Plerixafor / AMD3100), UniProtKB:P70658 (mouse CXCR4), MONDO:0017827 (MPNST), MONDO:0005212 (rhabdomyosarcoma), MONDO:0005058 (leiomyosarcoma), MONDO:0002334 (hematopoietic and lymphoid system neoplasm). Context: organism_id=NCBITaxon:10090 (Mus musculus), evidence_type=ECO:0000179 verified; genotype_id unset (compound cisNF/p53), assay_id unset (composite survival trial and histopathology). RTX-KG2c PloverDB: CHEBI:125354 -> MONDO:0017827 has 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API, UniProtKB Swiss-Prot, NCBI Gene/Taxonomy & Cellosaurus API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-13).",
   "organism": "mouse",
   "genotype": "cisNF/p53",
-  "assay": "spontaneous GEMM preclinical survival trial and histopathology"
+  "assay": "spontaneous GEMM preclinical survival trial and histopathology",
+  "organism_id": "NCBITaxon:10090"
 }

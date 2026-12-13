@@ -18,19 +18,63 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7852",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P61073",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text from PMC3594500 (NIHMS443107; Cell 2013 Feb 28;152(5):1077-1090; Epub 2013-02-21). Erratum check on PubMed XML: no ErratumIn on PMID:23434321 (1 CommentIn: PMID:23518344). Results: CXCR4 knockdown impairs cell proliferation and attenuates tumorigenesis (Figure 2B, S2C-F). Human CXCR4 mRNA was decreased to 10% of original level upon dox induction; split from mouse SMPNST context.",
+  "notes": "Full text from PMC3594500 (NIHMS443107; Cell 2013 Feb 28;152(5):1077-1090; Epub 2013-02-21). Erratum check on PubMed XML: no ErratumIn on PMID:23434321 (1 CommentIn: PMID:23518344). Results: CXCR4 knockdown impairs cell proliferation and attenuates tumorigenesis (Figure 2B, S2C-F). Human CXCR4 mRNA was decreased to 10% of original level upon dox induction; split from mouse SMPNST context. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- inducible shRNA knockdown of CXCR4 causing growth arrest in human NF1-MPNST cell line S462; no Biolink predicate in edge_constraints.yaml v2.2 represents gene knockdown-induced cell growth arrest. Entities (HAS_OBJECT): NCBIGene:7852 (human CXCR4, HGNC:2561), UniProtKB:P61073 (human CXCR4), NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (NF1), MONDO:0017827 (MPNST), CVCL_1Y70 (S462), GO:0008283 (cell population proliferation). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_1Y70 (S462), assay_id=OBI:0002175 (ATP bioluminescence assay), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: NCBIGene:7852 -> GO:0008283 has 0 direct edges; NCBIGene:7852 -> MONDO:0017827 has 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API, UniProtKB Swiss-Prot, NCBI Gene/Taxonomy & Cellosaurus API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-13).",
   "organism": "human",
   "cell_line": "S462",
   "construct": "doxycycline-inducible Mir30-based CXCR4 shRNA (Tripz)",
-  "assay": "ATP luminescence assay"
+  "assay": "ATP luminescence assay",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_1Y70",
+  "assay_id": "OBI:0002175"
 }

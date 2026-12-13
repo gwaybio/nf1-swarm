@@ -18,17 +18,65 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:125354",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P70658",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P25322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9WV60",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q02248",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0060070",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text from PMC3594500 (NIHMS443107; Cell 2013 Feb 28;152(5):1077-1090; Epub 2013-02-21). Erratum check on PubMed XML: no ErratumIn on PMID:23434321 (1 CommentIn: PMID:23518344). Results: Pharmacological inhibition of CXCR4 arrests MPNST proliferation and tumor growth (Figure 6D; caption confirms murine cell lysates).",
+  "notes": "Full text from PMC3594500 (NIHMS443107; Cell 2013 Feb 28;152(5):1077-1090; Epub 2013-02-21). Erratum check on PubMed XML: no ErratumIn on PMID:23434321 (1 CommentIn: PMID:23518344). Results: Pharmacological inhibition of CXCR4 arrests MPNST proliferation and tumor growth (Figure 6D; caption confirms murine cell lysates). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- multi-component signaling pharmacodynamics showing AMD3100 reduces cyclin D1 via suppression of the AKT/GSK-3beta/beta-catenin cascade in cultured mouse MPNST cells; spans multiple proteins and pathways and cannot be reduced to a single Biolink triple without loss of scope. Entities (HAS_OBJECT): CHEBI:125354 (Plerixafor / AMD3100), UniProtKB:P70658 (mouse CXCR4), UniProtKB:P25322 (mouse cyclin-D1), UniProtKB:Q9WV60 (mouse GSK-3beta), UniProtKB:Q02248 (mouse beta-catenin), GO:0043491 (PI3K/AKT signal transduction; pan-AKT), GO:0060070 (canonical Wnt signaling pathway), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090 (Mus musculus), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: CHEBI:125354 -> GO:0043491 / GO:0060070 have 0 direct edges; CHEBI:125354 -> UniProtKB:P61073 has 8 edges (9 PMIDs). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API, UniProtKB Swiss-Prot, NCBI Gene/Taxonomy & Cellosaurus API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-13).",
   "organism": "mouse",
-  "assay": "western blot"
+  "assay": "western blot",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000854"
 }
