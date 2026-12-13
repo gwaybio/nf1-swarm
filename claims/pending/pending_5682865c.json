@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "claim_text": "Among 43 patients with gross NF1 gene deletions identified by polymorphic marker screening and FISH in the University of Hamburg NF1 Clinic cohort, 10 (23%) had type 2 deletions and 33 (77%) had type 1 or atypical NF1 deletions.",
@@ -32,5 +53,6 @@
   "independence_flags": [
     "University of Hamburg NF1 Clinic cohort (934 NF1 patients screened; 43 gross deletions) expands the 500-patient Hamburg cohort in Kluwe et al. 2004 (PMID:14722914) and overlaps Kehrer-Sawatzki et al. 2004 (PMID:15257518)"
   ],
-  "notes": "Full text read from PMC2276354 HTML (Am J Hum Genet 2007 Dec;81(6):1201-1220; epub 2007-10-31; DOI:10.1086/522089; publisher disallows PMC XML download; EPMC returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:17999360. Results (Preponderance of Females among Patients with Type 2 Deletions). Drawn from 934 unselected NF1 patients referred to the NF1 Clinic at the Department of Maxillofacial Surgery, University of Hamburg (43/934 = 4.6% gross deletions). Strength 3 (large single-center clinical cohort)."
+  "notes": "Full text read from PMC2276354 HTML (Am J Hum Genet 2007 Dec;81(6):1201-1220; epub 2007-10-31; DOI:10.1086/522089; publisher disallows PMC XML download; EPMC returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:17999360. Results (Preponderance of Females among Patients with Type 2 Deletions). Drawn from 934 unselected NF1 patients referred to the NF1 Clinic at the Department of Maxillofacial Surgery, University of Hamburg (43/934 = 4.6% gross deletions). Strength 3 (large single-center clinical cohort). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- clinical cohort deletion-subtype prevalence among 43 NF1 patients with gross NF1 deletions in the University of Hamburg cohort (10/43 = 23% type 2 vs 33/43 = 77% type 1 or atypical deletions); no Biolink predicate in edge_constraints.yaml v2.2 encodes cohort deletion-subtype proportions. Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (composite polymorphic marker genotyping + FISH); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB: NCBIGene:4763 <-> OMIM:162200 (13 edges), NCBIGene:4763 <-> OMIM:613675 (31 edges); NCBIGene:4763 <-> MONDO:0018975/MONDO:0013357/MONDO:0859763 (0 direct MONDO edges); PMID:17999360 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (HGNC:7765, HGNC:17101, HGNC:32421); NCBI Gene & Taxonomy E-utilities; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10); context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }

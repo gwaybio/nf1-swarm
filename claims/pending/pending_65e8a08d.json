@@ -13,12 +13,43 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001442",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "claim_text": "All 13 independent de novo type 2 NF1 microdeletions identified across the combined cohort exhibit somatic mosaicism with both deletion-bearing and wild-type cells, whereas the 3 non-mosaic cases among 16 reported patients inherited the deletion constitutionally from mosaic mothers.",
@@ -32,5 +63,6 @@
   "independence_flags": [
     "Cohort overlaps Kehrer-Sawatzki et al. 2004 (PMID:15257518), Petek et al. 2003 (PMID:12843325), and Spiegel et al. 2005 (PMID:15856072); same senior author/lab (Kehrer-Sawatzki, Mautner, Kluwe)"
   ],
-  "notes": "Full text read from PMC2276354 HTML (Am J Hum Genet 2007 Dec;81(6):1201-1220; epub 2007-10-31; DOI:10.1086/522089; publisher disallows PMC XML download; EPMC returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:17999360. Results intro and Table 2. 16 total patients with type 2 NF1 deletions (3 newly reported here: 1104, 1502, 1630; 13 reported previously including 3 mother-child pairs: 811/811-M, IL39-III2/IL39, SB/WB). Mosaicism investigated for the first time in 5 patients (811-M, 1630, 1104, 1502, HC), resolving all 13 independent de novo cases as somatic mosaics. Strength 3 (comprehensive n=13 independent multi-center molecular cohort)."
+  "notes": "Full text read from PMC2276354 HTML (Am J Hum Genet 2007 Dec;81(6):1201-1220; epub 2007-10-31; DOI:10.1086/522089; publisher disallows PMC XML download; EPMC returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:17999360. Results intro and Table 2. 16 total patients with type 2 NF1 deletions (3 newly reported here: 1104, 1502, 1630; 13 reported previously including 3 mother-child pairs: 811/811-M, IL39-III2/IL39, SB/WB). Mosaicism investigated for the first time in 5 patients (811-M, 1630, 1104, 1502, HC), resolving all 13 independent de novo cases as somatic mosaics. Strength 3 (comprehensive n=13 independent multi-center molecular cohort). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- cohort somatic-mosaicism prevalence and maternal inheritance pattern across 16 patients with type 2 NF1 microdeletions (13/13 independent de novo cases somatic mosaics; 3/16 inherited constitutionally from mosaic mothers); no Biolink predicate in edge_constraints.yaml v2.2 encodes deletion-subtype mosaicism frequency or inheritance mode. Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb), MONDO:0859763 (mosaic neurofibromatosis type 1), HP:0001442 (Typified by somatic mosaicism). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (composite FISH + polymorphic marker PCR assay); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB: NCBIGene:4763 <-> OMIM:162200 (13 edges), NCBIGene:4763 <-> OMIM:613675 (31 edges); NCBIGene:4763 <-> MONDO:0018975/MONDO:0013357/MONDO:0859763 (0 direct MONDO edges); PMID:17999360 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (HGNC:7765, HGNC:17101, HGNC:32421); NCBI Gene & Taxonomy E-utilities; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10); context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }

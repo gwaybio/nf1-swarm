@@ -13,12 +13,43 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001442",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "claim_text": "Polymorphic chromosome 17 marker PCR genotyping of buccal smear DNA demonstrates that NF1 patient HC is a somatic mosaic for a type 2 NF1 deletion, despite previous peripheral blood FISH analysis appearing constitutional.",
@@ -33,5 +64,8 @@
   "independence_flags": [
     "Patient HC previously reported as apparently constitutional in peripheral blood in Kehrer-Sawatzki et al. 2004 (PMID:15257518; C1988); same senior author/lab"
   ],
-  "notes": "Full text read from PMC2276354 HTML (Am J Hum Genet 2007 Dec;81(6):1201-1220; epub 2007-10-31; DOI:10.1086/522089; publisher disallows PMC XML download; EPMC returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:17999360. Results intro, Table 2 (footnote e), and Figure 2B. Reclassifies the single apparent non-mosaic male de novo type 2 deletion case from PMID:15257518 (C1988) as a somatic mosaic. Strength 2 (single patient molecular reclassification)."
+  "notes": "Full text read from PMC2276354 HTML (Am J Hum Genet 2007 Dec;81(6):1201-1220; epub 2007-10-31; DOI:10.1086/522089; publisher disallows PMC XML download; EPMC returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:17999360. Results intro, Table 2 (footnote e), and Figure 2B. Reclassifies the single apparent non-mosaic male de novo type 2 deletion case from PMID:15257518 (C1988) as a somatic mosaic. Strength 2 (single patient molecular reclassification). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- single-patient molecular reclassification of NF1 patient HC as a somatic mosaic for a type 2 NF1 deletion using buccal mucosa PCR genotyping despite apparently constitutional blood FISH; no Biolink predicate in edge_constraints.yaml v2.2 encodes tissue-discordant mosaicism detection. Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb), MONDO:0859763 (mosaic neurofibromatosis type 1), HP:0001442 (Typified by somatic mosaicism). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0006956 (buccal mucosa), assay_id=OBI:0003032 (genotyping by PCR assay), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB: NCBIGene:4763 <-> OMIM:162200 (13 edges), NCBIGene:4763 <-> OMIM:613675 (31 edges); NCBIGene:4763 <-> MONDO:0018975/MONDO:0013357/MONDO:0859763 (0 direct MONDO edges); PMID:17999360 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (HGNC:7765, HGNC:17101, HGNC:32421); NCBI Gene & Taxonomy E-utilities; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10); context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0006956",
+  "assay_id": "OBI:0003032"
 }

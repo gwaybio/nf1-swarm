@@ -13,12 +13,34 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SUZ12P1 (SUZ12 pseudogene 1)",
+    "subject_id": "NCBIGene:440423",
+    "predicate": "HOMOLOGOUS_TO",
+    "object": "SUZ12",
+    "object_id": "NCBIGene:23512"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:440423",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "claim_text": "Human SUZ12P is a nonprocessed pseudogene comprising exons 1–9 of functional SUZ12 with a premature stop codon in exon 2 and an average sequence identity of 97.8% across the coding region of exons 1–9 without gaps.",
@@ -30,5 +52,7 @@
   "organism": "human",
   "assay": "BLAST sequence alignment",
   "independence_flags": [],
-  "notes": "Full text read from PMC2276354 HTML (Am J Hum Genet 2007 Dec;81(6):1201-1220; epub 2007-10-31; DOI:10.1086/522089; publisher disallows PMC XML download; EPMC returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:17999360. Results (Analysis of SUZ12 and SUZ12 in Chimpanzee and Macaque) and Table 14 (hg18 / Ensembl ENSG00000178691 vs BAC CTD-2349P21 GenBank AC127024). Strength 2 (reference sequence alignment)."
+  "notes": "Full text read from PMC2276354 HTML (Am J Hum Genet 2007 Dec;81(6):1201-1220; epub 2007-10-31; DOI:10.1086/522089; publisher disallows PMC XML download; EPMC returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:17999360. Results (Analysis of SUZ12 and SUZ12 in Chimpanzee and Macaque) and Table 14 (hg18 / Ensembl ENSG00000178691 vs BAC CTD-2349P21 GenBank AC127024). Strength 2 (reference sequence alignment). | Grounded by Otto (2026-12-13): triple NCBIGene:440423 (SUZ12P1, Gene, HAS_SUBJECT) HOMOLOGOUS_TO [biolink:homologous_to] NCBIGene:23512 (SUZ12, Gene, HAS_OBJECT) -- BLAST alignment establishes human SUZ12P1 (HGNC:32421) as a nonprocessed paralogous pseudogene comprising exons 1-9 of functional SUZ12 (HGNC:17101) with 97.8% coding sequence identity across exons 1-9 without gaps. Domain/range verified against edge_constraints.yaml v2.2 (HOMOLOGOUS_TO: Gene -> Gene). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002567 (sequence alignment), evidence_type=ECO:0000044 (sequence similarity evidence) verified. RTX-KG2c PloverDB: NCBIGene:440423 <-> NCBIGene:23512 (0 edges); NCBIGene:23512 <-> OMIM:613675 (6 biolink:gene_associated_with_condition edges); PMID:17999360 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (HGNC:7765, HGNC:17101, HGNC:32421); NCBI Gene & Taxonomy E-utilities; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10); context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002567"
 }

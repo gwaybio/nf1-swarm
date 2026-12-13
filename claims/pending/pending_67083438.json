@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:717834",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:440423",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "claim_text": "Genome sequence alignment of human SUZ12 against the rhesus macaque (Macaca mulatta) assembly (MMUL 1.0) shows that only the functional SUZ12 gene is present in macaque, indicating absence of the SUZ12P pseudogene.",
@@ -30,5 +51,7 @@
   "organism": "Macaca mulatta",
   "assay": "genome sequence alignment",
   "independence_flags": [],
-  "notes": "Full text read from PMC2276354 HTML (Am J Hum Genet 2007 Dec;81(6):1201-1220; epub 2007-10-31; DOI:10.1086/522089; publisher disallows PMC XML download; EPMC returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:17999360. Results (Analysis of SUZ12 and SUZ12 in Chimpanzee and Macaque). Establishes evolutionary origin of the SUZ12P duplication mediating human type 2 NF1 deletions after the Old World monkey/hominoid divergence. Strength 2 (comparative genome sequence alignment)."
+  "notes": "Full text read from PMC2276354 HTML (Am J Hum Genet 2007 Dec;81(6):1201-1220; epub 2007-10-31; DOI:10.1086/522089; publisher disallows PMC XML download; EPMC returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:17999360. Results (Analysis of SUZ12 and SUZ12 in Chimpanzee and Macaque). Establishes evolutionary origin of the SUZ12P duplication mediating human type 2 NF1 deletions after the Old World monkey/hominoid divergence. Strength 2 (comparative genome sequence alignment). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- comparative genome alignment of human SUZ12 against rhesus macaque (Macaca mulatta, MMUL 1.0) demonstrating single-copy presence of functional SUZ12 and evolutionary absence of the SUZ12P1 pseudogene in macaque; no Biolink predicate in edge_constraints.yaml v2.2 encodes single-copy locus presence / evolutionary paralog absence. Entities (HAS_OBJECT): NCBIGene:23512 (human SUZ12, HGNC:17101), NCBIGene:717834 (Macaca mulatta SUZ12), NCBIGene:440423 (human SUZ12P1, HGNC:32421). Context: organism_id=NCBITaxon:9544 (Macaca mulatta), assay_id=OBI:0002567 (sequence alignment), evidence_type=ECO:0000044 (sequence similarity evidence) verified. RTX-KG2c PloverDB: NCBIGene:717834 <-> NCBIGene:23512 (0 edges), NCBIGene:440423 <-> NCBIGene:23512 (0 edges); PMID:17999360 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (HGNC:7765, HGNC:17101, HGNC:32421); NCBI Gene & Taxonomy E-utilities; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10); context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9544",
+  "assay_id": "OBI:0002567"
 }
