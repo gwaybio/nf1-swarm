@@ -8,17 +8,54 @@
   "source_date": "2007-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000218",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12983",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0005013",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0013663",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased leukocyte cell number",
+    "object_id": "MP:0000218"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +71,9 @@
   "cell_type": "leukocyte",
   "tissue": "peripheral blood",
   "assay": "complete blood count (Coulter ZBI / Hemavet 850) at 3 months of age after neonatal pI-pC induction of Mx1-Cre at 3-5 days of age",
-  "notes": "Full text from PMC1794059 HTML; no erratum in PubMed XML. Figure 4A-B: at 3 months of age, n = 12 Mx1-Cre, Nf1flox/flox, beta c+/+; n = 12 Mx1-Cre, Nf1flox/flox, beta c+/-; n = 8 Mx1-Cre, Nf1flox/flox, beta c-/- compared with Mx1-Cre-negative controls (n = 8 beta c+/+; n = 12 beta c+/-; n = 9 beta c-/-). Efficient Mx1-Cre-dependent Nf1 inactivation was confirmed by leukocyte DNA PCR at 6 weeks of age (data not shown)."
+  "notes": "Full text from PMC1794059 HTML; no erratum in PubMed XML. Figure 4A-B: at 3 months of age, n = 12 Mx1-Cre, Nf1flox/flox, beta c+/+; n = 12 Mx1-Cre, Nf1flox/flox, beta c+/-; n = 8 Mx1-Cre, Nf1flox/flox, beta c-/- compared with Mx1-Cre-negative controls (n = 8 beta c+/+; n = 12 beta c+/-; n = 9 beta c-/-). Efficient Mx1-Cre-dependent Nf1 inactivation was confirmed by leukocyte DNA PCR at 6 weeks of age (data not shown). | Grounded by Otto (2026-12-13): semantic_triple NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION MP:0000218 (increased leukocyte cell number; biolink:gene_associated_with_condition), capturing somatic Nf1 inactivation elevating 3-month leukocyte counts irrespective of Csf2rb genotype; additional related_nodes (HAS_OBJECT): NCBIGene:12983 (Csf2rb), MP:0005013 (increased lymphocyte cell number), MP:0013663 (increased myeloid cell number). Context: organism_id=NCBITaxon:10090 (Mus musculus), genotype_id=MGI:2176057 (Nf1<tm1Par> conditional flox allele, Zhu et al. 2001 PMID:11297510), cell_type_id=CL:0000738 (leukocyte), tissue_id=UBERON:0000178 (blood); assay_id null (automated CBC on Coulter ZBI / Hemavet 850; no exact OBI term). RTX-KG2c PloverDB: 0 direct edges for NCBIGene:18015 -> MP:0000218 (and 0 for human NCBIGene:4763 -> HP:0001974). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Gene & Taxonomy (accessed 2026-12-13); Alliance of Genome Resources (accessed 2026-12-13); RTX-KG2c PloverDB (checked 2026-12-13).",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:2176057",
+  "cell_type_id": "CL:0000738",
+  "tissue_id": "UBERON:0000178"
 }
