@@ -9,7 +9,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +48,7 @@
   "knowledge_level": "statistical_association",
   "source_quote": "On a population basis, the affected subjects inherited the mutation with equal probability from the male and female parents. However, in eight families where more than one parent transmitted the mutation, the sex of the transmitting parent was exclusively male or female and in two families the frequency of transmission by the two sexes was comparable (heterogeneity χ² = 23.00, p = 0.03).",
   "assay": "familial pedigree segregation analysis and heterogeneity chi-square test",
-  "notes": "Full text read directly from 6 scanned page PNGs embedded on PMC1017109 (J Med Genet 1991 Nov;28(11):746-751; jmedgene00037-0020.png through jmedgene00037-0025.png; PMC XML is publisher-restricted scanned-article abstract-only and Europe PMC PDF endpoint returned HTML; BMJ raised decimal interpuncts normalized to ASCII '.' in quotes). Erratum check (PubMed XML, 2026-12-13): no ErratumIn or CommentsCorrections on PMID:1685193. Flagged for Archie verification against PMC1017109 scanned pages. Results (p. 748, col 2, para 1). Follows description of 14 selected continuing-study families (32 affected cases: 5 four-generation, 3 three-generation, 6 at least two-generation families) drawn from the 82 familial NF1 family groups. Graded strength 2 for small exploratory multi-transmitter subset (n=10 families)."
+  "notes": "Full text read directly from 6 scanned page PNGs embedded on PMC1017109 (J Med Genet 1991 Nov;28(11):746-751; jmedgene00037-0020.png through jmedgene00037-0025.png; PMC XML is publisher-restricted scanned-article abstract-only and Europe PMC PDF endpoint returned HTML; BMJ raised decimal interpuncts normalized to ASCII '.' in quotes). Erratum check (PubMed XML, 2026-12-13): no ErratumIn or CommentsCorrections on PMID:1685193. Flagged for Archie verification against PMC1017109 scanned pages. Results (p. 748, col 2, para 1). Follows description of 14 selected continuing-study families (32 affected cases: 5 four-generation, 3 three-generation, 6 at least two-generation families) drawn from the 82 familial NF1 family groups. Graded strength 2 for small exploratory multi-transmitter subset (n=10 families). | Grounded by Otto (2026-12-13): claim-only (semantic_triple=null per DESIGN.md A7 — parental sex-of-transmission segregation equality at population level and within-family heterogeneity chi-square finding; no Biolink predicate in edge_constraints.yaml v2.2 captures parental transmission sex bias). Entities (HAS_OBJECT): NCBIGene:4763 (NF1 / HGNC:7765, canonical SRI NN biolink:Gene); MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no OBI term for familial pedigree segregation analysis / heterogeneity chi-square test in OBI 2026-11-03); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (2026-12-13): NCBIGene:4763 -> MONDO:0018975 returns 0 direct edges (RTX-KG2c indexes NF1 disease under equivalent clique CURIEs DOID:0111253 / OMIM:162200, where NCBIGene:4763 -> DOID:0111253 and OMIM:162200 each have 13 edges across 72 unique PMIDs; get_nf1_edges() returned 1531 edges with 0 citing PMID:1685193). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (HGNC:7765 Approved, entrez_id 4763, date_modified 2023-01-20, checked 2026-12-13); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }

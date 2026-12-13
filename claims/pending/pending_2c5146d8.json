@@ -9,7 +9,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +48,7 @@
   "knowledge_level": "statistical_association",
   "source_quote": "The familial segregation of these markers was further used to calculate lod scores for each of the polymorphic sites in relation to the NF-1 mutation. These estimates (not given) conform to earlier reports and suggest that the region of chromosome 17q covered by the four probes represents a total of 0.15 recombination fraction flanking the NF-1 locus.",
   "assay": "Southern blot RFLP familial segregation and LOD score genetic linkage analysis",
-  "notes": "Full text read directly from 6 scanned page PNGs embedded on PMC1017109 (J Med Genet 1991 Nov;28(11):746-751; jmedgene00037-0020.png through jmedgene00037-0025.png; PMC XML is publisher-restricted scanned-article abstract-only and Europe PMC PDF endpoint returned HTML; BMJ raised decimal interpuncts normalized to ASCII '.' in quotes). Erratum check (PubMed XML, 2026-12-13): no ErratumIn or CommentsCorrections on PMID:1685193. Flagged for Archie verification against PMC1017109 scanned pages. Results (p. 749, col 2, para 1). Data-not-shown linkage result ('These estimates (not given)'): graded strength 2 per Dirk extraction guide for unpublished/data-not-shown quantitative values. Four chromosome 17q probes: proximal pHHH202 (D17S33) and pTH1719 (D17S82), distal pEW206 (D17S57) and pEW207 (D17S73)."
+  "notes": "Full text read directly from 6 scanned page PNGs embedded on PMC1017109 (J Med Genet 1991 Nov;28(11):746-751; jmedgene00037-0020.png through jmedgene00037-0025.png; PMC XML is publisher-restricted scanned-article abstract-only and Europe PMC PDF endpoint returned HTML; BMJ raised decimal interpuncts normalized to ASCII '.' in quotes). Erratum check (PubMed XML, 2026-12-13): no ErratumIn or CommentsCorrections on PMID:1685193. Flagged for Archie verification against PMC1017109 scanned pages. Results (p. 749, col 2, para 1). Data-not-shown linkage result ('These estimates (not given)'): graded strength 2 per Dirk extraction guide for unpublished/data-not-shown quantitative values. Four chromosome 17q probes: proximal pHHH202 (D17S33) and pTH1719 (D17S82), distal pEW206 (D17S57) and pEW207 (D17S73). | Grounded by Otto (2026-12-13): claim-only (semantic_triple=null per DESIGN.md A7 — familial segregation and LOD score linkage interval estimating a 0.15 total recombination fraction flanking the NF1 locus across four anonymous chr17q RFLP probes; no faithful Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): NCBIGene:4763 (NF1 / HGNC:7765, canonical SRI NN biolink:Gene); MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease). Anonymous chr17q RFLP probes pHHH202 (D17S33), pTH1719 (D17S82), pEW206 (D17S57), and pEW207 (D17S73) have no canonical Gene/Locus CURIEs in HGNC or SRI Name Resolver/Node Normalizer and are left ungrounded. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=OBI:0002693 (restriction fragment length polymorphism assay; Southern blot specifically is OBI:0000892; no OBI term for LOD score linkage analysis); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (2026-12-13): NCBIGene:4763 -> MONDO:0018975 returns 0 direct edges (RTX-KG2c indexes NF1 disease under equivalent clique CURIEs DOID:0111253 / OMIM:162200, where NCBIGene:4763 -> DOID:0111253 and OMIM:162200 each have 13 edges across 72 unique PMIDs; get_nf1_edges() returned 1531 edges with 0 citing PMID:1685193). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (HGNC:7765 Approved, entrez_id 4763, date_modified 2023-01-20, checked 2026-12-13); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002693"
 }

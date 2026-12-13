@@ -9,7 +9,13 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -20,6 +26,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +43,7 @@
   "knowledge_level": "statistical_association",
   "source_quote": "It should be pointed out, however, that of the affected subjects who received the mutation from the mother, 75% showed minimal (1) symptoms and 8.3% had moderate (3) and severe (4) manifestations. The corresponding numbers for paternally transmitted mutations were 35.7% and 35.8% respectively. This distribution is significant (p>0.01).",
   "assay": "Riccardi-Kleiner NF1 clinical severity grading (1-4 scale) stratified by parental origin of transmission",
-  "notes": "Full text read directly from 6 scanned page PNGs embedded on PMC1017109 (J Med Genet 1991 Nov;28(11):746-751; jmedgene00037-0020.png through jmedgene00037-0025.png; PMC XML is publisher-restricted scanned-article abstract-only and Europe PMC PDF endpoint returned HTML; BMJ raised decimal interpuncts normalized to ASCII '.' in quotes). Erratum check (PubMed XML, 2026-12-13): no ErratumIn or CommentsCorrections on PMID:1685193. Flagged for Archie verification against PMC1017109 scanned pages. Results (p. 749, col 1, para 1); also summarized in Abstract (p. 746: \"The severe manifestation of this disease is statistically related to paternal transmission.\") and Discussion (p. 750, col 2). IMPORTANT ANOMALIES: (1) Paper prints '(p>0.01)' while asserting statistical significance (apparent typographical error for p<0.01; preserved verbatim in source_quote); (2) statistical test name and exact subgroup denominators for the reported percentages are omitted (the preceding sentence states n=65 total with 29 maternal and 36 paternal transmissions across 12 families, whereas 75%/8.3% correspond to multiples of 1/12 or 1/24 and 35.7%/35.8% to multiples of 1/28); (3) contrasts with Huson et al. 1989 (PMID:2511318, C1469, no parental effect, p=0.84) and is opposite in direction to Miller & Hall 1978 (PMID:82088, maternal severity effect). Graded strength 2."
+  "notes": "Full text read directly from 6 scanned page PNGs embedded on PMC1017109 (J Med Genet 1991 Nov;28(11):746-751; jmedgene00037-0020.png through jmedgene00037-0025.png; PMC XML is publisher-restricted scanned-article abstract-only and Europe PMC PDF endpoint returned HTML; BMJ raised decimal interpuncts normalized to ASCII '.' in quotes). Erratum check (PubMed XML, 2026-12-13): no ErratumIn or CommentsCorrections on PMID:1685193. Flagged for Archie verification against PMC1017109 scanned pages. Results (p. 749, col 1, para 1); also summarized in Abstract (p. 746: \"The severe manifestation of this disease is statistically related to paternal transmission.\") and Discussion (p. 750, col 2). IMPORTANT ANOMALIES: (1) Paper prints '(p>0.01)' while asserting statistical significance (apparent typographical error for p<0.01; preserved verbatim in source_quote); (2) statistical test name and exact subgroup denominators for the reported percentages are omitted (the preceding sentence states n=65 total with 29 maternal and 36 paternal transmissions across 12 families, whereas 75%/8.3% correspond to multiples of 1/12 or 1/24 and 35.7%/35.8% to multiples of 1/28); (3) contrasts with Huson et al. 1989 (PMID:2511318, C1469, no parental effect, p=0.84) and is opposite in direction to Miller & Hall 1978 (PMID:82088, maternal severity effect). Graded strength 2. | Grounded by Otto (2026-12-13): claim-only (semantic_triple=null per DESIGN.md A7 — clinical outcome stratification of Riccardi-Kleiner NF1 severity grades by maternal vs. paternal transmission; no Biolink predicate in edge_constraints.yaml v2.2 captures parental-origin disease severity stratification). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no OBI term for Riccardi-Kleiner clinical severity grading in OBI 2026-11-03); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (2026-12-13): NCBIGene:4763 -> MONDO:0018975 returns 0 direct edges (RTX-KG2c indexes NF1 disease under equivalent clique CURIEs DOID:0111253 / OMIM:162200, where NCBIGene:4763 -> DOID:0111253 and OMIM:162200 each have 13 edges across 72 unique PMIDs; get_nf1_edges() returned 1531 edges with 0 citing PMID:1685193). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (HGNC:7765 Approved, entrez_id 4763, date_modified 2023-01-20, checked 2026-12-13); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }
