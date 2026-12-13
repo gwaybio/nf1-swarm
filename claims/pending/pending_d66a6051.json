@@ -13,8 +13,40 @@
   "source_date": "2003-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033680",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "CDKN2A",
+    "subject_id": "NCBIGene:1029",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pilocytic astrocytoma",
+    "object_id": "MONDO:0016691"
+  },
   "bel_notation": null,
   "source_quote": "However, in 2 of 3 NF1-PAs, microsatellite analysis showed LOH10, including the PTEN (phosphatase and tensin homolog deleted on chromosome 10) gene locus, despite the diagnosis of pilocytic astrocytoma;one of these also manifested homozygous deletion of the p16 gene.",
   "supporting_dois": [],
@@ -25,12 +57,19 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017",
   "assay": "molecular genetic analysis",
-  "notes": "Full text unavailable, extracted from abstract (Neuro Oncol 2003 Oct;5(4):228-234; PMID:14565158; PMCID:PMC1920681; DOI:10.1215/S115285170300005X; source_date 2003-10-01 from PubMed PubDate '2003 Oct' / sortpubdate 2003/10/01). PMC1920681 XML has publisher full-text download disabled ('The publisher of this article does not allow downloading of the full text in XML form'); Europe PMC fullTextXML returns HTTP 500; PMC HTML shows abstract only with a PDF link whose download endpoint is gated by a proof-of-work challenge (not bypassed); no local PDF in literature/paywalled_pdfs/. Erratum check: 0 CommentsCorrections / no ErratumIn in PubMed XML (PMID:14565158, checked 2026-12-13). Evidence strength set to 2 (small preliminary clinical tumor genetics series, n=12 PAs including n=3 NF1-PAs; also capped <=3 per abstract-only rule). Note verbatim abstract punctuation without space ('astrocytoma;one') preserved in source_quote. Split from the LOH10/PTEN observation in the same sentence per DESIGN.md A5 (distinct gene/locus and frequency: 1 of the 2 LOH10-positive NF1-PAs, i.e., 1 of 3 NF1-PAs overall, also showed homozygous deletion of p16/CDKN2A). Specific assay for p16 homozygous deletion (beyond 'molecular genetic analysis') is not stated in the abstract."
+  "notes": "Full text unavailable, extracted from abstract (Neuro Oncol 2003 Oct;5(4):228-234; PMID:14565158; PMCID:PMC1920681; DOI:10.1215/S115285170300005X; source_date 2003-10-01 from PubMed PubDate '2003 Oct' / sortpubdate 2003/10/01). PMC1920681 XML has publisher full-text download disabled ('The publisher of this article does not allow downloading of the full text in XML form'); Europe PMC fullTextXML returns HTTP 500; PMC HTML shows abstract only with a PDF link whose download endpoint is gated by a proof-of-work challenge (not bypassed); no local PDF in literature/paywalled_pdfs/. Erratum check: 0 CommentsCorrections / no ErratumIn in PubMed XML (PMID:14565158, checked 2026-12-13). Evidence strength set to 2 (small preliminary clinical tumor genetics series, n=12 PAs including n=3 NF1-PAs; also capped <=3 per abstract-only rule). Note verbatim abstract punctuation without space ('astrocytoma;one') preserved in source_quote. Split from the LOH10/PTEN observation in the same sentence per DESIGN.md A5 (distinct gene/locus and frequency: 1 of the 2 LOH10-positive NF1-PAs, i.e., 1 of 3 NF1-PAs overall, also showed homozygous deletion of p16/CDKN2A). Specific assay for p16 homozygous deletion (beyond 'molecular genetic analysis') is not stated in the abstract. | Grounded by Otto (2026-12-13): semantic_triple NCBIGene:1029 (CDKN2A / p16) GENE_ASSOCIATED_WITH_CONDITION MONDO:0016691 (pilocytic astrocytoma) [edge_constraints.yaml v2.2; biolink:gene_associated_with_condition; exact Gene->Disease domain/range; homozygous deletion of p16/CDKN2A in 1/3 NF1-associated pilocytic astrocytomas, co-occurring with LOH10/PTEN; bel_notation=null]. Entities: NCBIGene:1029 (CDKN2A, HGNC:1787; paper refers to p16), NCBIGene:5728 (PTEN, HGNC:9588; co-occurring LOH10 locus), MONDO:0016691 (pilocytic astrocytoma, Disease), MONDO:0018975 (neurofibromatosis type 1, Disease), HP:0033680 (Pilocytic astrocytoma, Phenotype; satisfies genetic_association required Phenotype node). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id omitted (no exact single OBI term for 'molecular genetic analysis'), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-13): NCBIGene:1029 <-> MONDO:0016691 has 3 edges (2 biolink:gene_associated_with_condition with 2 sources / 20 PMIDs each including 18803326, 21046410, 24381528, 25461780; 1 biolink:related_to with 2 sources / 5 PMIDs); PMID:14565158 not cited. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13."
 }
