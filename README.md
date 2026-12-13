@@ -239,7 +239,8 @@ nf1-swarm/
 │
 ├── literature/
 │   ├── processed.md             # Papers completed with claim IDs
-│   ├── literature_analysis.ipynb # Reusable corpus visualization notebook (generates CDF & future figures)
+│   ├── plots.py                 # Reusable corpus plotting functions (auto-run by update-stats.yml)
+│   ├── literature_analysis.ipynb # Interactive notebook importing literature/plots.py for corpus figures
 │   ├── papers_by_year_cdf.png   # Cumulative distribution of processed NF1 papers by publication year
 │   ├── fetcher.py               # PubMed / PMC / bioRxiv fetcher
 │   ├── extractor.py             # FETA Stage 1 heuristic pre-filter
