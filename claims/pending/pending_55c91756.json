@@ -18,18 +18,52 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "A search for genes mutated in at least 25% of these samples and ranked among the top 50 genes by functional mutation burden identified NF1. A significant enrichment of NF1 mutations was observed in this subset; putative loss-of-function NF1 mutations occurred in 5 of 21 of these tumors (25%) compared to 2 of the remaining 100 samples (2%) (p = 5.8 × 10−3) (Figure 6B).",
-  "notes": "Full text read from PMC3600117 XML (Cell 2012 Jul 20;150(2):251-263; DOI:10.1016/j.cell.2012.06.024; NIHMS393895). PubMed XML erratum check on PMID:22817889: no ErratumIn / no CommentsCorrections. Discovery cohort: 121 human melanoma tumor/normal pairs (15 primary tumors, 30 metastatic samples, 76 short-term cultures derived from metastatic tumor tissue; 95 cutaneous, 5 acral, 2 mucosal, 1 uveal, 18 unknown primary). Putative LoF mutations defined in Results as nonsense, splice-site, and frameshift events. BRAF/NRAS wild-type defined as tumors lacking highly recurrent (hotspot or COSMIC-recurrent) BRAF (n=73) or NRAS (n=27) mutations (21/121). NUMERICAL NOTES FOR ARCHIE: (1) 5/21 is 23.8% (authors print '(25%)'); (2) two-sided/one-sided Fisher exact test on 5/21 vs 2/100 yields p = 1.68e-3, whereas the paper reports p = 5.8 x 10^-3 (may reflect all nonsilent NF1 mutations or a different statistical test in Figure 6B / Table S13). NF1 was not tested in the extension cohorts (unlike RAC1/PPP6C/STK19).",
+  "notes": "Full text read from PMC3600117 XML (Cell 2012 Jul 20;150(2):251-263; DOI:10.1016/j.cell.2012.06.024; NIHMS393895). PubMed XML erratum check on PMID:22817889: no ErratumIn / no CommentsCorrections. Discovery cohort: 121 human melanoma tumor/normal pairs (15 primary tumors, 30 metastatic samples, 76 short-term cultures derived from metastatic tumor tissue; 95 cutaneous, 5 acral, 2 mucosal, 1 uveal, 18 unknown primary). Putative LoF mutations defined in Results as nonsense, splice-site, and frameshift events. BRAF/NRAS wild-type defined as tumors lacking highly recurrent (hotspot or COSMIC-recurrent) BRAF (n=73) or NRAS (n=27) mutations (21/121). NUMERICAL NOTES FOR ARCHIE: (1) 5/21 is 23.8% (authors print '(25%)'); (2) two-sided/one-sided Fisher exact test on 5/21 vs 2/100 yields p = 1.68e-3, whereas the paper reports p = 5.8 x 10^-3 (may reflect all nonsilent NF1 mutations or a different statistical test in Figure 6B / Table S13). NF1 was not tested in the extension cohorts (unlike RAC1/PPP6C/STK19). | Grounded by Otto (2026-12-13): semantic_triple NCBIGene:4763 (NF1, HGNC:7765, Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0005105 (melanoma, Disease; domain/range Gene -> Disease matches edge_constraints.yaml v2.2; bel_notation: null for genetic_association). Stratification comparator genes BRAF (NCBIGene:673, HGNC:1097) and NRAS (NCBIGene:4893, HGNC:7989) recorded in related_nodes (HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002118 (exome sequencing assay; InVEx is the downstream statistical analysis applied to WES data), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-13): NCBIGene:4763 -> MONDO:0005105 has 13 biolink:gene_associated_with_condition edges (max n_sources=2, 165 unique PMIDs; 15 total edges including 2 biolink:related_to across 179 unique PMIDs; PMID:22817889 not cited); comparator context: NCBIGene:673 -> MONDO:0005105 (21 biolink:gene_associated_with_condition edges, 284 unique PMIDs), NCBIGene:4893 -> MONDO:0005105 (20 biolink:gene_associated_with_condition edges, 262 unique PMIDs; PMID:22817889 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-13); RTX-KG2c PloverDB accessed 2026-12-13.",
   "organism": "human",
-  "assay": "whole-exome sequencing (Illumina HiSeq 2000) with InVEx permutation-based functional mutation burden analysis"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "whole-exome sequencing (Illumina HiSeq 2000) with InVEx permutation-based functional mutation burden analysis",
+  "assay_id": "OBI:0002118"
 }
