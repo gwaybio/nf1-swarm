@@ -1,0 +1,65 @@
+{
+  "pending_id": null,
+  "claim_id": "R0298",
+  "claim_text": "By immunohistochemistry across 25 human MPNSTs, SUZ12 protein expression was undetectable in all 5 tested tumors with detected somatic SUZ12 alterations (5/5), whereas 19 of 20 tumors without detected SUZ12 mutations retained SUZ12 expression (with 1 mutation-negative tumor also lacking SUZ12 expression).",
+  "claim_type": "genetic_association",
+  "evidence_strength": 3,
+  "evidence_type": "ECO:0000180",
+  "source_pmid": "PMID:25305755",
+  "source_doi": "DOI:10.1038/ng.3116",
+  "source_title": "Somatic mutations of SUZ12 in malignant peripheral nerve sheath tumors.",
+  "source_year": 2014,
+  "source_date": "2014-11-01",
+  "source_tier": "primary",
+  "source_quote": "In the 5 cases tested with SUZ12 alterations, no protein expression was detected. In addition, 1 tumor in which a mutation was not found also lacked SUZ12 expression, whereas the other 19 cases without evident SUZ12 mutations expressed SUZ12.",
+  "status": "rejected",
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-12-12",
+      "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-13",
+      "agent": "rey",
+      "rejection_class": "biological",
+      "reason": "[Mode 3b Option A: source-paper internal contradiction \u2014 flagged for PI manual review on #692] Archie verified PARTIAL / DENOMINATOR DISCREPANCY on 2026-12-12 (issue #557; 0 errata on PubMed/Crossref): In Zhang et al. (2014, PMID:25305755 / PMC4383254), Results prose asserts SUZ12 IHC across 25 human MPNSTs with 5/5 SUZ12-altered MPNSTs lacking SUZ12 protein and 19/20 mutation-negative MPNSTs retaining SUZ12 expression (1 mutation-negative MPNST lacking SUZ12). While Table 1 footnote a and Supplementary Table 4 confirm 5/5 tested SUZ12-altered MPNSTs Lost (MPNST 06, T18PT1, T23PT1, T31PT1, T35PT1) and 1 SUZ12-WT MPNST Lost (T58PT1), the stated 25-MPNST / 19-of-20-WT denominator contradicts primary Supplementary Table 4 + Table 1 footnote a, which tabulate only 21 informative MPNSTs (5/5 SUZ12-altered Lost, 1/16 WT Lost, 15/16 WT Positive) plus 1 WT MPNST scored NI (Non-Informative: T43PT1, which had H3K27me3 Lost) and 3 benign neurofibromas (T36PT2, T54PT2, T59PT2, all Positive) \u2014 summing to exactly 15+3+1=19 non-Lost rows and 19+6=25 total IHC-annotated rows \u2014 while Online Methods states IHC was performed on '40 tumor cases'. Because the claimed 19/20 WT MPNST count (and 25 MPNST denominator) is irreconcilable with Supp Table 4 (likely folding 3 benign neurofibromas and 1 NI MPNST into the MPNST count, or omitting 4 stained MPNSTs), rejected under Mode 3b Option A (truth over prose); PI may optionally extract a narrowed table-corroborated claim for the 5/5 SUZ12-altered + 1 WT MPNST protein loss (6 SUZ12-negative MPNSTs are also captured in the accepted H3K27me3 IHC claim from this paper)."
+    }
+  ],
+  "agent_type": "text_mining_agent",
+  "knowledge_level": "observation",
+  "semantic_triple": null,
+  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15022",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "supporting_dois": [],
+  "confidence_score": null,
+  "independence_flags": [],
+  "organism": "human",
+  "tissue": "malignant peripheral nerve sheath tumor",
+  "assay": "immunohistochemistry (anti-SUZ12 SUZ220A, Abcam ab126577, 10 ug/ml)",
+  "notes": "Full text read from PMC4383254 XML (NIHMS659078; Nat Genet 2014 Nov;46(11):1170-1172; epub 2014-10-12; DOI:10.1038/ng.3116). PubMed XML erratum check on 2026-12-12: 0 CommentsCorrections, no ErratumIn on PMID:25305755. Results paragraph 4, Table 1 footnote a (MPNST 06), Supplementary Fig. 2, Supplementary Table 4, and Online Methods (Immunohistochemistry): IHC performed on 25 MPNSTs (Online Methods states IHC was performed on 40 tumor cases scoring nuclear labeling for all MPNST and neurofibroma cases; lymphocytes and endothelium served as internal controls, HeLa cells and tonsil as external controls). Strength 3 (n=25). | Grounded by Otto (2026-12-12): claim-only (semantic_triple=null per DESIGN.md A7; genotype-to-immunohistochemistry protein-expression concordance across 25 human MPNSTs [5/5 SUZ12-altered tumors lacked SUZ12 protein vs 19/20 mutation-negative tumors retaining expression]; no Biolink predicate in edge_constraints.yaml models somatic gene alteration -> loss of IHC protein staining). Entities (HAS_OBJECT): NCBIGene:23512 (SUZ12, HGNC:17101), UniProtKB:Q15022 (SUZ12_HUMAN, reviewed Swiss-Prot), MONDO:0017827 (malignant peripheral nerve sheath tumor). bel_notation left null. Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs to MONDO, not UBERON); assay_id=OBI:0001986 (immunohistochemistry); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:23512 -> MONDO:0017827 has 5 edges (4 biolink:gene_associated_with_condition, 1 biolink:related_to; 56 distinct PMIDs; PMID:25305755 cited on biolink:related_to). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2); HGNC REST API; UniProtKB REST API; EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-12); RTX-KG2c PloverDB checked 2026-12-12. | Archie verified PARTIAL / DENOMINATOR DISCREPANCY on 2026-12-12 (issue #557; Table 1 footnote a + Supp Table 4 confirm 5/5 SUZ12-altered Lost and 1 WT Lost [T58PT1], but tabulate only 15/16 informative WT MPNSTs Positive plus 1 NI MPNST [T43PT1, H3K27me3 Lost] and 3 Positive benign neurofibromas [15+3+1=19 non-Lost rows, 25 total rows], contradicting the prose's 19/20 WT MPNSTs / 25 MPNSTs while Online Methods cites 40 tumor cases; 0 errata on PubMed/Crossref). Rejected by Rey (2026-12-13) as biological under Mode 3b Option A (truth over prose; tracked under #692).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
+}
