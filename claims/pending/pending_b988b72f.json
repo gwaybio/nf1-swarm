@@ -9,21 +9,45 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "cohort: adult de novo AML paired tumor-normal cohort (n=86; dbGaP phs000201.v1.p1; GEO GSE10358)"
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "bone marrow",
+  "tissue_id": "UBERON:0002371",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "claim_text": "In paired tumor-normal SNP array analysis of 86 adult de novo acute myeloid leukemia genomes, chromosome 17q11.2 spanning the NF1 gene was identified by GISTIC analysis as one of eight significantly recurrent somatic deletion regions.",
@@ -32,6 +56,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "assay": "Affymetrix Genome-Wide Human SNP Array 6.0 with NimbleGen CGH 12 x 135K validation and GISTIC analysis",
+  "assay_id": "OBI:0000537",
   "source_quote": "We identified 12 chromosomal regions (8 deletions and 4 amplifications) from the 201 CNAs that were significantly altered in multiple AML genomes by using the Genomic Identification of Significant Targets in Cancer (GISTIC) (14) algorithm (Fig. 2 and Table S3). Most of these regions contain at least 1 gene previously implicated in cancer and/or AML/MDS (deletions of 3p14.1: FHIT, 5q31.1: CTNNA1, 12p12.3: ETV6, 16q22.1: CBFB, 17p13.1: TP53, 17q11.2: NF1, and amplifications of 8q23.2: MYC, 11q23.3: MLL, and 21q22.2: ETS2).",
-  "notes": "Full text read from PMC2716381 HTML (Proc Natl Acad Sci U S A 2009 Aug 4;106(31):12950-12955; epub 2009-07-27; print PubDate 2009-08-04 used for source_date; PMID:19651600; DOI:10.1073/pnas.0903091106). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Supplementary files (Tables S1-S5, Fig. S2, SI PDF) on PMC /bin/ were gated by a proof-of-work challenge and not accessed. Cohort: 86 adult patients (>18 yr) with de novo AML (FAB M0-M7, median blast count 64%, range 30-100%) with paired bone marrow (tumor) and skin (normal) DNA. COI footnote: R.R.S., T.A.R., J.G., and J.K. are employees of Roche NimbleGen, Inc., which supplied custom validation arrays and hybridization services. Results > Acquired CNA (Fig. 2D, Table S3): GISTIC deletion analysis (FDR q-value significance threshold 0.25 per Fig. 2D caption) identified 8 recurrent somatic deletion regions including 17q11.2 (NF1) across 201 somatic CNAs in 86 paired tumor-normal adult de novo AML genomes. Strength 3 (n=86 paired cohort with orthogonal NimbleGen CGH validation)."
+  "notes": "Full text read from PMC2716381 HTML (Proc Natl Acad Sci U S A 2009 Aug 4;106(31):12950-12955; epub 2009-07-27; print PubDate 2009-08-04 used for source_date; PMID:19651600; DOI:10.1073/pnas.0903091106). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Supplementary files (Tables S1-S5, Fig. S2, SI PDF) on PMC /bin/ were gated by a proof-of-work challenge and not accessed. Cohort: 86 adult patients (>18 yr) with de novo AML (FAB M0-M7, median blast count 64%, range 30-100%) with paired bone marrow (tumor) and skin (normal) DNA. COI footnote: R.R.S., T.A.R., J.G., and J.K. are employees of Roche NimbleGen, Inc., which supplied custom validation arrays and hybridization services. Results > Acquired CNA (Fig. 2D, Table S3): GISTIC deletion analysis (FDR q-value significance threshold 0.25 per Fig. 2D caption) identified 8 recurrent somatic deletion regions including 17q11.2 (NF1) across 201 somatic CNAs in 86 paired tumor-normal adult de novo AML genomes. Strength 3 (n=86 paired cohort with orthogonal NimbleGen CGH validation). | Grounded by Otto (2026-12-13): NCBIGene:4763 (NF1, HGNC:7765; Gene) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0018874 (acute myeloid leukemia; Disease) — cohort-wide GISTIC analysis (n=86) identified chr17q11.2 spanning NF1 as one of 8 significantly recurrent somatic deletion regions in adult de novo AML (domain/range Gene -> Disease verified against edge_constraints.yaml v2.2; consistent with accepted C3193; bel_notation null for genetic_association). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002371 (bone marrow), assay_id=OBI:0000537 (copy number variation profiling assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-13): NCBIGene:4763 -> MONDO:0018874 has 3 existing edges (2 biolink:gene_associated_with_condition [n_sources=2, 20 PMIDs incl. 36951163, 36010971, 34301788, 37147424; and n_sources=2, 1 PMID: 15988004] and 1 biolink:related_to [n_sources=2, 5 PMIDs: 19727076, 23077663, 8182944, 8321023, 8528106]); PMID:19651600 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-13); RTX-KG2c PloverDB checked 2026-12-13."
 }
