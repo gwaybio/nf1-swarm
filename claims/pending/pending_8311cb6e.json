@@ -16,7 +16,7 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "source_quote": "As expected, variant distribution across the NF1 gene did not exhibit any hotspot domain, and among the 180 distinct point variants, only 24 were recurrent",
-  "notes": "Full text PMC4402624 (HTML; publisher disallows XML download), read under issue 144. Primary research, French diagnostic laboratory. Erratum check: PubMed has no ErratumIn or CommentsCorrections entry.",
+  "notes": "Full text PMC4402624 (HTML; publisher disallows XML download), read under issue 144. Primary research, French diagnostic laboratory. Erratum check: PubMed has no ErratumIn or CommentsCorrections entry. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) — intragenic variant distribution and recurrence observation (24/180 distinct NF1 point variants recurrent, no mutational hotspot domain across NF1); no Biolink predicate in edge_constraints.yaml v2.2 represents mutational recurrence or absence of intragenic hotspots. Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c: 0 direct edges for NCBIGene:4763 -> MONDO:0018975 (NCBIGene:4763 -> OMIM:162200 has 13 edges across 72 unique PMIDs; PMID:25074460 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4); HGNC REST API (HGNC:7765, HGNC:20249; checked 2026-12-13); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "independence_flags": [],
   "organism": "human",
   "curation_history": [
@@ -24,9 +24,26 @@
       "event": "extracted",
       "date": "2026-11-30",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism_id": "NCBITaxon:9606",
-  "knowledge_level": "observation"
+  "knowledge_level": "observation",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ]
 }
