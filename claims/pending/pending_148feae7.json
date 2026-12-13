@@ -9,7 +9,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:465284",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:11629",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O70200",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0011982",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +55,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "pending_id": "148feae7",
@@ -33,5 +74,9 @@
   "tissue": "optic nerve",
   "genotype": "Nf1flox/-; GFAP-Cre; CD11b-TK (Nf1+/-GFAPCKO-TK)",
   "assay": "Iba1 immunohistochemistry",
-  "notes": "Full text read from PMC XML (PMC3044783; NIHMS259798; J Neuropathol Exp Neurol 2011 Jan;70(1):51-62). Erratum check on PubMed XML (2026-12-13): 0 CommentsCorrections / no ErratumIn. Results section 2, para 3, Fig. 3A. Daily i.p. ganciclovir (50 mg/kg) or PBS vehicle for 2 weeks starting at 3 months of age (established optic gliomas); investigator blinded to genotype and treatment."
+  "notes": "Full text read from PMC XML (PMC3044783; NIHMS259798; J Neuropathol Exp Neurol 2011 Jan;70(1):51-62). Erratum check on PubMed XML (2026-12-13): 0 CommentsCorrections / no ErratumIn. Results section 2, para 3, Fig. 3A. Daily i.p. ganciclovir (50 mg/kg) or PBS vehicle for 2 weeks starting at 3 months of age (established optic gliomas); investigator blinded to genotype and treatment. | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 \u2014 conditional genetic ablation using ganciclovir prodrug activation via the transgenic CD11b-TK suicide gene reduces optic nerve microglia by 49% at 3 months; not an intrinsic pharmacological drug-disease or drug-phenotype effect, as confirmed by non-TK negative control pending_ed457dc4). Entities: CHEBI:465284 (ganciclovir), NCBIGene:18015 (mouse Nf1), NCBIGene:11629 (mouse Aif1 / Iba1), UniProtKB:O70200 (AIF1_MOUSE), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), MP:0011982 (decreased microglial cell number). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000129 (microglial cell), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), genotype_id=null (multi-locus compound genotype Nf1flox/-; GFAP-Cre; CD11b-TK carries Nf1<tm1Par> MGI:2176057 + Nf1<tm1Fcr> MGI:1857444 + Tg(GFAP-cre)8Gtm MGI:2656248 + CD11b-TK transgene per Gowing et al. 2006 PMID:16276506), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for CHEBI:465284 -> MONDO:0016167. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, ChEBI 258); HGNC REST API, UniProtKB (Swiss-Prot), NCBI Taxonomy & Alliance of Genome Resources / MGI (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000129",
+  "tissue_id": "UBERON:0000941",
+  "assay_id": "OBI:0001986"
 }

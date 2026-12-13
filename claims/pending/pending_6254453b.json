@@ -9,7 +9,58 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:465284",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17345",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:E9PVX6",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:11629",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O70200",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000352",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0014009",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +70,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "pending_id": "6254453b",
@@ -33,5 +89,9 @@
   "tissue": "optic nerve",
   "genotype": "Nf1flox/-; GFAP-Cre; CD11b-TK (Nf1+/-GFAPCKO-TK)",
   "assay": "Ki67 immunohistochemistry and Ki67/Iba1 double-labeling immunofluorescence",
-  "notes": "Full text read from PMC XML (PMC3044783; NIHMS259798; J Neuropathol Exp Neurol 2011 Jan;70(1):51-62). Erratum check on PubMed XML (2026-12-13): 0 CommentsCorrections / no ErratumIn. Results section 2, para 3, Fig. 3B and Supplemental Fig. 3. Daily i.p. ganciclovir (50 mg/kg) vs PBS vehicle for 2 weeks starting at 3 months of age (n = 7/group; p = 0.0118 in Fig. 3B legend). Demonstrates microglia requirement for established optic glioma maintenance."
+  "notes": "Full text read from PMC XML (PMC3044783; NIHMS259798; J Neuropathol Exp Neurol 2011 Jan;70(1):51-62). Erratum check on PubMed XML (2026-12-13): 0 CommentsCorrections / no ErratumIn. Results section 2, para 3, Fig. 3B and Supplemental Fig. 3. Daily i.p. ganciclovir (50 mg/kg) vs PBS vehicle for 2 weeks starting at 3 months of age (n = 7/group; p = 0.0118 in Fig. 3B legend). Demonstrates microglia requirement for established optic glioma maintenance. | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 \u2014 conditional CD11b-TK/ganciclovir genetic ablation of microglia reduces established mouse optic glioma Ki67+ glial proliferation by 94%; transgenic cell-ablation perturbation rather than intrinsic ganciclovir efficacy, and no Biolink predicate in edge_constraints.yaml v2.2 captures cell-type ablation effects on tumor proliferation). Entities: CHEBI:465284 (ganciclovir), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:18015 (mouse Nf1), NCBIGene:17345 (mouse Mki67 / Ki67), UniProtKB:E9PVX6 (KI67_MOUSE), NCBIGene:11629 (mouse Aif1 / Iba1), UniProtKB:O70200 (AIF1_MOUSE), MP:0000352 (decreased cell proliferation), GO:0014009 (glial cell proliferation). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000129 (microglial cell), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), genotype_id=null (multi-locus compound genotype Nf1flox/-; GFAP-Cre; CD11b-TK carries Nf1<tm1Par> MGI:2176057 + Nf1<tm1Fcr> MGI:1857444 + Tg(GFAP-cre)8Gtm MGI:2656248 + CD11b-TK transgene per Gowing et al. 2006 PMID:16276506), assay_id=OBI:0001986 (immunohistochemistry; combined with Ki67/Iba1 double-labeling immunofluorescence), evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for CHEBI:465284 -> MONDO:0016167. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, ChEBI 258); HGNC REST API, UniProtKB (Swiss-Prot), NCBI Taxonomy & Alliance of Genome Resources / MGI (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000129",
+  "tissue_id": "UBERON:0000941",
+  "assay_id": "OBI:0001986"
 }

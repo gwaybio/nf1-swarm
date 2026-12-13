@@ -7,9 +7,41 @@
   "source_date": "2011-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "microgliosis",
+    "object_id": "MP:0008918"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008918",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:11629",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O70200",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "pending_id": "90b61cbf",
@@ -33,5 +70,9 @@
   "tissue": "optic nerve",
   "genotype": "Nf1+/-",
   "assay": "Iba1 immunohistochemistry",
-  "notes": "Full text read from PMC XML (PMC3044783; NIHMS259798; J Neuropathol Exp Neurol 2011 Jan;70(1):51-62). Erratum check on PubMed XML (2026-12-13): 0 CommentsCorrections / no ErratumIn. Results section 4, para 1, Fig. 5A, B. Fig. 5 legend reports n = 5 Nf1+/- vs n = 5 WT at 3 weeks (p = 0.9712) and n = 5 Nf1+/- vs n = 5 WT at 6 weeks (2-fold increase, p = 0.0002)."
+  "notes": "Full text read from PMC XML (PMC3044783; NIHMS259798; J Neuropathol Exp Neurol 2011 Jan;70(1):51-62). Erratum check on PubMed XML (2026-12-13): 0 CommentsCorrections / no ErratumIn. Results section 4, para 1, Fig. 5A, B. Fig. 5 legend reports n = 5 Nf1+/- vs n = 5 WT at 3 weeks (p = 0.9712) and n = 5 Nf1+/- vs n = 5 WT at 6 weeks (2-fold increase, p = 0.0002). | Grounded by Otto on 2026-12-13 (triple: NCBIGene:18015 Nf1 GENE_ASSOCIATED_WITH_CONDITION MP:0008918 microgliosis \u2014 Nf1+/- mice fail to undergo normal developmental microglia decline in the optic nerve by 6 weeks, yielding a 2-fold increase, p = 0.0002; MP:0008918 is the canonical MGI Mammalian Phenotype term for increased microglial cell accumulation/number, sole positive-direction sibling of MP:0011982 under MP:0000136; spatial and temporal specificity captured in context and sibling claims pending_d50b88a8/889d8c6c/74b8a15a). Entities: NCBIGene:18015 (mouse Nf1), MP:0008918 (microgliosis), NCBIGene:11629 (mouse Aif1 / Iba1), UniProtKB:O70200 (AIF1_MOUSE), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000129 (microglial cell), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), genotype_id=null (Simmons et al. 2011 does not explicitly name the specific Nf1- null allele in Methods; Gutmann lab Nf1+/-GFAPCKO line cites Bajenaru et al. 2003 PMID:14695164 which uses Nf1<tm1Fcr> MGI:1857444), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:18015 -> MP:0008918 or NCBIGene:4763 -> MP:0008918 (PMID:21157378 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10, ChEBI 258); HGNC REST API, UniProtKB (Swiss-Prot), NCBI Taxonomy & Alliance of Genome Resources / MGI (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000129",
+  "tissue_id": "UBERON:0000941",
+  "assay_id": "OBI:0001986"
 }
