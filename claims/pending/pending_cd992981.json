@@ -8,7 +8,28 @@
   "source_date": "2009-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P09619",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-9006934",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -23,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "claim_text": "EGFR forms EGFR–PDGFRB heterodimers in human malignant peripheral nerve sheath tumor protein extracts (n = 3), as shown by anti-EGFR immunoprecipitation followed by anti-PDGFRB Western blotting.",
@@ -32,5 +58,6 @@
   "knowledge_level": "observation",
   "assay": "co-immunoprecipitation and Western blot (Co-IP/WB)",
   "source_quote": "In three cases, the frozen material was sufficient to investigate a possible presence of EGFR-PDGFRA and EGFR-PDGFRB heterodimers. Protein extracts were immunoprecipitated with EGFR antibody, and then WB experiments were performed using anti-PDGFRA (Fig. 2A) or anti-PDGFRB (Fig. 2B), which revealed the specific bands corresponding to the two PDGF receptors.",
-  "notes": "Full text from PMC2802393 HTML (Perrone F et al., Neuro Oncol 2009 Dec;11(6):725-736; DOI:10.1215/15228517-2009-003; publisher restricts PMC XML download). PubMed XML erratum check on PMID:19246520: 0 CommentsCorrections / no ErratumIn. Results (EGFR-PDGFRA and EGFR-PDGFRB Heterodimerization), Fig. 2B. Demonstrated in 3 frozen MPNSTs (NF1-related case 10 and sporadic cases 2 and 12; 180-kDa PDGFRB band). Split from EGFR-PDGFRA heterodimerization into separate claim sharing verbatim quote; strength 2 for n = 3."
+  "notes": "Full text from PMC2802393 HTML (Perrone F et al., Neuro Oncol 2009 Dec;11(6):725-736; DOI:10.1215/15228517-2009-003; publisher restricts PMC XML download). PubMed XML erratum check on PMID:19246520: 0 CommentsCorrections / no ErratumIn. Results (EGFR-PDGFRA and EGFR-PDGFRB Heterodimerization), Fig. 2B. Demonstrated in 3 frozen MPNSTs (NF1-related case 10 and sporadic cases 2 and 12; 180-kDa PDGFRB band). Split from EGFR-PDGFRA heterodimerization into separate claim sharing verbatim quote; strength 2 for n = 3. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- physical protein-protein heterodimerization between EGFR and PDGFRB demonstrated by co-IP/WB (n=3 MPNSTs); edge_constraints.yaml v2.2 has no Protein->Protein physical interaction predicate (TARGETS restricts from: [Drug] only), and physical co-IP binding does not directly assert enzymatic ACTIVATES. Entities (HAS_OBJECT): UniProtKB:P00533 (EGFR protein; NCBIGene:1956, HGNC:3236), UniProtKB:P09619 (PDGFRB protein; NCBIGene:5159, HGNC:8804), REACT:R-HSA-9006934 (Signaling by Receptor Tyrosine Kinases [Homo sapiens]), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left unset (tumor identity belongs to MONDO), assay_id left unset (composite co-immunoprecipitation [OBI:0001700] + western blot [OBI:0000854] has no single OBI term), evidence_type=ECO:0000181 (in vitro assay evidence) verified. RTX-KG2c PloverDB: UniProtKB:P00533/NCBIGene:1956 <-> UniProtKB:P09619/NCBIGene:5159 has 0 edges in either direction. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09, GO 2026-07-26); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py (2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606"
 }

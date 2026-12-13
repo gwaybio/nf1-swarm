@@ -8,11 +8,33 @@
   "source_date": "2009-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5159",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PDGFRB",
+    "subject_id": "NCBIGene:5159",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "organism": "human",
@@ -23,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "claim_text": "Chromosome 5 polysomy involving the PDGFRB locus is present in 26% (6 of 23) of human malignant peripheral nerve sheath tumors (including one case with PDGFRB gene amplification), with comparable copy-number gain frequencies in NF1-related (21%) and sporadic (33%) cases.",
@@ -32,5 +59,7 @@
   "knowledge_level": "observation",
   "assay": "fluorescence in situ hybridization (FISH)",
   "source_quote": "Polysomy for chromosome 5 (where PDGFRB is located) was found in 6 of 23 cases (26%; Fig. 1E), one of which also showed gene amplification. The NF1-related and sporadic cases shared a similar increase in PDGFRB gene copy numbers (21% vs. 33%; Tables 1 and 2).",
-  "notes": "Full text from PMC2802393 HTML (Perrone F et al., Neuro Oncol 2009 Dec;11(6):725-736; DOI:10.1215/15228517-2009-003; publisher restricts PMC XML download). PubMed XML erratum check on PMID:19246520: 0 CommentsCorrections / no ErratumIn. Results (FISH Analyses: PDGFRB), Fig. 1E, Tables 1-2. BAC RP11-368019 (PDGFRB, 5q31-32) / RP1152C13 (5p11.1). 3/14 NF1-related (21%: 3 high polysomy) and 3/9 sporadic (33%: 1 amplification [case 9], 1 high polysomy, 1 low polysomy)."
+  "notes": "Full text from PMC2802393 HTML (Perrone F et al., Neuro Oncol 2009 Dec;11(6):725-736; DOI:10.1215/15228517-2009-003; publisher restricts PMC XML download). PubMed XML erratum check on PMID:19246520: 0 CommentsCorrections / no ErratumIn. Results (FISH Analyses: PDGFRB), Fig. 1E, Tables 1-2. BAC RP11-368019 (PDGFRB, 5q31-32) / RP1152C13 (5p11.1). 3/14 NF1-related (21%: 3 high polysomy) and 3/9 sporadic (33%: 1 amplification [case 9], 1 high polysomy, 1 low polysomy). | Grounded by Otto (2026-12-13): triple NCBIGene:5159 (PDGFRB, HGNC:8804) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017827 (malignant peripheral nerve sheath tumor) for recurrent chr5 polysomy / PDGFRB gene copy-number gain in 26% (6/23) of MPNSTs (21% NF1-related, 33% sporadic); MONDO:0018975 (neurofibromatosis type 1) included as HAS_OBJECT cohort context. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left unset (tumor identity belongs to MONDO), assay_id=OBI:0003094 (fluorescence in-situ hybridization assay), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: NCBIGene:5159 -> MONDO:0017827 exists (1 biolink:gene_associated_with_condition edge, 2 sources, 20 PMIDs; PMID:19246520 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09, GO 2026-07-26); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py (2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003094"
 }

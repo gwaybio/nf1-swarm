@@ -8,7 +8,23 @@
   "source_date": "2009-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10721",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -23,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "claim_text": "None of the evaluated human malignant peripheral nerve sheath tumors exhibited KIT expression or activation (data not shown).",
@@ -32,5 +53,6 @@
   "knowledge_level": "observation",
   "assay": "immunohistochemistry / immunoprecipitation and Western blot (data not shown)",
   "source_quote": "Further evidence of the genetic instability of MPNSTs includes the previously described KIT gene amplification in NF1-related cases, 11 which we did not investigate in this study because none of the MPNSTs showed KIT expression/activation (data not shown), and our aim was to verify the potential role of RTKs as drug targets.",
-  "notes": "Full text from PMC2802393 HTML (Perrone F et al., Neuro Oncol 2009 Dec;11(6):725-736; DOI:10.1215/15228517-2009-003; publisher restricts PMC XML download). PubMed XML erratum check on PMID:19246520: 0 CommentsCorrections / no ErratumIn. Discussion (p. 734). Negative 'data not shown' observation explaining why KIT gene amplification (reported by Holtkamp et al. 2006, PMID:16357008) was not pursued by FISH in this cohort; strength 2 for data-not-shown finding."
+  "notes": "Full text from PMC2802393 HTML (Perrone F et al., Neuro Oncol 2009 Dec;11(6):725-736; DOI:10.1215/15228517-2009-003; publisher restricts PMC XML download). PubMed XML erratum check on PMID:19246520: 0 CommentsCorrections / no ErratumIn. Discussion (p. 734). Negative 'data not shown' observation explaining why KIT gene amplification (reported by Holtkamp et al. 2006, PMID:16357008) was not pursued by FISH in this cohort; strength 2 for data-not-shown finding. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- negative protein expression/activation observation (data not shown) for KIT in evaluated MPNSTs; no Biolink predicate in edge_constraints.yaml v2.2 encodes Protein->Disease expression/activation absence, and kept claim-only to avoid falsely contradicting KIT gene amplification reported in other MPNST cohorts. Entities (HAS_OBJECT): UniProtKB:P10721 (KIT protein), NCBIGene:3815 (KIT, HGNC:6342), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left unset (tumor identity belongs to MONDO), assay_id left unset (composite IHC / IP-WB, data not shown), evidence_type=ECO:0000181 (in vitro assay evidence) verified. RTX-KG2c PloverDB: NCBIGene:3815 -> MONDO:0017827 has 2 biolink:gene_associated_with_condition edges (2 sources, 20 PMIDs each; PMID:19246520 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09, GO 2026-07-26); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py (2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606"
 }
