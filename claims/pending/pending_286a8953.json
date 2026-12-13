@@ -13,9 +13,56 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "sorafenib",
+    "subject_id": "CHEBI:50924",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q02750",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P36507",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "knowledge_level": "observation",
@@ -25,11 +72,18 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "independence_flags": [],
-  "notes": "Full text read from PMC3267321 HTML (NIHMS349129 author manuscript; Mol Cancer Ther 2008 Apr;7(4):890-896; PubMed title spells out 'mitogen-activated protein kinase' whereas PMC manuscript title uses 'MAPK'). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18413802. Results (Sorafenib inhibits the MAPK pathway in MPNST cells; Fig. 3B). Fig. 3B legend specifies 100 nM sorafenib for 1 to 24 hours. Split per MPNST cell line per DESIGN.md A5.",
+  "notes": "Full text read from PMC3267321 HTML (NIHMS349129 author manuscript; Mol Cancer Ther 2008 Apr;7(4):890-896; PubMed title spells out 'mitogen-activated protein kinase' whereas PMC manuscript title uses 'MAPK'). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18413802. Results (Sorafenib inhibits the MAPK pathway in MPNST cells; Fig. 3B). Fig. 3B legend specifies 100 nM sorafenib for 1 to 24 hours. Split per MPNST cell line per DESIGN.md A5. | Grounded by Otto (2026-12-13): triple CHEBI:50924 (sorafenib) INHIBITS GO:0070371 (ERK1 and ERK2 cascade) [edge_constraints.yaml v2.2: Drug -> Pathway, biolink:affects + causes/activity/decreased; captures rapid <1h inhibition of p-MEK and p-ERK activation]. Entities: CHEBI:50924 (sorafenib), GO:0070371 (ERK1 and ERK2 cascade), GO:0000165 (MAPK cascade), MAP2K1/MAP2K2/MAPK1/MAPK3 (UniProtKB:Q02750/P36507/P28482/P27361), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id omitted (no Cellosaurus entry for MSKCC cell line 'MPNST'), assay_id=OBI:0000854 (western blot assay); evidence_type ECO:0000178 verified. RTX-KG2c check: 0 edges for CHEBI:50924 -> GO:0070371; 3 biolink:affects edges for CHEBI:50924 -> NCBIGene:5594 (MAPK1/ERK2, n_sources=2, 28 PMIDs incl. PMID:18200035, 18808443, 20071162). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4); HGNC REST API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ECO 2026-07-10); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (verified via identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "organism": "human",
   "cell_line": "MPNST",
-  "assay": "time-course Western blotting (1-24 hours) for phospho-ERK and phospho-MEK (KU-70 loading control)"
+  "assay": "time-course Western blotting (1-24 hours) for phospho-ERK and phospho-MEK (KU-70 loading control)",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000854"
 }

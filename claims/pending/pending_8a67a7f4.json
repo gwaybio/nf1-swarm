@@ -15,7 +15,68 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01112",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01111",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020563",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_M823",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "knowledge_level": "observation",
@@ -25,10 +86,16 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "independence_flags": [],
-  "notes": "Full text read from PMC3267321 HTML (NIHMS349129 author manuscript; Mol Cancer Ther 2008 Apr;7(4):890-896; PubMed title spells out 'mitogen-activated protein kinase' whereas PMC manuscript title uses 'MAPK'). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18413802. Results (Characterization of STS cell lines for Ras activation, B-Raf, and C-Raf Expression; data not shown). Negative result confirming sorafenib acts downstream of GTP-Ras rather than inhibiting Ras activation directly. Note paper calls the pull-down assay 'this kinase assay' in the sentence. cell_line left null as statement covers the 4-line sarcoma panel.",
+  "notes": "Full text read from PMC3267321 HTML (NIHMS349129 author manuscript; Mol Cancer Ther 2008 Apr;7(4):890-896; PubMed title spells out 'mitogen-activated protein kinase' whereas PMC manuscript title uses 'MAPK'). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18413802. Results (Characterization of STS cell lines for Ras activation, B-Raf, and C-Raf Expression; data not shown). Negative result confirming sorafenib acts downstream of GTP-Ras rather than inhibiting Ras activation directly. Note paper calls the pull-down assay 'this kinase assay' in the sentence. cell_line left null as statement covers the 4-line sarcoma panel. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7 — negative cell-free pull-down result showing 100 nM sorafenib does not directly affect pan-Ras GTP-Ras activation across a 4-line panel [data not shown]; pan-Ras spans HRAS/KRAS/NRAS with no single Protein CURIE and GO:0007265 includes downstream Ras signaling). Entities: CHEBI:50924 (sorafenib), HRAS/KRAS/NRAS (NCBIGene:3265/3845/4893, UniProtKB:P01112/P01116/P01111), GO:0007265 (Ras protein signal transduction), MONDO:0017827 (MPNST), MONDO:0020563 (dedifferentiated liposarcoma), CVCL_8916 (ST88-14), CVCL_M823 (LPS141 / LS141). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id omitted (no exact OBI term for GST-Raf1-RBD pull-down assay); evidence_type ECO:0000181 verified. RTX-KG2c check: 0 edges for CHEBI:50924 -> GO:0007265. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4); HGNC REST API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ECO 2026-07-10); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (verified via identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "organism": "human",
-  "assay": "GST-Raf1-RBD pull-down Ras activation assay (EZ-Detect)"
+  "assay": "GST-Raf1-RBD pull-down Ras activation assay (EZ-Detect)",
+  "organism_id": "NCBITaxon:9606"
 }

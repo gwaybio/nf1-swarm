@@ -15,7 +15,53 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P15056",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020563",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_M823",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "knowledge_level": "observation",
@@ -25,11 +71,19 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "independence_flags": [],
-  "notes": "Full text read from PMC3267321 HTML (NIHMS349129 author manuscript; Mol Cancer Ther 2008 Apr;7(4):890-896; PubMed title spells out 'mitogen-activated protein kinase' whereas PMC manuscript title uses 'MAPK'). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18413802. Results (Characterization of STS cell lines for Ras activation, B-Raf, and C-Raf Expression; Fig. 1B). DDLS appeared to express the highest levels of B-Raf. Split per MPNST cell line (ST8814 vs MPNST) per DESIGN.md A5.",
+  "notes": "Full text read from PMC3267321 HTML (NIHMS349129 author manuscript; Mol Cancer Ther 2008 Apr;7(4):890-896; PubMed title spells out 'mitogen-activated protein kinase' whereas PMC manuscript title uses 'MAPK'). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:18413802. Results (Characterization of STS cell lines for Ras activation, B-Raf, and C-Raf Expression; Fig. 1B). DDLS appeared to express the highest levels of B-Raf. Split per MPNST cell line (ST8814 vs MPNST) per DESIGN.md A5. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7 — baseline B-Raf protein expression by Western blotting across sarcoma cell lines; no Biolink predicate in edge_constraints.yaml v2.2). Entities: BRAF (NCBIGene:673, HGNC:1097, UniProtKB:P15056), GO:0007265 (Ras protein signal transduction), NF1 (NCBIGene:4763), MONDO:0018975 (NF1), MONDO:0017827 (MPNST), MONDO:0020563 (dedifferentiated liposarcoma), CVCL_8916 (ST88-14), CVCL_M823 (LPS141 / LS141). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8916 (ST88-14), assay_id=OBI:0000854 (western blot assay); evidence_type ECO:0000178 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4); HGNC REST API (accessed 2026-12-13); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ECO 2026-07-10); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (verified via identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "organism": "human",
   "cell_line": "ST8814",
-  "assay": "Western blotting for B-Raf (KU-70 loading control)"
+  "assay": "Western blotting for B-Raf (KU-70 loading control)",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0000854"
 }
