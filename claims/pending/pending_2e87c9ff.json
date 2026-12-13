@@ -17,20 +17,42 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5155",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Consortium pooled exclusion-mapping analysis combining pairwise NF1 linkage data from previously published reports (Lepage 1981; Spence 1983 PMID:6417334; Dunn 1985 PMID:3931478; Huson 1986 PMID:3081725; Dietz 1986 PMID:3096816; Spence 1986 PMID:3105393; Seizinger 1986 PMID:3105395; Darby 1986 PMID:2882715) and companion J Med Genet 1987 Sep;24(9) consortium papers (Ferrell PMID:3118028; Mathew PMID:3118029; Kittur PMID:3118030; Spence PMID:3118031; Seizinger PMID:3118032; Pericak-Vance PMID:3118033; Diehl PMID:3118034; Upadhyaya PMID:3118035; Barker PMID:2889831); not independent of those individual linkage cohorts."
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "pooled two-point genetic linkage analysis (EXCLUDE)",
   "source_quote": "22.37 D22S9 1 0.10 -3.59 22q11 8.09 16.18 19 22.37 IGLV 1 0.10 -4.13 22q11.1->q11.2 9.31 18.62 7 22.52 D22S1 1 0.10 -1.97 22q11.2->q13 4.44 8.88 19, 22 22.59 SIS 1 0.10 -3.73 22q12.3->q13.1 8.41 16.81 15, 19, 20",
-  "notes": "Full text read directly from 6 scanned page PNGs embedded on PMC article page (PMC1050253, J Med Genet 1987 Sep;24(9):515-520, jmedgene00083-0003.png through jmedgene00083-0008.png; PMC XML is publisher-restricted scanned-article abstract-only, Europe PMC fullTextXML returned HTTP 500, Europe PMC PDF returned HTTP 403, and no local PDF exists in literature/paywalled_pdfs/). Erratum check on PubMed XML (efetch db=pubmed&id=3118026&retmode=xml, 2026-12-13): 0 CommentsCorrections / no ErratumIn. Flagged for Archie verification of verbatim quotes and Table 1/3/4 numerical transcriptions against scanned PMC1050253 PNGs. Table 1 (p. 518), chromosome 22 block. SIS (PDGFB, 22q12.3-q13.1) pools Refs 15 (Seizinger 1986 PMID:3105395), 19 (Seizinger 1987 PMID:3118032), and 20 (Mathew 1987 PMID:3118029); D22S1 pools Refs 19 and 22 (LOD = -1.97). Together with D22S9 and IGLV, chromosome 22 is 100% excluded for VRNF/NF1 (Table 4; 0.00% posterior probability in Table 3)."
+  "notes": "Full text read directly from 6 scanned page PNGs embedded on PMC article page (PMC1050253, J Med Genet 1987 Sep;24(9):515-520, jmedgene00083-0003.png through jmedgene00083-0008.png; PMC XML is publisher-restricted scanned-article abstract-only, Europe PMC fullTextXML returned HTTP 500, Europe PMC PDF returned HTTP 403, and no local PDF exists in literature/paywalled_pdfs/). Erratum check on PubMed XML (efetch db=pubmed&id=3118026&retmode=xml, 2026-12-13): 0 CommentsCorrections / no ErratumIn. Flagged for Archie verification of verbatim quotes and Table 1/3/4 numerical transcriptions against scanned PMC1050253 PNGs. Table 1 (p. 518), chromosome 22 block. SIS (PDGFB, 22q12.3-q13.1) pools Refs 15 (Seizinger 1986 PMID:3105395), 19 (Seizinger 1987 PMID:3118032), and 20 (Mathew 1987 PMID:3118029); D22S1 pools Refs 19 and 22 (LOD = -1.97). Together with D22S9 and IGLV, chromosome 22 is 100% excluded for VRNF/NF1 (Table 4; 0.00% posterior probability in Table 3). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null, bel_notation: null per DESIGN.md A7 -- pooled two-point chromosomal linkage exclusion at theta=0.10 [LOD=-3.73 across 3 studies] between NF1 and the chromosome 22q oncogene locus SIS [PDGFB]; tests genomic co-localization rather than biological gene-disease association, so GENE_ASSOCIATED_WITH_CONDITION with result_polarity=negative does not fit cleanly). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1, HGNC:7765, 17q11.2), NCBIGene:5155 (PDGFB, platelet derived growth factor subunit B, HGNC:8800, prev_symbol SIS, 22q13.1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (no OBI term covers pooled two-point genetic linkage analysis / EXCLUDE); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB check: 0 direct edges for NCBIGene:5155 -> MONDO:0018975, DOID:0111253, or NCBIGene:4763; NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (RTX-KG2c indexes NF1 disease under equivalent CURIE DOID:0111253, where NCBIGene:4763 -> DOID:0111253 has 13 edges across 72 unique PMIDs; PMID:3118026 not cited). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0, Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (2026-12-13); EBI OLS4 (MONDO 2026-12-01, ECO 2026-07-10, OBI 2026-11-03, NCBITaxon 2026-11-09); NCBI Taxonomy & OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB."
 }

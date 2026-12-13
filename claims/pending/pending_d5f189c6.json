@@ -17,20 +17,37 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Consortium pooled exclusion-mapping analysis combining pairwise NF1 linkage data from previously published reports (Lepage 1981; Spence 1983 PMID:6417334; Dunn 1985 PMID:3931478; Huson 1986 PMID:3081725; Dietz 1986 PMID:3096816; Spence 1986 PMID:3105393; Seizinger 1986 PMID:3105395; Darby 1986 PMID:2882715) and companion J Med Genet 1987 Sep;24(9) consortium papers (Ferrell PMID:3118028; Mathew PMID:3118029; Kittur PMID:3118030; Spence PMID:3118031; Seizinger PMID:3118032; Pericak-Vance PMID:3118033; Diehl PMID:3118034; Upadhyaya PMID:3118035; Barker PMID:2889831); not independent of those individual linkage cohorts."
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "autosomal genetic linkage exclusion mapping (EXCLUDE)",
   "source_quote": "TABLE 3 Results from programme EXCLUDE, indicating the most likely location of the VRNF gene. Chromosome No Length (cM) No of loci Relative probability of locus location (%) Maximum probability (%) Maximum likelihood 1 250 10 8.67 2.64 1.27 2 225 3 7.80 10.55 1.00 3 200 5 6.93 4.71 1.00 4 180 11 6.24 0.00 0.99 5 180 1 6.24 29.66 1.95 6 170 5 5.89 0.00 0.94 7 160 5 5.55 0.90 0.99 8 150 3 5.20 0.95 0.95 9 150 5 5.20 0.31 0.98 11 140 11 4.85 0.00 0.90 12 140 4 4.85 0.05 0.93 13 100 2 3.47 0.99 0.65 14 100 3 3.47 0.88 0.59 15 100 2 3.47 1.29 0.76 16 90 4 3.12 0.00 0.87 17 80 4 2.77 20.04 6.88 19 70 4 2.43 0.00 0.73 20 70 3 2.43 0.00 0.74 21 50 1 1.73 3.38 0.90 22 50 4 1.73 0.00 0.07",
-  "notes": "Full text read directly from 6 scanned page PNGs embedded on PMC article page (PMC1050253, J Med Genet 1987 Sep;24(9):515-520, jmedgene00083-0003.png through jmedgene00083-0008.png; PMC XML is publisher-restricted scanned-article abstract-only, Europe PMC fullTextXML returned HTTP 500, Europe PMC PDF returned HTTP 403, and no local PDF exists in literature/paywalled_pdfs/). Erratum check on PubMed XML (efetch db=pubmed&id=3118026&retmode=xml, 2026-12-13): 0 CommentsCorrections / no ErratumIn. Flagged for Archie verification of verbatim quotes and Table 1/3/4 numerical transcriptions against scanned PMC1050253 PNGs. Table 3 (p. 519). Chromosomes 10 and 18 had no regionally localized markers and are omitted from Table 3 (the 20 listed chromosomes sum to 76.35% posterior probability, with the remainder on unmapped chromosomes 10 and 18). Relative probability of locus location (%) represents the prior probability proportional to chromosome genetic length (cM / 2,885 cM)."
+  "notes": "Full text read directly from 6 scanned page PNGs embedded on PMC article page (PMC1050253, J Med Genet 1987 Sep;24(9):515-520, jmedgene00083-0003.png through jmedgene00083-0008.png; PMC XML is publisher-restricted scanned-article abstract-only, Europe PMC fullTextXML returned HTTP 500, Europe PMC PDF returned HTTP 403, and no local PDF exists in literature/paywalled_pdfs/). Erratum check on PubMed XML (efetch db=pubmed&id=3118026&retmode=xml, 2026-12-13): 0 CommentsCorrections / no ErratumIn. Flagged for Archie verification of verbatim quotes and Table 1/3/4 numerical transcriptions against scanned PMC1050253 PNGs. Table 3 (p. 519). Chromosomes 10 and 18 had no regionally localized markers and are omitted from Table 3 (the 20 listed chromosomes sum to 76.35% posterior probability, with the remainder on unmapped chromosomes 10 and 18). Relative probability of locus location (%) represents the prior probability proportional to chromosome genetic length (cM / 2,885 cM). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null, bel_notation: null per DESIGN.md A7 -- quantitative EXCLUDE positional likelihood and posterior probability summary across 20 mapped autosomes [chr 17 max likelihood 6.88 / 20.04% max probability; chr 5 posterior probability 29.66% / max likelihood 1.95; chrs 4, 6, 11, 16, 19, 20, 22 at 0.00%]; no Biolink predicate in edge_constraints.yaml v2.2 encodes chromosome-level likelihood distributions). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1, neurofibromin 1, HGNC:7765, 17q11.2). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (no OBI term covers autosomal genetic linkage exclusion mapping / EXCLUDE); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB check: NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (RTX-KG2c indexes NF1 disease under equivalent CURIE DOID:0111253, where NCBIGene:4763 -> DOID:0111253 has 13 edges across 72 unique PMIDs; PMID:3118026 not cited). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0, Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (2026-12-13); EBI OLS4 (MONDO 2026-12-01, ECO 2026-07-10, OBI 2026-11-03, NCBITaxon 2026-11-09); NCBI Taxonomy & OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB."
 }
