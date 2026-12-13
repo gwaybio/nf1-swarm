@@ -15,7 +15,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0004918",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +58,6 @@
   "organism": "human",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "retrospective clinical cohort analysis",
-  "notes": "Full text read from PMC XML (PMC2526168; Tabone-Eglinger S et al., Sarcoma 2008:849156, Epub 2008-08-28; DOI:10.1155/2008/849156). PubMed XML erratum check on PMID:18769552: no ErratumIn or CommentsCorrections found. Results paragraph 1 and Table 1 (n = 52 MPNST patients treated at Institut Gustave Roussy, 1985-2005; overall mean age 23 ± 15 years; 30 males, 22 females; 26 NF1 [9 familial, 17 sporadic] and 26 non-NF1)."
+  "notes": "Full text read from PMC XML (PMC2526168; Tabone-Eglinger S et al., Sarcoma 2008:849156, Epub 2008-08-28; DOI:10.1155/2008/849156). PubMed XML erratum check on PMID:18769552: no ErratumIn or CommentsCorrections found. Results paragraph 1 and Table 1 (n = 52 MPNST patients treated at Institut Gustave Roussy, 1985-2005; overall mean age 23 ± 15 years; 30 males, 22 females; 26 NF1 [9 familial, 17 sporadic] and 26 non-NF1). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- comparative clinical cohort observation of earlier MPNST age at diagnosis in NF1 (19 +/- 9 yr) vs non-NF1 (27 +/- 18 yr; P = 0.04); no Biolink predicate in edge_constraints.yaml v2.2 encodes comparative age-of-onset difference. Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor), EFO:0004918 (age at diagnosis; EFO fallback, absent from HPO). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left unset (tumor identity belongs to MONDO); assay_id left unset (no matching OBI term for retrospective clinical cohort analysis); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB: MONDO:0018975 -> MONDO:0017827 has 0 edges (OMIM:162200 -> MONDO:0017827 has 10 edges incl. biolink:causes [2 sources, 4 PMIDs] and biolink:coexists_with; NCBIGene:4763 -> MONDO:0017827 has 11 edges; PMID:18769552 not cited). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB Swiss-Prot; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }

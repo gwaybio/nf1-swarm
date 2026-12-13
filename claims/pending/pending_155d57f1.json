@@ -15,7 +15,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +53,7 @@
   "organism": "human",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "chromogenic in situ hybridization (CISH) and fluorescence in situ hybridization (FISH) with LSI EGFR/CEP7 probes",
-  "notes": "Full text read from PMC XML (PMC2526168; Tabone-Eglinger S et al., Sarcoma 2008:849156, Epub 2008-08-28; DOI:10.1155/2008/849156). PubMed XML erratum check on PMID:18769552: no ErratumIn or CommentsCorrections found. Results paragraph 5 and Methods 2.3-2.4 (amplification defined as average EGFR/CEP7 ratio >= 2 per nucleus). INTERNAL PAPER SAMPLE-COUNT DISCREPANCY (flagged for Archie): Methods 2.1, 2.3, Results ('eight MPNST samples ... homogeneous (n = 2) or heterogeneous (n = 6)'), and Discussion all report 8 samples, yet 10 patient IDs (R72, R74, R78, R84, R85, R86, R92, R94, R111, R116) are listed in parentheses in Results. Strength 2 due to small sample size (n = 8)."
+  "notes": "Full text read from PMC XML (PMC2526168; Tabone-Eglinger S et al., Sarcoma 2008:849156, Epub 2008-08-28; DOI:10.1155/2008/849156). PubMed XML erratum check on PMID:18769552: no ErratumIn or CommentsCorrections found. Results paragraph 5 and Methods 2.3-2.4 (amplification defined as average EGFR/CEP7 ratio >= 2 per nucleus). INTERNAL PAPER SAMPLE-COUNT DISCREPANCY (flagged for Archie): Methods 2.1, 2.3, Results ('eight MPNST samples ... homogeneous (n = 2) or heterogeneous (n = 6)'), and Discussion all report 8 samples, yet 10 patient IDs (R72, R74, R78, R84, R85, R86, R92, R94, R111, R116) are listed in parentheses in Results. Strength 2 due to small sample size (n = 8). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- negative CISH/FISH focal EGFR gene locus amplification screen in a small subset (reported n = 8) of EGFR-expressing MPNSTs; kept claim-only rather than result_polarity=negative on NCBIGene:1956 GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 to avoid falsely contradicting positive gene-level EGFR-MPNST copy-number/association evidence (e.g. C6974; parallel to C6979). Entities (HAS_OBJECT): NCBIGene:1956 (EGFR, HGNC:3236), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left unset (tumor identity belongs to MONDO); assay_id=OBI:0001686 (in-situ hybridization assay, covering both CISH and FISH); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB: NCBIGene:1956 -> MONDO:0017827 has 1 biolink:gene_associated_with_condition edge (2 sources, 20 PMIDs; PMID:18769552 not cited). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB Swiss-Prot; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001686"
 }

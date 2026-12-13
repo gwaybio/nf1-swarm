@@ -15,7 +15,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4288",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +66,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +78,7 @@
   "organism": "human",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "serial-section immunohistochemistry (anti-EGFR 31G7, anti-Ki-67 Mib1, anti-p53 DO-7)",
-  "notes": "Full text read from PMC XML (PMC2526168; Tabone-Eglinger S et al., Sarcoma 2008:849156, Epub 2008-08-28; DOI:10.1155/2008/849156). PubMed XML erratum check on PMID:18769552: no ErratumIn or CommentsCorrections found. Results paragraph 3 and Figure 2(a)-(b). Strength 2 assigned due to small serial-section subgroup size (n = 4)."
+  "notes": "Full text read from PMC XML (PMC2526168; Tabone-Eglinger S et al., Sarcoma 2008:849156, Epub 2008-08-28; DOI:10.1155/2008/849156). PubMed XML erratum check on PMID:18769552: no ErratumIn or CommentsCorrections found. Results paragraph 3 and Figure 2(a)-(b). Strength 2 assigned due to small serial-section subgroup size (n = 4). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- intratumoral histopathologic co-localization of EGFR-positive cells with high-grade proliferative Ki-67-positive (4/4) and p53-positive (2/4) tumor regions on serial IHC sections; no Biolink predicate in edge_constraints.yaml v2.2 encodes spatial IHC co-localization. Entities (HAS_OBJECT): UniProtKB:P00533 (EGFR protein), NCBIGene:1956 (EGFR, HGNC:3236), UniProtKB:P46013 (Ki-67 protein), NCBIGene:4288 (MKI67, HGNC:7107), UniProtKB:P04637 (p53 protein), NCBIGene:7157 (TP53, HGNC:11998), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left unset (tumor identity belongs to MONDO); assay_id=OBI:0001986 (immunohistochemistry); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB: NCBIGene:1956 -> MONDO:0017827 (1 biolink:gene_associated_with_condition edge, 2 sources, 20 PMIDs), NCBIGene:7157 -> MONDO:0017827 (2 edges: biolink:gene_associated_with_condition [2 sources, 20 PMIDs] & biolink:related_to [2 sources, 15 PMIDs]), NCBIGene:4288 -> MONDO:0017827 (0 edges); PMID:18769552 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB Swiss-Prot; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }
