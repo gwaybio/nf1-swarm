@@ -13,14 +13,36 @@
   "source_date": "2010-01-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC2818769 (NIHMS166306 author manuscript; Cancer Cell 2010 Jan 19;17(1):98-110; DOI:10.1016/j.ccr.2009.12.020; PubMed PubDate 2010-01-19). PubMed XML erratum check on 2026-12-13: 0 CommentsCorrections / no ErratumIn on PMID:20129251. Results (Functional Annotation of Subtypes -> Mesenchymal) and Table 3 (601-gene exon sequencing across n=116 core GBMs; NF1 mutations: Mesenchymal 14/38 [37%, bolded as FWER-adjusted two-sided Fisher's exact test p<0.1], Neural 3/19 [16%], Proneural 2/37 [5%], Classical 1/22 [5%], total 20/116 [17.2%]). Combined with 17q11.2 deletions, 53% of Mesenchymal samples harbor NF1 abnormalities. Note: TCGA 2008 corrigendum (PMID:23389443) retracted ERBB2 mutations from WGA DNA while explicitly confirming the validity of recurrent somatic NF1 mutations in unamplified DNA. Conservative strength 3 for TCGA cohort overlapping TCGA 2008 (PMID:18772890).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000459",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC2818769 (NIHMS166306 author manuscript; Cancer Cell 2010 Jan 19;17(1):98-110; DOI:10.1016/j.ccr.2009.12.020; PubMed PubDate 2010-01-19). PubMed XML erratum check on 2026-12-13: 0 CommentsCorrections / no ErratumIn on PMID:20129251. Results (Functional Annotation of Subtypes -> Mesenchymal) and Table 3 (601-gene exon sequencing across n=116 core GBMs; NF1 mutations: Mesenchymal 14/38 [37%, bolded as FWER-adjusted two-sided Fisher's exact test p<0.1], Neural 3/19 [16%], Proneural 2/37 [5%], Classical 1/22 [5%], total 20/116 [17.2%]). Combined with 17q11.2 deletions, 53% of Mesenchymal samples harbor NF1 abnormalities. Note: TCGA 2008 corrigendum (PMID:23389443) retracted ERBB2 mutations from WGA DNA while explicitly confirming the validity of recurrent somatic NF1 mutations in unamplified DNA. Conservative strength 3 for TCGA cohort overlapping TCGA 2008 (PMID:18772890). | Grounded by Otto on 2026-12-13: triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0000459 (mesenchymal glioblastoma) for validated somatic NF1 mutations (14/38 [37%] in Mesenchymal subtype; 53% combined NF1 mutation/deletion abnormalities; 20/116 [17%] across all core GBMs); MONDO:0018177 (glioblastoma) included in related_nodes (HAS_OBJECT) for overall cohort prevalence. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=null (composite 601-gene exon DNA sequencing integrated with DNA copy number microarray; no single OBI term, matching C3217/C3220), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0000459 exists (1 edge: biolink:gene_associated_with_condition [infores:ncit+infores:rtx-kg2, 0 PMIDs]); NCBIGene:4763 -> MONDO:0018177 exists (9 edges: 7 biolink:gene_associated_with_condition [4 infores:diseases, 1 infores:ncit, 2 infores:disgenet] and 2 biolink:related_to [infores:semmeddb, infores:reactome]; PMID:20129251 not listed among RTX-KG2c PMIDs). Sources: SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "cohort_overlap: 73 of the 116 sequenced TCGA glioblastoma core tumors were previously reported in TCGA Research Network 2008 (PMID:18772890)"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mesenchymal glioblastoma",
+    "object_id": "MONDO:0000459"
+  },
   "source_quote": "NF1 mutations were found in 20 samples, 14 of which were classified as Mesenchymal, adding up to 53% of samples with NF1 abnormalities in this class.",
   "bel_notation": null,
   "curation_history": [
@@ -28,11 +50,18 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "tissue": "brain",
-  "assay": "exon DNA sequencing of 601 genes (validated by orthogonal technique) integrated with DNA copy number microarray"
+  "assay": "exon DNA sequencing of 601 genes (validated by orthogonal technique) integrated with DNA copy number microarray",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955"
 }
