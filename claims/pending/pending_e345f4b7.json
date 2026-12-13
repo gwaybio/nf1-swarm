@@ -8,7 +8,23 @@
   "source_date": "2026-08-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000006",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +54,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Analysis of the 145 families with an even number of offspring revealed a transmission ratio of 58.8%, which remained significantly higher than the expected 50% (exact binomial test, p = 9.3 × 10⁻⁴; Figure 1C, Table 1, Supplementary Table 2).",
-  "notes": "Full text read from the peer-reviewed accepted manuscript (Elsevier Journal Pre-proof, accepted 2026-08-04, DOI:10.1016/j.gim.2026.102682; publisher gimjournal.org returned HTTP 403 Cloudflare challenge, not bypassed) openly deposited in the University of Oxford Research Archive (ORA, CC-BY 4.0, https://ora.ox.ac.uk/objects/uuid:b6e7d7f6-df4f-49cf-98d2-af743bfb60ff/files/r8623j1556); numbers cross-checked against PubMed XML abstract (PMID:42583752; 0 CommentsCorrections / no ErratumIn). Results (p. 9) and Table 1 (even-offspring families: n=145 families, 214 affected of 364 total offspring = 58.8%, 95% CI 53.5%-63.9%, two-tailed exact binomial p = 9.34E-04, post-hoc power = 0.92). Sensitivity analysis confirming odd-sibship structure did not drive the observed TRD."
+  "notes": "Full text read from the peer-reviewed accepted manuscript (Elsevier Journal Pre-proof, accepted 2026-08-04, DOI:10.1016/j.gim.2026.102682; publisher gimjournal.org returned HTTP 403 Cloudflare challenge, not bypassed) openly deposited in the University of Oxford Research Archive (ORA, CC-BY 4.0, https://ora.ox.ac.uk/objects/uuid:b6e7d7f6-df4f-49cf-98d2-af743bfb60ff/files/r8623j1556); numbers cross-checked against PubMed XML abstract (PMID:42583752; 0 CommentsCorrections / no ErratumIn). Results (p. 9) and Table 1 (even-offspring families: n=145 families, 214 affected of 364 total offspring = 58.8%, 95% CI 53.5%-63.9%, two-tailed exact binomial p = 9.34E-04, post-hoc power = 0.92). Sensitivity analysis confirming odd-sibship structure did not drive the observed TRD. | Grounded by Otto (2026-12-13): claim-only (semantic_triple=null per DESIGN.md A7 — sensitivity analysis in families with an even number of offspring showing persistent NF1 transmission ratio distortion [58.8%, p = 9.3 x 10^-4] above the 50% Mendelian expectation; no Biolink predicate in edge_constraints.yaml v2.2 captures transmission ratio distortion). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease); NCBIGene:4763 (NF1 / HGNC:7765, canonical SRI NN biolink:Gene, grounding familial NF1 variant-allele transmission); HP:0000006 (Autosomal dominant inheritance, verified non-obsolete in EBI OLS4 HP 2026-12-09 and repo CURIE registry, unnormalized in SRI NN, grounding the 50% Mendelian expectation tested against). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no OBI term for retrospective clinical pedigree segregation analysis in OBI 2026-11-03); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB check (2026-12-13): NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (RTX-KG2c indexes NF1 disease under equivalent clique CURIEs DOID:0111253 and OMIM:162200, each with 13 edges across 72 unique PMIDs from NCBIGene:4763; get_nf1_edges() returned 1531 edges with 0 citing PMID:42583752). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (HGNC:7765 Approved, entrez_id 4763, date_modified 2023-01-20); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }

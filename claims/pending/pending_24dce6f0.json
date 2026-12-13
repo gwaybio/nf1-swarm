@@ -8,7 +8,23 @@
   "source_date": "2026-08-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000006",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +54,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Families with female transmitters (n = 203) showed a stronger bias, with 262 of 417 offspring affected (62.8%; exact binomial test, p = 1.8 × 10⁻⁷), whereas male transmitters (n = 119) produced 166 of 284 affected offspring (58.5%; p = 5.2 × 10⁻³).",
-  "notes": "Full text read from the peer-reviewed accepted manuscript (Elsevier Journal Pre-proof, accepted 2026-08-04, DOI:10.1016/j.gim.2026.102682; publisher gimjournal.org returned HTTP 403 Cloudflare challenge, not bypassed) openly deposited in the University of Oxford Research Archive (ORA, CC-BY 4.0, https://ora.ox.ac.uk/objects/uuid:b6e7d7f6-df4f-49cf-98d2-af743bfb60ff/files/r8623j1556); numbers cross-checked against PubMed XML abstract (PMID:42583752; 0 CommentsCorrections / no ErratumIn). Results (pp. 8-9) and Table 1 (male transmitters only: n=119 families [37% of 322 families], 166/284 affected = 58.5%, 95% CI 52.5%-64.2%, two-tailed exact binomial p = 5.20E-03, post-hoc power = 0.82). Split from paired female-transmitter sentence per DESIGN.md A5 (one context per claim)."
+  "notes": "Full text read from the peer-reviewed accepted manuscript (Elsevier Journal Pre-proof, accepted 2026-08-04, DOI:10.1016/j.gim.2026.102682; publisher gimjournal.org returned HTTP 403 Cloudflare challenge, not bypassed) openly deposited in the University of Oxford Research Archive (ORA, CC-BY 4.0, https://ora.ox.ac.uk/objects/uuid:b6e7d7f6-df4f-49cf-98d2-af743bfb60ff/files/r8623j1556); numbers cross-checked against PubMed XML abstract (PMID:42583752; 0 CommentsCorrections / no ErratumIn). Results (pp. 8-9) and Table 1 (male transmitters only: n=119 families [37% of 322 families], 166/284 affected = 58.5%, 95% CI 52.5%-64.2%, two-tailed exact binomial p = 5.20E-03, post-hoc power = 0.82). Split from paired female-transmitter sentence per DESIGN.md A5 (one context per claim). | Grounded by Otto (2026-12-13): claim-only (semantic_triple=null per DESIGN.md A7 — paternal-transmitter familial NF1 transmission ratio distortion [166/284 = 58.5%, p = 5.2 x 10^-3] exceeding the 50% Mendelian expectation; no Biolink predicate in edge_constraints.yaml v2.2 captures segregation/transmission ratio distortion). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, canonical SRI NN biolink:Disease); NCBIGene:4763 (NF1 / HGNC:7765, canonical SRI NN biolink:Gene, grounding familial NF1 variant-allele transmission); HP:0000006 (Autosomal dominant inheritance, verified non-obsolete in EBI OLS4 HP 2026-12-09 and repo CURIE registry, unnormalized in SRI NN, grounding the 50% Mendelian expectation tested against). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no OBI term for retrospective clinical pedigree segregation analysis in OBI 2026-11-03); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB check (2026-12-13): NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (RTX-KG2c indexes NF1 disease under equivalent clique CURIEs DOID:0111253 and OMIM:162200, each with 13 edges across 72 unique PMIDs from NCBIGene:4763; get_nf1_edges() returned 1531 edges with 0 citing PMID:42583752). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (HGNC:7765 Approved, entrez_id 4763, date_modified 2023-01-20); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }
