@@ -11,10 +11,17 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
+import urllib.request
 from collections import Counter
 from pathlib import Path
+
+PMC_IDCONV_URL = (
+    "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/"
+    "?tool=nf1-swarm&email=nf1-swarm@example.org&format=json&ids="
+)
 
 
 def find_repo_root(start: Path | None = None) -> Path:
@@ -78,20 +85,104 @@ def load_processed_papers(repo_root: Path) -> list[dict]:
                 {
                     "key": key,
                     "source_pmid": claim.get("source_pmid"),
+                    "bare_pmid": bare_pmid if bare_pmid.isdigit() else "",
                     "source_doi": claim.get("source_doi"),
                     "author": author_map.get(bare_pmid, ""),
                     "year": year,
                     "has_accepted": False,
                     "claim_count": 0,
+                    "notes_has_pmc": False,
                 },
             )
             rec["claim_count"] += 1
             if folder == "accepted":
                 rec["has_accepted"] = True
+            if re.search(r"\bPMC\d+\b", str(claim.get("notes") or "")):
+                rec["notes_has_pmc"] = True
             if year is not None and (rec["year"] is None or year < rec["year"]):
                 rec["year"] = year
 
     return sorted(papers.values(), key=lambda r: (r["year"] or 9999, r["key"]))
+
+
+def resolve_paper_access(
+    papers: list[dict],
+    cache_path: Path,
+    *,
+    fetch_missing: bool = True,
+) -> list[dict]:
+    """Attach `access_status` ('open_access' or 'paywalled') to each processed paper.
+
+    Uses a lightweight committed CSV cache (`literature/paper_access.csv`) backed by
+    NCBI's official PMC ID Converter API (batched 150 PMIDs/request) for any newly
+    processed PMIDs not yet cached. Gracefully falls back to claim notes if offline.
+    """
+    cache: dict[str, tuple[str, str]] = {}
+    if cache_path.is_file():
+        with cache_path.open("r", encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                pmid = (row.get("pmid") or "").strip()
+                status = (row.get("access_status") or "").strip()
+                pmcid = (row.get("pmcid") or "").strip()
+                if pmid and status in ("open_access", "paywalled"):
+                    cache[pmid] = (status, pmcid)
+
+    missing_pmids = sorted(
+        {
+            p["bare_pmid"]
+            for p in papers
+            if p.get("bare_pmid") and p["bare_pmid"] not in cache
+        }
+    )
+
+    updated = False
+    if fetch_missing and missing_pmids:
+        for i in range(0, len(missing_pmids), 150):
+            batch = missing_pmids[i : i + 150]
+            try:
+                req = urllib.request.Request(
+                    PMC_IDCONV_URL + ",".join(batch),
+                    headers={"User-Agent": "nf1-swarm/1.0"},
+                )
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                seen_in_batch: set[str] = set()
+                for rec in payload.get("records", []):
+                    p_id = str(rec.get("pmid") or rec.get("requested-id") or "").strip()
+                    pmcid = str(rec.get("pmcid") or "").strip()
+                    if p_id:
+                        seen_in_batch.add(p_id)
+                        status = "open_access" if pmcid else "paywalled"
+                        cache[p_id] = (status, pmcid)
+                        updated = True
+                for p_id in batch:
+                    if p_id not in seen_in_batch:
+                        cache[p_id] = ("paywalled", "")
+                        updated = True
+            except Exception:
+                # Offline or transient NCBI error: leave uncached for fallback below
+                break
+
+    if updated:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        with cache_path.open("w", encoding="utf-8", newline="") as fh:
+            writer = csv.writer(fh, lineterminator="\n")
+            writer.writerow(["pmid", "access_status", "pmcid"])
+            for pmid in sorted(cache, key=lambda x: int(x) if x.isdigit() else 0):
+                status, pmcid = cache[pmid]
+                writer.writerow([pmid, status, pmcid])
+
+    enriched: list[dict] = []
+    for p in papers:
+        rec = dict(p)
+        bp = rec.get("bare_pmid") or ""
+        if bp in cache:
+            rec["access_status"], rec["pmcid"] = cache[bp]
+        else:
+            rec["access_status"] = "open_access" if rec.get("notes_has_pmc") else "paywalled"
+            rec["pmcid"] = ""
+        enriched.append(rec)
+    return enriched
 
 
 def plot_papers_by_year_cdf(
@@ -282,6 +373,154 @@ def plot_papers_by_year_cdf(
     }
 
 
+def plot_access_by_year_stacked(
+    papers: list[dict],
+    output_path: Path,
+    *,
+    bin_years: int = 5,
+    title: str = "Processed NF1 Papers by Publication Era and Access Type",
+) -> dict:
+    """Plot a stacked bar chart of processed papers (Open Access vs Paywalled) by 5-year bin.
+
+    Plots ONLY papers already processed in `claims/` (no unprocessed queue items).
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    dated = [p for p in papers if p.get("year") is not None]
+    if not dated:
+        raise ValueError("No processed papers with valid publication years found.")
+
+    years = [p["year"] for p in dated]
+    start_bin = (min(years) // bin_years) * bin_years
+    end_bin = (max(years) // bin_years) * bin_years
+    bins = list(range(start_bin, end_bin + 1, bin_years))
+
+    oa_counts = Counter()
+    pay_counts = Counter()
+    for p in dated:
+        b = (p["year"] // bin_years) * bin_years
+        if p.get("access_status") == "open_access":
+            oa_counts[b] += 1
+        else:
+            pay_counts[b] += 1
+
+    oa_vals = np.array([oa_counts.get(b, 0) for b in bins], dtype=int)
+    pay_vals = np.array([pay_counts.get(b, 0) for b in bins], dtype=int)
+    totals = oa_vals + pay_vals
+
+    total_oa = int(oa_vals.sum())
+    total_pay = int(pay_vals.sum())
+    total_all = total_oa + total_pay
+    oa_pct = (100.0 * total_oa / total_all) if total_all else 0.0
+    pay_pct = (100.0 * total_pay / total_all) if total_all else 0.0
+
+    plt.rcParams.update(
+        {
+            "font.family": "DejaVu Sans",
+            "axes.edgecolor": "#cbd5e1",
+            "axes.linewidth": 0.9,
+        }
+    )
+
+    fig, ax = plt.subplots(figsize=(9.5, 4.6), dpi=200)
+    fig.patch.set_facecolor("white")
+    ax.set_facecolor("#fafcff")
+
+    x = np.arange(len(bins))
+    width = 0.78
+
+    # Paywalled on bottom (amber) so it stays clearly visible and grows from baseline;
+    # Open Access (PMC) stacked on top (teal).
+    ax.bar(
+        x,
+        pay_vals,
+        width=width,
+        color="#d97706",
+        edgecolor="white",
+        linewidth=0.6,
+        label=f"Paywalled / Non-PMC (n = {total_pay:,}, {pay_pct:.1f}%)",
+    )
+    ax.bar(
+        x,
+        oa_vals,
+        bottom=pay_vals,
+        width=width,
+        color="#0f766e",
+        edgecolor="white",
+        linewidth=0.6,
+        label=f"Open Access / PMC (n = {total_oa:,}, {oa_pct:.1f}%)",
+    )
+
+    # Annotate non-zero totals above each bar cleanly
+    y_max = int(totals.max()) if len(totals) else 1
+    y_top = max(5, y_max * 1.18)
+    ax.set_ylim(0, y_top)
+    for xi, tot, pv in zip(x, totals, pay_vals):
+        if tot > 0:
+            ax.text(
+                xi,
+                tot + y_top * 0.015,
+                str(tot),
+                ha="center",
+                va="bottom",
+                fontsize=8.2,
+                color="#334155",
+                fontweight="bold",
+            )
+
+    # Mark 2008 NIH Public Access Policy (positioned accurately inside its bin)
+    if start_bin <= 2008 <= end_bin + bin_years - 1:
+        nih_x = (2008 - (start_bin + bin_years / 2.0)) / bin_years
+        ax.axvline(nih_x, color="#64748b", linestyle=":", linewidth=1.2, alpha=0.85)
+        ax.annotate(
+            "NIH Public Access\nPolicy (2008)",
+            xy=(nih_x, y_top * 0.86),
+            xytext=(nih_x - 2.3, y_top * 0.86),
+            fontsize=8.6,
+            color="#334155",
+            ha="right",
+            va="center",
+            bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#cbd5e1", alpha=0.95),
+            arrowprops=dict(arrowstyle="-|>", color="#64748b", lw=0.9, shrinkA=2, shrinkB=2),
+        )
+
+    labels = [f"{b}–{str(b + bin_years - 1)[-2:]}" for b in bins]
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, rotation=40, ha="right", fontsize=8.5, color="#334155")
+    ax.set_xlabel(f"Publication period ({bin_years}-year bins)", fontsize=10.8, fontweight="bold", color="#1e293b", labelpad=6)
+    ax.set_ylabel("Processed papers", fontsize=11, fontweight="bold", color="#1e293b", labelpad=8)
+    ax.set_title(
+        f"{title}\nProcessed corpus only (n = {total_all:,} papers; {min(years)}–{max(years)})",
+        fontsize=12.3,
+        fontweight="bold",
+        color="#0f172a",
+        pad=12,
+    )
+    ax.grid(True, axis="y", linestyle="--", linewidth=0.6, color="#cbd5e1", alpha=0.7)
+    ax.set_axisbelow(True)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.tick_params(axis="y", colors="#334155", labelsize=9.5)
+    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=9.2)
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+    return {
+        "total_papers": total_all,
+        "open_access_papers": total_oa,
+        "paywalled_papers": total_pay,
+        "open_access_pct": round(oa_pct, 1),
+        "paywalled_pct": round(pay_pct, 1),
+        "output_path": str(output_path),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate NF1 literature corpus figures.")
     parser.add_argument(
@@ -296,16 +535,43 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Output PNG path for the papers-by-year CDF (default: literature/papers_by_year_cdf.png).",
     )
+    parser.add_argument(
+        "--access-output",
+        type=Path,
+        default=None,
+        help="Output PNG path for the stacked OA vs paywalled plot (default: literature/papers_by_access_stacked.png).",
+    )
+    parser.add_argument(
+        "--no-fetch",
+        action="store_true",
+        help="Do not query NCBI PMC ID Converter for uncached PMIDs; use cache/notes only.",
+    )
     ns = parser.parse_args(argv)
     repo_root = ns.repo_root.resolve() if ns.repo_root else find_repo_root()
     out_path = ns.output if ns.output else (repo_root / "literature" / "papers_by_year_cdf.png")
+    access_out = (
+        ns.access_output
+        if ns.access_output
+        else (repo_root / "literature" / "papers_by_access_stacked.png")
+    )
+    cache_path = repo_root / "literature" / "paper_access.csv"
 
     papers = load_processed_papers(repo_root)
-    summary = plot_papers_by_year_cdf(papers, output_path=out_path)
+    papers = resolve_paper_access(papers, cache_path=cache_path, fetch_missing=not ns.no_fetch)
+
+    cdf_summary = plot_papers_by_year_cdf(papers, output_path=out_path)
+    access_summary = plot_access_by_year_stacked(papers, output_path=access_out)
+
     print(
-        f"Literature CDF: total={summary['total_papers']} accepted={summary['accepted_papers']} "
-        f"span={summary['oldest_year']}-{summary['newest_year']} ({summary['span_years']}y) "
-        f"median={summary['median_year']} -> {summary['output_path']}"
+        f"Literature CDF: total={cdf_summary['total_papers']} accepted={cdf_summary['accepted_papers']} "
+        f"span={cdf_summary['oldest_year']}-{cdf_summary['newest_year']} ({cdf_summary['span_years']}y) "
+        f"median={cdf_summary['median_year']} -> {cdf_summary['output_path']}"
+    )
+    print(
+        f"Literature Access: total={access_summary['total_papers']} "
+        f"oa={access_summary['open_access_papers']} ({access_summary['open_access_pct']}%) "
+        f"paywalled={access_summary['paywalled_papers']} ({access_summary['paywalled_pct']}%) "
+        f"-> {access_summary['output_path']}"
     )
     return 0
 

@@ -66,3 +66,40 @@ def test_plot_papers_by_year_cdf_writes_valid_png(tmp_path: Path):
     assert summary["oldest_year"] == 1938
     assert summary["newest_year"] == 2020
     assert summary["span_years"] == 82
+
+
+def test_resolve_paper_access_uses_cache_and_fallback(tmp_path: Path):
+    cache = tmp_path / "paper_access.csv"
+    cache.write_text("pmid,access_status,pmcid\n1,open_access,PMC123\n2,paywalled,\n", encoding="utf-8")
+    papers = [
+        {"key": "PMID:1", "bare_pmid": "1", "year": 2010, "notes_has_pmc": False},
+        {"key": "PMID:2", "bare_pmid": "2", "year": 1990, "notes_has_pmc": False},
+        {"key": "PMID:3", "bare_pmid": "3", "year": 2015, "notes_has_pmc": True},
+        {"key": "PMID:4", "bare_pmid": "4", "year": 1988, "notes_has_pmc": False},
+    ]
+    resolved = lp.resolve_paper_access(papers, cache_path=cache, fetch_missing=False)
+    by_k = {p["key"]: p["access_status"] for p in resolved}
+    assert by_k == {
+        "PMID:1": "open_access",
+        "PMID:2": "paywalled",
+        "PMID:3": "open_access",
+        "PMID:4": "paywalled",
+    }
+
+
+def test_plot_access_by_year_stacked_writes_valid_png(tmp_path: Path):
+    pytest.importorskip("matplotlib")
+    pytest.importorskip("numpy")
+    papers = [
+        {"key": "PMID:1", "year": 1938, "access_status": "open_access"},
+        {"key": "PMID:2", "year": 1991, "access_status": "paywalled"},
+        {"key": "PMID:3", "year": 2009, "access_status": "open_access"},
+        {"key": "PMID:4", "year": 2012, "access_status": "open_access"},
+    ]
+    out_png = tmp_path / "access_stacked.png"
+    summary = lp.plot_access_by_year_stacked(papers, output_path=out_png)
+    assert out_png.is_file()
+    assert out_png.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+    assert summary["total_papers"] == 4
+    assert summary["open_access_papers"] == 3
+    assert summary["paywalled_papers"] == 1
