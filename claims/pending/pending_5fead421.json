@@ -13,12 +13,34 @@
   "source_date": "2001-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC1850421 HTML (Am J Pathol 2001 Jul;159(1):57-61; PMID:11438454; DOI:10.1016/S0002-9440(10)61673-2). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Archival FFPE cohort of 18 tumors from 13 patients (7 fulfilling NIH NF1 criteria): 7 PNs, 2 atypical PNs, 1 cellular/atypical PN, and 8 MPNSTs (4 NF1-associated, 4 sporadic); 4 sporadic schwannomas used as disomic NF1 controls (27-40% 1-signal nuclei, mean 35% + 2 SD = >47% deletion cutoff; deleted populations 50-93% [median 67%] vs nondeleted 14-39% [median 27%]). Strength 2 (small single-center archival surgical pathology cohort, subgroup n<=10). Table 2 MPNST breakdown (8/8 = 100%): 4 NF1-associated MPNSTs (cases 501, 882-B, 147-B, 215) and 4 sporadic MPNSTs (cases 459, 566, 286, 883; 3 of 4 sporadic MPNSTs were probably radiation-induced sarcomas after prior breast cancer or Hodgkin's disease). Authors interpret S-100-negative NF1-deleted cells in MPNSTs as dedifferentiated Schwann cells.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC1850421 HTML (Am J Pathol 2001 Jul;159(1):57-61; PMID:11438454; DOI:10.1016/S0002-9440(10)61673-2). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Archival FFPE cohort of 18 tumors from 13 patients (7 fulfilling NIH NF1 criteria): 7 PNs, 2 atypical PNs, 1 cellular/atypical PN, and 8 MPNSTs (4 NF1-associated, 4 sporadic); 4 sporadic schwannomas used as disomic NF1 controls (27-40% 1-signal nuclei, mean 35% + 2 SD = >47% deletion cutoff; deleted populations 50-93% [median 67%] vs nondeleted 14-39% [median 27%]). Strength 2 (small single-center archival surgical pathology cohort, subgroup n<=10). Table 2 MPNST breakdown (8/8 = 100%): 4 NF1-associated MPNSTs (cases 501, 882-B, 147-B, 215) and 4 sporadic MPNSTs (cases 459, 566, 286, 883; 3 of 4 sporadic MPNSTs were probably radiation-induced sarcomas after prior breast cancer or Hodgkin's disease). Authors interpret S-100-negative NF1-deleted cells in MPNSTs as dedifferentiated Schwann cells. | Grounded by Otto on 2026-12-13 (triple: NCBIGene:4763 NF1 GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 malignant peripheral nerve sheath tumor; primary cohort-level finding of NF1 gene deletions in 8/8 [100%] archival human MPNSTs regardless of S-100 expression or NF1 clinical status; biolink:gene_associated_with_condition domain Gene -> range Disease verified against edge_constraints.yaml v2.2). Entities: NCBIGene:4763 (human NF1, HGNC:7765), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1, referenced via NF1 clinical status). S-100 protein refers to polyclonal anti-S100 IHC marker family (UMLS:C0027758); omitted from related_nodes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id unset (UBERON has no tumor terms; tumor identity belongs to MONDO:0017827), assay_id unset (composite dual-color S-100 IHC + NF1 FISH assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0017827 has 9 existing biolink:gene_associated_with_condition edges (2 sources each, 82 unique PMIDs; 11 edges / 99 unique PMIDs across all predicates; PMID:11438454 not listed; sample PMIDs 15509679/18671845/18803326). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), HGNC REST API, NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB (accessed 2026-12-13).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "source_quote": "In contrast, all eight MPNSTs harbored NF1 deletions, regardless of S-100 protein expression or NF1 clinical status.",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +48,17 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "tissue": "malignant peripheral nerve sheath tumor",
-  "assay": "dual-color S-100 protein immunohistochemistry and NF1 (17q11.2 exon 28 to 3' PAC probe) fluorescence in situ hybridization (FISH)"
+  "assay": "dual-color S-100 protein immunohistochemistry and NF1 (17q11.2 exon 28 to 3' PAC probe) fluorescence in situ hybridization (FISH)",
+  "organism_id": "NCBITaxon:9606"
 }
