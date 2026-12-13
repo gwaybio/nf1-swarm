@@ -12,8 +12,25 @@
   "source_date": "1996-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012751",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormal basal ganglia MRI signal intensity",
+    "object_id": "HP:0012751"
+  },
   "bel_notation": null,
   "source_quote": "A retrospective review of MR images of 37 patients with NF-1 revealed 8 patients in whom regions of T1 shortening were noted in the basal ganglia.",
   "supporting_dois": [],
@@ -24,12 +41,20 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "basal ganglia",
+  "tissue_id": "UBERON:0010011",
   "assay": "MR imaging",
-  "notes": "Full text unavailable, extracted from abstract (Terada H, Barkovich AJ, Edwards MS, Ciricillo SM; AJNR Am J Neuroradiol 1996 Apr;17(4):755-760; PMID:8730197; PMCID:PMC8337267; no DOI assigned in PubMed, PMC, OpenAlex, or Crossref; source_date 1996-04-01 from PubMed 1996 Apr / sortpubdate 1996/04/01 and Europe PMC printPublicationDate). PMC8337267 XML has publisher full-text download disabled ('The publisher of this article does not allow downloading of the full text in XML form'); PMC HTML displays abstract only with a PDF-only notice; PaperFetcher returns full_text_source=unavailable; BioC pmcoa returns no result; Europe PMC fullTextXML returns HTTP 500; PMC PDF download is gated by an anti-bot proof-of-work challenge, and AJNR publisher PDF and Europe PMC PDF are gated by Cloudflare HTTP 403 challenges; no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-13, 0 CommentsCorrections / no ErratumIn. Cohort: retrospective MRI review of 37 NF1 patients at UCSF Department of Radiology yielding 8 patients with basal ganglia/globus pallidus T1 shortening studied with sequential MRIs (patient ages, sex, MRI field strength, and exact per-patient follow-up intervals unavailable without full text). Evidence strength set to 2 (single small retrospective clinical MRI case series, n=37 reviewed / n=8 affected; capped <=3 per abstract-only rule). Abstract Methods sentence 1; prevalence of basal ganglia T1 shortening in the retrospective 37-patient NF1 cohort (8/37)."
+  "assay_id": "OBI:0002985",
+  "notes": "Full text unavailable, extracted from abstract (Terada H, Barkovich AJ, Edwards MS, Ciricillo SM; AJNR Am J Neuroradiol 1996 Apr;17(4):755-760; PMID:8730197; PMCID:PMC8337267; no DOI assigned in PubMed, PMC, OpenAlex, or Crossref; source_date 1996-04-01 from PubMed 1996 Apr / sortpubdate 1996/04/01 and Europe PMC printPublicationDate). PMC8337267 XML has publisher full-text download disabled ('The publisher of this article does not allow downloading of the full text in XML form'); PMC HTML displays abstract only with a PDF-only notice; PaperFetcher returns full_text_source=unavailable; BioC pmcoa returns no result; Europe PMC fullTextXML returns HTTP 500; PMC PDF download is gated by an anti-bot proof-of-work challenge, and AJNR publisher PDF and Europe PMC PDF are gated by Cloudflare HTTP 403 challenges; no local PDF in literature/paywalled_pdfs. Erratum check: PubMed XML verified on 2026-12-13, 0 CommentsCorrections / no ErratumIn. Cohort: retrospective MRI review of 37 NF1 patients at UCSF Department of Radiology yielding 8 patients with basal ganglia/globus pallidus T1 shortening studied with sequential MRIs (patient ages, sex, MRI field strength, and exact per-patient follow-up intervals unavailable without full text). Evidence strength set to 2 (single small retrospective clinical MRI case series, n=37 reviewed / n=8 affected; capped <=3 per abstract-only rule). Abstract Methods sentence 1; prevalence of basal ganglia T1 shortening in the retrospective 37-patient NF1 cohort (8/37). | Grounded by Otto (2026-12-13): MONDO:0018975 (neurofibromatosis type 1, Disease) HAS_PHENOTYPE [biolink:has_phenotype] HP:0012751 (Abnormal basal ganglia MRI signal intensity, Phenotype) -- cohort prevalence of basal ganglia T1 shortening on MRI in 8/37 NF1 patients (domain/range [Disease]->[Phenotype] verified against edge_constraints.yaml v2.2; HPO 2026-12-09 has no T1-specific child under HP:0012751 [children are T2-only: HP:0007183, HP:0012752, HP:0012753], so HP:0012751 is the closest canonical HPO term capturing basal ganglia MRI signal abnormality while claim_text preserves T1-shortening specificity). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0010011 (collection of basal ganglia; exact synonym basal ganglia), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py (2026-12-13). RTX-KG2c PloverDB: MONDO:0018975 -> HP:0012751 and OMIM:162200 -> HP:0012751 have 0 direct edges; NCBIGene:4763 -> HP:0012751 has 1 existing biolink:gene_associated_with_condition edge (2 sources: infores:disgenet, infores:rtx-kg2; 0 PMIDs; PMID:8730197 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy & EBI OLS4 via scripts/identifier_lookups.py (2026-12-13); RTX-KG2c PloverDB checked 2026-12-13."
 }
