@@ -9,7 +9,18 @@
   "source_date": "1949-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021633",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +47,7 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "Mother had neurofibromatosis and died of cerebral astrocytoma at age of 54,",
-  "notes": "Full text read visually from PMC2081049 scanned page images (Proc R Soc Med 1949 Feb;42(2):67-68; procrsmed00612-0011.png and procrsmed00612-0012.png; publisher restricts XML download; flagged for Archie visual verification). Author note: PubMed indexes MEADOWS SP, while the printed page and PMC record 'R. E. Kelly, M.D., M.R.C.P. (for S. P. Meadows, M.D., F.R.C.P.)'. PubMed XML erratum check on PMID:18224911: no ErratumIn or CommentsCorrections. Family history of 24-year-old soldier proband (p. 67); printed page has a trailing comma/typesetting mark after '54', reproduced verbatim. Single-family case report; strength 2 per evidence rubric."
+  "notes": "Full text read visually from PMC2081049 scanned page images (Proc R Soc Med 1949 Feb;42(2):67-68; procrsmed00612-0011.png and procrsmed00612-0012.png; publisher restricts XML download; flagged for Archie visual verification). Author note: PubMed indexes MEADOWS SP, while the printed page and PMC record 'R. E. Kelly, M.D., M.R.C.P. (for S. P. Meadows, M.D., F.R.C.P.)'. PubMed XML erratum check on PMID:18224911: no ErratumIn or CommentsCorrections. Family history of 24-year-old soldier proband (p. 67); printed page has a trailing comma/typesetting mark after '54', reproduced verbatim. Single-family case report; strength 2 per evidence rubric. | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 — fatal familial clinical outcome reporting maternal death from cerebral astrocytoma at age 54 in a family with NF1; edge_constraints.yaml v2.2 has no Disease->Disease or mortality predicate, and cerebral astrocytoma [MONDO:0021633] is a biolink:Disease). Entities: MONDO:0018975 (neurofibromatosis type 1, biolink:Disease), MONDO:0021633 (cerebral astrocytoma, biolink:Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001893 (telencephalon; exact UBERON synonym 'cerebrum'), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: MONDO:0018975/DOID:0111253/OMIM:162200 -> MONDO:0021633 has 0 direct edges (broader DOID:0111253/OMIM:162200 -> MONDO:0019781 astrocytoma has 4 edges across 4 PMIDs: 2 biolink:coexists_with, 1 biolink:manifestation_of, 1 biolink:related_to; PMID:18224911 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001893"
 }

@@ -9,7 +9,33 @@
   "source_date": "1949-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6001124",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:3000030",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000490",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,7 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "X-ray of skull shows gross elevation of left sphenoidal ridge, gross enlargement of the pituitary fossa ; enlargement of the left orbit and a defect in the greater wing of the sphenoid on the left side.",
-  "notes": "Full text read visually from PMC2081049 scanned page images (Proc R Soc Med 1949 Feb;42(2):67-68; procrsmed00612-0011.png and procrsmed00612-0012.png; publisher restricts XML download; flagged for Archie visual verification). Author note: PubMed indexes MEADOWS SP; printed page credits R. E. Kelly (for S. P. Meadows). PubMed XML erratum check on PMID:18224911: no ErratumIn or CommentsCorrections. Investigations section, p. 68. Single-patient case report (n=1); strength 2 per evidence rubric."
+  "notes": "Full text read visually from PMC2081049 scanned page images (Proc R Soc Med 1949 Feb;42(2):67-68; procrsmed00612-0011.png and procrsmed00612-0012.png; publisher restricts XML download; flagged for Archie visual verification). Author note: PubMed indexes MEADOWS SP; printed page credits R. E. Kelly (for S. P. Meadows). PubMed XML erratum check on PMID:18224911: no ErratumIn or CommentsCorrections. Investigations section, p. 68. Single-patient case report (n=1); strength 2 per evidence rubric. | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 — multi-phenotype skull radiography observation reporting four distinct osseous abnormalities [pronounced elevation of left sphenoidal ridge, marked pituitary fossa enlargement, enlargement of left orbit, and defect of left greater sphenoid wing] in an NF1 patient with left pulsating enophthalmos; no single Biolink triple captures all four defects, parallel to C3254). Entities: MONDO:0018975 (neurofibromatosis type 1, biolink:Disease), HP:6001124 (Sphenoid wing dysplasia, biolink:PhenotypicFeature), HP:0002690 (Large sella turcica; exact HPO synonyms 'Large pituitary fossa', 'Enlarged sella turcica', biolink:PhenotypicFeature), HP:3000030 (Abnormal morphology of bony orbit of skull, biolink:PhenotypicFeature; HPO lacks a more specific enlarged-orbit child term), HP:0000490 (Deeply set eye; exact HPO synonym 'Enophthalmos'; SRI conflates to MONDO:0001210, HP retained matching C3247/C3255). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0003129 (skull), assay_id left null (no OBI assay term for plain skull X-ray radiography; OBI only has OBI:0001085 radiography instrument), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: MONDO:0018975/DOID:0111253/OMIM:162200 -> HP:6001124, HP:0002690, HP:3000030, HP:0000490 all have 0 edges (PMID:18224911 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0003129"
 }
