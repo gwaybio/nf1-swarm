@@ -7,8 +7,14 @@
   "source_year": 1990,
   "source_date": "1990-11-16",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
+  "semantic_triple": {
+    "subject": "neurofibromin (NF1 catalytic domain, pKP11)",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "ACTIVATES",
+    "object": "HRAS",
+    "object_id": "UniProtKB:P01112"
+  },
+  "bel_notation": "p(HGNC:NF1, frag(\"catalytic domain\")) -> gtp(p(HGNC:HRAS))",
   "supporting_dois": [],
   "confidence_score": null,
   "claim_text": "Extracts of S. cerevisiae cells carrying the NF1 segment on pKP11, but not the truncated segment on pKP13, displayed strong GTPase-stimulating activity toward human H-ras protein.",
@@ -16,13 +22,18 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000181",
   "source_quote": "S. cerevisiae cells carrying pKP11, but not pKP13, also displayed strong H-ras GTPase-stimulating activity (Table 1)",
-  "notes": "Full text from the locally supplied PDF (Cell 63:835-841; OCR via marker --force-ocr; quote matched after dropping table lines, mapping OCR errors NFt to NF1 and /RA to IRA, and rejoining the line-break hyphen of 'GTPase-stimulating'). Re-read under issue 129. Erratum check: PubMed has no ErratumIn or CommentsCorrections for this PMID. The authors add that this suggests the genetic complementation of ira mutants is due to the GAP activity of the pKP11 segment; that inference is not asserted here. Crude extracts. Organism convention (issue 186): for a cell-free assay, organism is the species of the substrate protein whose activity is read out; the expression host is in construct. Substrate is human H-ras, so organism changed from S. cerevisiae (the expression host) to human.",
+  "notes": "Full text from the locally supplied PDF (Cell 63:835-841; OCR via marker --force-ocr; quote matched after dropping table lines, mapping OCR errors NFt to NF1 and /RA to IRA, and rejoining the line-break hyphen of 'GTPase-stimulating'). Re-read under issue 129. Erratum check: PubMed has no ErratumIn or CommentsCorrections for this PMID. The authors add that this suggests the genetic complementation of ira mutants is due to the GAP activity of the pKP11 segment; that inference is not asserted here. Crude extracts. Organism convention (issue 186): for a cell-free assay, organism is the species of the substrate protein whose activity is read out; the expression host is in construct. Substrate is human H-ras, so organism changed from S. cerevisiae (the expression host) to human. | Grounded by Otto on 2026-12-13: UniProtKB:P21359 (neurofibromin, NF1 catalytic domain on pKP11; gene NCBIGene:4763, HGNC:7765) ACTIVATES UniProtKB:P01112 (HRAS / GTPase HRas; gene NCBIGene:3265, HGNC:5173) — same-species human-on-human wild-type GTPase stimulation matching accepted precedents C0032 and C5703 (Protein->Protein in edge_constraints.yaml v2.2; pKP13 truncated construct is the negative control in construct). Context: organism_id=NCBITaxon:9606 and ECO:0000181 verified. RTX-KG2c check: UniProtKB:P21359 -> UniProtKB:P01112 has 2 edges (biolink:physically_interacts_with, 2 sources, PMID:26635368; biolink:colocalizes_with, 2 sources, PMID:30194290; 0 biolink:affects edges). Sources (accessed 2026-12-13): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, OLS4 ECO (2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB.",
   "independence_flags": [],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-03",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,5 +41,27 @@
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
   "construct": "NF1 segment on plasmid pKP11 (entire putative catalytic domain, in yeast expression vector pKT10) compared with the truncated segment on pKP13",
-  "assay": "GTPase-stimulating (GAP) assay on cell extracts with H-ras protein as substrate (Table 1)"
+  "assay": "GTPase-stimulating (GAP) assay on cell extracts with H-ras protein as substrate (Table 1)",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01112",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ]
 }

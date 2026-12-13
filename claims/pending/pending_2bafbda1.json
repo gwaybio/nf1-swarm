@@ -16,7 +16,7 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "source_quote": "However, no suppression was observed with construct KP13, which encodes only portions of the catalytic domain. The ira mutants carrying only the vector pKT10 retained heat shock sensitivity.",
-  "notes": "Full text from the locally supplied PDF (Cell 63:835-841; OCR via marker --force-ocr; quote matched after dropping table lines, mapping OCR errors NFt to NF1 and /RA to IRA, and rejoining the line-break hyphen of 'GTPase-stimulating'). Re-read under issue 129. Erratum check: PubMed has no ErratumIn or CommentsCorrections for this PMID. Complements C0031: the constructs containing the entire domain (KP11, KP12) suppressed. Yeast genetic complementation (Figure 2). | Dirk 2026-12-07 (claim-structure rework): evidence_type changed from ECO:0000179 to ECO:0000178; the experiment is yeast genetics (cultured cells), not an animal model.",
+  "notes": "Full text from the locally supplied PDF (Cell 63:835-841; OCR via marker --force-ocr; quote matched after dropping table lines, mapping OCR errors NFt to NF1 and /RA to IRA, and rejoining the line-break hyphen of 'GTPase-stimulating'). Re-read under issue 129. Erratum check: PubMed has no ErratumIn or CommentsCorrections for this PMID. Complements C0031: the constructs containing the entire domain (KP11, KP12) suppressed. Yeast genetic complementation (Figure 2). | Dirk 2026-12-07 (claim-structure rework): evidence_type changed from ECO:0000179 to ECO:0000178; the experiment is yeast genetics (cultured cells), not an animal model. | Grounded by Otto on 2026-12-13: claim-only (semantic_triple=null) — negative-control / truncated-construct genetic complementation finding in yeast ira1/ira2 mutants (no Biolink/edge_constraints predicate for functional complementation; matches C0031 and pending_ac50f3bd). Entities in related_nodes: neurofibromin=UniProtKB:P21359, NF1=NCBIGene:4763 (HGNC:7765), yeast IRA1=NCBIGene:852437 / UniProtKB:P18963, yeast IRA2=NCBIGene:854073 / UniProtKB:P19158. Context: organism_id=NCBITaxon:4932 and ECO:0000178 verified; yeast genotype has no MGI accession (genotype_id omitted). RTX-KG2c check: 0 edges between UniProtKB:P21359 and UniProtKB:P18963 or UniProtKB:P19158. Sources (accessed 2026-12-13): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, OLS4 ECO (2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB.",
   "independence_flags": [],
   "organism": "S. cerevisiae",
   "organism_id": "NCBITaxon:4932",
@@ -25,11 +25,48 @@
       "event": "extracted",
       "date": "2026-12-03",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "genotype": "ira1::LEU2 (strain KT27-2D) or ira2::HIS3 (strain KT27-2B)",
   "construct": "NF1 segment KP13 (truncated portion of the putative catalytic domain) on plasmid pKP13 in yeast expression vector pKT10, compared with the vector pKT10 alone",
-  "assay": "heat shock sensitivity of transformed ira mutants (Figure 2)"
+  "assay": "heat shock sensitivity of transformed ira mutants (Figure 2)",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:852437",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P18963",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:854073",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P19158",
+      "edge_type": "HAS_OBJECT"
+    }
+  ]
 }

@@ -15,7 +15,7 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000181",
   "source_quote": "The GST-NF1 protein, however, did not stimulate the GTPase activity of oncogenic mutant ras proteins, H-rasVal-12 and yeast RAS2Val-19 mutants, or a yeast RAS2 effector mutant.",
-  "notes": "Split from pending_410bfca1 per Rey decision on issue 137 (Q8): one claim, one mutant protein per organism. Abstract-only (PubMed), capped at 3. The abstract names both mutants in one sentence, so the same verbatim sentence supports each claim; it does not separate the two results. Negative result; no grounding applied (Otto, Stage 2).",
+  "notes": "Split from pending_410bfca1 per Rey decision on issue 137 (Q8): one claim, one mutant protein per organism. Abstract-only (PubMed), capped at 3. The abstract names both mutants in one sentence, so the same verbatim sentence supports each claim; it does not separate the two results. Negative result; no grounding applied (Otto, Stage 2). | Grounded by Otto on 2026-12-13: claim-only (semantic_triple=null) — mutant-specific negative result (yeast oncogenic mutant RAS2Val-19; no variant-level protein CURIE) and cross-species in-vitro assay (human neurofibromin UniProtKB:P21359 / NCBIGene:4763 [HGNC:7765] on yeast RAS2 UniProtKB:P01120 / NCBIGene:855625; matches pending_f62915c2 precedent). Populated related_nodes; organism_id=NCBITaxon:4932 and ECO:0000181 verified. RTX-KG2c check: 0 edges between UniProtKB:P21359 and UniProtKB:P01120 (or NCBIGene:4763 and NCBIGene:855625). Sources (accessed 2026-12-13): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), HGNC REST API, OLS4 ECO (2026-07-10), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB.",
   "independence_flags": [],
   "source_date": "1990-11-16",
   "curation_history": [
@@ -23,6 +23,11 @@
       "event": "extracted",
       "date": "2026-11-30",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,5 +35,27 @@
   "organism": "S. cerevisiae",
   "organism_id": "NCBITaxon:4932",
   "construct": "GST-NF1 fusion protein (NF1 catalytic domain, 364 residues; plasmid pGEX-BH2) tested on the oncogenic mutant RAS2Val-19",
-  "assay": "GTPase-stimulating (GAP) assay with purified proteins; reaction products analysed by thin-layer chromatography (Figure 6)"
+  "assay": "GTPase-stimulating (GAP) assay with purified proteins; reaction products analysed by thin-layer chromatography (Figure 6)",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:855625",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01120",
+      "edge_type": "HAS_OBJECT"
+    }
+  ]
 }
