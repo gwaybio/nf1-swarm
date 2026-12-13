@@ -16,7 +16,7 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000034",
   "source_quote": "Participants recommended adding a clarification to the revised criteria indicating that at least one of the two pigmentary findings (CALM/freckling) should be bilateral.",
-  "notes": "RECOMMENDATION by the authors (not an empirical result). Full text PMC8354850, re-read under issue 129. Modified Delphi expert consensus; expert_opinion is capped below strength 4 by the rubric. Erratum check done: PubMed lists no ErratumIn or correction for this PMID.",
+  "notes": "RECOMMENDATION by the authors (not an empirical result). Full text PMC8354850, re-read under issue 129. Modified Delphi expert consensus; expert_opinion is capped below strength 4 by the rubric. Erratum check done: PubMed lists no ErratumIn or correction for this PMID. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null, DESIGN.md A7 — diagnostic-criterion laterality qualification requiring at least one of cafe-au-lait macules or freckling to be bilateral for NF1 diagnosis; no Biolink predicate in edge_constraints.yaml v2.2 encodes a disjunctive laterality rule). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000957 (Cafe-au-lait spot), HP:0001480 (Freckling). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000034 verified. RTX-KG2c check: OMIM:162200 -> HP:0000957 (4 edges, 23 PMIDs), OMIM:162200 -> HP:0001480 (2 biolink:manifestation_of edges, 0 PMIDs); PMID:34012067 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, ECO 2026-07-10); HGNC REST API (2026-12-13); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "independence_flags": [],
   "organism": "human",
   "curation_history": [
@@ -24,9 +24,31 @@
       "event": "extracted",
       "date": "2026-11-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism_id": "NCBITaxon:9606",
-  "knowledge_level": "knowledge_assertion"
+  "knowledge_level": "knowledge_assertion",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001480",
+      "edge_type": "HAS_OBJECT"
+    }
+  ]
 }

@@ -16,7 +16,7 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000034",
   "source_quote": "For example, it is not recommended to perform biopsies or examinations under general anesthesia only to confirm diagnostic criteria. In the absence of molecular testing, serial observation will confirm whether NF1 is present in most affected individuals. In addition, one should be cautious to diagnose NF1 if neither CALMs nor neurofibromas are present, because that would be suggestive of mosaic NF1 or another unusual situation.",
-  "notes": "RECOMMENDATION by the authors (not an empirical result). Full text PMC8354850, re-read under issue 129. Modified Delphi expert consensus; expert_opinion is capped below strength 4 by the rubric. Erratum check done: PubMed lists no ErratumIn or correction for this PMID.",
+  "notes": "RECOMMENDATION by the authors (not an empirical result). Full text PMC8354850, re-read under issue 129. Modified Delphi expert consensus; expert_opinion is capped below strength 4 by the rubric. Erratum check done: PubMed lists no ErratumIn or correction for this PMID. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null, DESIGN.md A7 — clinical diagnostic-practice recommendation against biopsies/EUA solely to confirm NF1 criteria and caution diagnosing NF1 without CALMs or neurofibromas; no Biolink predicate in edge_constraints.yaml v2.2 represents procedural or diagnostic-caution recommendations). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0859763 (mosaic neurofibromatosis type 1), MONDO:0016755 (neurofibroma; canonical SRI Node Normalizer ID conflating HP:0001067), HP:0000957 (Cafe-au-lait spot), HP:0001442 (Typified by somatic mosaicism). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000034 verified. RTX-KG2c check: MONDO:0018975 -> MONDO:0016755 (5 ontology-mapping edges), OMIM:162200 -> HP:0000957 (4 edges, 23 PMIDs); PMID:34012067 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, ECO 2026-07-10); HGNC REST API (2026-12-13); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "independence_flags": [],
   "organism": "human",
   "curation_history": [
@@ -24,9 +24,41 @@
       "event": "extracted",
       "date": "2026-11-29",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism_id": "NCBITaxon:9606",
-  "knowledge_level": "knowledge_assertion"
+  "knowledge_level": "knowledge_assertion",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001442",
+      "edge_type": "HAS_OBJECT"
+    }
+  ]
 }

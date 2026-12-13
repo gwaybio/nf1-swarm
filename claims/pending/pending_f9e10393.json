@@ -7,7 +7,13 @@
   "source_year": 2021,
   "source_date": "2021-05-19",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -16,7 +22,7 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000034",
   "source_quote": "• A heterozygous pathogenic NF1 variant with a variant allele fraction of 50% in apparently normal tissue such as white blood cells",
-  "notes": "This is the seventh criterion split from C0019 (the 1000-character quote limit cannot hold the whole Table 1 A block). RECOMMENDATION by the authors (not an empirical result). Full text PMC8354850; modified Delphi consensus, expert_opinion capped below 4 by the rubric. The lead-in 'if two or more of the following are present' and the parent-exclusion condition are in the quote of C0019, not here: the lead-in and this bullet are separated by about 900 characters of other criteria, so no single contiguous quote of 1000 characters holds both. No erratum for this PMID.",
+  "notes": "This is the seventh criterion split from C0019 (the 1000-character quote limit cannot hold the whole Table 1 A block). RECOMMENDATION by the authors (not an empirical result). Full text PMC8354850; modified Delphi consensus, expert_opinion capped below 4 by the rubric. The lead-in 'if two or more of the following are present' and the parent-exclusion condition are in the quote of C0019, not here: the lead-in and this bullet are separated by about 900 characters of other criteria, so no single contiguous quote of 1000 characters holds both. No erratum for this PMID. | Grounded by Otto (2026-12-13): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975 (neurofibromatosis type 1), matching sibling accepted claim C0020 for this Table 1 A genetic diagnostic criterion (heterozygous pathogenic NF1 variant, VAF 50% in apparently normal tissue). HP:0000006 (Autosomal dominant inheritance) included in related_nodes as Phenotype (constitutional heterozygous germline criterion, consistent with C0020). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000034 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0018975 (0 edges under MONDO:0018975; 13 edges under equivalent OMIM:162200/DOID:0111253 including biolink:gene_associated_with_condition, 74 PMIDs; PMID:34012067 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, ECO 2026-07-10); HGNC REST API (2026-12-13); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "independence_flags": [],
   "organism": "human",
   "curation_history": [
@@ -24,9 +30,31 @@
       "event": "extracted",
       "date": "2026-11-30",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism_id": "NCBITaxon:9606",
-  "knowledge_level": "knowledge_assertion"
+  "knowledge_level": "knowledge_assertion",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000006",
+      "edge_type": "HAS_OBJECT"
+    }
+  ]
 }
