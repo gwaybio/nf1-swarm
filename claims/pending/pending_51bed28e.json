@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002668",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "51bed28e",
@@ -29,6 +60,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "source_quote": "Table 2Characteristics of mutation groups in PCC/PGL cohortDiagnosisSDHBSDHDVHLRETNF1MutationNMIaN (%)N (%)N (%)N (%)N (%)N (%)N (%)Patients19 (17)10 (9)6 (5)3 (3)7 (6)45/110 (41)65/110 (59)",
-  "notes": "Full text read from PMC XML (PMC4291281, NIHMS650380; Ann Surg Oncol 2013 May;20(5):1444-1450; epub 2013-03-20, print issue pubdate 2013-05-01 via PaperFetcher). Erratum check on PubMed XML (2026-12-12): no ErratumIn (only 2 CommentIn: PMID:23504124, PMID:23942890). Retrospective single-center chart review of 139 consecutive PCC/PGL patients evaluated at the Medical Genetics clinic, Hospital of the University of Pennsylvania (Jan 2004-Feb 2012); 110 unrelated subjects included after excluding 14 who declined testing/had unavailable outside results, 14 relatives, and 1 pending result. Methods: NF1 diagnosis was based on standard clinical diagnostic criteria (Ferner et al., 2007; PMID:17105749), whereas VHL, RET, and SDHx diagnoses were based on clinical gene sequencing and deletion/duplication testing. Discussion caveat: authors explicitly note ascertainment bias may inflate the NF1 rate because HUP is an NF1 referral clinic. Strength 2 conservatively for single-center retrospective referral cohort with n=7 NF1 patients and noted ascertainment bias. Table 2 (Patients row): SDHB 19 (17%), SDHD 10 (9%), VHL 6 (5%), RET 3 (3%), NF1 7 (6%), Mutation total 45/110 (41%), No mutation identified (NMI) 65/110 (59%). source_quote is the contiguous flattened PMC XML span of Table 2 through the Patients row."
+  "notes": "Full text read from PMC XML (PMC4291281, NIHMS650380; Ann Surg Oncol 2013 May;20(5):1444-1450; epub 2013-03-20, print issue pubdate 2013-05-01 via PaperFetcher). Erratum check on PubMed XML (2026-12-12): no ErratumIn (only 2 CommentIn: PMID:23504124, PMID:23942890). Retrospective single-center chart review of 139 consecutive PCC/PGL patients evaluated at the Medical Genetics clinic, Hospital of the University of Pennsylvania (Jan 2004-Feb 2012); 110 unrelated subjects included after excluding 14 who declined testing/had unavailable outside results, 14 relatives, and 1 pending result. Methods: NF1 diagnosis was based on standard clinical diagnostic criteria (Ferner et al., 2007; PMID:17105749), whereas VHL, RET, and SDHx diagnoses were based on clinical gene sequencing and deletion/duplication testing. Discussion caveat: authors explicitly note ascertainment bias may inflate the NF1 rate because HUP is an NF1 referral clinic. Strength 2 conservatively for single-center retrospective referral cohort with n=7 NF1 patients and noted ascertainment bias. Table 2 (Patients row): SDHB 19 (17%), SDHD 10 (9%), VHL 6 (5%), RET 3 (3%), NF1 7 (6%), Mutation total 45/110 (41%), No mutation identified (NMI) 65/110 (59%). source_quote is the contiguous flattened PMC XML span of Table 2 through the Patients row. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7) — retrospective referral-cohort diagnostic prevalence observation (7/110 [6%] unrelated PCC/PGL patients clinically diagnosed with NF1 among 45/110 [41%] hereditary cases); denominator spans two diseases (pheochromocytoma and paraganglioma), HP:0002666/HP:0002668 normalize to Disease nodes MONDO:0008233/MONDO:0000448 in SRI NN, and edge_constraints.yaml v2.2 has no Disease->Disease prevalence predicate. Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), MONDO:0000448 (paraganglioma), HP:0002666 (Pheochromocytoma), HP:0002668 (Paraganglioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: MONDO:0018975 -> MONDO:0008233, HP:0002666, and MONDO:0000448 have 0 direct edges; via OMIM:162200 -> MONDO:0008233 has 5 edges (31 PMIDs: coexists_with/manifestation_of/correlated_with/related_to) and -> MONDO:0000448 has 2 edges (4 PMIDs: coexists_with/correlated_with); gene-level NCBIGene:4763 -> MONDO:0008233 has 6 edges (51 PMIDs) and -> MONDO:0000448 has 2 edges (20 PMIDs); PMID:23512077 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12."
 }

@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002668",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "780f48ac",
@@ -29,6 +60,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "source_quote": "Table 3Mean age at diagnosis for different mutation groups within PCC/PGL cohortMutationNAge at diagnosis, mean (SD)p valueano mutation identified63b45.35 (14.99)SDHB1926.42 (10.20)<0.001SDHD1031.90 (13.96)0.063VHL618.00 (8.53)<0.001RET339.00 (12.53)1.000NF1746.29 (7.36)1.000acompared to the group with no mutation identifiedbtwo patients dropped from analysis due to no documented age at first PCC/PGL diagnosis",
-  "notes": "Full text read from PMC XML (PMC4291281, NIHMS650380; Ann Surg Oncol 2013 May;20(5):1444-1450; epub 2013-03-20, print issue pubdate 2013-05-01 via PaperFetcher). Erratum check on PubMed XML (2026-12-12): no ErratumIn (only 2 CommentIn: PMID:23504124, PMID:23942890). Retrospective single-center chart review of 139 consecutive PCC/PGL patients evaluated at the Medical Genetics clinic, Hospital of the University of Pennsylvania (Jan 2004-Feb 2012); 110 unrelated subjects included after excluding 14 who declined testing/had unavailable outside results, 14 relatives, and 1 pending result. Methods: NF1 diagnosis was based on standard clinical diagnostic criteria (Ferner et al., 2007; PMID:17105749), whereas VHL, RET, and SDHx diagnoses were based on clinical gene sequencing and deletion/duplication testing. Discussion caveat: authors explicitly note ascertainment bias may inflate the NF1 rate because HUP is an NF1 referral clinic. Strength 2 conservatively for single-center retrospective referral cohort with n=7 NF1 patients and noted ascertainment bias. Table 3 (one-way ANOVA with Bonferroni post-hoc test compared to no-mutation-identified group; overall group difference p<0.001): no mutation identified N=63 (2 of 65 dropped due to missing age at first diagnosis), mean 45.35 (SD 14.99) yr; NF1 N=7, mean 46.29 (SD 7.36) yr, p=1.000; SDHB N=19, 26.42 (10.20), p<0.001; SDHD N=10, 31.90 (13.96), p=0.063; VHL N=6, 18.00 (8.53), p<0.001; RET N=3, 39.00 (12.53), p=1.000. source_quote is the contiguous flattened PMC XML span of Table 3."
+  "notes": "Full text read from PMC XML (PMC4291281, NIHMS650380; Ann Surg Oncol 2013 May;20(5):1444-1450; epub 2013-03-20, print issue pubdate 2013-05-01 via PaperFetcher). Erratum check on PubMed XML (2026-12-12): no ErratumIn (only 2 CommentIn: PMID:23504124, PMID:23942890). Retrospective single-center chart review of 139 consecutive PCC/PGL patients evaluated at the Medical Genetics clinic, Hospital of the University of Pennsylvania (Jan 2004-Feb 2012); 110 unrelated subjects included after excluding 14 who declined testing/had unavailable outside results, 14 relatives, and 1 pending result. Methods: NF1 diagnosis was based on standard clinical diagnostic criteria (Ferner et al., 2007; PMID:17105749), whereas VHL, RET, and SDHx diagnoses were based on clinical gene sequencing and deletion/duplication testing. Discussion caveat: authors explicitly note ascertainment bias may inflate the NF1 rate because HUP is an NF1 referral clinic. Strength 2 conservatively for single-center retrospective referral cohort with n=7 NF1 patients and noted ascertainment bias. Table 3 (one-way ANOVA with Bonferroni post-hoc test compared to no-mutation-identified group; overall group difference p<0.001): no mutation identified N=63 (2 of 65 dropped due to missing age at first diagnosis), mean 45.35 (SD 14.99) yr; NF1 N=7, mean 46.29 (SD 7.36) yr, p=1.000; SDHB N=19, 26.42 (10.20), p<0.001; SDHD N=10, 31.90 (13.96), p=0.063; VHL N=6, 18.00 (8.53), p<0.001; RET N=3, 39.00 (12.53), p=1.000. source_quote is the contiguous flattened PMC XML span of Table 3. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7) — measured natural-history metric and null statistical comparison (mean age at initial PCC/PGL diagnosis 46.29 +/- 7.36 yr in NF1 vs 45.35 +/- 14.99 yr in no-mutation-identified group; p = 1.000); no Biolink predicate in edge_constraints.yaml v2.2 models age-at-diagnosis distributions or null statistical findings. Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), MONDO:0000448 (paraganglioma), HP:0002666 (Pheochromocytoma; SRI NN -> MONDO:0008233), HP:0002668 (Paraganglioma; SRI NN -> MONDO:0000448). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: MONDO:0018975 -> MONDO:0008233, HP:0002666, and MONDO:0000448 have 0 direct edges; OMIM:162200 -> MONDO:0008233 has 5 edges (31 PMIDs) and -> MONDO:0000448 has 2 edges (4 PMIDs); gene-level NCBIGene:4763 -> MONDO:0008233 has 6 edges (51 PMIDs) and -> MONDO:0000448 has 2 edges (20 PMIDs); PMID:23512077 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12."
 }
