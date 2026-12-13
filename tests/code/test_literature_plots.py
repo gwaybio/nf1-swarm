@@ -103,3 +103,42 @@ def test_plot_access_by_year_stacked_writes_valid_png(tmp_path: Path):
     assert summary["total_papers"] == 4
     assert summary["open_access_papers"] == 3
     assert summary["paywalled_papers"] == 1
+
+
+def test_resolve_paper_fields_uses_cache_and_fallback(tmp_path: Path):
+    cache = tmp_path / "paper_fields.csv"
+    cache.write_text(
+        "pmid,icite_domain,openalex_field,openalex_subfield\n"
+        "1,Human / Clinical,Medicine,Clinical Neurology\n"
+        "2,Molecular / Cellular,Biochemistry,Molecular Biology\n",
+        encoding="utf-8",
+    )
+    papers = [
+        {"key": "PMID:1", "bare_pmid": "1", "year": 2005},
+        {"key": "PMID:2", "bare_pmid": "2", "year": 1995},
+        {"key": "PMID:3", "bare_pmid": "3", "year": 2015},
+    ]
+    resolved = lp.resolve_paper_fields(papers, cache_path=cache, fetch_missing=False)
+    by_k = {p["key"]: (p["icite_domain"], p["openalex_subfield"]) for p in resolved}
+    assert by_k == {
+        "PMID:1": ("Human / Clinical", "Clinical Neurology"),
+        "PMID:2": ("Molecular / Cellular", "Molecular Biology"),
+        "PMID:3": ("Unclassified", "Unclassified"),
+    }
+
+
+def test_plot_fields_cdf_writes_valid_png(tmp_path: Path):
+    pytest.importorskip("matplotlib")
+    pytest.importorskip("numpy")
+    papers = [
+        {"key": "PMID:1", "year": 1938, "icite_domain": "Human / Clinical", "openalex_subfield": "Clinical Neurology"},
+        {"key": "PMID:2", "year": 1990, "icite_domain": "Molecular / Cellular", "openalex_subfield": "Molecular Biology"},
+        {"key": "PMID:3", "year": 2005, "icite_domain": "Animal Model", "openalex_subfield": "Oncology"},
+        {"key": "PMID:4", "year": 2015, "icite_domain": "Human / Clinical", "openalex_subfield": "Ophthalmology"},
+    ]
+    out_png = tmp_path / "fields_cdf.png"
+    summary = lp.plot_fields_cdf(papers, output_path=out_png)
+    assert out_png.is_file()
+    assert out_png.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+    assert summary["total_papers"] == 4
+    assert summary["icite_totals"]["Human / Clinical"] == 2

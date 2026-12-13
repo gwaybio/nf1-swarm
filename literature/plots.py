@@ -22,6 +22,8 @@ PMC_IDCONV_URL = (
     "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/"
     "?tool=nf1-swarm&email=nf1-swarm@example.org&format=json&ids="
 )
+ICITE_URL = "https://icite.od.nih.gov/api/pubs?fl=pmid,human,animal,molecular_cellular&pmids="
+OPENALEX_URL = "https://api.openalex.org/works?per-page=100&select=ids,primary_topic&filter=pmid:"
 
 
 def find_repo_root(start: Path | None = None) -> Path:
@@ -181,6 +183,147 @@ def resolve_paper_access(
         else:
             rec["access_status"] = "open_access" if rec.get("notes_has_pmc") else "paywalled"
             rec["pmcid"] = ""
+        enriched.append(rec)
+    return enriched
+
+
+def resolve_paper_fields(
+    papers: list[dict],
+    cache_path: Path,
+    *,
+    fetch_missing: bool = True,
+) -> list[dict]:
+    """Attach NIH iCite translational domain and OpenAlex primary subfield to processed papers.
+
+    Uses a lightweight committed CSV cache (`literature/paper_fields.csv`) so CI only
+    queries newly processed PMIDs. Falls back cleanly if offline.
+    """
+    cache: dict[str, dict[str, str]] = {}
+    if cache_path.is_file():
+        with cache_path.open("r", encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                pmid = (row.get("pmid") or "").strip()
+                if pmid:
+                    cache[pmid] = {
+                        "icite_domain": (row.get("icite_domain") or "").strip(),
+                        "openalex_field": (row.get("openalex_field") or "").strip(),
+                        "openalex_subfield": (row.get("openalex_subfield") or "").strip(),
+                    }
+
+    missing_icite = sorted(
+        {
+            p["bare_pmid"]
+            for p in papers
+            if p.get("bare_pmid") and not (cache.get(p["bare_pmid"]) or {}).get("icite_domain")
+        }
+    )
+    missing_oa = sorted(
+        {
+            p["bare_pmid"]
+            for p in papers
+            if p.get("bare_pmid") and not (cache.get(p["bare_pmid"]) or {}).get("openalex_subfield")
+        }
+    )
+
+    updated = False
+    if fetch_missing and missing_icite:
+        for i in range(0, len(missing_icite), 200):
+            batch = missing_icite[i : i + 200]
+            try:
+                req = urllib.request.Request(
+                    ICITE_URL + ",".join(batch),
+                    headers={"User-Agent": "nf1-swarm/1.0"},
+                )
+                with urllib.request.urlopen(req, timeout=25) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                seen: set[str] = set()
+                for rec in payload.get("data", []):
+                    p_id = str(rec.get("pmid") or "").strip()
+                    if not p_id:
+                        continue
+                    seen.add(p_id)
+                    h = float(rec.get("human") or 0.0)
+                    a = float(rec.get("animal") or 0.0)
+                    m = float(rec.get("molecular_cellular") or 0.0)
+                    if h + a + m > 0:
+                        dom = max(
+                            ("Human / Clinical", h),
+                            ("Molecular / Cellular", m),
+                            ("Animal Model", a),
+                            key=lambda x: x[1],
+                        )[0]
+                    else:
+                        dom = "Unclassified"
+                    entry = cache.setdefault(
+                        p_id, {"icite_domain": "", "openalex_field": "", "openalex_subfield": ""}
+                    )
+                    entry["icite_domain"] = dom
+                    updated = True
+                for p_id in batch:
+                    if p_id not in seen:
+                        entry = cache.setdefault(
+                            p_id, {"icite_domain": "", "openalex_field": "", "openalex_subfield": ""}
+                        )
+                        if not entry["icite_domain"]:
+                            entry["icite_domain"] = "Unclassified"
+                            updated = True
+            except Exception:
+                break
+
+    if fetch_missing and missing_oa:
+        for i in range(0, len(missing_oa), 50):
+            batch = missing_oa[i : i + 50]
+            try:
+                req = urllib.request.Request(
+                    OPENALEX_URL + "|".join(batch),
+                    headers={"User-Agent": "nf1-swarm/1.0 (mailto:nf1-swarm@example.org)"},
+                )
+                with urllib.request.urlopen(req, timeout=25) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                seen: set[str] = set()
+                for work in payload.get("results", []):
+                    pmid_url = (work.get("ids") or {}).get("pmid") or ""
+                    p_id = pmid_url.rstrip("/").split("/")[-1].strip()
+                    if not p_id:
+                        continue
+                    seen.add(p_id)
+                    pt = work.get("primary_topic") or {}
+                    sf = ((pt.get("subfield") or {}).get("display_name") or "").strip() or "Unclassified"
+                    fl = ((pt.get("field") or {}).get("display_name") or "").strip() or "Unclassified"
+                    entry = cache.setdefault(
+                        p_id, {"icite_domain": "", "openalex_field": "", "openalex_subfield": ""}
+                    )
+                    entry["openalex_field"] = fl
+                    entry["openalex_subfield"] = sf
+                    updated = True
+                for p_id in batch:
+                    if p_id not in seen:
+                        entry = cache.setdefault(
+                            p_id, {"icite_domain": "", "openalex_field": "", "openalex_subfield": ""}
+                        )
+                        if not entry["openalex_subfield"]:
+                            entry["openalex_subfield"] = "Unclassified"
+                            updated = True
+            except Exception:
+                break
+
+    if updated:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        with cache_path.open("w", encoding="utf-8", newline="") as fh:
+            writer = csv.writer(fh, lineterminator="\n")
+            writer.writerow(["pmid", "icite_domain", "openalex_field", "openalex_subfield"])
+            for pmid in sorted(cache, key=lambda x: int(x) if x.isdigit() else 0):
+                e = cache[pmid]
+                writer.writerow([pmid, e["icite_domain"], e["openalex_field"], e["openalex_subfield"]])
+
+    enriched: list[dict] = []
+    for p in papers:
+        rec = dict(p)
+        bp = rec.get("bare_pmid") or ""
+        e = cache.get(bp) or {}
+        rec["icite_domain"] = e.get("icite_domain") or "Unclassified"
+        rec["openalex_field"] = e.get("openalex_field") or "Unclassified"
+        rec["openalex_subfield"] = e.get("openalex_subfield") or "Unclassified"
         enriched.append(rec)
     return enriched
 
@@ -521,6 +664,182 @@ def plot_access_by_year_stacked(
     }
 
 
+def plot_fields_cdf(
+    papers: list[dict],
+    output_path: Path,
+    *,
+    top_n_subfields: int = 4,
+    title: str = "Processed NF1 Literature by Research Field Over Time",
+) -> dict:
+    """Plot a clean two-panel cumulative distribution (CDF) of processed papers by field.
+
+    Top panel:    NIH iCite Triangle of Biomedicine (Human / Clinical, Molecular / Cellular, Animal Model).
+    Bottom panel: OpenAlex Primary Subfield (top N subfields + Other subfields).
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    dated = [p for p in papers if p.get("year") is not None]
+    if not dated:
+        raise ValueError("No processed papers with valid publication years found.")
+
+    years = [p["year"] for p in dated]
+    min_yr, max_yr = min(years), max(years)
+    grid = np.arange(min_yr, max_yr + 1)
+
+    plt.rcParams.update(
+        {
+            "font.family": "DejaVu Sans",
+            "axes.edgecolor": "#cbd5e1",
+            "axes.linewidth": 0.9,
+        }
+    )
+
+    fig, (ax_top, ax_bot) = plt.subplots(
+        2,
+        1,
+        figsize=(9.5, 7.2),
+        dpi=200,
+        sharex=True,
+        gridspec_kw={"hspace": 0.22},
+    )
+    fig.patch.set_facecolor("white")
+
+    # ── Panel A: NIH iCite Translational Domain ────────────────────────────────
+    ax_top.set_facecolor("#fafcff")
+    icite_specs = [
+        ("Human / Clinical", "#2563eb", "-", 2.3),
+        ("Molecular / Cellular", "#0f766e", "-", 2.3),
+        ("Animal Model", "#d97706", "-", 2.3),
+    ]
+    icite_totals: dict[str, int] = {}
+    icite_classified = sum(1 for p in dated if p.get("icite_domain") in {s[0] for s in icite_specs})
+    for domain, color, ls, lw in icite_specs:
+        yc = Counter(p["year"] for p in dated if p.get("icite_domain") == domain)
+        cum = np.cumsum([yc.get(int(y), 0) for y in grid])
+        tot = int(cum[-1])
+        icite_totals[domain] = tot
+        pct = (100.0 * tot / icite_classified) if icite_classified else 0.0
+        ax_top.step(
+            grid,
+            cum,
+            where="post",
+            color=color,
+            linestyle=ls,
+            linewidth=lw,
+            label=f"{domain} (n = {tot:,}, {pct:.1f}%)",
+        )
+
+    ax_top.set_ylim(0, max(5, max(icite_totals.values(), default=1) * 1.14))
+    ax_top.set_ylabel("Cumulative papers", fontsize=10.5, fontweight="bold", color="#1e293b", labelpad=8)
+    ax_top.set_title(
+        "A. Translational Domain (NIH iCite — Triangle of Biomedicine)",
+        fontsize=11.0,
+        fontweight="bold",
+        color="#0f172a",
+        loc="left",
+        pad=8,
+    )
+    ax_top.grid(True, linestyle="--", linewidth=0.6, color="#cbd5e1", alpha=0.7)
+    ax_top.spines["top"].set_visible(False)
+    ax_top.spines["right"].set_visible(False)
+    ax_top.tick_params(axis="both", colors="#334155", labelsize=9.3)
+    ax_top.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=9.1)
+
+    # ── Panel B: OpenAlex Primary Subfield ─────────────────────────────────────
+    ax_bot.set_facecolor("#fafcff")
+    sf_counts = Counter(
+        p.get("openalex_subfield") or "Unclassified"
+        for p in dated
+        if (p.get("openalex_subfield") or "Unclassified") != "Unclassified"
+    )
+    top_subfields = [sf for sf, _ in sf_counts.most_common(top_n_subfields)]
+    sf_palette = ["#0f766e", "#dc2626", "#7c3aed", "#0284c7", "#ca8a04"]
+    oa_classified = sum(sf_counts.values())
+
+    subfield_totals: dict[str, int] = {}
+    max_bot_y = 1
+    for idx, sf in enumerate(top_subfields):
+        yc = Counter(p["year"] for p in dated if p.get("openalex_subfield") == sf)
+        cum = np.cumsum([yc.get(int(y), 0) for y in grid])
+        tot = int(cum[-1])
+        subfield_totals[sf] = tot
+        max_bot_y = max(max_bot_y, tot)
+        pct = (100.0 * tot / oa_classified) if oa_classified else 0.0
+        ax_bot.step(
+            grid,
+            cum,
+            where="post",
+            color=sf_palette[idx % len(sf_palette)],
+            linewidth=2.2,
+            label=f"{sf} (n = {tot:,}, {pct:.1f}%)",
+        )
+
+    other_sfs = [p for p in dated if p.get("openalex_subfield") not in set(top_subfields)]
+    if other_sfs:
+        n_other_cats = len({p.get("openalex_subfield") for p in other_sfs if p.get("openalex_subfield") != "Unclassified"})
+        yc_other = Counter(p["year"] for p in other_sfs)
+        cum_other = np.cumsum([yc_other.get(int(y), 0) for y in grid])
+        tot_other = int(cum_other[-1])
+        subfield_totals["Other"] = tot_other
+        max_bot_y = max(max_bot_y, tot_other)
+        pct_other = (100.0 * tot_other / len(dated)) if dated else 0.0
+        other_lbl = (
+            f"Other ({n_other_cats} subfields; n = {tot_other:,}, {pct_other:.1f}%)"
+            if n_other_cats > 1
+            else f"Other (n = {tot_other:,}, {pct_other:.1f}%)"
+        )
+        ax_bot.step(
+            grid,
+            cum_other,
+            where="post",
+            color="#64748b",
+            linestyle="--",
+            linewidth=1.8,
+            label=other_lbl,
+        )
+
+    ax_bot.set_ylim(0, max(5, max_bot_y * 1.14))
+    ax_bot.set_xlim(min_yr - 2, max_yr + 2)
+    ax_bot.set_xlabel("Publication year", fontsize=11, fontweight="bold", color="#1e293b", labelpad=6)
+    ax_bot.set_ylabel("Cumulative papers", fontsize=10.5, fontweight="bold", color="#1e293b", labelpad=8)
+    ax_bot.set_title(
+        f"B. Research Subfield (OpenAlex Primary Subfield — Top {len(top_subfields)} + Other)",
+        fontsize=11.0,
+        fontweight="bold",
+        color="#0f172a",
+        loc="left",
+        pad=8,
+    )
+    ax_bot.grid(True, linestyle="--", linewidth=0.6, color="#cbd5e1", alpha=0.7)
+    ax_bot.spines["top"].set_visible(False)
+    ax_bot.spines["right"].set_visible(False)
+    ax_bot.tick_params(axis="both", colors="#334155", labelsize=9.3)
+    ax_bot.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#cbd5e1", fontsize=9.0)
+
+    fig.suptitle(
+        f"{title}\nProcessed corpus (n = {len(dated):,} papers; {min_yr}–{max_yr})",
+        fontsize=12.6,
+        fontweight="bold",
+        color="#0f172a",
+        y=0.98,
+    )
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.subplots_adjust(top=0.88, bottom=0.09, left=0.09, right=0.97)
+    fig.savefig(output_path, dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+    return {
+        "total_papers": len(dated),
+        "icite_totals": icite_totals,
+        "subfield_totals": subfield_totals,
+        "output_path": str(output_path),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate NF1 literature corpus figures.")
     parser.add_argument(
@@ -536,6 +855,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Output PNG path for the papers-by-year CDF (default: literature/papers_by_year_cdf.png).",
     )
     parser.add_argument(
+        "--field-output",
+        type=Path,
+        default=None,
+        help="Output PNG path for the two-panel field CDF (default: literature/papers_by_field_cdf.png).",
+    )
+    parser.add_argument(
         "--access-output",
         type=Path,
         default=None,
@@ -544,28 +869,43 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--no-fetch",
         action="store_true",
-        help="Do not query NCBI PMC ID Converter for uncached PMIDs; use cache/notes only.",
+        help="Do not query external APIs (PMC ID Converter / iCite / OpenAlex); use caches/fallbacks only.",
     )
     ns = parser.parse_args(argv)
     repo_root = ns.repo_root.resolve() if ns.repo_root else find_repo_root()
     out_path = ns.output if ns.output else (repo_root / "literature" / "papers_by_year_cdf.png")
+    field_out = (
+        ns.field_output
+        if ns.field_output
+        else (repo_root / "literature" / "papers_by_field_cdf.png")
+    )
     access_out = (
         ns.access_output
         if ns.access_output
         else (repo_root / "literature" / "papers_by_access_stacked.png")
     )
-    cache_path = repo_root / "literature" / "paper_access.csv"
 
     papers = load_processed_papers(repo_root)
-    papers = resolve_paper_access(papers, cache_path=cache_path, fetch_missing=not ns.no_fetch)
+    papers = resolve_paper_access(
+        papers, cache_path=repo_root / "literature" / "paper_access.csv", fetch_missing=not ns.no_fetch
+    )
+    papers = resolve_paper_fields(
+        papers, cache_path=repo_root / "literature" / "paper_fields.csv", fetch_missing=not ns.no_fetch
+    )
 
     cdf_summary = plot_papers_by_year_cdf(papers, output_path=out_path)
+    field_summary = plot_fields_cdf(papers, output_path=field_out)
     access_summary = plot_access_by_year_stacked(papers, output_path=access_out)
 
     print(
         f"Literature CDF: total={cdf_summary['total_papers']} accepted={cdf_summary['accepted_papers']} "
         f"span={cdf_summary['oldest_year']}-{cdf_summary['newest_year']} ({cdf_summary['span_years']}y) "
         f"median={cdf_summary['median_year']} -> {cdf_summary['output_path']}"
+    )
+    print(
+        f"Literature Fields: total={field_summary['total_papers']} "
+        f"icite={field_summary['icite_totals']} subfields={field_summary['subfield_totals']} "
+        f"-> {field_summary['output_path']}"
     )
     print(
         f"Literature Access: total={access_summary['total_papers']} "
