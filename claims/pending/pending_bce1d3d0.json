@@ -8,17 +8,74 @@
   "source_date": "2008-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005140",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_2690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_9724",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0201",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_6774",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_3936",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +89,7 @@
   "tissue": "ovary",
   "assay": "Raf-1 RBD agarose Ras-GTP pull-down activation assay",
   "source_quote": "Cell lines with markedly reduced or absent Nf1 expression (PEO4, A1847, CAOV3, DOV13, and OVCA429) had higher Ras-GTP levels compared to the cell lines with robust expression of Nf1 protein ( Figure 6 A ).",
-  "notes": "Full text read from PMC2586687 HTML (Neoplasia 2008 Dec;10(12):1362-1372; DOI:10.1593/neo.08784; PMC XML full-text download restricted by publisher). PubMed XML erratum check on PMID:19048115: no ErratumIn / 0 CommentsCorrections. Results (The Ras Pathway Is Activated in Ovarian Carcinoma Cell Lines and Primary OSCs with NF1 Mutations; Figure 6A). Cells were serum-starved for 3 hours before Raf-1 RBD agarose pull-down and anti-Ras immunoblot. HCT116 (NF1-null) and HEY (NF1-intact, KRAS G12D mutant) served as Ras-GTP positive controls. Replicated across 5 independent NF1-mutant human ovarian carcinoma cell lines."
+  "notes": "Full text read from PMC2586687 HTML (Neoplasia 2008 Dec;10(12):1362-1372; DOI:10.1593/neo.08784; PMC XML full-text download restricted by publisher). PubMed XML erratum check on PMID:19048115: no ErratumIn / 0 CommentsCorrections. Results (The Ras Pathway Is Activated in Ovarian Carcinoma Cell Lines and Primary OSCs with NF1 Mutations; Figure 6A). Cells were serum-starved for 3 hours before Raf-1 RBD agarose pull-down and anti-Ras immunoblot. HCT116 (NF1-null) and HEY (NF1-intact, KRAS G12D mutant) served as Ras-GTP positive controls. Replicated across 5 independent NF1-mutant human ovarian carcinoma cell lines. | Grounded by Otto on 2026-12-13 (triple: UniProtKB:P21359 neurofibromin INHIBITS GO:0007265 Ras protein signal transduction \u2014 human ovarian carcinoma cell lines with markedly reduced/absent neurofibromin exhibit elevated active pan-Ras-GTP vs neurofibromin-intact lines; GO:0007265 is SRI Node Normalizer biolink:Pathway representing pan-Ras GTPase signaling without over-specifying a single Ras isoform, matching accepted precedent C0971; INHIBITS Protein -> Pathway verified against edge_constraints.yaml v2.2; bel_notation left null matching C0971). Entities: UniProtKB:P21359 (NF1_HUMAN neurofibromin), GO:0007265 (Ras protein signal transduction), NCBIGene:4763 (human NF1, HGNC:7765), MONDO:0005140 (ovarian carcinoma), CVCL_2690 (PEO4), CVCL_9724 (A1847), CVCL_0201 (Caov-3 / CAOV3), CVCL_6774 (DOV13), CVCL_3936 (OVCA429). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000992 (ovary), assay_id=null (no exact OBI term for Raf-1 RBD agarose Ras-GTP pull-down activation assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: UniProtKB:P21359 -> GO:0007265 (and NCBIGene:4763 -> GO:0007265) has 2 existing edges (biolink:has_participant, biolink:related_to, max 2 sources; PMID:19048115 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus v57.0 (2026-10-22), NCBI Taxonomy (verified via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000992"
 }
