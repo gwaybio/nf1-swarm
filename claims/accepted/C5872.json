@@ -1,0 +1,77 @@
+{
+  "pending_id": null,
+  "claim_id": "C5872",
+  "source_pmid": "PMID:21694737",
+  "source_doi": "DOI:10.1038/ejhg.2011.113",
+  "source_title": "Mortality in neurofibromatosis 1: in North West England: an assessment of actuarial survival in a region of the UK since 1989",
+  "source_year": 2011,
+  "source_date": "2011-06-22",
+  "source_tier": "primary",
+  "status": "accepted",
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-12-10",
+      "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-10",
+      "agent": "otto"
+    },
+    {
+      "event": "extracted",
+      "date": "2026-12-13",
+      "agent": "dirk",
+      "reason": "Mode 3a repair per Archie verification (issue #105): replaced misleading 'Excluding female breast cancer' in claim_text with 'Aside from female breast cancer (which differed significantly by sex, P = 0.013), overall tumor-related deaths (including breast cancer)...' so 42/68 (62%) is not misread as a post-exclusion count (32/62 + 42/68 = 74/130 includes the 9 female breast cancer deaths; confirmed against PMC3198144 Results, Table 2, and Discussion para 6). Preserved verbatim source_quote, Table 2 75/130 vs Results 74/130 caveat, and existing grounding fields for Otto to remove 'excluding female breast cancer' from the grounding note before Archie re-verification."
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto",
+      "reason": "Mode 3a grounding re-verification (issue #105): updated grounding note to remove misleading 'excluding female breast cancer' phrasing so it matches the repaired claim (overall tumor-related deaths including breast cancer [men 32/62 vs women 42/68, P = 0.355], aside from female breast cancer which differed significantly by sex [P = 0.013]); re-verified all related_nodes CURIEs (MONDO:0018975, MONDO:0005070, MONDO:0007254), semantic_triple=null, organism_id=NCBITaxon:9606, and evidence_type=ECO:0000180."
+    },
+    {
+      "event": "verified",
+      "date": "2026-12-13",
+      "agent": "archie"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-13",
+      "agent": "rey"
+    }
+  ],
+  "agent_type": "text_mining_agent",
+  "semantic_triple": null,
+  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005070",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "supporting_dois": [],
+  "confidence_score": null,
+  "independence_flags": [],
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606",
+  "claim_text": "Aside from female breast cancer (which differed significantly by sex, P = 0.013), overall tumor-related deaths (including breast cancer) in the North West England NF1 cohort did not differ significantly between men (32 of 62 deaths, 52%) and women (42 of 68 deaths, 62%; P = 0.355).",
+  "claim_type": "clinical_outcome",
+  "evidence_strength": 3,
+  "evidence_type": "ECO:0000180",
+  "knowledge_level": "statistical_association",
+  "source_quote": "Tumour deaths, apart from female breast cancer (P=0.013), did not vary significantly between men (32/62, 52%) and women (42/68, 62%) (P=0.355).",
+  "notes": "Full text PMC3198144 (Results: Kaplan\u2013Meier analysis). Note for Archie: 32+42=74 tumor deaths out of 62+68=130 known-cause deaths here, vs 75/130 tumor-related deaths printed in Table 2. Erratum PMC3746274 does not affect these numbers. | Grounded by Otto on 2026-12-10 and re-verified on 2026-12-13 (Mode 3a, issue #105; claim-only: semantic_triple=null \u2014 sex-stratified mortality comparison showing no significant sex difference in overall tumor-related deaths including breast cancer [men 32/62 vs women 42/68, P = 0.355], aside from female breast cancer which differed significantly by sex [P = 0.013]; no Biolink predicate in edge_constraints.yaml captures sex-stratified mortality comparisons). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0005070 (neoplasm), MONDO:0007254 (breast cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: MONDO:0018975 -> MONDO:0005070 has 5 ontological mapping edges only (0 PMIDs); 0 direct edges for MONDO:0018975 -> MONDO:0007254 (at gene level, NCBIGene:4763 -> MONDO:0007254 has 11 edges, 131 PMIDs). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-09-01, ECO 2026-07-10); NCBI Taxonomy (via identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-10. | Mode 3a repair by Dirk on 2026-12-13 (issue #105): Re-verified verbatim quote and numerator scope against PMC3198144 Results, Table 2 (75/130 total tumor-related deaths including 9 breast cancer deaths = 66 non-breast), and Discussion para 6 (stating the non-significant female excess in malignancy deaths was accounted for almost entirely by breast cancer). Revised claim_text to remove 'Excluding female breast cancer' and state clearly that aside from female breast cancer (P = 0.013), overall tumor-related deaths (including breast cancer) did not differ significantly between men (32/62, 52%) and women (42/68, 62%; P = 0.355), while preserving the Table 2 75/130 vs Results 74/130 caveat and verbatim source_quote. | Mode 3a re-grounding by Otto on 2026-12-13 (issue #105): updated grounding note to remove 'excluding female breast cancer' while preserving the Table 2 75/130 vs Results 74/130 caveat; re-verified all 3 related_nodes CURIEs (MONDO:0018975, MONDO:0005070, MONDO:0007254; SRI Node Normalizer v2.5.1), organism_id=NCBITaxon:9606, and evidence_type=ECO:0000180 (identifier_lookups.py); semantic_triple remains null (claim-only). | Re-verified SUPPORTED (CONFIRMED, paper caveat) by Archie on 2026-12-13 against PMC3198144 HTML (issue #105; verbatim quote and numerator scope confirmed against Results [32/62 men + 42/68 women = 74/130 total tumor-related deaths including breast cancer], Table 2 [75/130 total tumour-related deaths including 9 breast cancer deaths], and Discussion para 6; erratum PMC3746274 unaffected; minor paper caveat: Table 2 75/130 vs Results 74/130 preserved). Curated and accepted by Rey (2026-12-13)."
+}
