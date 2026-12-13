@@ -17,19 +17,48 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "ENCODES",
+    "object": "neurofibromin",
+    "object_id": "UniProtKB:P21359"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0030",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "The sera specifically detected a 280-kDa protein in lysates of mouse NIH 3T3 and human HeLa cells. This protein corresponds to the NF1 gene product, as shown by several criteria, including partial proteolysis.",
-  "notes": "Full text read from all 5 scanned PMC pages (PMC52837, pnas01072-0015.png through pnas01072-0019.png; Proc Natl Acad Sci U S A 1991 Nov 15;88(22):9914-9918). Erratum check on PubMed XML (PMID:1946460): no ErratumIn / no CommentsCorrections. Abstract (p. 9914) and Results (The NF1 Gene Product Is a 280-kDa Protein, p. 9915 col 2 - p. 9916 col 1, Fig. 2B lanes 3-4). Split from mouse NIH 3T3 per DESIGN.md A5 (one context per claim). The 280-kDa band in HeLa lysates was detected by immune serum 31 (Fig. 2B) and less efficiently by serum 30 (data not shown), partially blocked by preincubation of serum 31 with purified E. coli NF1-GRD peptide but not BSA (data not shown), recognized at identical migration rate by an independent upstream NF1 peptide antiserum (~700 aa upstream of GRD, D. Gutmann & F. Collins, data not shown), and conserved with NIH 3T3 280-kDa protein by proteolytic cleavage analysis (data not shown).",
+  "notes": "Full text read from all 5 scanned PMC pages (PMC52837, pnas01072-0015.png through pnas01072-0019.png; Proc Natl Acad Sci U S A 1991 Nov 15;88(22):9914-9918). Erratum check on PubMed XML (PMID:1946460): no ErratumIn / no CommentsCorrections. Abstract (p. 9914) and Results (The NF1 Gene Product Is a 280-kDa Protein, p. 9915 col 2 - p. 9916 col 1, Fig. 2B lanes 3-4). Split from mouse NIH 3T3 per DESIGN.md A5 (one context per claim). The 280-kDa band in HeLa lysates was detected by immune serum 31 (Fig. 2B) and less efficiently by serum 30 (data not shown), partially blocked by preincubation of serum 31 with purified E. coli NF1-GRD peptide but not BSA (data not shown), recognized at identical migration rate by an independent upstream NF1 peptide antiserum (~700 aa upstream of GRD, D. Gutmann & F. Collins, data not shown), and conserved with NIH 3T3 280-kDa protein by proteolytic cleavage analysis (data not shown). | Grounded by Otto on 2026-12-13: NCBIGene:4763 (NF1, HGNC:7765, biolink:Gene) ENCODES [biolink:has_gene_product] UniProtKB:P21359 (neurofibromin, NF1_HUMAN Swiss-Prot; SRI conflates onto NCBIGene:4763, conflate=False confirms biolink:Protein) — primary experimental identification of the endogenous 280-kDa human NF1 protein product in HeLa cells, paralleling sibling PNAS paper C1289 (PMID:1946382). Additional entity: CVCL_0030 (HeLa). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0030 (HeLa), assay_id left null (composite 35S metabolic labeling + immunoprecipitation + SDS-PAGE), evidence_type=ECO:0000178 (in vivo assay evidence) verified. RTX-KG2c check: NCBIGene:4763 -> UniProtKB:P21359 has 0 edges (RTX-KG2c conflates gene/protein onto NCBIGene:4763; PMID:1946460 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & UniProtKB (accessed 2026-12-13); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "organism": "human",
   "cell_line": "HeLa",
-  "assay": "metabolic 35S-amino acid labeling and immunoprecipitation with anti-NF1-GRD rabbit antiserum (6% SDS-PAGE, Fig. 2B)"
+  "assay": "metabolic 35S-amino acid labeling and immunoprecipitation with anti-NF1-GRD rabbit antiserum (6% SDS-PAGE, Fig. 2B)",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0030"
 }

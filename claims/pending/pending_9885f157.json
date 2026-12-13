@@ -17,18 +17,44 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20936",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5921",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "By contrast, NF1 is not phosphorylated at tyrosine in v-src-transformed cells, nor was there a difference in the NF1 large molecular mass complex in these cells.",
-  "notes": "Full text read from all 5 scanned PMC pages (PMC52837, pnas01072-0015.png through pnas01072-0019.png; Proc Natl Acad Sci U S A 1991 Nov 15;88(22):9914-9918). Erratum check on PubMed XML (PMID:1946460): no ErratumIn / no CommentsCorrections. Results (p. 9917 col 2) and Discussion (p. 9918 col 1). Data not shown; strength conservatively set to 2. Organism/cell line of the v-src-transformed cells is not explicitly named in the paper, so organism and cell_line are left unset per DESIGN.md A5.",
+  "notes": "Full text read from all 5 scanned PMC pages (PMC52837, pnas01072-0015.png through pnas01072-0019.png; Proc Natl Acad Sci U S A 1991 Nov 15;88(22):9914-9918). Erratum check on PubMed XML (PMID:1946460): no ErratumIn / no CommentsCorrections. Results (p. 9917 col 2) and Discussion (p. 9918 col 1). Data not shown; strength conservatively set to 2. Organism/cell line of the v-src-transformed cells is not explicitly named in the paper, so organism and cell_line are left unset per DESIGN.md A5. | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 — negative tyrosine phosphorylation observation and unchanged large molecular mass NF1 complex in v-src-transformed cells compared with p120GAP; no predicate in edge_constraints.yaml encodes tyrosine phosphorylation status or complex stability). Entities: UniProtKB:P21359 (neurofibromin, NF1_HUMAN Swiss-Prot), NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P20936 (RASA1_HUMAN / p120GAP Swiss-Prot), NCBIGene:5921 (RASA1, HGNC:9871) — canonical human reference CURIEs used because the host organism/cell line of the v-src-transformed cells is not stated in the paper (paralleling C1293); viral v-src remains in construct without assigning a single RSV strain UniProtKB accession (strain unstated; human cellular SRC NCBIGene:6714 not substituted for viral v-src). Context: organism_id/cell_line_id unset (species/cell line unstated in paper), assay_id left null (composite tyrosine phosphorylation + glycerol gradient sedimentation/IP), evidence_type=ECO:0000178 (in vivo assay evidence) verified. RTX-KG2c check: UniProtKB:P21359 -> UniProtKB:P20936 and NCBIGene:4763 -> NCBIGene:5921 have 0 edges (PMID:1946460 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO 2026-07-10); HGNC REST API & UniProtKB (accessed 2026-12-13); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13.",
   "construct": "v-src",
   "assay": "tyrosine phosphorylation analysis and glycerol gradient sedimentation/immunoprecipitation (data not shown)"
 }
