@@ -17,20 +17,44 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:3000030",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "overlapping institutional cohort with Jacquemin et al. 2002 (PMID:11950659) at King Khaled Eye Specialist Hospital"
   ],
-  "notes": "Full text read from PMC7973976 HTML (AJNR Am J Neuroradiol 2003 Sep;24(8):1678-1682; PMID:13679291; no DOI assigned; PMC XML has publisher full-text download disabled and Europe PMC XML returns HTTP 500). PubMed XML erratum check: no CommentsCorrections / no ErratumIn. Single-center retrospective orbital CT (n=31) and brain/orbital MRI (n=8) cohort at King Khaled Eye Specialist Hospital (18 male, 13 female; mean age 14 years, range 1-40 years; all met NIH NF1 criteria; 20 with histologically proved PNFs; 20 with repeat neuroimaging over a period of years; no prior irradiation or bone-reconstruction surgery). Strength 2 (small single-center retrospective cohort, n=31). Quote from Results paragraph 2. Discussion confirms solitary optic nerve gliomas caused only enlargement of the optic canal.",
+  "notes": "Full text read from PMC7973976 HTML (AJNR Am J Neuroradiol 2003 Sep;24(8):1678-1682; PMID:13679291; no DOI assigned; PMC XML has publisher full-text download disabled and Europe PMC XML returns HTTP 500). PubMed XML erratum check: no CommentsCorrections / no ErratumIn. Single-center retrospective orbital CT (n=31) and brain/orbital MRI (n=8) cohort at King Khaled Eye Specialist Hospital (18 male, 13 female; mean age 14 years, range 1-40 years; all met NIH NF1 criteria; 20 with histologically proved PNFs; 20 with repeat neuroimaging over a period of years; no prior irradiation or bone-reconstruction surgery). Strength 2 (small single-center retrospective cohort, n=31). Quote from Results paragraph 2. Discussion confirms solitary optic nerve gliomas caused only enlargement of the optic canal. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- subgroup neuroimaging observation among the 6 craniofacial NF1 patients with afferent visual system gliomas (4/6 had no orbital abnormality other than an enlarged optic canal); no Biolink predicate in edge_constraints.yaml v2.2 expresses subgroup absence of other orbital abnormalities, and HPO lacks a specific term for enlarged optic canal. Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma), HP:3000030 (Abnormal morphology of bony orbit of skull). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0005745 (optic foramen [syn: optic canal]); assay_id=OBI:0000185 (imaging assay; parent class encompassing both CT [OBI:0002986] and MR [OBI:0002985] imaging modalities); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB (via DOID:0111253 / OMIM:162200): NF1 -> MONDO:0016167 (6 edges, max_src=2, 35 PMIDs); NF1 -> HP:3000030 (0 edges); PMID:13679291 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1; claim_contract.yaml v3.0); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
   "organism": "human",
   "tissue": "optic canal",
-  "assay": "CT and MR imaging"
+  "assay": "CT and MR imaging",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0005745",
+  "assay_id": "OBI:0000185"
 }
