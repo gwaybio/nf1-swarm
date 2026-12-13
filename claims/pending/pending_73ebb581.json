@@ -9,9 +9,31 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "amn (Drosophila melanogaster)",
+    "subject_id": "NCBIGene:32999",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased glial cell growth",
+    "object_id": "UPHENO:0076676"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:32999",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "UPHENO:0076676",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0000435",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +48,21 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text read from PMC HTML (PMC56980; Proc Natl Acad Sci U S A 2001 Aug 28;98(18):10445-10450; PMID:11517334; DOI:10.1073/pnas.191107698). Erratum check on PubMed XML (PMID:11517334): no ErratumIn / no CommentsCorrections. Results > Control of Perineurial Glial Growth by Interacting Pathways; Fig. 3 and Fig. 6. Fig. 3 caption reports amnX8 perineurial glial thickness of 1.80 ± 0.07 μm (n = 24) without heat shock and 1.82 ± 0.15 μm (n = 16) with daily 1-hour 37°C heat shock. Quote shared with amnX8; hs-amn+ rescue claim.",
+  "notes": "Full text read from PMC HTML (PMC56980; Proc Natl Acad Sci U S A 2001 Aug 28;98(18):10445-10450; PMID:11517334; DOI:10.1073/pnas.191107698). Erratum check on PubMed XML (PMID:11517334): no ErratumIn / no CommentsCorrections. Results > Control of Perineurial Glial Growth by Interacting Pathways; Fig. 3 and Fig. 6. Fig. 3 caption reports amnX8 perineurial glial thickness of 1.80 ± 0.07 μm (n = 24) without heat shock and 1.82 ± 0.15 μm (n = 16) with daily 1-hour 37°C heat shock. Quote shared with amnX8; hs-amn+ rescue claim. | Grounded by Otto (2026-12-13): triple NCBIGene:32999 GENE_ASSOCIATED_WITH_CONDITION UPHENO:0076676 (edge_constraints.yaml v2.2; Gene->Phenotype). Entities: NCBIGene:32999 (Drosophila melanogaster amn/amnesiac, FlyBase:FBgn0086782), UPHENO:0076676 (increased glial cell growth), FBcv:0000435 (abnormal neuroanatomy). Context: organism_id=NCBITaxon:7227; cell_type_id=CL:0002576; tissue_id=UBERON:0001021; genotype_id null (Drosophila allele amnX8; schema restricts genotype_id to MGI); assay_id=OBI:0001631; evidence_type ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:32999 <-> FBcv:0000435/GO:0014009. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, FBcv 2026-11-27, UPHENO 2026-10-19, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot/TrEMBL), HGNC REST, NCBI Gene & Taxonomy (via identifier_lookups.py 2026-12-13), RTX-KG2c PloverDB checked 2026-12-13.",
   "organism": "Drosophila melanogaster",
   "cell_type": "perineurial glia",
   "tissue": "larval peripheral nerve",
   "genotype": "amnX8",
-  "assay": "transmission electron microscopy of larval peripheral nerve cross-sections"
+  "assay": "transmission electron microscopy of larval peripheral nerve cross-sections",
+  "organism_id": "NCBITaxon:7227",
+  "cell_type_id": "CL:0002576",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0001631"
 }

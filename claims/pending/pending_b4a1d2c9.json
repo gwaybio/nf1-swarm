@@ -11,7 +11,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:32999",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0000434",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "UPHENO:0076676",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,19 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text read from PMC HTML (PMC56980; Proc Natl Acad Sci U S A 2001 Aug 28;98(18):10445-10450; PMID:11517334; DOI:10.1073/pnas.191107698). Erratum check on PubMed XML (PMID:11517334): no ErratumIn / no CommentsCorrections. Discussion. Negative electrophysiological result reported as data not shown (evidence_strength 2). Quote shared with ine; NF1 neuronal excitability claim because the source sentence covers both genotypes.",
+  "notes": "Full text read from PMC HTML (PMC56980; Proc Natl Acad Sci U S A 2001 Aug 28;98(18):10445-10450; PMID:11517334; DOI:10.1073/pnas.191107698). Erratum check on PubMed XML (PMID:11517334): no ErratumIn / no CommentsCorrections. Discussion. Negative electrophysiological result reported as data not shown (evidence_strength 2). Quote shared with ine; NF1 neuronal excitability claim because the source sentence covers both genotypes. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7 — null electrophysiological result in amn mutants, reported as data not shown; FBcv:0000434 is broader than neuronal excitability increase so negative triple would risk false contradiction; Dirk's conservative strength 2 with ECO:0000179 triggers non-blocking rubric WARN left for Rey). Entities: NCBIGene:32999 (amn), FBcv:0000434 (abnormal neurophysiology), UPHENO:0076676 (increased glial cell growth). Context: organism_id=NCBITaxon:7227; tissue_id=UBERON:0001021; genotype_id null (Drosophila alleles; schema restricts genotype_id to MGI); assay_id=OBI:0002176 (electrophysiology assay); evidence_type ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:32999 <-> FBcv:0000435/GO:0014009. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4), EBI OLS4 (GO 2026-07-26, FBcv 2026-11-27, UPHENO 2026-10-19, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10), UniProtKB (Swiss-Prot/TrEMBL), HGNC REST, NCBI Gene & Taxonomy (via identifier_lookups.py 2026-12-13), RTX-KG2c PloverDB checked 2026-12-13.",
   "organism": "Drosophila melanogaster",
   "tissue": "larval peripheral nerve",
   "genotype": "amn",
-  "assay": "neuronal excitability electrophysiology assay"
+  "assay": "neuronal excitability electrophysiology assay",
+  "organism_id": "NCBITaxon:7227",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0002176"
 }
