@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "f39f3708",
@@ -31,5 +57,6 @@
   "organism": "human",
   "tissue": "neurofibroma",
   "assay": "RT-PCR protein truncation test (PTT)",
-  "notes": "Negative result directly addressing the 3916C→U NF1 mRNA editing hypothesis of Cappione et al. (1997, PMID:9012403). Discussion para 4; Table 1, Figs. 1-2."
+  "notes": "Negative result directly addressing the 3916C→U NF1 mRNA editing hypothesis of Cappione et al. (1997, PMID:9012403). Discussion para 4; Table 1, Figs. 1-2. | Grounding (otto, 2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — negative mechanistic finding showing none of the truncated NF1 peptides in 7 benign neurofibromas were caused by 3916C->U NF1 mRNA editing and no elevated mRNA-editing peptide pattern occurred vs controls; no Biolink predicate in edge_constraints.yaml v2.2 models RNA-editing etiology, so result_polarity=negative cannot be attached to a gene-condition triple without falsely contradicting NF1-neurofibroma association). Entities: NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (NF1_HUMAN neurofibromin; retained for truncated NF1 peptides), MONDO:0016755 (neurofibroma), MONDO:0018975 (neurofibromatosis type 1). RTX-KG2c check: NCBIGene:4763 -> MONDO:0016755 exists (31 edges total, 15 biolink:gene_associated_with_condition, 99 unique PMIDs on gac / 130 unique PMIDs overall; cites PMID:10677298 on biolink:related_to [n_sources=2, 20 PMIDs]); NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (RTX-KG2c maps NF1 disease under DOID:0111253: 13 edges, 3 biolink:gene_associated_with_condition [21 PMIDs], 72 PMIDs overall; PMID:10677298 not cited). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left unset (tumor identity belongs to MONDO:0016755), assay_id left unset (RT-PCR protein truncation test has no OBI term), evidence_type=ECO:0000180 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, UBERON 2026-11-05), HGNC REST API (HGNC:7765, modified 2023-01-20), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB (accessed 2026-12-12).",
+  "organism_id": "NCBITaxon:9606"
 }

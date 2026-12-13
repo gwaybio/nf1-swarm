@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "9ca3eabb",
@@ -31,5 +57,7 @@
   "organism": "human",
   "tissue": "dermal neurofibroma",
   "assay": "genomic PCR and TaqI restriction digestion LOH assay",
-  "notes": "Results LOH section para 6; Table 1, Table 2, Fig. 3. Patient NF56: 58-year-old female with sporadic NF1 (>200 neurofibromas) and previously known constitutional NF1 exon 9 C→T mutation at position 1246. Table 2 shows LOH in NF56-2 across all 8 informative markers spanning NF1 and distal flanking marker Mfd 15 (Pin 1, RsaI, Exon 9 mutation, AluI, Pin 28, 530, 10647, Mfd 15), whereas blood DNA remained heterozygous."
+  "notes": "Results LOH section para 6; Table 1, Table 2, Fig. 3. Patient NF56: 58-year-old female with sporadic NF1 (>200 neurofibromas) and previously known constitutional NF1 exon 9 C→T mutation at position 1246. Table 2 shows LOH in NF56-2 across all 8 informative markers spanning NF1 and distal flanking marker Mfd 15 (Pin 1, RsaI, Exon 9 mutation, AluI, Pin 28, 530, 10647, Mfd 15), whereas blood DNA remained heterozygous. | Grounding (otto, 2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 and C3348 precedent — single-tumor allele-specific somatic second-hit LOH observation demonstrating selective loss of the wild-type NF1 allele with retention of the constitutional exon 9 mutant allele in dermal neurofibroma NF56-2; no Biolink predicate in edge_constraints.yaml v2.2 models wild-type vs mutant allele specificity). Entities: NCBIGene:4763 (NF1, HGNC:7765), UMLS:C0346057 (Cutaneous neurofibroma), MONDO:0016755 (neurofibroma), MONDO:0018975 (neurofibromatosis type 1). RTX-KG2c check: NCBIGene:4763 -> UMLS:C0346057 has 1 edge (biolink:affects, 0 PMIDs); NCBIGene:4763 -> MONDO:0016755 exists (31 edges, 15 biolink:gene_associated_with_condition, 99 unique PMIDs on gac / 130 overall; cites PMID:10677298 on biolink:related_to [n_sources=2, 20 PMIDs]); NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (via DOID:0111253: 13 edges, 3 gac, 72 PMIDs overall). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left unset (tumor identity in UMLS:C0346057/MONDO:0016755), assay_id=OBI:0003032 (genotyping by PCR assay; covers genomic PCR + TaqI restriction digestion LOH assay), evidence_type=ECO:0000180 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, UBERON 2026-11-05), HGNC REST API (HGNC:7765, modified 2023-01-20), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB (accessed 2026-12-12).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003032"
 }

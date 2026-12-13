@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "pending_id": "5e027d7b",
@@ -35,5 +61,6 @@
     "text": "C→T at position 4084",
     "reference_sequence": "GenBank M89914"
   },
-  "notes": "Split from shared Results para 4 sentence covering NF282-1 and NF282-2 (one variant/tumor context per claim, DESIGN.md A5). Table 1 classifies NF282-2 as dermal, aberrant PTT fragment 5 (Figs. 1-2), tumor-specific (TS), protein level R→X at position 1362; confirmed in tumor genomic DNA. Discussion notes R1362X was previously reported in the germline of an NF1 patient (Upadhyaya et al. 1997, PMID:9003501)."
+  "notes": "Split from shared Results para 4 sentence covering NF282-1 and NF282-2 (one variant/tumor context per claim, DESIGN.md A5). Table 1 classifies NF282-2 as dermal, aberrant PTT fragment 5 (Figs. 1-2), tumor-specific (TS), protein level R→X at position 1362; confirmed in tumor genomic DNA. Discussion notes R1362X was previously reported in the germline of an NF1 patient (Upadhyaya et al. 1997, PMID:9003501). | Grounding (otto, 2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7 — single-tumor somatic NF1 variant [C->T at cDNA position 4084, R1362X] in dermal neurofibroma NF282-2 showing an independent somatic hit distinct from sibling tumor NF282-1 in the same patient; no GRCh38 Mutation CURIE or inter-tumor somatic-independence Biolink predicate in edge_constraints.yaml v2.2). Entities: NCBIGene:4763 (NF1, HGNC:7765), UMLS:C0346057 (Cutaneous neurofibroma), MONDO:0016755 (neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Variant normalization: scripts/variant_normalizer.py --claim refused (exit 1) because 'GenBank M89914' is not a versioned RefSeq accession and legacy text is non-HGVS; Dirk's variant text and reference_sequence preserved untouched with normalized fields left empty (nf1-ground-claims step 5c). RTX-KG2c check: NCBIGene:4763 -> UMLS:C0346057 has 1 edge (biolink:affects, 0 PMIDs); NCBIGene:4763 -> MONDO:0016755 exists (31 edges, 15 biolink:gene_associated_with_condition, 99 unique PMIDs on gac / 130 overall; cites PMID:10677298 on biolink:related_to [n_sources=2, 20 PMIDs]); NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (via DOID:0111253: 13 edges, 3 gac, 72 PMIDs overall). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left unset (tumor identity in UMLS:C0346057/MONDO:0016755), assay_id left unset (composite PTT + cDNA/genomic sequencing), evidence_type=ECO:0000180 verified. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-07-10, UBERON 2026-11-05), HGNC REST API (HGNC:7765, modified 2023-01-20), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB (accessed 2026-12-12).",
+  "organism_id": "NCBITaxon:9606"
 }
