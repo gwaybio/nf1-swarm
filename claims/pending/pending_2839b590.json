@@ -11,7 +11,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12443",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P25322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:24628",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q05028",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:42471",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0014010",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +57,21 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text read from PMC HTML (PMC6762237; J Neurosci 2001 Feb 15;21(4):1110-1116; PMID:11160381; DOI:10.1523/JNEUROSCI.21-04-01110.2001). Erratum check on PubMed XML (PMID:11160381): no ErratumIn / no CommentsCorrections. Results > Ectopic expression of cyclin D1 eliminates the requirement for forskolin in PDGF-treated Schwann cells; Fig. 6A and Fig. 6B. Removing tetracycline induced sustained ectopic cyclin D1 expression, functionally replacing the G1-phase cAMP/forskolin requirement.",
+  "notes": "Full text read from PMC HTML (PMC6762237; J Neurosci 2001 Feb 15;21(4):1110-1116; PMID:11160381; DOI:10.1523/JNEUROSCI.21-04-01110.2001). Erratum check on PubMed XML (PMID:11160381): no ErratumIn / no CommentsCorrections. Results > Ectopic expression of cyclin D1 eliminates the requirement for forskolin in PDGF-treated Schwann cells; Fig. 6A and Fig. 6B. Removing tetracycline induced sustained ectopic cyclin D1 expression, functionally replacing the G1-phase cAMP/forskolin requirement. | Grounded by Otto on 2026-12-13 (claim-only: semantic_triple=null per DESIGN.md A7 \u2014 gain-of-function functional substitution / epistasis showing inducible ectopic mouse cyclin D1 expression replaces forskolin to permit PDGF-induced mitogenesis in rat Schwann cells; functional complementation/substitution and engineered-construct epistasis remain claim-only). Entities: NCBIGene:12443 (mouse Ccnd1) and UniProtKB:P25322 (CCND1_MOUSE; per construct specifying mouse cyclin D1 cDNA in pNIT vector; rat ortholog NCBIGene:58919 / UniProtKB:P39948), NCBIGene:24628 (rat Pdgfb), UniProtKB:Q05028 (PDGFB_RAT), CHEBI:42471 (forskolin / Colforsin), GO:0014010 (Schwann cell proliferation). Context: organism_id=NCBITaxon:10116 (Rattus norvegicus), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0001322 (sciatic nerve), assay_id=OBI:0000664 (BrdU incorporation assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 edges for NCBIGene:595 (human CCND1) <-> GO:0014010. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, GO 2026-07-26, ChEBI 258, MONDO 2026-12-01); UniProtKB (Swiss-Prot), HGNC REST API, NCBI Gene & Taxonomy (verified via scripts/identifier_lookups.py 2026-12-13); RTX-KG2c PloverDB checked 2026-12-13 (PMID:11160381 not cited).",
   "organism": "rat",
   "cell_type": "Schwann cell",
   "tissue": "sciatic nerve",
   "construct": "pNIT retroviral vector encoding mouse cyclin D1 cDNA under a tetracycline-suppressible promoter",
-  "assay": "BrdU incorporation immunofluorescence and DAPI nuclear staining"
+  "assay": "BrdU incorporation immunofluorescence and DAPI nuclear staining",
+  "organism_id": "NCBITaxon:10116",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0001322",
+  "assay_id": "OBI:0000664"
 }
