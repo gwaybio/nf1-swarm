@@ -15,7 +15,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1802",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +64,6 @@
   "source_quote": "None of the SNPs in MSH6 (rs1800934) and near DPH2 and ATP6V0B (rs7161 and rs4660761) significant in DISC were significantly associated with CALM count by simple linear regression in REP1 and REP2 (Table 2) at the level of 0.05.",
   "organism": "human",
   "assay": "germline SNP genotyping and age- and sex-adjusted simple linear regression",
-  "notes": "Full text read from PMC4199479 XML (PLoS Genet 2014 Oct;10(10):e1004575; electronic pub date 2014-10-16). PubMed XML erratum check on PMID:25329635 (2026-12-13): 0 CommentsCorrections / no ErratumIn. Negative individual replication finding in Results (Validation section) and Table 2: in REP1 (n=29 EA) and REP2 (n=62 EA), p-values were 0.146-0.791 for rs7161, 0.233-0.929 for rs4660761, and 0.135-0.927 for rs1800934. Strength 2 (limited power in small replication subsets n=29 and n=62)."
+  "notes": "Full text read from PMC4199479 XML (PLoS Genet 2014 Oct;10(10):e1004575; electronic pub date 2014-10-16). PubMed XML erratum check on PMID:25329635 (2026-12-13): 0 CommentsCorrections / no ErratumIn. Negative individual replication finding in Results (Validation section) and Table 2: in REP1 (n=29 EA) and REP2 (n=62 EA), p-values were 0.146-0.791 for rs7161, 0.233-0.929 for rs4660761, and 0.135-0.927 for rs1800934. Strength 2 (limited power in small replication subsets n=29 and n=62). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- multi-gene / multi-SNP null individual replication finding (rs1800934 in MSH6; rs7161 and rs4660761 near DPH2/ATP6V0B) in REP1 and REP2 cohorts. Entities (HAS_OBJECT): NCBIGene:2956 (MSH6, HGNC:7329), NCBIGene:1802 (DPH2, HGNC:3004), NCBIGene:533 (ATP6V0B, HGNC:861), HP:0000957 (Cafe-au-lait spot), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (composite SNP genotyping + regression); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB: NCBIGene:2956 biolink:gene_associated_with_condition HP:0000957 (1 edge, 2 sources: infores:disgenet, infores:rtx-kg2); DPH2/ATP6V0B -> HP:0000957 (0 edges); PMID:25329635 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB (Swiss-Prot); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy; context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }

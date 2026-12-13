@@ -15,7 +15,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:9412",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4436",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +59,6 @@
   "source_quote": "We did not identify variants in MED21 or MSH2 that were significantly associated with CALM count.",
   "organism": "human",
   "assay": "germline Sanger sequencing with linear and tiled regression",
-  "notes": "Full text read from PMC4199479 XML (PLoS Genet 2014 Oct;10(10):e1004575; electronic pub date 2014-10-16). PubMed XML erratum check on PMID:25329635 (2026-12-13): 0 CommentsCorrections / no ErratumIn. Negative finding in Results (DISC cohort, n=89 EA, significance threshold 0.05). MLH1 was also among the five sequenced candidate genes (MSH6, MSH2, MLH1, MED21, DPH2) and yielded no significant variants, though this explicit sentence names MED21 and MSH2. Strength 2."
+  "notes": "Full text read from PMC4199479 XML (PLoS Genet 2014 Oct;10(10):e1004575; electronic pub date 2014-10-16). PubMed XML erratum check on PMID:25329635 (2026-12-13): 0 CommentsCorrections / no ErratumIn. Negative finding in Results (DISC cohort, n=89 EA, significance threshold 0.05). MLH1 was also among the five sequenced candidate genes (MSH6, MSH2, MLH1, MED21, DPH2) and yielded no significant variants, though this explicit sentence names MED21 and MSH2. Strength 2. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- multi-gene null germline sequencing association finding for MED21 and MSH2 with CALM count in DISC NF1 cohort. Entities (HAS_OBJECT): NCBIGene:9412 (MED21, HGNC:11473), NCBIGene:4436 (MSH2, HGNC:7325), HP:0000957 (Cafe-au-lait spot), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (composite Sanger sequencing + linear/tiled regression); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB: NCBIGene:4436 biolink:gene_associated_with_condition HP:0000957 exists (1 edge, 2 sources: infores:disgenet, infores:rtx-kg2; PMID:11809679); NCBIGene:9412 -> HP:0000957 (0 edges); PMID:25329635 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB (Swiss-Prot); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy; context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }

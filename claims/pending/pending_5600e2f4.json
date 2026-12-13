@@ -15,7 +15,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UMLS:C0035679",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P38398",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P25490",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q86T24",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +62,6 @@
   "source_quote": "The DNA region containing SNP rs4660761 maps to DNase I sites and interacts with a number of proteins in ENCODE cell lines including POL2, and the variant has the potential to alter the DNA binding motifs of BRCA1, YY1 and ZBTB33 proteins (Table S4).",
   "organism": "human",
   "assay": "ENCODE DNase I hypersensitivity, ChIP-seq, and transcription factor binding motif analysis",
-  "notes": "Full text read from PMC4199479 XML (PLoS Genet 2014 Oct;10(10):e1004575; electronic pub date 2014-10-16). PubMed XML erratum check on PMID:25329635 (2026-12-13): 0 CommentsCorrections / no ErratumIn. Results (Functional consequence, referencing Table S4). Discussion further specifies POL2 enrichment in K562 cells and that the variant G allele of rs4660761 forms the consensus binding motif of ZBTB33. Strength 2 (unvalidated computational motif prediction and ENCODE track lookup)."
+  "notes": "Full text read from PMC4199479 XML (PLoS Genet 2014 Oct;10(10):e1004575; electronic pub date 2014-10-16). PubMed XML erratum check on PMID:25329635 (2026-12-13): 0 CommentsCorrections / no ErratumIn. Results (Functional consequence, referencing Table S4). Discussion further specifies POL2 enrichment in K562 cells and that the variant G allele of rs4660761 forms the consensus binding motif of ZBTB33. Strength 2 (unvalidated computational motif prediction and ENCODE track lookup). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- multi-protein ENCODE regulatory-region annotation (DNase I hypersensitivity, POL2 binding, and predicted BRCA1/YY1/ZBTB33 motif alteration at rs4660761 upstream of ATP6V0B); no Biolink predicate in edge_constraints.yaml models variant-altered TF DNA-binding motifs or multi-factor chromatin occupancy. Entities (HAS_OBJECT): NCBIGene:533 (ATP6V0B, HGNC:861; promoter locus of rs4660761), UMLS:C0035679 (RNA Polymerase II / POL2 multi-subunit complex; UMLS fallback authorized for multi-subunit complexes absent from UniProt per node_schemas.yaml v2.1), UniProtKB:P38398 (BRCA1_HUMAN), UniProtKB:P25490 (TYY1_HUMAN / YY1), UniProtKB:Q86T24 (KAISO_HUMAN / ZBTB33). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (composite ENCODE DNase I + ChIP-seq + TF motif analysis); evidence_type=ECO:0007672 (computational evidence). RTX-KG2c PloverDB: no applicable cis-motif edge; PMID:25329635 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB (Swiss-Prot); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy; context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }

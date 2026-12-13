@@ -13,9 +13,31 @@
   "source_date": "2014-10-16",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NMT2",
+    "subject_id": "NCBIGene:9397",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Lisch nodules",
+    "object_id": "HP:0009737"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:9397",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +61,6 @@
   "organism": "human",
   "cell_type": "lymphoblastoid cell line",
   "assay": "Illumina HumanRef-8_v2 microarray and quantitative real-time PCR",
-  "notes": "Full text read from PMC4199479 XML (PLoS Genet 2014 Oct;10(10):e1004575; electronic pub date 2014-10-16). PubMed XML erratum check on PMID:25329635 (2026-12-13): 0 CommentsCorrections / no ErratumIn. Results (Quantitative PCR verification) and Table S2 caption: NMT2 was significant in all NF1-affected individuals combined (n=59 with Lisch nodule counts in EXPR) and in one gender subgroup (nominal p < 0.05). Not carried forward to sequencing. Strength 2 (single cohort, nominal p < 0.05)."
+  "notes": "Full text read from PMC4199479 XML (PLoS Genet 2014 Oct;10(10):e1004575; electronic pub date 2014-10-16). PubMed XML erratum check on PMID:25329635 (2026-12-13): 0 CommentsCorrections / no ErratumIn. Results (Quantitative PCR verification) and Table S2 caption: NMT2 was significant in all NF1-affected individuals combined (n=59 with Lisch nodule counts in EXPR) and in one gender subgroup (nominal p < 0.05). Not carried forward to sequencing. Strength 2 (single cohort, nominal p < 0.05). | Grounded by Otto (2026-12-13): triple NCBIGene:9397 (NMT2, HGNC:7858) GENE_ASSOCIATED_WITH_CONDITION HP:0009737 (Lisch nodules) for qPCR-verified LCL transcript expression association with Lisch nodule count in NF1 (MONDO:0018975). Context: organism_id=NCBITaxon:9606 (Homo sapiens); cell_type_id left null (lymphoblastoid cell line absent from CL); assay_id left null (composite microarray + qPCR); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB: NCBIGene:9397 -> HP:0009737 (0 edges); PMID:25329635 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB (Swiss-Prot); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy; context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }

@@ -15,7 +15,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1802",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9BQC3",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +54,8 @@
   "cell_type": "melanocyte",
   "tissue": "penile foreskin",
   "assay": "NIH Epigenomics Roadmap ChromHMM Primary Core Marks and HaploReg bioinformatic analysis",
-  "notes": "Full text read from PMC4199479 XML (PLoS Genet 2014 Oct;10(10):e1004575; electronic pub date 2014-10-16). PubMed XML erratum check on PMID:25329635 (2026-12-13): 0 CommentsCorrections / no ErratumIn. Negative regulatory annotation in Results (Figure 1) supporting rs4660761 rather than linked SNP rs7161 (3'-UTR of DPH2 / 5' of ATP6V0B) as the putative regulatory variant in melanocytes. Results also note that in K562 and HeLa cells, the rs7161 region is enriched for POL2 binding and can form a chromatin loop with the upstream IPO13 promoter (Table S4). Strength 2."
+  "notes": "Full text read from PMC4199479 XML (PLoS Genet 2014 Oct;10(10):e1004575; electronic pub date 2014-10-16). PubMed XML erratum check on PMID:25329635 (2026-12-13): 0 CommentsCorrections / no ErratumIn. Negative regulatory annotation in Results (Figure 1) supporting rs4660761 rather than linked SNP rs7161 (3'-UTR of DPH2 / 5' of ATP6V0B) as the putative regulatory variant in melanocytes. Results also note that in K562 and HeLa cells, the rs7161 region is enriched for POL2 binding and can form a chromatin loop with the upstream IPO13 promoter (Table S4). Strength 2. | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7) -- negative computational enhancer annotation at SNP rs7161 (3'-UTR of DPH2 / 5' of ATP6V0B) in normal primary human penile foreskin melanocytes using Roadmap ChromHMM Primary Core Marks; no Biolink predicate in edge_constraints.yaml models absence of an epigenomic enhancer state. Entities (HAS_OBJECT): NCBIGene:1802 (DPH2, HGNC:3004), NCBIGene:533 (ATP6V0B, HGNC:861), UniProtKB:Q9BQC3 (DPH2_HUMAN, encoded DPH2 protein included to satisfy molecular_function required_related_node_labels [Gene, Protein] in claim_contract.yaml v3.0). Context: organism_id=NCBITaxon:9606 (Homo sapiens); cell_type_id=CL:0000148 (melanocyte); tissue_id=UBERON:0001332 (prepuce of penis); assay_id left null (composite Roadmap ChromHMM + HaploReg bioinformatic analysis); evidence_type=ECO:0007672 (computational evidence). RTX-KG2c PloverDB: no applicable enhancer-state edge; PMID:25329635 not cited. Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB (Swiss-Prot); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); NCBI Taxonomy; context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000148",
+  "tissue_id": "UBERON:0001332"
 }
