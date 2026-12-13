@@ -17,18 +17,46 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Although non-identical somatic mutations involving either the same or adjacent nucleotides were identified in three pairs of tumours from the same patients (P<0.0002), no association was noted between the type of germline and somatic NF1 lesion within the same individual.",
-  "notes": "Full text read from PMC3306856 HTML (Eur J Hum Genet 2012 Apr;20(4):411-419; Epub 2011-11-23; NCBI PMC XML publisher-restricted to abstract only). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:22108604. Abstract and Discussion para 7, Table 1. Three patient-paired tumours: T49.2 (c.1177C>G) / T49.8 (c.1178A>T) at codon His393; T133 (c.5894insAC) / T137 (c.5894insCA); T150.2 (c.6409delT) / T181.1 (c.6409-6410delTT); Poisson P < 0.0002 across 125 pairwise comparisons in 17 multi-tumour patients. Note minor typo in Discussion para 7 sentence 2 ('T49.2/T49.3; T133.2/T137; and T150.2/T180.1'), corrected in sentence 3 and Table 1. Strength 2 (3 tumour pairs, exploratory Poisson model).",
+  "notes": "Full text read from PMC3306856 HTML (Eur J Hum Genet 2012 Apr;20(4):411-419; Epub 2011-11-23; NCBI PMC XML publisher-restricted to abstract only). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:22108604. Abstract and Discussion para 7, Table 1. Three patient-paired tumours: T49.2 (c.1177C>G) / T49.8 (c.1178A>T) at codon His393; T133 (c.5894insAC) / T137 (c.5894insCA); T150.2 (c.6409delT) / T181.1 (c.6409-6410delTT); Poisson P < 0.0002 across 125 pairwise comparisons in 17 multi-tumour patients. Note minor typo in Discussion para 7 sentence 2 ('T49.2/T49.3; T133.2/T137; and T150.2/T180.1'), corrected in sentence 3 and Table 1. Strength 2 (3 tumour pairs, exploratory Poisson model). | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7) \u2014 intra-patient pairwise somatic mutation positional-clustering statistic (non-identical somatic NF1 mutations at same/adjacent nucleotides in 3 tumor pairs from the same patients, P < 0.0002); no Biolink predicate in edge_constraints.yaml v2.2 models intra-patient nucleotide-position mutation clustering. Entities: NCBIGene:4763 (NF1, HGNC:7765), UMLS:C0346057 (Cutaneous neurofibroma; parent MONDO:0016755), MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), evidence_type=ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> MONDO:0018975 has 0 direct edges; NCBIGene:4763 -> UMLS:C0346057 has 1 edge (biolink:affects, 0 PMIDs); parent NCBIGene:4763 -> MONDO:0016755 (neurofibroma) has 31 edges (15 biolink:gene_associated_with_condition, 11 biolink:affects, 3 biolink:related_to, 1 biolink:has_part, 1 biolink:biomarker_for; 130 unique PMIDs; PMID:22108604 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, NCIT 26.02d); HGNC REST API (2026-12-12); Cellosaurus API (2026-12-12); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "human",
-  "tissue": "skin"
+  "tissue": "skin",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097"
 }

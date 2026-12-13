@@ -17,19 +17,53 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cutaneous neurofibroma",
+    "object_id": "UMLS:C0346057"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "Somatic NF1 mutations were identified in all 109 neurofibroma-derived samples from the 46 patients. In all, 77 of the 109 samples had NF1 somatic point mutations.",
-  "notes": "Full text read from PMC3306856 HTML (Eur J Hum Genet 2012 Apr;20(4):411-419; Epub 2011-11-23; NCBI PMC XML publisher-restricted to abstract only). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:22108604. Results para 2-3, Table 1. Cohort comprises 94 primary cutaneous neurofibroma tissue samples (43 patients) and 15 primary Schwann cell cultures from cutaneous neurofibromas (3 patients). 53 of the 77 somatic NF1 point mutations were novel.",
+  "notes": "Full text read from PMC3306856 HTML (Eur J Hum Genet 2012 Apr;20(4):411-419; Epub 2011-11-23; NCBI PMC XML publisher-restricted to abstract only). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:22108604. Results para 2-3, Table 1. Cohort comprises 94 primary cutaneous neurofibroma tissue samples (43 patients) and 15 primary Schwann cell cultures from cutaneous neurofibromas (3 patients). 53 of the 77 somatic NF1 point mutations were novel. | Grounded by Otto (2026-12-12): semantic_triple NCBIGene:4763 (NF1, HGNC:7765; Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) UMLS:C0346057 (Cutaneous neurofibroma; Disease \u2014 canonical SRI Node Normalizer CURIE, allowed UMLS fallback per node_schemas.yaml v2.1 since MONDO lacks a cutaneous neurofibroma term; parent MONDO:0016755 neurofibroma) \u2014 somatic NF1 mutations identified in 109/109 cutaneous neurofibroma samples (77 point mutations). Additional entities: MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma; nearest HPO Phenotype term, since HP:0100698 is specifically Subcutaneous neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay_id unset (composite assay: LOH analysis, MLPA, and DNA sequencing), evidence_type=ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> MONDO:0018975 has 0 direct edges; NCBIGene:4763 -> UMLS:C0346057 has 1 edge (biolink:affects, 0 PMIDs); parent NCBIGene:4763 -> MONDO:0016755 (neurofibroma) has 31 edges (15 biolink:gene_associated_with_condition, 11 biolink:affects, 3 biolink:related_to, 1 biolink:has_part, 1 biolink:biomarker_for; 130 unique PMIDs; PMID:22108604 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, NCIT 26.02d); HGNC REST API (2026-12-12); Cellosaurus API (2026-12-12); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "human",
   "tissue": "skin",
-  "assay": "LOH analysis, MLPA, and DNA sequencing"
+  "assay": "LOH analysis, MLPA, and DNA sequencing",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097"
 }

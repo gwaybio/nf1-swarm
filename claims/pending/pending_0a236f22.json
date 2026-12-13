@@ -17,19 +17,43 @@
       "event": "extracted",
       "date": "2026-12-12",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-12",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "source_quote": "The 77 somatic NF1 point mutations identified comprised 31 small (1–80 bp) deletions, 22 nonsense mutations, 9 splice site mutations, 8 missense mutations, 6 small (1–2 bp) insertions and an indel (insertion/deletion).",
-  "notes": "Full text read from PMC3306856 HTML (Eur J Hum Genet 2012 Apr;20(4):411-419; Epub 2011-11-23; NCBI PMC XML publisher-restricted to abstract only). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:22108604. Results para 3, Table 1. All 77 point mutations were confirmed on both DNA strands and were absent from matched patient lymphocyte DNA.",
+  "source_quote": "The 77 somatic NF1 point mutations identified comprised 31 small (1\u201380 bp) deletions, 22 nonsense mutations, 9 splice site mutations, 8 missense mutations, 6 small (1\u20132 bp) insertions and an indel (insertion/deletion).",
+  "notes": "Full text read from PMC3306856 HTML (Eur J Hum Genet 2012 Apr;20(4):411-419; Epub 2011-11-23; NCBI PMC XML publisher-restricted to abstract only). Erratum check on PubMed XML: 0 CommentsCorrections, no ErratumIn on PMID:22108604. Results para 3, Table 1. All 77 point mutations were confirmed on both DNA strands and were absent from matched patient lymphocyte DNA. | Grounded by Otto (2026-12-12): claim-only (semantic_triple: null per DESIGN.md A7) \u2014 descriptive mutation-class spectrum breakdown of the 77 somatic NF1 point mutations (31 small deletions, 22 nonsense, 9 splice-site, 8 missense, 6 small insertions, 1 indel); no Biolink predicate in edge_constraints.yaml v2.2 models mutation-subtype distributions without duplicating pending_85d84d45. Entities: NCBIGene:4763 (NF1, HGNC:7765), UMLS:C0346057 (Cutaneous neurofibroma; parent MONDO:0016755), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> UMLS:C0346057 has 1 edge (biolink:affects, 0 PMIDs); parent NCBIGene:4763 -> MONDO:0016755 (neurofibroma) has 31 edges (15 biolink:gene_associated_with_condition, 11 biolink:affects, 3 biolink:related_to, 1 biolink:has_part, 1 biolink:biomarker_for; 130 unique PMIDs; PMID:22108604 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-07-10, NCIT 26.02d); HGNC REST API (2026-12-12); Cellosaurus API (2026-12-12); NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-12); RTX-KG2c PloverDB checked 2026-12-12.",
   "organism": "human",
   "tissue": "skin",
-  "assay": "DNA sequencing"
+  "assay": "DNA sequencing",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097",
+  "assay_id": "OBI:0000626"
 }
