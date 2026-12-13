@@ -31,6 +31,7 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert (out / "assets" / "app.js").is_file()
     assert (out / "docs" / "architecture.png").is_file()
     assert (out / "docs" / "scope_drift.png").is_file()
+    assert (out / "literature" / "papers_by_year_cdf.png").is_file()
 
     html_text = index_path.read_text(encoding="utf-8")
     assert "{{" not in html_text
@@ -39,6 +40,7 @@ def test_build_site_from_repo_readme(tmp_path: Path):
     assert 'property="og:image" content="https://gwaybio.github.io/nf1-swarm/docs/architecture.png"' in html_text
     assert 'data-lightbox-src="docs/architecture.png"' in html_text
     assert 'data-lightbox-src="docs/scope_drift.png"' in html_text
+    assert 'data-lightbox-src="literature/papers_by_year_cdf.png"' in html_text
 
 
 def test_hero_kpi_cards_reflect_live_readme_stats_without_duplication(tmp_path: Path):

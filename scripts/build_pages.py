@@ -834,7 +834,11 @@ def build_site(
 
     repo_url = f"https://github.com/{repo}"
     site_url = derive_site_url(repo)
-    og_image_rel = doc.local_images[0] if doc.local_images else "docs/architecture.png"
+    og_image_rel = (
+        "docs/architecture.png"
+        if "docs/architecture.png" in doc.local_images
+        else (doc.local_images[0] if doc.local_images else "docs/architecture.png")
+    )
     og_image_url = urllib.parse.urljoin(site_url, og_image_rel)
     page_title = f"{title_plain} — Open NF1 Knowledge Graph"
     meta_desc = doc.lead_plain or (
