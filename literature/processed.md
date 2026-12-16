@@ -513,3 +513,4 @@
 | Schmale et al. (1983) Am J Pathol | 6410922 | 9 | 2026-12-16 | pending_4acdd575, pending_61c063b4, pending_06f8fb6b, pending_658fa2de, pending_4ab74a49, pending_790beaf9, pending_404ca55e, pending_e5cc1121, pending_c0050dd4 |
 | Nakamura T, Hara M, Kasuga T (1989) Am J Pathol | 2551169 | 4 | 2026-12-16 | 4bcc328a, f4a6c446, f94bf992, 0a1276ea |
 | Green JE et al. (1989) Mol Cell Biol | 2689863 | 11 | 2026-12-16 | 386608ad, acfa1d18, ddb6489f, 2b9b5f7a, f6b65eef, f3941bce, a8df1749, 3d10301c, 312e5afc, c6a106a1, b3f6e646 |
+| Green JE (1991) Mol Cell Biol 11(9):4635-4641 | 1875943 | 14 | 2026-12-16 | 39f91022, 1e617fdc, 6f47536b, 741aff29, 8bfc550b, 111dc1bc, 30f2ede8, b2081d94, 0c193594, 3773761a, 0e54015c, 06b77e3c, bce131e2, eee8cf06 |
