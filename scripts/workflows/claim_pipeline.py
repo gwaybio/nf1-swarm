@@ -339,13 +339,16 @@ while len(all_results) < MAX_PAPERS:
             ]
             if OA_ONLY:
                 q_args.append("--oa-only")
-            q_res = run_queue_cli(*q_args)
-            created = q_res.get("created", [])
-            total_queued_issues.extend(created)
-            log(
-                f"    Auto-queue from #{r['issue_number']}: "
-                f"{len(created)} new issues opened, {len(q_res.get('duplicates', []))} duplicates skipped"
-            )
+            try:
+                q_res = run_queue_cli(*q_args)
+                created = q_res.get("created", [])
+                total_queued_issues.extend(created)
+                log(
+                    f"    Auto-queue from #{r['issue_number']}: "
+                    f"{len(created)} new issues opened, {len(q_res.get('duplicates', []))} duplicates skipped"
+                )
+            except Exception as exc:
+                log(f"    WARNING: Auto-queue from #{r['issue_number']} failed (continuing wave): {exc}")
 
 phase("Summary")
 subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
