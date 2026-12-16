@@ -518,3 +518,4 @@
 | Cacev et al. (2005) — Gut | 15840687 | 5 | 2026-12-16 | 1827f2a3, 778485bb, 0123e7d6, dd63ddf0, 143c434c |
 | Hurst RW, Newman SA, Cail WS (1988) AJNR Am J Neuroradiol | 3128078 | 3 | 2026-12-16 | cea31a0a, fe27c311, 17a203f1 |
 | Jones DT et al. (2008) Cancer Res | 18974108 | 11 | 2026-12-16 | 41bf74fb, b9b6a070, d74ba99d, d8b93ef1, c751833a, 8a96624b, e14734a1, b4224d91, b8b7a421, 57f23b1c, 862a1c38 |
+| Jones DT et al. (2009) Oncogene | 19363522 | 8 | 2026-12-16 | 5c40ad53, 917a41b5, 0e552b91, 39bb8cb8, 0ac66e38, 2ca251c5, 4b448b5b, 8832ddc9 |
