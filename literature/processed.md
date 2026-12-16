@@ -503,3 +503,4 @@
 | Qin Y et al. (2010) Nat Genet | 20154675 | 2 | 2026-12-16 | pending_7caa4cb8, pending_e7d8ea1f |
 | van Nederveen FH et al. (2009) Lancet Oncol | 19576851 | 2 | 2026-12-16 | pending_2c9460d2, pending_a9100457 |
 | Fitzpatrick & Emanuel (1988) Br Heart J | 3140859 | 6 | 2026-12-16 | 24171cc3, cbbf34d8, ccdef38d, ba64769d, a6616dfa, 411b6ebf |
+| Yamaguchi U et al. (2003) J Clin Pathol | 14600126 | 8 | 2026-12-16 | 0d2e9133, 95cd7c9f, c8b71e9e, 27a1d708, b13e9e4d, 4df45d42, cb7ecaff, 01360391 |
