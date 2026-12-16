@@ -560,3 +560,4 @@
 | Oliver et al. (2025) Nat Genet | 40000831 | 13 | 2026-12-16 | 447052e2, bd44e53c, b6e6eb7e, 2e809e2b, b867340d, e0d24a33, 7869d6a8, 4add0a8e, 773b47f2, c2e10da8, 083a4d53, b5f81940, 196b9627 |
 | Tong S, Devine WP, Shieh JT (2022) JCO Precis Oncol | 35584348 | 14 | 2026-12-16 | 9969bdf2, 404974e7, ba38095e, 2f98f18b, d0d26e00, cff02b9e, 68f218e0, e4e1fd48, 56e99546, e2211c84, cd1bf236, f65965ae, da9f5f23, c8f17bf3 |
 | Peta C et al. (2020) Cells | 33114250 | 15 | 2026-12-16 | 764e262a, e9477688, ca1f5e60, 7c716a3b, 3ce948bc, 4c45a645, 163d1304, 6e9fd9ed, 1afa1736, 9818d140, 9fec6dc7, c5e891e8, 5e7c2298, 8c5f32ea, cdf5ecc6 |
+| Steinemann et al. (2010) Haematologica | 20015894 | 11 | 2026-12-16 | 88075f08, 1d35ce22, 34700e6f, 3a4da7a9, 6dae6702, 8d318bee, a3415684, b6a51f05, 47f607b1, dc2a4747, 9ba5eba1 |
