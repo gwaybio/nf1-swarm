@@ -546,3 +546,4 @@
 | Hirbe et al. (2014) Neuro Oncol | 24366910 | 5 | 2026-12-16 | pending_81c8f2a9, pending_0da8d302, pending_6bd6ee66, pending_06d7a397, pending_90c5d116 |
 | Turbyville et al. 2010 | 20442305 | 16 | 2026-12-16 | 39f0959b, 54732966, 32b772c3, 3593ed8e, 6e15f284, 01e90e29, 6a988e5d, 363857a6, 9c9a6bdd, dc1fcf88, 79b51580, 14b1806a, a94f7d1b, 5e6e9550, d5be78e2, ec5289a3 |
 | Rahrmann et al. (2014) Am J Pathol | 24832557 | 16 | 2026-12-16 | 23516f91, 550360d6, e7252f02, 63001dd7, 7579cd30, 3e4af4c4, 16b03b95, 62f90c0b, 2fa25234, cab4c44e, 1e48191a, 9b5fa597, 903ef5e1, aa5d76bc, be48c535, 770872f1 |
+| Mußotter T et al. (2012) BMC Med Genet 13:98 | 23101500 | 5 | 2026-12-16 | d782c172, c9ce731e, 31977c64, 51cd2575, a788bf50 |
