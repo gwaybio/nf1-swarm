@@ -8,7 +8,26 @@
   "source_date": "2008-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "GO:0000165",
+      "name": "MAPK cascade",
+      "label": "Pathway",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0016691",
+      "name": "pilocytic astrocytoma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0033680",
+      "name": "Pilocytic astrocytoma",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "pending_id": "57f23b1c",
@@ -32,5 +56,7 @@
   "organism": "human",
   "tissue": "brain",
   "assay": "microarray, RT-PCR, and Sanger sequencing",
-  "notes": "Extracted from PMC2577184 full text (PMID:18974108). Comprises 29 KIAA1549:BRAF fusions, 2 BRAF V600E mutations, and 3 clinical NF1 cases (mutually exclusive) among 44 PAs."
+  "notes": "Extracted from PMC2577184 full text (PMID:18974108). Comprises 29 KIAA1549:BRAF fusions, 2 BRAF V600E mutations, and 3 clinical NF1 cases (mutually exclusive) among 44 PAs. | Grounded by Otto (2026-12-16): claim-only (semantic_triple=null per DESIGN.md A7 — aggregate pathway-level alteration prevalence [34/44 = 77% harboring MAPK signaling pathway alterations across KIAA1549:BRAF, BRAF V600E, and NF1]; no Pathway->Disease predicate in edge_constraints.yaml v2.2, matching C3003 precedent). Entities: GO:0000165 (MAPK cascade), MONDO:0016691 (pilocytic astrocytoma), HP:0033680 (Pilocytic astrocytoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id omitted (compound microarray, RT-PCR, and Sanger sequencing), evidence_type=ECO:0000180. RTX-KG2c: aggregate pathway prevalence not representable as a single edge. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4), HGNC REST API, Cellosaurus API, RTX-KG2c PloverDB checked 2026-12-16 (EBI OLS4 API returned HTTP 503 during 2026-12-16 access).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955"
 }

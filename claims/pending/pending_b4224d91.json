@@ -8,11 +8,36 @@
   "source_date": "2008-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:673",
+      "name": "BRAF",
+      "label": "Gene",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0016691",
+      "name": "pilocytic astrocytoma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0033680",
+      "name": "Pilocytic astrocytoma",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "BRAF",
+    "subject_id": "NCBIGene:673",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pilocytic astrocytoma",
+    "object_id": "MONDO:0016691"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "pending_id": "b4224d91",
@@ -32,5 +62,8 @@
   "organism": "human",
   "tissue": "brain",
   "assay": "PCR amplification and direct sequencing",
-  "notes": "Extracted from PMC2577184 full text (PMID:18974108). Screened among the 15/44 pilocytic astrocytomas without 7q34 gain; no mutations were observed in HRAS, KRAS, or NRAS exons 2-3. Strength 2 (n=2 cases, data not shown). BRAF V600E not placed in schema variant field because schema variant normalization is NF1/NC_000017.11-specific."
+  "notes": "Extracted from PMC2577184 full text (PMID:18974108). Screened among the 15/44 pilocytic astrocytomas without 7q34 gain; no mutations were observed in HRAS, KRAS, or NRAS exons 2-3. Strength 2 (n=2 cases, data not shown). BRAF V600E not placed in schema variant field because schema variant normalization is NF1/NC_000017.11-specific. | Grounded by Otto (2026-12-16): triple NCBIGene:673 (BRAF, HGNC:1097) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition; edge_constraints.yaml v2.2; Gene->Disease domain/range) MONDO:0016691 (pilocytic astrocytoma) for somatic BRAF V600E point mutations in 2/15 7q34-gain-negative pilocytic astrocytomas (PA7, PA25). HP:0033680 (Pilocytic astrocytoma, Phenotype) included in related_nodes for genetic_association contract compliance. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180. RTX-KG2c: NCBIGene:673 -> MONDO:0016691 exists with 11 edges (8 biolink:gene_associated_with_condition, 2 biolink:related_to, 1 biolink:affects; 117 distinct PMIDs; PMID:18974108 not cited). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4), HGNC REST API, Cellosaurus API, RTX-KG2c PloverDB checked 2026-12-16 (EBI OLS4 API returned HTTP 503 during 2026-12-16 access).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0000626"
 }
