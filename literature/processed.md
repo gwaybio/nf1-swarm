@@ -549,3 +549,4 @@
 | Mußotter T et al. (2012) BMC Med Genet 13:98 | 23101500 | 5 | 2026-12-16 | d782c172, c9ce731e, 31977c64, 51cd2575, a788bf50 |
 | Boley et al. (2009) Invest Ophthalmol Vis Sci | 19516012 | 9 | 2026-12-16 | 363cf472, 4a1133bf, e1e907c6, 9abf03b4, 1aa827ae, b01ed9b3, 35898264, b885ca76, 6669ccd6 |
 | Alaggio et al. (2013) | 24303016 | 11 | 2026-12-16 | pending_cd760257, pending_321360ca, pending_667176bc, pending_a5653e5c, pending_037915cd, pending_797159d3, pending_141cc5f8, pending_53cd0e9c, pending_d7754c5a, pending_6306eb21, pending_6bb862e9 |
+| Ejerskov et al. (2021) Orphanet J Rare Dis | 33853649 | 13 | 2026-12-16 | b3bf8ab8, b6263bb3, 0ce84827, f11c96fa, bbba7ac4, f61c7aa6, 03e8cffc, f2845f79, 1e4e769d, a862e5a6, 7a2a1bdd, 792282fd, 3b00d834 |
