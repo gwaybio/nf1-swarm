@@ -16,7 +16,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -27,20 +27,46 @@
   "genotype_id": null,
   "construct": null,
   "assay": "CD44v6 immunohistochemistry (anti-human CD44 variant 6 monoclonal antibody)",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P16070",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "0 of 44 NF1 tumors (28 benign neurofibromas and 16 MPNSTs) stained positive for CD44v6; normal epidermis served as internal positive control.",
+  "notes": "0 of 44 NF1 tumors (28 benign neurofibromas and 16 MPNSTs) stained positive for CD44v6; normal epidermis served as internal positive control. | Grounding (Otto, 2026-12-16): SRI Node Normalizer v2.5.1, OLS4 (MONDO/HPO/OBI), HGNC REST, Biolink/bmt v4.4.4, RTX-KG2 (kg2cploverdb.transltr.io). tissue_id left null (tumor identity grounded via MONDO/HPO in related_nodes; UBERON has no tumor terms). Claim-only (semantic_triple: null): IHC protein expression pattern / immunoreactivity observation has no fitting predicate in edge_constraints.yaml v2.2. CD44v6 is a splice variant of CD44 grounded to canonical protein UniProtKB:P16070 (HGNC:1681, NCBIGene:960). RTX-KG2 check: NCBIGene:960 (CD44) -> MONDO:0016755 has 1 edge (biolink:gene_associated_with_condition, 2 sources); NCBIGene:960 -> MONDO:0017827 has 0 edges.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ]
 }
