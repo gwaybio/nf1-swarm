@@ -512,3 +512,4 @@
 | Kikuchi A, Demo SD, Ye ZH et al. (1994) Mol Cell Biol | 7935463 | 7 | 2026-12-16 | 756c03e1, c02a8e11, a1d4a2d7, 0bfe77bd, 4efcdcfe, 175517a4, ae38706c |
 | Schmale et al. (1983) Am J Pathol | 6410922 | 9 | 2026-12-16 | pending_4acdd575, pending_61c063b4, pending_06f8fb6b, pending_658fa2de, pending_4ab74a49, pending_790beaf9, pending_404ca55e, pending_e5cc1121, pending_c0050dd4 |
 | Nakamura T, Hara M, Kasuga T (1989) Am J Pathol | 2551169 | 4 | 2026-12-16 | 4bcc328a, f4a6c446, f94bf992, 0a1276ea |
+| Green JE et al. (1989) Mol Cell Biol | 2689863 | 11 | 2026-12-16 | 386608ad, acfa1d18, ddb6489f, 2b9b5f7a, f6b65eef, f3941bce, a8df1749, 3d10301c, 312e5afc, c6a106a1, b3f6e646 |
