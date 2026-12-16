@@ -501,3 +501,4 @@
 | Santoro 2015 (Eur J Hum Genet — Arg1809 substitution in neurofibromin: further evidence of a genotype-phenotype correlation in NF1) | 25966637 | 11 | 2026-12-16 | pending_1e447a75, pending_b8f1d420, pending_e76ddb1a, pending_3c371176, pending_e9a70153, pending_4d68287e, pending_cfc3e190, pending_3f1c8213, pending_cc2aac16, pending_ca949a34, pending_1d1710b2 |
 | Castro-Vega LJ et al. (2015) Nat Commun | 25625332 | 4 | 2026-12-16 | 85562fd0, 1f523a43, 4fb997a5, 518e9902 |
 | Qin Y et al. (2010) Nat Genet | 20154675 | 2 | 2026-12-16 | pending_7caa4cb8, pending_e7d8ea1f |
+| van Nederveen FH et al. (2009) Lancet Oncol | 19576851 | 2 | 2026-12-16 | pending_2c9460d2, pending_a9100457 |
