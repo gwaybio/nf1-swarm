@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "pending_id": "e7252f02",
@@ -31,5 +57,6 @@
   "organism": "human",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "Affymetrix GeneChip HU133 Plus 2.0 microarray",
-  "notes": "Re-analysis of GSE14038 (purified Schwann cells: 10 NHSC, 11 dNFSC, 11 pNFSC, 13 MPNST; bulk tumors: 13 dNF, 13 pNF, 6 MPNST). 3 of 13 MPNST cell lines had >=0.75-fold TP53 reduction and >=3-fold EGFR mRNA increase."
+  "notes": "Re-analysis of GSE14038 (purified Schwann cells: 10 NHSC, 11 dNFSC, 11 pNFSC, 13 MPNST; bulk tumors: 13 dNF, 13 pNF, 6 MPNST). 3 of 13 MPNST cell lines had >=0.75-fold TP53 reduction and >=3-fold EGFR mRNA increase. Grounded 2026-12-16 via SRI Node Normalizer v2.5.1, SRI Name Resolver, Biolink v4.4.4, Cellosaurus API, and RTX-KG2 (kg2cploverdb.transltr.io). Claim-only (semantic_triple=null): comparative differential mRNA expression of two genes (EGFR increased, TP53 unchanged) in MPNST vs neurofibroma; no Biolink predicate in edge_constraints.yaml fits cleanly. tissue_id left null (tumor identity in MONDO:0017827). RTX-KG2 has existing biolink:gene_associated_with_condition edges for NCBIGene:1956->MONDO:0017827 (2 sources) and NCBIGene:1956->MONDO:0016755 (2 edges, 2 sources each).",
+  "organism_id": "NCBITaxon:9606"
 }
