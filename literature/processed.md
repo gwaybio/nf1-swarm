@@ -506,3 +506,4 @@
 | Yamaguchi U et al. (2003) J Clin Pathol | 14600126 | 8 | 2026-12-16 | 0d2e9133, 95cd7c9f, c8b71e9e, 27a1d708, b13e9e4d, 4df45d42, cb7ecaff, 01360391 |
 | Xu et al. (2009) Circ Res | 19574548 | 14 | 2026-12-16 | 7510d27e, ea3c5f18, 82d3e221, 9c9a4350, f1c21740, 164ed32d, fb245ee2, f39c4c9d, cb8b79cd, 0fefb7c0, 79c07683, 1c070fd8, d568c3a3, 52c8c880 |
 | Raygada et al. (2010) Pediatr Blood Cancer | 19785027 | 5 | 2026-12-16 | 58b502a8, 428976d2, 431cf24c, 0bdaa902, 0f3d69c0 |
+| Watanabe T, Oda Y, Tamiya S et al. (2001) J Clin Pathol 54(8):631-636 | 11477120 | 7 | 2026-12-16 | dbafd146, a1a1742f, 994260c0, e28e253a, 8293d14a, 319d82b6, 643b8701 |
