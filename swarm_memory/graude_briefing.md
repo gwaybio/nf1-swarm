@@ -1,5 +1,5 @@
 # Graude Session Briefing
-Generated: 2026-12-15 21:13 UTC  |  Load this file first. Do not call gh issue list.
+Generated: 2026-12-16 13:11 UTC  |  Load this file first. Do not call gh issue list.
 
 ## Main CI
   main CI green
@@ -10,12 +10,12 @@ Generated: 2026-12-15 21:13 UTC  |  Load this file first. Do not call gh issue l
   papers queued: 99  blocked (paywalled): 15
 
 ## Recent commits
+  ddd24ff2 chore(stats): update swarm progress 2026-12-15
+  f9ed979c chore(milo): nightly stats 2026-12-15
   b8249071 chore(stats): update swarm progress 2026-12-14
-  eb4aa135 chore(milo): nightly stats 2026-12-14
-  9a757f95 ci: bump the all-actions group with 3 updates (#769)
 
 ## Open issues
-  #692 [graude]  2d  [GRAUDE] Manual PI review tracker: Archie-held, Rey-blocked, and 
+  #692 [graude]  3d  [GRAUDE] Manual PI review tracker: Archie-held, Rey-blocked, and 
   [dirk queue] 99 papers unread: #669, #670, #671, #672, #673 … +94 more
 
 ## BLOCKERS
