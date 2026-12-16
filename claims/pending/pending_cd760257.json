@@ -7,9 +7,26 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "BIRC5",
+    "subject_id": "NCBIGene:332",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:332",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -29,6 +51,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "assay": "real-time RT-PCR",
-  "source_quote": "Survivin gene expression in tumors (fold-change median: 75; 95% CI for the median: 1\u20136104) was significantly higher than in control tissues (Mann-Whitney test, p = 0.0001); in particular, survivin mRNA was hardly detectable in controls (fold-change median: 1; 95% CI for the median: 0\u201336).",
-  "notes": "Full text from PMC3841247 XML (PLoS One 2013;8(11):e80456; Epub 2013-11-26). PubMed XML erratum check: no ErratumIn on PMID:24303016. Results: Survivin expression analysis; cohort of 35 pediatric MPNSTs (15/26 with known NF1 status were NF1-associated) vs 9 normal pediatric soft tissue/nerve controls; GAPDH-normalized 2^-ddCt."
+  "source_quote": "Survivin gene expression in tumors (fold-change median: 75; 95% CI for the median: 1–6104) was significantly higher than in control tissues (Mann-Whitney test, p = 0.0001); in particular, survivin mRNA was hardly detectable in controls (fold-change median: 1; 95% CI for the median: 0–36).",
+  "notes": "Full text from PMC3841247 XML (PLoS One 2013;8(11):e80456; Epub 2013-11-26). PubMed XML erratum check: no ErratumIn on PMID:24303016. Results: Survivin expression analysis; cohort of 35 pediatric MPNSTs (15/26 with known NF1 status were NF1-associated) vs 9 normal pediatric soft tissue/nerve controls; GAPDH-normalized 2^-ddCt. | Grounding (Otto, 2026-12-16): triple NCBIGene:332 (BIRC5) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay). RTX-KG2c check: NCBIGene:332 -> MONDO:0017827 exists (1 edge: biolink:gene_associated_with_condition; n_sources=2 [infores:diseases, infores:rtx-kg2]; 20 PMIDs including PMID:24303016). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST (BIRC5=HGNC:593 -> NCBIGene:332); UniProt REST (O15392 BIRC5_HUMAN); EBI OLS4 (MONDO, OBI, ECO checked 2026-12-16); NCBI Taxonomy (NCBITaxon:9606); RTX-KG2c PloverDB (kg2cploverdb.transltr.io, checked 2026-12-16).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000911"
 }

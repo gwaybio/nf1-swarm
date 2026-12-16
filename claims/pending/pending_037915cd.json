@@ -9,7 +9,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:332",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +29,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -30,5 +46,7 @@
   "knowledge_level": "statistical_association",
   "assay": "real-time RT-PCR",
   "source_quote": "Notably, higher levels of survivin mRNA were associated with high tumor grade (FNCLCC Grade 1 and 2 vs. Grade 3; p = 0.0067, Table 3) and in particular with a high mitotic score (score 1 vs. scores 2 and 3; p = 0.0001, Table 3).",
-  "notes": "Full text from PMC3841247 XML; no ErratumIn on PMID:24303016. Results: Survivin expression analysis, Table 3 (n = 35 pediatric MPNSTs: Mitotic score 1 had 13 low and 2 high survivin mRNA; scores 2-3 had 4 low and 16 high survivin mRNA; p = 0.0001)."
+  "notes": "Full text from PMC3841247 XML; no ErratumIn on PMID:24303016. Results: Survivin expression analysis, Table 3 (n = 35 pediatric MPNSTs: Mitotic score 1 had 13 low and 2 high survivin mRNA; scores 2-3 had 4 low and 16 high survivin mRNA; p = 0.0001). | Grounding (Otto, 2026-12-16): claim-only (semantic_triple: null) — correlation of BIRC5 mRNA expression level with histopathological mitotic score within MPNST; no Biolink predicate in edge_constraints.yaml captures expression-vs-mitotic-score stratification. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay). RTX-KG2c check: NCBIGene:332 -> MONDO:0017827 exists (1 edge: biolink:gene_associated_with_condition; n_sources=2 [infores:diseases, infores:rtx-kg2]; 20 PMIDs including PMID:24303016). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST (BIRC5=HGNC:593 -> NCBIGene:332); UniProt REST (O15392 BIRC5_HUMAN); EBI OLS4 (MONDO, OBI, ECO checked 2026-12-16); NCBI Taxonomy (NCBITaxon:9606); RTX-KG2c PloverDB (kg2cploverdb.transltr.io, checked 2026-12-16).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000911"
 }

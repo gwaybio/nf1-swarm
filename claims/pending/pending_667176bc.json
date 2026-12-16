@@ -9,7 +9,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:332",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O15392",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +34,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -29,6 +50,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "assay": "real-time RT-PCR and immunohistochemistry",
-  "source_quote": "Survivin mRNA levels correlated with survivin protein expression (Table 3, p = 0.0281); indeed, 15 samples analyzed by IHC had concordant survivin expression with both techniques, with strong positive staining (\u226540%) associated with high mRNA levels (>75 fold-change), and weak staining with low mRNA values.",
-  "notes": "Full text from PMC3841247 XML; no ErratumIn on PMID:24303016. Results: Survivin expression analysis, Table 3 (Low IHC <40%: 8 low mRNA, 4 high mRNA; High IHC >=40%: 1 low mRNA, 7 high mRNA; p = 0.0281)."
+  "source_quote": "Survivin mRNA levels correlated with survivin protein expression (Table 3, p = 0.0281); indeed, 15 samples analyzed by IHC had concordant survivin expression with both techniques, with strong positive staining (≥40%) associated with high mRNA levels (>75 fold-change), and weak staining with low mRNA values.",
+  "notes": "Full text from PMC3841247 XML; no ErratumIn on PMID:24303016. Results: Survivin expression analysis, Table 3 (Low IHC <40%: 8 low mRNA, 4 high mRNA; High IHC >=40%: 1 low mRNA, 7 high mRNA; p = 0.0281). | Grounding (Otto, 2026-12-16): claim-only (semantic_triple: null) — within-tumor correlation between BIRC5 mRNA and survivin IHC protein levels; no Biolink predicate in edge_constraints.yaml fits cleanly. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (compound assay: real-time RT-PCR and immunohistochemistry). RTX-KG2c check: NCBIGene:332 -> MONDO:0017827 exists (1 edge: biolink:gene_associated_with_condition; n_sources=2 [infores:diseases, infores:rtx-kg2]; 20 PMIDs including PMID:24303016). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST (BIRC5=HGNC:593 -> NCBIGene:332); UniProt REST (O15392 BIRC5_HUMAN); EBI OLS4 (MONDO, OBI, ECO checked 2026-12-16); NCBI Taxonomy (NCBITaxon:9606); RTX-KG2c PloverDB (kg2cploverdb.transltr.io, checked 2026-12-16).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }
