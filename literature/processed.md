@@ -555,3 +555,4 @@
 | Agaimy et al. (2012) Int J Clin Exp Pathol | 23119102 | 17 | 2026-12-16 | pending_f93adcd6, pending_85dc5ed3, pending_dc25be64, pending_d81bfdb7, pending_6d76dafc, pending_70d579a0, pending_e2339917, pending_0bb4e0b9, pending_2cffbfad, pending_195f33f3, pending_91561810, pending_526ac3ff, pending_e96af2e2, pending_4df78a87, pending_2566c79f, pending_ed82824d, pending_7354fb63 |
 | Nguyen KA, Elnaggar M, Gallant NM et al. (2018) BMJ Case Rep | 29386211 | 5 | 2026-12-16 | bd19fb69, bbaaff4e, d7feab1b, d12f85a9, b75617ab |
 | Vernimmen V et al. (2023) Eur J Hum Genet | 37337089 | 11 | 2026-12-16 | bce7c2a6, 92428359, 10c2c2be, 67a276c4, 8363699a, ddd9810b, 4448db98, c84314e9, 46952b7c, 8ddd6bdb, cac90134 |
+| Neville MDC, Lawson ARJ, Sanghvi R et al. (2025) Nature | 41062690 | 3 | 2026-12-16 | pending_e6c695aa, pending_e4964c85, pending_439f9153 |
