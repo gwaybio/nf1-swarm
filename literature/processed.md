@@ -530,3 +530,4 @@
 | Mantripragada et al. (2006) J Med Genet | 15944227 | 12 | 2026-12-16 | c8e14706, 0f785732, 4dfff8ec, 0538c140, e3065e34, 03f47e8b, c4c3de5a, 6868be79, 9b7f0cb9, f17c21a3, ba2babda, 99d8a4d0 |
 | Castillo et al. (1995) AJNR Am J Neuroradiol | 7611094 | 2 | 2026-12-16 | 59c74fe3, 3607af29 |
 | Kehrer-Sawatzki et al. (2003) J Med Genet | 14569139 | 5 | 2026-12-16 | 6d509854, e330cde4, 54ed2043, 70ec0fbf, 99fef854 |
+| Riccardi & Carey 1987 (J Med Genet — VRNF linkage clinical considerations) | 3118027 | 8 | 2026-12-16 | pending_56248cb9, pending_3ba5c4c8, pending_d88fc87c, pending_b51b87fd, pending_63270e6f, pending_79b53c32, pending_e1f42e0c, pending_24fc2c19 |
