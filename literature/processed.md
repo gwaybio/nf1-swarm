@@ -502,3 +502,4 @@
 | Castro-Vega LJ et al. (2015) Nat Commun | 25625332 | 4 | 2026-12-16 | 85562fd0, 1f523a43, 4fb997a5, 518e9902 |
 | Qin Y et al. (2010) Nat Genet | 20154675 | 2 | 2026-12-16 | pending_7caa4cb8, pending_e7d8ea1f |
 | van Nederveen FH et al. (2009) Lancet Oncol | 19576851 | 2 | 2026-12-16 | pending_2c9460d2, pending_a9100457 |
+| Fitzpatrick & Emanuel (1988) Br Heart J | 3140859 | 6 | 2026-12-16 | 24171cc3, cbbf34d8, ccdef38d, ba64769d, a6616dfa, 411b6ebf |
