@@ -13,7 +13,18 @@
   "source_tier": "primary",
   "source_quote": "There was a statistically significant increase in NF1 type I isoform expression (p = 0.0005) in tumour tissue compared with corresponding normal colon tissue.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021063",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -24,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +47,8 @@
   "organism": "human",
   "tissue": "colon",
   "assay": "real time reverse transcription-polymerase chain reaction",
-  "notes": "Full text unavailable, extracted from abstract (PMC1774879 XML restricted by publisher; web HTML/PDF bot-walled; sample size N not reported in abstract)."
+  "notes": "Full text unavailable, extracted from abstract (PMC1774879 XML restricted by publisher; web HTML/PDF bot-walled; sample size N not reported in abstract). | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7 -- isoform-specific differential expression of NF1 type I mRNA isoform in tumor vs matched normal colon tissue; no isoform-level CURIE or differential-expression predicate in edge_constraints.yaml v2.2). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0021063 (malignant colon neoplasm / colon cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001155 (colon), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB: 3 biolink:gene_associated_with_condition edges for NCBIGene:4763 -> MONDO:0021063 (max_src=2, 50 unique PMIDs; PMID:15840687 not cited). Sources (accessed 2026-12-16): SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0); context & ECO IDs verified via scripts/identifier_lookups.py (NCBI Taxonomy, UBERON, OBI, ECO); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001155",
+  "assay_id": "OBI:0000911"
 }
