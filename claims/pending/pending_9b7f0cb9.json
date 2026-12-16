@@ -8,17 +8,44 @@
   "source_date": "2006-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +59,7 @@
   "organism": "human",
   "tissue": "malignant peripheral nerve sheath tumour",
   "assay": "NF1 locus-specific array-CGH",
-  "notes": "Full text read from PMC2564500 HTML (Results, Application of the array to profile NF1 related samples; Discussion; Tables 1-2). The three somatic MPNST deletions were T127 (typical 1.44-1.58 Mb, pools 45p-155p — reported by authors as the first typical LCR-mediated NF1 microdeletion observed somatically in an MPNST), T145 (atypical 1.61-1.75 Mb, pools 21p-155p), and T165 (atypical >2.2 Mb, all array points). Strength 2 (n=3 deleted MPNSTs out of 12)."
+  "notes": "Full text read from PMC2564500 HTML (Results, Application of the array to profile NF1 related samples; Discussion; Tables 1-2). The three somatic MPNST deletions were T127 (typical 1.44-1.58 Mb, pools 45p-155p — reported by authors as the first typical LCR-mediated NF1 microdeletion observed somatically in an MPNST), T145 (atypical 1.61-1.75 Mb, pools 21p-155p), and T165 (atypical >2.2 Mb, all array points). Strength 2 (n=3 deleted MPNSTs out of 12). [Otto 2026-12-16] Grounded via SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), OLS4 (CL/UBERON/OBI/ECO), and RTX-KG2 (accessed 2026-12-16). Entities: NF1=NCBIGene:4763, MPNST=MONDO:0017827, neurofibromatosis type 1=MONDO:0018975; context: organism=NCBITaxon:9606 (Homo sapiens), assay=OBI:0001393 (comparative genomic hybridization by array assay); tissue_id left null (UBERON has no tumor terms; tumor identity captured by MONDO:0017827). Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (somatic second-hit 17q11/NF1 deletions in 3/12 NF1-associated MPNSTs). RTX-KG2 check: NCBIGene:4763 biolink:gene_associated_with_condition MONDO:0017827 exists (9 edges, n_sources=2 each; sample PMIDs: 21106096, 32132106, 34885143, 18803326, 23434321).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001393"
 }
