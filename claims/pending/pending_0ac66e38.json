@@ -8,7 +8,18 @@
   "source_date": "2009-05-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P15056",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "semantic_triple": null,
@@ -18,6 +29,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +48,7 @@
   "construct": "BRAFins598T (p.A598_T599insT), BRAFV600E, and wild-type BRAF",
   "assay": "in vitro BRAF kinase assay kit (assayed in triplicate across two independent transfections)",
   "independence_flags": [],
-  "notes": "Full text read from PMC2685777 XML (Fig. 2b legend and Results). Each protein assayed in triplicate across two independent transfections. Strength 2 (single study, in vitro biochemical kinase assay)."
+  "notes": "Full text read from PMC2685777 XML (Fig. 2b legend and Results). Each protein assayed in triplicate across two independent transfections. Strength 2 (single study, in vitro biochemical kinase assay). | Grounded by Otto on 2026-12-16: claim-only (semantic_triple: null per DESIGN.md A7 \u2014 describes variant-specific constitutive gain-of-function kinase activity of BRAF p.A598_T599insT relative to BRAF V600E and wild-type BRAF; no canonical Mutation CURIE exists for p.A598_T599insT and self-referential BRAF -> BRAF edges are forbidden by edge_constraints.yaml v2.2). Entities (HAS_OBJECT): UniProtKB:P15056 (BRAF_HUMAN), NCBIGene:673 (BRAF, HGNC:1097). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (no exact OBI term for in vitro BRAF kinase assay), evidence_type=ECO:0000181 verified. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); HGNC REST API, UniProtKB (Swiss-Prot), Cellosaurus API, & NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }
