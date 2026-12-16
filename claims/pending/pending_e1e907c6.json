@@ -8,7 +8,18 @@
   "source_date": "2009-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +48,7 @@
   "knowledge_level": "statistical_association",
   "assay": "slit-lamp photography",
   "source_quote": "To investigate the Coroneo effect (focusing of UV radiation on the medial limbus by the cornea30), we examined differences in the quantity of Lisch nodules in temporal and nasal hemifields (hypothesis number three) but found no statistically significant evidence of unequal distribution.",
-  "notes": "Primary hypothesis #3 (signed rank test, N.S.; 95% simultaneous CI: -2.34 to 1.88 nodules). Study powered to detect a true hemifield difference of at least 2.7 nodules. Exploratory quadrant comparisons (superonasal vs superotemporal and inferonasal vs inferotemporal) had nominal P = 0.02 in opposite directions without Bonferroni correction."
+  "notes": "Primary hypothesis #3 (signed rank test, N.S.; 95% simultaneous CI: -2.34 to 1.88 nodules). Study powered to detect a true hemifield difference of at least 2.7 nodules. Exploratory quadrant comparisons (superonasal vs superotemporal and inferonasal vs inferotemporal) had nominal P = 0.02 in opposite directions without Bonferroni correction. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical comparison of Lisch nodule counts between temporal and nasal iris hemifields). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0009737 (Lisch nodules). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001769 (iris), assay_id left null (no OBI term for slit-lamp photography), evidence_type=ECO:0000180. RTX-KG2c check: N/A (claim-only null spatial distribution finding). Sources (accessed 2026-12-16): SRI Name Resolver & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4; edge_constraints.yaml v2.2); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, ECO 2026-12-15, NCBITaxon 2026-11-09, OBI 2026-11-03); context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001769"
 }
