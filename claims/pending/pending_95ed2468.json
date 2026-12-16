@@ -14,11 +14,42 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008380",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001642",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +62,6 @@
   "knowledge_level": "prediction",
   "assay": "in silico pathogenicity prediction (SNP&Go) and splice-site prediction (Splice Site Finder-like, MaxEntScan, NNSPLICE, GeneSplicer, Human Splicing Finder)",
   "source_quote": "The disease association predictive tool (SNP &Go) suggested a disease causative prediction with maximal reliability score in all of the mutations associated with NFNS and PS. In addition, using Splice Site Finder-like, MaxEntScan, NNSPLICE, GeneSplicer and Human Splicing Finder tools no effect on splicing was predicted for these mutations.",
-  "notes": "Full text read from PMC3641387 HTML (Eur J Hum Genet 2013 May;21(5):535-539; Epub 2012-10-10; PMID:23047742; DOI:10.1038/ejhg.2012.221; PMC XML full text restricted by publisher; Europe PMC fullTextXML returned HTTP 503). source_date 2012-10-10 and source_year 2012 follow DESIGN.md A3 (electronic publication date used when print date '2013 May' lacks a day). PubMed XML erratum check (2026-12-16): 0 CommentsCorrections / no ErratumIn. Results - Reported patients with NFNS and PS (para 1) and Methods (inline citation superscript '24' [Calabrese et al. 2009, PMID:19514061] omitted after 'SNP &Go'). Methods states SNP&Go was run on missense mutations (Table 2: p.K1423E, p.L1196R, p.L844R, p.L1390F) and splice tools assessed missense mutations lacking RNA analysis."
+  "notes": "Full text read from PMC3641387 HTML (Eur J Hum Genet 2013 May;21(5):535-539; Epub 2012-10-10; PMID:23047742; DOI:10.1038/ejhg.2012.221; PMC XML full text restricted by publisher; Europe PMC fullTextXML returned HTTP 503). source_date 2012-10-10 and source_year 2012 follow DESIGN.md A3 (electronic publication date used when print date '2013 May' lacks a day). PubMed XML erratum check (2026-12-16): 0 CommentsCorrections / no ErratumIn. Results - Reported patients with NFNS and PS (para 1) and Methods (inline citation superscript '24' [Calabrese et al. 2009, PMID:19514061] omitted after 'SNP &Go'). Methods states SNP&Go was run on missense mutations (Table 2: p.K1423E, p.L1196R, p.L844R, p.L1390F) and splice tools assessed missense mutations lacking RNA analysis. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7 -- composite in silico missense pathogenicity [SNP&Go] and 5-tool splice-site predictions for published NFNS+PS mutations; no Biolink predicate expresses in silico pathogenicity/splicing predictions). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (Neurofibromin; satisfies molecular_function contract and missense protein context), GO:0008380 (RNA splicing), MONDO:0011035 (neurofibromatosis-Noonan syndrome), HP:0001642 (Pulmonic stenosis). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (composite in silico SNP&Go + 5 splice-prediction tools), evidence_type=ECO:0007672 verified. RTX-KG2c PloverDB: computational variant-scoring claim is claim-only (checked 2026-12-16). Sources (accessed 2026-12-16): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, ECO 2026-12-15, OBI 2026-11-03, NCBITaxon 2026-11-09); HGNC REST API (HGNC:7765); UniProtKB REST API (P21359, entryVersion 265, rev 2026-11-04); NCBI Taxonomy (NCBITaxon:9606) & ECO labels verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }
