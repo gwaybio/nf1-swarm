@@ -17,6 +17,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -24,7 +29,18 @@
   "source_quote": "D18S1 12-62 18 TaqI -13.85 -2.08 -0.83 -0.31 -0.07",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -32,5 +48,6 @@
   ],
   "organism": "human",
   "assay": "pairwise RFLP genetic linkage analysis (D18S1 probe 12-62, TaqI; PAP)",
-  "notes": "Full text read directly from 3 scanned page PNGs embedded on PMC article page (PMC1050263, J Med Genet 1987 Sep;24(9):536-538, jmedgene00083-0024.png through jmedgene00083-0026.png; PMC XML is publisher-restricted scanned-article abstract-only and no local PDF exists in literature/paywalled_pdfs/). Erratum check on PubMed XML (efetch db=pubmed&id=2889831&retmode=xml, 2026-12-16): 0 CommentsCorrections / no ErratumIn. Cohort (Table 1, p. 537; Materials and methods, p. 538): 17 multiplex NF1 families, 136 sampled family members, 96 meioses (28 grandchildren; 68 children across sibship sizes 2 [8], 3 [21], 4 [24], and 5 [15]); pairwise linkage analyses performed using PAP; diagnostic criteria per Carey et al. (1986, PMID:3105404). Printed British raised decimal dots transcribed as ASCII decimal points; arrows transcribed as ->; inline citation superscripts omitted. Flagged for Archie visual verification of verbatim quotes and Table 2 LOD scores against scanned PMC1050263 page PNGs. Table 2 (p. 537), D18S1 row (r = 0.0, 0.1, 0.2, 0.3, 0.4). Formal linkage exclusion (LOD <= -2.0) at r = 0.1. Strength 2."
+  "notes": "Full text read directly from 3 scanned page PNGs embedded on PMC article page (PMC1050263, J Med Genet 1987 Sep;24(9):536-538, jmedgene00083-0024.png through jmedgene00083-0026.png; PMC XML is publisher-restricted scanned-article abstract-only and no local PDF exists in literature/paywalled_pdfs/). Erratum check on PubMed XML (efetch db=pubmed&id=2889831&retmode=xml, 2026-12-16): 0 CommentsCorrections / no ErratumIn. Cohort (Table 1, p. 537; Materials and methods, p. 538): 17 multiplex NF1 families, 136 sampled family members, 96 meioses (28 grandchildren; 68 children across sibship sizes 2 [8], 3 [21], 4 [24], and 5 [15]); pairwise linkage analyses performed using PAP; diagnostic criteria per Carey et al. (1986, PMID:3105404). Printed British raised decimal dots transcribed as ASCII decimal points; arrows transcribed as ->; inline citation superscripts omitted. Flagged for Archie visual verification of verbatim quotes and Table 2 LOD scores against scanned PMC1050263 page PNGs. Table 2 (p. 537), D18S1 row (r = 0.0, 0.1, 0.2, 0.3, 0.4). Formal linkage exclusion (LOD <= -2.0) at r = 0.1. Strength 2. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null, bel_notation: null per DESIGN.md A7 -- pairwise RFLP genetic linkage exclusion up to r = 0.1 between NF1 and anonymous chromosome 18 marker D18S1 (probe 12-62, no canonical NCBIGene/HGNC gene CURIE); tests chromosomal co-localization and no Biolink predicate fits cleanly). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1, HGNC:7765, 17q11.2); anonymous DNA marker D18S1 ungrounded (no HGNC/NCBIGene gene entry). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (no OBI term covers pairwise RFLP genetic linkage analysis / PAP); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB check: NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (RTX-KG2c indexes NF1 disease under equivalent CURIE DOID:0111253, where NCBIGene:4763 -> DOID:0111253 has 13 edges across 72 unique PMIDs; PMID:2889831 not cited). Sources (accessed 2026-12-16): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2); HGNC REST API (2026-12-16); EBI OLS4 (MONDO 2026-12-01, ECO loaded 2026-12-16, NCBITaxon 2026-11-09, OBI 2026-11-03); verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }
