@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "fcf50833",
+  "claim_id": "C7704",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "In TCGA human glioblastomas, chromosome 7 gain without focal EGFR or MET amplification is significantly enriched in the NF1 transcriptomal cocluster compared with the EGFR and PDGFRA coclusters (60.7% vs 23%, p = 1.6e-6).",
+  "claim_text": "In TCGA human glioblastoma samples (n = 278), chromosomal loss and somatic non-synonymous mutations of NF1 are largely mutually exclusive with amplification and somatic mutations of EGFR and PDGFRA.",
   "claim_type": "genetic_association",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
@@ -12,8 +12,8 @@
   "source_year": 2009,
   "source_date": "2009-11-13",
   "source_tier": "primary",
-  "source_quote": "Conversely, chr7 gain without focal amplification of either EGFR or MET was most common in the NF1 transcriptomal cocluster (60.7% vs 23%, p = 1.6e\u22126), and this was concordant with aCGH profiling of tumors in the NF1 signaling class.",
-  "status": "pending",
+  "source_quote": "Of 278 tumors for which chromosomal copy number and/or mutation data were available, amplification and/or somatic non-synonymous mutation of EGFR was found in 40% (n = 111) and of PDGFRA in 7% (n = 19), while chromosomal loss and/or mutation of NF1 was found in 16% (n = 45). As shown in Figure 3, genomic alterations in these three genes are largely mutually exclusive, suggesting distinct tumor subclasses among this portion of GBM samples for which clear genomic alterations could be detected.",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Disease",
@@ -32,16 +32,11 @@
     },
     {
       "label": "Gene",
-      "identifier": "NCBIGene:4233",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
       "identifier": "NCBIGene:5156",
       "edge_type": "HAS_OBJECT"
     }
   ],
-  "notes": "TCGA primary glioblastoma dataset; Fisher's exact test comparing NF1 cocluster against EGFR and PDGFRA coclusters (excluding indeterminate genotype cluster). Grounded 2026-12-16 via SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), HGNC REST, OLS4 (OBI), and bmt Biolink 4.4.4. Claim-only (semantic_triple: null): statistical enrichment of chr7 gain without focal EGFR/MET amplification across transcriptomal coclusters has no matching Biolink predicate in edge_constraints.yaml. tissue_id left null (tumor identity glioblastoma belongs to MONDO:0018177, not UBERON); assay_id left null (compound assay: array-CGH and Affymetrix U133A gene expression microarray).",
+  "notes": "TCGA primary glioblastoma dataset (n = 278; 163 tumors with alteration in at least one of EGFR, PDGFRA, or NF1). Grounded 2026-12-16 via SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), HGNC REST, OLS4 (OBI), and bmt Biolink 4.4.4. Claim-only (semantic_triple: null): mutual exclusivity of somatic genomic alterations across NF1, EGFR, and PDGFRA has no matching Biolink predicate in edge_constraints.yaml. tissue_id left null (tumor identity glioblastoma belongs to MONDO:0018177, not UBERON); assay_id left null (compound assay: array-CGH and DNA sequencing).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -57,10 +52,15 @@
       "event": "grounded",
       "date": "2026-12-16",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-16",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
-  "knowledge_level": "statistical_association",
+  "knowledge_level": "observation",
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
   "cell_line": null,
@@ -72,7 +72,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay": "array-CGH and Affymetrix U133A gene expression microarray",
+  "assay": "array-CGH and DNA sequencing",
   "assay_id": null,
   "variant": null
 }
