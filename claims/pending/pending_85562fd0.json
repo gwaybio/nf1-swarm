@@ -8,7 +8,33 @@
   "source_date": "2015-01-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5979",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0035540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000448",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "semantic_triple": null,
@@ -18,11 +44,16 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -32,7 +63,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002031",
   "variant": null,
   "pending_id": "85562fd0",
   "claim_text": "In SNP array copy-number profiling of 150 human pheochromocytomas and paragangliomas from the COMETE cohort, Cluster C2A tumors (comprising RET-mutated, NF1-mutated, and sporadic cases) showed a significant enrichment of deletions at chromosome 17q11 encompassing the NF1 locus.",
@@ -45,5 +76,5 @@
     "French COMETE cohort (partial mRNA/methylation overlap with Burnichon 2011 PMID:21784903, Burnichon 2012 PMID:22962301, Letouze 2013 PMID:23707781; SNP array data newly generated here)"
   ],
   "source_quote": "RET, NF1 and sporadic tumours (Cluster C2A) displayed a high frequency of 1q and 3q deletions, and a significant enrichment of 17q11 deletions (NF1 locus).",
-  "notes": "Full text read from PMC4354166 XML (Castro-Vega et al., Nat Commun 2015 Jan 27;6:6044; PMID:25625332; DOI:10.1038/ncomms7044). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. COMETE Network cohort: 202 PCC/PGL samples from 190 patients (168 PCC, 25 abdominal PGL, 3 thoracic PGL, 6 metastases). Results > Somatic CNAs (Fig. 1b; Supplementary Table 1; q-value < 0.05). Note: this sentence prints '1q and 3q deletions' whereas Results > Multi-omics integration states '1p and 3q deletions' and Fig. 1a reports 1p deletions and 1q gains; claim_text focuses strictly on the 17q11 (NF1 locus) deletion enrichment."
+  "notes": "Full text read from PMC4354166 XML (Castro-Vega et al., Nat Commun 2015 Jan 27;6:6044; PMID:25625332; DOI:10.1038/ncomms7044). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. COMETE Network cohort: 202 PCC/PGL samples from 190 patients (168 PCC, 25 abdominal PGL, 3 thoracic PGL, 6 metastases). Results > Somatic CNAs (Fig. 1b; Supplementary Table 1; q-value < 0.05). Note: this sentence prints '1q and 3q deletions' whereas Results > Multi-omics integration states '1p and 3q deletions' and Fig. 1a reports 1p deletions and 1q gains; claim_text focuses strictly on the 17q11 (NF1 locus) deletion enrichment. Grounding (Otto, 2026-12-16): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4), EBI OLS4 (MONDO, OBI, ECO), NCBI Taxonomy, RTX-KG2c PloverDB. Claim-only (semantic_triple: null): reports Cluster C2A-specific enrichment of chromosome 17q11 (NF1 locus) deletions across RET-mutated, NF1-mutated, and sporadic PCC/PGL tumors; no Biolink predicate in edge_constraints.yaml v2.2 encodes subtype-specific chromosomal deletion enrichment cleanly. tissue_id left null (UBERON has no tumor terms; tumor identity grounded in MONDO:0035540, MONDO:0008233, MONDO:0000448). assay_id=OBI:0002031 (genotyping by SNP array assay). RTX-KG2 background: NCBIGene:4763 biolink:gene_associated_with_condition MONDO:0008233 (4 edges, 2 sources) and MONDO:0000448 (1 edge, 2 sources); 0 edges for MONDO:0035540."
 }
