@@ -531,3 +531,4 @@
 | Castillo et al. (1995) AJNR Am J Neuroradiol | 7611094 | 2 | 2026-12-16 | 59c74fe3, 3607af29 |
 | Kehrer-Sawatzki et al. (2003) J Med Genet | 14569139 | 5 | 2026-12-16 | 6d509854, e330cde4, 54ed2043, 70ec0fbf, 99fef854 |
 | Riccardi & Carey 1987 (J Med Genet — VRNF linkage clinical considerations) | 3118027 | 8 | 2026-12-16 | pending_56248cb9, pending_3ba5c4c8, pending_d88fc87c, pending_b51b87fd, pending_63270e6f, pending_79b53c32, pending_e1f42e0c, pending_24fc2c19 |
+| Ferrell 1987 (J Med Genet — Von Recklinghausen neurofibromatosis: a linkage study of candidate and random marker genes) | 3118028 | 19 | 2026-12-16 | pending_8cf6b0e0, pending_46dc480c, pending_cacdef6d, pending_1c26aa41, pending_b4ad0ffe, pending_b901260b, pending_b27599ea, pending_e718d7fb, pending_ae5788e2, pending_dea56524, pending_90c190c0, pending_a64f31d8, pending_2d3b86b9, pending_3c844fd1, pending_c7f38694, pending_98a94940, pending_886c4e27, pending_58c34b4f, pending_72c29371 |
