@@ -551,3 +551,4 @@
 | Alaggio et al. (2013) | 24303016 | 11 | 2026-12-16 | pending_cd760257, pending_321360ca, pending_667176bc, pending_a5653e5c, pending_037915cd, pending_797159d3, pending_141cc5f8, pending_53cd0e9c, pending_d7754c5a, pending_6306eb21, pending_6bb862e9 |
 | Ejerskov et al. (2021) Orphanet J Rare Dis | 33853649 | 13 | 2026-12-16 | b3bf8ab8, b6263bb3, 0ce84827, f11c96fa, bbba7ac4, f61c7aa6, 03e8cffc, f2845f79, 1e4e769d, a862e5a6, 7a2a1bdd, 792282fd, 3b00d834 |
 | Hawes et al. (2008) J Biomol Screen | 18664715 | 16 | 2026-12-16 | 061c806a, bee5002c, a007e032, 9c79deeb, c55d16c7, d9c9f8de, d5bd9bca, 47497f6b, 1fcf7c2b, e70c4ae9, 28d27835, becc70c3, bf3c707b, 6b2aca9a, 3ab91c68, c8b282e7 |
+| Landry et al. (2021) JAMA Netw Open | 33734413 | 20 | 2026-12-16 | b69b3896, 5f0c43a9, 04a5840d, 95902188, 89bd26c1, 5f8eef50, a67e5d3f, 95b093e5, a66302c4, bb8dab47, 12640155, bc855a7b, a04ebb9a, 0dae9e7f, 7484f1c2, 7aa7ca16, ba555361, b58d721d, 687f4d5f, 9c01a67e |
