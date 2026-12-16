@@ -538,3 +538,4 @@
 | Jacquemin et al. (2002) — AJNR Am J Neuroradiol | 11950659 | 12 | 2026-12-16 | 76f2121f, 9626b748, 023e6c4c, 9f995e3d, 29f9a0da, bd3002c0, 36b64ec3, ffff91ce, 919dfcb6, f5ec6e0f, a8277597, 67f5b3c1 |
 | Upadhyaya et al. 1987 (J Med Genet) | 3118035 | 13 | 2026-12-16 | 93c7b4be, 1f2716ed, bb5b2c6a, aa2c84cb, 8eb3a7ab, 7f473659, 277f86ba, 53c5d919, 3c678083, d36f3ea6, 2ff5e858, 3de3ed1e, 211b3772 |
 | Barker et al. (1987) J Med Genet | 2889831 | 14 | 2026-12-16 | 66cf98c5, 248412b2, 3e60cb81, f5143ac8, a2afd883, 9c054ae6, ca73f365, 34d53767, 779c3529, f72dd8de, 9576d4c7, d2bf72ae, 57c75348, 260552df |
+| Reed et al. (1986) AJNR Am J Neuroradiol | 3082160 | 4 | 2026-12-16 | pending_675a73f2, pending_a33a3512, pending_71cab866, pending_25b72a75 |
