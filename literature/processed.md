@@ -523,3 +523,4 @@
 | Tanaka 1992 (Mol Cell Biol — S. cerevisiae RAS2-P41S and IRA2 sensitivity; out of scope, no NF1 findings) | 1732735 | 0 | 2026-12-16 | 0 claims |
 | Bourke & Gatenby (1971) Br Med J | 4998797 | 5 | 2026-12-16 | pending_445b0de6, pending_c7234204, pending_51c8fd5d, pending_7083f8a0, pending_e116bb4d |
 | Henderson et al. (2005) Genome Biol | 16168083 | 6 | 2026-12-16 | 31e8432c, 1aaf00bb, 4c5c11f2, deb0741e, ec3f5da7, 001bd667 |
+| Moore RF (1931) Br J Ophthalmol | 18168956 | 6 | 2026-12-16 | a72128c5, d7fef72d, 2d1e4104, 7dfb11cc, 71abbed7, 870e6fdc |
