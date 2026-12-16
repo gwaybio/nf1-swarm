@@ -548,3 +548,4 @@
 | Rahrmann et al. (2014) Am J Pathol | 24832557 | 16 | 2026-12-16 | 23516f91, 550360d6, e7252f02, 63001dd7, 7579cd30, 3e4af4c4, 16b03b95, 62f90c0b, 2fa25234, cab4c44e, 1e48191a, 9b5fa597, 903ef5e1, aa5d76bc, be48c535, 770872f1 |
 | Mußotter T et al. (2012) BMC Med Genet 13:98 | 23101500 | 5 | 2026-12-16 | d782c172, c9ce731e, 31977c64, 51cd2575, a788bf50 |
 | Boley et al. (2009) Invest Ophthalmol Vis Sci | 19516012 | 9 | 2026-12-16 | 363cf472, 4a1133bf, e1e907c6, 9abf03b4, 1aa827ae, b01ed9b3, 35898264, b885ca76, 6669ccd6 |
+| Alaggio et al. (2013) | 24303016 | 11 | 2026-12-16 | pending_cd760257, pending_321360ca, pending_667176bc, pending_a5653e5c, pending_037915cd, pending_797159d3, pending_141cc5f8, pending_53cd0e9c, pending_d7754c5a, pending_6306eb21, pending_6bb862e9 |
