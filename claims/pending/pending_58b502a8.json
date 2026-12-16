@@ -8,7 +8,38 @@
   "source_date": "2010-01-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015534",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011908",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,10 +66,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "DNA mutation testing for PTPN11 and NF1",
   "variant": {
     "text": "c.4270-2A>G",
     "reference_sequence": "not stated"
   },
-  "notes": "Single case report (n=1); NF1 splice-site variant c.4270-2A>G in a 9-month-old Caucasian male infant with JXG, CALS, and WHO-criteria JMML."
+  "notes": "Single case report (n=1); NF1 splice-site variant c.4270-2A>G in a 9-month-old Caucasian male infant with JXG, CALS, and WHO-criteria JMML. Grounding (2026-12-16; SRI Node Normalizer v2.5.1 / Babel 2026jul22, Biolink 4.4.4, RTX-KG2): claim-only (semantic_triple=null) because this multi-entity diagnostic case finding combines a positive NF1 splice-site mutation, negative PTPN11 testing, and three concurrent conditions (JXG, CALMs, JMML). Variant c.4270-2A>G not normalized by variant_normalizer.py because reference_sequence is not stated in the paper (position c.4270 is past c.4110 where NM_000267 and NM_001042492.3 diverge). RTX-KG2 existing edges: NCBIGene:4763->MONDO:0011908 (6 edges incl. predisposes_to_condition, n_sources=2), NCBIGene:4763->MONDO:0015534 (gene_associated_with_condition, n_sources=2), NCBIGene:4763->HP:0000957 (2 gene_associated_with_condition edges, n_sources=2), NCBIGene:5781->MONDO:0011908 (5 edges incl. gene_associated_with_condition and causes, n_sources=2)."
 }
