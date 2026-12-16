@@ -541,3 +541,4 @@
 | Reed et al. (1986) AJNR Am J Neuroradiol | 3082160 | 4 | 2026-12-16 | pending_675a73f2, pending_a33a3512, pending_71cab866, pending_25b72a75 |
 | Danielsen SA, Lind GE, Kolberg M et al. (2015) Neuro Oncol | 25038505 | 7 | 2026-12-16 | pending_a1ab59a3, pending_04e8850c, pending_b659ad0a, pending_f6d0f9e7, pending_8d5c60fb, pending_3cee4723, pending_d57ab904 |
 | Armstrong et al. (2007) — AJNR Am J Neuroradiol — Defining optic nerve tortuosity | 17416818 | 6 | 2026-12-16 | 72df4a71, 7d8f00c8, 78df20cd, 86d3dd1f, 06054ecf, 6792c2ba |
+| Riddle ND, Gorden L, Rojiani MV et al. (2010) Int J Clin Exp Pathol 3(5):515-521 | 20606732 | 12 | 2026-12-16 | pending_48830623, pending_4404e18c, pending_89105f5d, pending_f13b318e, pending_3b2f8a33, pending_5bc403bc, pending_e69c9761, pending_0866b6cf, pending_764be0da, pending_3eb54a61, pending_24a42b3b, pending_5608b833 |
