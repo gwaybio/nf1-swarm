@@ -519,3 +519,4 @@
 | Hurst RW, Newman SA, Cail WS (1988) AJNR Am J Neuroradiol | 3128078 | 3 | 2026-12-16 | cea31a0a, fe27c311, 17a203f1 |
 | Jones DT et al. (2008) Cancer Res | 18974108 | 11 | 2026-12-16 | 41bf74fb, b9b6a070, d74ba99d, d8b93ef1, c751833a, 8a96624b, e14734a1, b4224d91, b8b7a421, 57f23b1c, 862a1c38 |
 | Jones DT et al. (2009) Oncogene | 19363522 | 8 | 2026-12-16 | 5c40ad53, 917a41b5, 0e552b91, 39bb8cb8, 0ac66e38, 2ca251c5, 4b448b5b, 8832ddc9 |
+| Sundaram et al. (1997) Br J Cancer | 9310240 | 9 | 2026-12-16 | 2ac34b14, c244a433, 78146200, 78dd5cf3, 26747954, 0df61923, 02d92069, 73b1dfdf, 15a2f1a2 |
