@@ -529,3 +529,4 @@
 | Castillo et al. (1995) — AJNR Am J Neuroradiol 16(1):141-147 | 7900583 | 4 | 2026-12-16 | pending_aaf16526, pending_aa15d896, pending_968a8057, pending_b97a4d04 |
 | Mantripragada et al. (2006) J Med Genet | 15944227 | 12 | 2026-12-16 | c8e14706, 0f785732, 4dfff8ec, 0538c140, e3065e34, 03f47e8b, c4c3de5a, 6868be79, 9b7f0cb9, f17c21a3, ba2babda, 99d8a4d0 |
 | Castillo et al. (1995) AJNR Am J Neuroradiol | 7611094 | 2 | 2026-12-16 | 59c74fe3, 3607af29 |
+| Kehrer-Sawatzki et al. (2003) J Med Genet | 14569139 | 5 | 2026-12-16 | 6d509854, e330cde4, 54ed2043, 70ec0fbf, 99fef854 |
