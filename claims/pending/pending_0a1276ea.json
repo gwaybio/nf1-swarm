@@ -18,17 +18,44 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:23995",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "Syrian golden hamster",
-  "notes": "Full text unavailable, extracted from abstract. PMC1879915 is a scanned 1989 Am J Pathol article (Nakamura et al., 135(2):251-259) whose publisher does not allow XML full-text download and whose PMC PDF endpoint is gated by a proof-of-work challenge.",
+  "organism_id": "NCBITaxon:10036",
+  "notes": "Full text unavailable, extracted from abstract. PMC1879915 is a scanned 1989 Am J Pathol article (Nakamura et al., 135(2):251-259) whose publisher does not allow XML full-text download and whose PMC PDF endpoint is gated by a proof-of-work challenge. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7 — cellular target / lineage inference that neural crest-derived cells are targets of ENU in hamsters; TARGETS requires to:[Gene, Protein] and no Biolink predicate in edge_constraints.yaml v2.2 fits cleanly). Entities: CHEBI:23995 (N-ethyl-N-nitrosourea), MONDO:0016755 (neurofibroma), MONDO:0005105 (melanoma), MONDO:0008233 (pheochromocytoma). Context: organism_id=NCBITaxon:10036 (Mesocricetus auratus, verified via scripts/identifier_lookups.py), cell_type_id null (no exact CL term for generic 'neural crest-derived cell'; closest embryonic progenitor is CL:0011012 neural crest cell), evidence_type=ECO:0000179 (verified against claim_contract.yaml; EBI OLS4 returned HTTP 500 on 2026-12-16). RTX-KG2c check (2026-12-16): 0 direct edges for CHEBI:23995 -> MONDO:0016755, MONDO:0005105, or MONDO:0008233. Sources: SRI Name Resolver, SRI Node Normalizer v2.5.1 (Babel 2026jul22; Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2), NCBI Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB (accessed 2026-12-16).",
   "cell_type": "neural crest-derived cell"
 }
