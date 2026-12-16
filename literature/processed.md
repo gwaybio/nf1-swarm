@@ -525,3 +525,4 @@
 | Henderson et al. (2005) Genome Biol | 16168083 | 6 | 2026-12-16 | 31e8432c, 1aaf00bb, 4c5c11f2, deb0741e, ec3f5da7, 001bd667 |
 | Moore RF (1931) Br J Ophthalmol | 18168956 | 6 | 2026-12-16 | a72128c5, d7fef72d, 2d1e4104, 7dfb11cc, 71abbed7, 870e6fdc |
 | Titze et al. (2010) — Eur J Hum Genet | 19639020 | 7 | 2026-12-16 | pending_df71e4ab, pending_8259dc3b, pending_f1a2d5b6, pending_da11cd64, pending_366ff91f, pending_0bd01747, pending_7196089b |
+| Ghadimi et al. (2012) Clin Cancer Res | 22407831 | 17 | 2026-12-16 | pending_92e3df7a, pending_ba4d1501, pending_4a5bd1c0, pending_e45f60b2, pending_b14ece31, pending_4b999bf6, pending_d14950b4, pending_5f95f96d, pending_b70c0660, pending_c1a7d17c, pending_d69740f1, pending_6bfa00b5, pending_24bd675e, pending_4e034a78, pending_fb131bbe, pending_fccdfd5c, pending_0dbf105c |
