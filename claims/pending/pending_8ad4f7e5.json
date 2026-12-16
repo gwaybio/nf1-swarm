@@ -13,12 +13,38 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01112",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +56,5 @@
   "source_quote": "We therefore analyzed the interaction between the c-rasH(S39C) protein and the potential target molecules GTPase-activating protein (GAP) and the GAP-related domain of NF-1, on the basis of stimulation of the mutant p21ras GTPase activity by these molecules in vitro. Assays conducted across a range of temperatures revealed no temperature sensitivity for stimulation of the mutant protein, compared with that of authentic c-rasH protein.",
   "construct": "c-rasH(S39C); GAP-related domain of NF-1",
   "assay": "in vitro p21ras GTPase activity stimulation assay across a range of temperatures",
-  "notes": "Full text unavailable, extracted from abstract. PMC360160 is a scanned non-OA article (publisher disallows XML download; PMC PDF gated by proof-of-work challenge; Europe PMC returned HTTP 500/403). PubMed XML erratum check (2026-12-16): no ErratumIn / 0 CommentsCorrections. Graded strength 2 (single in vitro biochemical study, abstract-only)."
+  "notes": "Full text unavailable, extracted from abstract. PMC360160 is a scanned non-OA article (publisher disallows XML download; PMC PDF gated by proof-of-work challenge; Europe PMC returned HTTP 500/403). PubMed XML erratum check (2026-12-16): no ErratumIn / 0 CommentsCorrections. Graded strength 2 (single in vitro biochemical study, abstract-only). | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null) because this is a null temperature-sensitivity comparison on the mutant construct c-rasH(S39C) and no Biolink predicate in edge_constraints.yaml v2.2 captures temperature-insensitivity or variant-specific protein dynamics (no ProteinVariant node type). Entities in related_nodes: UniProtKB:P21359 (NF1_HUMAN Neurofibromin), NCBIGene:4763 (NF1), UniProtKB:P01112 (RASH_HUMAN GTPase HRas), NCBIGene:3265 (HRAS), verified via SRI Node Normalizer API v2.5.1 (accessed 2026-12-16; conflate=False for UniProtKB proteins) and Biolink Model v4.4.4 (bmt). ECO:0000181 (in vitro assay evidence) verified via scripts/identifier_lookups.py (OLS4, 2026-12-16). RTX-KG2 (kg2cploverdb.transltr.io, accessed 2026-12-16): 2 wild-type edges between NF1 and HRAS (biolink:physically_interacts_with, 2 sources, PMID:26635368; biolink:colocalizes_with, 2 sources, PMID:30194290); no mutant-specific edge."
 }
