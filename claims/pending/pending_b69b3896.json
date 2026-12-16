@@ -7,9 +7,26 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neoplasm",
+    "object_id": "HP:0002664"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -29,5 +51,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Patients with NF1 developed neoplasms more frequently compared with the general population (OR, 9.5; 95% CI, 8.5-10.5; P < .0001) (Table 2).",
-  "notes": "Full text from PMC7974640 XML; no ErratumIn on PMID:33734413. Retrospective single-center cohort (MD Anderson Cancer Center, 1985-2020, N = 1,607 NF1 patients) vs SEER/general population estimates. Strength 3 for single-center tertiary retrospective cohort."
+  "notes": "Full text from PMC7974640 XML; no ErratumIn on PMID:33734413. Retrospective single-center cohort (MD Anderson Cancer Center, 1985-2020, N = 1,607 NF1 patients) vs SEER/general population estimates. Strength 3 for single-center tertiary retrospective cohort. Grounded by Otto (2026-12-16; SRI Node Normalizer v2.5.1, OLS4 HPO 2026-12-09 / MONDO 2026-12-01, bmt Biolink 4.4.4, RTX-KG2 accessed 2026-12-16). RTX-KG2 check: no existing biolink:has_phenotype edge for MONDO:0018975 -> HP:0002664.",
+  "organism_id": "NCBITaxon:9606"
 }
