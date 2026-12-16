@@ -15,19 +15,36 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text unavailable, extracted from abstract (PMC1735284 XML restricted by publisher; PMC PDF behind proof-of-work gate; BMJ/Europe PMC behind Cloudflare; extracted from OpenAlex Key points abstract).",
+  "notes": "Full text unavailable, extracted from abstract (PMC1735284 XML restricted by publisher; PMC PDF behind proof-of-work gate; BMJ/Europe PMC behind Cloudflare; extracted from OpenAlex Key points abstract). | Grounded by Otto on 2026-12-16 (claim-only: semantic_triple=null per DESIGN.md A7 — comparative genomics observation of human vs mouse SLFN gene cluster copy-number and orientation divergence / evolutionary breakpoints at 17q12; no Biolink predicate in edge_constraints.yaml captures syntenic gene-cluster evolutionary divergence). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1); SLFN gene cluster is a multi-gene family (human 17q12 SLFN5/11/12/12L/13/14 vs mouse Slfn cluster) with no single canonical gene CURIE, so omitted rather than substituting a single member. Context: organism_id=NCBITaxon:9606 (Homo sapiens; comparative analysis also references Mus musculus NCBITaxon:10090). RTX-KG2c PloverDB check (2026-12-16): 0 direct edges for NCBIGene:4763 -> MONDO:0018975 (biolink:gene_associated_with_condition). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (accessed 2026-12-16); EBI OLS4 (MONDO 2026-12-01, ECO 2026-12-15); NCBI Taxonomy (via identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB (accessed 2026-12-16).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "organism": "human"
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606"
 }
