@@ -539,3 +539,4 @@
 | Upadhyaya et al. 1987 (J Med Genet) | 3118035 | 13 | 2026-12-16 | 93c7b4be, 1f2716ed, bb5b2c6a, aa2c84cb, 8eb3a7ab, 7f473659, 277f86ba, 53c5d919, 3c678083, d36f3ea6, 2ff5e858, 3de3ed1e, 211b3772 |
 | Barker et al. (1987) J Med Genet | 2889831 | 14 | 2026-12-16 | 66cf98c5, 248412b2, 3e60cb81, f5143ac8, a2afd883, 9c054ae6, ca73f365, 34d53767, 779c3529, f72dd8de, 9576d4c7, d2bf72ae, 57c75348, 260552df |
 | Reed et al. (1986) AJNR Am J Neuroradiol | 3082160 | 4 | 2026-12-16 | pending_675a73f2, pending_a33a3512, pending_71cab866, pending_25b72a75 |
+| Danielsen SA, Lind GE, Kolberg M et al. (2015) Neuro Oncol | 25038505 | 7 | 2026-12-16 | pending_a1ab59a3, pending_04e8850c, pending_b659ad0a, pending_f6d0f9e7, pending_8d5c60fb, pending_3cee4723, pending_d57ab904 |
