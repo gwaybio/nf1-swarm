@@ -550,3 +550,4 @@
 | Boley et al. (2009) Invest Ophthalmol Vis Sci | 19516012 | 9 | 2026-12-16 | 363cf472, 4a1133bf, e1e907c6, 9abf03b4, 1aa827ae, b01ed9b3, 35898264, b885ca76, 6669ccd6 |
 | Alaggio et al. (2013) | 24303016 | 11 | 2026-12-16 | pending_cd760257, pending_321360ca, pending_667176bc, pending_a5653e5c, pending_037915cd, pending_797159d3, pending_141cc5f8, pending_53cd0e9c, pending_d7754c5a, pending_6306eb21, pending_6bb862e9 |
 | Ejerskov et al. (2021) Orphanet J Rare Dis | 33853649 | 13 | 2026-12-16 | b3bf8ab8, b6263bb3, 0ce84827, f11c96fa, bbba7ac4, f61c7aa6, 03e8cffc, f2845f79, 1e4e769d, a862e5a6, 7a2a1bdd, 792282fd, 3b00d834 |
+| Hawes et al. (2008) J Biomol Screen | 18664715 | 16 | 2026-12-16 | 061c806a, bee5002c, a007e032, 9c79deeb, c55d16c7, d9c9f8de, d5bd9bca, 47497f6b, 1fcf7c2b, e70c4ae9, 28d27835, becc70c3, bf3c707b, 6b2aca9a, 3ab91c68, c8b282e7 |
