@@ -13,8 +13,45 @@
   "source_tier": "primary",
   "source_quote": "In patient no. 17, a pathogenic variant (c.5814_5815delTT) was detected in a mosaic form both in the DNA from a neurofibroma and in the DNA from blood. The only clinical feature of NF1 was more than six neurofibromas.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001442",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mosaic neurofibromatosis type 1",
+    "object_id": "MONDO:0859763"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -26,14 +63,21 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "notes": "Patient 17 (Table 2); mosaicism level was estimated to be higher in neurofibroma biopsy DNA than in blood DNA.",
+  "notes": "Patient 17 (Table 2); mosaicism level was estimated to be higher in neurofibroma biopsy DNA than in blood DNA. | Grounded by Otto (2026-12-16): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0859763 (mosaic neurofibromatosis type 1; GENE_ASSOCIATED_WITH_CONDITION used rather than CAUSES because CAUSES requires a normalized Mutation CURIE). Additional entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), HP:0001442 (Typified by somatic mosaicism), HP:0001067 (Neurofibroma). Variant normalization: refused by variant_normalizer.py (exit 1) because reference_sequence is 'not stated' in paper (bare c.5814_5815delTT is ambiguous between NM_000267 and NM_001042492.3); Dirk's verbatim variant preserved untouched per nf1-ground-claims step 5c. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (UBERON has no tumor terms; tumor identity is MONDO:0016755 / HP:0001067), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 -> MONDO:0859763 (NCBIGene:4763 -> MONDO:0016755 has 31 edges including biolink:gene_associated_with_condition; NCBIGene:4763 -> DOID:0111253 has 13 edges; PMID:33853649 not cited). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22; local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO accessed 2026-12-16); NCBI Taxonomy via identifier_lookups.py (2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
   "tissue": "neurofibroma",
   "assay": "DNA sequencing (exon 31)",
   "variant": {
     "text": "c.5814_5815delTT",
     "reference_sequence": "not stated"
-  }
+  },
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000626"
 }

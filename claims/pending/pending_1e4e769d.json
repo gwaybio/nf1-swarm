@@ -13,8 +13,55 @@
   "source_tier": "primary",
   "source_quote": "In patient no. 12, a disease-associated variant (c.3721C > T (p.Arg1241)) was detected in DNA from a neurofibroma, whereas the result of the analysis on DNA from blood was normal. This patient had two CAL spots, more than six neurofibromas and bilateral Lisch nodules.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001442",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mosaic neurofibromatosis type 1",
+    "object_id": "MONDO:0859763"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -26,14 +73,20 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "notes": "Patient 12 (Table 2). Paper writes p.Arg1241 without stop asterisk/Ter; recorded verbatim for Otto normalization.",
+  "notes": "Patient 12 (Table 2). Paper writes p.Arg1241 without stop asterisk/Ter; recorded verbatim for Otto normalization. | Grounded by Otto (2026-12-16): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0859763 (mosaic neurofibromatosis type 1; GENE_ASSOCIATED_WITH_CONDITION used rather than CAUSES because CAUSES requires a normalized Mutation CURIE). Additional entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), HP:0001442 (Typified by somatic mosaicism), HP:0000957 (Cafe-au-lait spot), HP:0001067 (Neurofibroma), HP:0009737 (Lisch nodules). Variant normalization: refused by variant_normalizer.py (exit 1) because reference_sequence is 'not stated' in paper (bare c.3721C>T is ambiguous between NM_000267 and NM_001042492.3); Dirk's verbatim variant preserved untouched per nf1-ground-claims step 5c. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (UBERON has no tumor terms; tumor identity is MONDO:0016755 / HP:0001067), assay_id=null (composite NGS and MLPA), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for NCBIGene:4763 -> MONDO:0859763 (NCBIGene:4763 -> MONDO:0016755 has 31 edges including biolink:gene_associated_with_condition; NCBIGene:4763 -> DOID:0111253 has 13 edges; PMID:33853649 not cited). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22; local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO accessed 2026-12-16); NCBI Taxonomy via identifier_lookups.py (2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
   "tissue": "neurofibroma",
   "assay": "NGS and MLPA",
   "variant": {
     "text": "c.3721C > T (p.Arg1241)",
     "reference_sequence": "not stated"
-  }
+  },
+  "organism_id": "NCBITaxon:9606"
 }
