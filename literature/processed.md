@@ -508,3 +508,4 @@
 | Raygada et al. (2010) Pediatr Blood Cancer | 19785027 | 5 | 2026-12-16 | 58b502a8, 428976d2, 431cf24c, 0bdaa902, 0f3d69c0 |
 | Watanabe T, Oda Y, Tamiya S et al. (2001) J Clin Pathol 54(8):631-636 | 11477120 | 7 | 2026-12-16 | dbafd146, a1a1742f, 994260c0, e28e253a, 8293d14a, 319d82b6, 643b8701 |
 | Brennan C et al. (2009) — PLoS One | 19915670 | 10 | 2026-12-16 | 1e9eeb64, d07b0c4b, d3d34d5c, c4547be9, 8788cad5, 4515cfc7, c520ae47, fcf50833, 83a1d21c, 67017c36 |
+| DeClue et al. (1991) | 2038322 | 2 | 2026-12-16 | 8ad4f7e5, 99035c98 |
