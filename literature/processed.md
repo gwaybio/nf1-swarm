@@ -510,3 +510,4 @@
 | Brennan C et al. (2009) — PLoS One | 19915670 | 10 | 2026-12-16 | 1e9eeb64, d07b0c4b, d3d34d5c, c4547be9, 8788cad5, 4515cfc7, c520ae47, fcf50833, 83a1d21c, 67017c36 |
 | DeClue et al. (1991) | 2038322 | 2 | 2026-12-16 | 8ad4f7e5, 99035c98 |
 | Kikuchi A, Demo SD, Ye ZH et al. (1994) Mol Cell Biol | 7935463 | 7 | 2026-12-16 | 756c03e1, c02a8e11, a1d4a2d7, 0bfe77bd, 4efcdcfe, 175517a4, ae38706c |
+| Schmale et al. (1983) Am J Pathol | 6410922 | 9 | 2026-12-16 | pending_4acdd575, pending_61c063b4, pending_06f8fb6b, pending_658fa2de, pending_4ab74a49, pending_790beaf9, pending_404ca55e, pending_e5cc1121, pending_c0050dd4 |
