@@ -556,3 +556,4 @@
 | Nguyen KA, Elnaggar M, Gallant NM et al. (2018) BMJ Case Rep | 29386211 | 5 | 2026-12-16 | bd19fb69, bbaaff4e, d7feab1b, d12f85a9, b75617ab |
 | Vernimmen V et al. (2023) Eur J Hum Genet | 37337089 | 11 | 2026-12-16 | bce7c2a6, 92428359, 10c2c2be, 67a276c4, 8363699a, ddd9810b, 4448db98, c84314e9, 46952b7c, 8ddd6bdb, cac90134 |
 | Neville MDC, Lawson ARJ, Sanghvi R et al. (2025) Nature | 41062690 | 3 | 2026-12-16 | pending_e6c695aa, pending_e4964c85, pending_439f9153 |
+| Eisfeld et al. (2018) Leukemia | 29872168 | 16 | 2026-12-16 | a6db0f34, c105c183, 4a19cd9f, e2c81565, 6ea38911, 72e54444, 6662e4e5, 9947a939, 04b9418e, 67ca177e, 5f614c7e, be3836ac, 38e3bbe6, 89f36832, b2a4dbd6, 8d7d10c9 |
