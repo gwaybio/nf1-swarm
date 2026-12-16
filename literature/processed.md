@@ -516,3 +516,4 @@
 | Green JE (1991) Mol Cell Biol 11(9):4635-4641 | 1875943 | 14 | 2026-12-16 | 39f91022, 1e617fdc, 6f47536b, 741aff29, 8bfc550b, 111dc1bc, 30f2ede8, b2081d94, 0c193594, 3773761a, 0e54015c, 06b77e3c, bce131e2, eee8cf06 |
 | Ahlquist et al. (2008) Neoplasia | 18592002 | 10 | 2026-12-16 | pending_78ac97e0, pending_9f8d84b2, pending_625cc940, pending_e913f4bb, pending_0c2a85d1, pending_501ff608, pending_d100f119, pending_52f38b7b, pending_28a86ba6, pending_a2aace91 |
 | Cacev et al. (2005) — Gut | 15840687 | 5 | 2026-12-16 | 1827f2a3, 778485bb, 0123e7d6, dd63ddf0, 143c434c |
+| Hurst RW, Newman SA, Cail WS (1988) AJNR Am J Neuroradiol | 3128078 | 3 | 2026-12-16 | cea31a0a, fe27c311, 17a203f1 |
