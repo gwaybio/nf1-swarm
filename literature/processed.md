@@ -536,3 +536,4 @@
 | Kittur et al. 1987 (J Med Genet) | 3118030 | 6 | 2026-12-16 | 51f3f5d3, f0bd914c, 4e5eb239, 0b171d4c, 8bea87b0, 4674295a |
 | Seizinger BR, Rouleau G, Lane AH et al. (1987) — J Med Genet | 3118032 | 13 | 2026-12-16 | 029dd488, 0e37f28e, 0fcd034f, 190a2f99, 2fda13f0, 3016af6d, 41404e36, 6ef21dd5, 8fc2409b, b35c2afc, b860049a, ce0c0b7f, ff58ef4d |
 | Jacquemin et al. (2002) — AJNR Am J Neuroradiol | 11950659 | 12 | 2026-12-16 | 76f2121f, 9626b748, 023e6c4c, 9f995e3d, 29f9a0da, bd3002c0, 36b64ec3, ffff91ce, 919dfcb6, f5ec6e0f, a8277597, 67f5b3c1 |
+| Upadhyaya et al. 1987 (J Med Genet) | 3118035 | 13 | 2026-12-16 | 93c7b4be, 1f2716ed, bb5b2c6a, aa2c84cb, 8eb3a7ab, 7f473659, 277f86ba, 53c5d919, 3c678083, d36f3ea6, 2ff5e858, 3de3ed1e, 211b3772 |
