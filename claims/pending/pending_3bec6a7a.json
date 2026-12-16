@@ -18,17 +18,35 @@
       "event": "extracted",
       "date": "2026-12-13",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-13",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Multi-cohort genotype-first prevalence across 5 cohorts (UK Biobank, PMBB, Ambry, All of Us, Natera; >1M individuals). PubMed XML checked: no ErratumIn (UpdateOf medRxiv preprint PMID:37609227).",
+  "notes": "Multi-cohort genotype-first prevalence across 5 cohorts (UK Biobank, PMBB, Ambry, All of Us, Natera; >1M individuals). PubMed XML checked: no ErratumIn (UpdateOf medRxiv preprint PMID:37609227). | Grounded by Otto (2026-12-13): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-cohort genotype-first NF1 pathogenic variant prevalence [784/>1M; 1 in 1,286; 0.078%]). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB: 0 direct edges for NCBIGene:4763 -> MONDO:0018975 (PMID:40169570 not cited). Sources (accessed 2026-12-13): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-07-10, NCBITaxon 2026-11-09); HGNC REST API (HGNC:7765); NCBI Gene & Taxonomy; context & ECO IDs verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
   "organism": "human",
-  "assay": "exome sequencing, whole-genome sequencing, and multigene panel sequencing"
+  "assay": "exome sequencing, whole-genome sequencing, and multigene panel sequencing",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000626"
 }
