@@ -1,0 +1,140 @@
+"""Unit tests for scripts/close_graphed_issues.py and live --apply hook in scripts/build_graph.py."""
+from __future__ import annotations
+
+import importlib.util
+import json
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _load(name: str, rel_path: str):
+    spec = importlib.util.spec_from_file_location(name, ROOT / rel_path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+C = _load("close_graphed_issues", "scripts/close_graphed_issues.py")
+B = _load("build_graph", "scripts/build_graph.py")
+
+
+def test_select_closable_issues_strictly_filters_dirk_accepted_and_no_pending():
+    open_issues = [
+        {"number": 101, "title": "[DIRK] Paper A — PMID:11111111"},
+        {"number": 102, "title": "[DIRK] Paper B with pending — PMID:22222222"},
+        {"number": 103, "title": "[DIRK] Unprocessed paper — PMID:33333333"},
+        {"number": 104, "title": "[DESIGN] Not a paper — PMID:11111111"},
+        {"number": 105, "title": "[DIRK] Built filter excludes — PMID:44444444"},
+        {"number": 106, "title": "[DIRK] Missing PMID title"},
+    ]
+    accepted = Counter({"11111111": 5, "22222222": 3, "44444444": 2})
+    pending = {"22222222"}
+    built = {"11111111", "22222222"}
+
+    got = C.select_closable_issues(open_issues, accepted, pending, built_pmids=built)
+    assert got == [{
+        "number": 101,
+        "pmid": "11111111",
+        "accepted_count": 5,
+        "title": "[DIRK] Paper A — PMID:11111111",
+    }]
+
+
+def test_scan_claim_pmids_reads_accepted_and_pending(tmp_path: Path):
+    (tmp_path / "claims" / "accepted").mkdir(parents=True)
+    (tmp_path / "claims" / "pending").mkdir(parents=True)
+    (tmp_path / "claims" / "accepted" / "C0001.json").write_text(json.dumps({"source_pmid": "PMID:12345678"}))
+    (tmp_path / "claims" / "accepted" / "C0002.json").write_text(json.dumps({"source_pmid": "12345678"}))
+    (tmp_path / "claims" / "pending" / "pending_aaaaaaaa.json").write_text(json.dumps({"source_pmid": "PMID:99999999"}))
+
+    acc, pen = C.scan_claim_pmids(tmp_path)
+    assert acc == Counter({"12345678": 2})
+    assert pen == {"99999999"}
+
+
+def test_close_graphed_issues_dry_run_does_not_call_gh_close(tmp_path: Path, monkeypatch):
+    (tmp_path / "claims" / "accepted").mkdir(parents=True)
+    (tmp_path / "claims" / "pending").mkdir(parents=True)
+    (tmp_path / "claims" / "accepted" / "C0001.json").write_text(json.dumps({"source_pmid": "PMID:12345678"}))
+
+    monkeypatch.setattr(C, "fetch_open_issues", lambda root=tmp_path, limit=1000: [
+        {"number": 500, "title": "[DIRK] Test — PMID:12345678"},
+    ])
+    closed_calls = []
+    monkeypatch.setattr(C, "close_issue", lambda *a, **kw: closed_calls.append((a, kw)))
+
+    res = C.close_graphed_issues(root=tmp_path, built_pmids={"12345678"}, apply=False, commit_sha="abc1234")
+    assert res["eligible"] == 1
+    assert res["closed_count"] == 0
+    assert closed_calls == []
+
+
+def test_close_graphed_issues_apply_closes_and_formats_comment(tmp_path: Path, monkeypatch):
+    (tmp_path / "claims" / "accepted").mkdir(parents=True)
+    (tmp_path / "claims" / "pending").mkdir(parents=True)
+    (tmp_path / "claims" / "accepted" / "C0001.json").write_text(json.dumps({"source_pmid": "PMID:12345678"}))
+
+    monkeypatch.setattr(C, "fetch_open_issues", lambda root=tmp_path, limit=1000: [
+        {"number": 500, "title": "[DIRK] Test — PMID:12345678"},
+    ])
+    calls = []
+
+    def fake_run(cmd, **kwargs):
+        calls.append(cmd)
+
+    monkeypatch.setattr(C.subprocess, "run", fake_run)
+    res = C.close_graphed_issues(root=tmp_path, built_pmids={"12345678"}, apply=True, commit_sha="abc1234")
+    assert res["closed_issues"] == [500]
+    assert len(calls) == 1
+    assert calls[0][:4] == ["gh", "issue", "close", "500"]
+    comment = calls[0][5]
+    assert comment.startswith("[Kim] STATUS: CLOSED")
+    assert "PMID:12345678" in comment
+    assert "@" not in comment
+
+
+def test_build_graph_only_autocloses_on_live_apply(monkeypatch):
+    autoclose_calls = []
+    monkeypatch.setattr(B, "load_inputs", lambda: {})
+    monkeypatch.setattr(B, "make_plan", lambda inp: {"claims": [], "seed_files": [], "edges": [], "publications": {"11111111": {}}})
+    monkeypatch.setattr(B, "apply_plan", lambda tx, plan: {"names": {"seed": 0, "table": 0, "id only": []}})
+    monkeypatch.setattr(B, "verify", lambda tx, plan: [("ok", True, "")])
+    monkeypatch.setattr(B, "counts", lambda tx: {"total": {"nodes": 0, "edges": 0}})
+    monkeypatch.setattr(B, "print_report", lambda *a: None)
+    monkeypatch.setattr(B, "_autoclose_graphed_issues", lambda pmids: autoclose_calls.append(pmids))
+
+    class _Tx:
+        def commit(self): pass
+        def rollback(self): pass
+
+    class _Session:
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+        def begin_transaction(self): return _Tx()
+
+    class _Driver:
+        def session(self): return _Session()
+
+    # 1. Scratch port --apply -> no autoclose
+    monkeypatch.setenv("NEO4J_URI", "bolt://localhost:7688")
+    monkeypatch.delenv("NF1_BUILD_LIVE", raising=False)
+    monkeypatch.setattr(B, "connect", lambda: (_Driver(), "bolt://localhost:7688"))
+    assert B.main(["--apply"]) == 0
+    assert autoclose_calls == []
+
+    # 2. Live port dry run -> no autoclose
+    monkeypatch.setenv("NEO4J_URI", "bolt://localhost:7687")
+    monkeypatch.setenv("NF1_BUILD_LIVE", "1")
+    monkeypatch.setattr(B, "connect", lambda: (_Driver(), "bolt://localhost:7687"))
+    assert B.main([]) == 0
+    assert autoclose_calls == []
+
+    # 3. Live port --apply --no-close-issues -> no autoclose
+    assert B.main(["--apply", "--no-close-issues"]) == 0
+    assert autoclose_calls == []
+
+    # 4. Live port --apply -> autocloses built_pmids
+    assert B.main(["--apply"]) == 0
+    assert autoclose_calls == [{"11111111"}]
