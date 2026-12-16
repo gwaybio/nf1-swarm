@@ -544,3 +544,4 @@
 | Riddle ND, Gorden L, Rojiani MV et al. (2010) Int J Clin Exp Pathol 3(5):515-521 | 20606732 | 12 | 2026-12-16 | pending_48830623, pending_4404e18c, pending_89105f5d, pending_f13b318e, pending_3b2f8a33, pending_5bc403bc, pending_e69c9761, pending_0866b6cf, pending_764be0da, pending_3eb54a61, pending_24a42b3b, pending_5608b833 |
 | Park et al. (2014) Oncol Rep | 25109740 | 11 | 2026-12-16 | pending_d81b47d6, pending_d5ec644f, pending_368ff024, pending_5599f06b, pending_f05a4c1f, pending_d38415a4, pending_8cf95058, pending_809a9a48, pending_f58e660a, pending_ee8a1827, pending_13d8a3c6 |
 | Hirbe et al. (2014) Neuro Oncol | 24366910 | 5 | 2026-12-16 | pending_81c8f2a9, pending_0da8d302, pending_6bd6ee66, pending_06d7a397, pending_90c5d116 |
+| Turbyville et al. 2010 | 20442305 | 16 | 2026-12-16 | 39f0959b, 54732966, 32b772c3, 3593ed8e, 6e15f284, 01e90e29, 6a988e5d, 363857a6, 9c9a6bdd, dc1fcf88, 79b51580, 14b1806a, a94f7d1b, 5e6e9550, d5be78e2, ec5289a3 |
