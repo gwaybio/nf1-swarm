@@ -7,9 +7,31 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "YM155 (sepantronium)",
+    "subject_id": "CHEBI:94552",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:94552",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "claim_id": null,
@@ -33,5 +60,9 @@
   "genotype": "SCID",
   "assay": "experimental lung metastasis assay",
   "source_quote": "A significant difference in average lung weight was found between control (0.47g ± 0.13) and treated mice (0.24g ± 0.07, p=0.0004; Fig 6C). Macroscopic lung metastasis were observed in all (n=8) control mice but not in YM155-treated mice (n=8; Fig 6C).",
-  "notes": "Full text from PMC3932367 XML (NIHMS519223; Clin Cancer Res 2012 May 1;18(9):2545-2557; Epub 2012-03-08). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:22407831. Results section 4, Fig 6C (labeled D in Fig 6 caption). H&E staining found large lung tumor deposits in all 8 control mice vs microscopic lesions in only 2 of 8 YM155-treated mice."
+  "notes": "Full text from PMC3932367 XML (NIHMS519223; Clin Cancer Res 2012 May 1;18(9):2545-2557; Epub 2012-03-08). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:22407831. Results section 4, Fig 6C (labeled D in Fig 6 caption). H&E staining found large lung tumor deposits in all 8 control mice vs microscopic lesions in only 2 of 8 YM155-treated mice. Grounded 2026-12-16 (Otto): SRI Node Normalizer v2.5.1 (Babel 2026jul22), Biolink Model 4.4.4 (bmt), UniProtKB, Cellosaurus, EBI OLS4 (UBERON/OBI/ECO), NCBI Taxonomy, Alliance of Genome Resources (MGI), RTX-KG2 TRAPI. Grounded triple: CHEBI:94552 (sepantronium/YM155) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (MPNST) for in vivo SCID (MGI:1857113) mouse STS26T (CVCL_8917) experimental lung (UBERON:0002048) metastasis model. RTX-KG2 check: 0 existing edges between CHEBI:94552 and MONDO:0017827.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8917",
+  "tissue_id": "UBERON:0002048",
+  "genotype_id": "MGI:1857113"
 }
