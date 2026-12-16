@@ -15,7 +15,28 @@
   "source_quote": "A second feature which was but slightly marked in the present case but was very marked in one of my other cases is a large brachycephalic skull and especially a fullness or bulging in the temporal fossa.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000520",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000256",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000248",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,11 +45,18 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "notes": "Full text read from PMC511305 scanned page images (Br J Ophthalmol 1931 May;15(5):272-279; PMID:18168956; DOI:10.1136/bjo.15.5.272; publisher blocks XML full-text download). Erratum check: PubMed XML verified on 2026-12-16, no ErratumIn or CommentsCorrections. Pre-NIH 1988 terminology: 'diffuse neurofibromatosis' corresponds to neurofibromatosis type 1 (NF1). Study design: clinical case report (1 detailed adult male patient, age 33) and author's clinical series of 4 cases with orbital proptosis (evidence_strength 2). Page 279. In the index patient (p. 274, The Skull, Fig. 3), skull circumference was 61 cm (average male 52.5 cm), length 20 cm, breadth 16.4 cm, cephalic index 82 (brachycephalic). Moore notes that in another case squamous bone bulging was so marked as to mimic an underlying tumor.",
-  "tissue": "skull"
+  "organism_id": "NCBITaxon:9606",
+  "notes": "Full text read from PMC511305 scanned page images (Br J Ophthalmol 1931 May;15(5):272-279; PMID:18168956; DOI:10.1136/bjo.15.5.272; publisher blocks XML full-text download). Erratum check: PubMed XML verified on 2026-12-16, no ErratumIn or CommentsCorrections. Pre-NIH 1988 terminology: 'diffuse neurofibromatosis' corresponds to neurofibromatosis type 1 (NF1). Study design: clinical case report (1 detailed adult male patient, age 33) and author's clinical series of 4 cases with orbital proptosis (evidence_strength 2). Page 279. In the index patient (p. 274, The Skull, Fig. 3), skull circumference was 61 cm (average male 52.5 cm), length 20 cm, breadth 16.4 cm, cephalic index 82 (brachycephalic). Moore notes that in another case squamous bone bulging was so marked as to mimic an underlying tumor. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7) -- multi-feature cranial phenotype observation in NF1 with orbital proptosis (large skull / macrocephaly, brachycephaly, and temporal fossa fullness/bulging, for which HPO has no specific term); a single HAS_PHENOTYPE triple cannot represent multiple phenotypes or preserve the conditional proptosis subgroup. Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0000520 (Proptosis; normalizes to MONDO:0004770 in SRI Node Normalizer, retained as HPO Phenotype per NF1-swarm convention), HP:0000256 (Macrocephaly), HP:0000248 (Brachycephaly). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0003129 (skull); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB (via MONDO:0018975 / OMIM:162200 / DOID:0111253): NF1 -> HP:0000520 / MONDO:0004770 (1 edge, biolink:coexists_with, n_sources=2, PMIDs 10029765, 27280756, 29283150); NF1 -> HP:0000256 (0 edges); NF1 -> HP:0000248 (0 edges); PMID:18168956 not cited. Sources (accessed 2026-12-16): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, ECO 2026-12-15); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
+  "tissue": "skull",
+  "tissue_id": "UBERON:0003129"
 }
