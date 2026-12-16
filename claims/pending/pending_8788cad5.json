@@ -14,24 +14,46 @@
   "source_tier": "primary",
   "source_quote": "Of 278 tumors for which chromosomal copy number and/or mutation data were available, amplification and/or somatic non-synonymous mutation of EGFR was found in 40% (n = 111) and of PDGFRA in 7% (n = 19), while chromosomal loss and/or mutation of NF1 was found in 16% (n = 45).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "TCGA primary glioblastoma dataset (n = 278 with copy number and/or mutation data; 164/278 with sequencing data). NF1 copy number loss defined as at least single-copy loss (log2R < -0.2).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "TCGA primary glioblastoma dataset (n = 278 with copy number and/or mutation data; 164/278 with sequencing data). NF1 copy number loss defined as at least single-copy loss (log2R < -0.2). Grounded 2026-12-16 via SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), HGNC REST, OLS4 (OBI), and bmt Biolink 4.4.4. RTX-KG2 (kg2cploverdb.transltr.io/query, accessed 2026-12-16) already contains 7 biolink:gene_associated_with_condition edges for NCBIGene:4763 -> MONDO:0018177 (2 sources each, e.g. PMIDs 33318517, 32885540, 35526077, 27338365, 21119666). tissue_id left null (tumor identity glioblastoma belongs to MONDO:0018177, not UBERON); assay_id left null (compound assay: array-CGH and DNA sequencing).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
