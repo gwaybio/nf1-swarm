@@ -527,3 +527,4 @@
 | Titze et al. (2010) — Eur J Hum Genet | 19639020 | 7 | 2026-12-16 | pending_df71e4ab, pending_8259dc3b, pending_f1a2d5b6, pending_da11cd64, pending_366ff91f, pending_0bd01747, pending_7196089b |
 | Ghadimi et al. (2012) Clin Cancer Res | 22407831 | 17 | 2026-12-16 | pending_92e3df7a, pending_ba4d1501, pending_4a5bd1c0, pending_e45f60b2, pending_b14ece31, pending_4b999bf6, pending_d14950b4, pending_5f95f96d, pending_b70c0660, pending_c1a7d17c, pending_d69740f1, pending_6bfa00b5, pending_24bd675e, pending_4e034a78, pending_fb131bbe, pending_fccdfd5c, pending_0dbf105c |
 | Castillo et al. (1995) — AJNR Am J Neuroradiol 16(1):141-147 | 7900583 | 4 | 2026-12-16 | pending_aaf16526, pending_aa15d896, pending_968a8057, pending_b97a4d04 |
+| Mantripragada et al. (2006) J Med Genet | 15944227 | 12 | 2026-12-16 | c8e14706, 0f785732, 4dfff8ec, 0538c140, e3065e34, 03f47e8b, c4c3de5a, 6868be79, 9b7f0cb9, f17c21a3, ba2babda, 99d8a4d0 |
