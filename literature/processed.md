@@ -607,3 +607,4 @@
 | Klein-Tasman BP et al. (2014) J Int Neuropsychol Soc | 24229851 | 11 | 2026-12-16 | 297e6946, 79101f8a, f10a68c3, f25c77de, ff503192, 51c3d1f3, f80b1d17, 534980a0, 239a760b, 8254f71c, 7c6481e2 |
 | Bouley et al. (2024) J Cell Sci | 39016685 | 19 | 2026-12-16 | pending_fa9f3cf5, pending_65a4c20a, pending_b49c236c, pending_41174c8e, pending_d982d321, pending_7f43d8ae, pending_389b85e9, pending_93e3b89d, pending_432cc345, pending_f7d9bcaf, pending_c743d6b7, pending_0956bf1e, pending_65f5a204, pending_110deccf, pending_3441f19c, pending_db99ab4d, pending_a5f94921, pending_5edf5821, pending_6d238e49 |
 | Dahia et al. (2005) PLoS Genet | 16103922 | 6 | 2026-12-16 | 17b6714a, beb23935, 935c5a6e, fb2bbce3, 2f9c3f05, 52a52022 |
+| López-Jiménez E, Gómez-López G, Leandro-García LJ et al. (2010) — Mol Endocrinol | 20980436 | 1 | 2026-12-16 | 947ebedc |
