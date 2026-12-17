@@ -11,7 +11,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P02340",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "In cultured mouse p53-null, Nf1-null glioma tumor OPCs, adenoviral restoration of wild-type p53 reduces transduced cell numbers 3-fold at 48 hours compared to GFP control adenovirus.",
@@ -34,5 +60,6 @@
   "genotype": "p53-null, NF1-null",
   "construct": "WT p53 adenovirus",
   "assay": "GFP+ cell counting after adenoviral transduction",
-  "notes": "Full text from PMC7808243 XML (NIHMS934056 author manuscript; Glia 2018 May;66(5):999-1015; epub 2018-02-02 used for source_date per DESIGN.md A3 since print PubDate lacks day; DOI:10.1002/glia.23297). PubMed XML erratum check on 2026-12-17: no ErratumIn or CommentsCorrections on PMID:29392777. Results ('Restoration of p53 in tumor OPCs caused massive cell-death and cell-cycle arrest'), Fig. 4A,B (n=3)."
+  "notes": "Full text from PMC7808243 XML (NIHMS934056 author manuscript; Glia 2018 May;66(5):999-1015; epub 2018-02-02 used for source_date per DESIGN.md A3 since print PubDate lacks day; DOI:10.1002/glia.23297). PubMed XML erratum check on 2026-12-17: no ErratumIn or CommentsCorrections on PMID:29392777. Results ('Restoration of p53 in tumor OPCs caused massive cell-death and cell-cycle arrest'), Fig. 4A,B (n=3). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — engineered adenoviral WT p53 restoration reducing transduced cell numbers 3-fold in cultured p53-null, Nf1-null glioma tumor OPCs; composite arrest/death cell count endpoint has no direct Biolink predicate in edge_constraints.yaml). Entities (HAS_OBJECT): UniProtKB:P02340 (P53_MOUSE), NCBIGene:22059 (mouse Trp53), NCBIGene:18015 (mouse Nf1), MONDO:0021042 (glioma). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id left null (CL has no tumor OPC term; tumor identity carried by MONDO:0021042), genotype_id left null (compound p53-null, NF1-null), assay_id left null (GFP+ cell counting), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for UniProtKB:P02340->GO:0008219 (human UniProtKB:P04637->GO:0008219 has 8 edges). Sources (accessed 2026-12-17): SRI Name Resolver & SRI Node Normalizer v2.5.1 (bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, CHEBI v258, UBERON/ECO loaded 2026-12-16); UniProtKB REST API; NCBI Taxonomy; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090"
 }
