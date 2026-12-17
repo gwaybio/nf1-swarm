@@ -13,22 +13,60 @@
   "source_tier": "primary",
   "source_quote": "We found a frameshift pathogenic variant [8q24.11, NM_000127, C.130_131insGA (p.N44Rfs*93)] in EXT1 by Sanger analysis (Figure 1B), which had not been reported before. The parents tested negative for this variant.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Dual diagnosis of NF1 (familial NF1 c.5297C>A, p.Ser1766* in Table 1) and hereditary multiple exostoses (de novo EXT1 frameshift variant) in case A1-III-3.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2131",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002762",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005508",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Dual diagnosis of NF1 (familial NF1 c.5297C>A, p.Ser1766* in Table 1) and hereditary multiple exostoses (de novo EXT1 frameshift variant) in case A1-III-3. | Grounded by Otto on 2026-12-16: semantic_triple NCBIGene:2131 GENE_ASSOCIATED_WITH_CONDITION HP:0002762 (biolink:gene_associated_with_condition; Gene -> Phenotype; GENE_ASSOCIATED_WITH_CONDITION used rather than CAUSES because CAUSES requires a Mutation CURIE). Entities: NCBIGene:2131 (EXT1), HP:0002762 (Multiple exostoses), MONDO:0005508 (hereditary multiple osteochondromas), NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (no exact OBI term for Sanger sequencing). RTX-KG2c check: NCBIGene:2131 -> HP:0002762 has 4 biolink:gene_associated_with_condition edges (max_sources=2); NCBIGene:2131 -> MONDO:0005508 returned 0 edges. Sources: SRI Node Normalizer v2.5.1 (Biolink local bmt 4.4.4); EBI OLS4 (HPO 2026-12-09, MONDO 2026-12-01, OBI 2026-11-03, UBERON/ECO loaded 2026-12-16); NCBI Taxonomy (via identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "EXT1",
+    "subject_id": "NCBIGene:2131",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Multiple exostoses",
+    "object_id": "HP:0002762"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "assay": "Sanger sequencing"
+  "assay": "Sanger sequencing",
+  "organism_id": "NCBITaxon:9606"
 }

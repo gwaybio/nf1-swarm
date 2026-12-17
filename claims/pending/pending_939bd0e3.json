@@ -13,23 +13,47 @@
   "source_tier": "primary",
   "source_quote": "In our cohort, a female patient (A2-III-1) was diagnosed with breast cancer at the age of 35 years.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Minor ID/age discrepancy in source paper: Results text names A2-III-1 (age 35 years), whereas Table 1 lists A2-III-3 (F/34) with MPNST, breast cancer, and lung cancer.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Minor ID/age discrepancy in source paper: Results text names A2-III-1 (age 35 years), whereas Table 1 lists A2-III-3 (F/34) with MPNST, breast cancer, and lung cancer. | Grounded by Otto on 2026-12-16: semantic_triple MONDO:0018975 HAS_PHENOTYPE HP:0003002 (biolink:has_phenotype; Disease -> Phenotype; active HPO term HP:0003002 [Breast carcinoma, synonym Breast cancer] retained for HAS_PHENOTYPE domain/range compliance; SRI Node Normalizer conflates HP:0003002 to MONDO:0004989, Disease-level breast cancer is MONDO:0007254). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast); assay_id omitted (clinical examination). RTX-KG2c check: 0 biolink:has_phenotype edges for MONDO:0018975 -> HP:0003002 (and 0 for OMIM:162200). Sources: SRI Node Normalizer v2.5.1 (Biolink local bmt 4.4.4); EBI OLS4 (HPO 2026-12-09, MONDO 2026-12-01, OBI 2026-11-03, UBERON/ECO loaded 2026-12-16); NCBI Taxonomy (via identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Breast carcinoma",
+    "object_id": "HP:0003002"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "clinical examination",
-  "tissue": "breast"
+  "tissue": "breast",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000310"
 }
