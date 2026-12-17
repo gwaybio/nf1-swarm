@@ -8,7 +8,18 @@
   "source_date": "2016-12-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -32,5 +48,8 @@
   "knowledge_level": "observation",
   "assay": "Ion TargetSeq hybridization capture-based next-generation sequencing on Ion Torrent PGM",
   "source_quote": "The average of the percentage of the target covered at least once and ≥30× was 97.7% and 96.0%, respectively, showing an excellent capture performance.",
-  "notes": "Full text read from PMC5192509 XML (Genes (Basel) 2016 Dec 17;7(12):133; PMID:27999334; DOI:10.3390/genes7120133). PubMed XML ErratumIn check: 0 CommentsCorrections, no ErratumIn on PMID:27999334. Discussion (para 3) and Results 3.1 (mean Q>=20 output 96.9 Mbp [83.3%], overall average depth 177x [range 52x to 470x], designed nonoverlapping probes covered 90.5% of chr17:29421944-29704695 [hg19]). Parallel technical performance finding to C9551 (Maruoka 2014, PMID:25325900). Strength 2 (n = 12 NGS samples)."
+  "notes": "Full text read from PMC5192509 XML (Genes (Basel) 2016 Dec 17;7(12):133; PMID:27999334; DOI:10.3390/genes7120133). PubMed XML ErratumIn check: 0 CommentsCorrections, no ErratumIn on PMID:27999334. Discussion (para 3) and Results 3.1 (mean Q>=20 output 96.9 Mbp [83.3%], overall average depth 177x [range 52x to 470x], designed nonoverlapping probes covered 90.5% of chr17:29421944-29704695 [hg19]). Parallel technical performance finding to C9551 (Maruoka 2014, PMID:25325900). Strength 2 (n = 12 NGS samples). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) — technical sequencing target-coverage metric (97.7% >=1x, 96.0% >=30x across 12 samples); no Biolink predicate fits. Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000738 (leukocyte), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC (rest.genenames.org, HGNC:7765); NCBI Gene (4763) & NCBI Taxonomy (NCBITaxon:9606); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, CL 2026-11-13, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query: check_edge_exists NCBIGene:4763 -> MONDO:0018975/OMIM:162200/DOID:0111253/DOID:8712 returned 0 edges).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000738",
+  "assay_id": "OBI:0000626"
 }
