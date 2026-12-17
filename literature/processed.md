@@ -588,3 +588,4 @@
 | Chen Y et al. (2024) Cancers (Basel) | 39001468 | 18 | 2026-12-16 | 9c92ff50, 54ad4bea, fb5823b5, f07a1dd4, 587514c6, a7d6e710, 7b3c24a5, 44f0169a, 7fcb1525, 57269210, 0a6b97b6, 24f04ec2, ca99c2f5, 29df5893, e66f8e9c, 07b6efc2, 9d22d3d8, a94fcabd |
 | Avanesov et al. (2021) Orphanet J Rare Dis | 33446201 | 10 | 2026-12-16 | pending_23cf7afe, pending_49f1df41, pending_c9e7c0f6, pending_c401808d, pending_7cdab964, pending_e41bc886, pending_2308e152, pending_68b8a99c, pending_0fd3da04, pending_40e10b2d |
 | Wu J et al. (2021) Cancer Manag Res | 33469372 | 14 | 2026-12-16 | eb018739, 674dac2e, 8ef59bee, 7aed50f6, 4f16427a, 938c0e72, 9786f66a, ad746c03, d54b63b4, 8e72696e, 54adb266, 9b8078c6, 8c8c613a, 57edf9bd |
+| Li et al. (2026) PLoS One | 41564118 | 16 | 2026-12-16 | f4e36101, b95afd8e, 3963f76d, ef3c3769, da3f81a1, 0eb15815, d6d52a0c, 8dcde995, 679481a0, db6121b7, e669968d, 95b55679, b732bbc5, fab66f7f, bf0c2231, 43bb799a |
