@@ -18,13 +18,40 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Macrocephaly at birth",
+    "object_id": "HP:0004488"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004488",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0040194",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -32,5 +59,6 @@
   ],
   "organism": "human",
   "assay": "head circumference measurement during the first hour after delivery converted to SDS",
-  "notes": "Full text from PMC6618292 XML (Am J Med Genet A 2019 Jul;179(7):1173-1183; Epub 2019 Apr 24; DOI:10.1002/ajmg.a.61161). PubMed XML erratum check on PMID:31016862: no ErratumIn or CommentsCorrections. Retrospective Finnish total-population cohort (n=1,410 NIH-confirmed NF1 cases) linked to the Medical Birth Register (1987-2013; 1987-2006 for infant NF1 analyses to ensure diagnosis ascertainment by age 5; twins and >6 SD outliers excluded; 10:1 matched general-population controls; SDS adjusted for gestational age, sex, and parity; linear/generalized mixed models adjusted for maternal age, smoking, and delivery year, plus maternal weight, height, and gestational diabetes in >=2004 births). Results (Head circumference) and Table 5 (head circumference recorded since 2004). Consistent with prior childhood/adult macrocephaly claims (C1864, C1927, C4629, C6244), demonstrating increased head circumference is already present at birth."
+  "notes": "Full text from PMC6618292 XML (Am J Med Genet A 2019 Jul;179(7):1173-1183; Epub 2019 Apr 24; DOI:10.1002/ajmg.a.61161). PubMed XML erratum check on PMID:31016862: no ErratumIn or CommentsCorrections. Retrospective Finnish total-population cohort (n=1,410 NIH-confirmed NF1 cases) linked to the Medical Birth Register (1987-2013; 1987-2006 for infant NF1 analyses to ensure diagnosis ascertainment by age 5; twins and >6 SD outliers excluded; 10:1 matched general-population controls; SDS adjusted for gestational age, sex, and parity; linear/generalized mixed models adjusted for maternal age, smoking, and delivery year, plus maternal weight, height, and gestational diabetes in >=2004 births). Results (Head circumference) and Table 5 (head circumference recorded since 2004). Consistent with prior childhood/adult macrocephaly claims (C1864, C1927, C4629, C6244), demonstrating increased head circumference is already present at birth. | Grounded by Otto (2026-12-17): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0004488 (Macrocephaly at birth; HPO exact synonym: Head circumference large for gestational age; child of HP:0000256 Macrocephaly); also linked HP:0040194 (Increased head circumference) in related_nodes for the continuous +0.58 SDS shift. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for head circumference measurement), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> HP:0004488 or HP:0040194 (at gene level, NCBIGene:4763 -> HP:0040194 and NCBIGene:4763 -> HP:0000256 each have 2 biolink:gene_associated_with_condition edges from infores:disgenet/infores:rtx-kg2, 0 PMIDs). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606"
 }

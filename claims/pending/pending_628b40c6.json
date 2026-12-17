@@ -18,13 +18,29 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0006784",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -32,5 +48,6 @@
   ],
   "organism": "human",
   "assay": "birth length measurement during the first hour after delivery converted to SDS",
-  "notes": "Full text from PMC6618292 XML (Am J Med Genet A 2019 Jul;179(7):1173-1183; Epub 2019 Apr 24; DOI:10.1002/ajmg.a.61161). PubMed XML erratum check on PMID:31016862: no ErratumIn or CommentsCorrections. Retrospective Finnish total-population cohort (n=1,410 NIH-confirmed NF1 cases) linked to the Medical Birth Register (1987-2013; 1987-2006 for infant NF1 analyses to ensure diagnosis ascertainment by age 5; twins and >6 SD outliers excluded; 10:1 matched general-population controls; SDS adjusted for gestational age, sex, and parity; linear/generalized mixed models adjusted for maternal age, smoking, and delivery year, plus maternal weight, height, and gestational diabetes in >=2004 births). Abstract, Results (Birth length), and Table 4. In 1987-2013 births, odds of length SGA were also increased among all infants of NF1 mothers (8.8% vs 3.3%, adjusted OR 2.88, 95% CI 1.85-4.51) and non-NF1 infants of NF1 mothers (9.2% vs 3.1%, adjusted OR 3.38, 95% CI 1.80-6.36), losing significance in the smaller >=2004 adjusted subgroup."
+  "notes": "Full text from PMC6618292 XML (Am J Med Genet A 2019 Jul;179(7):1173-1183; Epub 2019 Apr 24; DOI:10.1002/ajmg.a.61161). PubMed XML erratum check on PMID:31016862: no ErratumIn or CommentsCorrections. Retrospective Finnish total-population cohort (n=1,410 NIH-confirmed NF1 cases) linked to the Medical Birth Register (1987-2013; 1987-2006 for infant NF1 analyses to ensure diagnosis ascertainment by age 5; twins and >6 SD outliers excluded; 10:1 matched general-population controls; SDS adjusted for gestational age, sex, and parity; linear/generalized mixed models adjusted for maternal age, smoking, and delivery year, plus maternal weight, height, and gestational diabetes in >=2004 births). Abstract, Results (Birth length), and Table 4. In 1987-2013 births, odds of length SGA were also increased among all infants of NF1 mothers (8.8% vs 3.3%, adjusted OR 2.88, 95% CI 1.85-4.51) and non-NF1 infants of NF1 mothers (9.2% vs 3.1%, adjusted OR 3.38, 95% CI 1.80-6.36), losing significance in the smaller >=2004 adjusted subgroup. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — maternal-effect continuous birth length SDS reduction [-0.46 / -0.22 SDS overall; -0.48 SDS in non-NF1 infants] in offspring of mothers with NF1; no predicate in edge_constraints.yaml captures maternal-to-offspring continuous anthropometric effects). Entities: MONDO:0018975 (neurofibromatosis type 1), EFO:0006784 (body height at birth). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for birth length measurement), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> EFO:0006784. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606"
 }
