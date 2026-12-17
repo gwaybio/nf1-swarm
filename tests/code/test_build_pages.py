@@ -122,8 +122,8 @@ def test_readme_tables_lists_blockquotes_and_no_unrendered_markdown():
     readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     doc = bp.render_markdown_document(readme_text)
 
-    # All 4 prose tables rendered (graph stats, team, evidence strength, biological context)
-    assert doc.body_html.count('<div class="table-wrap">') == 4
+    # All 5 prose tables rendered (graph stats, team, evidence strength, biological context, MCP oracle tools)
+    assert doc.body_html.count('<div class="table-wrap">') == 5
     assert "<td><strong>Graude</strong></td>" in doc.body_html
     assert "<code>ECO:0000180</code>" in doc.body_html
     assert "<code>NCBITaxon:9606</code>" in doc.body_html

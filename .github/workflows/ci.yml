@@ -30,9 +30,9 @@ jobs:
       - name: Infrastructure unit tests
         run: uv run --extra dev pytest tests/code -q
 
-      - name: LadybugDB unit tests & full-corpus build check
+      - name: LadybugDB & MCP Oracle unit tests + full-corpus build check
         run: |
-          uv run --extra dev --extra ladybug pytest tests/code/test_build_ladybug.py -q
+          uv run --extra dev --extra ladybug --extra mcp pytest tests/code/test_build_ladybug.py tests/code/test_mcp_oracle.py -q
           uv run --extra ladybug python scripts/build_ladybug.py --output /tmp/nf1_ci.lbug --no-validate
           uv run --extra ladybug python scripts/build_ladybug.py --output /tmp/nf1_ci.lbug --check --no-validate
           rm -f /tmp/nf1_ci.lbug /tmp/nf1_ci.lbug.*
