@@ -8,7 +8,23 @@
   "source_date": "2021-04-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002019",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +52,6 @@
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "assay": "Next Generation Sequencing, Sanger sequencing, and Multiplex Ligation-dependent Probe Amplification",
-  "notes": "Full text read from PMC8080678 XML. Results (NF1 mutational spectrum): 263/277 (95%) patients genotyped (48 cases, 215 controls). Fisher exact test across exons."
+  "notes": "Full text read from PMC8080678 XML. Results (NF1 mutational spectrum): 263/277 (95%) patients genotyped (48 cases, 215 controls). Fisher exact test across exons. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical finding for exon-level NF1 variant distribution between NF1 patients with vs without constipation, p = 0.546). Entities (HAS_OBJECT): NCBIGene:4763 (NF1; HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), HP:0002019 (Constipation; normalizes to MONDO:0002203 in SRI). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (compound NGS + Sanger + MLPA panel with no single OBI class); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 edges for NCBIGene:4763 -> HP:0002019 / MONDO:0002203. Sources (accessed 2026-12-16): SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, ECO 2026-12-15, OBI 2026-11-03); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }

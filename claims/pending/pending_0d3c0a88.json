@@ -8,17 +8,39 @@
   "source_date": "2021-04-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002019",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Constipation",
+    "object_id": "HP:0002019"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +53,6 @@
   "evidence_strength": 3,
   "knowledge_level": "observation",
   "assay": "Rome III diagnostic questionnaire",
-  "notes": "Full text read from PMC8080678 XML (Sci Rep 2021 Apr 28;11:9141; DOI:10.1038/s41598-021-87686-x). PubMed XML erratum check on PMID:33911094: 0 CommentsCorrections / no ErratumIn. Methods (Participants): 277 NF1 patients from 207 unrelated families recruited at Aarhus University Hospital Centre for Rare Diseases, Denmark (102 children/adolescents aged 4-17 y, median 10.3 y [IQR 6.5]; 175 adults, median 34.2 y [IQR 20.6]). Note: study population overlaps with prior Ejerskov et al. reports (PMID:29240009, PMID:28814319)."
+  "notes": "Full text read from PMC8080678 XML (Sci Rep 2021 Apr 28;11:9141; DOI:10.1038/s41598-021-87686-x). PubMed XML erratum check on PMID:33911094: 0 CommentsCorrections / no ErratumIn. Methods (Participants): 277 NF1 patients from 207 unrelated families recruited at Aarhus University Hospital Centre for Rare Diseases, Denmark (102 children/adolescents aged 4-17 y, median 10.3 y [IQR 6.5]; 175 adults, median 34.2 y [IQR 20.6]). Note: study population overlaps with prior Ejerskov et al. reports (PMID:29240009, PMID:28814319). | Grounded by Otto (2026-12-16): semantic_triple MONDO:0018975 HAS_PHENOTYPE HP:0002019 (biolink:has_phenotype; Disease -> Phenotype per edge_constraints.yaml v2.2) captures constipation prevalence (49/277, 18%) in the Danish NF1 cohort. Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0002019 (Constipation; active HPO term, normalizes to Disease-level MONDO:0002203 constipation disorder in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (Rome III diagnostic questionnaire has no OBI class); evidence_type=ECO:0000180 verified. RTX-KG2c: 0 edges for MONDO:0018975 -> HP:0002019 and MONDO:0018975 -> MONDO:0002203. Sources (accessed 2026-12-16): SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, ECO 2026-12-15, OBI 2026-11-03); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }
