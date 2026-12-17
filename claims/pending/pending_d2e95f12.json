@@ -18,17 +18,46 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Decreased serum leptin",
+    "object_id": "HP:0003292"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003292",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P41159",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "assay": "human leptin enzyme-linked immunoassay (ELISA) kit (Millipore)",
-  "notes": "Full text read from PMC10118684 XML (Arch Endocrinol Metab 2018 Feb;62(1):41-46; DOI:10.20945/2359-3997000000007). PubMed XML erratum check on PMID:29694637: no ErratumIn or CommentsCorrections. Matched case-control study (CRNF-UFMG, Brazil): 40 adults (>20 y) with NF1 (>=3 NIH criteria; 28F/12M, mean age 40.7 +/- 11.8 y) matched by sex, age, and BMI to 40 community controls (28F/12M, mean age 40.4 +/- 12.1 y); diabetes, liver disease, malignancy, infection, steroids, antibiotics, statins, insulin, and oral hypoglycemics excluded. Physical activity (P=0.343) and dietary nutrient intake did not differ between groups. Authors note limitations: small sample size and insulin resistance not assessed by hyperinsulinemic euglycemic clamp. Results & Table 2: Leptin median 5.7 (IQR 3.1-11.7) vs 11.9 (IQR 6.8-20.7) ng/mL, Wilcoxon P=0.042."
+  "notes": "Full text read from PMC10118684 XML (Arch Endocrinol Metab 2018 Feb;62(1):41-46; DOI:10.20945/2359-3997000000007). PubMed XML erratum check on PMID:29694637: no ErratumIn or CommentsCorrections. Matched case-control study (CRNF-UFMG, Brazil): 40 adults (>20 y) with NF1 (>=3 NIH criteria; 28F/12M, mean age 40.7 +/- 11.8 y) matched by sex, age, and BMI to 40 community controls (28F/12M, mean age 40.4 +/- 12.1 y); diabetes, liver disease, malignancy, infection, steroids, antibiotics, statins, insulin, and oral hypoglycemics excluded. Physical activity (P=0.343) and dietary nutrient intake did not differ between groups. Authors note limitations: small sample size and insulin resistance not assessed by hyperinsulinemic euglycemic clamp. Results & Table 2: Leptin median 5.7 (IQR 3.1-11.7) vs 11.9 (IQR 6.8-20.7) ng/mL, Wilcoxon P=0.042. | Grounded by Otto (2026-12-17): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0003292 (Decreased serum leptin; HPO definition: 'A decreased concentration of leptin in the blood'); additional related_node UniProtKB:P41159 (LEP/leptin). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000661 (enzyme-linked immunosorbent assay), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> HP:0003292 or UniProtKB:P41159; NCBIGene:4763 -> HP:0003292 has 0 edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, EFO 3.96.0, NCIT 26.02d, ChEBI 258, OBI 2026-11-03, ECO 2026-12-15); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000661"
 }
