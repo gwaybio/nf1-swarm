@@ -641,3 +641,4 @@
 | Bonatti et al. (2017) Int J Mol Sci | 28961165 | 9 | 2026-12-16 | 5d2374e0, 14a094b7, 7d684aac, 78c398b9, 38940c5a, 125904a6, 24ca3903, b87cb7a1, 718ba3dc |
 | Melloni et al. (2019) Cancers (Basel) | 31766501 | 5 | 2026-12-16 | e2ed78d0, c4208492, 68f62987, a8dd1f65, b9ab3f43 |
 | Godec et al. (2020) — Neurooncol Adv | 32642734 | 11 | 2026-12-17 | f1465e83, 987611d4, 07819207, a887bac9, 44d4f90f, 728a8d4b, ebea584e, 72a20d51, a9f9b82f, f851b2de, 80bf4a97 |
+| Miller DT, Cortés-Ciriano I, Pillay N et al. (2020) — Genes (Basel) (study design white paper; secondary leads only) | 32252413 | 10 | 2026-12-17 | fce208ce, 3ba2549a, c1563409, f40dffda, e13bb5a2, 7aa85730, 18258107, 1a08889a, 00e37861, 15fb4eed |
