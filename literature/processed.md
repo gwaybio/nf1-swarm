@@ -657,3 +657,4 @@
 | Wisinski KB et al. (2023) JCO Precis Oncol | 37053535 | 12 | 2026-12-17 | 4aae864b, addc795e, 47338856, bfd79609, 0c1a5552, 57498e39, 80e3eced, a570b156, 527bf2df, 4c1fc0a4, d4522c81, ec378666 |
 | Assunto et al. (2019) | 31730495 | 9 | 2026-12-17 | pending_9fc18c9c, pending_2d61cbfb, pending_8b4d708d, pending_87f89589, pending_cb62c725, pending_ac4d878c, pending_2befb101, pending_05b50cbe, pending_a06c0f3f |
 | Mao B, Chen S, Chen X et al. (2018) BMC Med Genet | 29914388 | 13 | 2026-12-17 | e3ec43a6, f7b2da17, 7544a9bf, 5893a6ac, 37087b08, c232764c, 06a0e0a6, 4c02c674, 5733d87d, 7bbd5014, a1add71c, 47df52c9, 6b7bbbbb |
+| Park GH, Lee SJ, Lee CG et al. (2021) — Int J Mol Sci | 34948100 | 18 | 2026-12-17 | 1a77adf2, dbe4d1a9, 030e7e5b, ec860f19, 06904904, 696aada3, 79498c87, 7c9fbf07, c8bda403, fa1cbdcc, 12875943, fa09b92c, 38b3017a, 08f84402, c2723b8b, 2f9f5d13, 6070b733, be4157ea |
