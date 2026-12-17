@@ -13,12 +13,38 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:50706",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -35,5 +61,8 @@
   "genotype": "Periostin-Cre; Nf1flox/flox",
   "construct": "pTomo-shNf1;shp53",
   "assay": "neurological monitoring and histopathological analysis",
-  "notes": "Full text read from NCBI PMC XML (PMC4884927; Oncotarget 2016 Feb 16;7(7):7403-7414). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:26859681. Results para 10 & 14 (and corroborated by GFAP-Cre; Nf1flox/flox 3/5 MPNSTs in Table 1)."
+  "notes": "Full text read from NCBI PMC XML (PMC4884927; Oncotarget 2016 Feb 16;7(7):7403-7414). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:26859681. Results para 10 & 14 (and corroborated by GFAP-Cre; Nf1flox/flox 3/5 MPNSTs in Table 1). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — stromal Nf1+/- heterozygosity is not required for MPNST formation in Periostin-Cre; Nf1flox/flox + pTomo-shNf1;shp53 mice). Entities: NCBIGene:18015 (Nf1), NCBIGene:22059 (Trp53), NCBIGene:50706 (Postn), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0002375 (Schwann cell precursor), tissue_id=UBERON:0001322 (sciatic nerve), genotype_id left null (compound), assay_id left null (composite), ECO:0000179 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy; UniProtKB Swiss-Prot; Cellosaurus API; scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002375",
+  "tissue_id": "UBERON:0001322"
 }
