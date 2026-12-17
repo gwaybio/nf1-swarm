@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "We evaluated immunohistochemistry for H3K27me3 in 100 malignant peripheral nerve sheath tumors (70 sporadic, 10 neurofibromatosis type 1-associated, 10 radiation-associated, 10 epithelioid) and 200 other spindle cell neoplasms representing potential mimics (20 each monophasic synovial sarcoma, leiomyosarcoma, dedifferentiated liposarcoma, malignant solitary fibrous tumor, low-grade fibromyxoid sarcoma, cellular schwannoma, spindle cell melanoma, unclassified postradiation sarcoma; 10 each atypical neurofibroma, spindle cell rhabdomyosarcoma, gastrointestinal stromal tumor, fibrosarcomatous dermatofibrosarcoma protuberans). In total, 51 (51%) malignant peripheral nerve sheath tumors, including 34 (49%) sporadic, 7 (70%) neurofibromatosis type 1-associated, and 10 (100%) radiation-associated, but no epithelioid malignant peripheral nerve sheath tumors, were negative for H3K27me3.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C186438",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "malignant peripheral nerve sheath tumor",
+    "subject_id": "MONDO:0017827",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Loss or Reduction of Nuclear Histone H3 K28me3 Expression",
+    "object_id": "NCIT:C186438"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,11 +42,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "H3K27me3 immunohistochemistry",
-  "notes": "Full text read from Unpaywall OA PDF (Mod Pathol 2016 Jan;29(1):4-13; Epub 2015-11-20; PMID:26585554; DOI:10.1038/modpathol.2015.134). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:26585554. Abstract, Results (Fig. 1), and Table 1: 34 of 70 (49%) sporadic MPNSTs were H3K27me3 negative."
+  "notes": "Full text read from Unpaywall OA PDF (Mod Pathol 2016 Jan;29(1):4-13; Epub 2015-11-20; PMID:26585554; DOI:10.1038/modpathol.2015.134). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:26585554. Abstract, Results (Fig. 1), and Table 1: 34 of 70 (49%) sporadic MPNSTs were H3K27me3 negative. | Grounded by Otto (2026-12-17): semantic_triple MONDO:0017827 (malignant peripheral nerve sheath tumor; Disease) HAS_PHENOTYPE (biolink:has_phenotype) NCIT:C186438 (Loss or Reduction of Nuclear Histone H3 K28me3 Expression; 34/70 [49%] complete loss in sporadic MPNST; MONDO has no separate sporadic MPNST term). bel_notation: null (phenotype_association). RTX-KG2c check: MONDO:0017827 -> NCIT:C186438 has 0 edges. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=OBI:0001986 (immunohistochemistry); evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1; local bmt v1.5.0 (Biolink Model v4.4.4); edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, NCIT 26.02d, OBI 2026-11-03, ECO loaded 2026-12-16); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }
