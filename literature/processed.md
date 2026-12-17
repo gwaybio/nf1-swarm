@@ -697,3 +697,4 @@
 | Brennan 2013 (Cell — The somatic genomic landscape of glioblastoma) | 24120142 | 8 | 2026-12-17 | pending_de2841b8, pending_35686e7e, pending_ea5a0a39, pending_ee2c8092, pending_aa7df029, pending_d54962ad, pending_2383d4bc, pending_520691c8 |
 | Liu 2020 (Neurology — NF1 genotype and WBMRI imaging phenotype radiogenomics) | 32345730 | 8 | 2026-12-17 | pending_8ce56d1c, pending_b9740b4c, pending_18aba7fd, pending_f120dec2, pending_27a7ed44, pending_da66e2be, pending_00d3d4d4, pending_80acf256 |
 | Solga AC, Toonen JA, Pan Y et al. (2017) Oncotarget | 28525381 | 10 | 2026-12-17 | 8f1b1b30, e7167b58, f4c3e264, e124b4d8, 91de321c, 47e85e9e, 4dc03c6f, 22c5ce8e, 596272be, bb6a05c3 |
+| Krab 2011 (Cerebellum — motor learning in children with NF1) | 20927664 | 7 | 2026-12-17 | pending_e531142d, pending_d65e8cea, pending_403607d0, pending_acd86624, pending_cdc3e08a, pending_25806d26, pending_69e2cdbf |
