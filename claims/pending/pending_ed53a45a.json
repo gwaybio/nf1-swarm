@@ -13,6 +13,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -20,7 +25,33 @@
   "evidence_type": "ECO:0000180",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007183",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6000416",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012748",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +63,8 @@
   "assay": "cranial MRI",
   "claim_text": "Among children with neurofibromatosis type 1 harboring cranial MRI unidentified bright objects (UBOs; 18 of 22 patients), the globus pallidus was the most frequently affected brain region (72.2%), followed by the cerebellum (66.6%), brainstem (27.7%), and cerebral hemispheres (16.6%).",
   "source_quote": "UBOs were found to be distributed in various anatomical sites of the brain; the globus pallidus was the region most frequently associated with UBOs (72.2%). Other affected areas included the cerebellum (66.6%), brainstem (27.7%) and cerebral hemispheres (16.6) [Figures 1 and 2].",
-  "notes": "Full text read from PMC3644782 XML (Ann Indian Acad Neurol 2013 Jan;16(1):53-56; PMID:23661963; DOI:10.4103/0972-2327.107702). PubMed XML erratum check: no ErratumIn. Percentages (72.2%, 66.6%, 27.7%, 16.6%) correspond exactly to k/18 (13/18, 12/18, 5/18, 3/18 among the 18 UBO-positive children, truncated to one decimal place); Abstract prints integer-truncated 72%, 66%, 27%, and 16%. Results omits the '%' sign in '(16.6)'; Figure 1 (AIAN-16-53-g002.jpg) is embedded as an image in PMC XML."
+  "notes": "Full text read from PMC3644782 XML (Ann Indian Acad Neurol 2013 Jan;16(1):53-56; PMID:23661963; DOI:10.4103/0972-2327.107702). PubMed XML erratum check: no ErratumIn. Percentages (72.2%, 66.6%, 27.7%, 16.6%) correspond exactly to k/18 (13/18, 12/18, 5/18, 3/18 among the 18 UBO-positive children, truncated to one decimal place); Abstract prints integer-truncated 72%, 66%, 27%, and 16%. Results omits the '%' sign in '(16.6)'; Figure 1 (AIAN-16-53-g002.jpg) is embedded as an image in PMC XML. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-region anatomical distribution and frequency ranking of cranial MRI UBOs among 18/22 affected NF1 children [globus pallidus 72.2%, cerebellum 66.6%, brainstem 27.7%, cerebral hemispheres 16.6%]; no Biolink predicate in edge_constraints.yaml v2.2 captures multi-site lesion localization percentages, matching C6341/C2953). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality; covers brain UBOs and cerebral hemispheres, as HPO 2026-12-09 has no cerebral hemisphere T2-hyperintensity term and HP:6001083 is mass lesion), HP:0007183 (Focal T2 hyperintense basal ganglia lesion; covers globus pallidus UBOs, as HPO lacks a dedicated globus pallidus T2-hyperintensity term, matching C6341), HP:6000416 (T2 hyperintense cerebellar lesion), HP:0012748 (Focal T2 hyperintense brainstem lesion). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py (2026-12-17). RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-17): MONDO:0018975, OMIM:162200, and DOID:0111253 -> HP:0410263/HP:0007183/HP:6000416/HP:0012748 have 0 direct edges; NCBIGene:4763 -> HP:0007183 has 1 biolink:gene_associated_with_condition edge (infores:disgenet, infores:rtx-kg2; 0 PMIDs; PMID:23661963 not cited); NCBIGene:4763 -> HP:0410263/HP:6000416/HP:0012748 have 0 edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON release 2026-11-05 [loaded 2026-12-16], OBI 2026-11-03, ECO release 2026-12-15 [loaded 2026-12-16], NCBITaxon 2026-11-09); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0002985"
 }

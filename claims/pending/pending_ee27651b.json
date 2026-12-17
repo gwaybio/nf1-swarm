@@ -13,6 +13,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -20,7 +25,18 @@
   "evidence_type": "ECO:0000180",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +48,8 @@
   "assay": "cranial MRI",
   "claim_text": "In children with neurofibromatosis type 1 aged 2 to 16 years (n = 22), cranial MRI unidentified bright objects (UBOs) were uncommon under 4 years of age, present in 100% of those aged 4 to 12 years (mean presentation age 8 years), and significantly reduced in number in children older than 14 years.",
   "source_quote": "They were uncommon in children less than 4 years, but were frequent found (100%) in the 4-12 years group. The mean age of presentation was 8 years, and a significant reduction in number was demonstrated in children older than 14 years [Table 1].",
-  "notes": "Full text read from PMC3644782 XML (Ann Indian Acad Neurol 2013 Jan;16(1):53-56; PMID:23661963; DOI:10.4103/0972-2327.107702). PubMed XML erratum check: no ErratumIn. Results also states 'The number of UBOs identified varied significantly with respect to the age and sex of the patient' and Discussion notes 'a lower frequency (72%) of UBOs in older NF1 patents' (sic: patients). Table 1 (AIAN-16-53-g001.jpg) is embedded as an image in PMC XML without XML table text, so per-age-stratum counts, exact older-patient age cutoff for 72%, and statistical test p-values are unavailable in text. Note verbatim typo 'frequent found' in Results."
+  "notes": "Full text read from PMC3644782 XML (Ann Indian Acad Neurol 2013 Jan;16(1):53-56; PMID:23661963; DOI:10.4103/0972-2327.107702). PubMed XML erratum check: no ErratumIn. Results also states 'The number of UBOs identified varied significantly with respect to the age and sex of the patient' and Discussion notes 'a lower frequency (72%) of UBOs in older NF1 patents' (sic: patients). Table 1 (AIAN-16-53-g001.jpg) is embedded as an image in PMC XML without XML table text, so per-age-stratum counts, exact older-patient age cutoff for 72%, and statistical test p-values are unavailable in text. Note verbatim typo 'frequent found' in Results. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- age-stratified natural-history prevalence and lesion-number reduction trajectory of cranial MRI UBOs [<4 yr uncommon, 4-12 yr 100%, mean presentation age 8 yr, >14 yr significantly reduced]; no Biolink predicate in edge_constraints.yaml v2.2 captures age-dependent phenotype prevalence/regression trajectories, matching C6343/C6380). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py (2026-12-17). RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-17): MONDO:0018975, OMIM:162200, DOID:0111253, and NCBIGene:4763 -> HP:0410263 have 0 direct edges (PMID:23661963 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON release 2026-11-05 [loaded 2026-12-16], OBI 2026-11-03, ECO release 2026-12-15 [loaded 2026-12-16], NCBITaxon 2026-11-09); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0002985"
 }
