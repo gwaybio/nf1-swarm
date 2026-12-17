@@ -396,7 +396,7 @@ class TestPrAgentConfigAndWorkflow:
         provider_step = next(s for s in job["steps"] if s.get("id") == "provider")
         assert "gemini/gemini-3.5-pro" not in provider_step["run"]
         assert 'model=gemini/gemini-3.8-flash' in provider_step["run"]
-        assert 'fallback=["gemini/gemini-2.5-flash"]' in provider_step["run"]
+        assert 'fallback=["gemini/gemini-3.5-flash-lite"]' in provider_step["run"]
 
         pragent_step = next(s for s in job["steps"] if s.get("id") == "pragent")
         pragent_env = pragent_step["env"]
