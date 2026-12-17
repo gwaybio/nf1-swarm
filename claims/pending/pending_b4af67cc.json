@@ -18,6 +18,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -25,13 +30,32 @@
   "source_quote": "Distinct from Nf1-mutant tumors, Rb1-mutant tumors are undifferentiated and aberrantly express Homeobox gene clusters.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19645",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC5614841 XML (Nat Neurosci 2017 Oct;20(10):1329-1341; epub 2017-08-14; print PubDate 2017 Oct has no day so source_date=2017-08-14 per DESIGN.md A3; PMID:28805815; DOI:10.1038/nn.4620). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Note: all AAV-CRISPR vectors in this study encode a constitutive Trp53 sgRNA (Trp53 sg8) alongside GFAP-Cre. Abstract summary of Results §4 (GFAP IHC: Nf1 tumors almost always GFAP-positive vs Rb1 tumors often mixed GFAP+/GFAP-, Figure S8) and Results §5 (mRNA-seq: 13 Homeobox genes among top-40 upregulated genes in Rb1-mutant vs Nf1-mutant glioma cells, Figure 7d). Construct left null as a cross-genotype comparison. Strength 3 per evidence_rubric.yaml for ECO:0000179 in a validated autochthonous mouse GBM model.",
+  "notes": "Full text read from PMC5614841 XML (Nat Neurosci 2017 Oct;20(10):1329-1341; epub 2017-08-14; print PubDate 2017 Oct has no day so source_date=2017-08-14 per DESIGN.md A3; PMID:28805815; DOI:10.1038/nn.4620). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Note: all AAV-CRISPR vectors in this study encode a constitutive Trp53 sgRNA (Trp53 sg8) alongside GFAP-Cre. Abstract summary of Results §4 (GFAP IHC: Nf1 tumors almost always GFAP-positive vs Rb1 tumors often mixed GFAP+/GFAP-, Figure S8) and Results §5 (mRNA-seq: 13 Homeobox genes among top-40 upregulated genes in Rb1-mutant vs Nf1-mutant glioma cells, Figure 7d). Construct left null as a cross-genotype comparison. Strength 3 per evidence_rubric.yaml for ECO:0000179 in a validated autochthonous mouse GBM model. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — cross-genotype contrast between Rb1-mutant and Nf1-mutant mouse glioblastomas [undifferentiated pathology and aberrant expression of 13 Homeobox genes across Homeobox gene clusters]; no Biolink predicate or single Gene CURIE covers multi-locus Homeobox cluster dysregulation). Entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1, MGI:97306), NCBIGene:19645 (mouse Rb1, MGI:97874), MONDO:0018177 (glioblastoma). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000955 (brain), genotype_id=MGI:5583839 (Gt(ROSA)26Sor<tm1(CAG-cas9*,-EGFP)Fezh>), assay_id omitted (composite H&E/GFAP histopathology + polyA mRNA-seq OBI:0002571), ECO:0000179 verified. RTX-KG2c: 0 direct mouse edges for NCBIGene:18015/19645 -> MONDO:0018177 (human orthologs NCBIGene:4763 -> MONDO:0018177 9 edges, NCBIGene:5925 -> MONDO:0018177 4 edges; PMID:28805815 not cited on NCBIGene:4763 -> MONDO:0018177). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, NCIT 26.02d, UBERON & ECO loaded 2026-12-16); NCBI Taxonomy & Alliance of Genome Resources (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query; rest.hgnc.org timed out).",
   "organism": "mouse",
   "tissue": "brain",
   "genotype": "Rosa26-LSL-Cas9-GFP",
-  "assay": "H&E/GFAP histopathology and polyA mRNA-seq differential expression analysis"
+  "assay": "H&E/GFAP histopathology and polyA mRNA-seq differential expression analysis",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000955",
+  "genotype_id": "MGI:5583839"
 }
