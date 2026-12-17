@@ -274,7 +274,7 @@ Neo4j Community 5.x, `bolt://localhost:7687`, Cypher.
 The property graph model maps cleanly to biological entities and relationships, and the Neo4j MCP server makes it agent-queryable.
 Only Kim writes to the live graph.
 
-Constraints (carried over): constraints and indexes live in `knowledge_graph/schema/`; the graph is rebuilt from seeds and accepted claims by `scripts/build_graph.py` (migrations 001–013 are frozen; G9); no new node label or edge type without a GitHub issue and Rey's approval.
+Constraints (carried over): constraints and indexes live in `knowledge-graph/schema/`; the graph is rebuilt from seeds and accepted claims by `scripts/build_graph.py` (migrations 001–013 are frozen; G9); no new node label or edge type without a GitHub issue and Rey's approval.
 
 ## B2. What exists today — under review
 
@@ -292,7 +292,7 @@ A claim without a triple gets only the `Claim` node and `HAS_OBJECT` edges.
 The `ABOUT` edge is retired.
 
 **Seeds.**
-`knowledge_graph/seeds/` creates about 41 nodes and 17 relationships with no claim behind them: ontology scaffolding plus the two FDA approvals (selumetinib 2020-04-10, mirdametinib 2025-02-11), which were decided in #157 to stay as seed facts.
+`knowledge-graph/seeds/` creates about 41 nodes and 17 relationships with no claim behind them: ontology scaffolding plus the two FDA approvals (selumetinib 2020-04-10, mirdametinib 2025-02-11), which were decided in #157 to stay as seed facts.
 
 **Context.**
 `scripts/build_graph.py` copies context fields from the claim file onto the `Claim` node (`G2b`, `node_schemas.yaml` v2.1); summary edges do not carry context.
@@ -525,6 +525,6 @@ The specifications:
 
 ## Schema versioning
 
-Numbered Cypher migrations `001`–`013` in `knowledge_graph/migrations/` are frozen historical records and are never replayed (`G9`, `knowledge_graph/migrations/README.md`).
-Current Neo4j constraints and indexes live in `knowledge_graph/schema/*.cypher` (idempotent `IF NOT EXISTS`).
-`knowledge_graph/seeds/bootstrap.py` applies `knowledge_graph/schema/*.cypher` (`scripts/build_graph.py --schema-only`) and then runs `scripts/build_graph.py --apply` to deterministically rebuild the graph from `knowledge_graph/seeds/` and `claims/accepted/*.json`.
+Numbered Cypher migrations `001`–`013` in `knowledge-graph/migrations/` are frozen historical records and are never replayed (`G9`, `knowledge-graph/migrations/README.md`).
+Current Neo4j constraints and indexes live in `knowledge-graph/schema/*.cypher` (idempotent `IF NOT EXISTS`).
+`scripts/build_graph.py --apply --schema` applies `knowledge-graph/schema/*.cypher` and deterministically rebuilds the graph from `knowledge-graph/seeds/` and `claims/accepted/*.json`.

@@ -271,14 +271,14 @@ jobs:
         env:
           NF1_BUILD_LIVE: "1"   # the builder refuses port 7687 without it; this container is a throwaway
         run: |
-          uv run python knowledge_graph/seeds/bootstrap.py
+          uv run python scripts/build_graph.py --apply --schema --no-close-issues
 
       - name: Verify reserve_claim_id (APOC)
         run: |
           uv run python - << 'EOF'
           import os
           from neo4j import GraphDatabase
-          from knowledge_graph.queries.reserve_claim_id import next_claim_id
+          from scripts.reserve_claim_id import next_claim_id
           d = GraphDatabase.driver(os.environ["NEO4J_URI"], auth=("neo4j", os.environ["NEO4J_PASSWORD"]))
           with d.session() as s:
               before = s.run("MATCH (c:Counter {name: 'claim_id'}) RETURN c.value AS v").single()["v"]

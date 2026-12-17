@@ -13,7 +13,7 @@ Runs bounded parallel waves of **`Dirk -> Otto -> [Archie] -> Rey`** up to `max_
    - **Archie (conditional):** Runs read-only verification if Dirk flagged an erratum or quote/number uncertainty; holds the paper for the PI if `CONTRADICTED`.
    - **Rey:** Creates a fresh worktree, reviews every primary claim against its verbatim `source_quote`, runs `accept_claim()` / `reject_claim()` (`C####` / `R####`, skipping secondary leads), runs the full `pytest tests/code scientific-governance` + claim validators, pushes + cleans up worktree, and posts `[Rey] STATUS:`.
 3. **Deterministic cited-paper auto-queue (optional):** When `auto_queue_cited=True`, Python takes Dirk's `cited_primary_pmids`, deduplicates them against `claims/`, `literature/processed.md`, `literature/queue.md`, and all open/closed GitHub issues, verifies new PMIDs via `scripts/verify_paper.py`, and opens new `[DIRK] Read:` issues (capped by `max_new_issues_per_paper`). Dirk never opens issues directly.
-4. **Reproducible JSONL run log:** On every non-dry run (`log_run=True`), appends one compact JSON record to `swarm_memory/claim_pipeline_runs_log.jsonl` (recording `run_id`, timestamps, `start_sha`/`end_sha`, exact `args`, accepted/rejected IDs, newly queued issues, and per-paper outcomes) via an isolated Graude worktree so `/home/gway/repos/nf1-swarm` stays clean for the 5-minute sync cron.
+4. **Reproducible JSONL run log:** On every non-dry run (`log_run=True`), appends one compact JSON record to `swarm-memory/claim_pipeline_runs_log.jsonl` (recording `run_id`, timestamps, `start_sha`/`end_sha`, exact `args`, accepted/rejected IDs, newly queued issues, and per-paper outcomes) via an isolated Graude worktree so `/home/gway/repos/nf1-swarm` stays clean for the 5-minute sync cron.
 
 ---
 
@@ -69,7 +69,7 @@ Ask Graude in a fresh chat (use `/goal` for long overnight runs):
 | `include_archie` | `True` | Run Archie read-only verification when Dirk flags an erratum or quote uncertainty |
 | `issues` | `[]` | Optional explicit GitHub issue numbers; empty list auto-picks from the open queue |
 | `dry_run` | `False` | List selected queue items without spawning agents or logging to git |
-| `log_run` | `True` | Append run summary to `swarm_memory/claim_pipeline_runs_log.jsonl` and push |
+| `log_run` | `True` | Append run summary to `swarm-memory/claim_pipeline_runs_log.jsonl` and push |
 
 ---
 

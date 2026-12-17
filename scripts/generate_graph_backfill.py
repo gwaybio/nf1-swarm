@@ -27,7 +27,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = ROOT / "scientific-governance" / "scientific-claim-rules" / "edge_constraints.yaml"
-DEFAULT_OUT = ROOT / "knowledge_graph" / "migrations" / "009_claim_state_polarity_biolink.cypher"
+DEFAULT_OUT = ROOT / "knowledge-graph" / "migrations" / "009_claim_state_polarity_biolink.cypher"
 QUALIFIERS = ("qualified_predicate", "object_aspect_qualifier", "object_direction_qualifier")
 # Predicates whose Biolink mapping changed in spec v2.1 (issue 92): refresh ALL edges of these types.
 CHANGED_V21 = ("ENCODES", "TARGETS", "ACTIVATES", "INHIBITS")

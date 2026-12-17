@@ -23,7 +23,7 @@ def _copy_root(tmp_path, claim_ids):
         (tmp_path / "claims" / sub).mkdir(parents=True)
     for cid in claim_ids:
         shutil.copy(ROOT / "claims" / "accepted" / f"{cid}.json", tmp_path / "claims" / "accepted" / f"{cid}.json")
-    shutil.copytree(ROOT / "knowledge_graph" / "seeds", tmp_path / "knowledge_graph" / "seeds")
+    shutil.copytree(ROOT / "knowledge-graph" / "seeds", tmp_path / "knowledge-graph" / "seeds")
     return tmp_path
 
 
@@ -169,7 +169,7 @@ def test_counter_floor_on_the_real_claim_files_ignores_ncit_c9030():
 
 def test_names_come_only_from_non_empty_rows_of_the_table(tmp_path):
     root = _copy_root(tmp_path, [])
-    (root / "knowledge_graph" / "seeds" / "entity_names.csv").write_text("id,label,name\nHP:1,Phenotype,\nHP:2,Phenotype,Tall stature\n")
+    (root / "knowledge-graph" / "seeds" / "entity_names.csv").write_text("id,label,name\nHP:1,Phenotype,\nHP:2,Phenotype,Tall stature\n")
     assert B.load_inputs(root, validate=False)["names"] == {"HP:2": "Tall stature"}
 
 
@@ -245,7 +245,7 @@ def test_schema_only_runs_every_schema_statement_and_reports_the_difference(monk
     monkeypatch.setattr(B, "connect", lambda: (FakeDriver(), "bolt://scratch:7688"))
     monkeypatch.setenv("NEO4J_URI", "bolt://scratch:7688")
     assert B.main(["--schema-only"]) == 0
-    stmts = [st for f in sorted((ROOT / "knowledge_graph" / "schema").glob("*.cypher")) for st in B.split_statements(f)]
+    stmts = [st for f in sorted((ROOT / "knowledge-graph" / "schema").glob("*.cypher")) for st in B.split_statements(f)]
     assert [q for q in sess.ran if q.startswith(("DROP", "CREATE"))] == stmts
     out = capsys.readouterr().out
     assert "dropped: ['old']" in out and "created: ['new']" in out and "kept:    ['a']" in out

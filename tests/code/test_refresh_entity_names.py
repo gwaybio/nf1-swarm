@@ -81,9 +81,9 @@ def test_refresh_preserves_existing_rows_sorts_and_supports_dry_run(tmp_path: Pa
         (tmp_path / "claims" / sub).mkdir(parents=True)
     for f in sorted((ROOT / "claims" / "accepted").glob("*.json"))[:3]:
         shutil.copy(f, tmp_path / "claims" / "accepted" / f.name)
-    shutil.copytree(ROOT / "knowledge_graph" / "seeds", tmp_path / "knowledge_graph" / "seeds")
+    shutil.copytree(ROOT / "knowledge-graph" / "seeds", tmp_path / "knowledge-graph" / "seeds")
 
-    csv_path = tmp_path / "knowledge_graph" / "seeds" / "entity_names.csv"
+    csv_path = tmp_path / "knowledge-graph" / "seeds" / "entity_names.csv"
     csv_path.write_text("id,label,name\nZZZ:0001,Gene,PreservedCustomName\n", encoding="utf-8")
 
     def _fake_resolve(missing, *, batch_size=250, workers=8):

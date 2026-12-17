@@ -83,7 +83,7 @@ def repo_problems(repo: Path = REPO) -> list[str]:
     return out
 
 
-SKILL_PATH = re.compile(r"`((?:scripts|literature|knowledge_graph|scientific-governance|claims|docs|tests|swarm_memory|\.github|\.hermes|references)/[^`\s]*)")
+SKILL_PATH = re.compile(r"`((?:scripts|literature|knowledge-graph|scientific-governance|claims|docs|tests|swarm-memory|\.github|\.hermes|references)/[^`\s]*)")
 NOT_TRACKED = ("literature/paywalled_pdfs/",)  # exists on the machine, gitignored
 
 

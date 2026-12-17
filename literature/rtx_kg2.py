@@ -117,7 +117,7 @@ def check_edge_exists(subject_curie: str, object_curie: str,
     }
     try:
         result = _trapi_query(query_graph, timeout=timeout)
-        kg = result.get("message", {}).get("knowledge_graph", {})
+        kg = result.get("message", {}).get("knowledge-graph", {})
         edges = kg.get("edges", {})
         nodes = kg.get("nodes", {})
 
@@ -169,7 +169,7 @@ def get_nf1_edges(predicate: str = None, timeout: int = 45) -> list[TripleResult
     }
     try:
         result = _trapi_query(query_graph, timeout=timeout)
-        kg = result.get("message", {}).get("knowledge_graph", {})
+        kg = result.get("message", {}).get("knowledge-graph", {})
         edges = kg.get("edges", {})
         nodes = kg.get("nodes", {})
 

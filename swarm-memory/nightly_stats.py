@@ -4,11 +4,11 @@ nightly_stats.py — Milo's nightly status files for the nf1-swarm (no model).
 Runs at 02:00 UTC via .github/workflows/nightly-stats.yml. Writes, from git, `gh` and the
 claim files:
 
-    swarm_memory/registry.md             last commit and health per agent
-    swarm_memory/pipeline_state.md       claim counts, paper queue, open issues per agent
-    swarm_memory/issues_digest.md        one line per open issue
-    swarm_memory/graude_briefing.md      recommended next action and main CI state
-    swarm_memory/performance/claim_quality.json
+    swarm-memory/registry.md             last commit and health per agent
+    swarm-memory/pipeline_state.md       claim counts, paper queue, open issues per agent
+    swarm-memory/issues_digest.md        one line per open issue
+    swarm-memory/graude_briefing.md      recommended next action and main CI state
+    swarm-memory/performance/claim_quality.json
 
 Nothing here is loaded into an agent's context; the files are for Gregory and Graude to read.
 A failed `gh` call raises, so the workflow fails instead of writing empty files.
@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 import update_stats  # noqa: E402  (one definition of "papers processed")
 
-SWARM_MEM = REPO_ROOT / "swarm_memory"
+SWARM_MEM = REPO_ROOT / "swarm-memory"
 REGISTRY_PATH = SWARM_MEM / "registry.md"
 ISSUES_DIGEST = SWARM_MEM / "issues_digest.md"
 PIPELINE_STATE = SWARM_MEM / "pipeline_state.md"
@@ -269,7 +269,7 @@ def _recommended_next_action(issues: list[dict], pending: int, accepted: int,
 def _write_graude_briefing(issues: list[dict], pending: int, accepted: int,
                             rejected: int, paper_issues: list[dict], blocked: int,
                             now: str):
-    """Write swarm_memory/graude_briefing.md — compact session-start anchor.
+    """Write swarm-memory/graude_briefing.md — compact session-start anchor.
 
     Target: under 400 tokens. Self-contained: Graude reads one file, not gh + git.
     """
@@ -362,8 +362,8 @@ def phase_briefings():
     """Generate compact, token-efficient briefing artifacts for agents.
 
     Writes:
-      swarm_memory/issues_digest.md   — compact open-issues table (~10 tokens/row)
-      swarm_memory/pipeline_state.md  — claim pipeline snapshot
+      swarm-memory/issues_digest.md   — compact open-issues table (~10 tokens/row)
+      swarm-memory/pipeline_state.md  — claim pipeline snapshot
     """
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     issues = _gh_open_issues()

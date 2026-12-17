@@ -11,8 +11,8 @@ nf1-swarm/
 ├── .github/workflows/        # ci.yml (push), daily-health.yml (cron/dispatch)
 ├── .github/ISSUE_TEMPLATE/   # .yml templates only, no stale .md
 ├── .github/CODEOWNERS        # lists every @gwaybio-only path
-├── knowledge_graph/
-│   ├── seeds/bootstrap.py    # runs schema → seeds → migrations, in order
+├── knowledge-graph/
+│   ├── seeds/                # 00–03*.cypher seeds + entity_names.csv
 │   ├── schema/*.cypher       # constraints, indexes
 │   ├── seeds/*.cypher        # core NF1 biology seed data
 │   ├── migrations/*.cypher   # numbered, idempotent schema changes
@@ -61,7 +61,7 @@ and in only one folder. The rules and the reason are in `claims/README.md`. Test
 ```bash
 sudo systemctl start neo4j      # community 5.26, APOC + GDS already installed
 # bolt://localhost:7687, neo4j/<password from secrets>
-uv run python knowledge_graph/seeds/bootstrap.py
+uv run python scripts/build_graph.py --apply --schema --no-close-issues
 ```
 
 Check APOC is actually loaded before debugging a `reserve_claim_id.py`

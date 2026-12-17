@@ -26,7 +26,7 @@ def mini_root(tmp_path: Path) -> Path:
         (tmp_path / "claims" / sub).mkdir(parents=True)
     for f in sorted((ROOT / "claims" / "accepted").glob("*.json"))[:6]:
         shutil.copy(f, tmp_path / "claims" / "accepted" / f.name)
-    shutil.copytree(ROOT / "knowledge_graph" / "seeds", tmp_path / "knowledge_graph" / "seeds")
+    shutil.copytree(ROOT / "knowledge-graph" / "seeds", tmp_path / "knowledge-graph" / "seeds")
     return tmp_path
 
 

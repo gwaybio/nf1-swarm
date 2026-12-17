@@ -44,7 +44,7 @@ jobs:
         env:
           NF1_BUILD_LIVE: "1"   # the builder refuses port 7687 without it; this container is a throwaway
         run: |
-          uv run python knowledge_graph/seeds/bootstrap.py
+          uv run python scripts/build_graph.py --apply --schema --no-close-issues
 
       - name: Full health check
         id: health
