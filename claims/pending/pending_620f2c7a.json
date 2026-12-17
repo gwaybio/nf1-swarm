@@ -12,12 +12,39 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "MIR34A",
+    "subject_id": "NCBIGene:407040",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "undifferentiated pleomorphic sarcoma",
+    "object_id": "MONDO:0002142"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:407040",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002142",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +58,7 @@
   "organism": "human",
   "tissue": "undifferentiated pleomorphic sarcoma tissue and adjacent normal muscle tissue",
   "assay": "qRT-PCR (SYBR Green, normalized to U6 snRNA)",
-  "notes": "Full text from PMC9086456 XML. Erratum check (2026-12-16): none. Results > DE miRNAs Regulating NF1 Were Predicted and Verified, Fig. 5C (validated in 68 paired UPS and adjacent normal tissues; fold change in initial pooled n=3 sequencing was -48.76, Table 4)."
+  "notes": "Full text from PMC9086456 XML. Erratum check (2026-12-16): none. Results > DE miRNAs Regulating NF1 Were Predicted and Verified, Fig. 5C (validated in 68 paired UPS and adjacent normal tissues; fold change in initial pooled n=3 sequencing was -48.76, Table 4). Grounding (otto, 2026-12-16): SRI Node Normalizer v2.5.1, SRI Name Resolver, HGNC REST API, OLS4 (MONDO/OBI), RTX-KG2 (kg2cploverdb.transltr.io), Biolink bmt 4.4.4. hsa-miR-34a-5p maps unambiguously to human MIR34A (NCBIGene:407040, HGNC:31635). RTX-KG2 edge check (NCBIGene:407040 -> MONDO:0002142): 0 existing edges (novel to RTX-KG2). tissue_id left null (composite UPS tumor + adjacent normal muscle; no UBERON tumor term).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000911"
 }

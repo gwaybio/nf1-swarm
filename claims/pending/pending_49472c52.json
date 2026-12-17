@@ -12,12 +12,39 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "undifferentiated pleomorphic sarcoma",
+    "object_id": "MONDO:0002142"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002142",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +58,7 @@
   "organism": "human",
   "tissue": "undifferentiated pleomorphic sarcoma tissue and adjacent normal muscle tissue",
   "assay": "immunohistochemistry (blinded scoring by two pathologists)",
-  "notes": "Full text from PMC9086456 XML. Erratum check (2026-12-16): none. Results > The Expression of NF1 in the UPS Sarcoma Tissue and Adjacent Normal Tissue, Fig. 1B and Table 1 (chi2 = 13.110, p = 0.001; text reports p < 0.05). Note: authors report NF1 IHC staining mainly in the nucleus."
+  "notes": "Full text from PMC9086456 XML. Erratum check (2026-12-16): none. Results > The Expression of NF1 in the UPS Sarcoma Tissue and Adjacent Normal Tissue, Fig. 1B and Table 1 (chi2 = 13.110, p = 0.001; text reports p < 0.05). Note: authors report NF1 IHC staining mainly in the nucleus. Grounding (otto, 2026-12-16): SRI Node Normalizer v2.5.1, SRI Name Resolver, HGNC REST API, OLS4 (MONDO/OBI), RTX-KG2 (kg2cploverdb.transltr.io), Biolink bmt 4.4.4. Triple subject uses canonical Gene CURIE NCBIGene:4763 (UniProtKB:P21359 normalizes to NCBIGene:4763; GENE_ASSOCIATED_WITH_CONDITION domain is [Gene, Mutation]), with Protein UniProtKB:P21359 also listed in related_nodes for the IHC protein measurement. tissue_id left null (composite UPS tumor + adjacent normal muscle; no UBERON tumor term). RTX-KG2 edge check (NCBIGene:4763 -> MONDO:0002142): 2 existing biolink:gene_associated_with_condition edges (2 sources each).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }

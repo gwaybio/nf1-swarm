@@ -12,12 +12,33 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002142",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +52,7 @@
   "organism": "human",
   "tissue": "undifferentiated pleomorphic sarcoma tissue",
   "assay": "immunohistochemistry and Pearson chi-squared test",
-  "notes": "Full text from PMC9086456 XML. Erratum check (2026-12-16): none. Results > Correlation Between the NF1 Protein Expression and Clinicopathological Characteristics of UPS Patients, Table 2. Data quality note: Table 2 prints column totals (27, 41) instead of (25, 24) in the Distant metastasis 'No' row (N=49); recalculating Pearson chi2 on [[2,17],[25,24]] reproduces the reported chi2 = 9.378 (p = 0.002) exactly."
+  "notes": "Full text from PMC9086456 XML. Erratum check (2026-12-16): none. Results > Correlation Between the NF1 Protein Expression and Clinicopathological Characteristics of UPS Patients, Table 2. Data quality note: Table 2 prints column totals (27, 41) instead of (25, 24) in the Distant metastasis 'No' row (N=49); recalculating Pearson chi2 on [[2,17],[25,24]] reproduces the reported chi2 = 9.378 (p = 0.002) exactly. Grounding (otto, 2026-12-16): SRI Node Normalizer v2.5.1, SRI Name Resolver, HGNC REST API, OLS4 (MONDO/OBI), RTX-KG2 (kg2cploverdb.transltr.io), Biolink bmt 4.4.4. Claim-only (semantic_triple: null): multi-outcome clinicopathological association (tumor size >=5 cm, distant metastasis, tumor recurrence) within UPS with no single Biolink predicate in edge_constraints.yaml. tissue_id left null (UPS tumor tissue; UBERON has no tumor tissue term).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }

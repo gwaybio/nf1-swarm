@@ -12,12 +12,43 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002142",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-2219528",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-165159",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42345",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62753",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +62,7 @@
   "organism": "human",
   "tissue": "undifferentiated pleomorphic sarcoma tissue and adjacent normal muscle tissue",
   "assay": "immunohistochemistry (ImageJ positive area ratio)",
-  "notes": "Full text from PMC9086456 XML. Erratum check (2026-12-16): none. Results > The Protein Levels of p-Akt, p-mTOR, and p-S6 Were Increased in the UPS Sarcoma Tissue, Fig. 2A-B. Assessed in the same 68-patient UPS cohort showing decreased NF1 expression as downstream effectors of the NF1-inhibited PI3K-Akt-mTOR-S6 pathway (tumor vs adjacent normal tissue comparison; direct stratification by NF1 status within UPS was not reported)."
+  "notes": "Full text from PMC9086456 XML. Erratum check (2026-12-16): none. Results > The Protein Levels of p-Akt, p-mTOR, and p-S6 Were Increased in the UPS Sarcoma Tissue, Fig. 2A-B. Assessed in the same 68-patient UPS cohort showing decreased NF1 expression as downstream effectors of the NF1-inhibited PI3K-Akt-mTOR-S6 pathway (tumor vs adjacent normal tissue comparison; direct stratification by NF1 status within UPS was not reported). Grounding (otto, 2026-12-16): SRI Node Normalizer v2.5.1, SRI Name Resolver, HGNC REST API, OLS4 (MONDO/OBI), RTX-KG2 (kg2cploverdb.transltr.io), Biolink bmt 4.4.4. Claim-only (semantic_triple: null): multi-effector IHC phosphorylation observation (p-Akt, p-mTOR, p-S6) in UPS vs adjacent normal tissue with no single Biolink predicate in edge_constraints.yaml. p-Akt is not assigned a single AKT1/2/3 UniProt CURIE because the Akt isoform is unspecified; PI3K/AKT and mTOR pathways grounded via REACT:R-HSA-2219528 and REACT:R-HSA-165159; p-mTOR -> UniProtKB:P42345, p-S6 -> UniProtKB:P62753. tissue_id left null (composite UPS tumor + adjacent normal muscle; no UBERON tumor term).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }

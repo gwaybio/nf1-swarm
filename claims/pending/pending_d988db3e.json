@@ -12,12 +12,38 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002142",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406976",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406977",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +57,7 @@
   "organism": "human",
   "tissue": "undifferentiated pleomorphic sarcoma tissue and adjacent normal muscle tissue",
   "assay": "qRT-PCR (SYBR Green, normalized to U6 snRNA)",
-  "notes": "Full text from PMC9086456 XML. Erratum check (2026-12-16): none. Results > DE miRNAs Regulating NF1 Were Predicted and Verified, Fig. 5B (validated in 68 paired UPS and adjacent normal tissues; fold change in initial pooled n=3 sequencing was 22.33, Table 4)."
+  "notes": "Full text from PMC9086456 XML. Erratum check (2026-12-16): none. Results > DE miRNAs Regulating NF1 Were Predicted and Verified, Fig. 5B (validated in 68 paired UPS and adjacent normal tissues; fold change in initial pooled n=3 sequencing was 22.33, Table 4). Grounding (otto, 2026-12-16): SRI Node Normalizer v2.5.1, SRI Name Resolver, HGNC REST API, OLS4 (MONDO/OBI), RTX-KG2 (kg2cploverdb.transltr.io), Biolink bmt 4.4.4. Claim-only (semantic_triple: null): mature hsa-miR-199a-3p is identically processed from two human loci (MIR199A1 NCBIGene:406976 and MIR199A2 NCBIGene:406977), which qRT-PCR cannot distinguish, so no single canonical subject_id exists. RTX-KG2 edge check (NCBIGene:406976/406977 -> MONDO:0002142): 0 existing edges. tissue_id left null (composite UPS tumor + adjacent normal muscle; no UBERON tumor term).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000911"
 }

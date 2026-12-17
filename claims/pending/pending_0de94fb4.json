@@ -12,12 +12,34 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "undifferentiated pleomorphic sarcoma",
+    "object_id": "MONDO:0002142"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002142",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +53,7 @@
   "organism": "human",
   "tissue": "undifferentiated pleomorphic sarcoma tissue and adjacent normal muscle tissue",
   "assay": "qRT-PCR (SYBR Green, normalized to GAPDH)",
-  "notes": "Full text from PMC9086456 XML (Front Genet 2022;13:870191; Epub 2022-04-26). Erratum check on PubMed XML (2026-12-16): no ErratumIn or CommentsCorrections entries. Results > The Expression of NF1 in the UPS Sarcoma Tissue and Adjacent Normal Tissue, Fig. 1A (68 paired primary untreated UPS and adjacent normal muscle tissues >5 cm from tumor, Henan Cancer Hospital, China)."
+  "notes": "Full text from PMC9086456 XML (Front Genet 2022;13:870191; Epub 2022-04-26). Erratum check on PubMed XML (2026-12-16): no ErratumIn or CommentsCorrections entries. Results > The Expression of NF1 in the UPS Sarcoma Tissue and Adjacent Normal Tissue, Fig. 1A (68 paired primary untreated UPS and adjacent normal muscle tissues >5 cm from tumor, Henan Cancer Hospital, China). Grounding (otto, 2026-12-16): SRI Node Normalizer v2.5.1, SRI Name Resolver, HGNC REST API, OLS4 (MONDO/OBI), RTX-KG2 (kg2cploverdb.transltr.io), Biolink bmt 4.4.4. tissue_id left null (composite of UPS tumor tissue and adjacent normal muscle; UBERON has no tumor tissue term; tumor identity grounded via MONDO:0002142). RTX-KG2 edge check (NCBIGene:4763 -> MONDO:0002142): 2 existing biolink:gene_associated_with_condition edges (2 sources each; PMIDs include 31308696, 34844463, 22778956, 35734600, 18442956, 34102999, 36900274, 30847022, 37773078, 29156643).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000911"
 }
