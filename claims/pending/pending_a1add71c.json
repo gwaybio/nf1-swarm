@@ -8,7 +8,23 @@
   "source_date": "2018-06-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012469",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,7 +53,14 @@
   "source_quote": "Furthermore, patients who carried the same mutation within the one family exhibited diverse clinical symptoms. For example, Patient III-3 in Family 2 (samples not available), whose father (II-5; Patient 4) merely manifested moderate symptoms, died of acute infantile spasm 10.5 months after birth as a complication of NF1, while her affected sister (III-4; Patient 5) fortunately survived.",
   "variant": {
     "text": "c.4802delT",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31325849del",
+    "mane_c_hgvs": "NM_001042492.3:c.4865del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Leu1622CysfsTer2)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-17"
   },
-  "notes": "Full text read from PMC6006597 XML. PubMed XML erratum check: no ErratumIn on PMID:29914388. Results (Genotype-phenotype correlations); note DNA sample for deceased Patient III-3 was unavailable."
+  "notes": "Full text read from PMC6006597 XML. PubMed XML erratum check: no ErratumIn on PMID:29914388. Results (Genotype-phenotype correlations); note DNA sample for deceased Patient III-3 was unavailable. Otto grounding (2026-12-17): SRI Name Resolver + SRI Node Normalizer v2.5.1, Biolink 4.4.4 (bmt), OLS4 (HPO/MONDO/UBERON/OBI), RTX-KG2 PloverDB (kg2cploverdb.transltr.io/query, accessed 2026-12-17). Variant normalized from NM_000267.3:c.4802delT via VariantValidator 4.0.1.dev7+gbdab9c72f (GRCh38 NC_000017.11:g.31325849del; MANE Select NM_001042492.3:c.4865del / NP_001035957.1:p.(Leu1622CysfsTer2)). Claim-only (semantic_triple=null): intrafamilial variable expressivity observation (diverse clinical severity including fatal infantile spasms [HP:0012469] in Family 2); no Biolink predicate in edge_constraints.yaml captures variable expressivity. Context: NCBITaxon:9606 (Homo sapiens). RTX-KG2 check: 0 direct biolink:related_to edges returned for MONDO:0018975 -> HP:0012469.",
+  "organism_id": "NCBITaxon:9606"
 }
