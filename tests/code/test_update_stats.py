@@ -56,3 +56,40 @@ def test_build_stats_block_includes_unique_triples():
     assert "Accepted claims" in block
     assert "Unique triples" in block
     assert "| 100 | 25 | 10 | 12 | 2026-12-13 UTC |" in block
+
+
+def test_build_stats_block_includes_second_graph_stats_table():
+    gstats = {
+        "total_nodes": 12446,
+        "biological_entities": 3359,
+        "total_edges": 41880,
+        "typed_biological_edges": 526,
+        "entity_links": 32832,
+    }
+    block = us.build_stats_block(
+        accepted=8522, triples=511, pending=684, papers=595, updated="2026-12-17 UTC", graph_stats=gstats
+    )
+    assert "Total nodes" in block
+    assert "Biological entities" in block
+    assert "Typed biological edges" in block
+    assert "Entity links" in block
+    assert "| 12446 | 3359 | 41880 | 526 | 32832 |" in block
+
+
+def test_compute_graph_stats_matches_plan_and_seeds(tmp_path):
+    import shutil
+    repo_root = Path(__file__).resolve().parents[2]
+    for sub in ("accepted", "rejected", "pending"):
+        (tmp_path / "claims" / sub).mkdir(parents=True)
+    accepted_files = sorted((repo_root / "claims" / "accepted").glob("*.json"))[:5]
+    for f in accepted_files:
+        shutil.copy(f, tmp_path / "claims" / "accepted" / f.name)
+    shutil.copytree(repo_root / "knowledge_graph" / "seeds", tmp_path / "knowledge_graph" / "seeds")
+
+    g = us.compute_graph_stats(tmp_path)
+    assert g["claims"] == 5
+    assert g["biological_entities"] >= 19  # at least the seeded entities
+    assert g["total_nodes"] == g["biological_entities"] + g["claims"] + g["publications"]
+    assert g["total_edges"] == g["typed_biological_edges"] + g["entity_links"] + g["claims"]
+    assert "NCBIGene:4763" in g["entities"]
+    assert g["names"]["NCBIGene:4763"] == "NF1"

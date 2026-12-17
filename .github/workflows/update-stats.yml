@@ -54,12 +54,13 @@ jobs:
             fi
 
             uv run python scripts/update_stats.py | tee /tmp/update_stats.out
+            uv run --extra docs python scripts/plot_graph_overview.py --output docs/graph_overview.png | tee -a /tmp/update_stats.out
             uv run --extra docs python literature/plots.py --output literature/papers_by_year_cdf.png --field-output literature/papers_by_field_cdf.png --access-output literature/papers_by_access_stacked.png | tee -a /tmp/update_stats.out
             if [ -f /tmp/scope_drift.png ]; then
               cp /tmp/scope_drift.png docs/scope_drift.png
-              git add README.md claims/provenance.csv literature/papers_by_year_cdf.png literature/papers_by_field_cdf.png literature/papers_by_access_stacked.png literature/paper_access.csv literature/paper_fields.csv docs/scope_drift.png
+              git add README.md claims/provenance.csv docs/graph_overview.png literature/papers_by_year_cdf.png literature/papers_by_field_cdf.png literature/papers_by_access_stacked.png literature/paper_access.csv literature/paper_fields.csv docs/scope_drift.png
             else
-              git add README.md claims/provenance.csv literature/papers_by_year_cdf.png literature/papers_by_field_cdf.png literature/papers_by_access_stacked.png literature/paper_access.csv literature/paper_fields.csv
+              git add README.md claims/provenance.csv docs/graph_overview.png literature/papers_by_year_cdf.png literature/papers_by_field_cdf.png literature/papers_by_access_stacked.png literature/paper_access.csv literature/paper_fields.csv
             fi
 
             if git diff --cached --quiet; then

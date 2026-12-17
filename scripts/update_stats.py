@@ -7,15 +7,22 @@ Sources of truth:
     accepted claims that carry a non-null semantic_triple (matches scripts/build_graph.py)
   - Papers processed: unique source_pmid / source_doi values across ALL claim files
     (ground truth — derived from the claims themselves, not from queue.md)
+  - Knowledge graph counts (second README table): computed directly from scripts/build_graph.py
+    load_inputs(validate=False) + make_plan() merged with knowledge_graph/seeds/0*.cypher
+    (exact parity with the built graph, zero database required)
   - Provenance: claims/provenance.csv maps each paper to the accepted claims it generated
 
 Usage:
     cd ~/repos/nf1-swarm && uv run python scripts/update_stats.py
 """
+from __future__ import annotations
+
 import csv
+import importlib.util
 import json
 import re
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,6 +32,128 @@ CLAIMS_ACCEPTED = REPO_ROOT / "claims" / "accepted"
 CLAIMS_PENDING  = REPO_ROOT / "claims" / "pending"
 CLAIMS_REJECTED = REPO_ROOT / "claims" / "rejected"
 PROVENANCE_CSV  = REPO_ROOT / "claims" / "provenance.csv"
+
+_SEED_NODE_RE = re.compile(
+    r"MERGE\s+\((\w+):(\w+)\s*\{\s*id\s*:\s*'([^']+)'\s*\}\)",
+)
+_SEED_NAME_RE = re.compile(
+    r"\b\w+\.(?:name|symbol)\s*=\s*'([^']+)'",
+)
+_SEED_EDGE_RE = re.compile(
+    r"MATCH\s+\(\w+:(\w+)\s*\{\s*id\s*:\s*'([^']+)'\s*\}\)\s*,\s*"
+    r"\(\w+:(\w+)\s*\{\s*id\s*:\s*'([^']+)'\s*\}\)\s*"
+    r"MERGE\s+\(\w+\)-\[(?:\w+)?:(\w+)(?:\s*\{([^}]*)\})?\]->\(\w+\)",
+    re.DOTALL,
+)
+_POLARITY_RE = re.compile(r"result_polarity\s*:\s*'([^']+)'")
+
+
+def _load_build_graph():
+    p = Path(__file__).resolve().parent / "build_graph.py"
+    spec = importlib.util.spec_from_file_location("nf1_build_graph_stats", p)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def parse_seed_graph(seed_files: list[Path], entity_labels: set[str], bg) -> dict:
+    """Extract seed entity nodes, human-readable names, and entity-to-entity edges from 0*.cypher."""
+    entities: dict[str, str] = {}
+    names: dict[str, str] = {}
+    edges: dict[tuple[str, str, str, str], dict] = {}
+
+    for sf in seed_files:
+        for st in bg.split_statements(sf):
+            m_node = _SEED_NODE_RE.search(st)
+            if m_node:
+                _var, label, ident = m_node.groups()
+                if label in entity_labels:
+                    entities[ident] = label
+                    m_name = _SEED_NAME_RE.search(st)
+                    if m_name:
+                        names[ident] = m_name.group(1)
+                continue
+
+            m_edge = _SEED_EDGE_RE.search(st)
+            if m_edge:
+                sl, sid, ol, oid, pred, prop_str = m_edge.groups()
+                if sl in entity_labels and ol in entity_labels:
+                    m_pol = _POLARITY_RE.search(prop_str or "")
+                    pol = m_pol.group(1) if m_pol else "positive"
+                    key = (sid, pred, oid, pol)
+                    edges[key] = {
+                        "subject": sid,
+                        "predicate": pred,
+                        "object": oid,
+                        "polarity": pol,
+                        "slabel": sl,
+                        "olabel": ol,
+                        "claim_ids": [],
+                        "source": "seed",
+                    }
+    return {"entities": entities, "names": names, "edges": edges}
+
+
+def compute_graph_stats(root: Path = REPO_ROOT) -> dict:
+    """Compute exact knowledge graph node/edge counts and biological network data without a DB."""
+    bg = _load_build_graph()
+    inp = bg.load_inputs(root=root, validate=False)
+    plan = bg.make_plan(inp)
+
+    seed = parse_seed_graph(plan["seed_files"], plan["entity_labels"], bg)
+
+    # Merge entities (plan + seeds)
+    all_entities: dict[str, str] = dict(seed["entities"])
+    all_entities.update(plan["entities"])
+
+    # Merge human-readable names (seed names take precedence, then entity_names.csv)
+    all_names: dict[str, str] = dict(plan["names"])
+    all_names.update(seed["names"])
+
+    # Merge typed biological edges (seed + summary edges coalesced on (s, pred, o, polarity))
+    bio_edges_map: dict[tuple[str, str, str, str], dict] = dict(seed["edges"])
+    for e in plan["edges"]:
+        key = (e["subject"], e["predicate"], e["object"], e["polarity"])
+        bio_edges_map[key] = {
+            "subject": e["subject"],
+            "predicate": e["predicate"],
+            "object": e["object"],
+            "polarity": e["polarity"],
+            "slabel": e["slabel"],
+            "olabel": e["olabel"],
+            "claim_ids": list(e["claim_ids"]),
+            "source": "claim+seed" if key in seed["edges"] else "claim",
+        }
+    bio_edges = list(bio_edges_map.values())
+
+    n_claims = len(plan["claims"])
+    n_pubs = len(plan["publications"])
+    n_entities = len(all_entities)
+    n_entity_links = sum(len(c["links"]) for c in plan["claims"])
+    n_bio_edges = len(bio_edges)
+
+    nodes_by_label = Counter(all_entities.values())
+    if n_claims:
+        nodes_by_label["Claim"] = n_claims
+    if n_pubs:
+        nodes_by_label["Publication"] = n_pubs
+
+    edges_by_predicate = Counter(e["predicate"] for e in bio_edges)
+
+    return {
+        "total_nodes": n_entities + n_claims + n_pubs,
+        "biological_entities": n_entities,
+        "claims": n_claims,
+        "publications": n_pubs,
+        "total_edges": n_bio_edges + n_entity_links + n_claims,
+        "typed_biological_edges": n_bio_edges,
+        "entity_links": n_entity_links,
+        "nodes_by_label": dict(nodes_by_label),
+        "edges_by_predicate": dict(edges_by_predicate),
+        "entities": all_entities,
+        "names": all_names,
+        "bio_edges": bio_edges,
+    }
 
 
 def load_all_claims() -> list[dict]:
@@ -91,15 +220,34 @@ def write_provenance(rows: list[tuple]) -> None:
 
 
 def build_stats_block(
-    accepted: int, triples: int, pending: int, papers: int, updated: str
+    accepted: int,
+    triples: int,
+    pending: int,
+    papers: int,
+    updated: str,
+    graph_stats: dict | None = None,
 ) -> str:
-    return (
-        "<!-- STATS_START -->\n"
-        "| 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |\n"
-        "|:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|\n"
-        f"| {accepted} | {triples} | {pending} | {papers} | {updated} |\n"
-        "<!-- STATS_END -->"
-    )
+    lines = [
+        "<!-- STATS_START -->",
+        "| 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |",
+        "|:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|",
+        f"| {accepted} | {triples} | {pending} | {papers} | {updated} |",
+    ]
+    if graph_stats is not None:
+        lines.extend([
+            "",
+            "| 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |",
+            "|:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|",
+            (
+                f"| {graph_stats['total_nodes']} "
+                f"| {graph_stats['biological_entities']} "
+                f"| {graph_stats['total_edges']} "
+                f"| {graph_stats['typed_biological_edges']} "
+                f"| {graph_stats['entity_links']} |"
+            ),
+        ])
+    lines.append("<!-- STATS_END -->")
+    return "\n".join(lines)
 
 
 def main() -> int:
@@ -118,8 +266,9 @@ def main() -> int:
     pending  = count_json(CLAIMS_PENDING)
     papers   = unique_papers(claims)
     updated  = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
+    gstats   = compute_graph_stats(REPO_ROOT)
 
-    new_block = build_stats_block(accepted, triples, pending, papers, updated)
+    new_block = build_stats_block(accepted, triples, pending, papers, updated, graph_stats=gstats)
     new_text  = re.sub(
         r"<!-- STATS_START -->.*?<!-- STATS_END -->",
         new_block,
@@ -129,6 +278,11 @@ def main() -> int:
 
     README.write_text(new_text)
     print(f"README: accepted={accepted} triples={triples} pending={pending} papers={papers} date={updated}")
+    print(
+        f"Graph: nodes={gstats['total_nodes']} entities={gstats['biological_entities']} "
+        f"edges={gstats['total_edges']} bio_edges={gstats['typed_biological_edges']} "
+        f"entity_links={gstats['entity_links']}"
+    )
     print(f"Provenance: {len(provenance)} rows → {PROVENANCE_CSV}")
     return 0
 

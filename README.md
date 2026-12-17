@@ -5,12 +5,20 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 <!-- STATS_START -->
 | 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
 |:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 8128 | 497 | 566 | 563 | 2026-12-17 UTC |
+| 8522 | 511 | 684 | 595 | 2026-12-17 UTC |
+
+| 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |
+|:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|
+| 12446 | 3359 | 41880 | 526 | 32832 |
 <!-- STATS_END -->
 
 > **What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
 >
 > **What is a triple?** A simple `(subject → relationship → object)` link between two biological entities — for example, *NF1* → `GENE_ASSOCIATED_WITH_CONDITION` → *Neurofibromatosis type 1* — attached to an accepted claim when the finding maps cleanly onto a standard Biolink relationship. **Unique triples** counts distinct relationships in the knowledge graph: multiple accepted claims from independent papers can support the same triple, strengthening confidence in that link.
+
+![nf1-swarm Knowledge Graph Overview](docs/graph_overview.png)
+
+*Live overview of the compiled NF1 biological entity network, node composition by ontology label, and typed Biolink relationships (rebuilt automatically by [scripts/plot_graph_overview.py](scripts/plot_graph_overview.py)).*
 
 ## The mission: compiling the complete history of NF1
 
