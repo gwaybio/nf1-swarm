@@ -18,10 +18,12 @@ Usage:
     print(paper.title, paper.abstract, paper.full_text)
 """
 import re
+import tempfile
 import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import datetime
+from pathlib import Path
 from typing import Optional
 
 import requests
@@ -29,7 +31,98 @@ import requests
 
 ENTREZ_BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 PMC_OA_BASE = "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/"
+EUROPE_PMC_SEARCH_URL = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+EUROPE_PMC_FULLTEXT_URL = "https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
+UNPAYWALL_API_BASE = "https://api.unpaywall.org/v2/{doi}"
+UNPAYWALL_DEFAULT_EMAIL = "nf1-swarm@example.org"
 BIORXIV_API = "https://api.biorxiv.org/details"
+PAYWALLED_PDF_DIR = Path(__file__).resolve().parent / "paywalled_pdfs"
+PDF_USER_AGENT = "nf1-swarm/0.1 (mailto:nf1-swarm@example.org)"
+
+
+def lookup_unpaywall_pdf_url(
+    doi: str,
+    *,
+    email: str = UNPAYWALL_DEFAULT_EMAIL,
+    timeout: float = 8.0,
+) -> Optional[str]:
+    """Query Unpaywall v2 by DOI and return a candidate OA PDF URL, or None if unavailable."""
+    clean_doi = str(doi or "").strip().removeprefix("DOI:").removeprefix("doi:").strip()
+    clean_doi = clean_doi.replace("https://doi.org/", "").replace("http://doi.org/", "").strip()
+    if not clean_doi or clean_doi.lower() == "none":
+        return None
+    try:
+        resp = requests.get(
+            UNPAYWALL_API_BASE.format(doi=clean_doi),
+            params={"email": email},
+            headers={"User-Agent": PDF_USER_AGENT},
+            timeout=timeout,
+        )
+        if resp.status_code != 200:
+            return None
+        data = resp.json()
+        if not isinstance(data, dict) or not data.get("is_oa"):
+            return None
+        best = data.get("best_oa_location")
+        if isinstance(best, dict) and best.get("url_for_pdf"):
+            return str(best["url_for_pdf"]).strip()
+        for loc in data.get("oa_locations") or []:
+            if isinstance(loc, dict) and loc.get("url_for_pdf"):
+                return str(loc["url_for_pdf"]).strip()
+        return None
+    except Exception:
+        return None
+
+
+def verify_pdf_url(
+    url: str,
+    *,
+    timeout: float = 10.0,
+    user_agent: str = PDF_USER_AGENT,
+) -> bool:
+    """Return True iff `url` directly serves genuine `%PDF-` bytes (rejects 403/HTML/challenges cleanly)."""
+    if not url or not str(url).strip().lower().startswith(("http://", "https://")):
+        return False
+    try:
+        resp = requests.get(
+            url,
+            headers={"Range": "bytes=0-15", "User-Agent": user_agent},
+            timeout=timeout,
+            allow_redirects=True,
+            stream=True,
+        )
+        try:
+            if resp.status_code not in (200, 206):
+                return False
+            buf = b""
+            for chunk in resp.iter_content(chunk_size=64):
+                if chunk:
+                    buf += chunk
+                    if len(buf) >= 5:
+                        break
+            return buf.startswith(b"%PDF-")
+        finally:
+            resp.close()
+    except Exception:
+        return False
+
+
+def _extract_pdf_text(pdf_path: Path) -> Optional[str]:
+    """Extract clean text from a verified local PDF via literature/text_cleaner.py (graceful if marker-pdf absent)."""
+    try:
+        with open(pdf_path, "rb") as fh:
+            if not fh.read(5).startswith(b"%PDF-"):
+                return None
+    except OSError:
+        return None
+    try:
+        from literature.text_cleaner import convert_pdf  # noqa: PLC0415
+
+        rendered = convert_pdf(pdf_path, disable_ocr=True)
+        text = (rendered.get("body") or rendered.get("full") or "").strip()
+        return text or None
+    except (ImportError, SystemExit, Exception):
+        return None
 
 
 @dataclass
@@ -44,7 +137,8 @@ class Paper:
     year: Optional[int] = None
     pubdate: Optional[str] = None  # ISO date YYYY-MM-DD from PubMed efetch
     full_text: Optional[str] = None
-    full_text_source: Optional[str] = None  # "pmc", "biorxiv", "arxiv", "unavailable"
+    full_text_source: Optional[str] = None  # "local_pdf", "pmc", "europe_pmc_xml", "unpaywall_pdf", "biorxiv", "unavailable"
+    access_source: Optional[str] = None     # "local_pdf", "pmc_xml", "europe_pmc_xml", "unpaywall_pdf", "biorxiv", "unavailable"
 
     @property
     def has_full_text(self) -> bool:
@@ -58,14 +152,24 @@ class Paper:
 class PaperFetcher:
     """Fetch papers from open academic sources."""
 
-    def __init__(self, email: str = "gregory.way@gmail.com", rate_limit: float = 0.4):
+    def __init__(
+        self,
+        email: str = "gregory.way@gmail.com",
+        rate_limit: float = 0.4,
+        local_pdf_dir: Path | None = None,
+        unpaywall_email: str = UNPAYWALL_DEFAULT_EMAIL,
+    ):
         """
         Args:
             email: Required by NCBI for E-utilities (identifies your app).
             rate_limit: Seconds between requests (NCBI allows 3/sec without key).
+            local_pdf_dir: Directory checked first for local PMID<id>.pdf files.
+            unpaywall_email: Polite email parameter for Unpaywall API lookups.
         """
         self.email = email
         self.rate_limit = rate_limit
+        self.local_pdf_dir = Path(local_pdf_dir) if local_pdf_dir is not None else PAYWALLED_PDF_DIR
+        self.unpaywall_email = unpaywall_email
         self._last_request = 0.0
 
     def _get(self, url: str, params: dict = None, timeout: int = 30) -> requests.Response:
@@ -96,16 +200,154 @@ class PaperFetcher:
     # ── Fetch by PMID ─────────────────────────────────────────────────────────
 
     def fetch(self, pmid: str) -> Paper:
-        """Fetch a paper by PMID. Attempts full text if available via PMC."""
-        paper = self._fetch_summary(pmid)
+        """Fetch a paper by PMID using an ordered full-text fallback chain.
+
+        Fallback order:
+          1. Local PDF (literature/paywalled_pdfs/PMID<id>.pdf)
+          2. PMC OA XML (NCBI E-utilities / OAI-PMH)
+          3. Europe PMC fullTextXML (with 2-attempt retry on transient HTTP 503)
+          4. Unpaywall best_oa_location.url_for_pdf (strict %PDF- magic-byte check)
+        """
+        pmid_clean = _clean_pmid(pmid)
+        paper = self._fetch_summary(pmid_clean)
+
+        # 1. Local PDF
+        local_text = self._fetch_local_pdf(pmid_clean)
+        if local_text:
+            paper.full_text = local_text
+            paper.full_text_source = "local_pdf"
+            paper.access_source = "local_pdf"
+            return paper
+
+        # 2. PMC OA XML
         if paper.pmcid:
-            full_text = self._fetch_pmc_fulltext(paper.pmcid)
-            if full_text:
-                paper.full_text = full_text
+            pmc_text = self._fetch_pmc_fulltext(paper.pmcid)
+            if pmc_text:
+                paper.full_text = pmc_text
                 paper.full_text_source = "pmc"
-        if not paper.full_text:
-            paper.full_text_source = "unavailable"
+                paper.access_source = "pmc_xml"
+                return paper
+
+        # 3. Europe PMC fullTextXML (2-attempt retry on transient 503)
+        epmc_text = self._fetch_europe_pmc_fulltext(pmid_clean, paper.pmcid)
+        if epmc_text:
+            paper.full_text = epmc_text
+            paper.full_text_source = "europe_pmc_xml"
+            paper.access_source = "europe_pmc_xml"
+            return paper
+
+        # 4. Unpaywall OA PDF (strict %PDF- check; fails cleanly on 403/HTML)
+        if paper.doi:
+            upw_text = self._fetch_unpaywall_pdf(paper.doi)
+            if upw_text:
+                paper.full_text = upw_text
+                paper.full_text_source = "unpaywall_pdf"
+                paper.access_source = "unpaywall_pdf"
+                return paper
+
+        paper.full_text_source = "unavailable"
+        paper.access_source = "unavailable"
         return paper
+
+    def _fetch_local_pdf(self, pmid: str) -> Optional[str]:
+        """Extract text from literature/paywalled_pdfs/PMID<id>.pdf if present."""
+        if not self.local_pdf_dir.is_dir():
+            return None
+        for candidate in (
+            self.local_pdf_dir / f"PMID{pmid}.pdf",
+            self.local_pdf_dir / f"{pmid}.pdf",
+        ):
+            if candidate.is_file():
+                text = _extract_pdf_text(candidate)
+                if text:
+                    return text
+        return None
+
+    def _fetch_europe_pmc_fulltext(self, pmid: str, pmcid: Optional[str] = None) -> Optional[str]:
+        """Fetch fullTextXML from Europe PMC with 2-attempt retry on transient HTTP 503."""
+        resolved_pmcid = pmcid.strip().upper() if pmcid else None
+        if not resolved_pmcid:
+            for attempt in range(2):
+                try:
+                    resp = requests.get(
+                        EUROPE_PMC_SEARCH_URL,
+                        params={"query": f"EXT_ID:{pmid} AND SRC:MED", "format": "json", "resultType": "lite"},
+                        headers={"User-Agent": PDF_USER_AGENT},
+                        timeout=15,
+                    )
+                    if resp.status_code == 503 and attempt == 0:
+                        time.sleep(1.0)
+                        continue
+                    if resp.status_code != 200:
+                        return None
+                    results = (resp.json().get("resultList") or {}).get("result") or []
+                    for item in results:
+                        cand = (item.get("pmcid") or "").strip().upper()
+                        if cand:
+                            resolved_pmcid = cand if cand.startswith("PMC") else f"PMC{cand}"
+                            break
+                    break
+                except Exception:
+                    return None
+        if not resolved_pmcid:
+            return None
+
+        for attempt in range(2):
+            try:
+                resp = requests.get(
+                    EUROPE_PMC_FULLTEXT_URL.format(pmcid=resolved_pmcid),
+                    headers={"User-Agent": PDF_USER_AGENT},
+                    timeout=30,
+                )
+                if resp.status_code == 503 and attempt == 0:
+                    time.sleep(1.0)
+                    continue
+                if resp.status_code != 200:
+                    return None
+                text = _extract_text_from_pmc_xml(resp.text)
+                return text or None
+            except Exception:
+                return None
+        return None
+
+    def _fetch_unpaywall_pdf(self, doi: str) -> Optional[str]:
+        """Download Unpaywall OA PDF to a temp file, verify `%PDF-` bytes, extract text, and clean up."""
+        pdf_url = lookup_unpaywall_pdf_url(doi, email=self.unpaywall_email)
+        if not pdf_url:
+            return None
+        tmp_path: Optional[Path] = None
+        try:
+            resp = requests.get(
+                pdf_url,
+                headers={"User-Agent": PDF_USER_AGENT},
+                timeout=30,
+                allow_redirects=True,
+                stream=True,
+            )
+            try:
+                if resp.status_code != 200:
+                    return None
+                with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tf:
+                    tmp_path = Path(tf.name)
+                    head = b""
+                    for chunk in resp.iter_content(chunk_size=65536):
+                        if not chunk:
+                            continue
+                        if len(head) < 5:
+                            head += chunk[: 5 - len(head)]
+                            if len(head) >= 5 and not head.startswith(b"%PDF-"):
+                                return None
+                        tf.write(chunk)
+                    if not head.startswith(b"%PDF-"):
+                        return None
+            finally:
+                resp.close()
+            return _extract_pdf_text(tmp_path)
+        except Exception:
+            return None
+        finally:
+            if tmp_path is not None:
+                tmp_path.unlink(missing_ok=True)
 
     def fetch_by_doi(self, doi: str) -> Paper:
         """Fetch a paper by DOI via PubMed ID lookup."""

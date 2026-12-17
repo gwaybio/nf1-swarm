@@ -142,3 +142,65 @@ def test_plot_fields_cdf_writes_valid_png(tmp_path: Path):
     assert out_png.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
     assert summary["total_papers"] == 4
     assert summary["icite_totals"]["Human / Clinical"] == 2
+
+
+def test_load_processed_papers_and_resolve_access_recognizes_unpaywall_and_europe_pmc(tmp_path: Path):
+    for folder in ("accepted", "pending", "rejected"):
+        (tmp_path / "claims" / folder).mkdir(parents=True)
+    (tmp_path / "literature").mkdir()
+
+    (tmp_path / "claims" / "accepted" / "C0001.json").write_text(
+        json.dumps(
+            {
+                "source_pmid": "PMID:5001",
+                "source_date": "2024-03-01",
+                "notes": "Full text fetched via unpaywall_pdf (MDPI Gold OA).",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "claims" / "accepted" / "C0002.json").write_text(
+        json.dumps(
+            {
+                "source_pmid": "PMID:5002",
+                "source_date": "2023-06-01",
+                "notes": "Extracted from europe_pmc_xml fullTextXML.",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "claims" / "accepted" / "C0003.json").write_text(
+        json.dumps(
+            {
+                "source_pmid": "PMID:5003",
+                "source_date": "1995-01-01",
+                "notes": "Extracted from local paywalled PDF.",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "literature" / "processed.md").write_text("", encoding="utf-8")
+
+    papers = lp.load_processed_papers(tmp_path)
+    by_k = {p["key"]: p for p in papers}
+    assert by_k["PMID:5001"]["notes_has_oa_source"] is True
+    assert by_k["PMID:5002"]["notes_has_oa_source"] is True
+    assert by_k["PMID:5003"]["notes_has_oa_source"] is False
+
+    # Even if previously cached as paywalled, Unpaywall / Europe PMC notes upgrade to open_access
+    cache = tmp_path / "paper_access.csv"
+    cache.write_text(
+        "pmid,access_status,pmcid\n5001,paywalled,\n5002,paywalled,\n5003,paywalled,\n",
+        encoding="utf-8",
+    )
+    resolved = lp.resolve_paper_access(papers, cache_path=cache, fetch_missing=False)
+    statuses = {p["key"]: p["access_status"] for p in resolved}
+    assert statuses == {
+        "PMID:5001": "open_access",
+        "PMID:5002": "open_access",
+        "PMID:5003": "paywalled",
+    }
+    cache_text = cache.read_text(encoding="utf-8")
+    assert "5001,open_access," in cache_text
+    assert "5002,open_access," in cache_text
+    assert "5003,paywalled," in cache_text

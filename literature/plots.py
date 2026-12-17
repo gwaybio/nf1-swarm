@@ -94,13 +94,17 @@ def load_processed_papers(repo_root: Path) -> list[dict]:
                     "has_accepted": False,
                     "claim_count": 0,
                     "notes_has_pmc": False,
+                    "notes_has_oa_source": False,
                 },
             )
             rec["claim_count"] += 1
             if folder == "accepted":
                 rec["has_accepted"] = True
-            if re.search(r"\bPMC\d+\b", str(claim.get("notes") or "")):
+            notes_str = str(claim.get("notes") or "")
+            if re.search(r"\bPMC\d+\b", notes_str):
                 rec["notes_has_pmc"] = True
+            if re.search(r"\b(?:unpaywall_pdf|unpaywall|europe_pmc_xml|europe\s+pmc)\b", notes_str, re.IGNORECASE):
+                rec["notes_has_oa_source"] = True
             if year is not None and (rec["year"] is None or year < rec["year"]):
                 rec["year"] = year
 
@@ -178,12 +182,28 @@ def resolve_paper_access(
     for p in papers:
         rec = dict(p)
         bp = rec.get("bare_pmid") or ""
+        notes_oa = bool(rec.get("notes_has_pmc") or rec.get("notes_has_oa_source"))
         if bp in cache:
-            rec["access_status"], rec["pmcid"] = cache[bp]
+            status, pmcid = cache[bp]
+            if status == "paywalled" and notes_oa:
+                status = "open_access"
+                cache[bp] = (status, pmcid)
+                updated = True
+            rec["access_status"], rec["pmcid"] = status, pmcid
         else:
-            rec["access_status"] = "open_access" if rec.get("notes_has_pmc") else "paywalled"
+            rec["access_status"] = "open_access" if notes_oa else "paywalled"
             rec["pmcid"] = ""
         enriched.append(rec)
+
+    if updated:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        with cache_path.open("w", encoding="utf-8", newline="") as fh:
+            writer = csv.writer(fh, lineterminator="\n")
+            writer.writerow(["pmid", "access_status", "pmcid"])
+            for pmid in sorted(cache, key=lambda x: int(x) if x.isdigit() else 0):
+                status, pmcid = cache[pmid]
+                writer.writerow([pmid, status, pmcid])
+
     return enriched
 
 

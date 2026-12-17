@@ -437,7 +437,7 @@ def dedup_pmids(
 
 
 def _issue_is_oa_ready(issue: dict[str, Any]) -> bool:
-    """Return True if a [DIRK] issue is OA/PMC-ready or explicitly carries the `ready` label."""
+    """Return True if a [DIRK] issue is OA/PMC/Unpaywall-ready or explicitly carries the `ready` label."""
     labels = {l["name"].lower() if isinstance(l, dict) else str(l).lower() for l in issue.get("labels", [])}
     if "ready" in labels:
         return True
@@ -445,7 +445,14 @@ def _issue_is_oa_ready(issue: dict[str, Any]) -> bool:
     body = (issue.get("body") or "").upper()
     if "PAYWALL" in title or "PUBLISHER-OA" in title or "FULL TEXT STATUS: NOT READY" in body or "**FULL TEXT STATUS:** NOT READY" in body:
         return False
-    if "PMC" in body or "— OA" in title or "- OA" in title or "FULL TEXT STATUS: READY" in body or "**FULL TEXT STATUS:** READY" in body:
+    if (
+        "PMC" in body
+        or "UNPAYWALL PDF:" in body
+        or "— OA" in title
+        or "- OA" in title
+        or "FULL TEXT STATUS: READY" in body
+        or "**FULL TEXT STATUS:** READY" in body
+    ):
         return True
     return False
 
@@ -526,10 +533,15 @@ def format_dirk_issue(
     if not authors:
         authors = "Unknown authors"
 
+    unpaywall_pdf_url = meta.get("unpaywall_pdf_url")
     if pmcid:
         access_tag = "OA"
         ft_status = f"READY — PMC full text confirmed ({pmcid}, https://www.ncbi.nlm.nih.gov/pmc/articles/{pmcid}/)"
         source = "PubMed / PMC"
+    elif unpaywall_pdf_url:
+        access_tag = "OA"
+        ft_status = f"READY — Unpaywall OA PDF verified (Unpaywall PDF: {unpaywall_pdf_url})"
+        source = "Unpaywall OA PDF"
     else:
         access_tag = "PAYWALLED"
         ft_status = "NOT READY — Not in PMC (paywalled or publisher-hosted). Dirk waits for the ready label or PDF in literature/paywalled_pdfs/."
@@ -590,6 +602,17 @@ Graude
     return issue_title, body, access_tag
 
 
+def _default_unpaywall_verified_pdf(doi: str) -> str | None:
+    """Resolve DOI via Unpaywall and verify the returned PDF URL serves `%PDF-` magic bytes."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from literature.fetcher import lookup_unpaywall_pdf_url, verify_pdf_url  # noqa: PLC0415
+
+    pdf_url = lookup_unpaywall_pdf_url(doi)
+    if pdf_url and verify_pdf_url(pdf_url):
+        return pdf_url
+    return None
+
+
 def queue_cited_pmids(
     pmids: list[str],
     repo_root: Path,
@@ -599,16 +622,19 @@ def queue_cited_pmids(
     dry_run: bool = False,
     issues: list[dict[str, Any]] | None = None,
     verifier: Any = None,
+    unpaywall_resolver: Any = None,
     sleep_seconds: float = 0.4,
     *,
     fetch: bool = True,
 ) -> dict[str, Any]:
-    """Deduplicate, PubMed-verify, and open [DIRK] issues for newly cited primary PMIDs."""
+    """Deduplicate, PubMed-verify, Unpaywall-check, and open [DIRK] issues for newly cited primary PMIDs."""
     dedup = dedup_pmids(pmids, repo_root=repo_root, issues=issues, fetch=fetch)
     if verifier is None:
         sys.path.insert(0, str(repo_root))
         from scripts.verify_paper import verify_pmid  # noqa: PLC0415
         verifier = verify_pmid
+    if unpaywall_resolver is None:
+        unpaywall_resolver = _default_unpaywall_verified_pdf
 
     created: list[dict[str, Any]] = []
     skipped_errors: list[dict[str, Any]] = []
@@ -623,7 +649,14 @@ def queue_cited_pmids(
         if not meta or meta.get("error"):
             skipped_errors.append({"pmid": pmid, "error": (meta or {}).get("error", "lookup failed")})
             continue
-        if oa_only and not meta.get("pmcid"):
+        if not meta.get("pmcid") and meta.get("doi"):
+            try:
+                upw_url = unpaywall_resolver(meta["doi"])
+            except Exception:
+                upw_url = None
+            if upw_url:
+                meta = {**meta, "unpaywall_pdf_url": upw_url}
+        if oa_only and not (meta.get("pmcid") or meta.get("unpaywall_pdf_url")):
             skipped_non_oa.append(pmid)
             continue
 
@@ -668,6 +701,176 @@ def queue_cited_pmids(
         "created": created,
         "skipped_non_oa": skipped_non_oa,
         "skipped_errors": skipped_errors,
+    }
+
+
+_ISSUE_DOI_RE = re.compile(r"\b(10\.\d{4,9}/[^\s<>\"')]+)", re.IGNORECASE)
+
+
+def _extract_doi_from_issue(issue: dict[str, Any]) -> str | None:
+    """Extract a DOI from a [DIRK] issue body if present."""
+    body = issue.get("body") or ""
+    m = _ISSUE_DOI_RE.search(body)
+    if not m:
+        return None
+    return m.group(1).rstrip(".,;:")
+
+
+def _fetch_dois_for_pmids(pmids: list[str]) -> dict[str, str]:
+    """Batch-resolve DOIs for bare PMIDs via PubMed esummary."""
+    import requests  # noqa: PLC0415
+
+    out: dict[str, str] = {}
+    for start in range(0, len(pmids), 200):
+        batch = pmids[start : start + 200]
+        try:
+            resp = requests.post(
+                "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi",
+                data={
+                    "db": "pubmed",
+                    "id": ",".join(batch),
+                    "retmode": "json",
+                    "email": "nf1-swarm@example.org",
+                    "tool": "nf1-swarm",
+                },
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                continue
+            result = resp.json().get("result") or {}
+            for pid in batch:
+                rec = result.get(pid)
+                if not isinstance(rec, dict):
+                    continue
+                for aid in rec.get("articleids") or []:
+                    if isinstance(aid, dict) and aid.get("idtype") == "doi" and aid.get("value"):
+                        out[pid] = str(aid["value"]).strip()
+                        break
+        except Exception:
+            continue
+    return out
+
+
+def _promote_title_to_oa(title: str) -> str:
+    """Rewrite a [DIRK] issue title's trailing Paywalled/Publisher-OA tag (or lack of tag) to `— OA`."""
+    cleaned = re.sub(
+        r"\s*[—–-]\s*(?:PAYWALLED|PAYWALL|PUBLISHER-OA|PDF-BLOCKED)\s*$",
+        "",
+        title.strip(),
+        flags=re.IGNORECASE,
+    )
+    if re.search(r"[—–-]\s*OA\s*$", cleaned, flags=re.IGNORECASE):
+        return cleaned
+    return f"{cleaned} — OA"
+
+
+def rescue_paywalled_issues(
+    repo_root: Path,
+    issues: list[dict[str, Any]],
+    *,
+    limit: int = 100,
+    apply: bool = False,
+    pace_seconds: float = 1.5,
+    unpaywall_lookup: Any = None,
+    pdf_verifier: Any = None,
+    doi_fetcher: Any = None,
+    fetch: bool = True,
+) -> dict[str, Any]:
+    """Scan open non-OA [DIRK] issues, verify Unpaywall `%PDF-` availability, and optionally promote to OA."""
+    sys.path.insert(0, str(repo_root))
+    from literature.fetcher import lookup_unpaywall_pdf_url, verify_pdf_url  # noqa: PLC0415
+
+    if unpaywall_lookup is None:
+        unpaywall_lookup = lookup_unpaywall_pdf_url
+    if pdf_verifier is None:
+        pdf_verifier = verify_pdf_url
+    if doi_fetcher is None:
+        doi_fetcher = _fetch_dois_for_pmids
+
+    claim_map, processed_set, _ = _collect_repo_pmid_state(repo_root, fetch=fetch)
+
+    candidates: list[tuple[dict[str, Any], str, str | None]] = []
+    for iss in sorted(issues, key=lambda x: int(x["number"])):
+        if (iss.get("state") or "OPEN").upper() != "OPEN":
+            continue
+        title = iss.get("title") or ""
+        if not title.upper().startswith("[DIRK]"):
+            continue
+        if _issue_is_oa_ready(iss):
+            continue
+        pmid = extract_pmid_from_issue(iss)
+        if not pmid or pmid in claim_map or pmid in processed_set:
+            continue
+        doi = _extract_doi_from_issue(iss)
+        candidates.append((iss, pmid, doi))
+        if len(candidates) >= limit:
+            break
+
+    missing_doi_pmids = [pmid for _iss, pmid, doi in candidates if not doi]
+    fetched_dois = doi_fetcher(missing_doi_pmids) if missing_doi_pmids else {}
+
+    rescued: list[dict[str, Any]] = []
+    skipped_no_doi = 0
+    skipped_not_oa = 0
+    skipped_non_pdf = 0
+
+    for iss, pmid, doi in candidates:
+        resolved_doi = doi or fetched_dois.get(pmid)
+        if not resolved_doi:
+            skipped_no_doi += 1
+            continue
+        pdf_url = unpaywall_lookup(resolved_doi)
+        if not pdf_url:
+            skipped_not_oa += 1
+            continue
+        if not pdf_verifier(pdf_url):
+            skipped_non_pdf += 1
+            continue
+
+        num = int(iss["number"])
+        new_title = _promote_title_to_oa(iss.get("title") or "")
+        entry = {
+            "issue_number": num,
+            "pmid": pmid,
+            "doi": resolved_doi,
+            "unpaywall_pdf_url": pdf_url,
+            "new_title": new_title,
+            "applied": False,
+        }
+        if apply:
+            subprocess.run(
+                ["gh", "issue", "edit", str(num), "--title", new_title, "--add-label", "ready"],
+                cwd=repo_root,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            comment = (
+                f"[Emily] STATUS: Verified Open Access PDF via Unpaywall (`%PDF-` confirmed).\n\n"
+                f"Unpaywall PDF: {pdf_url}\n\n"
+                f"Promoted issue to `OA` and added `ready` label for Dirk."
+            )
+            subprocess.run(
+                ["gh", "issue", "comment", str(num), "--body", comment],
+                cwd=repo_root,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            entry["applied"] = True
+            if pace_seconds > 0:
+                time.sleep(pace_seconds)
+        rescued.append(entry)
+
+    return {
+        "scanned": len(candidates),
+        "checked_with_doi": len(candidates) - skipped_no_doi,
+        "rescued_count": len(rescued),
+        "rescued": rescued,
+        "skipped_no_doi": skipped_no_doi,
+        "skipped_not_oa": skipped_not_oa,
+        "skipped_non_pdf": skipped_non_pdf,
+        "dry_run": not apply,
     }
 
 
@@ -914,6 +1117,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_log.add_argument("--log-file", type=Path, help="Local JSONL file path (used when --commit-push is not set).")
     p_log.add_argument("--commit-push", action="store_true", help="Append in an isolated Graude worktree and push to origin/main.")
 
+    p_rescue = sub.add_parser("rescue-paywalled", help="Scan open non-OA [DIRK] issues and promote Unpaywall-verified %PDF issues to OA.")
+    p_rescue.add_argument("--limit", type=int, default=100, help="Max non-OA issues to scan (default: 100).")
+    p_rescue.add_argument("--dry-run", action="store_true", help="Report rescuable issues without mutating GitHub (default).")
+    p_rescue.add_argument("--apply", action="store_true", help="Rename matching issues to OA, add ready label, and comment.")
+    p_rescue.add_argument("--pace-seconds", type=float, default=1.5, help="Pause between GitHub mutations under --apply (default: 1.5).")
+    p_rescue.add_argument("--issues-json", type=Path, help="Optional offline JSON dump of gh issue list.")
+    p_rescue.add_argument("--no-fetch", action="store_true", help="Skip git fetch origin main.")
+
     return parser
 
 
@@ -1010,6 +1221,21 @@ def main(argv: list[str] | None = None) -> int:
         else:
             target = ns.log_file or (repo_root / DEFAULT_RUN_LOG_REL)
             result = append_run_log(target, record)
+        print(json.dumps(result, indent=2))
+        return 0
+
+    if ns.command == "rescue-paywalled":
+        issues = fetch_github_issues(
+            repo_root, state="open", label="dirk", limit=1500, issues_json=ns.issues_json
+        )
+        result = rescue_paywalled_issues(
+            repo_root=repo_root,
+            issues=issues,
+            limit=ns.limit,
+            apply=ns.apply and not ns.dry_run,
+            pace_seconds=ns.pace_seconds,
+            fetch=not ns.no_fetch,
+        )
         print(json.dumps(result, indent=2))
         return 0
 

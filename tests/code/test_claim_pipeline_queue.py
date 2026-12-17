@@ -130,6 +130,7 @@ def test_queue_cited_dry_run_formats_without_at_tags_and_respects_caps(tmp_path)
         dry_run=True,
         issues=[],
         verifier=lambda p: fake_meta[p],
+        unpaywall_resolver=lambda doi: None,
         sleep_seconds=0,
     )
     assert len(res["duplicates"]) == 1
@@ -143,6 +144,7 @@ def test_queue_cited_dry_run_formats_without_at_tags_and_respects_caps(tmp_path)
         dry_run=True,
         issues=[],
         verifier=lambda p: fake_meta[p],
+        unpaywall_resolver=lambda doi: None,
         sleep_seconds=0,
     )
     assert [c["pmid"] for c in oa_res["created"]] == ["90000001"]
@@ -423,3 +425,158 @@ def test_git_repo_without_origin_and_nested_non_git_dir_fallback(tmp_path, capsy
     assert rc == 0
     cli_out = json.loads(capsys.readouterr().out)
     assert cli_out["new"] == ["34343434"]
+
+
+def test_issue_is_oa_ready_recognizes_unpaywall_pdf_body():
+    issue = {
+        "number": 500,
+        "state": "OPEN",
+        "title": "[DIRK] Read: MDPI NF1 study — PMID:90000010",
+        "body": "**Full text status:** READY — Unpaywall OA PDF verified (Unpaywall PDF: https://www.mdpi.com/example/pdf)",
+        "labels": [{"name": "dirk"}],
+    }
+    assert cpq._issue_is_oa_ready(issue) is True
+
+
+def test_queue_cited_promotes_verified_unpaywall_pdf_to_oa(tmp_path):
+    root = _make_fake_repo(tmp_path)
+    fake_meta = {
+        "90000009": {
+            "pmid": "90000009",
+            "title": "MDPI Gold OA NF1 study.",
+            "journal": "Cancers (Basel)",
+            "year": "2024",
+            "authors": ["Alpha A", "Beta B"],
+            "doi": "10.3390/cancers16010001",
+            "pmcid": None,
+        },
+        "90000010": {
+            "pmid": "90000010",
+            "title": "Blocked paywalled NF1 study.",
+            "journal": "Closed J",
+            "year": "2024",
+            "authors": ["Gamma G"],
+            "doi": "10.1000/closed",
+            "pmcid": None,
+        },
+    }
+
+    def fake_unpaywall(doi: str) -> str | None:
+        if doi == "10.3390/cancers16010001":
+            return "https://www.mdpi.com/2072-6694/16/1/1/pdf"
+        return None
+
+    res = cpq.queue_cited_pmids(
+        ["90000009", "90000010"],
+        repo_root=root,
+        source_issue=40,
+        oa_only=True,
+        dry_run=True,
+        issues=[],
+        verifier=lambda p: fake_meta[p],
+        unpaywall_resolver=fake_unpaywall,
+        sleep_seconds=0,
+    )
+    assert [c["pmid"] for c in res["created"]] == ["90000009"]
+    assert res["created"][0]["access"] == "OA"
+    assert "— OA" in res["created"][0]["title"]
+    assert res["skipped_non_oa"] == ["90000010"]
+
+    title, body, tag = cpq.format_dirk_issue(
+        {**fake_meta["90000009"], "unpaywall_pdf_url": "https://www.mdpi.com/2072-6694/16/1/1/pdf"},
+        source_issue=40,
+    )
+    assert tag == "OA"
+    assert "— OA" in title
+    assert "Unpaywall PDF: https://www.mdpi.com/2072-6694/16/1/1/pdf" in body
+    assert "@" not in title and "@" not in body
+
+
+def test_rescue_paywalled_dry_run_promotes_verified_pdf_without_mutating_github(tmp_path, monkeypatch):
+    root = _make_fake_repo(tmp_path)
+    issues = [
+        {
+            "number": 100,
+            "state": "OPEN",
+            "title": "[DIRK] Read: Already OA — PMID:81000001 — OA",
+            "body": "PMC111",
+            "labels": [{"name": "dirk"}],
+        },
+        {
+            "number": 101,
+            "state": "OPEN",
+            "title": "[DIRK] Read: Already processed — PMID:22222222 — PAYWALLED",
+            "body": "**DOI:** 10.3390/already",
+            "labels": [{"name": "dirk"}],
+        },
+        {
+            "number": 102,
+            "state": "OPEN",
+            "title": "[DIRK] Read: No DOI — PMID:81000002 — PAYWALLED",
+            "body": "**Full text status:** NOT READY",
+            "labels": [{"name": "dirk"}],
+        },
+        {
+            "number": 103,
+            "state": "OPEN",
+            "title": "[DIRK] Read: Not OA — PMID:81000003 — PAYWALLED",
+            "body": "**DOI:** 10.1000/closed",
+            "labels": [{"name": "dirk"}],
+        },
+        {
+            "number": 104,
+            "state": "OPEN",
+            "title": "[DIRK] Read: Blocked 403 — PMID:81000004 — PAYWALLED",
+            "body": "**DOI:** 10.1000/blocked403",
+            "labels": [{"name": "dirk"}],
+        },
+        {
+            "number": 105,
+            "state": "OPEN",
+            "title": "[DIRK] Read: MDPI Gold OA — PMID:81000005 — PAYWALLED",
+            "body": "**DOI:** 10.3390/cancers16010005",
+            "labels": [{"name": "dirk"}],
+        },
+    ]
+
+    def fake_unpaywall_lookup(doi: str) -> str | None:
+        return {
+            "10.1000/blocked403": "https://www.oncotarget.com/403/pdf",
+            "10.3390/cancers16010005": "https://www.mdpi.com/2072-6694/16/1/5/pdf",
+        }.get(doi)
+
+    def fake_pdf_verifier(url: str) -> bool:
+        return url.startswith("https://www.mdpi.com/")
+
+    real_run = cpq.subprocess.run
+
+    def fail_gh_subprocess(cmd, *args, **kwargs):
+        if cmd and cmd[0] == "gh":
+            raise AssertionError("dry-run must never invoke gh CLI mutations")
+        return real_run(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(cpq.subprocess, "run", fail_gh_subprocess)
+    report = cpq.rescue_paywalled_issues(
+        root,
+        issues,
+        limit=10,
+        apply=False,
+        pace_seconds=0,
+        fetch=False,
+        doi_fetcher=lambda pmids: {},
+        unpaywall_lookup=fake_unpaywall_lookup,
+        pdf_verifier=fake_pdf_verifier,
+    )
+    assert report["dry_run"] is True
+    assert report["scanned"] == 4
+    assert report["checked_with_doi"] == 3
+    assert report["rescued_count"] == 1
+    assert report["skipped_no_doi"] == 1
+    assert report["skipped_not_oa"] == 1
+    assert report["skipped_non_pdf"] == 1
+    rescued = report["rescued"][0]
+    assert rescued["issue_number"] == 105
+    assert rescued["pmid"] == "81000005"
+    assert rescued["new_title"] == "[DIRK] Read: MDPI Gold OA — PMID:81000005 — OA"
+    assert rescued["unpaywall_pdf_url"] == "https://www.mdpi.com/2072-6694/16/1/5/pdf"
+    assert rescued["applied"] is False

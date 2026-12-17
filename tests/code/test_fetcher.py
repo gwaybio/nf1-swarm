@@ -480,8 +480,195 @@ def test_fetch_marks_unavailable_when_pmc_xml_restricted(monkeypatch):
         raise AssertionError(f"Unexpected call: {url} {params}")
 
     monkeypatch.setattr(fetcher, "_get", fake_get)
+    monkeypatch.setattr(fetcher, "_fetch_europe_pmc_fulltext", lambda pmid, pmcid=None: None)
+    monkeypatch.setattr(fetcher, "_fetch_unpaywall_pdf", lambda doi: None)
     paper = fetcher.fetch("36684394")
     assert paper.doi == "10.1016/j.eclinm.2022.101818"
     assert paper.pmcid == "PMC9845795"
     assert paper.has_full_text is False
     assert paper.full_text_source == "unavailable"
+    assert paper.access_source == "unavailable"
+
+
+# ── Ordered fallback chain: local PDF -> PMC -> Europe PMC -> Unpaywall ──────
+
+
+def test_fetch_prefers_local_pdf_first(tmp_path, monkeypatch):
+    (tmp_path / "PMID36684394.pdf").write_bytes(b"%PDF-1.4\nfake")
+    fetcher = PaperFetcher(rate_limit=0, local_pdf_dir=tmp_path)
+
+    def fake_get(url, params=None, timeout=30):
+        if params and params.get("db") == "pubmed":
+            return SimpleNamespace(text=PUBMED_XML_WITH_REFERENCES)
+        raise AssertionError("Should not hit PMC/network when local PDF succeeds")
+
+    monkeypatch.setattr(fetcher, "_get", fake_get)
+    monkeypatch.setattr(_MOD, "_extract_pdf_text", lambda path: f"Extracted local text from {path.name}")
+    paper = fetcher.fetch("36684394")
+    assert paper.has_full_text is True
+    assert paper.full_text_source == "local_pdf"
+    assert paper.access_source == "local_pdf"
+    assert "PMID36684394.pdf" in paper.full_text
+
+
+def test_fetch_falls_back_to_europe_pmc_with_503_retry(monkeypatch):
+    fetcher = PaperFetcher(rate_limit=0, local_pdf_dir=Path("/nonexistent/dir"))
+    epmc_calls = []
+
+    def fake_get(url, params=None, timeout=30):
+        if params and params.get("db") == "pubmed":
+            return SimpleNamespace(text=PUBMED_XML_WITH_REFERENCES)
+        if params and params.get("db") == "pmc":
+            return SimpleNamespace(text=RESTRICTED_PMC_XML)
+        if url == PMC_OA_BASE:
+            return SimpleNamespace(text=OAI_PMH_ERROR_XML)
+        raise AssertionError(f"Unexpected _get call: {url} {params}")
+
+    def fake_requests_get(url, params=None, headers=None, timeout=30, **kwargs):
+        epmc_calls.append(url)
+        if len(epmc_calls) == 1:
+            return SimpleNamespace(status_code=503, text="Service Unavailable")
+        return SimpleNamespace(status_code=200, text=EFETCH_PMC_XML)
+
+    monkeypatch.setattr(fetcher, "_get", fake_get)
+    monkeypatch.setattr(_MOD.requests, "get", fake_requests_get)
+    monkeypatch.setattr(_MOD.time, "sleep", lambda _: None)
+    paper = fetcher.fetch("36684394")
+    assert len(epmc_calls) == 2
+    assert paper.has_full_text is True
+    assert paper.full_text_source == "europe_pmc_xml"
+    assert paper.access_source == "europe_pmc_xml"
+    assert LONG_BODY_SENTENCE in paper.full_text
+
+
+def test_verify_pdf_url_handles_chunked_pdf_and_rejects_403_html(monkeypatch):
+    class _FakeResp:
+        def __init__(self, status_code: int, chunks: list[bytes]):
+            self.status_code = status_code
+            self._chunks = chunks
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def iter_content(self, chunk_size=64):
+            yield from self._chunks
+
+        def close(self):
+            pass
+
+    # 1. Chunked 1-byte initial stream (like Frontiers) -> valid %PDF-
+    monkeypatch.setattr(
+        _MOD.requests,
+        "get",
+        lambda *a, **kw: _FakeResp(200, [b"%", b"P", b"D", b"F", b"-1.7\n"]),
+    )
+    assert _MOD.verify_pdf_url("https://www.frontiersin.org/example/pdf") is True
+
+    # 2. HTTP 403 challenge -> rejected cleanly
+    monkeypatch.setattr(
+        _MOD.requests,
+        "get",
+        lambda *a, **kw: _FakeResp(403, [b"<!DOCTYPE html><html>Forbidden</html>"]),
+    )
+    assert _MOD.verify_pdf_url("https://www.oncotarget.com/article/123/pdf") is False
+
+    # 3. HTTP 200 HTML landing page -> rejected cleanly
+    monkeypatch.setattr(
+        _MOD.requests,
+        "get",
+        lambda *a, **kw: _FakeResp(200, [b"<!DOCTYPE html><html>Paywall</html>"]),
+    )
+    assert _MOD.verify_pdf_url("https://publisher.example/article") is False
+
+
+def test_fetch_falls_back_to_unpaywall_pdf_and_cleans_temp_file(monkeypatch):
+    fetcher = PaperFetcher(rate_limit=0, local_pdf_dir=Path("/nonexistent/dir"))
+    seen_tmp_paths: list[Path] = []
+
+    def fake_get(url, params=None, timeout=30):
+        if params and params.get("db") == "pubmed":
+            return SimpleNamespace(text=PUBMED_XML_ELOCATION_DOI_FALLBACK)
+        raise AssertionError(f"Unexpected _get call: {url} {params}")
+
+    class _PdfResp:
+        status_code = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def iter_content(self, chunk_size=65536):
+            yield b"%PDF-1.4\n"
+            yield b"body bytes"
+
+        def close(self):
+            pass
+
+    def fake_requests_get(url, params=None, headers=None, timeout=30, stream=False, **kwargs):
+        if "unpaywall.org" in url:
+            return SimpleNamespace(
+                status_code=200,
+                json=lambda: {"is_oa": True, "best_oa_location": {"url_for_pdf": "https://oa.example/paper.pdf"}},
+            )
+        if url == "https://oa.example/paper.pdf":
+            return _PdfResp()
+        raise AssertionError(f"Unexpected requests.get: {url}")
+
+    def fake_extract(path: Path) -> str:
+        seen_tmp_paths.append(path)
+        assert path.is_file()
+        assert path.read_bytes().startswith(b"%PDF-1.4")
+        return "Full text extracted from Unpaywall PDF."
+
+    monkeypatch.setattr(fetcher, "_get", fake_get)
+    monkeypatch.setattr(fetcher, "_fetch_europe_pmc_fulltext", lambda pmid, pmcid=None: None)
+    monkeypatch.setattr(_MOD.requests, "get", fake_requests_get)
+    monkeypatch.setattr(_MOD, "_extract_pdf_text", fake_extract)
+
+    paper = fetcher.fetch("32187457")
+    assert paper.has_full_text is True
+    assert paper.full_text_source == "unpaywall_pdf"
+    assert paper.access_source == "unpaywall_pdf"
+    assert "Unpaywall PDF" in paper.full_text
+    assert len(seen_tmp_paths) == 1
+    assert not seen_tmp_paths[0].exists()
+
+
+def test_fetch_unpaywall_pdf_rejects_403_and_html_cleanly(monkeypatch):
+    fetcher = PaperFetcher(rate_limit=0, local_pdf_dir=Path("/nonexistent/dir"))
+
+    class _BlockedResp:
+        def __init__(self, status_code: int, payload: bytes):
+            self.status_code = status_code
+            self._payload = payload
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def iter_content(self, chunk_size=65536):
+            yield self._payload
+
+        def close(self):
+            pass
+
+    for status, body in ((403, b"<!DOCTYPE html>"), (200, b"<html>not a pdf</html>")):
+        def _make_get(s=status, b=body):
+            def _get(url, **kw):
+                if "unpaywall.org" in url:
+                    return SimpleNamespace(
+                        status_code=200,
+                        json=lambda: {"is_oa": True, "best_oa_location": {"url_for_pdf": "https://blocked.example/p.pdf"}},
+                    )
+                return _BlockedResp(s, b)
+            return _get
+
+        monkeypatch.setattr(_MOD.requests, "get", _make_get())
+        assert fetcher._fetch_unpaywall_pdf("10.1000/blocked") is None
