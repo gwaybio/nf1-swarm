@@ -11,7 +11,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:790239",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0022",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "In NF1-deficient human U87-MG glioblastoma cells, a 30-minute Y100 exposure followed by drug washout reduces cell viability at 72 hours to a similar extent as sustained 72-hour Y100 treatment, indicating rapid or irreversible target engagement.",
@@ -32,5 +58,8 @@
   "organism": "human",
   "cell_line": "U87-MG",
   "assay": "AlamarBlue cell viability/growth washout assay (0.039-20 uM Y100)",
-  "notes": "Full text read from PMC5882303 (Oncotarget 2018 Mar 23;9(22):15860-15875; source_date 2018-03-23 from PubMed PubDate; epubdate 2017-07-18; DOI:10.18632/oncotarget.19335). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:29662612. Results & Figure 2B."
+  "notes": "Full text read from PMC5882303 (Oncotarget 2018 Mar 23;9(22):15860-15875; source_date 2018-03-23 from PubMed PubDate; epubdate 2017-07-18; DOI:10.18632/oncotarget.19335). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:29662612. Results & Figure 2B. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — washout kinetics comparison showing 30-min Y100 exposure + washout yields comparable 72-h viability reduction to sustained 72-h exposure in U87-MG; exposure-kinetics comparisons have no predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): Drug PUBCHEM.COMPOUND:790239 (Y100), Disease MONDO:0018177 (glioblastoma), CellLine CVCL_0022 (U-87MG ATCC), Gene NCBIGene:4763 (NF1, HGNC:7765). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0022 (U-87MG ATCC), assay_id=OBI:0003583 (cell viability assay), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for PUBCHEM.COMPOUND:790239 -> MONDO:0018177. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; PubChem REST API; Cellosaurus API; NCBI Taxonomy; EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO loaded 2026-12-16); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0022",
+  "assay_id": "OBI:0003583"
 }

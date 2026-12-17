@@ -11,7 +11,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:790239",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91658",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:54674134",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8737",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:11035",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0022",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +62,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "In NF1-deficient human U87-MG glioblastoma cells, Y100-induced cell death is caspase-independent and necroptosis-independent: although necrostatin-1 abrogates Y100 cytotoxicity, neither siRNA knockdown of RIPK1 nor RIPK3 inhibition with GSK'872 prevents Y100-mediated cell death.",
@@ -32,5 +78,8 @@
   "organism": "human",
   "cell_line": "U87-MG",
   "assay": "AlamarBlue cell viability assay with Q-VD-OPh, necrostatin-1, RIPK1 siRNA, and GSK'872",
-  "notes": "Full text read from PMC5882303 (Oncotarget 2018 Mar 23;9(22):15860-15875; source_date 2018-03-23 from PubMed PubDate; epubdate 2017-07-18; DOI:10.18632/oncotarget.19335). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:29662612. Results & Supplementary Figure 1A-1C."
+  "notes": "Full text read from PMC5882303 (Oncotarget 2018 Mar 23;9(22):15860-15875; source_date 2018-03-23 from PubMed PubDate; epubdate 2017-07-18; DOI:10.18632/oncotarget.19335). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:29662612. Results & Supplementary Figure 1A-1C. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — multi-perturbation mechanistic epistasis finding showing Y100-induced U87-MG cell death is caspase-independent and necroptosis-independent despite necrostatin-1 rescue, as RIPK1 siRNA and RIPK3 inhibitor GSK'872 fail to rescue; no Biolink predicate in edge_constraints.yaml v2.2 captures multi-agent pathway epistasis). Entities (HAS_OBJECT): Drug PUBCHEM.COMPOUND:790239 (Y100), Drug CHEBI:91658 (necrostatin-1), Drug PUBCHEM.COMPOUND:54674134 (GSK872 / GSK'872), Gene NCBIGene:8737 (RIPK1, HGNC:10019), Gene NCBIGene:11035 (RIPK3, HGNC:10021), Gene NCBIGene:4763 (NF1, HGNC:7765), Disease MONDO:0018177 (glioblastoma), CellLine CVCL_0022 (U-87MG ATCC). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0022 (U-87MG ATCC), assay_id=OBI:0003583 (cell viability assay), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for PUBCHEM.COMPOUND:790239 -> MONDO:0018177. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; PubChem REST API; Cellosaurus API; NCBI Taxonomy; EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO loaded 2026-12-16); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0022",
+  "assay_id": "OBI:0003583"
 }

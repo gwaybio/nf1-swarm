@@ -11,7 +11,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:790239",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q96EY1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0022",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "In NF1-deficient human U87-MG glioblastoma cells, Y100 induces rapid transient mitochondrial network depolarization (30 minutes to 2 hours) followed at 8 to 24 hours by polarized mitochondrial puncta ('hotspots') accompanied by reduced levels of the mitochondrial chaperone Tid1.",
@@ -32,5 +63,7 @@
   "organism": "human",
   "cell_line": "U87-MG",
   "assay": "Mitotracker Red CMXRos, JC-1, Tom20, and anti-Tid1 immunofluorescence microscopy (30 min-24 h)",
-  "notes": "Full text read from PMC5882303 (Oncotarget 2018 Mar 23;9(22):15860-15875; source_date 2018-03-23 from PubMed PubDate; epubdate 2017-07-18; DOI:10.18632/oncotarget.19335). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:29662612. Results & Figure 3A-3B, Supplementary Figure 3."
+  "notes": "Full text read from PMC5882303 (Oncotarget 2018 Mar 23;9(22):15860-15875; source_date 2018-03-23 from PubMed PubDate; epubdate 2017-07-18; DOI:10.18632/oncotarget.19335). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:29662612. Results & Figure 3A-3B, Supplementary Figure 3. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — biphasic mitochondrial membrane potential dynamics [transient depolarization at 30 min-2 h followed by polarized hotspots at 8-24 h] accompanied by reduced Tid1 [DNAJA3] protein levels in U87-MG; no Biolink predicate in edge_constraints.yaml v2.2 captures biphasic organelle polarization and protein abundance). Entities (HAS_OBJECT): Drug PUBCHEM.COMPOUND:790239 (Y100), Protein UniProtKB:Q96EY1 (DNAJA3 / Tid1), Gene NCBIGene:4763 (NF1, HGNC:7765), Disease MONDO:0018177 (glioblastoma), CellLine CVCL_0022 (U-87MG ATCC). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0022 (U-87MG ATCC), assay_id left null (Mitotracker Red CMXRos, JC-1, Tom20, and anti-Tid1 immunofluorescence microscopy), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for PUBCHEM.COMPOUND:790239 -> UniProtKB:Q96EY1. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; PubChem REST API; Cellosaurus API; NCBI Taxonomy; EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO loaded 2026-12-16); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0022"
 }
