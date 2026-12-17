@@ -8,7 +8,43 @@
   "source_date": "2019-08-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42345",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62753",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P05787",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3856",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "212a916b",
@@ -32,5 +73,7 @@
   "cell_line": "HEK293 NF1 null",
   "assay": "dose-response rapamycin treatment and Western blot for KRT8, alpha-tubulin, pS6, and total S6",
   "source_quote": "This inhibition appears to be Ras-independent; as when we block Ras signaling with pharmacological inhibitors including selumetinib (an MEK inhibitor) and rapamycin (an mTOR inhibitor) KRT8 expression does not change (Figure 4). p-ERK/ERK ratios were also evaluated in response to selumetinib and pS6/S6 ratios in response to rapamycin to show drug efficacy; both ratios dramatically decrease with treatment indicating that the drugs are effectively blocking Ras signaling but not altering KRT8 expression (Figure 4).",
-  "notes": "Full text from PMC6770187 XML. PubMed XML erratum check: no ErratumIn on PMID:31466283. Section 3.3, Fig. 4: N >= 3 independent experiments; KRT8 normalized to alpha-tubulin showed no statistically significant change across rapamycin dose response while pS6/S6 ratios decreased (Fig. 4 legend notes rapamycin is toxic at doses >100 nM). Split from selumetinib treatment sharing the verbatim quote."
+  "notes": "Full text from PMC6770187 XML. PubMed XML erratum check: no ErratumIn on PMID:31466283. Section 3.3, Fig. 4: N >= 3 independent experiments; KRT8 normalized to alpha-tubulin showed no statistically significant change across rapamycin dose response while pS6/S6 ratios decreased (Fig. 4 legend notes rapamycin is toxic at doses >100 nM). Split from selumetinib treatment sharing the verbatim quote. | Grounded by Otto (2026-12-17): claim-only (semantic_triple=null per DESIGN.md A7 \u2014 primary finding is that KRT8 protein expression is unaltered by rapamycin despite pS6/S6 reduction, demonstrating mTOR-independent KRT8 regulation; no Biolink predicate in edge_constraints.yaml v2.2 cleanly encodes unaltered protein abundance / pathway independence). Entities (HAS_OBJECT): CHEBI:9168 (sirolimus/rapamycin), GO:0031929 (TOR signaling), UniProtKB:P42345 (MTOR_HUMAN), UniProtKB:P62753 (RS6_HUMAN RPS6), UniProtKB:P05787 (K2C8_HUMAN KRT8), NCBIGene:3856 (KRT8), NCBIGene:4763 (NF1 knockout background). Context: organism_id=NCBITaxon:9606, cell_line_id=null (in-house CRISPR NF1-null derivative of parental HEK293 [CVCL_0045]; CVCL_D9L6 is an unrelated Ubigene line), assay_id=null (dose-response drug treatment + Western blot), ECO:0000178 verified. RTX-KG2c PloverDB: CHEBI:9168 -> GO:0031929 (0 edges); CHEBI:9168 -> UniProtKB:P42345 (6 edges: biolink:affects, biolink:interacts_with); CHEBI:9168 -> NCBIGene:2475 (6 edges). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2), HGNC REST API, UniProt REST API, EBI OLS4 (GO, OBI, ECO), Cellosaurus API, NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-17), RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": null
 }

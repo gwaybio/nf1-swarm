@@ -8,7 +8,33 @@
   "source_date": "2019-08-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P32121",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:409",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "2d7e603b",
@@ -33,5 +64,7 @@
   "construct": "3\u2019 TEV-StrepII-6xHis-tagged murine Nf1 cDNA (NM_010897.2)",
   "assay": "Strep-tag affinity purification and LC-MS/MS",
   "source_quote": "Our data indicates that neurofibromin binds B-arrestin-2, suggesting this may be a direct modulation.",
-  "notes": "Full text from PMC6770187 XML. PubMed XML erratum check: no ErratumIn on PMID:31466283. Table 1 (beta-arrestin-2, UniProt P32121) and Section 4 Discussion para 2. Identified by AP-MS in NF1-null HEK293 cells; independent validation not yet performed."
+  "notes": "Full text from PMC6770187 XML. PubMed XML erratum check: no ErratumIn on PMID:31466283. Table 1 (beta-arrestin-2, UniProt P32121) and Section 4 Discussion para 2. Identified by AP-MS in NF1-null HEK293 cells; independent validation not yet performed. | Grounded by Otto (2026-12-17): claim-only (semantic_triple=null per DESIGN.md A7 \u2014 protein-protein binding without enzymatic activation/inhibition; edge_constraints.yaml v2.2 has no protein-protein physical interaction predicate and TARGETS requires Drug subject). Entities (HAS_OBJECT): NCBIGene:18015 (murine Nf1), UniProtKB:Q04690 (NF1_MOUSE), NCBIGene:4763 (human NF1 background), UniProtKB:P32121 (ARRB2_HUMAN), NCBIGene:409 (ARRB2). Context: organism_id=NCBITaxon:9606, cell_line_id=null (in-house CRISPR NF1-null derivative of parental HEK293 [CVCL_0045]; CVCL_D9L6 is an unrelated Ubigene line), assay_id=null (composite Strep-tag AP + LC-MS/MS), ECO:0000178 verified. RTX-KG2c PloverDB: UniProtKB:P21359 -> UniProtKB:P32121 (0 edges); NCBIGene:4763 -> NCBIGene:409 (0 edges). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2), HGNC REST API, UniProt REST API, EBI OLS4 (GO, OBI, ECO), Cellosaurus API, NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-17), RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": null
 }
