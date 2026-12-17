@@ -14,8 +14,25 @@
   "source_date": "2018-10-02",
   "source_quote": "Tibial diaphyseal narrowing was observed in 15.4% (2/13) of NF1 minipigs that underwent X-ray analysis (Table 1, Supplementary Figure 5).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:100526136",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008156",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1 (Sus scrofa)",
+    "subject_id": "NCBIGene:100526136",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased diameter of tibia",
+    "object_id": "MP:0008156"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -37,5 +59,7 @@
     "text": "R1947*",
     "reference_sequence": "not stated"
   },
-  "notes": "Full text read from PMC6168575 XML (Commun Biol 2018;1:158; epub 2018-10-02; PMID:30302402; DOI:10.1038/s42003-018-0163-y). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 6, Table 1, & Supplementary Figure 5B-E (bilateral tibial diaphysis narrowing in prepubescent F0 animals 1728 [5.3 mo] and 1734 [3.7 mo])."
+  "notes": "Full text read from PMC6168575 XML (Commun Biol 2018;1:158; epub 2018-10-02; PMID:30302402; DOI:10.1038/s42003-018-0163-y). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 6, Table 1, & Supplementary Figure 5B-E (bilateral tibial diaphysis narrowing in prepubescent F0 animals 1728 [5.3 mo] and 1734 [3.7 mo]). | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:100526136 (Sus scrofa NF1, Gene, HAS_SUBJECT) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MP:0008156 (decreased diameter of tibia, exact mammalian phenotype match for tibial diaphyseal narrowing in 2/13 [15.4%] NF1 R1947*/+ minipigs, Phenotype, HAS_OBJECT); domain/range verified against edge_constraints.yaml v2.2 (Gene -> Phenotype). Variant: variant_normalizer.py refuses 'R1947*' (reference_sequence 'not stated'; left unnormalized). Context: organism_id=NCBITaxon:9823 (Sus scrofa), tissue_id=UBERON:0000979 (tibia), assay_id left null (no OBI assay term for plain X-ray radiography; OBI:0001085 is an instrument), genotype_id null (porcine allele), evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py. RTX-KG2c check: 0 edges for NCBIGene:100526136 -> MP:0008156 and mouse NCBIGene:18015 -> MP:0008156. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, ChEBI 258, OBI 2026-11-03, UBERON & ECO); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5).",
+  "organism_id": "NCBITaxon:9823",
+  "tissue_id": "UBERON:0000979"
 }

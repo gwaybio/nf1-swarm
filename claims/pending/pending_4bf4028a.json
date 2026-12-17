@@ -14,8 +14,30 @@
   "source_date": "2018-10-02",
   "source_quote": "One of seven NF1 minipigs imaged by MRI for OPG development exhibited a mass involving the optic chiasm that extended ventrally into the surrounding tissue (Fig. 3a, b, Table 1). Histopathology of this lesion revealed hypercellularity, microglial infiltration, and a low Ki67 proliferative index, similar to OPGs reported in NF1 patients and genetically engineered mouse models (Fig. 3c–k)21,42,44–47.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:100526136",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:102164100",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1 (Sus scrofa)",
+    "subject_id": "NCBIGene:100526136",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "optic pathway glioma",
+    "object_id": "MONDO:0016167"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -37,5 +64,7 @@
     "text": "R1947*",
     "reference_sequence": "not stated"
   },
-  "notes": "Full text read from PMC6168575 XML (Commun Biol 2018;1:158; epub 2018-10-02; PMID:30302402; DOI:10.1038/s42003-018-0163-y). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 4, Fig. 3a-k, & Table 1 (observed in 9.0-month-old F1 female #1228; microglial infiltration confirmed by Iba1 IHC in Fig. 3f)."
+  "notes": "Full text read from PMC6168575 XML (Commun Biol 2018;1:158; epub 2018-10-02; PMID:30302402; DOI:10.1038/s42003-018-0163-y). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 4, Fig. 3a-k, & Table 1 (observed in 9.0-month-old F1 female #1228; microglial infiltration confirmed by Iba1 IHC in Fig. 3f). | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:100526136 (Sus scrofa NF1, Gene, HAS_SUBJECT) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0016167 (optic pathway glioma, Disease, HAS_OBJECT); domain/range verified against edge_constraints.yaml v2.2 (Gene -> Disease; 1/7 NF1 R1947*/+ minipigs with optic chiasm mass resembling human OPG). Additional entity (HAS_OBJECT): NCBIGene:102164100 (Sus scrofa MKI67). Variant: variant_normalizer.py refuses 'R1947*' (reference_sequence 'not stated'; left unnormalized). Context: organism_id=NCBITaxon:9823 (Sus scrofa), tissue_id=UBERON:0000959 (optic chiasma), assay_id left null (composite OBI:0002985 MRI + OBI:0001986 immunohistochemistry), genotype_id null (porcine allele), evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py. RTX-KG2c check: 0 edges for NCBIGene:100526136 -> MONDO:0016167; human ortholog NCBIGene:4763 -> MONDO:0016167 has 3 biolink:gene_associated_with_condition edges (PMID:30302402 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, ChEBI 258, OBI 2026-11-03, UBERON & ECO); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5).",
+  "organism_id": "NCBITaxon:9823",
+  "tissue_id": "UBERON:0000959"
 }

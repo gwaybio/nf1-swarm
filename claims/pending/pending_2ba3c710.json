@@ -14,8 +14,25 @@
   "source_date": "2018-10-02",
   "source_quote": "Superficial tumors resembling neurofibromas were noted in 40% (2/5) of the NF1 F0 animals and 37.5% (3/8) of the NF1 F1 minipigs by 4 months of age (Table 1). Tumors were discrete and ranged in number from one to six per animal and in size from 1.8 to 6.0 centimeters in diameter (Fig. 2a–c).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:100526136",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1 (Sus scrofa)",
+    "subject_id": "NCBIGene:100526136",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cutaneous neurofibroma",
+    "object_id": "UMLS:C0346057"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +58,7 @@
     "text": "R1947*",
     "reference_sequence": "not stated"
   },
-  "notes": "Full text read from PMC6168575 XML (Commun Biol 2018;1:158; epub 2018-10-02; PMID:30302402; DOI:10.1038/s42003-018-0163-y). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 3, Table 1, & Fig. 2a-c (5/13 imaged NF1 minipigs total: F0 animals 1729 and 1735, F1 animals 1229, 1232, and 1359; predilection for axillary/armpit region, shoulder, flank)."
+  "notes": "Full text read from PMC6168575 XML (Commun Biol 2018;1:158; epub 2018-10-02; PMID:30302402; DOI:10.1038/s42003-018-0163-y). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 3, Table 1, & Fig. 2a-c (5/13 imaged NF1 minipigs total: F0 animals 1729 and 1735, F1 animals 1229, 1232, and 1359; predilection for axillary/armpit region, shoulder, flank). | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:100526136 (Sus scrofa NF1, Gene, HAS_SUBJECT) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] UMLS:C0346057 (Cutaneous neurofibroma, Disease, HAS_OBJECT; UMLS fallback per node_schemas.yaml v2.1 because cutaneous neurofibroma is absent from MONDO); domain/range verified against edge_constraints.yaml v2.2 (Gene -> Disease). Variant: variant_normalizer.py refuses 'R1947*' (reference_sequence 'not stated'; left unnormalized). Context: organism_id=NCBITaxon:9823 (Sus scrofa), tissue_id=UBERON:0002097 (skin of body), genotype_id null (porcine allele), evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py. RTX-KG2c check: 0 edges for NCBIGene:100526136 -> UMLS:C0346057; human ortholog NCBIGene:4763 -> UMLS:C0346057 has 1 biolink:affects edge (and NCBIGene:4763 -> MONDO:0016755 neurofibroma has 31 edges; PMID:30302402 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, ChEBI 258, OBI 2026-11-03, UBERON & ECO); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5).",
+  "organism_id": "NCBITaxon:9823",
+  "tissue_id": "UBERON:0002097"
 }
