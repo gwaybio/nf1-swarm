@@ -9,7 +9,58 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000256",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001328",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000708",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +69,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,5 +86,6 @@
   "organism": "human",
   "assay": "clinical phenotype questionnaire and NF1 molecular confirmation",
   "source_quote": "No minor feature | 73 (35.3) | 20 (31.7) | 53 (36.8) Tumors | 34 (16.4) | 9 (14.3) | 25 (17.4) Scoliosis | 31 (15) | 4 (6.3) | 27 (18.8) Macroencephaly | 60 (29) | 26 (41.3) | 34 (23.6) Short stature | 14 (6.8) | 6 (9.5) | 8 (5.6) Learning disability | 26 (12.6) | 8 (12.7) | 18 (12.5) Special education | 3 (1.4) | 0 (0) | 3 (2.1) Mental retardation | 18 (8.7) | 7 (11.1) | 11 (7.6) Speaking problems | 7 (3.4) | 5 (7.9) | 2 (1.4) Behavior problems | 5 (2.4) | 2 (3.2) | 3 (2.1) Epilepsy | 9 (4.3) | 3 (4.8) | 6 (4.2)",
-  "notes": "Full text read from PMC4694136 XML. Table 4 (Mutated patients clinical data; columns: Total n=207, Under 12 year n=63, Over 12 year n=144). Table 4 also lists Tumors 34 (16.4%), Special education 3 (1.4%), and Other 40 (19.3%). Note Table 4 reports Epilepsy 9 (4.3%) whereas Table 5 lists Epilepsy 10 (5.6%) in the intragenic group."
+  "notes": "Full text read from PMC4694136 XML. Table 4 (Mutated patients clinical data; columns: Total n=207, Under 12 year n=63, Over 12 year n=144). Table 4 also lists Tumors 34 (16.4%), Special education 3 (1.4%), and Other 40 (19.3%). Note Table 4 reports Epilepsy 9 (4.3%) whereas Table 5 lists Epilepsy 10 (5.6%) in the intragenic group. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — multi-phenotype minor and neurodevelopmental feature frequency profile across 207 NF1-mutation-positive patients). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1, HGNC:7765), HP:0000256 (Macrocephaly; standard HPO term corresponding to Table 4 'macroencephaly'), HP:0002650 (Scoliosis; retained as HPO Phenotype), HP:0001328 (Specific learning disability; retained as HPO Phenotype), HP:0001249 (Intellectual disability; HPO synonym 'Mental retardation', retained as HPO Phenotype), HP:0004322 (Short stature), MONDO:0005027 (epilepsy), HP:0002167 (Abnormal speech pattern; HPO synonym 'Abnormal speech'), HP:0000708 (Atypical behavior; exact HPO synonym 'Behavioral problems'). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite clinical questionnaire and molecular confirmation), ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> HP:0000256 (2 edges), HP:0001249 (5 edges, 41 PMIDs), HP:0004322 (2 edges), MONDO:0005027 (4 edges, 49 PMIDs), HP:0002167 (1 edge), HP:0000708 (8 edges, 63 PMIDs); PMID:26740943 not cited. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, CL 2026-11-13, UBERON & ECO loaded 2026-12-16); HGNC REST API; NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606"
 }
