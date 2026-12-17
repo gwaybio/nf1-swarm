@@ -8,23 +8,46 @@
   "source_date": "1998-04-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis, familial spinal",
+    "object_id": "MONDO:0008078"
+  },
   "bel_notation": null,
-  "notes": "Full text unavailable, extracted from abstract. PMC1377042 is PDF-only (publisher does not allow XML full-text download) and the PMC PDF download endpoint is gated by a proof-of-work challenge; PaperFetcher returned full_text_source='unavailable'. Erratum check: no ErratumIn on PMID:9529361.",
+  "notes": "Full text unavailable, extracted from abstract. PMC1377042 is PDF-only (publisher does not allow XML full-text download) and the PMC PDF download endpoint is gated by a proof-of-work challenge; PaperFetcher returned full_text_source='unavailable'. Erratum check: no ErratumIn on PMID:9529361. | Grounded by Otto (2026-12-16): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition; Gene -> Disease per edge_constraints.yaml v2.2) MONDO:0008078 (neurofibromatosis, familial spinal; xrefs OMIM:162210, DOID:0070482), capturing cosegregation of the SNF phenotype with markers within and flanking the NF1 locus in the three-generation family. Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 verified. RTX-KG2c check (kg2cploverdb.transltr.io): NCBIGene:4763 -> MONDO:0008078 has 0 direct edges; via xref OMIM:162210, NCBIGene:4763 -> OMIM:162210 has 3 edges including biolink:gene_associated_with_condition (n_sources=2, PMID:11704931) and biolink:causes (n_sources=2, PMID:11704931); PMID:9529361 not cited. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, ECO 2026-12-15); HGNC REST API (HGNC:7765, accessed 2026-12-16); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "In a three-generation family with five members affected by familial spinal neurofibromatosis (SNF), genetic analysis using markers within and flanking the NF1 gene demonstrated cosegregation of the SNF phenotype with the NF1 locus.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
