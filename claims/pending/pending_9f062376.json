@@ -9,11 +9,38 @@
   "source_date": "2012-11-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y69",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P60484",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "rapamycin",
+    "subject_id": "CHEBI:9168",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -21,14 +48,19 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type_id": null,
   "tissue_id": null,
   "genotype_id": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000891",
   "variant": null,
   "construct": null,
   "claim_text": "Rapamycin inhibits proliferation of human MPNST cell lines (n = 5) in a dose-dependent manner with an IC50 around 10 nM (highest sensitivity in PTEN-negative NFS-1 cells at <10 nM), compared to an IC50 >100 nM in human dermal fibroblasts.",
@@ -43,5 +75,5 @@
   "tissue": null,
   "genotype": null,
   "assay": "CellTiter 96 AQueous One Solution Cell Proliferation Assay",
-  "notes": "4-day treatment across 5 MPNST cell lines and dermal fibroblasts, quadruplicate, repeated at least 3 times."
+  "notes": "4-day treatment across 5 MPNST cell lines and dermal fibroblasts, quadruplicate, repeated at least 3 times. Preclinical cell-line anti-proliferative efficacy grounded to CHEBI:9168 BENEFICIAL_IN_MODELS_OF MONDO:0017827; NFS-1 grounded to CVCL_1Y69. RTX-KG2 check: 0 direct edges for CHEBI:9168 -> MONDO:0017827. Ontology grounding (2026-12-16): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), local bmt 4.4.4, OLS4 (CL/OBI/UBERON), Cellosaurus API, RTX-KG2 (kg2cploverdb.transltr.io)."
 }
