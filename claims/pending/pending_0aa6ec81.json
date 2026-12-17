@@ -13,9 +13,26 @@
   "source_date": "2017-11-02",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "dedifferentiated liposarcoma",
+    "object_id": "MONDO:0020563"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020563",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,11 +42,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Affymetrix SNP 6.0 copy-number array analyzed with ABSOLUTE and GISTIC 2.0",
-  "notes": "Full text read from PMC5693358 XML (NIHMS912614; Cell 2017 Nov 2;171(4):950-965.e28; DOI:10.1016/j.cell.2017.10.014). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:29100075. Results and Discussion ('DDLPS: Integrated analyses suggest novel prognostic subsets', n=50 DDLPS, Figure 4A shows focal 17q11.2 NF1 deletion peak passing GISTIC 2.0 FDR < 0.25). STAR Methods ('Focal amplification & shallow & deep deletion') reports that GISTIC 2.0 deep (-2), shallow (-1), and other copy-number calls for NF1 significantly correlated with manually curated ABSOLUTE homozygous deletion, heterozygous deletion, and other copy-number calls (chi-squared p < 0.0001)."
+  "assay_id": "OBI:0000537",
+  "notes": "Full text read from PMC5693358 XML (NIHMS912614; Cell 2017 Nov 2;171(4):950-965.e28; DOI:10.1016/j.cell.2017.10.014). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:29100075. Results and Discussion ('DDLPS: Integrated analyses suggest novel prognostic subsets', n=50 DDLPS, Figure 4A shows focal 17q11.2 NF1 deletion peak passing GISTIC 2.0 FDR < 0.25). STAR Methods ('Focal amplification & shallow & deep deletion') reports that GISTIC 2.0 deep (-2), shallow (-1), and other copy-number calls for NF1 significantly correlated with manually curated ABSOLUTE homozygous deletion, heterozygous deletion, and other copy-number calls (chi-squared p < 0.0001). | Grounded by Otto (2026-12-17): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0020563 (dedifferentiated liposarcoma) — recurrent somatic NF1 copy-number deletions (6% deep, 22% shallow) across 50 TCGA DDLPS tumors. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000537 (copy number variation profiling assay), ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0020563 has 2 direct biolink:gene_associated_with_condition edges (infores:diseases [20 PMIDs] and infores:disgenet [1 PMID: PMID:20601955]; 21 unique PMIDs total; PMID:29100075 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-12-15); HGNC REST API; NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query)."
 }
