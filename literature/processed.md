@@ -744,3 +744,4 @@
 | Martin S, Nelson Schmitt S, Wolters PL et al. (2015) Pain Med | 25377441 | 7 | 2026-12-17 | pending_25477d0d, pending_c64988fe, pending_d80a1a20, pending_42c5fef8, pending_a8b8c1e2, pending_620f3749, pending_218e9a52 |
 | Lenarduzzi 2013 (PLoS One — miR-193b enhances HNSCC progression via NF1 downregulation) | 23335975 | 9 | 2026-12-17 | pending_160446f3, pending_a99d0ef7, pending_c67e9bb8, pending_cfb5c8f3, pending_8cd6426b, pending_8e49e621, pending_b6b7b9bc, pending_7a6a5d13, pending_56f5d707 |
 | Ranzani M, Alifrangis C, Perna D et al. (2015) Pigment Cell Melanoma Res | 25243813 | 5 | 2026-12-17 | pending_9d374e01, pending_3c7a5e1f, pending_28c8b647, pending_e24f3610, pending_5836856f |
+| Shain AH, Garrido M, Botton T et al. (2015) Nat Genet | 26343386 | 3 | 2026-12-17 | pending_5ccfe806, pending_15b2dd4a, pending_e3f9a13b |
