@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72317",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02101736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "558569a0",
@@ -30,5 +56,7 @@
   "source_quote": "The median change in tumor volume was −15.7% (range, +2.8% to −38.0%).",
   "organism": "human",
   "assay": "volumetric MRI",
-  "notes": "INTERNAL PAPER DISCREPANCY: Abstract reports '15.2% (range, +2.2% to -36.9%)', whereas Results reports '-15.7% (range, +2.8% to -38.0%)'. Quoted Results section; flagged for Archie/Rey verification."
+  "notes": "INTERNAL PAPER DISCREPANCY: Abstract reports '15.2% (range, +2.2% to -36.9%)', whereas Results reports '-15.7% (range, +2.8% to -38.0%)'. Quoted Results section; flagged for Archie/Rey verification. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7; measured clinical MRI tumor volume change endpoint). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0002985 (MRI assay). RTX-KG2c: 0 edges for CHEBI:72317 -> MONDO:0003304; 1 edge for CHEBI:72317 -> MONDO:0018975 (biolink:in_clinical_trials_for, 2 sources). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, UBERON, ECO), Cellosaurus API, NCBI Taxonomy, UniProtKB (Swiss-Prot), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

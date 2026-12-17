@@ -7,9 +7,46 @@
   "source_date": "2021-01-13",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "cabozantinib",
+    "subject_id": "CHEBI:72317",
+    "predicate": "INHIBITS",
+    "object": "AXL (Mus musculus)",
+    "object_id": "UniProtKB:Q00993"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72317",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q00993",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:26362",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q61592",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:14456",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "33e9003d",
@@ -31,5 +73,7 @@
   "organism": "mouse",
   "cell_type": "embryonic fibroblast",
   "assay": "manual cell counting proliferation assay and western blot",
-  "notes": "Split by cell context from multi-context sentence (primary murine embryonic fibroblasts, Extended Data Fig. 7c-d: GAS6 200-250 ng/mL, cabozantinib 2000 nM; proliferation P<0.0001)."
+  "notes": "Split by cell context from multi-context sentence (primary murine embryonic fibroblasts, Extended Data Fig. 7c-d: GAS6 200-250 ng/mL, cabozantinib 2000 nM; proliferation P<0.0001). | Grounded by Otto (2026-12-17): CHEBI:72317 (cabozantinib) INHIBITS UniProtKB:Q00993 (mouse Axl phosphorylation/activation in GAS6-stimulated primary MEFs). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:2000042 (embryonic fibroblast); assay_id null (multi-assay: proliferation + western blot). RTX-KG2c: 0 edges for CHEBI:72317 -> NCBIGene:26362. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, UBERON, ECO), Cellosaurus API, NCBI Taxonomy, UniProtKB (Swiss-Prot), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:2000042"
 }

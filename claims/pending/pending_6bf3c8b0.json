@@ -9,7 +9,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72317",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q00993",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:26362",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "6bf3c8b0",
@@ -32,5 +58,8 @@
   "genotype": "Nf1flox/flox;PostnCre",
   "tissue": "blood plasma",
   "assay": "mouse AXL ELISA",
-  "notes": "12-week treatment cohorts: WT (n=8), vehicle Nf1flox/flox;PostnCre (n=13), cabozantinib Nf1flox/flox;PostnCre (n=16); adjusted P=0.0167 vs WT and P=0.0179 vs vehicle (Extended Data Fig. 9b)."
+  "notes": "12-week treatment cohorts: WT (n=8), vehicle Nf1flox/flox;PostnCre (n=13), cabozantinib Nf1flox/flox;PostnCre (n=16); adjusted P=0.0167 vs WT and P=0.0179 vs vehicle (Extended Data Fig. 9b). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null; pharmacodynamic elevation of circulating plasma sAXL has no Biolink predicate in edge_constraints.yaml). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0001969 (blood plasma), assay_id=OBI:0000661 (ELISA); genotype_id null (compound Cre/flox genotype). RTX-KG2c: 0 edges for CHEBI:72317 -> NCBIGene:26362. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, UBERON, ECO), Cellosaurus API, NCBI Taxonomy, UniProtKB (Swiss-Prot), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001969",
+  "assay_id": "OBI:0000661"
 }

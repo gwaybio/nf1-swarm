@@ -9,7 +9,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72317",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q08481",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18613",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0001525",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P35918",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q00993",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +60,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "9e734809",
@@ -32,5 +78,7 @@
   "genotype": "Nf1flox/flox;PostnCre",
   "tissue": "peripheral nerve",
   "assay": "CD31 immunohistochemistry",
-  "notes": "Blood vessels per 40x field scored blindly on CD31-stained sections (n=4 mice per group, P<0.0001 per Fig. 1e)."
+  "notes": "Blood vessels per 40x field scored blindly on CD31-stained sections (n=4 mice per group, P<0.0001 per Fig. 1e). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null; in vivo CD31+ neoangiogenesis reduction; GO:0001525 is a BiologicalProcess rather than a signaling pathway, matching C6694/C6698 convention). Context: organism_id=NCBITaxon:10090, assay_id=OBI:0001986 (immunohistochemistry); tissue_id null (no UBERON peripheral nerve term); genotype_id null (compound Cre/flox genotype). RTX-KG2c: 0 edges for CHEBI:72317 -> GO:0001525, NCBIGene:16542, or NCBIGene:26362. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, UBERON, ECO), Cellosaurus API, NCBI Taxonomy, UniProtKB (Swiss-Prot), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0001986"
 }

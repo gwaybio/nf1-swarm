@@ -7,9 +7,36 @@
   "source_date": "2021-01-13",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "cabozantinib",
+    "subject_id": "CHEBI:72317",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72317",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02101736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "76b3c801",
@@ -30,5 +62,7 @@
   "source_quote": "Of the 19 participants evaluable for response, 8 (42%) had a PR and 11 had stable disease (SD) (Figure 4a). No patient had disease progression while on study.",
   "organism": "human",
   "assay": "volumetric MRI",
-  "notes": "NCT02101736 Simon two-stage open-label single-arm phase 2 trial in patients >=16 years with NF1 and progressive or symptomatic inoperable PN (23 enrolled, 21 toxicity-evaluable, 19 response-evaluable). Strength 3 per rubric for single-arm phase 2 trial."
+  "notes": "NCT02101736 Simon two-stage open-label single-arm phase 2 trial in patients >=16 years with NF1 and progressive or symptomatic inoperable PN (23 enrolled, 21 toxicity-evaluable, 19 response-evaluable). Strength 3 per rubric for single-arm phase 2 trial. | Grounded by Otto (2026-12-17): CHEBI:72317 (cabozantinib) TREATS MONDO:0003304 (plexiform neurofibroma; Phase 2 NCT02101736, 8/19 [42%] PR, 11 SD, 0 PD). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0002985 (MRI assay; closest OBI parent for volumetric MRI). RTX-KG2c: 0 edges for CHEBI:72317 -> MONDO:0003304; 1 edge for CHEBI:72317 -> MONDO:0018975 (biolink:in_clinical_trials_for, 2 sources). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, UBERON, ECO), Cellosaurus API, NCBI Taxonomy, UniProtKB (Swiss-Prot), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }
