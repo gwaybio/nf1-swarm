@@ -563,3 +563,4 @@
 | Steinemann et al. (2010) Haematologica | 20015894 | 11 | 2026-12-16 | 88075f08, 1d35ce22, 34700e6f, 3a4da7a9, 6dae6702, 8d318bee, a3415684, b6a51f05, 47f607b1, dc2a4747, 9ba5eba1 |
 | Hartung et al. (2025) Cancer Genomics Proteomics | 39730180 | 6 | 2026-12-16 | fbc7d07c, 7971b290, d73a007f, e44378ed, b39e326e, 1e8fe163 |
 | Lakes YB, Moye SL, Mo J et al. (2023) Cell Rep Med | 38086379 | 15 | 2026-12-16 | pending_60b9cc08, pending_8c83bf27, pending_3c6c4c01, pending_6c65f792, pending_07e3a161, pending_e6355e9c, pending_ecb901f3, pending_4597f293, pending_de6b55df, pending_ab1258c8, pending_29c75c4c, pending_f6a6d6cc, pending_69b97fb0, pending_ed66c28f, pending_bf826f6c |
+| Marasco et al. (2024) Cell Rep Med | 39488215 | 21 | 2026-12-16 | f51e41ad, c4a729f6, 2fbe1cc2, 34c3952a, b519cdf5, 25e47474, 829a7b70, a5403b1c, 3d528782, a032c183, 4710aab7, deb07c66, 36116d77, df07bb64, 67425af0, e1fb9d9a, 6667a523, 0f98649e, 3e532390, de3b98ee, 77c93b73 |
