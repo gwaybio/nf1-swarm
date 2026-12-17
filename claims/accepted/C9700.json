@@ -1,7 +1,7 @@
 {
-  "claim_id": null,
-  "pending_id": "dc406e15",
-  "claim_text": "In a 72-hour sulforhodamine B (SRB) cytotoxicity assay, most human MPNST cell lines (STS26T, sNF96.2, ST88-14, T265, and 90-8TL) do not display increased sensitivity to the BET bromodomain inhibitor JQ1 compared with the NF1-derived neurofibroma cell line Hs53.T.",
+  "claim_id": "C9700",
+  "pending_id": null,
+  "claim_text": "Across human neurofibroma (Hs53.T) and MPNST cell lines (STS26T, sNF96.2, ST88-14, T265, and 90-8TL), TOP2A protein expression levels measured by Western blotting show a weak positive correlation with doxorubicin sensitivity (lower IC50) in a 48-hour SRB cytotoxicity assay.",
   "claim_type": "drug_response",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000178",
@@ -11,8 +11,8 @@
   "source_year": 2017,
   "source_date": "2017-08-15",
   "source_tier": "primary",
-  "source_quote": "In an in vitro cytotoxicity assay the cell lines were exposed to increasing concentrations of JQ1 for 72 hours. Most MPNST cell lines did not display a clearly increased sensitivity to JQ1 compared to the neurofibroma cell line.",
-  "status": "pending",
+  "source_quote": "A comparison of TOP2A protein expression levels and the calculated IC50 values of the cell lines indicated a correlation, although not very strong, of TOP2A levels and doxorubicin sensitivity (Fig 6B).",
+  "status": "accepted",
   "curation_history": [
     {
       "event": "extracted",
@@ -23,21 +23,31 @@
       "event": "grounded",
       "date": "2026-12-17",
       "agent": "otto"
+    },
+    {
+      "event": "verified",
+      "date": "2026-12-17",
+      "agent": "archie"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-17",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
-  "knowledge_level": "observation",
+  "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
   "related_nodes": [
     {
-      "label": "Drug",
-      "identifier": "CHEBI:137113",
+      "label": "Protein",
+      "identifier": "UniProtKB:P11388",
       "edge_type": "HAS_OBJECT"
     },
     {
-      "label": "Disease",
-      "identifier": "MONDO:0017827",
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -47,7 +57,12 @@
     },
     {
       "label": "Disease",
-      "identifier": "MONDO:0018975",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0786",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -74,18 +89,13 @@
       "label": "CellLine",
       "identifier": "CVCL_1B47",
       "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "CellLine",
-      "identifier": "CVCL_0786",
-      "edge_type": "HAS_OBJECT"
     }
   ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "assay": "sulforhodamine B (SRB) cytotoxicity assay (72 h exposure, up to 2500 nM JQ1)",
-  "notes": "Full text read from PMC5557548 XML. Results > Fig 2A and 2B. Contrasts with Patel et al. 2014 (PMID:24373973) murine MPNST model and De Raedt et al. 2014 (PMID:25119042). Grounded by Otto (2026-12-17) via SRI Node Normalizer v2.5.1 (Biolink 4.4.4), HGNC REST API, Cellosaurus API, OLS4 (OBI/UBERON), and RTX-KG2. Claim-only (semantic_triple=null): relative cytotoxicity comparison across a panel ('most MPNST cell lines' vs Hs53.T) does not fit a single directional drug-disease predicate. RTX-KG2 check: CHEBI:137113 -> MONDO:0017827 has 0 treats/beneficial_in_models_for edges.",
+  "assay": "Western blotting and sulforhodamine B (SRB) cytotoxicity assay (Pearson correlation)",
+  "notes": "Full text read from PMC5557548 XML. Results > Fig 6B. Grounded by Otto (2026-12-17) via SRI Node Normalizer v2.5.1 (Biolink 4.4.4), HGNC REST API, Cellosaurus API, OLS4 (OBI/UBERON), and RTX-KG2. Claim-only (semantic_triple=null): statistical correlation between TOP2A protein expression and doxorubicin IC50 has no matching Biolink predicate in edge_constraints.yaml.",
   "organism_id": "NCBITaxon:9606"
 }
