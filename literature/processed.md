@@ -678,3 +678,4 @@
 | Ferrer et al. (2018) Sci Data | 29893754 | 8 | 2026-12-17 | ab200efd, 854ed03d, a8329c0b, 6ba7181c, b8c6effc, 934a030a, fd1311bf, 85efa4e3 |
 | Osum et al. (2023) Mol Ther Nucleic Acids | 37520682 | 16 | 2026-12-17 | da0e7586, 52007221, 3654da96, cea2da69, f67527f5, 45914e19, 121eb9dd, 67e2503e, b6b04149, 46ba9b23, 62859aaf, e86794cb, f859664e, f83268af, a0631d16, 99d48ca1 |
 | Kraniak et al. (2018) | 29055717 | 17 | 2026-12-17 | 81d3bbdc, b3e5e39e, a1e52b42, c2d6575d, df1a52c9, 950c05a9, a9eb9b5f, 99b04e23, 336f478f, a41d90c1, 453969c5, e1a68950, 4e2d6b8a, e6413016, d7e211e2, 9656628d, 9196c85b |
+| Fujimi A, Nagamachi Y, Yamauchi N et al. (2019) Intern Med | 30918185 | 8 | 2026-12-17 | pending_cffc6b1f, pending_f036c0fc, pending_0c539c65, pending_a7c8e898, pending_d2d62b0d, pending_cb196e0e, pending_6b73b9f1, pending_191b2d3c |
