@@ -15,21 +15,54 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:407026",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4318",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P14780",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "source_quote": "The molecular weight of this band corresponded to MMP9, which is not reported as a target of mir-29c. Western blot analysis and RT–qPCR of MMP9 showed no significant effect on the expression level of protein and mRNA, respectively.",
+  "source_quote": "The molecular weight of this band corresponded to MMP9, which is not reported as a target of mir-29c. Western blot analysis and RT\u2013qPCR of MMP9 showed no significant effect on the expression level of protein and mRNA, respectively.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
   "organism": "human",
   "cell_line": "sNF96.2",
   "assay": "gelatin zymography, western blot, and RT-qPCR",
-  "notes": "Full text read from PMC XML (PMC3590650; Br J Cancer 2013 Mar 5;108(4):964-972; PMID:23175151; DOI:10.1038/bjc.2012.518). PubMed XML erratum check on PMID:23175151 (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results > Deficiency in proteolytic enzyme activity inhibits cell migration; Figure 4A-B."
+  "notes": "Full text read from PMC XML (PMC3590650; Br J Cancer 2013 Mar 5;108(4):964-972; PMID:23175151; DOI:10.1038/bjc.2012.518). PubMed XML erratum check on PMID:23175151 (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results > Deficiency in proteolytic enzyme activity inhibits cell migration; Figure 4A-B. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 & edge_constraints.yaml v2.2) -- miR-29c mimic abolishes MMP9 gelatinolytic band without altering MMP9 mRNA/protein in sNF96.2 (indirect effect; INHIBITS domain is [Drug, Protein], excluding ncRNA Gene subjects). Entities (HAS_OBJECT): NCBIGene:407026 (MIR29C, HGNC:31621), NCBIGene:4318 (MMP9, HGNC:7176), UniProtKB:P14780 (MMP9 protein), MONDO:0017827 (MPNST), CVCL_K281 (sNF96.2). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_K281 (sNF96.2), assay_id unset (composite: gelatin zymography, western blot, RT-qPCR), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: MIR29C -> MMP9 has 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); HGNC REST API & Cellosaurus API (accessed 2026-12-17); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO updated 2026-12-16, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281"
 }

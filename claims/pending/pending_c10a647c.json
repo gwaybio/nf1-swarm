@@ -15,7 +15,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:407026",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016477",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0048870",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,11 +51,19 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
   "organism": "human",
   "cell_line": "sNF96.2",
   "assay": "transwell migration assay and scratch/wound healing assay",
-  "notes": "Full text read from PMC XML (PMC3590650; Br J Cancer 2013 Mar 5;108(4):964-972; PMID:23175151; DOI:10.1038/bjc.2012.518). PubMed XML erratum check on PMID:23175151 (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results > Functional effects of miR-29c on the sNF96.2 MPNST cell line; Figure 3A-C (n=3 independent experiments, 4 fields each, paired t-test P < 0.05). Later replicated in ST88-14 by PMID:32076030 (C8541)."
+  "notes": "Full text read from PMC XML (PMC3590650; Br J Cancer 2013 Mar 5;108(4):964-972; PMID:23175151; DOI:10.1038/bjc.2012.518). PubMed XML erratum check on PMID:23175151 (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results > Functional effects of miR-29c on the sNF96.2 MPNST cell line; Figure 3A-C (n=3 independent experiments, 4 fields each, paired t-test P < 0.05). Later replicated in ST88-14 by PMID:32076030 (C8541). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 & edge_constraints.yaml v2.2) -- miR-29c mimic reduces cell motility and migration in sNF96.2 (INHIBITS domain is [Drug, Protein], excluding ncRNA Gene subjects). Entities (HAS_OBJECT): NCBIGene:407026 (MIR29C, HGNC:31621), GO:0016477 (cell migration), GO:0048870 (cell motility), MONDO:0017827 (MPNST), CVCL_K281 (sNF96.2). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_K281 (sNF96.2), assay_id=OBI:0003820 (cell migration assay), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: MIR29C -> MONDO:0017827 has 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); HGNC REST API & Cellosaurus API (accessed 2026-12-17); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO updated 2026-12-16, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281",
+  "assay_id": "OBI:0003820"
 }
