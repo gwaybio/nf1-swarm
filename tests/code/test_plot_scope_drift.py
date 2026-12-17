@@ -490,3 +490,41 @@ def test_render_figure_offline_smoke(tmp_path):
     assert len(raw) > 10_000
     assert raw.startswith(b"\x89PNG\r\n\x1a\n")
     assert raw == outpath2.read_bytes()
+
+
+def test_consolidate_cohorts_keeps_small_and_merges_history_above_four():
+    def _wave(i: int) -> psd.CohortStats:
+        return psd.CohortStats(
+            wave_index=i,
+            start_rank=(i - 1) * 100 + 1,
+            end_rank=i * 100,
+            total=100,
+            core_nf1=90 - i,
+            broad_model_or_pathway=5,
+            flagged_drift=5 + i,
+            total_claims=1000 + i,
+            start_issue=i * 10,
+            end_issue=i * 10 + 9,
+        )
+
+    # <= 4 waves: returned unchanged
+    four = [_wave(i) for i in range(1, 5)]
+    kept = psd.consolidate_cohorts(four, max_bars=4)
+    assert len(kept) == 4
+    assert all(c.consolidated_end_wave is None for c in kept)
+
+    # 7 waves: Bar 1 merges waves 1-4, Bars 2-4 keep waves 5, 6, 7 individually
+    seven = [_wave(i) for i in range(1, 8)]
+    merged = psd.consolidate_cohorts(seven, max_bars=4)
+    assert len(merged) == 4
+    hist = merged[0]
+    assert hist.wave_index == 1
+    assert hist.consolidated_end_wave == 4
+    assert (hist.start_rank, hist.end_rank, hist.total) == (1, 400, 400)
+    assert (hist.start_issue, hist.end_issue) == (10, 49)
+    assert hist.core_nf1 == sum(w.core_nf1 for w in seven[:4])
+    assert hist.broad_model_or_pathway == sum(w.broad_model_or_pathway for w in seven[:4])
+    assert hist.flagged_drift == sum(w.flagged_drift for w in seven[:4])
+    assert hist.total_claims == sum(w.total_claims for w in seven[:4])
+    assert [c.wave_index for c in merged[1:]] == [5, 6, 7]
+    assert all(c.consolidated_end_wave is None for c in merged[1:])

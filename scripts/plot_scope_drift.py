@@ -312,6 +312,7 @@ class CohortStats:
     total_claims: int = 0
     start_issue: int | None = None
     end_issue: int | None = None
+    consolidated_end_wave: int | None = None
     items: list[ClassifiedItem] = field(default_factory=list)
 
     @property
@@ -823,6 +824,42 @@ def summarize_corpus_cohorts(
     return cohorts
 
 
+def consolidate_cohorts(
+    cohorts: Sequence[CohortStats],
+    *,
+    max_bars: int = 4,
+) -> list[CohortStats]:
+    """Consolidate >max_bars waves into [aggregated earlier waves, last (max_bars-1) waves].
+
+    When len(cohorts) <= max_bars, returns the cohorts unchanged so small fixtures
+    and early corpora display every wave individually.
+    """
+    if max_bars < 2:
+        raise ValueError("max_bars must be >= 2")
+    if len(cohorts) <= max_bars:
+        return list(cohorts)
+
+    keep_recent = max_bars - 1
+    earlier = cohorts[:-keep_recent]
+    recent = cohorts[-keep_recent:]
+
+    merged = CohortStats(
+        wave_index=earlier[0].wave_index,
+        start_rank=earlier[0].start_rank,
+        end_rank=earlier[-1].end_rank,
+        total=sum(c.total for c in earlier),
+        core_nf1=sum(c.core_nf1 for c in earlier),
+        broad_model_or_pathway=sum(c.broad_model_or_pathway for c in earlier),
+        flagged_drift=sum(c.flagged_drift for c in earlier),
+        total_claims=sum(c.total_claims for c in earlier),
+        start_issue=earlier[0].start_issue,
+        end_issue=earlier[-1].end_issue,
+        consolidated_end_wave=earlier[-1].wave_index,
+        items=[item for c in earlier for item in c.items],
+    )
+    return [merged, *recent]
+
+
 # ---------------------------------------------------------------------------
 # Visualization (matching docs/make_architecture_diagram.py)
 # ---------------------------------------------------------------------------
@@ -1064,17 +1101,27 @@ def _style_panel(
     for c in cohorts:
         span = f"{c.start_rank}–{c.end_rank}"
         if is_corpus:
+            head = (
+                f"Earlier cohorts (1–{c.consolidated_end_wave})"
+                if c.consolidated_end_wave is not None
+                else f"Cohort {c.wave_index}"
+            )
             xlabels.append(
-                f"Cohort {c.wave_index}\n({span}, n={c.total})\n{c.total_claims:,} claims"
+                f"{head}\n({span}, n={c.total})\n{c.total_claims:,} claims"
             )
         else:
+            head = (
+                f"Earlier waves (1–{c.consolidated_end_wave})"
+                if c.consolidated_end_wave is not None
+                else f"Wave {c.wave_index}"
+            )
             issue_span = (
                 f"#{c.start_issue}–#{c.end_issue}"
                 if c.start_issue is not None and c.end_issue is not None
                 else span
             )
             xlabels.append(
-                f"Wave {c.wave_index}\n({span}, n={c.total})\n{issue_span}"
+                f"{head}\n({span}, n={c.total})\n{issue_span}"
             )
 
     ax.set_xticks(xs)
@@ -1108,11 +1155,16 @@ def render_figure(
     total_claims = sum(c.total_claims for c in corpus_cohorts)
     c_drift_pct = (100.0 * total_c_drift / total_c) if total_c else 0.0
 
+    plot_queue = consolidate_cohorts(queue_cohorts, max_bars=4)
+    plot_corpus = consolidate_cohorts(corpus_cohorts, max_bars=4)
+    left_ratio = max(len(plot_queue), 1)
+    right_ratio = max(len(plot_corpus), 1)
+
     fig, (ax_left, ax_right) = plt.subplots(
         1,
         2,
         figsize=(14.5, 6.4),
-        gridspec_kw={"width_ratios": [1.32, 1.0], "wspace": 0.16},
+        gridspec_kw={"width_ratios": [left_ratio, right_ratio], "wspace": 0.16},
     )
     fig.patch.set_facecolor(PALETTE["bg"])
 
@@ -1184,7 +1236,7 @@ def render_figure(
 
     _style_panel(
         ax_left,
-        queue_cohorts,
+        plot_queue,
         title=f"A · Reading Queue Drift (per {bin_size} Queued Papers)",
         subtitle="[DIRK] Read: GitHub issues ordered chronologically by issue number",
         threshold=threshold,
@@ -1201,7 +1253,7 @@ def render_figure(
 
     _style_panel(
         ax_right,
-        corpus_cohorts,
+        plot_corpus,
         title=f"B · Accepted Corpus Drift (per {bin_size} Processed Papers)",
         subtitle="Distinct papers in claims/accepted/ ordered by earliest claim ID",
         threshold=threshold,

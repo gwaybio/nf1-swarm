@@ -192,7 +192,7 @@ def build_diagram(outpath: Path) -> None:
     ax.text(
         0.5,
         8.88,
-        "From primary NF1 biomedical literature to a human-governed, evidence-graded Neo4j knowledge graph",
+        "From primary NF1 biomedical literature to human-governed, evidence-graded Neo4j & LadybugDB graphs",
         color=PALETTE["muted"],
         fontsize=10.6,
         ha="left",
@@ -362,7 +362,7 @@ def build_diagram(outpath: Path) -> None:
                 "rebuild from",
                 "accepted claims",
             ],
-            "foot": "build_graph.py",
+            "foot": "build_graph / ladybug",
         },
         {
             "num": "6",
@@ -636,15 +636,15 @@ def build_diagram(outpath: Path) -> None:
         fontfamily=SANS,
     )
 
-    # Layer 2: Derived Neo4j Knowledge Graph
+    # Layer 2: Derived Knowledge Graphs (Neo4j + LadybugDB)
     l2_x, l2_w = 8.75, 6.75
     draw_box(ax, l2_x, storage_y, l2_w, storage_h, fc=PALETTE["surface"], ec=PALETTE["green"], lw=2.0)
     ax.text(
         l2_x + 0.26,
         storage_y + 1.20,
-        "Derived Neo4j Knowledge Graph",
+        "Derived Graphs: Neo4j & LadybugDB",
         color=PALETTE["green"],
-        fontsize=11.6,
+        fontsize=11.4,
         fontweight="bold",
         ha="left",
         va="center",
@@ -665,11 +665,11 @@ def build_diagram(outpath: Path) -> None:
     ax.text(
         l2_x + 0.26,
         storage_y + 0.56,
-        "• 13 node types (Gene, Protein, Pathway, Phenotype, Drug, ...)\n"
-        "• Typed coalesced Biolink edges with full claim provenance\n"
-        "• Rebuilt deterministically from accepted claims + NF1 seeds",
+        "• 13 node types & 19 typed Biolink edges with full provenance\n"
+        "• Neo4j (live server) + LadybugDB (embedded .lbug, optional FTS)\n"
+        "• Zero-Docker LadybugDB build & 14-check parity verified in CI",
         color=PALETTE["subtext"],
-        fontsize=8.6,
+        fontsize=8.5,
         ha="left",
         va="center",
         linespacing=1.52,
@@ -681,13 +681,14 @@ def build_diagram(outpath: Path) -> None:
     draw_arrow(ax, l1_x + l1_w + 0.08, mid_y, l2_x - 0.08, mid_y, color=PALETTE["green"], lw=2.8, scale=16)
     ax.text(
         (l1_x + l1_w + l2_x) / 2,
-        mid_y + 0.22,
-        "build_graph.py",
+        mid_y + 0.30,
+        "build_graph.py\nbuild_ladybug.py",
         color=PALETTE["green"],
-        fontsize=8.1,
+        fontsize=7.7,
         fontweight="bold",
         ha="center",
         va="center",
+        linespacing=1.22,
         fontfamily=MONO,
     )
     ax.text(
