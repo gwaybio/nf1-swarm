@@ -13,14 +13,36 @@
   "source_date": "2016-06-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC5627776 XML (Nat Genet 2016 Jul;48(7):768-776; epub 2016-06-06; DOI:10.1038/ng.3590; source_date 2016-06-06 from PubMed Electronic ArticleDate). PubMed XML erratum check on PMID:27270107: 0 CommentsCorrections / no ErratumIn. Results (para 17, Figure 5B): 141 transcriptomes from 65 longitudinal GBM patients classified into Verhaak 2010 (PMID:20129251) subtypes.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000459",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC5627776 XML (Nat Genet 2016 Jul;48(7):768-776; epub 2016-06-06; DOI:10.1038/ng.3590; source_date 2016-06-06 from PubMed Electronic ArticleDate). PubMed XML erratum check on PMID:27270107: 0 CommentsCorrections / no ErratumIn. Results (para 17, Figure 5B): 141 transcriptomes from 65 longitudinal GBM patients classified into Verhaak 2010 (PMID:20129251) subtypes. | Grounded by Otto on 2026-12-17: triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0000459 (mesenchymal glioblastoma; direct child of MONDO:0018177 glioblastoma, defined as a molecular subtype of glioblastoma characterized by NF1 mutations; matching pending_883d95f2 and pending_9174d1f6); MONDO:0018177 (glioblastoma) included in related_nodes (HAS_OBJECT) for disease context. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id left null (composite mRNA sequencing + ssGSEA + whole-exome sequencing), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: NCBIGene:4763 -> MONDO:0000459 has 1 edge (biolink:gene_associated_with_condition, 0 PMIDs); NCBIGene:4763 -> MONDO:0018177 has 9 edges (77 PMIDs; PMID:27270107 not listed). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py); EBI OLS4 (MONDO 2026-12-01, UBERON loaded 2026-12-16, ECO loaded 2026-12-16); RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "cohort_overlap: includes longitudinal GBM samples previously published in TCGA/Kim et al. 2015 (PMID:25650244, PMID:26373279), Johnson et al. 2014 (PMID:24336570), and Suzuki et al. 2015 (PMID:25848751), alongside newly sequenced INCB and SMC samples"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mesenchymal glioblastoma",
+    "object_id": "MONDO:0000459"
+  },
   "source_quote": "To study evolution of gene expression in GBM, we followed the ssGSEA method4 to subtype each tumor sample (Figure 5A). As expected, we found that IDH1 mutated patients are mostly classified as proneural gliomas42; EGFR alterations are associated to classical subtype; and NF1 alterations to mesenchymal subtype (Figure 5B).",
   "bel_notation": null,
   "curation_history": [
@@ -28,11 +50,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "mRNA sequencing (Cufflinks FPKM Z-score) with ssGSEA transcriptional subtyping integrated with whole-exome sequencing"
 }
