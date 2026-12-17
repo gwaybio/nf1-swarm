@@ -8,17 +8,44 @@
   "source_date": "2025-09-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:PQX0D8J21J",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "cetuximab",
+    "subject_id": "UNII:PQX0D8J21J",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +60,6 @@
   "genotype": "NOD.Cg-Prkdcscid Il2rgtm1Wjl/SzJ (NSG)",
   "tissue": "subcutaneous melanoma xenograft",
   "assay": "xenograft tumor growth and mass measurement",
-  "notes": "Two independent patient-derived NF1Mut melanoma xenograft models (n = 20 for STC 08-175, n = 19 for STC 13-045)."
+  "notes": "Two independent patient-derived NF1Mut melanoma xenograft models (n = 20 for STC 08-175, n = 19 for STC 13-045). Grounded via SRI Name Resolver + Node Normalizer (v2.5.1), UniProtKB, OLS4 (OBI), Cellosaurus, and Biolink bmt v4.4.4 (accessed 2026-12-16). RTX-KG2 check: 0 existing UNII:PQX0D8J21J->MONDO:0005105 beneficial_in_models_for/treats edges. tissue_id left null (xenograft tumor in MONDO); genotype_id left null (NSG is a multi-allele mouse strain, not a single MGI allele); assay_id left null.",
+  "organism_id": "NCBITaxon:10090"
 }

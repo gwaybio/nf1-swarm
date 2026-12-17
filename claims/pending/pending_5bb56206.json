@@ -8,7 +8,23 @@
   "source_date": "2025-09-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,11 +49,13 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
-  "source_quote": "Intriguingly, NF1 expression was significantly elevated (log2fc = 1.82, q = 2.73E−23) in EGFR knockdown cells, indicating that EGFR and NF1 may regulate one another in a negative feedback circuit.",
+  "source_quote": "Intriguingly, NF1 expression was significantly elevated (log2fc = 1.82, q = 2.73E\u221223) in EGFR knockdown cells, indicating that EGFR and NF1 may regulate one another in a negative feedback circuit.",
   "organism": "human",
   "cell_line": "STC 07-127",
   "cell_type": "melanoma cell",
   "construct": "shEGFR",
   "assay": "RNA-seq",
-  "notes": "Single NF1Mut STC (07-127) differential gene expression analysis."
+  "notes": "Single NF1Mut STC (07-127) differential gene expression analysis. Grounded via SRI Name Resolver + Node Normalizer (v2.5.1), UniProtKB, OLS4 (OBI), Cellosaurus, and Biolink bmt v4.4.4 (accessed 2026-12-16). Claim-only (shRNA EGFR knockdown effect on NF1 mRNA expression; no Biolink predicate in edge_constraints.yaml covers gene-knockdown mRNA regulation). cell_line_id left null (STC 07-127 is a primary short-term culture, not in Cellosaurus); cell_type_id left null.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001177"
 }
