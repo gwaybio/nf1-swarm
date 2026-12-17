@@ -9,7 +9,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7153",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -30,5 +61,7 @@
   "knowledge_level": "observation",
   "assay": "Applied Biosystems 1700 Human Genome Survey Microarray V2.0 and two-class unpaired SAM",
   "source_quote": "Among the 100 most up‐regulated genes, eight were encoded on 17q: TOP2A (rank 2), BIRC5 (rank 3), COL1A1 (rank 32), NME1 (rank 64), CACNA1G (rank 66), TK1 (rank 75), CDC6 (rank 80), and PRR11 (rank97) (Supplementary Table S1A).",
-  "notes": "Full text read from PMC5528761 XML + Figs 1-4 JPGs (Mol Oncol 2015 Jun;9(6):1129-1139; Epub 2015-02-18; source_date uses Epub date per DESIGN.md A3 because print PubDate has no day). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:25769404. Scandinavian cohort (Norwegian Radium Hospital, Oslo + Skane University Hospital, Lund, 1980-2002) overlaps with Brekke et al. 2009 (PMID:19182148), Brekke et al. 2010 (PMID:20159821), Skotheim et al. 2003 (PMID:14673046), and Kresse et al. 2008 (PMID:18522746). Results 3.1 para 3 and Abstract. Reinforces Levy et al. 2004 (PMID:15255999, accepted claim C4949) in an independent cohort; also matches Kresse et al. 2008 (PMID:18522746, accepted claim C5237) and Skotheim et al. 2003 (PMID:14673046) from the overlapping Scandinavian series."
+  "notes": "Full text read from PMC5528761 XML + Figs 1-4 JPGs (Mol Oncol 2015 Jun;9(6):1129-1139; Epub 2015-02-18; source_date uses Epub date per DESIGN.md A3 because print PubDate has no day). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:25769404. Scandinavian cohort (Norwegian Radium Hospital, Oslo + Skane University Hospital, Lund, 1980-2002) overlaps with Brekke et al. 2009 (PMID:19182148), Brekke et al. 2010 (PMID:20159821), Skotheim et al. 2003 (PMID:14673046), and Kresse et al. 2008 (PMID:18522746). Results 3.1 para 3 and Abstract. Reinforces Levy et al. 2004 (PMID:15255999, accepted claim C4949) in an independent cohort; also matches Kresse et al. 2008 (PMID:18522746, accepted claim C5237) and Skotheim et al. 2003 (PMID:14673046) from the overlapping Scandinavian series. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) — comparative mRNA upregulation of TOP2A (HGNC:11989 -> NCBIGene:7153) in MPNST vs benign neurofibroma (matches C4949/C5237/C9696/C9697; no Biolink predicate expresses tumor-vs-tumor differential expression direction). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001463, evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:7153 (TOP2A) -> MONDO:0017827 has 1 edge (biolink:related_to, 2 sources [infores:semmeddb, infores:rtx-kg2], 4 PMIDs; PMID:25769404 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB Swiss-Prot (2026-12-17); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-17); RTX-KG2c PloverDB (kg2cploverdb.transltr.io, checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001463"
 }

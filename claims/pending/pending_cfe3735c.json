@@ -9,7 +9,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7153",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P11388",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:332",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O15392",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7083",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04183",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +60,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -30,5 +76,7 @@
   "knowledge_level": "statistical_association",
   "assay": "Applied Biosystems 1700 microarray, tissue microarray immunohistochemistry, and Mann-Whitney U test",
   "source_quote": "We analysed the association between gene expression and protein expression (Mann–Whitney U test) and found that samples with high levels of nuclear TOP2A and nuclear BIRC5 had significantly higher gene expression levels of the corresponding genes, while nuclear TK1 was weakly associated with TK1 gene expression (Supplementary Figure S3).",
-  "notes": "Full text read from PMC5528761 XML + Figs 1-4 JPGs (Mol Oncol 2015 Jun;9(6):1129-1139; Epub 2015-02-18; source_date uses Epub date per DESIGN.md A3 because print PubDate has no day). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:25769404. Scandinavian cohort (Norwegian Radium Hospital, Oslo + Skane University Hospital, Lund, 1980-2002) overlaps with Brekke et al. 2009 (PMID:19182148), Brekke et al. 2010 (PMID:20159821), Skotheim et al. 2003 (PMID:14673046), and Kresse et al. 2008 (PMID:18522746). Results 3.3 ('Differential expression of proteins BIRC5, TK1, and TOP2A in MPNST tissue'), Materials and Methods (25 overlapping cases between fresh-frozen n = 30 and FFPE TMA n = 63), and Supp. Fig. S3."
+  "notes": "Full text read from PMC5528761 XML + Figs 1-4 JPGs (Mol Oncol 2015 Jun;9(6):1129-1139; Epub 2015-02-18; source_date uses Epub date per DESIGN.md A3 because print PubDate has no day). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:25769404. Scandinavian cohort (Norwegian Radium Hospital, Oslo + Skane University Hospital, Lund, 1980-2002) overlaps with Brekke et al. 2009 (PMID:19182148), Brekke et al. 2010 (PMID:20159821), Skotheim et al. 2003 (PMID:14673046), and Kresse et al. 2008 (PMID:18522746). Results 3.3 ('Differential expression of proteins BIRC5, TK1, and TOP2A in MPNST tissue'), Materials and Methods (25 overlapping cases between fresh-frozen n = 30 and FFPE TMA n = 63), and Supp. Fig. S3. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) — within-tumor mRNA-to-nuclear-protein correlation across TOP2A, BIRC5, and TK1 (matching C8039); assay_id left null (compound multi-modality assay: AB1700 microarray, TMA IHC, and Mann-Whitney U test). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (compound multi-modality assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:332/UniProtKB:O15392 (BIRC5) -> MONDO:0017827 has 1 edge (biolink:gene_associated_with_condition); NCBIGene:7153/UniProtKB:P11388 (TOP2A) -> MONDO:0017827 has 1 edge (biolink:related_to); TK1 -> MONDO:0017827 has 0 edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & UniProtKB Swiss-Prot (2026-12-17); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-17); RTX-KG2c PloverDB (kg2cploverdb.transltr.io, checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }
