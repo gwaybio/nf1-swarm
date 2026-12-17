@@ -1,7 +1,7 @@
 {
-  "claim_id": null,
-  "pending_id": "2f5d52a9",
-  "claim_text": "Selumetinib treatment reduces interleukin-4 (IL4-IL4R and IL4-IL13RA1) signaling in myeloid cells of human cutaneous neurofibromas as inferred by Scriabin cell-cell interaction analysis.",
+  "claim_id": "C9805",
+  "pending_id": null,
+  "claim_text": "Selumetinib treatment significantly deactivates ERK/MAPK signaling (IPA Z-score = -2.065) in myeloid cells of human cutaneous neurofibromas.",
   "claim_type": "drug_response",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
@@ -11,8 +11,8 @@
   "source_year": 2024,
   "source_date": "2024-06-21",
   "source_tier": "primary",
-  "source_quote": "The Myeloid cells (lavender colored in Fig. 4A) lose their interleukin signaling after treatment as evidenced by decrease in strength of IL4-IL4R and IL4-IL13RA1 upon treatment.",
-  "status": "pending",
+  "source_quote": "In myeloid cells we observed a significant deactivation of \u201cERK/MAPK signaling\u201d and significant deactivation of \u201cTGF-\u03b2 Signaling\u201d (Z-score = \u2212 2.065 and \u2212 2.333 respectively).",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Drug",
@@ -21,27 +21,12 @@
     },
     {
       "label": "Pathway",
-      "identifier": "GO:0035771",
+      "identifier": "GO:0070371",
       "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Disease",
       "identifier": "MONDO:0016755",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:3565",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:3566",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:3597",
       "edge_type": "HAS_OBJECT"
     }
   ],
@@ -49,15 +34,15 @@
     "subject": "selumetinib",
     "subject_id": "CHEBI:90227",
     "predicate": "INHIBITS",
-    "object": "interleukin-4-mediated signaling pathway",
-    "object_id": "GO:0035771"
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
   },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
-  "knowledge_level": "prediction",
+  "knowledge_level": "statistical_association",
   "curation_history": [
     {
       "event": "extracted",
@@ -68,13 +53,18 @@
       "event": "grounded",
       "date": "2026-12-17",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-17",
+      "agent": "rey"
     }
   ],
   "organism": "human",
   "cell_type": "myeloid cell",
   "tissue": "cutaneous neurofibroma",
-  "assay": "snRNA-seq with Scriabin cell-cell interaction analysis",
-  "notes": "n=4 matched pre- and on-selumetinib human cNF pairs. RTX-KG2 check: 0 existing edges between CHEBI:90227 and GO:0035771. tissue_id omitted (tumor grounded to MONDO:0016755). Grounding (2026-12-17): SRI Node Normalizer v2.5.1, bmt Biolink 4.4.4, EBI OLS4 (GO/MONDO/HP/CL/OBI/ECO), HGNC REST, RTX-KG2 (kg2cploverdb.transltr.io).",
+  "assay": "snRNA-seq with Ingenuity Pathway Analysis",
+  "notes": "n=4 matched pre- and on-selumetinib human cNF pairs. RTX-KG2 check: 0 existing edges between CHEBI:90227 and GO:0070371. tissue_id omitted (tumor grounded to MONDO:0016755). Grounding (2026-12-17): SRI Node Normalizer v2.5.1, bmt Biolink 4.4.4, EBI OLS4 (GO/MONDO/HP/CL/OBI/ECO), HGNC REST, RTX-KG2 (kg2cploverdb.transltr.io).",
   "organism_id": "NCBITaxon:9606",
   "cell_type_id": "CL:0000763"
 }

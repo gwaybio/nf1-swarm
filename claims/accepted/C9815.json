@@ -1,7 +1,7 @@
 {
-  "claim_id": null,
-  "pending_id": "8d1c629b",
-  "claim_text": "Selumetinib treatment alters fibroblast cell-state trajectories in human cutaneous neurofibromas from a single untreated branch (Cluster 5) to two distinct post-treatment trajectory branches (Clusters 2 and 14) by RNA velocity analysis.",
+  "claim_id": "C9815",
+  "pending_id": null,
+  "claim_text": "Selumetinib treatment strongly inhibits fibronectin (FN1) intercellular signaling initiated from endothelial cells in human cutaneous neurofibromas as inferred by CellChat analysis.",
   "claim_type": "drug_response",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
@@ -11,12 +11,17 @@
   "source_year": 2024,
   "source_date": "2024-06-21",
   "source_tier": "primary",
-  "source_quote": "For the fibroblast population, we observed heterogeneity: one (Cluster 5) and two unique branches, representing cell state trajectories in non-treated and treated groups (Cluster 2 and 14) (Fig. 3E–G).",
-  "status": "pending",
+  "source_quote": "FN1 signaling initiates from endothelial cells in untreated samples (brown pathways in Fig. 5C) but was dramatically inhibited in treated cells.",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Drug",
       "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2335",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -42,13 +47,18 @@
       "event": "grounded",
       "date": "2026-12-17",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-17",
+      "agent": "rey"
     }
   ],
   "organism": "human",
-  "cell_type": "fibroblast",
+  "cell_type": "endothelial cell",
   "tissue": "cutaneous neurofibroma",
-  "assay": "snRNA-seq with RNA velocity",
-  "notes": "n=4 matched pre- and on-selumetinib human cNF pairs. Claim-only: RNA velocity trajectory branching shift has no Biolink predicate in edge_constraints.yaml; tissue_id omitted (tumor grounded to MONDO:0016755). Grounding (2026-12-17): SRI Node Normalizer v2.5.1, bmt Biolink 4.4.4, EBI OLS4 (GO/MONDO/HP/CL/OBI/ECO), HGNC REST, RTX-KG2 (kg2cploverdb.transltr.io).",
+  "assay": "snRNA-seq with CellChat analysis",
+  "notes": "n=4 matched pre- and on-selumetinib human cNF pairs. Claim-only: CellChat-inferred FN1 intercellular signaling has no canonical Pathway CURIE and does not represent direct inhibition of FN1 protein activity; tissue_id omitted (tumor grounded to MONDO:0016755). Grounding (2026-12-17): SRI Node Normalizer v2.5.1, bmt Biolink 4.4.4, EBI OLS4 (GO/MONDO/HP/CL/OBI/ECO), HGNC REST, RTX-KG2 (kg2cploverdb.transltr.io).",
   "organism_id": "NCBITaxon:9606",
-  "cell_type_id": "CL:0000057"
+  "cell_type_id": "CL:0000115"
 }
