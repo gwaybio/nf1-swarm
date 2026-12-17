@@ -699,3 +699,4 @@
 | Solga AC, Toonen JA, Pan Y et al. (2017) Oncotarget | 28525381 | 10 | 2026-12-17 | 8f1b1b30, e7167b58, f4c3e264, e124b4d8, 91de321c, 47e85e9e, 4dc03c6f, 22c5ce8e, 596272be, bb6a05c3 |
 | Krab 2011 (Cerebellum — motor learning in children with NF1) | 20927664 | 7 | 2026-12-17 | pending_e531142d, pending_d65e8cea, pending_403607d0, pending_acd86624, pending_cdc3e08a, pending_25806d26, pending_69e2cdbf |
 | Griffith OL, Spies NC, Anurag M et al. (2018) Nat Commun | 30181556 | 6 | 2026-12-17 | pending_840bb849, pending_02e1a18b, pending_eb2ad8f1, pending_4645989d, pending_b65d55a4, pending_80d397ae |
+| Oldrini 2018 (Nat Commun — RCAS-TVA-CRISPR-Cas9 glioma modeling; out of scope, no NF1 findings) | 29654229 | 0 | 2026-12-17 | 0 claims |
