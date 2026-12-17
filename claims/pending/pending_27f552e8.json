@@ -8,7 +8,28 @@
   "source_date": "2021-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007743",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000752",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100710",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +71,5 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "Holding everything else constant, the parent-report SNAP hyperactivity/impulsivity was the only predictor distinguishing the bully–victim status (Wald χ2 = 5.37, p = 0.021). In other words, the likelihood of being classified as a bully–victim case is multiplied by 2.31 for each one-unit increase in the SNAP hyperactivity/impulsivity rating.",
   "assay": "Swanson, Nolan, and Pelham–IV Questionnaire (SNAP-IV) and The Bully Survey—Parent Version (BYS-P)",
-  "notes": "Full text read from PMC XML (PMC7918951; Children (Basel) 2021 Feb 15;8(2):145; PMID:33671872; DOI:10.3390/children8020145). Erratum check on PubMed XML: 0 CommentsCorrections / no ErratumIn. Secondary analysis of Holland et al. 2019 (PMID:31697154) single-site pediatric NF1 clinic cohort (ages 8:0–18:11, grade 3+, n=81 enrolled, n=80 analyzed after 1 missing value for parent with NF1; no non-NF1 control group). Parent-report logistic regression model (Table 4): overall model χ2(4, 80) = 10.74, p = 0.030, Nagelkerke R2 = 0.17, 71.3% overall classification (61.8% non-cases, 78.3% cases); SNAP-IV hyperactivity/impulsivity β = 0.84, SE = 0.36, Wald χ2 = 5.37, OR = 2.31 (95% CI [1.14, 4.68]), p = 0.021. Strength 2 reflects single-site cross-sectional sample (n=80), single-item dichotomous outcome (BYS-P Part A Item 1a), and lack of control group (authors describe results as preliminary evidence)."
+  "notes": "Full text read from PMC XML (PMC7918951; Children (Basel) 2021 Feb 15;8(2):145; PMID:33671872; DOI:10.3390/children8020145). Erratum check on PubMed XML: 0 CommentsCorrections / no ErratumIn. Secondary analysis of Holland et al. 2019 (PMID:31697154) single-site pediatric NF1 clinic cohort (ages 8:0–18:11, grade 3+, n=81 enrolled, n=80 analyzed after 1 missing value for parent with NF1; no non-NF1 control group). Parent-report logistic regression model (Table 4): overall model χ2(4, 80) = 10.74, p = 0.030, Nagelkerke R2 = 0.17, 71.3% overall classification (61.8% non-cases, 78.3% cases); SNAP-IV hyperactivity/impulsivity β = 0.84, SE = 0.36, Wald χ2 = 5.37, OR = 2.31 (95% CI [1.14, 4.68]), p = 0.021. Strength 2 reflects single-site cross-sectional sample (n=80), single-item dichotomous outcome (BYS-P Part A Item 1a), and lack of control group (authors describe results as preliminary evidence). | Otto grounding (2026-12-16; SRI Node Normalizer v2.5.1 / Babel 2026jul22, Biolink v4.4.3; bmt 4.4.4; RTX-KG2 queried 2026-12-16): claim-only (semantic_triple: null) because statistical prediction of bullying victimization by ADHD hyperactivity/impulsivity ratings within an NF1 cohort has no clean predicate in edge_constraints.yaml. Grounded related_nodes: MONDO:0018975 (neurofibromatosis type 1), MONDO:0007743 (attention deficit-hyperactivity disorder), HP:0000752 (Hyperactivity), HP:0100710 (Impulsivity). Bullying victimization (UMLS:C0424318 / MESH:D058445) is omitted from related_nodes because it is a psychosocial experience rather than a Disease and has no HPO/EFO/NCIT Phenotype CURIE under node_schemas.yaml. organism_id: NCBITaxon:9606 (Homo sapiens); assay_id: null (no OBI term for SNAP-IV / BYS-P). RTX-KG2 check: MONDO:0007743 biolink:affects UMLS:C0424318 (n_sources=2; PMIDs:26944330, 27803356, 28428817, 28836888, 28898705) and HP:0000752 biolink:affects UMLS:C0424318 (n_sources=2); no direct edge between MONDO:0018975 and UMLS:C0424318."
 }
