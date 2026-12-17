@@ -687,3 +687,4 @@
 | Scherer A, Stephens VR, McGivney GR et al. (2020) Genes (Basel) | 32456131 | 12 | 2026-12-17 | 2b2ab20f, a70ce7c8, e386e4d9, 219ad7b0, fa237ff9, f00e1d2d, 31dd9621, 35ffa27f, 0115b071, 1fb2c62a, 0b4812c1, 653c1a43 |
 | Vélez-Reyes et al. (2021) Cancers (Basel) | 33808166 | 22 | 2026-12-17 | 4afe3af8, 9afa258b, f716fd2d, 4bc67446, 968cce9c, 357596b1, 782a203a, 0f339170, 83239df9, 2ac784b6, 47a9dd9f, 521cda7a, ab5e76b9, 72a99d34, 5c0eb73e, 89d7bd82, 671270f7, 13e19c70, e2ab5654, f33ee580, 3173d8ba, 4c972b33 |
 | Anastasaki et al. (2017) Neurol Genet | 28804759 | 10 | 2026-12-17 | 9e266bdb, a023dcb7, 7243ccf4, bd8f0e55, ec1c0a55, 54930365, 116163c9, e230dbe5, d2694871, 4e9946a6 |
+| Well L, Salamon J, Kaul MG et al. (2019) Neuro Oncol | 30496452 | 16 | 2026-12-17 | ef829246, 40825428, 8a959e9c, 0025f94f, 530eabb5, 537bbbf1, b52360f8, 3eed852c, 009472b9, f644054b, 9dd2dcc5, 3d113f62, d375bc79, 6ee0f71c, 1a0dc3d7, be9dff74 |
