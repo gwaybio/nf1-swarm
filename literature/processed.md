@@ -599,3 +599,4 @@
 | Luo et al. (2021) Brain | 33279959 | 15 | 2026-12-16 | pending_d4780361, pending_04508ef7, pending_4dcbacf9, pending_816e4195, pending_8a8422c5, pending_a7c28e57, pending_5c51eeee, pending_fae81fe7, pending_a6861b89, pending_cd00196f, pending_5a234943, pending_637c4329, pending_6d419e7d, pending_2a5a768e, pending_fc6166b2 |
 | Kim BJ, Zheng ZY, Lei JT et al. (2023) — Cancer Res Commun | 37501682 | 13 | 2026-12-16 | 869d2ccb, 71c58cbd, eaa1e5b6, c62497c6, 0c439b7b, 8a2472ef, df8130b0, 3c5bf4f4, a739d6b0, 6d1847d2, 7fb66af9, b897ab99, ca41bcda |
 | Ejerskov et al. 2021 (Sci Rep) | 33911094 | 9 | 2026-12-16 | 0d3c0a88, 4dae182d, 0b6deb66, bcd4d7e7, c937c87d, 0b1a9bf9, e4ee6698, f8cbdc59, eecce89b |
+| Sharifi et al. (2021) — Balkan Med J | 34860164 | 18 | 2026-12-16 | 591c9952, 49433f64, 157b81a5, 69cbb61f, e151dbf8, 61d9e2b1, a69c7d20, daa10995, 3e756972, f20e0a67, 1a1d0340, f652c74b, fac26cc7, 49449a80, c61c22a8, 0cdcbe06, 939bd0e3, ea8b96a4 |
