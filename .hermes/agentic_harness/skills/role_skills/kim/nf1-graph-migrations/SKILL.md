@@ -26,6 +26,7 @@ The script's docstring is the reference; read it first. Flags:
 - `uv run --extra ladybug python scripts/build_ladybug.py [--fts]` — atomic temp build, runs all 14 verification checks, and swaps into `--output` (add `--fts` for a full-text index on `Claim.claim_text`).
 - `uv run --extra ladybug python scripts/build_ladybug.py --check` — exit 1 if the existing `.lbug` file differs from a fresh build.
 - Because the LadybugDB build is local and never touches live Neo4j, it does not require `NEO4J_URI`, `NEO4J_PASSWORD`, or `NF1_BUILD_LIVE=1`.
+- Kim also co-governs read-only MCP oracle query and schema parity across Neo4j and LadybugDB (`scripts/mcp_oracle.py`) alongside Emily whenever node labels, edge types, or Cypher patterns change.
 
 ## Reading the report
 Look at the failed checks first, then at the nodes built with an `id` only (no name): their names come from the seed node, else `knowledge_graph/seeds/entity_names.csv`. Report them to Graude. Counts by label and type are the before/after you compare. A missing name never blocks a claim.

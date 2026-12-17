@@ -1,0 +1,1179 @@
+#!/usr/bin/env python3
+"""Read-only Model Context Protocol (MCP) Oracle server for the nf1-swarm knowledge graph (issue #1674).
+
+WHY:
+  The nf1-swarm knowledge graph compiles thousands of evidence-graded NF1 claims and typed Biolink
+  relationships into both LadybugDB (.lbug) and Neo4j, but querying it previously required writing
+  raw Cypher or reading JSON files directly. Because ~89% of accepted claims are claim-only
+  (linked to entities via HAS_SUBJECT/HAS_OBJECT with verbatim source_quote, evidence_strength,
+  and publication provenance), a hybrid MCP toolset lets any MCP client (Claude Desktop, Antigravity,
+  Cursor, Hermes) resolve entities, run BM25 full-text search with temporal/strength filters,
+  traverse bounded multi-hop biological paths, and run read-only analytical Cypher queries.
+
+WHAT:
+  * Schema-driven from scientific-governance/scientific-claim-rules/{node_schemas.yaml,edge_constraints.yaml}
+    (zero hardcoded entity labels or Biolink predicate lists).
+  * Single GraphBackend protocol with two thin read-only adapters:
+      - LadybugBackend (default): read-only connection to a local .lbug file (default
+        knowledge_graph/nf1_kg.lbug), using native BM25 FTS over Claim.claim_text with graceful
+        fallback when the FTS index is absent.
+      - Neo4jBackend (optional): connects via NEO4J_URI and NEO4J_PASSWORD strictly from the
+        environment (no defaults) and executes every query inside read-only execute_read transactions.
+  * Exposes 6 deterministic, read-only MCP tools returning strict JSON dicts (never prose):
+      1. resolve_entity(query, label=None, limit=10)
+      2. search_claims(query, entity_curies=None, min_strength=None, as_of_year=None, limit=20)
+      3. get_entity_neighborhood(curie, as_of_year=None, limit=25)
+      4. find_paths(source_curie, target_curie, max_hops=3, limit=10)
+      5. get_schema()
+      6. run_cypher_readonly(query, limit=50)
+
+WHAT IT DELIBERATELY DOES NOT DO:
+  * Never mutates LadybugDB, Neo4j, claim JSON files, seeds, or GitHub issues.
+  * Never synthesizes prose answers—returns raw structured evidence payloads so the calling LLM
+    or researcher can cite exact claim_ids, PMIDs, evidence_strength, and verbatim source_quotes.
+  * Never hardcodes or falls back to a default Neo4j password or URI.
+
+SAFETY:
+  * LadybugDB opens with read_only=True; Neo4j uses execute_read() transactions only.
+  * run_cypher_readonly() strips comments and string literals before rejecting any write/DDL/IO
+    clause (CREATE, MERGE, DELETE, DETACH, SET, REMOVE, DROP, ALTER, COPY, LOAD, INSTALL, ATTACH,
+    FOREACH, CHECKPOINT, USE) and any non-allowlisted CALL procedure, and enforces a row cap.
+
+USAGE:
+  uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py
+  uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py --db knowledge_graph/nf1_kg.lbug
+  NEO4J_URI=bolt://localhost:7687 NEO4J_PASSWORD=... uv run --extra mcp python scripts/mcp_oracle.py --backend neo4j
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from collections import deque
+from pathlib import Path
+from typing import Any, Protocol
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+SPECS_DIR = ROOT / "scientific-governance" / "scientific-claim-rules"
+DEFAULT_DB = ROOT / "knowledge_graph" / "nf1_kg.lbug"
+DEFAULT_CLAIMS_DIR = ROOT / "claims" / "accepted"
+
+# Common NF1 domain abbreviations expanded during entity resolution
+ENTITY_SYNONYMS: dict[str, str] = {
+    "pnf": "plexiform neurofibroma",
+    "pnfs": "plexiform neurofibroma",
+    "cnf": "neurofibroma",
+    "cnfs": "neurofibroma",
+    "calm": "cafe-au-lait spot",
+    "calms": "cafe-au-lait spot",
+    "opg": "optic pathway glioma",
+    "opgs": "optic pathway glioma",
+    "mpnst": "malignant peripheral nerve sheath tumor",
+    "mpnsts": "malignant peripheral nerve sheath tumor",
+    "erk": "MAPK1",
+    "mek": "MAP2K1",
+    "ras": "HRAS",
+    "nf1": "NF1",
+}
+
+# Read-only Cypher validation regexes
+_BLOCK_COMMENT_RE = re.compile(r"/\*.*?\*/", re.DOTALL)
+_LINE_COMMENT_RE = re.compile(r"//[^\n]*")
+_STRING_LIT_RE = re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|`(?:``|[^`])*`")
+_FORBIDDEN_CYPHER_RE = re.compile(
+    r"\b("
+    r"CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|ALTER|COPY|LOAD|"
+    r"INSTALL|UNINSTALL|ATTACH|EXPORT|IMPORT|FOREACH|CHECKPOINT|USE"
+    r")\b",
+    re.IGNORECASE,
+)
+_CALL_PROC_RE = re.compile(r"\bCALL\s+([A-Za-z_][\w.]*)", re.IGNORECASE)
+_READONLY_CALL_ALLOWLIST = frozenset({
+    "query_fts_index",
+    "show_tables",
+    "table_info",
+    "db.labels",
+    "db.relationshiptypes",
+    "db.propertykeys",
+})
+
+
+class ReadOnlyViolationError(ValueError):
+    """Raised when a Cypher query attempts a write, DDL, or disallowed procedure call."""
+
+
+def validate_readonly_cypher(query: str) -> str:
+    """Validate that a Cypher query is strictly read-only. Returns stripped query or raises ReadOnlyViolationError."""
+    if not isinstance(query, str) or not query.strip():
+        raise ReadOnlyViolationError("Cypher query must be a non-empty string.")
+    q = query.strip()
+
+    # Strip comments and string literals before keyword scanning
+    cleaned = _BLOCK_COMMENT_RE.sub(" ", q)
+    cleaned = _LINE_COMMENT_RE.sub(" ", cleaned)
+    cleaned = _STRING_LIT_RE.sub("''", cleaned)
+
+    # Reject multi-statement queries (a semicolon followed by non-whitespace)
+    parts = [p.strip() for p in cleaned.split(";") if p.strip()]
+    if len(parts) > 1:
+        raise ReadOnlyViolationError("Multiple semicolon-separated Cypher statements are not permitted.")
+
+    m = _FORBIDDEN_CYPHER_RE.search(cleaned)
+    if m:
+        raise ReadOnlyViolationError(f"Write/DDL clause '{m.group(1).upper()}' is forbidden in read-only mode.")
+
+    for cm in _CALL_PROC_RE.finditer(cleaned):
+        proc = cm.group(1).lower()
+        if proc not in _READONLY_CALL_ALLOWLIST:
+            raise ReadOnlyViolationError(
+                f"Procedure CALL '{cm.group(1)}' is not in the read-only allowlist."
+            )
+
+    return q.rstrip(";").strip()
+
+
+def load_governance_schema(root: Path = ROOT) -> dict[str, Any]:
+    """Load node labels, entity name columns, Biolink predicates, and Claim properties from governance YAML."""
+    specs = Path(root) / "scientific-governance" / "scientific-claim-rules"
+    node_schemas = yaml.safe_load((specs / "node_schemas.yaml").read_text(encoding="utf-8"))["node_schemas"]
+    edge_types = yaml.safe_load((specs / "edge_constraints.yaml").read_text(encoding="utf-8"))["edge_types"]
+
+    entity_labels = sorted(lbl for lbl, spec in node_schemas.items() if "id" in spec.get("required", []))
+    name_cols_by_label: dict[str, list[str]] = {}
+    for lbl in entity_labels:
+        spec = node_schemas[lbl]
+        all_cols = list(spec.get("required", [])) + list(spec.get("optional", []))
+        preferred = [c for c in ("name", "symbol", "title", "hgvs_protein", "hgvs_cdna", "nct_id", "hpo_id", "id") if c in all_cols]
+        name_cols_by_label[lbl] = preferred or ["id"]
+
+    bio_predicates = sorted(pred for pred, spec in edge_types.items() if spec.get("biolink_predicate"))
+    claim_spec = node_schemas["Claim"]
+
+    return {
+        "node_schemas": node_schemas,
+        "edge_types": edge_types,
+        "entity_labels": entity_labels,
+        "all_node_labels": sorted(node_schemas.keys()),
+        "name_cols_by_label": name_cols_by_label,
+        "bio_predicates": bio_predicates,
+        "claim_properties": {
+            "required": list(claim_spec.get("required", [])),
+            "optional": list(claim_spec.get("optional", [])),
+        },
+    }
+
+
+def _format_pmid(raw: Any) -> str | None:
+    if raw is None:
+        return None
+    s = str(raw).strip()
+    if not s:
+        return None
+    return s if s.upper().startswith("PMID:") else f"PMID:{s}"
+
+
+def _parse_year(val: Any) -> int | None:
+    if val is None:
+        return None
+    if isinstance(val, int):
+        return val
+    s = str(val).strip()
+    if len(s) >= 4 and s[:4].isdigit():
+        return int(s[:4])
+    return None
+
+
+def _load_source_quote(claims_dir: Path | None, claim_id: str) -> str | None:
+    if claims_dir is None or not claim_id:
+        return None
+    p = claims_dir / f"{claim_id}.json"
+    if not p.is_file():
+        return None
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        q = data.get("source_quote")
+        return str(q) if q is not None else None
+    except (OSError, ValueError):
+        return None
+
+
+def _score_entity_match(query_lc: str, expanded_lc: str, curie: str, display: str) -> int:
+    """Rank entity match quality (higher is better; 0 means no match)."""
+    cid_lc = curie.lower()
+    disp_lc = (display or "").lower()
+    for term in (query_lc, expanded_lc):
+        if not term:
+            continue
+        if cid_lc == term:
+            return 100
+        if disp_lc == term:
+            return 95
+        if disp_lc.startswith(term) or cid_lc.startswith(term):
+            return 80
+        if term in disp_lc or term in cid_lc:
+            return 60
+    # Token overlap fallback for multi-word queries
+    tokens = [t for t in re.split(r"\s+", expanded_lc) if len(t) >= 2]
+    if tokens and all(t in disp_lc or t in cid_lc for t in tokens):
+        return 50
+    return 0
+
+
+class GraphBackend(Protocol):
+    """Thin read-only backend protocol shared by LadybugDB and Neo4j adapters."""
+
+    backend_name: str
+
+    def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> list[dict[str, Any]]: ...
+    def search_claims(
+        self,
+        query: str,
+        entity_curies: list[str] | None = None,
+        min_strength: int | None = None,
+        as_of_year: int | None = None,
+        limit: int = 20,
+    ) -> list[dict[str, Any]]: ...
+    def get_entity_neighborhood(
+        self, curie: str, as_of_year: int | None = None, limit: int = 25
+    ) -> dict[str, Any]: ...
+    def get_entity_info(self, curie: str) -> dict[str, Any] | None: ...
+    def get_bio_adjacency(self) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]: ...
+    def get_counts(self) -> dict[str, Any]: ...
+    def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]: ...
+    def close(self) -> None: ...
+
+
+# --------------------------------------------------------------------------------------
+# LadybugDB Read-Only Adapter (Default)
+# --------------------------------------------------------------------------------------
+class LadybugBackend:
+    """Read-only LadybugDB adapter over a single .lbug file."""
+
+    backend_name = "ladybug"
+
+    def __init__(self, db_path: Path, schema: dict[str, Any]):
+        try:
+            import ladybug as lb
+        except ImportError as exc:
+            raise RuntimeError(
+                "ladybug is not installed. Run with:\n"
+                "  uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py"
+            ) from exc
+
+        self.db_path = Path(db_path).resolve()
+        if not self.db_path.exists():
+            raise FileNotFoundError(
+                f"LadybugDB file not found: {self.db_path}\n"
+                "Build one with: uv run --extra ladybug python scripts/build_ladybug.py --fts"
+            )
+        self.schema = schema
+        self._db = lb.Database(str(self.db_path), read_only=True)
+        self._conn = lb.Connection(self._db)
+        self._has_fts = self._detect_fts()
+
+    def _detect_fts(self) -> bool:
+        try:
+            self._conn.execute("LOAD fts")
+            self._conn.execute(
+                "CALL QUERY_FTS_INDEX('Claim', 'claim_text_idx', 'NF1') RETURN node.claim_id LIMIT 1"
+            ).get_all()
+            return True
+        except Exception:
+            return False
+
+    def _rows(self, query: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+        res = self._conn.execute(query, params or {})
+        cols = res.get_column_names()
+        return [dict(zip(cols, row)) for row in res.get_all()]
+
+    def _single(self, query: str, params: dict[str, Any] | None = None) -> Any:
+        res = self._conn.execute(query, params or {})
+        return res.get_next()[0]
+
+    def _existing_rel_tables(self) -> set[str]:
+        return {r["name"] for r in self._rows("CALL show_tables() RETURN name, type") if r["type"] == "REL"}
+
+    def _existing_node_tables(self) -> set[str]:
+        return {r["name"] for r in self._rows("CALL show_tables() RETURN name, type") if r["type"] == "NODE"}
+
+    def _display_expr(self, label: str, var: str = "n") -> str:
+        cols = self.schema["name_cols_by_label"].get(label, ["id"])
+        if len(cols) == 1:
+            return f"{var}.{cols[0]}"
+        return "coalesce(" + ", ".join(f"{var}.{c}" for c in cols) + ")"
+
+    def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> list[dict[str, Any]]:
+        q_clean = query.strip()
+        if not q_clean:
+            return []
+        q_lc = q_clean.lower()
+        expanded_lc = ENTITY_SYNONYMS.get(q_lc, q_lc).lower()
+
+        existing_nodes = self._existing_node_tables()
+        target_labels = [label] if label else self.schema["entity_labels"]
+        target_labels = [lbl for lbl in target_labels if lbl in self.schema["entity_labels"] and lbl in existing_nodes]
+
+        matches: list[tuple[int, dict[str, Any]]] = []
+        for lbl in target_labels:
+            disp_expr = self._display_expr(lbl, "n")
+            for row in self._rows(f"MATCH (n:{lbl}) RETURN n.id AS id, {disp_expr} AS display_name"):
+                cid = row["id"]
+                disp = row["display_name"] or cid
+                score = _score_entity_match(q_lc, expanded_lc, cid, disp)
+                if score > 0:
+                    matches.append((score, {"curie": cid, "label": lbl, "name": disp, "match_score": score}))
+
+        matches.sort(key=lambda item: (-item[0], len(item[1]["name"]), item[1]["curie"]))
+        return [m[1] for m in matches[:limit]]
+
+    def get_entity_info(self, curie: str) -> dict[str, Any] | None:
+        existing_nodes = self._existing_node_tables()
+        for lbl in self.schema["entity_labels"]:
+            if lbl not in existing_nodes:
+                continue
+            disp_expr = self._display_expr(lbl, "n")
+            rows = self._rows(
+                f"MATCH (n:{lbl} {{id: $id}}) RETURN n.id AS id, {disp_expr} AS display_name",
+                {"id": curie},
+            )
+            if rows:
+                return {"curie": rows[0]["id"], "label": lbl, "name": rows[0]["display_name"] or rows[0]["id"]}
+        return None
+
+    def _entity_linked_claim_ids(self, entity_curies: list[str]) -> set[str]:
+        """Return Claim IDs linked to ANY of the given entity CURIEs via HAS_SUBJECT or HAS_OBJECT."""
+        curie_set = set(entity_curies)
+        linked: set[str] = set()
+        for r in self._rows(
+            "MATCH (c:Claim)-[:HAS_SUBJECT|HAS_OBJECT]->(e) WHERE e.id IN $ids RETURN DISTINCT c.claim_id AS cid",
+            {"ids": sorted(curie_set)},
+        ):
+            linked.add(r["cid"])
+        return linked
+
+    def _claim_pub_map(self, claim_ids: list[str]) -> dict[str, dict[str, Any]]:
+        if not claim_ids:
+            return {}
+        out: dict[str, dict[str, Any]] = {}
+        for r in self._rows(
+            "MATCH (c:Claim)-[:EXTRACTED_FROM]->(p:Publication) "
+            "WHERE c.claim_id IN $ids RETURN c.claim_id AS cid, p.pmid AS pmid, p.year AS pub_year",
+            {"ids": claim_ids},
+        ):
+            out[r["cid"]] = {"pmid": r["pmid"], "pub_year": r["pub_year"]}
+        return out
+
+    def search_claims(
+        self,
+        query: str,
+        entity_curies: list[str] | None = None,
+        min_strength: int | None = None,
+        as_of_year: int | None = None,
+        limit: int = 20,
+    ) -> list[dict[str, Any]]:
+        allowed_cids = self._entity_linked_claim_ids(entity_curies) if entity_curies else None
+        if allowed_cids is not None and not allowed_cids:
+            return []
+
+        q_clean = query.strip()
+        candidates: list[dict[str, Any]] = []
+
+        if q_clean and self._has_fts:
+            fts_rows = self._rows(
+                "CALL QUERY_FTS_INDEX('Claim', 'claim_text_idx', $q) "
+                "RETURN node.claim_id AS claim_id, node.claim_text AS claim_text, "
+                "node.evidence_strength AS evidence_strength, node.evidence_type AS evidence_type, "
+                "node.source_date AS source_date, node.source_year AS source_year, "
+                "node.reinforced_by AS reinforced_by, node.contradicted_by AS contradicted_by, "
+                "score ORDER BY score DESC LIMIT $k",
+                {"q": q_clean, "k": max(limit * 15, 250)},
+            )
+            for r in fts_rows:
+                if allowed_cids is not None and r["claim_id"] not in allowed_cids:
+                    continue
+                if min_strength is not None and (r["evidence_strength"] or 0) < min_strength:
+                    continue
+                candidates.append(r)
+        else:
+            # Fallback substring/token search (or pure entity/strength filter when query is empty)
+            tokens = [t.lower() for t in re.split(r"\s+", q_clean) if len(t) >= 2]
+            all_rows = self._rows(
+                "MATCH (c:Claim) RETURN c.claim_id AS claim_id, c.claim_text AS claim_text, "
+                "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
+                "c.source_date AS source_date, c.source_year AS source_year, "
+                "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by"
+            )
+            for r in all_rows:
+                if allowed_cids is not None and r["claim_id"] not in allowed_cids:
+                    continue
+                if min_strength is not None and (r["evidence_strength"] or 0) < min_strength:
+                    continue
+                text_lc = (r["claim_text"] or "").lower()
+                if tokens:
+                    hits = sum(1 for t in tokens if t in text_lc)
+                    if hits == 0:
+                        continue
+                    r["score"] = float(hits) / len(tokens)
+                else:
+                    r["score"] = float(r["evidence_strength"] or 0)
+                candidates.append(r)
+            candidates.sort(key=lambda x: (-x["score"], -(x["evidence_strength"] or 0), x["claim_id"]))
+
+        pub_map = self._claim_pub_map([c["claim_id"] for c in candidates])
+        results: list[dict[str, Any]] = []
+        for r in candidates:
+            pub = pub_map.get(r["claim_id"], {})
+            year = _parse_year(r.get("source_year")) or _parse_year(pub.get("pub_year")) or _parse_year(r.get("source_date"))
+            if as_of_year is not None and (year is None or year > as_of_year):
+                continue
+            results.append({
+                "claim_id": r["claim_id"],
+                "claim_text": r["claim_text"],
+                "evidence_strength": r["evidence_strength"],
+                "evidence_type": r["evidence_type"],
+                "source_pmid": _format_pmid(pub.get("pmid")),
+                "source_date": r["source_date"],
+                "source_year": year,
+                "reinforced_by": list(r["reinforced_by"] or []),
+                "contradicted_by": list(r["contradicted_by"] or []),
+                "score": round(float(r.get("score", 0.0)), 4),
+            })
+            if len(results) >= limit:
+                break
+        return results
+
+    def get_entity_neighborhood(
+        self, curie: str, as_of_year: int | None = None, limit: int = 25
+    ) -> dict[str, Any]:
+        ent = self.get_entity_info(curie)
+        if ent is None:
+            return {"found": False, "curie": curie, "summary_edges": [], "linked_claims": []}
+
+        existing_rels = self._existing_rel_tables()
+        preds = [p for p in self.schema["bio_predicates"] if p in existing_rels]
+        summary_edges: list[dict[str, Any]] = []
+
+        for pred in preds:
+            # Outgoing
+            for r in self._rows(
+                f"MATCH (a {{id: $id}})-[e:{pred}]->(b) "
+                f"RETURN label(b) AS olabel, b.id AS oid, e.result_polarity AS polarity, "
+                f"e.biolink_predicate AS biolink_predicate, e.claim_ids AS claim_ids, "
+                f"e.first_reported AS first_reported, e.approval_date AS approval_date",
+                {"id": curie},
+            ):
+                y = _parse_year(r.get("first_reported")) or _parse_year(r.get("approval_date"))
+                if as_of_year is not None and (y is None or y > as_of_year):
+                    continue
+                other = self.get_entity_info(r["oid"])
+                summary_edges.append({
+                    "direction": "outgoing",
+                    "predicate": pred,
+                    "biolink_predicate": r["biolink_predicate"],
+                    "result_polarity": r["polarity"] or "positive",
+                    "other_curie": r["oid"],
+                    "other_label": r["olabel"],
+                    "other_name": other["name"] if other else r["oid"],
+                    "claim_ids": list(r["claim_ids"] or []),
+                    "first_reported": r["first_reported"],
+                    "approval_date": r["approval_date"],
+                })
+            # Incoming
+            for r in self._rows(
+                f"MATCH (a)-[e:{pred}]->(b {{id: $id}}) "
+                f"RETURN label(a) AS slabel, a.id AS sid, e.result_polarity AS polarity, "
+                f"e.biolink_predicate AS biolink_predicate, e.claim_ids AS claim_ids, "
+                f"e.first_reported AS first_reported, e.approval_date AS approval_date",
+                {"id": curie},
+            ):
+                y = _parse_year(r.get("first_reported")) or _parse_year(r.get("approval_date"))
+                if as_of_year is not None and (y is None or y > as_of_year):
+                    continue
+                other = self.get_entity_info(r["sid"])
+                summary_edges.append({
+                    "direction": "incoming",
+                    "predicate": pred,
+                    "biolink_predicate": r["biolink_predicate"],
+                    "result_polarity": r["polarity"] or "positive",
+                    "other_curie": r["sid"],
+                    "other_label": r["slabel"],
+                    "other_name": other["name"] if other else r["sid"],
+                    "claim_ids": list(r["claim_ids"] or []),
+                    "first_reported": r["first_reported"],
+                    "approval_date": r["approval_date"],
+                })
+
+        summary_edges.sort(key=lambda e: (-len(e["claim_ids"]), e["predicate"], e["other_curie"]))
+
+        # Linked claims via HAS_SUBJECT / HAS_OBJECT + EXTRACTED_FROM
+        claim_rows = self._rows(
+            "MATCH (c:Claim)-[r:HAS_SUBJECT|HAS_OBJECT]->(e {id: $id}), (c)-[:EXTRACTED_FROM]->(p:Publication) "
+            "RETURN c.claim_id AS claim_id, label(r) AS link_type, c.claim_text AS claim_text, "
+            "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
+            "c.source_date AS source_date, c.source_year AS source_year, "
+            "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
+            "p.pmid AS pmid, p.year AS pub_year "
+            "ORDER BY c.evidence_strength DESC, c.claim_id ASC",
+            {"id": curie},
+        )
+        linked_claims: list[dict[str, Any]] = []
+        seen_cids: set[str] = set()
+        for r in claim_rows:
+            if r["claim_id"] in seen_cids:
+                continue
+            year = _parse_year(r.get("source_year")) or _parse_year(r.get("pub_year")) or _parse_year(r.get("source_date"))
+            if as_of_year is not None and (year is None or year > as_of_year):
+                continue
+            seen_cids.add(r["claim_id"])
+            linked_claims.append({
+                "claim_id": r["claim_id"],
+                "link_type": r["link_type"],
+                "claim_text": r["claim_text"],
+                "evidence_strength": r["evidence_strength"],
+                "evidence_type": r["evidence_type"],
+                "source_pmid": _format_pmid(r["pmid"]),
+                "source_date": r["source_date"],
+                "source_year": year,
+                "reinforced_by": list(r["reinforced_by"] or []),
+                "contradicted_by": list(r["contradicted_by"] or []),
+            })
+            if len(linked_claims) >= limit:
+                break
+
+        return {
+            "found": True,
+            "entity": ent,
+            "summary_edges": summary_edges[:limit],
+            "total_summary_edges": len(summary_edges),
+            "linked_claims": linked_claims,
+        }
+
+    def get_bio_adjacency(self) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
+        existing_nodes = self._existing_node_tables()
+        existing_rels = self._existing_rel_tables()
+        node_info: dict[str, dict[str, Any]] = {}
+        for lbl in self.schema["entity_labels"]:
+            if lbl not in existing_nodes:
+                continue
+            disp_expr = self._display_expr(lbl, "n")
+            for r in self._rows(f"MATCH (n:{lbl}) RETURN n.id AS id, {disp_expr} AS name"):
+                node_info[r["id"]] = {"curie": r["id"], "label": lbl, "name": r["name"] or r["id"]}
+
+        adj: dict[str, list[dict[str, Any]]] = {}
+        for pred in self.schema["bio_predicates"]:
+            if pred not in existing_rels:
+                continue
+            for r in self._rows(
+                f"MATCH (a)-[e:{pred}]->(b) "
+                f"RETURN a.id AS sid, b.id AS oid, e.result_polarity AS polarity, "
+                f"e.claim_ids AS claim_ids, e.first_reported AS first_reported"
+            ):
+                s, o = r["sid"], r["oid"]
+                cids = list(r["claim_ids"] or [])
+                pol = r["polarity"] or "positive"
+                adj.setdefault(s, []).append({
+                    "from": s, "to": o, "predicate": pred, "direction": "outgoing",
+                    "result_polarity": pol, "claim_ids": cids, "first_reported": r["first_reported"],
+                })
+                adj.setdefault(o, []).append({
+                    "from": o, "to": s, "predicate": pred, "direction": "incoming",
+                    "result_polarity": pol, "claim_ids": cids, "first_reported": r["first_reported"],
+                })
+        return node_info, adj
+
+    def get_counts(self) -> dict[str, Any]:
+        existing_nodes = self._existing_node_tables()
+        existing_rels = self._existing_rel_tables()
+        nodes_by_label: dict[str, int] = {}
+        for lbl in self.schema["all_node_labels"]:
+            if lbl in existing_nodes:
+                n = int(self._single(f"MATCH (n:{lbl}) RETURN count(n)"))
+                if n:
+                    nodes_by_label[lbl] = n
+        edges_by_type: dict[str, int] = {}
+        for pred in sorted(set(self.schema["edge_types"]) | {"ASSOCIATED_WITH"}):
+            if pred in existing_rels:
+                n = int(self._single(f"MATCH ()-[r:{pred}]->() RETURN count(r)"))
+                if n:
+                    edges_by_type[pred] = n
+        return {
+            "nodes_by_label": nodes_by_label,
+            "edges_by_type": edges_by_type,
+            "total_nodes": sum(nodes_by_label.values()),
+            "total_edges": sum(edges_by_type.values()),
+            "fts_enabled": self._has_fts,
+        }
+
+    def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]:
+        q = validate_readonly_cypher(query)
+        res = self._conn.execute(q)
+        cols = res.get_column_names()
+        rows_raw = res.get_all()
+        truncated = len(rows_raw) > limit
+        rows = [dict(zip(cols, r)) for r in rows_raw[:limit]]
+        return {"columns": cols, "rows": rows, "row_count": len(rows), "truncated": truncated}
+
+    def close(self) -> None:
+        self._conn.close()
+        self._db.close()
+
+
+# --------------------------------------------------------------------------------------
+# Neo4j Read-Only Adapter (Optional)
+# --------------------------------------------------------------------------------------
+class Neo4jBackend:
+    """Optional read-only Neo4j adapter using execute_read() transactions only."""
+
+    backend_name = "neo4j"
+
+    def __init__(self, schema: dict[str, Any], driver: Any | None = None):
+        self.schema = schema
+        if driver is not None:
+            self._driver = driver
+            self._owns_driver = False
+            return
+
+        from neo4j import GraphDatabase
+
+        uri = os.environ.get("NEO4J_URI")
+        pw = os.environ.get("NEO4J_PASSWORD")
+        if not uri or not pw:
+            raise RuntimeError(
+                "NEO4J_URI and NEO4J_PASSWORD must both be set in the environment for --backend neo4j. "
+                "There is no default."
+            )
+        self._driver = GraphDatabase.driver(uri, auth=("neo4j", pw))
+        self._driver.verify_connectivity()
+        self._owns_driver = True
+
+    def _read(self, query: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+        with self._driver.session() as session:
+            return session.execute_read(lambda tx: tx.run(query, **(params or {})).data())
+
+    def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> list[dict[str, Any]]:
+        q_clean = query.strip()
+        if not q_clean:
+            return []
+        q_lc = q_clean.lower()
+        expanded_lc = ENTITY_SYNONYMS.get(q_lc, q_lc).lower()
+        target_labels = [label] if (label and label in self.schema["entity_labels"]) else self.schema["entity_labels"]
+
+        rows = self._read(
+            "MATCH (n) WHERE n.id IS NOT NULL AND labels(n)[0] IN $labels "
+            "RETURN n.id AS id, labels(n)[0] AS label, "
+            "coalesce(n.name, n.symbol, n.title, n.hgvs_protein, n.nct_id, n.id) AS display_name",
+            {"labels": target_labels},
+        )
+        matches = []
+        for r in rows:
+            score = _score_entity_match(q_lc, expanded_lc, r["id"], r["display_name"] or r["id"])
+            if score > 0:
+                matches.append((score, {"curie": r["id"], "label": r["label"], "name": r["display_name"] or r["id"], "match_score": score}))
+        matches.sort(key=lambda item: (-item[0], len(item[1]["name"]), item[1]["curie"]))
+        return [m[1] for m in matches[:limit]]
+
+    def get_entity_info(self, curie: str) -> dict[str, Any] | None:
+        rows = self._read(
+            "MATCH (n {id: $id}) WHERE labels(n)[0] IN $labels "
+            "RETURN n.id AS id, labels(n)[0] AS label, "
+            "coalesce(n.name, n.symbol, n.title, n.hgvs_protein, n.nct_id, n.id) AS name LIMIT 1",
+            {"id": curie, "labels": self.schema["entity_labels"]},
+        )
+        if not rows:
+            return None
+        r = rows[0]
+        return {"curie": r["id"], "label": r["label"], "name": r["name"] or r["id"]}
+
+    def search_claims(
+        self,
+        query: str,
+        entity_curies: list[str] | None = None,
+        min_strength: int | None = None,
+        as_of_year: int | None = None,
+        limit: int = 20,
+    ) -> list[dict[str, Any]]:
+        if entity_curies:
+            rows = self._read(
+                "MATCH (c:Claim)-[:HAS_SUBJECT|HAS_OBJECT]->(e) WHERE e.id IN $ids "
+                "WITH DISTINCT c "
+                "OPTIONAL MATCH (c)-[:EXTRACTED_FROM]->(p:Publication) "
+                "RETURN c.claim_id AS claim_id, c.claim_text AS claim_text, "
+                "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
+                "c.source_date AS source_date, c.source_year AS source_year, "
+                "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
+                "p.pmid AS pmid, p.year AS pub_year",
+                {"ids": entity_curies},
+            )
+        else:
+            rows = self._read(
+                "MATCH (c:Claim) OPTIONAL MATCH (c)-[:EXTRACTED_FROM]->(p:Publication) "
+                "RETURN c.claim_id AS claim_id, c.claim_text AS claim_text, "
+                "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
+                "c.source_date AS source_date, c.source_year AS source_year, "
+                "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
+                "p.pmid AS pmid, p.year AS pub_year"
+            )
+        tokens = [t.lower() for t in re.split(r"\s+", query.strip()) if len(t) >= 2]
+        scored = []
+        for r in rows:
+            if min_strength is not None and (r["evidence_strength"] or 0) < min_strength:
+                continue
+            year = _parse_year(r.get("source_year")) or _parse_year(r.get("pub_year")) or _parse_year(r.get("source_date"))
+            if as_of_year is not None and (year is None or year > as_of_year):
+                continue
+            text_lc = (r["claim_text"] or "").lower()
+            if tokens:
+                hits = sum(1 for t in tokens if t in text_lc)
+                if hits == 0:
+                    continue
+                score = float(hits) / len(tokens)
+            else:
+                score = float(r["evidence_strength"] or 0)
+            scored.append({
+                "claim_id": r["claim_id"],
+                "claim_text": r["claim_text"],
+                "evidence_strength": r["evidence_strength"],
+                "evidence_type": r["evidence_type"],
+                "source_pmid": _format_pmid(r["pmid"]),
+                "source_date": r["source_date"],
+                "source_year": year,
+                "reinforced_by": list(r["reinforced_by"] or []),
+                "contradicted_by": list(r["contradicted_by"] or []),
+                "score": round(score, 4),
+            })
+        scored.sort(key=lambda x: (-x["score"], -(x["evidence_strength"] or 0), x["claim_id"]))
+        return scored[:limit]
+
+    def get_entity_neighborhood(
+        self, curie: str, as_of_year: int | None = None, limit: int = 25
+    ) -> dict[str, Any]:
+        ent = self.get_entity_info(curie)
+        if ent is None:
+            return {"found": False, "curie": curie, "summary_edges": [], "linked_claims": []}
+
+        preds = self.schema["bio_predicates"]
+        out_rows = self._read(
+            "MATCH (a {id: $id})-[e]->(b) WHERE type(e) IN $preds "
+            "RETURN 'outgoing' AS direction, type(e) AS predicate, e.biolink_predicate AS biolink_predicate, "
+            "e.result_polarity AS polarity, b.id AS other_curie, labels(b)[0] AS other_label, "
+            "coalesce(b.name, b.symbol, b.title, b.id) AS other_name, "
+            "e.claim_ids AS claim_ids, e.first_reported AS first_reported, e.approval_date AS approval_date",
+            {"id": curie, "preds": preds},
+        )
+        in_rows = self._read(
+            "MATCH (a)-[e]->(b {id: $id}) WHERE type(e) IN $preds "
+            "RETURN 'incoming' AS direction, type(e) AS predicate, e.biolink_predicate AS biolink_predicate, "
+            "e.result_polarity AS polarity, a.id AS other_curie, labels(a)[0] AS other_label, "
+            "coalesce(a.name, a.symbol, a.title, a.id) AS other_name, "
+            "e.claim_ids AS claim_ids, e.first_reported AS first_reported, e.approval_date AS approval_date",
+            {"id": curie, "preds": preds},
+        )
+        summary_edges = []
+        for r in out_rows + in_rows:
+            y = _parse_year(r.get("first_reported")) or _parse_year(r.get("approval_date"))
+            if as_of_year is not None and (y is None or y > as_of_year):
+                continue
+            summary_edges.append({
+                "direction": r["direction"],
+                "predicate": r["predicate"],
+                "biolink_predicate": r["biolink_predicate"],
+                "result_polarity": r["polarity"] or "positive",
+                "other_curie": r["other_curie"],
+                "other_label": r["other_label"],
+                "other_name": r["other_name"] or r["other_curie"],
+                "claim_ids": list(r["claim_ids"] or []),
+                "first_reported": r["first_reported"],
+                "approval_date": r["approval_date"],
+            })
+        summary_edges.sort(key=lambda e: (-len(e["claim_ids"]), e["predicate"], e["other_curie"]))
+
+        claim_rows = self._read(
+            "MATCH (c:Claim)-[r:HAS_SUBJECT|HAS_OBJECT]->(e {id: $id}), (c)-[:EXTRACTED_FROM]->(p:Publication) "
+            "RETURN c.claim_id AS claim_id, type(r) AS link_type, c.claim_text AS claim_text, "
+            "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
+            "c.source_date AS source_date, c.source_year AS source_year, "
+            "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
+            "p.pmid AS pmid, p.year AS pub_year "
+            "ORDER BY c.evidence_strength DESC, c.claim_id ASC",
+            {"id": curie},
+        )
+        linked_claims = []
+        seen: set[str] = set()
+        for r in claim_rows:
+            if r["claim_id"] in seen:
+                continue
+            year = _parse_year(r.get("source_year")) or _parse_year(r.get("pub_year")) or _parse_year(r.get("source_date"))
+            if as_of_year is not None and (year is None or year > as_of_year):
+                continue
+            seen.add(r["claim_id"])
+            linked_claims.append({
+                "claim_id": r["claim_id"],
+                "link_type": r["link_type"],
+                "claim_text": r["claim_text"],
+                "evidence_strength": r["evidence_strength"],
+                "evidence_type": r["evidence_type"],
+                "source_pmid": _format_pmid(r["pmid"]),
+                "source_date": r["source_date"],
+                "source_year": year,
+                "reinforced_by": list(r["reinforced_by"] or []),
+                "contradicted_by": list(r["contradicted_by"] or []),
+            })
+            if len(linked_claims) >= limit:
+                break
+
+        return {
+            "found": True,
+            "entity": ent,
+            "summary_edges": summary_edges[:limit],
+            "total_summary_edges": len(summary_edges),
+            "linked_claims": linked_claims,
+        }
+
+    def get_bio_adjacency(self) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
+        node_rows = self._read(
+            "MATCH (n) WHERE n.id IS NOT NULL AND labels(n)[0] IN $labels "
+            "RETURN n.id AS id, labels(n)[0] AS label, coalesce(n.name, n.symbol, n.title, n.id) AS name",
+            {"labels": self.schema["entity_labels"]},
+        )
+        node_info = {r["id"]: {"curie": r["id"], "label": r["label"], "name": r["name"] or r["id"]} for r in node_rows}
+        edge_rows = self._read(
+            "MATCH (a)-[e]->(b) WHERE type(e) IN $preds "
+            "RETURN a.id AS sid, type(e) AS pred, b.id AS oid, e.result_polarity AS polarity, "
+            "e.claim_ids AS claim_ids, e.first_reported AS first_reported",
+            {"preds": self.schema["bio_predicates"]},
+        )
+        adj: dict[str, list[dict[str, Any]]] = {}
+        for r in edge_rows:
+            s, o = r["sid"], r["oid"]
+            cids = list(r["claim_ids"] or [])
+            pol = r["polarity"] or "positive"
+            adj.setdefault(s, []).append({
+                "from": s, "to": o, "predicate": r["pred"], "direction": "outgoing",
+                "result_polarity": pol, "claim_ids": cids, "first_reported": r["first_reported"],
+            })
+            adj.setdefault(o, []).append({
+                "from": o, "to": s, "predicate": r["pred"], "direction": "incoming",
+                "result_polarity": pol, "claim_ids": cids, "first_reported": r["first_reported"],
+            })
+        return node_info, adj
+
+    def get_counts(self) -> dict[str, Any]:
+        n_rows = self._read("MATCH (n) WHERE NOT n:Counter RETURN labels(n)[0] AS k, count(*) AS n ORDER BY k")
+        e_rows = self._read("MATCH ()-[r]->() RETURN type(r) AS k, count(*) AS n ORDER BY k")
+        nodes_by_label = {r["k"]: int(r["n"]) for r in n_rows}
+        edges_by_type = {r["k"]: int(r["n"]) for r in e_rows}
+        return {
+            "nodes_by_label": nodes_by_label,
+            "edges_by_type": edges_by_type,
+            "total_nodes": sum(nodes_by_label.values()),
+            "total_edges": sum(edges_by_type.values()),
+            "fts_enabled": False,
+        }
+
+    def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]:
+        q = validate_readonly_cypher(query)
+        rows_raw = self._read(q)
+        truncated = len(rows_raw) > limit
+        rows = rows_raw[:limit]
+        cols = list(rows[0].keys()) if rows else []
+        return {"columns": cols, "rows": rows, "row_count": len(rows), "truncated": truncated}
+
+    def close(self) -> None:
+        if self._owns_driver:
+            self._driver.close()
+
+
+# --------------------------------------------------------------------------------------
+# Shared Oracle Service (Pure JSON Tools)
+# --------------------------------------------------------------------------------------
+class NF1OracleService:
+    """Backend-agnostic read-only NF1 knowledge graph oracle returning deterministic JSON dicts."""
+
+    def __init__(
+        self,
+        backend: GraphBackend,
+        schema: dict[str, Any],
+        claims_dir: Path | None = DEFAULT_CLAIMS_DIR,
+    ):
+        self.backend = backend
+        self.schema = schema
+        self.claims_dir = Path(claims_dir) if claims_dir and Path(claims_dir).is_dir() else None
+
+    def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> dict[str, Any]:
+        lim = max(1, min(int(limit), 50))
+        if label is not None and label not in self.schema["entity_labels"]:
+            return {
+                "query": query,
+                "label": label,
+                "error": f"Unknown entity label {label!r}. Allowed: {self.schema['entity_labels']}",
+                "matches": [],
+            }
+        matches = self.backend.resolve_entity(query=query, label=label, limit=lim)
+        return {"query": query, "label": label, "count": len(matches), "matches": matches}
+
+    def search_claims(
+        self,
+        query: str,
+        entity_curies: list[str] | None = None,
+        min_strength: int | None = None,
+        as_of_year: int | None = None,
+        limit: int = 20,
+    ) -> dict[str, Any]:
+        lim = max(1, min(int(limit), 100))
+        rows = self.backend.search_claims(
+            query=query,
+            entity_curies=entity_curies,
+            min_strength=min_strength,
+            as_of_year=as_of_year,
+            limit=lim,
+        )
+        for r in rows:
+            r["source_quote"] = _load_source_quote(self.claims_dir, r["claim_id"])
+        return {
+            "query": query,
+            "filters": {
+                "entity_curies": entity_curies,
+                "min_strength": min_strength,
+                "as_of_year": as_of_year,
+            },
+            "count": len(rows),
+            "claims": rows,
+        }
+
+    def get_entity_neighborhood(
+        self, curie: str, as_of_year: int | None = None, limit: int = 25
+    ) -> dict[str, Any]:
+        lim = max(1, min(int(limit), 100))
+        res = self.backend.get_entity_neighborhood(curie=curie, as_of_year=as_of_year, limit=lim)
+        for c in res.get("linked_claims", []):
+            c["source_quote"] = _load_source_quote(self.claims_dir, c["claim_id"])
+        res["as_of_year"] = as_of_year
+        return res
+
+    def find_paths(
+        self,
+        source_curie: str,
+        target_curie: str,
+        max_hops: int = 3,
+        limit: int = 10,
+    ) -> dict[str, Any]:
+        hops = max(1, min(int(max_hops), 4))
+        lim = max(1, min(int(limit), 50))
+        if source_curie == target_curie:
+            return {
+                "source_curie": source_curie,
+                "target_curie": target_curie,
+                "max_hops": hops,
+                "count": 0,
+                "paths": [],
+            }
+
+        node_info, adj = self.backend.get_bio_adjacency()
+        if source_curie not in node_info or target_curie not in node_info:
+            return {
+                "source_curie": source_curie,
+                "target_curie": target_curie,
+                "max_hops": hops,
+                "count": 0,
+                "paths": [],
+                "missing": [c for c in (source_curie, target_curie) if c not in node_info],
+            }
+
+        found_paths: list[dict[str, Any]] = []
+        queue: deque[tuple[str, list[str], list[dict[str, Any]]]] = deque([(source_curie, [source_curie], [])])
+
+        while queue and len(found_paths) < lim:
+            curr, visited, edge_seq = queue.popleft()
+            if len(edge_seq) >= hops:
+                continue
+            # Prefer higher-support edges first for deterministic, informative paths
+            neighbors = sorted(
+                adj.get(curr, []),
+                key=lambda e: (-len(e["claim_ids"]), e["predicate"], e["to"]),
+            )
+            for edge in neighbors:
+                nxt = edge["to"]
+                if nxt in visited:
+                    continue
+                step = {
+                    "from_curie": edge["from"],
+                    "from_name": node_info.get(edge["from"], {}).get("name", edge["from"]),
+                    "predicate": edge["predicate"],
+                    "direction": edge["direction"],
+                    "result_polarity": edge["result_polarity"],
+                    "to_curie": nxt,
+                    "to_name": node_info.get(nxt, {}).get("name", nxt),
+                    "claim_ids": edge["claim_ids"],
+                    "first_reported": edge["first_reported"],
+                }
+                new_edges = [*edge_seq, step]
+                new_visited = [*visited, nxt]
+                if nxt == target_curie:
+                    found_paths.append({"hops": len(new_edges), "nodes": new_visited, "steps": new_edges})
+                    if len(found_paths) >= lim:
+                        break
+                elif len(new_edges) < hops:
+                    queue.append((nxt, new_visited, new_edges))
+
+        return {
+            "source_curie": source_curie,
+            "target_curie": target_curie,
+            "max_hops": hops,
+            "count": len(found_paths),
+            "paths": found_paths,
+        }
+
+    def get_schema(self) -> dict[str, Any]:
+        counts = self.backend.get_counts()
+        return {
+            "backend": self.backend.backend_name,
+            "node_labels": self.schema["all_node_labels"],
+            "entity_labels": self.schema["entity_labels"],
+            "bio_predicates": self.schema["bio_predicates"],
+            "edge_types": {
+                pred: {
+                    "from": spec.get("from", []),
+                    "to": spec.get("to", []),
+                    "biolink_predicate": spec.get("biolink_predicate"),
+                }
+                for pred, spec in self.schema["edge_types"].items()
+            },
+            "claim_properties": self.schema["claim_properties"],
+            "live_counts": counts,
+        }
+
+    def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]:
+        lim = max(1, min(int(limit), 200))
+        return self.backend.run_cypher_readonly(query=query, limit=lim)
+
+
+# --------------------------------------------------------------------------------------
+# FastMCP Server Registration
+# --------------------------------------------------------------------------------------
+def create_mcp_server(service: NF1OracleService):
+    """Build and return a FastMCP server exposing all 6 read-only NF1 oracle tools."""
+    try:
+        from mcp.server.fastmcp import FastMCP
+    except ImportError as exc:
+        raise RuntimeError(
+            "mcp is not installed. Run with:\n"
+            "  uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py"
+        ) from exc
+
+    mcp = FastMCP("nf1-swarm-oracle")
+
+    @mcp.tool()
+    def resolve_entity(query: str, label: str | None = None, limit: int = 10) -> dict[str, Any]:
+        """Resolve a free-text biomedical name, abbreviation (e.g. 'pNF', 'MPNST', 'ERK'), or CURIE to canonical entities in the NF1 graph."""
+        return service.resolve_entity(query=query, label=label, limit=limit)
+
+    @mcp.tool()
+    def search_claims(
+        query: str,
+        entity_curies: list[str] | None = None,
+        min_strength: int | None = None,
+        as_of_year: int | None = None,
+        limit: int = 20,
+    ) -> dict[str, Any]:
+        """Search accepted NF1 claims via BM25 full-text search with optional entity CURIE, min evidence_strength (1-5), and as_of_year filters."""
+        return service.search_claims(
+            query=query,
+            entity_curies=entity_curies,
+            min_strength=min_strength,
+            as_of_year=as_of_year,
+            limit=limit,
+        )
+
+    @mcp.tool()
+    def get_entity_neighborhood(curie: str, as_of_year: int | None = None, limit: int = 25) -> dict[str, Any]:
+        """Return typed Biolink summary edges and linked claims with provenance for a canonical entity CURIE."""
+        return service.get_entity_neighborhood(curie=curie, as_of_year=as_of_year, limit=limit)
+
+    @mcp.tool()
+    def find_paths(
+        source_curie: str,
+        target_curie: str,
+        max_hops: int = 3,
+        limit: int = 10,
+    ) -> dict[str, Any]:
+        """Find bounded multi-hop biological paths (max_hops clamped to 1..4) between two entity CURIEs with supporting claim_ids per hop."""
+        return service.find_paths(
+            source_curie=source_curie,
+            target_curie=target_curie,
+            max_hops=max_hops,
+            limit=limit,
+        )
+
+    @mcp.tool()
+    def get_schema() -> dict[str, Any]:
+        """Return dynamic governance node labels, Biolink edge types, Claim properties, and live graph counts."""
+        return service.get_schema()
+
+    @mcp.tool()
+    def run_cypher_readonly(query: str, limit: int = 50) -> dict[str, Any]:
+        """Execute a strictly read-only Cypher query against the active graph backend with a row cap (rejects all write/DDL clauses)."""
+        return service.run_cypher_readonly(query=query, limit=limit)
+
+    return mcp
+
+
+def build_service(
+    *,
+    backend: str = "ladybug",
+    db: Path = DEFAULT_DB,
+    root: Path = ROOT,
+    claims_dir: Path | None = DEFAULT_CLAIMS_DIR,
+) -> NF1OracleService:
+    schema = load_governance_schema(root=root)
+    if backend == "ladybug":
+        adapter: GraphBackend = LadybugBackend(db_path=db, schema=schema)
+    elif backend == "neo4j":
+        adapter = Neo4jBackend(schema=schema)
+    else:
+        raise ValueError(f"Unsupported backend: {backend!r} (choose 'ladybug' or 'neo4j')")
+    return NF1OracleService(backend=adapter, schema=schema, claims_dir=claims_dir)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument(
+        "--backend",
+        choices=("ladybug", "neo4j"),
+        default="ladybug",
+        help="Graph backend to query (default: ladybug)",
+    )
+    ap.add_argument(
+        "--db",
+        type=Path,
+        default=DEFAULT_DB,
+        help=f"Path to .lbug database when --backend ladybug (default: {DEFAULT_DB})",
+    )
+    ap.add_argument(
+        "--claims-dir",
+        type=Path,
+        default=DEFAULT_CLAIMS_DIR,
+        help=f"Path to accepted claims directory for source_quote enrichment (default: {DEFAULT_CLAIMS_DIR})",
+    )
+    ap.add_argument(
+        "--transport",
+        choices=("stdio", "sse", "streamable-http"),
+        default="stdio",
+        help="MCP transport protocol (default: stdio)",
+    )
+    args = ap.parse_args(argv)
+
+    service = build_service(backend=args.backend, db=args.db, claims_dir=args.claims_dir)
+    mcp = create_mcp_server(service)
+    try:
+        mcp.run(transport=args.transport)
+    finally:
+        service.backend.close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

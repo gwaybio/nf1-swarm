@@ -234,6 +234,40 @@ Changes fall into three categories (details in `AGENTS.md`, "Pull requests"):
 A pre-push hook refuses a direct push to `main` that touches categories 1 or 2.
 Gregory dispatches review of every PR.
 
+## Querying the Graph (MCP Oracle)
+
+`scripts/mcp_oracle.py` exposes the compiled NF1 knowledge graph as a read-only **Model Context Protocol (MCP)** server so any MCP client (Claude Desktop, Antigravity, Cursor, or Hermes) can ask natural-language NF1 questions backed by exact `claim_id`s, PMIDs, evidence grades, and verbatim `source_quote`s. By default it queries a local single-file LadybugDB `.lbug` database (zero daemon or passwords); pass `--backend neo4j` (with `NEO4J_URI` and `NEO4J_PASSWORD` set) to query Neo4j read-only instead.
+
+```bash
+# 1. Build the local embedded graph with BM25 full-text search (~6s, zero Docker)
+uv run --extra ladybug python scripts/build_ladybug.py --fts
+
+# 2. Run the read-only MCP oracle server over stdio
+uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py
+```
+
+Add the server to Claude Desktop, Antigravity, or Cursor MCP config:
+
+```json
+{
+  "mcpServers": {
+    "nf1-swarm-oracle": {
+      "command": "uv",
+      "args": ["run", "--project", "/path/to/nf1-swarm", "--extra", "ladybug", "--extra", "mcp", "python", "scripts/mcp_oracle.py"]
+    }
+  }
+}
+```
+
+| Tool | Purpose |
+|------|---------|
+| `resolve_entity(query, label?, limit?)` | Map free-text names, NF1 abbreviations (`pNF`, `MPNST`, `ERK`), or CURIEs to canonical graph entities |
+| `search_claims(query, entity_curies?, min_strength?, as_of_year?, limit?)` | BM25 full-text search over accepted claims with entity, strength, and temporal filters + verbatim quotes |
+| `get_entity_neighborhood(curie, as_of_year?, limit?)` | Return typed Biolink summary edges + linked claims and `reinforced_by`/`contradicted_by` provenance |
+| `find_paths(source_curie, target_curie, max_hops?, limit?)` | Bounded multi-hop biological paths (`1–4` hops) with supporting `claim_id`s per hop |
+| `get_schema()` | Dynamic governance node labels, Biolink edge types, `Claim` properties, and live graph counts |
+| `run_cypher_readonly(query, limit?)` | Strictly read-only Cypher escape hatch (rejects all write/DDL clauses) with a row cap |
+
 ## Quick start
 
 ```bash
