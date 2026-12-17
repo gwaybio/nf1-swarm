@@ -15,11 +15,17 @@ The graph is a derived view (DESIGN.md G1, G9). `scripts/build_graph.py` rebuild
 ## Running the builder
 The script's docstring is the reference; read it first. Flags:
 - No flag: a dry run. It builds, checks and rolls back, then prints the report.
-- `--apply`: commit, only when every check passes. `--schema` with `--apply` runs `knowledge_graph/schema/*.cypher` first.
+- `--apply`: commit, only when every check passes. `--schema` with `--apply` runs `knowledge_graph/schema/*.cypher` first. On a live apply (`bolt://localhost:7687` with `NF1_BUILD_LIVE=1`), `scripts/close_graphed_issues.py` runs automatically right after commit to close open `[DIRK]` issues whose PMIDs were built and have 0 claims in `claims/pending/` (pass `--no-close-issues` to skip).
 - `--check`: exit 1 if the running graph differs from a fresh build (drift between the claim files and the graph).
 - `--schema-only`: run the schema files alone and list what was dropped, created and kept.
 - `NEO4J_URI` is explicit every time (the live graph is `bolt://localhost:7687`). `--apply` and `--schema-only` on port 7687 also need `NF1_BUILD_LIVE=1`; rehearse on a scratch instance first. How the scratch instance is started: unknown.
 - Order: dry run, read the report, then `--apply`. Before applying to the live graph, send the dry-run report to Graude (Graude's rule is to ask Gregory first), then run `--check` after applying to confirm.
+
+## Complementary LadybugDB build
+`scripts/build_ladybug.py` builds the same derived graph (from `load_inputs()` / `make_plan()` in `scripts/build_graph.py`, Option A: per-label node tables + `REL TABLE GROUP`s) into a single embedded `.lbug` file (gitignored, default path in the script's docstring) without touching Neo4j or GitHub issues:
+- `uv run --extra ladybug python scripts/build_ladybug.py [--fts]` — atomic temp build, runs all 14 verification checks, and swaps into `--output` (add `--fts` for a full-text index on `Claim.claim_text`).
+- `uv run --extra ladybug python scripts/build_ladybug.py --check` — exit 1 if the existing `.lbug` file differs from a fresh build.
+- Because the LadybugDB build is local and never touches live Neo4j, it does not require `NEO4J_URI`, `NEO4J_PASSWORD`, or `NF1_BUILD_LIVE=1`.
 
 ## Reading the report
 Look at the failed checks first, then at the nodes built with an `id` only (no name): their names come from the seed node, else `knowledge_graph/seeds/entity_names.csv`. Report them to Graude. Counts by label and type are the before/after you compare. A missing name never blocks a claim.
