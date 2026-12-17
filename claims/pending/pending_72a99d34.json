@@ -7,8 +7,40 @@
   "source_date": "2021-03-30",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:32293",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46937",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9GZV5",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0035329",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "verteporfin",
+    "subject_id": "CHEBI:32293",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -18,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,5 +67,6 @@
   "source_quote": "To test if YAP is required in MPNSTs, we used the small molecule verteporfin, an inhibitor of YAP/TAZ binding [9]. Verteporfin reduced colony formation in soft agar (Figure 2D), suggesting a direct role for YAP signaling in tumor formation.",
   "organism": "human",
   "assay": "soft agar anchorage-independent growth assay",
-  "notes": "Full text read from PMC8038069 XML (Cancers (Basel) 2021 Mar 30;13(7):1584; PMID:33808166; DOI:10.3390/cancers13071584). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. COI disclosure: D.A. Largaespada is co-founder/co-owner of NeoClone Biotechnologies, Discovery Genomics, B-MoGen Biotechnologies, and Luminary Therapeutics, consults for Genentech, and holds equity in Recombinetics; N. Ratner consults for Boehringer Ingelheim and Revolution Medicines (unrelated to manuscript). Results section 2.3, Figure 2D (preceding sentences discuss S462 MPNST cells, though Fig 2D text/caption does not explicitly re-name the cell line)."
+  "notes": "Full text read from PMC8038069 XML (Cancers (Basel) 2021 Mar 30;13(7):1584; PMID:33808166; DOI:10.3390/cancers13071584). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. COI disclosure: D.A. Largaespada is co-founder/co-owner of NeoClone Biotechnologies, Discovery Genomics, B-MoGen Biotechnologies, and Luminary Therapeutics, consults for Genentech, and holds equity in Recombinetics; N. Ratner consults for Boehringer Ingelheim and Revolution Medicines (unrelated to manuscript). Results section 2.3, Figure 2D (preceding sentences discuss S462 MPNST cells, though Fig 2D text/caption does not explicitly re-name the cell line). | Grounded by Otto (2026-12-17): CHEBI:32293 (Verteporfin, Drug) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MONDO:0017827 (malignant peripheral nerve sheath tumor, Disease) — reduces anchorage-independent soft-agar colony formation in human MPNST cells (exact Drug->Disease domain/range per edge_constraints.yaml v2.2; consistent with C8685). Additional entities (HAS_OBJECT): UniProtKB:P46937 (YAP1), UniProtKB:Q9GZV5 (WWTR1/TAZ), GO:0035329 (hippo signaling). Context: organism_id=NCBITaxon:9606, assay_id left null, ECO:0000178 verified. RTX-KG2c: CHEBI:32293 -> MONDO:0017827 has 0 edges; CHEBI:32293 -> UniProtKB:P46937 (NCBIGene:10413) has 1 biolink:affects edge (2 sources, 20 PMIDs). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4), HGNC REST API, EBI OLS4 (CL 2026-11-13, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-16, MONDO), Cellosaurus API, NCBI Taxonomy (verified via scripts/identifier_lookups.py 2026-12-17), RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606"
 }
