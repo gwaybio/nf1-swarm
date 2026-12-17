@@ -611,3 +611,4 @@
 | Favier et al. (2009) | 19763184 | 15 | 2026-12-16 | 9d87b1bd, 227e27f6, e767f375, 5e8baef4, d74c401e, a35b980f, 1cf81dbf, 9406c2df, e16a94b2, 93a77a14, fff057ae, a8b1bd9b, 4f6af029, 497e7ce1, aeec9797 |
 | Tritto et al. (2023) | 37145209 | 9 | 2026-12-16 | 3e7d6e38, 83ffff75, e84cdb95, 5ed95f69, f62c4f37, 986013e7, 971c1239, e79419ba, 11319b38 |
 | Gu YH, Cui XW, Ren JY et al. (2021) — PLoS One | 33630851 | 15 | 2026-12-16 | e29bdcd7, 2874e1bf, c1822d1b, 9d56893e, 13359800, cc9a9d25, aa7e5a52, 235510c2, 60b158c6, 12ef0cc2, 395da0f4, 814aecbd, 60709d5b, 8b513fd5, efcc70b4 |
+| Abu-Sultanah M, Zhou Z, Jiang C et al. (2025) Sci Adv | 40540562 | 19 | 2026-12-16 | 17ee4d8f, f1acc8b3, 3e358701, 1516eddb, dd5a8773, d6471d48, 91c93ea7, ca0808e0, ece824b6, 04c085f0, 907eb27c, c9d28e87, 665ddff5, 74b1b82f, 582cede9, b97ee014, b75a34db, 81517864, 17d1ee6c |
