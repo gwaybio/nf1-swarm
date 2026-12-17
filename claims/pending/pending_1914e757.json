@@ -11,7 +11,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15022",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "In eight surgically resected human MPNST specimens (6 NF1-associated, 2 sporadic), SUZ12 protein expression by immunohistochemistry is negative in 6 of 8 tumors (75%, including 5 of 6 NF1-associated and all 4 recurrent cases) and positive in 2 of 8 tumors.",
@@ -31,5 +62,7 @@
   "source_quote": "Immunohistochemical analysis showed that two of the eight MPNST cases were positive for SUZ12, the remaining six did not express SUZ12, and all recurrent MPNSTs were SUZ12-negative.",
   "organism": "human",
   "assay": "immunohistochemistry (IHC)",
-  "notes": "Full text from PMC8526866 XML. Results, Table 1 (8 patients M1-M8: 6 NF1-associated [5 SUZ12-, 1 SUZ12+], 2 sporadic [1 SUZ12-, 1 SUZ12+]; 4 recurrent cases [M2, M4, M5, M8], all SUZ12-negative). Strength 2 for small single-center cohort (n = 8)."
+  "notes": "Full text from PMC8526866 XML. Results, Table 1 (8 patients M1-M8: 6 NF1-associated [5 SUZ12-, 1 SUZ12+], 2 sporadic [1 SUZ12-, 1 SUZ12+]; 4 recurrent cases [M2, M4, M5, M8], all SUZ12-negative). Strength 2 for small single-center cohort (n = 8). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 descriptive IHC expression frequency observation [6/8 SUZ12-negative, 2/8 SUZ12-positive] across NF1-associated and sporadic MPNST specimens). Entities (HAS_OBJECT): Protein UniProtKB:Q15022 (SUZ12_HUMAN), Gene NCBIGene:23512 (SUZ12, HGNC:17101), Gene NCBIGene:4763 (NF1, HGNC:7765), Disease MONDO:0017827 (malignant peripheral nerve sheath tumor), Disease MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000180 verified. RTX-KG2c: NCBIGene:23512 -> MONDO:0017827 has 5 edges (4 biolink:gene_associated_with_condition, 1 biolink:related_to including PMID:34692515). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; UniProtKB REST API; Cellosaurus API; NCBI Taxonomy; EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ChEBI 258, ECO loaded 2026-12-16); Reactome ContentService; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }

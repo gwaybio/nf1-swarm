@@ -11,7 +11,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15022",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q08828",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "In human MPNST sNF96.2 cells, SUZ12 siRNA knockdown reduces and SUZ12 plasmid overexpression increases H3K27me3 levels inversely with ADCY1 protein levels, while total ERK2 expression is unaffected and unstimulated p-ERK varies non-significantly with ADCY1.",
@@ -32,5 +73,7 @@
   "organism": "human",
   "cell_line": "sNF96.2",
   "assay": "siRNA knockdown, plasmid overexpression, and Western blot analysis",
-  "notes": "Full text from PMC8526866 XML. Results, Fig. 4A-B (split by cell line per DESIGN.md A5; companion claim covers ipNF05.5)."
+  "notes": "Full text from PMC8526866 XML. Results, Fig. 4A-B (split by cell line per DESIGN.md A5; companion claim covers ipNF05.5). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 bundled multi-readout perturbation finding [concordant H3K27me3, inverse ADCY1 protein abundance, unchanged total ERK2, non-significant unstimulated p-ERK] in sNF96.2; ACTIVATES/INHIBITS represent enzymatic/pathway activity rather than multi-marker protein abundance + null kinase readouts). Entities (HAS_OBJECT): Gene NCBIGene:23512 (SUZ12, HGNC:17101), Protein UniProtKB:Q15022 (SUZ12_HUMAN), Protein UniProtKB:Q08828 (ADCY1_HUMAN), Protein UniProtKB:P28482 (MAPK1/ERK2), Protein UniProtKB:P27361 (MAPK3/ERK1), Disease MONDO:0017827 (malignant peripheral nerve sheath tumor), CellLine CVCL_K281 (sNF96.2). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_K281, assay_id left null (composite siRNA/plasmid transfection + Western blot), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for UniProtKB:Q15022 -> UniProtKB:Q08828. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; UniProtKB REST API; Cellosaurus API; NCBI Taxonomy; EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ChEBI 258, ECO loaded 2026-12-16); Reactome ContentService; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281"
 }

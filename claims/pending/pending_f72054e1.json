@@ -11,7 +11,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15022",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI71",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "In SUZ12-mutant human plexiform neurofibroma ipNF05.5 cells (GSE118186), gene set enrichment analysis (GSEA) shows that the KRAS signaling pathway is upregulated compared with SUZ12-wild-type cells.",
@@ -32,5 +68,7 @@
   "organism": "human",
   "cell_line": "ipNF05.5",
   "assay": "gene set enrichment analysis (GSEA) of RNA-Seq data (GSE118186)",
-  "notes": "Full text from PMC8526866 XML (Front Oncol 2021;11:738300; epub 2021-10-06). PubMed XML erratum check on 2026-12-17: no ErratumIn or CommentsCorrections on PMID:34692515. Computational reanalysis of GSE118186 (n = 2 SUZ12-WT vs n = 2 SUZ12-Mut ipNF05.5 samples; 704 upregulated and 125 downregulated DEGs at p adj <= 0.05 and |logFC| >= 2, Fig. 1A, 1E)."
+  "notes": "Full text from PMC8526866 XML (Front Oncol 2021;11:738300; epub 2021-10-06). PubMed XML erratum check on 2026-12-17: no ErratumIn or CommentsCorrections on PMID:34692515. Computational reanalysis of GSE118186 (n = 2 SUZ12-WT vs n = 2 SUZ12-Mut ipNF05.5 samples; 704 upregulated and 125 downregulated DEGs at p adj <= 0.05 and |logFC| >= 2, Fig. 1A, 1E). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 GSEA hallmark KRAS-pathway upregulation prediction from RNA-Seq reanalysis [GSE118186] comparing SUZ12-Mut vs SUZ12-WT ipNF05.5 cells; no edge_constraints.yaml v2.2 predicate models computational gene-set enrichment without overstating causal protein inhibition). Entities (HAS_OBJECT): Gene NCBIGene:23512 (SUZ12, HGNC:17101), Protein UniProtKB:Q15022 (SUZ12_HUMAN), Gene NCBIGene:3845 (KRAS, HGNC:6407), Pathway GO:0007265 (Ras protein signal transduction), Disease MONDO:0003304 (plexiform neurofibroma), CellLine CVCL_UI71 (hTERT NF1 ipNF05.5). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_UI71, assay_id left null (no OBI term for GSEA), evidence_type=ECO:0007672 verified. RTX-KG2c: 0 edges for NCBIGene:23512 -> NCBIGene:3845 or GO:0007265. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; UniProtKB REST API; Cellosaurus API; NCBI Taxonomy; EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ChEBI 258, ECO loaded 2026-12-16); Reactome ContentService; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_UI71"
 }

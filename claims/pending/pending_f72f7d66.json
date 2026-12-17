@@ -11,7 +11,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15022",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-392517",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:47495",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "In cultured human NF1-associated nerve sheath tumor cells, SUZ12 siRNA knockdown significantly elevates activated Rap1 (Rap1-GTP), and this Rap1 activation is blocked by treatment with the PKA inhibitor H89 (10 uM).",
@@ -31,5 +57,6 @@
   "source_quote": "Rap1 activation was significantly elevated after interference with SUZ12 expression and was blocked by H89 treatment ( Figure 6A ).",
   "organism": "human",
   "assay": "Active Rap1-GTP pulldown assay",
-  "notes": "Full text from PMC8526866 XML. Results, Fig. 6A and Materials and Methods (Active Rap1 Detection Kit, 10 uM H89 20 min prior to F/I). Paper does not specify which of the two cell lines (ipNF05.5 or sNF96.2) is shown in Fig. 6A, so cell_line is left unset."
+  "notes": "Full text from PMC8526866 XML. Results, Fig. 6A and Materials and Methods (Active Rap1 Detection Kit, 10 uM H89 20 min prior to F/I). Paper does not specify which of the two cell lines (ipNF05.5 or sNF96.2) is shown in Fig. 6A, so cell_line is left unset. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 coupled perturbation + pharmacological epistasis finding: SUZ12 knockdown elevates Rap1-GTP and PKA inhibitor H-89 blocks this elevation; isoform of Rap1 [RAP1A/RAP1B] is unspecified and two causal relationships are coupled). Entities (HAS_OBJECT): Protein UniProtKB:Q15022 (SUZ12_HUMAN; gene NCBIGene:23512), Pathway REACT:R-HSA-392517 (Rap1 signalling [Homo sapiens]), Drug CHEBI:47495 (H-89), Gene NCBIGene:4763 (NF1, HGNC:7765). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id left null (cell line not specified in Fig. 6A), assay_id left null (no OBI term for active Rap1-GTP pulldown assay), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for NCBIGene:23512 -> NCBIGene:5906. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; UniProtKB REST API; Cellosaurus API; NCBI Taxonomy; EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ChEBI 258, ECO loaded 2026-12-16); Reactome ContentService; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }
