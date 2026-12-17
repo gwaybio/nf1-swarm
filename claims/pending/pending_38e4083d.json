@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:114785",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +55,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Using the median as cut-off, we found that low NF1 expression was strongly associated with decreased overall survival with a median survival time of 7.6 months (95% confidence interval: 6.8–8.4) compared to 19.1 months (95% confidence interval: 14.0–24.2) for patients with high NF1 expression in their tumor (Figure 7C). A multivariate Cox regression analysis with NF1 expression, gender and morphology as input variables confirmed NF1 expression as an independent prognostic factor with a relative risk of 4.1 (CI 1.6–10.7, p=0.004).",
-  "notes": "Full text read from PMC4011693 JATS XML (NIHMS568239 author manuscript; Cancer Discov 2014 May;4(5):606-619; epub 2014-02-17, print PubDate 2014 May lacks day so source_date=2014-02-17 per DESIGN.md A3; PMID:24535670; DOI:10.1158/2159-8290.CD-13-0741). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results ('Reduced NF1 expression in human lung adenocarcinoma samples with resistance to EGFR inhibitors', para 3, Fig. 7C) and Methods ('Overall survival analysis of NSCLC patients treated with EGFR TKI'; Hospital Universitario Marques de Valdecilla, n=34, normalized to ESD, 95% CIs 6.8-8.4 vs 14.0-24.2 months). Internal source discrepancy flagged for Archie/Rey: Results para 3 and Methods explicitly state EGFR mutation status was unknown/unavailable, whereas Abstract and Discussion para 1 describe this cohort as EGFR-mutant lung adenocarcinomas. Strength 2 (n=34 single-center retrospective cohort with unknown EGFR status).",
+  "notes": "Full text read from PMC4011693 JATS XML (NIHMS568239 author manuscript; Cancer Discov 2014 May;4(5):606-619; epub 2014-02-17, print PubDate 2014 May lacks day so source_date=2014-02-17 per DESIGN.md A3; PMID:24535670; DOI:10.1158/2159-8290.CD-13-0741). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results ('Reduced NF1 expression in human lung adenocarcinoma samples with resistance to EGFR inhibitors', para 3, Fig. 7C) and Methods ('Overall survival analysis of NSCLC patients treated with EGFR TKI'; Hospital Universitario Marques de Valdecilla, n=34, normalized to ESD, 95% CIs 6.8-8.4 vs 14.0-24.2 months). Internal source discrepancy flagged for Archie/Rey: Results para 3 and Methods explicitly state EGFR mutation status was unknown/unavailable, whereas Abstract and Discussion para 1 describe this cohort as EGFR-mutant lung adenocarcinomas. Strength 2 (n=34 single-center retrospective cohort with unknown EGFR status). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — clinical survival prognosis finding [median OS 7.6 vs 19.1 mo; multivariate Cox RR=4.1] stratified by NF1 mRNA in erlotinib-treated stage IV NSCLC; measured clinical outcomes stay claim-only). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NCBIGene:1956 (EGFR), CHEBI:114785 (erlotinib), MONDO:0005233 (non-small cell lung carcinoma). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002048 (lung), assay_id=null (composite: qRT-PCR [OBI:0000911] + Kaplan-Meier [OBI:0200088] + Cox regression [OBI:0200195]), ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0005233 has 7 biolink:gene_associated_with_condition edges (3 sources, 94 PMIDs; PMID:24535670 not cited); CHEBI:114785 -> MONDO:0005233 has 8 edges (incl. biolink:treats, 5 sources, 57 PMIDs; PMID:24535670 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, OBI 2026-11-03, CL 2026-11-13, NCIT 26.02d, UBERON & ECO); HGNC REST API; UniProtKB (Swiss-Prot); Cellosaurus v57.0 (2026-10-22); NCBI Gene & Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
   "organism": "human",
   "tissue": "lung",
-  "assay": "quantitative RT-PCR, Kaplan-Meier survival analysis, and multivariate Cox regression"
+  "assay": "quantitative RT-PCR, Kaplan-Meier survival analysis, and multivariate Cox regression",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002048",
+  "assay_id": null
 }
