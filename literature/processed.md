@@ -618,3 +618,4 @@
 | Bonetti E, Pellegatta S, Rosati N et al. (2025) | 40887659 | 8 | 2026-12-16 | effa99c7, 84c94831, ad36abe9, 883de169, fc43a1ac, 4d04f606, a07a6cce, ef9bb082 |
 | Sherekar et al. (2020) J Biol Chem | 31836666 | 14 | 2026-12-16 | 733e2fc3, 4f562fa2, a8d56d44, b50fa5a6, e51e5208, ce6d673d, 1c9c511b, 85484b2b, 5757103c, fa71731b, e4d749a8, 23ab02f2, bc659d9d, dd460ff1 |
 | Ars E et al. (1998) Am J Hum Genet | 9529361 | 3 | 2026-12-16 | 4318d4b0, e192433f, 12d89bec |
+| Sun et al. (2012) Transl Oncogenomics | 22346343 | 6 | 2026-12-16 | e6543e5f, d6e0362c, 0b5a2099, d35d3ebf, e9ba6f9c, 02246603 |
