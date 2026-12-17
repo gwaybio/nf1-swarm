@@ -10,7 +10,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3985",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P53671",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007266",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0030",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +55,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +74,8 @@
   "construct": "pcDNA3-(HA)2-LIMK2 and p3XFlag-SecPH",
   "assay": "AlexaFluor568-phalloidin F-actin staining and confocal fluorescence microscopy",
   "source_quote": "As previously observed [35], expression of LIMK2 enhanced the formation of actin stress fibers compared to mock-transfected cells, a consequence of cofilin inactivation by LIMK2 (Figure 2A- Left and Middle pannels). When SecPH was cotransfected with LIMK2, there was a marked decrease in the accumulation of actin stress fibers (Figure 2A – Right and Middle pannels).",
-  "notes": "Full text read from PMC3474823 JATS XML (PLoS One 2012 Oct 17;7(10):e47283; PMID:23082153; DOI:10.1371/journal.pone.0047283; source_date 2012-10-17 from PubMed epubdate because print PubDate has only year 2012). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results (SecPH affects LIMK2 induced formation of actin stress fibers, Fig. 2A) and Materials and Methods (Cell staining). Qualitative confocal immunofluorescence microscopy; LIMK2 + p3XFlag empty vector vs mock reproduced Sumi et al. 2001 (PMID:11018042)."
+  "notes": "Full text read from PMC3474823 JATS XML (PLoS One 2012 Oct 17;7(10):e47283; PMID:23082153; DOI:10.1371/journal.pone.0047283; source_date 2012-10-17 from PubMed epubdate because print PubDate has only year 2012). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results (SecPH affects LIMK2 induced formation of actin stress fibers, Fig. 2A) and Materials and Methods (Cell staining). Qualitative confocal immunofluorescence microscopy; LIMK2 + p3XFlag empty vector vs mock reproduced Sumi et al. 2001 (PMID:11018042). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — qualitative confocal F-actin microscopy showing NF1 SecPH co-expression decreases actin stress fiber accumulation induced by LIMK2 overexpression in HeLa cells; GO:0043149 [stress fiber assembly] is a cytoskeletal assembly process driven by LIMK2 overexpression rather than a direct enzymatic/signaling-pathway target of INHIBITS). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (NF1_HUMAN), NCBIGene:3985 (LIMK2, HGNC:6614), UniProtKB:P53671 (LIMK2_HUMAN), GO:0043149 (stress fiber assembly), GO:0007266 (Rho protein signal transduction), CVCL_0030 (HeLa). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0030 (HeLa), assay_id=OBI:0003857 (confocal fluorescence microscopy assay), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: 0 edges for NCBIGene:4763 <-> GO:0043149 / GO:0007266 / NCBIGene:3985 (note: NCBIGene:4763 and NCBIGene:3985 each have 2 GOA/Ensembl edges to parent GO:0030036 actin cytoskeleton organization). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; UniProtKB REST API; EBI OLS4 (GO 2026-07-26, OBI 2026-11-03, CL 2026-11-13, ECO & UBERON loaded 2026-12-16); NCBI Taxonomy & Cellosaurus (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0030",
+  "assay_id": "OBI:0003857"
 }

@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3985",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P53671",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +58,7 @@
   "construct": "pET14-6his-SecPH (E. coli-purified 6His-SecPH) and pcDNA3-(HA)2-LIMK2",
   "assay": "cell-free complex formation assay (HEK-293 anti-HA-LIMK2 beads incubated 2 h with 12 ug recombinant 6His-SecPH)",
   "source_quote": "To further study the interaction between LIMK2 and SecPH, recombinant 6His-SecPH was incubated with immunoprecipitated HA-LIMK2 for a complex formation assay. As shown in Figure 1D, recombinant 6His-SecPH is co-purified with immunoprecipitated HA-LIMK2.",
-  "notes": "Full text read from PMC3474823 JATS XML (PLoS One 2012 Oct 17;7(10):e47283; PMID:23082153; DOI:10.1371/journal.pone.0047283; source_date 2012-10-17 from PubMed epubdate because print PubDate has only year 2012). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results (LIMK2 interacts with the SecPH domain of Nf1, Fig. 1D) and Materials and Methods (6His-SecPH purification): 6His-SecPH expressed in E. coli and purified on TALON resin, then incubated (12 ug) in lysis buffer with anti-HA beads immunoprecipitated from HA-LIMK2-transfected HEK-293 cells (vs pcDNA3 empty vector control)."
+  "notes": "Full text read from PMC3474823 JATS XML (PLoS One 2012 Oct 17;7(10):e47283; PMID:23082153; DOI:10.1371/journal.pone.0047283; source_date 2012-10-17 from PubMed epubdate because print PubDate has only year 2012). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results (LIMK2 interacts with the SecPH domain of Nf1, Fig. 1D) and Materials and Methods (6His-SecPH purification): 6His-SecPH expressed in E. coli and purified on TALON resin, then incubated (12 ug) in lysis buffer with anti-HA beads immunoprecipitated from HA-LIMK2-transfected HEK-293 cells (vs pcDNA3 empty vector control). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — cell-free complex formation / physical binding of purified recombinant 6His-SecPH with immunoprecipitated HA-LIMK2; edge_constraints.yaml v2.2 has no Protein->Protein physical interaction predicate). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (NF1_HUMAN), NCBIGene:3985 (LIMK2, HGNC:6614), UniProtKB:P53671 (LIMK2_HUMAN). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000288 (protein-protein interaction detection assay), evidence_type=ECO:0000181 verified (cell_line omitted as assay is cell-free). RTX-KG2c PloverDB: 0 edges for NCBIGene:4763 <-> NCBIGene:3985 or UniProtKB:P21359 <-> UniProtKB:P53671. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; UniProtKB REST API; EBI OLS4 (GO 2026-07-26, OBI 2026-11-03, CL 2026-11-13, ECO & UBERON loaded 2026-12-16); NCBI Taxonomy & Cellosaurus (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000288"
 }
