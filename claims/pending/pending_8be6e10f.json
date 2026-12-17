@@ -8,17 +8,49 @@
   "source_date": "2019-04-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "object_id": "GO:0043491"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +65,7 @@
   "cell_type": "glioma propagating cell",
   "construct": "NF1-shRNA",
   "assay": "western blot",
-  "notes": "Assessed 72 h post-infection in NNI-21 GPCs using anti-phospho-Akt (Ser473); p-p38, p-STAT3, p-S6, and p-SMAD2 were only marginally increased (Fig. 1i)."
+  "notes": "Assessed 72 h post-infection in NNI-21 GPCs using anti-phospho-Akt (Ser473); p-p38, p-STAT3, p-S6, and p-SMAD2 were only marginally increased (Fig. 1i). Grounding (Otto, 2026-12-17): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), bmt Biolink 4.4.4, OLS4, Cellosaurus, RTX-KG2. Grounded UniProtKB:P21359 INHIBITS GO:0043491 (NF1 knockdown markedly increases p-AKT Ser473). RTX-KG2 has 1 existing edge between NCBIGene:4763 and GO:0043491 (biolink:has_participant, 2 sources) and 0 edges to NCBIGene:207 (AKT1). cell_type_id left null (no CL term for glioma propagating cell).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000854"
 }
