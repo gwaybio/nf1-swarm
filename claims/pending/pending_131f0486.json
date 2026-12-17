@@ -14,12 +14,64 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib (PD0325901)",
+    "subject_id": "CHEBI:88249",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "low grade glioma",
+    "object_id": "MONDO:0021637"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4288",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_VU02",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:1857241",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "claim_text": "Systemic treatment of Rag1-/- mice bearing NF1-null BJFF.6 iNPC-derived low-grade gliomas with the MEK inhibitor PD0325901 (5 mg/kg/day intraperitoneally, 6 days/week for 4 weeks) increases tumor cell apoptosis (TUNEL+) and decreases proliferation (Ki67+) relative to vehicle controls.",
@@ -31,11 +83,16 @@
   "independence_flags": [
     "Same lab (David H. Gutmann, Washington University) and isogenic BJFF.6 hiPSC line as Anastasaki et al. 2020 (PMID:32243842)"
   ],
-  "notes": "Full text read from PMC9392324 XML (Acta Neuropathol Commun 2022 Aug 19;10(1):120; PMID:35986378; DOI:10.1186/s40478-022-01428-2). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results section 7, Fig. 7a-b, and Methods (n=20 mice total across groups, 5 mg/kg/day PD0325901 IP 6 days/week for 4 weeks starting at 1 mpi).",
+  "notes": "Full text read from PMC9392324 XML (Acta Neuropathol Commun 2022 Aug 19;10(1):120; PMID:35986378; DOI:10.1186/s40478-022-01428-2). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results section 7, Fig. 7a-b, and Methods (n=20 mice total across groups, 5 mg/kg/day PD0325901 IP 6 days/week for 4 weeks starting at 1 mpi). | Grounded by Otto (2026-12-17): CHEBI:88249 (Mirdametinib / PD0325901) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MONDO:0021637 (low grade glioma) — preclinical xenograft efficacy (ECO:0000179, strength 3; 5 mg/kg/day IP increases TUNEL+ apoptosis and reduces Ki67+ proliferation). Additional entities: MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1), NCBIGene:4288 (MKI67/Ki67), GO:0006915 (apoptotic process), CVCL_VU02 (BJFF.6), MGI:1857241 (Rag1<tm1Mom>). RTX-KG2c: 0 edges for CHEBI:88249 -> MONDO:0021637 (and 0 for CHEBI:88249 -> MONDO:0018975). Context: organism_id=NCBITaxon:10090, genotype_id=MGI:1857241, cell_line_id=CVCL_VU02, cell_type_id=CL:0011020, tissue_id=UBERON:0002298, ECO:0000179 verified; assay_id null (composite TUNEL + Ki67 IHC). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, MONDO 2026-12-01, HP 2026-12-09, ChEBI 258, UBERON & ECO loaded 2026-12-16); HGNC REST API; UniProtKB Swiss-Prot; NCBI Gene & Taxonomy; Cellosaurus API; MGI MouseMine & Alliance of Genome Resources; scripts/identifier_lookups.py & RTX-KG2c PloverDB.",
   "organism": "mouse",
   "genotype": "Rag1-/-",
   "cell_line": "BJFF.6",
   "cell_type": "neural progenitor cell",
   "tissue": "brainstem",
-  "assay": "TUNEL and Ki67 immunohistochemistry"
+  "assay": "TUNEL and Ki67 immunohistochemistry",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:1857241",
+  "cell_line_id": "CVCL_VU02",
+  "cell_type_id": "CL:0011020",
+  "tissue_id": "UBERON:0002298"
 }

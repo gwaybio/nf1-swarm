@@ -14,12 +14,38 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19373",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:15945",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P17515",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:1857241",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "claim_text": "Primary astrocytes isolated from Rag1-/- mouse brains exhibit an 86.3% reduction in Cxcl10 expression relative to wild-type control astrocytes.",
@@ -31,10 +57,15 @@
   "independence_flags": [
     "Same lab (David H. Gutmann, Washington University) as prior Nf1 optic glioma studies"
   ],
-  "notes": "Full text read from PMC9392324 XML (Acta Neuropathol Commun 2022 Aug 19;10(1):120; PMID:35986378; DOI:10.1186/s40478-022-01428-2). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results section 4, Fig. 4f (n=3 biological replicates, two-tailed Student's t-test p=0.0089).",
+  "notes": "Full text read from PMC9392324 XML (Acta Neuropathol Commun 2022 Aug 19;10(1):120; PMID:35986378; DOI:10.1186/s40478-022-01428-2). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results section 4, Fig. 4f (n=3 biological replicates, two-tailed Student's t-test p=0.0089). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — 86.3% reduction in Cxcl10 expression in primary Rag1-/- astrocytes vs WT; cell-extrinsic T-cell deficiency effect, not direct Rag1-Cxcl10 molecular regulation). Entities: NCBIGene:19373 (Rag1), NCBIGene:15945/UniProtKB:P17515 (Cxcl10), MGI:1857241 (Rag1<tm1Mom>). Context: organism_id=NCBITaxon:10090, genotype_id=MGI:1857241, cell_type_id=CL:0000127 (astrocyte), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0000893, ECO:0000178 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, MONDO 2026-12-01, HP 2026-12-09, ChEBI 258, UBERON & ECO loaded 2026-12-16); HGNC REST API; UniProtKB Swiss-Prot; NCBI Gene & Taxonomy; Cellosaurus API; MGI MouseMine & Alliance of Genome Resources; scripts/identifier_lookups.py & RTX-KG2c PloverDB.",
   "organism": "mouse",
   "genotype": "Rag1-/-",
   "cell_type": "astrocyte",
   "tissue": "brain",
-  "assay": "quantitative real-time PCR"
+  "assay": "quantitative real-time PCR",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:1857241",
+  "cell_type_id": "CL:0000127",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0000893"
 }
