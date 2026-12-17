@@ -22,6 +22,16 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 | 14147 | 3778 | 47738 | 578 | 37440 |
 <!-- GRAPH_STATS_END -->
 
+> **What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, their source `Publication` nodes, and all biological entities.
+>
+> **What are entities?** Standardized, CURIE-keyed biological concepts across ontology labels (`Gene`, `Protein`, `Disease`, `Phenotype`, `Drug`, `Pathway`, `CellLine`, `AnimalModel`, `Mutation`, and `ClinicalTrial`).
+>
+> **What are edges?** Every directed relationship in the graph: typed biological edges between entities, entity links from claims to entities, and `EXTRACTED_FROM` provenance edges connecting each `Claim` to its source `Publication`.
+>
+> **What are typed edges?** Biolink semantic relationships directly between two biological entities (e.g., `TREATS`, `INHIBITS`, `HAS_PHENOTYPE`, `GENE_ASSOCIATED_WITH_CONDITION`), coalesced from triple-bearing accepted claims (preserving positive and negative polarity separately) plus curated seed edges.
+>
+> **What are links?** `HAS_SUBJECT` and `HAS_OBJECT` connections from every `Claim` node — including claim-only findings that have no direct triple — to all biological entities mentioned in that claim.
+
 ![nf1-swarm Biological Entity Network](docs/graph_hairball.png)
 
 *Biological entity network showing typed Biolink relationships among genes, proteins, pathways, phenotypes, diseases, and drugs (omitting claim and publication star nodes for clarity).*
