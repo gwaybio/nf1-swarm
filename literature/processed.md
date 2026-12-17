@@ -624,3 +624,4 @@
 | Akshintala et al. (2020) Neuro Oncol | 32152628 | 16 | 2026-12-16 | e43a99da, 9602b277, 7fff5a67, d4a0731e, d0a25228, 32cfdb03, 623a9e80, 6e0d0967, 116265e1, 4128d8bc, 21f0bc1e, 3d0e910c, 061510e5, 965c1a63, 7bb10bb6, a3561297 |
 | Whittaker et al. (2013) Cancer Discov | 23288408 | 22 | 2026-12-16 | 1defeb22, 74e96231, 7f181489, 00c9945a, 2d2cb328, 55b5b4cb, 2aecb507, 1cc7b4dd, 2c5b78d2, 2ea46180, 3447719d, 21b93c21, 8df67363, cab777ff, 280ec475, a33a8d98, 2c69c973, e50cdca9, dcee0a87, 508d6599, 27b6355c, 0e33735d |
 | Gross AM, Glassberg B, Wolters PL et al. (2022) Neuro Oncol | 35467749 | 20 | 2026-12-16 | 348f269d, 14b6bdab, 0fc7dd2f, 556438f4, 6ca1bf29, b35ad23d, 82abc01a, 2a2486ad, 75eda21f, 0dd32e99, 1f1ec708, 8271c34c, 0750522a, 9ea43233, 351a6cdc, b7d02de5, 3c12a4b0, 6d64d19e, 9c1dddd8, dac77b22 |
+| Zehir 2017 (Nat Med — MSK-IMPACT 10,000-patient pan-cancer sequencing; out of scope, no NF1 findings) | 28481359 | 0 | 2026-12-16 | 0 claims |
