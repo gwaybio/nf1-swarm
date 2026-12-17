@@ -13,8 +13,35 @@
   "source_date": "2019-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005453",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001627",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "congenital heart disease",
+    "object_id": "MONDO:0005453"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -24,12 +51,17 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +75,5 @@
   "assay_id": null,
   "variant": null,
   "source_quote": "Remarkably, this type of NF1 mutation was significantly less represented among the patients with intragenic mutations without CHD (89/420, 21.2%, p = 0.038502) (Figure 1a). Consistent with the mutation spectrum of patients with CHD being enriched with in-frame NF1 intragenic mutations, these patients had more than two-fold higher risk than patients with truncating mutations to develop CHD (CHD prevalence: in-frame mutations: 22/111 (19.8%) vs. truncating mutations: 37/368 (10.1%), odds ratio = 1.9713, 95% CI: 1.1162–3.4814, p = 0.0193) (Figure 1b).",
-  "notes": "Full text read from PMC6770533 XML (Results 3.1). Note: authors prose states more than two-fold higher risk while the reported OR is 1.9713 (19.8% vs 10.1%, prevalence ratio 1.96); exact OR and 95% CI are preserved in claim_text."
+  "notes": "Full text read from PMC6770533 XML (Results 3.1). Note: authors prose states more than two-fold higher risk while the reported OR is 1.9713 (19.8% vs 10.1%, prevalence ratio 1.96); exact OR and 95% CI are preserved in claim_text. Grounded 2026-12-17 via SRI Name Resolver + Node Normalizer v2.5.1 (Babel 2026jul22), OLS4 (HPO/MONDO), and bmt Biolink 4.4.4. Mutation-class genotype-phenotype association (non-truncating vs truncating intragenic NF1 variants) represented at Gene level (NCBIGene:4763) per claim_contract.yaml. RTX-KG2 check (NCBIGene:4763 biolink:gene_associated_with_condition MONDO:0005453): 16 existing edges (e.g., PMIDs 32493428, 31213978, 35409034, 32016553, 32641410)."
 }

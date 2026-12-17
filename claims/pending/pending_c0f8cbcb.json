@@ -13,8 +13,30 @@
   "source_date": "2019-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001642",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005453",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Pulmonic stenosis",
+    "object_id": "HP:0001642"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -24,12 +46,17 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +70,5 @@
   "assay_id": null,
   "variant": null,
   "source_quote": "The most common CHD was PVS, which was diagnosed in 21/62 patients (33.9%). Among individuals with PVS, 15/21 (71.4%) were females and 6/21 (28.6%) were males.",
-  "notes": "Full text read from PMC6770533 XML (Results 3.1). An additional 2/62 (3.2%) patients had pulmonary valve dysplasia without pressure gradient, bringing total pulmonary valve anomalies to 23/62 (37.1%) of CHD cases and 23/493 (4.7%) of the total NF1 cohort."
+  "notes": "Full text read from PMC6770533 XML (Results 3.1). An additional 2/62 (3.2%) patients had pulmonary valve dysplasia without pressure gradient, bringing total pulmonary valve anomalies to 23/62 (37.1%) of CHD cases and 23/493 (4.7%) of the total NF1 cohort. Grounded 2026-12-17 via SRI Name Resolver + Node Normalizer v2.5.1 (Babel 2026jul22), OLS4 (HPO/MONDO), and bmt Biolink 4.4.4. HP:0001642 (Pulmonic stenosis; SRI Node Normalizer equivalent MONDO:0009938) used as Phenotype for HAS_PHENOTYPE Disease->Phenotype range. RTX-KG2 check (MONDO:0018975 biolink:has_phenotype HP:0001642): 0 existing edges."
 }
