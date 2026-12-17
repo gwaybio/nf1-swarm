@@ -638,3 +638,4 @@
 | Yu et al. (2020) Acta Neuropathol | 31664505 | 17 | 2026-12-16 | ee7f5d72, 8c9f085a, f893e5dc, 17cd1392, 348c1254, d00cbc73, d29e7b89, 61d11540, b2441484, 41d125c4, 7647e8ac, 185dc39f, 4ce23c56, 6336f62f, d70ed133, d0fab306, 8bf9c1de |
 | Zhang J, Tong H, Fu X et al. (2015) Sci Rep | 26056819 | 15 | 2026-12-16 | 8280ebec, 4e79fa84, 71eda05f, 5c5f5548, 4af56c8d, 61a4b2ec, 3901ac93, 99b2fe45, 7371cabc, 89f4422f, 6a1feafd, eeaa1948, 0262da13, e10997dd, cf5a1d17 |
 | Koczkowska et al. (2019) Genet Med | 30190611 | 20 | 2026-12-16 | e67ce68f, 6e09e465, 32626328, c323cbac, d2a00d96, c417e9ec, 91ed3ddb, 0fb42b7c, 2def42d3, 669bc150, 66f49d69, fa5ef31e, 2ed2d20c, 4277fdf0, 64d5f055, 53c7024a, f0fd1af7, 6b93d538, f2b380da, 3c7d149d |
+| Bonatti et al. (2017) Int J Mol Sci | 28961165 | 9 | 2026-12-16 | 5d2374e0, 14a094b7, 7d684aac, 78c398b9, 38940c5a, 125904a6, 24ca3903, b87cb7a1, 718ba3dc |
