@@ -13,10 +13,42 @@
   "source_tier": "primary",
   "source_quote": "CRISPRi suppression of NF2 in NF1-mutant NF95.11b neurofibroma cells induced PAK1 phosphorylation (pPAK1) without significantly affecting pMEK, pERK, or pAKT compared to sgNTC (Fig. 3c and Supplementary Fig. 9c).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
-  "bel_notation": null,
-  "notes": null,
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P35240",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13153",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "Merlin (NF2)",
+    "subject_id": "UniProtKB:P35240",
+    "predicate": "INHIBITS",
+    "object": "PAK1",
+    "object_id": "UniProtKB:Q13153"
+  },
+  "bel_notation": "p(HGNC:NF2) -| p(HGNC:PAK1, pmod(Ph))",
+  "notes": "Grounded via SRI Name Resolver & Node Normalizer, HGNC REST API, EBI OLS4 (CL/MONDO/ECO), Cellosaurus API, RTX-KG2 (kg2cploverdb.transltr.io), and Biolink Model v4.4.4 (bmt); accessed 2026-12-16. Protein-level CURIEs used for INHIBITS (Protein -> Protein): UniProtKB:P35240 (NF2/Merlin, normalizes to NCBIGene:4771) INHIBITS UniProtKB:Q13153 (PAK1, normalizes to NCBIGene:5058), evidenced by CRISPRi NF2 suppression inducing pPAK1. RTX-KG2 check (NCBIGene:4771 -> NCBIGene:5058): 1 existing edge (biolink:physically_interacts_with, 2 sources, PMID:21481793); 0 biolink:affects edges. cell_line_id left null: 'NF95.11b' is ambiguous between Cellosaurus CVCL_UI67 (ipNF95.11b C) and CVCL_UI68 (ipNF95.11b C/T).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,11 +59,18 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "cell_line": "NF95.11b",
   "cell_type": "Schwann cell",
   "construct": "dCas9-KRAB with sgNF2",
-  "assay": "immunoblotting"
+  "assay": "immunoblotting",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573"
 }

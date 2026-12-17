@@ -13,10 +13,47 @@
   "source_tier": "primary",
   "source_quote": "Treatment with the small molecule PAK1 inhibitor NVS-PAK1-1 blocked pPAK1 in NF1-mutant, NF2-mutant NF95.11b cells (Supplementary Fig. 9f, g). Moreover, combination treatment with selumetinib and NVS-PAK1-1 showed greater initial repression of pERK and sustained repression of pPAK1 after compared to control NF95.11b cells (Fig. 3d and Supplementary Fig. 9h).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
-  "bel_notation": null,
-  "notes": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:137125241",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13153",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NVS-PAK1-1",
+    "subject_id": "PUBCHEM.COMPOUND:137125241",
+    "predicate": "INHIBITS",
+    "object": "PAK1",
+    "object_id": "UniProtKB:Q13153"
+  },
+  "bel_notation": "a(PUBCHEM:137125241) -| p(HGNC:PAK1, pmod(Ph))",
+  "notes": "Grounded via SRI Name Resolver & Node Normalizer, HGNC REST API, EBI OLS4 (CL/MONDO/ECO), Cellosaurus API, RTX-KG2 (kg2cploverdb.transltr.io), and Biolink Model v4.4.4 (bmt); accessed 2026-12-16. Drug -> Protein INHIBITS triple: PUBCHEM.COMPOUND:137125241 (NVS-PAK1-1) INHIBITS UniProtKB:Q13153 (PAK1, normalizes to NCBIGene:5058); combination selumetinib + NVS-PAK1-1 pERK/pPAK1 repression context captured in claim_text and related_nodes. RTX-KG2 check (PUBCHEM.COMPOUND:137125241 -> NCBIGene:5058): 0 existing edges. cell_line_id left null: 'NF95.11b' is ambiguous between Cellosaurus CVCL_UI67 (ipNF95.11b C) and CVCL_UI68 (ipNF95.11b C/T).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,11 +64,18 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "cell_line": "NF95.11b",
   "cell_type": "Schwann cell",
   "construct": "dCas9-KRAB with sgNF2",
-  "assay": "immunoblotting"
+  "assay": "immunoblotting",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573"
 }
