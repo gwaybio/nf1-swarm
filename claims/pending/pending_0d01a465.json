@@ -6,9 +6,36 @@
   "source_year": 2017,
   "source_date": "2017-11-08",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PDGFRA",
+    "subject_id": "NCBIGene:5156",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5156",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +63,7 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "whole-exome sequencing",
   "source_quote": "Patient1_1 KIT/PDGFRA focal amplification (CN = 9)",
-  "notes": "Full text read from PMC5678116 JATS XML and PMC HTML (Sci Rep 2017 Nov 8;7(1):14992; PMID:29118384; DOI:10.1038/s41598-017-15183-1), plus Fig. 1 and Supplementary Tables S1-S3 (41598_2017_15183_MOESM1_ESM.pdf). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Table 1, Results para 4, Fig. 1, and Table S3: Patient1_1 (NF1-associated MPNST) harbored chr4:52709318-57976527 focal amplification (CN = 9, ProbCall = 1) co-amplifying KIT and PDGFRA; split by gene for grounding per DESIGN.md A5."
+  "notes": "Full text read from PMC5678116 JATS XML and PMC HTML (Sci Rep 2017 Nov 8;7(1):14992; PMID:29118384; DOI:10.1038/s41598-017-15183-1), plus Fig. 1 and Supplementary Tables S1-S3 (41598_2017_15183_MOESM1_ESM.pdf). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Table 1, Results para 4, Fig. 1, and Table S3: Patient1_1 (NF1-associated MPNST) harbored chr4:52709318-57976527 focal amplification (CN = 9, ProbCall = 1) co-amplifying KIT and PDGFRA; split by gene for grounding per DESIGN.md A5. | Grounded by Otto (2026-12-17): NCBIGene:5156 (PDGFRA, HGNC:8803) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017827 (malignant peripheral nerve sheath tumor) for focal PDGFRA amplification (CN=9) in NF1-associated MPNST Patient1_1 (split from co-amplified KIT per DESIGN.md A5). Additional HAS_OBJECT: HP:0100697 (Malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id omitted (tumor identity in MONDO:0017827), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:5156 -> MONDO:0017827 has 1 biolink:gene_associated_with_condition edge (20 unique PMIDs; PMID:29118384 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (lastModified 2026-12-15); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO loaded 2026-12-16); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002118"
 }

@@ -6,9 +6,31 @@
   "source_year": 2017,
   "source_date": "2017-11-08",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SUZ12",
+    "subject_id": "NCBIGene:23512",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +58,6 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "whole-exome sequencing and SNP array copy-number analysis",
   "source_quote": "In MPNST, we observed recurrent mutations in NF1, SUZ12, EED, TP53 and CDKN2A in 92%, 42%, 33%, 50% and 58% respectively of our study population (Fig. 1, Tables S2 and S3).",
-  "notes": "Full text read from PMC5678116 JATS XML and PMC HTML (Sci Rep 2017 Nov 8;7(1):14992; PMID:29118384; DOI:10.1038/s41598-017-15183-1), plus Fig. 1 and Supplementary Tables S1-S3 (41598_2017_15183_MOESM1_ESM.pdf). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 3, Fig. 1, Table 2 (5/12 = 42%), and Tables S1-S3: Patient1_1 (E610X, NM_015355 c.G1828T + het loss), Patient3 (E324X, NM_015355 c.G970T + germline het loss), Patient4 (het loss), TCGA-SI-A71Q (het loss), and TCGA-SI-AA8C (L574fs + het loss)."
+  "notes": "Full text read from PMC5678116 JATS XML and PMC HTML (Sci Rep 2017 Nov 8;7(1):14992; PMID:29118384; DOI:10.1038/s41598-017-15183-1), plus Fig. 1 and Supplementary Tables S1-S3 (41598_2017_15183_MOESM1_ESM.pdf). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 3, Fig. 1, Table 2 (5/12 = 42%), and Tables S1-S3: Patient1_1 (E610X, NM_015355 c.G1828T + het loss), Patient3 (E324X, NM_015355 c.G970T + germline het loss), Patient4 (het loss), TCGA-SI-A71Q (het loss), and TCGA-SI-AA8C (L574fs + het loss). | Grounded by Otto (2026-12-17): NCBIGene:23512 (SUZ12, HGNC:17101) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017827 (malignant peripheral nerve sheath tumor) for recurrent somatic SUZ12 mutations/losses in 42% (5/12) of MPNSTs. Additional HAS_OBJECT: HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id omitted (tumor identity in MONDO:0017827), assay_id omitted (composite WES + SNP array CNV), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:23512 -> MONDO:0017827 has 5 edges (4 biolink:gene_associated_with_condition, 1 biolink:related_to, 56 unique PMIDs; PMID:29118384 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (lastModified 2026-12-15); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO loaded 2026-12-16); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606"
 }

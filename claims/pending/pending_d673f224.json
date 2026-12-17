@@ -8,7 +8,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8726",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-212300",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +62,6 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "whole-exome sequencing and SNP array copy-number analysis",
   "source_quote": "Mutation in at least one of the PRC2 components was found in 7 of 12 (58%) of the MPNST.",
-  "notes": "Full text read from PMC5678116 JATS XML and PMC HTML (Sci Rep 2017 Nov 8;7(1):14992; PMID:29118384; DOI:10.1038/s41598-017-15183-1), plus Fig. 1 and Supplementary Tables S1-S3 (41598_2017_15183_MOESM1_ESM.pdf). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 3, Fig. 1, and Table S2: 7 altered MPNSTs are Patient1_1 (SUZ12 + EED), Patient3 (SUZ12), Patient4 (SUZ12), Patient5 (EED), TCGA-SI-A71O (EED), TCGA-SI-A71Q (SUZ12 + EED), and TCGA-SI-AA8C (SUZ12)."
+  "notes": "Full text read from PMC5678116 JATS XML and PMC HTML (Sci Rep 2017 Nov 8;7(1):14992; PMID:29118384; DOI:10.1038/s41598-017-15183-1), plus Fig. 1 and Supplementary Tables S1-S3 (41598_2017_15183_MOESM1_ESM.pdf). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 3, Fig. 1, and Table S2: 7 altered MPNSTs are Patient1_1 (SUZ12 + EED), Patient3 (SUZ12), Patient4 (SUZ12), Patient5 (EED), TCGA-SI-A71O (EED), TCGA-SI-A71Q (SUZ12 + EED), and TCGA-SI-AA8C (SUZ12). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- composite two-gene PRC2 subunit frequency [SUZ12 or EED altered in 7/12 = 58% of MPNSTs] cannot be collapsed onto a single Gene subject; consistent with C5445/C5448). Entities (HAS_OBJECT): NCBIGene:23512 (SUZ12, HGNC:17101), NCBIGene:8726 (EED, HGNC:3188), REACT:R-HSA-212300 (PRC2 methylates histones and DNA), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id omitted (tumor identity in MONDO:0017827), assay_id omitted (composite WES + SNP array CNV), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:23512 -> MONDO:0017827 (5 edges, 56 PMIDs) and NCBIGene:8726 -> MONDO:0017827 (2 edges, 28 PMIDs); PMID:29118384 not cited. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (lastModified 2026-12-15); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO loaded 2026-12-16); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606"
 }

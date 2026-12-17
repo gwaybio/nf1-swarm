@@ -6,9 +6,36 @@
   "source_year": 2017,
   "source_date": "2017-11-08",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +63,6 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "whole-exome sequencing and SNP array copy-number analysis",
   "source_quote": "In MPNST, we observed recurrent mutations in NF1, SUZ12, EED, TP53 and CDKN2A in 92%, 42%, 33%, 50% and 58% respectively of our study population (Fig. 1, Tables S2 and S3). Somatic mutation in NF1 was observed in 8 of 10 of MPNST from patients with neurofibromatosis and 1 of 2 sporadic cases.",
-  "notes": "Full text read from PMC5678116 JATS XML and PMC HTML (Sci Rep 2017 Nov 8;7(1):14992; PMID:29118384; DOI:10.1038/s41598-017-15183-1), plus Fig. 1 and Supplementary Tables S1-S3 (41598_2017_15183_MOESM1_ESM.pdf). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 3, Fig. 1, Table 2 (11/12 = 92%), and Table S2. Two NF1-associated MPNSTs (Patient5 and TCGA-RN-AAAQ) were scored as NF1-mutated based on clinical NF1 diagnosis alone without a detected NF1 sequencing/CNV variant in Table S2. Note minor table discrepancy: Table S1 lists Patient3 NF1 NM_001042492 c.G3T p.M1I (VAF 0.96), whereas Table S2 prints 'M1L; het loss*'."
+  "notes": "Full text read from PMC5678116 JATS XML and PMC HTML (Sci Rep 2017 Nov 8;7(1):14992; PMID:29118384; DOI:10.1038/s41598-017-15183-1), plus Fig. 1 and Supplementary Tables S1-S3 (41598_2017_15183_MOESM1_ESM.pdf). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 3, Fig. 1, Table 2 (11/12 = 92%), and Table S2. Two NF1-associated MPNSTs (Patient5 and TCGA-RN-AAAQ) were scored as NF1-mutated based on clinical NF1 diagnosis alone without a detected NF1 sequencing/CNV variant in Table S2. Note minor table discrepancy: Table S1 lists Patient3 NF1 NM_001042492 c.G3T p.M1I (VAF 0.96), whereas Table S2 prints 'M1L; het loss*'. | Grounded by Otto (2026-12-17): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017827 (malignant peripheral nerve sheath tumor) for NF1 alterations in 92% (11/12) of MPNSTs (somatic in 8/10 NF1-associated and 1/2 sporadic cases). Additional HAS_OBJECT entities: HP:0100697 (Malignant peripheral nerve sheath tumor; genetic_association Phenotype), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id omitted (tumor identity in MONDO:0017827), assay_id omitted (composite WES OBI:0002118 + SNP array CNV OBI:0000537), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0017827 has 11 edges (incl. biolink:gene_associated_with_condition, 99 unique PMIDs; PMID:29118384 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (lastModified 2026-12-15); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO loaded 2026-12-16); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606"
 }

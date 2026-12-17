@@ -8,7 +8,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +28,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +47,7 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "whole-exome sequencing",
   "source_quote": "The sole exception was in the highest somatic mutational burden tumor (TCGA-QQ-A8VG), in which we observed a type 7 signature more typical of UV-induced radiation and typified by predominance of C > T substitution in the TpCp(A/C/T) context.",
-  "notes": "Full text read from PMC5678116 JATS XML and PMC HTML (Sci Rep 2017 Nov 8;7(1):14992; PMID:29118384; DOI:10.1038/s41598-017-15183-1), plus Fig. 1 and Supplementary Tables S1-S3 (41598_2017_15183_MOESM1_ESM.pdf). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 2, Fig. 1, Table S2, and Fig. S2. TCGA-QQ-A8VG is an NF1-associated MPNST (clinical NF1 diagnosis plus somatic NF1 R1362X, CDKN2A het loss, and PTPN11 T52I) with the cohort maximum of 472 somatic coding variants."
+  "notes": "Full text read from PMC5678116 JATS XML and PMC HTML (Sci Rep 2017 Nov 8;7(1):14992; PMID:29118384; DOI:10.1038/s41598-017-15183-1), plus Fig. 1 and Supplementary Tables S1-S3 (41598_2017_15183_MOESM1_ESM.pdf). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 2, Fig. 1, Table S2, and Fig. S2. TCGA-QQ-A8VG is an NF1-associated MPNST (clinical NF1 diagnosis plus somatic NF1 R1362X, CDKN2A het loss, and PTPN11 T52I) with the cohort maximum of 472 somatic coding variants. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- single-tumor type 7 UV-like C>T at TpCp(A/C/T) mutational signature in hypermutated MPNST TCGA-QQ-A8VG; no Biolink predicate represents mutational signature assignment). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor; genetic_association Phenotype). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id omitted (tumor identity belongs to MONDO:0017827), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: N/A (mutational signature observation). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (lastModified 2026-12-15); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO loaded 2026-12-16); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002118"
 }
