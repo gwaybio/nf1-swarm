@@ -13,13 +13,34 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +52,7 @@
   "evidence_type": "ECO:0000180",
   "evidence_strength": 2,
   "assay": "microsatellite LOH analysis",
-  "notes": "Full text read from PMC3500234 XML/HTML (PMID:23244685; no ErratumIn). Results ('LOH analysis', para 2), assessed across nine NF1-region microsatellite markers (D17S799, J1J2, IVS27, EV120, IVS38, 3'NF1-1, D17S798, D17S250, D17S1822). Strength 2 (n=10 MPNST cohort)."
+  "notes": "Full text read from PMC3500234 XML/HTML (PMID:23244685; no ErratumIn). Results ('LOH analysis', para 2), assessed across nine NF1-region microsatellite markers (D17S799, J1J2, IVS27, EV120, IVS38, 3'NF1-1, D17S798, D17S250, D17S1822). Strength 2 (n=10 MPNST cohort). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 intra-tumoral variation in genomic extent of NF1 LOH across tumor subsections [entire gene + flanking regions vs partial NF1]; no Biolink predicate in edge_constraints.yaml captures spatial deletion-extent heterogeneity, and locus-level NF1->MPNST association is grounded on pending_32f88fc4). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left null (tumor identity in MONDO), assay_id=OBI:0003032 (genotyping by PCR assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0017827 has 4 exact-object edges (2 biolink:gene_associated_with_condition, 2 biolink:related_to); PMID:23244685 not cited. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1; local bmt Biolink v4.4.4 (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, UBERON 2026-11-05, CL 2026-11-13, ECO 2026-12-15, NCBITaxon 2026-11-09); HGNC REST API; UniProtKB REST API; NCBI Taxonomy & EBI OLS4 (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003032"
 }
