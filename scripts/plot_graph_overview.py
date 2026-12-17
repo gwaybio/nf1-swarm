@@ -61,6 +61,16 @@ LABEL_COLORS: dict[str, str] = {
 DEFAULT_COLOR = "#8C98A9"
 EDGE_BAR_COLOR = "#64829E"
 
+# Group Biolink predicates into 3 intuitive edge line styles for the biological network
+THERAPEUTIC_PREDICATES = frozenset({"TREATS", "BENEFICIAL_IN_MODELS_OF", "HAS_ADVERSE_EVENT"})
+MOLECULAR_PREDICATES = frozenset({"INHIBITS", "ACTIVATES", "ENCODES", "PART_OF", "HOMOLOGOUS_TO", "FOUND_IN", "TARGETS"})
+
+EDGE_STYLE_SPEC: dict[str, dict[str, str]] = {
+    "clinical": {"ls": "-", "color": "#8E9BAE", "label": "Disease / Phenotype"},
+    "molecular": {"ls": "--", "color": "#7D7396", "label": "Molecular / Pathway"},
+    "therapeutic": {"ls": ":", "color": "#558574", "label": "Therapeutic / Safety"},
+}
+
 # Preferred iconic NF1 triples to highlight if present in the compiled graph
 PREFERRED_EXAMPLE_TRIPLES: list[tuple[str, str, str]] = [
     ("CHEBI:90227", "TREATS", "MONDO:0003304"),             # Selumetinib --[TREATS]--> Plexiform neurofibroma
@@ -110,8 +120,9 @@ def build_bio_network(gstats: dict) -> nx.Graph:
         node_claims[s] += n_claims
         node_claims[o] += n_claims
         pair = (s, o) if s < o else (o, s)
-        acc = edge_acc.setdefault(pair, {"claims": 0, "has_neg": False, "has_pos": False})
+        acc = edge_acc.setdefault(pair, {"claims": 0, "has_neg": False, "has_pos": False, "preds": set()})
         acc["claims"] += n_claims
+        acc["preds"].add(e["predicate"])
         if e.get("polarity") == "negative":
             acc["has_neg"] = True
         else:
@@ -127,12 +138,20 @@ def build_bio_network(gstats: dict) -> nx.Graph:
                     is_named=not _is_curie_fallback(nid, names),
                     claim_support=node_claims[nid],
                 )
+        preds = acc["preds"]
+        if preds & THERAPEUTIC_PREDICATES:
+            edge_group = "therapeutic"
+        elif preds & MOLECULAR_PREDICATES:
+            edge_group = "molecular"
+        else:
+            edge_group = "clinical"
         G.add_edge(
             u,
             v,
             weight=1.0 + 0.35 * math.log1p(acc["claims"]),
             claims=acc["claims"],
             neg_only=acc["has_neg"] and not acc["has_pos"],
+            edge_group=edge_group,
         )
     return G
 
@@ -386,9 +405,9 @@ def render_hairball(
         ex_height = 1.15 if len(examples) <= 2 else 1.65
         fig, (ax, ax_ex) = plt.subplots(
             2, 1,
-            figsize=(10.5, 6.8 + ex_height),
+            figsize=(10.5, 7.1 + ex_height),
             facecolor="white",
-            gridspec_kw={"height_ratios": [6.4, ex_height], "hspace": 0.14},
+            gridspec_kw={"height_ratios": [6.4, ex_height], "hspace": 0.22},
         )
     else:
         fig, ax = plt.subplots(figsize=(10.5, 7.0), facecolor="white")
@@ -401,15 +420,18 @@ def render_hairball(
     ax.set_yticks([])
 
     if len(G) > 0:
-        # Clear, legible muted edges throughout the hairball
+        # Distinct edge line styles by biological relationship category (solid, dashed, dotted)
+        present_edge_groups: set[str] = set()
         for u, v, d in G.edges(data=True):
             x0, y0 = pos[u]
             x1, y1 = pos[v]
-            lw = 1.05 + 0.55 * math.log1p(d["claims"])
-            if d["neg_only"]:
-                ax.plot([x0, x1], [y0, y1], color="#B85D5D", alpha=0.55, lw=lw, ls="--", zorder=1)
-            else:
-                ax.plot([x0, x1], [y0, y1], color="#94A3B8", alpha=0.62, lw=lw, zorder=1)
+            grp = d.get("edge_group", "clinical")
+            present_edge_groups.add(grp)
+            spec = EDGE_STYLE_SPEC[grp]
+            lw = (1.30 if grp == "therapeutic" else 1.10) + 0.48 * math.log1p(d["claims"])
+            col = "#B85D5D" if d["neg_only"] else spec["color"]
+            alpha = 0.72 if grp in ("therapeutic", "molecular") else 0.58
+            ax.plot([x0, x1], [y0, y1], color=col, alpha=alpha, lw=lw, ls=spec["ls"], zorder=1)
 
         nodes_sorted = sorted(
             G.nodes(),
@@ -422,7 +444,8 @@ def render_hairball(
             24.0 + 34.0 * math.sqrt(G.degree(n)) + 4.5 * math.sqrt(G.nodes[n]["claim_support"])
             for n in nodes_sorted
         ]
-        ax.scatter(xs, ys, s=sizes, c=colors, edgecolors="white", linewidths=0.75, alpha=0.90, zorder=3)
+        # Semi-transparent nodes so dense clusters show density and underlying edges peek through
+        ax.scatter(xs, ys, s=sizes, c=colors, edgecolors="white", linewidths=0.70, alpha=0.72, zorder=3)
 
         x_lo, x_hi = min(xs), max(xs)
         y_lo, y_hi = min(ys), max(ys)
@@ -476,29 +499,52 @@ def render_hairball(
                 zorder=5,
             )
 
-        # Compact single-row legend right below the hairball
+        # Compact node-type legend + edge-style legend right below the hairball
         net_label_counts: dict[str, int] = defaultdict(int)
         for n in G.nodes():
             net_label_counts[G.nodes[n]["label"]] += 1
-        legend_items = [
+        node_legend_items = [
             Line2D(
                 [0], [0], marker="o", color="w",
                 markerfacecolor=LABEL_COLORS.get(lbl, DEFAULT_COLOR),
-                markeredgecolor="white", markersize=8.5,
+                markeredgecolor="white", markersize=8.5, alpha=0.78,
                 label=f"{lbl} ({cnt})",
             )
             for lbl, cnt in sorted(net_label_counts.items(), key=lambda kv: -kv[1])
         ]
-        ax.legend(
-            handles=legend_items,
+        node_leg = ax.legend(
+            handles=node_legend_items,
             loc="upper center",
-            bbox_to_anchor=(0.5, -0.01),
+            bbox_to_anchor=(0.5, -0.005),
             frameon=False,
-            fontsize=10.0,
-            ncol=min(len(legend_items), 6),
+            fontsize=9.8,
+            ncol=min(len(node_legend_items), 6),
             columnspacing=1.1,
             handletextpad=0.35,
         )
+        ax.add_artist(node_leg)
+
+        edge_legend_items = [
+            Line2D(
+                [0], [0], color=EDGE_STYLE_SPEC[grp]["color"],
+                lw=1.8, ls=EDGE_STYLE_SPEC[grp]["ls"],
+                label=EDGE_STYLE_SPEC[grp]["label"],
+            )
+            for grp in ("clinical", "molecular", "therapeutic")
+            if grp in present_edge_groups
+        ]
+        if edge_legend_items:
+            ax.legend(
+                handles=edge_legend_items,
+                loc="upper center",
+                bbox_to_anchor=(0.5, -0.068),
+                frameon=False,
+                fontsize=9.2,
+                ncol=len(edge_legend_items),
+                columnspacing=1.6,
+                handlelength=2.4,
+                handletextpad=0.5,
+            )
 
     # Separate, clearly labeled example triples callout box below the hairball
     if ax_ex is not None and examples:
