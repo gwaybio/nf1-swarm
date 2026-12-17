@@ -630,3 +630,4 @@
 | Nissan et al. (2014) Cancer Res | 24576830 | 19 | 2026-12-16 | 42b4c66d, 1babcc08, cfa2f724, 96d17132, 445aad39, fc3db1cb, e060d6e4, 96d7f564, d1a4dcce, f93f0e79, 430439df, 1773ef61, e699503d, d1fc50cf, 8cd01398, 9e9cd2b0, 13bdc4f0, e961aebb, fd5f193a |
 | Mukherjee-Clavin 2019 (Nat Biomed Eng — CMT1A congruent Schwann cell models; out of scope, no NF1 findings) | 30962586 | 0 | 2026-12-16 | 0 claims |
 | Mo J et al. (2021) J Clin Invest | 33108355 | 14 | 2026-12-16 | 196d0d1e, 6f6fec03, 330c2f84, f4df6b4f, 3e68f3cc, 024475ee, f1b8537c, a0f89a54, bdaecc47, b7991f1e, 38ac3de6, 15cfa34e, c1138504, 8483fe77 |
+| Chen et al. (2014) Cancer Cell | 25446898 | 12 | 2026-12-16 | c3617333, fe7424a3, 324ba4f5, c3bc404f, d3e54228, ed06f43d, 3c6d98bc, e4c4ac0e, 77a41cb3, 050c8e34, 5268b078, 4a268beb |
