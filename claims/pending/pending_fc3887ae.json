@@ -12,12 +12,48 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P13612",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P12830",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21926",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,6 +66,8 @@
   "organism": "human",
   "tissue": "skin",
   "assay": "immunohistochemistry and indirect immunofluorescence labeling",
-  "source_quote": "To further study whether multipotent cells were present in cutaneous neurofibromas, we analyzed multipotency and cell differentiation markers alpha 4 integrin, E-cadherin, CD9, and SSEA1. All four markers were detected in a number of cells distributed throughout the diffuse tumor tissue and, in some cases, in close proximity to remnants of hair follicles (Figure 2, A–F).",
-  "notes": "Full text from PMC3070575 HTML. Results > Biomarkers for Multipotent Precursors Are Expressed by a Subpopulation of Neurofibroma Cells; Figure 2A-F."
+  "source_quote": "To further study whether multipotent cells were present in cutaneous neurofibromas, we analyzed multipotency and cell differentiation markers alpha 4 integrin, E-cadherin, CD9, and SSEA1. All four markers were detected in a number of cells distributed throughout the diffuse tumor tissue and, in some cases, in close proximity to remnants of hair follicles (Figure 2, A\u2013F).",
+  "notes": "Full text from PMC3070575 HTML. Results > Biomarkers for Multipotent Precursors Are Expressed by a Subpopulation of Neurofibroma Cells; Figure 2A-F. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 multi-marker protein/antigen expression distribution in cNF tissue has no Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), UMLS:C0346057 (cutaneous neurofibroma), HP:0001067 (Neurofibroma), UniProtKB:P13612 (Integrin alpha-4; ITGA4), UniProtKB:P12830 (Cadherin-1 / E-cadherin; CDH1), UniProtKB:P21926 (CD9 antigen; CD9). SSEA1 (Lewis X carbohydrate antigen; CHEBI:62287 / MESH:D016256 / UMLS:C0080188) omitted from related_nodes because node_schemas.yaml v2.1 has no Carbohydrate/ChemicalEntity node label. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay_id left null (composite IHC + indirect immunofluorescence), evidence_type=ECO:0000180 verified. Sources (accessed 2026-12-17): SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); UniProtKB REST API; NCBI Taxonomy; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query); VariantValidator (refused bare c. variants).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097"
 }

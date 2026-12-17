@@ -12,12 +12,33 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -36,5 +57,9 @@
     "reference_sequence": "not stated"
   },
   "source_quote": "It should be noted also that a tumor from patient A served as a source for both NFPs, and under different culture conditions for Schwann cells.7,8 In the latter cells, a second hit in the NF1 gene was readily detectable (c.4084C>T; p.Arg1362X).",
-  "notes": "Full text from PMC3070575 HTML. Results > NF1 Mutation Analysis (patient A germline NF1 mutation is c.1466A>G)."
+  "notes": "Full text from PMC3070575 HTML. Results > NF1 Mutation Analysis (patient A germline NF1 mutation is c.1466A>G). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 single-patient somatic second-hit NF1 nonsense variant c.4084C>T; p.Arg1362X in Schwann cells from patient A tumor; variant_normalizer.py refused normalization because reference_sequence is 'not stated' [bare c. ambiguous between NM_000267 and NM_001042492.3], so no Mutation NC_ CURIE is available). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), UMLS:C0346057 (cutaneous neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0002097 (skin of body), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified. Sources (accessed 2026-12-17): SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); UniProtKB REST API; NCBI Taxonomy; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query); VariantValidator (refused bare c. variants).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0002097",
+  "assay_id": "OBI:0000626"
 }
