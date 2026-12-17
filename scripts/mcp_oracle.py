@@ -168,6 +168,7 @@ def load_governance_schema(root: Path = ROOT) -> dict[str, Any]:
 
 
 def _format_pmid(raw: Any) -> str | None:
+    """Normalize a bare or prefixed PubMed ID to `'PMID:<digits>'` (or None if empty)."""
     if raw is None:
         return None
     s = str(raw).strip()
@@ -177,6 +178,7 @@ def _format_pmid(raw: Any) -> str | None:
 
 
 def _parse_year(val: Any) -> int | None:
+    """Extract a 4-digit integer year from an int or ISO date string, returning None if unparseable."""
     if val is None:
         return None
     if isinstance(val, int):
@@ -188,6 +190,7 @@ def _parse_year(val: Any) -> int | None:
 
 
 def _load_source_quote(claims_dir: Path | None, claim_id: str) -> str | None:
+    """Read verbatim `source_quote` from `claims/accepted/<claim_id>.json` if present, else None."""
     if claims_dir is None or not claim_id:
         return None
     p = claims_dir / f"{claim_id}.json"
@@ -228,7 +231,10 @@ class GraphBackend(Protocol):
 
     backend_name: str
 
-    def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> list[dict[str, Any]]: ...
+    def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> list[dict[str, Any]]:
+        """Resolve free text or CURIE to ranked `{curie, label, name, match_score}` dicts."""
+        ...
+
     def search_claims(
         self,
         query: str,
@@ -236,15 +242,35 @@ class GraphBackend(Protocol):
         min_strength: int | None = None,
         as_of_year: int | None = None,
         limit: int = 20,
-    ) -> list[dict[str, Any]]: ...
+    ) -> list[dict[str, Any]]:
+        """Search accepted claims with optional entity, evidence-strength, and `as_of_year` filters."""
+        ...
+
     def get_entity_neighborhood(
         self, curie: str, as_of_year: int | None = None, limit: int = 25
-    ) -> dict[str, Any]: ...
-    def get_entity_info(self, curie: str) -> dict[str, Any] | None: ...
-    def get_bio_adjacency(self) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]: ...
-    def get_counts(self) -> dict[str, Any]: ...
-    def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]: ...
-    def close(self) -> None: ...
+    ) -> dict[str, Any]:
+        """Return `{found, entity, summary_edges, total_summary_edges, linked_claims}` for one CURIE."""
+        ...
+
+    def get_entity_info(self, curie: str) -> dict[str, Any] | None:
+        """Look up `{curie, label, name}` for a single entity CURIE, or None if absent."""
+        ...
+
+    def get_bio_adjacency(self) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
+        """Return `(node_info_by_curie, adjacency_lists)` over typed Biolink entity edges for BFS."""
+        ...
+
+    def get_counts(self) -> dict[str, Any]:
+        """Return live node/edge counts by label/type plus `fts_enabled` status."""
+        ...
+
+    def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]:
+        """Validate and execute a strictly read-only Cypher query, returning `{columns, rows, row_count, truncated}`."""
+        ...
+
+    def close(self) -> None:
+        """Release underlying database connections/handles."""
+        ...
 
 
 # --------------------------------------------------------------------------------------
@@ -256,6 +282,7 @@ class LadybugBackend:
     backend_name = "ladybug"
 
     def __init__(self, db_path: Path, schema: dict[str, Any]):
+        """Open a `.lbug` database in strict `read_only=True` mode and detect whether FTS is available."""
         try:
             import ladybug as lb
         except ImportError as exc:
@@ -276,6 +303,7 @@ class LadybugBackend:
         self._has_fts = self._detect_fts()
 
     def _detect_fts(self) -> bool:
+        """Return True if the LadybugDB FTS extension and `Claim.claim_text_idx` index are usable."""
         try:
             self._conn.execute("LOAD fts")
             self._conn.execute(
@@ -286,27 +314,33 @@ class LadybugBackend:
             return False
 
     def _rows(self, query: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+        """Execute a read-only parameterized Cypher query and return rows as `{column: value}` dicts."""
         res = self._conn.execute(query, params or {})
         cols = res.get_column_names()
         return [dict(zip(cols, row)) for row in res.get_all()]
 
     def _single(self, query: str, params: dict[str, Any] | None = None) -> Any:
+        """Execute a read-only Cypher query and return the first column of the first row."""
         res = self._conn.execute(query, params or {})
         return res.get_next()[0]
 
     def _existing_rel_tables(self) -> set[str]:
+        """Return the set of relationship table names currently present in the `.lbug` catalog."""
         return {r["name"] for r in self._rows("CALL show_tables() RETURN name, type") if r["type"] == "REL"}
 
     def _existing_node_tables(self) -> set[str]:
+        """Return the set of node table names currently present in the `.lbug` catalog."""
         return {r["name"] for r in self._rows("CALL show_tables() RETURN name, type") if r["type"] == "NODE"}
 
     def _display_expr(self, label: str, var: str = "n") -> str:
+        """Build a Cypher `coalesce(...)` expression for a label's display-name columns from `node_schemas.yaml`."""
         cols = self.schema["name_cols_by_label"].get(label, ["id"])
         if len(cols) == 1:
             return f"{var}.{cols[0]}"
         return "coalesce(" + ", ".join(f"{var}.{c}" for c in cols) + ")"
 
     def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> list[dict[str, Any]]:
+        """Match free text, NF1 abbreviations, or CURIEs across entity node tables, ranked by match score."""
         q_clean = query.strip()
         if not q_clean:
             return []
@@ -331,6 +365,7 @@ class LadybugBackend:
         return [m[1] for m in matches[:limit]]
 
     def get_entity_info(self, curie: str) -> dict[str, Any] | None:
+        """Fetch `{curie, label, name}` for a single entity CURIE across entity tables, or None if absent."""
         existing_nodes = self._existing_node_tables()
         for lbl in self.schema["entity_labels"]:
             if lbl not in existing_nodes:
@@ -356,6 +391,7 @@ class LadybugBackend:
         return linked
 
     def _claim_pub_map(self, claim_ids: list[str]) -> dict[str, dict[str, Any]]:
+        """Map each `claim_id` to its linked Publication's `{pmid, pub_year}` via `EXTRACTED_FROM`."""
         if not claim_ids:
             return {}
         out: dict[str, dict[str, Any]] = {}
@@ -375,6 +411,7 @@ class LadybugBackend:
         as_of_year: int | None = None,
         limit: int = 20,
     ) -> list[dict[str, Any]]:
+        """Search `Claim` nodes via BM25 FTS (or token fallback) with entity, strength, and `as_of_year` filters."""
         allowed_cids = self._entity_linked_claim_ids(entity_curies) if entity_curies else None
         if allowed_cids is not None and not allowed_cids:
             return []
@@ -449,6 +486,7 @@ class LadybugBackend:
     def get_entity_neighborhood(
         self, curie: str, as_of_year: int | None = None, limit: int = 25
     ) -> dict[str, Any]:
+        """Return typed Biolink summary edges and linked claims (with optional `as_of_year` cutoff) for `curie`."""
         ent = self.get_entity_info(curie)
         if ent is None:
             return {"found": False, "curie": curie, "summary_edges": [], "linked_claims": []}
@@ -553,6 +591,7 @@ class LadybugBackend:
         }
 
     def get_bio_adjacency(self) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
+        """Load all entity display metadata and undirected adjacency lists over typed Biolink edges for BFS pathfinding."""
         existing_nodes = self._existing_node_tables()
         existing_rels = self._existing_rel_tables()
         node_info: dict[str, dict[str, Any]] = {}
@@ -586,6 +625,7 @@ class LadybugBackend:
         return node_info, adj
 
     def get_counts(self) -> dict[str, Any]:
+        """Count nodes per governance label and edges per relationship type in the active `.lbug` database."""
         existing_nodes = self._existing_node_tables()
         existing_rels = self._existing_rel_tables()
         nodes_by_label: dict[str, int] = {}
@@ -609,6 +649,7 @@ class LadybugBackend:
         }
 
     def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]:
+        """Validate `query` with `validate_readonly_cypher()` and execute it on the `read_only=True` connection."""
         q = validate_readonly_cypher(query)
         res = self._conn.execute(q)
         cols = res.get_column_names()
@@ -618,6 +659,7 @@ class LadybugBackend:
         return {"columns": cols, "rows": rows, "row_count": len(rows), "truncated": truncated}
 
     def close(self) -> None:
+        """Close the LadybugDB connection and database handle."""
         self._conn.close()
         self._db.close()
 
@@ -631,6 +673,7 @@ class Neo4jBackend:
     backend_name = "neo4j"
 
     def __init__(self, schema: dict[str, Any], driver: Any | None = None):
+        """Connect to Neo4j using env-only `NEO4J_URI` and `NEO4J_PASSWORD` (or an injected test driver)."""
         self.schema = schema
         if driver is not None:
             self._driver = driver
@@ -651,10 +694,12 @@ class Neo4jBackend:
         self._owns_driver = True
 
     def _read(self, query: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+        """Execute a Cypher query inside a Neo4j read-only `execute_read()` transaction."""
         with self._driver.session() as session:
             return session.execute_read(lambda tx: tx.run(query, **(params or {})).data())
 
     def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> list[dict[str, Any]]:
+        """Resolve free text, NF1 abbreviations, or CURIEs against Neo4j entity nodes via `execute_read()`."""
         q_clean = query.strip()
         if not q_clean:
             return []
@@ -677,6 +722,7 @@ class Neo4jBackend:
         return [m[1] for m in matches[:limit]]
 
     def get_entity_info(self, curie: str) -> dict[str, Any] | None:
+        """Fetch `{curie, label, name}` for a single entity CURIE in Neo4j, or None if absent."""
         rows = self._read(
             "MATCH (n {id: $id}) WHERE labels(n)[0] IN $labels "
             "RETURN n.id AS id, labels(n)[0] AS label, "
@@ -696,6 +742,7 @@ class Neo4jBackend:
         as_of_year: int | None = None,
         limit: int = 20,
     ) -> list[dict[str, Any]]:
+        """Search Neo4j `Claim` nodes via read-only transaction with token scoring and optional filters."""
         if entity_curies:
             rows = self._read(
                 "MATCH (c:Claim)-[:HAS_SUBJECT|HAS_OBJECT]->(e) WHERE e.id IN $ids "
@@ -751,6 +798,7 @@ class Neo4jBackend:
     def get_entity_neighborhood(
         self, curie: str, as_of_year: int | None = None, limit: int = 25
     ) -> dict[str, Any]:
+        """Return typed Biolink summary edges and linked claims (with optional `as_of_year` cutoff) from Neo4j."""
         ent = self.get_entity_info(curie)
         if ent is None:
             return {"found": False, "curie": curie, "summary_edges": [], "linked_claims": []}
@@ -834,6 +882,7 @@ class Neo4jBackend:
         }
 
     def get_bio_adjacency(self) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
+        """Load Neo4j entity metadata and Biolink edge adjacency lists for bounded BFS pathfinding."""
         node_rows = self._read(
             "MATCH (n) WHERE n.id IS NOT NULL AND labels(n)[0] IN $labels "
             "RETURN n.id AS id, labels(n)[0] AS label, coalesce(n.name, n.symbol, n.title, n.id) AS name",
@@ -862,6 +911,7 @@ class Neo4jBackend:
         return node_info, adj
 
     def get_counts(self) -> dict[str, Any]:
+        """Count Neo4j nodes by label (excluding `Counter`) and relationships by type via `execute_read()`."""
         n_rows = self._read("MATCH (n) WHERE NOT n:Counter RETURN labels(n)[0] AS k, count(*) AS n ORDER BY k")
         e_rows = self._read("MATCH ()-[r]->() RETURN type(r) AS k, count(*) AS n ORDER BY k")
         nodes_by_label = {r["k"]: int(r["n"]) for r in n_rows}
@@ -875,6 +925,7 @@ class Neo4jBackend:
         }
 
     def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]:
+        """Validate `query` with `validate_readonly_cypher()` and execute inside a Neo4j `execute_read()` transaction."""
         q = validate_readonly_cypher(query)
         rows_raw = self._read(q)
         truncated = len(rows_raw) > limit
@@ -883,6 +934,7 @@ class Neo4jBackend:
         return {"columns": cols, "rows": rows, "row_count": len(rows), "truncated": truncated}
 
     def close(self) -> None:
+        """Close the Neo4j driver if this adapter owns it."""
         if self._owns_driver:
             self._driver.close()
 
@@ -899,11 +951,13 @@ class NF1OracleService:
         schema: dict[str, Any],
         claims_dir: Path | None = DEFAULT_CLAIMS_DIR,
     ):
+        """Initialize the oracle service with a read-only `GraphBackend`, governance schema, and optional claims dir."""
         self.backend = backend
         self.schema = schema
         self.claims_dir = Path(claims_dir) if claims_dir and Path(claims_dir).is_dir() else None
 
     def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> dict[str, Any]:
+        """Resolve `query` to canonical entity CURIEs, validating optional `label` against `node_schemas.yaml`."""
         lim = max(1, min(int(limit), 50))
         if label is not None and label not in self.schema["entity_labels"]:
             return {
@@ -923,6 +977,7 @@ class NF1OracleService:
         as_of_year: int | None = None,
         limit: int = 20,
     ) -> dict[str, Any]:
+        """Search accepted claims and enrich each match with its verbatim `source_quote` when `claims_dir` is available."""
         lim = max(1, min(int(limit), 100))
         rows = self.backend.search_claims(
             query=query,
@@ -947,6 +1002,7 @@ class NF1OracleService:
     def get_entity_neighborhood(
         self, curie: str, as_of_year: int | None = None, limit: int = 25
     ) -> dict[str, Any]:
+        """Return typed Biolink summary edges and quote-enriched linked claims for `curie`."""
         lim = max(1, min(int(limit), 100))
         res = self.backend.get_entity_neighborhood(curie=curie, as_of_year=as_of_year, limit=lim)
         for c in res.get("linked_claims", []):
@@ -961,6 +1017,7 @@ class NF1OracleService:
         max_hops: int = 3,
         limit: int = 10,
     ) -> dict[str, Any]:
+        """Run bounded simple-path BFS (`max_hops` clamped to 1..4) over Biolink edges, returning hop-level `claim_ids`."""
         hops = max(1, min(int(max_hops), 4))
         lim = max(1, min(int(limit), 50))
         if source_curie == target_curie:
@@ -1028,6 +1085,7 @@ class NF1OracleService:
         }
 
     def get_schema(self) -> dict[str, Any]:
+        """Return governance node labels, Biolink edge definitions, `Claim` properties, and live graph counts."""
         counts = self.backend.get_counts()
         return {
             "backend": self.backend.backend_name,
@@ -1047,6 +1105,7 @@ class NF1OracleService:
         }
 
     def run_cypher_readonly(self, query: str, limit: int = 50) -> dict[str, Any]:
+        """Run a validated read-only Cypher query with `limit` clamped to `1..200`."""
         lim = max(1, min(int(limit), 200))
         return self.backend.run_cypher_readonly(query=query, limit=lim)
 
@@ -1128,6 +1187,7 @@ def build_service(
     root: Path = ROOT,
     claims_dir: Path | None = DEFAULT_CLAIMS_DIR,
 ) -> NF1OracleService:
+    """Construct a read-only `NF1OracleService` bound to either `LadybugBackend` or `Neo4jBackend`."""
     schema = load_governance_schema(root=root)
     if backend == "ladybug":
         adapter: GraphBackend = LadybugBackend(db_path=db, schema=schema)
@@ -1139,6 +1199,7 @@ def build_service(
 
 
 def main(argv: list[str] | None = None) -> int:
+    """CLI entry point: parse flags, initialize the read-only oracle backend, and serve over MCP."""
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument(
         "--backend",

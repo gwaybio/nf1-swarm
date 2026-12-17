@@ -238,15 +238,20 @@ Gregory dispatches review of every PR.
 
 `scripts/mcp_oracle.py` exposes the compiled NF1 knowledge graph as a read-only **Model Context Protocol (MCP)** server so any MCP client (Claude Desktop, Antigravity, Cursor, or Hermes) can ask natural-language NF1 questions backed by exact `claim_id`s, PMIDs, evidence grades, and verbatim `source_quote`s. By default it queries a local single-file LadybugDB `.lbug` database (zero daemon or passwords); pass `--backend neo4j` (with `NEO4J_URI` and `NEO4J_PASSWORD` set) to query Neo4j read-only instead.
 
+### 1. Build the local `.lbug` graph (prerequisite)
+
 ```bash
-# 1. Build the local embedded graph with BM25 full-text search (~6s, zero Docker)
+# Build knowledge_graph/nf1_kg.lbug with BM25 full-text search (~6s, zero Docker)
+# (Or download a prebuilt nf1_kg.lbug release artifact once published)
 uv run --extra ladybug python scripts/build_ladybug.py --fts
 
-# 2. Run the read-only MCP oracle server over stdio
+# Optional: run the read-only MCP oracle server directly over stdio
 uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py
 ```
 
-Add the server to Claude Desktop, Antigravity, or Cursor MCP config:
+### 2. Connect an MCP client
+
+Merge the `nf1-swarm-oracle` entry below into your client's `"mcpServers"` object (replace `/path/to/nf1-swarm` with your local clone path):
 
 ```json
 {
@@ -258,6 +263,10 @@ Add the server to Claude Desktop, Antigravity, or Cursor MCP config:
   }
 }
 ```
+
+- **Claude Desktop:** Edit your config file — macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`; Windows: `%APPDATA%\Claude\claude_desktop_config.json`; Linux: `~/.config/Claude/claude_desktop_config.json` — merge the `"mcpServers"` block above, then fully quit and restart Claude Desktop. Click the **Search & Tools** (hammer/sliders) icon in a new chat to confirm all 6 `nf1-swarm-oracle` tools are listed.
+- **Cursor / Antigravity:** Paste the same `"mcpServers"` block into `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project-local) for Cursor, or into Antigravity's MCP server configuration (`mcp_config.json`), then reload MCP servers.
+- **Quick test prompt:** After restarting your client, paste: *"Using the nf1-swarm oracle, what evidence links selumetinib to plexiform neurofibroma, including adverse events as of 2020 vs. today? Cite claim IDs, PMIDs, and verbatim quotes."*
 
 | Tool | Purpose |
 |------|---------|
