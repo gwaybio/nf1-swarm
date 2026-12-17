@@ -11,11 +11,43 @@
   "source_year": 2019,
   "source_date": "2019-05-24",
   "source_tier": "primary",
-  "source_quote": "As shown in Figure 1B, the GRD-2HA construct was able to significantly reduce the aberrant Ras activity in ST88–14 and NF90.8 cells in the GST-Raf1-RBD pulldown assay suggesting that the GAP domain of NF1 compliments the inability of these cells to inactivate RAS.",
+  "source_quote": "As shown in Figure 1B, the GRD-2HA construct was able to significantly reduce the aberrant Ras activity in ST88\u201314 and NF90.8 cells in the GST-Raf1-RBD pulldown assay suggesting that the GAP domain of NF1 compliments the inability of these cells to inactivate RAS.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
-  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
+  "bel_notation": "p(HGNC:NF1) decreases bp(GO:\"Ras protein signal transduction\")",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,13 +56,20 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Single in vitro study (Fig. 1B); experiments repeated twice; cell lines were not authenticated per Methods.",
+  "notes": "Single in vitro study (Fig. 1B); experiments repeated twice; cell lines were not authenticated per Methods. Grounded 2026-12-17 (Otto): SRI Node Normalizer v2.5.1, bmt Biolink 4.4.4, OLS4 (CL/UBERON/OBI), Cellosaurus API, RTX-KG2 (kg2cploverdb.transltr.io). Triple UniProtKB:P21359 INHIBITS GO:0007265 captures NF1-GRD reduction of pan-Ras-GTP (Raf1-RBD pulldown does not resolve Ras isoforms). RTX-KG2 check: 0 direct edges for UniProtKB:P21359/NCBIGene:4763 -> GO:0007265; 9 gene_associated_with_condition edges for NCBIGene:4763 -> MONDO:0017827. assay_id: no exact OBI term for GST-Raf1-RBD pulldown.",
   "organism": "human",
   "cell_line": "ST88-14",
   "construct": "GRD-2HA (human NF1 AA 1172-1538 in pFUGW lentivirus)",
-  "assay": "GST-Raf1-RBD pulldown assay"
+  "assay": "GST-Raf1-RBD pulldown assay",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916"
 }
