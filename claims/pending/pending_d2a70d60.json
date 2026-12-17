@@ -8,7 +8,28 @@
   "source_date": "2018-01-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0044785",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +60,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "whole-exome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
   "pending_id": "d2a70d60",
   "claim_text": "Across desmoplastic melanoma, combined anti-PD-1-treated cutaneous melanoma cohorts, and TCGA melanoma datasets, NF1-mutated melanomas exhibit significantly higher somatic mutational load than non-NF1 melanoma subtypes, with desmoplastic melanoma showing a mutational load comparable to NF1-subtype cutaneous melanoma.",
@@ -43,5 +69,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Our DM series had similar mutational load to NF-1 subtype cases (regardless of histological classification) in a combined series from two reports of patients with anti-PD-1 treated advanced melanoma14,15 and in TCGA data. In all three series, NF-1 mutated cases had significantly greater mutational load than the non-NF1 subtypes, but there was no difference on response to PD-1 blockade (Figure 2b).",
-  "notes": "Full text read from PMC5773412 (Fig. 2b). Compares DM WES cohort (n=17) with pooled anti-PD-1-treated cutaneous melanoma cohorts (PMID:27903500, n=23; PMID:28251903, n=30) and TCGA cutaneous melanoma (PMID:26091043) using two-sided Wilcoxon-Mann-Whitney rank sum test."
+  "notes": "Full text read from PMC5773412 (Fig. 2b). Compares DM WES cohort (n=17) with pooled anti-PD-1-treated cutaneous melanoma cohorts (PMID:27903500, n=23; PMID:28251903, n=30) and TCGA cutaneous melanoma (PMID:26091043) using two-sided Wilcoxon-Mann-Whitney rank sum test. Grounded 2026-12-16 via SRI Name Resolver + SRI Node Normalizer v2.5.1 (TRAPI 1.5.0/Babel), OLS4 (OBI/ECO/NCBITaxon), Biolink Model v4.4.4 (bmt), and RTX-KG2 (kg2cploverdb.transltr.io/query). Claim-only (semantic_triple: null): compares somatic tumor mutational load across NF1-mutated melanoma vs non-NF1 subtypes and desmoplastic melanoma; no Biolink predicate in edge_constraints.yaml captures comparative mutational-load measurements. related_nodes: NF1 (NCBIGene:4763), desmoplastic melanoma (MONDO:0044785), cutaneous melanoma (MONDO:0005012), melanoma (MONDO:0005105). tissue_id left null (tumor identity belongs to MONDO, not UBERON); assay_id OBI:0002118 (exome sequencing assay)."
 }
