@@ -158,7 +158,7 @@ def select_example_triples(gstats: dict, G: nx.Graph, max_examples: int = 2) -> 
 
 
 def compute_layout(G: nx.Graph, seed: int = 42) -> dict[str, np.ndarray]:
-    """Deterministic spring layout for the main component with tightly packed small components."""
+    """Community-seeded, degree- and edge-weighted spring layout for crisp biological clusters."""
     if len(G) == 0:
         return {}
 
@@ -167,15 +167,92 @@ def compute_layout(G: nx.Graph, seed: int = 42) -> dict[str, np.ndarray]:
 
     main_nodes = sorted(comps[0])
     H_main = G.subgraph(main_nodes)
-    k_val = 1.60 / math.sqrt(max(len(H_main), 1))
-    main_pos = nx.spring_layout(H_main, seed=seed, k=k_val, iterations=180, weight="weight")
+
+    if len(H_main) >= 12:
+        # 1. Deterministic Louvain community detection on the main connected component
+        raw_comms = nx.community.louvain_communities(H_main, weight="weight", resolution=1.1, seed=seed)
+        comms = sorted([sorted(c) for c in raw_comms], key=lambda c: (-len(c), c[0]))
+        node_to_comm = {n: idx for idx, members in enumerate(comms) for n in members}
+
+        # 2. Lay out community centroids via a weighted community super-graph
+        super_G = nx.Graph()
+        for idx, members in enumerate(comms):
+            super_G.add_node(idx, size=len(members))
+        for u, v in H_main.edges():
+            cu, cv = node_to_comm[u], node_to_comm[v]
+            if cu != cv:
+                if super_G.has_edge(cu, cv):
+                    super_G[cu][cv]["w"] += 1.0
+                else:
+                    super_G.add_edge(cu, cv, w=1.0)
+
+        super_pos = nx.spring_layout(
+            super_G, weight="w", k=1.45 / math.sqrt(max(len(comms), 1)), iterations=160, seed=seed
+        )
+        c_coords = np.array([super_pos[i] for i in range(len(comms))], dtype=float)
+        c_coords -= c_coords.mean(axis=0)
+        c_max = max(float(np.abs(c_coords).max()), 1e-6)
+        c_coords = c_coords / c_max * 1.15
+
+        # Enforce minimum centroid separation proportional to cluster sizes so clusters never collapse
+        radii = [0.14 + 0.032 * math.sqrt(len(m)) for m in comms]
+        for _ in range(80):
+            for i in range(len(comms)):
+                for j in range(i + 1, len(comms)):
+                    diff = c_coords[i] - c_coords[j]
+                    dist = float(np.hypot(diff[0], diff[1]))
+                    min_d = radii[i] + radii[j] + 0.12
+                    if dist < min_d:
+                        direction = diff / max(dist, 1e-6) if dist > 1e-6 else np.array([1.0, 0.0])
+                        push = 0.52 * (min_d - dist) * direction
+                        c_coords[i] += push
+                        c_coords[j] -= push
+
+        # 3. Initialize nodes cleanly around their community centroid (hubs centered, leaves fanned out)
+        rng = np.random.default_rng(seed)
+        init_pos: dict[str, np.ndarray] = {}
+        for ci, members in enumerate(comms):
+            cx, cy = c_coords[ci]
+            members_by_deg = sorted(members, key=lambda n: (-H_main.degree(n), n))
+            for rank, n in enumerate(members_by_deg):
+                if rank == 0:
+                    init_pos[n] = np.array([cx, cy], dtype=float)
+                else:
+                    angle = 2.0 * math.pi * (rank / max(len(members_by_deg) - 1, 1)) + float(rng.uniform(-0.15, 0.15))
+                    r_init = (0.06 + 0.14 * math.sqrt(rank / max(len(members_by_deg), 1)))
+                    init_pos[n] = np.array([cx + r_init * math.cos(angle), cy + r_init * math.sin(angle)], dtype=float)
+
+        # 4. Build degree- & cluster-weighted graph for spring_layout:
+        #    strong intra-community attraction + weak inter-community / mega-hub-bridging attraction
+        H_layout = nx.Graph()
+        H_layout.add_nodes_from(H_main.nodes())
+        for u, v, d in H_main.edges(data=True):
+            same_comm = node_to_comm[u] == node_to_comm[v]
+            du, dv = H_main.degree(u), H_main.degree(v)
+            max_d = max(du, dv)
+            claim_factor = 1.0 + 0.30 * math.log1p(d.get("claims", 1))
+            if same_comm:
+                # Cohesive biological clusters with degree damping so high-degree star leaves blossom cleanly
+                lw = 1.65 * claim_factor / (1.0 + 0.16 * math.sqrt(max_d))
+            else:
+                # Weak cross-cluster pull (extra damping on mega-hubs) so distinct clusters stay separated
+                lw = 0.09 * claim_factor / (1.0 + 0.25 * math.sqrt(max_d))
+            H_layout.add_edge(u, v, layout_w=lw)
+
+        k_val = 1.48 / math.sqrt(max(len(H_layout), 1))
+        main_pos = nx.spring_layout(
+            H_layout, pos=init_pos, weight="layout_w", k=k_val, iterations=300, seed=seed
+        )
+    else:
+        k_val = 1.60 / math.sqrt(max(len(H_main), 1))
+        main_pos = nx.spring_layout(H_main, seed=seed, k=k_val, iterations=180, weight="weight")
 
     coords = np.array([main_pos[n] for n in main_nodes], dtype=float)
     coords -= coords.mean(axis=0)
-    # Softly compress extreme 98th-percentile tails so single leaf tendrils don't blow out whitespace
+    # Softly compress extreme 97th-percentile tails so single leaf tendrils don't blow out whitespace
     r = np.hypot(coords[:, 0], coords[:, 1])
-    p96 = max(float(np.percentile(r, 96)), 1e-6)
-    scale_arr = np.where(r > p96, (p96 + 0.35 * (r - p96)) / np.maximum(r, 1e-9), 1.0)
+    p97 = max(float(np.percentile(r, 97)), 1e-6)
+    scale_arr = np.where(r > p97, (p97 + 0.35 * (r - p97)) / np.maximum(r, 1e-9), 1.0)
     coords *= scale_arr[:, None]
     max_xy = max(float(np.abs(coords).max()), 1e-6)
     coords /= max_xy
@@ -188,13 +265,13 @@ def compute_layout(G: nx.Graph, seed: int = 42) -> dict[str, np.ndarray]:
         xs_m = coords[:, 0]
         ys_m = coords[:, 1]
         x_lo, x_hi = float(xs_m.min()) * 0.90, float(xs_m.max()) * 0.90
-        y_base = float(ys_m.min()) - 0.14
+        y_base = float(ys_m.min()) - 0.13
         n_sat = len(satellites)
         for idx, comp in enumerate(satellites):
             sub_nodes = sorted(comp)
             frac = (idx + 0.5) / max(n_sat, 1)
             cx = x_lo + (x_hi - x_lo) * frac
-            cy = y_base - (0.045 if idx % 2 == 1 else 0.0)
+            cy = y_base - (0.042 if idx % 2 == 1 else 0.0)
             if len(sub_nodes) == 1:
                 pos[sub_nodes[0]] = np.array([cx, cy])
             else:
