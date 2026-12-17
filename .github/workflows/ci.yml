@@ -85,6 +85,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: astral-sh/setup-uv@v7
         with:
@@ -117,7 +119,30 @@ jobs:
           github.event_name == 'workflow_dispatch' ||
           needs.changes.outputs.claims_any == 'true' ||
           needs.changes.outputs.code_or_specs == 'true'
-        run: uv run python scientific-governance/claim-validation-harness/claim_validator.py
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          CODE_OR_SPECS: ${{ needs.changes.outputs.code_or_specs }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || \
+             [ "$CODE_OR_SPECS" = "true" ] || \
+             [ -z "$BEFORE" ] || \
+             [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || \
+             ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            uv run python scientific-governance/claim-validation-harness/claim_validator.py
+          else
+            mapfile -t changed_claims < <(
+              git diff --name-only --diff-filter=ACMR "$BEFORE" HEAD -- \
+                'claims/pending/*.json' 'claims/accepted/*.json' 'claims/rejected/*.json'
+            )
+            if [ "${#changed_claims[@]}" -eq 0 ]; then
+              echo "No added/modified claim JSON files — falling back to full scan"
+              uv run python scientific-governance/claim-validation-harness/claim_validator.py
+            else
+              echo "Validating ${#changed_claims[@]} changed claim file(s)"
+              uv run python scientific-governance/claim-validation-harness/claim_validator.py --files "${changed_claims[@]}"
+            fi
+          fi
 
       - name: Validator unit tests
         if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.code_or_specs == 'true'
