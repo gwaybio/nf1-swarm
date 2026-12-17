@@ -13,7 +13,58 @@
   "source_tier": "primary",
   "source_quote": "When the sNF96.2 cells were treated with the Erk1/2 inhibitor, PD98059, for 24 h, the Bcl-xL protein level decreased in a dose-dependent manner (Fig. 6A).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:77954",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:598",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q07817",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -24,6 +75,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +88,9 @@
   "cell_line": "sNF96.2",
   "cell_type": "Schwann cell",
   "assay": "western blot analysis",
-  "notes": "Full text read from Unpaywall OA publisher PDF (Int J Oncol 2013 Feb;42(2):657-666; Epub 2012-12-24; source_date/source_year use Epub date per DESIGN.md A3 because print PubDate 2013 Feb lacks a day). PubMed XML erratum check on PMID:23292448: 0 CommentsCorrections / no ErratumIn. Results section 5 and Fig. 6A: sNF96.2 cells treated for 24 h with DMSO or 30, 50, and 70 µM PD98059; western blot confirms dose-dependent reduction of both pErk1/2 and Bcl-xL while total Erk1/2 and alpha-tubulin remain unchanged. Split from HSC PD98059 experiment (Fig. 6B) per DESIGN.md A5."
+  "notes": "Full text read from Unpaywall OA publisher PDF (Int J Oncol 2013 Feb;42(2):657-666; Epub 2012-12-24; source_date/source_year use Epub date per DESIGN.md A3 because print PubDate 2013 Feb lacks a day). PubMed XML erratum check on PMID:23292448: 0 CommentsCorrections / no ErratumIn. Results section 5 and Fig. 6A: sNF96.2 cells treated for 24 h with DMSO or 30, 50, and 70 µM PD98059; western blot confirms dose-dependent reduction of both pErk1/2 and Bcl-xL while total Erk1/2 and alpha-tubulin remain unchanged. Split from HSC PD98059 experiment (Fig. 6B) per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 and C9538/C9169 precedent — multi-target pharmacodynamic claim where PD98059 dose-dependently decreases both pErk1/2 and downstream Bcl-xL protein abundance without altering total Erk1/2 in sNF96.2 cells; INHIBITS carries object_aspect_qualifier=activity rather than protein abundance). Entities (HAS_OBJECT): CHEBI:77954 (PD-98059), GO:0070371 (ERK1 and ERK2 cascade), UniProtKB:P27361 (MAPK3/Erk1), UniProtKB:P28482 (MAPK1/Erk2), NCBIGene:598 / UniProtKB:Q07817 (BCL2L1 / Bcl-xL), NCBIGene:4763 (NF1), MONDO:0018975 (NF1), MONDO:0017827 (MPNST), CVCL_K281 (sNF96.2). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_K281 (sNF96.2), cell_type_id=CL:0002573 (Schwann cell), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: CHEBI:77954 -> NCBIGene:5604 (MAP2K1) has 1 edge (biolink:affects; 2 sources: infores:semmeddb, infores:rtx-kg2; 20+ PMIDs); 0 edges for CHEBI:77954 -> GO:0070371 or NCBIGene:598/UniProtKB:Q07817. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3); local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, ECO 2026-12-15, GO 2026-07-26, MONDO 2026-12-01, ChEBI 258; loaded 2026-12-16); HGNC REST API; NCBI Gene & Taxonomy (esummary); UniProtKB Swiss-Prot REST API; Cellosaurus API (CVCL_K281); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281",
+  "cell_type_id": "CL:0002573",
+  "assay_id": "OBI:0000854"
 }
