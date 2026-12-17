@@ -10,17 +10,60 @@
   "source_date": "2018-04-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5594",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "MAPK1 (ERK2)",
+    "object_id": "UniProtKB:P28482",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +77,9 @@
   "source_quote": "Levels of phosphorylated ERK2 did not change, neither using the single synNF1 transduction nor when performing a combination treatment.",
   "construct": "His6-TEV-synNF1",
   "assay": "Western blot quantification of phospho-p44/42 MAPK (ERK1/2 Thr202/Tyr204) normalized to GAPDH (ImageJ; 2 patient fibroblast lines, 3 independent experiments each)",
-  "notes": "Full text from PMC5906691 XML (Sci Rep 2018 Apr 18;8(1):6171). PubMed XML erratum check: no ErratumIn on PMID:29670214. Negative finding (Fig. 2d): phosphorylated ERK2 remained unchanged in NF191 and NF244 fibroblasts after synNF1 transduction +/- PCI; Otto should evaluate result_polarity."
+  "notes": "Full text from PMC5906691 XML (Sci Rep 2018 Apr 18;8(1):6171). PubMed XML erratum check: no ErratumIn on PMID:29670214. Negative finding (Fig. 2d): phosphorylated ERK2 remained unchanged in NF191 and NF244 fibroblasts after synNF1 transduction +/- PCI; Otto should evaluate result_polarity. | Grounded by Otto (2026-12-17): UniProtKB:P21359 (neurofibromin / synNF1) INHIBITS UniProtKB:P28482 (MAPK1 / ERK2) with result_polarity=negative (synNF1 +/- PCI does not alter pERK2 Thr202/Tyr204 in NF1+/- patient fibroblasts; isoform-specific null effect vs pERK1). Additional entities (HAS_OBJECT): Gene NCBIGene:4763 (NF1, HGNC:7765), Gene NCBIGene:5594 (MAPK1, HGNC:6871), Pathway GO:0070371 (ERK1 and ERK2 cascade), Disease MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000057 (fibroblast), tissue_id=UBERON:0002097 (skin of body), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 edges for UniProtKB:P21359 -> UniProtKB:P28482 or NCBIGene:4763 -> NCBIGene:5594. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; NCBI Taxonomy; EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, GO 2026-07-26, UBERON & ECO loaded 2026-12-16); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000057",
+  "tissue_id": "UBERON:0002097",
+  "assay_id": "OBI:0000854"
 }

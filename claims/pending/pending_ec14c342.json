@@ -10,7 +10,13 @@
   "source_date": "2018-04-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +27,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +44,8 @@
   "claim_type": "molecular_function",
   "source_quote": "The NF1 siRNA treated NF1+/+ fibroblasts (KF3) showed a reduced capability in orientating on the tested micro-nano-structured surfaces (Fig. 2a). The median deviation angle of the fibroblasts rose to about 1.4 fold (+/−0.21; p < 0.01) compared to fibroblasts transfected with control siRNA.",
   "assay": "siRNA transfection (FlexiTube NF1 siRNAs, Lipofectamine RNAiMAX) and cell orientation assay on micro-nano-structured PDMS substrates (n = 5 independent experiments, 100-700 cells each)",
-  "notes": "Full text from PMC5906691 XML (Sci Rep 2018 Apr 18;8(1):6171). PubMed XML erratum check: no ErratumIn on PMID:29670214. Results (Fig. 1b, Fig. 2a): RT-qPCR normalized to Alas1 and PolR2A showed NF1 mRNA decreased to 15% after 48 h NF1 siRNA transfection and recovered slowly to 33% at 96-144 h; control siRNA did not significantly alter NF1 mRNA (Supplementary Fig. 1). Note Fig. 2a caption labels the comparator as 'KF3 untreated', while the Results text specifies 'fibroblasts transfected with control siRNA'."
+  "notes": "Full text from PMC5906691 XML (Sci Rep 2018 Apr 18;8(1):6171). PubMed XML erratum check: no ErratumIn on PMID:29670214. Results (Fig. 1b, Fig. 2a): RT-qPCR normalized to Alas1 and PolR2A showed NF1 mRNA decreased to 15% after 48 h NF1 siRNA transfection and recovered slowly to 33% at 96-144 h; control siRNA did not significantly alter NF1 mRNA (Supplementary Fig. 1). Note Fig. 2a caption labels the comparator as 'KF3 untreated', while the Results text specifies 'fibroblasts transfected with control siRNA'. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — siRNA-mediated NF1 knockdown impairing fibroblast orientation on PDMS substrates has no Biolink predicate in edge_constraints.yaml). Entities (HAS_OBJECT): Gene NCBIGene:4763 (NF1, HGNC:7765). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000057 (fibroblast), tissue_id=UBERON:0002097 (skin of body), assay_id null (composite siRNA + PDMS orientation assay), evidence_type=ECO:0000178 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; NCBI Taxonomy; EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, GO 2026-07-26, UBERON & ECO loaded 2026-12-16); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000057",
+  "tissue_id": "UBERON:0002097"
 }
