@@ -1,0 +1,82 @@
+{
+  "claim_id": "R0363",
+  "source_pmid": "PMID:32345730",
+  "source_doi": "DOI:10.1212/WNL.0000000000009490",
+  "source_title": "Correlation between NF1 genotype and imaging phenotype on whole-body MRI: NF1 radiogenomics.",
+  "source_year": 2020,
+  "source_date": "2020-06-16",
+  "source_tier": "primary",
+  "status": "rejected",
+  "semantic_triple": null,
+  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "supporting_dois": [],
+  "confidence_score": null,
+  "independence_flags": [
+    "Sub-cohort of MGH whole-body MRI study (Plotkin et al. 2012, PMID:22558206; Cai et al. 2009, PMID:19244040)"
+  ],
+  "agent_type": "text_mining_agent",
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-12-17",
+      "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
+    },
+    {
+      "event": "verified",
+      "date": "2026-12-17",
+      "agent": "archie"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-17",
+      "agent": "rey",
+      "rejection_class": "biological",
+      "reason": "Leaked 10-fold cross-validation classifier metrics from Table 1 (Archie verified 2026-12-17 on #1201): confusion matrix row totals sum to 570 SMOTE-oversampled instances vs 218 raw tumors from 19 patients (e.g., 8 raw nonsense tumors in 4 patients upsampled 18.75x to 150 instances; 17 raw MD-4 tumors in 2 patients upsampled 3.53x to 60), and reported sensitivities match TP/row_sum on the 570 instances, proving SMOTE was applied before 10-fold CV alongside tumor-level (rather than patient-level) CV splitting. Both synthetic-neighbor leakage and patient-level germline-label leakage inflate the reported 91.9%-98.1% (domain) and 79.8%-84.1% (type) accuracies; SMOTE/RF parameters are undocumented in Methods, and printed Table 1 specificity/accuracy values disagree slightly with one-vs-rest calculations from the printed confusion matrix."
+    }
+  ],
+  "organism": "human",
+  "tissue": "nerve sheath",
+  "pending_id": null,
+  "claim_text": "In 10-fold cross-validation of a random forest classifier using 59 whole-body MRI tumor radiomic features from 19 NF1 patients, per-tumor classification accuracy ranged from 91.9% to 98.1% across the 5 NF1 mutation domains (highest for N-terminal MD-1 at 98.1%) and 79.8% to 84.1% across the 4 mutation types.",
+  "claim_type": "genetic_association",
+  "evidence_strength": 2,
+  "evidence_type": "ECO:0000180",
+  "knowledge_level": "observation",
+  "assay": "whole-body MRI (coronal STIR sequence) with 3DQI 59-feature radiomics and 10-fold cross-validated random forest classifier",
+  "source_quote": "Per-tumor classification performance predicting mutation domains and mutation types is shown in table 1, which was exported by the 10-fold cross-validation of random forest classifier. In prediction of mutation domains, the classifier shows the best performance to identify N-term mutation gene fragment (MD-1) with 98.1% accuracy (98.3% sensitivity and 98.0% specificity), relatively strong performance for identification of other mutation domains in terms of accuracy.",
+  "notes": "Full text read from PMC7455335 HTML (Neurology 2020 Jun 16;94(24):e2521-e2531; PMC XML download restricted by publisher; Table 1 & Table 2 read from PMC images). PubMed XML erratum check (2026-12-17): no ErratumIn or CommentsCorrections. Retrospective single-center radiogenomics sub-cohort of 29 adults with targeted NGS-confirmed pathogenic germline NF1 mutations (19 with >=1 internal neurofibroma on 1.5T coronal STIR WBMRI, 218 total tumors [97 discrete, 121 plexiform]; 10 without MRI-identified internal neurofibromas). Results & Table 1 image: Domain acc/sens/spec: MD-1 98.1%/98.3%/98.0%, MD-2 97.2%/90.8%/99.0%, MD-3 96.4%/87.8%/98.2%, MD-4 95.4%/70.0%/98.5%, MD-5 91.9%/91.7%/92.1%. Type acc/sens/spec: Frameshift 84.1%/80.0%/85.5%, Missense 80.5%/67.3%/86.3%, Nonsense 79.8%/42.0%/96.5%, Splice-site 81.3%/87.3%/78.5%. CAVEAT FOR ARCHIE/REY: Table 1 confusion matrix row counts sum to 570 instances (e.g. 150 nonsense instances vs only 8 raw nonsense tumors in 4 patients), indicating SMOTE/resampling was used in CV and may inflate classification metrics; per-patient ML was not performed due to small sample size (n=19). Strength 2. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 10-fold CV random forest classification accuracy across NF1 mutation domains MD-1..MD-5 and 4 mutation types from WBMRI radiomics). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), UniProtKB:P21359 (neurofibromin), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left null (no exact UBERON term for nerve sheath: UBERON:0001031 is specifically sheath of Schwann/neurilemma, UBERON:0000124 is epineurium, and UBERON:0001021 is broader nerve), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0016755 / HP:0001067 has 31 edges (130 unique PMIDs, PMID:32345730 absent); NCBIGene:4763 -> MONDO:0003304 / HP:0009732 has 4 edges (26 unique PMIDs, PMID:32345730 absent); NCBIGene:4763 -> MONDO:0018975 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (HGNC:7765); NCBI Taxonomy (via identifier_lookups.py); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); RTX-KG2c PloverDB. | Curated by Rey (2026-12-17): Rejected (biological). Archie verified Table 1 image (NEUROLOGY2017867390TT1.jpg) on 2026-12-17 and confirmed SMOTE-before-CV leakage (570 oversampled instances vs 218 raw tumors across 19 patients) combined with tumor-level rather than patient-level CV splitting, undocumented SMOTE/RF parameters, and Table 1 specificity/accuracy arithmetic mismatches vs printed confusion matrix.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
+}
