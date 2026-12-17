@@ -659,3 +659,4 @@
 | Mao B, Chen S, Chen X et al. (2018) BMC Med Genet | 29914388 | 13 | 2026-12-17 | e3ec43a6, f7b2da17, 7544a9bf, 5893a6ac, 37087b08, c232764c, 06a0e0a6, 4c02c674, 5733d87d, 7bbd5014, a1add71c, 47df52c9, 6b7bbbbb |
 | Park GH, Lee SJ, Lee CG et al. (2021) — Int J Mol Sci | 34948100 | 18 | 2026-12-17 | 1a77adf2, dbe4d1a9, 030e7e5b, ec860f19, 06904904, 696aada3, 79498c87, 7c9fbf07, c8bda403, fa1cbdcc, 12875943, fa09b92c, 38b3017a, 08f84402, c2723b8b, 2f9f5d13, 6070b733, be4157ea |
 | Maruoka et al. (2014) Genet Test Mol Biomarkers | 25325900 | 13 | 2026-12-17 | f26516d5, 96bc0a9a, 6c7f75ac, dc621de8, db9a99d3, 2486bbd2, 20170435, 040b75d7, d8b731f7, 34159333, 6fcd101f, 8f314f57, d776a9dc |
+| Brundage et al. (2014) Oncogene | 24509877 | 20 | 2026-12-17 | b3a6e1cd, 5e470dac, 494a11ed, 32e60819, 07786b92, bc6261b5, c332b90f, 851706db, caf607b1, 70bfbc95, 62015765, 6f7cd5ea, faa9bb3f, 9fafd343, aaf3ab3c, f03e5aa8, 80f84971, fc7c7313, ef45f9f9, 859defde |
