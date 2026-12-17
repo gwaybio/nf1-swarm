@@ -16,7 +16,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +48,8 @@
   "organism": "human",
   "tissue": "peripheral nerve",
   "assay": "1.5 T axial and coronal STIR MRI with 3DQI volumetric segmentation",
-  "notes": "Full text read from PMC5794522 XML (NIHMS917269; Acad Radiol 2018 Feb;25(2):144-152; print PubDate has no day, electronic publication date 2017-10-31 -> source_date 2017-10-31 and source_year 2017 per DESIGN.md A3). PubMed XML erratum check on PMID:29097016 (2026-12-17): 0 ErratumIn entries (only CommentIn PMID:29248317, accompanying editorial). Retrospective comparative imaging study of 15 NF1-associated plexiform neurofibromas from the NCI NF1-Natural History study (NCT00924196), each imaged at 3 time-points (45 1.5 T axial/coronal STIR MRI studies; 3 independent analyses per scan: MGH-3DQI, NCI-3DQI, NCI-MEDx; 135 total pairwise comparisons). Strength 2 (small non-random retrospective cohort N=15 selected for consistently high-quality MR images; authors state results should be considered primarily hypothesis generating). Results para 5 & Table 2B (MGH-3DQI vs NCI-3DQI interval change; <20% change discrepancy in 13/15, 14/15, and 11/15 PNs across the three intervals)."
+  "notes": "Full text read from PMC5794522 XML (NIHMS917269; Acad Radiol 2018 Feb;25(2):144-152; print PubDate has no day, electronic publication date 2017-10-31 -> source_date 2017-10-31 and source_year 2017 per DESIGN.md A3). PubMed XML erratum check on PMID:29097016 (2026-12-17): 0 ErratumIn entries (only CommentIn PMID:29248317, accompanying editorial). Retrospective comparative imaging study of 15 NF1-associated plexiform neurofibromas from the NCI NF1-Natural History study (NCT00924196), each imaged at 3 time-points (45 1.5 T axial/coronal STIR MRI studies; 3 independent analyses per scan: MGH-3DQI, NCI-3DQI, NCI-MEDx; 135 total pairwise comparisons). Strength 2 (small non-random retrospective cohort N=15 selected for consistently high-quality MR images; authors state results should be considered primarily hypothesis generating). Results para 5 & Table 2B (MGH-3DQI vs NCI-3DQI interval change; <20% change discrepancy in 13/15, 14/15, and 11/15 PNs across the three intervals). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — inter-reader interval percent volume change comparison (MGH-3DQI vs NCI-3DQI across 3 intervals); no Biolink predicate in edge_constraints.yaml v2.2 expresses imaging method comparison or volumetric concordance). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; synonym \"peripheral nerve\"), assay_id=OBI:0002985 (magnetic resonance imaging assay; closest OBI assay parent for 1.5 T STIR volumetric MRI; OBI:0003352 is an image data set, not an assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py (2026-12-17). RTX-KG2c PloverDB check (2026-12-17): 0 direct edges for MONDO:0018975 <-> MONDO:0003304 or MONDO:0018975 <-> HP:0009732 (OMIM:162200 <-> MONDO:0003304 has 4 edges; gene-level NCBIGene:4763 -> MONDO:0003304 has 4 edges; PMID:29097016 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0002985"
 }
