@@ -7,7 +7,28 @@
   "source_date": "2018-04-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,6 +60,8 @@
     "text": "c.6687_6689delTGT (p.Val2230del)",
     "reference_sequence": "not stated"
   },
-  "notes": "Full text PMC5924558 XML (Discussion 4 and Results 3.2; PubMed XML checked: no ErratumIn). Paper coordinate discrepancy: Results 3.2 writes c.6747_6749delTGT p.(Val2230del) whereas Discussion 4 writes c.6687_6689delTGT (p.Val2230del); Methods 2.4 uses NM_000267.3 and Methods 2.5 uses NM_001042492.2 without specifying which transcript applies to each individual variant. Contrasts with neurofibroma-sparing in-frame deletion c.2970_2972delAAT (Upadhyaya et al. 2007, PMID:17160901). Strength 2 (n=2 unrelated cases).",
-  "pending_id": "d4c4cdc6"
+  "notes": "Full text PMC5924558 XML (Discussion 4 and Results 3.2; PubMed XML checked: no ErratumIn). Paper coordinate discrepancy: Results 3.2 writes c.6747_6749delTGT p.(Val2230del) whereas Discussion 4 writes c.6687_6689delTGT (p.Val2230del); Methods 2.4 uses NM_000267.3 and Methods 2.5 uses NM_001042492.2 without specifying which transcript applies to each individual variant. Contrasts with neurofibroma-sparing in-frame deletion c.2970_2972delAAT (Upadhyaya et al. 2007, PMID:17160901). Strength 2 (n=2 unrelated cases). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — variant-specific phenotype claim for c.6687_6689delTGT (p.Val2230del) associated with diffuse neurofibromatosis and classical NF1; no genomic Mutation CURIE available). VariantValidator normalization skipped/refused (exit 1): variant.reference_sequence is \"not stated\" (bare c. coordinates are ambiguous between NM_000267 and NM_001042492.3; preserved untouched per DESIGN.md A5). Entities (HAS_OBJECT): Gene NCBIGene:4763 (NF1, HGNC:7765), Disease MONDO:0018975 (neurofibromatosis type 1), Disease MONDO:0016755 (neurofibroma), Phenotype HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), assay_id=null (composite Sanger or targeted NGS), evidence_type=ECO:0000180 verified. RTX-KG2c check: variant-specific clinical phenotype observation not representable as a single edge. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; NCBI Taxonomy; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); RTX-KG2c PloverDB.",
+  "pending_id": "d4c4cdc6",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }

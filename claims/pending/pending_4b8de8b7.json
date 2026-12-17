@@ -7,17 +7,39 @@
   "source_date": "2018-04-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,6 +52,8 @@
   "organism": "human",
   "tissue": "blood",
   "assay": "cDNA/gDNA Sanger sequencing, MLPA, and targeted NGS",
-  "notes": "Full text read from PMC5924558 XML (Genes (Basel) 2018 Apr 17;9(4):216; PMID:29673180; DOI:10.3390/genes9040216). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Results 3.1 (n=72 index probands: 58 NIH-positive, 14 NIH-negative; 60 screened by cDNA/gDNA Sanger + MLPA, 12 by targeted NGS + MLPA; 29/58 [50%] of identified index variants were novel). Strength 3 for clinical diagnostic cohort of 72 unrelated probands.",
-  "pending_id": "4b8de8b7"
+  "notes": "Full text read from PMC5924558 XML (Genes (Basel) 2018 Apr 17;9(4):216; PMID:29673180; DOI:10.3390/genes9040216). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Results 3.1 (n=72 index probands: 58 NIH-positive, 14 NIH-negative; 60 screened by cDNA/gDNA Sanger + MLPA, 12 by targeted NGS + MLPA; 29/58 [50%] of identified index variants were novel). Strength 3 for clinical diagnostic cohort of 72 unrelated probands. | Grounded by Otto (2026-12-17): triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), assay_id=null (composite cDNA/gDNA Sanger sequencing, MLPA, and targeted NGS), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0018975 has 0 direct edges, but equivalent CURIEs have biolink:gene_associated_with_condition edges (OMIM:162200: 3 edges, 21 PMIDs; DOID:8712: 15 edges, 99 PMIDs; PMID:29673180 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; NCBI Taxonomy; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); RTX-KG2c PloverDB.",
+  "pending_id": "4b8de8b7",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }
