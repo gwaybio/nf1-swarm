@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +58,8 @@
   "knowledge_level": "statistical_association",
   "assay": "Fisher's exact test gene-set enrichment analysis",
   "source_quote": "We found that modules 2 and 41 were highly enriched with genes expressed in the mesenchymal subclass (P-values 3.24 × 10^-9 and 2.20 × 10^-5, respectively).",
-  "notes": "Full text read from PMC3799430 XML/HTML (Nucleic Acids Res 2013;41(19):8803-8821; epub 2013-07-31; PMID:23907387). PubMed XML erratum check (2026-12-17): no ErratumIn. Results ('Module targets are enriched with functional classes of immune/inflammatory responses, mesenchymal-epithelial transitions and ES cell transcription factor targets', para 2) using Phillips et al. 2006 (PMID:16530701) 35-gene high-grade glioma panel (Bonferroni-corrected Fisher's exact test). Note for Archie: in PMC3799430 XML/HTML, the two P-values in source_quote are embedded as inline-graphic JPGs gkt656i36.jpg (3.24 x 10^-9) and gkt656i37.jpg (2.20 x 10^-5), visually verified. Table 2 row 41 also reports functional enrichment of module 41 (N = 82 targets) for 'Keratinocyte differentiation', 'tnf/stress related signaling' (referred to in Discussion para 6 as immune/inflammatory response enrichment), and 'Mesenchyme', plus PubMed co-citation enrichment for NF1."
+  "notes": "Full text read from PMC3799430 XML/HTML (Nucleic Acids Res 2013;41(19):8803-8821; epub 2013-07-31; PMID:23907387). PubMed XML erratum check (2026-12-17): no ErratumIn. Results ('Module targets are enriched with functional classes of immune/inflammatory responses, mesenchymal-epithelial transitions and ES cell transcription factor targets', para 2) using Phillips et al. 2006 (PMID:16530701) 35-gene high-grade glioma panel (Bonferroni-corrected Fisher's exact test). Note for Archie: in PMC3799430 XML/HTML, the two P-values in source_quote are embedded as inline-graphic JPGs gkt656i36.jpg (3.24 x 10^-9) and gkt656i37.jpg (2.20 x 10^-5), visually verified. Table 2 row 41 also reports functional enrichment of module 41 (N = 82 targets) for 'Keratinocyte differentiation', 'tnf/stress related signaling' (referred to in Discussion para 6 as immune/inflammatory response enrichment), and 'Mesenchyme', plus PubMed co-citation enrichment for NF1. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — computational gene-set enrichment showing NF1-mutation module 41 target genes are enriched for genes upregulated in the Phillips et al. mesenchymal high-grade glioma subclass; no Biolink predicate in edge_constraints.yaml v2.2 encodes gene-module enrichment against a tumor-subclass signature). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (neurofibromin; encoded protein included to satisfy molecular_function required_related_node_labels in claim_contract.yaml), MONDO:0100342 (malignant glioma; grade III/IV high-grade glioma matching Phillips et al.), MONDO:0018177 (glioblastoma; TCGA discovery cohort). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0200176 (Fisher's exact test), evidence_type=ECO:0007672 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0100342 (36 edges: 31 biolink:gene_associated_with_condition, 2 biolink:affects, 3 biolink:related_to), NCBIGene:4763 -> MONDO:0018177 (9 edges; PMID:23907387 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, OBI 2026-11-03, EFO 3.96.0, NCIT 26.02d, UBERON & ECO); NCBI Gene & Taxonomy (via E-utilities & scripts/identifier_lookups.py); UniProtKB (P21359); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0200176"
 }

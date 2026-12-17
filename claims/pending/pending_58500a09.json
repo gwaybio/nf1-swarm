@@ -8,9 +8,31 @@
   "source_date": "2013-07-31",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mesenchymal glioblastoma",
+    "object_id": "MONDO:0000459"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000459",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +59,7 @@
   "knowledge_level": "statistical_association",
   "assay": "integrated DNA sequencing and mRNA expression microarray",
   "source_quote": "The alignment outcomes are generally compatible with known genomic characteristics of the transcriptional subtypes. For instance, classical subtypes typically encounter chromosome 7 amplification (high expression of module 7 targets) and chromosome 10 loss (low expression of module 1 targets), whereas mesenchymal subtypes encounter NF1 mutation (high expression of module 41 targets).",
-  "notes": "Full text read from PMC3799430 XML/HTML (Nucleic Acids Res 2013;41(19):8803-8821; epub 2013-07-31; PMID:23907387). PubMed XML erratum check (2026-12-17): no ErratumIn. Results ('Association modules are aligned with GBM subtypes characterized by transcription and methylation profiles', para 2), Figure 6 left panel (module 41 shaded grey; Mesenchymal bar concentrated in high target expression while Classical, Neural, and Proneural are negative), and Table 3 (Mesenchymal column lists NF1 mut). TCGA cohort overlaps Verhaak et al. 2010 (PMID:20129251) and TCGA 2008 (PMID:18772890); candidate literature_history reinforcement of Verhaak 2010 claims (pending_9174d1f6, pending_863a6b36, pending_883d95f2)."
+  "notes": "Full text read from PMC3799430 XML/HTML (Nucleic Acids Res 2013;41(19):8803-8821; epub 2013-07-31; PMID:23907387). PubMed XML erratum check (2026-12-17): no ErratumIn. Results ('Association modules are aligned with GBM subtypes characterized by transcription and methylation profiles', para 2), Figure 6 left panel (module 41 shaded grey; Mesenchymal bar concentrated in high target expression while Classical, Neural, and Proneural are negative), and Table 3 (Mesenchymal column lists NF1 mut). TCGA cohort overlaps Verhaak et al. 2010 (PMID:20129251) and TCGA 2008 (PMID:18772890); candidate literature_history reinforcement of Verhaak 2010 claims (pending_9174d1f6, pending_863a6b36, pending_883d95f2). | Grounded by Otto (2026-12-17): triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0000459 (mesenchymal glioblastoma; matching pending_9174d1f6 and pending_883d95f2) capturing alignment of mesenchymal transcriptional GBM subtype with NF1 mutation (Table 3, Fig. 6 left); MONDO:0018177 (glioblastoma) included in related_nodes (HAS_OBJECT) for overall TCGA GBM cohort. Note: high median mRNA expression of the 82-gene module 41 is the expression-module readout of NF1 mutation and is not separately encoded on the gene-disease edge. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id omitted (composite integrated DNA sequencing and mRNA expression microarray), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0000459 (1 biolink:gene_associated_with_condition edge [infores:ncit+infores:rtx-kg2, 0 PMIDs]); NCBIGene:4763 -> MONDO:0018177 (9 edges; PMID:23907387 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, OBI 2026-11-03, EFO 3.96.0, NCIT 26.02d, UBERON & ECO); NCBI Gene & Taxonomy (via E-utilities & scripts/identifier_lookups.py); UniProtKB (P21359); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955"
 }
