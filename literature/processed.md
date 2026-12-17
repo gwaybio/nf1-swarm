@@ -684,3 +684,4 @@
 | Belinsky et al. (2015) BMC Cancer | 26555092 | 3 | 2026-12-17 | 1dfb168a, 88d2a3ec, 5e39a514 |
 | Kalender 2007 (World J Gastroenterol — sunitinib in NF1 metastatic GIST, abstract-only) | 17552016 | 7 | 2026-12-17 | pending_da19d4df, pending_d1044b87, pending_6bc9ae49, pending_ccefbf78, pending_75230cd0, pending_0a7fd91e, pending_8e319c04 |
 | Burgoyne AM, De Siena M, Alkhuziem M et al. (2017) JCO Precis Oncol | 29938249 | 10 | 2026-12-17 | 8d8bc650, e56669e0, 82e1944e, 7f6a0cb9, a007d4d5, 1971e6c3, 6c4c49bf, 901b6d33, 2e8495e2, 0f2032e9 |
+| Scherer A, Stephens VR, McGivney GR et al. (2020) Genes (Basel) | 32456131 | 12 | 2026-12-17 | 2b2ab20f, a70ce7c8, e386e4d9, 219ad7b0, fa237ff9, f00e1d2d, 31dd9621, 35ffa27f, 0115b071, 1fb2c62a, 0b4812c1, 653c1a43 |
