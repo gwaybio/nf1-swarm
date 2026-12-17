@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005086",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005005",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017884",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017885",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -32,5 +63,8 @@
   "knowledge_level": "observation",
   "source_quote": "In ccRCC, we observed NF1 staining of stromal cells and a few cancer cells, while in PRCC, immune cells, and stromal cells revealed greatest NF1 staining. Cluster 1 in ChRCC contains NF1-high and -low cancer cells, while cluster 2 contains mostly cells from the tumor microenvironment.",
   "assay": "anti-NF1 immunohistochemistry (HPA045502) with QuPath H&M feature extraction and CytoMap SOM clustering",
-  "notes": "Full text from PMC9939724 XML (Results, Cell cluster analysis in CytoMap; Fig. 4). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Strength 2 because spatial CytoMap clustering was performed on 1 representative core per RCC subtype (ccRCC, PRCC, ChRCC)."
+  "notes": "Full text from PMC9939724 XML (Results, Cell cluster analysis in CytoMap; Fig. 4). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Strength 2 because spatial CytoMap clustering was performed on 1 representative core per RCC subtype (ccRCC, PRCC, ChRCC). [Otto 2026-12-16] Grounded via SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), OLS4 (MONDO/UBERON/OBI), and bmt Biolink v4.4.4. Claim-only (semantic_triple: null): descriptive spatial IHC localization across tumor and microenvironment compartments in 3 RCC subtypes; no Biolink predicate in edge_constraints.yaml fits. Entities: neurofibromin=UniProtKB:P21359 (Protein; normalizes to NCBIGene:4763), renal cell carcinoma=MONDO:0005086, ccRCC=MONDO:0005005, PRCC=MONDO:0017884, ChRCC=MONDO:0017885. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002113, assay_id=OBI:0001986. RTX-KG2 check: NCBIGene:4763 biolink:gene_associated_with_condition MONDO:0005086 and MONDO:0005005 exist (2 sources: infores:diseases, infores:rtx-kg2; >=20 PMIDs each); no direct edges for MONDO:0017884 or MONDO:0017885.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002113",
+  "assay_id": "OBI:0001986"
 }

@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005005",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017885",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017884",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -32,5 +58,8 @@
   "knowledge_level": "prediction",
   "source_quote": "The prediction accuracies of NF1 staining classes in benign, ccRCC, ChRCC, and PRCC range between 70% and 90% with areas under the precision recall curve PRAUCNF1-high = 0.82+0.12, PRAUCNF1-low = 0.62+0.25, and PRAUCNF1-negative = 0.83+0.16.",
   "assay": "anti-NF1 immunohistochemistry (HPA045502) and QuPath hematoxylin-channel feature extraction with XGBoost classification",
-  "notes": "Full text from PMC9939724 XML (J Pathol Inform 2023;14:100196; electronic pub date 2023-01-25). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Dataset: 7.2 million cells from 10 TMAs (97 nephrectomy patients: 50 ccRCC, 30 ChRCC, 17 PRCC; 3 benign + 3 cancer cores each), patient-level 60/20/20 train/val/test split with 5-fold CV. Single-institution cohort (strength 3). Note: PMC XML text omits +/- symbol and subscript markup in PRAUC notation ('PRAUCNF1-high = 0.82+0.12')."
+  "notes": "Full text from PMC9939724 XML (J Pathol Inform 2023;14:100196; electronic pub date 2023-01-25). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Dataset: 7.2 million cells from 10 TMAs (97 nephrectomy patients: 50 ccRCC, 30 ChRCC, 17 PRCC; 3 benign + 3 cancer cores each), patient-level 60/20/20 train/val/test split with 5-fold CV. Single-institution cohort (strength 3). Note: PMC XML text omits +/- symbol and subscript markup in PRAUC notation ('PRAUCNF1-high = 0.82+0.12'). [Otto 2026-12-16] Grounded via SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), OLS4 (MONDO/UBERON/OBI), and bmt Biolink v4.4.4. Claim-only (semantic_triple: null): computational IHC staining-class prediction performance metric; no Biolink predicate in edge_constraints.yaml fits. Entities: neurofibromin=UniProtKB:P21359 (Protein; normalizes to NCBIGene:4763), ccRCC=MONDO:0005005, ChRCC=MONDO:0017885, PRCC=MONDO:0017884. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002113, assay_id=OBI:0001986. RTX-KG2 check: NCBIGene:4763 biolink:gene_associated_with_condition MONDO:0005005 exists (2 sources: infores:diseases, infores:rtx-kg2; >=20 PMIDs); no direct edges for MONDO:0017884 or MONDO:0017885.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002113",
+  "assay_id": "OBI:0001986"
 }

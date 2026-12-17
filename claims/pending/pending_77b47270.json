@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005005",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017884",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -32,5 +53,8 @@
   "knowledge_level": "prediction",
   "source_quote": "The XGBoost models possess a good performance for predicting NF1-high and -negative cells. However, the performance of predicting the NF1-low class was reduced in ccRCC and PRCC with PRAUC = 0.4 and PRAUC = 0.41, respectively.",
   "assay": "anti-NF1 immunohistochemistry (HPA045502) and QuPath hematoxylin-channel feature extraction with XGBoost classification",
-  "notes": "Full text from PMC9939724 XML (Results, Prediction of NF1 expression levels using H&M features). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. 50 ccRCC and 17 PRCC patients, patient-level 60/20/20 split with 5-fold CV; authors attribute reduced NF1-low PRAUC to class imbalance (70-80% NF1-negative cells in ccRCC and PRCC)."
+  "notes": "Full text from PMC9939724 XML (Results, Prediction of NF1 expression levels using H&M features). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. 50 ccRCC and 17 PRCC patients, patient-level 60/20/20 split with 5-fold CV; authors attribute reduced NF1-low PRAUC to class imbalance (70-80% NF1-negative cells in ccRCC and PRCC). [Otto 2026-12-16] Grounded via SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), OLS4 (MONDO/UBERON/OBI), and bmt Biolink v4.4.4. Claim-only (semantic_triple: null): computational classifier performance comparison across IHC staining classes; no Biolink predicate in edge_constraints.yaml fits. Entities: neurofibromin=UniProtKB:P21359 (Protein; normalizes to NCBIGene:4763), ccRCC=MONDO:0005005, PRCC=MONDO:0017884. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002113, assay_id=OBI:0001986. RTX-KG2 check: NCBIGene:4763 biolink:gene_associated_with_condition MONDO:0005005 exists (2 sources: infores:diseases, infores:rtx-kg2; >=20 PMIDs); no direct edge for MONDO:0017884.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002113",
+  "assay_id": "OBI:0001986"
 }
