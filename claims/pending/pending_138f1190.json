@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "138f1190",
@@ -32,5 +63,8 @@
   "cell_line": "T265",
   "assay": "48-hour MTT cell viability assay",
   "source_quote": "Low passage ST88-14 (Nf1−/−) and T265 (Nf1−/−) cells were more sensitive to selumetinib treatment with IC50s ranging from ~3 to 4 μM as compared to ~8 to 9 μM for their high passage counterparts and 10 μM for the STS26T cell lines (Figure 2D).",
-  "notes": "Full text read from PMC5302981 XML (Ahsan S, Ge Y, Tainsky MA, Oncotarget 2016 Aug 30;7(35):57171-57185; PMID:27494873; DOI:10.18632/oncotarget.11036). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results & Figure 2D (n=3). Split from ST88-14 and STS26T for single-context compliance."
+  "notes": "Full text read from PMC5302981 XML (Ahsan S, Ge Y, Tainsky MA, Oncotarget 2016 Aug 30;7(35):57171-57185; PMID:27494873; DOI:10.18632/oncotarget.11036). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results & Figure 2D (n=3). Split from ST88-14 and STS26T for single-context compliance. | Grounded by Otto (2026-12-17): Claim-only (semantic_triple=null per DESIGN.md A7): passage-dependent single-agent selumetinib 48-h MTT IC50 comparison in T265 cells (~3-4 uM LP vs ~8-9 uM HP); quantitative IC50 comparisons have no predicate in edge_constraints.yaml v2.2 (C9828/C10821 precedent). Entities (HAS_OBJECT): CHEBI:90227 (Selumetinib), GO:0008283 (cell population proliferation), NCBIGene:4763 (NF1), MONDO:0017827 (MPNST), CVCL_S805 (T265). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_S805, assay_id=OBI:0003583 (cell viability assay), ECO:0000178 verified. RTX-KG2c: CHEBI:90227 <-> MONDO:0017827 has 1 edge (biolink:in_clinical_trials_for, infores:multiomics-clinicaltrials). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API, EBI OLS4 (CL 2026-11-13, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-15 loaded 2026-12-16, MONDO 2026-12-01, ChEBI v258), Cellosaurus API, NCBI Taxonomy (verified via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_S805",
+  "assay_id": "OBI:0003583"
 }

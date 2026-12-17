@@ -10,7 +10,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91387",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0048870",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016477",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "06eab8aa",
@@ -32,5 +73,8 @@
   "cell_line": "ST88-14",
   "assay": "CytoSelect wound healing migration assay",
   "source_quote": "LDN-193189 (0.003 μM) significantly reduces the motility in both cell lines as compared to the control (P<0.0001), however treatment with selumetinib alone does not affect motility.",
-  "notes": "Full text read from PMC5302981 XML (Ahsan S, Ge Y, Tainsky MA, Oncotarget 2016 Aug 30;7(35):57171-57185; PMID:27494873; DOI:10.18632/oncotarget.11036). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results & Figure 5C (n=3, two-way ANOVA with Bonferroni post-hoc test). Split from T265 for single-context compliance."
+  "notes": "Full text read from PMC5302981 XML (Ahsan S, Ge Y, Tainsky MA, Oncotarget 2016 Aug 30;7(35):57171-57185; PMID:27494873; DOI:10.18632/oncotarget.11036). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results & Figure 5C (n=3, two-way ANOVA with Bonferroni post-hoc test). Split from T265 for single-context compliance. | Grounded by Otto (2026-12-17): Claim-only (semantic_triple=null per DESIGN.md A7): comparative two-arm wound-healing motility claim (LDN-193189 reduces motility whereas selumetinib alone does not) in LP ST88-14 cells; cellular motility (GO:0048870/GO:0016477) and two-drug comparison have no single triple in edge_constraints.yaml v2.2. Entities (HAS_OBJECT): CHEBI:91387 (LDN-193189), CHEBI:90227 (Selumetinib), GO:0048870 (cell motility), GO:0016477 (cell migration), NCBIGene:4763 (NF1), MONDO:0017827 (MPNST), CVCL_8916 (ST88-14). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_8916, assay_id=OBI:0003820 (cell migration assay), ECO:0000178 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API, EBI OLS4 (CL 2026-11-13, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-15 loaded 2026-12-16, MONDO 2026-12-01, ChEBI v258), Cellosaurus API, NCBI Taxonomy (verified via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0003820"
 }

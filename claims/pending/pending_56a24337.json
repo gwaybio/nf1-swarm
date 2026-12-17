@@ -8,9 +8,56 @@
   "source_date": "2016-08-30",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
+  "bel_notation": "p(HGNC:NF1) -| bp(GO:\"ERK1 and ERK2 cascade\")",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +68,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "56a24337",
@@ -33,5 +85,8 @@
   "construct": "pGIPZ lentiviral Nf1 shRNA vector, Clone ID: V2LHS_76032",
   "assay": "Western blot densitometry",
   "source_quote": "Activation of BMP2-SMAD1/5/8 and MEK1/2-ERK1/2 pathway is dependent on the presence of neurofibromin I, as both pathways are activated via phosphorylation upon knockdown of Nf1. Based on densitometry, a ~70% knockdown of NF1 results in a 55% increase in phospho-SMAD1/5/8 levels, and a 60% increase in the phospho-ERK1/2 levels.",
-  "notes": "Full text read from PMC5302981 XML (Ahsan S, Ge Y, Tainsky MA, Oncotarget 2016 Aug 30;7(35):57171-57185; PMID:27494873; DOI:10.18632/oncotarget.11036). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results & Figure 1D (n=3; generated at passage 160 and maintained 8-10 weeks). Split from SMAD1/5/8 activation claim for single-pathway grounding. Note: Ahsan et al. (2016) used STS26T (Nf1+/-) as a neurofibromin-expressing sporadic MPNST control; Cellosaurus (CVCL_8917) later annotated melanoma-like reclassification."
+  "notes": "Full text read from PMC5302981 XML (Ahsan S, Ge Y, Tainsky MA, Oncotarget 2016 Aug 30;7(35):57171-57185; PMID:27494873; DOI:10.18632/oncotarget.11036). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results & Figure 1D (n=3; generated at passage 160 and maintained 8-10 weeks). Split from SMAD1/5/8 activation claim for single-pathway grounding. Note: Ahsan et al. (2016) used STS26T (Nf1+/-) as a neurofibromin-expressing sporadic MPNST control; Cellosaurus (CVCL_8917) later annotated melanoma-like reclassification. | Grounded by Otto (2026-12-17): UniProtKB:P21359 (neurofibromin, Protein) INHIBITS [biolink:affects + causes/activity/decreased qualifiers] GO:0070371 (ERK1 and ERK2 cascade, Pathway), inferred from ~70% NF1 shRNA knockdown increasing phospho-ERK1/2 levels by 60% in STS26T cells (exact Protein->Pathway domain/range per edge_constraints.yaml v2.2; C9946/C11567 precedent). Additional entities (HAS_OBJECT): GO:0000165 (MAPK cascade), NCBIGene:4763 (NF1), UniProtKB:P27361 (MAPK3/ERK1), UniProtKB:P28482 (MAPK1/ERK2), MONDO:0017827 (MPNST), CVCL_8917 (STS-26T). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_8917, assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. RTX-KG2c: 0 edges for UniProtKB:P21359/NCBIGene:4763 <-> GO:0070371 (2 edges for NCBIGene:4763 <-> GO:0000165). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API, EBI OLS4 (CL 2026-11-13, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-15 loaded 2026-12-16, MONDO 2026-12-01, ChEBI v258), Cellosaurus API, NCBI Taxonomy (verified via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8917",
+  "assay_id": "OBI:0000854"
 }

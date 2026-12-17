@@ -8,9 +8,67 @@
   "source_date": "2016-08-30",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "LDN-193189",
+    "subject_id": "CHEBI:91387",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91387",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q02750",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P36507",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +79,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "c89dc67e",
@@ -32,5 +95,8 @@
   "cell_line": "ST88-14",
   "assay": "Western blot densitometry",
   "source_quote": "None of the tested concentrations of LDN-193189 up to 1.0 μM had any effects on the MEK1/2-ERK1/2 signaling.",
-  "notes": "Full text read from PMC5302981 XML (Ahsan S, Ge Y, Tainsky MA, Oncotarget 2016 Aug 30;7(35):57171-57185; PMID:27494873; DOI:10.18632/oncotarget.11036). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results & Figure 2A (n=3; negative target cross-talk result showing BMP2 inhibition does not alter MEK1/2-ERK1/2 phosphorylation; similar responses across all tested MPNST lines)."
+  "notes": "Full text read from PMC5302981 XML (Ahsan S, Ge Y, Tainsky MA, Oncotarget 2016 Aug 30;7(35):57171-57185; PMID:27494873; DOI:10.18632/oncotarget.11036). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results & Figure 2A (n=3; negative target cross-talk result showing BMP2 inhibition does not alter MEK1/2-ERK1/2 phosphorylation; similar responses across all tested MPNST lines). | Grounded by Otto (2026-12-17): CHEBI:91387 (LDN-193189, Drug) INHIBITS [result_polarity=negative; biolink:affects + causes/activity/decreased qualifiers] GO:0070371 (ERK1 and ERK2 cascade, Pathway) — LDN-193189 up to 1.0 uM fails to inhibit MEK1/2-ERK1/2 phosphorylation in ST88-14 and tested MPNST lines (C8222/C12175 negative-polarity precedent). Additional entities (HAS_OBJECT): GO:0000165 (MAPK cascade), UniProtKB:Q02750 (MAP2K1/MEK1), UniProtKB:P36507 (MAP2K2/MEK2), UniProtKB:P27361 (MAPK3/ERK1), UniProtKB:P28482 (MAPK1/ERK2), NCBIGene:4763 (NF1), MONDO:0017827 (MPNST), CVCL_8916 (ST88-14). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_8916, assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. RTX-KG2c: CHEBI:91387 <-> GO:0070371 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API, EBI OLS4 (CL 2026-11-13, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-15 loaded 2026-12-16, MONDO 2026-12-01, ChEBI v258), Cellosaurus API, NCBI Taxonomy (verified via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0000854"
 }
