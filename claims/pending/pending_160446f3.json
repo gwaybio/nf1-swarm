@@ -9,7 +9,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:574455",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8864",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1843",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0010150",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "160446f3",
@@ -30,5 +61,6 @@
   "source_quote": "To identify potential targets of miR-193b, we used a tri-modality approach previously described by our lab which incorporates in silico prediction algorithms, experimentally- determined data, and publicly available patient data [17]; more details are provided in Fig. S2A. With this approach, 13 overlapping transcripts were identified as potential targets under of miR-193b: PRPRT, IGFBP5, PER2, SARM1, SCL38A3, CASP9, FABP3, DAB21P, APC2, TP53INP1, ST3GAL3, DUSP1 and NF1.",
   "organism": "human",
   "assay": "tri-modality integrative target prediction (in silico prediction, experimental mRNA profiling, and patient mRNA expression data)",
-  "notes": "Full text read from PMC3546079 XML (PLoS One 2013;8(1):e53765; epub 2013-01-15). PubMed XML erratum check on PMID:23335975: no ErratumIn / 0 CommentsCorrections. Results ('MiR-193b is a Negative Regulator of Tumour Suppressor Genes in HNSCC', Fig. S2A). Note typos in Results text ('under of miR-193b', and gene names PRPRT/SCL38A3/DAB21P/ST3GAL3 vs Methods PTPRT/SLC38A3/DAB2IP/ST3GAL4); quote preserved verbatim."
+  "notes": "Full text read from PMC3546079 XML (PLoS One 2013;8(1):e53765; epub 2013-01-15). PubMed XML erratum check on PMID:23335975: no ErratumIn / 0 CommentsCorrections. Results ('MiR-193b is a Negative Regulator of Tumour Suppressor Genes in HNSCC', Fig. S2A). Note typos in Results text ('under of miR-193b', and gene names PRPRT/SCL38A3/DAB21P/ST3GAL3 vs Methods PTPRT/SLC38A3/DAB2IP/ST3GAL4); quote preserved verbatim. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 integrative target prediction identifying NF1 alongside PER2, DUSP1, and 10 other transcripts as candidate targets of miR-193b; MIR193B is a non-coding miRNA Gene and no Gene->Gene miRNA target-prediction predicate exists in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): NCBIGene:574455 (Gene, MIR193B), NCBIGene:4763 (Gene, NF1), NCBIGene:8864 (Gene, PER2), NCBIGene:1843 (Gene, DUSP1), MONDO:0010150 (Disease, HNSCC). Context: organism_id=NCBITaxon:9606; assay_id left null (tri-modality composite). RTX-KG2c check: NCBIGene:574455 -> NCBIGene:4763 (0 edges), NCBIGene:4763 -> MONDO:0010150 (1 edge: biolink:gene_associated_with_condition, 2 sources, incl. PMID:35625379, PMID:25632320, PMID:37662925). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-15); NCBI Gene & Taxonomy E-utilities; Cellosaurus API; RTX-KG2c PloverDB (rest.hgnc.org timed out).",
+  "organism_id": "NCBITaxon:9606"
 }
