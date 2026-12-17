@@ -505,7 +505,7 @@ def render_composition(
 ) -> dict:
     """Render standalone Nodes-by-Label and Typed-Edges-by-Predicate horizontal bar charts (no title/subtitle)."""
     fig, (ax_nodes, ax_edges) = plt.subplots(
-        1, 2, figsize=(14.5, 5.4), facecolor="white", gridspec_kw={"width_ratios": [1.0, 1.15], "wspace": 0.44}
+        1, 2, figsize=(15.5, 5.4), facecolor="white", gridspec_kw={"width_ratios": [1.0, 1.12], "wspace": 0.64}
     )
 
     node_items = sorted(gstats["nodes_by_label"].items(), key=lambda kv: kv[1])
@@ -516,7 +516,7 @@ def render_composition(
     bars_n = ax_nodes.barh(n_labels, n_vals, color=n_colors, height=0.66, alpha=0.88, edgecolor="none")
     ax_nodes.set_xscale("log")
     max_n = max(n_vals) if n_vals else 10
-    ax_nodes.set_xlim(0.8, max_n * 4.5)
+    ax_nodes.set_xlim(0.8, max_n * 8.0)
     ax_nodes.set_xlabel("Nodes (log scale)", fontsize=10.2, color="#334155", labelpad=6)
     ax_nodes.grid(axis="x", linestyle="--", alpha=0.30, color="#94A3B8")
     ax_nodes.set_axisbelow(True)
