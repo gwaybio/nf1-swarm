@@ -8,8 +8,35 @@
   "source_date": "2017-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -18,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -27,12 +59,15 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
-  "source_quote": "We identified six (9.7%) of these 62 GISTs with NF1 genomic alterations. None of these patients had previously known clinical manifestations of NF-1 (eg, café au lait spots; axillary/inguinal freckling; dermal neurofibromas; Lisch nodules; iris hamartomas; nervous system tumors, including malignant peripheral nerve sheath tumors [MPNSTs], pancreatic neuroendocrine tumors, pheochromocytomas, or other sarcomas]).",
+  "source_quote": "We identified six (9.7%) of these 62 GISTs with NF1 genomic alterations. None of these patients had previously known clinical manifestations of NF-1 (eg, caf\u00e9 au lait spots; axillary/inguinal freckling; dermal neurofibromas; Lisch nodules; iris hamartomas; nervous system tumors, including malignant peripheral nerve sheath tumors [MPNSTs], pancreatic neuroendocrine tumors, pheochromocytomas, or other sarcomas]).",
   "organism": "human",
   "tissue": "gastrointestinal tract",
   "assay": "next-generation sequencing of >=315 cancer-related genes",
   "independence_flags": [
     "17 of 62 UCSD sequenced GISTs (including UCSD patients 3 and 5 with NF1 mutations) overlap with Shi et al. 2016 (PMID:27974047)"
   ],
-  "notes": "Full text read from PMC6013064 HTML (JCO Precis Oncol 2017; Epub 2017-08-15; DOI:10.1200/PO.17.00014). PubMed XML erratum check on PMID:29938249: 0 CommentsCorrections / no ErratumIn. Results (NF1 Genomic Alterations in GIST Occur in the Absence of Clinical NF-1) and Discussion: of 165 consecutive adult GIST patients at UCSD, 62 underwent NGS (>=315 genes via FoundationOne or 397-gene UCSD Clinical Genomics Laboratory panel); excluding 17 patients overlapping Shi et al. 2016 (PMID:27974047) yields 4/45 (8.9%) with NF1 alterations. Note that 1 of the 6 NF1-altered cases (UCSD patient 1) carried a benign germline SNP (D176E, rs112306990) rather than a deleterious mutation."
+  "notes": "Full text read from PMC6013064 HTML (JCO Precis Oncol 2017; Epub 2017-08-15; DOI:10.1200/PO.17.00014). PubMed XML erratum check on PMID:29938249: 0 CommentsCorrections / no ErratumIn. Results (NF1 Genomic Alterations in GIST Occur in the Absence of Clinical NF-1) and Discussion: of 165 consecutive adult GIST patients at UCSD, 62 underwent NGS (>=315 genes via FoundationOne or 397-gene UCSD Clinical Genomics Laboratory panel); excluding 17 patients overlapping Shi et al. 2016 (PMID:27974047) yields 4/45 (8.9%) with NF1 alterations. Note that 1 of the 6 NF1-altered cases (UCSD patient 1) carried a benign germline SNP (D176E, rs112306990) rather than a deleterious mutation. | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0011719 (gastrointestinal stromal tumor), capturing NF1 genomic alterations in 6/62 (9.7%) UCSD GISTs (5 deleterious, 1 benign SNP D176E). Additional HAS_OBJECT nodes: HP:0100723 (Gastrointestinal stroma tumor), MONDO:0018975 (neurofibromatosis type 1; absent clinical history). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0005409 (alimentary part of gastrointestinal system; synonym 'gastrointestinal (GI) tract'), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0011719 has 3 edges (2 biolink:gene_associated_with_condition [infores:diseases 20 PMIDs, infores:disgenet 0 PMIDs], 1 biolink:related_to [infores:semmeddb 5 PMIDs]; PMID:29938249 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON loaded 2026-12-16, OBI 2026-11-03, ECO loaded 2026-12-16, ChEBI v258, GO 2026-07-26); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0005409",
+  "assay_id": "OBI:0000626"
 }

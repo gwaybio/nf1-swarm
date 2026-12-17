@@ -8,7 +8,23 @@
   "source_date": "2017-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,6 +34,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +55,8 @@
   "independence_flags": [
     "17 of 62 UCSD sequenced GISTs (including UCSD patients 3 and 5 with NF1 mutations) overlap with Shi et al. 2016 (PMID:27974047)"
   ],
-  "notes": "Full text read from PMC6013064 HTML. Abstract & Results (NF1 Genomic Alterations in GIST Are Primarily Somatic but Can Herald Mild Neurofibromatosis) & Table 2: UCSD patient 1 carried germline NF1 D176E (rs112306990, benign SNP) and was excluded from deleterious count; the 4 deleterious DJF cases were UCSD patients 2 (germline M992del + somatic S1407fs*21), 3 (somatic G910fs*8), 4 (somatic T2631fs*13), and 5 (somatic 3974delG and 3975-2A>G). Two-sample test of proportions P < 0.001."
+  "notes": "Full text read from PMC6013064 HTML. Abstract & Results (NF1 Genomic Alterations in GIST Are Primarily Somatic but Can Herald Mild Neurofibromatosis) & Table 2: UCSD patient 1 carried germline NF1 D176E (rs112306990, benign SNP) and was excluded from deleterious count; the 4 deleterious DJF cases were UCSD patients 2 (germline M992del + somatic S1407fs*21), 3 (somatic G910fs*8), 4 (somatic T2631fs*13), and 5 (somatic 3974delG and 3975-2A>G). Two-sample test of proportions P < 0.001. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 anatomical subsite enrichment comparing deleterious NF1 alterations in DJF GISTs [UBERON:8410000; 4/7, 57.1%] vs non-DJF GISTs [1/55, 1.8%], P < 0.001; MONDO has only general MONDO:0011719 and no DJF-specific GIST subtype CURIE, while cohort-level NF1 -> GIST association is carried by 8d8bc650 and 6c4c49bf). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0011719 (gastrointestinal stromal tumor), HP:0100723 (Gastrointestinal stroma tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0005409 (alimentary part of gastrointestinal system), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0011719 has 3 existing edges (PMID:29938249 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON loaded 2026-12-16, OBI 2026-11-03, ECO loaded 2026-12-16, ChEBI v258, GO 2026-07-26); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0005409",
+  "assay_id": "OBI:0000626"
 }

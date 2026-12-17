@@ -8,7 +8,43 @@
   "source_date": "2017-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4853",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:84441",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:79577",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-157118",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,6 +54,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +75,8 @@
   "independence_flags": [
     "17 of 62 UCSD sequenced GISTs (including UCSD patients 3 and 5) overlap with Shi et al. 2016 (PMID:27974047)"
   ],
-  "notes": "Full text read from PMC6013064 HTML and Table 2. Results (NF1 Genomic Alterations in GISTs Are Associated With Other Cancer-Related Mutations): UCSD patient 2 had NOTCH2 P6fs*27 (50% AF), UCSD patient 3 had CDC73 R268* (35% AF), and UCSD patient 4 had MAML2 K768fs*23 (21% AF; spelled 'MALM2' in Table 2). Two-sample test of proportions P < 0.001."
+  "notes": "Full text read from PMC6013064 HTML and Table 2. Results (NF1 Genomic Alterations in GISTs Are Associated With Other Cancer-Related Mutations): UCSD patient 2 had NOTCH2 P6fs*27 (50% AF), UCSD patient 3 had CDC73 R268* (35% AF), and UCSD patient 4 had MAML2 K768fs*23 (21% AF; spelled 'MALM2' in Table 2). Two-sample test of proportions P < 0.001. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 multi-gene Notch pathway mutation enrichment [NOTCH2, MAML2, CDC73] in NF1-altered DJF GISTs [3/5, 60%] vs non-DJF GISTs [2/55, 3.6%], P < 0.001; multi-gene composite and Pathway->Disease enrichment comparison have no single Biolink predicate in edge_constraints.yaml v2.2). Entities: NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:4853 (NOTCH2, HGNC:7882), NCBIGene:84441 (MAML2, HGNC:16259), NCBIGene:79577 (CDC73, HGNC:16783), REACT:R-HSA-157118 (Signaling by NOTCH [Homo sapiens]; GO equivalent GO:0007219 Notch signaling pathway), MONDO:0011719 (gastrointestinal stromal tumor), HP:0100723 (Gastrointestinal stroma tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0005409 (alimentary part of gastrointestinal system), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4853, NCBIGene:84441, NCBIGene:79577 -> MONDO:0011719 have 0 edges; NCBIGene:4763 -> MONDO:0011719 has 3 edges (PMID:29938249 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON loaded 2026-12-16, OBI 2026-11-03, ECO loaded 2026-12-16, ChEBI v258, GO 2026-07-26); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0005409",
+  "assay_id": "OBI:0000626"
 }

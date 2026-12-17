@@ -8,7 +8,33 @@
   "source_date": "2017-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2033",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-157118",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,8 @@
   "tissue": "duodenal-jejunal flexure",
   "assay": "MSK-IMPACT next-generation sequencing (341 cancer-associated genes)",
   "independence_flags": [],
-  "notes": "Full text read from PMC6013064 HTML and Table 3. Results (NF1 Genomic Alterations Are Associated With DJF GIST in a Validation Cohort): MSKCC patient 11 (8 cm, high mitotic index, spindle GIST, KIT/DOG-1 positive) had somatic NF1 Q83fs (34% AF) and F1275fs (38% AF) alongside EP300 T151A (69% AF), BRAF V600E (24% AF), ERBB4 2q34 intragenic deletion, RB1 2212-2_2212-1delAG (52% AF), and TSC2 L658del (31% AF). Strength 2 (n=1 case)."
+  "notes": "Full text read from PMC6013064 HTML and Table 3. Results (NF1 Genomic Alterations Are Associated With DJF GIST in a Validation Cohort): MSKCC patient 11 (8 cm, high mitotic index, spindle GIST, KIT/DOG-1 positive) had somatic NF1 Q83fs (34% AF) and F1275fs (38% AF) alongside EP300 T151A (69% AF), BRAF V600E (24% AF), ERBB4 2q34 intragenic deletion, RB1 2212-2_2212-1delAG (52% AF), and TSC2 L658del (31% AF). Strength 2 (n=1 case). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 single-patient [n=1] concomitant EP300 (T151A) mutation in a unifocal NF1-mutant DJF GIST with Notch transcriptional coactivator context; no NC_ genomic HGVS coordinates for EP300 T151A and co-mutation in n=1 cannot be represented as a single Biolink triple without losing NF1/Notch context). Entities: NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:2033 (EP300, HGNC:3373), REACT:R-HSA-157118 (Signaling by NOTCH [Homo sapiens]; GO equivalent GO:0007219 Notch signaling pathway), MONDO:0011719 (gastrointestinal stromal tumor), HP:0100723 (Gastrointestinal stroma tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:8410000 (duodeno-jejunal junction; synonym 'duodeno-jejunal flexure'), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:2033 -> MONDO:0011719 has 0 edges; NCBIGene:4763 -> MONDO:0011719 has 3 edges (PMID:29938249 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON loaded 2026-12-16, OBI 2026-11-03, ECO loaded 2026-12-16, ChEBI v258, GO 2026-07-26); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:8410000",
+  "assay_id": "OBI:0000626"
 }

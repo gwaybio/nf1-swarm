@@ -8,7 +8,28 @@
   "source_date": "2017-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +58,8 @@
   "tissue": "gastrointestinal tract",
   "assay": "MSK-IMPACT next-generation sequencing (341 cancer-associated genes)",
   "independence_flags": [],
-  "notes": "Full text read from PMC6013064 HTML and Table 3. Results (NF1 Genomic Alterations Are Associated With DJF GIST in a Validation Cohort): 2 of 5 (40%) unifocal NF1-mutant GISTs in the MSKCC cohort (patients 10 and 11) arose at the DJF; neither patient met clinical NF-1 diagnostic criteria (germline NF1 status unknown). Strength 2 (n=7 NF1-altered subgroup / n=2 DJF cases)."
+  "notes": "Full text read from PMC6013064 HTML and Table 3. Results (NF1 Genomic Alterations Are Associated With DJF GIST in a Validation Cohort): 2 of 5 (40%) unifocal NF1-mutant GISTs in the MSKCC cohort (patients 10 and 11) arose at the DJF; neither patient met clinical NF-1 diagnostic criteria (germline NF1 status unknown). Strength 2 (n=7 NF1-altered subgroup / n=2 DJF cases). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 focality and anatomical subsite distribution [5/7 unifocal; 2/5 unifocal at DJF UBERON:8410000 without clinical NF1] in the MSKCC GIST validation cohort; no Biolink predicate in edge_constraints.yaml v2.2 models tumor focality or subsite distribution). Entities: NCBIGene:4763 (NF1, HGNC:7765), MONDO:0011719 (gastrointestinal stromal tumor), MONDO:0018975 (neurofibromatosis type 1), HP:0100723 (Gastrointestinal stroma tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0005409 (alimentary part of gastrointestinal system), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0011719 has 3 edges (PMID:29938249 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON loaded 2026-12-16, OBI 2026-11-03, ECO loaded 2026-12-16, ChEBI v258, GO 2026-07-26); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0005409",
+  "assay_id": "OBI:0000626"
 }
