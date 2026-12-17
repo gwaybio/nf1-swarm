@@ -170,3 +170,39 @@ def test_option_a_cypher_query_parity(mini_root: Path, tmp_path: Path):
     finally:
         conn.close()
         db.close()
+
+
+def test_build_handles_embedded_newlines_in_claim_and_publication_fields(mini_root: Path, tmp_path: Path):
+    """Regression test: LadybugDB's parallel CSV reader rejects quoted newlines unless PARALLEL=false."""
+    claim_files = sorted((mini_root / "claims" / "accepted").glob("*.json"))
+    first_claim = claim_files[0]
+    j = json.loads(first_claim.read_text())
+    target_pmid = j["source_pmid"]
+    multiline_note = "Line one of notes.\n[Otto 2026-12-17] Line two with, commas and \"quotes\"."
+    multiline_title = f"{j['source_title']}\n(Erratum note)"
+    j["notes"] = multiline_note
+    j["source_title"] = multiline_title
+    first_claim.write_text(json.dumps(j))
+    # Keep source_title consistent across any other fixture claims sharing the same PMID
+    for cf in claim_files[1:]:
+        other = json.loads(cf.read_text())
+        if other.get("source_pmid") == target_pmid:
+            other["source_title"] = multiline_title
+            cf.write_text(json.dumps(other))
+
+    out = tmp_path / "nf1_newlines.lbug"
+    res = LB.build_database(out, root=mini_root, validate=False, fts=False)
+    assert res["ok"] is True
+
+    db = lb.Database(str(out), read_only=True)
+    conn = lb.Connection(db)
+    try:
+        rows = conn.execute(
+            "MATCH (c:Claim {claim_id: $cid})-[:EXTRACTED_FROM]->(p:Publication) "
+            "RETURN c.notes, p.title",
+            {"cid": j["claim_id"]},
+        ).get_all()
+        assert rows == [[multiline_note, multiline_title]]
+    finally:
+        conn.close()
+        db.close()

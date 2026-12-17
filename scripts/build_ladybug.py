@@ -282,7 +282,7 @@ def apply_plan(conn, plan: dict, inp: dict, layout: dict, csv_dir: Path, bg) -> 
                 if nm and nk in cols:
                     rec[nk] = nm
                 w.writerow([_fmt_csv_val(c, rec.get(c)) for c in cols])
-        conn.execute(f"COPY {label} FROM '{p}' (HEADER=true)")
+        conn.execute(f"COPY {label} FROM '{p}' (HEADER=true, PARALLEL=false)")
 
     # 6. Bulk load Publications
     if plan["publications"]:
@@ -293,7 +293,7 @@ def apply_plan(conn, plan: dict, inp: dict, layout: dict, csv_dir: Path, bg) -> 
             w.writerow(pub_cols)
             for pub in plan["publications"].values():
                 w.writerow([_fmt_csv_val(c, pub.get(c)) for c in pub_cols])
-        conn.execute(f"COPY Publication FROM '{pub_csv}' (HEADER=true)")
+        conn.execute(f"COPY Publication FROM '{pub_csv}' (HEADER=true, PARALLEL=false)")
 
     # 7. Bulk load Claims + EXTRACTED_FROM + HAS_SUBJECT/HAS_OBJECT
     if plan["claims"]:
@@ -305,7 +305,7 @@ def apply_plan(conn, plan: dict, inp: dict, layout: dict, csv_dir: Path, bg) -> 
             for c in plan["claims"]:
                 props = c["props"]
                 w.writerow([_fmt_csv_val(col, props.get(col)) for col in claim_cols])
-        conn.execute(f"COPY Claim FROM '{claim_csv}' (HEADER=true)")
+        conn.execute(f"COPY Claim FROM '{claim_csv}' (HEADER=true, PARALLEL=false)")
 
         ef_csv = csv_dir / "rel_EXTRACTED_FROM.csv"
         with open(ef_csv, "w", newline="") as fh:
@@ -313,7 +313,7 @@ def apply_plan(conn, plan: dict, inp: dict, layout: dict, csv_dir: Path, bg) -> 
             w.writerow(["from", "to"])
             for c in plan["claims"]:
                 w.writerow([c["claim_id"], c["pmid"]])
-        conn.execute(f"COPY EXTRACTED_FROM FROM '{ef_csv}' (HEADER=true)")
+        conn.execute(f"COPY EXTRACTED_FROM FROM '{ef_csv}' (HEADER=true, PARALLEL=false)")
 
         links_grouped: dict[tuple[str, str], list[tuple[str, str]]] = defaultdict(list)
         for c in plan["claims"]:
@@ -327,7 +327,7 @@ def apply_plan(conn, plan: dict, inp: dict, layout: dict, csv_dir: Path, bg) -> 
                 w = csv.writer(fh, lineterminator="\n")
                 w.writerow(["from", "to"])
                 w.writerows(pairs)
-            conn.execute(f"COPY {lt} FROM '{p}' (from='Claim', to='{lbl}', HEADER=true)")
+            conn.execute(f"COPY {lt} FROM '{p}' (from='Claim', to='{lbl}', HEADER=true, PARALLEL=false)")
 
     # 8. Merge summary edges (coalesces onto seed edges sharing (subject, predicate, object, polarity))
     for e in plan["edges"]:
