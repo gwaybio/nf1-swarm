@@ -11,8 +11,9 @@ WHAT:
   * Reuses compute_graph_stats() from scripts/update_stats.py (zero database dependency).
   * Uses a restrained, desaturated scientific palette on a clean white canvas with no figure
     titles or subtitles (README captions provide context).
-  * Labels only the top ~9 highest-degree named biological hubs with large, crisp, non-overlapping
-    labels and a compact bottom legend.
+  * Packs disconnected components tightly around the main component, enforces strict non-overlapping
+    placement for ~8-9 crisp hub labels, and highlights 1-2 iconic NF1 example triples present in
+    the graph with dark directional arrows and inline predicate pills.
 
 USAGE:
   uv run --extra docs python scripts/plot_graph_overview.py \\
@@ -33,6 +34,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import FancyArrowPatch
 import networkx as nx
 import numpy as np
 
@@ -59,6 +61,14 @@ LABEL_COLORS: dict[str, str] = {
 DEFAULT_COLOR = "#8C98A9"
 EDGE_BAR_COLOR = "#64829E"
 
+# Preferred iconic NF1 triples to highlight if present in the compiled graph
+PREFERRED_EXAMPLE_TRIPLES: list[tuple[str, str, str]] = [
+    ("CHEBI:90227", "TREATS", "MONDO:0003304"),         # Selumetinib --[TREATS]--> Plexiform neurofibroma
+    ("UniProtKB:Q04690", "INHIBITS", "GO:0070371"),     # Neurofibromin --[INHIBITS]--> ERK1 and ERK2 cascade
+    ("CHEBI:88249", "INHIBITS", "GO:0070371"),          # Mirdametinib --[INHIBITS]--> ERK1 and ERK2 cascade
+    ("NCBIGene:4763", "ENCODES", "UniProtKB:P21359"),   # NF1 --[ENCODES]--> Neurofibromin
+]
+
 
 def _load_update_stats():
     p = Path(__file__).resolve().parent / "update_stats.py"
@@ -70,7 +80,6 @@ def _load_update_stats():
 
 def _short_name(ident: str, names: dict[str, str], max_len: int = 24) -> str:
     raw = names.get(ident) or ident
-    # Clean compact capitalization for long lowercase phenotype/disease strings
     if raw.lower() == "malignant peripheral nerve sheath tumor":
         return "MPNST"
     if len(raw) <= max_len:
@@ -126,8 +135,28 @@ def build_bio_network(gstats: dict) -> nx.Graph:
     return G
 
 
+def select_example_triples(gstats: dict, G: nx.Graph, max_examples: int = 2) -> list[dict]:
+    """Select up to max_examples iconic positive triples actually present in gstats['bio_edges']."""
+    by_key: dict[tuple[str, str, str], dict] = {}
+    for e in gstats["bio_edges"]:
+        if e.get("polarity", "positive") != "positive":
+            continue
+        if e["subject"] in G and e["object"] in G and e["subject"] != e["object"]:
+            by_key[(e["subject"], e["predicate"], e["object"])] = e
+
+    chosen: list[dict] = []
+    used_preds: set[str] = set()
+    for key in PREFERRED_EXAMPLE_TRIPLES:
+        if key in by_key and key[1] not in used_preds:
+            chosen.append(by_key[key])
+            used_preds.add(key[1])
+            if len(chosen) >= max_examples:
+                return chosen
+    return chosen
+
+
 def compute_layout(G: nx.Graph, seed: int = 42) -> dict[str, np.ndarray]:
-    """Deterministic spring layout for the main component + tidy outer arc for small components."""
+    """Deterministic spring layout for the main component with tightly packed small components."""
     if len(G) == 0:
         return {}
 
@@ -136,33 +165,43 @@ def compute_layout(G: nx.Graph, seed: int = 42) -> dict[str, np.ndarray]:
 
     main_nodes = sorted(comps[0])
     H_main = G.subgraph(main_nodes)
-    k_val = 1.65 / math.sqrt(max(len(H_main), 1))
+    k_val = 1.60 / math.sqrt(max(len(H_main), 1))
     main_pos = nx.spring_layout(H_main, seed=seed, k=k_val, iterations=180, weight="weight")
 
     coords = np.array([main_pos[n] for n in main_nodes], dtype=float)
     coords -= coords.mean(axis=0)
-    max_r = max(float(np.abs(coords).max()), 1e-6)
-    coords /= max_r
+    # Softly compress extreme 98th-percentile tails so single leaf tendrils don't blow out whitespace
+    r = np.hypot(coords[:, 0], coords[:, 1])
+    p96 = max(float(np.percentile(r, 96)), 1e-6)
+    scale_arr = np.where(r > p96, (p96 + 0.35 * (r - p96)) / np.maximum(r, 1e-9), 1.0)
+    coords *= scale_arr[:, None]
+    max_xy = max(float(np.abs(coords).max()), 1e-6)
+    coords /= max_xy
     for n, xy in zip(main_nodes, coords):
         pos[n] = xy
 
+    # Pack small disconnected components neatly in a tight horizontal shelf just below the main body
     satellites = comps[1:]
     if satellites:
+        xs_m = coords[:, 0]
+        ys_m = coords[:, 1]
+        x_lo, x_hi = float(xs_m.min()) * 0.90, float(xs_m.max()) * 0.90
+        y_base = float(ys_m.min()) - 0.14
         n_sat = len(satellites)
         for idx, comp in enumerate(satellites):
             sub_nodes = sorted(comp)
-            angle = -math.pi * 0.85 + (math.pi * 0.70) * ((idx + 0.5) / max(n_sat, 1))
-            radius = 1.16 + 0.05 * (idx % 2)
-            cx, cy = radius * math.cos(angle), radius * math.sin(angle)
+            frac = (idx + 0.5) / max(n_sat, 1)
+            cx = x_lo + (x_hi - x_lo) * frac
+            cy = y_base - (0.045 if idx % 2 == 1 else 0.0)
             if len(sub_nodes) == 1:
                 pos[sub_nodes[0]] = np.array([cx, cy])
             else:
                 H_sub = G.subgraph(sub_nodes)
-                sub_pos = nx.spring_layout(H_sub, seed=seed + idx + 1, iterations=60)
+                sub_pos = nx.spring_layout(H_sub, seed=seed + idx + 1, iterations=50)
                 sc = np.array([sub_pos[n] for n in sub_nodes], dtype=float)
                 sc -= sc.mean(axis=0)
                 sr = max(float(np.abs(sc).max()), 1e-6)
-                scale = min(0.085, 0.028 * math.sqrt(len(sub_nodes)))
+                scale = min(0.055, 0.022 * math.sqrt(len(sub_nodes)))
                 sc = sc / sr * scale
                 for n, xy in zip(sub_nodes, sc):
                     pos[n] = np.array([cx + xy[0], cy + xy[1]])
@@ -170,12 +209,22 @@ def compute_layout(G: nx.Graph, seed: int = 42) -> dict[str, np.ndarray]:
     return pos
 
 
+def _arc_midpoint(p0: np.ndarray, p1: np.ndarray, rad: float) -> np.ndarray:
+    """Midpoint of matplotlib's arc3 quadratic Bezier curve with curvature `rad`."""
+    mid = 0.5 * (p0 + p1)
+    d = p1 - p0
+    perp = np.array([-d[1], d[0]])
+    # Quadratic Bezier midpoint at t=0.5 is 0.5*mid + 0.5*ctrl where ctrl = mid + rad*perp
+    return mid + 0.5 * rad * perp
+
+
 def _place_labels_no_overlap(
     anchors: list[tuple[str, float, float, str]],
+    obstacles: list[tuple[float, float, float, float]],
     xlim: tuple[float, float],
     ylim: tuple[float, float],
-) -> list[tuple[str, float, float, float, float, str]]:
-    """Strong iterative bounding-box repulsion for large, cleanly separated hub labels."""
+) -> list[tuple[str, float, float, float, float, str, float, float]]:
+    """Strict non-overlapping placement for hub labels, avoiding both each other and fixed obstacles."""
     if not anchors:
         return []
 
@@ -185,25 +234,29 @@ def _place_labels_no_overlap(
     items = []
     for text, ax, ay, color in anchors:
         ang = math.atan2(ay, ax) if (abs(ax) > 1e-4 or abs(ay) > 1e-4) else 0.7
-        lx = ax + 0.085 * x_span * math.cos(ang)
-        ly = ay + 0.085 * y_span * math.sin(ang)
-        # Generous footprint for 11.5pt bold pills
-        hw = (0.0115 * len(text) + 0.032) * x_span
+        lx = ax + 0.11 * x_span * math.cos(ang)
+        ly = ay + 0.11 * y_span * math.sin(ang)
+        # Generous footprint for 11pt bold pills
+        hw = (0.0112 * len(text) + 0.032) * x_span
         hh = 0.042 * y_span
         items.append([text, ax, ay, lx, ly, hw, hh, color])
 
-    for _ in range(220):
+    pad_x = 0.018 * x_span
+    pad_y = 0.020 * y_span
+
+    for _ in range(320):
         moved = False
+        # Label-vs-label repulsion
         for i in range(len(items)):
             for j in range(i + 1, len(items)):
                 dx = items[i][3] - items[j][3]
                 dy = items[i][4] - items[j][4]
-                min_dx = items[i][5] + items[j][5] + 0.015 * x_span
-                min_dy = items[i][6] + items[j][6] + 0.018 * y_span
+                min_dx = items[i][5] + items[j][5] + pad_x
+                min_dy = items[i][6] + items[j][6] + pad_y
                 if abs(dx) < min_dx and abs(dy) < min_dy:
                     moved = True
-                    ox = (min_dx - abs(dx)) * 0.55
-                    oy = (min_dy - abs(dy)) * 0.55
+                    ox = (min_dx - abs(dx)) * 0.56
+                    oy = (min_dy - abs(dy)) * 0.56
                     sx = 1.0 if dx >= 0 else -1.0
                     sy = 1.0 if dy >= 0 else -1.0
                     if ox < oy:
@@ -212,30 +265,62 @@ def _place_labels_no_overlap(
                     else:
                         items[i][4] += sy * oy
                         items[j][4] -= sy * oy
+
+        # Label-vs-fixed-obstacle (predicate pills) repulsion
         for it in items:
-            it[3] += (it[1] - it[3]) * 0.012
-            it[4] += (it[2] - it[4]) * 0.012
-            it[3] = min(max(it[3], xlim[0] + it[5] + 0.015 * x_span), xlim[1] - it[5] - 0.015 * x_span)
-            it[4] = min(max(it[4], ylim[0] + it[6] + 0.015 * y_span), ylim[1] - it[6] - 0.015 * y_span)
+            for ox_c, oy_c, o_hw, o_hh in obstacles:
+                dx = it[3] - ox_c
+                dy = it[4] - oy_c
+                min_dx = it[5] + o_hw + pad_x
+                min_dy = it[6] + o_hh + pad_y
+                if abs(dx) < min_dx and abs(dy) < min_dy:
+                    moved = True
+                    ox = (min_dx - abs(dx)) * 1.05
+                    oy = (min_dy - abs(dy)) * 1.05
+                    sx = 1.0 if dx >= 0 else -1.0
+                    sy = 1.0 if dy >= 0 else -1.0
+                    if ox < oy:
+                        it[3] += sx * ox
+                    else:
+                        it[4] += sy * oy
+
+        # Gentle pull toward anchor + clamp inside frame
+        for it in items:
+            it[3] += (it[1] - it[3]) * 0.010
+            it[4] += (it[2] - it[4]) * 0.010
+            it[3] = min(max(it[3], xlim[0] + it[5] + 0.01 * x_span), xlim[1] - it[5] - 0.01 * x_span)
+            it[4] = min(max(it[4], ylim[0] + it[6] + 0.01 * y_span), ylim[1] - it[6] - 0.01 * y_span)
         if not moved:
             break
 
-    return [(it[0], it[1], it[2], it[3], it[4], it[7]) for it in items]
+    return [(it[0], it[1], it[2], it[3], it[4], it[7], it[5], it[6]) for it in items]
 
 
 def render_hairball(
     gstats: dict,
     output: Path,
     *,
-    max_labels: int = 9,
+    max_labels: int = 8,
     seed: int = 42,
     dpi: int = 200,
 ) -> dict:
-    """Render standalone calm biological entity network (no title or subtitle)."""
+    """Render tight, calm biological entity network with a separate clean example-triple strip below (no title/subtitle)."""
     G = build_bio_network(gstats)
     pos = compute_layout(G, seed=seed)
+    examples = select_example_triples(gstats, G, max_examples=2)
 
-    fig, ax = plt.subplots(figsize=(11.5, 8.2), facecolor="white")
+    has_examples = len(examples) > 0
+    if has_examples:
+        fig, (ax, ax_ex) = plt.subplots(
+            2, 1,
+            figsize=(10.5, 8.0),
+            facecolor="white",
+            gridspec_kw={"height_ratios": [6.4, 1.05], "hspace": 0.14},
+        )
+    else:
+        fig, ax = plt.subplots(figsize=(10.5, 7.0), facecolor="white")
+        ax_ex = None
+
     ax.set_facecolor("white")
     for spine in ax.spines.values():
         spine.set_visible(False)
@@ -243,15 +328,15 @@ def render_hairball(
     ax.set_yticks([])
 
     if len(G) > 0:
-        # Very light, subtle edges so nodes and hubs stay calm
+        # Calm, subtle edges throughout the hairball (zero clutter inside the network)
         for u, v, d in G.edges(data=True):
             x0, y0 = pos[u]
             x1, y1 = pos[v]
-            lw = 0.55 + 0.40 * math.log1p(d["claims"])
+            lw = 0.50 + 0.35 * math.log1p(d["claims"])
             if d["neg_only"]:
-                ax.plot([x0, x1], [y0, y1], color="#C46D6D", alpha=0.38, lw=lw, ls="--", zorder=1)
+                ax.plot([x0, x1], [y0, y1], color="#C46D6D", alpha=0.35, lw=lw, ls="--", zorder=1)
             else:
-                ax.plot([x0, x1], [y0, y1], color="#CBD5E1", alpha=0.52, lw=lw, zorder=1)
+                ax.plot([x0, x1], [y0, y1], color="#CBD5E1", alpha=0.48, lw=lw, zorder=1)
 
         nodes_sorted = sorted(
             G.nodes(),
@@ -261,18 +346,19 @@ def render_hairball(
         ys = [pos[n][1] for n in nodes_sorted]
         colors = [LABEL_COLORS.get(G.nodes[n]["label"], DEFAULT_COLOR) for n in nodes_sorted]
         sizes = [
-            26.0 + 36.0 * math.sqrt(G.degree(n)) + 5.0 * math.sqrt(G.nodes[n]["claim_support"])
+            24.0 + 34.0 * math.sqrt(G.degree(n)) + 4.5 * math.sqrt(G.nodes[n]["claim_support"])
             for n in nodes_sorted
         ]
-        ax.scatter(xs, ys, s=sizes, c=colors, edgecolors="white", linewidths=0.8, alpha=0.88, zorder=3)
+        ax.scatter(xs, ys, s=sizes, c=colors, edgecolors="white", linewidths=0.75, alpha=0.88, zorder=3)
 
-        pad = 0.22
-        xmin, xmax = min(xs) - pad, max(xs) + pad
-        ymin, ymax = min(ys) - pad, max(ys) + pad
-        ax.set_xlim(xmin, xmax)
-        ax.set_ylim(ymin, ymax)
+        x_lo, x_hi = min(xs), max(xs)
+        y_lo, y_hi = min(ys), max(ys)
+        xr = max(x_hi - x_lo, 0.5)
+        yr = max(y_hi - y_lo, 0.5)
+        init_xlim = (x_lo - 0.14 * xr, x_hi + 0.14 * xr)
+        init_ylim = (y_lo - 0.12 * yr, y_hi + 0.14 * yr)
 
-        # Label only the top ~9 highest-degree named hubs (deduplicated) for effortless readability
+        # Select top ~8 named hubs (deduplicated)
         ranked = sorted(
             G.nodes(),
             key=lambda n: (G.nodes[n]["is_named"], G.degree(n) * 2.0 + math.sqrt(G.nodes[n]["claim_support"])),
@@ -298,23 +384,34 @@ def render_hairball(
             )
             for n in hub_candidates
         ]
-        placed = _place_labels_no_overlap(anchors, (xmin, xmax), (ymin, ymax))
-        for text, ax_x, ax_y, lx, ly, col in placed:
+        placed = _place_labels_no_overlap(anchors, [], init_xlim, init_ylim)
+
+        # Tighten final xlim/ylim to 5% around all nodes + placed label boxes
+        all_xmin = min([x_lo] + [lx - hw for _, _, _, lx, _, _, hw, _ in placed])
+        all_xmax = max([x_hi] + [lx + hw for _, _, _, lx, _, _, hw, _ in placed])
+        all_ymin = min([y_lo] + [ly - hh for _, _, _, _, ly, _, _, hh in placed])
+        all_ymax = max([y_hi] + [ly + hh for _, _, _, _, ly, _, _, hh in placed])
+        fx = max(all_xmax - all_xmin, 0.5)
+        fy = max(all_ymax - all_ymin, 0.5)
+        ax.set_xlim(all_xmin - 0.05 * fx, all_xmax + 0.05 * fx)
+        ax.set_ylim(all_ymin - 0.05 * fy, all_ymax + 0.05 * fy)
+
+        for text, ax_x, ax_y, lx, ly, col, _hw, _hh in placed:
             ax.annotate(
                 text,
                 xy=(ax_x, ax_y),
                 xytext=(lx, ly),
-                fontsize=11.5,
+                fontsize=11.0,
                 fontweight="bold",
                 color="#1E293B",
                 ha="center",
                 va="center",
-                bbox=dict(boxstyle="round,pad=0.30", facecolor="white", edgecolor=col, alpha=0.94, lw=1.1),
-                arrowprops=dict(arrowstyle="-", color="#94A3B8", lw=0.9, shrinkA=3, shrinkB=4),
+                bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=col, alpha=0.94, lw=1.15),
+                arrowprops=dict(arrowstyle="-", color="#94A3B8", lw=0.85, shrinkA=3, shrinkB=4),
                 zorder=5,
             )
 
-        # Compact single-row bottom legend
+        # Compact single-row legend right below the hairball
         net_label_counts: dict[str, int] = defaultdict(int)
         for n in G.nodes():
             net_label_counts[G.nodes[n]["label"]] += 1
@@ -329,24 +426,89 @@ def render_hairball(
         ]
         ax.legend(
             handles=legend_items,
-            loc="lower center",
-            bbox_to_anchor=(0.5, -0.055),
+            loc="upper center",
+            bbox_to_anchor=(0.5, -0.01),
             frameon=False,
-            fontsize=10.2,
+            fontsize=10.0,
             ncol=min(len(legend_items), 6),
-            columnspacing=1.2,
-            handletextpad=0.4,
+            columnspacing=1.1,
+            handletextpad=0.35,
         )
 
-    fig.subplots_adjust(left=0.02, right=0.98, top=0.98, bottom=0.08)
+    # Separate, ultra-clean example triple callout strip below the hairball
+    if ax_ex is not None and examples:
+        ax_ex.set_facecolor("#F8FAFC")
+        for spine in ax_ex.spines.values():
+            spine.set_edgecolor("#E2E8F0")
+            spine.set_linewidth(1.0)
+        ax_ex.set_xticks([])
+        ax_ex.set_yticks([])
+        ax_ex.set_xlim(0.0, 1.0)
+        ax_ex.set_ylim(0.0, 1.0)
+
+        n_ex = len(examples)
+        ys_row = [0.50] if n_ex == 1 else [0.70, 0.28]
+        for ex, y_row in zip(examples, ys_row):
+            s_id, o_id = ex["subject"], ex["object"]
+            s_lbl = G.nodes[s_id]["label"]
+            o_lbl = G.nodes[o_id]["label"]
+            s_name = G.nodes[s_id]["display_name"]
+            o_name = G.nodes[o_id]["display_name"]
+            s_col = LABEL_COLORS.get(s_lbl, DEFAULT_COLOR)
+            o_col = LABEL_COLORS.get(o_lbl, DEFAULT_COLOR)
+            n_claims = len(ex.get("claim_ids") or [])
+            claim_tag = f"  ({n_claims} claims)" if n_claims > 1 else ("  (1 claim)" if n_claims == 1 else "")
+
+            # Subject pill (left)
+            ax_ex.text(
+                0.245, y_row, f"{s_lbl}: {s_name}",
+                fontsize=9.6, fontweight="bold", color="#1E293B",
+                ha="right", va="center",
+                bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=s_col, lw=1.3),
+                zorder=4,
+            )
+            # Clean directional arrow across center
+            arrow = FancyArrowPatch(
+                (0.265, y_row), (0.505, y_row),
+                arrowstyle="-|>,head_length=7.0,head_width=4.2",
+                color="#475569", linewidth=1.6, zorder=2,
+            )
+            ax_ex.add_patch(arrow)
+            # Predicate pill centered on arrow
+            ax_ex.text(
+                0.382, y_row, ex["predicate"],
+                fontsize=8.6, fontweight="bold", color="white",
+                ha="center", va="center",
+                bbox=dict(boxstyle="round,pad=0.24", facecolor="#334155", edgecolor="white", lw=0.8),
+                zorder=5,
+            )
+            # Object pill (right)
+            ax_ex.text(
+                0.525, y_row, f"{o_lbl}: {o_name}",
+                fontsize=9.6, fontweight="bold", color="#1E293B",
+                ha="left", va="center",
+                bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=o_col, lw=1.3),
+                zorder=4,
+            )
+            if claim_tag:
+                ax_ex.text(
+                    0.978, y_row, claim_tag.strip(),
+                    fontsize=8.8, color="#64748B",
+                    ha="right", va="center",
+                )
+
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output, dpi=dpi, facecolor="white")
+    fig.savefig(output, dpi=dpi, facecolor="white", bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
     return {
         "output": output,
         "network_nodes": len(G),
         "network_edges": G.number_of_edges(),
+        "examples": [
+            f"{G.nodes[e['subject']]['display_name']} --[{e['predicate']}]--> {G.nodes[e['object']]['display_name']}"
+            for e in examples
+        ],
     }
 
 
@@ -361,7 +523,6 @@ def render_composition(
         1, 2, figsize=(14.5, 5.4), facecolor="white", gridspec_kw={"width_ratios": [1.0, 1.15], "wspace": 0.44}
     )
 
-    # Left: Nodes by label (log scale)
     node_items = sorted(gstats["nodes_by_label"].items(), key=lambda kv: kv[1])
     n_labels = [k for k, _ in node_items]
     n_vals = [v for _, v in node_items]
@@ -390,7 +551,6 @@ def render_composition(
             color="#334155",
         )
 
-    # Right: Typed biological edges by predicate
     edge_items = sorted(gstats["edges_by_predicate"].items(), key=lambda kv: kv[1])
     e_labels = [k for k, _ in edge_items]
     e_vals = [v for _, v in edge_items]
@@ -418,10 +578,9 @@ def render_composition(
             color="#334155",
         )
 
-    fig.subplots_adjust(left=0.09, right=0.98, top=0.96, bottom=0.13)
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output, dpi=dpi, facecolor="white")
+    fig.savefig(output, dpi=dpi, facecolor="white", bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
     return {
         "output": output,
@@ -435,7 +594,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hairball-output", type=Path, default=DEFAULT_HAIRBALL, help=f"Hairball PNG path (default: {DEFAULT_HAIRBALL})")
     ap.add_argument("--composition-output", type=Path, default=DEFAULT_COMPOSITION, help=f"Composition PNG path (default: {DEFAULT_COMPOSITION})")
     ap.add_argument("--root", type=Path, default=ROOT, help="Repository root (default: repo root)")
-    ap.add_argument("--max-labels", type=int, default=9, help="Maximum hub labels to place on the hairball network")
+    ap.add_argument("--max-labels", type=int, default=8, help="Maximum hub labels to place on the hairball network")
     ap.add_argument("--seed", type=int, default=42, help="Random seed for deterministic layout")
     ap.add_argument("--dpi", type=int, default=200, help="Output DPI")
     a = ap.parse_args(argv)
@@ -445,7 +604,8 @@ def main(argv: list[str] | None = None) -> int:
     hb = render_hairball(gstats, a.hairball_output, max_labels=a.max_labels, seed=a.seed, dpi=a.dpi)
     cp = render_composition(gstats, a.composition_output, dpi=a.dpi)
     print(
-        f"Hairball saved -> {hb['output']} ({hb['network_nodes']} entities, {hb['network_edges']} pairs)\n"
+        f"Hairball saved -> {hb['output']} ({hb['network_nodes']} entities, {hb['network_edges']} pairs; "
+        f"examples: {', '.join(hb['examples'])})\n"
         f"Composition saved -> {cp['output']} ({cp['total_nodes']} nodes, {cp['typed_biological_edges']} typed edges)"
     )
     return 0
