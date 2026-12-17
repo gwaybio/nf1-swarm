@@ -12,12 +12,33 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +52,8 @@
   "organism": "human",
   "cell_line": "STS26T",
   "assay": "Western blot analysis",
-  "notes": "Full text read from PMC XML (PMC3273949; Transl Oncogenomics 2012;5:1-7; Epub 2012-01-18). Erratum check on PubMed XML: no ErratumIn. Results paragraph 1 and Fig. 1 (anti-neurofibromin #sc-67, 8% SDS-PAGE; normal human Schwann cell line HSC361 positive control). Sun et al. (2012) describe STS26T as a sporadic human MPNST cell line (note: Cellosaurus later annotated STS-26T as melanoma-like)."
+  "notes": "Full text read from PMC XML (PMC3273949; Transl Oncogenomics 2012;5:1-7; Epub 2012-01-18). Erratum check on PubMed XML: no ErratumIn. Results paragraph 1 and Fig. 1 (anti-neurofibromin #sc-67, 8% SDS-PAGE; normal human Schwann cell line HSC361 positive control). Sun et al. (2012) describe STS26T as a sporadic human MPNST cell line (note: Cellosaurus later annotated STS-26T as melanoma-like). | Grounded by Otto on 2026-12-16 (claim-only: semantic_triple=null \u2014 observational Western blot protein expression characterization of sporadic MPNST cell line STS26T; no Biolink predicate in edge_constraints.yaml captures cell-line protein expression). Entities: MONDO:0017827 (malignant peripheral nerve sheath tumor), UniProtKB:P21359 (neurofibromin), CVCL_8917 (STS-26T; Cellosaurus annotates disease as Melanoma reflecting later reclassification, whereas Sun et al. 2012 treated it as sporadic MPNST); HSC361 normal Schwann cell control has no Cellosaurus entry. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8917 (STS-26T), assay_id=OBI:0000854 (western blot assay). RTX-KG2c check: no direct triple (claim-only). Sources: SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-12-15); Cellosaurus release 57.0 (2026-10-22); HGNC REST API (accessed 2026-12-16); NCBI Taxonomy (via identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8917",
+  "assay_id": "OBI:0000854"
 }

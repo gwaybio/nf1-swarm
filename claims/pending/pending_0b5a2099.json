@@ -12,12 +12,58 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K280",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +76,7 @@
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "Western blot analysis",
-  "notes": "Full text read from PMC XML (PMC3273949; Transl Oncogenomics 2012;5:1-7; Epub 2012-01-18). Erratum check on PubMed XML: no ErratumIn. Results paragraph 2 and Fig. 1 (mouse monoclonal anti-phospho-ERK1,2 #9106, 10% SDS-PAGE). Split from sporadic NF1-wild-type STS26T for single-context compliance; cell_line left null because observation spans the 4-line NF1-associated panel (ST88-14, T265, sNF96.2, sNF02.2)."
+  "notes": "Full text read from PMC XML (PMC3273949; Transl Oncogenomics 2012;5:1-7; Epub 2012-01-18). Erratum check on PubMed XML: no ErratumIn. Results paragraph 2 and Fig. 1 (mouse monoclonal anti-phospho-ERK1,2 #9106, 10% SDS-PAGE). Split from sporadic NF1-wild-type STS26T for single-context compliance; cell_line left null because observation spans the 4-line NF1-associated panel (ST88-14, T265, sNF96.2, sNF02.2). | Grounded by Otto on 2026-12-16 (claim-only: semantic_triple=null \u2014 observational comparison of phosphorylated ERK1/2 levels across 4 NF1-associated MPNST cell lines vs normal Schwann cells; no Biolink predicate in edge_constraints.yaml captures relative phospho-protein abundance across a cell-line panel). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), UniProtKB:P27361 (MAPK3 / ERK1), UniProtKB:P28482 (MAPK1 / ERK2), CVCL_8916 (ST88-14), CVCL_S805 (T265), CVCL_K281 (sNF96.2), CVCL_K280 (sNF02.2); HSC361 normal Schwann cell control has no Cellosaurus entry. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000854 (western blot assay); cell_line_id left null for 4-line panel. RTX-KG2c check: no direct triple (claim-only). Sources: SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-12-15); Cellosaurus release 57.0 (2026-10-22); HGNC REST API (accessed 2026-12-16); NCBI Taxonomy (via identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000854"
 }
