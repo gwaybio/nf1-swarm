@@ -7,7 +7,23 @@
   "source_date": "2018-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005258",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -23,12 +39,18 @@
   "knowledge_level": "statistical_association",
   "assay": "Clinical DSM-IV multidisciplinary assessment",
   "source_quote": "Significantly more boys (N = 11) were clinically diagnosed with ASD according to the DSM-IV criteria compared to girls (N = 3).",
-  "notes": "Table 4 reports chi-square = 4.05, p = .044 for gender vs DSM-IV ASD diagnosis (11/70 boys [15.7%] vs 3/58 girls [5.2%]). Consistent with male ASD predominance in NF1 reported by Garg et al. 2016 (PMID:27516813, C6044).",
+  "notes": "Table 4 reports chi-square = 4.05, p = .044 for gender vs DSM-IV ASD diagnosis (11/70 boys [15.7%] vs 3/58 girls [5.2%]). Consistent with male ASD predominance in NF1 reported by Garg et al. 2016 (PMID:27516813, C6044). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — within-NF1 male-vs-female ASD prevalence sex-bias test [11 boys vs 3 girls, chi2=4.05, p=.044]; no Biolink predicate in edge_constraints.yaml models within-disease sex-stratified comparisons). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0005258 (autism spectrum disorder), HP:0000729 (Autistic behavior; SRI NN conflates to MONDO:0005258). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for clinical DSM-IV multidisciplinary assessment), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges under MONDO:0018975; equivalent OMIM:162200/DOID:0111253 -> HP:0000729/MONDO:0005258 has 2 biolink:coexists_with edges (11 unique PMIDs); gene-level NCBIGene:4763 -> HP:0000729/MONDO:0005258 has 4 biolink:gene_associated_with_condition edges (25 unique PMIDs); PMID:29423604 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606"
 }

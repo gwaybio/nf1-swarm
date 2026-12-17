@@ -7,11 +7,33 @@
   "source_date": "2018-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005258",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "organism": "human",
@@ -23,12 +45,18 @@
   "knowledge_level": "observation",
   "assay": "Clinical DSM-IV multidisciplinary assessment",
   "source_quote": "Of the 128 children with NF1 included in the analyses, 14 received a clinical DSM-IV ASD diagnosis, resulting in a prevalence rate of 10.9%.",
-  "notes": "Prospective unselected pediatric NF1 cohort (N = 128, ages 2-10 y, 58 female [45.3%], mean age 5.27 y [SD 1.81]) routinely referred at ENCORE (Rotterdam, Aug 2011-Aug 2016) without ASD presumption; full text from PMC5995999 XML; no ErratumIn on PubMed XML.",
+  "notes": "Prospective unselected pediatric NF1 cohort (N = 128, ages 2-10 y, 58 female [45.3%], mean age 5.27 y [SD 1.81]) routinely referred at ENCORE (Rotterdam, Aug 2011-Aug 2016) without ASD presumption; full text from PMC5995999 XML; no ErratumIn on PubMed XML. | Grounded by Otto (2026-12-17): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000729 (Autistic behavior; HPO synonyms include 'Autism spectrum disorder' and 'ASD', conflated to Disease MONDO:0005258 by SRI NN; retained HP:0000729 for Phenotype range of HAS_PHENOTYPE and added MONDO:0005258 to related_nodes for clinical DSM-IV ASD diagnosis). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for clinical DSM-IV multidisciplinary assessment), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges under MONDO:0018975; equivalent OMIM:162200/DOID:0111253 -> HP:0000729/MONDO:0005258 has 2 biolink:coexists_with edges (11 unique PMIDs); gene-level NCBIGene:4763 -> HP:0000729/MONDO:0005258 has 4 biolink:gene_associated_with_condition edges (25 unique PMIDs); PMID:29423604 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606"
 }

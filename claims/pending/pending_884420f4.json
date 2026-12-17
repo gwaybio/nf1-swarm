@@ -7,11 +7,28 @@
   "source_date": "2018-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "organism": "human",
@@ -23,12 +40,19 @@
   "knowledge_level": "observation",
   "assay": "Social Responsiveness Scale (SRS) parent questionnaire",
   "source_quote": "The SRS questionnaire was completed by the primary caregiver in 103 children. The mean SRS total T-score was 54.7 (SD = 12.60), which is significantly higher compared to the general population mean of 50 (SD = 10), t(102) = 3.79, p < .001.",
-  "notes": "SRS completed by primary caregiver for 103 of 128 children (80.5% response rate; range 35-103); no significant differences between SRS responders and non-responders in gender, IQ, age, ADOS CSS, or DSM-IV ASD diagnosis.",
+  "notes": "SRS completed by primary caregiver for 103 of 128 children (80.5% response rate; range 35-103); no significant differences between SRS responders and non-responders in gender, IQ, age, ADOS CSS, or DSM-IV ASD diagnosis. | Grounded by Otto (2026-12-17): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000729 (Autistic behavior; SRI NN conflates to MONDO:0005258; retained HPO Phenotype CURIE as SRS measures parent-rated autistic traits vs population norm). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003725 (survey administration assay, for SRS parent questionnaire), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges under MONDO:0018975; equivalent OMIM:162200/DOID:0111253 -> HP:0000729/MONDO:0005258 has 2 biolink:coexists_with edges (11 unique PMIDs); gene-level NCBIGene:4763 -> HP:0000729/MONDO:0005258 has 4 biolink:gene_associated_with_condition edges (25 unique PMIDs); PMID:29423604 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003725"
 }
