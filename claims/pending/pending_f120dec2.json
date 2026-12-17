@@ -9,7 +9,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -33,5 +64,6 @@
   "knowledge_level": "statistical_association",
   "assay": "whole-body MRI (coronal STIR sequence) with 3DQI 59-feature radiomics and targeted NF1 NGS",
   "source_quote": "Statistical analysis showed per-tumor genotype–phenotype correlations between image feature patterns and NF1 mutation type (χ2[15] = 162.25; p < 0.001) and mutation domain (χ2[20] = 302.15; p < 0.001), respectively. In addition, we calculated the Cramer V to determine the strengths of radiomics association between image feature patterns and NF1 mutation type (V = 0.524) and mutation domain (V = 0.650), respectively.",
-  "notes": "Full text read from PMC7455335 HTML (Neurology 2020 Jun 16;94(24):e2521-e2531; PMC XML download restricted by publisher; Table 1 & Table 2 read from PMC images). PubMed XML erratum check (2026-12-17): no ErratumIn or CommentsCorrections. Retrospective single-center radiogenomics sub-cohort of 29 adults with targeted NGS-confirmed pathogenic germline NF1 mutations (19 with >=1 internal neurofibroma on 1.5T coronal STIR WBMRI, 218 total tumors [97 discrete, 121 plexiform]; 10 without MRI-identified internal neurofibromas). Results (Radiogenomics analysis of tumors and patients, Figure 3): 5 NF1 protein mutation domains (MD-1 AA 1-542 N-term: 48 tumors/3 patients; MD-2 AA 543-1197 CSRD/Tub: 54/5; MD-3 AA 1198-1530 GAP: 34/3; MD-4 AA 1531-1816 Sec14/PH: 17/2; MD-5 AA 1817-2818 CTD/SBD: 65/6). Per-tumor analysis may reflect within-patient clustering (addressed in per-patient Figure 4). Strength 2 (preliminary small cohort)."
+  "notes": "Full text read from PMC7455335 HTML (Neurology 2020 Jun 16;94(24):e2521-e2531; PMC XML download restricted by publisher; Table 1 & Table 2 read from PMC images). PubMed XML erratum check (2026-12-17): no ErratumIn or CommentsCorrections. Retrospective single-center radiogenomics sub-cohort of 29 adults with targeted NGS-confirmed pathogenic germline NF1 mutations (19 with >=1 internal neurofibroma on 1.5T coronal STIR WBMRI, 218 total tumors [97 discrete, 121 plexiform]; 10 without MRI-identified internal neurofibromas). Results (Radiogenomics analysis of tumors and patients, Figure 3): 5 NF1 protein mutation domains (MD-1 AA 1-542 N-term: 48 tumors/3 patients; MD-2 AA 543-1197 CSRD/Tub: 54/5; MD-3 AA 1198-1530 GAP: 34/3; MD-4 AA 1531-1816 Sec14/PH: 17/2; MD-5 AA 1817-2818 CTD/SBD: 65/6). Per-tumor analysis may reflect within-patient clustering (addressed in per-patient Figure 4). Strength 2 (preliminary small cohort). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — statistical correlation between 6 unsupervised WBMRI radiomic feature clusters and neurofibromin protein mutation domains MD-1..MD-5; radiomic clusters have no ontology CURIE and no Biolink predicate in edge_constraints.yaml fits). Entities (HAS_OBJECT): UniProtKB:P21359 (neurofibromin), NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left null (no exact UBERON term for nerve sheath: UBERON:0001031 is specifically sheath of Schwann/neurilemma, UBERON:0000124 is epineurium, and UBERON:0001021 is broader nerve), assay_id left null (composite assay: whole-body MRI OBI:0002985 + targeted NF1 NGS), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0016755 / HP:0001067 has 31 edges (130 unique PMIDs, PMID:32345730 absent); NCBIGene:4763 -> MONDO:0003304 / HP:0009732 has 4 edges (26 unique PMIDs, PMID:32345730 absent); NCBIGene:4763 -> MONDO:0018975 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (HGNC:7765); NCBI Taxonomy (via identifier_lookups.py); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }
