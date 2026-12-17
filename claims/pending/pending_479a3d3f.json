@@ -7,7 +7,23 @@
   "source_date": "2023-04-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:N0A21N6RAU",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "pending_id": "479a3d3f",
@@ -31,5 +52,6 @@
   "cell_line": "JW23.3",
   "assay": "subcutaneous tumor xenograft growth assay",
   "source_quote": "In immunocompetent mice implanted with murine JW23.3 MPNST cells, treatment with mirdametinib, a MEK inhibitor, or deucravacitinib, a TYK2 inhibitor, significantly reduced tumors to nearly half the volume of vehicle control (Fig. 6B). Consistent with in vitro synergy studies, the combination of mirdametinib and deucravacitinib decreased tumor growth to less than one-third of control, and was significantly more effective than either drug alone (Fig. 6B).",
-  "notes": "C57BL/6 mice (n = 6 per group) treated daily via oral gavage with 1.5 mg/kg mirdametinib and/or 30 mg/kg deucravacitinib for 3 weeks."
+  "notes": "C57BL/6 mice (n = 6 per group) treated daily via oral gavage with 1.5 mg/kg mirdametinib and/or 30 mg/kg deucravacitinib for 3 weeks. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7 — multi-arm in vivo combination efficacy claim comparing mirdametinib alone, deucravacitinib alone, and their combination in C57BL/6 JW23.3 syngeneic MPNST tumors; a single drug-disease triple cannot represent both agents and combination superiority). Entities: CHEBI:88249 (mirdametinib), UNII:N0A21N6RAU (deucravacitinib; equiv. CHEMBL.COMPOUND:CHEMBL4435170, OLS4 CHEBI:757668), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=null (JW23.3 not in Cellosaurus), assay_id=null, evidence_type=ECO:0000179 verified. RTX-KG2c: 0 treats/beneficial_in_models_for edges for CHEBI:88249 or UNII:N0A21N6RAU -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22; local bmt Biolink v4.4.4), EBI OLS4 (ChEBI, MONDO, GO, OBI, ECO), NCBI Gene & Taxonomy, UniProtKB (Swiss-Prot), Cellosaurus API (verified via identifier_lookups.py 2026-12-16), RTX-KG2c PloverDB checked 2026-12-16.",
+  "organism_id": "NCBITaxon:10090"
 }

@@ -7,7 +7,23 @@
   "source_date": "2023-04-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7297",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_AU20",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "pending_id": "62245b49",
@@ -31,5 +52,7 @@
   "cell_line": "MPNST-724",
   "assay": "CRISPR-Cas9 knockout and IncuCyte live-cell proliferation assay",
   "source_quote": "Consistent with our previous reports, KO of TYK2 in JW23.3 and MPNST-724 cells decreased proliferation compared with control cells (Supplementary Figs. S3A and S3B and S4A and S4B). In both cell-lines, treatment with TYK2 inhibitors, WU-12 and WU-76, reduced proliferation of control cells, but not of TYK2 KO cells (Supplementary Figs. S3C–S3E and S4C–S4E), indicating that the anti-proliferative effects of WU-12 and WU-76 are primarily mediated through TYK2.",
-  "notes": "Split from multi-context sentence covering murine JW23.3 and human MPNST-724."
+  "notes": "Split from multi-context sentence covering murine JW23.3 and human MPNST-724. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7 — CRISPR-Cas9 gene knockout epistasis/target-dependence finding with uncataloged in-house compounds WU-12 and WU-76; no predicate in edge_constraints.yaml v2.2 expresses genetic target dependence). Entities: NCBIGene:7297 (human TYK2, HGNC:12440), MONDO:0017827 (MPNST), CVCL_AU20 (MPNST-724). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_AU20 (MPNST-724), assay_id=null, evidence_type=ECO:0000178 verified. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22; local bmt Biolink v4.4.4), EBI OLS4 (ChEBI, MONDO, GO, OBI, ECO), NCBI Gene & Taxonomy, UniProtKB (Swiss-Prot), Cellosaurus API (verified via identifier_lookups.py 2026-12-16), RTX-KG2c PloverDB checked 2026-12-16.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_AU20"
 }

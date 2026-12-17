@@ -7,7 +7,23 @@
   "source_date": "2023-04-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:N0A21N6RAU",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "pending_id": "46b1840a",
@@ -32,5 +53,6 @@
   "genotype": "NOD-Rag1null IL2rgnull",
   "assay": "patient-derived xenograft tumor growth assay",
   "source_quote": "In line with this, the drug combination of mirdametinib and deucravacitinib also inhibited human WU-386 MPNST PDX tumor growth significantly and was more effective than either of the single agents (Fig. 6C). For treatment with mirdametinib or deucravacitinib on their own, there was a nonsignificant trend toward decreased tumor size (Fig. 6C).",
-  "notes": "Small cohort (n = 3 mice per group) in NRG mice."
+  "notes": "Small cohort (n = 3 mice per group) in NRG mice. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7 — in vivo combination therapy efficacy in human WU-386 MPNST PDX where single agents show only nonsignificant trends; no single-drug triple applies). Entities: CHEBI:88249 (mirdametinib), UNII:N0A21N6RAU (deucravacitinib; equiv. CHEMBL.COMPOUND:CHEMBL4435170, OLS4 CHEBI:757668), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=null (WU-386 PDX not in Cellosaurus), genotype_id=null (compound immunodeficient strain NOD-Rag1null IL2rgnull), assay_id=null, evidence_type=ECO:0000179 verified. RTX-KG2c: 0 treats/beneficial_in_models_for edges for CHEBI:88249 or UNII:N0A21N6RAU -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22; local bmt Biolink v4.4.4), EBI OLS4 (ChEBI, MONDO, GO, OBI, ECO), NCBI Gene & Taxonomy, UniProtKB (Swiss-Prot), Cellosaurus API (verified via identifier_lookups.py 2026-12-16), RTX-KG2c PloverDB checked 2026-12-16.",
+  "organism_id": "NCBITaxon:10090"
 }
