@@ -13,8 +13,35 @@
   "source_tier": "primary",
   "source_quote": "We focused on ATM, a DNA repair-related tumor suppressor gene, which showed variants in the germline of 27% of individuals in PNF cohorts (44% in our test cohort and 24% in the validation PNF cohort), and in the DNF validation cohort at lower incidence (15%) (Fig. 2a).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:472",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "ATM",
+    "subject_id": "NCBIGene:472",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -24,12 +51,18 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "ATM variants were confirmed by Sanger sequencing in 3 PNF specimens where DNA remained available.",
+  "notes": "ATM variants were confirmed by Sanger sequencing in 3 PNF specimens where DNA remained available. Grounded via SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), EBI OLS4, Cellosaurus, and RTX-KG2 (bmt 4.4.4, accessed 2026-12-16). RTX-KG2 check: NCBIGene:472 -[biolink:gene_associated_with_condition]-> MONDO:0003304 has 0 existing edges in RTX-KG2 (note NCBIGene:472 -> MONDO:0016755 has 1 edge, 2 sources). tissue_id left null (tumor identity in MONDO:0003304).",
   "organism": "human",
   "tissue": "plexiform neurofibroma",
-  "assay": "whole exome sequencing and whole genome sequencing"
+  "assay": "whole exome sequencing and whole genome sequencing",
+  "organism_id": "NCBITaxon:9606"
 }
