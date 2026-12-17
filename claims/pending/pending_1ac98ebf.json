@@ -13,11 +13,78 @@
   "source_date": "2021-04-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:70878625",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005089",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q00987",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13469",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4193",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4773",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "MA242",
+    "subject_id": "PUBCHEM.COMPOUND:70878625",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "sarcoma",
+    "object_id": "MONDO:0005089"
+  },
   "source_quote": "Consistent with its p53-independent mechanism, MA242 inhibited sarcoma cell lines regardless of whether p53 was wild type or null (Figure 6B).",
   "bel_notation": null,
   "curation_history": [
@@ -25,11 +92,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Full text read from NCBI PMC JATS XML (PMC8057271). Results text mentions '13 mesenchymal neoplasm/sarcoma cell lines [12]', whereas Table 1 and Figure 6A/6C list 14 sarcoma cell lines (including U2OS, SaOS, 26T, S462, sNF96.2, GCT, HT1080, SW684, RD, A204, SJCRH30, SW872, SW982, SK-LMS; IC50 range 67-813 nM). cell_line left null for multi-line panel summary.",
+  "notes": "Full text read from NCBI PMC JATS XML (PMC8057271). Results text mentions '13 mesenchymal neoplasm/sarcoma cell lines [12]', whereas Table 1 and Figure 6A/6C list 14 sarcoma cell lines (including U2OS, SaOS, 26T, S462, sNF96.2, GCT, HT1080, SW684, RD, A204, SJCRH30, SW872, SW982, SK-LMS; IC50 range 67-813 nM). cell_line left null for multi-line panel summary. | Grounded by Otto (2026-12-17): PUBCHEM.COMPOUND:70878625 (MA242 free base, CHEMBL5424553; biolink:SmallMolecule) BENEFICIAL_IN_MODELS_OF MONDO:0005089 (sarcoma; p53-independent nanomolar anti-proliferative efficacy across 14 human sarcoma cell lines, IC50 67-813 nM, including MPNST MONDO:0017827 lines CVCL_8917 [STS-26T], CVCL_1Y70 [S462], and CVCL_K281 [sNF96.2]). Targets/context genes: UniProtKB:Q00987 / NCBIGene:4193 (MDM2), UniProtKB:Q13469 / NCBIGene:4773 (NFATC2 / NFAT1), UniProtKB:P04637 / NCBIGene:7157 (TP53 / p53). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000891 (cell proliferation assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 edges for PUBCHEM.COMPOUND:70878625 -> MONDO:0017827 or NCBIGene:4193. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); PubChem & ChEMBL; UniProtKB (Swiss-Prot); NCBI Gene & Taxonomy; Cellosaurus API; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258); RTX-KG2c PloverDB.",
   "organism": "human",
-  "assay": "3-day AlamarBlue proliferation/viability assay"
+  "assay": "3-day AlamarBlue proliferation/viability assay",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000891"
 }

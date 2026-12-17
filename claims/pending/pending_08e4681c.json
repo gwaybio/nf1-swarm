@@ -13,7 +13,43 @@
   "source_date": "2021-04-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46937",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10413",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005089",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0000638",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100242",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,11 +61,17 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "notes": "Full text read from NCBI PMC JATS XML (PMC8057271). Results (Figure 3A-B); Cox mixed-effects model with sarcoma subtype as a random effect and clinical covariates (age, gender, log tumor size) as fixed effects.",
+  "notes": "Full text read from NCBI PMC JATS XML (PMC8057271). Results (Figure 3A-B); Cox mixed-effects model with sarcoma subtype as a random effect and clinical covariates (age, gender, log tumor size) as fixed effects. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 measured clinical overall survival prognostic association for elevated YAP1 IHC expression in multivariate Cox regression; clinical survival outcomes stay claim-only). Entities (HAS_OBJECT): UniProtKB:P46937 / NCBIGene:10413 (YAP1), MONDO:0005089 / HP:0100242 (sarcoma), MONDO:0017827 / HP:0100697 (MPNST), EFO:0000638 (overall survival; biolink:PhenotypicFeature in SRI Node Normalizer, EFO fallback absent from HPO). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite: OBI:0001986 immunohistochemistry + Cox mixed-effects regression), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:10413 -> MONDO:0005089 has 14 edges (155 unique PMIDs; PMID:33889298 already cited on 6 edges); NCBIGene:10413 -> MONDO:0017827 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); PubChem & ChEMBL; UniProtKB (Swiss-Prot); NCBI Gene & Taxonomy; Cellosaurus API; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258); RTX-KG2c PloverDB.",
   "organism": "human",
-  "assay": "tissue microarray immunohistochemistry and Cox proportional hazards mixed-effects regression"
+  "assay": "tissue microarray immunohistochemistry and Cox proportional hazards mixed-effects regression",
+  "organism_id": "NCBITaxon:9606"
 }

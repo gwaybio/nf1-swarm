@@ -13,7 +13,38 @@
   "source_date": "2021-04-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q00987",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4193",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005089",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100242",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +56,19 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Full text read from NCBI PMC JATS XML (PMC8057271). Results (Figure 1D); TMA analyzed 163 sarcomas across 18 histological subtypes (Methods 'Tissue microarray construction' states 159 untreated sarcomas retrieved, while Abstract, Results, and 'Data preparation' state 163 sarcomas included for analysis).",
+  "notes": "Full text read from NCBI PMC JATS XML (PMC8057271). Results (Figure 1D); TMA analyzed 163 sarcomas across 18 histological subtypes (Methods 'Tissue microarray construction' states 159 untreated sarcomas retrieved, while Abstract, Results, and 'Data preparation' state 163 sarcomas included for analysis). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 IHC protein expression observation for MDM2 in human MPNST within a 163-sarcoma TMA; no Biolink predicate in edge_constraints.yaml v2.2 expresses Protein->Disease IHC expression level). Entities (HAS_OBJECT): UniProtKB:Q00987 / NCBIGene:4193 (MDM2), MONDO:0017827 / HP:0100697 (malignant peripheral nerve sheath tumor), MONDO:0005089 / HP:0100242 (sarcoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id left null (tissue='malignant peripheral nerve sheath tumor'; UBERON has no tumor terms, tumor identity captured by MONDO:0017827), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4193 -> MONDO:0017827 has 2 edges (biolink:gene_associated_with_condition, 39 unique PMIDs; PMID:33889298 not cited); NCBIGene:4193 -> MONDO:0005089 has 50 edges (PMID:33889298 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); PubChem & ChEMBL; UniProtKB (Swiss-Prot); NCBI Gene & Taxonomy; Cellosaurus API; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258); RTX-KG2c PloverDB.",
   "organism": "human",
   "tissue": "malignant peripheral nerve sheath tumor",
-  "assay": "tissue microarray immunohistochemistry"
+  "assay": "tissue microarray immunohistochemistry",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }
