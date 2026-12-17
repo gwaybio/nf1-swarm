@@ -55,7 +55,13 @@ def test_build_stats_block_includes_unique_triples():
     block = us.build_stats_block(accepted=100, triples=25, pending=10, papers=12, updated="2026-12-13 UTC")
     assert "Accepted claims" in block
     assert "Unique triples" in block
-    assert "| 100 | 25 | 10 | 12 | 2026-12-13 UTC |" in block
+    assert "| 100 | 25 | 10 | 12 (~0.1%) | 2026-12-13 UTC |" in block
+
+
+def test_format_papers_processed_uses_estimated_nf1_pubmed_total():
+    assert us.ESTIMATED_NF1_PUBMED_TOTAL == 16_000
+    assert us.format_papers_processed(730) == "730 (~4.6%)"
+    assert us.format_papers_processed(1600) == "1600 (~10.0%)"
 
 
 def test_build_graph_stats_block_renders_standalone_table():

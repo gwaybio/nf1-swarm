@@ -219,6 +219,21 @@ def write_provenance(rows: list[tuple]) -> None:
         writer.writerows(rows)
 
 
+# Rough estimate of total NF1 publications indexed in PubMed (used for README progress %).
+# Derived 2026-12-17 via NCBI E-utilities esearch (no live query needed on each run):
+#   ("Neurofibromatosis 1"[MeSH Terms] OR "neurofibromatosis type 1"[Title/Abstract]
+#    OR "neurofibromatosis 1"[Title/Abstract] OR "NF1"[Title]) -> 16,058 articles
+# Consistent with Hallan et al. (2022) Cureus (PMID:35481324, PMC9034899), which found
+# 13,599 NF1 documents in Scopus as of June 2020. Rounded to 16,000 as a rough denominator.
+ESTIMATED_NF1_PUBMED_TOTAL = 16_000
+
+
+def format_papers_processed(papers: int, estimated_total: int = ESTIMATED_NF1_PUBMED_TOTAL) -> str:
+    """Format the README Papers processed cell with a rough % of all NF1 PubMed articles."""
+    pct = (100.0 * papers / estimated_total) if estimated_total > 0 else 0.0
+    return f"{papers} (~{pct:.1f}%)"
+
+
 def build_stats_block(
     accepted: int,
     triples: int,
@@ -226,11 +241,12 @@ def build_stats_block(
     papers: int,
     updated: str,
 ) -> str:
+    papers_cell = format_papers_processed(papers)
     return "\n".join([
         "<!-- STATS_START -->",
         "| 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |",
         "|:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|",
-        f"| {accepted} | {triples} | {pending} | {papers} | {updated} |",
+        f"| {accepted} | {triples} | {pending} | {papers_cell} | {updated} |",
         "<!-- STATS_END -->",
     ])
 
