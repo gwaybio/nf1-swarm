@@ -642,3 +642,4 @@
 | Melloni et al. (2019) Cancers (Basel) | 31766501 | 5 | 2026-12-16 | e2ed78d0, c4208492, 68f62987, a8dd1f65, b9ab3f43 |
 | Godec et al. (2020) — Neurooncol Adv | 32642734 | 11 | 2026-12-17 | f1465e83, 987611d4, 07819207, a887bac9, 44d4f90f, 728a8d4b, ebea584e, 72a20d51, a9f9b82f, f851b2de, 80bf4a97 |
 | Miller DT, Cortés-Ciriano I, Pillay N et al. (2020) — Genes (Basel) (study design white paper; secondary leads only) | 32252413 | 10 | 2026-12-17 | fce208ce, 3ba2549a, c1563409, f40dffda, e13bb5a2, 7aa85730, 18258107, 1a08889a, 00e37861, 15fb4eed |
+| Toonen et al. (2016) — Hum Mol Genet — NF1 germline mutation optic glioma formation and growth | 26908603 | 13 | 2026-12-17 | pending_de8ad861, pending_e0dac7f9, pending_b2baca44, pending_29708ba8, pending_01289bd4, pending_0f722772, pending_000bb038, pending_c8fb4d4e, pending_54d348cc, pending_4ace1a74, pending_d64bdcc6, pending_8d308f21, pending_c201eaf4 |
