@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002909",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003074",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +51,7 @@
   "organism": "human",
   "assay": "colorimetric fasting blood glucose measurement (at least 8 h fast; ADA >=100 mg/dl threshold) and logistic regression",
   "source_quote": "Prevalence of FBG level ≥100 mg/dl in the NF1 group (16%) was lower than that in the non-NF1 control group (63%) (P<0.05). The chance of a high FBG level was 89% lower in the NF1 group (odds ratio, 0.112; 95% CI, 0.067–0.188) (P<0.05).",
-  "notes": "Full text read from PMC4703950 XML (Endocr Connect 2016 Jan;5(1):1-8; Epub 2015-12-02; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check: no ErratumIn on PMID:26631381. Abstract & Table 2: high FBG (>=100 mg/dl) in 9/57 (16%) NF1 vs 107/171 (63%) controls (female: 4/32 [13%] vs 52/96 [54%]; male: 5/25 [20%] vs 55/75 [73%]); normal FBG (<=99 mg/dl) in 48/57 (84%) NF1 vs 64/171 (37%) controls (P<0.001). Note: Results prose erroneously printed 64% for control normal FBG prevalence, conflating count n=64 with percentage 37% in Table 2. Reinforces inverse NF1-diabetes association in C0352 (PMID:24901347)."
+  "notes": "Full text read from PMC4703950 XML (Endocr Connect 2016 Jan;5(1):1-8; Epub 2015-12-02; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check: no ErratumIn on PMID:26631381. Abstract & Table 2: high FBG (>=100 mg/dl) in 9/57 (16%) NF1 vs 107/171 (63%) controls (female: 4/32 [13%] vs 52/96 [54%]; male: 5/25 [20%] vs 55/75 [73%]); normal FBG (<=99 mg/dl) in 48/57 (84%) NF1 vs 64/171 (37%) controls (P<0.001). Note: Results prose erroneously printed 64% for control normal FBG prevalence, conflating count n=64 with percentage 37% in Table 2. Reinforces inverse NF1-diabetes association in C0352 (PMID:24901347). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) — inverse epidemiological association reporting lower prevalence (16% vs 63%) and 89% lower odds (OR 0.112) of high fasting blood glucose (>=100 mg/dl) in NF1 vs matched controls; parallel to C0352, edge_constraints.yaml v2.2 has no reduced-risk predicate and HAS_PHENOTYPE with result_polarity=negative would misstate reduced odds as absence of phenotype. Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0002909 (hyperglycemia; SRI NN canonical clique leader for HP:0003074), HP:0003074 (Hyperglycemia; HPO exact synonym \"High blood glucose\"). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null, evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> MONDO:0002909/HP:0003074 or NCBIGene:4763 -> MONDO:0002909/HP:0003074. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1, local bmt Biolink 4.4.4, EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO loaded 2026-12-16), NCBI Taxonomy (via identifier_lookups.py 2026-12-17), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, accessed 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }

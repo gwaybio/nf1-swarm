@@ -13,12 +13,38 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,5 +56,7 @@
   "organism": "human",
   "assay": "colorimetric fasting blood glucose measurement stratified by CDC/NCHS stature (<5th percentile; Mann-Whitney U test)",
   "source_quote": "In both the NF1 and non-NF1 control groups, median FBG level was not affected by height.",
-  "notes": "Full text read from PMC4703950 XML (Endocr Connect 2016 Jan;5(1):1-8; Epub 2015-12-02; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check: no ErratumIn on PMID:26631381. Results & Table 3 (low height <5th percentile: NF1 n=27 median 84.0 [56-116] mg/dl vs normal height n=30 median 86.0 [73-127] mg/dl; non-NF1 controls: 105.0 [90-123] vs 101.0 [85-146] mg/dl). Note minor internal discrepancy in Table 3 NF1 height normal/high FBG totals (50 normal + 7 high = 57) vs Table 2/BMI columns (48 normal + 9 high = 57). Strength 2 for subgroup analysis."
+  "notes": "Full text read from PMC4703950 XML (Endocr Connect 2016 Jan;5(1):1-8; Epub 2015-12-02; source_date/source_year use Epub date per DESIGN.md A3 since print PubDate has no day). Erratum check: no ErratumIn on PMID:26631381. Results & Table 3 (low height <5th percentile: NF1 n=27 median 84.0 [56-116] mg/dl vs normal height n=30 median 86.0 [73-127] mg/dl; non-NF1 controls: 105.0 [90-123] vs 101.0 [85-146] mg/dl). Note minor internal discrepancy in Table 3 NF1 height normal/high FBG totals (50 normal + 7 high = 57) vs Table 2/BMI columns (48 normal + 9 high = 57). Strength 2 for subgroup analysis. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) — null statistical finding in within-NF1 subgroup comparison showing median FBG was not significantly affected by low height (<5th percentile vs normal height). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0011015 (Abnormal blood glucose concentration; HPO blood-glucose anchor), HP:0004322 (Short stature; HPO exact synonym \"Decreased body height\"), HP:0000002 (Abnormality of body height; HPO anchor for normal-height comparator). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null, evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> HP:0011015/HP:0004322/HP:0000002; gene-level NCBIGene:4763 has 2 edges to HP:0004322 and 3 edges to HP:0000002 (biolink:gene_associated_with_condition, 2 sources each, no PMIDs). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1, local bmt Biolink 4.4.4, EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO loaded 2026-12-16), NCBI Taxonomy (via identifier_lookups.py 2026-12-17), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, accessed 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }
