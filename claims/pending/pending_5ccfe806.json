@@ -17,20 +17,48 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "desmoplastic melanoma",
+    "object_id": "MONDO:0044785"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0044785",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002861",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "desmoplastic melanoma tumor",
   "claim_text": "In human desmoplastic melanomas (n=62), NF1 exhibits a statistically significant enrichment of loss-of-function mutations compared to permuted expectation (52% mutation frequency, FDR 0.00), with elevated normalized mutant allele frequencies and loss of heterozygosity.",
   "knowledge_level": "statistical_association",
   "assay": "whole-exome sequencing and targeted next-generation sequencing",
   "source_quote": "Taking these criteria into account, we determined genes for which the burden of loss-of-function (LOF) exceeded what would be expected by chance by comparing it to LOF burdens generated from permuted data (Fig 2B). The genes implicated by this approach were TP53, CDKN2A, NF1, ARID2, FSIP1, CBL, FBXW7, CDH2, IL36A, PAK3, RB1, and ARID1A (Fig 2C).",
-  "notes": "Full text read from PMC4589486 XML (NIHMS710819; Nat Genet 2015 Oct;47(10):1194-1199; epub 2015-09-07; PMID:26343386; DOI:10.1038/ng.3382). PubMed XML ErratumIn check: 0 CommentsCorrections / no ErratumIn on PMID:26343386. Results (Fig. 2B-C): discovery cohort n=20 (WGS 13x + WES 89x) plus validation cohort n=42 (293-gene targeted panel 216x); Fig. 2C reports NF1 Percent Mutation 52%, FDR 0.00, with high fraction of truncating (frameshift/nonsense/splice-site) mutations and elevated normalized mutant allele frequencies including LOH."
+  "notes": "Full text read from PMC4589486 XML (NIHMS710819; Nat Genet 2015 Oct;47(10):1194-1199; epub 2015-09-07; PMID:26343386; DOI:10.1038/ng.3382). PubMed XML ErratumIn check: 0 CommentsCorrections / no ErratumIn on PMID:26343386. Results (Fig. 2B-C): discovery cohort n=20 (WGS 13x + WES 89x) plus validation cohort n=42 (293-gene targeted panel 216x); Fig. 2C reports NF1 Percent Mutation 52%, FDR 0.00, with high fraction of truncating (frameshift/nonsense/splice-site) mutations and elevated normalized mutant allele frequencies including LOH. | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:4763 (NF1, HGNC:7765, biolink:Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0044785 (desmoplastic melanoma, biolink:Disease); bel_notation: null. Additional related_node (HAS_OBJECT): HP:0002861 (Melanoma; closest HPO phenotype term since HPO lacks desmoplastic melanoma, satisfying genetic_association required_related_node_labels). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs to MONDO:0044785; UBERON has no tumor terms); assay_id left null (composite multi-method assay: WES + targeted NGS, no single OBI term); evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-17): 0 direct edges between NCBIGene:4763 and MONDO:0044785 (parent disease MONDO:0005105 melanoma / HP:0002861 has 13 biolink:gene_associated_with_condition + 2 biolink:related_to edges with NCBIGene:4763). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, ECO loaded 2026-12-16); HGNC REST API (accessed 2026-12-17); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-17); RTX-KG2c PloverDB checked 2026-12-17."
 }
