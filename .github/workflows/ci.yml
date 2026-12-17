@@ -6,8 +6,77 @@ on:
   workflow_dispatch:
 
 jobs:
+  changes:
+    name: Detect changed paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      claims_any: ${{ steps.filter.outputs.claims_any }}
+      claims_accepted: ${{ steps.filter.outputs.claims_accepted }}
+      code_or_specs: ${{ steps.filter.outputs.code_or_specs }}
+      graph_or_seeds: ${{ steps.filter.outputs.graph_or_seeds }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Classify changed paths
+        id: filter
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          claims_any=false
+          claims_accepted=false
+          code_or_specs=false
+          graph_or_seeds=false
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || \
+             [ -z "$BEFORE" ] || \
+             [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || \
+             ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            claims_any=true
+            claims_accepted=true
+            code_or_specs=true
+            graph_or_seeds=true
+          else
+            while IFS= read -r f; do
+              [ -z "$f" ] && continue
+              case "$f" in
+                claims/*) claims_any=true ;;
+              esac
+              case "$f" in
+                claims/accepted/*) claims_accepted=true ;;
+              esac
+              case "$f" in
+                scripts/*|tests/*|scientific-governance/*|pyproject.toml|uv.lock|.github/workflows/ci.yml|claims/schema.json)
+                  code_or_specs=true
+                  ;;
+              esac
+              case "$f" in
+                knowledge_graph/*|knowledge-graph/*|scripts/build_graph.py|.neo4j-version|scientific-governance/required-graph-assertions/*)
+                  graph_or_seeds=true
+                  ;;
+              esac
+            done < <(git diff --name-only "$BEFORE" "$AFTER")
+          fi
+
+          echo "claims_any=$claims_any" >> "$GITHUB_OUTPUT"
+          echo "claims_accepted=$claims_accepted" >> "$GITHUB_OUTPUT"
+          echo "code_or_specs=$code_or_specs" >> "$GITHUB_OUTPUT"
+          echo "graph_or_seeds=$graph_or_seeds" >> "$GITHUB_OUTPUT"
+          echo "Changed flags: claims_any=$claims_any claims_accepted=$claims_accepted code_or_specs=$code_or_specs graph_or_seeds=$graph_or_seeds"
+
   validate:
     name: Validate claims & schema
+    needs: changes
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      needs.changes.outputs.claims_any == 'true' ||
+      needs.changes.outputs.code_or_specs == 'true' ||
+      needs.changes.outputs.graph_or_seeds == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     concurrency:
@@ -28,9 +97,15 @@ jobs:
         run: uv run python scripts/check_claim_folders.py
 
       - name: Infrastructure unit tests
+        if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.code_or_specs == 'true'
         run: uv run --extra dev pytest tests/code -q
 
       - name: LadybugDB & MCP Oracle unit tests + full-corpus build check
+        if: >-
+          github.event_name == 'workflow_dispatch' ||
+          needs.changes.outputs.claims_accepted == 'true' ||
+          needs.changes.outputs.code_or_specs == 'true' ||
+          needs.changes.outputs.graph_or_seeds == 'true'
         run: |
           uv run --extra dev --extra ladybug --extra mcp pytest tests/code/test_build_ladybug.py tests/code/test_mcp_oracle.py -q
           uv run --extra ladybug python scripts/build_ladybug.py --output /tmp/nf1_ci.lbug --no-validate
@@ -38,12 +113,18 @@ jobs:
           rm -f /tmp/nf1_ci.lbug /tmp/nf1_ci.lbug.*
 
       - name: Validate pending claims
+        if: >-
+          github.event_name == 'workflow_dispatch' ||
+          needs.changes.outputs.claims_any == 'true' ||
+          needs.changes.outputs.code_or_specs == 'true'
         run: uv run python scientific-governance/claim-validation-harness/claim_validator.py
 
       - name: Validator unit tests
+        if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.code_or_specs == 'true'
         run: uv run --extra dev pytest scientific-governance -q
 
       - name: Check claim table format
+        if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.code_or_specs == 'true'
         run: |
           uv run python - << 'EOF'
           import csv, sys
@@ -64,6 +145,7 @@ jobs:
           EOF
 
       - name: Validate YAML specs (trusted TCB)
+        if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.code_or_specs == 'true'
         run: |
           uv run python - << 'EOF'
           import yaml, sys
@@ -81,6 +163,7 @@ jobs:
           EOF
 
       - name: Validate claims JSON schema
+        if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.code_or_specs == 'true'
         run: |
           uv run python - << 'EOF'
           import json, jsonschema, sys
@@ -102,6 +185,8 @@ jobs:
 
   graph-health:
     name: Graph assertions
+    needs: changes
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.graph_or_seeds == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
