@@ -8,7 +8,38 @@
   "source_date": "2010-07-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:38940",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +68,8 @@
   "cell_line": "S462",
   "assay": "CellTiter 96 AQueous One Solution Cell Proliferation Assay",
   "source_quote": "Cell lines ST88-14 and S462 showed highest sensitivity to the drug. The dose that inhibited cell proliferation by 50% (IC50) was 0.5µM for these cell lines.",
-  "notes": "Full text from PMC2912277 XML. Results & Fig. 3A-B (4-day treatment across 0.1-10 uM sunitinib, triplicates repeated >=3 times). Discussion notes 10 uM imatinib was previously needed for 50% inhibition in S462 versus 0.5 uM sunitinib."
+  "notes": "Full text from PMC2912277 XML. Results & Fig. 3A-B (4-day treatment across 0.1-10 uM sunitinib, triplicates repeated >=3 times). Discussion notes 10 uM imatinib was previously needed for 50% inhibition in S462 versus 0.5 uM sunitinib. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — in vitro sunitinib proliferation IC50=0.5 uM in S462 cells; BENEFICIAL_IN_MODELS_OF is reserved for in vivo efficacy per C0399/C0559 precedent, and GO:0008283 cell population proliferation is a BiologicalProcess outside INHIBITS range [Protein, Pathway]). Entities: CHEBI:38940 (sunitinib), GO:0008283 (cell population proliferation), CVCL_1Y70 (S462), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), NCBIGene:4763 (NF1). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_1Y70 (S462), assay_id=OBI:0000891 (cell proliferation assay); ECO:0000178 verified. RTX-KG2c: 0 edges for CHEBI:38940 -> MONDO:0017827 or GO:0008283. Sources (2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API, EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258, GO 2026-07-26), Cellosaurus API, NCBI Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_1Y70",
+  "assay_id": "OBI:0000891"
 }

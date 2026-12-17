@@ -8,7 +8,53 @@
   "source_date": "2010-07-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10721",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3791",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P35968",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_AX36",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y69",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +65,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +82,7 @@
   "organism": "human",
   "assay": "Western blot",
   "source_quote": "Levels of PDGFRα, c-Kit and VEGFR-2 were determined in 5 MPNST cell lines. Weak signals were detected for c-Kit (data not shown) and VEGFR-2 but did not correlate with amplification status of respective cell lines.",
-  "notes": "Full text from PMC2912277 XML. Panel of 5 MPNST lines (4 NF1-associated: S462, ST88-14, S805, NSF-1; 1 sporadic low-passage culture: 31002), so cell_line omitted per DESIGN.md A5."
+  "notes": "Full text from PMC2912277 XML. Panel of 5 MPNST lines (4 NF1-associated: S462, ST88-14, S805, NSF-1; 1 sporadic low-passage culture: 31002), so cell_line omitted per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — multi-protein null correlation across 5 MPNST cell lines for weak c-Kit and VEGFR-2 protein vs 4q12 amplification status). Entities: NCBIGene:3815 (KIT), UniProtKB:P10721 (c-Kit), NCBIGene:3791 (KDR), UniProtKB:P35968 (VEGFR-2), MONDO:0017827 (MPNST), CVCL_1Y70 (S462), CVCL_8916 (ST88-14), CVCL_AX36 (S805), CVCL_1Y69 (NFS-1, spelled NSF-1 in paper; low-passage culture 31002 has no Cellosaurus entry). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0000854 (western blot assay); cell_line_id omitted (5-line panel); ECO:0000181 verified. Sources (2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API, EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258, GO 2026-07-26), Cellosaurus API, NCBI Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000854"
 }
