@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7415",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P55072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008178",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0063",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "e808c8a5",
@@ -33,5 +69,8 @@
   "construct": "Myc-tagged VCP R155H (cotransfected with HA-tagged human NF1 LRD in Fig. 7A or singly transfected for endogenous NF1 in Fig. 7B)",
   "assay": "co-immunoprecipitation with anti-Myc or anti-neurofibromin antibody and immunoblotting",
   "source_quote": "Compared with WT VCP, both VCP R155H and R95G mutants, which occur most frequently in IBMPFD, interacted weakly with the cotransfected LRD fragment (Figure 7A) or endogenous full-length neurofibromin (Figure 7B), suggesting that IBMPFD mutations in the N-terminal region of VCP reduce the protein-protein interaction mediated through the C-terminal D1 and D2 regions of VCP.",
-  "notes": "Full text read from PMC3225986 HTML and Figure 7A-B. Erratum check: no ErratumIn on PMID:22105171. Figure 7B blot quantification relative to WT lane: alpha-NF1=0.61, alpha-Myc=0.33 for R155H. Split by VCP mutant (R95G vs R155H) per DESIGN.md A5."
+  "notes": "Full text read from PMC3225986 HTML and Figure 7A-B. Erratum check: no ErratumIn on PMID:22105171. Figure 7B blot quantification relative to WT lane: alpha-NF1=0.61, alpha-Myc=0.33 for R155H. Split by VCP mutant (R95G vs R155H) per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — mutant VCP [R155H] attenuated co-IP interaction with neurofibromin LRD and endogenous neurofibromin; no Protein->Protein physical interaction predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): NCBIGene:4763 / UniProtKB:P21359 (human NF1), NCBIGene:7415 / UniProtKB:P55072 (human VCP; mouse BC043053 NCBIGene:269523 / UniProtKB:Q01853 is 100% aa identical), MONDO:0008178 (inclusion body myopathy with Paget disease of bone and frontotemporal dementia type 1), CellLine CVCL_0063 (HEK293T). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0063 (HEK293T), assay_id=OBI:0000288 (protein-protein interaction detection assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 edges for NCBIGene:4763 <-> NCBIGene:7415; HIT for NCBIGene:7415 -> MONDO:0008178 (biolink:causes [infores:uniprot], gene_associated_with_condition [infores:diseases, disgenet]). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, HP 2026-12-09, MP 2026-12-03, MONDO 2026-12-01, ChEBI 258, GO 2026-07-26; loaded 2026-12-16); HGNC REST API, UniProtKB Swiss-Prot, NCBI Gene & Taxonomy, Cellosaurus & Alliance of Genome Resources (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0063",
+  "assay_id": "OBI:0000288"
 }

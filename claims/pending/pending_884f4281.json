@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:269523",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q01853",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:24592",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P97526",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0020508",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0060998",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "884f4281",
@@ -34,5 +70,9 @@
   "construct": "Myc-tagged VCP D1D2",
   "assay": "immunofluorescence confocal microscopy and spine morphometry (12 to 18 DIV)",
   "source_quote": "Compared with the vector control, the presence of the D1D2 fragment reduced the density of dendritic spines (Figure 4, B–D; KS test in Figure 4C, P = 0.013; t test in Figure 4D, P = 0.0014).",
-  "notes": "Full text read from PMC3225986 HTML. Erratum check: no ErratumIn on PMID:22105171. Results ('VCP regulates the spine density in cultured hippocampal neurons') and Figure 4B-D (>22 neurons and 86 dendrites per group). Note Figure 4 caption contains a minor typo 'DID2'."
+  "notes": "Full text read from PMC3225986 HTML. Erratum check: no ErratumIn on PMID:22105171. Results ('VCP regulates the spine density in cultured hippocampal neurons') and Figure 4B-D (>22 neurons and 86 dendrites per group). Note Figure 4 caption contains a minor typo 'DID2'. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — dominant-negative overexpression of VCP D1D2 fragment in cultured rat hippocampal neurons reducing dendritic spine density; no Biolink predicate fits fragment overexpression). Entities (HAS_OBJECT): NCBIGene:269523 / UniProtKB:Q01853 (mouse Vcp construct BC043053; 100% aa identical to human NCBIGene:7415 / UniProtKB:P55072; rat ortholog NCBIGene:116643 / UniProtKB:P46462), NCBIGene:24592 / UniProtKB:P97526 (endogenous rat Nf1), MP:0020508 (decreased dendritic spine density), GO:0060998 (regulation of dendritic spine development). Context: organism_id=NCBITaxon:10116 (Rattus norvegicus), cell_type_id=CL:0002608 (hippocampal neuron), tissue_id=UBERON:0002421 (hippocampal formation), assay_id=OBI:0003857 (confocal fluorescence microscopy assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 edges for VCP or NF1 <-> MP:0020508 / GO:0060998. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, HP 2026-12-09, MP 2026-12-03, MONDO 2026-12-01, ChEBI 258, GO 2026-07-26; loaded 2026-12-16); HGNC REST API, UniProtKB Swiss-Prot, NCBI Gene & Taxonomy, Cellosaurus & Alliance of Genome Resources (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10116",
+  "cell_type_id": "CL:0002608",
+  "tissue_id": "UBERON:0002421",
+  "assay_id": "OBI:0003857"
 }

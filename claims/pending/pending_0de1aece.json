@@ -8,9 +8,31 @@
   "source_date": "2011-11-21",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "0de1aece",
@@ -32,5 +59,8 @@
   "tissue": "peripheral blood",
   "assay": "Sanger sequencing of NF1 exons 27a-31 and familial segregation/control (>300 participants) screening",
   "source_quote": "Mutation screening of 250 Taiwanese NF1 patients fulfilling NIH diagnostic criteria led to the identification of 18 mutations in the LRD region (Table 1), of which only 3 have been identified in previous studies (54–56). Examination of the familial segregation and screening of the control group (>300 Taiwanese participants) suggested that these mutations are pathogenic.",
-  "notes": "Full text read from PMC3225986 HTML and Table 1 image (JCI45677.t1.jpg). Erratum check: no ErratumIn on PMID:22105171. INTERNAL DISCREPANCY FLAGS FOR ARCHIE: (1) Results, Discussion, and Table 1 footnote A report screening 250 Taiwanese NF1 patients, whereas Methods ('Mutation analysis of the NF1 gene') states 'Two hundred and forty-six Taiwanese patients with NF1 were recruited'; (2) Table 1 footnote A classifies the 18 variants as '5 frameshift, 9 missense, 1 deletion, and 3 aberrant splicing mutations' (grouping 6 nonsense substitutions with 3 non-truncating missense mutations), whereas Results explicitly distinguishes 14 truncating mutations (5 frameshift, 6 nonsense, 3 splicing; 77.8%), 3 missense (p.A1655T, p.T1787M, p.C1909R), and 1 deletion (p.Y1587del, c.4759_4761delTAT); (3) Table 1 DNA no. 87 prints 'p.C1909' (missing trailing 'R') for c.5725T->C, whereas Results and Fig. 5 print p.C1909R."
+  "notes": "Full text read from PMC3225986 HTML and Table 1 image (JCI45677.t1.jpg). Erratum check: no ErratumIn on PMID:22105171. INTERNAL DISCREPANCY FLAGS FOR ARCHIE: (1) Results, Discussion, and Table 1 footnote A report screening 250 Taiwanese NF1 patients, whereas Methods ('Mutation analysis of the NF1 gene') states 'Two hundred and forty-six Taiwanese patients with NF1 were recruited'; (2) Table 1 footnote A classifies the 18 variants as '5 frameshift, 9 missense, 1 deletion, and 3 aberrant splicing mutations' (grouping 6 nonsense substitutions with 3 non-truncating missense mutations), whereas Results explicitly distinguishes 14 truncating mutations (5 frameshift, 6 nonsense, 3 splicing; 77.8%), 3 missense (p.A1655T, p.T1787M, p.C1909R), and 1 deletion (p.Y1587del, c.4759_4761delTAT); (3) Table 1 DNA no. 87 prints 'p.C1909' (missing trailing 'R') for c.5725T->C, whereas Results and Fig. 5 print p.C1909R. | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0018975 (neurofibromatosis type 1); additional HAS_OBJECT: UniProtKB:P21359 (NF1_HUMAN, for LRD domain referenced in text). No single HPO phenotype named in claim_text (matches C11234/C11238 NF1 cohort precedent). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: 0 direct edges for NCBIGene:4763 <-> MONDO:0018975 (MONDO:0018975 maps via close_match to DOID:0111253 which connects to NCBIGene:4763 [infores:omim]; NCBIGene:4763 -> MONDO:0016755 has infores:ncit/diseases/disgenet). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, HP 2026-12-09, MP 2026-12-03, MONDO 2026-12-01, ChEBI 258, GO 2026-07-26; loaded 2026-12-16); HGNC REST API, UniProtKB Swiss-Prot, NCBI Gene & Taxonomy, Cellosaurus & Alliance of Genome Resources (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178",
+  "assay_id": "OBI:0000626"
 }
