@@ -238,6 +238,13 @@ Gregory dispatches review of every PR.
 
 `scripts/mcp_oracle.py` exposes the compiled NF1 knowledge graph as a read-only **Model Context Protocol (MCP)** server so any MCP client (Claude Desktop, Antigravity, Cursor, or Hermes) can ask natural-language NF1 questions backed by exact `claim_id`s, PMIDs, evidence grades, and verbatim `source_quote`s. By default it queries a local single-file LadybugDB `.lbug` database (zero daemon or passwords); pass `--backend neo4j` (with `NEO4J_URI` and `NEO4J_PASSWORD` set) to query Neo4j read-only instead.
 
+### 0. Clone the repository (requires [uv](https://docs.astral.sh/uv/) & Python 3.11+)
+
+```bash
+git clone https://github.com/gwaybio/nf1-swarm.git
+cd nf1-swarm
+```
+
 ### 1. Build the local `.lbug` graph (prerequisite)
 
 ```bash
