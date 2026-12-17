@@ -13,6 +13,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -21,7 +26,43 @@
   "evidence_type": "ECO:0000180",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007039",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P34810",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UMLS:C0162681",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P11836",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +72,6 @@
   "claim_text": "By comparing immunohistochemistry with matched H&E slides in NF1- and NF2-associated tumors, neoplastic tumor cells do not aberrantly express the inflammatory cell markers CD68, CD3, CD8, or CD20.",
   "source_quote": "Comparing immunohistochemical and H&E slides, tumor cells did not aberrantly express any of the inflammatory markers.",
   "assay": "immunohistochemistry (CD68, CD3, CD8, and CD20) matched with H&E",
-  "notes": "Full text from PMC5930071 XML; PubMed XML erratum check: no ErratumIn on PMID:29427150. Results > Tumor-infiltration Lymphocytes and Macrophages."
+  "notes": "Full text from PMC5930071 XML; PubMed XML erratum check: no ErratumIn on PMID:29427150. Results > Tumor-infiltration Lymphocytes and Macrophages. | Grounded by Otto on 2026-12-17 (claim-only: semantic_triple=null — negative IHC specificity control showing neoplastic NF1/NF2 tumor cells do not aberrantly express CD68, CD3, CD8, or CD20; multi-marker negative finding with no Biolink predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0007039 (NF2-related schwannomatosis), HP:0002664 (Neoplasm), UniProtKB:P34810 (CD68; NCBIGene:968, HGNC:1693), UMLS:C0162681 (Receptor-CD3 Complex, Antigen, T-Cell), UniProtKB:P01732 (CD8A; NCBIGene:925, HGNC:1706), UniProtKB:P11836 (CD20 / MS4A1; NCBIGene:931, HGNC:7315). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (composite IHC [OBI:0001986] matched with H&E histology has no single OBI term). RTX-KG2c check: 0 edges for these proteins <-> MONDO:0018975 or MONDO:0007039. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); HGNC REST API (accessed 2026-12-17); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606"
 }

@@ -13,6 +13,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -21,7 +26,43 @@
   "evidence_type": "ECO:0000180",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P34810",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UMLS:C0162681",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P11836",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +72,7 @@
   "claim_text": "In NF1-associated cutaneous neurofibromas (n = 10) evaluated by immunohistochemistry (Table 2), CD68+ macrophages are present in 10/10 (100%), CD8+ cytotoxic T cells in 10/10 (100%; column header prints n = 11), and CD3+ T cells in 9/10 (90%), while CD20+ B cells are negative in 9/10 (90%).",
   "source_quote": "CD68+ TIL (n=5) | CD3+ TIL (n=5) | CD8+ TIL (n=5) | CD20+ TIL (n=5) | CD68+ TIL (n=10) | CD3+ TIL (n=10) | CD8+ TIL (n=11) | CD20+ TIL (n=10)\nDensity | | | | | | | |\nNegative | 0/5 | 0/5 | 0/5 | 4/5 | 0/10 | 1/10 | 0/10 | 9/10\nSparse | 0/5 | 0/5 | 0/5 | 1/5 | 2/10 | 0/10 | 1/10 | 1/10\nFocal | 0.5* /5 | 0/5 | 0.5/5 | 0/5 | 0.5* /10 | 0/10 | 2* /10 | 1/10\nPatchy | 1/5 | 3/5 | 2/5 | 0/5 | 2/10 | 5/10 | 5.5/10 | 0/10\nDiffuse | 3.5* /5 | 2/5 | 2.5/5 | 0/5 | 5.5* /10 | 4/10 | 1.5* /10 | 0/10",
   "assay": "immunohistochemistry (CD68, CD3, CD8, and CD20)",
-  "notes": "Full text from PMC5930071 XML; PubMed XML erratum check: no ErratumIn on PMID:29427150. Table 2 NF1 Cutaneous Neurofibroma (n = 10; Table 1 lists 10 cutaneous neurofibromas). Table 2 contains minor source print/arithmetic quirks: CD8+ TIL column header reads n=11 while all row denominators are /10; CD3+ intensity sums to 10/10 (6/10 mild, 4/10 moderate, 0/1 strong) despite 1/10 negative; CD68+ intensity lists 7.5/10 mild and 1.5/10 moderate; CD20+ lists 9/10 negative alongside 1/10 sparse and 1/10 focal (2/10 mild intensity). Split from plexiform neurofibroma per DESIGN.md A5."
+  "notes": "Full text from PMC5930071 XML; PubMed XML erratum check: no ErratumIn on PMID:29427150. Table 2 NF1 Cutaneous Neurofibroma (n = 10; Table 1 lists 10 cutaneous neurofibromas). Table 2 contains minor source print/arithmetic quirks: CD8+ TIL column header reads n=11 while all row denominators are /10; CD3+ intensity sums to 10/10 (6/10 mild, 4/10 moderate, 0/1 strong) despite 1/10 negative; CD68+ intensity lists 7.5/10 mild and 1.5/10 moderate; CD20+ lists 9/10 negative alongside 1/10 sparse and 1/10 focal (2/10 mild intensity). Split from plexiform neurofibroma per DESIGN.md A5. | Grounded by Otto on 2026-12-17 (claim-only: semantic_triple=null — multi-marker Table 2 immune infiltrate frequency breakdown in NF1 cutaneous neurofibromas [CD68+ 10/10, CD8+ 10/10, CD3+ 9/10, CD20+ negative 9/10]; no Biolink predicate in edge_constraints.yaml fits). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term), HP:0001067 (Neurofibroma; no separate cutaneous-specific HPO term), UniProtKB:P34810 (CD68; NCBIGene:968, HGNC:1693), UniProtKB:P01732 (CD8A; NCBIGene:925, HGNC:1706), UMLS:C0162681 (Receptor-CD3 Complex, Antigen, T-Cell), UniProtKB:P11836 (CD20 / MS4A1; NCBIGene:931, HGNC:7315). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2c check: UniProtKB:P34810 <-> MONDO:0016755 has 1 edge (biolink:gene_associated_with_condition, 2 sources, PMIDs 14984576, 27504442, 23484583); 0 edges for UniProtKB:P01732, UMLS:C0162681, or UniProtKB:P11836 <-> MONDO:0016755. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); HGNC REST API (accessed 2026-12-17); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }

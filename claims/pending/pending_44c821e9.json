@@ -13,6 +13,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -21,7 +26,33 @@
   "evidence_type": "ECO:0000180",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007039",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9NZQ7",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +62,7 @@
   "claim_text": "Across 34 NF1- and NF2-associated tumors stained on non-immediately adjacent tissue sections, PD-L1-positive tumors using clone E1L3N (printed as 1EL3N; 23 positive, 11 negative) show higher CD8+ T-cell infiltration than PD-L1-negative tumors, although the Table 3 chi-square test is not statistically significant (chi-square = 5.2045, p = 0.17).",
   "source_quote": "Although for technical reasons, (i.e. re-cutting of tissue blocks), immunostains for CD8 and PD-L1 clone 1EL3N were not performed on immediately adjacent tissue sections, we still found higher levels of CD8+ cell infiltration in PD-L1 positive tumors compared to PD-L1 negative tumors (Table 3).",
   "assay": "immunohistochemistry (PD-L1 clone E1L3N and CD8 on non-immediately adjacent tissue sections)",
-  "notes": "Full text from PMC5930071 XML; PubMed XML erratum check: no ErratumIn on PMID:29427150. Results > Association of Tissue-Based Markers & Table 3 (n = 34 tumors: 23 1EL3N+ vs 11 1EL3N-; chi-square = 5.2045, p = 0.17, not significant at p < 0.05). Clone E1L3N is printed as '1EL3N' in this Results paragraph and Table 3. Split from clone SP142 per DESIGN.md A5."
+  "notes": "Full text from PMC5930071 XML; PubMed XML erratum check: no ErratumIn on PMID:29427150. Results > Association of Tissue-Based Markers & Table 3 (n = 34 tumors: 23 1EL3N+ vs 11 1EL3N-; chi-square = 5.2045, p = 0.17, not significant at p < 0.05). Clone E1L3N is printed as '1EL3N' in this Results paragraph and Table 3. Split from clone SP142 per DESIGN.md A5. | Grounded by Otto on 2026-12-17 (claim-only: semantic_triple=null — non-significant statistical IHC association between tumor PD-L1 [E1L3N/1EL3N] positivity and CD8+ T-cell infiltration on non-adjacent sections [chi-square=5.2045, p=0.17]; null statistical finding per DESIGN.md A7 with no Protein-to-Protein statistical correlation predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0007039 (NF2-related schwannomatosis), HP:0002664 (Neoplasm), UniProtKB:Q9NZQ7 (PD-L1 / CD274; NCBIGene:29126, HGNC:17635), UniProtKB:P01732 (CD8A; NCBIGene:925, HGNC:1706). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2c check: 0 edges for UniProtKB:Q9NZQ7 <-> UniProtKB:P01732. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); HGNC REST API (accessed 2026-12-17); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }

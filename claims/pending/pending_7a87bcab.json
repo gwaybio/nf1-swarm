@@ -13,6 +13,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -21,7 +26,28 @@
   "evidence_type": "ECO:0000180",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9NZQ7",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +57,7 @@
   "claim_text": "In archival FFPE NF1-associated plexiform neurofibromas (n = 6), immunohistochemistry detects positive tumor cell membranous PD-L1 expression (>5% stained tumor cells) in 6/6 (100%) using clone SP142 and 5/6 (83%) using clone E1L3N.",
   "source_quote": "Positive expression for PD-L1 was defined as membranous staining in greater than 5% of tumor cells. Positive PD-L1 expression expression using two clones (SP142 and E1L3N, respectively) was observed in 6/6 (100%) and 5/6 (83%) of NF1 plexiform neurofibromas, 8/10 (80%) and 6/10 (60%) of NF1 dermal neurofibromas, 7/10 (70%) and 10/10 (100%) of NF2 schwannomas, and 4/10 (40%) and 2/10 (20%) of NF2 meningiomas.",
   "assay": "immunohistochemistry (PD-L1 clones SP142 and E1L3N)",
-  "notes": "Full text from PMC5930071 XML; PubMed XML erratum check: no ErratumIn on PMID:29427150. Results > PD-L1 Expression (n = 6 NF1 plexiform neurofibromas from untreated patients). Verbatim typo 'expression expression' preserved in source_quote. Split from dermal neurofibromas per DESIGN.md A5."
+  "notes": "Full text from PMC5930071 XML; PubMed XML erratum check: no ErratumIn on PMID:29427150. Results > PD-L1 Expression (n = 6 NF1 plexiform neurofibromas from untreated patients). Verbatim typo 'expression expression' preserved in source_quote. Split from dermal neurofibromas per DESIGN.md A5. | Grounded by Otto on 2026-12-17 (claim-only: semantic_triple=null — observational IHC tumor-cell membranous PD-L1 expression prevalence in NF1 plexiform neurofibromas [6/6 SP142, 5/6 E1L3N]; no Biolink predicate in edge_constraints.yaml encodes tumor-cell protein expression frequency). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma), UniProtKB:Q9NZQ7 (PD-L1 / CD274; NCBIGene:29126, HGNC:17635). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2c check: 0 edges for UniProtKB:Q9NZQ7 <-> MONDO:0003304 or MONDO:0018975. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); HGNC REST API (accessed 2026-12-17); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }
