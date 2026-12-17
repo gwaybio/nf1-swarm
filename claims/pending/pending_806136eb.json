@@ -17,20 +17,60 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "source_quote": "Rabl6 KO mice displayed increased p27 and Myc protein expression in both Nf1 + Cdkn2a (NC) and Nf1 + p53 (NP) tumors.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Rab-like protein 6 (Mus musculus)",
+    "subject_id": "UniProtKB:Q5U3K5",
+    "predicate": "INHIBITS",
+    "object": "Cyclin-dependent kinase inhibitor 1B (Mus musculus)",
+    "object_id": "UniProtKB:P46414"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q5U3K5",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46414",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "mouse",
-  "notes": "Full text read (PMC9092646; Neurooncol Adv 2022;4(1):vdac047; Epub 2022-04-09; no ErratumIn in PubMed XML). Split from Nf1 + Cdkn2a (NC) model for single-context compliance.",
+  "notes": "Full text read (PMC9092646; Neurooncol Adv 2022;4(1):vdac047; Epub 2022-04-09; no ErratumIn in PubMed XML). Split from Nf1 + Cdkn2a (NC) model for single-context compliance. | Grounded by Otto (2026-12-16): UniProtKB:Q5U3K5 (RABL6_MOUSE; NCBIGene:227624) INHIBITS UniProtKB:P46414 (CDN1B_MOUSE / p27; NCBIGene:12576) based on increased p27 protein expression upon Rabl6 knockout in terminal Nf1+Trp53 MPNSTs. Context: NCBITaxon:10090 (Mus musculus), UBERON:0001322 (sciatic nerve), OBI:0000854 (western blot assay); genotype_id left null. RTX-KG2c: 0 edges for UniProtKB:Q5U3K5 -> UniProtKB:P46414 (and 0 for human NCBIGene:55684 -> NCBIGene:1027). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-12-16, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-16, CL 2026-11-13); UniProtKB REST (accessed 2026-12-16); NCBI Taxonomy (via identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
   "tissue": "sciatic nerve",
   "genotype": "Rabl6-/- C57BL/6N with sciatic nerve CRISPR-Cas9 Nf1 + Trp53",
-  "assay": "western blot and ImageJ densitometry of terminal tumor lysates (Fig 4A-B)"
+  "assay": "western blot and ImageJ densitometry of terminal tumor lysates (Fig 4A-B)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001322",
+  "assay_id": "OBI:0000854"
 }

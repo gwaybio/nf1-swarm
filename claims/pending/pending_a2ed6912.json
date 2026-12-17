@@ -17,6 +17,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -24,13 +29,36 @@
   "source_quote": "Loss of RABL6A did not affect tumor initiation in either NC or NP mice.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:227624",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "mouse",
-  "notes": "Full text read (PMC9092646; Neurooncol Adv 2022;4(1):vdac047; Epub 2022-04-09; no ErratumIn in PubMed XML). Negative result; split from Nf1 + Cdkn2a (NC) model for single-context compliance.",
+  "notes": "Full text read (PMC9092646; Neurooncol Adv 2022;4(1):vdac047; Epub 2022-04-09; no ErratumIn in PubMed XML). Negative result; split from Nf1 + Cdkn2a (NC) model for single-context compliance. | Grounded by Otto (2026-12-16, claim-only: semantic_triple=null \u2014 null finding specifically on time to detectable MPNST initiation in Nf1+Trp53 mice; left claim-only rather than negative GENE_ASSOCIATED_WITH_CONDITION to avoid false contradiction with Rabl6 progression/survival claims). Entities: NCBIGene:227624 (mouse Rabl6), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: NCBITaxon:10090 (Mus musculus), UBERON:0001322 (sciatic nerve); genotype_id and assay_id left null. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-12-16, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-16, CL 2026-11-13); UniProtKB REST (accessed 2026-12-16); NCBI Taxonomy (via identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
   "tissue": "sciatic nerve",
   "genotype": "Rabl6-/- C57BL/6N with sciatic nerve CRISPR-Cas9 Nf1 + Trp53",
-  "assay": "de novo sciatic nerve MPNST tumor initiation caliper measurement (Fig 2B, 2C)"
+  "assay": "de novo sciatic nerve MPNST tumor initiation caliper measurement (Fig 2B, 2C)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001322"
 }

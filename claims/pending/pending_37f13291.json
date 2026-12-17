@@ -17,20 +17,54 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "source_quote": "The decreased rate of tumor progression in Rabl6 deficient mice was associated with a moderate but reproducible extension in survival in both NC and NP animals (Figure 1D). Specifically, median survival after tumor detection was increased to 26.2 and 23.6 days, respectively, in NC and NP mice relative to 19.6 and 17.9 days in matched wildtype controls (Figure 1D).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Rabl6 (Mus musculus)",
+    "subject_id": "NCBIGene:227624",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:227624",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12578",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "mouse",
-  "notes": "Full text read (PMC9092646; Neurooncol Adv 2022;4(1):vdac047; Epub 2022-04-09; no ErratumIn in PubMed XML). Split from Nf1 + Trp53 (NP) model for single-context compliance.",
+  "notes": "Full text read (PMC9092646; Neurooncol Adv 2022;4(1):vdac047; Epub 2022-04-09; no ErratumIn in PubMed XML). Split from Nf1 + Trp53 (NP) model for single-context compliance. | Grounded by Otto (2026-12-16): NCBIGene:227624 (mouse Rabl6; human ortholog NCBIGene:55684) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (malignant peripheral nerve sheath tumor) in the Nf1 (NCBIGene:18015) + Cdkn2a (NCBIGene:12578) CRISPR-Cas9 mouse model. Context: NCBITaxon:10090 (Mus musculus), UBERON:0001322 (sciatic nerve); genotype_id and assay_id left null (compound CRISPR genotype; composite caliper + survival assay). RTX-KG2c: 0 edges for NCBIGene:227624 -> MONDO:0017827 (and 0 for human NCBIGene:55684 -> MONDO:0017827). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-12-16, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-16, CL 2026-11-13); UniProtKB REST (accessed 2026-12-16); NCBI Taxonomy (via identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB checked 2026-12-16.",
   "tissue": "sciatic nerve",
   "genotype": "Rabl6-/- C57BL/6N with sciatic nerve CRISPR-Cas9 Nf1 + Cdkn2a",
-  "assay": "de novo sciatic nerve MPNST tumor volume caliper measurement and survival assay (Fig 1B-D)"
+  "assay": "de novo sciatic nerve MPNST tumor volume caliper measurement and survival assay (Fig 1B-D)",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001322"
 }
