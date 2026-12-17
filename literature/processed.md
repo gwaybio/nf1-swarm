@@ -568,3 +568,4 @@
 | Balestri et al. (1994) J Neurol Neurosurg Psychiatry | 7798976 | 5 | 2026-12-16 | a23de8cf, cf626381, b5fe49ba, 517710f8, 2cf0f6fe |
 | Kim H, Yoon HM, Kim EK et al. (2024) | 38975694 | 14 | 2026-12-16 | fbd11ec9, 06c35ad9, 355966ab, 4a65ef7f, 0acd0552, ffde499f, f42a3f8c, c0aa5cf9, 12ce666c, 46279e18, d3f1e10d, e827ba09, 65fe1501, 0e44325a |
 | Pacot L, Blok M, Vidaud D et al. (2025) J Med Genet | 40759488 | 17 | 2026-12-16 | c90a4560, d7b35116, 97f78478, 815e89b2, bcf051db, 526447d3, ea2e47a9, cbed9f5b, 222cd05d, 0b9effd0, 1f0a1436, 30b3379d, 5d3a7269, 02efe076, 894f2e84, cc53cfd3, 79fdb96b |
+| Riva M et al. (2022) Genes Chromosomes Cancer | 34427956 | 14 | 2026-12-16 | 4559d842, 03dfda36, 9fa9c2b0, 5330d9fc, 3b0cd788, 71bafe49, 74ca21f9, c9e466da, 053e66c2, 94ede009, 6cd29da4, 5ac95692, 89016262, 1476f928 |
