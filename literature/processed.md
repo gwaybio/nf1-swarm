@@ -628,3 +628,4 @@
 | Cirenajwis H et al. (2017) Mol Oncol | 28267273 | 18 | 2026-12-16 | pending_b8fcb20e, pending_e2729924, pending_02dc3a7d, pending_bdf4946d, pending_3c7a2b16, pending_00bade8b, pending_93364dae, pending_6980186b, pending_8b84c99e, pending_7a025537, pending_92f3ce4c, pending_f013683a, pending_44ea48a4, pending_f425ca3e, pending_dfd4e87d, pending_d9ca937a, pending_677a4292, pending_cd4937cf |
 | Eroglu et al. (2018) Nature | 29320474 | 11 | 2026-12-16 | cd2b2fdb, d2a70d60, b417c3a9, 73b385eb, 4eed4c54, bf9be992, 721fb8be, b214582b, ddc0f633, 3c5fe1ad, 2dad9d90 |
 | Nissan et al. (2014) Cancer Res | 24576830 | 19 | 2026-12-16 | 42b4c66d, 1babcc08, cfa2f724, 96d17132, 445aad39, fc3db1cb, e060d6e4, 96d7f564, d1a4dcce, f93f0e79, 430439df, 1773ef61, e699503d, d1fc50cf, 8cd01398, 9e9cd2b0, 13bdc4f0, e961aebb, fd5f193a |
+| Mukherjee-Clavin 2019 (Nat Biomed Eng — CMT1A congruent Schwann cell models; out of scope, no NF1 findings) | 30962586 | 0 | 2026-12-16 | 0 claims |
