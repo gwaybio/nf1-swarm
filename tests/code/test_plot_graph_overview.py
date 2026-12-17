@@ -47,11 +47,18 @@ def test_build_bio_network_and_layout_deterministic(mini_root: Path):
         assert float(pos1[k][1]) == pytest.approx(float(pos2[k][1]))
 
 
-def test_render_graph_overview_writes_valid_png(mini_root: Path, tmp_path: Path):
-    out = tmp_path / "graph_overview.png"
-    rc = PG.main(["--root", str(mini_root), "--output", str(out), "--dpi", "100"])
+def test_render_hairball_and_composition_write_valid_pngs(mini_root: Path, tmp_path: Path):
+    hb = tmp_path / "graph_hairball.png"
+    cp = tmp_path / "graph_composition.png"
+    rc = PG.main([
+        "--root", str(mini_root),
+        "--hairball-output", str(hb),
+        "--composition-output", str(cp),
+        "--dpi", "100",
+    ])
     assert rc == 0
-    assert out.exists()
-    data = out.read_bytes()
-    assert data[:8] == b"\x89PNG\r\n\x1a\n"
-    assert len(data) > 10_000
+    for out in (hb, cp):
+        assert out.exists()
+        data = out.read_bytes()
+        assert data[:8] == b"\x89PNG\r\n\x1a\n"
+        assert len(data) > 5_000

@@ -58,7 +58,7 @@ def test_build_stats_block_includes_unique_triples():
     assert "| 100 | 25 | 10 | 12 | 2026-12-13 UTC |" in block
 
 
-def test_build_stats_block_includes_second_graph_stats_table():
+def test_build_graph_stats_block_renders_standalone_table():
     gstats = {
         "total_nodes": 12446,
         "biological_entities": 3359,
@@ -66,9 +66,9 @@ def test_build_stats_block_includes_second_graph_stats_table():
         "typed_biological_edges": 526,
         "entity_links": 32832,
     }
-    block = us.build_stats_block(
-        accepted=8522, triples=511, pending=684, papers=595, updated="2026-12-17 UTC", graph_stats=gstats
-    )
+    block = us.build_graph_stats_block(gstats)
+    assert "<!-- GRAPH_STATS_START -->" in block
+    assert "<!-- GRAPH_STATS_END -->" in block
     assert "Total nodes" in block
     assert "Biological entities" in block
     assert "Typed biological edges" in block

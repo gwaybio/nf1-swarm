@@ -225,35 +225,40 @@ def build_stats_block(
     pending: int,
     papers: int,
     updated: str,
-    graph_stats: dict | None = None,
 ) -> str:
-    lines = [
+    return "\n".join([
         "<!-- STATS_START -->",
         "| 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |",
         "|:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|",
         f"| {accepted} | {triples} | {pending} | {papers} | {updated} |",
-    ]
-    if graph_stats is not None:
-        lines.extend([
-            "",
-            "| 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |",
-            "|:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|",
-            (
-                f"| {graph_stats['total_nodes']} "
-                f"| {graph_stats['biological_entities']} "
-                f"| {graph_stats['total_edges']} "
-                f"| {graph_stats['typed_biological_edges']} "
-                f"| {graph_stats['entity_links']} |"
-            ),
-        ])
-    lines.append("<!-- STATS_END -->")
-    return "\n".join(lines)
+        "<!-- STATS_END -->",
+    ])
+
+
+def build_graph_stats_block(graph_stats: dict) -> str:
+    return "\n".join([
+        "<!-- GRAPH_STATS_START -->",
+        "| 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |",
+        "|:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|",
+        (
+            f"| {graph_stats['total_nodes']} "
+            f"| {graph_stats['biological_entities']} "
+            f"| {graph_stats['total_edges']} "
+            f"| {graph_stats['typed_biological_edges']} "
+            f"| {graph_stats['entity_links']} |"
+        ),
+        "<!-- GRAPH_STATS_END -->",
+    ])
 
 
 def main() -> int:
     text = README.read_text()
     if "<!-- STATS_START -->" not in text or "<!-- STATS_END -->" not in text:
         print("ERROR: README.md missing <!-- STATS_START --> / <!-- STATS_END --> anchors",
+              file=sys.stderr)
+        return 1
+    if "<!-- GRAPH_STATS_START -->" not in text or "<!-- GRAPH_STATS_END -->" not in text:
+        print("ERROR: README.md missing <!-- GRAPH_STATS_START --> / <!-- GRAPH_STATS_END --> anchors",
               file=sys.stderr)
         return 1
 
@@ -268,11 +273,18 @@ def main() -> int:
     updated  = datetime.now(timezone.utc).strftime("%Y-%m-%d UTC")
     gstats   = compute_graph_stats(REPO_ROOT)
 
-    new_block = build_stats_block(accepted, triples, pending, papers, updated, graph_stats=gstats)
-    new_text  = re.sub(
+    new_stats_block = build_stats_block(accepted, triples, pending, papers, updated)
+    new_graph_block = build_graph_stats_block(gstats)
+    new_text = re.sub(
         r"<!-- STATS_START -->.*?<!-- STATS_END -->",
-        new_block,
+        new_stats_block,
         text,
+        flags=re.DOTALL,
+    )
+    new_text = re.sub(
+        r"<!-- GRAPH_STATS_START -->.*?<!-- GRAPH_STATS_END -->",
+        new_graph_block,
+        new_text,
         flags=re.DOTALL,
     )
 
