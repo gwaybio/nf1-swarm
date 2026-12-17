@@ -11,7 +11,8 @@ Invoke from Antigravity via `run_workflow`:
         Args={
             "max_papers": 3,              # smoke test: 3; unattended run: 100
             "concurrency": 3,             # parallel papers per wave (3-4 recommended)
-            "oa_only": True,              # only dispatch PMC/ready OA papers
+            "oa_only": True,              # only dispatch PMC/ready/local-PDF OA papers
+            "queue_oa_only": False,       # False -> open [DIRK] issues for both OA and paywalled cited primaries
             "primary_only": False,        # set True to skip review/guideline issues
             "auto_queue_cited": True,     # dedup & open [DIRK] issues for newly cited primaries
             "max_new_issues_per_paper": 20,
@@ -34,6 +35,7 @@ QUEUE_CLI = REPO / "scripts" / "claim_pipeline_queue.py"
 MAX_PAPERS = int(args.get("max_papers", 100))
 CONCURRENCY = max(1, int(args.get("concurrency", 3)))
 OA_ONLY = bool(args.get("oa_only", True))
+QUEUE_OA_ONLY = bool(args.get("queue_oa_only", False))
 PRIMARY_ONLY = bool(args.get("primary_only", False))
 AUTO_QUEUE_CITED = bool(args.get("auto_queue_cited", True))
 MAX_NEW_PER_PAPER = int(args.get("max_new_issues_per_paper", 20))
@@ -337,7 +339,7 @@ while len(all_results) < MAX_PAPERS:
                 "--max-new", str(MAX_NEW_PER_PAPER),
                 "--pmids", *r["cited_primary_pmids"],
             ]
-            if OA_ONLY:
+            if QUEUE_OA_ONLY:
                 q_args.append("--oa-only")
             try:
                 q_res = run_queue_cli(*q_args)
@@ -376,6 +378,7 @@ summary = {
         "max_papers": MAX_PAPERS,
         "concurrency": CONCURRENCY,
         "oa_only": OA_ONLY,
+        "queue_oa_only": QUEUE_OA_ONLY,
         "primary_only": PRIMARY_ONLY,
         "auto_queue_cited": AUTO_QUEUE_CITED,
         "max_new_issues_per_paper": MAX_NEW_PER_PAPER,
