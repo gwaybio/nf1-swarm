@@ -13,7 +13,18 @@
   "source_date": "2019-04-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,17 +35,24 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "source_quote": "It is the pathogenic variation p.E2586X, caused by a nucleotide change in heterozygosis affecting position 7756 (c.7756G > T) of exon 53 in the NF1 gene. This variant changes the 2586 codon of NF1 gene (that encodes for the glutamic acid aminoacid) into a termination codon, which shortens the protein (truncated protein) to 2585 aminoacids, in stead of the 2818 aminoacids that the normal protein has.",
-  "notes": "Full text read from PMC6449997 XML (BMC Pediatr 2019 Apr 5;19(1):92; DOI:10.1186/s12887-019-1463-1). PubMed XML erratum check on 2026-12-17: no ErratumIn or CommentsCorrections on PMID:30953504. Discussion (Par35) and Case presentation (Par26-Par27). Methods (Par26) describes peripheral blood DNA Sanger sequencing and writes '(GenBank Accession Number)' without specifying a RefSeq ID, so variant.reference_sequence is 'not stated' per DESIGN.md A5 (Discussion's 2818-aa normal protein length corresponds to isoform 1 / NM_000267 numbering). Par27 and Par35 report the variant as previously undescribed in international databases or scientific publications and predicted pathogenic by in silico algorithms; Par28 confirms de novo status. Paper typo 'in stead' preserved verbatim in source_quote. Strength 2 (case report, n=1).",
+  "notes": "Full text read from PMC6449997 XML (BMC Pediatr 2019 Apr 5;19(1):92; DOI:10.1186/s12887-019-1463-1). PubMed XML erratum check on 2026-12-17: no ErratumIn or CommentsCorrections on PMID:30953504. Discussion (Par35) and Case presentation (Par26-Par27). Methods (Par26) describes peripheral blood DNA Sanger sequencing and writes '(GenBank Accession Number)' without specifying a RefSeq ID, so variant.reference_sequence is 'not stated' per DESIGN.md A5 (Discussion's 2818-aa normal protein length corresponds to isoform 1 / NM_000267 numbering). Par27 and Par35 report the variant as previously undescribed in international databases or scientific publications and predicted pathogenic by in silico algorithms; Par28 confirms de novo status. Paper typo 'in stead' preserved verbatim in source_quote. Strength 2 (case report, n=1). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — variant-specific nonsense codon change c.7756G>T / p.E2586X truncating neurofibromin from 2818 to 2585 aa; variant lacks NC_ genomic HGVS for Mutation and no Biolink predicate in edge_constraints.yaml v2.2 expresses variant-level protein truncation). Entities (HAS_OBJECT): Gene NCBIGene:4763 (NF1, HGNC:7765), Protein UniProtKB:P21359 (neurofibromin; SRI NN normalizes to NCBIGene:4763, retained as UniProtKB Protein). Variant: scripts/variant_normalizer.py exited 1 (refused c.7756G>T because reference_sequence is 'not stated'; bare c. coordinate past c.4110 is ambiguous between NM_000267 and MANE Select NM_001042492.3); Dirk's variant object preserved untouched. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood; closest UBERON term for peripheral blood), assay_id left null (composite PCR amplification + bidirectional Sanger sequencing; no single OBI term), ECO:0000180 verified. RTX-KG2c check: 0 direct edges for NCBIGene:4763 -> UniProtKB:P21359 (PMID:30953504 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (2026-12-15); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); NCBI Taxonomy (scripts/identifier_lookups.py); VariantValidator (scripts/variant_normalizer.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
   "tissue": "peripheral blood",
   "assay": "PCR amplification and bidirectional Sanger sequencing",
   "variant": {
     "text": "c.7756G>T",
     "reference_sequence": "not stated"
-  }
+  },
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }
