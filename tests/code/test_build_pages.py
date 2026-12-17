@@ -222,7 +222,27 @@ def test_pages_workflow_yaml_valid_and_synced_with_stats():
     assert "workflow_run" in on_block
     assert on_block["workflow_run"]["workflows"] == ["Update README stats"]
     assert "workflow_dispatch" in on_block
+    assert "schedule" in on_block
     assert "build" in data["jobs"]
     assert "deploy" in data["jobs"]
     build_steps = data["jobs"]["build"]["steps"]
     assert any("scripts/build_pages.py" in (step.get("run") or "") for step in build_steps)
+    assert any("--gif-output" in (step.get("run") or "") for step in build_steps)
+
+
+def test_build_site_swaps_hairball_gif_when_provided_and_falls_back(tmp_path):
+    """Pages build embeds graph_hairball_3d.gif when provided and falls back to PNG otherwise."""
+    fake_gif = tmp_path / "graph_hairball_3d.gif"
+    fake_gif.write_bytes(b"GIF89a\x01\x00\x01\x00\x00\x00\x00;")
+
+    out_with_gif = tmp_path / "_site_gif"
+    idx_gif = bp.build_site(output_dir=out_with_gif, hairball_gif=fake_gif)
+    html_gif = idx_gif.read_text(encoding="utf-8")
+    assert 'src="docs/graph_hairball_3d.gif"' in html_gif
+    assert (out_with_gif / "docs" / "graph_hairball_3d.gif").is_file()
+
+    out_no_gif = tmp_path / "_site_png"
+    idx_png = bp.build_site(output_dir=out_no_gif, hairball_gif=tmp_path / "missing.gif")
+    html_png = idx_png.read_text(encoding="utf-8")
+    assert 'src="docs/graph_hairball.png"' in html_png
+    assert 'src="docs/graph_hairball_3d.gif"' not in html_png

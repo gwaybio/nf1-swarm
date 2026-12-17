@@ -33,8 +33,11 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch
+from mpl_toolkits.mplot3d import proj3d
+from mpl_toolkits.mplot3d.art3d import Line3DCollection
 import networkx as nx
 import numpy as np
 
@@ -635,6 +638,397 @@ def render_hairball(
     }
 
 
+def compute_layout_3d(G: nx.Graph, seed: int = 42) -> dict[str, np.ndarray]:
+    """Community-seeded, degree- and edge-weighted 3D spring layout on the main connected component."""
+    if len(G) == 0:
+        return {}
+
+    comps = sorted(nx.connected_components(G), key=len, reverse=True)
+    main_nodes = sorted(comps[0])
+    H_main = G.subgraph(main_nodes)
+
+    if len(H_main) >= 12:
+        raw_comms = nx.community.louvain_communities(H_main, weight="weight", resolution=1.1, seed=seed)
+        comms = sorted([sorted(c) for c in raw_comms], key=lambda c: (-len(c), c[0]))
+        node_to_comm = {n: idx for idx, members in enumerate(comms) for n in members}
+
+        super_G = nx.Graph()
+        for idx, members in enumerate(comms):
+            super_G.add_node(idx, size=len(members))
+        for u, v in H_main.edges():
+            cu, cv = node_to_comm[u], node_to_comm[v]
+            if cu != cv:
+                if super_G.has_edge(cu, cv):
+                    super_G[cu][cv]["w"] += 1.0
+                else:
+                    super_G.add_edge(cu, cv, w=1.0)
+
+        super_pos = nx.spring_layout(
+            super_G, dim=3, weight="w", k=1.5 / math.sqrt(max(len(comms), 1)), iterations=160, seed=seed
+        )
+        c_coords = np.array([super_pos[i] for i in range(len(comms))], dtype=float)
+        c_coords -= c_coords.mean(axis=0)
+        c_coords = c_coords / max(float(np.abs(c_coords).max()), 1e-6) * 1.15
+
+        radii = [0.16 + 0.035 * math.sqrt(len(m)) for m in comms]
+        for _ in range(80):
+            for i in range(len(comms)):
+                for j in range(i + 1, len(comms)):
+                    diff = c_coords[i] - c_coords[j]
+                    dist = float(np.linalg.norm(diff))
+                    min_d = radii[i] + radii[j] + 0.14
+                    if dist < min_d:
+                        direction = diff / max(dist, 1e-6) if dist > 1e-6 else np.array([1.0, 0.0, 0.0])
+                        push = 0.52 * (min_d - dist) * direction
+                        c_coords[i] += push
+                        c_coords[j] -= push
+
+        rng = np.random.default_rng(seed)
+        init_pos: dict[str, np.ndarray] = {}
+        for ci, members in enumerate(comms):
+            center = c_coords[ci]
+            for rank, n in enumerate(sorted(members, key=lambda x: (-H_main.degree(x), x))):
+                if rank == 0:
+                    init_pos[n] = center.copy()
+                else:
+                    vec = rng.normal(size=3)
+                    vec /= max(float(np.linalg.norm(vec)), 1e-6)
+                    r_init = 0.08 + 0.16 * math.sqrt(rank / max(len(members), 1))
+                    init_pos[n] = center + r_init * vec
+
+        H_layout = nx.Graph()
+        H_layout.add_nodes_from(H_main.nodes())
+        for u, v, d in H_main.edges(data=True):
+            same_comm = node_to_comm[u] == node_to_comm[v]
+            max_d = max(H_main.degree(u), H_main.degree(v))
+            claim_factor = 1.0 + 0.30 * math.log1p(d.get("claims", 1))
+            if same_comm:
+                lw = 1.75 * claim_factor / (1.0 + 0.15 * math.sqrt(max_d))
+            else:
+                lw = 0.10 * claim_factor / (1.0 + 0.25 * math.sqrt(max_d))
+            H_layout.add_edge(u, v, layout_w=lw)
+
+        k_val = 1.55 / math.sqrt(max(len(H_layout), 1))
+        main_pos = nx.spring_layout(
+            H_layout, dim=3, pos=init_pos, weight="layout_w", k=k_val, iterations=260, seed=seed
+        )
+    else:
+        main_pos = nx.spring_layout(H_main, dim=3, seed=seed, iterations=120, weight="weight")
+
+    coords = np.array([main_pos[n] for n in main_nodes], dtype=float)
+    coords -= coords.mean(axis=0)
+    r = np.linalg.norm(coords, axis=1)
+    p97 = max(float(np.percentile(r, 97)), 1e-6)
+    scale_arr = np.where(r > p97, (p97 + 0.35 * (r - p97)) / np.maximum(r, 1e-9), 1.0)
+    coords *= scale_arr[:, None]
+    coords /= max(float(np.abs(coords).max()), 1e-6)
+    return {n: xyz for n, xyz in zip(main_nodes, coords)}
+
+
+def select_rotating_label_sets(H: nx.Graph, per_set: int = 8) -> tuple[list[str], list[str]]:
+    """Select Set 1 (top named hubs) and Set 2 (diverse named entities across ontology labels)."""
+    ranked = sorted(
+        H.nodes(),
+        key=lambda n: (H.nodes[n]["is_named"], H.degree(n) * 2.0 + math.sqrt(H.nodes[n]["claim_support"])),
+        reverse=True,
+    )
+    set1: list[str] = []
+    seen_disp: set[str] = set()
+    for n in ranked:
+        disp = H.nodes[n]["display_name"].lower()
+        if disp in seen_disp:
+            continue
+        seen_disp.add(disp)
+        set1.append(n)
+        if len(set1) >= per_set:
+            break
+
+    # Set 2: round-robin across distinct entity labels (Drug, Gene, Pathway, Disease, Phenotype, Protein)
+    set1_ids = set(set1)
+    by_label: dict[str, list[str]] = defaultdict(list)
+    for n in ranked:
+        if n in set1_ids or not H.nodes[n]["is_named"]:
+            continue
+        disp = H.nodes[n]["display_name"].lower()
+        if disp in seen_disp:
+            continue
+        by_label[H.nodes[n]["label"]].append(n)
+
+    label_order = ["Drug", "Gene", "Pathway", "Disease", "Phenotype", "Protein"]
+    other_labels = [lbl for lbl in sorted(by_label) if lbl not in label_order]
+    cycle_labels = [lbl for lbl in label_order + other_labels if by_label.get(lbl)]
+
+    set2: list[str] = []
+    while len(set2) < per_set and cycle_labels:
+        next_cycle: list[str] = []
+        for lbl in cycle_labels:
+            while by_label[lbl]:
+                cand = by_label[lbl].pop(0)
+                disp = H.nodes[cand]["display_name"].lower()
+                if disp not in seen_disp:
+                    seen_disp.add(disp)
+                    set2.append(cand)
+                    break
+            if by_label[lbl]:
+                next_cycle.append(lbl)
+            if len(set2) >= per_set:
+                break
+        cycle_labels = next_cycle
+
+    # Backfill if a tiny test fixture has fewer than 2*per_set named entities
+    if len(set2) < per_set:
+        for n in ranked:
+            if n not in set1_ids and n not in set2:
+                set2.append(n)
+                if len(set2) >= per_set:
+                    break
+
+    return set1, set2
+
+
+def render_hairball_3d_gif(
+    gstats: dict,
+    output: Path,
+    *,
+    n_frames: int = 80,
+    fps: int = 16,
+    seed: int = 42,
+    dpi: int = 115,
+    preview_dir: Path | None = None,
+) -> dict:
+    """Render an 80-frame 360-degree 3D rotating GIF with fixed margin labels and tracking arrows."""
+    G_full = build_bio_network(gstats)
+    pos3d = compute_layout_3d(G_full, seed=seed)
+    H = G_full.subgraph(list(pos3d.keys()))
+    examples = select_example_triples(gstats, G_full, max_examples=3)
+    set1, set2 = select_rotating_label_sets(H, per_set=8)
+
+    has_examples = len(examples) > 0
+    fig = plt.figure(figsize=(10.5, 8.2 if has_examples else 6.8), facecolor="white", dpi=dpi)
+
+    # 3D axes centered cleanly between the fixed left/right label margins
+    ax_bottom = 0.255 if has_examples else 0.13
+    ax_height = 0.725 if has_examples else 0.84
+    ax = fig.add_axes([0.21, ax_bottom, 0.58, ax_height], projection="3d", facecolor="white")
+    ax.set_axis_off()
+    ax.set_box_aspect((1.0, 1.0, 0.90))
+
+    segs_by_grp: dict[str, list] = defaultdict(list)
+    lws_by_grp: dict[str, list] = defaultdict(list)
+    for u, v, d in H.edges(data=True):
+        grp = d.get("edge_group", "clinical")
+        segs_by_grp[grp].append([pos3d[u], pos3d[v]])
+        lws_by_grp[grp].append((1.30 if grp == "therapeutic" else 1.10) + 0.45 * math.log1p(d["claims"]))
+
+    for grp in ("clinical", "molecular", "therapeutic"):
+        if not segs_by_grp[grp]:
+            continue
+        spec = EDGE_STYLE_SPEC[grp]
+        alpha = 0.72 if grp in ("therapeutic", "molecular") else 0.54
+        lc = Line3DCollection(
+            segs_by_grp[grp],
+            colors=spec["color"],
+            linewidths=lws_by_grp[grp],
+            linestyles=spec["ls"],
+            alpha=alpha,
+        )
+        ax.add_collection3d(lc)
+
+    if len(H) > 0:
+        nodes_sorted = sorted(H.nodes(), key=lambda n: (H.degree(n), H.nodes[n]["claim_support"]))
+        xs = np.array([pos3d[n][0] for n in nodes_sorted])
+        ys = np.array([pos3d[n][1] for n in nodes_sorted])
+        zs = np.array([pos3d[n][2] for n in nodes_sorted])
+        cols = [LABEL_COLORS.get(H.nodes[n]["label"], DEFAULT_COLOR) for n in nodes_sorted]
+        sizes = [
+            26.0 + 34.0 * math.sqrt(H.degree(n)) + 4.5 * math.sqrt(H.nodes[n]["claim_support"])
+            for n in nodes_sorted
+        ]
+        ax.scatter(xs, ys, zs, s=sizes, c=cols, edgecolors="white", linewidths=0.70, alpha=0.72, depthshade=True)
+
+    lim = 0.72
+    ax.set_xlim(-lim, lim)
+    ax.set_ylim(-lim, lim)
+    ax.set_zlim(-lim, lim)
+
+    # Compact two-row legend (node types + edge styles)
+    net_label_counts: dict[str, int] = defaultdict(int)
+    for n in H.nodes():
+        net_label_counts[H.nodes[n]["label"]] += 1
+    node_items = [
+        Line2D(
+            [0], [0], marker="o", color="w",
+            markerfacecolor=LABEL_COLORS.get(lbl, DEFAULT_COLOR),
+            markeredgecolor="white", markersize=8.0, alpha=0.80,
+            label=f"{lbl} ({cnt})",
+        )
+        for lbl, cnt in sorted(net_label_counts.items(), key=lambda kv: -kv[1])
+    ]
+    edge_items = [
+        Line2D([0], [0], color=EDGE_STYLE_SPEC[g]["color"], lw=1.8, ls=EDGE_STYLE_SPEC[g]["ls"], label=EDGE_STYLE_SPEC[g]["label"])
+        for g in ("clinical", "molecular", "therapeutic") if segs_by_grp[g]
+    ]
+    leg_y1 = 0.228 if has_examples else 0.080
+    leg_y2 = 0.188 if has_examples else 0.030
+    if node_items:
+        fig.legend(
+            handles=node_items, loc="lower center", bbox_to_anchor=(0.5, leg_y1),
+            frameon=False, fontsize=9.2, ncol=min(len(node_items), 6), columnspacing=1.0, handletextpad=0.35,
+        )
+    if edge_items:
+        fig.legend(
+            handles=edge_items, loc="lower center", bbox_to_anchor=(0.5, leg_y2),
+            frameon=False, fontsize=8.8, ncol=len(edge_items), columnspacing=1.5, handlelength=2.3, handletextpad=0.45,
+        )
+
+    # Stationary Example triples callout box at bottom
+    if has_examples:
+        ax_ex = fig.add_axes([0.03, 0.015, 0.94, 0.155], facecolor="#F8FAFC")
+        for spine in ax_ex.spines.values():
+            spine.set_edgecolor("#CBD5E1")
+            spine.set_linewidth(1.0)
+        ax_ex.set_xticks([])
+        ax_ex.set_yticks([])
+        ax_ex.set_xlim(0.0, 1.0)
+        ax_ex.set_ylim(0.0, 1.0)
+        ax_ex.text(0.018, 0.90, "Example triples", fontsize=9.4, fontweight="bold", color="#334155", ha="left", va="center")
+        ys_row = [0.42] if len(examples) == 1 else ([0.60, 0.24] if len(examples) == 2 else [0.67, 0.41, 0.15])
+        for ex, y_row in zip(examples, ys_row):
+            s_id, o_id = ex["subject"], ex["object"]
+            s_lbl, o_lbl = G_full.nodes[s_id]["label"], G_full.nodes[o_id]["label"]
+            s_name, o_name = G_full.nodes[s_id]["display_name"], G_full.nodes[o_id]["display_name"]
+            s_col = LABEL_COLORS.get(s_lbl, DEFAULT_COLOR)
+            o_col = LABEL_COLORS.get(o_lbl, DEFAULT_COLOR)
+            n_claims = len(ex.get("claim_ids") or [])
+            claim_tag = f"({n_claims} claims)" if n_claims > 1 else ("(1 claim)" if n_claims == 1 else "")
+            ax_ex.text(
+                0.338, y_row, f"{s_lbl}: {s_name}", fontsize=8.8, fontweight="bold", color="#1E293B",
+                ha="right", va="center",
+                bbox=dict(boxstyle="round,pad=0.24", facecolor="white", edgecolor=s_col, lw=1.2),
+            )
+            ax_ex.add_patch(FancyArrowPatch(
+                (0.352, y_row), (0.550, y_row),
+                arrowstyle="-|>,head_length=6.4,head_width=3.8", color="#475569", linewidth=1.45,
+            ))
+            ax_ex.text(
+                0.448, y_row, ex["predicate"], fontsize=7.8, fontweight="bold", color="white",
+                ha="center", va="center",
+                bbox=dict(boxstyle="round,pad=0.20", facecolor="#334155", edgecolor="white", lw=0.8),
+            )
+            ax_ex.text(
+                0.562, y_row, f"{o_lbl}: {o_name}", fontsize=8.8, fontweight="bold", color="#1E293B",
+                ha="left", va="center",
+                bbox=dict(boxstyle="round,pad=0.24", facecolor="white", edgecolor=o_col, lw=1.2),
+            )
+            if claim_tag:
+                ax_ex.text(0.982, y_row, claim_tag, fontsize=8.4, color="#64748B", ha="right", va="center")
+
+    # Full-figure overlay axes for fixed outside-margin labels + dynamically tracking leader arrows
+    ax_ov = fig.add_axes([0.0, 0.0, 1.0, 1.0], facecolor="none", zorder=20)
+    ax_ov.set_xlim(0.0, 1.0)
+    ax_ov.set_ylim(0.0, 1.0)
+    ax_ov.set_axis_off()
+
+    def _project_to_fig(nid: str) -> tuple[float, float]:
+        p = pos3d[nid]
+        x2, y2, _ = proj3d.proj_transform(float(p[0]), float(p[1]), float(p[2]), ax.get_proj())
+        dx, dy = ax.transData.transform((x2, y2))
+        fx, fy = fig.transFigure.inverted().transform((dx, dy))
+        return float(fx), float(fy)
+
+    def _assign_slots(entity_ids: list[str], ref_frame: int) -> list[tuple[str, float, float, str, float]]:
+        """Assign up to 8 entities to 4 left + 4 right fixed margin slots ordered by projected y at ref_frame."""
+        az = (ref_frame * 360.0 / max(n_frames, 1)) % 360.0
+        el = 18.0 + 5.5 * math.sin(2.0 * math.pi * ref_frame / max(n_frames, 1))
+        ax.view_init(elev=el, azim=az)
+        fig.canvas.draw()
+
+        proj = [(nid, *_project_to_fig(nid)) for nid in entity_ids]
+        proj.sort(key=lambda t: t[1])  # sort by x so leftmost 4 go left, rightmost 4 go right
+        half = min(4, len(proj) // 2 + (len(proj) % 2))
+        left_grp = sorted(proj[:half], key=lambda t: -t[2])
+        right_grp = sorted(proj[half:], key=lambda t: -t[2])
+
+        y_slots = [0.85, 0.67, 0.49, 0.31] if has_examples else [0.84, 0.64, 0.44, 0.24]
+        out: list[tuple[str, float, float, str, float]] = []
+        for (nid, _x, _y), sy in zip(left_grp, y_slots):
+            out.append((nid, 0.205, sy, "right", 0.212))
+        for (nid, _x, _y), sy in zip(right_grp, y_slots):
+            out.append((nid, 0.795, sy, "left", 0.788))
+        return out
+
+    half_frame = max(1, n_frames // 2)
+    slots_set1 = _assign_slots(set1, 0)
+    slots_set2 = _assign_slots(set2, half_frame) if set2 else slots_set1
+
+    # Pre-create reusable Text pills and FancyArrowPatches for up to 8 slots
+    n_slots = max(len(slots_set1), len(slots_set2))
+    label_artists: list = []
+    arrow_artists: list[FancyArrowPatch] = []
+    for _ in range(n_slots):
+        txt = ax_ov.text(
+            0.5, 0.5, "", fontsize=9.2, fontweight="bold", color="#1E293B",
+            ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#64748B", alpha=0.95, lw=1.15),
+            zorder=25,
+        )
+        arr = FancyArrowPatch(
+            (0.21, 0.5), (0.5, 0.5),
+            arrowstyle="-|>,head_length=4.5,head_width=2.6",
+            color="#64748B", linewidth=0.95, alpha=0.82, shrinkA=0, shrinkB=5, zorder=22,
+        )
+        ax_ov.add_patch(arr)
+        label_artists.append(txt)
+        arrow_artists.append(arr)
+
+    preview_frames = {0, n_frames // 4, half_frame, (3 * n_frames) // 4} if preview_dir else set()
+    if preview_dir:
+        preview_dir.mkdir(parents=True, exist_ok=True)
+
+    def update(frame: int):
+        azim = (frame * 360.0 / max(n_frames, 1)) % 360.0
+        elev = 18.0 + 5.5 * math.sin(2.0 * math.pi * frame / max(n_frames, 1))
+        ax.view_init(elev=elev, azim=azim)
+        fig.canvas.draw()
+
+        active_slots = slots_set1 if frame < half_frame else slots_set2
+        for i in range(n_slots):
+            if i < len(active_slots):
+                nid, lx, ly, ha, arr_x = active_slots[i]
+                tx, ty = _project_to_fig(nid)
+                col = LABEL_COLORS.get(H.nodes[nid]["label"], DEFAULT_COLOR)
+                label_artists[i].set_visible(True)
+                label_artists[i].set_position((lx, ly))
+                label_artists[i].set_ha(ha)
+                label_artists[i].set_text(H.nodes[nid]["display_name"])
+                label_artists[i].get_bbox_patch().set_edgecolor(col)
+                arrow_artists[i].set_visible(True)
+                arrow_artists[i].set_positions((arr_x, ly), (tx, ty))
+            else:
+                label_artists[i].set_visible(False)
+                arrow_artists[i].set_visible(False)
+
+        if frame in preview_frames and preview_dir is not None:
+            fig.savefig(preview_dir / f"frame_{frame:02d}.png", dpi=dpi, facecolor="white")
+        return label_artists + arrow_artists
+
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    anim = FuncAnimation(fig, update, frames=n_frames, interval=int(1000 / max(fps, 1)), blit=False)
+    anim.save(output, writer=PillowWriter(fps=fps))
+    plt.close(fig)
+
+    return {
+        "output": output,
+        "network_nodes": len(H),
+        "network_edges": H.number_of_edges(),
+        "frames": n_frames,
+        "size_bytes": output.stat().st_size,
+        "set1": [H.nodes[n]["display_name"] for n in set1],
+        "set2": [H.nodes[n]["display_name"] for n in set2],
+    }
+
+
 def render_composition(
     gstats: dict,
     output: Path,
@@ -716,21 +1110,32 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--hairball-output", type=Path, default=DEFAULT_HAIRBALL, help=f"Hairball PNG path (default: {DEFAULT_HAIRBALL})")
     ap.add_argument("--composition-output", type=Path, default=DEFAULT_COMPOSITION, help=f"Composition PNG path (default: {DEFAULT_COMPOSITION})")
+    ap.add_argument("--gif-output", type=Path, default=None, help="Optional 3D rotating hairball GIF output path (Pages-only, never committed)")
+    ap.add_argument("--gif-only", action="store_true", help="Skip 2D PNGs and render only --gif-output")
+    ap.add_argument("--gif-frames", type=int, default=80, help="Frame count for 3D rotating GIF (default: 80)")
+    ap.add_argument("--gif-fps", type=int, default=16, help="Frames per second for 3D rotating GIF (default: 16)")
     ap.add_argument("--root", type=Path, default=ROOT, help="Repository root (default: repo root)")
-    ap.add_argument("--max-labels", type=int, default=8, help="Maximum hub labels to place on the hairball network")
+    ap.add_argument("--max-labels", type=int, default=8, help="Maximum hub labels to place on the 2D hairball network")
     ap.add_argument("--seed", type=int, default=42, help="Random seed for deterministic layout")
-    ap.add_argument("--dpi", type=int, default=200, help="Output DPI")
+    ap.add_argument("--dpi", type=int, default=200, help="Output DPI for 2D PNGs")
     a = ap.parse_args(argv)
 
     us = _load_update_stats()
     gstats = us.compute_graph_stats(a.root)
-    hb = render_hairball(gstats, a.hairball_output, max_labels=a.max_labels, seed=a.seed, dpi=a.dpi)
-    cp = render_composition(gstats, a.composition_output, dpi=a.dpi)
-    print(
-        f"Hairball saved -> {hb['output']} ({hb['network_nodes']} entities, {hb['network_edges']} pairs; "
-        f"examples: {', '.join(hb['examples'])})\n"
-        f"Composition saved -> {cp['output']} ({cp['total_nodes']} nodes, {cp['typed_biological_edges']} typed edges)"
-    )
+    if not a.gif_only:
+        hb = render_hairball(gstats, a.hairball_output, max_labels=a.max_labels, seed=a.seed, dpi=a.dpi)
+        cp = render_composition(gstats, a.composition_output, dpi=a.dpi)
+        print(
+            f"Hairball saved -> {hb['output']} ({hb['network_nodes']} entities, {hb['network_edges']} pairs; "
+            f"examples: {', '.join(hb['examples'])})\n"
+            f"Composition saved -> {cp['output']} ({cp['total_nodes']} nodes, {cp['typed_biological_edges']} typed edges)"
+        )
+    if a.gif_output is not None:
+        gf = render_hairball_3d_gif(gstats, a.gif_output, n_frames=a.gif_frames, fps=a.gif_fps, seed=a.seed)
+        print(
+            f"3D GIF saved -> {gf['output']} ({gf['size_bytes'] / (1024 * 1024):.2f} MB, "
+            f"{gf['frames']} frames; Set 1: {', '.join(gf['set1'])}; Set 2: {', '.join(gf['set2'])})"
+        )
     return 0
 
 

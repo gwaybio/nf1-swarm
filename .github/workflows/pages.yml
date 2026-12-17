@@ -8,10 +8,13 @@ on:
       - 'docs/**'
       - 'site/**'
       - 'scripts/build_pages.py'
+      - 'scripts/plot_graph_overview.py'
       - '.github/workflows/pages.yml'
   workflow_run:
     workflows: ["Update README stats"]
     types: [completed]
+  schedule:
+    - cron: '0 4 * * 0'   # Weekly Sunday 04:00 UTC rebuild for fresh 3D rotating hairball GIF
   workflow_dispatch:
 
 concurrency:
@@ -41,8 +44,14 @@ jobs:
         with:
           enable-cache: true
 
+      - name: Generate 3D rotating hairball GIF (Pages-only, never committed)
+        run: |
+          uv run --extra docs python scripts/plot_graph_overview.py \
+            --gif-output /tmp/graph_hairball_3d.gif \
+            --gif-only
+
       - name: Build Pages site from README.md
-        run: uv run python scripts/build_pages.py --output _site
+        run: uv run python scripts/build_pages.py --output _site --hairball-gif /tmp/graph_hairball_3d.gif
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

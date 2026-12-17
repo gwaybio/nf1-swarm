@@ -816,6 +816,7 @@ def build_site(
     assets_dir: Path = DEFAULT_ASSETS,
     output_dir: Path = DEFAULT_OUTPUT,
     repo: str = DEFAULT_REPO,
+    hairball_gif: Path | None = None,
 ) -> Path:
     """Build the complete static site into output_dir and return index.html path."""
     markdown_text = readme_path.read_text(encoding="utf-8")
@@ -865,6 +866,20 @@ def build_site(
     for placeholder, value in replacements.items():
         rendered_html = rendered_html.replace(placeholder, value)
 
+    # Optional Pages-only 3D rotating hairball GIF: swap in place of static 2D PNG when present
+    source_root = readme_path.resolve().parent
+    gif_source: Path | None = None
+    if hairball_gif is not None and Path(hairball_gif).is_file():
+        gif_source = Path(hairball_gif)
+    elif hairball_gif is None and (source_root / "docs" / "graph_hairball_3d.gif").is_file():
+        gif_source = source_root / "docs" / "graph_hairball_3d.gif"
+
+    if gif_source is not None:
+        rendered_html = rendered_html.replace(
+            'src="docs/graph_hairball.png"',
+            'src="docs/graph_hairball_3d.gif"',
+        )
+
     # Prepare clean output directory
     if output_dir.exists():
         shutil.rmtree(output_dir)
@@ -880,7 +895,6 @@ def build_site(
         shutil.copytree(assets_dir, output_dir / "assets")
 
     # Copy docs images (docs/*.png, etc.) and any local images referenced in README.md
-    source_root = readme_path.resolve().parent
     docs_dir = source_root / "docs"
     if docs_dir.is_dir():
         for img_file in sorted(docs_dir.iterdir()):
@@ -888,6 +902,11 @@ def build_site(
                 dest = output_dir / "docs" / img_file.name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(img_file, dest)
+
+    if gif_source is not None:
+        gif_dest = output_dir / "docs" / "graph_hairball_3d.gif"
+        gif_dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(gif_source, gif_dest)
 
     for rel_img in doc.local_images:
         candidate = (source_root / rel_img).resolve()
@@ -936,6 +955,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=DEFAULT_REPO,
         help="GitHub owner/repo slug for links (default: gwaybio/nf1-swarm).",
     )
+    parser.add_argument(
+        "--hairball-gif",
+        type=Path,
+        default=None,
+        help="Optional path to a generated 3D rotating hairball GIF to embed on Pages instead of graph_hairball.png.",
+    )
     return parser.parse_args(argv)
 
 
@@ -947,6 +972,7 @@ def main(argv: list[str] | None = None) -> int:
         assets_dir=args.assets,
         output_dir=args.output,
         repo=args.repo,
+        hairball_gif=args.hairball_gif,
     )
     print(f"Built GitHub Pages site -> {index_path}")
     return 0

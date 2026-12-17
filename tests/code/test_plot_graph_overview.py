@@ -62,3 +62,17 @@ def test_render_hairball_and_composition_write_valid_pngs(mini_root: Path, tmp_p
         data = out.read_bytes()
         assert data[:8] == b"\x89PNG\r\n\x1a\n"
         assert len(data) > 5_000
+
+
+def test_render_hairball_3d_gif_writes_valid_gif_with_two_label_sets(mini_root: Path, tmp_path: Path):
+    gif_out = tmp_path / "graph_hairball_3d.gif"
+    us = PG._load_update_stats()
+    gstats = us.compute_graph_stats(mini_root)
+    res = PG.render_hairball_3d_gif(gstats, gif_out, n_frames=4, fps=8, seed=42, dpi=80)
+    assert gif_out.exists()
+    data = gif_out.read_bytes()
+    assert data[:6] in (b"GIF87a", b"GIF89a")
+    assert len(data) > 5_000
+    assert res["frames"] == 4
+    assert len(res["set1"]) >= 4
+    assert set(res["set1"]).isdisjoint(set(res["set2"]))
