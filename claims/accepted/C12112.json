@@ -1,0 +1,77 @@
+{
+  "claim_id": "C12112",
+  "pending_id": null,
+  "resurrected_from": null,
+  "claim_text": "NF1 driver mutations are significantly enriched in relapsed or metastatic breast cancer (163 patients) compared with TCGA primary breast cancer (705 patients), with a two-sided Fisher's exact test odds ratio of 3.25 (95% CI: 1.12-9.04, Benjamini-Hochberg q <= 0.1).",
+  "claim_type": "genetic_association",
+  "evidence_strength": 3,
+  "evidence_type": "ECO:0000180",
+  "source_pmid": "PMID:28810143",
+  "source_doi": "DOI:10.1016/j.ccell.2017.07.005",
+  "source_title": "Genomic Evolution of Breast Cancer Metastasis and Relapse",
+  "source_year": 2017,
+  "source_date": "2017-08-14",
+  "source_tier": "primary",
+  "source_quote": "(C) Forest plot comparing the frequency with which cancer genes are mutated in the relapse cancer cohort (163 cases) compared with the primary tumor cohort (705 cases). Enrichment for each gene was determined using two-sided Fisher's exact tests and Benjamini and Hochberg correction.",
+  "status": "accepted",
+  "agent_type": "text_mining_agent",
+  "knowledge_level": "statistical_association",
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "breast cancer",
+    "object_id": "MONDO:0007254"
+  },
+  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "supporting_dois": [],
+  "confidence_score": null,
+  "independence_flags": [
+    "comparison_cohort_overlap: 705 TCGA primary breast cancer exomes (CGHub Dec 2015) overlap earlier TCGA breast cancer analyses (PMID:22851646, PMID:27931045)"
+  ],
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-12-17",
+      "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
+    },
+    {
+      "event": "verified",
+      "date": "2026-12-17",
+      "agent": "archie"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-17",
+      "agent": "rey"
+    }
+  ],
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
+  "assay": "targeted 365-gene capture sequencing and whole-exome sequencing",
+  "notes": "Full text read from PMC5559645 XML and OA PDF (Cancer Cell 2017 Aug 14;32(2):169-184.e7; PMID:28810143; DOI:10.1016/j.ccell.2017.07.005). PubMed XML erratum check: no ErratumIn. Note on source_quote: Figure 5C caption states the 163 relapse vs 705 TCGA primary cohort sizes and statistical test; NF1-specific statistics ('NF1 * 3.25 [ 1.12 , 9.04 ]', where '*' denotes q <= 0.1) are printed inside the Figure 5C forest plot image (p. 178, PMC5559645 gr5.jpg). Consistent with Results ('We formally tested whether each gene was significantly more frequently mutated in relapsed or metastatic breast cancer than primary breast cancer (Figure 5C)') and STAR Methods ('A total of 7 genes were significantly enriched in the relapsed compared to the primary cohort (defined by q < 0.1) while no genes were enriched in the primary cohort'). Note: Sokol et al. 2019 (PMID:30423024, C9637) later re-analyzed this Yates et al. 2017 cohort. | Grounded by Otto (2026-12-17): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0007254 (breast cancer; biolink:gene_associated_with_condition verified via bmt Biolink v4.4.4, Gene -> Disease domain/range in edge_constraints.yaml v2.2; consistent with Sokol et al. C9637 re-analysis of Yates et al. 2017; MONDO:0007254 covers primary and metastatic breast neoplasms, whereas MONDO:1060294 is absent from SRI Node Normalizer and excludes local relapse; HP:0003002 Breast carcinoma [synonym Breast cancer] included in related_nodes as HAS_OBJECT for genetic_association Phenotype coverage). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), assay_id left null (composite 365-gene targeted capture + WES; component OBI terms OBI:0000626, OBI:0002118), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check: CORROBORATED -- NCBIGene:4763 -> MONDO:0007254 has 11 existing edges (10 biolink:gene_associated_with_condition from infores:diseases/infores:disgenet [e.g., PMID:27231557, PMID:33318517, PMID:32091585] + 1 biolink:related_to from infores:semmeddb [incl. PMID:30423024, PMID:30182054]; PMID:28810143 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (lastModified 2026-12-15); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query). | Curated by Rey (2026-12-17): Accepted. Verified SUPPORTED by Archie (2026-12-17) against PMID:28810143 / PMC5559645 XML and OA PDF; verbatim Figure 5C caption source_quote and Figure 5C forest plot (gr5.jpg: NF1 * OR = 3.25 [1.12, 9.04], q <= 0.1) verified. Triple (NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0007254), related_nodes, ECO:0000180/strength 3, statistical_association, and context CURIEs verified."
+}
