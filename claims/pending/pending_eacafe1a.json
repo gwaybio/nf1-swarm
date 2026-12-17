@@ -6,8 +6,30 @@
   "source_date": "2020-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002315",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005277",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Headache",
+    "object_id": "HP:0002315"
+  },
   "bel_notation": null,
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
@@ -16,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,5 +53,6 @@
   "claim_text": "In a retrospective pediatric NF1 cohort, headache occurred in 5 children (15.2% of 33 patients with associated manifestations; 10% of the 50-patient cohort), including 2 diagnosed with migraine.",
   "claim_type": "phenotype_association",
   "source_quote": "Headache was only found in 15% of the children, and 2 patients were diagnosed with migraine.",
-  "notes": "Full text read from PMC8015600 XML (Results and Table 2). Table 2 reports headache in 5/33 (15.2%; 5/50 = 10.0% of full cohort), with 2 patients diagnosed with migraine. Single-center retrospective cohort; strength 2."
+  "notes": "Full text read from PMC8015600 XML (Results and Table 2). Table 2 reports headache in 5/33 (15.2%; 5/50 = 10.0% of full cohort), with 2 patients diagnosed with migraine. Single-center retrospective cohort; strength 2. Grounded via SRI Node Normalizer (v2.5.1, Babel 2026jul22), OLS4, Biolink 4.4.4 (bmt), and RTX-KG2 (2026-12-16). Migraine (HP:0002076 -> MONDO:0005277, Disease) also linked in related_nodes. RTX-KG2 check_edge_exists(MONDO:0018975, HP:0002315, biolink:has_phenotype): 0 edges.",
+  "organism_id": "NCBITaxon:9606"
 }

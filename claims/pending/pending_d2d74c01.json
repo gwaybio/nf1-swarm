@@ -6,7 +6,18 @@
   "source_date": "2020-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005392",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "evidence_strength": 2,
@@ -16,6 +27,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,5 +42,6 @@
   "claim_text": "In a retrospective pediatric NF1 cohort, congenital or idiopathic scoliosis occurred in 9 children, representing 27.3% of the 33 patients with associated non-diagnostic signs and symptoms (18% of the 50-patient cohort).",
   "claim_type": "phenotype_association",
   "source_quote": "The multiple response dichotomy analysis revealed that 27.3% of the children presented with congenital or idiopathic scoliosis and 21.2% with epilepsy.",
-  "notes": "Full text read from PMC8015600 XML (Results and Table 2). Denominator clarification: Table 2 reports n=33 patients with associated non-NIH signs/symptoms (scoliosis 9/33 = 27.3%, corresponding to 9/50 = 18.0% of the full cohort). Single-center retrospective cohort; strength 2."
+  "notes": "Full text read from PMC8015600 XML (Results and Table 2). Denominator clarification: Table 2 reports n=33 patients with associated non-NIH signs/symptoms (scoliosis 9/33 = 27.3%, corresponding to 9/50 = 18.0% of the full cohort). Single-center retrospective cohort; strength 2. Grounded via SRI Node Normalizer (v2.5.1, Babel 2026jul22), OLS4, Biolink 4.4.4 (bmt), and RTX-KG2 (2026-12-16). Claim-only (semantic_triple: null): scoliosis (HP:0002650) normalizes to MONDO:0005392 (Disease) in SRI Node Normalizer; no Disease-to-Disease predicate in edge_constraints.yaml. RTX-KG2 check_edge_exists(MONDO:0018975, MONDO:0005392): 0 edges.",
+  "organism_id": "NCBITaxon:9606"
 }

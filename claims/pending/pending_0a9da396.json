@@ -6,7 +6,18 @@
   "source_date": "2020-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "evidence_strength": 2,
@@ -16,6 +27,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -27,5 +43,6 @@
   "claim_type": "phenotype_association",
   "tissue": "optic pathway",
   "source_quote": "The analysis of the tumor subtypes showed that 56.5% of the patients had OPG and 52% had bilateral OPG.",
-  "notes": "Full text read from PMC8015600 XML (Results, Table 3, and Table 4). Denominator clarification: 17/30 (56.6%, text says 56.5%) of the 30 children with tumors had OPG (17/50 = 34% of full cohort); Table 4 shows 9/17 (52.9%, text says 52%) bilateral and 8/17 (47.1%) unilateral OPG. Single-center retrospective cohort; strength 2."
+  "notes": "Full text read from PMC8015600 XML (Results, Table 3, and Table 4). Denominator clarification: 17/30 (56.6%, text says 56.5%) of the 30 children with tumors had OPG (17/50 = 34% of full cohort); Table 4 shows 9/17 (52.9%, text says 52%) bilateral and 8/17 (47.1%) unilateral OPG. Single-center retrospective cohort; strength 2. Grounded via SRI Node Normalizer (v2.5.1, Babel 2026jul22), OLS4, Biolink 4.4.4 (bmt), and RTX-KG2 (2026-12-16). Claim-only (semantic_triple: null): tumor subtype and laterality breakdown among pediatric NF1 tumor cases (Disease-to-Disease; no matching Biolink predicate in edge_constraints.yaml). tissue_id left null (no exact UBERON term for optic pathway). RTX-KG2 check_edge_exists(MONDO:0018975, MONDO:0016167): 0 edges.",
+  "organism_id": "NCBITaxon:9606"
 }

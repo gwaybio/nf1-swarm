@@ -6,8 +6,25 @@
   "source_date": "2020-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Brain imaging abnormality",
+    "object_id": "HP:0410263"
+  },
   "bel_notation": null,
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
@@ -16,6 +33,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,5 +50,8 @@
   "tissue": "brain",
   "assay": "brain magnetic resonance imaging (MRI)",
   "source_quote": "About 69% of children who underwent brain MRI presented with abnormalities consistent with NF1, and 30% had normal imaging findings. In addition, hyperintensities on T2-weighted images were observed in 65% of the patients.",
-  "notes": "Full text read from PMC8015600 XML (Results and Table 3). 46/50 (92%) underwent brain MRI; Table 3 lists T2WI hyperintensities in 30 (60% of n=50), corresponding to 30/46 (65.2%, reported as 65% in Results text) of MRI-imaged patients. Single-center retrospective cohort; strength 2."
+  "notes": "Full text read from PMC8015600 XML (Results and Table 3). 46/50 (92%) underwent brain MRI; Table 3 lists T2WI hyperintensities in 30 (60% of n=50), corresponding to 30/46 (65.2%, reported as 65% in Results text) of MRI-imaged patients. Single-center retrospective cohort; strength 2. Grounded via SRI Node Normalizer (v2.5.1, Babel 2026jul22), OLS4, Biolink 4.4.4 (bmt), and RTX-KG2 (2026-12-16). HP:0410263 (Brain imaging abnormality) captures NF1 brain MRI abnormalities/T2 hyperintensities (no general T2 hyperintensity HPO term exists). RTX-KG2 check_edge_exists(MONDO:0018975, HP:0410263, biolink:has_phenotype): 0 edges.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0002985"
 }
