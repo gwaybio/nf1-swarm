@@ -616,3 +616,4 @@
 | Stavinoha et al. (2021) Children (Basel) | 33671872 | 5 | 2026-12-16 | 27f552e8, df46bf9d, f70cf672, 228894f3, d80c5261 |
 | King et al. (2020) — Developmental loss of neurofibromin across distributed neuronal circuits drives excessive grooming in Drosophila | 32697780 | 20 | 2026-12-16 | a27a5bca, 61623a74, 5438f773, 893a0c7b, 8d749dab, ea95d764, b95f4e11, 6279d914, c876c5b4, 1de7c706, 9fbd3254, db5accf0, 57c94505, 97454f71, 23416a32, a8880ca0, 3be4e563, 1fc7ca87, d33a85a4, 49129cc7 |
 | Bonetti E, Pellegatta S, Rosati N et al. (2025) | 40887659 | 8 | 2026-12-16 | effa99c7, 84c94831, ad36abe9, 883de169, fc43a1ac, 4d04f606, a07a6cce, ef9bb082 |
+| Sherekar et al. (2020) J Biol Chem | 31836666 | 14 | 2026-12-16 | 733e2fc3, 4f562fa2, a8d56d44, b50fa5a6, e51e5208, ce6d673d, 1c9c511b, 85484b2b, 5757103c, fa71731b, e4d749a8, 23ab02f2, bc659d9d, dd460ff1 |
