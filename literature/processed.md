@@ -609,3 +609,4 @@
 | Dahia et al. (2005) PLoS Genet | 16103922 | 6 | 2026-12-16 | 17b6714a, beb23935, 935c5a6e, fb2bbce3, 2f9c3f05, 52a52022 |
 | López-Jiménez E, Gómez-López G, Leandro-García LJ et al. (2010) — Mol Endocrinol | 20980436 | 1 | 2026-12-16 | 947ebedc |
 | Favier et al. (2009) | 19763184 | 15 | 2026-12-16 | 9d87b1bd, 227e27f6, e767f375, 5e8baef4, d74c401e, a35b980f, 1cf81dbf, 9406c2df, e16a94b2, 93a77a14, fff057ae, a8b1bd9b, 4f6af029, 497e7ce1, aeec9797 |
+| Tritto et al. (2023) | 37145209 | 9 | 2026-12-16 | 3e7d6e38, 83ffff75, e84cdb95, 5ed95f69, f62c4f37, 986013e7, 971c1239, e79419ba, 11319b38 |
