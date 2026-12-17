@@ -18,18 +18,36 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "targeted DNA sequencing and Kaplan-Meier survival analysis stratified by NF1 mutation type (FS/NS vs missense)",
-  "notes": "Full text read from PMC6123466 XML (Nat Commun 2018 Sep 4;9(1):3476; DOI:10.1038/s41467-018-05914-x). PubMed XML ErratumIn check: PMID:30429476 (PMC6235964) corrected only Figure 3b CI depiction. Discussion and Fig. 7a-b (Kaplan-Meier curves for UBC-TAM and METABRIC stratified by NF1 wild-type, missense [MUT MS], and frameshift/nonsense [MUT FS/NS]). Ref 26 is Mendes-Pereira et al. 2012 (PMID:21482774; accepted claims C3147-C3152). Note: in source_quote, \"resistance26.\" reflects XML superscript citation without space."
+  "notes": "Full text read from PMC6123466 XML (Nat Commun 2018 Sep 4;9(1):3476; DOI:10.1038/s41467-018-05914-x). PubMed XML ErratumIn check: PMID:30429476 (PMC6235964) corrected only Figure 3b CI depiction. Discussion and Fig. 7a-b (Kaplan-Meier curves for UBC-TAM and METABRIC stratified by NF1 wild-type, missense [MUT MS], and frameshift/nonsense [MUT FS/NS]). Ref 26 is Mendes-Pereira et al. 2012 (PMID:21482774; accepted claims C3147-C3152). Note: in source_quote, \"resistance26.\" reflects XML superscript citation without space. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- mutation-class-stratified clinical prognosis contrast [FS/NS predicts poor prognosis whereas missense/other non-silent mutations do not in ER+ breast cancer]; no Biolink predicate in edge_constraints.yaml v2.2 encodes variant-class prognostic stratification). Entities (HAS_OBJECT): NCBIGene:4763 (human NF1, HGNC:7765), MONDO:0006512 (estrogen-receptor positive breast cancer). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), assay_id unset (composite DNA sequencing + Kaplan-Meier survival analysis), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2 PloverDB: 0 edges for NCBIGene:4763 -> MONDO:0006512 (NCBIGene:4763 -> MONDO:0007254 breast cancer has 11 edges; PMID:30181556 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); HGNC REST API (lastModified 2026-12-15); EBI OLS4 (MONDO 2026-12-01, UBERON/ECO loaded 2026-12-16, NCBITaxon 2026-11-09); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py (2026-12-17); RTX-KG2 PloverDB checked 2026-12-17."
 }
