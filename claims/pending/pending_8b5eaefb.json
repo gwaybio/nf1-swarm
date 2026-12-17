@@ -15,7 +15,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K280",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K164",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,11 +56,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "Western blot (3-8% Tris-Acetate SDS-PAGE, anti-neurofibromin antibodies)",
-  "notes": "Full text read from PMC5978249 XML. Results > RAS activation is inversely proportional to the presence of NF1 (Figure 3B). Authors note posttranslational modifications were not ruled out as contributing to the apparent MW shift."
+  "notes": "Full text read from PMC5978249 XML. Results > RAS activation is inversely proportional to the presence of NF1 (Figure 3B). Authors note posttranslational modifications were not ruled out as contributing to the apparent MW shift. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) — observational Western blot isoform-band predominance finding (type I vs type II neurofibromin isoforms in SNF02.2, SNF94.3, STS26T; no Biolink predicate encodes isoform predominance). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), UniProtKB:P21359 (neurofibromin), MONDO:0017827 (MPNST), CVCL_K280 (sNF02.2), CVCL_K164 (sNF94.3), CVCL_8917 (STS-26T). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ChEBI 258, ECO loaded 2026-12-16); Cellosaurus API; UniProtKB Swiss-Prot REST API; NCBI Gene & Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query; rest.hgnc.org timed out).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000854"
 }

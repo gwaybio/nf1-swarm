@@ -15,7 +15,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K164",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,11 +66,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "PathScan Akt Signaling Antibody Array Kit (#9474)",
-  "notes": "Full text read from PMC5978249 XML. Results > Small molecule inhibition of factors in the RAS/PI3K/MEK/mTOR pathway correlates with the status of NF1 in MPNST (Figure 4)."
+  "notes": "Full text read from PMC5978249 XML. Results > Small molecule inhibition of factors in the RAS/PI3K/MEK/mTOR pathway correlates with the status of NF1 in MPNST (Figure 4). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) — two-cell-line differential pharmacodynamic response to trametinib (Erk1/2 Thr202/Tyr204 reduced in both SNF94.3 and SNF96.2, whereas downstream pathway factors reduced only in SNF96.2; a single INHIBITS triple drops the SNF94.3 downstream resistance contrast). Entities (HAS_OBJECT): CHEBI:75998 (trametinib), NCBIGene:4763 (NF1), UniProtKB:P27361 (MAPK3/ERK1), UniProtKB:P28482 (MAPK1/ERK2), GO:0070371 (ERK1 and ERK2 cascade), MONDO:0017827 (MPNST), CVCL_K164 (sNF94.3), CVCL_K281 (sNF96.2). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0001318 (proteomic profiling by array assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: CHEBI:75998 -> GO:0070371 has 0 edges; CHEBI:75998 -> NCBIGene:5604 (MAP2K1) has 4 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ChEBI 258, ECO loaded 2026-12-16); Cellosaurus API; UniProtKB Swiss-Prot REST API; NCBI Gene & Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query; rest.hgnc.org timed out).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001318"
 }
