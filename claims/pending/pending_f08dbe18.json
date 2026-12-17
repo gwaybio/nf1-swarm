@@ -13,11 +13,38 @@
   "source_date": "2021-02-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012398",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "Peripheral edema",
+    "object_id": "HP:0012398"
+  },
   "bel_notation": null,
   "source_quote": "Therefore, since all possible causes of edema were excluded, the right leg’s swelling was attributed to the drug itself. In consideration of the absence of symptoms and the drugs’ remarkable benefits, we decided to continue the treatment with selumetinib, which is still daily taken by the patient.",
   "curation_history": [
@@ -25,10 +52,16 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "notes": "Full text read from PMC HTML (PMC7866429; Abstract & Case 1). PubMed XML erratum check (2026-12-17): no ErratumIn on PMID:33549085. Unilateral right-leg swelling developed slowly over ~3 months after 2 years of selumetinib (25 mg/m2 twice daily), with no skin complications or lymphadenopathy; ultrasonography (PN in stable remission, no abdominal/pelvic masses), Doppler ultrasound (no DVT), lymphoscintigraphy, echocardiogram, and routine blood tests were normal. Peripheral edema remained stable during continued daily selumetinib."
+  "notes": "Full text read from PMC HTML (PMC7866429; Abstract & Case 1). PubMed XML erratum check (2026-12-17): no ErratumIn on PMID:33549085. Unilateral right-leg swelling developed slowly over ~3 months after 2 years of selumetinib (25 mg/m2 twice daily), with no skin complications or lymphadenopathy; ultrasonography (PN in stable remission, no abdominal/pelvic masses), Doppler ultrasound (no DVT), lymphoscintigraphy, echocardiogram, and routine blood tests were normal. Peripheral edema remained stable during continued daily selumetinib. | Grounded by Otto (2026-12-17): CHEBI:90227 (Selumetinib) HAS_ADVERSE_EVENT HP:0012398 (Peripheral edema) — individual drug-attributed adverse event after exclusion of all other causes in Case 1 (n=1 case report, strength 2). Disease context: MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 verified. RTX-KG2c check: 0 edges for CHEBI:90227 -> HP:0012398. Sources (2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, ChEBI 258, ECO loaded 2026-12-16); NCBI Taxonomy via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io).",
+  "organism_id": "NCBITaxon:9606"
 }
