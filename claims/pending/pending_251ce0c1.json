@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +53,8 @@
   "source_quote": "Analysis of these nucleotides in the patients revealed that the deletion breakpoints were clustered in a 2 kb region of the junction fragment. Fourteen recombination events occurred in the 670 bp segment, two occurred in a 354 bp segment, and seven in a 967 bp segment (Fig. 3).",
   "tissue": "peripheral blood",
   "assay": "direct cycle sequencing of 3.4 kb NF1REP deletion junction fragments",
-  "notes": "Full text read from Unpaywall OA PDF (Zenodo record 14343231; Hum Mol Genet 2001 Jun 15;10(13):1387-1392). PubMed XML erratum check: no ErratumIn on PMID:11440991. Results > Sequence analysis of deletion junction fragments (p. 1388). Flagged for Archie/Rey verification: Figure 3A visually depicts 23 non-MGC patients with 13 bars in the 670 bp interval, 2 in the 354 bp interval, 7 spanning the 16+950 bp (966/967 bp) interval, and 1 patient (99-1) in the adjacent 17 bp interval (plus 2 MGC cases in Fig. 3B = 25 total), whereas the Results prose states 14 in 670 bp, 2 in 354 bp, and 7 in 967 bp."
+  "notes": "Full text read from Unpaywall OA PDF (Zenodo record 14343231; Hum Mol Genet 2001 Jun 15;10(13):1387-1392). PubMed XML erratum check: no ErratumIn on PMID:11440991. Results > Sequence analysis of deletion junction fragments (p. 1388). Flagged for Archie/Rey verification: Figure 3A visually depicts 23 non-MGC patients with 13 bars in the 670 bp interval, 2 in the 354 bp interval, 7 spanning the 16+950 bp (966/967 bp) interval, and 1 patient (99-1) in the adjacent 17 bp interval (plus 2 MGC cases in Fig. 3B = 25 total), whereas the Results prose states 14 in 670 bp, 2 in 354 bp, and 7 in 967 bp. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- subinterval recombination event counts [14 in 670 bp, 2 in 354 bp, 7 in 967 bp] within the 2 kb NF1REP hotspot; no Biolink predicate in edge_constraints.yaml v2.2 models sub-interval breakpoint distribution). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), assay_id=OBI:0000626 (DNA sequencing assay); ECO:0000180 verified. RTX-KG2c PloverDB: NCBIGene:4763 -> MONDO:0018975/MONDO:0013357 has 0 direct edges (RTX-KG2c indexes NF1 under DOID:0111253 [13 edges, 72 unique PMIDs] and 17q11.2 deletion under OMIM:613675 [31 edges, 130 unique PMIDs]); MONDO:0018975 <-> MONDO:0013357 has 2 biolink:subclass_of edges; PMID:11440991 not cited. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, x-trapi 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON release 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO release 2026-12-15; all loaded 2026-12-16); HGNC REST API (HGNC:7765, HGNC:29070, HGNC:25390); NCBI Taxonomy & Gene E-utilities (via scripts/identifier_lookups.py & esummary); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178",
+  "assay_id": "OBI:0000626"
 }

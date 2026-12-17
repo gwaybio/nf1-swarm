@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +52,6 @@
   "knowledge_level": "observation",
   "source_quote": "A search for recombinogenic motifs and replication-associated sequences in or near the recombination hotspot (Materials and Methods) revealed a \u03c7-like element in the 670 bp recombination interval (Fig. 3; position 142090 of AC005562).",
   "assay": "computational motif search for recombinogenic and DNA replication-associated sequences",
-  "notes": "Full text read from Unpaywall OA PDF (Zenodo record 14343231; Hum Mol Genet 2001 Jun 15;10(13):1387-1392). PubMed XML erratum check: no ErratumIn on PMID:11440991. Results > Sequence analysis and structure of NF1REP-P and -M (p. 1390); Methods (p. 1391) lists E. coli chi sequence (5'-GCTGGTGG-3') among searched motifs. Abstract and Discussion note it is unknown whether this element stimulates recombination in humans."
+  "notes": "Full text read from Unpaywall OA PDF (Zenodo record 14343231; Hum Mol Genet 2001 Jun 15;10(13):1387-1392). PubMed XML erratum check: no ErratumIn on PMID:11440991. Results > Sequence analysis and structure of NF1REP-P and -M (p. 1390); Methods (p. 1391) lists E. coli chi sequence (5'-GCTGGTGG-3') among searched motifs. Abstract and Discussion note it is unknown whether this element stimulates recombination in humans. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- computational localization of a chi-like sequence motif at AC005562 position 142090 within the 670 bp recombination interval on BAC 271K11; no Biolink predicate in edge_constraints.yaml v2.2 models DNA motif coordinates). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id omitted (no OBI term for computational DNA motif search); ECO:0007672 verified. RTX-KG2c PloverDB: NCBIGene:4763 -> MONDO:0018975/MONDO:0013357 has 0 direct edges (RTX-KG2c indexes NF1 under DOID:0111253 [13 edges, 72 unique PMIDs] and 17q11.2 deletion under OMIM:613675 [31 edges, 130 unique PMIDs]); MONDO:0018975 <-> MONDO:0013357 has 2 biolink:subclass_of edges; PMID:11440991 not cited. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, x-trapi 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON release 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO release 2026-12-15; all loaded 2026-12-16); HGNC REST API (HGNC:7765, HGNC:29070, HGNC:25390); NCBI Taxonomy & Gene E-utilities (via scripts/identifier_lookups.py & esummary); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606"
 }
