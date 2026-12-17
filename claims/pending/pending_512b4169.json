@@ -8,8 +8,40 @@
   "source_date": "2010-08-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,8 +67,10 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000178",
   "source_quote": "STS-26T cells were transfected with siB and analyzed for neurofibromin expression, as well as active and total Ras expression by western blotting (Fig. 1b). Neurofibromin was reduced by 89 ± 1% while active ERK1,2 and active Ras were increased by 2.2 ± 0.4-fold and 1.6 ± 0.1-fold, respectively.",
-  "notes": "Full text read from PMC3809002 XML (NIHMS515985; Mol Cell Biochem 2010 Nov;344(1-2):267-276; Epub 2010-08-01; source_date/source_year use Epub date per DESIGN.md A3 because print PubDate 2010 Nov lacks a day). PubMed XML erratum check on PMID:20680410: 0 CommentsCorrections / no ErratumIn. Results and Fig. 1b: STS-26T (NF1wt/wt) harvested 48 h post-transfection (mean ± SEM, 3 independent experiments); two-thirds lysate affinity-purified with GST-Raf-RBD beads, one-third reserved for total Ras, tubulin, neurofibromin, and p-ERK1,2. Split from active ERK1,2 endpoint from the same quote.",
+  "notes": "Full text read from PMC3809002 XML (NIHMS515985; Mol Cell Biochem 2010 Nov;344(1-2):267-276; Epub 2010-08-01; source_date/source_year use Epub date per DESIGN.md A3 because print PubDate 2010 Nov lacks a day). PubMed XML erratum check on PMID:20680410: 0 CommentsCorrections / no ErratumIn. Results and Fig. 1b: STS-26T (NF1wt/wt) harvested 48 h post-transfection (mean ± SEM, 3 independent experiments); two-thirds lysate affinity-purified with GST-Raf-RBD beads, one-third reserved for total Ras, tubulin, neurofibromin, and p-ERK1,2. Split from active ERK1,2 endpoint from the same quote. | Grounded by Otto (2026-12-17): UniProtKB:P21359 (neurofibromin) INHIBITS GO:0007265 (Ras protein signal transduction) — siRNA knockdown of NF1 elevates active pan-Ras (Ras-GTP) levels in STS-26T cells (GO:0007265 used for pan-Ras-GTP pull-down without isoform specificity, matching C0971/C6611). Entities: UniProtKB:P21359 (neurofibromin), GO:0007265 (Ras protein signal transduction), NCBIGene:4763 (NF1), MONDO:0017827 (MPNST), CVCL_8917 (STS-26T). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8917 (STS-26T), assay_id omitted (composite GST-Raf-RBD pull-down + western blot; no OBI pull-down term), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: 2 edges for UniProtKB:P21359/NCBIGene:4763 -> GO:0007265 (biolink:related_to [infores:ensembl-gene] and biolink:has_participant [infores:goa]; 0 PMIDs, PMID:20680410 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (GO 2026-07-26, MONDO 2026-12-01, OBI 2026-11-03, ChEBI v258, CL 2026-11-13, ECO & UBERON loaded 2026-12-16); Reactome ContentService (R-HSA-450341); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus API; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
   "cell_line": "STS-26T",
   "construct": "siRNA-NF1 (siB)",
-  "assay": "GST-Raf-RBD active Ras pull-down assay and western blotting"
+  "assay": "GST-Raf-RBD active Ras pull-down assay and western blotting",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8917"
 }

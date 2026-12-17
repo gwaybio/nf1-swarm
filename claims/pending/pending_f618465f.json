@@ -8,8 +8,75 @@
   "source_date": "2010-08-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90693",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5605",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5595",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5594",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "U0126",
+    "subject_id": "CHEBI:90693",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +86,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +102,10 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000178",
   "source_quote": "A dose-dependent response was also observed with U0126 at 1, 3, and 10 µM (Fig. 5a, b) for inhibition of the level of p-ERK1,2. Expression of total ERK1,2 protein levels, however, remained constant.",
-  "notes": "Full text read from PMC3809002 XML (NIHMS515985; Mol Cell Biochem 2010 Nov;344(1-2):267-276; Epub 2010-08-01; source_date/source_year use Epub date per DESIGN.md A3 because print PubDate 2010 Nov lacks a day). PubMed XML erratum check on PMID:20680410: 0 CommentsCorrections / no ErratumIn. Results and Fig. 5a-b: ST88-14 treated with 1, 3, and 10 µM U0126 for 16 h (mean ± SEM, n = 3 independent experiments; Fig. 5b caption: * P value < 0.05 with each increase in U0126 concentration; Discussion states p-ERK1,2 levels were reduced by close to 90%).",
+  "notes": "Full text read from PMC3809002 XML (NIHMS515985; Mol Cell Biochem 2010 Nov;344(1-2):267-276; Epub 2010-08-01; source_date/source_year use Epub date per DESIGN.md A3 because print PubDate 2010 Nov lacks a day). PubMed XML erratum check on PMID:20680410: 0 CommentsCorrections / no ErratumIn. Results and Fig. 5a-b: ST88-14 treated with 1, 3, and 10 µM U0126 for 16 h (mean ± SEM, n = 3 independent experiments; Fig. 5b caption: * P value < 0.05 with each increase in U0126 concentration; Discussion states p-ERK1,2 levels were reduced by close to 90%). | Grounded by Otto (2026-12-17): CHEBI:90693 (U0126, Drug) INHIBITS GO:0070371 (ERK1 and ERK2 cascade, Pathway) — U0126 dose-dependently inhibits ERK1,2 phosphorylation while total ERK1,2 protein abundance remains constant (loading/specificity control; matches C7307/C10784). Additional entities (HAS_OBJECT): NCBIGene:5604 (MAP2K1/MEK1), NCBIGene:5605 (MAP2K2/MEK2), NCBIGene:5595/UniProtKB:P27361 (MAPK3/ERK1), NCBIGene:5594/UniProtKB:P28482 (MAPK1/ERK2), NCBIGene:4763 (NF1), MONDO:0018975 (NF1), MONDO:0017827 (MPNST), CVCL_8916 (ST88-14). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_8916, assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: 0 direct edges for CHEBI:90693 -> GO:0070371; target/effector edges exist for CHEBI:90693 -> NCBIGene:5604 (2 biolink:affects edges [infores:semmeddb]), NCBIGene:5605 (1 biolink:affects edge), NCBIGene:5594 (6 edges), and NCBIGene:5595 (2 edges), none citing PMID:20680410. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (GO 2026-07-26, MONDO 2026-12-01, OBI 2026-11-03, ChEBI v258, CL 2026-11-13, ECO & UBERON loaded 2026-12-16); Reactome ContentService (R-HSA-450341); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus API; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
   "cell_line": "ST88-14",
-  "assay": "western blotting for phospho-ERK1,2 and total ERK1,2"
+  "assay": "western blotting for phospho-ERK1,2 and total ERK1,2",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0000854"
 }
