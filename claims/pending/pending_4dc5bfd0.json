@@ -7,9 +7,37 @@
   "source_date": "2012-03-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
-  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "object_id": "GO:0043491",
+    "result_polarity": "negative"
+  },
+  "bel_notation": "p(MGI:Nf1) cnc bp(GO:\"phosphatidylinositol 3-kinase/protein kinase B signal transduction\")",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +66,10 @@
   "tissue": "hippocampus dentate gyrus",
   "genotype": "Nf1flox/flox;Nestin-CreERT2 (NF1 Nestin)",
   "assay": "phospho-AKT immunohistochemistry",
-  "notes": "Full text from PMC3511887 HTML. Negative pathway finding for AKT activation (Fig. 3I); Pten cKO tissue served as positive control."
+  "notes": "Full text from PMC3511887 HTML. Negative pathway finding for AKT activation (Fig. 3I); Pten cKO tissue served as positive control. | Grounded by Otto (2026-12-17): UniProtKB:Q04690 (NF1_MOUSE) INHIBITS GO:0043491 (PI3K/AKT signal transduction) with result_polarity='negative' — Nf1 ablation in adult hippocampal NPCs does not cause detectable pAKT activation at 3 or 8 mo (Pten cKO positive control NCBIGene:19211). Context: NCBITaxon:10090, CL:0011020, UBERON:0001885, MGI:2176057, OBI:0001986; ECO:0000179 verified. RTX-KG2c: 0 edges for UniProtKB:Q04690->GO:0043491. Sources (accessed 2026-12-17): SRI Name Resolver & SRI Node Normalizer v2.5.1 (Biolink 4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (UBERON 2026-12-16, CL 2026-11-13, OBI 2026-11-03, MP 2026-12-03, GO 2026-07-26, ECO 2026-12-16); NCBI Taxonomy; UniProtKB; Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0011020",
+  "tissue_id": "UBERON:0001885",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0001986"
 }
