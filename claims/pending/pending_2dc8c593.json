@@ -15,7 +15,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:94192",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9BY41",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +57,7 @@
   "source_quote": "Both human and murine-derived MPNST cell lines were treated with PCI3 and PCI4 for 96h (Fig 1B). HDAC8 inhibition abrogated human and murine-derived MPNST cell line growth. MTS data demonstrated similar effect of both compounds in all cell lines tested.",
   "organism": "human",
   "assay": "96-hour MTS cell proliferation assay (Fig 1B)",
-  "notes": "Full text read from PMC4511720 XML (PLoS One 2015 Jul 22;10(7):e0133302; DOI:10.1371/journal.pone.0133302). PubMed XML erratum check on PMID:26200462: 0 CommentsCorrections / no ErratumIn; CrossRef update-to: none. Split from murine MPNST6IEPVI for single-organism compliance. Results text refers to human MPNST cell lines generally without enumerating individual lines in the Fig 1B prose/legend."
+  "notes": "Full text read from PMC4511720 XML (PLoS One 2015 Jul 22;10(7):e0133302; DOI:10.1371/journal.pone.0133302). PubMed XML erratum check on PMID:26200462: 0 CommentsCorrections / no ErratumIn; CrossRef update-to: none. Split from murine MPNST6IEPVI for single-organism compliance. Results text refers to human MPNST cell lines generally without enumerating individual lines in the Fig 1B prose/legend. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — multi-drug [PCI-34051 or PCI-48012] comparative in vitro MTS growth inhibition [ECO:0000178]; BENEFICIAL_IN_MODELS_OF is reserved for in vivo models [ECO:0000179]). PCI-48012 (PCI4) is a proprietary Pharmacyclics HDAC8-selective analog with no public structure or canonical Drug CURIE in ChEBI/UNII/PubChem/ChEMBL/UMLS (distinct from CHEBI:94192 PCI-34051). Entities (HAS_OBJECT): CHEBI:94192 (PCI-34051), UniProtKB:Q9BY41 (HDAC8), GO:0008283 (cell population proliferation), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0000891 (cell proliferation assay); ECO:0000178 verified. RTX-KG2c check: 0 edges for CHEBI:94192 -> MONDO:0017827, UniProtKB:Q9BY41, or GO:0008283. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, OBI 2026-11-03, ECO 2026-12-15, loaded 2026-12-16); HGNC REST API; UniProtKB Swiss-Prot; Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000891"
 }

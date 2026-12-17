@@ -15,7 +15,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:94192",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9BY41",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,6 +60,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +72,7 @@
   "source_quote": "The amount of HDAC8i-induced apoptosis-positive cells appeared to be higher in S462 cells vs STS26T cells. This data recapitulates previously reported data [18] where NF1-associated cells (S462 cells) exhibited greater sensitivity to HDAC inhibition compared to sporadic cells (STS26T).",
   "organism": "human",
   "assay": "Annexin V/PI FACS apoptosis comparison (Fig 2B)",
-  "notes": "Full text read from PMC4511720 XML (PLoS One 2015 Jul 22;10(7):e0133302; DOI:10.1371/journal.pone.0133302). PubMed XML erratum check on PMID:26200462: 0 CommentsCorrections / no ErratumIn; CrossRef update-to: none. Compares S462 (NF1-associated) vs STS26T (sporadic) after 96 h treatment with 5 uM PCI3 or PCI4. Note: Lopez et al. (2015) cite [18] (Dahlberg et al. 1993, PMID:8094415, a radiosensitivity study) here, which appears to be a reference-numbering slip for their own prior HDACi study [20] (Lopez et al. 2011, PMID:21084276)."
+  "notes": "Full text read from PMC4511720 XML (PLoS One 2015 Jul 22;10(7):e0133302; DOI:10.1371/journal.pone.0133302). PubMed XML erratum check on PMID:26200462: 0 CommentsCorrections / no ErratumIn; CrossRef update-to: none. Compares S462 (NF1-associated) vs STS26T (sporadic) after 96 h treatment with 5 uM PCI3 or PCI4. Note: Lopez et al. (2015) cite [18] (Dahlberg et al. 1993, PMID:8094415, a radiosensitivity study) here, which appears to be a reference-numbering slip for their own prior HDACi study [20] (Lopez et al. 2011, PMID:21084276). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — relative sensitivity comparison of HDAC8i-induced apoptosis between NF1-associated S462 and sporadic STS26T cell lines [ECO:0000178], matching C0400). PCI-48012 (PCI4) is a proprietary Pharmacyclics HDAC8-selective analog with no public structure or canonical Drug CURIE in ChEBI/UNII/PubChem/ChEMBL/UMLS (distinct from CHEBI:94192 PCI-34051). Cellosaurus v57.0 classifies CVCL_8917 (STS-26T) as Melanoma reflecting later reclassification; Lopez et al. (2015) used it as a sporadic human MPNST line. Entities (HAS_OBJECT): CHEBI:94192 (PCI-34051), UniProtKB:Q9BY41 (HDAC8), GO:0006915 (apoptotic process), MONDO:0017827 (MPNST), MONDO:0018975 (neurofibromatosis type 1), CVCL_1Y70 (S462), CVCL_8917 (STS-26T). Context: organism_id=NCBITaxon:9606, cell_line_id omitted (compares 2 lines), assay_id=OBI:0000916 (flow cytometry assay); ECO:0000178 verified. RTX-KG2c check: 0 edges for CHEBI:94192 -> MONDO:0017827 or GO:0006915. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, OBI 2026-11-03, ECO 2026-12-15, loaded 2026-12-16); HGNC REST API; UniProtKB Swiss-Prot; Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000916"
 }
