@@ -566,3 +566,4 @@
 | Marasco et al. (2024) Cell Rep Med | 39488215 | 21 | 2026-12-16 | f51e41ad, c4a729f6, 2fbe1cc2, 34c3952a, b519cdf5, 25e47474, 829a7b70, a5403b1c, 3d528782, a032c183, 4710aab7, deb07c66, 36116d77, df07bb64, 67425af0, e1fb9d9a, 6667a523, 0f98649e, 3e532390, de3b98ee, 77c93b73 |
 | Moertel CL et al. (2025) J Clin Oncol | 39514826 | 21 | 2026-12-16 | c45c7bc5, 0fbae99c, 26b04dbf, 57be339f, 152be3a6, 7ccc7a04, 974c4e45, 0518df4d, 78295199, 879ac5c2, 9b4905ec, 32d86da8, 962459fa, 03847276, 1828de0a, 10621763, 972138d9, 7af38849, 24641987, d5d9a135, c9d248ce |
 | Balestri et al. (1994) J Neurol Neurosurg Psychiatry | 7798976 | 5 | 2026-12-16 | a23de8cf, cf626381, b5fe49ba, 517710f8, 2cf0f6fe |
+| Kim H, Yoon HM, Kim EK et al. (2024) | 38975694 | 14 | 2026-12-16 | fbd11ec9, 06c35ad9, 355966ab, 4a65ef7f, 0acd0552, ffde499f, f42a3f8c, c0aa5cf9, 12ce666c, 46279e18, d3f1e10d, e827ba09, 65fe1501, 0e44325a |
