@@ -11,6 +11,7 @@ Validates claims in claims/pending/ against:
 Agents write claims; this validator checks them. The validator is not modifiable
 by agents without a PR reviewed and approved by @gwaybio.
 """
+import argparse
 import copy
 import json
 import re
@@ -784,7 +785,31 @@ def validate_file(path, schema, contract, rubric, edge_constraints, node_schemas
     return len(errors) == 0, messages
 
 
-def main():
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Validate NF1 claim JSON files against schema, contract, rubric, and edge constraints."
+    )
+    parser.add_argument(
+        "--file",
+        "--files",
+        dest="files",
+        nargs="+",
+        type=Path,
+        default=None,
+        help="Explicit claim JSON file path(s) to validate (default: all files in claims/{pending,accepted,rejected}).",
+    )
+    parser.add_argument(
+        "paths",
+        nargs="*",
+        type=Path,
+        help="Optional positional claim JSON file path(s) to validate.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args([] if argv is None else argv)
+
     try:
         schema, contract, rubric, edge_constraints = load_specs()
         node_schemas = load_node_schemas()
@@ -792,12 +817,23 @@ def main():
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
 
-    claim_files = sorted(
-        list(PENDING_DIR.glob("*.json"))
-        + list(ACCEPTED_DIR.glob("*.json"))
-        + list(REJECTED_DIR.glob("*.json"))
-    )
-    claim_files = [f for f in claim_files if f.name != ".gitkeep"]
+    explicit_paths = []
+    seen = set()
+    for p in (args.files or []) + list(args.paths or []):
+        key = str(p)
+        if key not in seen:
+            seen.add(key)
+            explicit_paths.append(p)
+
+    if explicit_paths:
+        claim_files = [f for f in explicit_paths if f.name != ".gitkeep"]
+    else:
+        claim_files = sorted(
+            list(PENDING_DIR.glob("*.json"))
+            + list(ACCEPTED_DIR.glob("*.json"))
+            + list(REJECTED_DIR.glob("*.json"))
+        )
+        claim_files = [f for f in claim_files if f.name != ".gitkeep"]
 
     if not claim_files:
         print("No claims to validate.")
@@ -805,6 +841,11 @@ def main():
 
     passed = failed = 0
     for path in claim_files:
+        if not path.is_file():
+            print(f"  FAIL  {path}")
+            print("        File not found")
+            failed += 1
+            continue
         try:
             ok, errors = validate_file(
                 path, schema, contract, rubric, edge_constraints, node_schemas=node_schemas
@@ -827,4 +868,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
