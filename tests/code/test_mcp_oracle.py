@@ -175,17 +175,40 @@ def oracle_fixture(tmp_path_factory):
 def test_resolve_entity_exact_synonym_and_label_filter(oracle_fixture):
     service, _tmp, _res = oracle_fixture
 
-    r_nf1 = service.resolve_entity("NF1", label="Gene")
+    r_nf1 = service.resolve_entity("NF1", label="Gene", allow_online_lookup=False)
     assert r_nf1["count"] >= 1
     assert r_nf1["matches"][0]["curie"] == "NCBIGene:4763"
 
     # Abbreviation synonym expansion: "pNF" -> Plexiform neurofibroma
-    r_pnf = service.resolve_entity("pNF")
+    r_pnf = service.resolve_entity("pNF", allow_online_lookup=False)
     assert any("plexiform neurofibroma" in m["name"].lower() for m in r_pnf["matches"])
 
     # Invalid label returns clean error dict
-    r_bad = service.resolve_entity("NF1", label="NotALabel")
+    r_bad = service.resolve_entity("NF1", label="NotALabel", allow_online_lookup=False)
     assert "error" in r_bad and r_bad["matches"] == []
+
+
+def test_resolve_entity_sri_name_resolver_synonym_fallback_and_offline_resilience(oracle_fixture, monkeypatch):
+    service, _tmp, _res = oracle_fixture
+
+    # "Koselugo" is not in the local Drug.name column ("Selumetinib"), so SRI Name Resolver maps it to CHEBI:90227
+    monkeypatch.setattr(MO, "sri_name_lookup", lambda q, limit=10, timeout=3.0: ["CHEBI:90227", "CHEBI:99999999"])
+    res = service.resolve_entity("Koselugo", label="Drug", allow_online_lookup=True)
+    assert res["count"] == 1
+    assert res["matches"][0]["curie"] == "CHEBI:90227"
+    assert res["matches"][0]["name"] == "Selumetinib"
+    assert res["matches"][0]["resolved_via"] == "sri_name_resolver"
+
+    # Offline resilience: network failure in requests.get silently returns [] and does not crash resolve_entity
+    def _boom(*args, **kwargs):
+        raise OSError("network unreachable")
+
+    monkeypatch.setattr(MO.requests, "get", _boom)
+    monkeypatch.undo()  # restore real sri_name_lookup, then patch requests.get
+    monkeypatch.setattr(MO.requests, "get", _boom)
+    res_offline = service.resolve_entity("Koselugo", label="Drug", allow_online_lookup=True)
+    assert res_offline["count"] == 0
+    assert res_offline["matches"] == []
 
 
 def test_search_claims_fts_strength_temporal_and_quote(oracle_fixture):

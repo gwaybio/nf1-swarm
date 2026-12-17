@@ -55,12 +55,14 @@ from collections import deque
 from pathlib import Path
 from typing import Any, Protocol
 
+import requests
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SPECS_DIR = ROOT / "scientific-governance" / "scientific-claim-rules"
 DEFAULT_DB = ROOT / "knowledge_graph" / "nf1_kg.lbug"
 DEFAULT_CLAIMS_DIR = ROOT / "claims" / "accepted"
+SRI_NAME_RESOLVER_URL = "https://name-resolution-sri.renci.org/lookup"
 
 # Common NF1 domain abbreviations expanded during entity resolution
 ENTITY_SYNONYMS: dict[str, str] = {
@@ -202,6 +204,35 @@ def _load_source_quote(claims_dir: Path | None, claim_id: str) -> str | None:
         return str(q) if q is not None else None
     except (OSError, ValueError):
         return None
+
+
+def sri_name_lookup(query: str, *, limit: int = 10, timeout: float = 3.0) -> list[str]:
+    """Query SRI Name Resolver for candidate CURIEs matching free-text synonyms; returns [] on any error."""
+    q = query.strip()
+    if not q:
+        return []
+    try:
+        resp = requests.get(
+            SRI_NAME_RESOLVER_URL,
+            params={"string": q, "limit": limit},
+            timeout=timeout,
+        )
+        if resp.status_code != 200:
+            return []
+        payload = resp.json()
+        if not isinstance(payload, list):
+            return []
+        curies: list[str] = []
+        seen: set[str] = set()
+        for item in payload:
+            if isinstance(item, dict):
+                cid = item.get("curie")
+                if isinstance(cid, str) and cid and cid not in seen:
+                    seen.add(cid)
+                    curies.append(cid)
+        return curies
+    except Exception:
+        return []
 
 
 def _score_entity_match(query_lc: str, expanded_lc: str, curie: str, display: str) -> int:
@@ -956,8 +987,14 @@ class NF1OracleService:
         self.schema = schema
         self.claims_dir = Path(claims_dir) if claims_dir and Path(claims_dir).is_dir() else None
 
-    def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> dict[str, Any]:
-        """Resolve `query` to canonical entity CURIEs, validating optional `label` against `node_schemas.yaml`."""
+    def resolve_entity(
+        self,
+        query: str,
+        label: str | None = None,
+        limit: int = 10,
+        allow_online_lookup: bool = True,
+    ) -> dict[str, Any]:
+        """Resolve `query` to canonical entity CURIEs locally, with optional SRI Name Resolver synonym fallback."""
         lim = max(1, min(int(limit), 50))
         if label is not None and label not in self.schema["entity_labels"]:
             return {
@@ -967,6 +1004,26 @@ class NF1OracleService:
                 "matches": [],
             }
         matches = self.backend.resolve_entity(query=query, label=label, limit=lim)
+        if allow_online_lookup and len(matches) < lim and query.strip():
+            seen_curies = {m["curie"] for m in matches}
+            for cand_curie in sri_name_lookup(query.strip(), limit=10):
+                if cand_curie in seen_curies:
+                    continue
+                info = self.backend.get_entity_info(cand_curie)
+                if info is None:
+                    continue
+                if label is not None and info["label"] != label:
+                    continue
+                seen_curies.add(cand_curie)
+                matches.append({
+                    "curie": info["curie"],
+                    "label": info["label"],
+                    "name": info["name"],
+                    "match_score": 75,
+                    "resolved_via": "sri_name_resolver",
+                })
+                if len(matches) >= lim:
+                    break
         return {"query": query, "label": label, "count": len(matches), "matches": matches}
 
     def search_claims(
@@ -1126,9 +1183,19 @@ def create_mcp_server(service: NF1OracleService):
     mcp = FastMCP("nf1-swarm-oracle")
 
     @mcp.tool()
-    def resolve_entity(query: str, label: str | None = None, limit: int = 10) -> dict[str, Any]:
-        """Resolve a free-text biomedical name, abbreviation (e.g. 'pNF', 'MPNST', 'ERK'), or CURIE to canonical entities in the NF1 graph."""
-        return service.resolve_entity(query=query, label=label, limit=limit)
+    def resolve_entity(
+        query: str,
+        label: str | None = None,
+        limit: int = 10,
+        allow_online_lookup: bool = True,
+    ) -> dict[str, Any]:
+        """Resolve a free-text name, brand/code synonym (e.g. 'Koselugo', 'AZD6244', 'pNF'), or CURIE to canonical graph entities."""
+        return service.resolve_entity(
+            query=query,
+            label=label,
+            limit=limit,
+            allow_online_lookup=allow_online_lookup,
+        )
 
     @mcp.tool()
     def search_claims(
