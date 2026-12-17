@@ -8,17 +8,44 @@
   "source_date": "2018-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +61,7 @@
   "genotype": "Nf1ko/+;Plp-creERTtg/+ (NF1)",
   "construct": "Plp-creERT",
   "assay": "subcutaneous MPNST tumorgraft caliper measurement with linear mixed-effects modeling",
-  "notes": "Full text read from PMC XML (PMC6235171 / NIHMS995301; Cancer Res 2018 Jul 1;78(13):3672-3687, epub 2018-05-02). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Figure 4E-F."
+  "notes": "Full text read from PMC XML (PMC6235171 / NIHMS995301; Cancer Res 2018 Jul 1;78(13):3672-3687, epub 2018-05-02). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Figure 4E-F. | Grounded by Otto (2026-12-17): CHEBI:75998 (trametinib) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MONDO:0017827 (MPNST) -- 1 mg/kg trametinib significantly suppresses tumor growth in P53-WT NF1 mouse MPNST tumorgrafts (p < 1.0e-16 vs vehicle). Additional HAS_OBJECT: NCBIGene:18015 (Nf1). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0001021 (nerve), genotype_id left null (compound multi-allele GEMM genotype; constituent Nf1<tm1Par> floxed/KO allele MGI:2176057 plus Plp1-cre/ERT, Rosa26-lox-stop-lox-Met Gt(ROSA)26Sor<tm1(Actb-Met)Fmai>, or cis Trp53<tm2Tyj>), assay_id left null (caliper tumorgraft measurement + LME), ECO:0000179 verified. RTX-KG2c check: CHEBI:75998 -> MONDO:0017827 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; UniProtKB Swiss-Prot REST API; NCBI Gene & Taxonomy E-utilities; EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, OBI 2026-11-03, UBERON, CL 2026-11-13, ChEBI v258, ECO); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, direct TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001021"
 }

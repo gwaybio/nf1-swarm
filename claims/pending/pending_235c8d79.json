@@ -8,17 +8,74 @@
   "source_date": "2018-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q08048",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P16056",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0048012",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:15234",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17295",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "HGF (Mus musculus)",
+    "subject_id": "UniProtKB:Q08048",
+    "predicate": "ACTIVATES",
+    "object": "phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "object_id": "GO:0043491"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +89,7 @@
   "organism": "mouse",
   "genotype": "Nf1ko/+;p53LSL-R172H (NF1-P53)",
   "assay": "Western blot (pAKT S473) after 100 ng/mL HGF for 15 min",
-  "notes": "Full text read from PMC XML (PMC6235171 / NIHMS995301; Cancer Res 2018 Jul 1;78(13):3672-3687, epub 2018-05-02). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Figure 7B-D."
+  "notes": "Full text read from PMC XML (PMC6235171 / NIHMS995301; Cancer Res 2018 Jul 1;78(13):3672-3687, epub 2018-05-02). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Figure 7B-D. | Grounded by Otto (2026-12-17): UniProtKB:Q08048 (HGF_MOUSE) ACTIVATES [biolink:affects + activity/increased qualifiers] GO:0043491 (phosphatidylinositol 3-kinase/protein kinase B signal transduction) -- exogenous HGF further augments elevated basal pAKT S473 in cultured NF1-P53 mouse MPNST cells. Additional HAS_OBJECT: UniProtKB:P16056 (MET_MOUSE), GO:0048012, NCBIGene:15234 (Hgf), NCBIGene:17295 (Met), NCBIGene:18015 (Nf1), NCBIGene:22059 (Trp53), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090, genotype_id left null (compound multi-allele GEMM genotype; constituent Nf1<tm1Par> floxed/KO allele MGI:2176057 plus Plp1-cre/ERT, Rosa26-lox-stop-lox-Met Gt(ROSA)26Sor<tm1(Actb-Met)Fmai>, or cis Trp53<tm2Tyj>), assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. RTX-KG2c check: 0 edges for UniProtKB:Q08048 -> GO:0043491. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API; UniProtKB Swiss-Prot REST API; NCBI Gene & Taxonomy E-utilities; EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, OBI 2026-11-03, UBERON, CL 2026-11-13, ChEBI v258, ECO); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, direct TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000854"
 }
