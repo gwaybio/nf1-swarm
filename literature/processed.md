@@ -761,3 +761,4 @@
 | Quintáns B, Pardo J, Campos B et al. (2011) Case Rep Neurol | 21532985 | 10 | 2026-12-17 | 2b3f6a58, 255ca315, ec868e30, cad64263, bbbf6610, d03b579f, 9b8240a3, ab9c6929, 4fba94e3, b6bb90bb |
 | Faden DL, Asthana S, Tihan T et al. (2017) PLoS One | 28099461 | 9 | 2026-12-17 | pending_b6441283, pending_0feaf949, pending_bb7cb2c4, pending_275daf89, pending_365874e4, pending_e2c12b2a, pending_5ec97976, pending_00a2e5ba, pending_457bba30 |
 | Khan A, Beri S, Baheerathan A et al. (2013) Ann Indian Acad Neurol | 23661963 | 7 | 2026-12-17 | pending_77c10f58, pending_ee27651b, pending_00cbcf1c, pending_ed53a45a, pending_02808006, pending_be02843f, pending_885049de |
+| Pasmant E, Sabbagh A, Masliah-Planchon J et al. (2009) J Mol Diagn | 19767589 | 11 | 2026-12-17 | pending_ea7dc4bf, pending_bfa0601e, pending_2dc4b4d1, pending_f4a6645e, pending_5ae78ef7, pending_9b16e4a5, pending_684702c6, pending_02fb1f6c, pending_900d61f9, pending_d52718da, pending_95f1b09e |
