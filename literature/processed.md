@@ -589,3 +589,4 @@
 | Avanesov et al. (2021) Orphanet J Rare Dis | 33446201 | 10 | 2026-12-16 | pending_23cf7afe, pending_49f1df41, pending_c9e7c0f6, pending_c401808d, pending_7cdab964, pending_e41bc886, pending_2308e152, pending_68b8a99c, pending_0fd3da04, pending_40e10b2d |
 | Wu J et al. (2021) Cancer Manag Res | 33469372 | 14 | 2026-12-16 | eb018739, 674dac2e, 8ef59bee, 7aed50f6, 4f16427a, 938c0e72, 9786f66a, ad746c03, d54b63b4, 8e72696e, 54adb266, 9b8078c6, 8c8c613a, 57edf9bd |
 | Li et al. (2026) PLoS One | 41564118 | 16 | 2026-12-16 | f4e36101, b95afd8e, 3963f76d, ef3c3769, da3f81a1, 0eb15815, d6d52a0c, 8dcde995, 679481a0, db6121b7, e669968d, 95b55679, b732bbc5, fab66f7f, bf0c2231, 43bb799a |
+| Zhang et al. (2022) Front Genet | 35559021 | 9 | 2026-12-16 | 0de94fb4, 49472c52, 98034cc9, c53c9316, b4d8f26f, 24b84a79, d988db3e, 620f2c7a, 0d6eccd9 |
