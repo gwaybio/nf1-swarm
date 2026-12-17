@@ -619,3 +619,4 @@
 | Sherekar et al. (2020) J Biol Chem | 31836666 | 14 | 2026-12-16 | 733e2fc3, 4f562fa2, a8d56d44, b50fa5a6, e51e5208, ce6d673d, 1c9c511b, 85484b2b, 5757103c, fa71731b, e4d749a8, 23ab02f2, bc659d9d, dd460ff1 |
 | Ars E et al. (1998) Am J Hum Genet | 9529361 | 3 | 2026-12-16 | 4318d4b0, e192433f, 12d89bec |
 | Sun et al. (2012) Transl Oncogenomics | 22346343 | 6 | 2026-12-16 | e6543e5f, d6e0362c, 0b5a2099, d35d3ebf, e9ba6f9c, 02246603 |
+| Bradtmöller et al. (2012) PLoS One | 23139750 | 24 | 2026-12-16 | 5a6cabe1, 9d8fafac, ad3bf160, 3a214996, b171be09, 0acad6a6, 02d4bd67, b876ffcb, 1da9f019, ddbba907, 836fdf2c, 0e1df83a, beecb490, f15dc49c, c8d04b54, 1a427eed, d9c8a9c9, 41d867d4, 9d41ea11, 9f062376, f6738f63, 1b6348bb, 76810a1b, 56557f0a |
