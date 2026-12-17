@@ -631,3 +631,4 @@
 | Mukherjee-Clavin 2019 (Nat Biomed Eng — CMT1A congruent Schwann cell models; out of scope, no NF1 findings) | 30962586 | 0 | 2026-12-16 | 0 claims |
 | Mo J et al. (2021) J Clin Invest | 33108355 | 14 | 2026-12-16 | 196d0d1e, 6f6fec03, 330c2f84, f4df6b4f, 3e68f3cc, 024475ee, f1b8537c, a0f89a54, bdaecc47, b7991f1e, 38ac3de6, 15cfa34e, c1138504, 8483fe77 |
 | Chen et al. (2014) Cancer Cell | 25446898 | 12 | 2026-12-16 | c3617333, fe7424a3, 324ba4f5, c3bc404f, d3e54228, ed06f43d, 3c6d98bc, e4c4ac0e, 77a41cb3, 050c8e34, 5268b078, 4a268beb |
+| Guiraud et al. (2019) | 31801570 | 11 | 2026-12-16 | pending_b10ab64f, pending_bd5f88b0, pending_651f0704, pending_c5b0085f, pending_324bfc9e, pending_cc204713, pending_37dc80b9, pending_4522d536, pending_74657a44, pending_eb4dfd7d, pending_6d55059f |
