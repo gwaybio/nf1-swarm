@@ -13,7 +13,43 @@
   "source_date": "2012-10-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021116",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021115",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004984",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006244",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -26,13 +62,21 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Full text read from PMC3465532 XML (NIHMS393293; Nature 2012 Oct 4;490(7418):61-70; epub 2012-09-23; DOI:10.1038/nature11412; PubMed PubDate 2012-10-04) plus Nature OA Supplementary Tables 1-4.xls (SuppTable2). PubMed XML erratum check on PMID:23000897: 0 CommentsCorrections / no ErratumIn (Nature article page notes 2012-10-03 author-name spelling correction and 2012-11-15 Supplementary Table 5 GISTIC peak replacement, neither affecting WES/MuSiC NF1 findings). SuppTable2 expression subtypes block (Normal-like n=8 excluded from Figure 1). For comparison, Figure 1 (non-silent somatic mutation panel) reports NF1 mutation frequencies of 2% in Luminal A, 4% in Luminal B, 0% in HER2-enriched, and 2% in Basal-like tumors (5 non-silent ticks visible in Figure 1 Luminal A vs 6 total cases in SuppTable2).",
+  "notes": "Full text read from PMC3465532 XML (NIHMS393293; Nature 2012 Oct 4;490(7418):61-70; epub 2012-09-23; DOI:10.1038/nature11412; PubMed PubDate 2012-10-04) plus Nature OA Supplementary Tables 1-4.xls (SuppTable2). PubMed XML erratum check on PMID:23000897: 0 CommentsCorrections / no ErratumIn (Nature article page notes 2012-10-03 author-name spelling correction and 2012-11-15 Supplementary Table 5 GISTIC peak replacement, neither affecting WES/MuSiC NF1 findings). SuppTable2 expression subtypes block (Normal-like n=8 excluded from Figure 1). For comparison, Figure 1 (non-silent somatic mutation panel) reports NF1 mutation frequencies of 2% in Luminal A, 4% in Luminal B, 0% in HER2-enriched, and 2% in Basal-like tumors (5 non-silent ticks visible in Figure 1 Luminal A vs 6 total cases in SuppTable2). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-object PAM50 mRNA-expression subtype mutation frequency breakdown across Luminal A [6/225], Luminal B [5/126], Basal-like [2/93], and HER2-enriched [0/57] tumors with non-significant individual SMG tests [FDR = NA]; no single Biolink triple captures multi-subtype frequency distributions or null subgroup FDRs). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0021116 (luminal A breast carcinoma), MONDO:0021115 (luminal B breast carcinoma), MONDO:0004984 (basal-like breast carcinoma), MONDO:0006244 (HER2 positive breast carcinoma; synonyms include HER2 Overexpressing subtype of breast carcinoma), MONDO:0007254 (breast cancer), HP:0003002 (Breast carcinoma; satisfies genetic_association required Phenotype label). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB check: 0 direct edges for NCBIGene:4763 -> MONDO:0021116, MONDO:0021115, MONDO:0004984, or MONDO:0006244 (parent NCBIGene:4763 -> MONDO:0007254 has 11 edges across 131 unique PMIDs; PMID:23000897 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, UBERON release 2026-11-05, OBI 2026-11-03, ECO release 2026-12-15); HGNC REST API (HGNC:7765, modified 2023-01-20); NCBI Taxonomy & ECO via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "whole-exome sequencing",
+  "assay_id": "OBI:0002118",
   "source_quote": "Supplemental Table 2. The list of Significantly Mutated Genes (SMG) based upon all breast cancers, and according to mRNA and clinical subtypes.\nGene | All Tumors (n=507) #Cases | All Tumors (n=507) LRT | All Tumors (n=507) CT | ER+ (n=390) #Cases | ER+ (n=390) LRT | ER+ (n=390) CT | ER+/Her2- (n=330) #Cases | ER+/Her2- (n=330) LRT | ER+/Her2- (n=330) CT | Clinical Her2+ (n=75) #Cases | Clinical Her2+ (n=75) LRT | Clinical Her2+ (n=75) CT | Triple-negative (n=86) #Cases | Triple-negative (n=86) LRT | Triple-negative (n=86) CT | LumA (n=225) #Cases | LumA (n=225) LRT | LumA (n=225) CT | LumB (n=126) #Cases | LumB (n=126) LRT | LumB (n=126) CT | Basal-like (n=93) #Cases | Basal-like (n=93) LRT | Basal-like (n=93) CT | Her2-enriched (n=57) #Cases | Her2-enriched (n=57) LRT | Her2-enriched (n=57) CT\nNF1 | 14 | 0.0184 | 0.0042 | 12 | 0.0111 | 0.0163 | 11 | 0.0109 | 0.0139 | 1 | NA | NA | 2 | NA | NA | 6 | NA | NA | 5 | NA | NA | 2 | NA | NA | 0 | NA | NA"
 }
