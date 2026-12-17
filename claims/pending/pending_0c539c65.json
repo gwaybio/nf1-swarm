@@ -8,7 +8,33 @@
   "source_date": "2019-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5156",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,17 +45,25 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "An NF1-associated primary duodenal gastrointestinal stromal tumor lacked detectable mutations in KIT (exons 8, 9, 11, 13, 14, 17, and 18) and PDGFRA (exons 12, 14, and 18) by PCR.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "tissue": "duodenum",
+  "tissue_id": "UBERON:0002114",
   "assay": "polymerase chain reaction (PCR)",
+  "assay_id": "OBI:0000415",
   "source_quote": "Although no KIT mutations in exons 8, 9, 11, 13, 14, 17, and 18 and no PDGFRA mutations in exons 12, 14, and 18 were detected with the polymerase chain reaction method in either the bladder or duodenal GIST, the patient was initially treated with imatinib because other tyrosine kinase inhibitors (TKIs) have yet to be approved for use as initial GIST therapy in Japan.",
-  "notes": "Case Report (n=1, 55-year-old man with NF1 and synchronous bladder and duodenal GISTs). Split by tissue context (duodenum vs bladder) per DESIGN.md A5. Pathological findings of this case were previously reported in detail by Segawa et al. 2018 (PMID:29222828)."
+  "notes": "Case Report (n=1, 55-year-old man with NF1 and synchronous bladder and duodenal GISTs). Split by tissue context (duodenum vs bladder) per DESIGN.md A5. Pathological findings of this case were previously reported in detail by Segawa et al. 2018 (PMID:29222828). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — multi-gene negative PCR mutational panel showing absence of detectable KIT [exons 8,9,11,13,14,17,18] and PDGFRA [exons 12,14,18] mutations; no Biolink predicate captures multi-gene absence of somatic exon mutations without false/conflated gene-disease edges). Entities: NCBIGene:3815 (KIT; HGNC:6342), NCBIGene:5156 (PDGFRA; HGNC:8803), MONDO:0018975 (neurofibromatosis type 1), MONDO:0011719 (gastrointestinal stromal tumor), HP:0100723 (Gastrointestinal stroma tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002114 (duodenum), assay_id=OBI:0000415 (polymerase chain reaction). RTX-KG2c check (2026-12-17): NCBIGene:3815 -> MONDO:0011719 (9 edges) and NCBIGene:5156 -> MONDO:0011719 (9 edges); PMID:30918185 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); HGNC REST API (2026-12-17); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB."
 }
