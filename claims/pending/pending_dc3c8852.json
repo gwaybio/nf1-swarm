@@ -18,18 +18,36 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC6172719 (Discussion). Cohort of 100 clinically suspected Taiwanese NF1 patients from 95 families (5 excluded for not completely meeting clinical diagnostic criteria; 73 NGS mutations + 15 MLPA deletions = 88/95). Erratum check: no ErratumIn on PMID:30290804.",
+  "notes": "Full text PMC6172719 (Discussion). Cohort of 100 clinically suspected Taiwanese NF1 patients from 95 families (5 excluded for not completely meeting clinical diagnostic criteria; 73 NGS mutations + 15 MLPA deletions = 88/95). Erratum check: no ErratumIn on PMID:30290804. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null; diagnostic yield / assay sensitivity observation for combined targeted NGS + MLPA in a clinical NF1 cohort, no Biolink predicate fits cleanly). Entities: NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood for whole blood), assay_id left null (composite Ion PGM targeted NGS + SALSA P081/P082 MLPA has no single OBI term), evidence_type=ECO:0000180 verified. RTX-KG2c check: 0 biolink:gene_associated_with_condition edges for NCBIGene:4763 -> MONDO:0018975. Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via bmt), EBI OLS4 (MONDO, HPO, UBERON, ECO), NCBI Taxonomy (verified via scripts/identifier_lookups.py 2026-12-17), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, accessed 2026-12-17).",
   "organism": "human",
   "tissue": "whole blood",
-  "assay": "targeted NGS gene panel (Ion PGM) and MLPA (SALSA P081/P082)"
+  "assay": "targeted NGS gene panel (Ion PGM) and MLPA (SALSA P081/P082)",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }
