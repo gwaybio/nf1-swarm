@@ -18,7 +18,23 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,10 +43,17 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "targeted 365-gene capture sequencing and whole-genome sequencing",
-  "notes": "Full text read from PMC5559645 XML and OA PDF (Cancer Cell 2017 Aug 14;32(2):169-184.e7; PMID:28810143; DOI:10.1016/j.ccell.2017.07.005). PubMed XML erratum check: no ErratumIn. Note on source_quote: Figure 6A caption defines the blue (primary & recurrence) and orange (private to recurrence) coding across the 51 paired primary-and-relapse patients; the Figure 6A heatmap image (p. 180, PMC5559645 gr6.jpg) displays 3 NF1 driver point mutations: PD20463 (orange, private to distant metastasis), PD20421 (blue, primary & distant metastasis), and PD8715 (orange, private to distant metastasis). Consistent with Results ('In contrast, mutations in less frequent cancer genes were often found only in the recurrence'). Strength 2 due to small NF1-mutated subgroup (n=3 of 51 paired cases)."
+  "notes": "Full text read from PMC5559645 XML and OA PDF (Cancer Cell 2017 Aug 14;32(2):169-184.e7; PMID:28810143; DOI:10.1016/j.ccell.2017.07.005). PubMed XML erratum check: no ErratumIn. Note on source_quote: Figure 6A caption defines the blue (primary & recurrence) and orange (private to recurrence) coding across the 51 paired primary-and-relapse patients; the Figure 6A heatmap image (p. 180, PMC5559645 gr6.jpg) displays 3 NF1 driver point mutations: PD20463 (orange, private to distant metastasis), PD20421 (blue, primary & distant metastasis), and PD8715 (orange, private to distant metastasis). Consistent with Results ('In contrast, mutations in less frequent cancer genes were often found only in the recurrence'). Strength 2 due to small NF1-mutated subgroup (n=3 of 51 paired cases). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- small paired primary-and-recurrence clonal-timing observation [n=3/51 paired patients with distant metastases harboring NF1 driver point mutations: 2 late recurrence-private, 1 early shared]; no Biolink predicate in edge_constraints.yaml v2.2 encodes clonal timing, and no HGVS variants are stated for variant normalization). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0007254 (breast cancer), HP:0003002 (Breast carcinoma, synonym Breast cancer; satisfies genetic_association Phenotype label). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), assay_id left null (composite 365-gene targeted capture + WGS; component OBI terms OBI:0000626, OBI:0002117), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check: NCBIGene:4763 -> MONDO:0007254 has 11 edges (PMID:28810143 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (lastModified 2026-12-15); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query)."
 }

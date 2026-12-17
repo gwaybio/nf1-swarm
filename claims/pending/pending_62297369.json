@@ -18,7 +18,33 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006513",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -29,10 +55,17 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "targeted 365-gene capture sequencing and whole-exome sequencing",
-  "notes": "Full text read from PMC5559645 XML and OA PDF (Cancer Cell 2017 Aug 14;32(2):169-184.e7; PMID:28810143; DOI:10.1016/j.ccell.2017.07.005). PubMed XML erratum check: no ErratumIn. Note on source_quote: Results text describes the ER-positive/ER-negative stratified comparison in Figure 5B; Figure 5B caption gives documented ER-status totals (662 primary and 151 recurrent), and the Figure 5B barplot image (p. 178, PMC5559645 gr5.jpg) prints stratum sample sizes (ER-positive: primary n=519, recurrent n=98; ER-negative: primary n=143, recurrent n=53) and shows elevated NF1 relapse/metastasis prevalence in ER-positive tumors while ER-negative primary and recurrent bars remain low and comparable. Strength 2 (conservative) because exact per-stratum NF1 counts and stratified p-values are not printed in the main text or Figure 5B."
+  "notes": "Full text read from PMC5559645 XML and OA PDF (Cancer Cell 2017 Aug 14;32(2):169-184.e7; PMID:28810143; DOI:10.1016/j.ccell.2017.07.005). PubMed XML erratum check: no ErratumIn. Note on source_quote: Results text describes the ER-positive/ER-negative stratified comparison in Figure 5B; Figure 5B caption gives documented ER-status totals (662 primary and 151 recurrent), and the Figure 5B barplot image (p. 178, PMC5559645 gr5.jpg) prints stratum sample sizes (ER-positive: primary n=519, recurrent n=98; ER-negative: primary n=143, recurrent n=53) and shows elevated NF1 relapse/metastasis prevalence in ER-positive tumors while ER-negative primary and recurrent bars remain low and comparable. Strength 2 (conservative) because exact per-stratum NF1 counts and stratified p-values are not printed in the main text or Figure 5B. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- ER-status-stratified descriptive observation showing higher NF1 driver mutation prevalence in ER-positive relapse/metastasis vs ER-positive primary breast cancer alongside similarly low prevalence in ER-negative primary and recurrent cohorts; no Biolink predicate in edge_constraints.yaml v2.2 captures multi-stratum subtype comparisons). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0007254 (breast cancer), MONDO:0006512 (estrogen-receptor positive breast cancer), MONDO:0006513 (estrogen-receptor negative breast cancer), HP:0003002 (Breast carcinoma, synonym Breast cancer; satisfies genetic_association Phenotype label). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), assay_id left null (composite 365-gene targeted capture + WES; component OBI terms OBI:0000626, OBI:0002118), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check: NCBIGene:4763 -> MONDO:0007254 has 11 edges (PMID:28810143 not cited); 0 edges for NCBIGene:4763 -> MONDO:0006512 or MONDO:0006513. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (lastModified 2026-12-15); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query)."
 }
