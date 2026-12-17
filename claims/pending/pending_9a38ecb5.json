@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "agent_type": "text_mining_agent",
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -34,5 +55,7 @@
   "independence_flags": [
     "cohort_overlap: 44 of 58 MPNST patients overlap with Lee et al. 2014 (PMID:25240281)"
   ],
-  "notes": "Results para 3 & Table 1 (5/5 retained). Results para 5 also notes all 5 epithelioid MPNSTs were diffusely S100 protein positive and 2 tested tumors (MPNST54, MPNST58) showed INI1/SMARCB1 loss. Strength 2 (n=5)."
+  "notes": "Results para 3 & Table 1 (5/5 retained). Results para 5 also notes all 5 epithelioid MPNSTs were diffusely S100 protein positive and 2 tested tumors (MPNST54, MPNST58) showed INI1/SMARCB1 loss. Strength 2 (n=5). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) because this reports retained H3K27me3 expression in 5/5 epithelioid MPNSTs; no Biolink predicate encodes retention of a histone modification (H3K27me3 mark is NCIT:C174110 / UMLS:C5420594; NCIT:C186438 denotes loss and does not apply). Entities (HAS_OBJECT): MONDO:0004540 (epithelioid malignant peripheral nerve sheath tumor), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor; satisfies phenotype_association Phenotype requirement). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id omitted (tumor in MONDO), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000180 verified. RTX-KG2c check: MONDO:0004540 -> NCIT:C186438 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, NCIT 26.02d, EFO 3.96.0, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); HGNC REST API & Reactome ContentService; NCBI Taxonomy & OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }
