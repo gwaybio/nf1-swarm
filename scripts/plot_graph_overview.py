@@ -63,10 +63,12 @@ EDGE_BAR_COLOR = "#64829E"
 
 # Preferred iconic NF1 triples to highlight if present in the compiled graph
 PREFERRED_EXAMPLE_TRIPLES: list[tuple[str, str, str]] = [
-    ("CHEBI:90227", "TREATS", "MONDO:0003304"),         # Selumetinib --[TREATS]--> Plexiform neurofibroma
-    ("UniProtKB:Q04690", "INHIBITS", "GO:0070371"),     # Neurofibromin --[INHIBITS]--> ERK1 and ERK2 cascade
-    ("CHEBI:88249", "INHIBITS", "GO:0070371"),          # Mirdametinib --[INHIBITS]--> ERK1 and ERK2 cascade
-    ("NCBIGene:4763", "ENCODES", "UniProtKB:P21359"),   # NF1 --[ENCODES]--> Neurofibromin
+    ("CHEBI:90227", "TREATS", "MONDO:0003304"),             # Selumetinib --[TREATS]--> Plexiform neurofibroma
+    ("UniProtKB:Q04690", "INHIBITS", "GO:0070371"),         # Neurofibromin --[INHIBITS]--> ERK1 and ERK2 cascade
+    ("MONDO:0018975", "HAS_PHENOTYPE", "HP:0000957"),       # Neurofibromatosis type 1 --[HAS_PHENOTYPE]--> Cafe-au-lait spot
+    ("MONDO:0018975", "HAS_PHENOTYPE", "HP:0009737"),       # Neurofibromatosis type 1 --[HAS_PHENOTYPE]--> Lisch nodules
+    ("CHEBI:88249", "INHIBITS", "GO:0070371"),              # Mirdametinib --[INHIBITS]--> ERK1 and ERK2 cascade
+    ("NCBIGene:4763", "ENCODES", "UniProtKB:P21359"),       # NF1 --[ENCODES]--> Neurofibromin
 ]
 
 
@@ -300,15 +302,16 @@ def render_hairball(
     """Render tight, calm biological entity network with a separate clean example-triple strip below (no title/subtitle)."""
     G = build_bio_network(gstats)
     pos = compute_layout(G, seed=seed)
-    examples = select_example_triples(gstats, G, max_examples=2)
+    examples = select_example_triples(gstats, G, max_examples=3)
 
     has_examples = len(examples) > 0
     if has_examples:
+        ex_height = 1.15 if len(examples) <= 2 else 1.65
         fig, (ax, ax_ex) = plt.subplots(
             2, 1,
-            figsize=(10.5, 8.0),
+            figsize=(10.5, 6.8 + ex_height),
             facecolor="white",
-            gridspec_kw={"height_ratios": [6.4, 1.05], "hspace": 0.14},
+            gridspec_kw={"height_ratios": [6.4, ex_height], "hspace": 0.14},
         )
     else:
         fig, ax = plt.subplots(figsize=(10.5, 7.0), facecolor="white")
@@ -420,19 +423,31 @@ def render_hairball(
             handletextpad=0.35,
         )
 
-    # Separate, ultra-clean example triple callout strip below the hairball
+    # Separate, clearly labeled example triples callout box below the hairball
     if ax_ex is not None and examples:
         ax_ex.set_facecolor("#F8FAFC")
         for spine in ax_ex.spines.values():
-            spine.set_edgecolor("#E2E8F0")
+            spine.set_edgecolor("#CBD5E1")
             spine.set_linewidth(1.0)
         ax_ex.set_xticks([])
         ax_ex.set_yticks([])
         ax_ex.set_xlim(0.0, 1.0)
         ax_ex.set_ylim(0.0, 1.0)
 
+        ax_ex.text(
+            0.018, 0.90, "Example triples",
+            fontsize=9.6, fontweight="bold", color="#334155",
+            ha="left", va="center",
+        )
+
         n_ex = len(examples)
-        ys_row = [0.50] if n_ex == 1 else [0.70, 0.28]
+        if n_ex == 1:
+            ys_row = [0.42]
+        elif n_ex == 2:
+            ys_row = [0.60, 0.24]
+        else:
+            ys_row = [0.67, 0.41, 0.15]
+
         for ex, y_row in zip(examples, ys_row):
             s_id, o_id = ex["subject"], ex["object"]
             s_lbl = G.nodes[s_id]["label"]
@@ -442,43 +457,43 @@ def render_hairball(
             s_col = LABEL_COLORS.get(s_lbl, DEFAULT_COLOR)
             o_col = LABEL_COLORS.get(o_lbl, DEFAULT_COLOR)
             n_claims = len(ex.get("claim_ids") or [])
-            claim_tag = f"  ({n_claims} claims)" if n_claims > 1 else ("  (1 claim)" if n_claims == 1 else "")
+            claim_tag = f"({n_claims} claims)" if n_claims > 1 else ("(1 claim)" if n_claims == 1 else "")
 
             # Subject pill (left)
             ax_ex.text(
-                0.245, y_row, f"{s_lbl}: {s_name}",
-                fontsize=9.6, fontweight="bold", color="#1E293B",
+                0.338, y_row, f"{s_lbl}: {s_name}",
+                fontsize=9.0, fontweight="bold", color="#1E293B",
                 ha="right", va="center",
-                bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=s_col, lw=1.3),
+                bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor=s_col, lw=1.25),
                 zorder=4,
             )
             # Clean directional arrow across center
             arrow = FancyArrowPatch(
-                (0.265, y_row), (0.505, y_row),
-                arrowstyle="-|>,head_length=7.0,head_width=4.2",
-                color="#475569", linewidth=1.6, zorder=2,
+                (0.352, y_row), (0.550, y_row),
+                arrowstyle="-|>,head_length=6.8,head_width=4.0",
+                color="#475569", linewidth=1.55, zorder=2,
             )
             ax_ex.add_patch(arrow)
             # Predicate pill centered on arrow
             ax_ex.text(
-                0.382, y_row, ex["predicate"],
-                fontsize=8.6, fontweight="bold", color="white",
+                0.448, y_row, ex["predicate"],
+                fontsize=8.0, fontweight="bold", color="white",
                 ha="center", va="center",
-                bbox=dict(boxstyle="round,pad=0.24", facecolor="#334155", edgecolor="white", lw=0.8),
+                bbox=dict(boxstyle="round,pad=0.21", facecolor="#334155", edgecolor="white", lw=0.8),
                 zorder=5,
             )
             # Object pill (right)
             ax_ex.text(
-                0.525, y_row, f"{o_lbl}: {o_name}",
-                fontsize=9.6, fontweight="bold", color="#1E293B",
+                0.562, y_row, f"{o_lbl}: {o_name}",
+                fontsize=9.0, fontweight="bold", color="#1E293B",
                 ha="left", va="center",
-                bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=o_col, lw=1.3),
+                bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor=o_col, lw=1.25),
                 zorder=4,
             )
             if claim_tag:
                 ax_ex.text(
-                    0.978, y_row, claim_tag.strip(),
-                    fontsize=8.8, color="#64748B",
+                    0.982, y_row, claim_tag,
+                    fontsize=8.6, color="#64748B",
                     ha="right", va="center",
                 )
 
