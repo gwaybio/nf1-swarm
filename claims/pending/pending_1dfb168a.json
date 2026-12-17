@@ -8,11 +8,28 @@
   "source_date": "2015-11-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "pending_id": "1dfb168a",
@@ -23,18 +40,26 @@
   "knowledge_level": "observation",
   "source_quote": "WES analysis identified a two-base insertion (c.6781_6782insTT; p.His2240Leufs*4) in exon 44 in the Neurofibromatosis type I gene (NF1) that was confirmed by Sanger sequencing (Fig. 1a and Table 1). The mutation is not seen in the patient\u2019s germline DNA, and the wild type allele is not represented in the tumor in either the WES or Sanger analysis.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "small bowel",
+  "tissue_id": "UBERON:0002108",
   "assay": "whole-exome sequencing and Sanger sequencing",
+  "assay_id": "OBI:0000626",
   "variant": {
     "text": "c.6781_6782insTT",
     "reference_sequence": "not stated"
   },
-  "notes": "Full text read from PMC4641358 Europe PMC XML (BMC Cancer 2015 Nov 10;15:887; DOI:10.1186/s12885-015-1872-y). PubMed XML erratum check on PMID:26555092: 0 CommentsCorrections / no ErratumIn. Single case report (n=1, strength 2). Results para 2, Fig. 1a, and Table 1 (NF1, UniProt P21359, Hg19 chr17:29665119, exon 44, c.6781_6782insTT, p.His2240Leufs*4, allele frequency 100%). Combined with previously reported SNP array copy-number loss of the NF1 locus in this tumor (case 26 in Belinsky et al. 2009, PMID:19585585), indicating biallelic somatic NF1 inactivation. Internal discrepancy flagged for Archie: Abstract writes p.His2261Leufs*4 whereas Results and Table 1 write p.His2240Leufs*4 (21-aa offset consistent with NF1 isoform 2 vs isoform 1 numbering).",
+  "notes": "Full text read from PMC4641358 Europe PMC XML (BMC Cancer 2015 Nov 10;15:887; DOI:10.1186/s12885-015-1872-y). PubMed XML erratum check on PMID:26555092: 0 CommentsCorrections / no ErratumIn. Single case report (n=1, strength 2). Results para 2, Fig. 1a, and Table 1 (NF1, UniProt P21359, Hg19 chr17:29665119, exon 44, c.6781_6782insTT, p.His2240Leufs*4, allele frequency 100%). Combined with previously reported SNP array copy-number loss of the NF1 locus in this tumor (case 26 in Belinsky et al. 2009, PMID:19585585), indicating biallelic somatic NF1 inactivation. Internal discrepancy flagged for Archie: Abstract writes p.His2261Leufs*4 whereas Results and Table 1 write p.His2240Leufs*4 (21-aa offset consistent with NF1 isoform 2 vs isoform 1 numbering). | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0011719 (gastrointestinal stromal tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002108 (small intestine; OLS4 exact synonym 'small bowel'), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. Variant normalization: scripts/variant_normalizer.py exited 1 (refused c.6781_6782insTT because reference_sequence is 'not stated'; bare c. position is ambiguous between NM_000267 and NM_001042492.3). RTX-KG2c PloverDB check (2026-12-17): NCBIGene:4763 -> MONDO:0011719 has 2 biolink:gene_associated_with_condition edges (each n_sources=2; PMID:26555092 not cited) plus 1 biolink:related_to edge (n_sources=2). Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4, edge_constraints.yaml v2.2, claim_contract.yaml v3.0), HGNC REST API, EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, UBERON loaded 2026-12-16, ECO loaded 2026-12-16), NCBI Taxonomy, RTX-KG2c PloverDB (accessed 2026-12-17).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ]
 }

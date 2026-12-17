@@ -8,11 +8,33 @@
   "source_date": "2015-11-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "MAX",
+    "subject_id": "NCBIGene:4149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "pending_id": "88d2a3ec",
@@ -23,15 +45,23 @@
   "knowledge_level": "observation",
   "source_quote": "WES analysis also identified a truncating frameshift mutation (c.160delC; p.Gln54Lysfs*10) in exon 3 of the MYC-associated factor (MAX) gene in the tumor DNA (Fig. 1b and Table 1). This mutation was found in 91 % of the WES reads.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "small bowel",
+  "tissue_id": "UBERON:0002108",
   "assay": "whole-exome sequencing and Sanger sequencing",
+  "assay_id": "OBI:0000626",
   "variant": null,
-  "notes": "Full text read from PMC4641358 Europe PMC XML (BMC Cancer 2015 Nov 10;15:887; DOI:10.1186/s12885-015-1872-y). PubMed XML erratum check on PMID:26555092: 0 CommentsCorrections / no ErratumIn. Single case report (n=1, strength 2). Results para 3, Fig. 1b, and Table 1 (MAX, UniProt P61244, Hg19 chr14:65560437, exon 3, c.160delC, p.Gln54Lysfs*10, allele frequency 91%, Sanger-confirmed). IHC on an earlier resection confirmed complete absence of nuclear MAX staining (Fig. 2b). Internal discrepancy flagged for Archie: Abstract writes p.Lys54Argfs*31 whereas Results and Table 1 write p.Gln54Lysfs*10. variant field left null because schema variant normalization pattern targets NF1 NC_000017.11.",
+  "notes": "Full text read from PMC4641358 Europe PMC XML (BMC Cancer 2015 Nov 10;15:887; DOI:10.1186/s12885-015-1872-y). PubMed XML erratum check on PMID:26555092: 0 CommentsCorrections / no ErratumIn. Single case report (n=1, strength 2). Results para 3, Fig. 1b, and Table 1 (MAX, UniProt P61244, Hg19 chr14:65560437, exon 3, c.160delC, p.Gln54Lysfs*10, allele frequency 91%, Sanger-confirmed). IHC on an earlier resection confirmed complete absence of nuclear MAX staining (Fig. 2b). Internal discrepancy flagged for Archie: Abstract writes p.Lys54Argfs*31 whereas Results and Table 1 write p.Gln54Lysfs*10. variant field left null because schema variant normalization pattern targets NF1 NC_000017.11. | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:4149 (MAX, HGNC:6913; UniProtKB:P61244 normalizes to NCBIGene:4149) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0011719 (gastrointestinal stromal tumor), with co-mutated NCBIGene:4763 (NF1, HGNC:7765) in related_nodes as HAS_OBJECT. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002108 (small intestine; OLS4 exact synonym 'small bowel'), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-17): NCBIGene:4149 -> MONDO:0011719 has 1 existing biolink:gene_associated_with_condition edge (n_sources=2; PMID:26555092 is already cited alongside 22429592, 30352407, 35566714, 29450723, 28632504); NCBIGene:4763 -> NCBIGene:4149 has 0 direct edges. Sources: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt 4.4.4, edge_constraints.yaml v2.2, claim_contract.yaml v3.0), HGNC REST API, EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, UBERON loaded 2026-12-16, ECO loaded 2026-12-16), NCBI Taxonomy, RTX-KG2c PloverDB (accessed 2026-12-17).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ]
 }
