@@ -12,12 +12,58 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:9092",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O43290",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0071456",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016925",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1051",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +77,8 @@
   "organism": "human",
   "cell_line": "786-0",
   "assay": "Western blot",
-  "notes": "Full text read from PMC6497562 XML (Mol Cancer Res 2019 May;17(5):1220-1232; Epub 2019-01-31; source_date uses Epub date per DESIGN.md A3 since print PubDate lacks a day). PubMed XML erratum check: no ErratumIn on PMID:30705246. Results (HIF-2alpha is required for HAF-mediated p-ERK elevation and sorafenib resistance in normoxia, but is dispensable in hypoxia), Fig. 5A (constructs: HAF and HAF K94R K141R)."
+  "notes": "Full text read from PMC6497562 XML (Mol Cancer Res 2019 May;17(5):1220-1232; Epub 2019-01-31; source_date uses Epub date per DESIGN.md A3 since print PubDate lacks a day). PubMed XML erratum check: no ErratumIn on PMID:30705246. Results (HIF-2alpha is required for HAF-mediated p-ERK elevation and sorafenib resistance in normoxia, but is dispensable in hypoxia), Fig. 5A (constructs: HAF and HAF K94R K141R). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 72 h hypoxia induces ~3.8-fold p-ERK in 786-0 cells, further increased by WT HAF or SUMOylation-deficient HAF K94R K141R overexpression; multi-construct conditional pathway elevation has no single Biolink triple). Entities (HAS_OBJECT): NCBIGene:9092 / UniProtKB:O43290 (SART1/HAF), UniProtKB:P27361 (MAPK3/ERK1), UniProtKB:P28482 (MAPK1/ERK2), GO:0070371 (ERK1 and ERK2 cascade), GO:0071456 (cellular response to hypoxia), GO:0016925 (protein sumoylation), CVCL_1051 (786-O). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_1051 (786-O), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3); local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; EBI OLS4 (GO 2026-07-26, ChEBI v258, OBI 2026-11-03, MONDO 2026-12-01, ECO loaded 2026-12-16); HGNC REST API; UniProtKB (Swiss-Prot); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_1051",
+  "assay_id": "OBI:0000854"
 }

@@ -12,12 +12,63 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:9092",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O43290",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016925",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0071456",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0498",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1051",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +82,7 @@
   "organism": "human",
   "construct": "HAF K94R K141R",
   "assay": "Western blot",
-  "notes": "Full text read from PMC6497562 XML (Mol Cancer Res 2019 May;17(5):1220-1232; Epub 2019-01-31; source_date uses Epub date per DESIGN.md A3 since print PubDate lacks a day). PubMed XML erratum check: no ErratumIn on PMID:30705246. Results (HAF promotes neurofibromin ubiquitination and degradation), Fig. 2A; split by construct (HAF K94R K141R) per DESIGN.md A5."
+  "notes": "Full text read from PMC6497562 XML (Mol Cancer Res 2019 May;17(5):1220-1232; Epub 2019-01-31; source_date uses Epub date per DESIGN.md A3 since print PubDate lacks a day). PubMed XML erratum check: no ErratumIn on PMID:30705246. Results (HAF promotes neurofibromin ubiquitination and degradation), Fig. 2A; split by construct (HAF K94R K141R) per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 engineered SUMOylation-deficient mutant HAF K94R K141R decreases neurofibromin levels in normoxia and hypoxia, demonstrating SUMOylation independence; construct-specific degradation claim has no Biolink predicate). Entities (HAS_OBJECT): NCBIGene:9092 (SART1/HAF), UniProtKB:O43290 (HAF), NCBIGene:4763 (NF1), UniProtKB:P21359 (neurofibromin), GO:0016925 (protein sumoylation), GO:0071456 (cellular response to hypoxia), CVCL_0498 (RCC4), CVCL_1051 (786-O), CVCL_1067 (ACHN). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: NCBIGene:9092 <-> NCBIGene:4763 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3); local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; EBI OLS4 (GO 2026-07-26, ChEBI v258, OBI 2026-11-03, MONDO 2026-12-01, ECO loaded 2026-12-16); HGNC REST API; UniProtKB (Swiss-Prot); Cellosaurus v57.0 (2026-10-22); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000854"
 }
