@@ -674,3 +674,4 @@
 | Rice FL, Houk G, Wymer JP et al. (2019) PLoS One | 31107888 | 11 | 2026-12-17 | 680ccc45, 5163453b, 01bff175, c6f10daa, 49d11053, 39876cd3, 56918614, 85ebe60a, b3222b2c, 8aa65563, aece6dbc |
 | Ortonne et al. 2020 (Neurooncol Adv) | 32642737 | 7 | 2026-12-17 | 232e65a3, 10a755a1, af553f6b, cdba95e2, 3b9249af, 9c9118f5, 1f9664b7 |
 | Maguiness et al. (2021) Neurology | 34230204 | 7 | 2026-12-17 | e273b75e, 580758ff, 6e448f8a, 2d157835, e1adfa3b, b6e74cbe, b40e6812 |
+| Church et al. (2024) Acta Neuropathol Commun | 38907342 | 22 | 2026-12-17 | pending_2626a0e7, pending_661b9402, pending_2982ee0c, pending_42b56fd1, pending_138c15a8, pending_fcf11202, pending_84d5e17b, pending_2cb84e69, pending_cd6e5ea7, pending_d06d25e6, pending_e63aa2bc, pending_c36b91b3, pending_944c846c, pending_8d1c629b, pending_d6edc3cb, pending_2f5d52a9, pending_02e17ea1, pending_40177c15, pending_49d6053e, pending_e088feab, pending_4d1dd911, pending_44be92c8 |
