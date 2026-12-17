@@ -14,13 +14,34 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:38940",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +53,6 @@
   "organism": "mouse",
   "genotype": "Krox20;Nf1flox/−",
   "assay": "[18F] FDG-PET/CT imaging",
-  "notes": "Full text PMC4862309 (Results: Sunitinib treatment inhibits plexiform neurofibroma metabolic activity; Fig. 4A-B; n=6 animals per group; threshold SUV=1.0 across spinal cord and bilateral DRG VOIs). Note Fig. 4A legend states *P < 0.05 comparing 12 weeks of sunitinib vs baseline, consistent with p=0.03."
+  "notes": "Full text PMC4862309 (Results: Sunitinib treatment inhibits plexiform neurofibroma metabolic activity; Fig. 4A-B; n=6 animals per group; threshold SUV=1.0 across spinal cord and bilateral DRG VOIs). Note Fig. 4A legend states *P < 0.05 comparing 12 weeks of sunitinib vs baseline, consistent with p=0.03. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative metabolic imaging endpoint [~70% reduction in spinal/DRG [18F]FDG-PET SUV integral]; measured imaging endpoints stay claim-only rather than duplicating BENEFICIAL_IN_MODELS_OF). Entities (HAS_OBJECT): CHEBI:38940 (Sunitinib), MONDO:0003304 (plexiform neurofibroma), NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), assay_id left null (composite [18F]FDG-PET/CT; OBI has separate OBI:0002987 PET and OBI:0002986 CT terms, no combined PET/CT term), genotype_id left null (compound Krox20;Nf1flox/- genotype); ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:38940 -> MONDO:0003304. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-15, ChEBI v258), UniProtKB (Swiss-Prot), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io).",
+  "organism_id": "NCBITaxon:10090"
 }
