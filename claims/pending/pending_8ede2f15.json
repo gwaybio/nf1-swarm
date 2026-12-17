@@ -7,9 +7,41 @@
   "source_date": "2017-03-23",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "EGFR",
+    "subject_id": "NCBIGene:1956",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased neurofibroma incidence",
+    "object_id": "MP:0010314"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0010314",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12799",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "8ede2f15",
@@ -34,5 +71,9 @@
   "genotype": "CNP-hEGFR/CNP-hEGFR",
   "construct": "CNP-hEGFR (human EGFR driven by mouse CNPase promoter)",
   "assay": "whole body dissection, H&E staining, and S100beta immunostaining",
-  "notes": "Full text read from PMC5502541 XML (NIHMS875526 author manuscript; Oncogene 2017 Mar 23;36(12):1669-1677). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:27748759. Results section 1, Fig. 1b-e (5/18 homozygotes vs 5% in heterozygotes from Ling et al. 2005 PMID:15652750)."
+  "notes": "Full text read from PMC5502541 XML (NIHMS875526 author manuscript; Oncogene 2017 Mar 23;36(12):1669-1677). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:27748759. Results section 1, Fig. 1b-e (5/18 homozygotes vs 5% in heterozygotes from Ling et al. 2005 PMID:15652750). | Grounded by Otto (2026-12-17): semantic_triple: NCBIGene:1956 (human EGFR transgene in Schwann cells) GENE_ASSOCIATED_WITH_CONDITION MP:0010314 (increased neurofibroma incidence; 28% [5/18] in homozygous CNP-hEGFR/CNP-hEGFR vs 5% in CNP-hEGFR/+). Additional related_nodes: MONDO:0016755 (neurofibroma), UniProtKB:P00533 (human EGFR), NCBIGene:12799 (mouse Cnp promoter). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0000044 (dorsal root ganglion), genotype_id=MGI:5485351 (Tg(Cnp-EGFR)10Nrat), assay_id left null (composite dissection, H&E, and S100beta immunostaining); ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:1956 -> MP:0010314 (2 biolink:gene_associated_with_condition edges for NCBIGene:1956 -> MONDO:0016755, n_sources=2; PMID:27748759 not cited). Sources (accessed 2026-12-17): SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, ChEBI 258, UBERON/ECO/EFO loaded 2026-12-16), Alliance of Genome Resources (MGI), NCBI Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0000044",
+  "genotype_id": "MGI:5485351"
 }

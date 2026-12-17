@@ -7,9 +7,51 @@
   "source_date": "2017-03-23",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "AZD1480",
+    "subject_id": "CHEBI:91406",
+    "predicate": "INHIBITS",
+    "object": "Stat3 (Mus musculus)",
+    "object_id": "UniProtKB:P42227"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91406",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q62120",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:13363",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007259",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +61,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "713d576a",
@@ -32,5 +79,6 @@
   "tissue": "neurofibroma",
   "genotype": "Nf1fl/fl;DhhCre",
   "assay": "in vivo drug treatment and Western blot for P-Stat3",
-  "notes": "Full text read from PMC5502541 XML (NIHMS875526 author manuscript; Oncogene 2017 Mar 23;36(12):1669-1677). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:27748759. Results section 5, Fig. 5g (strength 2 due to n = 3 and 5-day pharmacodynamic endpoint)."
+  "notes": "Full text read from PMC5502541 XML (NIHMS875526 author manuscript; Oncogene 2017 Mar 23;36(12):1669-1677). PubMed XML erratum check: no ErratumIn or CommentsCorrections on PMID:27748759. Results section 5, Fig. 5g (strength 2 due to n = 3 and 5-day pharmacodynamic endpoint). | Grounded by Otto (2026-12-17): semantic_triple: CHEBI:91406 (AZD1480, Drug) INHIBITS UniProtKB:P42227 (mouse Stat3, Protein; biolink:affects + activity/decreased qualifiers; JAK1/2 inhibitor AZD1480 decreases phosphorylated Stat3 in Nf1fl/fl;DhhCre neurofibroma lysates). Additional related_nodes: UniProtKB:Q62120 (mouse Jak2), NCBIGene:18015 (mouse Nf1), NCBIGene:13363 (mouse Dhh), MONDO:0016755 (neurofibroma), GO:0007259 (cell surface receptor signaling pathway via JAK-STAT). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id left null (tumor identity belongs to MONDO, not UBERON), genotype_id left null (compound Nf1fl/fl;DhhCre), assay_id left null (composite in vivo drug treatment and Western blot); ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:91406 -> UniProtKB:P42227 (PMID:27748759 not cited). Sources (accessed 2026-12-17): SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3), SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, GO 2026-07-26, ChEBI 258, UBERON/ECO/EFO loaded 2026-12-16), Alliance of Genome Resources (MGI), NCBI Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090"
 }
