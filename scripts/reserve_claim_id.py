@@ -84,9 +84,14 @@ def _next_neo4j_counter(session: Session, counter_name: str, prefix: str) -> str
     if record is None:
         raise RuntimeError(
             f"Counter '{counter_name}' not found in Neo4j. "
-            "Run bootstrap.py to initialise the counters."
+            "Run scripts/build_graph.py --apply --schema to initialise the counters."
         )
     return format_claim_id(prefix, record["value"])
+
+
+def next_claim_id(session: Session) -> str:
+    """Atomically increment the claim_id counter in Neo4j and return the next C####+ ID."""
+    return _next_neo4j_counter(session, "claim_id", "C")
 
 
 # ── Claim lifecycle ───────────────────────────────────────────────────────────

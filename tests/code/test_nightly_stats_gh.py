@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "swarm_memory"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "swarm-memory"))
 import nightly_stats as md  # noqa: E402
 
 

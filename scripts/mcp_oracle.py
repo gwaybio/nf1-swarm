@@ -15,7 +15,7 @@ WHAT:
     (zero hardcoded entity labels or Biolink predicate lists).
   * Single GraphBackend protocol with two thin read-only adapters:
       - LadybugBackend (default): read-only connection to a local .lbug file (default
-        knowledge_graph/nf1_kg.lbug), using native BM25 FTS over Claim.claim_text with graceful
+        knowledge-graph/nf1_kg.lbug), using native BM25 FTS over Claim.claim_text with graceful
         fallback when the FTS index is absent.
       - Neo4jBackend (optional): connects via NEO4J_URI and NEO4J_PASSWORD strictly from the
         environment (no defaults) and executes every query inside read-only execute_read transactions.
@@ -41,7 +41,7 @@ SAFETY:
 
 USAGE:
   uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py
-  uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py --db knowledge_graph/nf1_kg.lbug
+  uv run --extra ladybug --extra mcp python scripts/mcp_oracle.py --db knowledge-graph/nf1_kg.lbug
   NEO4J_URI=bolt://localhost:7687 NEO4J_PASSWORD=... uv run --extra mcp python scripts/mcp_oracle.py --backend neo4j
 """
 from __future__ import annotations
@@ -60,7 +60,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SPECS_DIR = ROOT / "scientific-governance" / "scientific-claim-rules"
-DEFAULT_DB = ROOT / "knowledge_graph" / "nf1_kg.lbug"
+DEFAULT_DB = ROOT / "knowledge-graph" / "nf1_kg.lbug"
 DEFAULT_CLAIMS_DIR = ROOT / "claims" / "accepted"
 SRI_NAME_RESOLVER_URL = "https://name-resolution-sri.renci.org/lookup"
 

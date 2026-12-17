@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Backfill and refresh human-readable entity names in knowledge_graph/seeds/entity_names.csv.
+"""Backfill and refresh human-readable entity names in knowledge-graph/seeds/entity_names.csv.
 
 WHY:
   Claims reference biological entities by canonical CURIEs (e.g., NCBIGene:4763, HP:0000957,
@@ -8,14 +8,14 @@ WHY:
 
 WHAT:
   * Reuses load_inputs(validate=False) and make_plan() from scripts/build_graph.py (plus seed
-    names parsed from knowledge_graph/seeds/0*.cypher) to identify every (id, label) entity pair
-    missing from knowledge_graph/seeds/entity_names.csv.
+    names parsed from knowledge-graph/seeds/0*.cypher) to identify every (id, label) entity pair
+    missing from knowledge-graph/seeds/entity_names.csv.
   * Resolves missing CURIEs deterministically via authoritative public biomedical APIs:
       1. SRI Node Normalizer (batched POST, primary for genes, diseases, phenotypes, drugs, pathways)
       2. Cellosaurus REST API (fallback for CVCL_* cell lines)
       3. UniProt REST API (fallback for UniProtKB:* proteins)
       4. EBI OLS4 API (fallback for ontology CURIEs: HP, MP, GO, MONDO, CHEBI, EFO, NCIT, etc.)
-  * Preserves all existing rows in knowledge_graph/seeds/entity_names.csv, appends newly resolved
+  * Preserves all existing rows in knowledge-graph/seeds/entity_names.csv, appends newly resolved
     (id, label, name) rows sorted by (id, label), and writes deterministically with LF line endings.
 
 WHAT IT DELIBERATELY DOES NOT DO:
@@ -40,7 +40,7 @@ from typing import Any
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_CSV = ROOT / "knowledge_graph" / "seeds" / "entity_names.csv"
+DEFAULT_CSV = ROOT / "knowledge-graph" / "seeds" / "entity_names.csv"
 
 SRI_NODE_NORM_URL = "https://nodenormalization-sri.renci.org/1.5/get_normalized_nodes"
 OLS4_TERMS_URL = "https://www.ebi.ac.uk/ols4/api/terms"
@@ -103,7 +103,7 @@ def find_missing_entities(
     plan = bg.make_plan(inp)
     seed = us.parse_seed_graph(plan["seed_files"], plan["entity_labels"], bg)
 
-    target_csv = csv_path or (Path(root) / "knowledge_graph" / "seeds" / "entity_names.csv")
+    target_csv = csv_path or (Path(root) / "knowledge-graph" / "seeds" / "entity_names.csv")
     existing = load_existing_csv(target_csv)
     existing_ids = {ident for ident, _lbl in existing}
     seed_named_ids = set(seed["names"].keys())
@@ -312,8 +312,8 @@ def refresh_entity_names(
     batch_size: int = DEFAULT_BATCH_SIZE,
     workers: int = DEFAULT_WORKERS,
 ) -> dict[str, Any]:
-    """Run full entity-name refresh and optionally write updated knowledge_graph/seeds/entity_names.csv."""
-    target_csv = csv_path or (Path(root) / "knowledge_graph" / "seeds" / "entity_names.csv")
+    """Run full entity-name refresh and optionally write updated knowledge-graph/seeds/entity_names.csv."""
+    target_csv = csv_path or (Path(root) / "knowledge-graph" / "seeds" / "entity_names.csv")
     existing, missing, total_entities = find_missing_entities(root=root, csv_path=target_csv)
     newly_resolved, source_counts = resolve_missing_names(missing, batch_size=batch_size, workers=workers)
 

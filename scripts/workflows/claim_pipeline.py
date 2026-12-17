@@ -407,7 +407,7 @@ if LOG_RUN and not DRY_RUN:
     try:
         log_res = run_queue_cli("log-run", "--record-file", rec_path, "--commit-push")
         summary["run_log"] = log_res
-        log(f"Logged run {RUN_ID} to swarm_memory/claim_pipeline_runs_log.jsonl (commit {log_res.get('pushed_sha')})")
+        log(f"Logged run {RUN_ID} to swarm-memory/claim_pipeline_runs_log.jsonl (commit {log_res.get('pushed_sha')})")
     finally:
         Path(rec_path).unlink(missing_ok=True)
 

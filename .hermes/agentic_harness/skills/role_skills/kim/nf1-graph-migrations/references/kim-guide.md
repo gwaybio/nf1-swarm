@@ -13,17 +13,17 @@ A traversal that does not filter on `r.result_polarity` counts negative evidence
 
 ## Query patterns
 ```cypher
-// Accepted claims by evidence strength (saved: knowledge_graph/queries/claims_by_evidence.cypher)
+// Accepted claims by evidence strength (saved: knowledge-graph/queries/claims_by_evidence.cypher)
 MATCH (c:Claim {status: 'accepted'}) RETURN c.claim_id, c.claim_text, c.evidence_strength ORDER BY c.evidence_strength DESC;
 // Does a claim exist? Look it up by id, not by text
 MATCH (c:Claim {claim_id: $claim_id}) RETURN c;
 // Downstream of NF1 (see pathway_traversal.cypher)
 MATCH path = (:Gene {id: 'NCBIGene:4763'})-[:ENCODES]->(:Protein)-[:INHIBITS|ACTIVATES*1..3]->(downstream) RETURN path LIMIT 25;
 ```
-Save new reusable queries under `knowledge_graph/queries/` as `.cypher` files.
+Save new reusable queries under `knowledge-graph/queries/` as `.cypher` files.
 
 ## Claim IDs
-Never hand-assign a `claim_id`: `knowledge_graph/queries/reserve_claim_id.py` (`next_claim_id`, atomic through APOC) reads the Counter node, which the builder keeps.
+Never hand-assign a `claim_id`: `scripts/reserve_claim_id.py` (`next_claim_id`, atomic through APOC) reads the Counter node, which the builder keeps.
 
 ## Pitfalls
 1. A node or edge that violates `node_schemas.yaml` or `edge_constraints.yaml` breaks what `approval_checker.py` checks; those files are the contract, not the builder.

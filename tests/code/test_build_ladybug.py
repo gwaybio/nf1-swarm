@@ -52,7 +52,7 @@ def mini_root(tmp_path: Path) -> Path:
         (tmp_path / "claims" / sub).mkdir(parents=True)
     for cid in _pick_fixture_claims():
         shutil.copy(ROOT / "claims" / "accepted" / f"{cid}.json", tmp_path / "claims" / "accepted" / f"{cid}.json")
-    shutil.copytree(ROOT / "knowledge_graph" / "seeds", tmp_path / "knowledge_graph" / "seeds")
+    shutil.copytree(ROOT / "knowledge-graph" / "seeds", tmp_path / "knowledge-graph" / "seeds")
     return tmp_path
 
 

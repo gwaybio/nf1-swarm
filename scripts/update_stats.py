@@ -8,7 +8,7 @@ Sources of truth:
   - Papers processed: unique source_pmid / source_doi values across ALL claim files
     (ground truth — derived from the claims themselves, not from queue.md)
   - Knowledge graph counts (second README table): computed directly from scripts/build_graph.py
-    load_inputs(validate=False) + make_plan() merged with knowledge_graph/seeds/0*.cypher
+    load_inputs(validate=False) + make_plan() merged with knowledge-graph/seeds/0*.cypher
     (exact parity with the built graph, zero database required)
   - Provenance: claims/provenance.csv maps each paper to the accepted claims it generated
 

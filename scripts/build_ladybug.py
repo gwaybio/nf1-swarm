@@ -5,7 +5,7 @@ WHY:
   Neo4j remains the live graph backend, but requires a running JVM/Docker daemon and takes ~2 minutes
   to rebuild. LadybugDB is an MIT-licensed, zero-dependency embedded columnar graph database that builds
   the full NF1 knowledge graph from the exact same canonical sources (claims/accepted/*.json +
-  knowledge_graph/seeds/0*.cypher) into a portable single-file .lbug database in ~4-5 seconds, enabling
+  knowledge-graph/seeds/0*.cypher) into a portable single-file .lbug database in ~4-5 seconds, enabling
   fast zero-Docker CI checks, easy local researcher distribution, and optional native BM25 full-text search.
 
 WHAT:
@@ -13,8 +13,8 @@ WHAT:
   * Uses Option A schema: per-label node tables from node_schemas.yaml (Gene, Protein, Pathway, Mutation,
     Phenotype, Disease, Drug, ClinicalTrial, CellLine, AnimalModel, Dataset, Publication, Claim, Counter)
     plus REL TABLE / REL TABLE GROUP definitions from edge_constraints.yaml (and seed ASSOCIATED_WITH),
-    preserving Neo4j Cypher label compatibility for knowledge_graph/queries/.
-  * Executes knowledge_graph/seeds/0*.cypher (adapting Neo4j's `REMOVE x.prop` to `SET x.prop = NULL`),
+    preserving Neo4j Cypher label compatibility for knowledge-graph/queries/.
+  * Executes knowledge-graph/seeds/0*.cypher (adapting Neo4j's `REMOVE x.prop` to `SET x.prop = NULL`),
     bulk-loads entities, publications, claims, and HAS_SUBJECT/HAS_OBJECT/EXTRACTED_FROM links via COPY FROM,
     coalesces summary edges with Biolink predicates and qualifiers, and runs CHECKPOINT.
   * Runs all 14 verification checks matching scripts/build_graph.py:verify().
@@ -48,7 +48,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_OUTPUT = ROOT / "knowledge_graph" / "nf1_kg.lbug"
+DEFAULT_OUTPUT = ROOT / "knowledge-graph" / "nf1_kg.lbug"
 
 INT_PROPS = frozenset({
     "molecular_weight_kda",
@@ -725,7 +725,7 @@ def main(argv: list[str] | None = None) -> int:
         "--root",
         type=Path,
         default=ROOT,
-        help="Repository root containing claims/ and knowledge_graph/ (default: repo root)",
+        help="Repository root containing claims/ and knowledge-graph/ (default: repo root)",
     )
     a = ap.parse_args(argv)
 

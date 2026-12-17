@@ -10,9 +10,9 @@ files are read in sorted order, lists are sorted and nothing carries a time stam
 one graph.
 
 What is built (DESIGN.md B5):
-  * the seed files, executed as they are (knowledge_graph/seeds/0*.cypher, entities keyed by CURIE in `id`, G3a);
+  * the seed files, executed as they are (knowledge-graph/seeds/0*.cypher, entities keyed by CURIE in `id`, G3a);
   * an entity node for every identifier in a claim's related_nodes, merged on `id` (so a seed node is reused). Its name
-    (symbol for a Gene) comes from the seed node, else knowledge_graph/seeds/entity_names.csv, else the node is created
+    (symbol for a Gene) comes from the seed node, else knowledge-graph/seeds/entity_names.csv, else the node is created
     with its id only and printed. A missing name never blocks a claim;
   * a Publication per source paper, keyed by the bare PMID and DOI;
   * a Claim node per accepted claim carrying exactly the properties node_schemas.yaml lists for Claim (copied from the
@@ -27,7 +27,7 @@ What is built (DESIGN.md B5):
 Counter nodes are kept; each is raised to the highest id found in the claim folders (accepted, rejected, pending),
 never lowered.
 
---schema (with --apply) first runs knowledge_graph/schema/*.cypher (drops the old name/symbol constraints, creates the id ones).
+--schema (with --apply) first runs knowledge-graph/schema/*.cypher (drops the old name/symbol constraints, creates the id ones).
 --check builds in a rolled-back transaction and exits 1 if the running graph differs from a fresh build.
 --schema-only runs the schema files alone (committed, no build) and prints what it dropped, created and kept.
 --apply and --schema-only on the live bolt port (7687) also need NF1_BUILD_LIVE=1 in the environment: the rehearsal runs on a scratch instance.
@@ -63,7 +63,7 @@ class BuildError(Exception):
 
 # ---------------------------------------------------------------------------------------------------- inputs
 def split_statements(path):
-    """The statements of a Cypher file, as knowledge_graph/seeds/bootstrap.py splits them (on semicolons, comment lines dropped)."""
+    """Split a Cypher file into statements on semicolons, dropping // comment lines."""
     out = []
     for chunk in Path(path).read_text().split(";"):
         s = "\n".join(l for l in chunk.split("\n") if not l.strip().startswith("//")).strip()
@@ -109,14 +109,14 @@ def load_inputs(root=ROOT, validate=True):
         if bad:
             raise BuildError("claim files that do not validate:\n  " + "\n  ".join(bad))
     names = {}
-    csv_path = root / "knowledge_graph" / "seeds" / "entity_names.csv"
+    csv_path = root / "knowledge-graph" / "seeds" / "entity_names.csv"
     if csv_path.exists():
         with open(csv_path, newline="") as fh:
             for row in csv.DictReader(fh):
                 if row["name"].strip():
                     names[row["id"]] = row["name"].strip()
     return {"root": root, "node_schemas": node_schemas, "edge_types": edge_types, "claims": claims, "names": names,
-            "seeds": sorted((root / "knowledge_graph" / "seeds").glob("0*.cypher")), "counters": counter_floor(root)}
+            "seeds": sorted((root / "knowledge-graph" / "seeds").glob("0*.cypher")), "counters": counter_floor(root)}
 
 
 def counter_floor(root):
@@ -358,9 +358,9 @@ def connect():
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--apply", action="store_true", help="commit (default: build, check, roll back)")
-    ap.add_argument("--schema", action="store_true", help="with --apply: run knowledge_graph/schema/*.cypher first")
+    ap.add_argument("--schema", action="store_true", help="with --apply: run knowledge-graph/schema/*.cypher first")
     ap.add_argument("--check", action="store_true", help="exit 1 if the running graph differs from a fresh build (rolled back)")
-    ap.add_argument("--schema-only", action="store_true", help="run knowledge_graph/schema/*.cypher and nothing else (committed, no build), and list what it dropped and created")
+    ap.add_argument("--schema-only", action="store_true", help="run knowledge-graph/schema/*.cypher and nothing else (committed, no build), and list what it dropped and created")
     ap.add_argument("--no-close-issues", action="store_true", help="with live --apply: skip automatically closing graphed [DIRK] GitHub issues")
     a = ap.parse_args(argv)
     if a.schema_only and (a.apply or a.schema or a.check):
@@ -378,7 +378,7 @@ def main(argv=None):
         print(f"target {uri}  mode: SCHEMA ONLY (committed, no build)")
         with d.session() as s:
             before = schema_names(s)
-            for f in sorted((ROOT / "knowledge_graph" / "schema").glob("*.cypher")):
+            for f in sorted((ROOT / "knowledge-graph" / "schema").glob("*.cypher")):
                 for st in split_statements(f):
                     s.run(st).consume()
                 print("schema:", f.name)
@@ -392,7 +392,7 @@ def main(argv=None):
     print(f"target {uri}  mode: {'APPLY (commit)' if a.apply else 'check (rolled back)' if a.check else 'dry run (rolled back)'}")
     with d.session() as s:
         if a.apply and a.schema:
-            for f in sorted((ROOT / "knowledge_graph" / "schema").glob("*.cypher")):
+            for f in sorted((ROOT / "knowledge-graph" / "schema").glob("*.cypher")):
                 for st in split_statements(f):
                     s.run(st).consume()
                 print("schema:", f.name)

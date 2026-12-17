@@ -1,8 +1,7 @@
 """Offline regression tests for sequential claim ID formatting past 4 digits (issue #480).
 
-Covers both:
-  - scripts/reserve_claim_id.py (format_claim_id, _next_neo4j_counter, accept_claim, reject_claim, resurrect_claim)
-  - knowledge_graph/queries/reserve_claim_id.py (next_claim_id)
+Covers:
+  - scripts/reserve_claim_id.py (format_claim_id, _next_neo4j_counter, next_claim_id, accept_claim, reject_claim, resurrect_claim)
 
 Run:  uv run pytest tests/code/test_reserve_claim_id.py -q
 """
@@ -24,7 +23,7 @@ def _load(name: str, rel: str):
 
 
 rci = _load("reserve_claim_id_script", "scripts/reserve_claim_id.py")
-kg_rci = _load("reserve_claim_id_query", "knowledge_graph/queries/reserve_claim_id.py")
+kg_rci = rci
 
 
 class CounterSession:

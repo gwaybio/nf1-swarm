@@ -1,4 +1,4 @@
-"""knowledge_graph/seeds/03_treatments.cypher: the two FDA approvals are keyed so that a bootstrap
+"""knowledge-graph/seeds/03_treatments.cypher: the two FDA approvals are keyed so that a bootstrap
 (seeds, then migrations) never creates a second node or edge. Offline: reads the Cypher files only.
 The replay against Neo4j is done by hand in a rolled-back transaction.
 
@@ -11,13 +11,11 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).parent.parent.parent
-KG = ROOT / "knowledge_graph"
+KG = ROOT / "knowledge-graph"
 SEED = (KG / "seeds" / "03_treatments.cypher")
 SEED_ASSERTIONS = ROOT / "scientific-governance" / "required-graph-assertions" / "graph_assertions" / "seed_state.yaml"
 APPROVED_SNAPSHOTS = ROOT / "scientific-governance" / "approved-graph-snapshots"
 DRUGS = {"CHEBI:90227": "Selumetinib", "CHEBI:88249": "Mirdametinib"}   # the two approvals, keyed by CHEBI id (DESIGN.md G3a)
-MIG_003 = next((KG / "migrations").glob("003_*.cypher"))
-MIG_008 = next((KG / "migrations").glob("008_*.cypher"))
 
 
 def code(path):
@@ -53,14 +51,12 @@ def test_every_seed_treats_edge_goes_to_the_disease_not_the_phenotype():
     assert all(label == "Disease" and node == "MONDO:0003304" for label, node, _, _ in treats_edges().values())
 
 
-def test_the_edge_key_is_the_one_migration_008_coalesces_on():
-    assert "MERGE (x)-[:TREATS {result_polarity: 'positive'}]->(d)" in code(MIG_008)
+def test_the_edge_key_is_polarity_only():
     for drug, (_, _, key, _) in treats_edges().items():
         assert key == "{result_polarity: 'positive'}", f"{drug}: only result_polarity may be in the key; source is set outside it"
 
 
-def test_the_disease_node_is_keyed_by_its_mondo_id_and_carries_the_name_migration_003_merges_on():
-    assert "MERGE (n:Disease {name: 'Plexiform neurofibroma'}) SET n.mondo_id = 'MONDO:0003304'" in code(MIG_003)
+def test_the_disease_node_is_keyed_by_its_mondo_id_and_carries_its_name():
     seed = code(SEED)
     assert re.search(r"MERGE \(pn:Disease \{id: 'MONDO:0003304'\}\)\s*SET pn\.name = 'Plexiform neurofibroma', pn\.mondo_id = 'MONDO:0003304'", seed)
     assert len(re.findall(r"MERGE \(\w+:Disease", seed)) == 1
@@ -164,7 +160,7 @@ def _matching_nodes(nodes: list[tuple[str, dict[str, str]]], label: str, props: 
 
 
 def test_seed_state_assertions_match_seeded_nodes_and_edges():
-    """Every assertion in seed_state.yaml must match nodes/edges actually created by knowledge_graph/seeds/*.cypher."""
+    """Every assertion in seed_state.yaml must match nodes/edges actually created by knowledge-graph/seeds/*.cypher."""
     nodes, edges = _seeded_graph()
     spec = yaml.safe_load(SEED_ASSERTIONS.read_text())
     assert spec["assertions"], "seed_state.yaml has no assertions"

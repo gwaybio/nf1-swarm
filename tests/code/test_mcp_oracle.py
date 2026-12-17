@@ -156,7 +156,7 @@ def oracle_fixture(tmp_path_factory):
         (tmp / "claims" / sub).mkdir(parents=True)
     for cid in _pick_fixture_claims():
         shutil.copy(ROOT / "claims" / "accepted" / f"{cid}.json", tmp / "claims" / "accepted" / f"{cid}.json")
-    shutil.copytree(ROOT / "knowledge_graph" / "seeds", tmp / "knowledge_graph" / "seeds")
+    shutil.copytree(ROOT / "knowledge-graph" / "seeds", tmp / "knowledge-graph" / "seeds")
 
     db_path = tmp / "fixture.lbug"
     res = BL.build_database(db_path, root=tmp, validate=False, fts=True)

@@ -90,7 +90,7 @@ def test_compute_graph_stats_matches_plan_and_seeds(tmp_path):
     accepted_files = sorted((repo_root / "claims" / "accepted").glob("*.json"))[:5]
     for f in accepted_files:
         shutil.copy(f, tmp_path / "claims" / "accepted" / f.name)
-    shutil.copytree(repo_root / "knowledge_graph" / "seeds", tmp_path / "knowledge_graph" / "seeds")
+    shutil.copytree(repo_root / "knowledge-graph" / "seeds", tmp_path / "knowledge-graph" / "seeds")
 
     g = us.compute_graph_stats(tmp_path)
     assert g["claims"] == 5

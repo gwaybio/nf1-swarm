@@ -250,7 +250,7 @@ cd nf1-swarm
 ### 1. Build the local `.lbug` graph (prerequisite)
 
 ```bash
-# Build knowledge_graph/nf1_kg.lbug with BM25 full-text search (~6s, zero Docker)
+# Build knowledge-graph/nf1_kg.lbug with BM25 full-text search (~6s, zero Docker)
 # (Or download a prebuilt nf1_kg.lbug release artifact once published)
 uv run --extra ladybug python scripts/build_ladybug.py --fts
 
@@ -300,7 +300,7 @@ sudo systemctl start neo4j
 
 # 4. Bootstrap a scratch graph: the schema files, then scripts/build_graph.py --apply (not on the live port 7687).
 #    NEO4J_URI and NEO4J_PASSWORD come from the environment and have no default.
-NEO4J_URI=bolt://localhost:7688 uv run python knowledge_graph/seeds/bootstrap.py
+NEO4J_URI=bolt://localhost:7688 uv run python scripts/build_graph.py --apply --schema --no-close-issues
 
 # 5. Run the test harness
 uv run python scientific-governance/claim-validation-harness/claim_validator.py
@@ -338,13 +338,12 @@ nf1-swarm/
 │   ├── extractor.py             # FETA Stage 1 heuristic pre-filter
 │   └── rtx_kg2.py               # RTX-KG2 TRAPI client for Otto
 │
-├── knowledge_graph/
-│   ├── seeds/                   # Bootstrap Cypher (core NF1 biology, phenotypes, treatments)
-│   ├── migrations/              # Frozen historical migrations 001–013 (superseded by build_graph.py)
-│   ├── queries/                 # Read queries
+├── knowledge-graph/
+│   ├── seeds/                   # Bootstrap Cypher (core NF1 biology, phenotypes, treatments) + entity_names.csv
+│   ├── queries/                 # Example read Cypher queries
 │   └── schema/                  # Constraints and indexes
 │
-├── swarm_memory/                # Shared episodic memory & pipeline run logs
+├── swarm-memory/                # Shared episodic memory & pipeline run logs
 │   ├── claim_pipeline_runs_log.jsonl # Reproducible JSONL log of batch pipeline runs
 │   ├── registry.md              # DACS ≤200-token status per agent
 │   ├── episodes/                # Completed work-phase summaries
