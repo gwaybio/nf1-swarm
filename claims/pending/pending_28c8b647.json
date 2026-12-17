@@ -16,20 +16,64 @@
   "source_date": "2015-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Western blotting",
-  "notes": "Full text read from PMC4296225 XML (no ErratumIn on PubMed). Figure 1D caption states treatment with trametinib at escalating doses for 6 h with tubulin as loading control and C089 (BRAF V600E) as mutant control. CAVEAT FOR ARCHIE: Figure 1D image and Figure S3 PDF were not readable via PMC XML/API (PMC binary endpoints returned HTML); exact identities of the subset of cell lines tested in Figure 1D/S3 should be verified against Figure 1D/S3."
+  "assay_id": "OBI:0000854",
+  "notes": "Full text read from PMC4296225 XML (no ErratumIn on PubMed). Figure 1D caption states treatment with trametinib at escalating doses for 6 h with tubulin as loading control and C089 (BRAF V600E) as mutant control. CAVEAT FOR ARCHIE: Figure 1D image and Figure S3 PDF were not readable via PMC XML/API (PMC binary endpoints returned HTML); exact identities of the subset of cell lines tested in Figure 1D/S3 should be verified against Figure 1D/S3. | Grounded by Otto (2026-12-17): CHEBI:75998 (Trametinib, Drug) INHIBITS [biolink:affects + causes/activity/decreased qualifiers] GO:0070371 (ERK1 and ERK2 cascade, Pathway; pERK spans MAPK1 and MAPK3, consistent with C9819; exact Drug->Pathway domain/range per edge_constraints.yaml v2.2). Additional entities (HAS_OBJECT): UniProtKB:P21359 (NF1_HUMAN / neurofibromin, Protein), NCBIGene:673 (BRAF, Gene), NCBIGene:4893 (NRAS, Gene), MONDO:0005105 (melanoma, Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000854 (western blot assay), ECO:0000178 (in vivo assay evidence) verified. RTX-KG2 check: CHEBI:75998 -> GO:0070371 has 0 edges; CHEBI:75998 (as CHEBI:75991 trametinib DMSO) -> NCBIGene:5604 (MAP2K1) has 4 biolink:affects/physically_interacts_with edges (2 sources). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1, bmt Biolink v4.4.4, HGNC REST API, EBI OLS4 (GO 2026-07-26, MONDO 2026-12-01, OBI 2026-11-03, ECO), NCBI Taxonomy, RTX-KG2 (kg2cploverdb.transltr.io)."
 }
