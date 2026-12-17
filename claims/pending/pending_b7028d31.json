@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008380",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,6 +51,7 @@
   "knowledge_level": "observation",
   "assay": "direct NF1 cDNA sequencing and modified long-range genomic DNA PCR",
   "source_quote": "Using direct cDNA sequencing as the primary assay for comprehensive NF1 mutation analysis, we uncovered in 18 unrelated index patients splicing alterations not readily explained at the genomic level by an underlying point-mutation or deletion. Improved PCR protocols avoiding allelic drop-out of the mutant alleles uncovered insertions of fourteen Alu elements, three L1 elements, and one poly(T) stretch to cause these splicing defects.",
-  "notes": "Full text read from PMC3219598 JATS XML (PLoS Genet 2011 Nov;7(11):e1002371; epub 2011-11-17; PMID:22125493; DOI:10.1371/journal.pgen.1002371). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Abstract and Results Table 1 (18 unrelated NF1 index patients; ~50% of transcripts affected in direct cDNA sequencing of PHA-stimulated puromycin-treated lymphocyte RNA).",
-  "pending_id": "b7028d31"
+  "notes": "Full text read from PMC3219598 JATS XML (PLoS Genet 2011 Nov;7(11):e1002371; epub 2011-11-17; PMID:22125493; DOI:10.1371/journal.pgen.1002371). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Abstract and Results Table 1 (18 unrelated NF1 index patients; ~50% of transcripts affected in direct cDNA sequencing of PHA-stimulated puromycin-treated lymphocyte RNA). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 mutational spectrum (14 Alu, 3 L1, 1 poly(T) stretch) of 18 splicing-disrupting retrotransposon insertions detected by cDNA sequencing and modified genomic PCR; no Biolink predicate models variant-class counts or RNA splicing disruption). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), GO:0008380 (RNA splicing). Retrotransposon families (Alu/L1/poly(T)) and L1 endonuclease lack single-locus Gene/UniProtKB CURIEs in node_schemas.yaml v2.1 (matching C10466-C10479). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite molecular assay), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query): 0 direct edges found for NCBIGene:4763 -> MONDO:0018975 (and OMIM:162200, DOID:8712, ORPHA:636, DOID:0111253) or GO:0008380 (accessed 2026-12-17). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, UBERON 2026-11-05, ECO 2026-12-15, loaded 2026-12-16); NCBI Taxonomy (via scripts/identifier_lookups.py) & NCBI Gene esummary (NCBIGene:4763; rest.hgnc.org timed out).",
+  "pending_id": "b7028d31",
+  "organism_id": "NCBITaxon:9606"
 }
