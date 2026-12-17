@@ -1117,7 +1117,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_log.add_argument("--log-file", type=Path, help="Local JSONL file path (used when --commit-push is not set).")
     p_log.add_argument("--commit-push", action="store_true", help="Append in an isolated Graude worktree and push to origin/main.")
 
-    p_rescue = sub.add_parser("rescue-paywalled", help="Scan open non-OA [DIRK] issues and promote Unpaywall-verified %PDF issues to OA.")
+    p_rescue = sub.add_parser("rescue-paywalled", help="Scan open non-OA [DIRK] issues and promote Unpaywall-verified PDF issues to OA.")
     p_rescue.add_argument("--limit", type=int, default=100, help="Max non-OA issues to scan (default: 100).")
     p_rescue.add_argument("--dry-run", action="store_true", help="Report rescuable issues without mutating GitHub (default).")
     p_rescue.add_argument("--apply", action="store_true", help="Rename matching issues to OA, add ready label, and comment.")
