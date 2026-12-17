@@ -673,3 +673,4 @@
 | Bai RY, Esposito D, Tam AJ et al. (2019) Gene Ther | 31127187 | 18 | 2026-12-17 | pending_3bc606d6, pending_f25499a8, pending_f6377cd8, pending_7627fa03, pending_3961d55c, pending_2a2f2ffd, pending_d8c2c830, pending_ca036f4f, pending_0ad4e8a4, pending_a12377b1, pending_481c8583, pending_0582d584, pending_3b75290c, pending_afc5f6d1, pending_d7041d25, pending_5562d66c, pending_4581d5c2, pending_c8c13355 |
 | Rice FL, Houk G, Wymer JP et al. (2019) PLoS One | 31107888 | 11 | 2026-12-17 | 680ccc45, 5163453b, 01bff175, c6f10daa, 49d11053, 39876cd3, 56918614, 85ebe60a, b3222b2c, 8aa65563, aece6dbc |
 | Ortonne et al. 2020 (Neurooncol Adv) | 32642737 | 7 | 2026-12-17 | 232e65a3, 10a755a1, af553f6b, cdba95e2, 3b9249af, 9c9118f5, 1f9664b7 |
+| Maguiness et al. (2021) Neurology | 34230204 | 7 | 2026-12-17 | e273b75e, 580758ff, 6e448f8a, 2d157835, e1adfa3b, b6e74cbe, b40e6812 |
