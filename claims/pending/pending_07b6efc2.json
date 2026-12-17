@@ -14,7 +14,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +47,18 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "cell_line": "NF1-/- HEK293",
   "construct": "mouse Nf1 cDNA (NM_010897.2) lacking exon 24 (NF1:c.3114_3197)",
   "assay": "RAS-G-LISA assay in transiently transfected cells",
-  "notes": "Full text read from PMC11240586 XML (Cancers (Basel) 2024 Jun 29;16(13):2406; PMID:39001468; DOI:10.3390/cancers16132406). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn. Reference transcript: NM_000267.3 (human NF1; legacy exon 19a = NCBI exon 24). Methods 2.5, Results 3.6, & Figure S5C: Statistical comparison by t-test against empty vector (EV); p.Arg1276Gln comparator likewise lacked GTP-Ras suppression. Discussion notes that despite loss of Ras-GTP suppression in HEK293 cells, patients exhibit a mild phenotype, similar to p.Met1149Val (PMID:34694046). Graded strength 2 as single-study cell-based assay."
+  "notes": "Full text read from PMC11240586 XML (Cancers (Basel) 2024 Jun 29;16(13):2406; PMID:39001468; DOI:10.3390/cancers16132406). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn. Reference transcript: NM_000267.3 (human NF1; legacy exon 19a = NCBI exon 24). Methods 2.5, Results 3.6, & Figure S5C: Statistical comparison by t-test against empty vector (EV); p.Arg1276Gln comparator likewise lacked GTP-Ras suppression. Discussion notes that despite loss of Ras-GTP suppression in HEK293 cells, patients exhibit a mild phenotype, similar to p.Met1149Val (PMID:34694046). Graded strength 2 as single-study cell-based assay. | Grounded by Otto (2026-12-16): claim-only (semantic_triple=null per DESIGN.md A7 — mutant mouse Nf1 delta-exon-24 isoform loss-of-function failing to suppress pan-RAS-GTP levels in NF1-/- HEK293 cells; kept claim-only per mutant-protein granularity rule to avoid false contradiction with wild-type neurofibromin RAS-GAP inhibition, and RAS-G-LISA measures pan-RAS rather than a single RAS isoform). Entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1 cDNA construct), UniProtKB:Q04690 (NF1_MOUSE neurofibromin), NCBIGene:4763 (human NF1 knockout background), GO:0007265 (Ras protein signal transduction). Context: organism_id=NCBITaxon:9606 (human HEK293 host), cell_line_id=null (engineered CRISPR NF1-/- derivative of parental HEK293 [CVCL_0045]; no dedicated Cellosaurus accession; CVCL_D9L6 is an unrelated Ubigene line), assay_id=null (RAS-G-LISA in transiently transfected cells), ECO:0000178 verified. RTX-KG2c PloverDB: NCBIGene:4763 -> GO:0007265 (2 edges: related_to, has_participant; 0 PMIDs), NCBIGene:4763 / UniProtKB:P21359 -> GO:0000165 (2 edges: related_to, has_participant; 0 PMIDs). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO), Cellosaurus API, NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-16), RTX-KG2c PloverDB checked 2026-12-16 (PMID:39001468 not cited).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": null
 }
