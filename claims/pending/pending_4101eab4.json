@@ -14,7 +14,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000997",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,9 +42,16 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "tissue": "skin",
-  "notes": "Full text read from PMC4678666 XML (BMC Endocr Disord 2015 Dec 15;15:82; PMID:26666878; DOI:10.1186/s12902-015-0076-4). PubMed XML erratum check on PMID:26666878: 0 CommentsCorrections, no ErratumIn. Case presentation para 1. Strength 2 (n=1 case report)."
+  "notes": "Full text read from PMC4678666 XML (BMC Endocr Disord 2015 Dec 15;15:82; PMID:26666878; DOI:10.1186/s12902-015-0076-4). PubMed XML erratum check on PMID:26666878: 0 CommentsCorrections, no ErratumIn. Case presentation para 1. Strength 2 (n=1 case report). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 and C0703/R0234 precedent — multi-phenotype dermatologic exam finding combining numerous cafe-au-lait spots [largest 30 x 40 mm] with bilateral axillary freckling in one patient; a single HAS_PHENOTYPE triple cannot carry both phenotypes). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0000957 (Cafe-au-lait spot), HP:0000997 (Axillary freckling). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), ECO:0000180 verified. RTX-KG2c check: DOID:0111253 <-> HP:0000957 has 4 edges (23 unique PMIDs) and HP:0000997 -> DOID:0111253 has 1 biolink:manifestation_of edge (0 PMIDs); 0 direct edges on MONDO:0018975; PMID:26666878 not cited. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ChEBI 258, UBERON & ECO loaded 2026-12-16); HGNC REST API; UniProtKB REST API; NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097"
 }

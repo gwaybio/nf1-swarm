@@ -12,9 +12,31 @@
   "source_date": "2015-12-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "optic pathway glioma",
+    "subject_id": "MONDO:0016167",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Constriction of peripheral visual field",
+    "object_id": "HP:0001133"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001133",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,9 +48,15 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "assay": "visual field check-up",
-  "notes": "Full text read from PMC4678666 XML (BMC Endocr Disord 2015 Dec 15;15:82; PMID:26666878; DOI:10.1186/s12902-015-0076-4). PubMed XML erratum check on PMID:26666878: 0 CommentsCorrections, no ErratumIn. Case presentation para 2, Table 1 ('Peripheral narrowing of the visual field'), and Fig. 2; Discussion also notes subtle peripheral visual field decrease with optic nerve pallor at ophthalmological examination without clinical signs of decreased visual acuity. Strength 2 (n=1 case report)."
+  "notes": "Full text read from PMC4678666 XML (BMC Endocr Disord 2015 Dec 15;15:82; PMID:26666878; DOI:10.1186/s12902-015-0076-4). PubMed XML erratum check on PMID:26666878: 0 CommentsCorrections, no ErratumIn. Case presentation para 2, Table 1 ('Peripheral narrowing of the visual field'), and Fig. 2; Discussion also notes subtle peripheral visual field decrease with optic nerve pallor at ophthalmological examination without clinical signs of decreased visual acuity. Strength 2 (n=1 case report). | Grounded by Otto (2026-12-17): MONDO:0016167 (optic pathway glioma, Disease) HAS_PHENOTYPE [biolink:has_phenotype] HP:0001133 (Constriction of peripheral visual field, Phenotype; HPO synonyms 'Concentric narrowing of visual field'/'Reduced peripheral vision'/'Limited peripheral vision', matching claim_text 'minor peripheral loss of vision', Table 1 'Peripheral narrowing of the visual field', and Discussion 'subtle peripheral visual field decrease' without asserting the >=50 deg threshold of child HP:0030522 or severe tunnel vision of child HP:0007994; parent HP:0001123 Visual field defect). Third entity (patient context): MONDO:0018975 (neurofibromatosis type 1, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for visual field check-up/perimetry, matching C0169/C5931), ECO:0000180 verified. RTX-KG2c check: 0 edges for MONDO:0016167/MONDO:0003235 <-> HP:0001133 (or HP:0007994 / HP:0001123); DOID:0111253 <-> MONDO:0016167/MONDO:0003235 has 6 edges (including coexists_with citing PMID:26666878). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ChEBI 258, UBERON & ECO loaded 2026-12-16); HGNC REST API; UniProtKB REST API; NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606"
 }
