@@ -562,3 +562,4 @@
 | Peta C et al. (2020) Cells | 33114250 | 15 | 2026-12-16 | 764e262a, e9477688, ca1f5e60, 7c716a3b, 3ce948bc, 4c45a645, 163d1304, 6e9fd9ed, 1afa1736, 9818d140, 9fec6dc7, c5e891e8, 5e7c2298, 8c5f32ea, cdf5ecc6 |
 | Steinemann et al. (2010) Haematologica | 20015894 | 11 | 2026-12-16 | 88075f08, 1d35ce22, 34700e6f, 3a4da7a9, 6dae6702, 8d318bee, a3415684, b6a51f05, 47f607b1, dc2a4747, 9ba5eba1 |
 | Hartung et al. (2025) Cancer Genomics Proteomics | 39730180 | 6 | 2026-12-16 | fbc7d07c, 7971b290, d73a007f, e44378ed, b39e326e, 1e8fe163 |
+| Lakes YB, Moye SL, Mo J et al. (2023) Cell Rep Med | 38086379 | 15 | 2026-12-16 | pending_60b9cc08, pending_8c83bf27, pending_3c6c4c01, pending_6c65f792, pending_07e3a161, pending_e6355e9c, pending_ecb901f3, pending_4597f293, pending_de6b55df, pending_ab1258c8, pending_29c75c4c, pending_f6a6d6cc, pending_69b97fb0, pending_ed66c28f, pending_bf826f6c |
