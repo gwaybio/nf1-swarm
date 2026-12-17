@@ -15,9 +15,31 @@
   "source_tier": "primary",
   "source_quote": "In 13 (18.3,%) out of 71 samples, NF1 mutations were identified.",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mucosal melanoma",
+    "object_id": "MONDO:0000544"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000544",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002861",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +48,16 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
   "assay": "targeted next generation sequencing",
-  "notes": "Full text read from PMC5522195 XML (Oncotarget 2017 Jun 20;8(25):40683-40692; epub 2017-03-24; PMID:28380455; DOI:10.18632/oncotarget.16542). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Typographical note: Discussion writes '18.3,%' and Results writes '18.3.%' for 13/71 (18.31%); verbatim quote preserved without edit. Cohort: 75 patients enrolled (46 female, 29 male), 4 excluded due to poor sequencing quality -> n = 71 evaluable mucosal melanoma samples (41 primary tumors, 22 metastases, 3 recurrences, 5 missing; 28 head and neck, 25 genital area, 9 anorectum, 3 digestive tract, 3 urinary tract, 3 missing; median age 64, range 33-84) profiled on a custom 29-gene + TERT promoter amplicon NGS panel (hg19, mean coverage 2585x, >=30x total reads, >=10 variant reads, >=10% VAF; CNVs not reliably detected). Results & Table 2 report 15 total somatic NF1 mutations across these 13 tumors (10 inactivating [3 nonsense: R106*, R1306*, R2258*; 7 frameshift: L151fs, H553fs, T889fs, T1184fs, V1308fs, G1425fs, E2174fs] and 5 missense [H55R, I183N, D896N, V1308L, M1376V]). Discussion P10."
+  "notes": "Full text read from PMC5522195 XML (Oncotarget 2017 Jun 20;8(25):40683-40692; epub 2017-03-24; PMID:28380455; DOI:10.18632/oncotarget.16542). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Typographical note: Discussion writes '18.3,%' and Results writes '18.3.%' for 13/71 (18.31%); verbatim quote preserved without edit. Cohort: 75 patients enrolled (46 female, 29 male), 4 excluded due to poor sequencing quality -> n = 71 evaluable mucosal melanoma samples (41 primary tumors, 22 metastases, 3 recurrences, 5 missing; 28 head and neck, 25 genital area, 9 anorectum, 3 digestive tract, 3 urinary tract, 3 missing; median age 64, range 33-84) profiled on a custom 29-gene + TERT promoter amplicon NGS panel (hg19, mean coverage 2585x, >=30x total reads, >=10 variant reads, >=10% VAF; CNVs not reliably detected). Results & Table 2 report 15 total somatic NF1 mutations across these 13 tumors (10 inactivating [3 nonsense: R106*, R1306*, R2258*; 7 frameshift: L151fs, H553fs, T889fs, T1184fs, V1308fs, G1425fs, E2174fs] and 5 missense [H55R, I183N, D896N, V1308L, M1376V]). Discussion P10. | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:4763 (NF1, HGNC:7765, Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0000544 (mucosal melanoma, Disease; somatic NF1 mutations in 13/71 [18.3%] tumors); bel_notation: null. Additional related_node (HAS_OBJECT): HP:0002861 (Melanoma; closest HPO phenotype term since HPO lacks mucosal melanoma, satisfying genetic_association required_related_node_labels). RTX-KG2c PloverDB check: NCBIGene:4763 -> MONDO:0000544 has 1 biolink:gene_associated_with_condition edge (infores:diseases, 20 unique PMIDs, PMID:28380455 not cited on MONDO:0000544); parent NCBIGene:4763 -> MONDO:0005105 (melanoma) has 15 edges (13 biolink:gene_associated_with_condition, 2 biolink:related_to; 179 unique PMIDs, PMID:28380455 already cited). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left unset (no exact OBI term for 'targeted next generation sequencing'; amplicon panel assay matches OBI:0002767 amplicon sequencing assay, broader OBI:0000626 DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, NCIT 26.02d, GO 2026-07-26, OBI 2026-11-03, UBERON & ECO); NCBI Gene & Taxonomy E-utilities (via scripts/identifier_lookups.py & esummary); Reactome ContentService (R-HSA-5683057); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query; rest.hgnc.org timed out).",
+  "organism_id": "NCBITaxon:9606"
 }
