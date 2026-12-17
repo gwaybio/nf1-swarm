@@ -18,13 +18,39 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:320292",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:74563",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19419",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +58,6 @@
   "tissue": "midbrain and forebrain",
   "genotype": "C57BL/6J, DBA/2J, F1 hybrids, and 42 B×D recombinant inbred lines",
   "assay": "Affymetrix M430A and M430B microarrays and GeneNetwork Association Network correlation",
-  "notes": "Full text read from PMC6687394 HTML (Neurogenetics 2007 Apr;8(2):121-130; Epub 2007-01-11). PubMed XML erratum check: no ErratumIn on PMID:17216419. Conclusions para 4 (split from Striatum HBP/Rosen dataset per DESIGN.md A5 one tissue/dataset context per claim). Conclusions para 4 also notes that unpublished qPCR follow-up for Rasgef1b and Rasgef1c in brain samples found no statistically significant inverse correlation with Nf1."
+  "notes": "Full text read from PMC6687394 HTML (Neurogenetics 2007 Apr;8(2):121-130; Epub 2007-01-11). PubMed XML erratum check: no ErratumIn on PMID:17216419. Conclusions para 4 (split from Striatum HBP/Rosen dataset per DESIGN.md A5 one tissue/dataset context per claim). Conclusions para 4 also notes that unpublished qPCR follow-up for Rasgef1b and Rasgef1c in brain samples found no statistically significant inverse correlation with Nf1. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — multi-gene weak negative expression correlation across B×D strains between Nf1 and Rasgef1b, Rasgef1c, and Rasgrp1 in the GeneNetwork INIA Brain mRNA M430 dataset; no Biolink predicate in edge_constraints.yaml encodes microarray co-expression correlation). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus), NCBIGene:320292 (Rasgef1b, Mus musculus), NCBIGene:74563 (Rasgef1c, Mus musculus), NCBIGene:19419 (Rasgrp1, Mus musculus). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id null (composite two-region tissue: midbrain UBERON:0001891 and forebrain UBERON:0001890), genotype_id null (multi-strain panel), assay_id null (composite Affymetrix M430A/B microarray [OBI:0001463] + GeneNetwork Association Network correlation), ECO:0007672 verified. RTX-KG2c check: 0 direct edges for NCBIGene:18015 <-> NCBIGene:320292, NCBIGene:74563, or NCBIGene:19419. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15; loaded 2026-12-16), NCBI Gene & NCBI Taxonomy (verified via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090"
 }

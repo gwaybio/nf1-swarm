@@ -18,13 +18,29 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +48,8 @@
   "tissue": "brain",
   "genotype": "wild-type C57BL/6J, C57BL/6J Nf1−/+;Trp53−/+cis (NPcis), and wild-type 129S4/SvJae",
   "assay": "quantitative real-time PCR (SYBR Green, Nf1 C-terminal primers normalized to beta-tubulin)",
-  "notes": "Full text read from PMC6687394 HTML (Neurogenetics 2007 Apr;8(2):121-130; Epub 2007-01-11). PubMed XML erratum check: no ErratumIn on PMID:17216419. Results para 7, Fig. 5a (B6 WT n=6, B6 NPcis n=5, 129 WT n=7) and Fig. 6a (B6 n=4, 129 n=4); P < 0.05 (repeated-measures ANOVA with Tukey HSD post hoc test). Conclusions para 6 emphasizes that mixed B6/129 backgrounds can confound Nf1 haploinsufficiency phenotypes."
+  "notes": "Full text read from PMC6687394 HTML (Neurogenetics 2007 Apr;8(2):121-130; Epub 2007-01-11). PubMed XML erratum check: no ErratumIn on PMID:17216419. Results para 7, Fig. 5a (B6 WT n=6, B6 NPcis n=5, 129 WT n=7) and Fig. 6a (B6 n=4, 129 n=4); P < 0.05 (repeated-measures ANOVA with Tukey HSD post hoc test). Conclusions para 6 emphasizes that mixed B6/129 backgrounds can confound Nf1 haploinsufficiency phenotypes. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — inter-strain comparison showing WT C57BL/6J vs 129S4/SvJae brain Nf1 mRNA difference [100% vs 70%] parallels heterozygous NPcis loss in C57BL/6J [100% vs 66%]; no Biolink predicate encodes strain-dependent basal expression magnitude). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus), NCBIGene:22059 (Trp53, Mus musculus). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000955 (brain), genotype_id null (multi-strain WT + NPcis comparison), assay_id=OBI:0000893 (real time polymerase chain reaction assay; cDNA RT-qPCR OBI:0000911), ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:18015 <-> NCBIGene:22059. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (MONDO 2026-12-01, MP 2026-12-03, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15; loaded 2026-12-16), NCBI Gene & NCBI Taxonomy (verified via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0000893"
 }
