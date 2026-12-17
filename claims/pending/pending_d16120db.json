@@ -8,7 +8,28 @@
   "source_date": "2016-12-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:79915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,12 +39,20 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "gastrointestinal tract",
+  "tissue_id": "UBERON:0005409",
   "assay": "FoundationOne comprehensive genomic profiling (hybridization-captured next-generation sequencing)",
+  "assay_id": "OBI:0000626",
   "pending_id": "d16120db",
   "claim_text": "In Additional file 2 (Table S6) of the 186-GIST cohort, eight non-WT patients (Patients 154-161) carried only NF1 canonical-pathway alterations (12 variants total across frameshift, nonsense, missense, splicing, and an NF1-ATAD5 rearrangement), including four patients (Patients 154, 158, 159, and 160) with two distinct NF1 alterations each.",
   "claim_type": "genetic_association",
@@ -34,5 +63,5 @@
   "independence_flags": [
     "Patient 160 (NF1 splicesite3974+1_3974+1delG and splicesite3975-2A>G) corresponds to UCSD patient 5 later reported in Burgoyne et al. 2017 (PMID:29938249, C9885)"
   ],
-  "notes": "Verbatim contiguous rows 241-252 from Additional file 2: Table S6 ('List of mutations identified in KIT/PDGFRA/SDH/RAS pathways defining non-WT patients', 12967_2016_1075_MOESM2_ESM.xlsx; columns: Patient ID | Gene | Mutation | FM class* | Category | Alternate Allele Frequency | Coverage Depth). Patients 154-161 represent 8 of the 18 NF1-mutated GISTs in Table 1 and have no KIT, PDGFRA, SDH[A-D], BRAF, or RAS mutations listed in Table S6. Matched normal tissue was not sequenced, so germline vs somatic status and cis/trans phase of double NF1 hits were not resolved. Subgroup strength 2 (n=8)."
+  "notes": "Verbatim contiguous rows 241-252 from Additional file 2: Table S6 ('List of mutations identified in KIT/PDGFRA/SDH/RAS pathways defining non-WT patients', 12967_2016_1075_MOESM2_ESM.xlsx; columns: Patient ID | Gene | Mutation | FM class* | Category | Alternate Allele Frequency | Coverage Depth). Patients 154-161 represent 8 of the 18 NF1-mutated GISTs in Table 1 and have no KIT, PDGFRA, SDH[A-D], BRAF, or RAS mutations listed in Table S6. Matched normal tissue was not sequenced, so germline vs somatic status and cis/trans phase of double NF1 hits were not resolved. Subgroup strength 2 (n=8). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- subgroup mutation-spectrum profile for 8 NF1-only canonical-pathway GIST patients [12 variants across frameshift, nonsense, missense, splicing, and an NF1-ATAD5 rearrangement, with 4 double-hit patients]; cohort-level NF1 -> GIST triple is carried by pending_e60ad0e6 and no Biolink predicate in edge_constraints.yaml v2.2 models double-hit spectra or gene rearrangements). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:79915 (ATAD5, HGNC:25752), MONDO:0011719 (gastrointestinal stromal tumor), HP:0100723 (Gastrointestinal stroma tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0005409 (alimentary part of gastrointestinal system), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check: NCBIGene:4763 -> MONDO:0011719 (3 edges; PMID:27974047 not cited); NCBIGene:79915 -> MONDO:0011719 (0 edges); NCBIGene:4763 -> NCBIGene:79915 (0 edges). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query; rest.hgnc.org timed out)."
 }

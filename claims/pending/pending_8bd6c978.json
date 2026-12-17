@@ -8,7 +8,53 @@
   "source_date": "2016-12-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5156",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,12 +64,20 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "gastrointestinal tract",
+  "tissue_id": "UBERON:0005409",
   "assay": "FoundationOne comprehensive genomic profiling (hybridization-captured next-generation sequencing)",
+  "assay_id": "OBI:0000626",
   "pending_id": "8bd6c978",
   "claim_text": "In the Foundation Medicine cohort of 186 gastrointestinal stromal tumors (GISTs), 24 tumors (13%) lacked mutations in KIT, PDGFRA, BRAF, NF1, KRAS, HRAS, and NRAS, comprising 12 confirmed quadruple wild-type (qWT) GISTs also lacking SDH mutations and 12 canonical-pathway wild-type GISTs with unknown SDH status.",
   "claim_type": "genetic_association",
@@ -34,5 +88,5 @@
   "independence_flags": [
     "17 UCSD GIST patients from this Foundation Medicine cohort overlap with Burgoyne et al. 2017 (PMID:29938249)"
   ],
-  "notes": "Full text read from Europe PMC PMC5157084 XML and PMC5157084 HTML (Results: Demographic and clinicopathologic tumor data). Claim-only (negative/wild-type cohort prevalence finding: 24/186 GISTs lack NF1 and other canonical GIST driver alterations; do not ground as a positive NF1->GIST association). Table 1 reports 12/186 (6%) qWT and 12/186 (6%) SDH-unknown WT GISTs after excluding 5 cases re-classified as other sarcoma subtypes on central pathology review."
+  "notes": "Full text read from Europe PMC PMC5157084 XML and PMC5157084 HTML (Results: Demographic and clinicopathologic tumor data). Claim-only (negative/wild-type cohort prevalence finding: 24/186 GISTs lack NF1 and other canonical GIST driver alterations; do not ground as a positive NF1->GIST association). Table 1 reports 12/186 (6%) qWT and 12/186 (6%) SDH-unknown WT GISTs after excluding 5 cases re-classified as other sarcoma subtypes on central pathology review. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-gene wild-type cohort prevalence finding [24/186 GISTs lacking KIT, PDGFRA, BRAF, NF1, KRAS, HRAS, NRAS mutations, comprising 12 SDH-negative qWT and 12 SDH-unknown WT tumors]; not grounded on a single gene->disease edge or result_polarity=negative). Entities (HAS_OBJECT): NCBIGene:3815 (KIT, HGNC:6342), NCBIGene:5156 (PDGFRA, HGNC:8803), NCBIGene:673 (BRAF, HGNC:1097), NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:3845 (KRAS, HGNC:6407), NCBIGene:3265 (HRAS, HGNC:5173), NCBIGene:4893 (NRAS, HGNC:7989), MONDO:0011719 (gastrointestinal stromal tumor), HP:0100723 (Gastrointestinal stroma tumor; satisfies genetic_association Phenotype requirement). Generic SDH (multi-subunit succinate dehydrogenase complex SDHA/SDHB/SDHC/SDHD) is omitted from single-gene CURIEs because individual subunits are not named in claim_text. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0005409 (alimentary part of gastrointestinal system), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check: NCBIGene:4763 -> MONDO:0011719 (3 edges), KIT -> MONDO:0011719 (9 edges), PDGFRA -> MONDO:0011719 (9 edges), BRAF -> MONDO:0011719 (3 edges), KRAS -> MONDO:0011719 (2 edges), HRAS -> MONDO:0011719 (1 edge), NRAS -> MONDO:0011719 (1 edge); PMID:27974047 not cited on any edge. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query; rest.hgnc.org timed out)."
 }

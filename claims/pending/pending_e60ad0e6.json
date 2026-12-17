@@ -8,8 +8,30 @@
   "source_date": "2016-12-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -18,12 +40,20 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "gastrointestinal tract",
+  "tissue_id": "UBERON:0005409",
   "assay": "FoundationOne comprehensive genomic profiling (hybridization-captured next-generation sequencing)",
+  "assay_id": "OBI:0000626",
   "pending_id": "e60ad0e6",
   "claim_text": "In a Foundation Medicine cohort of 186 gastrointestinal stromal tumors (GISTs) profiled by comprehensive genomic profiling, 18 patients (10%) harbored NF1 genomic alterations, which were not mutually exclusive with other canonical GIST drivers and were potentially germline.",
   "claim_type": "genetic_association",
@@ -34,5 +64,5 @@
   "independence_flags": [
     "17 UCSD GIST patients from this Foundation Medicine cohort (including Patients 114 and 160 with NF1 alterations) also appear in Burgoyne et al. 2017 (PMID:29938249)"
   ],
-  "notes": "Full text read from Europe PMC PMC5157084 XML, PMC5157084 HTML, and Additional file 2 (Table S6, 12967_2016_1075_MOESM2_ESM.xlsx). PubMed XML erratum check on PMID:27974047 (2026-12-17): 0 CommentsCorrections / no ErratumIn. Methods & Discussion: FoundationOne hybridization-captured NGS (>182 cancer-related genes; SDHx included for 109/186 patients; FFPE >=20% tumor nuclei; >=10% MAF sensitivity). Missense VUSs were retained only if predicted deleterious by >=2/4 dbNSFP tools (SIFT, PolyPhen, MutationTaster, MutationAssessor); ExAC >1% MAF germline filtering excluded non-SDH[A-D] and non-NF1 variants, and matched normal tissue was not sequenced, so rare germline NF1 variants cannot be distinguished from somatic mutations. Table S6 details 22 NF1 alterations across these 18 patients (Patients 13, 14, 52, 62, 72, 102, 114, 131, 141, 149, 154-161): 8 with NF1 alone (Patients 154-161), 8 with KIT, 1 with PDGFRA D842V (Patient 141, NF1 C397F VUS), and 1 with SDHA amplification (Patient 149). Six co-occurring NF1 missense VUSs (E1720D, V530I, D287G, A2532V, V1120A, C397F) had allele frequencies 0.43-0.54."
+  "notes": "Full text read from Europe PMC PMC5157084 XML, PMC5157084 HTML, and Additional file 2 (Table S6, 12967_2016_1075_MOESM2_ESM.xlsx). PubMed XML erratum check on PMID:27974047 (2026-12-17): 0 CommentsCorrections / no ErratumIn. Methods & Discussion: FoundationOne hybridization-captured NGS (>182 cancer-related genes; SDHx included for 109/186 patients; FFPE >=20% tumor nuclei; >=10% MAF sensitivity). Missense VUSs were retained only if predicted deleterious by >=2/4 dbNSFP tools (SIFT, PolyPhen, MutationTaster, MutationAssessor); ExAC >1% MAF germline filtering excluded non-SDH[A-D] and non-NF1 variants, and matched normal tissue was not sequenced, so rare germline NF1 variants cannot be distinguished from somatic mutations. Table S6 details 22 NF1 alterations across these 18 patients (Patients 13, 14, 52, 62, 72, 102, 114, 131, 141, 149, 154-161): 8 with NF1 alone (Patients 154-161), 8 with KIT, 1 with PDGFRA D842V (Patient 141, NF1 C397F VUS), and 1 with SDHA amplification (Patient 149). Six co-occurring NF1 missense VUSs (E1720D, V530I, D287G, A2532V, V1120A, C397F) had allele frequencies 0.43-0.54. | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0011719 (gastrointestinal stromal tumor), capturing NF1 genomic alterations in 18/186 (10%) GISTs. Additional HAS_OBJECT node: HP:0100723 (Gastrointestinal stroma tumor; SRI NN maps to MONDO:0011719, kept for genetic_association Phenotype coverage). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0005409 (alimentary part of gastrointestinal system; exact synonym 'GI tract'), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check: NCBIGene:4763 -> MONDO:0011719 has 3 edges (2 biolink:gene_associated_with_condition [infores:diseases 20 PMIDs, infores:disgenet 0 PMIDs], 1 biolink:related_to [infores:semmeddb 5 PMIDs]; PMID:27974047 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query; rest.hgnc.org timed out)."
 }

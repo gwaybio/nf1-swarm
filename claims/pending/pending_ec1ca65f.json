@@ -8,7 +8,28 @@
   "source_date": "2016-12-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,12 +39,20 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "gastrointestinal tract",
+  "tissue_id": "UBERON:0005409",
   "assay": "FoundationOne comprehensive genomic profiling (hybridization-captured next-generation sequencing)",
+  "assay_id": "OBI:0000626",
   "pending_id": "ec1ca65f",
   "claim_text": "In one gastrointestinal stromal tumor from Additional file 2 (Table S6, Patient 102), a likely somatic NF1 structural truncation (NF1_intergenicRegion_truncation) co-occurred with a known somatic KIT L576P missense mutation (allele frequency 0.43).",
   "claim_type": "genetic_association",
@@ -32,5 +61,5 @@
   "knowledge_level": "observation",
   "source_quote": "102 | KIT | L576P | known_som | missense | 0.43 | 805\n102 | NF1 | NF1_intergenicRegion_truncation | likely_SV | NA | 29 |",
   "independence_flags": [],
-  "notes": "Verbatim contiguous rows 173-174 from Additional file 2: Table S6 ('List of mutations identified in KIT/PDGFRA/SDH/RAS pathways defining non-WT patients', 12967_2016_1075_MOESM2_ESM.xlsx; columns: Patient ID | Gene | Mutation | FM class* | Category | Alternate Allele Frequency | Coverage Depth). For the structural truncation (likely_SV), Table S6 lists 29 in the Alternate Allele Frequency column and blank Coverage Depth. Single-patient observation (n=1, strength 2)."
+  "notes": "Verbatim contiguous rows 173-174 from Additional file 2: Table S6 ('List of mutations identified in KIT/PDGFRA/SDH/RAS pathways defining non-WT patients', 12967_2016_1075_MOESM2_ESM.xlsx; columns: Patient ID | Gene | Mutation | FM class* | Category | Alternate Allele Frequency | Coverage Depth). For the structural truncation (likely_SV), Table S6 lists 29 in the Alternate Allele Frequency column and blank Coverage Depth. Single-patient observation (n=1, strength 2). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- single-patient [n=1] somatic co-occurrence of NF1 structural truncation with KIT L576P in GIST; no Biolink predicate in edge_constraints.yaml v2.2 models gene-gene mutation co-occurrence, and no RefSeq/NC_000017.11 genomic coordinates are stated for Mutation CURIE normalization). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:3815 (KIT, HGNC:6342), MONDO:0011719 (gastrointestinal stromal tumor), HP:0100723 (Gastrointestinal stroma tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0005409 (alimentary part of gastrointestinal system), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check: NCBIGene:4763 -> MONDO:0011719 (3 edges), NCBIGene:3815 -> MONDO:0011719 (9 edges); PMID:27974047 not cited on any edge. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query; rest.hgnc.org timed out)."
 }
