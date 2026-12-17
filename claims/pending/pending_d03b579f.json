@@ -13,19 +13,61 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011342",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010522",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005027",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "variant": {
     "text": "c.2970_2972delAAT",
-    "reference_sequence": "NM_000267.1"
+    "reference_sequence": "NM_000267.1",
+    "genomic_hgvs": "NC_000017.11:g.31229954_31229956del",
+    "mane_c_hgvs": "NM_001042492.3:c.2970_2972del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Met992del)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-17"
   },
   "claim_text": "The NF1 c.2970_2972delAAT (p.Met992del, NM_000267.1) patient presented in childhood with mild psychomotor delay, behavioural problems, dyslexia, and epilepsy.",
   "claim_type": "genetic_association",
@@ -33,5 +75,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "We report a patient that had been followed up for a long time in Paediatrics, Neurology and Psychiatry departments with behavioural problems, dyslexia and epilepsy since childhood. She had had a mild psychomotor delay.",
-  "notes": "Full text PMC3084038 XML (Case Report para 1). Milestones: head control at 7 months, sitting unaided at 17 months, walking at 21 months, first words at 23 months, mild behavioural problems at age 3, and school delay with learning difficulties and dyslexia. Affymetrix 2.7M array ruled out 22q11 deletion and rearrangements at 10p13, 4q35, 17p13, and 18q21."
+  "notes": "Full text PMC3084038 XML (Case Report para 1). Milestones: head control at 7 months, sitting unaided at 17 months, walking at 21 months, first words at 23 months, mild behavioural problems at age 3, and school delay with learning difficulties and dyslexia. Affymetrix 2.7M array ruled out 22q11 deletion and rearrangements at 10p13, 4q35, 17p13, and 18q21. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) — multi-phenotype childhood neurodevelopmental/neurological presentation in NF1 c.2970_2972delAAT carrier. Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), HP:0011342 (Mild global developmental delay; exact synonym 'Psychomotor retardation, mild'), HP:0000708 (Atypical behavior; exact synonym 'Behavioural problems'), HP:0010522 (Dyslexia; SRI NN leader MONDO:0001697 reading disorder, matching C1055), MONDO:0005027 (epilepsy; matching C0872/C10597). Variant normalized -> NC_000017.11:g.31229954_31229956del / NM_001042492.3:c.2970_2972del / NP_001035957.1:p.(Met992del). Context: organism_id=NCBITaxon:9606, evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> HP:0000708 (8 edges), MONDO:0005027 (4 edges); 0 direct edges for HP:0011342 or HP:0010522 (parent HP:0001263 has 1 edge; PMID:21532985 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1, bmt Biolink v4.4.4 (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, CL 2026-11-13, GO 2026-07-26; UBERON & ECO loaded 2026-12-16), HGNC REST API (HGNC:7765), NCBI Taxonomy & OLS4 (verified via scripts/identifier_lookups.py), VariantValidator 4.0.1.dev7+gbdab9c72f (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606"
 }
