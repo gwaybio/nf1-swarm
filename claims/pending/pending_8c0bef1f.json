@@ -18,21 +18,58 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "source_quote": "Similar to the 2D cultures, all NF1-mutant organoids exhibited a 2.8- to 3.2-fold increase in RAS activity (Figure 1I), as well as a 1.6- to 2.2-fold increase in total NPCs per ventricular zone at 16 DIV (Figure 1J).",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
+  "bel_notation": "p(HGNC:NF1) -| bp(GO:\"Ras protein signal transduction\")",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_VU02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC7160375 XML (Stem Cell Reports 2020 Apr 14;14(4):541-550; epub 2020-04-02; PMID:32243842; DOI:10.1016/j.stemcr.2020.03.007). PubMed XML erratum check on PMID:32243842 (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Reference transcript stated in Experimental Procedures: NM_000267. Results section 2, Fig. 1I (16 DIV cerebral organoids).",
+  "notes": "Full text read from PMC7160375 XML (Stem Cell Reports 2020 Apr 14;14(4):541-550; epub 2020-04-02; PMID:32243842; DOI:10.1016/j.stemcr.2020.03.007). PubMed XML erratum check on PMID:32243842 (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Reference transcript stated in Experimental Procedures: NM_000267. Results section 2, Fig. 1I (16 DIV cerebral organoids). | Grounded by Otto (2026-12-17): UniProtKB:P21359 (neurofibromin) INHIBITS [biolink:affects + activity/decreased qualifiers] GO:0007265 (Ras protein signal transduction) — heterozygous NF1 mutations across all 5 organoid-forming lines elevate RAS activity 2.8- to 3.2-fold in 16 DIV cerebral organoids. Additional entities: NCBIGene:4763 (NF1), CVCL_VU02 (BJFF.6). RTX-KG2c: UniProtKB:P21359 -> GO:0007265 has 2 edges (biolink:related_to, biolink:has_participant; n_sources=2, 0 PMIDs). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_VU02, cell_type_id=CL:0011020, tissue_id=null (no UBERON term for cerebral organoid), assay_id=OBI:0000661, ECO:0000178 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (CL 2026-11-13, UBERON loaded 2026-12-16, OBI 2026-11-03, ECO loaded 2026-12-16, GO 2026-07-26, MP 2026-12-03, ChEBI 258); HGNC REST API; NCBI Gene & Taxonomy; Cellosaurus API (CVCL_VU02 BJFF.6 v7, 2025-04-10); Alliance of Genome Resources; scripts/identifier_lookups.py & RTX-KG2c PloverDB.",
   "organism": "human",
   "cell_line": "BJFF.6",
   "cell_type": "neural progenitor cell",
   "tissue": "cerebral organoid",
-  "assay": "RAS-GTP activity ELISA"
+  "assay": "RAS-GTP activity ELISA",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_VU02",
+  "cell_type_id": "CL:0011020",
+  "assay_id": "OBI:0000661",
+  "tissue_id": null
 }
