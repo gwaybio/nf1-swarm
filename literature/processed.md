@@ -700,3 +700,4 @@
 | Krab 2011 (Cerebellum — motor learning in children with NF1) | 20927664 | 7 | 2026-12-17 | pending_e531142d, pending_d65e8cea, pending_403607d0, pending_acd86624, pending_cdc3e08a, pending_25806d26, pending_69e2cdbf |
 | Griffith OL, Spies NC, Anurag M et al. (2018) Nat Commun | 30181556 | 6 | 2026-12-17 | pending_840bb849, pending_02e1a18b, pending_eb2ad8f1, pending_4645989d, pending_b65d55a4, pending_80d397ae |
 | Oldrini 2018 (Nat Commun — RCAS-TVA-CRISPR-Cas9 glioma modeling; out of scope, no NF1 findings) | 29654229 | 0 | 2026-12-17 | 0 claims |
+| Gonzalez PP, Kim J, Galvao RP et al. (2018) Glia | 29392777 | 23 | 2026-12-17 | 0fe3bbbd, 49da54d5, 209af641, a5a7bbad, 6bf8c400, 88348ccc, f989e0b0, 6beef731, c377dc44, 426df8a4, e88b28d6, 654c9e85, 837dbb45, 817346c5, 7178a0b8, 52c08d4c, 124a068a, 5981abd5, 0e912898, 827a664b, 2014084b, 949bd1af, a4541452 |
