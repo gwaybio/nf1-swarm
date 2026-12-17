@@ -9,7 +9,23 @@
   "source_date": "2019-11-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,5 +50,6 @@
   "claim_type": "genetic_association",
   "knowledge_level": "knowledge_assertion",
   "source_quote": "Indeed, our study suggests that these subjects may exhibit most of the clinical features reported in germline type-1 NF1 deletions. A severe form of the disease is not limited, then, to type-1 deletions, but it may also occur in non-mosaic atypical ones, depending on the extent of the rearrangement and the genes deleted.",
-  "notes": "Discussion and conclusions. Patient 1 (1 Mb deletion sparing COPRS, UTP6, and SUZ12) had a milder phenotype than Patient 2 (1.2 Mb deletion including COPRS, UTP6, and partially SUZ12), though authors note no definitive causal conclusions can yet be drawn for those specific genes. Strength 2 (case report, n=2 patients)."
+  "notes": "Discussion and conclusions. Patient 1 (1 Mb deletion sparing COPRS, UTP6, and SUZ12) had a milder phenotype than Patient 2 (1.2 Mb deletion including COPRS, UTP6, and partially SUZ12), though authors note no definitive causal conclusions can yet be drawn for those specific genes. Strength 2 (case report, n=2 patients). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — genotype-phenotype assertion comparing severe phenotype occurrence across type-1 vs non-mosaic atypical 17q11.2 NF1 deletions depending on rearrangement extent and deleted genes). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb; type-1 deletion), NCBIGene:4763 (NF1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), ECO:0000180 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, OBI 2026-11-03, UBERON loaded 2026-12-16, ECO loaded 2026-12-16); NCBI Taxonomy via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query). (HGNC REST API timed out; genes resolved via SRI Name Resolver filtered on NCBITaxon:9606 + SRI Node Normalizer.)",
+  "organism_id": "NCBITaxon:9606"
 }
