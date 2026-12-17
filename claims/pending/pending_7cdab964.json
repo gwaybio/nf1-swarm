@@ -12,7 +12,23 @@
   "source_date": "2021-01-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0032966",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033649",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "Moreover, centrilobular (Fig. 4a), but not paraseptal emphysema (Fig. 4b) was found significantly more often within the current smokers’ cohort compared to never smokers (24% vs. 2%, Table 2), indicating a medium association between smoking and the presence of centrilobular emphysema (Cramer’s V = 0.363).",
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,5 +49,8 @@
   "organism": "human",
   "tissue": "lung",
   "assay": "multidetector computed tomography (MDCT)",
-  "notes": "Full text read from PMC7809820 XML (Results and Table 2; current smokers n = 17, previous smokers n = 8, never smokers n = 46). Centrilobular emphysema: 4/17 (24%) current vs. 0/8 (0%) previous vs. 1/46 (2%) never smokers (p < 0.05, Cramer's V = 0.363). Paraseptal emphysema: 8/17 (47%) current vs. 2/8 (25%) previous vs. 11/46 (24%) never smokers (p = 0.19)."
+  "notes": "Full text read from PMC7809820 XML (Results and Table 2; current smokers n = 17, previous smokers n = 8, never smokers n = 46). Centrilobular emphysema: 4/17 (24%) current vs. 0/8 (0%) previous vs. 1/46 (2%) never smokers (p < 0.05, Cramer's V = 0.363). Paraseptal emphysema: 8/17 (47%) current vs. 2/8 (25%) previous vs. 11/46 (24%) never smokers (p = 0.19). Grounding (Otto, 2026-12-16; SRI Node Normalizer v2.5.1 (Babel 2026jul22), Biolink bmt 4.4.4, OLS4 (HPO/UBERON/OBI), RTX-KG2 TRAPI (accessed 2026-12-16)): Claim-only (semantic_triple=null) because claim reports smoking-status statistical associations (positive for centrilobular, null for paraseptal emphysema; no exposure predicate in edge_constraints.yaml). Entities: NF1=MONDO:0018975, centrilobular emphysema=HP:0032966, paraseptal emphysema=HP:0033649. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002048, assay_id=OBI:0002986. RTX-KG2 check: 0 existing biolink:has_phenotype edges from MONDO:0018975 to HP:0032966 or HP:0033649.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002048",
+  "assay_id": "OBI:0002986"
 }

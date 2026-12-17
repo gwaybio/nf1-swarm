@@ -12,7 +12,18 @@
   "source_date": "2021-01-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0032445",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "Only in adult patients over 18 years pulmonary cysts were observed, whereas all other pulmonary findings did not differ significantly between the different age groups (Table 3).",
@@ -21,6 +32,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,5 +44,8 @@
   "organism": "human",
   "tissue": "lung",
   "assay": "multidetector computed tomography (MDCT)",
-  "notes": "Full text read from PMC7809820 XML (Results and Table 3; children < 12 y n = 4, adolescents 12-18 y n = 5, adults > 18 y n = 62; cysts: 0/4 [0%] vs. 0/5 [0%] vs. 25/62 [40%], p < 0.05, Cramer's V = 0.281). Strength 2 due to small pediatric and adolescent subgroup sizes (n = 4 and n = 5)."
+  "notes": "Full text read from PMC7809820 XML (Results and Table 3; children < 12 y n = 4, adolescents 12-18 y n = 5, adults > 18 y n = 62; cysts: 0/4 [0%] vs. 0/5 [0%] vs. 25/62 [40%], p < 0.05, Cramer's V = 0.281). Strength 2 due to small pediatric and adolescent subgroup sizes (n = 4 and n = 5). Grounding (Otto, 2026-12-16; SRI Node Normalizer v2.5.1 (Babel 2026jul22), Biolink bmt 4.4.4, OLS4 (HPO/UBERON/OBI), RTX-KG2 TRAPI (accessed 2026-12-16)): Claim-only (semantic_triple=null) because claim reports an age-group stratification / natural-history observation (plus null age-group differences for other findings). Entities: NF1=MONDO:0018975, pulmonary cyst=HP:0032445. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002048, assay_id=OBI:0002986. RTX-KG2 check: 0 existing biolink:has_phenotype edges for MONDO:0018975 -> HP:0032445.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002048",
+  "assay_id": "OBI:0002986"
 }

@@ -12,7 +12,23 @@
   "source_date": "2021-01-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002088",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "Neither the presence nor absence of any of the specific gene mutations was associated with any particular lung pathology (p > 0.05).",
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,5 +49,7 @@
   "organism": "human",
   "tissue": "lung",
   "assay": "direct sequencing of all 60 NF1 exons and multidetector computed tomography (MDCT)",
-  "notes": "Full text read from PMC7809820 XML (Abstract and Results; 57/71 [80%] NF1 patients underwent direct sequencing of all 60 NF1 exons). Subgroup breakdown: 8/57 (14%) whole-gene NF1 deletion, 31/57 (54%) intragenic NF1 mutation (13 nonsense, 12 frameshift, 6 canonical splice), 13/57 (23%) no specific mutation detected, and 5/57 silent/VUS mutations (2 intronic mutation, 2 intronic deletion, 1 constrained canonical splicing) excluded from statistical analysis. Strength 2 due to subgroup sizes (e.g., n = 8 whole-gene deletions)."
+  "notes": "Full text read from PMC7809820 XML (Abstract and Results; 57/71 [80%] NF1 patients underwent direct sequencing of all 60 NF1 exons). Subgroup breakdown: 8/57 (14%) whole-gene NF1 deletion, 31/57 (54%) intragenic NF1 mutation (13 nonsense, 12 frameshift, 6 canonical splice), 13/57 (23%) no specific mutation detected, and 5/57 silent/VUS mutations (2 intronic mutation, 2 intronic deletion, 1 constrained canonical splicing) excluded from statistical analysis. Strength 2 due to subgroup sizes (e.g., n = 8 whole-gene deletions). Grounding (Otto, 2026-12-16; SRI Node Normalizer v2.5.1 (Babel 2026jul22), Biolink bmt 4.4.4, OLS4 (HPO/UBERON/OBI), RTX-KG2 TRAPI (accessed 2026-12-16)): Claim-only (semantic_triple=null) because claim reports a null genotype-phenotype statistical association across NF1 mutation subtypes (whole-gene deletions vs intragenic vs none detected); grounding on NCBIGene:4763 with negative polarity would falsely contradict gene-level NF1-lung associations. Entities: NF1=NCBIGene:4763, NF1 disease=MONDO:0018975, abnormal lung morphology=HP:0002088 (normalizes to MONDO:0005275 lung disorder in SRI Node Normalizer; kept as HP:0002088 Phenotype). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002048; assay_id left null (composite assay: direct sequencing of 60 NF1 exons + MDCT). RTX-KG2 check: 8 existing biolink:gene_associated_with_condition edges for NCBIGene:4763 -> MONDO:0005275/HP:0002088 (n_sources=2; e.g., PMIDs 35625379, 33868231, 32132106).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002048"
 }

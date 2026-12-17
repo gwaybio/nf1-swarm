@@ -12,7 +12,18 @@
   "source_date": "2021-01-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0032445",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "However, our results demonstrated significantly higher number of cysts in upper lobe location in current smokers compared with previous and never smokers, which may be caused by the relatively overventilation of the lung apices compared to the lung bases, which are prone to smoke-related inhalation injury [19].",
@@ -21,6 +32,11 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,5 +44,8 @@
   "organism": "human",
   "tissue": "lung",
   "assay": "multidetector computed tomography (MDCT)",
-  "notes": "Full text read from PMC7809820 XML (Discussion and Table 2; current smokers n = 17, previous smokers n = 8, never smokers n = 46). Table 2: upper-lobe cysts 7/17 (41%) current vs. 0/8 (0%) previous vs. 7/46 (15%) never smokers (p < 0.05, Cramer's V = 0.325); lower-lobe cysts 0/17 (0%) vs. 2/8 (25%) vs. 7/46 (15%) (p < 0.05, Cramer's V = 0.310). Strength 2 for smoking-subgroup regional cyst analysis."
+  "notes": "Full text read from PMC7809820 XML (Discussion and Table 2; current smokers n = 17, previous smokers n = 8, never smokers n = 46). Table 2: upper-lobe cysts 7/17 (41%) current vs. 0/8 (0%) previous vs. 7/46 (15%) never smokers (p < 0.05, Cramer's V = 0.325); lower-lobe cysts 0/17 (0%) vs. 2/8 (25%) vs. 7/46 (15%) (p < 0.05, Cramer's V = 0.310). Strength 2 for smoking-subgroup regional cyst analysis. Grounding (Otto, 2026-12-16; SRI Node Normalizer v2.5.1 (Babel 2026jul22), Biolink bmt 4.4.4, OLS4 (HPO/UBERON/OBI), RTX-KG2 TRAPI (accessed 2026-12-16)): Claim-only (semantic_triple=null) because claim reports a smoking-status subgroup association for upper-lobe pulmonary cysts in NF1 (no exposure/anatomical-subgroup predicate in edge_constraints.yaml). Entities: NF1=MONDO:0018975, pulmonary cyst=HP:0032445. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002048, assay_id=OBI:0002986. RTX-KG2 check: 0 existing biolink:has_phenotype edges for MONDO:0018975 -> HP:0032445.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002048",
+  "assay_id": "OBI:0002986"
 }
