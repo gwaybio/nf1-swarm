@@ -13,7 +13,33 @@
   "source_date": "2015-03-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2146",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15910",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406984",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_AU20",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -26,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -35,5 +66,7 @@
   "cell_line": "MPNST724",
   "construct": "pGL-miR-200b promoter luciferase reporter and pRL internal control",
   "assay": "siRNA knockdown and dual-luciferase promoter activity assay (48 h)",
-  "notes": "Full text read from PMC4357176 JATS XML and PMC HTML figures (Mol Cancer 2015 Mar 7;14:55; PMID:25890085; DOI:10.1186/s12943-015-0325-1). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn. Results > Fig 6C (preceding sentences specify MPNST724 and S462; Fig 6C legend mentions only S462, but Results text states 'both cell lines' and the Fig 6C bar chart explicitly plots both MPNST724 and S462 with *p < 0.05, n = 3). Split from S462 per DESIGN.md A5."
+  "notes": "Full text read from PMC4357176 JATS XML and PMC HTML figures (Mol Cancer 2015 Mar 7;14:55; PMID:25890085; DOI:10.1186/s12943-015-0325-1). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn. Results > Fig 6C (preceding sentences specify MPNST724 and S462; Fig 6C legend mentions only S462, but Results text states 'both cell lines' and the Fig 6C bar chart explicitly plots both MPNST724 and S462 with *p < 0.05, n = 3). Split from S462 per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — EZH2 siRNA knockdown increases MIR200B promoter luciferase activity in MPNST724 cells; MIR200B is a non-coding miRNA Gene and INHIBITS allows only [Protein, Pathway] objects; matches C10512). Entities: NCBIGene:2146 (Gene:HAS_OBJECT), UniProtKB:Q15910 (Protein:HAS_OBJECT), NCBIGene:406984 (Gene:HAS_OBJECT), MONDO:0017827 (Disease:HAS_OBJECT), CVCL_AU20 (CellLine:HAS_OBJECT). Context: organism_id=NCBITaxon:9606; cell_line_id=CVCL_AU20; assay_id omitted (composite siRNA knockdown + OBI:0002082 reporter gene assay); ECO:0000178 verified. RTX-KG2c check: NCBIGene:2146 -> NCBIGene:406984 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3); local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ChEBI 258, ECO 2026-12-15); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus v57.0 (2026-10-22); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_AU20"
 }
