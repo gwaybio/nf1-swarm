@@ -650,3 +650,4 @@
 | Koelsche et al. 2021 (Nat Commun) | 33479225 | 8 | 2026-12-17 | pending_2077985a, pending_aea4fff7, pending_ce49572e, pending_489ade9f, pending_e32cfa3a, pending_d4f9cc43, pending_e6824125, pending_6feb540c |
 | Fadhlullah SFB et al. (2019) Oncogene | 30967630 | 21 | 2026-12-17 | 374f1e36, c96bd52a, 0b0d93ee, 06b3ad42, 1e430816, 39776140, 8be6e10f, d0aec494, 1b93fba6, 3ea2b790, de8bed69, fcc482d0, 6bc4563f, 1d5190a8, a9d74cf3, d2b1d94c, 716c71cf, bcc6e959, 1c7d3862, 8a9af56b, 6aec5f66 |
 | Qin W et al. (2019) Cancer Med | 31278855 | 11 | 2026-12-17 | c5ce2f9c, f8a7c88d, b19722a7, abb0b9de, 7f3afa05, dc008c0f, b4d68a45, 60877ef2, 6bd97610, eb24ec1f, 9c57fc91 |
+| Rhodes et al. (2019) Hum Mol Genet | 31091306 | 13 | 2026-12-17 | de5b9f7a, cab9a911, 8053304e, 826ddfa2, 78890296, 80e8bf9c, 40763330, 4c990682, 131f0d9b, b3cde795, 3e55893a, d462fdb2, b8768ae6 |
