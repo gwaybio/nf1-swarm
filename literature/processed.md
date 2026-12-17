@@ -682,3 +682,4 @@
 | Namgung H (2011) J Korean Surg Soc | 22111084 | 4 | 2026-12-17 | c33d7b1b, badb8be7, 8256cefe, 966208db |
 | Hirbe AC et al. (2017) Cancer | 27875628 | 8 | 2026-12-17 | b5568559, 109054cb, a2f4218c, e6cedfaa, 61551b2a, a9c9f4ff, e4d6837e, a977c8f4 |
 | Belinsky et al. (2015) BMC Cancer | 26555092 | 3 | 2026-12-17 | 1dfb168a, 88d2a3ec, 5e39a514 |
+| Kalender 2007 (World J Gastroenterol — sunitinib in NF1 metastatic GIST, abstract-only) | 17552016 | 7 | 2026-12-17 | pending_da19d4df, pending_d1044b87, pending_6bc9ae49, pending_ccefbf78, pending_75230cd0, pending_0a7fd91e, pending_8e319c04 |
