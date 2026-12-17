@@ -663,3 +663,4 @@
 | Wu-Chou et al. (2018) | 30290804 | 10 | 2026-12-17 | dc3c8852, d2f961ca, 0bf62f6f, 95e9ef18, 7d8629bb, 606d8766, 24b8e8da, 5c0f96c6, 0fcf2eb4, 2c56488c |
 | Presneau et al. (2013) Br J Cancer | 23175151 | 17 | 2026-12-17 | 88be469a, 946bf8bf, 767384bd, 43116585, 4bacca16, 47b5adf5, 6708d3f5, 4008170c, 3278f68d, c10a647c, 3f737adc, dda5d451, 44baf434, 885a0f59, 25802700, 2c76a5ed, 81727865 |
 | Chai G, Liu N, Ma J et al. (2010) Cancer Sci — MicroRNA-10b regulates tumorigenesis in NF1 | 20550523 | 17 | 2026-12-17 | dfab6724, 2be5da59, ca126ed2, 220f7e80, 3bcd2e2b, 4c29cf1a, ba8b576a, ed7a6758, 1f7af6a5, df1edd42, 730bb2f4, d75b3110, 8e53d153, df05435b, 37ee676c, 5b136b2a, 2daa8239 |
+| Sokol ES et al. (2019) Ann Oncol | 30423024 | 13 | 2026-12-17 | 5c3711f2, d47bf5ff, 084e0e28, cb0395ce, 311491ba, d6f16ea5, 3e927456, 12a2285a, ce7a931e, 5951878c, 8ee63f5e, 1b167561, bc1d41b7 |
