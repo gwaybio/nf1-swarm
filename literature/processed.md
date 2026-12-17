@@ -680,3 +680,4 @@
 | Kraniak et al. (2018) | 29055717 | 17 | 2026-12-17 | 81d3bbdc, b3e5e39e, a1e52b42, c2d6575d, df1a52c9, 950c05a9, a9eb9b5f, 99b04e23, 336f478f, a41d90c1, 453969c5, e1a68950, 4e2d6b8a, e6413016, d7e211e2, 9656628d, 9196c85b |
 | Fujimi A, Nagamachi Y, Yamauchi N et al. (2019) Intern Med | 30918185 | 8 | 2026-12-17 | pending_cffc6b1f, pending_f036c0fc, pending_0c539c65, pending_a7c8e898, pending_d2d62b0d, pending_cb196e0e, pending_6b73b9f1, pending_191b2d3c |
 | Namgung H (2011) J Korean Surg Soc | 22111084 | 4 | 2026-12-17 | c33d7b1b, badb8be7, 8256cefe, 966208db |
+| Hirbe AC et al. (2017) Cancer | 27875628 | 8 | 2026-12-17 | b5568559, 109054cb, a2f4218c, e6cedfaa, 61551b2a, a9c9f4ff, e4d6837e, a977c8f4 |
