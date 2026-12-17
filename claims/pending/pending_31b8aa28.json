@@ -14,13 +14,39 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01127",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -34,5 +60,9 @@
   "construct": "Nf1-GRD",
   "assay": "Western blotting and 3D Matrigel colony formation assay",
   "source_quote": "In accord with a crucial role played by these pathways in tumorigenicity of Nf1−/− MEF exposed to PDGF-BB and Collagen/Fibronectin, colony growth was significantly but partially reduced by treatment with Defactinib, SU6656, or Selumetinib, as well as by expression of Nf1-GRD, the catalytic domain of Nfn, which inhibited ERK1/2 hyperactivation (Figure 3b).",
-  "notes": "Full text read from PMC8150846 XML (Cancers (Basel) 2021 May 12;13(10):2329; PMID:34066061; DOI:10.3390/cancers13102329). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Results 3.3, Fig. 3b (pERK1/2 WB), and Fig. 3c (gray bars, MEF GRD vs MEFs Nf1-/-, n = 6)."
+  "notes": "Full text read from PMC8150846 XML (Cancers (Basel) 2021 May 12;13(10):2329; PMID:34066061; DOI:10.3390/cancers13102329). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Results 3.3, Fig. 3b (pERK1/2 WB), and Fig. 3c (gray bars, MEF GRD vs MEFs Nf1-/-, n = 6). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — domain-level construct Nf1-GRD has no domain-level protein CURIE [matching C10368] and claim combines two outcomes: ERK1/2 inhibition and partial 3D colony growth reduction). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1), UniProtKB:Q04690 (NF1_MOUSE), GO:0070371 (ERK1 and ERK2 cascade), UniProtKB:P01127 (PDGFB/PDGF-BB). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:2000042, genotype_id=null, construct=Nf1-GRD (no identifier), assay_id=null (composite WB + 3D Matrigel colony formation assay), ECO:0000178 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, CHEBI v258, ECO loaded 2026-12-16); HGNC REST API; UniProtKB Swiss-Prot REST API; NCBI Gene & Taxonomy; Cellosaurus API; PubChem REST API; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:2000042",
+  "genotype_id": null,
+  "assay_id": null
 }
