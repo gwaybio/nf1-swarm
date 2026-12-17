@@ -11,7 +11,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406947",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:442904",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "In frozen human peripheral nerve sheath tumor tissues, expression levels of miR-155 and miR-335 do not differ significantly among benign NF1 neurofibromas (n = 13), non-NF1 MPNSTs (n = 4), and NF1-associated MPNSTs (n = 8).",
@@ -31,5 +62,7 @@
   "organism": "human",
   "tissue": "peripheral nerve sheath tumor (NF1 neurofibroma, NF1 MPNST, and non-NF1 MPNST)",
   "assay": "TaqMan microRNA quantitative RT-PCR",
-  "notes": "Full text read from PMC HTML (PMC11159772; Cancer Sci 2010 Sep;101(9):1997-2004; DOI:10.1111/j.1349-7006.2010.01616.x; PMC XML download restricted by publisher Wiley). PubMed XML erratum check on PMID:20550523 (2026-12-17): 0 ErratumIn / no CommentsCorrections. Results section 2, Fig. 2 (negative result: marginally elevated but statistically insignificant miR-155 and miR-335 in NF1 MPNST vs non-NF1 MPNST and NF1 neurofibroma)."
+  "notes": "Full text read from PMC HTML (PMC11159772; Cancer Sci 2010 Sep;101(9):1997-2004; DOI:10.1111/j.1349-7006.2010.01616.x; PMC XML download restricted by publisher Wiley). PubMed XML erratum check on PMID:20550523 (2026-12-17): 0 ErratumIn / no CommentsCorrections. Results section 2, Fig. 2 (negative result: marginally elevated but statistically insignificant miR-155 and miR-335 in NF1 MPNST vs non-NF1 MPNST and NF1 neurofibroma). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) -- null statistical finding across human benign NF1 neurofibroma, non-NF1 MPNST, and NF1 MPNST tissues. Entities (HAS_OBJECT): NCBIGene:406947 (MIR155, HGNC:31542), NCBIGene:442904 (MIR335, HGNC:31773), MONDO:0018975 (NF1), MONDO:0017827 (MPNST), MONDO:0016755 (neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay), tissue_id unset (tumor identity belongs to MONDO; UBERON lacks tumor terms), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: MIR155/MIR335 -> MONDO:0017827 have 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); HGNC REST API & Cellosaurus API (accessed 2026-12-17); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO updated 2026-12-16, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000911"
 }

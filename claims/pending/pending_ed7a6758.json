@@ -11,7 +11,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406903",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016477",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "Antisense inhibition of miR-10b in the human NF1-associated MPNST cell line ST88-14 significantly reduces cell proliferation (days 4-7), colony formation, cell migration, and cell invasion compared with negative controls.",
@@ -31,5 +67,7 @@
   "organism": "human",
   "cell_line": "ST88-14",
   "assay": "MTT proliferation assay, colony formation assay, transwell migration assay, and Matrigel invasion assay",
-  "notes": "Full text read from PMC HTML (PMC11159772; Cancer Sci 2010 Sep;101(9):1997-2004; DOI:10.1111/j.1349-7006.2010.01616.x; PMC XML download restricted by publisher Wiley). PubMed XML erratum check on PMID:20550523 (2026-12-17): 0 ErratumIn / no CommentsCorrections. Results section 4, Fig. 4a-d (MTT n=5 per time point, days 4-7; colony formation 14 days; migration 6 h n=3; invasion 22 h n=3; P<0.05 to P<0.001)."
+  "notes": "Full text read from PMC HTML (PMC11159772; Cancer Sci 2010 Sep;101(9):1997-2004; DOI:10.1111/j.1349-7006.2010.01616.x; PMC XML download restricted by publisher Wiley). PubMed XML erratum check on PMID:20550523 (2026-12-17): 0 ErratumIn / no CommentsCorrections. Results section 4, Fig. 4a-d (MTT n=5 per time point, days 4-7; colony formation 14 days; migration 6 h n=3; invasion 22 h n=3; P<0.05 to P<0.001). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 & edge_constraints.yaml v2.2) -- antisense miR-10b inhibition reduces proliferation, colony formation, migration, and invasion in ST88-14 (INHIBITS/ACTIVATES domains exclude ncRNA Gene subjects). Entities (HAS_OBJECT): NCBIGene:406903 (MIR10B, HGNC:31498), GO:0008283 (cell population proliferation), GO:0016477 (cell migration), MONDO:0018975 (NF1), MONDO:0017827 (MPNST), CVCL_8916 (ST88-14). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8916 (ST88-14), assay_id unset (composite: MTT, colony formation, transwell migration, Matrigel invasion), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: MIR10B -> MONDO:0017827 has 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); HGNC REST API & Cellosaurus API (accessed 2026-12-17); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO updated 2026-12-16, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916"
 }
