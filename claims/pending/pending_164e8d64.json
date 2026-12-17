@@ -15,7 +15,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5925",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P06400",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +64,9 @@
   "cell_line": "T265",
   "cell_type": "Schwann cell",
   "assay": "Western blot with anti-retinoblastoma and anti-phospho-retinoblastoma antibodies on 35 ug total cell lysates (Fig. 2A)",
-  "notes": "Extracted from PMC1325299 HTML full text (Lee et al., Neuron Glia Biol 2004 May;1(2):135-147; PMID:16429615; DOI:10.1017/s1740925x04000274). PubMed XML erratum check: 0 ErratumIn entries. Comparison of NF1-associated MPNST-derived Schwann cell line T265 (passages 24-27) vs cultured normal human Schwann cells (nhSCs from adult cauda equina of 2 organ donors D1 and D2, passages 2-3, 98-99% S100+). Strength 2 (single in vitro cell-line comparison study); ECO:0000178 (cultured human cells). Note: PMC HTML Table 2 has a 1-row column-shift rendering defect between Gene name and Gene symbol/Fold change, so Table 2 fold-change numbers are omitted and only unambiguous prose, Table 1, and Figures 2-4 findings are extracted. Fig. 2A confirms hyperphosphorylation of pRB in T265 cells."
+  "notes": "Extracted from PMC1325299 HTML full text (Lee et al., Neuron Glia Biol 2004 May;1(2):135-147; PMID:16429615; DOI:10.1017/s1740925x04000274). PubMed XML erratum check: 0 ErratumIn entries. Comparison of NF1-associated MPNST-derived Schwann cell line T265 (passages 24-27) vs cultured normal human Schwann cells (nhSCs from adult cauda equina of 2 organ donors D1 and D2, passages 2-3, 98-99% S100+). Strength 2 (single in vitro cell-line comparison study); ECO:0000178 (cultured human cells). Note: PMC HTML Table 2 has a 1-row column-shift rendering defect between Gene name and Gene symbol/Fold change, so Table 2 fold-change numbers are omitted and only unambiguous prose, Table 1, and Figures 2-4 findings are extracted. Fig. 2A confirms hyperphosphorylation of pRB in T265 cells. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — comparative pRB hyperphosphorylation state in T265 vs nhSCs; no Biolink predicate models protein phosphorylation state in a cell line). Entities (HAS_OBJECT): NCBIGene:5925 (RB1, HGNC:9884; included to satisfy molecular_function required_related_node_labels), UniProtKB:P06400 (RB1_HUMAN/pRB), CVCL_S805 (T265), MONDO:0018975 (NF1), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_S805 (T265), cell_type_id=CL:0002573 (Schwann cell), assay_id=OBI:0000854, evidence_type=ECO:0000178 verified. RTX-KG2c check: NCBIGene:5925->MPNST/NF1 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, ECO loaded 2026-12-16); HGNC REST API; UniProtKB Swiss-Prot; Cellosaurus API (CVCL_S805 = T265); NCBI Taxonomy (NCBITaxon:9606); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_S805",
+  "cell_type_id": "CL:0002573",
+  "assay_id": "OBI:0000854"
 }
