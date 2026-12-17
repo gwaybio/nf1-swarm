@@ -11,10 +11,32 @@
   "source_year": 2024,
   "source_date": "2024-06-21",
   "source_tier": "primary",
-  "source_quote": "We also see decreased \u201cIntegrin Signaling\u201d (Z-score \u2212 2.236).",
+  "source_quote": "We also see decreased “Integrin Signaling” (Z-score − 2.236).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007229",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "INHIBITS",
+    "object": "integrin-mediated signaling pathway",
+    "object_id": "GO:0007229"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -26,11 +48,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "cell_type": "Schwann cell",
   "tissue": "cutaneous neurofibroma",
   "assay": "snRNA-seq with Ingenuity Pathway Analysis",
-  "notes": "n=4 matched pre- and on-selumetinib human cNF pairs."
+  "notes": "n=4 matched pre- and on-selumetinib human cNF pairs. RTX-KG2 check: 0 existing edges between CHEBI:90227 and GO:0007229. tissue_id omitted (tumor grounded to MONDO:0016755). Grounding (2026-12-17): SRI Node Normalizer v2.5.1, bmt Biolink 4.4.4, EBI OLS4 (GO/MONDO/HP/CL/OBI/ECO), HGNC REST, RTX-KG2 (kg2cploverdb.transltr.io).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573"
 }
