@@ -12,9 +12,35 @@
   "source_year": 2021,
   "source_date": "2021-01-13",
   "source_tier": "primary",
-  "source_quote": "Western blot of a representative subset of CNF and PNF tumors demonstrated that MKK3 protein expression was highly correlated to MAP2K3 DMR methylation status (DMR1:MKK3 ρ = − 0.85, p = 0.00018) (Fig. 4d, e) despite expected intra- and inter-tumoral heterogeneity.",
+  "source_quote": "Western blot of a representative subset of CNF and PNF tumors demonstrated that MKK3 protein expression was highly correlated to MAP2K3 DMR methylation status (DMR1:MKK3 \u03c1 = \u2212 0.85, p = 0.00018) (Fig. 4d, e) despite expected intra- and inter-tumoral heterogeneity.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5606",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,12 +51,18 @@
   "organism": "human",
   "tissue": "neurofibroma",
   "assay": "Western blot and Illumina Infinium MethylationEPIC 850K array",
-  "notes": "MKK3 protein normalized to beta-actin loading control on frozen human neurofibroma tissue lysates.",
+  "notes": "MKK3 protein normalized to beta-actin loading control on frozen human neurofibroma tissue lysates. | Grounded by Otto (2026-12-16): claim-only (semantic_triple=null per DESIGN.md A7) \u2014 inverse statistical correlation between MAP2K3 DMR1 DNA methylation and MKK3 protein expression; no Biolink predicate in edge_constraints.yaml v2.2 models methylation-expression correlation. Entities (HAS_OBJECT): NCBIGene:5606 (MAP2K3; HGNC:6843), UniProtKB:P46734 (MP2K3_HUMAN / MKK3), MONDO:0018975 (neurofibromatosis type 1), UMLS:C0346057 (Cutaneous neurofibroma), MONDO:0003304 (plexiform neurofibroma). RTX-KG2c check: NCBIGene:5606 -> neurofibroma/PNF/CNF/NF1 has 0 edges. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity belongs to MONDO), assay_id=null (composite Western blot + MethylationEPIC 850K array), evidence_type=ECO:0000181 verified. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO accessed 2026-12-16); HGNC REST API & NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-16).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606"
 }

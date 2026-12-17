@@ -12,9 +12,40 @@
   "source_year": 2021,
   "source_date": "2021-01-13",
   "source_tier": "primary",
-  "source_quote": "Chromosome 17 contained 13 top DMRs, while other autosomal chromosomes contained on average, 3.95 ± 2.20 DMRs. Intriguingly, these DMRs spanned the entire length of Chromosome 17, including putative regulatory space of key genes such as NF1, TP53, and MAP2K3 (Fig. 2d).",
+  "source_quote": "Chromosome 17 contained 13 top DMRs, while other autosomal chromosomes contained on average, 3.95 \u00b1 2.20 DMRs. Intriguingly, these DMRs spanned the entire length of Chromosome 17, including putative regulatory space of key genes such as NF1, TP53, and MAP2K3 (Fig. 2d).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5606",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,12 +56,18 @@
   "organism": "human",
   "tissue": "neurofibroma",
   "assay": "Illumina Infinium MethylationEPIC 850K array and DMRcate analysis",
-  "notes": "Derived from the top 250 significant DMRs by fold-change (out of 6,004 total DMRs, q < 0.05), of which 100 overlapped promoter and enhancer regions.",
+  "notes": "Derived from the top 250 significant DMRs by fold-change (out of 6,004 total DMRs, q < 0.05), of which 100 overlapped promoter and enhancer regions. | Grounded by Otto (2026-12-16): claim-only (semantic_triple=null per DESIGN.md A7) \u2014 multi-gene chromosome 17 DMR enrichment observation spanning NF1, TP53, and MAP2K3 regulatory space between CNF and PNF; no Biolink predicate fits cleanly. Entities (HAS_OBJECT): NCBIGene:4763 (NF1; HGNC:7765), NCBIGene:7157 (TP53; HGNC:11998), NCBIGene:5606 (MAP2K3; HGNC:6843), MONDO:0018975 (neurofibromatosis type 1), UMLS:C0346057 (Cutaneous neurofibroma), MONDO:0003304 (plexiform neurofibroma). RTX-KG2c check: TP53 -> MONDO:0016755 has 4 biolink:gene_associated_with_condition edges (71 PMIDs) and TP53 -> MONDO:0003304 has 1 edge (20 PMIDs); MAP2K3 -> neurofibroma/PNF/CNF/NF1 has 0 edges; PMID:33436083 not cited. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity belongs to MONDO), assay_id=null (composite methylation array + DMRcate analysis), evidence_type=ECO:0000180 verified. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO accessed 2026-12-16); HGNC REST API & NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-16).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606"
 }

@@ -14,7 +14,38 @@
   "source_tier": "primary",
   "source_quote": "Methylation was higher in the PNF group than the CNF group leading to variable but overall decreased p38 protein expression (T180/T182) in PNFs (Fig. 5a). More specifically, CNFs expressed both MKK3 (Fig. 4d) and p38 (Fig. 5a) more abundantly than PNFs, as well as phospho-p38 indicating consistent p38 activation (Fig. 5c).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q16539",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038066",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,12 +56,19 @@
   "organism": "human",
   "tissue": "neurofibroma",
   "assay": "Western blot",
-  "notes": "Measured by Western blot on a representative subset of frozen human CNF and PNF tumor lysates.",
+  "notes": "Measured by Western blot on a representative subset of frozen human CNF and PNF tumor lysates. | Grounded by Otto (2026-12-16): claim-only (semantic_triple=null per DESIGN.md A7) \u2014 multi-protein differential expression and phosphorylation comparison (MKK3, total p38, phospho-p38 higher in CNF than PNF); no Biolink predicate fits cleanly. Entities (HAS_OBJECT): UniProtKB:P46734 (MP2K3_HUMAN / MKK3), UniProtKB:Q16539 (MK14_HUMAN / p38alpha), GO:0038066 (p38MAPK cascade), MONDO:0018975 (neurofibromatosis type 1), UMLS:C0346057 (Cutaneous neurofibroma), MONDO:0003304 (plexiform neurofibroma). RTX-KG2c check: UniProtKB:P46734 (MKK3) -> UniProtKB:Q16539 (p38alpha) has 3 edges (biolink:affects, biolink:physically_interacts_with; 14 PMIDs; PMID:33436083 not cited). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity belongs to MONDO), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000181 verified. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO accessed 2026-12-16); HGNC REST API & NCBI Taxonomy (via scripts/identifier_lookups.py 2026-12-16); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-16).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
-  ]
+  ],
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000854"
 }
