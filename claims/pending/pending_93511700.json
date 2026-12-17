@@ -15,7 +15,58 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:100126345",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:442891",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:51176",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4488",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6662",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7291",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0060070",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +75,20 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "observation",
   "source_quote": "Figure 7B indicates that miR-135b inhibition consistently showed a trend of lowering the expression level of the Wnt target genes compared to a control transfection although without reaching statistical significance. Inhibition of miR-889 gave rise to similar results but the reduction in expression of the Wnt targets seemed stronger, more persistant and reached statistical significance.",
-  "notes": "Full text read from PMC XML (PMC7031337; Sci Rep 2020 Feb 19;10(1):2927; DOI:10.1038/s41598-020-59789-4). PubMed XML erratum check on PMID:32076030 (2026-12-16): 0 CommentsCorrections / no ErratumIn. Results section 5, Fig. 7B. Note original typo 'persistant' preserved verbatim in source_quote.",
+  "notes": "Full text read from PMC XML (PMC7031337; Sci Rep 2020 Feb 19;10(1):2927; DOI:10.1038/s41598-020-59789-4). PubMed XML erratum check on PMID:32076030 (2026-12-16): 0 CommentsCorrections / no ErratumIn. Results section 5, Fig. 7B. Note original typo 'persistant' preserved verbatim in source_quote. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7 & edge_constraints.yaml v2.2) -- MIR889 LNA inhibition reduces mRNA expression of 4 canonical Wnt target genes (LEF1, MSX2, SOX9, TWIST1) in ST88-14 while MIR135B inhibition shows a non-significant downward trend. Entities (HAS_OBJECT): NCBIGene:100126345 (MIR889, HGNC:33651), NCBIGene:442891 (MIR135B, HGNC:31760), NCBIGene:51176 (LEF1, HGNC:6551), NCBIGene:4488 (MSX2, HGNC:7392), NCBIGene:6662 (SOX9, HGNC:11204), NCBIGene:7291 (TWIST1, HGNC:12428), GO:0060070 (canonical Wnt signaling pathway), MONDO:0018975 (NF1), MONDO:0017827 (MPNST), CVCL_8916 (ST88-14). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8916 (ST88-14), assay_id=OBI:0001361 (transcription profiling by RT-PCR assay), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: MIR889/MIR135B -> GO:0060070 each have 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & Cellosaurus API (accessed 2026-12-16); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-16).",
   "organism": "human",
   "cell_line": "ST88-14",
-  "assay": "TaqMan quantitative RT-PCR for LEF1, MSX2, SOX9, and TWIST1 normalized to GAPDH, HPRT, and PPIA (48 h and 72 h, n=4-6)"
+  "assay": "TaqMan quantitative RT-PCR for LEF1, MSX2, SOX9, and TWIST1 normalized to GAPDH, HPRT, and PPIA (48 h and 72 h, n=4-6)",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0001361"
 }

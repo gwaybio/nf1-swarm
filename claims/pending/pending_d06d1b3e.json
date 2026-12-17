@@ -15,7 +15,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +40,19 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "statistical_association",
   "source_quote": "A supervised clustering analysis using the 90 most significant differentially expressed miRNAs (p < 0.025; FDR < 10%) between neurofibromas and MPNSTs grouped the samples into clearly separate clusters (Fig. 1, Supplementary Table 4). The majority (82 out of 90; 91%) of the differentially expressed miRNAs were found to be downregulated in the MPNST group in comparison to the plexiform neurofibromas.",
-  "notes": "Full text read from PMC XML (PMC7031337; Sci Rep 2020 Feb 19;10(1):2927; DOI:10.1038/s41598-020-59789-4). PubMed XML erratum check on PMID:32076030 (2026-12-16): 0 CommentsCorrections / no ErratumIn. Results section 1, Fig. 1, Supplementary Table 4. Paired Student t-test with Benjamini-Hochberg FDR < 10% across n=9 NF1 patient-matched plexiform neurofibroma/MPNST FFPE pairs.",
+  "notes": "Full text read from PMC XML (PMC7031337; Sci Rep 2020 Feb 19;10(1):2927; DOI:10.1038/s41598-020-59789-4). PubMed XML erratum check on PMID:32076030 (2026-12-16): 0 CommentsCorrections / no ErratumIn. Results section 1, Fig. 1, Supplementary Table 4. Paired Student t-test with Benjamini-Hochberg FDR < 10% across n=9 NF1 patient-matched plexiform neurofibroma/MPNST FFPE pairs. | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7) -- global 90-miRNA differential expression signature separating NF1 plexiform neurofibroma and MPNST. Entities (HAS_OBJECT): MONDO:0018975 (NF1), MONDO:0003304 (plexiform neurofibroma), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id unset (tumor identity belongs to MONDO), assay_id=OBI:0001361 (transcription profiling by RT-PCR assay), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: N/A (cohort-level 90-miRNA clustering signature). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & Cellosaurus API (accessed 2026-12-16); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-16).",
   "organism": "human",
   "tissue": "peripheral nerve sheath tumor (FFPE paired plexiform neurofibroma and MPNST)",
-  "assay": "TaqMan Low Density Array (TLDA) Human MicroRNA Cards (A v2.0, B v3.0; 756 miRNAs) RT-PCR"
+  "assay": "TaqMan Low Density Array (TLDA) Human MicroRNA Cards (A v2.0, B v3.0; 756 miRNAs) RT-PCR",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001361"
 }

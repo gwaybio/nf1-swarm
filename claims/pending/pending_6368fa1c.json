@@ -15,7 +15,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406884",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406937",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003306",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +55,19 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "knowledge_level": "statistical_association",
   "source_quote": "The expression level of the miRNAs in atypical neurofibroma samples is not significantly different from the expression observed in plexiform neurofibromas. A comparison between the miRNA expression levels in MPNST and neurofibromas indicated a significant downregulation in the MPNST group of let-7b (p < 0.01) and of miR-145 when the expression levels in MPNST were compared to levels in atypical neurofibromas (p < 0.05).",
-  "notes": "Full text read from PMC XML (PMC7031337; Sci Rep 2020 Feb 19;10(1):2927; DOI:10.1038/s41598-020-59789-4). PubMed XML erratum check on PMID:32076030 (2026-12-16): 0 CommentsCorrections / no ErratumIn. Results section 2, Fig. 3 (n=6 plexiform neurofibroma, n=4 atypical neurofibroma, n=10 NF1-derived MPNST; miR-145 MPNST vs plexiform neurofibroma was borderline p=0.0572, miR-143 MPNST vs atypical neurofibroma was borderline p=0.0584).",
+  "notes": "Full text read from PMC XML (PMC7031337; Sci Rep 2020 Feb 19;10(1):2927; DOI:10.1038/s41598-020-59789-4). PubMed XML erratum check on PMID:32076030 (2026-12-16): 0 CommentsCorrections / no ErratumIn. Results section 2, Fig. 3 (n=6 plexiform neurofibroma, n=4 atypical neurofibroma, n=10 NF1-derived MPNST; miR-145 MPNST vs plexiform neurofibroma was borderline p=0.0572, miR-143 MPNST vs atypical neurofibroma was borderline p=0.0584). | Grounded by Otto (2026-12-16): claim-only (semantic_triple: null per DESIGN.md A7) -- multi-group cohort miRNA comparison across unpaired fresh-frozen plexiform neurofibromas, atypical neurofibromas, and MPNSTs. Entities (HAS_OBJECT): NCBIGene:406884 (MIRLET7B, HGNC:31479), NCBIGene:406937 (MIR145, HGNC:31532), MONDO:0018975 (NF1), MONDO:0003304 (plexiform neurofibroma), MONDO:0003306 (atypical neurofibroma), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id unset (tumor identity belongs to MONDO), assay_id=OBI:0001361 (transcription profiling by RT-PCR assay), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: MIRLET7B/MIR145 -> MONDO:0017827 each have 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API & Cellosaurus API (accessed 2026-12-16); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09); scripts/identifier_lookups.py & RTX-KG2c PloverDB (checked 2026-12-16).",
   "organism": "human",
   "tissue": "peripheral nerve sheath tumor (fresh-frozen unpaired plexiform neurofibroma, atypical neurofibroma, and MPNST)",
-  "assay": "TaqMan MiRNA quantitative RT-PCR (Mann-Whitney U test)"
+  "assay": "TaqMan MiRNA quantitative RT-PCR (Mann-Whitney U test)",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001361"
 }
