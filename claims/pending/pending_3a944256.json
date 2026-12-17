@@ -13,7 +13,23 @@
   "source_tier": "primary",
   "source_quote": "In marked contrast to the continuous QAT distribution, scores for ADHD symptom burden were distinctly bimodal in this sample (Figure 1, B).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007018",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -24,11 +40,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "Conners, third edition (Conners-3) and Conners Adult ADHD Rating Scales (CAARS)",
-  "notes": "Full text read from PMC4792262 (Results para 2 & Figure 1B; Methods: 98 subjects completed ADHD ratings—95 with SRS-2 plus 3 without SRS-2; Conners-3 for <18 years, CAARS for >=18 years)."
+  "notes": "Full text read from PMC4792262 (Results para 2 & Figure 1B; Methods: 98 subjects completed ADHD ratings—95 with SRS-2 plus 3 without SRS-2; Conners-3 for <18 years, CAARS for >=18 years). | Grounded by Otto on 2026-12-17 (claim-only: semantic_triple=null — bimodal ADHD symptom distribution vs unimodal QAT distribution in NF1 is a distributional shape comparison with no Biolink predicate in edge_constraints.yaml, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0007018 (Attention deficit hyperactivity disorder; retained as Phenotype over SRI NN MONDO:0005302 because Conners-3/CAARS measure ADHD symptom burden rather than subtype diagnosis), HP:0000729 (Autistic behavior). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=OBI:0003725 (survey administration assay, Conners-3/CAARS). RTX-KG2c check: 0 direct edges from MONDO:0018975 to HP:0000729 or HP:0007018; DOID:0111253 -> HP:0000729 has 2 biolink:coexists_with edges (6 PMIDs each); NCBIGene:4763 -> HP:0000729 has 4 edges and NCBIGene:4763 -> HP:0007018 has 1 edge; PMID:26051969 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (accessed 2026-12-17); local bmt 4.4.4; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003725"
 }

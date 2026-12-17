@@ -13,8 +13,25 @@
   "source_tier": "primary",
   "source_quote": "The data for total SRS-2 scores for the full sample of patients with NF1 exhibited a continuous unimodal distribution, pathologically shifted by 0.6 SD in adults and 1.0 SD in children in comparison with general population norms (Figure 1, A).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -24,11 +41,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "Social Responsiveness Scale, second edition (SRS-2)",
-  "notes": "Full text read from PMC4792262 (J Pediatr 2015 Sep;167(3):621-6.e1; Epub 2015-06-04; source_date uses Electronic ArticleDate 2015-06-04 per DESIGN.md A3 because print PubDate has no day). Erratum check on PubMed XML (2026-12-17): no ErratumIn on PMID:26051969 (CommentIn PMID:26148658 only). Cohort: 103 patients with NF1 (ages 3-77 years, mean 23.0 +/- 17.5 years) from Washington University Neurofibromatosis Center; Table II contrasts vs standardization norms: adult SRS-2 total (N=47) mean 56.28 (SD 30.58) vs 40.4 (SD 28.4); parent-report boys (N=25) mean 63.32 (SD 39.40) vs 33.6 (SD 25.2); parent-report girls (N=31) mean 55.84 (SD 27.79) vs 29.0 (SD 23.7). DSM-5 SCI, DSM-5 RRB, and all SRS-2 treatment subscales were also continuously distributed and elevated."
+  "notes": "Full text read from PMC4792262 (J Pediatr 2015 Sep;167(3):621-6.e1; Epub 2015-06-04; source_date uses Electronic ArticleDate 2015-06-04 per DESIGN.md A3 because print PubDate has no day). Erratum check on PubMed XML (2026-12-17): no ErratumIn on PMID:26051969 (CommentIn PMID:26148658 only). Cohort: 103 patients with NF1 (ages 3-77 years, mean 23.0 +/- 17.5 years) from Washington University Neurofibromatosis Center; Table II contrasts vs standardization norms: adult SRS-2 total (N=47) mean 56.28 (SD 30.58) vs 40.4 (SD 28.4); parent-report boys (N=25) mean 63.32 (SD 39.40) vs 33.6 (SD 25.2); parent-report girls (N=31) mean 55.84 (SD 27.79) vs 29.0 (SD 23.7). DSM-5 SCI, DSM-5 RRB, and all SRS-2 treatment subscales were also continuously distributed and elevated. | Grounded by Otto on 2026-12-17: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000729 (Autistic behavior). Note: SRI Node Normalizer conflates HP:0000729 to MONDO:0005258 (autism spectrum disorder); retained HPO Phenotype CURIE HP:0000729 because SRS-2 measures quantitative autistic traits rather than clinical ASD diagnosis and HAS_PHENOTYPE requires Phenotype range. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=OBI:0003725 (survey administration assay). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0000729; DOID:0111253 -> HP:0000729 has 2 biolink:coexists_with edges (6 PMIDs each); NCBIGene:4763 -> HP:0000729 has 4 biolink:gene_associated_with_condition edges (up to 20 PMIDs); PMID:26051969 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (accessed 2026-12-17); local bmt 4.4.4; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB checked 2026-12-17.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003725"
 }
