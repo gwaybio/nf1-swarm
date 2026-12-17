@@ -14,21 +14,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "source_quote": "Two main exonic regions were identified as having a significantly higher rate of pathogenic variants: exons 25\u201328 and exons 37\u201341 (with the exception of exon 39). These exons correspond to the 5 prime regions of the RAS-GAP and the Armadillo type fold 2 domains respectively.",
+  "source_quote": "Two main exonic regions were identified as having a significantly higher rate of pathogenic variants: exons 25–28 and exons 37–41 (with the exception of exon 39). These exons correspond to the 5 prime regions of the RAS-GAP and the Armadillo type fold 2 domains respectively.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "organism": "human",
   "assay": "exhaustive in-silico variant pathogenicity scoring across all 19,145 possible NF1 nonsynonymous and splice-site SNVs",
-  "notes": "Full text read from PMC6197713 XML (Discussion > Model based architecture investigation, Fig. 2A; transcript ENST00000356175 / NM_000267). Next sentence reports exon-level odds ratios: exon 26 (OR 4.13), exon 38 (OR 3.65), and exon 27 (OR 3.32; CI 2.7 to 4.07; P < 1e-20)."
+  "notes": "Full text read from PMC6197713 XML (Discussion > Model based architecture investigation, Fig. 2A; transcript ENST00000356175 / NM_000267). Next sentence reports exon-level odds ratios: exon 26 (OR 4.13), exon 38 (OR 3.65), and exon 27 (OR 3.32; CI 2.7 to 4.07; P < 1e-20). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — exhaustive in-silico pathogenicity rate predictions across NF1 exons 25-28 and 37-41 (excl. 39) and 5' RAS-GAP / Armadillo fold 2 domains have no Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): Gene NCBIGene:4763 (NF1, HGNC:7765), Protein UniProtKB:P21359 (neurofibromin). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (no exact OBI term for exhaustive in-silico SNV scoring), evidence_type=ECO:0007672 (computational evidence) verified. RTX-KG2c: no edge models exonic/domain predicted pathogenicity profiles. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (NF1 HGNC:7765, SPRED1 HGNC:20249); NCBI Taxonomy (NCBITaxon:9606 Homo sapiens); EBI OLS4 (OBI 2026-11-03, ECO loaded 2026-12-16); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606"
 }
