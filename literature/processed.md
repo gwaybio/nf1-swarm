@@ -645,3 +645,4 @@
 | Toonen et al. (2016) — Hum Mol Genet — NF1 germline mutation optic glioma formation and growth | 26908603 | 13 | 2026-12-17 | pending_de8ad861, pending_e0dac7f9, pending_b2baca44, pending_29708ba8, pending_01289bd4, pending_0f722772, pending_000bb038, pending_c8fb4d4e, pending_54d348cc, pending_4ace1a74, pending_d64bdcc6, pending_8d308f21, pending_c201eaf4 |
 | Pinna V, Daniele P, Calcagni G et al. (2019) Genes (Basel) — NF1 mutations and congenital heart disease | 31487937 | 17 | 2026-12-17 | 9ae3ea6a, feb2db92, c0f8cbcb, 83f5789d, cc857344, 4feee4ef, 63ae1a52, 48492a91, 29bbe136, b7f19306, 4fe0a485, 0c7ca71c, b7a2cdb5, 1513aa23, 50b059c0, 82e3764f, 9c332e5d |
 | Cleven et al. (2016) — Mod Pathol | 26990975 | 9 | 2026-12-17 | f4b4922c, b338bdd0, 1dda34e1, 2a667953, 799fbfb9, ed1b2dc5, e944870a, 2d3aad52, c974b409 |
+| Mattox et al. (2022) Elife | 35244537 | 8 | 2026-12-17 | 6a8e1557, ff62fe54, 5da7dddc, 547ccb40, 5040540a, dae214d5, 06e3f4f9, 21cd4be6 |
