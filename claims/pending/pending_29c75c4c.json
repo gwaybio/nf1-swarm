@@ -18,18 +18,52 @@
       "event": "extracted",
       "date": "2026-12-16",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-16",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "econazole",
+    "subject_id": "CHEBI:4754",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:4754",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC10772348 (Cell Rep Med 2023 Dec 19;4(12):101309). Erratum check done: no ErratumIn on PMID:38086379. Results (Figures 6F-6G; 8 tumors from 2 NF1 individuals, 24 h treatment). Note: immunofluorescence (Figures S5C-S5D) showed decreased pERK in both MEKi- and econazole-treated samples, which the authors attribute to fewer viable cells remaining after econazole-induced apoptosis.",
+  "notes": "Full text PMC10772348 (Cell Rep Med 2023 Dec 19;4(12):101309). Erratum check done: no ErratumIn on PMID:38086379. Results (Figures 6F-6G; 8 tumors from 2 NF1 individuals, 24 h treatment). Note: immunofluorescence (Figures S5C-S5D) showed decreased pERK in both MEKi- and econazole-treated samples, which the authors attribute to fewer viable cells remaining after econazole-induced apoptosis. Grounded by Otto (2026-12-16) via SRI Name Resolver + Node Normalizer (v2.5.1), OLS4 (CL/UBERON/MONDO/GO), Biolink 4.4.4, RTX-KG2. RTX-KG2 check: 0 existing edges for CHEBI:4754 -> GO:0070371. Grounded with result_polarity=negative for absence of significant IHC pERK reduction by topical econazole in human cNF xenografts. tissue_id: null (tumor tissue has no UBERON term).",
   "organism": "human",
   "tissue": "cutaneous neurofibroma",
-  "assay": "immunohistochemistry for phospho-ERK and total ERK"
+  "assay": "immunohistochemistry for phospho-ERK and total ERK",
+  "organism_id": "NCBITaxon:9606"
 }
