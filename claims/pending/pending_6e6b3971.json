@@ -13,12 +13,54 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Pan-RAS-IN-1",
+    "subject_id": "PUBCHEM.COMPOUND:102004330",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:102004330",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17242",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P12025",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:1857478",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +74,9 @@
   "cell_type": "retinal ganglion cell",
   "assay": "RAS-GTP ELISA and midkine ELISA",
   "source_quote": "In this respect, treatment of Nf1+/neo neurons with the pan-RAS inhibitor, IN-1, reduced RAS-GTP levels (Fig. 3M and Supplementary Fig. 3I), as well as midkine expression (Fig. 3N and Supplementary Fig. 3J).",
-  "notes": "Full text read from PMC9120229 XML. Results ('Increased Nf1-mutant neuron activity is not RAS-dependent', Fig. 3M, N; Supplementary Fig. 3I, J). RAS-GTP n=5/group (P=0.0003); midkine n=6/group (P=0.0033)."
+  "notes": "Full text read from PMC9120229 XML. Results ('Increased Nf1-mutant neuron activity is not RAS-dependent', Fig. 3M, N; Supplementary Fig. 3I, J). RAS-GTP n=5/group (P=0.0003); midkine n=6/group (P=0.0033). | Grounded by Otto (2026-12-17): PUBCHEM.COMPOUND:102004330 (Pan-RAS-IN-1) INHIBITS GO:0007265 (Ras protein signal transduction; biolink:affects + activity/decreased qualifiers, edge_constraints.yaml v2.2; Drug -> Pathway domain/range verified) in Nf1+/neo RGCs, also reducing Mdk/midkine (NCBIGene:17242 / UniProtKB:P12025). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000740, genotype_id=MGI:1857478, assay_id=OBI:0000661 (ELISA), ECO:0000178 verified. RTX-KG2c: 0 edges for PUBCHEM.COMPOUND:102004330 -> GO:0007265. Sources (accessed 2026-12-17): SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (CL 2026-11-13, UBERON loaded 2026-12-16, OBI 2026-11-03, ECO loaded 2026-12-16, MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, ChEBI 258); NCBI Gene & Taxonomy; Alliance of Genome Resources; PubChem; scripts/identifier_lookups.py & RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000740",
+  "genotype_id": "MGI:1857478",
+  "assay_id": "OBI:0000661"
 }

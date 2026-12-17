@@ -13,12 +13,53 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0019228",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9506",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6367",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:102004330",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:1857478",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +73,9 @@
   "cell_type": "retinal ganglion cell",
   "assay": "RAS-GTP ELISA, multi-electrode array, and calcium imaging",
   "source_quote": "Conversely, whereas inhibition of Nf1+/neo neuronal activity by TTX and lamotrigine reduced RAS hyperactivation (Fig. 3P and Supplementary Fig. 3K), RAS (IN-1) inhibition had no effect on neuronal activity (Fig. 3Q, R and Supplementary Fig. 3L).",
-  "notes": "Full text read from PMC9120229 XML. Results ('Increased Nf1-mutant neuron activity is not RAS-dependent', Fig. 3P-R; Supplementary Fig. 3K, L). Establishes that neuronal hyperexcitability is RAS-independent while RAS acts downstream of HCN-regulated activity to drive midkine production."
+  "notes": "Full text read from PMC9120229 XML. Results ('Increased Nf1-mutant neuron activity is not RAS-dependent', Fig. 3P-R; Supplementary Fig. 3K, L). Establishes that neuronal hyperexcitability is RAS-independent while RAS acts downstream of HCN-regulated activity to drive midkine production. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — three-drug pathway-ordering epistasis finding in Nf1+/neo RGCs: TTX/lamotrigine reduce RAS-GTP while Pan-RAS-IN-1 does not affect AP firing). Entities: GO:0007265 (Ras protein signal transduction), GO:0019228 (neuronal action potential), CHEBI:9506 (tetrodotoxin), CHEBI:6367 (Lamotrigine), PUBCHEM.COMPOUND:102004330 (Pan-RAS-IN-1), NCBIGene:18015 (Nf1), MGI:1857478 (Nf1<tm1Tyj>). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000740, genotype_id=MGI:1857478, assay_id=null (composite ELISA OBI:0000661 + MEA OBI:0003901 + calcium imaging), ECO:0000178 verified. Sources (accessed 2026-12-17): SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (CL 2026-11-13, UBERON loaded 2026-12-16, OBI 2026-11-03, ECO loaded 2026-12-16, MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, ChEBI 258); NCBI Gene & Taxonomy; Alliance of Genome Resources; PubChem; scripts/identifier_lookups.py & RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000740",
+  "genotype_id": "MGI:1857478",
+  "assay_id": null
 }
