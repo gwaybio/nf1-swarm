@@ -9,9 +9,51 @@
   "source_date": "2017-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "TYK2",
+    "subject_id": "NCBIGene:7297",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7297",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P29597",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005089",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +62,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +78,6 @@
   "knowledge_level": "observation",
   "source_quote": "In contrast, TYK2 was mutated or its protein product overexpressed in approximately one-half of MPNST cases examined in the current study, which is significantly greater than that observed in other sarcomas, malignant gliomas, melanomas, or pheochromocytomas (<7% of all tumors). Moreover, the particular recurrent mutation (Pro1104Ala) was located within a highly evolutionarily conserved Jak1 homology domain (KH2; \u03b1 helical region).",
   "assay": "next-generation sequencing and immunohistochemistry",
-  "notes": "Full text from PMC6591019 XML (Cancer 2017 Apr 1;123(7):1194-1201; Epub 2016-11-22; PMID:27875628; DOI:10.1002/cncr.30455). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Discussion para 5, Fig. 1A-B, Table 5 (comparative cBioPortal frequencies: sarcoma 1.9%-6.7%, GBM 2.2%, melanoma 3.2%-5%, pheochromocytoma 0%)."
+  "notes": "Full text from PMC6591019 XML (Cancer 2017 Apr 1;123(7):1194-1201; Epub 2016-11-22; PMID:27875628; DOI:10.1002/cncr.30455). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Discussion para 5, Fig. 1A-B, Table 5 (comparative cBioPortal frequencies: sarcoma 1.9%-6.7%, GBM 2.2%, melanoma 3.2%-5%, pheochromocytoma 0%). | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:7297 (TYK2; Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017827 (malignant peripheral nerve sheath tumor; Disease); bel_notation=null (genetic_association). Additional HAS_OBJECT entities: UniProtKB:P29597 (TYK2 protein), MONDO:0005089 (sarcoma), MONDO:0018177 (glioblastoma), MONDO:0005105 (melanoma), MONDO:0008233 (pheochromocytoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (composite NGS + IHC), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:7297 -> MONDO:0017827 has 0 edges (novel relative to RTX-KG2c). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, NCIT 26.02d, OBI 2026-11-03, ECO updated 2026-12-16); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606"
 }

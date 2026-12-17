@@ -9,9 +9,36 @@
   "source_date": "2017-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "TP53",
+    "subject_id": "NCBIGene:7157",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +63,7 @@
   "knowledge_level": "observation",
   "source_quote": "In this regard, approximately 30% of subjects (2 of 7 individuals) harbored a mutation in the TP53 gene. These mutations were located in the DNA-binding domain, and would be predicted to result in loss of p53 function.",
   "assay": "next-generation sequencing",
-  "notes": "Full text from PMC6591019 XML (Cancer 2017 Apr 1;123(7):1194-1201; Epub 2016-11-22; PMID:27875628; DOI:10.1002/cncr.30455). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Discussion para 3 & Table 4 (tumors 1405601 and 1405577)."
+  "notes": "Full text from PMC6591019 XML (Cancer 2017 Apr 1;123(7):1194-1201; Epub 2016-11-22; PMID:27875628; DOI:10.1002/cncr.30455). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Discussion para 3 & Table 4 (tumors 1405601 and 1405577). | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:7157 (TP53; Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017827 (malignant peripheral nerve sheath tumor; Disease); bel_notation=null (genetic_association). Additional HAS_OBJECT entities: MONDO:0018975 (neurofibromatosis type 1), UniProtKB:P04637 (p53). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:7157 -> MONDO:0017827 has 1 edge (biolink:gene_associated_with_condition, 2 sources, PMIDs 36033439, 18803326, 20205747, 24470531, 23060898). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, NCIT 26.02d, OBI 2026-11-03, ECO updated 2026-12-16); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000626"
 }

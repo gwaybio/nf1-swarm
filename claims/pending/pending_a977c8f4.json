@@ -9,9 +9,36 @@
   "source_date": "2017-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "malignant peripheral nerve sheath tumor",
+    "subject_id": "MONDO:0017827",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Loss or Reduction of Nuclear Histone H3 K28me3 Expression",
+    "object_id": "NCIT:C186438"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C186438",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +63,7 @@
   "knowledge_level": "observation",
   "source_quote": "Consistent with PRC2/SUZ12 involvement, approximately 60% of the NF1-MPNSTs (20 of 35 NF1-MPNSTs) demonstrated loss of H3K27 me3 (data not shown).",
   "assay": "immunohistochemistry",
-  "notes": "Full text from PMC6591019 XML (Cancer 2017 Apr 1;123(7):1194-1201; Epub 2016-11-22; PMID:27875628; DOI:10.1002/cncr.30455). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Discussion para 3 & Methods > Immunohistochemistry and Tissue Microarray Generation (nuclear staining in <5% of tumor cells with positive internal control). Note for Rey: reinforces accepted claim C5460 (PMID:25240281, 2014-09-21)."
+  "notes": "Full text from PMC6591019 XML (Cancer 2017 Apr 1;123(7):1194-1201; Epub 2016-11-22; PMID:27875628; DOI:10.1002/cncr.30455). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Discussion para 3 & Methods > Immunohistochemistry and Tissue Microarray Generation (nuclear staining in <5% of tumor cells with positive internal control). Note for Rey: reinforces accepted claim C5460 (PMID:25240281, 2014-09-21). | Grounded by Otto (2026-12-17): semantic_triple MONDO:0017827 (malignant peripheral nerve sheath tumor; Disease) HAS_PHENOTYPE (biolink:has_phenotype) NCIT:C186438 (Loss or Reduction of Nuclear Histone H3 K28me3 Expression; exact synonym 'Loss or Reduction of Nuclear H3K27me3 Expression'; NCIT fallback per node_schemas.yaml as HPO lacks this term; matches C5460 grounding); bel_notation=null (phenotype_association). Additional HAS_OBJECT entities: MONDO:0018975 (neurofibromatosis type 1), NCBIGene:23512 (SUZ12). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000180 verified. RTX-KG2c check: MONDO:0017827 -> NCIT:C186438 has 0 edges; NCBIGene:23512 -> MONDO:0017827 has 4 edges (biolink:gene_associated_with_condition, including PMID:25240281). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, NCIT 26.02d, OBI 2026-11-03, ECO updated 2026-12-16); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }

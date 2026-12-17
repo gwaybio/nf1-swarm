@@ -11,7 +11,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P29597",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7297",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +52,7 @@
   "knowledge_level": "statistical_association",
   "source_quote": "There was no significant difference noted with regard to overall patient survival based on TYK2 expression (P = .4893).",
   "assay": "immunohistochemistry and Kaplan-Meier survival analysis",
-  "notes": "Full text from PMC6591019 XML (Cancer 2017 Apr 1;123(7):1194-1201; Epub 2016-11-22; PMID:27875628; DOI:10.1002/cncr.30455). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 5 & Methods > Survival Analysis (Kaplan-Meier and log-rank test)."
+  "notes": "Full text from PMC6591019 XML (Cancer 2017 Apr 1;123(7):1194-1201; Epub 2016-11-22; PMID:27875628; DOI:10.1002/cncr.30455). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 5 & Methods > Survival Analysis (Kaplan-Meier and log-rank test). | Grounded by Otto (2026-12-17): claim-only (semantic_triple=null, bel_notation=null per DESIGN.md A7 \u2014 null statistical clinical survival association for TYK2 protein expression in MPNST, log-rank P = 0.4893; null clinical outcome findings do not take a semantic triple). Entities (HAS_OBJECT): UniProtKB:P29597 (TYK2), NCBIGene:7297 (TYK2), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry; Kaplan-Meier/log-rank is downstream statistical analysis), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:7297 -> MONDO:0017827 has 0 edges. Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, NCIT 26.02d, OBI 2026-11-03, ECO updated 2026-12-16); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }

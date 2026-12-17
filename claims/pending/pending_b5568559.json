@@ -11,7 +11,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +57,6 @@
   "knowledge_level": "observation",
   "source_quote": "Consistent with these tumors arising in adults with NF1, all tumors harbored at least 1 mutation predicted to be pathogenic in the NF1 gene and 86% of tumors (6 of 7 tumors) exhibited loss of NF1 protein (neurofibromin) expression by immunohistochemistry (see Supporting Information Fig. 1). It is interesting to note that the 1 tumor that retained neurofibromin expression contained only 1 mutation predicted to be pathogenic whereas the other 6 tumors contained 2 mutations predicted to be pathogenic.",
   "assay": "next-generation sequencing and immunohistochemistry",
-  "notes": "Full text from PMC6591019 XML (Cancer 2017 Apr 1;123(7):1194-1201; Epub 2016-11-22; PMID:27875628; DOI:10.1002/cncr.30455). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 3, Table 4, Supporting Information Fig. 1."
+  "notes": "Full text from PMC6591019 XML (Cancer 2017 Apr 1;123(7):1194-1201; Epub 2016-11-22; PMID:27875628; DOI:10.1002/cncr.30455). Erratum check on PubMed XML (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results para 3, Table 4, Supporting Information Fig. 1. | Grounded by Otto (2026-12-17): claim-only (semantic_triple=null, bel_notation=null per DESIGN.md A7 \u2014 two-hit NF1 mutation multiplicity vs neurofibromin protein IHC loss observation in 7 NF1-MPNSTs; no Biolink predicate in edge_constraints.yaml v2.2 models mutation count vs protein IHC loss). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), UniProtKB:P21359 (neurofibromin), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (composite NGS + IHC), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0017827 has 9 edges (biolink:gene_associated_with_condition); UniProtKB:P21359 -> MONDO:0017827 has 11 edges. Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, NCIT 26.02d, OBI 2026-11-03, ECO updated 2026-12-16); HGNC REST API & NCBI Taxonomy (via identifier_lookups.py 2026-12-17); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-17).",
+  "organism_id": "NCBITaxon:9606"
 }
