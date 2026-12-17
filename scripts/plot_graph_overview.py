@@ -218,82 +218,75 @@ def _arc_midpoint(p0: np.ndarray, p1: np.ndarray, rad: float) -> np.ndarray:
     return mid + 0.5 * rad * perp
 
 
-def _place_labels_no_overlap(
+def _place_labels_in_margins(
     anchors: list[tuple[str, float, float, str]],
-    obstacles: list[tuple[float, float, float, float]],
-    xlim: tuple[float, float],
-    ylim: tuple[float, float],
-) -> list[tuple[str, float, float, float, float, str, float, float]]:
-    """Strict non-overlapping placement for hub labels, avoiding both each other and fixed obstacles."""
+    x_lo: float,
+    x_hi: float,
+    y_lo: float,
+    y_hi: float,
+) -> list[tuple[str, float, float, float, float, str, str]]:
+    """Place hub labels cleanly in the left/right outer whitespace margins with non-crossing leader lines."""
     if not anchors:
         return []
 
-    x_span = xlim[1] - xlim[0]
-    y_span = ylim[1] - ylim[0]
+    x_mid = 0.5 * (x_lo + x_hi)
+    xr = max(x_hi - x_lo, 0.5)
+    yr = max(y_hi - y_lo, 0.5)
 
-    items = []
-    for text, ax, ay, color in anchors:
-        ang = math.atan2(ay, ax) if (abs(ax) > 1e-4 or abs(ay) > 1e-4) else 0.7
-        lx = ax + 0.11 * x_span * math.cos(ang)
-        ly = ay + 0.11 * y_span * math.sin(ang)
-        # Generous footprint for 11pt bold pills
-        hw = (0.0112 * len(text) + 0.032) * x_span
-        hh = 0.042 * y_span
-        items.append([text, ax, ay, lx, ly, hw, hh, color])
+    left = sorted([a for a in anchors if a[1] < x_mid], key=lambda a: a[2], reverse=True)
+    right = sorted([a for a in anchors if a[1] >= x_mid], key=lambda a: a[2], reverse=True)
 
-    pad_x = 0.018 * x_span
-    pad_y = 0.020 * y_span
+    # Rebalance if one side is heavily skewed (e.g. 7 on one side, 1 on the other)
+    while len(left) > len(right) + 2:
+        # Move the rightmost element of left to right
+        move = max(left, key=lambda a: a[1])
+        left.remove(move)
+        right.append(move)
+    while len(right) > len(left) + 2:
+        move = min(right, key=lambda a: a[1])
+        right.remove(move)
+        left.append(move)
 
-    for _ in range(320):
-        moved = False
-        # Label-vs-label repulsion
-        for i in range(len(items)):
-            for j in range(i + 1, len(items)):
-                dx = items[i][3] - items[j][3]
-                dy = items[i][4] - items[j][4]
-                min_dx = items[i][5] + items[j][5] + pad_x
-                min_dy = items[i][6] + items[j][6] + pad_y
-                if abs(dx) < min_dx and abs(dy) < min_dy:
-                    moved = True
-                    ox = (min_dx - abs(dx)) * 0.56
-                    oy = (min_dy - abs(dy)) * 0.56
-                    sx = 1.0 if dx >= 0 else -1.0
-                    sy = 1.0 if dy >= 0 else -1.0
-                    if ox < oy:
-                        items[i][3] += sx * ox
-                        items[j][3] -= sx * ox
-                    else:
-                        items[i][4] += sy * oy
-                        items[j][4] -= sy * oy
+    left.sort(key=lambda a: a[2], reverse=True)
+    right.sort(key=lambda a: a[2], reverse=True)
 
-        # Label-vs-fixed-obstacle (predicate pills) repulsion
-        for it in items:
-            for ox_c, oy_c, o_hw, o_hh in obstacles:
-                dx = it[3] - ox_c
-                dy = it[4] - oy_c
-                min_dx = it[5] + o_hw + pad_x
-                min_dy = it[6] + o_hh + pad_y
-                if abs(dx) < min_dx and abs(dy) < min_dy:
-                    moved = True
-                    ox = (min_dx - abs(dx)) * 1.05
-                    oy = (min_dy - abs(dy)) * 1.05
-                    sx = 1.0 if dx >= 0 else -1.0
-                    sy = 1.0 if dy >= 0 else -1.0
-                    if ox < oy:
-                        it[3] += sx * ox
-                    else:
-                        it[4] += sy * oy
+    def _distribute_y(group: list[tuple[str, float, float, str]]) -> list[float]:
+        n = len(group)
+        if n == 0:
+            return []
+        if n == 1:
+            return [group[0][2]]
+        # Evenly spaced vertical slots spanning the node cloud's y-range, pulled gently toward true y
+        lo = y_lo + 0.08 * yr
+        hi = y_hi - 0.04 * yr
+        min_gap = max(0.14 * yr, (hi - lo) / max(n, 1) * 0.72)
+        ys = [g[2] for g in group]
+        # Iterative top-to-bottom spacing enforcement
+        for _ in range(40):
+            for i in range(1, n):
+                if ys[i - 1] - ys[i] < min_gap:
+                    mid = 0.5 * (ys[i - 1] + ys[i])
+                    ys[i - 1] = mid + 0.5 * min_gap
+                    ys[i] = mid - 0.5 * min_gap
+            # Keep within vertical bounds
+            if ys[0] > hi:
+                shift = ys[0] - hi
+                ys = [y - shift for y in ys]
+            if ys[-1] < lo:
+                shift = lo - ys[-1]
+                ys = [y + shift for y in ys]
+        return ys
 
-        # Gentle pull toward anchor + clamp inside frame
-        for it in items:
-            it[3] += (it[1] - it[3]) * 0.010
-            it[4] += (it[2] - it[4]) * 0.010
-            it[3] = min(max(it[3], xlim[0] + it[5] + 0.01 * x_span), xlim[1] - it[5] - 0.01 * x_span)
-            it[4] = min(max(it[4], ylim[0] + it[6] + 0.01 * y_span), ylim[1] - it[6] - 0.01 * y_span)
-        if not moved:
-            break
+    placed: list[tuple[str, float, float, float, float, str, str]] = []
+    x_left = x_lo - 0.055 * xr
+    x_right = x_hi + 0.055 * xr
 
-    return [(it[0], it[1], it[2], it[3], it[4], it[7], it[5], it[6]) for it in items]
+    for (text, ax, ay, col), ly in zip(left, _distribute_y(left)):
+        placed.append((text, ax, ay, x_left, ly, col, "right"))
+    for (text, ax, ay, col), ly in zip(right, _distribute_y(right)):
+        placed.append((text, ax, ay, x_right, ly, col, "left"))
+
+    return placed
 
 
 def render_hairball(
@@ -328,15 +321,15 @@ def render_hairball(
     ax.set_yticks([])
 
     if len(G) > 0:
-        # Calm, subtle edges throughout the hairball (zero clutter inside the network)
+        # Clear, legible muted edges throughout the hairball
         for u, v, d in G.edges(data=True):
             x0, y0 = pos[u]
             x1, y1 = pos[v]
-            lw = 0.50 + 0.35 * math.log1p(d["claims"])
+            lw = 1.05 + 0.55 * math.log1p(d["claims"])
             if d["neg_only"]:
-                ax.plot([x0, x1], [y0, y1], color="#C46D6D", alpha=0.35, lw=lw, ls="--", zorder=1)
+                ax.plot([x0, x1], [y0, y1], color="#B85D5D", alpha=0.55, lw=lw, ls="--", zorder=1)
             else:
-                ax.plot([x0, x1], [y0, y1], color="#CBD5E1", alpha=0.48, lw=lw, zorder=1)
+                ax.plot([x0, x1], [y0, y1], color="#94A3B8", alpha=0.62, lw=lw, zorder=1)
 
         nodes_sorted = sorted(
             G.nodes(),
@@ -349,14 +342,12 @@ def render_hairball(
             24.0 + 34.0 * math.sqrt(G.degree(n)) + 4.5 * math.sqrt(G.nodes[n]["claim_support"])
             for n in nodes_sorted
         ]
-        ax.scatter(xs, ys, s=sizes, c=colors, edgecolors="white", linewidths=0.75, alpha=0.88, zorder=3)
+        ax.scatter(xs, ys, s=sizes, c=colors, edgecolors="white", linewidths=0.75, alpha=0.90, zorder=3)
 
         x_lo, x_hi = min(xs), max(xs)
         y_lo, y_hi = min(ys), max(ys)
         xr = max(x_hi - x_lo, 0.5)
         yr = max(y_hi - y_lo, 0.5)
-        init_xlim = (x_lo - 0.14 * xr, x_hi + 0.14 * xr)
-        init_ylim = (y_lo - 0.12 * yr, y_hi + 0.14 * yr)
 
         # Select top ~8 named hubs (deduplicated)
         ranked = sorted(
@@ -384,30 +375,24 @@ def render_hairball(
             )
             for n in hub_candidates
         ]
-        placed = _place_labels_no_overlap(anchors, [], init_xlim, init_ylim)
+        placed = _place_labels_in_margins(anchors, x_lo, x_hi, y_lo, y_hi)
 
-        # Tighten final xlim/ylim to 5% around all nodes + placed label boxes
-        all_xmin = min([x_lo] + [lx - hw for _, _, _, lx, _, _, hw, _ in placed])
-        all_xmax = max([x_hi] + [lx + hw for _, _, _, lx, _, _, hw, _ in placed])
-        all_ymin = min([y_lo] + [ly - hh for _, _, _, _, ly, _, _, hh in placed])
-        all_ymax = max([y_hi] + [ly + hh for _, _, _, _, ly, _, _, hh in placed])
-        fx = max(all_xmax - all_xmin, 0.5)
-        fy = max(all_ymax - all_ymin, 0.5)
-        ax.set_xlim(all_xmin - 0.05 * fx, all_xmax + 0.05 * fx)
-        ax.set_ylim(all_ymin - 0.05 * fy, all_ymax + 0.05 * fy)
+        # Leave room on left/right margins for the labels so zero labels overlap any node
+        ax.set_xlim(x_lo - 0.42 * xr, x_hi + 0.42 * xr)
+        ax.set_ylim(y_lo - 0.06 * yr, y_hi + 0.06 * yr)
 
-        for text, ax_x, ax_y, lx, ly, col, _hw, _hh in placed:
+        for text, ax_x, ax_y, lx, ly, col, ha in placed:
             ax.annotate(
                 text,
                 xy=(ax_x, ax_y),
                 xytext=(lx, ly),
-                fontsize=11.0,
+                fontsize=10.5,
                 fontweight="bold",
                 color="#1E293B",
-                ha="center",
+                ha=ha,
                 va="center",
-                bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=col, alpha=0.94, lw=1.15),
-                arrowprops=dict(arrowstyle="-", color="#94A3B8", lw=0.85, shrinkA=3, shrinkB=4),
+                bbox=dict(boxstyle="round,pad=0.28", facecolor="white", edgecolor=col, alpha=0.96, lw=1.2),
+                arrowprops=dict(arrowstyle="-", color="#64748B", lw=1.0, shrinkA=3, shrinkB=5),
                 zorder=5,
             )
 
