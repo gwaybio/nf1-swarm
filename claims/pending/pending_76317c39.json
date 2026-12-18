@@ -8,7 +8,38 @@
   "source_date": "2014-04-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016752",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100007",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +67,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "The patients with MPNSTs (mean age, 38 years; range, 18–54 years) were younger than patients with BPNSTs (mean age, 52 years of age; range, 13–78 years) (P = .02). All MPNSTs (9/9) and only 22% of BPNSTs (5/22) occurred in patients with NF-1 (P = .0001) (Table 1).",
-  "notes": "Results > Subject Characteristics and Table 1. INTERNAL DISCREPANCY FLAGGED FOR ARCHIE: Results text labels ages 38 and 52 as 'mean age', whereas Table 1 column header labels the exact same values (38, 18–54; 52, 13–78) as 'Age (median) (range) (yr)'."
+  "notes": "Results > Subject Characteristics and Table 1. INTERNAL DISCREPANCY FLAGGED FOR ARCHIE: Results text labels ages 38 and 52 as 'mean age', whereas Table 1 column header labels the exact same values (38, 18–54; 52, 13–78) as 'Age (median) (range) (yr)'. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — demographic age comparison between MPNST [38 yr] and BPNST [52 yr; P = 0.02] patients has no Biolink predicate). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0016752 (benign peripheral nerve sheath tumor), MONDO:0002547 (nerve sheath neoplasm), HP:0100697 (Malignant peripheral nerve sheath tumor), HP:0100007 (Neoplasm of the peripheral nervous system). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym 'peripheral nerve'), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: 0 direct edges for MONDO:0018975 <-> MONDO:0017827; MONDO:0016752 <-> MONDO:0017827 has 15 edges (12 PMIDs); gene-level NCBIGene:4763 <-> MONDO:0017827 has 11 edges (99 PMIDs); PMID:24763412 not cited. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy & context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021"
 }

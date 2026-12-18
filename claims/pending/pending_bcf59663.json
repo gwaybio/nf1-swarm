@@ -8,7 +8,28 @@
   "source_date": "2014-04-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016752",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +58,8 @@
   "knowledge_level": "statistical_association",
   "assay": "3T diffusion-weighted MR imaging with ADC mapping",
   "source_quote": "With functional MR imaging sequences, the minimum ADC values were significantly lower in MPNSTs than in BPNSTs (0.47 ± 0.32 × 10−3 mm2/s versus 1.08 ± 0.26 × 10−3 mm2/s, respectively; P < .0001), while average ADC values were not significantly different.",
-  "notes": "Results > MR Imaging Features and Table 2 (average ADC: 1.57 ± 0.27 vs 1.7 ± 0.28 × 10^-3 mm^2/s, P = 0.22, interobserver agreement r = 0.90; minimum ADC interobserver agreement r = 0.89). DWI acquired at b-values = 50, 400, and 800 s/mm^2 (printed as 'ss/mm2' in Methods)."
+  "notes": "Results > MR Imaging Features and Table 2 (average ADC: 1.57 ± 0.27 vs 1.7 ± 0.28 × 10^-3 mm^2/s, P = 0.22, interobserver agreement r = 0.90; minimum ADC interobserver agreement r = 0.89). DWI acquired at b-values = 50, 400, and 800 s/mm^2 (printed as 'ss/mm2' in Methods). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative DWI comparison [minimum ADC P < 0.0001 vs null average ADC] between MPNST and BPNST has no Biolink predicate). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0016752 (benign peripheral nerve sheath tumor), MONDO:0002547 (nerve sheath neoplasm). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym 'peripheral nerve'), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: 0 direct edges for MONDO:0018975 <-> MONDO:0017827; MONDO:0016752 <-> MONDO:0017827 has 15 edges (12 PMIDs; PMID:24763412 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy & context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0002985"
 }
