@@ -7,9 +7,31 @@
   "source_date": "2014-01-26",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "teserpaturev",
+    "subject_id": "UNII:6S57D3Y2F5",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:6S57D3Y2F5",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +60,10 @@
   "cell_type": "MPNST stemlike cell",
   "tissue": "sciatic nerve",
   "assay": "Kaplan-Meier survival analysis",
-  "notes": "Full text from PMC4096170 HTML (Neuro Oncol 2014 Aug;16(8):1057-1066; epub 2014-01-26; PMID:24470552; DOI:10.1093/neuonc/not317). PubMed XML checked for ErratumIn: none found. Results > G47Δ Treatment of Human MSLC-derived Tumors; Fig. 3C (G47Δ-lo 2x10^5 pfu n=6, G47Δ-hi 2x10^6 pfu n=7, PBS n=6, injected day 56)."
+  "notes": "Full text from PMC4096170 HTML (Neuro Oncol 2014 Aug;16(8):1057-1066; epub 2014-01-26; PMID:24470552; DOI:10.1093/neuonc/not317). PubMed XML checked for ErratumIn: none found. Results > G47Δ Treatment of Human MSLC-derived Tumors; Fig. 3C (G47Δ-lo 2x10^5 pfu n=6, G47Δ-hi 2x10^6 pfu n=7, PBS n=6, injected day 56). | Grounded by Otto (2026-12-18): UNII:6S57D3Y2F5 (teserpaturev/G47Delta) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (MPNST) — preclinical in vivo survival benefit in human S462 MSLC orthotopic xenograft model (ECO:0000179, strength 3). RTX-KG2c check (2026-12-18): 0 existing edges for UNII:6S57D3Y2F5 -> MONDO:0017827. Context: organism_id=NCBITaxon:10090, cell_line_id=CVCL_1Y70, cell_type_id=null (no CL match for MPNST stemlike cell), tissue_id=UBERON:0001322 (sciatic nerve), assay_id=null (no exact OBI assay term for Kaplan-Meier survival analysis); ECO:0000179 verified. Sources (accessed 2026-12-18): SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0); EBI OLS4 (MONDO 2026-12-01, UBERON loaded 2026-12-16, OBI 2026-11-03, ECO loaded 2026-12-16); Cellosaurus API; NCBI Taxonomy; scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_1Y70",
+  "cell_type_id": null,
+  "tissue_id": "UBERON:0001322",
+  "assay_id": null
 }
