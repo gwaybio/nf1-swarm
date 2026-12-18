@@ -14,7 +14,53 @@
   "source_date": "2013-05-09",
   "source_quote": "To determine whether Cul3 was responsible for the destabilization of neurofibromin in GBMs we expressed DN-Cul3 in three cell lines where neurofibromin has been shown to be destabilized: U87MG, Gli36 and SF539. In all cases DN-Cul3 expression resulted in an increase in the expression of neurofibromin protein (Fig. 4A). Cul3 shRNA sequences similarly stabilized neurofibromin in these cells (Supp. Fig. 3).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8452",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13618",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043161",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0022",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_RL88",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1691",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,6 +71,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +83,7 @@
   "organism": "human",
   "construct": "lentiviral HA-DN-CUL3 and Cul3 shRNAs",
   "assay": "anti-neurofibromin immunoblot across 3 human GBM cell lines",
-  "notes": "Full text read from PMC3881282 XML (NIHMS479014 author manuscript; Cancer Discov 2013 Aug;3(8):880-893; epub 2013-05-09; print PubDate lacks day so source_date=2013-05-09 and source_year=2013 per DESIGN.md A3). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:23661552. Results section 5, Fig. 4A and Supp. Fig. 3. Tested across three independent human GBM cell lines (U87MG, Gli36, SF539; comparative multi-line panel so cell_line left unset) using orthogonal DN-Cul3 and shCul3 perturbations, strength 3."
+  "notes": "Full text read from PMC3881282 XML (NIHMS479014 author manuscript; Cancer Discov 2013 Aug;3(8):880-893; epub 2013-05-09; print PubDate lacks day so source_date=2013-05-09 and source_year=2013 per DESIGN.md A3). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:23661552. Results section 5, Fig. 4A and Supp. Fig. 3. Tested across three independent human GBM cell lines (U87MG, Gli36, SF539; comparative multi-line panel so cell_line left unset) using orthogonal DN-Cul3 and shCul3 perturbations, strength 3. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 dual-perturbation [DN-Cul3 / shCul3] stabilization of neurofibromin protein abundance across 3 human GBM lines has no protein-stability/abundance predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): NCBIGene:8452 (CUL3, HGNC:2553), UniProtKB:Q13618 (CUL3_HUMAN), NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (NF1_HUMAN), MONDO:0018177 (glioblastoma), GO:0043161 (proteasome-mediated ubiquitin-dependent protein catabolic process), CVCL_0022 (U-87MG ATCC; paper U87MG), CVCL_RL88 (Gli36), CVCL_1691 (SF539). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id left null (3-line comparative panel), assay_id=OBI:0001978 (immunoblot assay), ECO:0000178 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0018177 (biolink:gene_associated_with_condition [infores:diseases, infores:disgenet], biolink:related_to [infores:semmeddb, infores:reactome]) and NCBIGene:8452 -> MONDO:0018177 (biolink:gene_associated_with_condition [infores:diseases]); 0 edges between CUL3 and NF1 (PMID:23661552 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, MONDO 2026-12-01, ChEBI 258, CL 2026-11-13, OBI 2026-11-03, ECO); NCBI Gene & Taxonomy E-utilities (rest.hgnc.org timed out; HGNC xrefs verified via NCBI Gene); UniProtKB REST API (Swiss-Prot / TrEMBL); Cellosaurus API v57.0 (2026-10-22; verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001978"
 }
