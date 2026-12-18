@@ -1017,3 +1017,4 @@
 | Widemann BC, Lu Y, Reinke D et al. (2019) — Sarcoma | 31427883 | 11 | 2026-12-18 | pending_0ba4d04d, pending_d9371f2f, pending_b727a3ee, pending_052f4c90, pending_7dbad7a5, pending_735a02b1, pending_e0877d0d, pending_a97582ba, pending_a29a6646, pending_43244985, pending_14915904 |
 | Liu et al. (2012) Carcinogenesis | 22510280 | 1 | 2026-12-18 | pending_1efceee3 |
 | Okuno S, Bailey H, Mahoney MR et al. (2011) Cancer — phase 2 temsirolimus in general STS (1 neurofibrosarcoma patient, NF1 status and individual outcome unreported); out of scope, 0 NF1 claims | 21287536 | 0 | 2026-12-18 | 0 claims |
+| Chong JA, Moran MM, Teichmann M et al. (2005) — Mol Cell Biol | 15767669 | 11 | 2026-12-18 | e4a6576f, 391d1f91, d6856a8b, a4dd800e, 4909ceea, 4f4f3181, 9bc48b77, c36ebc0d, 93379b4b, 911c81ed, 0ca8f503 |
