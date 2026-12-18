@@ -15,7 +15,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4363",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P33527",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K164",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +46,20 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "immunofluorescence confocal microscopy",
-  "notes": "Full text read from PMC3848568 XML and Figs 1-5 JPGs (J Transl Med 2013 Sep 17;11:213; PMID:24040940; DOI:10.1186/1479-5876-11-213). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Note on cell-line naming: paper writes NF02.2, NF94.3, NF96.2 (corresponding to ATCC human NF1-associated MPNST lines sNF02.2, sNF94.3, sNF96.2; Results para 3 cites ref 45 [Fieber 2003] rather than ATCC). Results > Function and expression of ABC transporters in vitro, para 2 and Fig. 4A (co-stained with S100 and DAPI); split by cell line from NF96.2 per DESIGN.md A5.",
-  "cell_line": "NF94.3"
+  "notes": "Full text read from PMC3848568 XML and Figs 1-5 JPGs (J Transl Med 2013 Sep 17;11:213; PMID:24040940; DOI:10.1186/1479-5876-11-213). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Note on cell-line naming: paper writes NF02.2, NF94.3, NF96.2 (corresponding to ATCC human NF1-associated MPNST lines sNF02.2, sNF94.3, sNF96.2; Results para 3 cites ref 45 [Fieber 2003] rather than ATCC). Results > Function and expression of ABC transporters in vitro, para 2 and Fig. 4A (co-stained with S100 and DAPI); split by cell line from NF96.2 per DESIGN.md A5. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- ABCC1 protein detection by immunofluorescence staining in cultured NF94.3 cells). Entities (HAS_OBJECT): NCBIGene:4363 (ABCC1, HGNC:51), UniProtKB:P33527 (MRP1_HUMAN / ABCC1 protein), MONDO:0017827 (MPNST), CVCL_K164 (sNF94.3; paper writes NF94.3). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_K164, assay_id=OBI:0003857 (confocal fluorescence microscopy assay), ECO:0000178 verified. RTX-KG2c check: NCBIGene:4363 <-> MONDO:0017827 has 0 edges. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, NCBITaxon 2026-11-09, ECO 2026-12-15); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z); UniProtKB REST API; Cellosaurus API v57.0 (2026-10-22); NCBI Taxonomy E-utilities (scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "cell_line": "NF94.3",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K164",
+  "assay_id": "OBI:0003857"
 }
