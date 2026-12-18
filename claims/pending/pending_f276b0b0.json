@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +31,15 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "f276b0b0",
   "claim_text": "Among 27 pediatric patients with non-metastatic initially unresected NF1-associated MPNST (25 treated with neoadjuvant chemotherapy and 2 not given chemotherapy), 2 achieved a major response (no complete responses), 0 had a minor response, and 23 had no response.",
   "claim_type": "clinical_outcome",
@@ -30,5 +47,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Table 3. Response to neo-adjuvant chemotherapy. Major responses Minor responses No response Not evaluable Not available Not given chemotherapy Total Synovial sarcoma 38 (8 CR) 18 39 9 3 107 MPNST non-NFl 16 (3 CR) 9 16 2 1 44 MPNST in NF1 2 23 2 27",
-  "notes": "Full text read from PMC3539303 XML/HTML (Epub 2010-12-08; no ErratumIn). Table 3; source_quote verified verbatim against space-separated PMC3539303 HTML rendered table text (PMC3539303 XML <floats-group> omits inter-cell spaces in itertext() and literature/fetcher.py omits <floats-group>; flagged for Archie). In Table 3 XML/HTML, Minor responses and Not evaluable/Not available cells for MPNST in NF1 are blank (2 + 23 + 2 = 27 total, leaving 0 minor responses and 0 not evaluable; 0 CRs noted vs '3 CR' parenthetical for MPNST non-NF1). Verbatim table typo 'MPNST non-NFl' (lowercase 'l') preserved in quote."
+  "notes": "Full text read from PMC3539303 XML/HTML (Epub 2010-12-08; no ErratumIn). Table 3; source_quote verified verbatim against space-separated PMC3539303 HTML rendered table text (PMC3539303 XML <floats-group> omits inter-cell spaces in itertext() and literature/fetcher.py omits <floats-group>; flagged for Archie). In Table 3 XML/HTML, Minor responses and Not evaluable/Not available cells for MPNST in NF1 are blank (2 + 23 + 2 = 27 total, leaving 0 minor responses and 0 not evaluable; 0 CRs noted vs '3 CR' parenthetical for MPNST non-NF1). Verbatim table typo 'MPNST non-NFl' (lowercase 'l') preserved in quote. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- clinical chemotherapy response count breakdown [2 major, 0 minor, 23 non-response, 2 untreated among 27] in pediatric NF1-associated MPNST; generic multi-agent chemotherapy has no single Drug CURIE and response counts are claim-only). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: MONDO:0018975 -> MONDO:0017827 has 0 edges (OMIM:162200 -> MONDO:0017827 has 10 edges, NCBIGene:4763 -> MONDO:0017827 has 11 edges; PMID:21145727 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, NCBITaxon 2026-11-09, ECO 2026-12-15); HGNC REST API (rest.genenames.org, lastModified 2026-12-15); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph)."
 }
