@@ -1035,3 +1035,4 @@
 | Muram-Zborovski et al. (2010) J Child Neurol | 20179001 | 7 | 2026-12-18 | 1eafeb8b, 76fcf113, 739d0520, 7db39975, 7e2417ec, 7bddc0b9, e5ff04ac |
 | Janeway KA, Kim SY, Lodish M et al. (2011) Proc Natl Acad Sci U S A | 21173220 | 2 | 2026-12-18 | pending_9d1a9b66, pending_1725b223 |
 | Chen YH et al. (2016) Oncotarget — ABCG1 maintains high-grade glioma survival in vitro and in vivo | 26981778 | 12 | 2026-12-18 | pending_f88540b9, pending_b99b4ba9, pending_36682855, pending_bd82acee, pending_50e7b1f8, pending_2f3e40ab, pending_59113cb6, pending_102a2d77, pending_4fdb2ce6, pending_6d1a70aa, pending_0cb8095b, pending_a472b457 |
+| Merchant et al. (2009) J Clin Oncol | 19581535 | 2 | 2026-12-18 | pending_3aa034df, pending_517adf44 |
