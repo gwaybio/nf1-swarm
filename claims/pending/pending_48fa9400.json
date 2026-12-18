@@ -13,13 +13,44 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0005245",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070588",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:1857478",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -34,5 +65,10 @@
   "tissue": "dorsal root ganglion",
   "genotype": "Nf1+/-",
   "assay": "whole-cell patch-clamp recording",
-  "notes": "Full text read from PMC4075288 XML (Neuroscience 2014 Jun 13;270:192-202; Epub 2014 Apr 19; PMID:24755485; DOI:10.1016/j.neuroscience.2014.04.021; source_date='2014-06-13' from PubMed PubDate). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Young adult (1-2 mo) male C57BL/6J Nf1+/- (Jacks et al. 1994, PMID:7920653) and wild-type littermate small-diameter capsaicin-sensitive (1 uM capsaicin) DRG sensory neurons recorded within 12-48 h of dissociation at ~23 C (Methods; Discussion says 'within 24 hrs'; Indiana University Nicol/Hingtgen lab mouse colony). Bath solution contained 110 mM NMG-Cl, 30 mM TEA-Cl, 2 mM CaCl2, and 500 nM TTX. Results > The total ICa is not different in wildtype and Nf1+/- neurons; Fig. 1B (n = 57 wild-type neurons, n = 31 Nf1+/- neurons). Unnormalized average peak total I_Ca at -20 mV was -1678 +/- 178 pA in wild-type vs -2414 +/- 455 pA in Nf1+/- neurons. Strength 2 (single-study primary cultured sensory neurons)."
+  "notes": "Full text read from PMC4075288 XML (Neuroscience 2014 Jun 13;270:192-202; Epub 2014 Apr 19; PMID:24755485; DOI:10.1016/j.neuroscience.2014.04.021; source_date='2014-06-13' from PubMed PubDate). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Young adult (1-2 mo) male C57BL/6J Nf1+/- (Jacks et al. 1994, PMID:7920653) and wild-type littermate small-diameter capsaicin-sensitive (1 uM capsaicin) DRG sensory neurons recorded within 12-48 h of dissociation at ~23 C (Methods; Discussion says 'within 24 hrs'; Indiana University Nicol/Hingtgen lab mouse colony). Bath solution contained 110 mM NMG-Cl, 30 mM TEA-Cl, 2 mM CaCl2, and 500 nM TTX. Results > The total ICa is not different in wildtype and Nf1+/- neurons; Fig. 1B (n = 57 wild-type neurons, n = 31 Nf1+/- neurons). Unnormalized average peak total I_Ca at -20 mV was -1678 +/- 178 pA in wild-type vs -2414 +/- 455 pA in Nf1+/- neurons. Strength 2 (single-study primary cultured sensory neurons). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- null comparative electrophysiology finding showing no significant difference in cell capacitance or average peak total voltage-gated Ca2+ current density at -20 mV between Nf1+/- and WT mouse DRG sensory neurons; no Biolink predicate in edge_constraints.yaml v2.2 encodes electrophysiological capacitance or current-density parity; post-recording 1 uM capsaicin CHEBI:3374 cell-typing omitted from Drug nodes). Entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763 / HGNC:7765), UniProtKB:Q04690 (NF1_MOUSE neurofibromin; human UniProtKB:P21359), GO:0005245 (voltage-gated calcium channel activity), GO:0070588 (calcium ion transmembrane transport), MGI:1857478 (Nf1<tm1Tyj>, Jacks et al. 1994 PMID:7920653). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000101 (sensory neuron), tissue_id=UBERON:0000044 (dorsal root ganglion), genotype_id=MGI:1857478 (Nf1<tm1Tyj>), assay_id=OBI:0002178 (whole-cell patch clamp assay), evidence_type=ECO:0000178 (in vivo assay evidence) verified. RTX-KG2c check: 0 edges for NCBIGene:18015 / UniProtKB:Q04690 <-> GO:0005245 or GO:0070588 (and 0 for human NCBIGene:4763 / UniProtKB:P21359 <-> GO:0005245). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink Model 4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, GO 2026-07-26, MP 2026-12-03, ChEBI 258, NCBITaxon 2026-11-09); NCBI Gene & Taxonomy E-utilities; UniProtKB Swiss-Prot REST API; Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (https://kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000101",
+  "tissue_id": "UBERON:0000044",
+  "genotype_id": "MGI:1857478",
+  "assay_id": "OBI:0002178"
 }
