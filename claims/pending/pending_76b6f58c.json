@@ -8,8 +8,60 @@
   "source_year": 2014,
   "source_date": "2014-10-07",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:79699",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62754",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20104",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q60876",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:13685",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "temsirolimus",
+    "subject_id": "CHEBI:79699",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "glioma",
+    "object_id": "MONDO:0021042"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +71,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +91,7 @@
   "tissue": "brain",
   "genotype": "p53KO/flox, NF1flox/flox; ROSA26-LSL-tdTomato; NG2-CreER",
   "assay": "5-day MTS cell proliferation assay and 24-hour phospho-S6/phospho-4E-BP1 immunoblot",
-  "notes": "Full text read from PMC4210043 HTML (Proc Natl Acad Sci U S A 2014 Oct 7;111(40):E4214-23; epub 2014-09-22; PMID:25246577; DOI:10.1073/pnas.1414389111; PMC XML full-text restricted by publisher; SI PDF behind PMC PoW download gate and not bypassed). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results ('mTOR Signaling Rises Dramatically in Malignant OPCs and Is Critical for Glioma Cell Proliferation'), Fig. 6D, Fig. S6F, and Materials and Methods ('Cell Growth Assay': quadruplicate per concentration, pooled from 2 independent experiments; 'Immunoblots': 24 h treatment). EdU incorporation (100 nM temsirolimus for 3 d) and a second primary glioma cell line confirmed antiproliferative efficacy (Fig. S6 G-I)."
+  "notes": "Full text read from PMC4210043 HTML (Proc Natl Acad Sci U S A 2014 Oct 7;111(40):E4214-23; epub 2014-09-22; PMID:25246577; DOI:10.1073/pnas.1414389111; PMC XML full-text restricted by publisher; SI PDF behind PMC PoW download gate and not bypassed). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results ('mTOR Signaling Rises Dramatically in Malignant OPCs and Is Critical for Glioma Cell Proliferation'), Fig. 6D, Fig. S6F, and Materials and Methods ('Cell Growth Assay': quadruplicate per concentration, pooled from 2 independent experiments; 'Immunoblots': 24 h treatment). EdU incorporation (100 nM temsirolimus for 3 d) and a second primary glioma cell line confirmed antiproliferative efficacy (Fig. S6 G-I). | Grounded by Otto (2026-12-17): CHEBI:79699 (temsirolimus, Drug) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MONDO:0021042 (glioma, Disease) — acutely inhibits growth of cultured primary mouse OPC-derived p53/NF1-mutant glioma cells at doses inhibiting S6 and 4E-BP1 phosphorylation (matching C10432/C9914/C9960 in vitro tumor model precedent). Additional entities (HAS_OBJECT): GO:0031929 (TOR signaling), UniProtKB:P62754 / NCBIGene:20104 (mouse Rps6), UniProtKB:Q60876 / NCBIGene:13685 (mouse Eif4ebp1), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53). Context: organism_id=NCBITaxon:10090, cell_type_id left null (CL has no term for 'glioma cell'), tissue_id=UBERON:0000955 (brain), genotype_id left null (compound multi-allele), assay_id left null (composite 5-day MTS assay + 24-hour phospho-S6/4E-BP1 immunoblot), ECO:0000178 verified. RTX-KG2c: CHEBI:79699 -> MONDO:0021042 has 3 biolink:in_clinical_trials_for edges (infores:multiomics-clinicaltrials, infores:rtx-kg2; 0 biolink:beneficial_in_models_for edges; PMID:25246577 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, CHEBI v258, UBERON, ECO); UniProtKB REST API (Swiss-Prot); NCBI Gene & Taxonomy E-utilities; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000955"
 }
