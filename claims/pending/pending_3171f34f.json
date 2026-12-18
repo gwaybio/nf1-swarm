@@ -9,7 +9,58 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12287",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O55017",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:7565",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9506",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:44296",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008331",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0004811",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:1857478",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +69,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +89,10 @@
   "tissue": "hippocampus",
   "assay": "whole-cell patch-clamp electrophysiology in presence of nifedipine, TTX, and TEA",
   "source_quote": "For wild-type neurons, V50% was −32.4 ± 2.8 mV (n=5), which was not significantly different from that of Nf1+/− neurons (−29.6 ± 2.9 mV, n=9; p>0.05; Figure 2D). The slope factors were also similar: 18.2 ± 2.4 mV (n=6) for wild-type neurons and 16.5 ± 1.9 (n=7; p>0.05) for Nf1+/− neurons.",
-  "notes": "Full text read from PMC3178878 XML (Transl Neurosci 2010 Jun;1(2):106-114; PMID:21949590). PubMed XML erratum check: no ErratumIn. Results 3.2, Fig. 2D. Flagged for Archie verification: Results 3.2 reports n=5/6 WT and n=9/7 Nf1+/- whereas Fig. 2D legend lists n=7 WT and n=7 Nf1+/-; Methods 2.4 gives 10 uM nifedipine vs 1 uM in Results 3.2/Fig. 2C; Discussion 4.1 notes N- and P/Q-type channels were not separated. Strength 2."
+  "notes": "Full text read from PMC3178878 XML (Transl Neurosci 2010 Jun;1(2):106-114; PMID:21949590). PubMed XML erratum check: no ErratumIn. Results 3.2, Fig. 2D. Flagged for Archie verification: Results 3.2 reports n=5/6 WT and n=9/7 Nf1+/- whereas Fig. 2D legend lists n=7 WT and n=7 Nf1+/-; Methods 2.4 gives 10 uM nifedipine vs 1 uM in Results 3.2/Fig. 2C; Discussion 4.1 notes N- and P/Q-type channels were not separated. Strength 2. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical finding showing unaltered voltage-dependent inactivation V50% and slope factor of nifedipine-resistant [non-L-type / CaV2.2] Ca2+ currents in Nf1+/- vs WT primary hippocampal neurons, p > 0.05). Entities (HAS_OBJECT): NCBIGene:18015 / UniProtKB:Q04690 (Nf1), NCBIGene:12287 / UniProtKB:O55017 (Cacna1b CaV2.2), CHEBI:7565 (Nifedipine), CHEBI:9506 (tetrodotoxin), CHEBI:44296 (Tetraethylammonium), GO:0008331 (high voltage-gated calcium channel activity), MP:0004811 (abnormal neuron physiology), MGI:1857478 (Nf1<tm1Tyj>). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0002608, tissue_id=UBERON:0002421, genotype_id=MGI:1857478, assay_id=OBI:0002178, evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 -> NCBIGene:12287 / GO:0008331 / MP:0004811 or human NCBIGene:4763 -> NCBIGene:774 / GO:0008331. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 1.5.0 / Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON, OBI 2026-11-03, ECO, GO 2026-07-26, MP 2026-12-03, ChEBI 258); HGNC REST API; UniProtKB REST API; NCBI Gene & Taxonomy; Alliance of Genome Resources (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (https://kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002608",
+  "tissue_id": "UBERON:0002421",
+  "genotype_id": "MGI:1857478",
+  "assay_id": "OBI:0002178"
 }

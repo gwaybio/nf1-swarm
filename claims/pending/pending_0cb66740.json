@@ -9,7 +9,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0014047",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008921",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0004494",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:1857478",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +54,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +74,10 @@
   "tissue": "cerebral cortex",
   "assay": "Amplex Red glutamic acid/glutamate oxidase fluorescence assay",
   "source_quote": "In contrast, potassium (50 mM KCl)-stimulated glutamate release was ~45% higher in neurons from Nf1+/− cells compared with wild-type cells; 63.0 ± 3.3% total glutamate content/15 min versus 43.1 ± 1.8% total glutamate content/15 (n=48–177 wells for each genotype from 7 different animals, p<0.05, t-test).",
-  "notes": "Full text read from PMC3178878 XML (Transl Neurosci 2010 Jun;1(2):106-114; PMID:21949590). PubMed XML erratum check: no ErratumIn. Methods 2.6, Results 3.3, Fig. 3A. Flagged for Archie verification: (1) Results 3.3 and Fig. 3A legend specify 50 mM KCl whereas Methods 2.6 specifies 90 mM KCl (with 32 mM NaCl); (2) Results 3.3 prints 'n=48–177 wells' (typographical error for n=48–117 wells, as given in basal/total measurements WT n=117, Nf1+/- n=48, evoked release n=48-117, and Fig. 3A legend n=48-117) and omits 'min' after 'content/15'. Note contrast with Cui et al. 2008 (PMID:18984165, C1330, semantic_triple: null), which found unaltered 12.5 mM KCl-evoked mEPSC frequency in hippocampal CA1 slices (discussed by Wang et al. in Section 4.2). Strength 2."
+  "notes": "Full text read from PMC3178878 XML (Transl Neurosci 2010 Jun;1(2):106-114; PMID:21949590). PubMed XML erratum check: no ErratumIn. Methods 2.6, Results 3.3, Fig. 3A. Flagged for Archie verification: (1) Results 3.3 and Fig. 3A legend specify 50 mM KCl whereas Methods 2.6 specifies 90 mM KCl (with 32 mM NaCl); (2) Results 3.3 prints 'n=48–177 wells' (typographical error for n=48–117 wells, as given in basal/total measurements WT n=117, Nf1+/- n=48, evoked release n=48-117, and Fig. 3A legend n=48-117) and omits 'min' after 'content/15'. Note contrast with Cui et al. 2008 (PMID:18984165, C1330, semantic_triple: null), which found unaltered 12.5 mM KCl-evoked mEPSC frequency in hippocampal CA1 slices (discussed by Wang et al. in Section 4.2). Strength 2. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — in vitro ECO:0000178 stimulus-evoked glutamate release elevation [~45% higher upon 50/90 mM KCl CHEBI:32588 depolarization with DL-TBOA] in Nf1+/- primary cortical neuron cultures; no organismal GENE_ASSOCIATED_WITH_CONDITION edge asserted from KCl-stimulated primary culture supernatant assays, and GO:0014047 glutamate secretion is a cellular BiologicalProcess rather than a direct Protein/Pathway target of INHIBITS). Entities (HAS_OBJECT): NCBIGene:18015 / UniProtKB:Q04690 (Nf1), CHEBI:16015 (L-glutamic acid; conjugate base CHEBI:29985), GO:0014047 (glutamate secretion), MP:0008921 (increased neurotransmitter release), MP:0004494 (abnormal synaptic glutamate release), MGI:1857478 (Nf1<tm1Tyj>). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0010012 (cerebral cortex neuron), tissue_id=UBERON:0000956 (cerebral cortex), genotype_id=MGI:1857478, assay_id=OBI:0001501 (fluorescence detection assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 or NCBIGene:4763 -> CHEBI:16015 / GO:0014047 / MP:0008921 / MP:0004494. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 1.5.0 / Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON, OBI 2026-11-03, ECO, GO 2026-07-26, MP 2026-12-03, ChEBI 258); HGNC REST API; UniProtKB REST API; NCBI Gene & Taxonomy; Alliance of Genome Resources (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (https://kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0010012",
+  "tissue_id": "UBERON:0000956",
+  "genotype_id": "MGI:1857478",
+  "assay_id": "OBI:0001501"
 }
