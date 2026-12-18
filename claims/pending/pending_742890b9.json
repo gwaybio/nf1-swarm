@@ -8,9 +8,51 @@
   "source_date": "2014-04-09",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PLX3397",
+    "subject_id": "CHEBI:145373",
+    "predicate": "INHIBITS",
+    "object": "PDGFRbeta",
+    "object_id": "UniProtKB:P09619"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:145373",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P09619",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01127",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +62,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "pending_id": "742890b9",
@@ -32,5 +79,8 @@
   "cell_line": "ST8814",
   "assay": "PDGF-BB ligand stimulation and Western blot",
   "source_quote": "As expected, no p-PDGFRβ signal was detected under no serum conditions, but when cells were stimulated with PDGFB/B, p-PDGFRβ was inhibited only in cells treated with PLX3397 but not with rapamycin alone (Supplemental Fig. 3).",
-  "notes": "Full text read from PMC4060793 XML (Clin Cancer Res 2014 Jun 15;20(12):3146-3158; Epub 2014-04-09; PMID:24718867; DOI:10.1158/1078-0432.CCR-13-2576). PubMed XML erratum check on 2026-12-18: no ErratumIn / CommentsCorrections. source_date='2014-04-09' uses PubMed Electronic ArticleDate (print PubDate 2014-06-15). Results Supplemental Fig. 3 (identifies PDGFRbeta as a direct target of PLX3397). Split per cell line (ST8814 vs MPNST) per DESIGN.md A5."
+  "notes": "Full text read from PMC4060793 XML (Clin Cancer Res 2014 Jun 15;20(12):3146-3158; Epub 2014-04-09; PMID:24718867; DOI:10.1158/1078-0432.CCR-13-2576). PubMed XML erratum check on 2026-12-18: no ErratumIn / CommentsCorrections. source_date='2014-04-09' uses PubMed Electronic ArticleDate (print PubDate 2014-06-15). Results Supplemental Fig. 3 (identifies PDGFRbeta as a direct target of PLX3397). Split per cell line (ST8814 vs MPNST) per DESIGN.md A5. | Grounded by Otto on 2026-12-18: CHEBI:145373 (Pexidartinib / PLX3397) INHIBITS UniProtKB:P09619 (PGFRB_HUMAN / PDGFRbeta) [biolink:affects + decreased activity qualifier]. Additional entities: UniProtKB:P01127 (PDGFB_HUMAN / PDGF-BB), CHEBI:9168 (Sirolimus / rapamycin comparator), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), CVCL_8916 (ST88-14). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_8916, assay_id=OBI:0000854 (western blot assay). RTX-KG2c check: 1 existing edge CHEBI:145373 biolink:affects NCBIGene:5159 (PDGFRB). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, ChEBI 258, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-18); RTX-KG2c PloverDB checked 2026-12-18.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
+  "assay_id": "OBI:0000854"
 }

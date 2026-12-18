@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:230497",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P09581",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "pending_id": "64a51ef7",
@@ -33,5 +54,7 @@
   "cell_type": "macrophage",
   "assay": "subcutaneous xenograft tumor volume measurement",
   "source_quote": "Though c-Fms blockade resulted in macrophage depletion (not comparable to PLX3397 however), it appeared that macrophage depletion alone was not sufficient to suppress tumor growth when xenografts were treated with PLX5622 or AFS98 alone (Supplemental Fig. 6A and 7C).",
-  "notes": "Full text read from PMC4060793 XML (Clin Cancer Res 2014 Jun 15;20(12):3146-3158; Epub 2014-04-09; PMID:24718867; DOI:10.1158/1078-0432.CCR-13-2576). PubMed XML erratum check on 2026-12-18: no ErratumIn / CommentsCorrections. source_date='2014-04-09' uses PubMed Electronic ArticleDate (print PubDate 2014-06-15). Results Supplemental Fig. 6A and 7C (negative result for macrophage-depletion-only monotherapy; combining PLX5622 or AFS98 with rapamycin enhanced macrophage depletion and tumor suppression)."
+  "notes": "Full text read from PMC4060793 XML (Clin Cancer Res 2014 Jun 15;20(12):3146-3158; Epub 2014-04-09; PMID:24718867; DOI:10.1158/1078-0432.CCR-13-2576). PubMed XML erratum check on 2026-12-18: no ErratumIn / CommentsCorrections. source_date='2014-04-09' uses PubMed Electronic ArticleDate (print PubDate 2014-06-15). Results Supplemental Fig. 6A and 7C (negative result for macrophage-depletion-only monotherapy; combining PLX5622 or AFS98 with rapamycin enhanced macrophage depletion and tumor suppression). | Grounded by Otto on 2026-12-18 (claim-only: semantic_triple=null — multi-agent negative preclinical monotherapy efficacy finding covering PLX5622 and anti-mouse c-Fms antibody AFS98; AFS98 has no canonical CHEBI/DrugBank CURIE). Entities: CHEBI:230497 (PLX5622), UniProtKB:P09581 (CSF1R_MOUSE / c-Fms on host mouse macrophages), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090, cell_line_id left null (unindexed sporadic 'MPNST' line), cell_type_id=CL:0000235 (macrophage), assay_id left null. RTX-KG2c check: 2 edges for CHEBI:230497 -> NCBIGene:1436 (CSF1R) [biolink:affects; PMID:32475344, PMID:32900927]; 0 edges for CHEBI:230497 -> MONDO:0017827. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, ChEBI 258, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-18); RTX-KG2c PloverDB checked 2026-12-18.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000235"
 }
