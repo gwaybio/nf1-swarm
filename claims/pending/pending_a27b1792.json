@@ -15,7 +15,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:18050",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16856",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006750",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859591",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -27,10 +58,16 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "assay": "in vivo metabolomics",
-  "notes": "Full text unavailable, extracted from abstract (Neuro Oncol 2019 Feb 14;21(2):252-263; PMID:30239952; PMCID:PMC6374766; DOI:10.1093/neuonc/noy150; NCBI PMC XML efetch has publisher full-text download disabled [pmc-prop-open-access=no]; PMC OAI-PMH returned cannotDisseminateFormat; BioC pmcoa.cgi returned not in OA subset; Europe PMC fullTextXML returned HTTP 500; PMC web HTML returned Google reCAPTCHA challenge; Europe PMC web and OUP DOI endpoints returned Cloudflare HTTP 403 challenges [none bypassed]; no local PDF in literature/paywalled_pdfs/; evidence_strength capped <=3 per abstract-only rule). PubMed XML erratum check (2026-12-18): 1 CommentIn (PMID:30535093), 0 ErratumIn. Methods states 4 pLGG cell lines and 1 patient-derived xenograft (PDX) line representing genotypes including neurofibromatosis type 1 (NF1) loss, BRAF-KIAA1549 fusion, and BRAFV600E mutation were treated; specific line names, sample sizes, and full assay details require full text. Results (abstract): split in vivo context from in vitro context per DESIGN.md A5 (host organism omitted because abstract states only 'in vivo'; PubMed MeSH indexes Mice, Nude and Xenograft Model Antitumor Assays; strength 3 per ECO:0000179 rubric floor and abstract-only cap)."
+  "notes": "Full text unavailable, extracted from abstract (Neuro Oncol 2019 Feb 14;21(2):252-263; PMID:30239952; PMCID:PMC6374766; DOI:10.1093/neuonc/noy150; NCBI PMC XML efetch has publisher full-text download disabled [pmc-prop-open-access=no]; PMC OAI-PMH returned cannotDisseminateFormat; BioC pmcoa.cgi returned not in OA subset; Europe PMC fullTextXML returned HTTP 500; PMC web HTML returned Google reCAPTCHA challenge; Europe PMC web and OUP DOI endpoints returned Cloudflare HTTP 403 challenges [none bypassed]; no local PDF in literature/paywalled_pdfs/; evidence_strength capped <=3 per abstract-only rule). PubMed XML erratum check (2026-12-18): 1 CommentIn (PMID:30535093), 0 ErratumIn. Methods states 4 pLGG cell lines and 1 patient-derived xenograft (PDX) line representing genotypes including neurofibromatosis type 1 (NF1) loss, BRAF-KIAA1549 fusion, and BRAFV600E mutation were treated; specific line names, sample sizes, and full assay details require full text. Results (abstract): split in vivo context from in vitro context per DESIGN.md A5 (host organism omitted because abstract states only 'in vivo'; PubMed MeSH indexes Mice, Nude and Xenograft Model Antitumor Assays; strength 3 per ECO:0000179 rubric floor and abstract-only cap). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7) -- everolimus suppresses metabolic conversion of glutamine and glutamate into glutathione in pLGG models in vivo; no Biolink predicate in edge_constraints.yaml v2.2 captures multi-metabolite conversion flux (matches C12440 metabolite precedent). Entities (HAS_OBJECT): CHEBI:68478 (everolimus), CHEBI:18050 (L-glutamine; generic CHEBI:28300 noted), CHEBI:16015 (L-glutamic acid; matches C12440 precedent; conjugate base CHEBI:29985 / generic CHEBI:18237 noted), CHEBI:16856 (glutathione), GO:0006750 (glutathione biosynthetic process), MONDO:0859591 (childhood low-grade glioma / pLGG; parent MONDO:0021637). Context: host organism omitted (abstract states only in vivo), assay_id=OBI:0000366 (metabolite profiling assay), ECO:0000179 verified. RTX-KG2c check: 0 direct edges for CHEBI:68478 -> CHEBI:16856, CHEBI:18050, CHEBI:16015, or GO:0006750. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3); local bmt v1.5.0 (Biolink Model v4.4.4); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0; EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO loaded 2026-12-16); HGNC REST API (rest.genenames.org); UniProtKB REST API (Swiss-Prot); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (https://kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "assay_id": "OBI:0000366"
 }

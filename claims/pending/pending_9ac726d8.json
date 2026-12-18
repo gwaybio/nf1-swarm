@@ -15,7 +15,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16856",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006749",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006974",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859591",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -27,10 +63,16 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
   "organism": "human",
-  "notes": "Full text unavailable, extracted from abstract (Neuro Oncol 2019 Feb 14;21(2):252-263; PMID:30239952; PMCID:PMC6374766; DOI:10.1093/neuonc/noy150; NCBI PMC XML efetch has publisher full-text download disabled [pmc-prop-open-access=no]; PMC OAI-PMH returned cannotDisseminateFormat; BioC pmcoa.cgi returned not in OA subset; Europe PMC fullTextXML returned HTTP 500; PMC web HTML returned Google reCAPTCHA challenge; Europe PMC web and OUP DOI endpoints returned Cloudflare HTTP 403 challenges [none bypassed]; no local PDF in literature/paywalled_pdfs/; evidence_strength capped <=3 per abstract-only rule). PubMed XML erratum check (2026-12-18): 1 CommentIn (PMID:30535093), 0 ErratumIn. Methods states 4 pLGG cell lines and 1 patient-derived xenograft (PDX) line representing genotypes including neurofibromatosis type 1 (NF1) loss, BRAF-KIAA1549 fusion, and BRAFV600E mutation were treated; specific line names, sample sizes, and full assay details require full text. Conclusions (abstract): authors' mechanistic conclusion synthesizing intracellular glutathione depletion, impaired carboplatin detoxification, DNA damage, and apoptosis."
+  "notes": "Full text unavailable, extracted from abstract (Neuro Oncol 2019 Feb 14;21(2):252-263; PMID:30239952; PMCID:PMC6374766; DOI:10.1093/neuonc/noy150; NCBI PMC XML efetch has publisher full-text download disabled [pmc-prop-open-access=no]; PMC OAI-PMH returned cannotDisseminateFormat; BioC pmcoa.cgi returned not in OA subset; Europe PMC fullTextXML returned HTTP 500; PMC web HTML returned Google reCAPTCHA challenge; Europe PMC web and OUP DOI endpoints returned Cloudflare HTTP 403 challenges [none bypassed]; no local PDF in literature/paywalled_pdfs/; evidence_strength capped <=3 per abstract-only rule). PubMed XML erratum check (2026-12-18): 1 CommentIn (PMID:30535093), 0 ErratumIn. Methods states 4 pLGG cell lines and 1 patient-derived xenograft (PDX) line representing genotypes including neurofibromatosis type 1 (NF1) loss, BRAF-KIAA1549 fusion, and BRAFV600E mutation were treated; specific line names, sample sizes, and full assay details require full text. Conclusions (abstract): authors' mechanistic conclusion synthesizing intracellular glutathione depletion, impaired carboplatin detoxification, DNA damage, and apoptosis. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7) -- multi-step mechanistic synthesis (everolimus depletes intracellular available glutathione, preventing carboplatin detoxification and inducing increased DNA damage and apoptosis when combined with carboplatin in pLGG models). Entities (HAS_OBJECT): CHEBI:68478 (everolimus), CHEBI:31355 (carboplatin), CHEBI:16856 (glutathione), GO:0006749 (glutathione metabolic process), GO:0006974 (DNA damage response), GO:0006915 (apoptotic process), MONDO:0859591 (childhood low-grade glioma / pLGG; parent MONDO:0021637). Context: organism_id=NCBITaxon:9606 (Homo sapiens), ECO:0000178 verified. RTX-KG2c check: CHEBI:16856 <-> GO:0006974 returns inferred child edge CHEBI:16856 biolink:affects GO:0006281 (DNA repair, infores:semmeddb); 0 direct edges for CHEBI:68478 -> CHEBI:16856 or GO:0006749, or CHEBI:31355 -> GO:0006974/GO:0006915. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3); local bmt v1.5.0 (Biolink Model v4.4.4); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0; EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO loaded 2026-12-16); HGNC REST API (rest.genenames.org); UniProtKB REST API (Swiss-Prot); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (https://kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }
