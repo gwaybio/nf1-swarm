@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01139",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038180",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0019228",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +60,9 @@
   "genotype": "wildtype",
   "claim_text": "In wildtype mouse small-diameter capsaicin-sensitive dorsal root ganglion sensory neurons, nerve growth factor (NGF) increases neuronal excitability via a Ras-dependent signaling pathway.",
   "source_quote": "These results are consistent with the results obtained with Y13-259 wherein the sensitizing actions of NGF were also inhibited and together demonstrate that NGF causes an increase in excitability via a Ras-dependent signaling pathway in sensory neurons isolated from wildtype mice.",
-  "notes": "Full text read from PMC3101079 XML (Neurosci Lett 2011 Jun 1;496(2):70-74; epub 2011-04-08; PMID:21501659; DOI:10.1016/j.neulet.2011.03.083; source_date='2011-06-01' per PubMed print PubDate with full day). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. Methods: sensory neurons isolated from 1-2 month old wildtype C57BL/6J and Nf1+/- C57BL/6J littermates (Jacks et al. 1994, PMID:7920653), plated on poly-D-lysine/laminin coverslips, used within 12-48 h; whole-cell patch-clamp at ~23 C selecting neurons with resting membrane potential more hyperpolarized than -45 mV that depolarized to 100 nM capsaicin. Results mechanistic conclusion supported by both intracellular anti-Ras antibody Y13-259 perfusion (Fig. 1B) and lentiviral dominant-negative Ras CMV-Ras(17N)-IRES-EGFP expression (Fig. 3C). Strength 2 (primary cultured mouse DRG sensory neurons, ECO:0000178)."
+  "notes": "Full text read from PMC3101079 XML (Neurosci Lett 2011 Jun 1;496(2):70-74; epub 2011-04-08; PMID:21501659; DOI:10.1016/j.neulet.2011.03.083; source_date='2011-06-01' per PubMed print PubDate with full day). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. Methods: sensory neurons isolated from 1-2 month old wildtype C57BL/6J and Nf1+/- C57BL/6J littermates (Jacks et al. 1994, PMID:7920653), plated on poly-D-lysine/laminin coverslips, used within 12-48 h; whole-cell patch-clamp at ~23 C selecting neurons with resting membrane potential more hyperpolarized than -45 mV that depolarized to 100 nM capsaicin. Results mechanistic conclusion supported by both intracellular anti-Ras antibody Y13-259 perfusion (Fig. 1B) and lentiviral dominant-negative Ras CMV-Ras(17N)-IRES-EGFP expression (Fig. 3C). Strength 2 (primary cultured mouse DRG sensory neurons, ECO:0000178). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- mechanistic pathway conclusion in wildtype DRG sensory neurons that NGF increases neuronal excitability via a Ras-dependent signaling pathway; matches C3788 multi-step 'via a pathway requiring Z' precedent because edge_constraints.yaml v2.2 ACTIVATES [Protein -> Protein/Pathway] cannot encode NGF enhancement of cellular neuronal excitability [GO:0019228 BiologicalProcess] via Ras signaling without dropping the excitability endpoint or asserting an unassayed direct Ras-GTP measurement; post-recording 100 nM capsaicin CHEBI:3374 omitted). Entities (HAS_OBJECT): UniProtKB:P01139 (NGF_MOUSE beta-nerve growth factor), GO:0038180 (nerve growth factor signaling pathway), GO:0007265 (Ras protein signal transduction), GO:0019228 (neuronal action potential). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000101, tissue_id=UBERON:0000044 (dorsal root ganglion), genotype_id omitted (wildtype), assay_id=OBI:0002178, ECO:0000178 verified. RTX-KG2c check: 0 edges for UniProtKB:P01139 -> GO:0038180, GO:0007265, or GO:0019228, and 0 for GO:0038180 -> GO:0007265 (human NCBIGene:4803 / UniProtKB:P01138 -> GO:0038180 has 2 edges: biolink:related_to and biolink:has_participant [GO_REF:0000033], n_sources=2 each). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink Model 4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09, ChEBI 258, MONDO 2026-12-01, HP 2026-12-09); NCBI Gene & Taxonomy E-utilities; UniProtKB Swiss-Prot REST API; Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph; rest.hgnc.org timed out).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000101",
+  "tissue_id": "UBERON:0000044",
+  "assay_id": "OBI:0002178"
 }
