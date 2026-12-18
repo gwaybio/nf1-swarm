@@ -1006,3 +1006,4 @@
 | Antoszczyk et al. (2014) Neuro Oncol | 24470552 | 14 | 2026-12-18 | 675b12bc, 3316b71d, a7266dd3, 62706f77, a1a55dd4, 43d0722e, 9fe0ff76, b32866c3, 49e01d35, 9ee8cb8d, a54f9adc, a272a958, 9fa9c62a, 0fc37c8e |
 | Garnett MJ, Edelman EJ, Heidorn SJ et al. (2012) Nature — pan-cancer GDSC cell-line drug screen; out of scope, 0 NF1 claims | 22460902 | 0 | 2026-12-18 | 0 claims |
 | Pasmant et al. (2011) Mol Med | 20844836 | 17 | 2026-12-18 | pending_aecdd948, pending_2844b553, pending_083a6fe8, pending_8da7a474, pending_49c25d48, pending_8cc6a0cb, pending_d27d84ec, pending_873c43d6, pending_407961e9, pending_6ca7b26d, pending_32bd5ad2, pending_e3e39f0d, pending_deb53541, pending_e2f5ee56, pending_a93559e9, pending_e06b2679, pending_440fce49 |
+| Maki et al. (2009) | 19451436 | 5 | 2026-12-18 | 3c0d8c9d, 54101e34, fd2be547, 873ed0ed, 5f5df86a |
