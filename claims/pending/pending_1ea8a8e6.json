@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04724",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002616",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "pending_id": "1ea8a8e6",
@@ -31,5 +52,7 @@
   "source_quote": "In TLE1-positive non-synovial sarcomas expression was often heterogenous, with some fields showing near uniform positivity, and others showing only patchy or even absent positivity.",
   "organism": "human",
   "assay": "immunohistochemistry",
-  "notes": "Full text read from Unpaywall OA PDF (https://avesis.hacettepe.edu.tr/publication/details/ef9dd1a7-83b5-4880-94ce-0679aab9b827/oai/document.pdf; Mod Pathol 2009 Jul;22(7):872-878; electronic pubdate 2009-04-10 used for source_date per DESIGN.md A3 because print PubDate '2009 Jul' lacks day; no PMC record). PubMed XML erratum check on PMID:19363472 (2026-12-18): 0 CommentsCorrections / no ErratumIn. PDF extraction note: pdftotext decoded the Modern Pathology symbol font glyphs '+', '<', '>', 'deg' as 'þ', 'o', '4', '1' with space padding before '+'; all quotes were visually verified on rendered 150-dpi page PNGs and '+' restored. Methods (p. 873): standard FFPE whole sections (n=163 tumors) immunostained with polyclonal anti-TLE1 (sc-9121, 1:100, Santa Cruz Biochemicals; PTLink EDTA pH 8.0, 30 min, 97C; Dako Dual Envision+ DAB+); nuclear positivity scored negative (<5%), 1+ (5-25%), 2+ (25-50%), 3+ (>50%). | Results (p. 874; paper spelling 'heterogenous' preserved verbatim in source_quote). Discussion (p. 875) attributes higher 2-3+ positivity rates across whole sections compared with Terry et al.'s (2007) tissue microarray study to this intratumoral spatial heterogeneity (n=53 TLE1-positive non-synovial tumors)."
+  "notes": "Full text read from Unpaywall OA PDF (https://avesis.hacettepe.edu.tr/publication/details/ef9dd1a7-83b5-4880-94ce-0679aab9b827/oai/document.pdf; Mod Pathol 2009 Jul;22(7):872-878; electronic pubdate 2009-04-10 used for source_date per DESIGN.md A3 because print PubDate '2009 Jul' lacks day; no PMC record). PubMed XML erratum check on PMID:19363472 (2026-12-18): 0 CommentsCorrections / no ErratumIn. PDF extraction note: pdftotext decoded the Modern Pathology symbol font glyphs '+', '<', '>', 'deg' as 'þ', 'o', '4', '1' with space padding before '+'; all quotes were visually verified on rendered 150-dpi page PNGs and '+' restored. Methods (p. 873): standard FFPE whole sections (n=163 tumors) immunostained with polyclonal anti-TLE1 (sc-9121, 1:100, Santa Cruz Biochemicals; PTLink EDTA pH 8.0, 30 min, 97C; Dako Dual Envision+ DAB+); nuclear positivity scored negative (<5%), 1+ (5-25%), 2+ (25-50%), 3+ (>50%). | Results (p. 874; paper spelling 'heterogenous' preserved verbatim in source_quote). Discussion (p. 875) attributes higher 2-3+ positivity rates across whole sections compared with Terry et al.'s (2007) tissue microarray study to this intratumoral spatial heterogeneity (n=53 TLE1-positive non-synovial tumors). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- spatial intratumoral heterogeneity of nuclear TLE1 IHC staining across whole sections of TLE1-positive non-synovial sarcoma mesenchymal tumors; no Biolink predicate in edge_constraints.yaml v2.2 captures spatial staining heterogeneity). Entities (HAS_OBJECT): UniProtKB:Q04724 (TLE1 / TLE1_HUMAN, normalizes to NCBIGene:7088 / HGNC:11837), MONDO:0002616 (mesenchymal cell neoplasm; exact synonyms 'mesenchymal tumor', 'mesenchymal tumour'), HP:0002664 (Neoplasm). MONDO:0010434 (synovial sarcoma) omitted because the claim describes non-synovial sarcoma mesenchymal tumors. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry), ECO:0000180 verified. RTX-KG2c check: NCBIGene:7088 <-> MONDO:0002616 has 11 unique edges (biolink:gene_associated_with_condition; 102 PMIDs, includes PMID:19363472); NCBIGene:7088 <-> HP:0002664 has 129 unique edges (435 PMIDs, includes PMID:19363472). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Biolink v4.4.4 via local bmt; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, OBI 2026-11-03, ECO & UBERON); UniProtKB REST API (Q04724 / TLE1_HUMAN, reviewed); NCBI Gene (Gene ID 7088) & Taxonomy (via scripts/identifier_lookups.py; rest.hgnc.org timed out); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }
