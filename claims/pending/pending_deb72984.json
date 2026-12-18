@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231344",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:142",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,17 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "deb72984",
   "claim_text": "In a 96-hour viability screen of 63 human sarcoma cell lines, the malignant peripheral nerve sheath tumor (MPNST) cell lines (MPNST and ST8814) had a mean IC50 of 0.24 uM (range 0.067-0.85 uM) for the PARP1 inhibitor talazoparib despite very low PARP1 mRNA expression.",
   "claim_type": "drug_response",
@@ -31,5 +58,6 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "The malignant peripheral neural sheath tumors, which by gene expression had very low levels of PARP1 had a mean IC50 to talazoparib of 0.24 uM, very near the mean of all of the lines, with a range of 0.067 to 0.85uM.",
   "assay": "96-hour Alamar blue cell viability screen (9 concentrations, 1.5 nM to 10 uM, triplicate)",
-  "notes": "Full text read from PMC4636476 XML (Mol Cancer Ther 2015 Nov;14(11):2452-2462; Epub 2015-09-08; PMID:26351324; DOI:10.1158/1535-7163.MCT-15-0074). source_date='2015-09-08' uses Electronic ArticleDate (print PubDate '2015 Nov' lacks day). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. Results, PARP1/talazoparib section (Fig. 6B-C). Panel mean IC50 for talazoparib (BMN673, NSC767125) across all 63 sarcoma lines was 0.29 uM (range 0.0015-10 uM); the two MPNST lines in the panel are MPNST and ST8814."
+  "assay_id": "OBI:0003583",
+  "notes": "Full text read from PMC4636476 XML (Mol Cancer Ther 2015 Nov;14(11):2452-2462; Epub 2015-09-08; PMID:26351324; DOI:10.1158/1535-7163.MCT-15-0074). source_date='2015-09-08' uses Electronic ArticleDate (print PubDate '2015 Nov' lacks day). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. Results, PARP1/talazoparib section (Fig. 6B-C). Panel mean IC50 for talazoparib (BMN673, NSC767125) across all 63 sarcoma lines was 0.29 uM (range 0.0015-10 uM); the two MPNST lines in the panel are MPNST and ST8814. Grounded by Otto 2026-12-18 via SRI Node Normalizer v2.5.1, EBI OLS4, Cellosaurus, bmt Biolink v4.4.4, and RTX-KG2 (accessed 2026-12-18): talazoparib=CHEBI:231344 (CHEMBL3137320, DRUGBANK:DB11760), MPNST=MONDO:0017827, PARP1=NCBIGene:142 (HGNC:270), ST8814=CVCL_8916 (no unambiguous Cellosaurus entry found for sarcoma-panel line 'MPNST'), organism_id=NCBITaxon:9606, assay_id=OBI:0003583 (cell viability assay). RTX-KG2 edge check: 0 existing edges for (CHEBI:231344, MONDO:0017827) and (CHEBI:231344, NCBIGene:142). Left semantic_triple=null (claim-only): reports a quantitative in vitro IC50 screen measurement (near the 63-line panel mean) rather than a directional therapeutic/preclinical efficacy relationship."
 }
