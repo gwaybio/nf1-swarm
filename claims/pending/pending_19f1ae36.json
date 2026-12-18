@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6760",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6756",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6757",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "pending_id": "19f1ae36",
@@ -31,5 +62,7 @@
   "source_quote": "Additional tissue was available from follow-up surgical procedures in five cases, all from the site of the primary tumor. For four of these cases, analysis of the additional tissue yielded results concordant with those obtained from the original tumor tissue; three consistently harbored t(X;18), whereas one consistently lacked it.",
   "organism": "human",
   "assay": "reverse transcriptase-polymerase chain reaction (RT-PCR) for t(X;18)",
-  "notes": "Full text read from Unpaywall OA PDF (https://www.nature.com/articles/3880230.pdf; Mod Pathol 2000 Nov;13(11):1253-1263; PMID:11106084; DOI:10.1038/modpathol.3880230; not in PMC). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn on PMID:11106084. Results -> Molecular Analysis (p. 1256-1257). Results p. 1257 specifies that NF1-associated cases 1, 3, and 4 consistently harbored t(X;18) in sequential biopsies (including fresh tissue in case 1). In the fifth case (with t(X;18) in the original tumor), only 2 of 3 subsequent excision specimens contained t(X;18). Strength 2 for n=5."
+  "notes": "Full text read from Unpaywall OA PDF (https://www.nature.com/articles/3880230.pdf; Mod Pathol 2000 Nov;13(11):1253-1263; PMID:11106084; DOI:10.1038/modpathol.3880230; not in PMC). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn on PMID:11106084. Results -> Molecular Analysis (p. 1256-1257). Results p. 1257 specifies that NF1-associated cases 1, 3, and 4 consistently harbored t(X;18) in sequential biopsies (including fresh tissue in case 1). In the fifth case (with t(X;18) in the original tumor), only 2 of 3 subsequent excision specimens contained t(X;18). Strength 2 for n=5. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- longitudinal intra-patient concordance [4/5 cases] of RT-PCR t(X;18) status across follow-up primary-site surgical specimens; no Biolink predicate in edge_constraints.yaml v2.2 encodes serial specimen concordance). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor), NCBIGene:6760 (SS18, HGNC:11340), NCBIGene:6756 (SSX1, HGNC:11335), NCBIGene:6757 (SSX2, HGNC:11336). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001170 (reverse transcription polymerase chain reaction assay), ECO:0000180 verified. RTX-KG2c PloverDB: NCBIGene:6760/6756/6757 -> MONDO:0017827 (2/2/4 edges; PMID:11106084 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCIT 26.02d, UBERON & ECO); NCBI Gene & Taxonomy E-utilities (HGNC IDs cross-verified via SRI Node Normalizer; rest.hgnc.org timed out); UniProtKB Swiss-Prot REST API; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001170"
 }
