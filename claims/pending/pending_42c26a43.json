@@ -18,13 +18,29 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0005112",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -32,5 +48,6 @@
   ],
   "organism": "human",
   "assay": "Finnish Medical Birth Register linkage",
-  "notes": "Full text read from PMC5769274 XML (Orphanet J Rare Dis 2018 Jan 15;13(1):5; DOI:10.1186/s13023-017-0756-4). PubMed XML erratum check on PMID:29335026: no ErratumIn or CommentsCorrections. Retrospective Finnish total-population cohort (n=1,410 NIH-confirmed NF1 patients: 678 males, 732 females) matched 10:1 by age, sex, and municipality (excluding first-degree relatives) and linked to the Finnish Register of Congenital Malformations and Medical Birth Register (1987-2013; NF1-offspring analyses restricted to 1987-2006 births to allow diagnosis by age 5; twins excluded, leaving 443 singleton NF1 children and 4,550 singleton controls). Only EUROCAT major congenital anomalies (MCAs) included; NF1 diagnostic criteria anomalies (sphenoid dysplasia, long-bone pseudarthrosis/bowing, scoliosis, iris Lisch nodules) and brain hamartomas (UBOs) excluded. Mixed-effects logistic regression adjusted for maternal smoking during pregnancy, maternal age, year of pregnancy, and parity (0/1+). Results and Table 1: gestational age 39.2 +/- 1.9 weeks (n=443, 4 missing) in NF1 offspring vs 39.8 +/- 1.6 weeks (n=4,550, 29 missing) in matched controls (p<0.001); linear mixed model difference 4.2 days (95% CI 2.6–5.6) shorter."
+  "notes": "Full text read from PMC5769274 XML (Orphanet J Rare Dis 2018 Jan 15;13(1):5; DOI:10.1186/s13023-017-0756-4). PubMed XML erratum check on PMID:29335026: no ErratumIn or CommentsCorrections. Retrospective Finnish total-population cohort (n=1,410 NIH-confirmed NF1 patients: 678 males, 732 females) matched 10:1 by age, sex, and municipality (excluding first-degree relatives) and linked to the Finnish Register of Congenital Malformations and Medical Birth Register (1987-2013; NF1-offspring analyses restricted to 1987-2006 births to allow diagnosis by age 5; twins excluded, leaving 443 singleton NF1 children and 4,550 singleton controls). Only EUROCAT major congenital anomalies (MCAs) included; NF1 diagnostic criteria anomalies (sphenoid dysplasia, long-bone pseudarthrosis/bowing, scoliosis, iris Lisch nodules) and brain hamartomas (UBOs) excluded. Mixed-effects logistic regression adjusted for maternal smoking during pregnancy, maternal age, year of pregnancy, and parity (0/1+). Results and Table 1: gestational age 39.2 +/- 1.9 weeks (n=443, 4 missing) in NF1 offspring vs 39.8 +/- 1.6 weeks (n=4,550, 29 missing) in matched controls (p<0.001); linear mixed model difference 4.2 days (95% CI 2.6–5.6) shorter. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- continuous reduction in mean gestational age at birth [-4.2 days; 39.2 vs 39.8 weeks, both within term range >=37 weeks, not discrete preterm birth HP:0001622]; no Biolink predicate in edge_constraints.yaml captures continuous quantitative gestational age shifts; matches C10341). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), EFO:0005112 (gestational age; canonical in SRI NN and valid EFO Phenotype fallback per node_schemas.yaml). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI 2026-11-03 term for Medical Birth Register linkage), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: 0 edges for MONDO:0018975/DOID:0111253/NCBIGene:4763 -> EFO:0005112. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI v1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: HP 2026-12-09, MONDO 2026-12-01, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, UBERON & ECO); NCBI Taxonomy & ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606"
 }

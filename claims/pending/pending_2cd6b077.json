@@ -18,13 +18,35 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Valvular pulmonary stenosis",
+    "object_id": "HP:0034350"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0034350",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -32,5 +54,6 @@
   ],
   "organism": "human",
   "assay": "Finnish Register of Congenital Malformations and Medical Birth Register linkage (EUROCAT major congenital anomaly classification; mixed-effects logistic regression)",
-  "notes": "Full text read from PMC5769274 XML (Orphanet J Rare Dis 2018 Jan 15;13(1):5; DOI:10.1186/s13023-017-0756-4). PubMed XML erratum check on PMID:29335026: no ErratumIn or CommentsCorrections. Retrospective Finnish total-population cohort (n=1,410 NIH-confirmed NF1 patients: 678 males, 732 females) matched 10:1 by age, sex, and municipality (excluding first-degree relatives) and linked to the Finnish Register of Congenital Malformations and Medical Birth Register (1987-2013; NF1-offspring analyses restricted to 1987-2006 births to allow diagnosis by age 5; twins excluded, leaving 443 singleton NF1 children and 4,550 singleton controls). Only EUROCAT major congenital anomalies (MCAs) included; NF1 diagnostic criteria anomalies (sphenoid dysplasia, long-bone pseudarthrosis/bowing, scoliosis, iris Lisch nodules) and brain hamartomas (UBOs) excluded. Mixed-effects logistic regression adjusted for maternal smoking during pregnancy, maternal age, year of pregnancy, and parity (0/1+). Discussion and Table 5: 2 infants with NF1 (gestational age >=37 weeks) had pulmonary valve stenosis (out of 443 singleton NF1 children and 9 circulatory MCA cases). Strength 2 (n=2 observations; Discussion notes population size precluded single-anomaly ORs)."
+  "notes": "Full text read from PMC5769274 XML (Orphanet J Rare Dis 2018 Jan 15;13(1):5; DOI:10.1186/s13023-017-0756-4). PubMed XML erratum check on PMID:29335026: no ErratumIn or CommentsCorrections. Retrospective Finnish total-population cohort (n=1,410 NIH-confirmed NF1 patients: 678 males, 732 females) matched 10:1 by age, sex, and municipality (excluding first-degree relatives) and linked to the Finnish Register of Congenital Malformations and Medical Birth Register (1987-2013; NF1-offspring analyses restricted to 1987-2006 births to allow diagnosis by age 5; twins excluded, leaving 443 singleton NF1 children and 4,550 singleton controls). Only EUROCAT major congenital anomalies (MCAs) included; NF1 diagnostic criteria anomalies (sphenoid dysplasia, long-bone pseudarthrosis/bowing, scoliosis, iris Lisch nodules) and brain hamartomas (UBOs) excluded. Mixed-effects logistic regression adjusted for maternal smoking during pregnancy, maternal age, year of pregnancy, and parity (0/1+). Discussion and Table 5: 2 infants with NF1 (gestational age >=37 weeks) had pulmonary valve stenosis (out of 443 singleton NF1 children and 9 circulatory MCA cases). Strength 2 (n=2 observations; Discussion notes population size precluded single-anomaly ORs). | Grounded by Otto (2026-12-17): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE [biolink:has_phenotype] HP:0034350 (Valvular pulmonary stenosis; canonical biolink:PhenotypicFeature in SRI NN; matches C1883/C1916/C4378; exact HPO child of HP:0001642 Pulmonic stenosis which SRI NN maps to MONDO:0009938). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite register linkage + mixed-effects logistic regression; no single OBI 2026-11-03 term), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: 0 edges for MONDO:0018975/DOID:0111253/NCBIGene:4763 -> HP:0034350; at parent/disease level, NCBIGene:4763 -> MONDO:0006936 (pulmonary valve stenosis) has 1 biolink:gene_associated_with_condition edge (infores:diseases, 20 PMIDs) and NCBIGene:4763 -> MONDO:0009938 has 1 edge (infores:disgenet, 0 PMIDs; PMID:29335026 absent). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI v1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: HP 2026-12-09, MONDO 2026-12-01, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, UBERON & ECO); NCBI Taxonomy & ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606"
 }
