@@ -8,11 +8,34 @@
   "source_date": "2017-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:197221",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "norcantharidin",
+    "subject_id": "CHEBI:197221",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Daily intraperitoneal treatment with the PP2A inhibitor norcantharidin (NCTD, 10 mg/kg/day) shows no tumor suppressive effect on subcutaneous human S462TY MPNST xenograft tumors in nu/nu immunodeficient mice (n=6), with mice sacrificed at day 12 when two of six tumors reached 10% body weight.",
@@ -29,8 +57,10 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "S462TY",
+  "cell_line_id": "CVCL_JK02",
   "genotype": "nu/nu",
   "assay": "subcutaneous xenograft tumor growth assay",
-  "notes": "Full text read from PMC5405558 XML (Biochimie 2017 Apr;135:1-5; PMID:28065690; DOI:10.1016/j.biochi.2017.01.001). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Negative in vivo drug-response finding in Results section 3 & Discussion para 4, Fig. 2a-b: NCTD (demethylated cantharidin analog with reduced toxicity) at 10 mg/kg/day IP in PBS in female nu/nu mice bearing s.c. S462TY xenografts (n=6); sacrificed at day 12 when 2/6 tumors reached 10% body weight. Discussion notes S462TY was also the least sensitive MPNST line to Cantharidin in vitro. Strength 3 (in vivo animal xenograft model)."
+  "notes": "Full text read from PMC5405558 XML (Biochimie 2017 Apr;135:1-5; PMID:28065690; DOI:10.1016/j.biochi.2017.01.001). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Negative in vivo drug-response finding in Results section 3 & Discussion para 4, Fig. 2a-b: NCTD (demethylated cantharidin analog with reduced toxicity) at 10 mg/kg/day IP in PBS in female nu/nu mice bearing s.c. S462TY xenografts (n=6); sacrificed at day 12 when 2/6 tumors reached 10% body weight. Discussion notes S462TY was also the least sensitive MPNST line to Cantharidin in vitro. Strength 3 (in vivo animal xenograft model). Grounding (2026-12-18): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), bmt 4.4.4, OLS4 (CL/OBI/ChEBI), Cellosaurus API, RTX-KG2. Drug norcantharidin=CHEBI:197221 (NORCANTHARIDIN; eq CHEMBL.COMPOUND:CHEMBL8327, PUBCHEM.COMPOUND:93004); Disease MPNST=MONDO:0017827; CellLine S462TY=CVCL_JK02. Negative in vivo drug-response polarity (result_polarity=negative on BENEFICIAL_IN_MODELS_OF). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_JK02 (S462.TY); genotype_id and assay_id left unset (generic nu/nu background; no OBI xenograft assay term). RTX-KG2 check: 0 existing edges between CHEBI:197221 and MONDO:0017827."
 }

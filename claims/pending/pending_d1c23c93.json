@@ -8,11 +8,38 @@
   "source_date": "2017-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:7565",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "nifedipine",
+    "subject_id": "CHEBI:7565",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Human NF1-associated S462TY MPNST cells are highly sensitive to growth inhibition by the calcium channel blocker nifedipine in vitro.",
@@ -29,7 +61,10 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462TY",
+  "cell_line_id": "CVCL_JK02",
   "assay": "alamarBlue cytotoxicity assay",
-  "notes": "Full text read from PMC5405558 XML (Biochimie 2017 Apr;135:1-5; PMID:28065690; DOI:10.1016/j.biochi.2017.01.001). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Results section 3, Fig. 1c (split from the other six MPNST cell lines per DESIGN.md A5 one-context-per-claim). Exact IC50 value shown only in Fig. 1c graph. Strength 2 (single study, cultured cell line)."
+  "assay_id": "OBI:0003757",
+  "notes": "Full text read from PMC5405558 XML (Biochimie 2017 Apr;135:1-5; PMID:28065690; DOI:10.1016/j.biochi.2017.01.001). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Results section 3, Fig. 1c (split from the other six MPNST cell lines per DESIGN.md A5 one-context-per-claim). Exact IC50 value shown only in Fig. 1c graph. Strength 2 (single study, cultured cell line). Grounding (2026-12-18): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), bmt 4.4.4, OLS4 (CL/OBI/ChEBI), Cellosaurus API, RTX-KG2. Drug nifedipine=CHEBI:7565; Disease MPNST=MONDO:0017827, NF1=MONDO:0018975; CellLine S462TY=CVCL_JK02. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_JK02 (S462.TY), assay_id=OBI:0003757 (cell viability assay based on detection of resorufin / alamarBlue). RTX-KG2 check: 0 existing edges between CHEBI:7565 and MONDO:0017827."
 }

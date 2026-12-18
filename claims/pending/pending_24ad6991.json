@@ -8,11 +8,33 @@
   "source_date": "2017-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:64213",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "cantharidin",
+    "subject_id": "CHEBI:64213",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "The protein phosphatase 2A (PP2A) inhibitor cantharidin selectively suppresses growth of Nf1-deficient mouse embryonic fibroblasts (MEF Nf1-/- E1A-p53) compared to isogenic wild-type control MEFs (MEF Nf1wt E1A-p53) in a 72-hour alamarBlue cytotoxicity assay.",
@@ -29,10 +56,13 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "MEF Nf1−/− E1A-p53",
   "cell_type": "embryonic fibroblast",
+  "cell_type_id": "CL:2000042",
   "genotype": "Nf1-/-",
   "construct": "E1A-p53",
   "assay": "alamarBlue cytotoxicity assay",
-  "notes": "Full text read from PMC5405558 XML (Biochimie 2017 Apr;135:1-5; Epub 2017 Jan 6; PMID:28065690; DOI:10.1016/j.biochi.2017.01.001). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Results section 3, Fig. 1b (72-hour alamarBlue assay in triplicate, IC50 significance by Holm-Sidak alpha=5%, Fig. 1b p<0.005; exact numeric IC50 values shown only in Fig. 1b graph, not in text). Split from nifedipine per one-drug-per-claim. Strength 2 (single study, cultured cell lines)."
+  "assay_id": "OBI:0003757",
+  "notes": "Full text read from PMC5405558 XML (Biochimie 2017 Apr;135:1-5; Epub 2017 Jan 6; PMID:28065690; DOI:10.1016/j.biochi.2017.01.001). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Results section 3, Fig. 1b (72-hour alamarBlue assay in triplicate, IC50 significance by Holm-Sidak alpha=5%, Fig. 1b p<0.005; exact numeric IC50 values shown only in Fig. 1b graph, not in text). Split from nifedipine per one-drug-per-claim. Strength 2 (single study, cultured cell lines). Grounding (2026-12-18): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), bmt 4.4.4, OLS4 (CL/OBI/ChEBI), Cellosaurus API, RTX-KG2. Drug cantharidin=CHEBI:64213 (Cantharidin); Disease NF1=MONDO:0018975; mouse Nf1=NCBIGene:18015. Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:2000042 (embryonic fibroblast), assay_id=OBI:0003757 (cell viability assay based on detection of resorufin / alamarBlue). cell_line_id left unset (lab-generated transformed MEF Nf1-/- E1A-p53 has no Cellosaurus entry); genotype_id left unset (no specific MGI Nf1 allele named). RTX-KG2 check: 0 existing edges between CHEBI:64213 and MONDO:0018975."
 }

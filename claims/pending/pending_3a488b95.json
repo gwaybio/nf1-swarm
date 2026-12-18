@@ -8,11 +8,33 @@
   "source_date": "2017-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:7565",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "nifedipine",
+    "subject_id": "CHEBI:7565",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Daily oral nifedipine (50 mg/kg/day) significantly attenuates subcutaneous human S462TY MPNST xenograft tumor growth in nu/nu immunodeficient mice (n=6 per group) at day 15, reducing mean tumor volume (~492.06 mm3 vs ~1638.13 mm3 in controls, p = 0.029) and tumor weight (~0.256 g vs ~1.191 g in controls, p = 0.020), and is well tolerated.",
@@ -29,8 +56,10 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "S462TY",
+  "cell_line_id": "CVCL_JK02",
   "genotype": "nu/nu",
   "assay": "subcutaneous xenograft tumor growth assay",
-  "notes": "Full text read from PMC5405558 XML (Biochimie 2017 Apr;135:1-5; PMID:28065690; DOI:10.1016/j.biochi.2017.01.001). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Methods 2.4 & Results section 3, Fig. 2a-b: female 6-7 week old nu/nu mice injected s.c. with 10^7 S462TY cells in 30% Matrigel/PBS; treatment started at 100 mm3 average tumor volume; nifedipine 50 mg/kg/day by oral gavage (n=6 per group); terminated day 15; two-tailed Student's t-test. Strength 3 (in vivo animal xenograft model)."
+  "notes": "Full text read from PMC5405558 XML (Biochimie 2017 Apr;135:1-5; PMID:28065690; DOI:10.1016/j.biochi.2017.01.001). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Methods 2.4 & Results section 3, Fig. 2a-b: female 6-7 week old nu/nu mice injected s.c. with 10^7 S462TY cells in 30% Matrigel/PBS; treatment started at 100 mm3 average tumor volume; nifedipine 50 mg/kg/day by oral gavage (n=6 per group); terminated day 15; two-tailed Student's t-test. Strength 3 (in vivo animal xenograft model). Grounding (2026-12-18): SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), bmt 4.4.4, OLS4 (CL/OBI/ChEBI), Cellosaurus API, RTX-KG2. Drug nifedipine=CHEBI:7565; Disease MPNST=MONDO:0017827; CellLine S462TY=CVCL_JK02. Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_JK02 (S462.TY); genotype_id left unset (generic nu/nu background without specific MGI allele); assay_id left unset (no OBI xenograft tumor growth assay term). RTX-KG2 check: 0 existing edges between CHEBI:7565 and MONDO:0017827."
 }
