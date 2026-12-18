@@ -9,9 +9,41 @@
   "source_date": "2014-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "U0126",
+    "subject_id": "CHEBI:90693",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "decreased cerebellar granule cell precursor proliferation",
+    "object_id": "MP:0013551"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90693",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0013551",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0021930",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:2176057",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +53,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "In primary cultured mouse NF1flox/flox granule neuron progenitors (2-hour BrdU pulse), Cre-mediated NF1 depletion lowers BrdU incorporation compared with control GNPs, and U0126 treatment restores BrdU incorporation.",
@@ -35,5 +72,10 @@
   "genotype": "NF1flox/flox",
   "construct": "adenovirus expressing cre-recombinase fused to GFP",
   "assay": "BrdU incorporation assay",
-  "notes": "Full text read from PMC4215185 XML (PMID:25367036). PubMed XML erratum check on 2026-12-18: no ErratumIn. Results Section 7 & Supplemental Fig. 8A,B (primary cultured GNPs from NF1flox/flox mice transduced with Ad-GFP control or Ad-Cre-GFP and treated with vehicle or U0126 for 24 h prior to 2-h BrdU pulse; ECO:0000178 living cultured cells, strength 2)."
+  "notes": "Full text read from PMC4215185 XML (PMID:25367036). PubMed XML erratum check on 2026-12-18: no ErratumIn. Results Section 7 & Supplemental Fig. 8A,B (primary cultured GNPs from NF1flox/flox mice transduced with Ad-GFP control or Ad-Cre-GFP and treated with vehicle or U0126 for 24 h prior to 2-h BrdU pulse; ECO:0000178 living cultured cells, strength 2). | Grounded by Otto (2026-12-18): CHEBI:90693 (U0126) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MP:0013551 (decreased cerebellar granule cell precursor proliferation; U0126 restores BrdU incorporation lowered by Cre-mediated NF1 depletion in primary cultured NF1flox/flox GNPs, strength 2). Context entities (HAS_OBJECT): GO:0021930 (cerebellar granule cell precursor proliferation), NCBIGene:18015 (Nf1), MGI:2176057 (Nf1<tm1Par>). RTX-KG2c: 0 edges for CHEBI:90693 -> MP:0013551. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ChEBI v258, ECO 2026-12-15); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources / MGI (MGI:2176057 Nf1<tm1Par>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002037",
+  "cell_type_id": "CL:0002362",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000664"
 }

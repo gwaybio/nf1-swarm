@@ -9,9 +9,36 @@
   "source_date": "2014-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:2176057",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "In NF1Nes (Nestin-CreERT2;NF1flox/flox) mouse cerebella, phosphorylated ERK (p-ERK) levels are elevated compared with controls, indicating aberrant ERK pathway activation.",
@@ -33,5 +65,9 @@
   "tissue": "cerebellum",
   "genotype": "Nestin-CreERT2;NF1flox/flox (NF1Nes)",
   "assay": "Western blot",
-  "notes": "Full text read from PMC4215185 XML (PMID:25367036). PubMed XML erratum check on 2026-12-18: no ErratumIn. Results Section 7 & Fig. 7B,C (mean +/- SEM; n = 3; P < 0.01; Fig. 7B also shows unaltered p-AKT)."
+  "notes": "Full text read from PMC4215185 XML (PMID:25367036). PubMed XML erratum check on 2026-12-18: no ErratumIn. Results Section 7 & Fig. 7B,C (mean +/- SEM; n = 3; P < 0.01; Fig. 7B also shows unaltered p-AKT). | Grounded by Otto (2026-12-18): UniProtKB:Q04690 (NF1_MOUSE neurofibromin) INHIBITS [biolink:affects + activity/decreased qualifiers] GO:0070371 (ERK1 and ERK2 cascade; elevated p-ERK in NF1Nes cerebella by WB, matching C10911 and 794d8569). Context entities (HAS_OBJECT): NCBIGene:18015 (Nf1), MGI:2176057 (Nf1<tm1Par>). RTX-KG2c: 0 edges for UniProtKB:Q04690 / P21359 / NCBIGene:18015 -> GO:0070371. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ChEBI v258, ECO 2026-12-15); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources / MGI (MGI:2176057 Nf1<tm1Par>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002037",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000854"
 }

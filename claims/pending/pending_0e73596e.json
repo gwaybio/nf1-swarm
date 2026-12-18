@@ -9,9 +9,41 @@
   "source_date": "2014-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "U0126",
+    "subject_id": "CHEBI:90693",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "abnormal cerebellum morphology",
+    "object_id": "MP:0000849"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90693",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000849",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:2176057",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +53,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Perinatal administration of the MEK1/2 inhibitor U0126 from P1 to P9 rescues cerebellar structural abnormalities in NF1hGFAP (NF1flox/flox; hGFAP-cre) mice, restoring morphology comparable to control animals at P21.",
@@ -33,5 +70,9 @@
   "tissue": "cerebellum",
   "genotype": "NF1flox/flox; hGFAP-cre (NF1hGFAP)",
   "assay": "H&E staining",
-  "notes": "Full text read from PMC4215185 XML (PMID:25367036). PubMed XML erratum check on 2026-12-18: no ErratumIn. Results Section 7, Fig. 7F,G, & Materials and Methods (5 mg/kg/day U0126 subcutaneously in 5% DMSO/PBS vs vehicle). Partial structural rescue observed in several cases (Supplemental Fig. 6E), attributed to U0126 delivery efficiency."
+  "notes": "Full text read from PMC4215185 XML (PMID:25367036). PubMed XML erratum check on 2026-12-18: no ErratumIn. Results Section 7, Fig. 7F,G, & Materials and Methods (5 mg/kg/day U0126 subcutaneously in 5% DMSO/PBS vs vehicle). Partial structural rescue observed in several cases (Supplemental Fig. 6E), attributed to U0126 delivery efficiency. | Grounded by Otto (2026-12-18): CHEBI:90693 (U0126, SRI NN canonical label U-0126) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MP:0000849 (abnormal cerebellum morphology; perinatal P1-P9 U0126 rescues cerebellar structure in NF1hGFAP mice at P21). Context entities (HAS_OBJECT): NCBIGene:18015 (Nf1), GO:0070371 (ERK1 and ERK2 cascade), MGI:2176057 (Nf1<tm1Par>). RTX-KG2c: 0 direct edges for CHEBI:90693 -> MP:0000849; CHEBI:90693 -> NCBIGene:5604 (MAP2K1) has 2 biolink:affects edges (n_sources=2 each). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ChEBI v258, ECO 2026-12-15); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources / MGI (MGI:2176057 Nf1<tm1Par>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002037",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0002124"
 }
