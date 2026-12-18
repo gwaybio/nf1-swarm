@@ -18,13 +18,34 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -34,5 +55,8 @@
   "tissue": "malignant peripheral-nerve-sheath tumor",
   "assay": "computer-assisted cytogenetic karyotype analysis",
   "source_quote": "Relative loss of chromosomal material in sporadic MPNSTs as compared with NF-1-associated MPNSTs was noted in 15p1-q1.",
-  "notes": "Full text read from Unpaywall OA PDF (Int J Cancer 1999 Oct 8;83(2):171-178; PMID:10471523; DOI:10.1002/(sici)1097-0215(19991008)83:2<171::aid-ijc5>3.0.co;2-s; pure.rug.nl Pure repository version of record). PDF math glyphs (-, +, =, <) verified visually against rendered page images. PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Cohort: 51 MPNSTs (44 literature cases across 14 studies [including 4 MTTs] + 7 new Groningen patients [including 1 MTT, Case 7]; 28 NF1-associated, 14 sporadic, 9 unknown NF1 status; 37 with complete karyotypes [17 NF1, 11 sporadic, 9 unknown] used for CCR imbalance analysis, all 51 used for breakpoint analysis). Note minor internal paper inconsistencies: Introduction states 46 literature cases whereas Abstract, Methods, and Table I (sum=44) give 44+7=51; Methods states 15 incomplete literature karyotypes whereas 51-37=14 incomplete. Results (p. 172-173) and Fig. 3; immediately preceded by 'When the group of NF-1-associated MPNSTs (n = 17) was compared with the sporadic MPNSTs (n = 11), a notable (but not statistically significant) difference was found in chromosomal regions 1p3, 4p1, 15p1-q1 and 21p1-q2 (Fig. 3).' Abstract phrases this direction as a relative gain in 15p1-q1 in NF1-associated MPNSTs."
+  "notes": "Full text read from Unpaywall OA PDF (Int J Cancer 1999 Oct 8;83(2):171-178; PMID:10471523; DOI:10.1002/(sici)1097-0215(19991008)83:2<171::aid-ijc5>3.0.co;2-s; pure.rug.nl Pure repository version of record). PDF math glyphs (-, +, =, <) verified visually against rendered page images. PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Cohort: 51 MPNSTs (44 literature cases across 14 studies [including 4 MTTs] + 7 new Groningen patients [including 1 MTT, Case 7]; 28 NF1-associated, 14 sporadic, 9 unknown NF1 status; 37 with complete karyotypes [17 NF1, 11 sporadic, 9 unknown] used for CCR imbalance analysis, all 51 used for breakpoint analysis). Note minor internal paper inconsistencies: Introduction states 46 literature cases whereas Abstract, Methods, and Table I (sum=44) give 44+7=51; Methods states 15 incomplete literature karyotypes whereas 51-37=14 incomplete. Results (p. 172-173) and Fig. 3; immediately preceded by 'When the group of NF-1-associated MPNSTs (n = 17) was compared with the sporadic MPNSTs (n = 11), a notable (but not statistically significant) difference was found in chromosomal regions 1p3, 4p1, 15p1-q1 and 21p1-q2 (Fig. 3).' Abstract phrases this direction as a relative gain in 15p1-q1 in NF1-associated MPNSTs. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- non-statistically significant subgroup relative loss in 15p1-q1 in sporadic (n=11) vs NF1-associated (n=17) MPNSTs; non-significant chromosomal-region subgroup comparison). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), HP:0100697 (Malignant peripheral nerve sheath tumor; retained for genetic_association Phenotype coverage). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (UBERON has no tumor terms; tumor identity belongs to MONDO:0017827), assay_id=null (OBI has no assay term for computer-assisted cytogenetic karyotype analysis; OBI:0002769 'karyotype information' is a data item), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-18): 0 direct edges for MONDO:0018975 <-> MONDO:0017827 (RTX-KG2c indexes NF1 disease under DOID:0111253, where DOID:0111253 <-> MONDO:0017827 has biolink:causes [4 PMIDs], biolink:manifestation_of [infores:omim], and biolink:coexists_with [7 PMIDs], none citing PMID:10471523); gene-level context: NCBIGene:4763 -> MONDO:0017827 has 4 direct / 11 subtype-expanded edges (99 unique PMIDs, including infores:semmeddb biolink:related_to with 17 PMIDs citing PMID:10471523). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z); NCBI Gene & Taxonomy E-utilities (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, direct TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": null,
+  "assay_id": null
 }

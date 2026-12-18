@@ -18,13 +18,34 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -34,5 +55,8 @@
   "tissue": "malignant peripheral-nerve-sheath tumor",
   "assay": "computer-assisted cytogenetic karyotype analysis",
   "source_quote": "On 22q12.2 the NF-2 gene is located, and it is suggested that loss of 22 is associated with the development of a MPNST; but in our study no significant losses of chromosomal material involving 22 or 22q1 were found (Rey et al., 1993).",
-  "notes": "Full text read from Unpaywall OA PDF (Int J Cancer 1999 Oct 8;83(2):171-178; PMID:10471523; DOI:10.1002/(sici)1097-0215(19991008)83:2<171::aid-ijc5>3.0.co;2-s; pure.rug.nl Pure repository version of record). PDF math glyphs (-, +, =, <) verified visually against rendered page images. PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Cohort: 51 MPNSTs (44 literature cases across 14 studies [including 4 MTTs] + 7 new Groningen patients [including 1 MTT, Case 7]; 28 NF1-associated, 14 sporadic, 9 unknown NF1 status; 37 with complete karyotypes [17 NF1, 11 sporadic, 9 unknown] used for CCR imbalance analysis, all 51 used for breakpoint analysis). Note minor internal paper inconsistencies: Introduction states 46 literature cases whereas Abstract, Methods, and Table I (sum=44) give 44+7=51; Methods states 15 incomplete literature karyotypes whereas 51-37=14 incomplete. Discussion (p. 177), referencing Rey et al. (1993, PMID:8467471) across n=37 MPNSTs with complete karyotypes (Results p. 172 notes non-significant loss in 22q1)."
+  "notes": "Full text read from Unpaywall OA PDF (Int J Cancer 1999 Oct 8;83(2):171-178; PMID:10471523; DOI:10.1002/(sici)1097-0215(19991008)83:2<171::aid-ijc5>3.0.co;2-s; pure.rug.nl Pure repository version of record). PDF math glyphs (-, +, =, <) verified visually against rendered page images. PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Cohort: 51 MPNSTs (44 literature cases across 14 studies [including 4 MTTs] + 7 new Groningen patients [including 1 MTT, Case 7]; 28 NF1-associated, 14 sporadic, 9 unknown NF1 status; 37 with complete karyotypes [17 NF1, 11 sporadic, 9 unknown] used for CCR imbalance analysis, all 51 used for breakpoint analysis). Note minor internal paper inconsistencies: Introduction states 46 literature cases whereas Abstract, Methods, and Table I (sum=44) give 44+7=51; Methods states 15 incomplete literature karyotypes whereas 51-37=14 incomplete. Discussion (p. 177), referencing Rey et al. (1993, PMID:8467471) across n=37 MPNSTs with complete karyotypes (Results p. 172 notes non-significant loss in 22q1). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- null cytogenetic statistical finding of no significant chromosomal material losses involving chromosome 22 or 22q1 (encompassing NF2 at 22q12.2) across 37 MPNSTs; kept claim-only rather than negative NCBIGene:4771 GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 because cytogenetic 22/22q1 loss does not assay focal NF2 mutations). Entities (HAS_OBJECT): NCBIGene:4771 (NF2, HGNC:7773), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor; retained for genetic_association Phenotype coverage). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (UBERON has no tumor terms; tumor identity belongs to MONDO:0017827), assay_id=null (OBI has no assay term for computer-assisted cytogenetic karyotype analysis; OBI:0002769 'karyotype information' is a data item), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-18): NCBIGene:4771 -> MONDO:0017827 has 1 direct / 3 subtype-expanded edges (45 unique PMIDs: biolink:gene_associated_with_condition [infores:diseases 20 PMIDs; PMID:10471523 not cited]); NCBIGene:4771 -> HP:0100697 (resolved to MONDO:0002675) has 1 edge (infores:diseases 20 PMIDs); gene-level NF1 context NCBIGene:4763 -> MONDO:0017827 includes infores:semmeddb biolink:related_to citing PMID:10471523. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z); NCBI Gene & Taxonomy E-utilities (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, direct TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": null,
+  "assay_id": null
 }
