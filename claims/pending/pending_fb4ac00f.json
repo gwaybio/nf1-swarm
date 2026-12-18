@@ -8,17 +8,49 @@
   "source_date": "2013-11-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16412",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib (PD0325901)",
+    "subject_id": "CHEBI:88249",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +66,10 @@
   "genotype": "Nf1+/-",
   "assay": "Western blot for phosphorylated-Erk and total Erk",
   "source_quote": "D: Erk activity in LPS-elicited peritoneal macrophages isolated from WT and Nf1+/− mice administered daily 5 mg PD0325901/kg or placebo. Western blot analyses for Erk phosphorylation and total Erk are shown.",
-  "notes": "Full text parsed from PMC3873499 HTML (Am J Pathol 2014 Jan;184(1):79-85; Epub 2013-11-07; NCBI PMC XML restricted by publisher; Europe PMC XML unavailable; figure panels gr1-gr4 inspected visually). source_date='2013-11-07' and source_year=2013 follow DESIGN.md A3 (electronic pub date used because PubMed print PubDate '2014 Jan' lacks a day). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:24211110. Results section 1 (referencing Fig. 1D) and Fig. 1D caption/panel. Visual blot and densitometry bar chart show elevated pErk1/2 in LPS-elicited Nf1+/- peritoneal macrophages with placebo (~0.28 relative density) vs minimal signal in WT (~0.015), reduced to near-zero (~0.01) by 5 mg/kg/day PD0325901 (single experiment representative of 3 total experiments; no p-value reported on Fig. 1D)."
+  "notes": "Full text parsed from PMC3873499 HTML (Am J Pathol 2014 Jan;184(1):79-85; Epub 2013-11-07; NCBI PMC XML restricted by publisher; Europe PMC XML unavailable; figure panels gr1-gr4 inspected visually). source_date='2013-11-07' and source_year=2013 follow DESIGN.md A3 (electronic pub date used because PubMed print PubDate '2014 Jan' lacks a day). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:24211110. Results section 1 (referencing Fig. 1D) and Fig. 1D caption/panel. Visual blot and densitometry bar chart show elevated pErk1/2 in LPS-elicited Nf1+/- peritoneal macrophages with placebo (~0.28 relative density) vs minimal signal in WT (~0.015), reduced to near-zero (~0.01) by 5 mg/kg/day PD0325901 (single experiment representative of 3 total experiments; no p-value reported on Fig. 1D). | Grounded by Otto (2026-12-17): CHEBI:88249 (mirdametinib / PD0325901, Drug, HAS_SUBJECT) INHIBITS [biolink:affects + causes/activity/decreased qualifiers] GO:0070371 (ERK1 and ERK2 cascade, Pathway, HAS_OBJECT), matching C0275/C0413 (daily oral PD0325901 inhibits Erk1/2 phosphorylation in LPS-elicited Nf1+/- peritoneal macrophages; domain/range Drug -> Pathway verified against edge_constraints.yaml v2.2; bel_notation left null). Additional entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1), CHEBI:16412 (lipopolysaccharide per EBI OLS4 ChEBI). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000861 (elicited macrophage; matches 'LPS-elicited peritoneal macrophages' better than CL:0000581 which specifies non-inflammatory resident macrophages; peritoneal site captured by tissue_id=UBERON:0002358), tissue_id=UBERON:0002358 (peritoneum), genotype_id=MGI:1857478 (Nf1<tm1Tyj>), assay_id=OBI:0000854 (western blot assay); ECO:0000179 verified. RTX-KG2c check: 0 direct edges for CHEBI:88249 -> GO:0070371 (upstream MEK1/2 target edges exist: CHEBI:88249 -> NCBIGene:5604 MAP2K1 has 4 edges [2 biolink:affects n_sources=2 PMID:26267534/PMID:26582713, 2 biolink:physically_interacts_with]; CHEBI:88249 -> NCBIGene:5605 MAP2K2 has 2 biolink:affects edges [n_sources=2 PMID:23398453]; PMID:24211110 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, ChEBI v258, UBERON & ECO loaded 2026-12-16); UniProtKB REST API (Swiss-Prot), NCBI Taxonomy, Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>), scripts/identifier_lookups.py, RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000861",
+  "tissue_id": "UBERON:0002358",
+  "genotype_id": "MGI:1857478",
+  "assay_id": "OBI:0000854"
 }
