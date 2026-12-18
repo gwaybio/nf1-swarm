@@ -252,9 +252,9 @@ Steps:
    `scripts/new_worktree.sh rey {rey_branch} i{issue_num} --base origin/main`
    Work strictly inside `{rey_wt}`. NEVER touch `{REPO}`.
 2. Review each claim strictly against its verbatim `source_quote` and schema rules. Use the repo's official curation helpers (`accept_claim` / `reject_claim`, dates from `date +%F`).
-3. Validate ALL of:
-   - `uv run pytest tests/code scientific-governance -q`
+3. Validate ALL of (do NOT run `pytest` for claim-only curation commits — CI runs the full test suite on `main`):
    - `uv run python scientific-governance/claim-validation-harness/claim_validator.py`
+   - `uv run python scientific-governance/claim-validation-harness/check_cited_pmids.py`
    - `uv run python scripts/check_claim_folders.py`
    All must PASS with 0 failures before pushing.
 4. Commit in `{rey_wt}` (`curation(rey): curate {len(primary_ids)} claims from PMID {pmid} (issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`).
