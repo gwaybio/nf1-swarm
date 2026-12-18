@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9NZQ7",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +52,7 @@
   "assay": "immunohistochemistry on tissue microarray",
   "claim_text": "Across 38 primary, 10 recurrent, and 5 metastatic human MPNST specimens evaluated by immunohistochemistry, PD-L1 expression does not differ significantly among primary (18%), recurrent (20%), and metastatic (0%) tumors.",
   "source_quote": "To characterize the tumor immune microenvironment as a MPNST progresses from primary to metastatic tumor, we examined PD-L1 expression and the presence of CD8 immune infiltrates in 38 primary MPNST samples, 10 recurrent MPNST samples, and 5 metastatic MPNST samples. There was no significant difference in PD-L1 expression between primary (18%), recurrent (20%), or metastatic (0%) samples (Table 2).",
-  "notes": "Full text read from PMC5325443 XML. PubMed XML erratum check: no ErratumIn on PMID:27588404. Results & Table 2: at 1% threshold, primary 7/38 vs recurrent 2/10 (p=0.909) and metastatic 0/5 (p=0.294); at 5% threshold, primary 5/38 vs recurrent 2/10 (p=0.585) and metastatic 0/5 (p=0.388). Strength 2 for small recurrent (n=10) and metastatic (n=5) subgroups."
+  "notes": "Full text read from PMC5325443 XML. PubMed XML erratum check: no ErratumIn on PMID:27588404. Results & Table 2: at 1% threshold, primary 7/38 vs recurrent 2/10 (p=0.909) and metastatic 0/5 (p=0.294); at 5% threshold, primary 5/38 vs recurrent 2/10 (p=0.585) and metastatic 0/5 (p=0.388). Strength 2 for small recurrent (n=10) and metastatic (n=5) subgroups. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- null statistical comparison of PD-L1 IHC expression across primary [18%], recurrent [20%], and metastatic [0%] MPNST specimens). Entities (HAS_OBJECT): UniProtKB:Q9NZQ7 (PD1L1_HUMAN / CD274 / PD-L1; NCBIGene:29126, HGNC:17635), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id unset (tumor identity belongs to MONDO:0017827), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000180 verified. RTX-KG2c check: NCBIGene:29126 / UniProtKB:Q9NZQ7 <-> MONDO:0017827 has 1 biolink:gene_associated_with_condition edge (2 sources, 20 PMIDs, includes PMID:27588404). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0); local bmt v1.5.0 (Biolink v4.4.4); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot; rest.hgnc.org timed out, HGNC IDs cross-verified via UniProtKB cross-references & SRI Node Normalizer); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }
