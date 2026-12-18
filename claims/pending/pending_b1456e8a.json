@@ -8,17 +8,49 @@
   "source_date": "2016-04-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:326708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4613",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "neuroblastoma",
+    "object_id": "MONDO:0005072"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +65,7 @@
   "genotype": "nf1a-/-;nf1b+/+;dbh:EGFP;dbh:EGFP-MYCN",
   "assay": "7-day in vivo drug treatment and normalized GFP+ tumor area imaging",
   "source_quote": "For these experiments, we used the FDA-approved MEK inhibitor trametinib to treat primary neuroblastoma tumors that were growing in 3-week-old nf1a-/-;nf1b+/+;MYCN; EGFP fish (Figure 8). After 1 week of treatment with trametinib, we observed that the drug significantly reduced the rate of tumor growth, but did not by itself cause shrinkage of the tumor (Figure 8A).",
-  "notes": "Full text read from PMC4900799 XML (eLife 2016;5:e14713; epub 2016-04-27; PMID:27130733; DOI:10.7554/eLife.14713) with figure values verified directly from PMC4900799 figure JPEGs. PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results section 7 and Fig. 8A, C (20 nM and 40 nM trametinib ***P<0.001 vs DMSO vehicle by Mann-Whitney test; 10 nM ns)."
+  "notes": "Full text read from PMC4900799 XML (eLife 2016;5:e14713; epub 2016-04-27; PMID:27130733; DOI:10.7554/eLife.14713) with figure values verified directly from PMC4900799 figure JPEGs. PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results section 7 and Fig. 8A, C (20 nM and 40 nM trametinib ***P<0.001 vs DMSO vehicle by Mann-Whitney test; 10 nM ns). | Grounded by Otto (2026-12-17): triple CHEBI:75998 (trametinib) -[BENEFICIAL_IN_MODELS_OF / biolink:beneficial_in_models_for]-> MONDO:0005072 (neuroblastoma) -- single-agent trametinib (20/40 nM, 7 d) significantly slows growth of nf1a-/-; MYCN zebrafish neuroblastoma (P<0.001 vs DMSO, without regression). Additional HAS_OBJECT: NCBIGene:326708 (nf1a), NCBIGene:4613 (human MYCN). Context: organism_id=NCBITaxon:7955, tissue_id=UBERON:0006856 (interrenal gland), assay_id null (composite in vivo drug treatment + imaging), genotype_id null (zebrafish; MGI only), ECO:0000179 verified. RTX-KG2c check: CHEBI:75998 -> MONDO:0005072 has 0 direct edges (CHEBI:75991 -> NCBIGene:5604 MAP2K1 has 4 biolink:affects edges). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, MONDO 2026-12-01, GO 2026-07-26, ZP 2026-11-10, UPHENO 2026-10-19); NCBI Gene & NCBI Taxonomy E-utilities (NCBITaxon:7955); UniProtKB REST API (Swiss-Prot P21359); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:7955",
+  "tissue_id": "UBERON:0006856"
 }

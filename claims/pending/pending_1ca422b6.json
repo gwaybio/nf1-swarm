@@ -8,17 +8,39 @@
   "source_date": "2016-04-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:326708",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "ZP:0020234",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "nf1a (Danio rerio)",
+    "subject_id": "NCBIGene:326708",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "cell superior cervical ganglion increased amount, abnormal",
+    "object_id": "ZP:0020234"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +56,9 @@
   "genotype": "nf1a-/-;nf1b+/+;dbh:EGFP",
   "assay": "fluorescence microscopy quantification of GFP+ cells in the superior cervical ganglia at 6 dpf",
   "source_quote": "Homozygous loss of nf1a led to the same level of increase in SCG neuronal cell number as homozygous loss of nf1a plus nf1b, while the loss of nf1b had little effect on SCG cell numbers (Figure 1B and G), which is consistent with the fact that nf1a is expressed at a much higher level than nf1b in sympathetic neurons as well as the whole embryo during the first week of zebrafish embryonic development (Figure 1F).",
-  "notes": "Full text read from PMC4900799 XML (eLife 2016;5:e14713; epub 2016-04-27; PMID:27130733; DOI:10.7554/eLife.14713) with figure values verified directly from PMC4900799 figure JPEGs. PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results section 1 and Fig. 1G (nf1a-/-;nf1b+/+;GFP n=13 vs nf1a+/+;nf1b+/+;GFP n=9, ***P<0.001; nf1a+/-;nf1b+/+;GFP n=15 ns vs WT). Split by genotype per DESIGN.md A5."
+  "notes": "Full text read from PMC4900799 XML (eLife 2016;5:e14713; epub 2016-04-27; PMID:27130733; DOI:10.7554/eLife.14713) with figure values verified directly from PMC4900799 figure JPEGs. PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results section 1 and Fig. 1G (nf1a-/-;nf1b+/+;GFP n=13 vs nf1a+/+;nf1b+/+;GFP n=9, ***P<0.001; nf1a+/-;nf1b+/+;GFP n=15 ns vs WT). Split by genotype per DESIGN.md A5. | Grounded by Otto (2026-12-17): triple NCBIGene:326708 (nf1a, Danio rerio) -[GENE_ASSOCIATED_WITH_CONDITION / biolink:gene_associated_with_condition]-> ZP:0020234 (cell superior cervical ganglion increased amount, abnormal) for single-gene nf1a-/-; nf1b+/+ SCG overgrowth. Context: organism_id=NCBITaxon:7955, cell_type_id=CL:0011103 (sympathetic neuron), tissue_id=UBERON:0001989 (superior cervical ganglion), assay_id=OBI:0003855 (fluorescence microscopy assay), genotype_id null (zebrafish; MGI only), ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:326708. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, MONDO 2026-12-01, GO 2026-07-26, ZP 2026-11-10, UPHENO 2026-10-19); NCBI Gene & NCBI Taxonomy E-utilities (NCBITaxon:7955); UniProtKB REST API (Swiss-Prot P21359); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:7955",
+  "cell_type_id": "CL:0011103",
+  "tissue_id": "UBERON:0001989",
+  "assay_id": "OBI:0003855"
 }

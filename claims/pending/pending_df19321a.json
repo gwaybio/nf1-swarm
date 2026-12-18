@@ -8,7 +8,43 @@
   "source_date": "2016-04-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:326708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4613",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:399480",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:360144",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +55,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +74,8 @@
   "genotype": "nf1a-/-;nf1b+/+;dbh:EGFP-MYCN;dbh:EGFP",
   "assay": "phospho-ERK1/2 (Thr202/Tyr204) DAB immunohistochemistry and ImageJ area quantification",
   "source_quote": "By immunohistochemistry and measurement of the area of the diaminobenzidine-peroxidase (DAB)-stained tumor cells, we detected high levels of pERK, pAKT and pS6 in neuroblastomas from 6-week-old fish (Figure 6A,D,G and J), indicating activation of RAS effector pathways in the proliferating neuroblasts of wild-type nf1a+/+; nf1b+/+;MYCN fish that were blocked from terminal differentiation by overexpression of MYCN. In this context, it is not surprising that we observed much higher levels of activation of these effector pathways in neuroblastomas arising in nf1a-deficient fish, determined by significant increases of positive DAB-stained tumor areas (Figure 6 B,C,E,F,H,I and J).",
-  "notes": "Full text read from PMC4900799 XML (eLife 2016;5:e14713; epub 2016-04-27; PMID:27130733; DOI:10.7554/eLife.14713) with figure values verified directly from PMC4900799 figure JPEGs. PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results section 5 and Fig. 6A-C, J (**P<0.01 for nf1a-/- vs nf1a+/+ by two-tailed unpaired t-test; nf1a+/- median intermediate without significance bracket shown in Fig. 6J). Split by effector pathway."
+  "notes": "Full text read from PMC4900799 XML (eLife 2016;5:e14713; epub 2016-04-27; PMID:27130733; DOI:10.7554/eLife.14713) with figure values verified directly from PMC4900799 figure JPEGs. PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results section 5 and Fig. 6A-C, J (**P<0.01 for nf1a-/- vs nf1a+/+ by two-tailed unpaired t-test; nf1a+/- median intermediate without significance bracket shown in Fig. 6J). Split by effector pathway. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- compound nf1a-/-; MYCN tumor-area pERK1/2 IHC elevation; requires MYCN context as nf1a-/- IRG alone lacks pERK elevation in pending_6dae30cb). Entities (HAS_OBJECT): NCBIGene:326708 (nf1a), NCBIGene:4613 (human MYCN), NCBIGene:399480 (mapk3), NCBIGene:360144 (mapk1), MONDO:0005072 (neuroblastoma), GO:0070371 (ERK1 and ERK2 cascade), GO:0007265 (Ras protein signal transduction). Context: organism_id=NCBITaxon:7955, tissue_id=UBERON:0006856 (interrenal gland), assay_id=OBI:0001986 (immunohistochemistry), genotype_id null (zebrafish; MGI only), ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:326708; UniProtKB:P21359/NCBIGene:4763 <-> GO:0007265 has 2 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, MONDO 2026-12-01, GO 2026-07-26, ZP 2026-11-10, UPHENO 2026-10-19); NCBI Gene & NCBI Taxonomy E-utilities (NCBITaxon:7955); UniProtKB REST API (Swiss-Prot P21359); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:7955",
+  "tissue_id": "UBERON:0006856",
+  "assay_id": "OBI:0001986"
 }

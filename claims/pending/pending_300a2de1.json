@@ -8,7 +8,38 @@
   "source_date": "2016-04-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:326708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4613",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "ZP:0022877",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -37,5 +73,8 @@
   },
   "assay": "primary mosaic co-injection fluorescence tumor assay at 7 weeks of age",
   "source_quote": "As shown in Figure 7B, D and F, only 2 of 58 neuroblastoma tumors in fish coinjected with the functionally active wt-GRD domain and the mCherry transgene exhibited mCherry fluorescence at 7 weeks of age (3.5%, Figure 7B). By contrast, coinjection of the mut-GRD domain and the mCherry transgene into nf1a-/-;nf1b+/+;MYCN;EGFP fish yielded strong mCherry fluorescence in 5 of 25 tumors that developed by 7 weeks of age (20.0%; p=0.0237; Figure 7B, D, and F).",
-  "notes": "Full text read from PMC4900799 XML (eLife 2016;5:e14713; epub 2016-04-27; PMID:27130733; DOI:10.7554/eLife.14713) with figure values verified directly from PMC4900799 figure JPEGs. PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results section 6, Fig. 7B-F, and Fig. 7—figure supplement 1 (Fisher's exact test P=0.0237 comparing dbh:wt-GRD + dbh:mCherry vs dbh:mut-GRD [R1276P] + dbh:mCherry; construct omitted because claim compares both constructs)."
+  "notes": "Full text read from PMC4900799 XML (eLife 2016;5:e14713; epub 2016-04-27; PMID:27130733; DOI:10.7554/eLife.14713) with figure values verified directly from PMC4900799 figure JPEGs. PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results section 6, Fig. 7B-F, and Fig. 7\u2014figure supplement 1 (Fisher's exact test P=0.0237 comparing dbh:wt-GRD + dbh:mCherry vs dbh:mut-GRD [R1276P] + dbh:mCherry; construct omitted because claim compares both constructs). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- mosaic rescue comparison between wt-GRD and GAP-inactive R1276P mut-GRD in nf1a-/-; MYCN fish). Entities (HAS_OBJECT): NCBIGene:4763 (human NF1), UniProtKB:P21359 (human neurofibromin), NCBIGene:326708 (nf1a), NCBIGene:4613 (human MYCN), MONDO:0005072 (neuroblastoma), ZP:0022877 (neuroblastoma interrenal gland increased occurrence, abnormal). Variant R1276P left unnormalized (scripts/variant_normalizer.py exit 1: reference_sequence='not stated' and protein-level p. substitution). Context: organism_id=NCBITaxon:7955, tissue_id=UBERON:0006856 (interrenal gland), assay_id=OBI:0003855 (fluorescence microscopy assay), genotype_id null (zebrafish; MGI only), ECO:0000179 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0005072 has 2 edges (PMID:27130733 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, MONDO 2026-12-01, GO 2026-07-26, ZP 2026-11-10, UPHENO 2026-10-19); NCBI Gene & NCBI Taxonomy E-utilities (NCBITaxon:7955); UniProtKB REST API (Swiss-Prot P21359); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:7955",
+  "tissue_id": "UBERON:0006856",
+  "assay_id": "OBI:0003855"
 }

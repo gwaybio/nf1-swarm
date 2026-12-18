@@ -8,7 +8,33 @@
   "source_date": "2016-04-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:564518",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:326708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4613",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "ZP:0022877",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,8 @@
   "tissue": "interrenal gland",
   "assay": "biweekly live fluorescence screening for PSNS tumors over 20 weeks",
   "source_quote": "Three genotypes that retained two copies of functional nf1a were associated with similar tumor onsets, as shown in blue in Figure 2C, with a neuroblastoma penetrance of ~5.5%, suggesting that loss of nf1b has much less impact than nf1a on the pathogenesis of neuroblastoma in the PSNS.",
-  "notes": "Full text read from PMC4900799 XML (eLife 2016;5:e14713; epub 2016-04-27; PMID:27130733; DOI:10.7554/eLife.14713) with figure values verified directly from PMC4900799 figure JPEGs. PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results section 2 and Fig. 2C. Genotype omitted because claim summarizes the three nf1a+/+ genotypes plotted in blue in Fig. 2C: nf1a+/+;nf1b+/+;MYCN (n=14, 1/14 [7.1%] over 20 weeks), nf1a+/+;nf1b+/-;MYCN (n=29), and nf1a+/+;nf1b-/-;MYCN (n=18)."
+  "notes": "Full text read from PMC4900799 XML (eLife 2016;5:e14713; epub 2016-04-27; PMID:27130733; DOI:10.7554/eLife.14713) with figure values verified directly from PMC4900799 figure JPEGs. PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results section 2 and Fig. 2C. Genotype omitted because claim summarizes the three nf1a+/+ genotypes plotted in blue in Fig. 2C: nf1a+/+;nf1b+/+;MYCN (n=14, 1/14 [7.1%] over 20 weeks), nf1a+/+;nf1b+/-;MYCN (n=29), and nf1a+/+;nf1b-/-;MYCN (n=18). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-gene baseline comparison: nf1b loss with intact nf1a+/+ yields ~5.5% neuroblastoma onset in MYCN fish, similar to WT nf1). Entities (HAS_OBJECT): NCBIGene:564518 (nf1b), NCBIGene:326708 (nf1a), NCBIGene:4613 (human MYCN), MONDO:0005072 (neuroblastoma), ZP:0022877 (neuroblastoma interrenal gland increased occurrence, abnormal). Context: organism_id=NCBITaxon:7955, tissue_id=UBERON:0006856 (interrenal gland), assay_id=OBI:0003855 (fluorescence microscopy assay), ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:564518 -> MONDO:0005072. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, MONDO 2026-12-01, GO 2026-07-26, ZP 2026-11-10, UPHENO 2026-10-19); NCBI Gene & NCBI Taxonomy E-utilities (NCBITaxon:7955); UniProtKB REST API (Swiss-Prot P21359); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:7955",
+  "tissue_id": "UBERON:0006856",
+  "assay_id": "OBI:0003855"
 }
