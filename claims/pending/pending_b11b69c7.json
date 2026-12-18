@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4154",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9NR56",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000381",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,8 @@
   "cell_line": "CA77",
   "construct": "HMT-NF1 863/499 minigene reporter with human MBNL1 expression plasmid",
   "assay": "semi-quantitative RT-PCR",
-  "notes": "Full text read from PMC3558374 XML and figure images (BMC Mol Biol 2012;13:35; epub/PubDate 2012-12-10; PMID:23227900; DOI:10.1186/1471-2199-13-35). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Results ('Over-expression of MBNL family members in CA77 cells promotes NF1 exon 23a inclusion') and Figure 2A-B (0.5 ug HMT-NF1 863/499 human NF1 minigene reporter + 2 ug human MBNL1 expression plasmid in rat CA77 cells; bar graph reports average exon 23a inclusion 37% in lane 1 control vs 70% in lane 2 MBNL1, n = 3; anti-Xpress Western blot confirms MBNL1 expression with anti-U1 70K loading control). Split by MBNL family member (MBNL1, MBNL2, MBNL3) per DESIGN.md A5. Negative controls (Y-box protein and hnRNP L plasmids reported to have no effect) are '(data not shown)' and omitted."
+  "notes": "Full text read from PMC3558374 XML and figure images (BMC Mol Biol 2012;13:35; epub/PubDate 2012-12-10; PMID:23227900; DOI:10.1186/1471-2199-13-35). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Results ('Over-expression of MBNL family members in CA77 cells promotes NF1 exon 23a inclusion') and Figure 2A-B (0.5 ug HMT-NF1 863/499 human NF1 minigene reporter + 2 ug human MBNL1 expression plasmid in rat CA77 cells; bar graph reports average exon 23a inclusion 37% in lane 1 control vs 70% in lane 2 MBNL1, n = 3; anti-Xpress Western blot confirms MBNL1 expression with anti-U1 70K loading control). Split by MBNL family member (MBNL1, MBNL2, MBNL3) per DESIGN.md A5. Negative controls (Y-box protein and hnRNP L plasmids reported to have no effect) are '(data not shown)' and omitted. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- quantitative HMT-NF1 863/499 minigene exon 23a inclusion change [37% to 70%] upon human MBNL1 overexpression in rat CA77 cells; edge_constraints.yaml v2.2 ACTIVATES encodes protein/pathway activity increase rather than target-specific pre-mRNA exon inclusion). Entities (HAS_OBJECT): NCBIGene:4154 / UniProtKB:Q9NR56 (human MBNL1, HGNC:6923), NCBIGene:4763 (human NF1 minigene, HGNC:7765), GO:0000381 (regulation of alternative mRNA splicing, via spliceosome), CVCL_8177 (CA-77). Context: organism_id=NCBITaxon:10116 (Rattus norvegicus), cell_line_id=CVCL_8177 (CA-77), assay_id=OBI:0001170 (reverse transcription polymerase chain reaction assay), ECO:0000178 verified. RTX-KG2c check: 0 edges for NCBIGene:4154 <-> NCBIGene:4763 or UniProtKB:Q9NR56 <-> UniProtKB:P21359; NCBIGene:4154 <-> GO:0000381 has 2 biolink:related_to edges (infores:ensembl-gene, infores:rtx-kg2); PMID:23227900 not cited. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3, TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z); UniProtKB REST API (Swiss-Prot); Cellosaurus API v57.0 (updated 2026-10-22); NCBI Taxonomy E-utilities (scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10116",
+  "cell_line_id": "CVCL_8177",
+  "assay_id": "OBI:0001170"
 }
