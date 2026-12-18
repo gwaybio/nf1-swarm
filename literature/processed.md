@@ -1029,3 +1029,4 @@
 | Blanchard et al. (2016) Eur J Paediatr Neurol | 26774135 | 7 | 2026-12-18 | e34c373c, 4be05179, e7ad80e4, 23f89638, a534faa3, e237ff4a, 82895f24 |
 | Vizcaíno et al. 2015 (Hum Pathol) | 26190195 | 11 | 2026-12-18 | 9d710a69, 3c638212, 1435ca00, 4707a1cb, a5f836d3, 4b3f875e, e8162e61, 178997c1, bec2c247, 764cb01c, 779a1463 |
 | Rutledge et al. (2013) Clin Cancer Res | 23864165 | 5 | 2026-12-18 | 8aa540c7, 78791cc5, 69a0c6fb, 933f3292, c5154bbc |
+| Hennig et al. (2016) Cell Commun Signal | 26861207 | 12 | 2026-12-18 | 2fac0261, a4ac2410, b93919ca, 8832cecd, de50ba9c, bb0e2739, 4860684d, a83509f0, 81c1d967, ec4d059d, 8725ce44, bd55d00d |
