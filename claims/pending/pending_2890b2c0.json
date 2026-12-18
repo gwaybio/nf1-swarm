@@ -9,7 +9,33 @@
   "source_date": "2010-01-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C40557",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004597",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0340539",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,8 @@
   "tissue": "inferior lobe of the left lung",
   "assay": "CT",
   "source_quote": "CT revealed an infarction of the inferior lobe of the left lung, which was derived from tumor emboli.",
-  "notes": "Case Presentation para 1 (p. 2); CT performed at May 2007 admission for cardiac metastasis. Full text read from PMC2881068 XML (Diagn Pathol 2010 Jan 9;5:2; PMID:20205747; DOI:10.1186/1746-1596-5-2). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n=1; strength 2)."
+  "notes": "Case Presentation para 1 (p. 2); CT performed at May 2007 admission for cardiac metastasis. Full text read from PMC2881068 XML (Diagn Pathol 2010 Jan 9;5:2; PMID:20205747; DOI:10.1186/1746-1596-5-2). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n=1; strength 2). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- single-patient n=1 CT diagnostic finding of left lower lobe pulmonary infarction secondary to MPNST tumor emboli; no Biolink predicate fits embolic complication of metastatic MPNST). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0017827 (malignant peripheral nerve sheath tumor, Disease), NCIT:C40557 (Metastatic Disease, Phenotype), MONDO:0004597 (pulmonary embolism and infarction, Disease; synonyms 'pulmonary infarction', 'lung infarction'), UMLS:C0340539 (Pulmonary tumor embolism, Disease; UMLS fallback absent from MONDO). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0008953 (lower lobe of left lung; exact UBERON synonym 'inferior lobe of left lung'), assay_id=OBI:0002986 (computed tomography imaging assay), ECO:0000180 verified. RTX-KG2c check: MONDO:0017827 -> MONDO:0004597/UMLS:C0340539/NCIT:C40557 each have 0 edges (PMID:20205747 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, UBERON & ECO); NCBI Taxonomy & OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0008953",
+  "assay_id": "OBI:0002986"
 }

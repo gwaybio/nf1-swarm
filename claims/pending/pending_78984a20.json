@@ -9,7 +9,38 @@
   "source_date": "2010-01-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021209",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002094",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001962",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001640",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001370",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +68,7 @@
   "tissue": "heart",
   "assay": "echocardiography and magnetic resonance imaging",
   "source_quote": "In May 2007, he was admitted to our institution with sudden dyspnea and palpitations. Echocardiography revealed an enlarged heart and cardiac effusion, which did not suggest cardiac tamponade. Magnetic resonance imaging showed the presence of a large tumor (9 cm) in the inferior-posterior wall of the heart (Figure 3).",
-  "notes": "Case Presentation para 1 (p. 2) and Figure 3 caption (MRI cross-sectional sizes: frontal 7.5 cm, horizontal 9 cm, sagittal 6.5 cm). Full text read from PMC2881068 XML (Diagn Pathol 2010 Jan 9;5:2; PMID:20205747; DOI:10.1186/1746-1596-5-2). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n=1; strength 2)."
+  "notes": "Case Presentation para 1 (p. 2) and Figure 3 caption (MRI cross-sectional sizes: frontal 7.5 cm, horizontal 9 cm, sagittal 6.5 cm). Full text read from PMC2881068 XML (Diagn Pathol 2010 Jan 9;5:2; PMID:20205747; DOI:10.1186/1746-1596-5-2). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n=1; strength 2). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- single-patient n=1 multi-symptom acute presentation [dyspnea, palpitations] with echocardiography and MRI findings [cardiomegaly, non-tamponade pericardial effusion, 9 cm inferior-posterior cardiac tumor]; multi-phenotype clinical presentation stays claim-only). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0021209 (heart neoplasm, Disease), HP:0002094 (Dyspnea, Phenotype), HP:0001962 (Palpitations, Phenotype), HP:0001640 (Cardiomegaly, Phenotype; exact synonym 'Enlarged heart'), MONDO:0001370 (pericardial effusion, Disease; canonical SRI NN CURIE for HP:0001698, confirmed as pericardial effusion in Discussion). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000948 (heart), assay_id omitted (composite echocardiography [no OBI term] and MRI [OBI:0002985]), ECO:0000180 verified. RTX-KG2c check: MONDO:0018975 -> MONDO:0021209/HP:0002094/HP:0001962/HP:0001640/MONDO:0001370 each have 0 direct edges (OMIM:162200 -> MONDO:0021209 has 1 biolink:related_to edge, 0 PMIDs; PMID:20205747 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, UBERON & ECO); NCBI Taxonomy & OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000948"
 }

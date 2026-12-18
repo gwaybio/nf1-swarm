@@ -9,7 +9,33 @@
   "source_date": "2010-01-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UMLS:C0027758",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0004952",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0685110",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0153676",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +62,6 @@
   "organism": "human",
   "assay": "hematoxylin and eosin staining and S-100 immunohistochemistry",
   "source_quote": "Hematoxylin and eosin and S-100 staining of the tumors of the thigh treated surgically in 1990 (A, B), recurrent tumor operated in 1995 (C, D) and metastatic tumor in heart (E, F) and lung (G, H) at autopsy in 2007. A, C, E, G: Hematoxylin and eosin staining; B, D, F, H: S-100 immunohistochemistry. Histological factors such as cellularity, degree of nuclear atypia, mitotic counts, and S-100 immunoreactivity were similar among the specimens.",
-  "notes": "Figure 2 legend (p. 3); 3 adjacent sentences (444 chars). Multiple tissues examined (thigh, heart, lung); tissue omitted per single-value context rule. Full text read from PMC2881068 XML (Diagn Pathol 2010 Jan 9;5:2; PMID:20205747; DOI:10.1186/1746-1596-5-2). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n=1; strength 2)."
+  "notes": "Figure 2 legend (p. 3); 3 adjacent sentences (444 chars). Multiple tissues examined (thigh, heart, lung); tissue omitted per single-value context rule. Full text read from PMC2881068 XML (Diagn Pathol 2010 Jan 9;5:2; PMID:20205747; DOI:10.1186/1746-1596-5-2). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n=1; strength 2). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- single-patient n=1 comparative histopathology and S-100 immunohistochemistry across 1990 thigh MPNST, 1995 recurrence, and 2007 autopsy cardiac and pulmonary metastases; no Biolink predicate models longitudinal IHC/histological similarity). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor, Disease), UMLS:C0027758 (S100 Proteins, Protein; canonical SRI NN CURIE for S-100 protein family recognized by polyclonal S-100 IHC without paralog specification, matching C12256), EFO:0004952 (disease recurrence, Phenotype), UMLS:C0685110 (Metastatic malignant neoplasm to heart, Disease), UMLS:C0153676 (Secondary malignant neoplasm of lung, Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue omitted per single-value rule, assay_id omitted (composite H&E histopathology OBI:0002564/OBI:0600020 + S-100 IHC OBI:0001986), ECO:0000180 verified. RTX-KG2c check: MONDO:0017827 -> UMLS:C0027758 has 0 edges (PMID:20205747 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, UBERON & ECO); NCBI Taxonomy & OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }
