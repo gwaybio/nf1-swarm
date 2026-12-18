@@ -17,7 +17,23 @@
   "source_quote": "Most of the splicing defects are due to mutations in the consensus sequences, preferentially at canonical conserved GT/AG (9/20, 45%), confirming a predominance of mutations in the donor site rather than in the acceptor site (7:2, donor/acceptor).",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008380",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,10 +43,17 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "tissue": "peripheral blood",
   "assay": "RNA-based cDNA-PCR, DHPLC, and genomic DNA sequencing",
-  "notes": "Full text read from PMC3128626 HTML (J Mol Diagn 2011 Mar;13(2):113-122; DOI:10.1016/j.jmoldx.2010.09.002; PMC XML is publisher-restricted stub). PubMed XML erratum check on 2026-12-17: no ErratumIn or CommentsCorrections on PMID:21354044. Discussion."
+  "notes": "Full text read from PMC3128626 HTML (J Mol Diagn 2011 Mar;13(2):113-122; DOI:10.1016/j.jmoldx.2010.09.002; PMC XML is publisher-restricted stub). PubMed XML erratum check on 2026-12-17: no ErratumIn or CommentsCorrections on PMID:21354044. Discussion. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — splice-defect positional distribution [9/20 at canonical GT/AG, 7:2 donor:acceptor ratio] across 20 NF1 splicing mutations; no Biolink predicate captures splice-site dinucleotide proportions). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), GO:0008380 (RNA splicing). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood, for peripheral blood), assay_id left null (composite cDNA-PCR, DHPLC, and genomic DNA sequencing), ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (equivalent CURIEs carry multiple edges: OMIM:162200 13 edges, DOID:0111253 13 edges, DOID:8712 31 edges; PMID:21354044 not cited). NCBIGene:4763 -> GO:0008380 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, NCBITaxon 2026-11-09, UBERON & ECO); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z); NCBI Gene & Taxonomy E-utilities; VariantValidator (4.0.1.dev7+gbdab9c72f); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }
