@@ -18,13 +18,54 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100008",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +73,8 @@
   "tissue": "peripheral nerve",
   "assay": "diffusion-weighted MRI (DWI) with apparent diffusion coefficient (ADC) mapping",
   "source_quote": "In our subject, lower ADC values were observed in the anterior thigh MPNST (minimum ADC 0.2 × 10−3 mm2/s, average ADC 0.8×10−3 mm2/s) than in both the pathologically proven neurofibroma (minimum ADC 2.1×10−3 mm2/s, average ADC 2.6×10−3 mm2/s) and the schwannoma (minimum ADC of 1×10−3 mm2/s, average ADC of 1.1×10−3 mm2/s).",
-  "notes": "Full text from PMC3991125 XML (Discussion para 6). Fig. 1d reports MPNST minimum ADC with a typo '0.2×10−3/mm2/s' (extra slash) and average ADC 0.8×10−3 mm2/s; Fig. 2d reports schwannoma minimum ADC 1.0×10−3 mm2/s and average ADC 1.1×10−3 mm2/s. ADC values stratified cellularity across all three lesions (MPNST < schwannoma < neurofibroma), whereas FDG-PET SUV did not separate schwannoma from MPNST. PubMed XML erratum check (2026-12-18): no ErratumIn."
+  "notes": "Full text from PMC3991125 XML (Discussion para 6). Fig. 1d reports MPNST minimum ADC with a typo '0.2×10−3/mm2/s' (extra slash) and average ADC 0.8×10−3 mm2/s; Fig. 2d reports schwannoma minimum ADC 1.0×10−3 mm2/s and average ADC 1.1×10−3 mm2/s. ADC values stratified cellularity across all three lesions (MPNST < schwannoma < neurofibroma), whereas FDG-PET SUV did not separate schwannoma from MPNST. PubMed XML erratum check (2026-12-18): no ErratumIn. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative DWI/ADC stratification across MPNST, schwannoma, and neurofibroma; no Biolink predicate encodes quantitative MRI diffusion metrics). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0002546 (schwannoma), MONDO:0016755 (neurofibroma), HP:0100697 (Malignant peripheral nerve sheath tumor), HP:0100008 (Schwannoma), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym 'peripheral nerve'), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: OMIM:162200 -> MONDO:0002546 cites PMID:23649401 (infores:semmeddb); NCBIGene:4763 -> MONDO:0016755 cites PMID:23649401 (infores:diseases); MONDO:0016755 <-> MONDO:0017827 has 15 edges (12 PMIDs). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258); NCBI Taxonomy & OLS4 context/ECO verified via scripts/identifier_lookups.py; UniProtKB REST API; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0002985"
 }

@@ -18,13 +18,54 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100008",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +73,7 @@
   "tissue": "peripheral nerve",
   "assay": "surgical resection and histological examination",
   "source_quote": "Given the suspicious nature of the two masses by PET and the clinical need, eventual complete resection of each of these masses was performed, yielding a histo-logic diagnosis of MPNST for the proximal anterior thigh mass, schwannoma for the distal posterior thigh mass and neurofibroma for the proximal posterior thigh mass (Fig. 2f–i).",
-  "notes": "Full text from PMC3991125 XML (Case description). Patient presented with 6-8 weeks of new-onset severe left leg and knee pain with progressive numbness. Anatomical nerve correspondence across text and figure captions: proximal anterior thigh MPNST = left femoral nerve (Fig. 1a-e); distal thigh schwannoma = tibial nerve (Case description initially calls it 'distal left thigh along the tibial nerve', later/Fig. 2 caption 'distal posterior thigh'); proximal posterior thigh neurofibroma = sciatic nerve (Fig. 1c-d). Verbatim XML hyphenation 'histo-logic' preserved in source_quote. PubMed XML erratum check (2026-12-18): no ErratumIn."
+  "notes": "Full text from PMC3991125 XML (Case description). Patient presented with 6-8 weeks of new-onset severe left leg and knee pain with progressive numbness. Anatomical nerve correspondence across text and figure captions: proximal anterior thigh MPNST = left femoral nerve (Fig. 1a-e); distal thigh schwannoma = tibial nerve (Case description initially calls it 'distal left thigh along the tibial nerve', later/Fig. 2 caption 'distal posterior thigh'); proximal posterior thigh neurofibroma = sciatic nerve (Fig. 1c-d). Verbatim XML hyphenation 'histo-logic' preserved in source_quote. PubMed XML erratum check (2026-12-18): no ErratumIn. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 — synchronous surgical resection yielding three distinct histological diagnoses [MPNST, schwannoma, neurofibroma] in one NF1 patient; no single Biolink predicate fits). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0002546 (schwannoma), MONDO:0016755 (neurofibroma), HP:0100697 (Malignant peripheral nerve sheath tumor), HP:0100008 (Schwannoma), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym 'peripheral nerve'), assay_id omitted (composite surgical resection and histological examination; histology component corresponds to OBI:0002564), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: OMIM:162200 -> MONDO:0002546 has 3 edges (17 PMIDs, including biolink:coexists_with citing PMID:23649401 via infores:semmeddb); NCBIGene:4763 -> MONDO:0016755 has 31 edges (130 PMIDs, including biolink:gene_associated_with_condition citing PMID:23649401 via infores:diseases); NCBIGene:4763 -> MONDO:0002546 (3 edges, 36 PMIDs) and -> MONDO:0017827 (11 edges, 99 PMIDs) do not cite PMID:23649401. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258); NCBI Taxonomy & OLS4 context/ECO verified via scripts/identifier_lookups.py; UniProtKB REST API; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021"
 }
