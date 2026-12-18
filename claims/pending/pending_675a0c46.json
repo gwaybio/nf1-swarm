@@ -11,7 +11,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4613",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002039",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0010308",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +46,16 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "claim_text": "In mice hemizygous for the rat tyrosine hydroxylase promoter-driven human MYCN transgene (C57BL6/J x Balb/c crossed to 129S/v), heterozygous deletion of Nf1 (n=15) decreases tumor latency and increases neuroblastoma incidence to ~75% by 10 months of age compared with 40% in wild-type littermate controls (n=25).",
   "claim_type": "genetic_association",
   "evidence_strength": 3,
@@ -33,5 +65,5 @@
   "construct": "rat tyrosine hydroxylase promoter-human MYCN cDNA transgene (with rabbit beta-globin intron and HSV-tk terminator)",
   "assay": "1-year survival and tumor monitoring",
   "source_quote": "In order to avoid this complication, mice were generated that were hemizygous for the MYCN transgene and heterozygous for deletions of NF1 or RB1. Such mice had a decreased latency, and an increased incidence of tumors, to ∼75% by 10 months (Figure 4b).",
-  "notes": "Full text read from Springer Nature EMBO J HTML and official PDF (1997 Jun 2;16(11):2985-2995; PMID:9214616; PMCID:PMC1169917; DOI:10.1093/emboj/16.11.2985; source_date=1997-06-02 from PubMed). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('Additional genetic lesions contribute to tumorigenesis', p. 2988), Fig. 4b, and Materials and Methods (p. 2993). Outbred TH-MYCN founder line (C57BL6/J x Balb/c, ~4 copies) back-crossed once to C57BL6/J and crossed to 129S/v Nf1 knockout mice (Jacks et al. 1994, PMID:7920653, Jackson Labs). Fig. 4b tracks n=15 MYCN-transgenic Nf1+/- mice vs n=25 MYCN-transgenic wild-type littermate controls for 1 year (40% penetrance in littermates at 10 months; Nf1+/- survival curve drops to ~27-28% tumor-free by ~5 months in Fig. 4b, reported as ~75% tumor incidence by 10 months in Results). Authors note LOH of the remaining Nf1 allele was presumed but not directly assayed. Note: source_quote uses U+223C tilde operator ('∼75%') as encoded in Springer HTML (ASCII '~75%' in EMBO J PDF)."
+  "notes": "Full text read from Springer Nature EMBO J HTML and official PDF (1997 Jun 2;16(11):2985-2995; PMID:9214616; PMCID:PMC1169917; DOI:10.1093/emboj/16.11.2985; source_date=1997-06-02 from PubMed). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('Additional genetic lesions contribute to tumorigenesis', p. 2988), Fig. 4b, and Materials and Methods (p. 2993). Outbred TH-MYCN founder line (C57BL6/J x Balb/c, ~4 copies) back-crossed once to C57BL6/J and crossed to 129S/v Nf1 knockout mice (Jacks et al. 1994, PMID:7920653, Jackson Labs). Fig. 4b tracks n=15 MYCN-transgenic Nf1+/- mice vs n=25 MYCN-transgenic wild-type littermate controls for 1 year (40% penetrance in littermates at 10 months; Nf1+/- survival curve drops to ~27-28% tumor-free by ~5 months in Fig. 4b, reported as ~75% tumor incidence by 10 months in Results). Authors note LOH of the remaining Nf1 allele was presumed but not directly assayed. Note: source_quote uses U+223C tilde operator ('∼75%') as encoded in Springer HTML (ASCII '~75%' in EMBO J PDF). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 and C13249/C13250 precedent -- cooperative two-gene interaction between heterozygous Nf1 deletion and hemizygous rat TH-MYCN transgene decreasing tumor latency and increasing neuroblastoma incidence to ~75% vs 40% in TH-MYCN controls; a single-gene triple omits the essential MYCN driver, collapses decreased latency and increased incidence, and Nf1+/- alone without MYCN yields 0 neuroblastomas [pending_de6c02e7]). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus; human ortholog NCBIGene:4763, HGNC:7765), NCBIGene:4613 (MYCN, Homo sapiens transgene; HGNC:7559), MONDO:0005072 (neuroblastoma), MP:0002039 (increased neuroblastoma incidence), MP:0010308 (decreased tumor latency). Context: organism_id=NCBITaxon:10090 (Mus musculus) and evidence_type=ECO:0000179 verified via scripts/identifier_lookups.py; genotype_id left null (compound multi-allele TH-MYCN; Nf1+/- cross; Nf1 allele is Jacks et al. 1994 Nf1<tm1Tyj> MGI:1857478); assay_id left null (composite 1-year survival and tumor monitoring; no exact OBI assay term). RTX-KG2c PloverDB check (accessed 2026-12-18): NCBIGene:18015 -> MONDO:0005072 / MP:0002039 / MP:0010308 returned 0 edges; human ortholog NCBIGene:4763 -> MONDO:0005072 has 2 biolink:gene_associated_with_condition edges (39 unique PMIDs) and NCBIGene:4613 -> MONDO:0005072 has 11 edges (147 unique PMIDs); PMID:9214616 not cited. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, MP 2026-12-03, OBI 2026-11-03, ECO 2026-12-15); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z); Alliance of Genome Resources (MGI:1857478); NCBI Taxonomy E-utilities (scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph)."
 }
