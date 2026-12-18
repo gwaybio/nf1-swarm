@@ -914,3 +914,4 @@
 | Kang Y, Pekmezci M, Folpe AL et al. (2014) Mod Pathol | 23929265 | 7 | 2026-12-18 | pending_5352995b, pending_c1c77c49, pending_a7884d70, pending_7609c1e7, pending_9fea5733, pending_a7aaa7cb, pending_b2738091 |
 | Shalem O, Sanjana NE, Hartenian E et al. (2014) Science | 24336571 | 2 | 2026-12-18 | pending_68ec5651, pending_5990af8c |
 | Zehou O, Fabre E, Zelek L et al. (2013) Orphanet J Rare Dis | 23972085 | 18 | 2026-12-18 | pending_73002f17, pending_4761b5e6, pending_0843d978, pending_4d36058f, pending_9de776c9, pending_2eaaa81d, pending_4e498228, pending_b20c6790, pending_ca1f6d72, pending_c7d69189, pending_d1e4bb91, pending_9b3faa72, pending_52f7ecad, pending_58b9e739, pending_c63e8fa4, pending_5921316a, pending_fd0ad5d1, pending_126d2988 |
+| Ceccarelli M, Barthel FP, Malta TM et al. (2016) Cell | 26824661 | 4 | 2026-12-18 | pending_ac98e5d0, pending_03520bad, pending_f0383ef7, pending_a14df1de |
