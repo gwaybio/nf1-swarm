@@ -18,13 +18,34 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009592",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -35,5 +56,8 @@
   "tissue": "brain",
   "assay": "targeted next-generation sequencing and Log2R read-depth copy number analysis",
   "source_quote": "The consistent molecular genetic finding in this set of tumors is the presence of NF1 gene alterations in all cases tested. Copy number loss was found in 3 cases, with an additional case having two inactivating NF1 mutations consistent with homozygous inactivation.",
-  "notes": "Full text read from PMC6269209 XML (NIHMS972465 author manuscript; Mod Pathol 2018 Dec;31(12):1787-1800; epub 2018-07-04; PMID:29973652; DOI:10.1038/s41379-018-0103-x). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. source_date='2018-07-04' and source_year=2018 follow DESIGN.md A3 (PubMed ArticleDate DateType='Electronic' 2018-07-04; print PubDate '2018 Dec' lacks day). Matched normal tissue/blood was unavailable for NGS, so germline vs somatic variant origin is not assigned. | Discussion para 2. ARCHIE FLAG: Results para 4 states for Case 9 ('Sporadic') that 'Next generation sequencing did not reveal NF1 mutations', whereas Table 2 marks Case 9 as 'WT^1' with Footnote 1 ('These cases had additional changes consistent with NF1 copy number loss'), explaining why Discussion para 2 reports NF1 alterations in all 11 tested tumors (10 sequence-mutated cases + Case 9 with copy number loss)."
+  "notes": "Full text read from PMC6269209 XML (NIHMS972465 author manuscript; Mod Pathol 2018 Dec;31(12):1787-1800; epub 2018-07-04; PMID:29973652; DOI:10.1038/s41379-018-0103-x). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. source_date='2018-07-04' and source_year=2018 follow DESIGN.md A3 (PubMed ArticleDate DateType='Electronic' 2018-07-04; print PubDate '2018 Dec' lacks day). Matched normal tissue/blood was unavailable for NGS, so germline vs somatic variant origin is not assigned. | Discussion para 2. ARCHIE FLAG: Results para 4 states for Case 9 ('Sporadic') that 'Next generation sequencing did not reveal NF1 mutations', whereas Table 2 marks Case 9 as 'WT^1' with Footnote 1 ('These cases had additional changes consistent with NF1 copy number loss'), explaining why Discussion para 2 reports NF1 alterations in all 11 tested tumors (10 sequence-mutated cases + Case 9 with copy number loss). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- combined NF1 sequence mutation and/or copy number loss tally across all 11 tested SEGA-like astrocytomas (SEGA-like astrocytoma lacks an exact MONDO CURIE; clinical NF1 ascertainment without matched normal DNA; Archie discrepancy flag on Case 9)). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0019781 (astrocytoma (excluding glioblastoma)), HP:0009592 (Astrocytoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=null (composite targeted NGS + Log2R CNV analysis), ECO:0000180 verified. RTX-KG2c PloverDB: NCBIGene:4763 -> MONDO:0019781 26 edges (203 PMIDs; PMID:29973652 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, NCBITaxon 2026-11-09, UBERON & ECO); UniProtKB REST API (Swiss-Prot); Reactome ContentService (R-HSA-9006821); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": null
 }
