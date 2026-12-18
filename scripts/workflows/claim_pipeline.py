@@ -281,24 +281,27 @@ Do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close
         return result
 
 
-# ── Main wave loop ─────────────────────────────────────────────────────────────
+# ── Main continuous worker pool ────────────────────────────────────────────────
 phase("Initialize")
 log(
-    f"Starting NF1 claim pipeline: max_papers={MAX_PAPERS}, concurrency={CONCURRENCY}, "
+    f"Starting NF1 claim pipeline (sliding worker pool): max_papers={MAX_PAPERS}, concurrency={CONCURRENCY}, "
     f"oa_only={OA_ONLY}, auto_queue_cited={AUTO_QUEUE_CITED}, dry_run={DRY_RUN}, stop_after=rey (no Kim/graph)"
 )
 
 attempted_issues: set[int] = set()
+pending_queue: list[dict] = []
 all_results: list[dict] = []
 total_queued_issues: list[dict] = []
-wave = 0
+dispatched_count = 0
 
-while len(all_results) < MAX_PAPERS:
-    wave += 1
-    remaining = MAX_PAPERS - len(all_results)
-    batch_size = min(CONCURRENCY, remaining)
 
-    list_args = ["list-ready", "--limit", str(batch_size + len(attempted_issues))]
+def refill_queue() -> None:
+    """Fetch additional ready [DIRK] issues into pending_queue without duplicating attempted ones."""
+    remaining = MAX_PAPERS - dispatched_count
+    if remaining <= 0:
+        return
+    fetch_batch = min(remaining, max(CONCURRENCY * 2, 20))
+    list_args = ["list-ready", "--limit", str(len(attempted_issues) + fetch_batch)]
     if not OA_ONLY:
         list_args.append("--include-non-oa")
     if PRIMARY_ONLY:
@@ -306,51 +309,93 @@ while len(all_results) < MAX_PAPERS:
     if EXPLICIT_ISSUES:
         list_args.extend(["--issues", *[str(i) for i in EXPLICIT_ISSUES]])
 
-    candidates = [
-        c for c in run_queue_cli(*list_args)
-        if c["issue_number"] not in attempted_issues
-    ][:batch_size]
+    raw = None
+    for attempt in range(2):
+        try:
+            raw = run_queue_cli(*list_args)
+            break
+        except Exception as exc:
+            log(f"WARNING: list-ready failed (attempt {attempt + 1}/2): {exc}")
+    if not raw:
+        return
 
-    if not candidates:
-        log(f"Wave {wave}: no more ready [DIRK] issues found. Stopping.")
-        break
+    queued_nums = {c["issue_number"] for c in pending_queue}
+    fresh = [
+        c for c in raw
+        if c["issue_number"] not in attempted_issues and c["issue_number"] not in queued_nums
+    ][:remaining]
+    pending_queue.extend(fresh)
 
-    phase(f"Wave {wave} ({len(candidates)} papers)")
-    log(f"Wave {wave} dispatching: " + ", ".join(f"#{c['issue_number']}(PMID:{c['pmid']})" for c in candidates))
 
-    if DRY_RUN:
-        for c in candidates:
-            attempted_issues.add(c["issue_number"])
-            all_results.append({"issue_number": c["issue_number"], "pmid": c["pmid"], "final_status": "dry_run"})
-        continue
+def pop_next_candidate() -> dict | None:
+    """Return the next unattempted paper up to MAX_PAPERS, refilling from list-ready when empty."""
+    global dispatched_count
+    if dispatched_count >= MAX_PAPERS:
+        return None
+    if not pending_queue:
+        refill_queue()
+    if not pending_queue:
+        return None
+    item = pending_queue.pop(0)
+    attempted_issues.add(item["issue_number"])
+    dispatched_count += 1
+    return item
 
-    for c in candidates:
-        attempted_issues.add(c["issue_number"])
 
-    wave_results = await parallel(candidates, process_one_paper)
-    all_results.extend(wave_results)
+def maybe_auto_queue(r: dict) -> None:
+    if not (AUTO_QUEUE_CITED and r.get("cited_primary_pmids")):
+        return
+    q_args = [
+        "queue-cited",
+        "--source-issue", str(r["issue_number"]),
+        "--max-new", str(MAX_NEW_PER_PAPER),
+        "--pmids", *r["cited_primary_pmids"],
+    ]
+    if QUEUE_OA_ONLY:
+        q_args.append("--oa-only")
+    try:
+        q_res = run_queue_cli(*q_args)
+        created = q_res.get("created", [])
+        total_queued_issues.extend(created)
+        log(
+            f"  Auto-queue from #{r['issue_number']}: "
+            f"{len(created)} new issues opened, {len(q_res.get('duplicates', []))} duplicates skipped"
+        )
+    except Exception as exc:
+        log(f"  WARNING: Auto-queue from #{r['issue_number']} failed (continuing): {exc}")
 
-    for r in wave_results:
-        log(f"  Issue #{r['issue_number']} (PMID:{r['pmid']}): {r['final_status']}")
-        if AUTO_QUEUE_CITED and r.get("cited_primary_pmids"):
-            q_args = [
-                "queue-cited",
-                "--source-issue", str(r["issue_number"]),
-                "--max-new", str(MAX_NEW_PER_PAPER),
-                "--pmids", *r["cited_primary_pmids"],
-            ]
-            if QUEUE_OA_ONLY:
-                q_args.append("--oa-only")
-            try:
-                q_res = run_queue_cli(*q_args)
-                created = q_res.get("created", [])
-                total_queued_issues.extend(created)
-                log(
-                    f"    Auto-queue from #{r['issue_number']}: "
-                    f"{len(created)} new issues opened, {len(q_res.get('duplicates', []))} duplicates skipped"
-                )
-            except Exception as exc:
-                log(f"    WARNING: Auto-queue from #{r['issue_number']} failed (continuing wave): {exc}")
+
+if DRY_RUN:
+    phase("Dry run")
+    while True:
+        item = pop_next_candidate()
+        if item is None:
+            break
+        all_results.append({"issue_number": item["issue_number"], "pmid": item["pmid"], "final_status": "dry_run"})
+        log(f"  [dry-run {len(all_results)}/{MAX_PAPERS}] #{item['issue_number']} (PMID:{item['pmid']})")
+else:
+    worker_count = min(CONCURRENCY, MAX_PAPERS)
+    phase(f"Worker Pool ({worker_count} slots, up to {MAX_PAPERS} papers)")
+
+    async def worker_slot(slot_idx: int) -> int:
+        processed = 0
+        while True:
+            item = pop_next_candidate()
+            if item is None:
+                log(f"[slot {slot_idx + 1}] Queue exhausted or max_papers reached; exiting after {processed} paper(s).")
+                return processed
+            idx = dispatched_count
+            log(f"[slot {slot_idx + 1}] Dispatching ({idx}/{MAX_PAPERS}): #{item['issue_number']} (PMID:{item['pmid']})")
+            r = await process_one_paper(item)
+            all_results.append(r)
+            processed += 1
+            log(
+                f"[slot {slot_idx + 1}] Finished ({len(all_results)}/{MAX_PAPERS}) "
+                f"Issue #{r['issue_number']} (PMID:{r['pmid']}): {r['final_status']}"
+            )
+            maybe_auto_queue(r)
+
+    await parallel(list(range(worker_count)), worker_slot)
 
 phase("Summary")
 subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)

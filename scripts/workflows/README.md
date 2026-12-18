@@ -4,9 +4,9 @@ Hands-off multi-paper NF1 claim extraction orchestrated in Python via Antigravit
 
 ## What It Does
 
-Runs bounded parallel waves of **`Dirk -> Otto -> [Archie] -> Rey`** up to `max_papers` without bloating any coordinator LLM context window and **without writing to the live Neo4j graph** (Kim is never called; live graph writes remain held per issue #180):
+Runs a continuous sliding worker pool of **`Dirk -> Otto -> [Archie] -> Rey`** (`concurrency` parallel slots, immediately pulling the next paper as soon as any slot finishes) up to `max_papers` without bloating any coordinator LLM context window and **without writing to the live Neo4j graph** (Kim is never called; live graph writes remain held per issue #180):
 
-1. **Wave selection:** `scripts/claim_pipeline_queue.py list-ready` picks up to `concurrency` open, unprocessed `[DIRK]` GitHub issues (OA/PMC-ready by default, or an explicit `issues` list).
+1. **Continuous queue selection:** `scripts/claim_pipeline_queue.py list-ready` refills a shared queue of open, unprocessed `[DIRK]` GitHub issues (OA/PMC-ready by default, or an explicit `issues` list) so fast slots never sit idle waiting on slower papers.
 2. **Per-paper isolated pipeline** (wrapped in `try/except` so one failure never stops the wave):
    - **Dirk:** Creates a fresh worktree (`scripts/new_worktree.sh`), checks PubMed for `ErratumIn`, extracts Stage-1 claims (primary claims, or `source_tier: secondary` leads + adopted `ECO:0000034` guidelines for reviews), validates, pushes via `push-worktree` (which updates `literature/processed.md` atomically after rebase), removes the worktree, posts `[Dirk] STATUS:`, and returns cited primary PMIDs.
    - **Otto:** Creates a fresh worktree, grounds primary claims to canonical CURIEs (skipping `source_tier: secondary` leads), validates, pushes + cleans up worktree, and posts `[Otto] STATUS:`.
