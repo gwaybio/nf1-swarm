@@ -1013,3 +1013,4 @@
 | Aoki M, Nabeshima K, Koga K et al. (2007) — Lab Invest | 17558420 | 20 | 2026-12-18 | 62969304, 2bae9401, c83bda8c, 616f604f, 8e9934cd, b53cfdc4, 10fd4c1d, 9c020cc3, c6725c92, 9f0d982f, 0f33801d, f78a3e7f, 3d25b1bc, daef1289, 7c68f4cd, 0d0f2f9b, 486f421d, acd3c2b8, 7a119b91, e6e79b20 |
 | Nair JS, Schwartz GK (2015) — Cell Cycle | 26236920 | 12 | 2026-12-18 | 5f4f7afe, 6b98e5d1, ca689258, 5786271a, 885cace2, d32257ae, 835b0c22, 182cd0b5, a29ad82e, 67b2934b, 17e389da, 18061dba |
 | Teicher et al. 2015 (Mol Cancer Ther) | 26351324 | 4 | 2026-12-18 | deb72984, 6ff64646, 28d861f5, a71427ff |
+| Semenova et al. (2017) Biochimie | 28065690 | 8 | 2026-12-18 | pending_24ad6991, pending_aae60a5a, pending_a4b2e71d, pending_d1c23c93, pending_554587d6, pending_3a488b95, pending_61f5433b, pending_0d44c3c6 |
