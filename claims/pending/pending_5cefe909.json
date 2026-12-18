@@ -8,7 +8,58 @@
   "source_date": "2014-03-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:52717",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0045786",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000086",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0071479",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +70,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +88,8 @@
   "cell_line": "T265-2C",
   "assay": "propidium iodide flow cytometry cell cycle analysis",
   "source_quote": "The combination of everolimus and bortezomib plus radiation shows a G2/M arrest and increased SubG1 fraction in MPNST cells (Fig. 4a).",
-  "notes": "PMC4059766 XML; Results (Fig. 4a) and Fig. 4a caption: T265-2C cells irradiated with 2 Gy and treated with 5 nM bortezomib plus 9.6 uM everolimus (50% IC50) for 48 h; average +/- SD (n=3) of two independent experiments performed in triplicate. Split by cell line per DESIGN.md A5."
+  "notes": "PMC4059766 XML; Results (Fig. 4a) and Fig. 4a caption: T265-2C cells irradiated with 2 Gy and treated with 5 nM bortezomib plus 9.6 uM everolimus (50% IC50) for 48 h; average +/- SD (n=3) of two independent experiments performed in triplicate. Split by cell line per DESIGN.md A5. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7) -- three-modality combination (everolimus + bortezomib + ionizing radiation) induces G2/M cell cycle arrest and increases apoptotic SubG1 fraction in T265-2C cells; multi-modality combination and dual cell-cycle/apoptosis endpoints cannot be expressed as a single binary triple. Entities (HAS_OBJECT): CHEBI:68478 (everolimus), CHEBI:52717 (bortezomib), GO:0045786 (negative regulation of cell cycle), GO:0000086 (G2/M transition of mitotic cell cycle), GO:0006915 (apoptotic process), GO:0071479 (cellular response to ionizing radiation), NCBIGene:4763 (NF1), MONDO:0018975 (NF1), MONDO:0017827 (MPNST), CVCL_S805 (T265 / T265-2C). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_S805 (T265 / T265-2C), assay_id=OBI:0000916 (flow cytometry assay), ECO:0000178 verified. RTX-KG2c check: 0 direct edges for CHEBI:68478 or CHEBI:52717 -> MONDO:0017827. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, ChEBI 258, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09, NCIT 26.02d); HGNC REST API (rest.genenames.org; rest.hgnc.org timed out); UniProtKB (Swiss-Prot); Cellosaurus API v57.0 (2026-10-22); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py (2026-12-18); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-18).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_S805",
+  "assay_id": "OBI:0000916"
 }

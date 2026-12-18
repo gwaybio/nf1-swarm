@@ -8,7 +8,38 @@
   "source_date": "2014-03-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:52717",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1B47",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +68,7 @@
   "cell_line": "NF90.8",
   "assay": "caliper tumor volume measurement",
   "source_quote": "In this experiment the combination of everolimus and bortezomib decreased the tumor volume in 38% when compared with control group, a similar effect was observed in radiation therapy (RT) mice with a reduction in tumor volume in 43% when compared with control group.",
-  "notes": "PMC4059766 XML; Results (Fig. 5a, 5b) and Methods (Xenograft MPNST and radiation therapy in vivo): 5-6-week female athymic nude mice, n=4 control, n=4 everolimus (1.5 mg/kg orally 5 days/week) + bortezomib (1.3 mg/m2 i.p. 2 days/week), measured to day 73. Split from RT alone per DESIGN.md A5."
+  "notes": "PMC4059766 XML; Results (Fig. 5a, 5b) and Methods (Xenograft MPNST and radiation therapy in vivo): 5-6-week female athymic nude mice, n=4 control, n=4 everolimus (1.5 mg/kg orally 5 days/week) + bortezomib (1.3 mg/m2 i.p. 2 days/week), measured to day 73. Split from RT alone per DESIGN.md A5. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7) -- two-drug combination (everolimus + bortezomib) decreases NF90.8 MPNST xenograft tumor volume by 38% vs untreated control; one triple holds one Drug subject and cannot attribute combination efficacy to either drug alone. Entities (HAS_OBJECT): CHEBI:68478 (everolimus), CHEBI:52717 (bortezomib), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), NCBIGene:4763 (NF1), CVCL_1B47 (NF90-8). Context: organism_id=NCBITaxon:10090 (Mus musculus host), cell_line_id=CVCL_1B47 (human NF90-8 xenograft), assay_id left null (no exact OBI term for caliper tumor volume measurement), ECO:0000179 verified. RTX-KG2c check: 0 direct edges for CHEBI:68478 or CHEBI:52717 -> MONDO:0017827. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, ChEBI 258, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09, NCIT 26.02d); HGNC REST API (rest.genenames.org; rest.hgnc.org timed out); UniProtKB (Swiss-Prot); Cellosaurus API v57.0 (2026-10-22); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py (2026-12-18); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-18).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_1B47"
 }

@@ -8,7 +8,48 @@
   "source_date": "2014-03-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:52717",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0071479",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +60,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +78,8 @@
   "cell_line": "sNF96.2",
   "assay": "alamarBlue cell proliferation assay",
   "source_quote": "We tested a lower radiation dose (4Gy) to determine if we could observe synergism between drugs and radiation in a low dose. The triple treatment was the most effective combination to reduce MPNST cell proliferation (Fig. 3).",
-  "notes": "PMC4059766 XML and Fig. 3a image; Fig. 3a caption: sNF96.2 cells irradiated with 4 Gy and treated with 5 nM bortezomib plus 27 uM rapamycin (50% IC50; caption prints '27 M' omitting 'u'), assessed at 96 h by alamarBlue assay (P < 0.0001 vs rapamycin + bortezomib without radiation; lowest bar in panel). Split by cell line and mTOR inhibitor per DESIGN.md A5."
+  "notes": "PMC4059766 XML and Fig. 3a image; Fig. 3a caption: sNF96.2 cells irradiated with 4 Gy and treated with 5 nM bortezomib plus 27 uM rapamycin (50% IC50; caption prints '27 M' omitting 'u'), assessed at 96 h by alamarBlue assay (P < 0.0001 vs rapamycin + bortezomib without radiation; lowest bar in panel). Split by cell line and mTOR inhibitor per DESIGN.md A5. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7) -- three-modality combination (rapamycin + bortezomib + 4 Gy ionizing radiation) comparative proliferation reduction in sNF96.2 cells; multi-drug + radiation combinations have no single Biolink predicate in edge_constraints.yaml v2.2. Entities (HAS_OBJECT): CHEBI:9168 (sirolimus / rapamycin), CHEBI:52717 (bortezomib), GO:0008283 (cell population proliferation), GO:0071479 (cellular response to ionizing radiation), NCBIGene:4763 (NF1), MONDO:0018975 (NF1), MONDO:0017827 (MPNST), CVCL_K281 (sNF96.2). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_K281 (sNF96.2), assay_id=OBI:0003757 (cell viability assay based on detection of resorufin / alamarBlue), ECO:0000178 verified. RTX-KG2c check: 0 direct edges for CHEBI:9168 or CHEBI:52717 -> MONDO:0017827. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, ChEBI 258, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09, NCIT 26.02d); HGNC REST API (rest.genenames.org; rest.hgnc.org timed out); UniProtKB (Swiss-Prot); Cellosaurus API v57.0 (2026-10-22); NCBI Taxonomy & EBI OLS4 verified via scripts/identifier_lookups.py (2026-12-18); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-18).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281",
+  "assay_id": "OBI:0003757"
 }
