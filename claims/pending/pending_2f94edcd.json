@@ -13,7 +13,28 @@
   "source_date": "2016-11-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008219",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -24,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +58,7 @@
   "cell_line": "M2",
   "assay": "PE-Annexin V / 7AAD flow cytometry (24 h)",
   "source_quote": "M2 cells treated with 0.1, 1, and 10 μM PD901 for 24 h undergo cell death via both apoptosis (light blue, Annexin V + 7AAD- population) and late apoptosis/necrosis (dark blue, 7AAD + population), measured by flow cytometry.",
-  "notes": "Full text read from NCBI PMC XML (PMC5105126; Sci Rep 2016 Nov 11;6:37035; PMID:27833160; DOI:10.1038/srep37035) and Supplementary Information PDF (srep37035-s1.pdf via Europe PMC PMC5105126/supplementaryFiles). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. M2 mouse MPNST cell line originally isolated from spontaneous tumors in Nf1/Trp53 heterozygous mice. Results §1, Fig. 1c (n >= 3/group), and Supplementary Table 1: Annexin V+ 7AAD- p-values: Vehicle vs 0.1 uM p = 0.004, 0.1 vs 1 uM p = 0.023, 1 vs 10 uM p = 0.001; 7AAD+ p-values: Vehicle vs 0.1 uM p = 3.11e-4, 0.1 vs 1 uM p = 0.321 (ns), 1 vs 10 uM p = 0.008."
+  "notes": "Full text read from NCBI PMC XML (PMC5105126; Sci Rep 2016 Nov 11;6:37035; PMID:27833160; DOI:10.1038/srep37035) and Supplementary Information PDF (srep37035-s1.pdf via Europe PMC PMC5105126/supplementaryFiles). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. M2 mouse MPNST cell line originally isolated from spontaneous tumors in Nf1/Trp53 heterozygous mice. Results §1, Fig. 1c (n >= 3/group), and Supplementary Table 1: Annexin V+ 7AAD- p-values: Vehicle vs 0.1 uM p = 0.004, 0.1 vs 1 uM p = 0.023, 1 vs 10 uM p = 0.001; 7AAD+ p-values: Vehicle vs 0.1 uM p = 3.11e-4, 0.1 vs 1 uM p = 0.321 (ns), 1 vs 10 uM p = 0.008. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- PD-0325901 induction of dual cell-death modalities [apoptosis Annexin V+ 7AAD- and late apoptosis/necrosis 7AAD+] in M2 MPNST cells; no predicate in edge_constraints.yaml v2.2 models drug-induced cell-death pathways). Entities (HAS_OBJECT): CHEBI:88249 (mirdametinib / PD-0325901), GO:0006915 (apoptotic process), GO:0008219 (cell death; note GO:0070265 is obsolete in GO 2026-07-26), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id left null (M2 absent from Cellosaurus v57.0), assay_id=OBI:0000916 (flow cytometry assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 direct edges for CHEBI:88249 -> MONDO:0017827, GO:0006915, or GO:0008219. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, GO 2026-07-26, ChEBI 258, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO); HGNC REST API (HGNC:7765); UniProtKB REST API (Swiss-Prot); NCBI Gene & Taxonomy E-utilities; Cellosaurus API v57.0 (2026-10-22; M2 mouse MPNST cell line absent); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5 knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000916"
 }
