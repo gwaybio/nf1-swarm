@@ -8,8 +8,41 @@
   "source_date": "2021-05-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:195558",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18212",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P15209",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "entrectinib",
+    "subject_id": "CHEBI:195558",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "optic pathway glioma",
+    "object_id": "MONDO:0016167",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +71,7 @@
   "tissue": "optic nerve",
   "genotype": "Nf1OPG",
   "assay": "optic nerve volume measurement and Ki67 immunohistochemistry",
-  "notes": "Full text read from PMC8346229 XML (Nature 2021 Jun;594(7862):277-282; epub 2021-05-26; NIHMS1722014 author manuscript; PMID:34040258; DOI:10.1038/s41586-021-03580-6). source_date='2021-05-26' (PubMed Electronic ArticleDate) and source_year=2021 per DESIGN.md A3 (print PubDate '2021 Jun' lacks day). PubMed XML erratum check (verified 2026-12-17): 2 CommentIn entries (PMID:34040239, PMID:34375609), no ErratumIn or RetractionIn. Results > NLGN3 promotes optic gliomagenesis (Extended Data Fig. 4d-f; 120 mg/kg gavage every 2 days; n = 3 vehicle, n = 6 entrectinib; optic nerve volume P = 0.8690, Ki67 proliferation P = 0.4536; all 6 entrectinib-treated mice formed tumours). Negative drug efficacy result."
+  "notes": "Full text read from PMC8346229 XML (Nature 2021 Jun;594(7862):277-282; epub 2021-05-26; NIHMS1722014 author manuscript; PMID:34040258; DOI:10.1038/s41586-021-03580-6). source_date='2021-05-26' (PubMed Electronic ArticleDate) and source_year=2021 per DESIGN.md A3 (print PubDate '2021 Jun' lacks day). PubMed XML erratum check (verified 2026-12-17): 2 CommentIn entries (PMID:34040239, PMID:34375609), no ErratumIn or RetractionIn. Results > NLGN3 promotes optic gliomagenesis (Extended Data Fig. 4d-f; 120 mg/kg gavage every 2 days; n = 3 vehicle, n = 6 entrectinib; optic nerve volume P = 0.8690, Ki67 proliferation P = 0.4536; all 6 entrectinib-treated mice formed tumours). Negative drug efficacy result. | Grounded by Otto (2026-12-17): semantic_triple CHEBI:195558 (entrectinib; Drug) BENEFICIAL_IN_MODELS_OF MONDO:0016167 (optic pathway glioma; Disease) with result_polarity='negative' — TrkB inhibitor entrectinib (6-16 weeks) does not affect Nf1-OPG initiation or growth in Nf1OPG mice (matching C0274/C0283/C10677 precedent). Entities: CHEBI:195558 (HAS_SUBJECT), MONDO:0016167 (HAS_OBJECT), NCBIGene:18015 (Nf1), NCBIGene:18212 / UniProtKB:P15209 (Ntrk2/TrkB). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0000941, genotype_id=null (compound Nf1OPG), assay_id=null (composite optic nerve volume + Ki67 IHC), ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:195558 -> MONDO:0016167 / NCBIGene:18212 / UniProtKB:P15209 / NCBIGene:4915. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, MP 2026-12-03, HP 2026-12-09, GO 2026-07-26, MONDO 2026-12-01, ChEBI v258, NCBITaxon 2026-11-09); HGNC REST API (rest.genenames.org); UniProtKB REST API (Swiss-Prot); NCBI Gene & Taxonomy E-utilities; Alliance of Genome Resources (MGI:1857444 Nf1<tm1Fcr>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000941"
 }
