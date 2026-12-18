@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31327728T>C",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "curation_history": [
@@ -18,6 +34,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,11 +53,19 @@
   "assay": "protein-lipid overlay assay (PIP-Strips and Sphingo-Strips)",
   "variant": {
     "text": "c.5435T>C",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31327728T>C",
+    "mane_c_hgvs": "NM_001042492.3:c.5498T>C",
+    "mane_p_hgvs": "NP_001035957.1:p.(Leu1833Pro)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-18"
   },
   "independence_flags": [
     "same research group (S. Welti, S. Kühn, I. D'Angelo, D. Kaufmann, K. Scheffzek; EMBL Heidelberg / University of Ulm) as D'Angelo et al. 2006 (PMID:16397625) and Welti et al. 2007 (PMID:17187824)"
   ],
   "source_quote": "Protein – lipid overlay assays with the wild-type NF1 Sec14-PH construct and selected representative mutants. The mutants which are not displayed, show a similar binding pattern like the wild-type protein.",
-  "notes": "Full text read from Unpaywall OA HAL PDF (PMID:21089070). Supplementary Figure S6 caption (non-displayed soluble/analyzed mutants are p.V1621R, p.A1764S, and p.L1812P/p.R1812P per Table 1 & Supp. Fig. S2). FLAG FOR ARCHIE: Table 1 prints c.5435T>C (p.R1812P) while Fig. 1b and Supp. Figs S1-S5 print p.L1812P/L1812P."
+  "notes": "Full text read from Unpaywall OA HAL PDF (PMID:21089070). Supplementary Figure S6 caption (non-displayed soluble/analyzed mutants are p.V1621R, p.A1764S, and p.L1812P/p.R1812P per Table 1 & Supp. Fig. S2). FLAG FOR ARCHIE: Table 1 prints c.5435T>C (p.R1812P) while Fig. 1b and Supp. Figs S1-S5 print p.L1812P/L1812P. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- variant-level preserved protein-lipid overlay binding pattern for c.5435T>C; no ProteinVariant node or Protein -> endogenous phospholipid predicate in edge_constraints.yaml v2.2). Variant normalized via scripts/variant_normalizer.py (NM_000267.3:c.5435T>C -> NC_000017.11:g.31327728T>C / NM_001042492.3:c.5498T>C / NP_001035957.1:p.(Leu1833Pro); VariantValidator 4.0.1.dev7+gbdab9c72f). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (neurofibromin), NC_000017.11:g.31327728T>C (Mutation). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001146, ECO:0000181 verified. VariantValidator confirms NM_000267.3:c.5435T>C translates to NP_000258.1:p.(Leu1812Pro) / MANE NP_001035957.1:p.(Leu1833Pro) (supporting L1812P over Table 1 p.R1812P). Endogenous lipid/MF context: CHEBI:16247 (phospholipid), CHEBI:18179 (phosphoinositide), CHEBI:18318 (galactosylceramide sulfate), GO:0005543 (phospholipid binding). RTX-KG2c check: 0 edges for UniProtKB:P21359 -> CHEBI:16247/18179/18318/37739 or GO:0005543/0035091; NCBIGene:4763 -> DOID:0111253/OMIM:162200 has 13 edges (72 PMIDs, including 1 biolink:causes edge from infores:uniprot citing PMID:21089070). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, NCBITaxon 2026-11-09, UBERON & ECO); UniProtKB REST API (P21359 -> NCBIGene:4763, HGNC:7765) & NCBI Gene E-utilities (4763) [rest.hgnc.org timed out]; NCBI Taxonomy & EBI OLS4 via scripts/identifier_lookups.py; VariantValidator 4.0.1.dev7+gbdab9c72f via scripts/variant_normalizer.py (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001146"
 }

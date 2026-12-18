@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "curation_history": [
@@ -18,6 +29,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -38,5 +54,6 @@
     "same research group (S. Welti, S. Kühn, I. D'Angelo, D. Kaufmann, K. Scheffzek; EMBL Heidelberg / University of Ulm) as D'Angelo et al. 2006 (PMID:16397625) and Welti et al. 2007 (PMID:17187824)"
   ],
   "source_quote": "p.N1662K (Boyanapalli, et al., 2006) -",
-  "notes": "Full text read from Unpaywall OA HAL PDF (PMID:21089070). Table 1 row ('yield, solubility' = '-') and Supplementary Figure S2 (red bar = 0.00 mg protein/g cells vs wild-type 0.51 mg/g; not further analyzed); verified visually on rendered Table 1 (PDF p.30) and Supp. Fig. S2 (PDF p.37). Only protein-level notation p.N1662K is printed in Table 1; Introduction states RefSeq NP_000258.1 / UniProtKB P21359-2."
+  "notes": "Full text read from Unpaywall OA HAL PDF (PMID:21089070). Table 1 row ('yield, solubility' = '-') and Supplementary Figure S2 (red bar = 0.00 mg protein/g cells vs wild-type 0.51 mg/g; not further analyzed); verified visually on rendered Table 1 (PDF p.30) and Supp. Fig. S2 (PDF p.37). Only protein-level notation p.N1662K is printed in Table 1; Introduction states RefSeq NP_000258.1 / UniProtKB P21359-2. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- variant-level recombinant E. coli Sec14-PH soluble protein yield observation; no Biolink predicate models recombinant solubility/expression yield). Variant normalization: scripts/variant_normalizer.py refused NP_000258.1:p.N1662K (protein-level notation maps to more than one genomic change, and Table 1 does not state c./g. HGVS); normalized fields left empty per SKILL.md 5c without altering Dirk's text/reference_sequence. Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (neurofibromin). Context: organism_id=NCBITaxon:9606 (Homo sapiens), ECO:0000181 verified. Assay OBI context: no exact OBI assay term for recombinant soluble protein yield; assay_id left unset. RTX-KG2c check: 0 edges for UniProtKB:P21359 -> CHEBI:16247/18179/18318/37739 or GO:0005543/0035091; NCBIGene:4763 -> DOID:0111253/OMIM:162200 has 13 edges (72 PMIDs, including 1 biolink:causes edge from infores:uniprot citing PMID:21089070). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, NCBITaxon 2026-11-09, UBERON & ECO); UniProtKB REST API (P21359 -> NCBIGene:4763, HGNC:7765) & NCBI Gene E-utilities (4763) [rest.hgnc.org timed out]; NCBI Taxonomy & EBI OLS4 via scripts/identifier_lookups.py; VariantValidator 4.0.1.dev7+gbdab9c72f via scripts/variant_normalizer.py (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }
