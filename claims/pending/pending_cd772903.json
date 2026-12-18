@@ -8,7 +8,43 @@
   "source_date": "2015-07-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K021",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_J071",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -27,9 +63,16 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "independence_flags": [],
   "assay": "CellTiter-Glo Luminescent Cell Viability Assay (72 h)",
-  "notes": "Full text from PMC4916843 XML (Results 'NF1 expression and drug response', Fig. 2a, Fig. 3a). Next sentence states all three expressed high levels of NF1 (Fig. 2a). Fig. 3a gives selumetinib IC50s: YURKEN 28 nM (0.028 uM), YUTICA 13 nM, YUSAMIR 12 nM; Fig. 4b prints YUTICA NF1 mutation as P1667L (vs P166L in text)."
+  "notes": "Full text from PMC4916843 XML (Results 'NF1 expression and drug response', Fig. 2a, Fig. 3a). Next sentence states all three expressed high levels of NF1 (Fig. 2a). Fig. 3a gives selumetinib IC50s: YURKEN 28 nM (0.028 uM), YUTICA 13 nM, YUSAMIR 12 nM; Fig. 4b prints YUTICA NF1 mutation as P1667L (vs P166L in text). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 — 3-cell-line in vitro selumetinib IC50 sensitivity observation in NF1/BRAF and NF1/NRAS double-mutant lines [YURKEN 0.028 uM, YUTICA 13 nM, YUSAMIR 12 nM]; multi-line in vitro IC50 measurements are not disease-level TREATS or BENEFICIAL_IN_MODELS_OF assertions). Entities (HAS_OBJECT): CHEBI:90227 (Selumetinib), NCBIGene:4763 (NF1), NCBIGene:673 (BRAF), NCBIGene:4893 (NRAS), MONDO:0005105 (melanoma), CVCL_K021 (YURKEN), CVCL_J071 (YUTICA; YUSAMIR absent from Cellosaurus v57.0). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id unset (multiple lines named), assay_id=OBI:0003830 (cell viability assay using luciferase to detect ATP in the cell), ECO:0000178 verified. RTX-KG2c PloverDB: 0 edges for CHEBI:90227 -> MONDO:0005105. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, CL 2026-11-13, ECO & UBERON); Cellosaurus v57.0 (2026-10-22); NCBI Gene & Taxonomy E-utilities; UniProtKB Swiss-Prot; scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph; rest.hgnc.org timed out, gene IDs cross-verified via NCBI Gene & SRI Node Normalizer).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003830"
 }

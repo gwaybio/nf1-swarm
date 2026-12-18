@@ -8,7 +8,33 @@
   "source_date": "2015-07-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K021",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -27,10 +53,18 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "independence_flags": [],
   "cell_line": "YURKEN",
   "assay": "CellTiter-Glo Luminescent Cell Viability Assay (72 h)",
-  "notes": "Full text from PMC4916843 XML (Results 'NF1 expression and drug response', Fig. 2a, Supplementary Fig. 5). YURKEN expresses high levels of NF1 and carries NF1 P228S + BRAF V600E. Split per cell line from YUSAMIR."
+  "notes": "Full text from PMC4916843 XML (Results 'NF1 expression and drug response', Fig. 2a, Supplementary Fig. 5). YURKEN expresses high levels of NF1 and carries NF1 P228S + BRAF V600E. Split per cell line from YUSAMIR. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 — single-cell-line in vitro vemurafenib resistance in YURKEN [NF1 P228S + BRAF V600E]; BENEFICIAL_IN_MODELS_OF with result_polarity=negative would overgeneralize cell-line resistance to melanoma and falsely contradict vemurafenib sensitivity in YUSAMIR [91b7eed4]). Entities (HAS_OBJECT): CHEBI:63637 (Vemurafenib), NCBIGene:4763 (NF1), NCBIGene:673 (BRAF), MONDO:0005105 (melanoma), CVCL_K021 (YURKEN). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_K021 (YURKEN), assay_id=OBI:0003830 (cell viability assay using luciferase to detect ATP in the cell), ECO:0000178 verified. RTX-KG2c PloverDB: CHEBI:63637 -> MONDO:0005105 has 4 edges (biolink:treats, biolink:in_clinical_trials_for, biolink:treats_or_applied_or_studied_to_treat, biolink:related_to; 9 unique PMIDs, PMID:26214590 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, CL 2026-11-13, ECO & UBERON); Cellosaurus v57.0 (2026-10-22); NCBI Gene & Taxonomy E-utilities; UniProtKB Swiss-Prot; scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph; rest.hgnc.org timed out, gene IDs cross-verified via NCBI Gene & SRI Node Normalizer).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K021",
+  "assay_id": "OBI:0003830"
 }

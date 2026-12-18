@@ -8,7 +8,33 @@
   "source_date": "2015-07-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0000638",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -27,11 +53,18 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "independence_flags": [
     "overlapping_cohort: 109 of 213 Yale melanoma patients overlap Krauthammer et al. 2012 (PMID:22842228)"
   ],
   "assay": "whole-exome sequencing",
-  "notes": "Full text from PMC4916843 XML (Results para 3, Supplementary Fig. 2, Online Methods 'Survival analysis across the melanoma subgroups' giving age-adjusted P=0.216 and unadjusted P=0.241 for NF1-mutant vs wild-type metastasis-onset Kaplan-Meier survival). Null statistical survival association. Candidate literature_history reinforced_by for C9483 (PMID:26091043)."
+  "notes": "Full text from PMC4916843 XML (Results para 3, Supplementary Fig. 2, Online Methods 'Survival analysis across the melanoma subgroups' giving age-adjusted P=0.216 and unadjusted P=0.241 for NF1-mutant vs wild-type metastasis-onset Kaplan-Meier survival). Null statistical survival association. Candidate literature_history reinforced_by for C9483 (PMID:26091043). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 — null clinical survival association comparing NF1-mutant vs BRAF-mutant, RAS-mutant, and triple-WT melanomas [age-adjusted P = 0.216, unadjusted P = 0.241]). Entities (HAS_OBJECT): MONDO:0005105 (melanoma), NCBIGene:4763 (NF1), NCBIGene:673 (BRAF), NCBIGene:4893 (NRAS), EFO:0000638 (overall survival). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002118 (exome sequencing assay), ECO:0000180 verified. RTX-KG2c PloverDB: 0 edges for NCBIGene:4763 -> EFO:0000638; NCBIGene:4763 -> MONDO:0005105 has 15 edges (179 PMIDs incl. PMID:26214590). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, CL 2026-11-13, ECO & UBERON); Cellosaurus v57.0 (2026-10-22); NCBI Gene & Taxonomy E-utilities; UniProtKB Swiss-Prot; scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph; rest.hgnc.org timed out, gene IDs cross-verified via NCBI Gene & SRI Node Normalizer).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002118"
 }
