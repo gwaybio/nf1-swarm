@@ -8,7 +8,53 @@
   "source_date": "2016-10-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:0AXW9ALG9W",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:15565",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9R1C8",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17489",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007189",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0141156",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:1857444",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,6 +65,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +84,8 @@
   "genotype": "Nf1+/-",
   "assay": "LANCE Ultra cAMP TR-FRET assay in prefrontal cortex microdisks",
   "source_quote": "Exposure to WAY208466 slightly but not significantly enhanced cAMP production in microdisks from WT mice (Fig. 4D). A significant agonist-induced stimulation of cAMP production was only measured in PFC from Nf1+/− mice that exhibit a reduced level of receptor constitutive activity.",
-  "notes": "Full text read from PMC5087017 HTML (Proc Natl Acad Sci U S A 2016 Oct 25;113(43):12310-12315; epub 2016-10-10; PMID:27791021; DOI:10.1073/pnas.1600914113; publisher restricts PMC XML download). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results section 6, Fig. 4D (n = 3 mice; $$P < 0.01 vs Nf1+/- vehicle). Split Nf1+/- vs WT per DESIGN.md A5."
+  "notes": "Full text read from PMC5087017 HTML (Proc Natl Acad Sci U S A 2016 Oct 25;113(43):12310-12315; epub 2016-10-10; PMID:27791021; DOI:10.1073/pnas.1600914113; publisher restricts PMC XML download). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results section 6, Fig. 4D (n = 3 mice; $$P < 0.01 vs Nf1+/- vehicle). Split Nf1+/- vs WT per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — WAY208466 stimulation of cAMP production in Nf1+/- mouse PFC microdisks; cAMP CHEBI:17489 is a metabolite and Drug->Pathway ACTIVATES is not in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): UNII:0AXW9ALG9W (WAY-208466), NCBIGene:18015/UniProtKB:Q04690 (mouse Nf1), NCBIGene:15565/UniProtKB:Q9R1C8 (mouse Htr6), CHEBI:17489 (3',5'-cyclic AMP), GO:0007189, GO:0141156, MGI:1857444 (Nf1<tm1Fcr>). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0000451, genotype_id=MGI:1857444, assay_id left null (no OBI term for LANCE Ultra TR-FRET cAMP assay), ECO:0000179 verified. RTX-KG2c HIT: UNII:0AXW9ALG9W -> NCBIGene:3362 (human HTR6 ortholog) has 1 edge (biolink:affects; infores:dgidb, infores:rtx-kg2). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, ChEBI v258, MONDO 2026-12-01, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); Cellosaurus API; NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); PubChem PUG-REST; Alliance of Genome Resources (MGI:1857444 Nf1<tm1Fcr>); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5 knowledge_graph query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000451",
+  "genotype_id": "MGI:1857444"
 }

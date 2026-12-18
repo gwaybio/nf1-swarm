@@ -8,7 +8,33 @@
   "source_date": "2016-10-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3362",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P50406",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0045",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -37,5 +68,8 @@
     "reference_sequence": "not stated"
   },
   "source_quote": "In contrast, no specific BRET signal was detected in cells expressing R1748A, K1750A, Δ1719–1736, Δ1746–1750, or ΔK1750 mutant (Fig. 4A and Fig. S7B; Fig. S7C also shows expression of WT and mutant PH domains in HEK-293 cells).",
-  "notes": "Full text read from PMC5087017 HTML (Proc Natl Acad Sci U S A 2016 Oct 25;113(43):12310-12315; epub 2016-10-10; PMID:27791021; DOI:10.1073/pnas.1600914113; publisher restricts PMC XML download). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results section 5, Fig. S7A-C (n = 3 independent experiments; residue numbering on 2,818-aa human neurofibromin without stated RefSeq accession; Table S1 lists typo 'HA-PH RΔ17191736-YFP')."
+  "notes": "Full text read from PMC5087017 HTML (Proc Natl Acad Sci U S A 2016 Oct 25;113(43):12310-12315; epub 2016-10-10; PMID:27791021; DOI:10.1073/pnas.1600914113; publisher restricts PMC XML download). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results section 5, Fig. S7A-C (n = 3 independent experiments; residue numbering on 2,818-aa human neurofibromin without stated RefSeq accession; Table S1 lists typo 'HA-PH RΔ17191736-YFP'). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — variant-level BRET PPI loss for NF1 PH deletion mutant Delta1719-1736). Variant normalization: scripts/variant_normalizer.py refused normalization ('Δ1719–1736' has reference_sequence 'not stated'; normalized fields left empty per SKILL.md 5c). Entities (HAS_OBJECT): NCBIGene:4763/UniProtKB:P21359 (NF1), NCBIGene:3362/UniProtKB:P50406 (HTR6), CVCL_0045 (HEK293). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_0045, assay_id=OBI:0000288, ECO:0000178 verified. RTX-KG2c: 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, ChEBI v258, MONDO 2026-12-01, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); Cellosaurus API; NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); PubChem PUG-REST; Alliance of Genome Resources (MGI:1857444 Nf1<tm1Fcr>); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5 knowledge_graph query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0045",
+  "assay_id": "OBI:0000288"
 }
