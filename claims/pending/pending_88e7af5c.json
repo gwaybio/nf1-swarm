@@ -15,7 +15,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003199",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -27,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +55,8 @@
   "organism": "human",
   "tissue": "lower leg skeletal muscle",
   "assay": "peripheral quantitative computed tomography (pQCT)",
-  "notes": "Full text read from PMC3118757 HTML and Figures 1-7 JPGs (Hum Mol Genet 2011 Jul 15;20(14):2697-2709; Epub 2011-04-09, print 2011-07-15; PMID:21478499; DOI:10.1093/hmg/ddr149; NCBI PMC XML full text is publisher-restricted; supplementary .doc/.xls files behind PMC PoW gate). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2011-07-15' follows print PubDate (has exact day) per DESIGN.md A3. Results and Fig. 1H (single case, n=1 8-year-old male NF1 patient with unilateral tibial dysplasia scanned at 66% mid-tibial site; Fig. 1H y-axis prints '[cm^2]' at 1000-3000 scale, likely mm^2; illustrates broader cohort finding in Stevenson et al. 2005 PMID:15951630)."
+  "notes": "Full text read from PMC3118757 HTML and Figures 1-7 JPGs (Hum Mol Genet 2011 Jul 15;20(14):2697-2709; Epub 2011-04-09, print 2011-07-15; PMID:21478499; DOI:10.1093/hmg/ddr149; NCBI PMC XML full text is publisher-restricted; supplementary .doc/.xls files behind PMC PoW gate). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2011-07-15' follows print PubDate (has exact day) per DESIGN.md A3. Results and Fig. 1H (single case, n=1 8-year-old male NF1 patient with unilateral tibial dysplasia scanned at 66% mid-tibial site; Fig. 1H y-axis prints '[cm^2]' at 1000-3000 scale, likely mm^2; illustrates broader cohort finding in Stevenson et al. 2005 PMID:15951630). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- single-case n=1 pediatric NF1 pQCT measurement reporting bilateral lower-leg muscle cross-sectional area z-scores -2.6 affected and -2.0 unaffected relative to 20 age-matched controls; clinical imaging observation). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0003199 (Decreased muscle mass), HP:0002992 (Abnormal tibia morphology; closest active HPO parent for unspecified tibial dysplasia, since HPO has no exact 'Tibial dysplasia' term). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0004256 (hindlimb zeugopod muscle; exact synonym lower leg muscle), assay_id=OBI:0002986 (computed tomography imaging assay), ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> HP:0002992 has 1 edge (DisGeNET); NCBIGene:4763 -> HP:0003199 has 0 edges; NCBIGene:4763 -> HP:0001324 has 3 edges; PMID:21478499 not in RTX-KG2c. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, NCIT 26.02d, UBERON & ECO); HGNC REST API (HGNC:7765); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:1861932 Gt(ROSA)26Sor<tm1Sor>, MGI:2450929 Tg(Prrx1-cre)1Cjt, MGI:1856328 Dmd<mdx>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0004256",
+  "assay_id": "OBI:0002986"
 }

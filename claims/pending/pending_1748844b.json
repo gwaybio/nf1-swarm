@@ -13,9 +13,31 @@
   "source_date": "2011-07-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased skeletal muscle weight",
+    "object_id": "MP:0010239"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0010239",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001262",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -27,6 +49,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -35,5 +62,9 @@
   "tissue": "triceps muscle",
   "genotype": "Nf1flox/flox; Prx1-Cre (Nf1Prx1)",
   "assay": "body and triceps muscle wet weight measurement",
-  "notes": "Full text read from PMC3118757 HTML and Figures 1-7 JPGs (Hum Mol Genet 2011 Jul 15;20(14):2697-2709; Epub 2011-04-09, print 2011-07-15; PMID:21478499; DOI:10.1093/hmg/ddr149; NCBI PMC XML full text is publisher-restricted; supplementary .doc/.xls files behind PMC PoW gate). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2011-07-15' follows print PubDate (has exact day) per DESIGN.md A3. Results ('Reduced muscle mass in Nf1Prx1 mice and in the NF1 tibial dysplasia patients') and Fig. 1D-E (P90, n=15 ctrl vs n=15 Nf1Prx1, P < 0.001; note Fig. 1E y-axis prints '[mg]' at 0.00-0.12 scale, likely a unit typo for grams)."
+  "notes": "Full text read from PMC3118757 HTML and Figures 1-7 JPGs (Hum Mol Genet 2011 Jul 15;20(14):2697-2709; Epub 2011-04-09, print 2011-07-15; PMID:21478499; DOI:10.1093/hmg/ddr149; NCBI PMC XML full text is publisher-restricted; supplementary .doc/.xls files behind PMC PoW gate). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2011-07-15' follows print PubDate (has exact day) per DESIGN.md A3. Results ('Reduced muscle mass in Nf1Prx1 mice and in the NF1 tibial dysplasia patients') and Fig. 1D-E (P90, n=15 ctrl vs n=15 Nf1Prx1, P < 0.001; note Fig. 1E y-axis prints '[mg]' at 0.00-0.12 scale, likely a unit typo for grams). | Grounded by Otto (2026-12-18): NCBIGene:18015 (Nf1, Mus musculus; Gene) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MP:0010239 (decreased skeletal muscle weight; Phenotype) -- P90 Nf1Prx1 triceps muscle weight disproportionately reduced >50% (P < 0.001) alongside 25% body weight reduction (MP:0001262, decreased body weight, HAS_OBJECT). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001509 (triceps brachii; exact synonym triceps muscle), genotype_id=MGI:2176057 (Nf1<tm1Par>), assay_id=OBI:0000445 (mass measurement assay), ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0010239 or MP:0001262; PMID:21478499 not in RTX-KG2c. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, NCIT 26.02d, UBERON & ECO); HGNC REST API (HGNC:7765); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:1861932 Gt(ROSA)26Sor<tm1Sor>, MGI:2450929 Tg(Prrx1-cre)1Cjt, MGI:1856328 Dmd<mdx>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001509",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000445"
 }
