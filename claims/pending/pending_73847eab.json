@@ -9,7 +9,18 @@
   "source_date": "2011-07-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -22,6 +33,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +49,7 @@
   "source_quote": "An age effect was seen in the NF1 patients for the number of cutaneous tumours (P = 0.023), but not for subcutaneous tumours (P = 0.842) or internal tumours (P = 0.449).",
   "organism": "human",
   "assay": "whole-body MRI semiautomated volumetric analysis (lesions >=3 cm) and Spearman's rank-correlation test",
-  "notes": "Full text read from PMC3224593 XML and verified against publisher OA PDF (BMC Med 2011 Jul 4;9:82; PMID:21726432; DOI:10.1186/1741-7015-9-82). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Two 'data not shown' remarks (cartilage-specific Nf1 inactivation ISH in mice; age/sex independence of serum MIA) were excluded from claim extraction per curation policy. Results ('Serum concentration of MIA in NF1 patients correlates with tumour load', para 1) and Methods (whole-body MRI in 30/42 NF1 patients; lesions <3 cm in longest diameter excluded; internal tumor load comprised plexiform neurofibromas, spinal tumors, and internal nodular neurofibromas; nonparametric Spearman's rank-correlation test; exact rho not reported). Conservative strength 2 for null finding without rho."
+  "notes": "Full text read from PMC3224593 XML and verified against publisher OA PDF (BMC Med 2011 Jul 4;9:82; PMID:21726432; DOI:10.1186/1741-7015-9-82). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Two 'data not shown' remarks (cartilage-specific Nf1 inactivation ISH in mice; age/sex independence of serum MIA) were excluded from claim extraction per curation policy. Results ('Serum concentration of MIA in NF1 patients correlates with tumour load', para 1) and Methods (whole-body MRI in 30/42 NF1 patients; lesions <3 cm in longest diameter excluded; internal tumor load comprised plexiform neurofibromas, spinal tumors, and internal nodular neurofibromas; nonparametric Spearman's rank-correlation test; exact rho not reported). Conservative strength 2 for null finding without rho. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- null Spearman correlation between age and internal tumor load on whole-body MRI [n=30, P=0.449]). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0002664 (Neoplasm; internal tumor load/burden per C13454). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay), ECO:0000180 verified. RTX-KG2c PloverDB: no age-correlation edge applicable. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, OBI 2026-11-03, UBERON & ECO); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:2450929 Tg(Prrx1-cre)1Cjt); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph; rest.hgnc.org timed out, HGNC cross-refs via SRI NN).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }
