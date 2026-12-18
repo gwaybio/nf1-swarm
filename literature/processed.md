@@ -1041,3 +1041,4 @@
 | Sharland et al. (1992) J Med Genet | 1348095 | 2 | 2026-12-18 | pending_33d127d9, pending_f77aedab |
 | Legius et al. (1995) J Med Genet | 7643367 | 1 | 2026-12-18 | 6ca76358 |
 | Avery et al. (2013) Am J Ophthalmol | 23453281 | 9 | 2026-12-18 | 5edaf3e0, 7d85965c, e7515108, 8bd76a05, f73eae92, 568c7bce, b76e4cb5, 3a1b66a1, f2607132 |
+| Kohli et al. (2012) Neuro Oncol | 22259051 | 15 | 2026-12-18 | pending_85440965, pending_9ab5fb2f, pending_f233e832, pending_e06dffe7, pending_0b6851f8, pending_1e6d7710, pending_c9700c3a, pending_8d98791b, pending_9b243bb7, pending_11328066, pending_50cea130, pending_e6cc1839, pending_7cc9b977, pending_a52c8347, pending_3f86a0ee |
