@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,7 +45,10 @@
   "knowledge_level": "observation",
   "source_quote": "CT scan images demonstrated the mass to be confined to the subcutaneous tissues, without extension into the underlying musculature.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "subcutaneous tissues",
+  "tissue_id": "UBERON:0002072",
   "assay": "computed tomography",
-  "notes": "Full text read from PMC3118022 HTML (Hawaii Med J 2010 Aug;69(8):191-193; NCBI PMC XML full text restricted by publisher and Europe PMC returned HTTP 503; no DOI). PubMed XML erratum check on PMID:20845284: 0 CommentsCorrections, no ErratumIn. source_date 2010-08-01 from PubMed print PubDate (2010 Aug; no Day, matching pmc-release 2010-08-01). Diagnostic caveat: Title calls the lesion 'Diffuse plexiform neurofibroma of the back' and Abstract calls it 'plexiform type 1 neurofibroma' (MEDLINE MeSH tags Neurofibromatosis 1/surgery and Neurofibroma, Plexiform/pathology; surgery), while Case Report states no additional neurofibromas or café-au-lait spots were noted and does not report family history, Lisch nodules, freckling, optic glioma, NF1 genetic testing, or microscopic histopathology details. Single-patient case report (n = 1; strength 2). Case Report para 2, sentence 5."
+  "assay_id": "OBI:0002986",
+  "notes": "Full text read from PMC3118022 HTML (Hawaii Med J 2010 Aug;69(8):191-193; NCBI PMC XML full text restricted by publisher and Europe PMC returned HTTP 503; no DOI). PubMed XML erratum check on PMID:20845284: 0 CommentsCorrections, no ErratumIn. source_date 2010-08-01 from PubMed print PubDate (2010 Aug; no Day, matching pmc-release 2010-08-01). Diagnostic caveat: Title calls the lesion 'Diffuse plexiform neurofibroma of the back' and Abstract calls it 'plexiform type 1 neurofibroma' (MEDLINE MeSH tags Neurofibromatosis 1/surgery and Neurofibroma, Plexiform/pathology; surgery), while Case Report states no additional neurofibromas or café-au-lait spots were noted and does not report family history, Lisch nodules, freckling, optic glioma, NF1 genetic testing, or microscopic histopathology details. Single-patient case report (n = 1; strength 2). Case Report para 2, sentence 5. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- CT imaging anatomical-confinement finding showing confinement to subcutaneous tissues without invasion of underlying musculature in n = 1 patient; no Biolink predicate in edge_constraints.yaml v2.2 encodes anatomical tissue-plane confinement). Entities (HAS_OBJECT): MONDO:0003304 (plexiform neurofibroma, Disease) and HP:0009732 (Plexiform neurofibroma, Phenotype; satisfies claim_contract.yaml v3.0 phenotype_association Disease+Phenotype); MONDO:0018975 omitted per Dirk's diagnostic caveat. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002072 (hypodermis; UBERON exact synonym 'subcutaneous tissue'), assay_id=OBI:0002986 (computed tomography imaging assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: MONDO:0003304 <-> HP:0009732 has 0 edges; DOID:0111253 <-> MONDO:0003304 has 4 edges (PMID:20845284 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (x-trapi 1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON & ECO); NCBI Taxonomy via scripts/identifier_lookups.py; HGNC REST (lastModified 2026-12-15T13:20:55.912Z; no human genes in claim); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query)."
 }

@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,6 +55,8 @@
   "knowledge_level": "observation",
   "source_quote": "No additional neurofibromas or café-au-lait spots were noted. Neurological examination was normal.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "physical and neurological examination",
-  "notes": "Full text read from PMC3118022 HTML (Hawaii Med J 2010 Aug;69(8):191-193; NCBI PMC XML full text restricted by publisher and Europe PMC returned HTTP 503; no DOI). PubMed XML erratum check on PMID:20845284: 0 CommentsCorrections, no ErratumIn. source_date 2010-08-01 from PubMed print PubDate (2010 Aug; no Day, matching pmc-release 2010-08-01). Diagnostic caveat: Title calls the lesion 'Diffuse plexiform neurofibroma of the back' and Abstract calls it 'plexiform type 1 neurofibroma' (MEDLINE MeSH tags Neurofibromatosis 1/surgery and Neurofibroma, Plexiform/pathology; surgery), while Case Report states no additional neurofibromas or café-au-lait spots were noted and does not report family history, Lisch nodules, freckling, optic glioma, NF1 genetic testing, or microscopic histopathology details. Single-patient case report (n = 1; strength 2). Case Report para 2, sentences 3-4. Relevant negative clinical finding: only the solitary large back/buttock plexiform neurofibroma was observed on physical exam."
+  "assay_id": "OBI:0002441",
+  "notes": "Full text read from PMC3118022 HTML (Hawaii Med J 2010 Aug;69(8):191-193; NCBI PMC XML full text restricted by publisher and Europe PMC returned HTTP 503; no DOI). PubMed XML erratum check on PMID:20845284: 0 CommentsCorrections, no ErratumIn. source_date 2010-08-01 from PubMed print PubDate (2010 Aug; no Day, matching pmc-release 2010-08-01). Diagnostic caveat: Title calls the lesion 'Diffuse plexiform neurofibroma of the back' and Abstract calls it 'plexiform type 1 neurofibroma' (MEDLINE MeSH tags Neurofibromatosis 1/surgery and Neurofibroma, Plexiform/pathology; surgery), while Case Report states no additional neurofibromas or café-au-lait spots were noted and does not report family history, Lisch nodules, freckling, optic glioma, NF1 genetic testing, or microscopic histopathology details. Single-patient case report (n = 1; strength 2). Case Report para 2, sentences 3-4. Relevant negative clinical finding: only the solitary large back/buttock plexiform neurofibroma was observed on physical exam. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- single-patient [n = 1] relevant negative clinical examination findings: no additional neurofibromas, no cafe-au-lait spots, and normal neurological exam; multi-object absence in a single case report must not be encoded with result_polarity=negative on HAS_PHENOTYPE). Entities (HAS_OBJECT): MONDO:0003304 (plexiform neurofibroma, Disease), HP:0009732 (Plexiform neurofibroma, Phenotype), HP:0001067 (Neurofibroma, Phenotype; SRI NN normalizes to MONDO:0016755, retained as HPO Phenotype per C7811), HP:0000957 (Cafe-au-lait spot, Phenotype); MONDO:0018975 omitted per Dirk's diagnostic caveat. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002441 (physical examination of an organism; OBI has no narrower neurological-examination subclass, matching C2783/C5322), evidence_type=ECO:0000180 verified. RTX-KG2c check: MONDO:0003304 <-> HP:0001067 / MONDO:0016755 has 9 edges (biolink:subclass_of, biolink:coexists_with); MONDO:0003304 <-> HP:0000957 has 0 edges; OMIM:162200 <-> HP:0000957 has 4 edges and OMIM:162200 <-> HP:0001067 has 30 edges (PMID:20845284 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (x-trapi 1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON & ECO); NCBI Taxonomy via scripts/identifier_lookups.py; HGNC REST (lastModified 2026-12-15T13:20:55.912Z; no human genes in claim); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query)."
 }
