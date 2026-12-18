@@ -12,13 +12,39 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005350",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0006278",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:2719",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -32,7 +58,9 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
   "source_quote": "Saline-infused Nf1+/− and WT mice did not form aneurysms (Figure 1A, 1B and 2A).",
-  "notes": "Full text read from PMC3960343 XML. Results section 1, Fig. 1A-D & 2A (saline-infused Nf1+/- n=16, saline-infused WT n=24; 0 aneurysms formed in either genotype without AngII infusion; demonstrates that AngII challenge is required to unmask the Nf1+/- aneurysm phenotype).",
+  "notes": "Full text read from PMC3960343 XML. Results section 1, Fig. 1A-D & 2A (saline-infused Nf1+/- n=16, saline-infused WT n=24; 0 aneurysms formed in either genotype without AngII infusion; demonstrates that AngII challenge is required to unmask the Nf1+/- aneurysm phenotype). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- negative baseline saline vehicle control showing Nf1+/- mice do not spontaneously form AAAs without AngII stimulation; grounding as negative triple would falsely contradict AngII-challenged AAA susceptibility in pending_b3ddb7c4). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1), MONDO:0005350 (abdominal aortic aneurysm), MP:0006278 (aortic aneurysm), CHEBI:2719 (Angiotensin II). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0001516, genotype_id=null (F1 Nf1fl/- combines MGI:2176057 and MGI:1857478), assay_id=null (composite saline control model + morphometry), ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 -> MONDO:0005350. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, ChEBI v258, GO 2026-07-26, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities (NCBITaxon:10090); UniProtKB REST API (Swiss-Prot Q04690, P33434, P41245, P17047); Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:1857478 Nf1<tm1Tyj>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
   "genotype": "Nf1+/-",
-  "assay": "saline-infused abdominal aortic aneurysm control model and stereo-microscopic morphometry"
+  "assay": "saline-infused abdominal aortic aneurysm control model and stereo-microscopic morphometry",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001516"
 }

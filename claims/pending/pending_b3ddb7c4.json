@@ -12,13 +12,45 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "abdominal aortic aneurysm",
+    "object_id": "MONDO:0005350"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005350",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0006278",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:2719",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -32,7 +64,9 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
   "source_quote": "Infusion of AngII increased aneurysm formation 3-fold in Nf1+/− mice compared to WT mice (Figure 1A and 1B).",
-  "notes": "Full text read from PMC3960343 XML (NIHMS559230; Circulation 2014 Mar 18;129(11):1213-1224; epub 2013-12-26; DOI:10.1161/CIRCULATIONAHA.113.006320). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn on PMID:24370551. Results section 1, Fig. 1A-B (12-week-old male F1 C57BL/6J x 129SvJ mice infused with 1,500 ng/kg/min AngII or saline for 35 days; aneurysm defined as >=50% external aortic diameter increase vs control). Group sizes: saline WT n=24 (0 aneurysms), saline Nf1+/- n=16 (0 aneurysms), AngII WT n=29, AngII Nf1+/- n=31 (*P<0.0083 saline WT vs AngII WT and AngII Nf1+/-; **P<0.0083 saline Nf1+/- vs AngII Nf1+/-, Fisher's exact test with Bonferroni correction). AngII infusion did not alter body weight or intra-arterial blood pressure in either genotype (data not shown).",
+  "notes": "Full text read from PMC3960343 XML (NIHMS559230; Circulation 2014 Mar 18;129(11):1213-1224; epub 2013-12-26; DOI:10.1161/CIRCULATIONAHA.113.006320). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn on PMID:24370551. Results section 1, Fig. 1A-B (12-week-old male F1 C57BL/6J x 129SvJ mice infused with 1,500 ng/kg/min AngII or saline for 35 days; aneurysm defined as >=50% external aortic diameter increase vs control). Group sizes: saline WT n=24 (0 aneurysms), saline Nf1+/- n=16 (0 aneurysms), AngII WT n=29, AngII Nf1+/- n=31 (*P<0.0083 saline WT vs AngII WT and AngII Nf1+/-; **P<0.0083 saline Nf1+/- vs AngII Nf1+/-, Fisher's exact test with Bonferroni correction). AngII infusion did not alter body weight or intra-arterial blood pressure in either genotype (data not shown). | Grounded by Otto (2026-12-17): Grounded triple NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION MONDO:0005350 (abdominal aortic aneurysm) reflecting 3-fold increased AngII-induced AAA formation in Nf1+/- mice (parallel to C6275/C10422). Entities: NCBIGene:18015 (Nf1), MONDO:0005350 (abdominal aortic aneurysm), MP:0006278 (aortic aneurysm), CHEBI:2719 (Angiotensin II). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0001516 (abdominal aorta), genotype_id=null (Methods: F1 Nf1+/- progeny of Nf1fl/fl 129SvJ [MGI:2176057 Nf1<tm1Par>] x Nf1+/- C57BL/6J [MGI:1857478 Nf1<tm1Tyj>] carry both MGI alleles; matches C6275), assay_id=null (composite AngII AAA model + stereo-microscopic diameter measurement), ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 -> MONDO:0005350/MP:0006278 (or human NCBIGene:4763 -> MONDO:0005350); CHEBI:2719 -> MONDO:0005350 has 3 edges (affects/causes/predisposes_to_condition, PMID:24370551 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, ChEBI v258, GO 2026-07-26, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities (NCBITaxon:10090); UniProtKB REST API (Swiss-Prot Q04690, P33434, P41245, P17047); Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:1857478 Nf1<tm1Tyj>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
   "genotype": "Nf1+/-",
-  "assay": "angiotensin II-induced abdominal aortic aneurysm model and stereo-microscopic aortic diameter measurement"
+  "assay": "angiotensin II-induced abdominal aortic aneurysm model and stereo-microscopic aortic diameter measurement",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001516"
 }

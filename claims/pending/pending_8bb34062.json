@@ -12,13 +12,39 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:2781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005350",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0006278",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:2719",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -32,7 +58,9 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
   "source_quote": "Apocynin reduced AAAs in AngII-infused Nf1+/− mice by greater than 2-fold compared to water-treated controls, while apocynin did not have a significant effect on WT mice (Figure 6A and 6B). Additionally, decreases in both maximum abdominal aortic diameter and aneurysm severity were also noted in apocynin-treated Nf1+/− mice while apocynin-treated WT mice did not display a difference in either parameter (Figure 6C and 6D).",
-  "notes": "Full text read from PMC3960343 XML. Results section 5, Fig. 6A-D (water-treated AngII WT n=14 vs apocynin-treated AngII WT n=24; no statistical significance for incidence or diameter). Split from Nf1+/- cohort by genotype context per DESIGN.md A5.",
+  "notes": "Full text read from PMC3960343 XML. Results section 5, Fig. 6A-D (water-treated AngII WT n=14 vs apocynin-treated AngII WT n=24; no statistical significance for incidence or diameter). Split from Nf1+/- cohort by genotype context per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- wild-type control cohort showing no significant apocynin effect on AngII-induced AAAs in WT mice; grounding as negative BENEFICIAL_IN_MODELS_OF would falsely contradict apocynin efficacy in the Nf1+/- AAA model pending_a25f024b). Entities (HAS_OBJECT): CHEBI:2781 (apocynin), MONDO:0005350 (abdominal aortic aneurysm), MP:0006278 (aortic aneurysm), CHEBI:2719 (Angiotensin II). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0001516, genotype_id=null (wild-type), assay_id=null, ECO:0000179 verified. RTX-KG2c check: 0 edges for CHEBI:2781 -> MONDO:0005350. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, ChEBI v258, GO 2026-07-26, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities (NCBITaxon:10090); UniProtKB REST API (Swiss-Prot Q04690, P33434, P41245, P17047); Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:1857478 Nf1<tm1Tyj>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
   "genotype": "wild-type",
-  "assay": "angiotensin II-induced abdominal aortic aneurysm model and stereo-microscopic aortic morphometry"
+  "assay": "angiotensin II-induced abdominal aortic aneurysm model and stereo-microscopic aortic morphometry",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001516"
 }

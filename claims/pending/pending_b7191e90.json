@@ -12,13 +12,49 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P17047",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005350",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0005425",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001864",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:2719",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -32,8 +68,13 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
   "source_quote": "Cross-sections from Nf1fl/+;LysMcre aortas demonstrated increased macrophage density similar to Nf1+/− aneurysms, while Nf1fl/+;SM22cre and WT mice contained significantly reduced macrophage numbers (Figure 4E).",
-  "notes": "Full text read from PMC3960343 XML. Results section 3, Fig. 4E and Supplemental Fig. 2A-C (increased elastic lamina degradation and adventitial expansion in Nf1fl/+;LysMcre similar to Nf1+/-, with macrophages near adventitial expansion and elastic lamina degradation [printed as 'advential expansion' in manuscript]). Split from Nf1fl/+;SM22cre by genotype/cell_type context per DESIGN.md A5.",
+  "notes": "Full text read from PMC3960343 XML. Results section 3, Fig. 4E and Supplemental Fig. 2A-C (increased elastic lamina degradation and adventitial expansion in Nf1fl/+;LysMcre similar to Nf1+/-, with macrophages near adventitial expansion and elastic lamina degradation [printed as 'advential expansion' in manuscript]). Split from Nf1fl/+;SM22cre by genotype/cell_type context per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- comparative Mac-3+ macrophage infiltration across conditional Nf1fl/+;LysMcre vs Nf1fl/+;SM22cre and WT aortas under AngII; matches C6285). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1), UniProtKB:P17047 (mouse Lamp2/Mac-3), MONDO:0005350 (abdominal aortic aneurysm), MP:0005425 (increased macrophage cell number), MP:0001864 (vascular inflammation), CHEBI:2719 (Angiotensin II). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0001516, cell_type_id=CL:0000763 (myeloid cell), genotype_id=MGI:2176057 (Nf1<tm1Par>; zygosity and LysMcre kept in text), assay_id=OBI:0001986 (immunohistochemistry), ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 -> MP:0005425. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, ChEBI v258, GO 2026-07-26, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities (NCBITaxon:10090); UniProtKB REST API (Swiss-Prot Q04690, P33434, P41245, P17047); Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:1857478 Nf1<tm1Tyj>); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
   "genotype": "Nf1fl/+;LysMcre",
   "assay": "anti-Mac-3 immunohistochemistry",
-  "cell_type": "myeloid cell"
+  "cell_type": "myeloid cell",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001516",
+  "cell_type_id": "CL:0000763",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0001986"
 }
