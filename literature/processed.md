@@ -1033,3 +1033,4 @@
 | Detjen et al. (2007) — Twin Res Hum Genet | 17564507 | 5 | 2026-12-18 | 833dc495, 91cc9bbe, 096b9b1e, 5859b193, 08f74e1c |
 | Akesson et al. (1983) | 6424376 | 5 | 2026-12-18 | pending_43014cf0, pending_c151795f, pending_e2d71daa, pending_aa883150, pending_e8543d2a |
 | Muram-Zborovski et al. (2010) J Child Neurol | 20179001 | 7 | 2026-12-18 | 1eafeb8b, 76fcf113, 739d0520, 7db39975, 7e2417ec, 7bddc0b9, e5ff04ac |
+| Janeway KA, Kim SY, Lodish M et al. (2011) Proc Natl Acad Sci U S A | 21173220 | 2 | 2026-12-18 | pending_9d1a9b66, pending_1725b223 |
