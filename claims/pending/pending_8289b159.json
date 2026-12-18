@@ -13,8 +13,25 @@
   "source_date": "2017-05-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6352",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "CCL5",
+    "subject_id": "NCBIGene:6352",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -24,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +54,8 @@
   "organism": "human",
   "tissue": "brain",
   "assay": "microarray gene expression analysis (GEO dataset GSE16011)",
-  "notes": "Full text read from PMC5464843 XML (Oncotarget 2017 May 16;8(20):32977-32989; PMID:28380429; DOI:10.18632/oncotarget.16516; source_date 2017-05-16 from PubMed Print PubDate). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results section 1 and Figure 1A (Gravendeel et al. 2009, PMID:19920198)."
+  "notes": "Full text read from PMC5464843 XML (Oncotarget 2017 May 16;8(20):32977-32989; PMID:28380429; DOI:10.18632/oncotarget.16516; source_date 2017-05-16 from PubMed Print PubDate). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results section 1 and Figure 1A (Gravendeel et al. 2009, PMID:19920198). | Grounded by Otto (2026-12-18): NCBIGene:6352 (CCL5, Homo sapiens) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0018177 (glioblastoma) -- elevated CCL5 mRNA in human GBM vs normal brain in GSE16011 (p = 0.0023; matches C8037/C8631 mRNA tumor-vs-normal precedent). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0001463 (transcription profiling by array assay), ECO:0000181 verified. RTX-KG2c check: NCBIGene:6352 <-> MONDO:0018177 has 2 bidirectional biolink:gene_associated_with_condition edges (infores:diseases, infores:rtx-kg2; 20 PMIDs; PMID:28380429 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3, TRAPI v1.5.0); local bmt v1.5.0 (Biolink Model 4.4.4); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0; EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, MP 2026-12-03, HP 2026-12-09, ChEBI 258, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); UniProtKB REST API (Swiss-Prot; rest.hgnc.org timed out); NCBI Gene & Taxonomy E-utilities; Cellosaurus API 57.0 (2026-10-22); Alliance of Genome Resources (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (https://kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0001463"
 }

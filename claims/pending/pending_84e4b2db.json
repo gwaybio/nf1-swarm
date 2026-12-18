@@ -13,7 +13,33 @@
   "source_date": "2017-05-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P30882",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000458",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -24,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +62,7 @@
   "source_quote": "Importantly, treating PN-GBM cells with mCcl5 did not affect cell growth, suggesting that Ccl5 is not a regulator for PN-GBM growth (Supplementary Figure 1F).",
   "organism": "mouse",
   "assay": "cell growth assay",
-  "notes": "Full text read from PMC5464843 XML (Oncotarget 2017 May 16;8(20):32977-32989; PMID:28380429; DOI:10.18632/oncotarget.16516; source_date 2017-05-16 from PubMed Print PubDate). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results section 1, Supplementary Figure 1F (study uses PN-GBM lines (2)61 and (5)54; specific line in Fig S1F not named in main text). Supplementary PDF oncotarget-08-32977-s001.pdf on PMC is gated by a PoW challenge and was not bypassed/downloaded; claim relies strictly on main article Results, Figure captions, and Methods."
+  "notes": "Full text read from PMC5464843 XML (Oncotarget 2017 May 16;8(20):32977-32989; PMID:28380429; DOI:10.18632/oncotarget.16516; source_date 2017-05-16 from PubMed Print PubDate). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results section 1, Supplementary Figure 1F (study uses PN-GBM lines (2)61 and (5)54; specific line in Fig S1F not named in main text). Supplementary PDF oncotarget-08-32977-s001.pdf on PMC is gated by a PoW challenge and was not bypassed/downloaded; claim relies strictly on main article Results, Figure captions, and Methods. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- non-directional null finding: recombinant mCcl5 does not affect mouse PN-GBM cell growth in vitro; matches C0277 null rule). Entities (HAS_OBJECT): UniProtKB:P30882 / NCBIGene:20304 (mouse Ccl5), MONDO:0000458 (proneural glioblastoma), MONDO:0018177 (glioblastoma), GO:0008283 (cell population proliferation). Context: organism_id=NCBITaxon:10090 (Mus musculus), assay_id=null (generic cell growth assay; specific Supp Fig 1F method not stated in main text), ECO:0000178 verified. RTX-KG2c check: NCBIGene:20304 <-> GO:0008283 and MONDO:0000458 have 0 edges. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3, TRAPI v1.5.0); local bmt v1.5.0 (Biolink Model 4.4.4); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0; EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, MP 2026-12-03, HP 2026-12-09, ChEBI 258, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); UniProtKB REST API (Swiss-Prot; rest.hgnc.org timed out); NCBI Gene & Taxonomy E-utilities; Cellosaurus API 57.0 (2026-10-22); Alliance of Genome Resources (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (https://kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": null
 }
