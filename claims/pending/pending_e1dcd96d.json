@@ -14,7 +14,33 @@
   "source_tier": "primary",
   "source_quote": "In our study of 101 persons with NF1 (78 adults and 23 children) with age-, ethnicity- and gender-matched controls, we found a shorter maxilla, mandible, cranial base, (especially anteriorly) and diminished facial height in adults, but not children, with NF1.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0007856",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000326",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000277",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002693",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,8 @@
   "organism": "human",
   "tissue": "cranial base",
   "assay": "lateral cephalometric radiographs (Dolphin v11.5)",
-  "notes": "Full text read from PMC4659762 XML (Eur J Med Genet 2015 Nov;58(11):584-590; epub 2015-09-08). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:26360873. Results (paras 1-4, all pediatric comparisons non-significant after Bonferroni correction), Table 4 (n=23 pediatric case-control pairs, 14M/9F, NIH protocol 08-C-0079; lowest p-values Ba-S-N p=0.0463* and LAFH/AFH p=0.0489, all others p >= 0.1117), and Conclusions. Strength 2 due to small pediatric sample size (n=23)."
+  "notes": "Full text read from PMC4659762 XML (Eur J Med Genet 2015 Nov;58(11):584-590; epub 2015-09-08). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:26360873. Results (paras 1-4, all pediatric comparisons non-significant after Bonferroni correction), Table 4 (n=23 pediatric case-control pairs, 14M/9F, NIH protocol 08-C-0079; lowest p-values Ba-S-N p=0.0463* and LAFH/AFH p=0.0489, all others p >= 0.1117), and Conclusions. Strength 2 due to small pediatric sample size (n=23). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7) -- null statistical comparison across all 16 cephalometric measurements (facial height, maxilla, mandible, cranial base) in pediatric NF1 pairs (n=23) after Bonferroni correction. Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), EFO:0007856 (facial height measurement), HP:0000326 (Abnormal maxilla morphology), HP:0000277 (Abnormal mandible morphology), HP:0002693 (Abnormal skull base morphology). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0002517 (basicranium; exact UBERON synonym 'cranial base'); assay_id=OBI:0000185 (imaging assay; closest OBI parent class for lateral cephalometric radiography); evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: 0 edges for MONDO:0018975/OMIM:162200/DOID:0111253/NCBIGene:4763 -> EFO:0007856/HP:0000326/HP:0000277/HP:0002693; PMID:26360873 not cited. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; node_schemas.yaml v2.1; claim_contract.yaml v3.0); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, EFO 3.96.0, NCIT 26.02d); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002517",
+  "assay_id": "OBI:0000185"
 }
