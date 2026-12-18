@@ -1048,3 +1048,4 @@
 | Stites EC, Trampont PC, Haney LB, Walk SF, Ravichandran KS (2015) — Cell Rep | 25600866 | 13 | 2026-12-18 | 6609ea70, 33af3eb2, 9493bd05, bb7684c3, a22a38a6, caeed89f, 17999662, fc0bd123, 8454b4c2, 58708663, b31cd72c, dd2f6ab5, abe7bdd9 |
 | Violante IR et al. (2012) PLoS One | 22723888 | 10 | 2026-12-18 | 2d9974a3, a6c0a3cf, 61b9ad8a, 206d6e78, 566ca9f6, 204aa08e, c5ff1379, 6c3cbc25, e120f0dc, e3f216fc |
 | Violante et al. (2013) J Neurodev Disord | 23406822 | 15 | 2026-12-18 | eaaea94a, 345f4b6f, 7e3ab338, f79adf58, 4aa91970, 81b9e68c, 621a7078, dbf4961e, 32cfd70e, 6ec06630, b280b802, 8659ddf9, 7fffc939, 77d92e11, 6eb2843c |
+| Sorbye SW, Kilvaer T, Valkov A et al. (2011) | 21298041 | 1 | 2026-12-18 | pending_a7c1328a |
