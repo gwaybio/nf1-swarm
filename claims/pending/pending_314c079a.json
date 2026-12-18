@@ -14,7 +14,28 @@
   "source_tier": "primary",
   "source_quote": "These two mutations were confirmed using Sequenom IPlex SNP genotyping service (www.atlas-biolabs.de). The first mutation was present in tumor 2 and was chr1:g.186088422 A>G, which is localized in the HMCN1 gene and results in a nonsynonymous change p.(H3983R). The other mutation variant was in tumor 7, chr17:g.79165131 G>A, and resulted in nonsynonymous change p.(A876V) in the gene AZI1.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22994",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0346057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +62,7 @@
     "text": "p.(A876V)",
     "reference_sequence": "NP_055799.2"
   },
-  "notes": "Full text read from rendered PMC4795057 HTML (Eur J Hum Genet 2015 Jun;23(6):870-873; Epub 2014-10-08; PMID:25293717; DOI:10.1038/ejhg.2014.210; NCBI PMC XML download restricted by publisher; Europe PMC fullTextXML returned HTTP 500). source_date set to 2014-10-08 (PubMed ArticleDate Electronic / epubdate) and source_year to 2014 per DESIGN.md A3 because print PubDate (2015 Jun) has no day. PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Patient: single 53-year-old female of German descent with NF1 (blood, unaffected skin, and 7 geographically distinct cutaneous neurofibromas from back and neck; LOVD Individual ID #00016860). Results para 2, Table 1 (Tumor7, internal ID 475; AZI1 [CEP131] exon 22 on ENSG00000141577 / NM_014984.2; LOVD 0000036844; 18% mutant allele [1 forward + 1 reverse mutant reads vs 7 forward + 2 reverse reference reads]). Note Tumor #7 had no detected somatic NF1 point mutation or CNV."
+  "notes": "Full text read from rendered PMC4795057 HTML (Eur J Hum Genet 2015 Jun;23(6):870-873; Epub 2014-10-08; PMID:25293717; DOI:10.1038/ejhg.2014.210; NCBI PMC XML download restricted by publisher; Europe PMC fullTextXML returned HTTP 500). source_date set to 2014-10-08 (PubMed ArticleDate Electronic / epubdate) and source_year to 2014 per DESIGN.md A3 because print PubDate (2015 Jun) has no day. PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Patient: single 53-year-old female of German descent with NF1 (blood, unaffected skin, and 7 geographically distinct cutaneous neurofibromas from back and neck; LOVD Individual ID #00016860). Results para 2, Table 1 (Tumor7, internal ID 475; AZI1 [CEP131] exon 22 on ENSG00000141577 / NM_014984.2; LOVD 0000036844; 18% mutant allele [1 forward + 1 reverse mutant reads vs 7 forward + 2 reverse reference reads]). Note Tumor #7 had no detected somatic NF1 point mutation or CNV. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- single-tumor somatic variant detection of AZI1/CEP131 p.(A876V) in Tumor #7; authors explicitly caution no published data directly implicate AZI1 in tumorigenesis, so GENE_ASSOCIATED_WITH_CONDITION would overclaim). Variant normalization: scripts/variant_normalizer.py --claim exited 1 (refused protein-level NP_055799.2:p.(A876V) and non-NF1 gene CEP131/AZI1; Dirk's verbatim text/reference_sequence kept untouched). Entities (HAS_OBJECT): NCBIGene:22994 (CEP131, prev symbol AZI1, HGNC:29511), UMLS:C0346057 (Cutaneous neurofibroma), MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002097, assay_id left null (composite WES + Sequenom iPLEX SNP genotyping), ECO:0000180 verified. RTX-KG2c check: NCBIGene:22994 -> UMLS:C0346057, MONDO:0016755, MONDO:0018975, HP:0001067 all returned 0 edges. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); HGNC REST API; UniProtKB REST API (Swiss-Prot); NCBI Taxonomy (via scripts/identifier_lookups.py); VariantValidator 4.0.1.dev7+gbdab9c72f (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097"
 }
