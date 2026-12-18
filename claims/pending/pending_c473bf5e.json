@@ -8,8 +8,35 @@
   "source_date": "2012-11-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "object_id": "GO:0043491"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +66,8 @@
   "cell_type": "embryonic fibroblast",
   "construct": "shNF1-shp53",
   "assay": "Western blot",
-  "notes": "Full text read from NCBI PMC XML (PMC3595315, NIHMS445145 author manuscript; Science 2012 Nov 23;338(6110):1080-1084; epub 2012-10-18; source_date=2012-11-23 from print PubDate per DESIGN.md A3). PubMed XML erratum check (2026-12-17): no ErratumIn (two CommentIn entries: PMID:23175112, PMID:23180850). Caveat: Supplementary Data PDF (NIHMS445145-supplement-Supplementary_Data.pdf; Materials & Methods, tables S1-S2, figs. S1-S15) was inaccessible via non-browser HTTP. Fig. 1B caption: Tubulin detection was used as a loading control; qualitatively aligns with accepted claim C5035 (PMID:16098465, semantic_triple null)."
+  "notes": "Full text read from NCBI PMC XML (PMC3595315, NIHMS445145 author manuscript; Science 2012 Nov 23;338(6110):1080-1084; epub 2012-10-18; source_date=2012-11-23 from print PubDate per DESIGN.md A3). PubMed XML erratum check (2026-12-17): no ErratumIn (two CommentIn entries: PMID:23175112, PMID:23180850). Caveat: Supplementary Data PDF (NIHMS445145-supplement-Supplementary_Data.pdf; Materials & Methods, tables S1-S2, figs. S1-S15) was inaccessible via non-browser HTTP. Fig. 1B caption: Tubulin detection was used as a loading control; qualitatively aligns with accepted claim C5035 (PMID:16098465, semantic_triple null). | Grounded by Otto (2026-12-17): UniProtKB:Q04690 (NF1_MOUSE neurofibromin) INHIBITS [biolink:affects + causes/activity/decreased] GO:0043491 (phosphatidylinositol 3-kinase/protein kinase B signal transduction; species-neutral representation of pan-P-Akt elevation upon shNF1-shp53-mediated NF1 loss without changing total Akt in MEF/Ikk2-/- cells, matching C0261 precedent; domain/range Protein->Pathway verified). Additional entities (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus; human ortholog NCBIGene:4763 HGNC:7765), NCBIGene:22059 (Trp53, Mus musculus, co-targeted by shNF1-shp53; human ortholog NCBIGene:7157 HGNC:11998). RTX-KG2c PloverDB check: 0 direct edges for UniProtKB:Q04690 -> GO:0043491 or UniProtKB:P21359 -> GO:0043491 (1 edge for human NCBIGene:4763: GO:0043491 biolink:has_participant NCBIGene:4763, n_sources=2, GO_REF:0000024; PMID:23087000 not cited). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id left null (MEF/Ikk2-/- absent from Cellosaurus), cell_type_id=CL:2000042 (embryonic fibroblast), assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-15); HGNC REST API; UniProtKB REST API (Swiss-Prot); NCBI Gene & Taxonomy E-utilities; Cellosaurus API; Alliance of Genome Resources (MGI:2176055 Tg(Syn1-cre)671Jxm); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:2000042",
+  "assay_id": "OBI:0000854"
 }
