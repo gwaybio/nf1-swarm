@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:18295",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +58,8 @@
   "source_quote": "There were many histamine-positive cells in CNs and DPNs.",
   "cell_type": "mast cell",
   "assay": "anti-histamine immunohistochemistry",
-  "notes": "Full text read from Unpaywall OA PDF (Acta Derm Venereol 2010 Nov;90(6):637-639). PubMed XML erratum check: no ErratumIn. Discussion restatement quoted verbatim because floating Table I (page 1) and Fig. 1 legend (page 2) interrupt the Results sentence ('There were many histamine-positive mast cells in CNs (n = 8, 32.5 +/- 27.5 cells/mm2) and DPNs (n = 2, 34.6 +/- 43.3 cells/mm2) (Fig. 1).'). Table I individual DPN IHC counts (n = 2): case 28 (65.2 cells/mm2, extremities, superficial) and case 29 (4 cells/mm2, trunk, deep). Note wide SD (43.3) with n = 2 reflecting superficial vs deep heterogeneity. Strength 2 for n = 2 <= 10."
+  "notes": "Full text read from Unpaywall OA PDF (Acta Derm Venereol 2010 Nov;90(6):637-639). PubMed XML erratum check: no ErratumIn. Discussion restatement quoted verbatim because floating Table I (page 1) and Fig. 1 legend (page 2) interrupt the Results sentence ('There were many histamine-positive mast cells in CNs (n = 8, 32.5 +/- 27.5 cells/mm2) and DPNs (n = 2, 34.6 +/- 43.3 cells/mm2) (Fig. 1).'). Table I individual DPN IHC counts (n = 2): case 28 (65.2 cells/mm2, extremities, superficial) and case 29 (4 cells/mm2, trunk, deep). Note wide SD (43.3) with n = 2 reflecting superficial vs deep heterogeneity. Strength 2 for n = 2 <= 10. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 — histological observation of histamine-positive mast cells in human NF1 diffuse plexiform neurofibromas; no separate diffuse-plexiform CURIE in MONDO/HPO, and no Biolink predicate fits). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma), CHEBI:18295 (Histamine). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000097 (mast cell), assay_id=OBI:0001986 (immunohistochemistry), ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0018975 <-> MONDO:0003304/HP:0009732/CL:0000097/CHEBI:18295 or MONDO:0003304 <-> CHEBI:18295/CL:0000097; CHEBI:18295 <-> CL:0000097 has 4 edges (infores:semmeddb; PMID:21057752 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ChEBI v258, ECO 2026-12-15); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000097",
+  "assay_id": "OBI:0001986"
 }

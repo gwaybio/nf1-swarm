@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000989",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:18295",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,8 @@
   "source_quote": "Plasma histamine level in 7 patients with neurofibroma-associated pruritus was 0.86 ± 0.42 ng/ml, which was not different from that in healthy donors.",
   "tissue": "plasma",
   "assay": "Histamine ELISA kit (Immunotech, MBL, Nagoya, Japan)",
-  "notes": "Results (page 2) & Table I: 7 patients with itch (cases 1, 5, 6, 15, 19, 25, 29; individual plasma histamine 1.15, 1.31, 0.65, 0.38, 0.82, 1.34, 0.34 ng/ml), of whom 4 had comorbid atopic dermatitis. Compared against n = 14 healthy donors by Mann-Whitney U test (p >= 0.05). Note raw pdftotext wraps 'ng/\\nml' across a line break on page 2. Strength 2 for n = 7 <= 10."
+  "notes": "Results (page 2) & Table I: 7 patients with itch (cases 1, 5, 6, 15, 19, 25, 29; individual plasma histamine 1.15, 1.31, 0.65, 0.38, 0.82, 1.34, 0.34 ng/ml), of whom 4 had comorbid atopic dermatitis. Compared against n = 14 healthy donors by Mann-Whitney U test (p >= 0.05). Note raw pdftotext wraps 'ng/\\nml' across a line break on page 2. Strength 2 for n = 7 <= 10. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative plasma histamine ELISA measurement [0.86 ± 0.42 ng/ml] and null comparison vs healthy donors in NF1 patients with neurofibroma-associated pruritus; no Biolink predicate fits). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), HP:0001067 (Neurofibroma), HP:0000989 (Pruritus), CHEBI:18295 (Histamine). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001969 (blood plasma), assay_id=OBI:0000661 (enzyme-linked immunosorbent assay), ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0018975/MONDO:0016755 <-> CHEBI:18295 or HP:0000989; CHEBI:18295 <-> HP:0000989 has 4 edges (biolink:causes, biolink:affects, biolink:related_to; infores:semmeddb; PMID:21057752 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ChEBI v258, ECO 2026-12-15); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001969",
+  "assay_id": "OBI:0000661"
 }
