@@ -1,0 +1,113 @@
+{
+  "claim_id": "C15574",
+  "pending_id": null,
+  "resurrected_from": null,
+  "source_pmid": "PMID:26121087",
+  "source_doi": "DOI:10.1038/ng.3333",
+  "source_title": "Relapsed neuroblastomas show frequent RAS-MAPK pathway mutations.",
+  "source_year": 2015,
+  "source_date": "2015-06-29",
+  "source_tier": "primary",
+  "status": "accepted",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:145371",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5605",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5595",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5594",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_2136",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "binimetinib",
+    "subject_id": "CHEBI:145371",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
+  "bel_notation": null,
+  "supporting_dois": [],
+  "confidence_score": null,
+  "independence_flags": [],
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-12-18",
+      "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-18",
+      "agent": "rey"
+    }
+  ],
+  "agent_type": "text_mining_agent",
+  "organism": "human",
+  "cell_line": "NBL-S",
+  "cell_type": "neuroblastoma cell",
+  "assay": "24-hour binimetinib dose-response treatment and ERK phosphorylation (pERK) assay (Supplementary Figure 16)",
+  "claim_text": "In human NF1-deficient NBL-S neuroblastoma cells in vitro, exposure to increasing concentrations of the MEK inhibitor binimetinib produces a dose-dependent decrease in phosphorylated ERK (pERK).",
+  "claim_type": "pathway_interaction",
+  "evidence_strength": 2,
+  "evidence_type": "ECO:0000178",
+  "knowledge_level": "observation",
+  "source_quote": "Upon exposure to Binimetinib, SK-N-AS and NBL-S showed a dose dependent decrease in phosphorylated ERK (pERK), while Kelly showed no significant change.",
+  "notes": "Full text read from PMC4775079 XML (Nat Genet 2015 Aug;47(8):864-871; epub 2015-06-29 used for source_date per DESIGN.md A3 because print PubDate has no day; PMID:26121087; DOI:10.1038/ng.3333) and Figures 1-3 JPEGs from PMC4775079. PubMed XML erratum check (verified 2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('RAS-MAPK pathway mutations render neuroblastoma cell lines susceptible to MEK inhibition', para 5); preceding sentence specifies 24-hour in vitro binimetinib exposure. Extracted for NBL-S (NF1-inactivated) context per DESIGN.md A5 (SK-N-AS harbors NRAS Q61K; Kelly harbors ALK F1174L and showed no significant pERK change). | Grounded by Otto (2026-12-18): semantic_triple CHEBI:145371 (binimetinib, Drug) INHIBITS [biolink:affects + qualified_predicate=biolink:causes, object_aspect_qualifier=activity, object_direction_qualifier=decreased] GO:0070371 (ERK1 and ERK2 cascade, Pathway) -- 24-hour in vitro binimetinib exposure produces a dose-dependent decrease in phosphorylated ERK (pERK) in human NF1-deficient NBL-S neuroblastoma cells (matching C11989/C14300). Domain/range Drug -> Pathway verified in edge_constraints.yaml v2.2. Additional HAS_OBJECT: NCBIGene:5604 (MAP2K1/MEK1), NCBIGene:5605 (MAP2K2/MEK2), NCBIGene:5595 / UniProtKB:P27361 (MAPK3/ERK1), NCBIGene:5594 / UniProtKB:P28482 (MAPK1/ERK2), NCBIGene:4763 (NF1), MONDO:0005072 (neuroblastoma), CVCL_2136 (NBL-S). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_2136 (NBL-S), cell_type_id=null (no CL term for 'neuroblastoma cell'), assay_id=null (assay platform not specified in main text/Methods for Supplementary Figure 16), ECO:0000178 verified via scripts/identifier_lookups.py. RTX-KG2c check: CHEBI:145371 -> GO:0070371 has 0 edges; CHEBI:145371 -> NCBIGene:5604 (4 biolink:affects edges) and -> NCBIGene:5605 (5 biolink:affects edges). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, CL 2026-11-13, ChEBI 258, NCBITaxon 2026-11-09, UBERON & ECO); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z); Cellosaurus API v57.0 (2026-10-22); Reactome ContentService (db v98); NCBI Taxonomy, Alliance of Genome Resources (MGI), Cellosaurus & EBI OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph). | Curated by Rey (2026-12-18): Accepted (pathway_interaction, ECO:0000178, strength 2, observation; triple CHEBI:145371 INHIBITS GO:0070371). Verbatim source_quote verified directly against PMC4775079 XML and Unpaywall PDF (24-hour in vitro binimetinib exposure produces dose-dependent pERK decrease in NBL-S).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_2136",
+  "cell_type_id": null,
+  "assay_id": null
+}
