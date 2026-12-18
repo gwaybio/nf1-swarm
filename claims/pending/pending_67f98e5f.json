@@ -8,9 +8,46 @@
   "source_date": "2011-09-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NVP-TAE684",
+    "subject_id": "CHEBI:91338",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "decreased efficacy of learning",
+    "object_id": "FBcv:0007531"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91338",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:53425",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q7KJ08",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008355",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "Acute administration of the selective Alk inhibitor TAE684 at 10 nM or 100 nM to adult homozygous Nf1E2 Drosophila melanogaster mutants rescues their olfactory associative learning deficit relative to vehicle-fed Nf1E2 controls (p = 0.0013 and p < 0.0001, respectively), whereas higher doses are ineffective.",
@@ -31,5 +73,6 @@
   "organism": "Drosophila melanogaster",
   "genotype": "Nf1E2",
   "assay": "acute 48-hour adult oral drug feeding and Pavlovian olfactory associative conditioning T-maze assay (TAE684)",
-  "notes": "Full text read from PMC3174217 XML (PLoS Genet 2011 Sep;7(9):e1002281; epub 2011-09-15; DOI:10.1371/journal.pgen.1002281). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:21949657. Results para 15, Fig. 7C (ANOVA F(6,81) = 18.60, p < 0.0001, n >= 10), and Materials and Methods (flies fed TAE684 for 48 h prior to conditioning; DMSO vehicle alone had no effect). Note minor editorial typo in Results prose writing 'Figure 7G' instead of 'Figure 7C' (the next sentence and Fig. 7C legend confirm panel C is the TAE684 curve)."
+  "notes": "Full text read from PMC3174217 XML (PLoS Genet 2011 Sep;7(9):e1002281; epub 2011-09-15; DOI:10.1371/journal.pgen.1002281). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:21949657. Results para 15, Fig. 7C (ANOVA F(6,81) = 18.60, p < 0.0001, n >= 10), and Materials and Methods (flies fed TAE684 for 48 h prior to conditioning; DMSO vehicle alone had no effect). Note minor editorial typo in Results prose writing 'Figure 7G' instead of 'Figure 7C' (the next sentence and Fig. 7C legend confirm panel C is the TAE684 curve). | Grounded by Otto (2026-12-17): triple CHEBI:91338 BENEFICIAL_IN_MODELS_OF FBcv:0007531 (edge_constraints.yaml v2.2; Drug->Phenotype; acute adult oral TAE684 at 10-100 nM rescues Nf1E2 olfactory associative learning deficits, whereas higher doses are ineffective). Entities: CHEBI:91338 (NVP-TAE684, HAS_SUBJECT), FBcv:0007531 (decreased efficacy of learning, HAS_OBJECT), NCBIGene:53425 (Alk), UniProtKB:Q7KJ08 (dAlk), NCBIGene:43149 (Nf1), GO:0008355 (olfactory learning). Context: organism_id=NCBITaxon:7227, genotype_id left null (Drosophila allele), assay_id left null (compound 48-h oral feeding + T-maze assay), ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:91338 -> FBcv:0007531/NCBIGene:53425; CHEBI:91338 -> NCBIGene:238 (human ALK) has 1 biolink:affects edge (infores:dgidb). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: FBcv 2026-11-27, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ChEBI v258, ECO 2026-12-15); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot/TrEMBL); PubChem PUG REST; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:7227"
 }

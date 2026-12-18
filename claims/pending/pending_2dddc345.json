@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:53425",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008355",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "Adult-specific attenuation of dAlk in mushroom body neurons using the c772-Gal4 driver fails to rescue the olfactory learning deficit of Drosophila melanogaster Nf1 mutants.",
@@ -34,5 +60,9 @@
   "genotype": "Nf1E2",
   "construct": "c772-Gal4;Gal80ts > UAS-AlkDN or UAS-AlkRNAi",
   "assay": "Pavlovian olfactory associative conditioning T-maze assay (TARGET system)",
-  "notes": "Full text read from PMC3174217 XML (PLoS Genet 2011 Sep;7(9):e1002281; epub 2011-09-15; DOI:10.1371/journal.pgen.1002281). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:21949657. Results para 17 and Fig. 7D."
+  "notes": "Full text read from PMC3174217 XML (PLoS Genet 2011 Sep;7(9):e1002281; epub 2011-09-15; DOI:10.1371/journal.pgen.1002281). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:21949657. Results para 17 and Fig. 7D. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- negative spatial epistasis finding: mushroom body c772-Gal4 > AlkDN/AlkRNAi fails to rescue Nf1 learning). Entities (HAS_OBJECT): NCBIGene:53425 (Alk), NCBIGene:43149 (Nf1), FBcv:0007531 (decreased efficacy of learning), GO:0008355 (olfactory learning). Context: organism_id=NCBITaxon:7227, cell_type_id=CL:0000673 (Kenyon cell; exact CL synonym: mushroom body intrinsic neuron), tissue_id=UBERON:0001058 (mushroom body), genotype_id left null (Drosophila allele), assay_id=OBI:0003709, ECO:0000179 verified. RTX-KG2c: 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: FBcv 2026-11-27, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ChEBI v258, ECO 2026-12-15); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot/TrEMBL); PubChem PUG REST; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:7227",
+  "cell_type_id": "CL:0000673",
+  "tissue_id": "UBERON:0001058",
+  "assay_id": "OBI:0003709"
 }
