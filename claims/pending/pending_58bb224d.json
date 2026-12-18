@@ -15,7 +15,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -27,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +50,8 @@
   "organism": "human",
   "tissue": "lung",
   "assay": "whole-exome sequencing (WES) trinucleotide mutation spectrum hierarchical clustering and Fisher's exact correlation analysis",
-  "notes": "Full text read from PMC3557932 XML (Cell 2012 Sep 14;150(6):1107-1120; PMID:22980975; DOI:10.1016/j.cell.2012.08.029). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('Correlations among alterations in significantly mutated genes and clinicopathologic and genomic features', para 2; Figure S3D in PoW-gated supplement). In Results ('Somatic genetic signatures of mutagen exposure in lung adenocarcinoma', para 2), unbiased hierarchical clustering of trinucleotide-context mutation rates across 182 WES cases yielded 5 spectrum clusters, with Cluster 1 enriched for CpG->T mutations, low overall mutation rate, and never/light smokers (P = 1.4 x 10^-9). Split from co-occurring U2AF1 claim so each association is atomic."
+  "notes": "Full text read from PMC3557932 XML (Cell 2012 Sep 14;150(6):1107-1120; PMID:22980975; DOI:10.1016/j.cell.2012.08.029). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('Correlations among alterations in significantly mutated genes and clinicopathologic and genomic features', para 2; Figure S3D in PoW-gated supplement). In Results ('Somatic genetic signatures of mutagen exposure in lung adenocarcinoma', para 2), unbiased hierarchical clustering of trinucleotide-context mutation rates across 182 WES cases yielded 5 spectrum clusters, with Cluster 1 enriched for CpG->T mutations, low overall mutation rate, and never/light smokers (P = 1.4 x 10^-9). Split from co-occurring U2AF1 claim so each association is atomic. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7) — significant depletion of somatic NF1 mutations in unsupervised trinucleotide mutation spectrum cluster 1 (P = 4 x 10^-3); cluster 1 is a study-defined clustering subgroup without a MONDO/EFO CURIE, and no Biolink predicate in edge_constraints.yaml v2.2 encodes mutation-spectrum-cluster depletion. Entities (HAS_OBJECT): Gene NCBIGene:4763 (NF1, HGNC:7765), Disease MONDO:0005061 (lung adenocarcinoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002048 (lung), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (direct TRAPI knowledge_graph query): NCBIGene:4763 -> MONDO:0005061 has 1 biolink:gene_associated_with_condition edge (sources: infores:diseases, infores:rtx-kg2; 20 PMIDs, PMID:22980975 not listed). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); HGNC REST API (rest.genenames.org lastModified 2026-12-15T13:20:55.912Z); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002048",
+  "assay_id": "OBI:0002118"
 }
