@@ -8,11 +8,28 @@
   "source_date": "2014-08-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis-Noonan syndrome",
+    "object_id": "MONDO:0011035"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "pending_id": "e9622084",
@@ -34,6 +56,8 @@
     "text": "p.1869*",
     "reference_sequence": "not stated"
   },
-  "source_quote": "WES detected a nonsense mutation (p.1869*) in exon 38. After identifying this mutation, we learned that reexamination of the patient at the age of 22 mo revealed café au lait macules and axillary freckling characteristic of NF-1, and his diagnosis had been revised to neurofibromatosis-NS [NFNS; Mendelian Inheritance in Man (MIM) MIM 601321] (17).",
-  "notes": "Full text read from PMC4128129 HTML; PubMed XML erratum check on PMID:25049390: no ErratumIn. Results and Discussion -> NF1 (para 1, patient NS48; named in preceding sentences: 'Two patients (NS48 and NS166) had novel NF1 mutations. Patient NS48 was first examined at the age of 18 mo.'). Paper prints the nonsense variant as 'p.1869*' without wild-type residue amino acid or RefSeq accession, so variant.reference_sequence is 'not stated'. Note minor wording difference between Abstract ('revised to neurofibromatosis type 1 based on an NF1 nonsense mutation') and Results ('revised to neurofibromatosis-NS [NFNS; Mendelian Inheritance in Man (MIM) MIM 601321]'). Supports accepted C1935 (PMID:16380919) showing NFNS is caused by NF1 mutations. Strength 2 (n=1 patient case)."
+  "source_quote": "WES detected a nonsense mutation (p.1869*) in exon 38. After identifying this mutation, we learned that reexamination of the patient at the age of 22 mo revealed caf\u00e9 au lait macules and axillary freckling characteristic of NF-1, and his diagnosis had been revised to neurofibromatosis-NS [NFNS; Mendelian Inheritance in Man (MIM) MIM 601321] (17).",
+  "notes": "Full text read from PMC4128129 HTML; PubMed XML erratum check on PMID:25049390: no ErratumIn. Results and Discussion -> NF1 (para 1, patient NS48; named in preceding sentences: 'Two patients (NS48 and NS166) had novel NF1 mutations. Patient NS48 was first examined at the age of 18 mo.'). Paper prints the nonsense variant as 'p.1869*' without wild-type residue amino acid or RefSeq accession, so variant.reference_sequence is 'not stated'. Note minor wording difference between Abstract ('revised to neurofibromatosis type 1 based on an NF1 nonsense mutation') and Results ('revised to neurofibromatosis-NS [NFNS; Mendelian Inheritance in Man (MIM) MIM 601321]'). Supports accepted C1935 (PMID:16380919) showing NFNS is caused by NF1 mutations. Strength 2 (n=1 patient case). | Grounded by Otto (2026-12-18): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0011035 (neurofibromatosis-Noonan syndrome; OMIM:601321, DOID:0111683) -- WES detected novel NF1 exon 38 nonsense mutation p.1869* in patient NS48, prompting clinical reexamination and diagnostic revision to NFNS. Variant normalization: scripts/variant_normalizer.py exited 1 (refused 'p.1869*': reference_sequence is 'not stated' and protein-level form lacks wild-type amino acid and c./g. HGVS); variant left unnormalized per DESIGN.md A5. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: 0 direct edges for NCBIGene:4763 -> MONDO:0011035 (Babel 2026jul22 keeps MONDO:0011035 unmerged with OMIM:601321/DOID:0111683); NCBIGene:4763 -> OMIM:601321 / DOID:0111683 has 4 edges across 23 unique PMIDs (2 biolink:gene_associated_with_condition, 1 biolink:causes [infores:uniprot, 3 PMIDs incl. PMID:16380919], 1 biolink:close_match; PMID:25049390 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-15); HGNC REST API (HGNC:7765 NF1); UniProtKB REST API (P21359 NF1_HUMAN, P01133 EGF_HUMAN, P27361 MK03_HUMAN); NCBI Taxonomy & Cellosaurus via scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002118"
 }

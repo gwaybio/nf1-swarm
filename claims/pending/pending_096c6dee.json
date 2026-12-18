@@ -8,7 +8,33 @@
   "source_date": "2014-08-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000997",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "pending_id": "096c6dee",
@@ -34,6 +65,8 @@
     "text": "p.1869*",
     "reference_sequence": "not stated"
   },
-  "source_quote": "WES detected a nonsense mutation (p.1869*) in exon 38. After identifying this mutation, we learned that reexamination of the patient at the age of 22 mo revealed café au lait macules and axillary freckling characteristic of NF-1, and his diagnosis had been revised to neurofibromatosis-NS [NFNS; Mendelian Inheritance in Man (MIM) MIM 601321] (17).",
-  "notes": "Full text read from PMC4128129 HTML; PubMed XML erratum check on PMID:25049390: no ErratumIn. Results and Discussion -> NF1 (para 1, patient NS48). Documents emergence of diagnostic pigmentary NF1 features (cafe-au-lait macules and axillary freckling) by age 22 months after ambiguous 18-month NS-like presentation. Paper prints 'p.1869*' without wild-type amino acid letter or RefSeq accession ('not stated'). Strength 2 (n=1 patient case)."
+  "source_quote": "WES detected a nonsense mutation (p.1869*) in exon 38. After identifying this mutation, we learned that reexamination of the patient at the age of 22 mo revealed caf\u00e9 au lait macules and axillary freckling characteristic of NF-1, and his diagnosis had been revised to neurofibromatosis-NS [NFNS; Mendelian Inheritance in Man (MIM) MIM 601321] (17).",
+  "notes": "Full text read from PMC4128129 HTML; PubMed XML erratum check on PMID:25049390: no ErratumIn. Results and Discussion -> NF1 (para 1, patient NS48). Documents emergence of diagnostic pigmentary NF1 features (cafe-au-lait macules and axillary freckling) by age 22 months after ambiguous 18-month NS-like presentation. Paper prints 'p.1869*' without wild-type amino acid letter or RefSeq accession ('not stated'). Strength 2 (n=1 patient case). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-phenotype clinical reexamination summary of patient NS48 at age 22 months combining cafe-au-lait macules, axillary freckling, NF1 p.1869* carrier status, and diagnostic revision to NFNS; a single triple holds only one object). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0011035 (neurofibromatosis-Noonan syndrome; OMIM:601321), MONDO:0018975 (neurofibromatosis type 1), HP:0000957 (Cafe-au-lait spot), HP:0000997 (Axillary freckling). Variant normalization: scripts/variant_normalizer.py exited 1 ('p.1869*', reference_sequence 'not stated'); left unnormalized. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002441 (physical examination of an organism), evidence_type=ECO:0000180 verified. RTX-KG2c check: 0 direct edges on MONDO:0011035/MONDO:0018975 -> HP:0000957/HP:0000997; via OMIM:601321, biolink:manifestation_of (infores:omim, 0 PMIDs) exists for both HP:0000957 and HP:0000997; via OMIM:162200, HP:0000957 has 4 edges (23 PMIDs) and HP:0000997 has 1 biolink:manifestation_of edge (0 PMIDs); PMID:25049390 not cited. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-15); HGNC REST API (HGNC:7765 NF1); UniProtKB REST API (P21359 NF1_HUMAN, P01133 EGF_HUMAN, P27361 MK03_HUMAN); NCBI Taxonomy & Cellosaurus via scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002441"
 }

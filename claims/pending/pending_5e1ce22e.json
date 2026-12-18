@@ -8,7 +8,38 @@
   "source_date": "2014-08-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01133",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0063",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "pending_id": "5e1ce22e",
@@ -36,6 +72,8 @@
     "text": "p.L1361R",
     "reference_sequence": "not stated"
   },
-  "source_quote": "These results suggest that the p.L1361R mutation decreases protein stability, as seen with other NF1 missense mutations (19). Accordingly, the mutant NF1-GRD construct was defective in suppressing basal and epidermal growth factor (EGF)-evoked ERK activation, as assessed by immunoblotting with anti–phosphorylated-ERK (p-ERK) antibodies (Fig. 1D).",
-  "notes": "Full text read from PMC4128129 HTML; PubMed XML erratum check on PMID:25049390: no ErratumIn. Results and Discussion -> NF1 (para 2) and Fig. 1D legend: HEK293T cells were cotransfected with HA-ERK1 and MYC-tagged WT NF1-GRD or NF1-GRD L1361R (amino acids 1187-1574), starved in serum-free DMEM overnight, and restimulated with EGF; representative immunoblot from 3 biological replicates. Strength 2 (single study, in vitro cultured HEK293T cells, ECO:0000178)."
+  "source_quote": "These results suggest that the p.L1361R mutation decreases protein stability, as seen with other NF1 missense mutations (19). Accordingly, the mutant NF1-GRD construct was defective in suppressing basal and epidermal growth factor (EGF)-evoked ERK activation, as assessed by immunoblotting with anti\u2013phosphorylated-ERK (p-ERK) antibodies (Fig. 1D).",
+  "notes": "Full text read from PMC4128129 HTML; PubMed XML erratum check on PMID:25049390: no ErratumIn. Results and Discussion -> NF1 (para 2) and Fig. 1D legend: HEK293T cells were cotransfected with HA-ERK1 and MYC-tagged WT NF1-GRD or NF1-GRD L1361R (amino acids 1187-1574), starved in serum-free DMEM overnight, and restimulated with EGF; representative immunoblot from 3 biological replicates. Strength 2 (single study, in vitro cultured HEK293T cells, ECO:0000178). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- loss-of-function defect of the mutant MYC-NF1-GRD p.L1361R construct in suppressing basal and EGF-evoked ERK activation compared with WT NF1-GRD in HEK293T cells; mutant-protein functional defects stay claim-only rather than UniProtKB:P21359 INHIBITS GO:0070371 with result_polarity=negative to avoid falsely contradicting wild-type neurofibromin inhibition of RAS/ERK signaling). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (NF1_HUMAN / Neurofibromin), GO:0070371 (ERK1 and ERK2 cascade), UniProtKB:P01133 (EGF_HUMAN / EGF), UniProtKB:P27361 (MK03_HUMAN / MAPK3 / ERK1; cotransfected HA-ERK1 reporter), CVCL_0063 (HEK293T). Variant normalization: scripts/variant_normalizer.py exited 1 ('p.L1361R', reference_sequence 'not stated'); left unnormalized. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0063 (HEK293T), assay_id omitted (composite HA-ERK1 cotransfection, serum starvation, EGF stimulation, and anti-p-ERK immunoblotting), evidence_type=ECO:0000178 verified. RTX-KG2c check: UniProtKB:P21359 -> GO:0070371 and NCBIGene:4763 -> GO:0070371 have 0 direct edges; UniProtKB:P01133 -> GO:0070371 has 2 edges (1 PMID:16314496); UniProtKB:P27361 -> GO:0070371 has 2 edges (1 PMID:36354136); PMID:25049390 not cited. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-15); HGNC REST API (HGNC:7765 NF1); UniProtKB REST API (P21359 NF1_HUMAN, P01133 EGF_HUMAN, P27361 MK03_HUMAN); NCBI Taxonomy & Cellosaurus via scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0063"
 }
