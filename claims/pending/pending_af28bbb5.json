@@ -7,7 +7,48 @@
   "source_date": "2013-11-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:79700",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038203",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42345",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62753",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P31749",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_DG03",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -17,6 +58,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +77,8 @@
   "cell_line": "Res186",
   "assay": "Western blotting for phospho-S6 (Ser235/236) and phospho-Akt (Ser473)",
   "independence_flags": [],
-  "notes": "Full text parsed from PMC3829599 HTML (Neuro Oncol 2013 Dec;15(12):1604-1614; epub 2013-11-06; PMID:24203892; DOI:10.1093/neuonc/not132; publisher restricts PMC XML download, Europe PMC returned HTTP 500). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results ('MK8669 Inhibits the PI3K/Akt/mTORC1 Pathway'), Fig. 4A. Split by cell line (Res186 vs Res259) per DESIGN.md A5. Res186 is pediatric PA-derived with homozygous PTEN deletion (Bax et al. 2009, PMID:19365568). Cells treated in 2% FBS."
+  "notes": "Full text parsed from PMC3829599 HTML (Neuro Oncol 2013 Dec;15(12):1604-1614; epub 2013-11-06; PMID:24203892; DOI:10.1093/neuonc/not132; publisher restricts PMC XML download, Europe PMC returned HTTP 500). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results ('MK8669 Inhibits the PI3K/Akt/mTORC1 Pathway'), Fig. 4A. Split by cell line (Res186 vs Res259) per DESIGN.md A5. Res186 is pediatric PA-derived with homozygous PTEN deletion (Bax et al. 2009, PMID:19365568). Cells treated in 2% FBS. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — dual opposing pathway effect in Res186: MK8669 decreases pS6 [mTORC1] while concomitantly increasing pAkt Ser473 [mTORC2 feedback activation]; one triple holds one object). Ridaforolimus (MK8669 / deforolimus / AP 23573) normalizes canonically to CHEBI:79700 in SRI Node Normalizer v2.5.1 (equiv. UNII:48Z35KB15K, CHEMBL.COMPOUND:CHEMBL2103839, DRUGBANK:DB06233; ChEBI/PubChem stereoisomer variants CHEBI:82677 and PUBCHEM.COMPOUND:11520894 are unmerged in Babel). Entities (HAS_OBJECT): CHEBI:79700 (Ridaforolimus), GO:0038202 (TORC1 signaling), GO:0038203 (TORC2 signaling), UniProtKB:P42345 (MTOR), UniProtKB:P62753 (RPS6), UniProtKB:P31749 (AKT1; Ser473 numbering), MONDO:0016691 (pilocytic astrocytoma), CVCL_DG03 (Res186). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_DG03, assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. RTX-KG2c check: CHEBI:79700 -> NCBIGene:2475 (MTOR) has 5 biolink:affects edges (infores:drugbank [PMID:23841999, PMID:26199039, PMID:25290091], infores:dgidb; PMID:24203892 absent); 0 edges for CHEBI:79700 -> GO:0038202, GO:0038203, NCBIGene:6194, or NCBIGene:207. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ChEBI v258, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); Cellosaurus API (v57.0, 2026-10-22); UniProtKB REST API (Swiss-Prot); NCBI Gene & Taxonomy E-utilities; PubChem PUG-REST; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_DG03",
+  "assay_id": "OBI:0000854"
 }

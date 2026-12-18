@@ -7,8 +7,35 @@
   "source_date": "2013-11-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:79700",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_DG03",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "ridaforolimus (MK8669)",
+    "subject_id": "CHEBI:79700",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "pilocytic astrocytoma",
+    "object_id": "MONDO:0016691"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -17,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +63,8 @@
   "cell_line": "Res186",
   "assay": "MTS cell proliferation assay",
   "independence_flags": [],
-  "notes": "Full text parsed from PMC3829599 HTML (Neuro Oncol 2013 Dec;15(12):1604-1614; epub 2013-11-06; PMID:24203892; DOI:10.1093/neuonc/not132; publisher restricts PMC XML download, Europe PMC returned HTTP 500). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results ('MK8669 Suppresses Growth of Low-Grade Astrocytoma Cell Lines'), Fig. 5A-B. Cells grown in 2% FBS medium."
+  "notes": "Full text parsed from PMC3829599 HTML (Neuro Oncol 2013 Dec;15(12):1604-1614; epub 2013-11-06; PMID:24203892; DOI:10.1093/neuonc/not132; publisher restricts PMC XML download, Europe PMC returned HTTP 500). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results ('MK8669 Suppresses Growth of Low-Grade Astrocytoma Cell Lines'), Fig. 5A-B. Cells grown in 2% FBS medium. | Grounded by Otto (2026-12-17): CHEBI:79700 (Ridaforolimus / MK8669, Drug) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MONDO:0016691 (pilocytic astrocytoma, Disease) — 1 nM and 10 nM MK8669 inhibit Res186 cell growth by 63% and 73% over 6 days (P < 0.0001; matching C9914/C9960/C12715 in vitro model precedent). CHEBI:79700 is the canonical SRI Node Normalizer v2.5.1 CURIE (equiv. UNII:48Z35KB15K, CHEMBL2103839, DB06233). Additional entities (HAS_OBJECT): CVCL_DG03 (Res186), GO:0008283 (cell population proliferation). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_DG03, assay_id=OBI:0000891 (cell proliferation assay), ECO:0000178 verified. RTX-KG2c check: 0 edges for CHEBI:79700 -> MONDO:0016691. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ChEBI v258, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); Cellosaurus API (v57.0, 2026-10-22); UniProtKB REST API (Swiss-Prot); NCBI Gene & Taxonomy E-utilities; PubChem PUG-REST; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_DG03",
+  "assay_id": "OBI:0000891"
 }

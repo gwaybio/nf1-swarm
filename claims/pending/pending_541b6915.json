@@ -7,7 +7,38 @@
   "source_date": "2013-11-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033680",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62753",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P31749",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038203",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -17,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +69,8 @@
   "independence_flags": [
     "cohort_overlap: 2 pilocytic astrocytoma tissue microarrays (n=133) constructed at Johns Hopkins Hospital and AFIP were previously reported in Rodriguez et al. 2012 (PMID:22892521)"
   ],
-  "notes": "Full text parsed from PMC3829599 HTML (Neuro Oncol 2013 Dec;15(12):1604-1614; epub 2013-11-06; PMID:24203892; DOI:10.1093/neuonc/not132; publisher restricts PMC XML download, Europe PMC returned HTTP 500). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results ('Immunoreactivity for mTORC1/mTORC2 Pathway Components Is Frequent in PA')."
+  "notes": "Full text parsed from PMC3829599 HTML (Neuro Oncol 2013 Dec;15(12):1604-1614; epub 2013-11-06; PMID:24203892; DOI:10.1093/neuonc/not132; publisher restricts PMC XML download, Europe PMC returned HTTP 500). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results ('Immunoreactivity for mTORC1/mTORC2 Pathway Components Is Frequent in PA'). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — TMA IHC combined mTORC1/mTORC2 activation prevalence summary [81% any degree, 46% moderate-to-strong] in pilocytic astrocytoma). Entities (HAS_OBJECT): MONDO:0016691 (pilocytic astrocytoma), HP:0033680 (Pilocytic astrocytoma), UniProtKB:P62753 (RPS6), UniProtKB:P31749 (AKT1; Ser473 numbering), GO:0038202 (TORC1 signaling), GO:0038203 (TORC2 signaling). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001017, assay_id=OBI:0001986, ECO:0000180 verified. RTX-KG2c check: NCBIGene:207 -> MONDO:0016691 has 1 biolink:gene_associated_with_condition edge; 0 edges for GO:0038202/GO:0038203 -> MONDO:0016691. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, ChEBI v258, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); Cellosaurus API (v57.0, 2026-10-22); UniProtKB REST API (Swiss-Prot); NCBI Gene & Taxonomy E-utilities; PubChem PUG-REST; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001017",
+  "assay_id": "OBI:0001986"
 }
