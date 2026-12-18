@@ -1046,3 +1046,4 @@
 | Dubov et al. (2016) — Mol Genet Genomic Med | 27468422 | 9 | 2026-12-18 | pending_23b5a7e7, pending_4933382d, pending_6fa62576, pending_ebed8725, pending_393eea43, pending_f3abe882, pending_454487b4, pending_c7680239, pending_81247782 |
 | Biggart JH (1941) Ulster Med J | 20476280 | 8 | 2026-12-18 | 49172ada, 31cef326, a3e4c371, 8b6d515b, a2645546, da7a8d37, 807ff960, 9eb1b814 |
 | Stites EC, Trampont PC, Haney LB, Walk SF, Ravichandran KS (2015) — Cell Rep | 25600866 | 13 | 2026-12-18 | 6609ea70, 33af3eb2, 9493bd05, bb7684c3, a22a38a6, caeed89f, 17999662, fc0bd123, 8454b4c2, 58708663, b31cd72c, dd2f6ab5, abe7bdd9 |
+| Violante IR et al. (2012) PLoS One | 22723888 | 10 | 2026-12-18 | 2d9974a3, a6c0a3cf, 61b9ad8a, 206d6e78, 566ca9f6, 204aa08e, c5ff1379, 6c3cbc25, e120f0dc, e3f216fc |
