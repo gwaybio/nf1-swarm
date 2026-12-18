@@ -9,7 +9,33 @@
   "source_date": "2014-01-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0132",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,16 +49,24 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "A375",
+  "cell_line_id": "CVCL_0132",
   "claim_text": "In a genome-scale CRISPR-Cas9 knockout (GeCKO) positive-selection screen in BRAF V600E-mutant human A375 melanoma cells treated with vemurafenib (PLX) for 14 days, NF1 was among the highest-ranking RIGER hits whose sgRNA-mediated loss conferred PLX resistance.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "assay": "genome-scale CRISPR-Cas9 knockout (GeCKO) positive-selection screen",
+  "assay_id": "OBI:0003659",
   "source_quote": "We used the RNAi Gene Enrichment Ranking (RIGER) algorithm to rank screening hits by the consistent enrichment among multiple sgRNAs targeting the same gene (Fig. 3F and table S4) (12). Our highest ranking genes included previously reported candidates NF1 and MED12 (18, 19) and also several genes not previously implicated in PLX resistance, including neurofibromin 2 (NF2), Cullin 3 E3 ligase (CUL3), and members of the STAGA histone acetyltransferase complex (TADA1 and TADA2B).",
-  "notes": "Full text read from PMC4089965 XML (NIHPA Author Manuscript; Science 2014 Jan 3;343(6166):84-87; epub 2013-12-12; source_date=2014-01-03 from PubMed print PubDate; PMID:24336571; DOI:10.1126/science.1247005) and Figs. 3-4 images from PMC CDN. PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Supplementary Information PDF (NIHMS609112-supplement-Supplementary_Information.pdf, containing tables S4-S6 and figs. S7-S16) could not be accessed due to PMC /bin/ HTML gate. Results paras 7-8 & Fig. 3A-F, Fig. 4B: GeCKO lentiCRISPR library (64,751 sgRNAs targeting 18,080 genes, avg 3-4 sgRNAs/gene) transduced into BRAF V600E-mutant A375 melanoma cells at MOI 0.3, puromycin selected, and treated with vemurafenib (PLX) vs DMSO for 14 days; all top hits including NF1 were also identified in a second independent transduction, and Fig. 4B shows NF1 among the top 10 RIGER hits with 1.0 fraction (100%) of NF1-targeting sgRNAs ranking in the top 5% of all enriched sgRNAs. Candidate literature_history reinforcement for Rey: Whittaker et al. 2013 (PMID:23288408; claim-only C9101, not in triple index) — reinforced_by PMID:24336571 (2014-01-03)."
+  "notes": "Full text read from PMC4089965 XML (NIHPA Author Manuscript; Science 2014 Jan 3;343(6166):84-87; epub 2013-12-12; source_date=2014-01-03 from PubMed print PubDate; PMID:24336571; DOI:10.1126/science.1247005) and Figs. 3-4 images from PMC CDN. PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Supplementary Information PDF (NIHMS609112-supplement-Supplementary_Information.pdf, containing tables S4-S6 and figs. S7-S16) could not be accessed due to PMC /bin/ HTML gate. Results paras 7-8 & Fig. 3A-F, Fig. 4B: GeCKO lentiCRISPR library (64,751 sgRNAs targeting 18,080 genes, avg 3-4 sgRNAs/gene) transduced into BRAF V600E-mutant A375 melanoma cells at MOI 0.3, puromycin selected, and treated with vemurafenib (PLX) vs DMSO for 14 days; all top hits including NF1 were also identified in a second independent transduction, and Fig. 4B shows NF1 among the top 10 RIGER hits with 1.0 fraction (100%) of NF1-targeting sgRNAs ranking in the top 5% of all enriched sgRNAs. Candidate literature_history reinforcement for Rey: Whittaker et al. 2013 (PMID:23288408; claim-only C9101, not in triple index) — reinforced_by PMID:24336571 (2014-01-03). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 — no Biolink predicate in edge_constraints.yaml v2.2 encodes CRISPR-Cas9 gene knockout conferring vemurafenib resistance in melanoma cells; consistent with C9101). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:673 (BRAF, HGNC:1097), CHEBI:63637 (vemurafenib / PLX4032), MONDO:0005105 (melanoma), CVCL_0132 (A-375). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0132 (A-375), assay_id=OBI:0003659 (in vitro CRISPR screen assay); ECO:0000178 (in vivo assay evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check (2026-12-18): NCBIGene:4763 -> CHEBI:63637 has 1 edge (biolink:affects, infores:dgidb, citing PMID:23288408) and CHEBI:63637 -> NCBIGene:4763 has 1 edge (biolink:affects, infores:dgidb, citing PMID:23288408); NCBIGene:4763 -> MONDO:0005105 has 15 edges (13 biolink:gene_associated_with_condition, 2 biolink:related_to); CHEBI:63637 -> MONDO:0005105 has 4 edges (incl. biolink:treats); CHEBI:63637 -> NCBIGene:673 has 8 edges; PMID:24336571 not cited. Sources (2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API (2026-12-15), Cellosaurus API v57.0 (2026-10-22), EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258), NCBI Taxonomy, RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query)."
 }
