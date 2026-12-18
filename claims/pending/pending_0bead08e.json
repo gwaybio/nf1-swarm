@@ -16,9 +16,26 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "hyperresponsive to tactile stimuli",
+    "object_id": "MP:0002738"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002738",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,11 +44,19 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
   "genotype": "Nf1+/-",
   "assay": "von Frey filament mechanical sensitivity test",
-  "notes": "Full text read from PMC4153688 XML (PLoS One 2014 Sep 3;9(9):e106767; PMID:25184332; DOI:10.1371/journal.pone.0106767; source_date='2014-09-03' from PubMed Electronic ArticleDate / epubdate since print PubDate gives year 2014 only). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Model: litter-matched WT and Nf1+/- (B6.129S6 Nf1<tm1Fcr>/J, Jackson, Bar Harbor, Maine; 23-30 g) mice of both sexes; investigator blinded to genotype. Results > Nociceptive thresholds in the absence of injury & Fig. 1B caption (N = 18 per group, constructed from baseline ipsilateral hindpaw data of female capsaicin and CGRP groups; von Frey filaments 1.65-4.31 log mN [0.0008-2 g], EF50 compared by F-test).",
-  "tissue": "hindpaw"
+  "notes": "Full text read from PMC4153688 XML (PLoS One 2014 Sep 3;9(9):e106767; PMID:25184332; DOI:10.1371/journal.pone.0106767; source_date='2014-09-03' from PubMed Electronic ArticleDate / epubdate since print PubDate gives year 2014 only). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Model: litter-matched WT and Nf1+/- (B6.129S6 Nf1<tm1Fcr>/J, Jackson, Bar Harbor, Maine; 23-30 g) mice of both sexes; investigator blinded to genotype. Results > Nociceptive thresholds in the absence of injury & Fig. 1B caption (N = 18 per group, constructed from baseline ipsilateral hindpaw data of female capsaicin and CGRP groups; von Frey filaments 1.65-4.31 log mN [0.0008-2 g], EF50 compared by F-test). | Grounded by Otto (2026-12-18): semantic_triple NCBIGene:18015 (Nf1, Mus musculus; Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MP:0002738 (hyperresponsive to tactile stimuli; Phenotype) -- uninjured baseline female-specific increase in hindpaw mechanical sensitivity to lower-force von Frey filaments (EF50 1.16 vs 1.35 g, P < 0.01, n = 18/group; Discussion frames this as responsiveness to innocuous mechanical stimuli rather than acute nociception, matching MP:0002738 over MP:0020954). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0002387 (pes; synonym 'hindpaw'), genotype_id=MGI:1857444 (Nf1<tm1Fcr>), assay_id omitted (no OBI term for von Frey filament test; general parent OBI:0003712), evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 -> MP:0002738. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, HP 2026-12-09, MONDO 2026-12-01, ChEBI 258, ECO 2026-12-15, NCBITaxon 2026-11-09); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources / MGI (MGI:1857444 Nf1<tm1Fcr>); FDA GSRS (UNII:JHB2QIZ69Z); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "tissue": "hindpaw",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:1857444",
+  "tissue_id": "UBERON:0002387"
 }
