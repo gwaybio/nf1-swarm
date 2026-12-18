@@ -12,7 +12,43 @@
   "source_date": "2010-12-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016685",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100320",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C41463",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033680",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009592",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,6 +61,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +74,8 @@
   "tissue": "brain",
   "assay": "hematoxylin and eosin histopathology and neuroimaging review",
   "source_quote": "Rosenthal fibers were absent, as well as eosinophilic granular bodies except for one case. In addition, they were predominantly supratentorial (5 of 6 cases), and mostly situated in the cerebral hemispheres (4 of 6 cases), unlike NF1-associated PA, of which 5 (of 10) involved the optic pathways or brainstem (Table 1).",
-  "notes": "Full text PMC3016103 HTML (PMID:21228927). Results (A subset of NF1-associated low grade astrocytomas are characterized by unique cytology) and Table 2 (6 cases: 4 cerebral hemispheres [2 right temporal lobe, 1 right insula, 1 right temporooccipital lobe], 1 third ventricle, 1 cerebellum; EGBs absent in 5/6 and present in 1/6; Rosenthal fibers absent in 6/6). Relates to previously described 6-case plump-cytoplasm/macronucleoli subset in Rodriguez et al. 2008 (PMID:18344915; C2553, C2554)."
+  "notes": "Full text PMC3016103 HTML (PMID:21228927). Results (A subset of NF1-associated low grade astrocytomas are characterized by unique cytology) and Table 2 (6 cases: 4 cerebral hemispheres [2 right temporal lobe, 1 right insula, 1 right temporooccipital lobe], 1 third ventricle, 1 cerebellum; EGBs absent in 5/6 and present in 1/6; Rosenthal fibers absent in 6/6). Relates to previously described 6-case plump-cytoplasm/macronucleoli subset in Rodriguez et al. 2008 (PMID:18344915; C2553, C2554). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 and C2553/C2554 precedent -- multi-feature histopathologic [0/6 Rosenthal fibers, 1/6 eosinophilic granular bodies] and anatomic-site [5/6 supratentorial, 4/6 cerebral hemispheric] profile of the n=6 eosinophilic-cytoplasm/prominent-nucleoli LGSI subset contrasted with PA [5/10 optic pathway or brainstem]). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0016685 (low-grade astrocytoma), MONDO:0016691 (pilocytic astrocytoma), HP:0100320 (Rosenthal fibers), NCIT:C41463 (Eosinophilic Granular Bodies Present; biolink:PhenotypicFeature, absent from HPO), HP:0033680 (Pilocytic astrocytoma), HP:0009592 (Astrocytoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain; cerebral hemisphere UBERON:0001869), assay_id=null (composite H&E histopathology [OBI:0002564] and neuroimaging review; no single OBI term), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c check: 0 direct Disease<->Disease or Disease<->HP:0100320 edges; NCBIGene:4763 <-> MONDO:0016685 (34 edges, 145 PMIDs) and MONDO:0016691 (16 edges, 98 PMIDs), PMID:21228927 not cited. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3, TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, NCIT 26.02d, NCBITaxon 2026-11-09, UBERON & ECO); HGNC REST API (rest.genenames.org; rest.hgnc.org timed out); UniProtKB REST API (Swiss-Prot); NCBI Taxonomy & EBI OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": null
 }
