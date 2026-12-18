@@ -14,8 +14,30 @@
   "source_date": "2016-06-01",
   "source_quote": "Similarly, we found that the FDA-approved compound cabozantinib, a second MET/multikinase inhibitor, also directly bound MNK1 and MNK2 with a Kd of 790 nM and 21 nM, respectively (Figure 3E), and suppressed eIF4ES209 phosphorylation in MPNSTs at even lower concentrations than CGP57380 (Figure 3F).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72317",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9HBH9",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2872",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "cabozantinib",
+    "subject_id": "CHEBI:72317",
+    "predicate": "TARGETS",
+    "object": "MNK2",
+    "object_id": "UniProtKB:Q9HBH9"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,10 +47,15 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "assay": "cell-free immobilized-ligand competitive binding real-time qPCR assay",
-  "notes": "Full text read from PMC4887164 HTML and JCI PDF (J Clin Invest 2016;126(6):2181-2190; PMID:27159396; DOI:10.1172/JCI85183). PubMed XML ErratumIn check (verified 2026-12-17): 0 ErratumIn / 0 CommentsCorrections. Results & Fig. 3E; Methods ('Binding constant measurements and calculations')."
+  "notes": "Full text read from PMC4887164 HTML and JCI PDF (J Clin Invest 2016;126(6):2181-2190; PMID:27159396; DOI:10.1172/JCI85183). PubMed XML ErratumIn check (verified 2026-12-17): 0 ErratumIn / 0 CommentsCorrections. Results & Fig. 3E; Methods ('Binding constant measurements and calculations'). | Grounded by Otto (2026-12-17): CHEBI:72317 (cabozantinib, Drug) TARGETS [biolink:physically_interacts_with] UniProtKB:Q9HBH9 (MNK2/MKNK2, Protein; domain/range Drug -> Protein matches edge_constraints.yaml v2.2; cell-free competitive ligand-binding Kd = 21 nM, Fabian et al. 2005 human kinase panel ref. 26). Additional HAS_OBJECT: NCBIGene:2872 (MKNK2). Context: cell-free assay (organism absent, assay_id null -- no general OBI small-molecule competitive binding qPCR assay term), ECO:0000181 verified. RTX-KG2c: 0 existing edges for CHEBI:72317->NCBIGene:2872/UniProtKB:Q9HBH9 (novel target interaction relative to RTX-KG2c). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, ChEBI 258, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, UBERON, ECO); HGNC REST API; NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus API; PubChem PUG REST; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5 knowledge_graph query)."
 }
