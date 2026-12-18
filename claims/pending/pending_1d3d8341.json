@@ -8,7 +8,33 @@
   "source_year": 2017,
   "source_date": "2017-08-08",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:71954",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +65,7 @@
   "tissue": "optic nerve",
   "genotype": "Nf1flox/mut; Ptenflox/wt; GFAP-Cre",
   "assay": "RNA sequencing and gene set enrichment analysis",
-  "notes": "Full text read from PMC5581044 XML (Oncotarget 2017 Aug 8;8(32):52474-52487; epub 2017-04-18; PMID:28881745; DOI:10.18632/oncotarget.17193). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results (Figure 4D; RNA-seq from at least three independent o-GSC pools per genotype, n = 2 mice/pool). Caption note: Figure 4 legend erroneously labels both panel C (deconvolution) and panel D (o-GSC GSEA FMPC vs FMC) as '(C)'. Typed molecular_function + ECO:0000178 (cultured o-GSCs)."
+  "notes": "Full text read from PMC5581044 XML (Oncotarget 2017 Aug 8;8(32):52474-52487; epub 2017-04-18; PMID:28881745; DOI:10.18632/oncotarget.17193). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. Results (Figure 4D; RNA-seq from at least three independent o-GSC pools per genotype, n = 2 mice/pool). Caption note: Figure 4 legend erroneously labels both panel C (deconvolution) and panel D (o-GSC GSEA FMPC vs FMC) as '(C)'. Typed molecular_function + ECO:0000178 (cultured o-GSCs). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — GSEA depletion of the 50-gene BKM120-normalized signature in FMC vs FMPC purified o-GSCs; no Protein node added because claim reports mRNA GSEA profiling only). Entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1), NCBIGene:19211 (mouse Pten), CHEBI:71954 (buparlisib / BKM120), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090, cell_type_id left null (no CL term for 'optic glioma stem cell' in EBI OLS4), tissue_id=UBERON:0000941, genotype_id left null (FMPC), assay_id left null (composite: OBI:0001271 RNA-seq + GSEA), ECO:0000178 verified. RTX-KG2c check: 0 edges for NCBIGene:18015->MONDO:0016167 and NCBIGene:19211->MONDO:0016167. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, UBERON loaded 2026-12-16, OBI 2026-11-03, GO 2026-07-26, ECO loaded 2026-12-16, EFO 3.96.0, ChEBI 258); HGNC REST API; UniProtKB Swiss-Prot; NCBI Taxonomy & VariantValidator (via scripts/identifier_lookups.py & scripts/variant_normalizer.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000941"
 }
