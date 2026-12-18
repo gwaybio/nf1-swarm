@@ -1027,3 +1027,4 @@
 | Kobayashi et al. (2006) Mod Pathol | 16554732 | 7 | 2026-12-18 | pending_4e791aee, pending_b230c0d6, pending_c0d4f795, pending_66786b3c, pending_9acb6d26, pending_86a2ecab, pending_d615bd26 |
 | van der Vaart et al. (2016) | 26519538 | 10 | 2026-12-18 | pending_635d178d, pending_b28f34bb, pending_5d608774, pending_6b2dbed6, pending_9d5bf087, pending_31056942, pending_10654625, pending_12a39fc1, pending_14b5256e, pending_20a42231 |
 | Blanchard et al. (2016) Eur J Paediatr Neurol | 26774135 | 7 | 2026-12-18 | e34c373c, 4be05179, e7ad80e4, 23f89638, a534faa3, e237ff4a, 82895f24 |
+| Vizcaíno et al. 2015 (Hum Pathol) | 26190195 | 11 | 2026-12-18 | 9d710a69, 3c638212, 1435ca00, 4707a1cb, a5f836d3, 4b3f875e, e8162e61, 178997c1, bec2c247, 764cb01c, 779a1463 |
