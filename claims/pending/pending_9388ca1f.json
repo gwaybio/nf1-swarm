@@ -9,9 +9,31 @@
   "source_date": "2011-09-29",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased bone mineral density",
+    "object_id": "MP:0000063"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000063",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:1857478",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "At 24 weeks of age, systemic heterozygous Nf1+/- mouse tibiae show a 13% reduction in bone mineral density (BMD) by pDEXA compared with wild-type control mice.",
@@ -33,5 +60,8 @@
   "tissue": "tibia",
   "genotype": "Nf1+/-",
   "assay": "peripheral dual-energy X-ray absorptiometry (pDEXA)",
-  "notes": "Full text from PMC3182976 XML (PLoS One 2011;6(9):e24917; epub 2011-09-29; PMID:21980365; DOI:10.1371/journal.pone.0024917; source_date uses electronic publication date per DESIGN.md A3 because print PubDate has year only). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Results and Fig. 5B (WT n=12, Nf1+/- n=10; *P < 0.05)."
+  "notes": "Full text from PMC3182976 XML (PLoS One 2011;6(9):e24917; epub 2011-09-29; PMID:21980365; DOI:10.1371/journal.pone.0024917; source_date uses electronic publication date per DESIGN.md A3 because print PubDate has year only). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Results and Fig. 5B (WT n=12, Nf1+/- n=10; *P < 0.05). | Grounded by Otto (2026-12-18): NCBIGene:18015 (Nf1, Mus musculus; Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MP:0000063 (decreased bone mineral density; Phenotype) in 24-week-old Nf1+/- tibiae. Additional HAS_OBJECT: MGI:1857478 (Nf1<tm1Tyj>). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0000979 (tibia), genotype_id=MGI:1857478, assay_id left null (no OBI term for pDEXA), ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0000063. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, MONDO 2026-12-01, ChEBI 258, UBERON & ECO); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>, MGI:2176057 Nf1<tm1Par>, MGI:3775923 Tg(Postn-cre)1Sjc, MGI:3574763 Tg(Col1a1-cre)2Bek, MGI:2686773 Tg(CAG-EGFP)1Osb) via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000979",
+  "genotype_id": "MGI:1857478"
 }
