@@ -8,8 +8,30 @@
   "source_date": "2014-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Tibial pseudarthrosis",
+    "object_id": "HP:0009736"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -22,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -35,5 +62,7 @@
   "tissue": "tibia",
   "assay": "whole-exome sequencing, SNP microarray, and RNA-seq",
   "source_quote": "The combination of WES, microarray analysis and RNA-seq identified somatic variants in 12 of 16 pseudoarthrosis samples; no somatic variants were identified in the remaining four samples.",
-  "notes": "Full text read from PMC4268180 XML (NIHMS637772 author manuscript; J Bone Miner Res 2014 Dec;29(12):2636-2642; PMID:24932921; DOI:10.1002/jbmr.2298). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. source_date='2014-12-01' and source_year=2014 from PubMed JournalIssue PubDate (2014 Dec; PaperFetcher.pubdate='2014-12-01'; no PubMed ArticleDate; Crossref published-online 2014-06-16, PubMed entrez 2014-06-17). Discussion para 1 and Results paras 2-4. Across the 12 individuals with detected somatic NF1 alterations (5 17q LOH, 6 point/indel mutations, 1 multi-exon deletion), 11 also had an identified constitutional NF1 mutation (confirming bi-allelic inactivation), whereas NF#16 had only the somatic c.3826C>T (p.Arg1276*) variant detected. Potential literature_history reinforcement of C3513 and C3514 (Stevenson et al. 2006, PMID:16773574) flagged for Rey."
+  "notes": "Full text read from PMC4268180 XML (NIHMS637772 author manuscript; J Bone Miner Res 2014 Dec;29(12):2636-2642; PMID:24932921; DOI:10.1002/jbmr.2298). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. source_date='2014-12-01' and source_year=2014 from PubMed JournalIssue PubDate (2014 Dec; PaperFetcher.pubdate='2014-12-01'; no PubMed ArticleDate; Crossref published-online 2014-06-16, PubMed entrez 2014-06-17). Discussion para 1 and Results paras 2-4. Across the 12 individuals with detected somatic NF1 alterations (5 17q LOH, 6 point/indel mutations, 1 multi-exon deletion), 11 also had an identified constitutional NF1 mutation (confirming bi-allelic inactivation), whereas NF#16 had only the somatic c.3826C>T (p.Arg1276*) variant detected. Potential literature_history reinforcement of C3513 and C3514 (Stevenson et al. 2006, PMID:16773574) flagged for Rey. | Grounded by Otto (2026-12-18): semantic_triple NCBIGene:4763 (NF1, HGNC:7765, Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition, edge_constraints.yaml v2.2) HP:0009736 (Tibial pseudarthrosis, Phenotype), reflecting somatic NF1 variants detected in 12/16 NF1 tibial pseudoarthrosis samples (4 undetected); additional referenced disease MONDO:0018975 (neurofibromatosis type 1, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000979 (tibia), assay_id left null (composite WES + SNP microarray + RNA-seq; no single OBI term), ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> HP:0009736 has 1 existing biolink:gene_associated_with_condition edge (infores:disgenet, 0 PMIDs; PMID:24932921 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-15); HGNC REST API (rest.genenames.org; rest.hgnc.org timed out); UniProtKB REST API; Reactome ContentService; NCBI Taxonomy & context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000979"
 }
