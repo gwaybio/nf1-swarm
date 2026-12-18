@@ -19,18 +19,36 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text read from PMC2652822 HTML (J Med Genet 2007 Dec;44(12):800-808; NCBI PMC XML full text restricted by publisher; Europe PMC fullTextXML returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18055911. source_date 2007-12-01 and source_year 2007 follow PubMed print PubDate (2007 Dec). Triple index check: no pre-2008 accepted claim with a semantic triple was found to be directly reinforced or contradicted. Discussion para 2: SALSA P081/082 MLPA detects both deletions and duplications (peak area <0.7 or >1.3), yet only deletions (0 duplications) were found.",
+  "notes": "Full text read from PMC2652822 HTML (J Med Genet 2007 Dec;44(12):800-808; NCBI PMC XML full text restricted by publisher; Europe PMC fullTextXML returned HTTP 500). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:18055911. source_date 2007-12-01 and source_year 2007 follow PubMed print PubDate (2007 Dec). Triple index check: no pre-2008 accepted claim with a semantic triple was found to be directly reinforced or contradicted. Discussion para 2: SALSA P081/082 MLPA detects both deletions and duplications (peak area <0.7 or >1.3), yet only deletions (0 duplications) were found. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- intragenic NF1 exon CNV polarity finding [~7%, 14/201 exclusively deletions; 0 exon duplications]; no Biolink predicate encodes CNV gain vs loss spectrum). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood, for peripheral blood), assay_id omitted (composite MLPA + qPCR), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges NCBIGene:4763 -> MONDO:0018975; equivalent OMIM:162200 (13 edges) and DOID:8712 (31 edges) do not cite PMID:18055911. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0); local bmt v1.5.0 (Biolink Model v4.4.4); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON & ECO); NCBI Gene & Taxonomy E-utilities; UniProtKB Swiss-Prot REST API (rest.hgnc.org timed out; HGNC:7765 & HGNC:8135 cross-verified via UniProtKB & SRI Node Normalizer); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
   "organism": "human",
   "assay": "MLPA (SALSA P081/082 NF1 V.04) and real-time quantitative PCR",
-  "tissue": "peripheral blood"
+  "tissue": "peripheral blood",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }
