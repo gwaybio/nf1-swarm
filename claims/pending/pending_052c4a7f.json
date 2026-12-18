@@ -19,19 +19,50 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "neurofibromin",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "polymerase chain reaction, single strand conformational polymorphism analysis, and sequencing analysis",
-  "notes": "Full text unavailable, extracted from abstract. PMC3054687 is marked pmc-prop-pdf-only=yes (PMC XML contains abstract only; Europe PMC fullTextXML returned HTTP 500; both PMC PDF and publisher JKMS PDF endpoints are gated by JS anti-bot challenges). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. J Korean Med Sci 2000 Oct;15(5):542-544 (PMID:11068991; DOI:10.3346/jkms.2000.15.5.542; source_date=\"2000-10-01\" from PubMed Oct 2000 / sortpubdate 2000/10/01). Evidence strength 2 (abstract-only; single-center mutation screening / case report). Specific deleted nucleotide and patient clinical details are not reported in the abstract.",
+  "notes": "Full text unavailable, extracted from abstract. PMC3054687 is marked pmc-prop-pdf-only=yes (PMC XML contains abstract only; Europe PMC fullTextXML returned HTTP 500; both PMC PDF and publisher JKMS PDF endpoints are gated by JS anti-bot challenges). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. J Korean Med Sci 2000 Oct;15(5):542-544 (PMID:11068991; DOI:10.3346/jkms.2000.15.5.542; source_date=\"2000-10-01\" from PubMed Oct 2000 / sortpubdate 2000/10/01). Evidence strength 2 (abstract-only; single-center mutation screening / case report). Specific deleted nucleotide and patient clinical details are not reported in the abstract. [Otto 2026-12-18] Grounded entities via SRI Node Normalizer v2.5.1 (bmt Biolink v4.4.4), HGNC REST, and OLS4 (accessed 2026-12-18): NF1 -> NCBIGene:4763 (HGNC:7765), neurofibromatosis type 1 -> MONDO:0018975, neurofibromin -> UniProtKB:P21359; context: organism_id NCBITaxon:9606 (Homo sapiens); assay_id omitted (compound PCR-SSCP + sequencing assay; individual OBI terms are OBI:0302737 and OBI:0000626). Variant not normalized via variant_normalizer.py: reference_sequence is 'not stated' and exact deleted nucleotide is absent from abstract. Predicate GENE_ASSOCIATED_WITH_CONDITION used at gene level (no HGVS/Mutation CURIE available for CAUSES). RTX-KG2 check_edge_exists (2026-12-18): 0 existing edges returned for NCBIGene:4763 -> MONDO:0018975 (biolink:gene_associated_with_condition or unfiltered).",
   "variant": {
     "text": "a base pair deletion at codon 1398 of exon 24",
     "reference_sequence": "not stated"
