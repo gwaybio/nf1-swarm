@@ -14,26 +14,70 @@
   "source_tier": "primary",
   "source_quote": "Four additional patients not satisfying clinical criteria for NF1 had NF1 mutations identified by NGS, including the single case with BRAF p.D594G.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text from PMC6314894 HTML (n = 4 sporadic somatic-NF1 cases -> strength 2). Table 2 combines 8 clinical NF1 + 4 somatic NF1 cases as NF1 status 12/36 (33%); Table 1 identifies the 4 sporadic NF1-mutant cases as Cases 2, 33, 35, and 36 (all 4 ALT-positive and BRAF duplication-negative). ARCHIE FLAG: Table 2 also lists PA precursor NF1 status as '3/19' without explaining the denominator 19 in prose (Table 1 has 2 clinical NF1 cases with temporal PA precursors, Cases 15 and 31).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0971118",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033680",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text from PMC6314894 HTML (n = 4 sporadic somatic-NF1 cases -> strength 2). Table 2 combines 8 clinical NF1 + 4 somatic NF1 cases as NF1 status 12/36 (33%); Table 1 identifies the 4 sporadic NF1-mutant cases as Cases 2, 33, 35, and 36 (all 4 ALT-positive and BRAF duplication-negative). ARCHIE FLAG: Table 2 also lists PA precursor NF1 status as '3/19' without explaining the denominator 19 in prose (Table 1 has 2 clinical NF1 cases with temporal PA precursors, Cases 15 and 31). | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0971118 (pilocytic astrocytoma with histological features of anaplasia) [edge_constraints.yaml v2.2; biolink:gene_associated_with_condition; exact Gene->Disease domain/range; somatic NF1 mutations in 4 patients without clinical NF1; compare C3279/C3282]. Additional HAS_OBJECT: NCBIGene:673 (BRAF; for co-occurring BRAF p.D594G case), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016691 (pilocytic astrocytoma), HP:0033680 (Pilocytic astrocytoma). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001017, assay_id=null (targeted NGS; OBI:0000626 covers generic DNA sequencing only), ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> MONDO:0971118 0 edges; NCBIGene:4763 -> MONDO:0016691 8 edges (98 PMIDs; PMID:30192422 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, NCIT 26.02d, GO 2026-07-26, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); HGNC REST API, UniProtKB REST API (Swiss-Prot), Reactome ContentService (R-HSA-9006821); scripts/identifier_lookups.py, scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5 knowledge_graph).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "overlapping_cohort_rodriguez_2010_2011_17_of_36_cases",
     "same_lab_rodriguez_heaphy"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pilocytic astrocytoma with histological features of anaplasia",
+    "object_id": "MONDO:0971118"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "tissue": "central nervous system",
-  "assay": "targeted next-generation sequencing"
+  "assay": "targeted next-generation sequencing",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001017"
 }
