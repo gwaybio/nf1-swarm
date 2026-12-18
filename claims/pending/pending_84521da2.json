@@ -7,8 +7,30 @@
   "source_date": "1999-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "brain neoplasm",
+    "object_id": "MONDO:0021211"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,9 +41,15 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "84521da2",
   "claim_text": "A splice site mutation in exon 29 of the NF1 gene is associated with brain tumours in NF1 family members who do not fulfil clinical diagnostic criteria for NF1.",
   "claim_type": "genetic_association",
@@ -29,5 +57,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Of these, three have a clinical history strongly suggestive of NF1, while two do not fulfil diagnostic criteria for the disorder. A splice site mutation in exon 29 of the NF1 gene was found in these two subjects.",
-  "notes": "Full text unavailable, extracted from abstract (J Med Genet 1999 Dec;36(12):893-898; PMC1734278 XML download restricted by publisher and PMC HTML gated by reCAPTCHA; DOI:10.1136/jmg.36.12.893 verified via Crossref). Erratum check: no ErratumIn on PMID:10593996. Strength 2 assigned conservatively for a single-family clinical report extracted from abstract. Exact HGVS coordinate of the exon 29 splice site mutation is not stated in the abstract; variant field left unset until full text is available."
+  "notes": "Full text unavailable, extracted from abstract (J Med Genet 1999 Dec;36(12):893-898; PMC1734278 XML download restricted by publisher and PMC HTML gated by reCAPTCHA; DOI:10.1136/jmg.36.12.893 verified via Crossref). Erratum check: no ErratumIn on PMID:10593996. Strength 2 assigned conservatively for a single-family clinical report extracted from abstract. Exact HGVS coordinate of the exon 29 splice site mutation is not stated in the abstract; variant field left unset until full text is available. | Grounded by Otto (2026-12-18): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0021211 (brain neoplasm; HP:0030692 normalizes here); gene-level grounding because exact HGVS variant is absent from abstract. Additional entity in related_nodes: MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 verified. RTX-KG2c check (kg2cploverdb.transltr.io/query, 2026-12-18): 0 edges for NCBIGene:4763 -> MONDO:0021211. Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3), Biolink Model v4.4.4 (bmt), HGNC REST, EBI OLS4 (MONDO/HPO/ECO), NCBI Taxonomy (scripts/identifier_lookups.py, accessed 2026-12-18)."
 }
