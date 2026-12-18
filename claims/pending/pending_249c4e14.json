@@ -14,8 +14,45 @@
   "source_tier": "primary",
   "source_quote": "Application of recombinant murine Stem Cell Factor (SCF; 10 ng/ml) increased the pERK1/2 levels to significantly greater degree in frontal cortical neurons cultured from Nf1+/\u2212 mice when compared to those cultured from WT mice (n=3/3, pERK/total ERK post stimulation, t4 = \u22124.0, p = 0.017, Fig. 1k).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20826",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q63844",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P63085",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,6 +62,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +76,10 @@
   "tissue": "frontal cortex",
   "genotype": "Nf1+/-",
   "assay": "Western blot for pERK1/2 and total ERK1/2 after 2-min SCF (10 ng/ml) stimulation",
-  "notes": "Full text read from PMC4213300 XML (NIHMS624691 author manuscript; Nat Neurosci 2014 Nov;17(11):1583-1590; epub 2014-09-21; PMID:25242307; DOI:10.1038/nn.3822). PubMed XML ErratumIn check (2026-12-17): 0 ErratumIn / 0 CommentsCorrections. Adult male mice on C57BL/6J background (Nf1+/- from Tyler Jacks; Pak1-/- from Jonathan Chernoff) unless noted otherwise. Results para 3, Fig. 1k left & Online Methods (P2-P3 mice, 2-min 10 ng/ml SCF stimulation). Strength 2 (primary cultured cells, ECO:0000178, n=3/3). Candidate literature_history reinforced_by note for UniProtKB:Q04690 INHIBITS GO:0070371 axis (cf. C1336/C1338 in hippocampus, extended here to frontal cortical neurons)."
+  "notes": "Full text read from PMC4213300 XML (NIHMS624691 author manuscript; Nat Neurosci 2014 Nov;17(11):1583-1590; epub 2014-09-21; PMID:25242307; DOI:10.1038/nn.3822). PubMed XML ErratumIn check (2026-12-17): 0 ErratumIn / 0 CommentsCorrections. Adult male mice on C57BL/6J background (Nf1+/- from Tyler Jacks; Pak1-/- from Jonathan Chernoff) unless noted otherwise. Results para 3, Fig. 1k left & Online Methods (P2-P3 mice, 2-min 10 ng/ml SCF stimulation). Strength 2 (primary cultured cells, ECO:0000178, n=3/3). Candidate literature_history reinforced_by note for UniProtKB:Q04690 INHIBITS GO:0070371 axis (cf. C1336/C1338 in hippocampus, extended here to frontal cortical neurons). | Grounded by Otto (2026-12-17): UniProtKB:Q04690 (NF1_MOUSE neurofibromin; mouse gene NCBIGene:18015) INHIBITS [biolink:affects + activity/decreased qualifiers] GO:0070371 (ERK1 and ERK2 cascade; elevated SCF [UniProtKB:P20826]-stimulated pERK1/2 [UniProtKB:Q63844/P63085] in P2-P3 Nf1+/- primary frontal cortical neurons, p=0.017, matching C1336/C1338). Context: NCBITaxon:10090 (Mus musculus), CL:0010012 (cerebral cortex neuron), UBERON:0001870 (frontal cortex), MGI:1857478 (Nf1<tm1Tyj>), OBI:0000854 (western blot assay), ECO:0000178 verified. RTX-KG2c PloverDB check (kg2cploverdb.transltr.io/query): 0 edges on all checked pairs; PMID:25242307 not cited. Sources (accessed 2026-12-17): SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3) & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-12-15); UniProtKB REST API (Swiss-Prot); PubChem PUG-REST; NCBI Taxonomy & Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>, MGI:3834675 Pak1<tm1Cher>, via scripts/identifier_lookups.py).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0010012",
+  "tissue_id": "UBERON:0001870",
+  "genotype_id": "MGI:1857478",
+  "assay_id": "OBI:0000854"
 }

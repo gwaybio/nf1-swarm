@@ -14,8 +14,30 @@
   "source_tier": "primary",
   "source_quote": "Next, analysis of both sEPSCs and mEPSCs from pyramidal neurons in the BLA of Nf1+/\u2212 mice showed significant increases in frequency of sEPSCs [Nf1+/\u2212 x Pak1\u2212/\u2212 interaction, F1,62 = 4.53, p = 0.037] and mEPSCs [Nf1+/\u2212 x Pak1\u2212/\u2212 interaction, F1,56 = 3.99, p = 0.05,], but not amplitude of sEPSCs [no Nf1+/\u2212 x Pak1\u2212/\u2212 interaction, F1,62 = 2.68, p = 0.107] and mEPSCs [n=4/4/3/3 mice/genotype and n=11/11/14/14 cells patched/genotype, no Nf1+/\u2212 x Pak1\u2212/\u2212 interaction, F1,56 = 1.03, p = 0.314, Fig. 3d\u2013f].",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0014378",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0014375",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased excitatory postsynaptic current frequency",
+    "object_id": "MP:0014378"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +61,10 @@
   "tissue": "basolateral amygdala",
   "genotype": "Nf1+/-",
   "assay": "whole-cell patch-clamp recording of sEPSCs and mEPSCs",
-  "notes": "Full text read from PMC4213300 XML (NIHMS624691 author manuscript; Nat Neurosci 2014 Nov;17(11):1583-1590; epub 2014-09-21; PMID:25242307; DOI:10.1038/nn.3822). PubMed XML ErratumIn check (2026-12-17): 0 ErratumIn / 0 CommentsCorrections. Adult male mice on C57BL/6J background (Nf1+/- from Tyler Jacks; Pak1-/- from Jonathan Chernoff) unless noted otherwise. Results para 6, Fig. 3d-f (recorded at -60 mV with bicuculline 10 uM + CGP52432 1 uM, plus 1 uM TTX for mEPSCs). Flag for Archie: Results para 6 prints n=11/11/14/14 cells (copied from para 5 IPSCs), whereas Fig. 3e-f caption reports sEPSCs n=17,14,16,19 (sum=66, residual df=62 matching F1,62) and mEPSCs n=17,15,13,15 (sum=60, residual df=56 matching F1,56)."
+  "notes": "Full text read from PMC4213300 XML (NIHMS624691 author manuscript; Nat Neurosci 2014 Nov;17(11):1583-1590; epub 2014-09-21; PMID:25242307; DOI:10.1038/nn.3822). PubMed XML ErratumIn check (2026-12-17): 0 ErratumIn / 0 CommentsCorrections. Adult male mice on C57BL/6J background (Nf1+/- from Tyler Jacks; Pak1-/- from Jonathan Chernoff) unless noted otherwise. Results para 6, Fig. 3d-f (recorded at -60 mV with bicuculline 10 uM + CGP52432 1 uM, plus 1 uM TTX for mEPSCs). Flag for Archie: Results para 6 prints n=11/11/14/14 cells (copied from para 5 IPSCs), whereas Fig. 3e-f caption reports sEPSCs n=17,14,16,19 (sum=66, residual df=62 matching F1,62) and mEPSCs n=17,15,13,15 (sum=60, residual df=56 matching F1,56). | Grounded by Otto (2026-12-17): NCBIGene:18015 (mouse Nf1) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MP:0014378 (increased excitatory postsynaptic current frequency); claim reports increased sEPSC (MP:0014378, p=0.037) and mEPSC (MP:0014375, p=0.05; in related_nodes as HAS_OBJECT) frequencies while amplitudes (MP:0011267, MP:0014371) are unchanged (matching C12722 precedent; flag for Rey: composite sEPSC+mEPSC frequency claim). Context: NCBITaxon:10090 (Mus musculus), CL:4023110 (amygdala pyramidal neuron), UBERON:0006107 (basolateral amygdaloid nuclear complex), MGI:1857478 (Nf1<tm1Tyj>), OBI:0002178 (whole-cell patch clamp assay), ECO:0000179 verified. RTX-KG2c PloverDB check (kg2cploverdb.transltr.io/query): 0 edges on all checked pairs; PMID:25242307 not cited. Sources (accessed 2026-12-17): SRI Name Resolver (Babel 2026jul22, Biolink v4.4.3) & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-12-15); UniProtKB REST API (Swiss-Prot); PubChem PUG-REST; NCBI Taxonomy & Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>, MGI:3834675 Pak1<tm1Cher>, via scripts/identifier_lookups.py).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:4023110",
+  "tissue_id": "UBERON:0006107",
+  "genotype_id": "MGI:1857478",
+  "assay_id": "OBI:0002178"
 }
