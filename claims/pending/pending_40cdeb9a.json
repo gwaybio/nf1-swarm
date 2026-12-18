@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_2219",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "pending_id": "40cdeb9a",
@@ -36,5 +57,8 @@
     "reference_sequence": "not stated"
   },
   "source_quote": "NF1 17 29553443 A AC U373 Confirmed",
-  "notes": "Full text read from PMC4791243 XML and supplementary files (oncotarget-06-43452-s001.pdf, s002.xlsx-s010.xlsx; Oncotarget 2015 Dec 22;6(41):43452-43471; PMID:26496030; DOI:10.18632/oncotarget.6171). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. FLAGGED FOR ARCHIE: source_quote is verbatim data row 8 (row 9 including header) of Supplementary Figure S3 (oncotarget-06-43452-s001.pdf p. 3; headers: Gene name | Chromosome | Start position | Reference Allele | Tumor Allele | Cell Lines | Sanger sequencing status), cross-verified with Supplementary Table S1 (s002.xlsx row 7604: NF1, chr17:29553443-29553443, A->AC, Variant_Classification: Intron, Variant Type: INS, U373), Supplementary Table S9 (s010.xlsx NF1 FP/RP primers), and Results para 2 ('From the 24 novel mutations found across all six cell lines, 8 were selected for validation by Sanger sequencing out of which 7 could be validated (Supplementary Figure S3)'). Discrepancy caveat: Figure 3A colors U373 NF1 grey ('Frameshift indel novel in in-house data'), whereas Table S1 and Fig S3 show this U373 NF1 variant is intronic (alongside unfiltered intronic indels chr17:29644386 A>AACAC in LN229;U373 and chr17:29648730-29648731 GA>G in U87;T98G;U343;U373) with no coding frameshift indel in U373. U373 obtained from Sigma Aldrich."
+  "notes": "Full text read from PMC4791243 XML and supplementary files (oncotarget-06-43452-s001.pdf, s002.xlsx-s010.xlsx; Oncotarget 2015 Dec 22;6(41):43452-43471; PMID:26496030; DOI:10.18632/oncotarget.6171). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. FLAGGED FOR ARCHIE: source_quote is verbatim data row 8 (row 9 including header) of Supplementary Figure S3 (oncotarget-06-43452-s001.pdf p. 3; headers: Gene name | Chromosome | Start position | Reference Allele | Tumor Allele | Cell Lines | Sanger sequencing status), cross-verified with Supplementary Table S1 (s002.xlsx row 7604: NF1, chr17:29553443-29553443, A->AC, Variant_Classification: Intron, Variant Type: INS, U373), Supplementary Table S9 (s010.xlsx NF1 FP/RP primers), and Results para 2 ('From the 24 novel mutations found across all six cell lines, 8 were selected for validation by Sanger sequencing out of which 7 could be validated (Supplementary Figure S3)'). Discrepancy caveat: Figure 3A colors U373 NF1 grey ('Frameshift indel novel in in-house data'), whereas Table S1 and Fig S3 show this U373 NF1 variant is intronic (alongside unfiltered intronic indels chr17:29644386 A>AACAC in LN229;U373 and chr17:29648730-29648731 GA>G in U87;T98G;U343;U373) with no coding frameshift indel in U373. U373 obtained from Sigma Aldrich. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- WES and Sanger confirmation of a novel intronic NF1 insertion (hg19 chr17:29553443 A>AC) in U373 GBM cells; CellLine has no Layer 1 predicate in edge_constraints.yaml v2.2 and variant is unnormalized). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018177 (glioblastoma), CVCL_2219 (U-373MG ATCC; Cellosaurus v57.0 indexes PubMed=26496030 on CVCL_2219, and Supplementary Table S2 reports TP53 c.818G>A p.R273H plus main text TERT C228T matching the misidentified U-251MG derivative CVCL_2219 rather than CVCL_2818 U-373MG Uppsala). Variant normalization: scripts/variant_normalizer.py --claim exited 1 ('chr17' is not a versioned RefSeq accession and reference_sequence is 'not stated'; left unnormalized). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_2219 (U-373MG ATCC), assay_id=OBI:0000626 (DNA sequencing assay; common OBI parent covering WES OBI:0002118 and Sanger chain termination sequencing OBI:0000695), ECO:0000181 (in vitro assay evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check (2026-12-18): NCBIGene:4763 -> MONDO:0018177 has 9 edges (7 biolink:gene_associated_with_condition, 2 biolink:related_to; 77 unique PMIDs; PMID:26496030 not cited); reverse MONDO:0018177 -> NCBIGene:4763 also has 9 edges. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, ECO loaded 2026-12-16); Cellosaurus API v57.0 (2026-10-22; PubMed=26496030 mapped to CVCL_0022, CVCL_2219, CVCL_S471, CVCL_0392, CVCL_0393, CVCL_0556); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (P21359); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_2219",
+  "assay_id": "OBI:0000626"
 }
