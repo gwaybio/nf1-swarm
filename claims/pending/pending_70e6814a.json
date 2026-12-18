@@ -10,7 +10,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006955",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006952",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0051607",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006954",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008152",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006915",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +60,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +80,10 @@
   "tissue": "spleen",
   "genotype": "Nf1+/- B6 (deletion of exon 31 and part of intron 30)",
   "assay": "Illumina MouseWG-6_v1 microarray with GSEA and leading-edge ontological analysis",
-  "notes": "Full text read from PMC2858150 XML. Results > GSEA analysis & Table 4 (4 down-regulated gene sets at FDR < 0.05 in Nf1-Mouse-12; LEA performed using the top 20 FDR down-regulated gene sets). Immune/defense/antiviral/inflammatory response accounted for almost a quarter of the mouse down-regulated LEA list, and Pathway-Express likewise identified immune system signalling networks among perturbed pathways. Split from Coriell-18 per DESIGN.md A5."
+  "notes": "Full text read from PMC2858150 XML. Results > GSEA analysis & Table 4 (4 down-regulated gene sets at FDR < 0.05 in Nf1-Mouse-12; LEA performed using the top 20 FDR down-regulated gene sets). Immune/defense/antiviral/inflammatory response accounted for almost a quarter of the mouse down-regulated LEA list, and Pathway-Express likewise identified immune system signalling networks among perturbed pathways. Split from Coriell-18 per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 and C6056 precedent -- GSEA leading-edge down-regulated ontological categories in Nf1+/- mouse CD19+ splenic B lymphocytes). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1, MGI:97306), GO:0006955 (immune response), GO:0006952 (defense response), GO:0051607 (defense response to virus), GO:0006954 (inflammatory response), GO:0007165 (signal transduction), GO:0008152 (metabolic process), GO:0006915 (apoptotic process). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0001201 (B cell, CD19-positive), tissue_id=UBERON:0002106 (spleen), genotype_id=MGI:1857478 (Nf1<tm1Tyj>), assay_id=OBI:0001463 (transcription profiling by array assay; downstream GSEA/LEA noted in assay text), ECO:0000179 verified. RTX-KG2c PloverDB check: multi-pathway GSEA enrichment profile (no single edge applicable). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3, TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, MP 2026-12-03, MONDO 2026-12-01, CL 2026-11-13, OBI 2026-11-03, UBERON & ECO); NCBI Gene & NCBI Taxonomy E-utilities; UniProtKB REST API (P21359); Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0001201",
+  "tissue_id": "UBERON:0002106",
+  "genotype_id": "MGI:1857478",
+  "assay_id": "OBI:0001463"
 }

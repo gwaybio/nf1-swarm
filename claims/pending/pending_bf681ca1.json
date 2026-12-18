@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +57,8 @@
     "text": "c.1261-2_1261-10del",
     "reference_sequence": "NM_000267"
   },
-  "notes": "Full text read from PMC2858150 XML. Results (Figures 1B and 1C), Table 1 & footnote. Despite non-significant reduction in NF1 mRNA abundance, neurofibromin protein normalized to beta-tubulin (TUBB) was markedly decreased in selected ECACC-6 NF1-affected LCLs carrying c.1261-2_1261-10del (NM_000267, version not stated). Split from Coriell-18 per DESIGN.md A5."
+  "notes": "Full text read from PMC2858150 XML. Results (Figures 1B and 1C), Table 1 & footnote. Despite non-significant reduction in NF1 mRNA abundance, neurofibromin protein normalized to beta-tubulin (TUBB) was markedly decreased in selected ECACC-6 NF1-affected LCLs carrying c.1261-2_1261-10del (NM_000267, version not stated). Split from Coriell-18 per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- dramatic decrease in neurofibromin protein abundance by Western blot in ECACC-6 NF1 c.1261-2_1261-10del LCLs vs unaffected relatives). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), UniProtKB:P21359 (neurofibromin, NF1_HUMAN), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606, cell_type_id=null (no CL match for LCL), assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. Variant normalization: scripts/variant_normalizer.py refused variant because reference_sequence 'NM_000267' lacks a RefSeq version suffix (preserved verbatim per DESIGN.md A5). RTX-KG2c PloverDB check: NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (OMIM:162200 clique has 13 edges; PMID:20307317 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3, TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, MP 2026-12-03, MONDO 2026-12-01, CL 2026-11-13, OBI 2026-11-03, UBERON & ECO); NCBI Gene & NCBI Taxonomy E-utilities; UniProtKB REST API (P21359); Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": null,
+  "assay_id": "OBI:0000854"
 }

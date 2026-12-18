@@ -8,9 +8,31 @@
   "source_date": "2010-03-22",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased spleen weight",
+    "object_id": "MP:0004952"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0004952",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000691",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +60,9 @@
   "tissue": "spleen",
   "genotype": "Nf1+/- B6 (deletion of exon 31 and part of intron 30)",
   "assay": "necropsy organ weight measurement and histopathology",
-  "notes": "Full text read from PMC2858150 XML. Results > Evaluation of Nf1+/- mice and Methods (n = 6 Nf1+/- B6 [3 males, 3 females] vs n = 6 WT littermates from 5 litters; targeted exon 31 / intron 30 deletion per Jacks et al. 1994, PMID:7920653). Brain, heart, and kidney weights did not differ significantly, and complete blood counts were normal in both wild-type and Nf1+/- mice."
+  "notes": "Full text read from PMC2858150 XML. Results > Evaluation of Nf1+/- mice and Methods (n = 6 Nf1+/- B6 [3 males, 3 females] vs n = 6 WT littermates from 5 litters; targeted exon 31 / intron 30 deletion per Jacks et al. 1994, PMID:7920653). Brain, heart, and kidney weights did not differ significantly, and complete blood counts were normal in both wild-type and Nf1+/- mice. | Grounded by Otto (2026-12-17): triple NCBIGene:18015 (Nf1, Mus musculus) -[GENE_ASSOCIATED_WITH_CONDITION / biolink:gene_associated_with_condition]-> MP:0004952 (increased spleen weight), matching C7470 precedent for increased spleen weight (106 mg vs 72 mg, P < 0.00096) in 8-month-old Nf1+/- C57BL/6 mice without neoplasia; additional related node MP:0000691 (enlarged spleen). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0002106 (spleen), genotype_id=MGI:1857478 (Nf1<tm1Tyj>, Jacks et al. 1994 exon 31 / intron 30 deletion), assay_id=null (composite necropsy organ weight measurement and histopathology, matching C7470), ECO:0000179 verified. RTX-KG2c PloverDB check: NCBIGene:18015 -> MP:0004952 (0 edges), NCBIGene:18015 -> MP:0000691 (0 edges). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3, TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, MP 2026-12-03, MONDO 2026-12-01, CL 2026-11-13, OBI 2026-11-03, UBERON & ECO); NCBI Gene & NCBI Taxonomy E-utilities; UniProtKB REST API (P21359); Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002106",
+  "genotype_id": "MGI:1857478",
+  "assay_id": null
 }

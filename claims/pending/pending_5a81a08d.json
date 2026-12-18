@@ -10,7 +10,53 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006412",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0042254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006351",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006396",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006281",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006260",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006310",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +65,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +87,8 @@
     "text": "c.3739_3742del",
     "reference_sequence": "NM_000267"
   },
-  "notes": "Full text read from PMC2858150 XML. Results > GSEA analysis & Table 4 (4 up-regulated gene sets at FDR < 0.05 in Coriell-18) and Discussion (~40% of Coriell-18 up-regulated LEA genes in translation/protein biosynthesis/ribosome biogenesis). Onto-Express likewise identified \"transcription\" (FDR = 1.86 x 10^-4) as the most significantly perturbed up-regulated biological process in Coriell-18."
+  "notes": "Full text read from PMC2858150 XML. Results > GSEA analysis & Table 4 (4 up-regulated gene sets at FDR < 0.05 in Coriell-18) and Discussion (~40% of Coriell-18 up-regulated LEA genes in translation/protein biosynthesis/ribosome biogenesis). Onto-Express likewise identified \"transcription\" (FDR = 1.86 x 10^-4) as the most significantly perturbed up-regulated biological process in Coriell-18. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 and C5412/C6056 precedent -- GSEA leading-edge up-regulated ontological categories in Coriell-18 LCLs). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), GO:0006412 (translation / protein biosynthesis), GO:0042254 (ribosome biogenesis), GO:0006351 (DNA-templated transcription), GO:0006396 (RNA processing), GO:0006281 (DNA repair), GO:0006260 (DNA replication), GO:0006310 (DNA recombination), GO:0008283 (cell population proliferation). Context: organism_id=NCBITaxon:9606, cell_type_id=null (no CL match for LCL), assay_id=OBI:0001463 (transcription profiling by array assay; downstream GSEA/LEA noted in assay text), ECO:0000178 verified. Variant normalization: scripts/variant_normalizer.py refused variant because reference_sequence 'NM_000267' lacks a RefSeq version suffix (preserved verbatim per DESIGN.md A5). RTX-KG2c PloverDB check: NCBIGene:4763 -> GO:0006281 (0 edges), NCBIGene:4763 -> GO:0006260 (0 edges). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3, TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, MP 2026-12-03, MONDO 2026-12-01, CL 2026-11-13, OBI 2026-11-03, UBERON & ECO); NCBI Gene & NCBI Taxonomy E-utilities; UniProtKB REST API (P21359); Alliance of Genome Resources (MGI:1857478 Nf1<tm1Tyj>); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph query).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": null,
+  "assay_id": "OBI:0001463"
 }
