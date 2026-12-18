@@ -1023,3 +1023,4 @@
 | Ohishi et al. (2013) BMC Cancer | 23642185 | 17 | 2026-12-18 | 89b3c9a6, 0f159e27, 2b2bc782, cb5460f5, 8a68b0ef, 1a0b6b2c, 3502b7bf, f73f2a17, b963ebee, df0e429b, e50e5301, 965dfc96, 3417a3dc, 16498a40, 252030bb, 91c32d24, 4cfd0283 |
 | Slomiany et al. (2009) Cancer Res | 19470767 | 13 | 2026-12-18 | 4bbe8dc4, f2d5e83f, e5778c3a, 258ee8c9, dfe5cd41, 802b015d, 3993bed0, 7cb245dc, d338a58d, 4ce73d69, b1a39b12, 00632d16, 88149c14 |
 | Turk et al. 2011 (J Vis Exp) | 21460792 | 7 | 2026-12-18 | pending_b94c9a34, pending_046ac639, pending_52620020, pending_299820c9, pending_cab9ab85, pending_ad8c01d4, pending_b9262279 |
+| Komdeur et al. (2003) Eur J Cancer 39(7):909-916 | 12706359 | 6 | 2026-12-18 | 1e85a547, 14731ff6, d24ca3f9, dcc91566, a6cd6dc6, d419c6d2 |
