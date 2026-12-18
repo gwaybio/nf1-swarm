@@ -13,12 +13,33 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009735",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +52,6 @@
   "assay": "clinical evaluation against NIH NF1 diagnostic criteria",
   "claim_text": "Among 15 affected individuals evaluated in Table 1 before spinal investigations, 7 of 15 (aged 5, 6, 20, 26, 33, 61, and 66 years) did not meet NIH clinical diagnostic criteria for NF1, whereas 8 of 15 met them (all adults aged 20 years or older).",
   "source_quote": "NIH diagnostic criteria met (before spinal investigations) (at age)Yes (adult)Yes (22 years)Yes (adult)Yes (adult)Yes (20 years)Yes (30 years)No (6 years)No (5 years)No (33 years)No (26 years)No (61 years)Yes (32 years)No (66 years)Yes (26 years)No (20 years)",
-  "notes": "Full text read from PMC3756527 XML (J Med Genet 2013 Sep;50(9):606-613; epub 2013-06-28; PMID:23812910; DOI:10.1136/jmedgenet-2013-101648). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2013-06-28' uses PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2013 Sep' lacks day). Table 1 ('Clinical features in affected individuals', 15 affected individuals across Families 1-5; verbatim flattened XML row from Table 1)."
+  "notes": "Full text read from PMC3756527 XML (J Med Genet 2013 Sep;50(9):606-613; epub 2013-06-28; PMID:23812910; DOI:10.1136/jmedgenet-2013-101648). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2013-06-28' uses PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2013 Sep' lacks day). Table 1 ('Clinical features in affected individuals', 15 affected individuals across Families 1-5; verbatim flattened XML row from Table 1). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- NIH clinical diagnostic criteria fulfillment counts [7/15 not met vs 8/15 met before spinal investigations] across 5 spinal NF1 families). Entities (HAS_OBJECT): MONDO:0008078 (neurofibromatosis, familial spinal), MONDO:0018975 (neurofibromatosis type 1), HP:0009735 (Spinal neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null, ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> MONDO:0008078 has 0 direct edges (via xref OMIM:162210: 3 edges incl. biolink:gene_associated_with_condition & biolink:causes, 1 PMID); NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (via OMIM:162200/DOID:8712: 44 edges, 191 PMIDs); NCBIGene:4763 -> HP:0009735 has 2 edges; OMIM:162210 -> HP:0006851 has 1 edge; PMID:23812910 not cited. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, NCBITaxon 2026-11-09, ECO); HGNC REST API (HGNC:7765 NF1, HGNC:11103 SMARCB1); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; VariantValidator 4.0.1.dev7+gbdab9c72f via scripts/variant_normalizer.py (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }

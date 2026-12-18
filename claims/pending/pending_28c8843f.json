@@ -13,12 +13,38 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31343092C>A",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,9 +57,16 @@
   "assay": "NF1 and SMARCB1 DNA sequencing and MLPA",
   "variant": {
     "text": "c.7146C>A",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31343092C>A",
+    "mane_c_hgvs": "NM_001042492.3:c.7146C>A",
+    "mane_p_hgvs": "NP_001035957.1:p.(Phe2382Leu)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-18"
   },
   "claim_text": "In Family 3 of the five-family spinal NF1 series, sequencing identified a previously unreported NF1 exon 48 missense variant, NM_001042492.2:c.7146C>A predicting p.(Phe2382Leu), without available family segregation data.",
   "source_quote": "Table 2NF1 mutations identified in the five familiesFamilyNF1 genotype (NM_001042492.2)Exon/intronEffect of mutationPreviously identified in other families with NF1?1c.6427+2T>GIntron 42Splice error: transcript demonstrated exclusion of exon 43 and subsequent frameshiftNo2c.6056dupExon 41Frameshift mutation resulting in premature termination codon, p.(Thr1999Asnfs*10)No3c.7146C>AExon 48p.(Phe2382Leu) missense substitutionNo; segregation data not available4c.2002−3C>GIntron 17Splice error: transcript demonstrated exclusion of exon 18 (r.2002_2251del)No5c.2543G>AExon 21p.(Gly848Glu) missense substitutionYes14 ; spinal phenotype also reported with p.(Gly848Arg)15",
-  "notes": "Full text read from PMC3756527 XML (J Med Genet 2013 Sep;50(9):606-613; epub 2013-06-28; PMID:23812910; DOI:10.1136/jmedgenet-2013-101648). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2013-06-28' uses PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2013 Sep' lacks day). Table 2 (verbatim flattened XML) and Family 3 para 1. Major nomenclature discrepancy flagged for Archie: Table 2 (NM_001042492.2) reports c.7146C>A, Exon 48, p.(Phe2382Leu) missense substitution (TTC>TTA), whereas Family 3 prose writes c.7083C>T, encoding p.(Phe2361Leu) (a -63 nt / -21 aa NM_000267 coordinate shift plus C>T vs C>A, where C>T would be synonymous TTT=Phe). SMARCB1 sequencing and MLPA of NF1 and SMARCB1 were normal; family segregation testing was not possible."
+  "notes": "Full text read from PMC3756527 XML (J Med Genet 2013 Sep;50(9):606-613; epub 2013-06-28; PMID:23812910; DOI:10.1136/jmedgenet-2013-101648). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2013-06-28' uses PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2013 Sep' lacks day). Table 2 (verbatim flattened XML) and Family 3 para 1. Major nomenclature discrepancy flagged for Archie: Table 2 (NM_001042492.2) reports c.7146C>A, Exon 48, p.(Phe2382Leu) missense substitution (TTC>TTA), whereas Family 3 prose writes c.7083C>T, encoding p.(Phe2361Leu) (a -63 nt / -21 aa NM_000267 coordinate shift plus C>T vs C>A, where C>T would be synonymous TTT=Phe). SMARCB1 sequencing and MLPA of NF1 and SMARCB1 were normal; family segregation testing was not possible. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- single-proband variant-level missense identification for NM_001042492.2:c.7146C>A without segregation data in Family 3; gene-level triple would lose variant specificity). Variant normalized: NC_000017.11:g.31343092C>A / NM_001042492.3:c.7146C>A / NP_001035957.1:p.(Phe2382Leu) (Dirk's verbatim text and reference_sequence preserved untouched). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NC_000017.11:g.31343092C>A (Mutation), MONDO:0008078 (neurofibromatosis, familial spinal), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null, ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> MONDO:0008078 has 0 direct edges (via xref OMIM:162210: 3 edges incl. biolink:gene_associated_with_condition & biolink:causes, 1 PMID); NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (via OMIM:162200/DOID:8712: 44 edges, 191 PMIDs); NCBIGene:4763 -> HP:0009735 has 2 edges; OMIM:162210 -> HP:0006851 has 1 edge; PMID:23812910 not cited. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, NCBITaxon 2026-11-09, ECO); HGNC REST API (HGNC:7765 NF1, HGNC:11103 SMARCB1); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; VariantValidator 4.0.1.dev7+gbdab9c72f via scripts/variant_normalizer.py (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }

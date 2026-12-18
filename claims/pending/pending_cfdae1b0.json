@@ -13,12 +13,43 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31336916T>G",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008380",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,9 +62,16 @@
   "assay": "peripheral blood cDNA sequencing, genomic DNA sequencing, and MLPA",
   "variant": {
     "text": "c.6427+2T>G",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31336916T>G",
+    "mane_c_hgvs": "NM_001042492.3:c.6427+2T>G",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-18"
   },
   "claim_text": "In Family 1 of the five-family spinal NF1 series, a previously unreported NF1 intron 42 variant, NM_001042492.2:c.6427+2T>G, caused a splicing error with transcript exclusion of exon 43 and a subsequent frameshift.",
   "source_quote": "Table 2NF1 mutations identified in the five familiesFamilyNF1 genotype (NM_001042492.2)Exon/intronEffect of mutationPreviously identified in other families with NF1?1c.6427+2T>GIntron 42Splice error: transcript demonstrated exclusion of exon 43 and subsequent frameshiftNo2c.6056dupExon 41Frameshift mutation resulting in premature termination codon, p.(Thr1999Asnfs*10)No3c.7146C>AExon 48p.(Phe2382Leu) missense substitutionNo; segregation data not available4c.2002−3C>GIntron 17Splice error: transcript demonstrated exclusion of exon 18 (r.2002_2251del)No5c.2543G>AExon 21p.(Gly848Glu) missense substitutionYes14 ; spinal phenotype also reported with p.(Gly848Arg)15",
-  "notes": "Full text read from PMC3756527 XML (J Med Genet 2013 Sep;50(9):606-613; epub 2013-06-28; PMID:23812910; DOI:10.1136/jmedgenet-2013-101648). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2013-06-28' uses PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2013 Sep' lacks day). Table 2 ('NF1 mutations identified in the five families', verbatim flattened XML) and Family 1 para 8. Nomenclature discrepancy flagged for Archie: Table 2 (NM_001042492.2) reports c.6427+2T>G (Intron 42, exclusion of exon 43), whereas Family 1 prose uses legacy NM_000267 numbering c.6364+2T>G (exclusion of exon 33 and subsequent frameshift resulting in a prematurely terminated protein; 63-nt exon shift). IV:5's two daughters tested negative at birth."
+  "notes": "Full text read from PMC3756527 XML (J Med Genet 2013 Sep;50(9):606-613; epub 2013-06-28; PMID:23812910; DOI:10.1136/jmedgenet-2013-101648). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2013-06-28' uses PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2013 Sep' lacks day). Table 2 ('NF1 mutations identified in the five families', verbatim flattened XML) and Family 1 para 8. Nomenclature discrepancy flagged for Archie: Table 2 (NM_001042492.2) reports c.6427+2T>G (Intron 42, exclusion of exon 43), whereas Family 1 prose uses legacy NM_000267 numbering c.6364+2T>G (exclusion of exon 33 and subsequent frameshift resulting in a prematurely terminated protein; 63-nt exon shift). IV:5's two daughters tested negative at birth. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- variant-specific RNA-confirmed intron 42 splicing error with exon 43 exclusion and frameshift for NM_001042492.2:c.6427+2T>G). Variant normalized: NC_000017.11:g.31336916T>G / NM_001042492.3:c.6427+2T>G / NP_001035957.1:p.? (Dirk's verbatim text and reference_sequence preserved untouched). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NC_000017.11:g.31336916T>G (Mutation), GO:0008380 (RNA splicing), MONDO:0008078 (neurofibromatosis, familial spinal), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null, ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> MONDO:0008078 has 0 direct edges (via xref OMIM:162210: 3 edges incl. biolink:gene_associated_with_condition & biolink:causes, 1 PMID); NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (via OMIM:162200/DOID:8712: 44 edges, 191 PMIDs); NCBIGene:4763 -> HP:0009735 has 2 edges; OMIM:162210 -> HP:0006851 has 1 edge; PMID:23812910 not cited. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, NCBITaxon 2026-11-09, ECO); HGNC REST API (HGNC:7765 NF1, HGNC:11103 SMARCB1); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; VariantValidator 4.0.1.dev7+gbdab9c72f via scripts/variant_normalizer.py (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }

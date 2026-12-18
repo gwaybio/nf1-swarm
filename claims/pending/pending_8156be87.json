@@ -13,12 +13,68 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6598",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001480",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100008",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,5 +87,6 @@
   "assay": "clinical examination and NF1/SMARCB1 genetic testing",
   "claim_text": "Family 3 proband II:2 had no cutaneous manifestations of NF1 (no café-au-lait macules, freckling, or dermal neurofibromas), prompting genetic testing of NF1 and SMARCB1 to distinguish neurofibromas from schwannomas.",
   "source_quote": "II:2 had no cutaneous manifestations of NF1: no CAL macules, freckling or dermal neurofibromas were present. Genetic testing of NF1 and SMARCB1 was initiated, to clarify whether the tumours identified radiologically were neurofibromas or schwannomas.",
-  "notes": "Full text read from PMC3756527 XML (J Med Genet 2013 Sep;50(9):606-613; epub 2013-06-28; PMID:23812910; DOI:10.1136/jmedgenet-2013-101648). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2013-06-28' uses PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2013 Sep' lacks day). Family 3 para 1 (SMARCB1 sequencing and MLPA of NF1 and SMARCB1 were normal)."
+  "notes": "Full text read from PMC3756527 XML (J Med Genet 2013 Sep;50(9):606-613; epub 2013-06-28; PMID:23812910; DOI:10.1136/jmedgenet-2013-101648). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. source_date='2013-06-28' uses PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2013 Sep' lacks day). Family 3 para 1 (SMARCB1 sequencing and MLPA of NF1 and SMARCB1 were normal). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- absence of cutaneous NF1 stigmata prompting NF1/SMARCB1 differential diagnostic testing in Family 3 II:2). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NCBIGene:6598 (SMARCB1), MONDO:0008078 (neurofibromatosis, familial spinal), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), MONDO:0002546 (schwannoma), HP:0000957 (Cafe-au-lait spot), HP:0001480 (Freckling), HP:0001067 (Neurofibroma), HP:0100008 (Schwannoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null, ECO:0000180 verified. RTX-KG2c: NCBIGene:4763 -> MONDO:0008078 has 0 direct edges (via xref OMIM:162210: 3 edges incl. biolink:gene_associated_with_condition & biolink:causes, 1 PMID); NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (via OMIM:162200/DOID:8712: 44 edges, 191 PMIDs); NCBIGene:4763 -> HP:0009735 has 2 edges; OMIM:162210 -> HP:0006851 has 1 edge; PMID:23812910 not cited. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, NCBITaxon 2026-11-09, ECO); HGNC REST API (HGNC:7765 NF1, HGNC:11103 SMARCB1); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; VariantValidator 4.0.1.dev7+gbdab9c72f via scripts/variant_normalizer.py (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }
