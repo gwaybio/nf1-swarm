@@ -13,7 +13,33 @@
   "source_date": "2006-02-01",
   "source_quote": "High resolution karyotype was normal (46,XY), and molecular testing for mutations in the fibrillin‐1 gene was negative. FISH performed on a peripheral blood sample showed a deletion of approximately 1.94 Mb covering the entire NF1 gene.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2200",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001519",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -24,12 +50,19 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Full text parsed from PMC2603036 HTML (NCBI PMC XML restricted by publisher; Europe PMC returned HTTP 500). PubMed XML erratum check on PMID:16467218 (2026-12-17): 0 CommentsCorrections, no ErratumIn. source_date 2006-02-01 from PubMed print date (2006 Feb). Results -> Clinical reports -> Patient 2 (preceding paragraph describes marfanoid body build, height 1.84 m [90%], head circumference 625 mm [97%], disproportionately long thin extremities, large hands and feet).",
+  "notes": "Full text parsed from PMC2603036 HTML (NCBI PMC XML restricted by publisher; Europe PMC returned HTTP 500). PubMed XML erratum check on PMID:16467218 (2026-12-17): 0 CommentsCorrections, no ErratumIn. source_date 2006-02-01 from PubMed print date (2006 Feb). Results -> Clinical reports -> Patient 2 (preceding paragraph describes marfanoid body build, height 1.84 m [90%], head circumference 625 mm [97%], disproportionately long thin extremities, large hands and feet). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — differential genetic diagnostic workup in Patient 2 with marfanoid body build: normal 46,XY karyotype and negative FBN1 mutation testing vs ~1.94 Mb whole-NF1 deletion on peripheral blood FISH; no Biolink predicate expresses negative FBN1 diagnostic exclusion alongside FISH deletion detection). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:2200 (FBN1, HGNC:3603; mutation testing negative), MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb), HP:0001519 (Disproportionate tall stature; HPO synonym 'Marfanoid body habitus'). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood; for peripheral blood), assay_id omitted (composite high-resolution karyotype + FBN1 molecular testing + FISH), ECO:0000180 verified. RTX-KG2c PloverDB: 0 direct edges for NCBIGene:4763/MONDO:0013357 -> HP:0001519; NCBIGene:4763 -> MONDO:0000761 cites PMID:16467218 via infores:diseases. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z: HGNC:7765 NF1, HGNC:3603 FBN1, HGNC:3327 ELN); NCBI Taxonomy & OLS4 (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
   "organism": "human",
   "tissue": "peripheral blood",
-  "assay": "high-resolution karyotype, fibrillin-1 molecular testing, and peripheral blood FISH"
+  "assay": "high-resolution karyotype, fibrillin-1 molecular testing, and peripheral blood FISH",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }

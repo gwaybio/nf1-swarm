@@ -13,7 +13,48 @@
   "source_date": "2006-02-01",
   "source_quote": "Head MRI was normal except for the presence of multiple foci of increased T2 signal in the brainstem and basal ganglia.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007183",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001263",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001999",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002943",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -24,12 +65,20 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Full text parsed from PMC2603036 HTML (NCBI PMC XML restricted by publisher; Europe PMC returned HTTP 500). PubMed XML erratum check on PMID:16467218 (2026-12-17): 0 CommentsCorrections, no ErratumIn. source_date 2006-02-01 from PubMed print date (2006 Feb). Results -> Clinical reports -> Patient 3 (listed as UBO in Table 3). Candidate literature_history reinforcement of accepted claims C7767 and C7768 (basal ganglia and brainstem T2 hyperintense lesions in NF1, PMID:3128078) for Rey.",
+  "notes": "Full text parsed from PMC2603036 HTML (NCBI PMC XML restricted by publisher; Europe PMC returned HTTP 500). PubMed XML erratum check on PMID:16467218 (2026-12-17): 0 CommentsCorrections, no ErratumIn. source_date 2006-02-01 from PubMed print date (2006 Feb). Results -> Clinical reports -> Patient 3 (listed as UBO in Table 3). Candidate literature_history reinforcement of accepted claims C7767 and C7768 (basal ganglia and brainstem T2 hyperintense lesions in NF1, PMID:3128078) for Rey. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — multi-phenotype Patient 3 profile combining baseline global developmental delay, mild facial dysmorphism, and thoracic scoliosis [with absence of connective tissue dysplasia] plus head MRI T2 hyperintensities in both brainstem and basal ganglia; unlike single-site C7767/C7768, both anatomic MRI sites are combined here). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb), NCBIGene:4763 (NF1, HGNC:7765), HP:0012748 (Focal T2 hyperintense brainstem lesion), HP:0007183 (Focal T2 hyperintense basal ganglia lesion), HP:0001263 (Global developmental delay), HP:0001999 (Abnormal facial shape; HPO synonym 'Facial dysmorphism'), HP:0002943 (Thoracic scoliosis). HP:0003549 is deliberately omitted from positive related_nodes because Patient 3 had no connective tissue dysplasia. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002985 (magnetic resonance imaging assay), ECO:0000180 verified. RTX-KG2c PloverDB: NCBIGene:4763 -> HP:0007183 (1 edge, 0 PMIDs), HP:0001263 (1 edge), HP:0002943 (1 edge); 0 edges for HP:0012748; PMID:16467218 not cited. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z: HGNC:7765 NF1, HGNC:3603 FBN1, HGNC:3327 ELN); NCBI Taxonomy & OLS4 (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
   "organism": "human",
   "tissue": "brain",
-  "assay": "head magnetic resonance imaging (MRI)"
+  "assay": "head magnetic resonance imaging (MRI)",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0002985"
 }

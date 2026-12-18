@@ -13,7 +13,38 @@
   "source_date": "2006-02-01",
   "source_quote": "Bacterial endocarditis was diagnosed at 38 years of age, secondary to previously undiagnosed mitral valve prolapse with regurgitation.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006669",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001634",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001653",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -24,11 +55,17 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Full text parsed from PMC2603036 HTML (NCBI PMC XML restricted by publisher; Europe PMC returned HTTP 500). PubMed XML erratum check on PMID:16467218 (2026-12-17): 0 CommentsCorrections, no ErratumIn. source_date 2006-02-01 from PubMed print date (2006 Feb). Results -> Clinical reports -> Patient 2 (and Discussion para 3: authors note echocardiographic screening may prevent this complication).",
+  "notes": "Full text parsed from PMC2603036 HTML (NCBI PMC XML restricted by publisher; Europe PMC returned HTTP 500). PubMed XML erratum check on PMID:16467218 (2026-12-17): 0 CommentsCorrections, no ErratumIn. source_date 2006-02-01 from PubMed print date (2006 Feb). Results -> Clinical reports -> Patient 2 (and Discussion para 3: authors note echocardiographic screening may prevent this complication). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — single-patient clinical complication cascade [bacterial endocarditis at age 38 secondary to undiagnosed mitral valve prolapse with regurgitation in Patient 2]; no Biolink predicate captures complication-of-valvulopathy etiology). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb), NCBIGene:4763 (NF1, HGNC:7765), MONDO:0006669 (bacterial endocarditis; SRI NN canonical for HP:0006689), HP:0001634 (Mitral valve prolapse; SRI NN maps to MONDO:0004910, retained as HP: Phenotype), HP:0001653 (Mitral regurgitation; SRI NN maps to MONDO:1030008, retained as HP: Phenotype). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id omitted (multi-modality clinical/infectious/echocardiographic diagnosis), ECO:0000180 verified. RTX-KG2c PloverDB: 0 direct edges for MONDO:0004910 -> MONDO:0006669/HP:0006689 or MONDO:0018975 -> HP:0006689; NCBIGene:4763 -> MONDO:0002869/MONDO:0005267 cite PMID:16467218 via infores:diseases. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z: HGNC:7765 NF1, HGNC:3603 FBN1, HGNC:3327 ELN); NCBI Taxonomy & OLS4 (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
   "organism": "human",
-  "assay": "clinical evaluation"
+  "assay": "clinical evaluation",
+  "organism_id": "NCBITaxon:9606"
 }
