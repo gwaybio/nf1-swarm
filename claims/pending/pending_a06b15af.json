@@ -15,7 +15,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009735",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +62,8 @@
     "text": "T6200C",
     "reference_sequence": "not stated"
   },
-  "notes": "Full text parsed from rendered PMC1235551 HTML (Am J Hum Genet 2001 Dec;69(6):1395-1400; Epub 2001-10-18; PMID:11704931; DOI:10.1086/324648; NCBI PMC XML embeds abstract only due to publisher restriction; Europe PMC fullTextXML returned HTTP 500; 0 tables in article). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. source_date='2001-10-18' uses PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2001 Dec' has no day). Results paragraph 1 and Fig. 3A (primers ex33mut/ex33r, NlaIV digestion yields 313-bp mutant band for NF1 exon 33 T6200C in NF134-3 lane d and NF134-1 lane e; mother NF134-2 lane f is negative). Minor internal paper discrepancy noted: Clinical description writes 'NF134-1 and NF134-2, aged 60 and 61 years, respectively' (implying NF134-1 is 60), whereas Results paragraph 1 states 'father (NF134-1), clinically unaffected and aged 61 years'. Medical history of NF134-1 and NF134-2 revealed no brain/spinal cord tumors, neurofibromas, CALMs, unexplained deafness, neurological disability, or lumbago."
+  "notes": "Full text parsed from rendered PMC1235551 HTML (Am J Hum Genet 2001 Dec;69(6):1395-1400; Epub 2001-10-18; PMID:11704931; DOI:10.1086/324648; NCBI PMC XML embeds abstract only due to publisher restriction; Europe PMC fullTextXML returned HTTP 500; 0 tables in article). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. source_date='2001-10-18' uses PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2001 Dec' has no day). Results paragraph 1 and Fig. 3A (primers ex33mut/ex33r, NlaIV digestion yields 313-bp mutant band for NF1 exon 33 T6200C in NF134-3 lane d and NF134-1 lane e; mother NF134-2 lane f is negative). Minor internal paper discrepancy noted: Clinical description writes 'NF134-1 and NF134-2, aged 60 and 61 years, respectively' (implying NF134-1 is 60), whereas Results paragraph 1 states 'father (NF134-1), clinically unaffected and aged 61 years'. Medical history of NF134-1 and NF134-2 revealed no brain/spinal cord tumors, neurofibromas, CALMs, unexplained deafness, neurological disability, or lumbago. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- inconclusive single-family segregation observation: clinically unaffected father NF134-1 carried NF1 exon 33 T6200C in peripheral blood DNA while mosaicism in other tissues and spinal MRI could not be assessed, so nonpenetrance cannot be ruled out; no Biolink predicate captures unresolved nonpenetrance vs mosaicism). Variant normalization: scripts/variant_normalizer.py refused T6200C because reference_sequence is 'not stated' (Dirk's verbatim variant preserved untouched; Mutation node omitted). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0018975 (neurofibromatosis type 1), MONDO:0008078 (neurofibromatosis, familial spinal), HP:0009735 (Spinal neurofibroma; proband/spinal MRI context, satisfies genetic_association required_related_node_labels). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood; canonical UBERON term for peripheral blood), assay_id=OBI:0002693 (restriction fragment length polymorphism assay; covers NlaIV PCR-RFLP), ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0008078 has 0 direct edges (via xref OMIM:162210: 3 edges incl. biolink:causes [n_sources=2, PMID:11704931] and biolink:gene_associated_with_condition [n_sources=2, PMID:11704931]; via DOID:0070482: 1 edge [n_sources=2, 20 PMIDs incl. PMID:11704931]); NCBIGene:4763 -> MONDO:0018975 has 0 direct edges (via OMIM:162200/DOID:0111253: 13 edges, n_sources=2); NCBIGene:4763 -> HP:0009735 has 2 biolink:gene_associated_with_condition edges (0 PMIDs). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09); HGNC REST API (HGNC:7765 NF1, HGNC:7773 NF2, HGNC:10387 RPS14); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178",
+  "assay_id": "OBI:0002693"
 }
