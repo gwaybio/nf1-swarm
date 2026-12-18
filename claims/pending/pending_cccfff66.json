@@ -19,17 +19,51 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "chromosome 17q11.2 deletion syndrome, 1.4Mb",
+    "subject_id": "MONDO:0013357",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Bone cyst",
+    "object_id": "HP:0012062"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012062",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
   "assay": "MRI",
-  "notes": "Full text from Unpaywall OA PDF (HAL hal-00557391v1, J Med Genet 2010;47(9):623-630, DOI:10.1136/jmg.2009.075937). PubMed XML checked: no ErratumIn on PMID:20543202. source_date 2010-06-12 is the PubMed electronic publication date (print PubDate 2010 Sep has no day). Strength 2 (subgroup n=16 investigated by MRI; novel feature highlighted in Abstract)."
+  "notes": "Full text from Unpaywall OA PDF (HAL hal-00557391v1, J Med Genet 2010;47(9):623-630, DOI:10.1136/jmg.2009.075937). PubMed XML checked: no ErratumIn on PMID:20543202. source_date 2010-06-12 is the PubMed electronic publication date (print PubDate 2010 Sep has no day). Strength 2 (subgroup n=16 investigated by MRI; novel feature highlighted in Abstract). | Grounded by Otto (2026-12-18): MONDO:0013357 HAS_PHENOTYPE [biolink:has_phenotype] HP:0012062 (Bone cyst; SRI NN maps HP:0012062 to MONDO:0019372 solitary bone cyst, retained as HP:0012062 Phenotype for HAS_PHENOTYPE range and to avoid over-specifying subtype, paralleling C2727) -- detected in 8/16 (50%) MRI-examined patients. Context (HAS_OBJECT): MONDO:0018975, NCBIGene:4763; organism_id=NCBITaxon:9606, assay_id=OBI:0002985 (magnetic resonance imaging assay), ECO:0000180 verified. RTX-KG2c: 0 edges on MONDO:0013357/NCBIGene:4763 -> HP:0012062/MONDO:0019372; OMIM:613675 <- MONDO:0019372 has 1 manifestation_of edge (0 PMIDs; PMID:20543202 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, CL 2026-11-13, OBI 2026-11-03, ECO 2026-12-15); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z, HGNC:7765 NF1); NCBI Taxonomy & OLS4 (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }
