@@ -1039,3 +1039,4 @@
 | Salloum et al. (2017) Acta Neuropathol Commun | 29084603 | 7 | 2026-12-18 | cd49d467, 463745c8, b0eebcbb, 34024af9, 87a40c40, 77dd5618, 4a61596b |
 | Hahn JS, Chung JB, Han SH et al. (1992) Korean J Intern Med | 1339078 | 4 | 2026-12-18 | baa24339, 6787c3f3, cce0e204, 941cd523 |
 | Sharland et al. (1992) J Med Genet | 1348095 | 2 | 2026-12-18 | pending_33d127d9, pending_f77aedab |
+| Legius et al. (1995) J Med Genet | 7643367 | 1 | 2026-12-18 | 6ca76358 |
