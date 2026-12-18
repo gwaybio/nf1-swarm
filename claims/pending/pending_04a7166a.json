@@ -8,8 +8,36 @@
   "source_date": "2019-09-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:92511",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012645",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "ketotifen",
+    "subject_id": "CHEBI:92511",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +66,6 @@
   "genotype": "Nf1flox/flox;PostnCre+",
   "tissue": "spinal proximal nerve",
   "assay": "microscopic dissection and caliper spheroid nerve volume measurement",
-  "notes": "Full text read from PMC7482139 XML and Figure 1-4 images (Mol Cancer Ther 2019 Dec;18(12):2321-2330; Epub 2019-09-16; PMID:31527226; DOI:10.1158/1535-7163.MCT-19-0123). source_date uses PubMed Electronic ArticleDate 2019-09-16 per DESIGN.md A3 (print PubDate '2019 Dec' lacks day). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('Ketotifen does not prevent neurofibroma genesis in Nf1flox/flox;PostnCre+ mice') & Fig 1A-B (P = 0.9012, ns; 4 proximal nerves measured per mouse = 24 measurements/group; ketotifen 1 mg/mL in ddH2O, 10 mg/kg once daily 7 d/wk). FLAG FOR ARCHIE: Methods states vehicle mice received '0.1 mg/day water' and Fig 1A schematic prints '100mg/day water' (likely volume typo for 0.1 mL/day / 100 uL/day water)."
+  "notes": "Full text read from PMC7482139 XML and Figure 1-4 images (Mol Cancer Ther 2019 Dec;18(12):2321-2330; Epub 2019-09-16; PMID:31527226; DOI:10.1158/1535-7163.MCT-19-0123). source_date uses PubMed Electronic ArticleDate 2019-09-16 per DESIGN.md A3 (print PubDate '2019 Dec' lacks day). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('Ketotifen does not prevent neurofibroma genesis in Nf1flox/flox;PostnCre+ mice') & Fig 1A-B (P = 0.9012, ns; 4 proximal nerves measured per mouse = 24 measurements/group; ketotifen 1 mg/mL in ddH2O, 10 mg/kg once daily 7 d/wk). FLAG FOR ARCHIE: Methods states vehicle mice received '0.1 mg/day water' and Fig 1A schematic prints '100mg/day water' (likely volume typo for 0.1 mL/day / 100 uL/day water). | Grounded by Otto (2026-12-18): CHEBI:92511 (ketotifen; Methods used ketotifen fumarate salt CHEBI:31750) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MONDO:0003304 (plexiform neurofibroma) with result_polarity='negative' -- 12-week preventative oral ketotifen (5-6 wk to 4 mo) fails to prevent pNF genesis / nerve hyperplasia or alter proximal nerve volume in Nf1flox/flox;PostnCre+ mice (P = 0.9012; cf. C10545, C12881, C13499; could alternatively be claim-only if Rey prefers separating pre-pNF hyperplasia from established tumor burden). Additional entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1), HP:0012645 (Enlarged peripheral nerve). Context: organism_id=NCBITaxon:10090 (Mus musculus); tissue_id left null (Methods 'spinal proximal nerve' spans spinal nerve UBERON:0001780 / spinal nerve root UBERON:0009623 without matching either exact label); genotype_id left null (compound Cre/flox genotype: Nf1<tm1Par> MGI:2176057 + PostnCre); assay_id left null (composite dissection + caliper measurement); ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:92511 -> MONDO:0003304 (note CHEBI:92511 -> MONDO:0005642 atopic conjunctivitis cites PMID:31527226 via SemMedDB intro mention). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-12-15, NCBITaxon 2026-11-09); HGNC REST API (HGNC:7765 NF1, HGNC:6343 KITLG); UniProtKB Swiss-Prot (Q04690 NF1_MOUSE, P20826 SCF_MOUSE); NCBI Taxonomy & Alliance of Genome Resources via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090"
 }

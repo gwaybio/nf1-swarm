@@ -8,7 +8,18 @@
   "source_date": "2019-09-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:92511",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +49,7 @@
   "genotype": "Nf1flox/flox;PostnCre+",
   "tissue": "peripheral nerve",
   "assay": "HPLC-MS/MS",
-  "notes": "Full text read from PMC7482139 XML and Figure 1-4 images (PMID:31527226; DOI:10.1158/1535-7163.MCT-19-0123; Epub 2019-09-16). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results & Fig 4B (sciatic, brachial, and trigeminal nerve tissue, n = 6). FLAG FOR ARCHIE: Results prose states 24-hour nerve concentration was below the level of quantification '(data not shown)', whereas Figure 4B plots a 24-hour point at the 0.1 ng/g baseline."
+  "notes": "Full text read from PMC7482139 XML and Figure 1-4 images (PMID:31527226; DOI:10.1158/1535-7163.MCT-19-0123; Epub 2019-09-16). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results & Fig 4B (sciatic, brachial, and trigeminal nerve tissue, n = 6). FLAG FOR ARCHIE: Results prose states 24-hour nerve concentration was below the level of quantification '(data not shown)', whereas Figure 4B plots a 24-hour point at the 0.1 ng/g baseline. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- preclinical peripheral nerve tissue PK concentration at 4 h and 24 h BLQ in Nf1flox/flox;PostnCre+ mice; no Biolink predicate models tissue drug concentration PK, cf. C10543). Entities (HAS_OBJECT): CHEBI:92511 (ketotifen), NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), assay_id=OBI:0003930 (liquid chromatography-tandem mass spectrometry assay; cf. C10543); tissue_id left null ('peripheral nerve' has no UBERON term and measurements pool sciatic UBERON:0001322, brachial, and trigeminal UBERON:0001645 nerves); genotype_id left null (compound Cre/flox); ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:92511 -> NCBIGene:18015. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-12-15, NCBITaxon 2026-11-09); HGNC REST API (HGNC:7765 NF1, HGNC:6343 KITLG); UniProtKB Swiss-Prot (Q04690 NF1_MOUSE, P20826 SCF_MOUSE); NCBI Taxonomy & Alliance of Genome Resources via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0003930"
 }

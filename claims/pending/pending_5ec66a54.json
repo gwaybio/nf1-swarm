@@ -8,7 +8,33 @@
   "source_date": "2019-09-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:92511",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20826",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043303",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +65,8 @@
   "cell_type": "mast cell",
   "tissue": "dorsal skin",
   "assay": "7-day subcutaneous micro-osmotic pump Kit ligand infusion with toluidine blue histology and HALO Cytonuclear image analysis",
-  "notes": "Full text read from PMC7482139 XML and Figure 1-4 images (PMID:31527226; DOI:10.1158/1535-7163.MCT-19-0123; Epub 2019-09-16). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results & Fig 3E (Kit+water n = 5 vs Kit+ketotifen n = 5; PBS+water n = 3 vs PBS+ketotifen n = 5; all P > 0.05, ns; strength 2 for small n = 3-5 and legend/y-axis discrepancy). FLAG FOR ARCHIE: Results prose and Fig 3E y-axis report '%Degranulating mast cells', whereas Fig 3E caption states 'absolute number degranulating mast cells per high-powered field'."
+  "notes": "Full text read from PMC7482139 XML and Figure 1-4 images (PMID:31527226; DOI:10.1158/1535-7163.MCT-19-0123; Epub 2019-09-16). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results & Fig 3E (Kit+water n = 5 vs Kit+ketotifen n = 5; PBS+water n = 3 vs PBS+ketotifen n = 5; all P > 0.05, ns; strength 2 for small n = 3-5 and legend/y-axis discrepancy). FLAG FOR ARCHIE: Results prose and Fig 3E y-axis report '%Degranulating mast cells', whereas Fig 3E caption states 'absolute number degranulating mast cells per high-powered field'. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- null in vivo degranulation finding that oral ketotifen fails to decrease cutaneous mast cell degranulation in Kit ligand- or PBS-infused Nf1+/- mice, P > 0.05; cf. C11030). Entities (HAS_OBJECT): CHEBI:92511 (ketotifen), UniProtKB:P20826 (SCF_MOUSE Kit ligand), NCBIGene:18015 (mouse Nf1), GO:0043303 (mast cell degranulation), MP:0008763 (abnormal mast cell degranulation). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000097 (mast cell), tissue_id=UBERON:0001068 (skin of back); genotype_id left null (specific Nf1 null allele not named); assay_id left null; ECO:0000179 verified (strength 2 retained as extracted by Dirk, carries expected rubric WARN). RTX-KG2c: 0 edges for CHEBI:92511 -> GO:0043303 / UniProtKB:P20826. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, ECO 2026-12-15, NCBITaxon 2026-11-09); HGNC REST API (HGNC:7765 NF1, HGNC:6343 KITLG); UniProtKB Swiss-Prot (Q04690 NF1_MOUSE, P20826 SCF_MOUSE); NCBI Taxonomy & Alliance of Genome Resources via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000097",
+  "tissue_id": "UBERON:0001068"
 }
