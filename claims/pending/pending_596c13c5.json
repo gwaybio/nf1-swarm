@@ -11,7 +11,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:861",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +32,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Cross-comparison of microarray profiles from sorted human plexiform neurofibroma p75+/EGFR+ Schwann cell precursor-like tumor-initiating cells against published differentiated neurofibroma Schwann cell profiles identifies RUNX1 as uniquely overexpressed (7.6-fold) in the tumor-initiating cells.",
@@ -32,5 +48,6 @@
   "organism": "human",
   "cell_type": "p75+/EGFR+ SCP-like tumor-initiating cell",
   "assay": "FACS sorting and RNA microarray",
-  "notes": "Full text from PMC4679719 XML (NIHMS702353 author manuscript; Oncogene 2016 Mar 17;35(11):1468-1474; epub 2015-06-15; PMID:26073082; DOI:10.1038/onc.2015.207; source_date uses print PubDate per DESIGN.md A3). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Results & Fig. 1a: FACS-sorted p75+/EGFR+ tumor-initiating cells vs p75+/EGFR- SCs from n = 4 primary human plexiform neurofibromas (1,140 differentially expressed transcripts, t-test P < 0.05), cross-compared against Miller et al. 2009 (PMID:20049725)."
+  "notes": "Full text from PMC4679719 XML (NIHMS702353 author manuscript; Oncogene 2016 Mar 17;35(11):1468-1474; epub 2015-06-15; PMID:26073082; DOI:10.1038/onc.2015.207; source_date uses print PubDate per DESIGN.md A3). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Results & Fig. 1a: FACS-sorted p75+/EGFR+ tumor-initiating cells vs p75+/EGFR- SCs from n = 4 primary human plexiform neurofibromas (1,140 differentially expressed transcripts, t-test P < 0.05), cross-compared against Miller et al. 2009 (PMID:20049725). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- differential 7.6-fold microarray mRNA overexpression of RUNX1 in sorted human plexiform neurofibroma p75+/EGFR+ SCP-like tumor-initiating cells vs differentiated neurofibroma SCs; no Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): NCBIGene:861 (human RUNX1, HGNC:10471), MONDO:0003304 (plexiform neurofibroma). Context: organism_id=NCBITaxon:9606; cell_type_id=null (no CL term for p75+/EGFR+ SCP-like tumor-initiating cell); assay_id=null (composite FACS sorting and RNA microarray); ECO:0000181 verified. RTX-KG2c: 0 edges for NCBIGene:861 -> MONDO:0003304 (NCBIGene:861 -> MONDO:0016755 neurofibroma has 1 biolink:gene_associated_with_condition edge, 2 sources, 20 PMIDs including PMID:26073082). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, GO 2026-07-26, ChEBI 258, UBERON & ECO); HGNC REST API, NCBI Gene/Taxonomy E-utilities, PubChem PUG-REST (CID 64983), UniProtKB Swiss-Prot REST API, RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }

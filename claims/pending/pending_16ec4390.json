@@ -9,9 +9,31 @@
   "source_date": "2016-03-17",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Runx1",
+    "subject_id": "NCBIGene:12394",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibroma",
+    "object_id": "MONDO:0016755"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12394",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Targeted genetic deletion of Runx1 in Schwann cells and Schwann cell precursors significantly decreases MRI-measured neurofibroma tumor volume at 4 months of age in Runx1fl/fl;Nf1fl/fl;DhhCre mice (n = 8; 34.2 +/- 1.8) compared with Nf1fl/fl;DhhCre controls (n = 8; 54.5 +/- 3.9; P < 0.01, Fig. 3b).",
@@ -32,5 +59,7 @@
   "organism": "mouse",
   "genotype": "Runx1fl/fl;Nf1fl/fl;DhhCre",
   "assay": "magnetic resonance imaging (MRI) tumor volumetry",
-  "notes": "Full text from PMC4679719 XML (NIHMS702353 author manuscript; Oncogene 2016 Mar 17;35(11):1468-1474; epub 2015-06-15; PMID:26073082; DOI:10.1038/onc.2015.207; source_date uses print PubDate per DESIGN.md A3). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Results & Fig. 3b (n = 8 per genotype, unpaired t-test P < 0.01). Note: Fig. 3b y-axis is labeled 'Tumor Volume (mm^3)', whereas the NIHMS702353 text prints 'mm2'."
+  "notes": "Full text from PMC4679719 XML (NIHMS702353 author manuscript; Oncogene 2016 Mar 17;35(11):1468-1474; epub 2015-06-15; PMID:26073082; DOI:10.1038/onc.2015.207; source_date uses print PubDate per DESIGN.md A3). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Results & Fig. 3b (n = 8 per genotype, unpaired t-test P < 0.01). Note: Fig. 3b y-axis is labeled 'Tumor Volume (mm^3)', whereas the NIHMS702353 text prints 'mm2'. | Grounded by Otto (2026-12-18): NCBIGene:12394 (mouse Runx1; Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0016755 (neurofibroma; Disease) -- targeted conditional deletion of Runx1 in SCs/SCPs reduces 4-month MRI neurofibroma volume in Runx1fl/fl;Nf1fl/fl;DhhCre mice (34.2 +/- 1.8 vs 54.5 +/- 3.9, P < 0.01). Additional entity (HAS_OBJECT): NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090, genotype_id=null (compound Cre;flox genotype; specific MGI alleles not stated), assay_id=OBI:0002985 (magnetic resonance imaging assay), ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:12394 -> MONDO:0016755; human ortholog NCBIGene:861 (RUNX1) -> MONDO:0016755 has 1 biolink:gene_associated_with_condition edge (2 sources: infores:diseases, infores:rtx-kg2; 20 PMIDs including PMID:26073082). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, GO 2026-07-26, ChEBI 258, UBERON & ECO); HGNC REST API, NCBI Gene/Taxonomy E-utilities, PubChem PUG-REST (CID 64983), UniProtKB Swiss-Prot REST API, RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0002985"
 }

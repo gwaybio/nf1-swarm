@@ -11,7 +11,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q01196",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +32,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Immunohistochemical staining detects RUNX1 protein expression in 100% (26/26) of tested human plexiform neurofibromas, with 3% to 60% of tumor cells positive for RUNX1.",
@@ -31,5 +47,7 @@
   "source_quote": "Staining was detected in all human plexiform neurofibromas (n = 26). Three to sixty percent of human neurofibroma cells expressed RUNX1 (Figures 1b and c).",
   "organism": "human",
   "assay": "anti-RUNX1 immunohistochemistry",
-  "notes": "Full text from PMC4679719 XML (NIHMS702353 author manuscript; Oncogene 2016 Mar 17;35(11):1468-1474; epub 2015-06-15; PMID:26073082; DOI:10.1038/onc.2015.207; source_date uses print PubDate per DESIGN.md A3). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Results & Fig. 1b-c: 6-um paraffin sections stained with Abcam anti-RUNX1. Fig. 1c distribution table: <5% 0/26 (0%), 5-25% 4/26 (15.4%), 25-50% 21/26 (80.8%), 50-75% 1/26 (3.8%) (minor lower-bound discrepancy between text 'Three to sixty percent' and Fig. 1c '<5% = 0' bin)."
+  "notes": "Full text from PMC4679719 XML (NIHMS702353 author manuscript; Oncogene 2016 Mar 17;35(11):1468-1474; epub 2015-06-15; PMID:26073082; DOI:10.1038/onc.2015.207; source_date uses print PubDate per DESIGN.md A3). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Results & Fig. 1b-c: 6-um paraffin sections stained with Abcam anti-RUNX1. Fig. 1c distribution table: <5% 0/26 (0%), 5-25% 4/26 (15.4%), 25-50% 21/26 (80.8%), 50-75% 1/26 (3.8%) (minor lower-bound discrepancy between text 'Three to sixty percent' and Fig. 1c '<5% = 0' bin). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- immunohistochemical RUNX1 protein detection prevalence [26/26, 3%-60% positive cells] in human plexiform neurofibromas; no Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): UniProtKB:Q01196 (RUNX1_HUMAN), MONDO:0003304 (plexiform neurofibroma). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0001986 (immunohistochemistry), ECO:0000180 verified. RTX-KG2c: 0 edges for UniProtKB:Q01196 / NCBIGene:861 -> MONDO:0003304 (NCBIGene:861 -> MONDO:0016755 has 1 edge, 2 sources, incl. PMID:26073082). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, GO 2026-07-26, ChEBI 258, UBERON & ECO); HGNC REST API, NCBI Gene/Taxonomy E-utilities, PubChem PUG-REST (CID 64983), UniProtKB Swiss-Prot REST API, RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0001986"
 }

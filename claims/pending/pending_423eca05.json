@@ -11,7 +11,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:131785",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q03347",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q08024",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Ro5-3335 treatment does not alter Runx1 protein levels in Nf1fl/fl;DhhCre mouse DRG/neurofibroma spheres, consistent with disruption of Runx1/Cbf-beta protein-protein interaction rather than Runx1 protein depletion.",
@@ -34,5 +65,9 @@
   "tissue": "dorsal root ganglion",
   "genotype": "Nf1fl/fl;DhhCre",
   "assay": "western blot in DRG/tumor sphere culture (data not shown)",
-  "notes": "Full text from PMC4679719 XML (NIHMS702353 author manuscript; Oncogene 2016 Mar 17;35(11):1468-1474; epub 2015-06-15; PMID:26073082; DOI:10.1038/onc.2015.207; source_date uses print PubDate per DESIGN.md A3). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Results para 4 (data not shown); strength 2 conservative for data not shown."
+  "notes": "Full text from PMC4679719 XML (NIHMS702353 author manuscript; Oncogene 2016 Mar 17;35(11):1468-1474; epub 2015-06-15; PMID:26073082; DOI:10.1038/onc.2015.207; source_date uses print PubDate per DESIGN.md A3). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections, no ErratumIn. Results para 4 (data not shown); strength 2 conservative for data not shown. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- null western blot observation that Ro 5-3335 does not alter total Runx1 protein abundance in Nf1fl/fl;DhhCre DRG/neurofibroma spheres; no Biolink predicate in edge_constraints.yaml v2.2 encodes unchanged total protein level). Entities (HAS_OBJECT): CHEBI:131785 (Ro 5-3335), UniProtKB:Q03347 (RUNX1_MOUSE), UniProtKB:Q08024 (PEBB_MOUSE / Cbfb), NCBIGene:18015 (mouse Nf1), MONDO:0016755 (neurofibroma). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0002375 (Schwann cell precursor), tissue_id=UBERON:0000044 (dorsal root ganglion), genotype_id=null, assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. RTX-KG2c: 0 edges for CHEBI:131785 -> UniProtKB:Q03347 or UniProtKB:Q08024. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, OBI 2026-11-03, MONDO 2026-12-01, MP 2026-12-03, HP 2026-12-09, GO 2026-07-26, ChEBI 258, UBERON & ECO); HGNC REST API, NCBI Gene/Taxonomy E-utilities, PubChem PUG-REST (CID 64983), UniProtKB Swiss-Prot REST API, RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002375",
+  "tissue_id": "UBERON:0000044",
+  "assay_id": "OBI:0000854"
 }
