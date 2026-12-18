@@ -927,3 +927,4 @@
 | Imielinski M, Berger AH, Hammerman PS et al. (2012) Cell | 22980975 | 5 | 2026-12-18 | pending_70968297, pending_ab26131a, pending_58bb224d, pending_ef713e18, pending_1a840d1d |
 | Carter 2012 (Nat Biotechnol — ABSOLUTE somatic DNA quantification and NF1 clonality in HGS-OvCa) | 22544022 | 4 | 2026-12-18 | pending_998bc33d, pending_4f3d40b8, pending_91e528bc, pending_5c9c7b4d |
 | Ferrari A, Miceli R, Rey A et al. (2011) Eur J Cancer | 21145727 | 9 | 2026-12-18 | pending_c55de913, pending_e9995716, pending_1eeb3d90, pending_f276b0b0, pending_91d9ced7, pending_55f2192c, pending_ec5a5691, pending_35d4f81c, pending_9f884d21 |
+| Yang HM, Hsiao SJ, Schaeffer DF et al. (2017) Mod Pathol | 27739435 | 12 | 2026-12-18 | pending_cdcc6eb0, pending_61d00541, pending_3d3c9200, pending_64c9d7eb, pending_e663e697, pending_94aa2f58, pending_8e196567, pending_9988dc0e, pending_7ac8f162, pending_9416f6ef, pending_9f987e51, pending_2789385b |
