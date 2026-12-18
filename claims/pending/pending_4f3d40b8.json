@@ -12,7 +12,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005140",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025318",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -23,16 +39,23 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ovary",
+  "tissue_id": "UBERON:0000992",
   "assay": "whole-exome hybrid capture Illumina sequencing and Affymetrix SNP6.0 microarray analyzed with ABSOLUTE",
   "pending_id": "4f3d40b8",
   "claim_text": "In human ovarian carcinoma, 13 of 15 detected somatic point mutations in the tumor suppressor gene NF1 occurred in the 93 samples without genome doubling (P = 0.002, Fisher's exact test), and these mutations in non-doubled tumors were uniformly homozygous, consistent with selection for recessive NF1 inactivation.",
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "source_quote": "We note that 13 of the 15 detected point mutations in the tumor suppressor NF1 occurred in the 93 ovarian samples that had not undergone genome doubling (P = 0.002; Fisher's exact test), and these mutations were uniformly homozygous (not shown). This is consistent with selection for recessive inactivation of NF1, a typical pattern for a tumor suppressor gene.",
-  "notes": "Full text read from PMC4383288 XML (NIHMS368579 author manuscript; Nat Biotechnol 2012 May;30(5):413-421; PMID:22544022; DOI:10.1038/nbt.2203; PubMed print PubDate 2012 May lacks day, using 2012-05-01 per PaperFetcher/PubMed entrez date). PubMed XML erratum check (2026-12-18): 0 ErratumIn entries (2 CommentIn entries: PMID:22585000, PMID:22781683). Reanalyzes WES + SNP6.0 data from 214 TCGA HGS-OvCa tumor-normal pairs originally reported in Bell et al. 2011 (PMID:21720365; see C3210-C3213). Source: Results (Genome doubling influences progression of ovarian carcinoma, para 3). Quantitative finding across 214 TCGA HGS-OvCa pairs (13/15 NF1 point mutations in 93 non-doubled samples, P = 0.002 Fisher's exact test; uniformly homozygous in non-doubled samples)."
+  "notes": "Full text read from PMC4383288 XML (NIHMS368579 author manuscript; Nat Biotechnol 2012 May;30(5):413-421; PMID:22544022; DOI:10.1038/nbt.2203; PubMed print PubDate 2012 May lacks day, using 2012-05-01 per PaperFetcher/PubMed entrez date). PubMed XML erratum check (2026-12-18): 0 ErratumIn entries (2 CommentIn entries: PMID:22585000, PMID:22781683). Reanalyzes WES + SNP6.0 data from 214 TCGA HGS-OvCa tumor-normal pairs originally reported in Bell et al. 2011 (PMID:21720365; see C3210-C3213). Source: Results (Genome doubling influences progression of ovarian carcinoma, para 3). Quantitative finding across 214 TCGA HGS-OvCa pairs (13/15 NF1 point mutations in 93 non-doubled samples, P = 0.002 Fisher's exact test; uniformly homozygous in non-doubled samples). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- intra-cohort statistical association between NF1 somatic point mutations and absence of whole-genome doubling [13/15 in 93 non-doubled tumors, P = 0.002] plus uniform homozygosity; no Biolink predicate in edge_constraints.yaml v2.2 encodes whole-genome doubling stratification or recessive zygosity selection, and C3210 already captures NF1 GENE_ASSOCIATED_WITH_CONDITION ovarian serous adenocarcinoma for this TCGA cohort). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), MONDO:0005140 (ovarian carcinoma; underlying TCGA HGS-OvCa cohort also maps to MONDO:0005211 ovarian serous adenocarcinoma as in C3210-C3213), HP:0025318 (Ovarian carcinoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000992 (ovary), assay_id=null (composite whole-exome sequencing [OBI:0002118] + SNP6.0 copy-number/genotyping microarray [OBI:0000537/OBI:0001274] + ABSOLUTE analysis; no single OBI term), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-18): NCBIGene:4763 -> MONDO:0005140 has 4 biolink:gene_associated_with_condition edges (incl. direct edge 44926085, n_sources=2 [infores:diseases, infores:rtx-kg2], 20 PMIDs; PMID:22544022 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0); local bmt v1.5.0 (Biolink Model v4.4.4); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09); HGNC REST API (rest.genenames.org); NCBI Gene & Taxonomy E-utilities; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query)."
 }
