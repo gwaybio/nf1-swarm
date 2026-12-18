@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17242",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P12025",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "Optic pathway glioma-bearing Nf1flox/mut; GFAP-Cre (OPG) mice exhibit an increased percentage of MDK-immunoreactive cells in the retinal ganglion cell layer compared with Nf1flox/flox control mice.",
@@ -34,5 +65,9 @@
   "tissue": "retina",
   "genotype": "Nf1flox/mut; GFAP-Cre (OPG)",
   "assay": "MDK immunohistochemistry",
-  "notes": "Full text read from PMC7195398 XML (PMID:32358581; no ErratumIn). Results section 2, Fig. 2h (CTL n = 5, OPG n = 7; P < 0.001 by two-tailed Student's t-test). Split by genotype per DESIGN.md A5."
+  "notes": "Full text read from PMC7195398 XML (PMID:32358581; no ErratumIn). Results section 2, Fig. 2h (CTL n = 5, OPG n = 7; P < 0.001 by two-tailed Student's t-test). Split by genotype per DESIGN.md A5. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — immunohistochemical cell-percentage comparison of MDK+ retinal ganglion cells in Nf1flox/mut; GFAP-Cre OPG vs control mice). Entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1), NCBIGene:17242/UniProtKB:P12025 (mouse Mdk), MONDO:0016167 (OPG), MONDO:0018975 (NF1). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000740, tissue_id=UBERON:0000966, genotype_id left null (compound multi-allele Nf1flox/mut; GFAP-Cre), assay_id=OBI:0001986, ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:17242 -> MONDO:0016167. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, MONDO 2026-12-01, GO 2026-07-26, ChEBI v258, MP 2026-12-03, EFO v3.96.0, NCBITaxon 2026-11-09); UniProtKB REST API (Swiss-Prot); NCBI Gene & Taxonomy E-utilities; PubChem PUG-REST; Alliance of Genome Resources (MGI:1857444 Nf1<tm1Fcr>, MGI:2180195 Ccl5<tm1Hso>); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5 knowledge_graph query).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000740",
+  "tissue_id": "UBERON:0000966",
+  "assay_id": "OBI:0001986"
 }

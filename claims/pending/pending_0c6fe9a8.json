@@ -10,7 +10,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:A3C7SRV8DV",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:16065569",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12774",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P51682",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12776",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P56484",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P30882",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +62,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "claim_text": "Mouse microglia express Ccr5 and Ccr8, and combined inhibition of Ccr5 (maraviroc) and Ccr8 (AZ058/AZ084) reduces activated T cell conditioned medium-induced microglial Ccl5 production by approximately 60%, exceeding single-agent inhibition.",
@@ -33,5 +79,8 @@
   "cell_type": "microglia",
   "tissue": "brain",
   "assay": "qRT-PCR and Ccl5 ELISA",
-  "notes": "Full text read from PMC7195398 XML (PMID:32358581; no ErratumIn). Results section 1, para 2, Fig. 1f-g and Supp. Fig. 2k (n = 4-7 biological samples across 3 experiments; P = 0.012 to <0.001; no effect under non-activated T cell CM in Supp. Fig. 2k). Internal paper naming discrepancy flagged for Archie: Ccr8 inhibitor is written 'AZ084' in Fig. 1g caption, 'AZ058' in Results prose, and 'AZ0084 (MedChem Express, HY-119217)' in Methods."
+  "notes": "Full text read from PMC7195398 XML (PMID:32358581; no ErratumIn). Results section 1, para 2, Fig. 1f-g and Supp. Fig. 2k (n = 4-7 biological samples across 3 experiments; P = 0.012 to <0.001; no effect under non-activated T cell CM in Supp. Fig. 2k). Internal paper naming discrepancy flagged for Archie: Ccr8 inhibitor is written 'AZ084' in Fig. 1g caption, 'AZ058' in Results prose, and 'AZ0084 (MedChem Express, HY-119217)' in Methods. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — combines receptor expression with single-agent vs two-drug combination [maraviroc + AZ084] blockade of microglial Ccl5 secretion; AZ084/HY-119217 verified as PUBCHEM.COMPOUND:16065569 [CHEMBL566543]). Entities (HAS_OBJECT): UNII:A3C7SRV8DV (maraviroc), PUBCHEM.COMPOUND:16065569 (AZ084), mouse Ccr5 (NCBIGene:12774/UniProtKB:P51682), Ccr8 (NCBIGene:12776/UniProtKB:P56484), Ccl5 (NCBIGene:20304/UniProtKB:P30882). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000129, tissue_id=UBERON:0000955, assay_id left null (composite qRT-PCR + ELISA), ECO:0000178 verified. RTX-KG2c: CHEMBL256907 (maraviroc) -> NCBIGene:1234 (CCR5) has 1 biolink:affects edge (infores:drugcentral); AZ084 -> CCR8 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, MONDO 2026-12-01, GO 2026-07-26, ChEBI v258, MP 2026-12-03, EFO v3.96.0, NCBITaxon 2026-11-09); UniProtKB REST API (Swiss-Prot); NCBI Gene & Taxonomy E-utilities; PubChem PUG-REST; Alliance of Genome Resources (MGI:1857444 Nf1<tm1Fcr>, MGI:2180195 Ccl5<tm1Hso>); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5 knowledge_graph query).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000129",
+  "tissue_id": "UBERON:0000955"
 }
