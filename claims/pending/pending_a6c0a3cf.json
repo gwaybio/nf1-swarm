@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "pending_id": "a6c0a3cf",
@@ -32,5 +48,8 @@
   "tissue": "visual cortex",
   "assay": "functional magnetic resonance imaging (fMRI) with retinotopic mapping",
   "source_quote": "Concerning the stimulus with low spatial and high temporal frequency and low contrast (biasing the M pathway), differences between patients with NF1 and controls were evident as an overall significant effect of clinical group [F(1,63) = 9.914, p = 0.003] and a significant interaction between area and clinical group [F(3.5, 37) = 6.194, p<0.001]. This interaction was attributable to significantly lower activations from patients with NF1 than controls in visual areas V2d (t(65) = 3.5, p = 0.001), V2v (t(65) = 2.5, p = 0.017) and V3d (t(65) = 3.5, p = 0.001), but not in V1 and V3v, as shown in Figure 1.",
-  "notes": "Full text read from PMC XML (PMC3377684; PMID:22723888). M-biased stimulus: 0.25 cpd, 18 Hz, 18% contrast pattern-reversed checkerboard. Cohort: n=28 NF1 vs n=39 controls."
+  "notes": "Full text read from PMC XML (PMC3377684; PMID:22723888). M-biased stimulus: 0.25 cpd, 18 Hz, 18% contrast pattern-reversed checkerboard. Cohort: n=28 NF1 vs n=39 controls. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 regional task-evoked fMRI BOLD hypoactivation during magnocellular-biased stimulation in extrastriate areas V2d/V2v/V3d but not V1/V3v; HPO 2026-12-09 lacks a term for regional BOLD activation differences and no Biolink predicate models fMRI signal magnitude). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000411 (visual cortex), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB: 0 direct edges for MONDO:0018975/OMIM:162200/DOID:0111253/NCBIGene:4763 -> HP:0410263 (PMID:22723888 not cited). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-18); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-18).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000411",
+  "assay_id": "OBI:0002985"
 }
