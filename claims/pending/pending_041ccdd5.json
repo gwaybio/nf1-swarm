@@ -14,7 +14,33 @@
   "source_tier": "primary",
   "source_quote": "For the HVLT, however, there was no effect on the magnitude of treatment response for baseline functional activation in any ROI.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:40303",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033687",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT00352599",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,11 +51,17 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
   "assay": "Spatial Capacity Working Memory (SCAP) baseline fMRI and Hopkins Verbal Learning Test (HVLT)",
-  "notes": "Full text read from PMC4818747 XML (Ann Clin Transl Neurol 2016 Apr;3(4):266-279; epub 2016-02-22; PMID:27081657; DOI:10.1002/acn3.288; NCT00352599). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. source_date='2016-02-22' and source_year=2016 use PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2016 Apr' lacks day). Design: Single-site (UCLA/CHLA) prospective double-blind placebo-controlled 14-week RCT in NF1 patients aged 10-50 years (53 screened, 44 randomized: 21 lovastatin [14 adults 40->60->80 mg/day, 7 children age 10-17 20->30->40 mg/day; 4 withdrew = 19%, 17 completers], 23 placebo [8 withdrew = 34.8%, 15 completers]; mean compliance 95.5% vs 94.4%, P=0.54; no multiple-comparison correction in this exploratory trial). CAVEAT FOR ARCHIE: Abstract Methods swaps randomization counts as 'lovastatin (N = 23)' and 'placebo (N = 21)', contradicting Abstract Results (15 placebo / 17 lovastatin completers after 8 placebo / 4 lovastatin dropouts), Table 1 (n=21 lovastatin, n=23 placebo), Results text, and Figure 2; this extraction uses the consistent n=21 lovastatin / n=23 placebo counts. Also relates to secondary lead pending_da859341 (Gutmann 2017 Primer cites PMID:27081657). Exploratory baseline neuroimaging moderator analysis (Results 'Baseline neuroimaging indices'; n = 32 usable baseline SCAP fMRI; 10 ROIs tested). Strength 2 for exploratory neuroimaging moderator analysis without printed P values."
+  "notes": "Full text read from PMC4818747 XML (Ann Clin Transl Neurol 2016 Apr;3(4):266-279; epub 2016-02-22; PMID:27081657; DOI:10.1002/acn3.288; NCT00352599). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. source_date='2016-02-22' and source_year=2016 use PubMed Electronic ArticleDate per DESIGN.md A3 (print PubDate '2016 Apr' lacks day). Design: Single-site (UCLA/CHLA) prospective double-blind placebo-controlled 14-week RCT in NF1 patients aged 10-50 years (53 screened, 44 randomized: 21 lovastatin [14 adults 40->60->80 mg/day, 7 children age 10-17 20->30->40 mg/day; 4 withdrew = 19%, 17 completers], 23 placebo [8 withdrew = 34.8%, 15 completers]; mean compliance 95.5% vs 94.4%, P=0.54; no multiple-comparison correction in this exploratory trial). CAVEAT FOR ARCHIE: Abstract Methods swaps randomization counts as 'lovastatin (N = 23)' and 'placebo (N = 21)', contradicting Abstract Results (15 placebo / 17 lovastatin completers after 8 placebo / 4 lovastatin dropouts), Table 1 (n=21 lovastatin, n=23 placebo), Results text, and Figure 2; this extraction uses the consistent n=21 lovastatin / n=23 placebo counts. Also relates to secondary lead pending_da859341 (Gutmann 2017 Primer cites PMID:27081657). Exploratory baseline neuroimaging moderator analysis (Results 'Baseline neuroimaging indices'; n = 32 usable baseline SCAP fMRI; 10 ROIs tested). Strength 2 for exploratory neuroimaging moderator analysis without printed P values. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- null exploratory baseline SCAP fMRI moderator finding across 10 ROIs for HVLT verbal declarative memory). Entities (HAS_OBJECT): CHEBI:40303 (lovastatin), MONDO:0018975 (neurofibromatosis type 1), HP:0033687 (Short term memory impairment; SCAP working memory task), HP:0100543 (Cognitive impairment; HVLT verbal memory), CLINICALTRIALS:NCT00352599. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id omitted (composite baseline fMRI [OBI:0002985] + HVLT), ECO:0000180 verified. RTX-KG2c check: CHEBI:40303 -> MONDO:0018975 has 1 edge (biolink:in_clinical_trials_for, 2 sources); 0 edges for HP:0033687/HP:0100543 (PMID:27081657 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, ChEBI v258, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); JAX HPO API; ClinicalTrials.gov API v2 (NCT00352599); HGNC REST API (HGNC:5006 HMGCR); NCBI Taxonomy & OLS4 (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }
