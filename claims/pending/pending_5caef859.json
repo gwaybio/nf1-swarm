@@ -14,7 +14,28 @@
   "source_tier": "primary",
   "source_quote": "Although the NF1 and EUC groups showed normal distributions of autistic features, the TSC population displayed a bimodal distribution (Fig. 1).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,11 +46,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "Social Responsiveness Scale (SRS) caregiver or companion questionnaire",
-  "notes": "Full text from PMC4071146 XML (Dev Med Child Neurol 2013 Feb;55(2):146-153; epub 2012-12-04; source_date uses epub date per DESIGN.md A3). PubMed XML erratum check: no ErratumIn. Results > Distribution of autistic features, Fig. 1 (cohort sizes: NF1 n = 50, EUC n = 66, TSC n = 64)."
+  "notes": "Full text from PMC4071146 XML (Dev Med Child Neurol 2013 Feb;55(2):146-153; epub 2012-12-04; source_date uses epub date per DESIGN.md A3). PubMed XML erratum check: no ErratumIn. Results > Distribution of autistic features, Fig. 1 (cohort sizes: NF1 n = 50, EUC n = 66, TSC n = 64). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- cross-disorder SRS score distribution comparison [normal in NF1 and EUC vs bimodal in TSC] has no Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0001734 (tuberous sclerosis), MONDO:0005027 (epilepsy; childhood-onset epilepsy of unknown cause), HP:0000729 (Autistic behavior; SRI NN conflates to MONDO:0005258). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003725 (survey administration assay), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: 0 direct edges for MONDO:0018975 or MONDO:0001734 -> HP:0000729; equivalent DOID:0111253 -> HP:0000729/MONDO:0005258 has 2 biolink:coexists_with edges and -> MONDO:0005027 has 2 edges (PMID:23205844 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1; local bmt Biolink v4.4.4 (edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO); Monarch v3 API; NCBI Taxonomy & OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003725"
 }

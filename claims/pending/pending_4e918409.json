@@ -14,8 +14,30 @@
   "source_tier": "primary",
   "source_quote": "The numbers of patients with an SRS score higher than 60, which is suspect for ASD, was 36 (56%) in the TSC cohort, 20 (40%) in the NF1 cohort, and 35 (53%) in the EUC cohort. The prevalence of a score higher than 75, which is suspect for autism, was 24 (38%), 9 (18%), and 13 (20%) respectively.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005258",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,11 +47,18 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "Social Responsiveness Scale (SRS) caregiver or companion questionnaire",
-  "notes": "Full text read from PMC4071146 XML (NIHMS415357 author manuscript; Dev Med Child Neurol 2013 Feb;55(2):146-153; epub 2012-12-04; PMID:23205844; DOI:10.1111/dmcn.12044). source_date and source_year use the PubMed Electronic ArticleDate (2012-12-04) per DESIGN.md A3 because print PubDate (2013 Feb) has no day. PubMed XML erratum check: 0 ErratumIn entries (only CommentIn PMID:23320573). Cohort: MGH outpatient NF1 clinic n = 50 (31 male [62%], 19 female [38%], mean age 25 y, range 4-63 y). Results > Distribution of autistic features. Discussion Limitations notes that because only 1/50 (2%) had a formal clinical ASD diagnosis, the SRS may lack specificity for autistic features in NF1 and may be confounded by other frequent psychiatric disorders."
+  "notes": "Full text read from PMC4071146 XML (NIHMS415357 author manuscript; Dev Med Child Neurol 2013 Feb;55(2):146-153; epub 2012-12-04; PMID:23205844; DOI:10.1111/dmcn.12044). source_date and source_year use the PubMed Electronic ArticleDate (2012-12-04) per DESIGN.md A3 because print PubDate (2013 Feb) has no day. PubMed XML erratum check: 0 ErratumIn entries (only CommentIn PMID:23320573). Cohort: MGH outpatient NF1 clinic n = 50 (31 male [62%], 19 female [38%], mean age 25 y, range 4-63 y). Results > Distribution of autistic features. Discussion Limitations notes that because only 1/50 (2%) had a formal clinical ASD diagnosis, the SRS may lack specificity for autistic features in NF1 and may be confounded by other frequent psychiatric disorders. | Grounded by Otto (2026-12-17): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000729 (Autistic behavior; 40% SRS T-score >60 suspect for ASD and 18% >75 suspect for autism; SRI NN conflates HP:0000729 to Disease MONDO:0005258, retained HP:0000729 for HAS_PHENOTYPE Phenotype range and added MONDO:0005258 autism spectrum disorder to related_nodes, matching C10579). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003725 (survey administration assay), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: 0 direct edges under MONDO:0018975 -> HP:0000729/MONDO:0005258; equivalent DOID:0111253 -> MONDO:0005258/MONDO:0005260 has 2 biolink:coexists_with edges (6 unique PMIDs each); gene-level NCBIGene:4763 -> MONDO:0005258/MONDO:0005260 has 4 biolink:gene_associated_with_condition edges (up to 20 PMIDs); PMID:23205844 not cited. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1; local bmt Biolink v4.4.4 (edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO); Monarch v3 API; NCBI Taxonomy & OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003725"
 }
