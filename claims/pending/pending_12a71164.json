@@ -8,8 +8,35 @@
   "source_date": "2015-10-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -35,5 +67,7 @@
     "reference_sequence": "not stated"
   },
   "source_quote": "Different somatic NF1 mutations (frameshift insertion in breast cancer (p.A985fs), missense mutation in MPNST (p.G23R), and inframe deletion in dermal neurofibroma (p.L1876del\u2010Inf)) were detected in all three tumors investigated; suggesting the importance of second\u2010hit aberration in NF1 for tumorigenesis.",
-  "notes": "Full text read from PMC5123784 JATS XML and Figs. 1-3 (Cancer Med 2015 Dec;4(12):1871-1878; epub 2015-10-03; PMID:26432421; DOI:10.1002/cam4.551; Supplementary Tables S1-S4 behind PMC cloudpmc-viewer-pow gate and not downloaded). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n = 1; strength 2). Results para 2-3 & Fig. 1 (labeled G23R in MPNST): validated by Sanger sequencing in the four samples (Results para 2). No RefSeq accession stated."
+  "notes": "Full text read from PMC5123784 JATS XML and Figs. 1-3 (Cancer Med 2015 Dec;4(12):1871-1878; epub 2015-10-03; PMID:26432421; DOI:10.1002/cam4.551; Supplementary Tables S1-S4 behind PMC cloudpmc-viewer-pow gate and not downloaded). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n = 1; strength 2). Results para 2-3 & Fig. 1 (labeled G23R in MPNST): validated by Sanger sequencing in the four samples (Results para 2). No RefSeq accession stated. | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:4763 (NF1, HGNC:7765; Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017827 (malignant peripheral nerve sheath tumor; Disease) for somatic second-hit NF1 missense mutation p.G23R in MPNST. Additional HAS_OBJECT nodes: HP:0100697 (Malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1 patient background). Variant normalization skipped (variant_normalizer.py exit 1: 'p.G23R' has reference_sequence='not stated'; untouched). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000626 (DNA sequencing assay, WES + Sanger), evidence_type=ECO:0000180 verified. RTX-KG2c check: CORROBORATED -- NCBIGene:4763 -> MONDO:0017827 has 11 edges (9 biolink:gene_associated_with_condition, 2 biolink:related_to; 99 unique PMIDs; PMID:26432421 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, UBERON & ECO); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000626"
 }

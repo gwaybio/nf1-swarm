@@ -8,7 +8,23 @@
   "source_date": "2015-10-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +53,8 @@
   "tissue": "breast",
   "assay": "Affymetrix CytoScan HD SNP array",
   "source_quote": "Using Cytoscan, copies gained were observed in a large region of chromosome 2 (p25.1, p24.2, p21, q14.2, q21.2, q23.3, q24.3, q33.1, q36.1, q36.2, q36.3, and q37.2), chromosome 4 (p15.2), chromosome 15 (q22.2 and 24.2), and chromosome 17 (q12 and q21.32), whereas loss of heterozygosity was observed in chromosomes 2, 4, 5, 10, 14, 17, and 18 in the breast cancer genome (Fig. 3 and Table S4).",
-  "notes": "Full text read from PMC5123784 JATS XML and Figs. 1-3 (Cancer Med 2015 Dec;4(12):1871-1878; epub 2015-10-03; PMID:26432421; DOI:10.1002/cam4.551; Supplementary Tables S1-S4 behind PMC cloudpmc-viewer-pow gate and not downloaded). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n = 1; strength 2). Results para 8 (Table S4) and Fig. S3 (chr17p LOH in breast cancer confirmed by both WES and CytoScan HD)."
+  "notes": "Full text read from PMC5123784 JATS XML and Figs. 1-3 (Cancer Med 2015 Dec;4(12):1871-1878; epub 2015-10-03; PMID:26432421; DOI:10.1002/cam4.551; Supplementary Tables S1-S4 behind PMC cloudpmc-viewer-pow gate and not downloaded). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n = 1; strength 2). Results para 8 (Table S4) and Fig. S3 (chr17p LOH in breast cancer confirmed by both WES and CytoScan HD). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- chromosome-band CytoScan HD copy-number gains [chr 2, 4p15.2, 15q22.2/24.2, 17q12/q21.32] and LOH [chr 2, 4, 5, 10, 14, 17, 18] in NF1-associated breast cancer; no single gene entity or Biolink predicate for multi-band cytogenetic profiles). Entities (HAS_OBJECT): MONDO:0007254 (breast cancer), MONDO:0018975 (neurofibromatosis type 1), HP:0003002 (Breast carcinoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000310 (breast), assay_id=OBI:0002031 (genotyping by SNP array assay; used for CNV/LOH profiling [cf. OBI:0000537]), evidence_type=ECO:0000180 verified. RTX-KG2c check: DOID:0111253 -> MONDO:0007254 (4 edges), HP:0003002 (1 edge). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, UBERON & ECO); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000310",
+  "assay_id": "OBI:0002031"
 }

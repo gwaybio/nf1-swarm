@@ -8,8 +8,35 @@
   "source_date": "2015-10-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8726",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "EED",
+    "subject_id": "NCBIGene:8726",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +63,7 @@
   "organism": "human",
   "assay": "whole-exome sequencing with ASCAT 2.0 copy number analysis",
   "source_quote": "Heterozygous losses were observed in TP53 and EED, a component of the Polycomb repressive complex 2 (PRC2), which is reported to be frequently altered in a recent exome sequencing study on MPNSTs 12.",
-  "notes": "Full text read from PMC5123784 JATS XML and Figs. 1-3 (Cancer Med 2015 Dec;4(12):1871-1878; epub 2015-10-03; PMID:26432421; DOI:10.1002/cam4.551; Supplementary Tables S1-S4 behind PMC cloudpmc-viewer-pow gate and not downloaded). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n = 1; strength 2). Results para 6 (MPNST ASCAT analysis, Table S3) and Discussion para 5. Candidate literature_history reinforcement of accepted claim C5440 (Lee et al. 2014, PMID:25240281) for Rey."
+  "notes": "Full text read from PMC5123784 JATS XML and Figs. 1-3 (Cancer Med 2015 Dec;4(12):1871-1878; epub 2015-10-03; PMID:26432421; DOI:10.1002/cam4.551; Supplementary Tables S1-S4 behind PMC cloudpmc-viewer-pow gate and not downloaded). PubMed XML erratum check (verified 2026-12-17): 0 CommentsCorrections, no ErratumIn. Single-patient case report (n = 1; strength 2). Results para 6 (MPNST ASCAT analysis, Table S3) and Discussion para 5. Candidate literature_history reinforcement of accepted claim C5440 (Lee et al. 2014, PMID:25240281) for Rey. | Grounded by Otto (2026-12-17): semantic_triple NCBIGene:8726 (EED, HGNC:3188; Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017827 (malignant peripheral nerve sheath tumor; Disease; matches C5440) for heterozygous loss of EED in NF1-associated MPNST. Additional HAS_OBJECT nodes: HP:0100697 (Malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1 patient background); PRC2 protein complex omitted from Pathway nodes (GO:0035098 is CellularComponent, matching C5440). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002118 (exome sequencing assay; ASCAT 2.0 CNV run on WES), evidence_type=ECO:0000180 verified. RTX-KG2c check: CORROBORATED -- NCBIGene:8726 -> MONDO:0017827 has 2 edges (1 biolink:gene_associated_with_condition, 1 biolink:related_to; 28 unique PMIDs; PMID:26432421 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, UBERON & ECO); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002118"
 }
