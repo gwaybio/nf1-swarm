@@ -13,23 +13,56 @@
   "source_tier": "primary",
   "source_quote": "As compared with a recent sequencing study (8) that identified 24 significantly mutated genes in lung ADC, 12 of them were also mutated in our samples, including TP53, KRAS, EGFR, LRP1B, NF1, ATM, APC, EPHA3, PTPRD, EBRR4, KDR and RB1.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC3499051 HTML (Carcinogenesis 2012 Jul;33(7):1270-1276; Epub 2012-04-17, print PubDate 2012 Jul lacks day so source_date uses Epub date 2012-04-17 per DESIGN.md A3; publisher restricts PMC XML download so PMC HTML was parsed). Erratum check on PubMed XML (2026-12-18): no ErratumIn / CommentsCorrections on PMID:22510280. Results (section 'Somatic mutations in ADC and SCC'): 31 primary NSCLC tumors with matched normal tissues (16 ADC, 12 SCC, 1 adenosquamous carcinoma, 1 BAC, 1 ADC with BAC) sequenced to mean 123X exon depth (~90% Sanger validation rate across 481 tested SNVs). Caveats: exact NF1 mutation count, subtype distribution, and variant details are not reported in the main text (Supplementary Tables hosted on publisher site, not bundled in PMC HTML); source_quote preserves the paper's original typo 'EBRR4' (for ERBB4). Strength 2.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "name": "non-small cell lung carcinoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "name": "lung adenocarcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC3499051 HTML (Carcinogenesis 2012 Jul;33(7):1270-1276; Epub 2012-04-17, print PubDate 2012 Jul lacks day so source_date uses Epub date 2012-04-17 per DESIGN.md A3; publisher restricts PMC XML download so PMC HTML was parsed). Erratum check on PubMed XML (2026-12-18): no ErratumIn / CommentsCorrections on PMID:22510280. Results (section 'Somatic mutations in ADC and SCC'): 31 primary NSCLC tumors with matched normal tissues (16 ADC, 12 SCC, 1 adenosquamous carcinoma, 1 BAC, 1 ADC with BAC) sequenced to mean 123X exon depth (~90% Sanger validation rate across 481 tested SNVs). Caveats: exact NF1 mutation count, subtype distribution, and variant details are not reported in the main text (Supplementary Tables hosted on publisher site, not bundled in PMC HTML); source_quote preserves the paper's original typo 'EBRR4' (for ERBB4). Strength 2. [Otto 2026-12-18] Grounded entities via SRI Name Resolver + Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; bmt v4.4.4) and OLS4 (accessed 2026-12-18): NF1 -> NCBIGene:4763, non-small cell lung carcinoma -> MONDO:0005233, lung adenocarcinoma -> MONDO:0005061; context IDs: NCBITaxon:9606 (Homo sapiens), UBERON:0002048 (lung), OBI:0002118 (exome sequencing assay). RTX-KG2 check_edge_exists (2026-12-18): 0 existing edges between NCBIGene:4763 and MONDO:0005233 (and 0 with MONDO:0005061).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "non-small cell lung carcinoma",
+    "object_id": "MONDO:0005233"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
-  "assay": "whole-exome sequencing"
+  "tissue_id": "UBERON:0002048",
+  "assay": "whole-exome sequencing",
+  "assay_id": "OBI:0002118"
 }
