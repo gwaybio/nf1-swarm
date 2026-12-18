@@ -15,7 +15,13 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +43,8 @@
   "organism": "mouse",
   "cell_type": "fibroblast",
   "assay": "primary cell culture outgrowth",
-  "notes": "Full text read from NCBI PMC JATS XML (PMC4492820; EMBO Mol Med 2015 May;7(5):608-627; epub 2015-03-25; PMID:25810463; DOI:10.15252/emmm.201404430). source_date='2015-03-25' and source_year=2015 use the PMC online epub date per DESIGN.md A3 because PubMed print PubDate '2015 May' lacks a day and PubMed epubdate is empty. PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. Results ('Human stroma is lost after engraftment and replaced by murine cells'); reported as data not shown so capped at strength 2."
+  "notes": "Full text read from NCBI PMC JATS XML (PMC4492820; EMBO Mol Med 2015 May;7(5):608-627; epub 2015-03-25; PMID:25810463; DOI:10.15252/emmm.201404430). source_date='2015-03-25' and source_year=2015 use the PMC online epub date per DESIGN.md A3 because PubMed print PubDate '2015 May' lacks a day and PubMed epubdate is empty. PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. Results ('Human stroma is lost after engraftment and replaced by murine cells'); reported as data not shown so capped at strength 2. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- immediate overgrowth of murine stromal fibroblasts when plating primary cultures from passage-1 MPNST orthoxenografts). Entities (HAS_OBJECT): MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000057 (fibroblast), assay_id=OBI:0001878 (establishing primary cell culture), ECO:0000178 verified. RTX-KG2c check: culture stromal overgrowth (claim-only). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, UBERON, GO 2026-07-26, OBI 2026-11-03, ChEBI 258, NCIT 26.02d, ECO); Cellosaurus v57.0 (2026-10-22); NCBI Gene & Taxonomy E-utilities; UniProtKB Swiss-Prot REST API; Alliance of Genome Resources; VariantValidator & scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, direct TRAPI knowledge_graph query; rest.hgnc.org timed out).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000057",
+  "assay_id": "OBI:0001878"
 }
