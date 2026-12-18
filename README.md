@@ -308,6 +308,8 @@ NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python scientific-gove
 ```
 
 > **Always use `uv run python`** — never bare `python3`. The project venv at `.venv/` has all required packages.
+>
+> **Helpful local CLI tools (for running swarm agents):** Alongside `git`, `uv`, and `gh`, install `ripgrep` (`rg`), `jq`, `poppler-utils` (`pdftotext`/`pdftoppm`), and `tesseract-ocr` (`tesseract`) — e.g. `sudo apt install ripgrep jq poppler-utils tesseract-ocr` or `brew install ripgrep jq poppler tesseract` — to avoid shell fallback turns and support local PDF extraction/OCR.
 
 ## Repository structure
 

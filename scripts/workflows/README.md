@@ -23,6 +23,13 @@ Runs bounded parallel waves of **`Dirk -> Otto -> [Archie] -> Rey`** up to `max_
 2. **Environment:** `NEO4J_PASSWORD` must be set in the environment so Rey's `accept_claim()` can reserve atomic `C####` IDs from the Neo4j counter (no Claim/Entity nodes or edges are written).
 3. **Shared checkout:** Confirm `/home/gway/repos/nf1-swarm` is on `main` and synced with `origin/main`.
 4. **Model choice:** Use your strongest reasoning model (e.g. Gemini 4 Neon High / Pro tier) and let `run_workflow` inherit it—fresh per-stage conversations keep context clean without dropping down to Flash for scientific extraction/grounding/curation.
+5. **Recommended local CLI tools:** Alongside `git`, `uv`, and `gh`, installing `ripgrep` (`rg`), `jq`, `poppler-utils` (`pdftotext`/`pdftoppm`), and `tesseract-ocr` (`tesseract`) avoids wasted shell fallback turns and enables local PDF extraction/OCR for scanned paywalled papers:
+   ```bash
+   # Debian / Ubuntu
+   sudo apt install ripgrep jq poppler-utils tesseract-ocr
+   # macOS (Homebrew)
+   brew install ripgrep jq poppler tesseract
+   ```
 
 ---
 
