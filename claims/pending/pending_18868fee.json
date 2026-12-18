@@ -8,8 +8,30 @@
   "source_date": "2013-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Cafe-au-lait spot",
+    "object_id": "HP:0000957"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,5 +57,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "All 52 patients had caf\u00e9-au-lait spots.",
-  "notes": "Full text read from Unpaywall OA PDF (Neoplasma 2013;60(6):655-665; PMID:23906300; DOI:10.4149/neo_2013_084; received 2013-01-28, accepted 2013-03-19). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. source_date='2013-01-01' per PubMed sortpubdate and Europe PMC firstPublicationDate (PubMed PubDate gives only year 2013; Unpaywall oa_date 2013-08-08). Results ('Clinical manifestations', p. 657): 25/25 OPG and 27/27 non-OPG patients had cafe-au-lait spots."
+  "notes": "Full text read from Unpaywall OA PDF (Neoplasma 2013;60(6):655-665; PMID:23906300; DOI:10.4149/neo_2013_084; received 2013-01-28, accepted 2013-03-19). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. source_date='2013-01-01' per PubMed sortpubdate and Europe PMC firstPublicationDate (PubMed PubDate gives only year 2013; Unpaywall oa_date 2013-08-08). Results ('Clinical manifestations', p. 657): 25/25 OPG and 27/27 non-OPG patients had cafe-au-lait spots. | Grounded by Otto (2026-12-18): semantic_triple MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000957 (Cafe-au-lait spot) (Disease -> Phenotype valid in edge_constraints.yaml v2.2; present in 52/52 patients, 25 OPG + 27 non-OPG; matches C8717). related_nodes: MONDO:0018975 (HAS_SUBJECT), HP:0000957 (HAS_OBJECT), MONDO:0016167 (optic pathway glioma, HAS_OBJECT). Context: organism_id=NCBITaxon:9606, evidence_type=ECO:0000180 verified. RTX-KG2c check: MONDO:0018975 -> HP:0000957 has 0 direct edges (equiv DOID:0111253 <-> HP:0000957 has 4 edges: biolink:manifestation_of [infores:omim], biolink:coexists_with [infores:semmeddb], biolink:biomarker_for [infores:ncit]; 23 PMIDs; PMID:23906300 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ChEBI 258, NCBITaxon 2026-11-09, UBERON & ECO); NCBI Gene & Taxonomy E-utilities (scripts/identifier_lookups.py; rest.hgnc.org timed out); UniProtKB REST API (P21359); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }

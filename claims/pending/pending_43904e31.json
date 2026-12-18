@@ -8,8 +8,30 @@
   "source_date": "2013-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000520",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "optic pathway glioma",
+    "subject_id": "MONDO:0016167",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Proptosis",
+    "object_id": "HP:0000520"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +58,7 @@
   "knowledge_level": "observation",
   "assay": "MRI",
   "source_quote": "Two patients (Table 1, P3 and P12) had an inborn protrusion of the bulbus caused by the OPG.",
-  "notes": "Full text read from Unpaywall OA PDF (Neoplasma 2013;60(6):655-665; PMID:23906300; DOI:10.4149/neo_2013_084; received 2013-01-28, accepted 2013-03-19). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. source_date='2013-01-01' per PubMed sortpubdate and Europe PMC firstPublicationDate (PubMed PubDate gives only year 2013; Unpaywall oa_date 2013-08-08). Results (p. 659) and Table 1: both patients P3 and P12 subsequently showed progression on post-treatment MRI scans despite surgery and chemotherapy."
+  "notes": "Full text read from Unpaywall OA PDF (Neoplasma 2013;60(6):655-665; PMID:23906300; DOI:10.4149/neo_2013_084; received 2013-01-28, accepted 2013-03-19). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. source_date='2013-01-01' per PubMed sortpubdate and Europe PMC firstPublicationDate (PubMed PubDate gives only year 2013; Unpaywall oa_date 2013-08-08). Results (p. 659) and Table 1: both patients P3 and P12 subsequently showed progression on post-treatment MRI scans despite surgery and chemotherapy. | Grounded by Otto (2026-12-18): semantic_triple MONDO:0016167 (optic pathway glioma) HAS_PHENOTYPE HP:0000520 (Proptosis; OLS4 synonyms: Anterior bulging of the globe of eye, Exophthalmos; SRI equiv MONDO:0004770) (Disease -> Phenotype valid in edge_constraints.yaml v2.2; source quote explicitly states congenital protrusion of the bulbus caused by OPG in P3 and P12). related_nodes: MONDO:0016167 (HAS_SUBJECT), HP:0000520 (HAS_OBJECT), MONDO:0018975 (neurofibromatosis type 1, HAS_OBJECT). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 verified. RTX-KG2c check: MONDO:0016167 (equiv MONDO:0003235) -> HP:0000520 (equiv MONDO:0004770) has 1 biolink:causes edge (infores:semmeddb; 4 PMIDs: PMID:17189147, PMID:18157537, PMID:27257370, PMID:31917767; PMID:23906300 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ChEBI 258, NCBITaxon 2026-11-09, UBERON & ECO); NCBI Gene & Taxonomy E-utilities (scripts/identifier_lookups.py; rest.hgnc.org timed out); UniProtKB REST API (P21359); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

@@ -8,8 +8,30 @@
   "source_date": "2013-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007663",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "optic pathway glioma",
+    "subject_id": "MONDO:0016167",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Reduced visual acuity",
+    "object_id": "HP:0007663"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +58,7 @@
   "knowledge_level": "statistical_association",
   "assay": "Snellen linear chart or single optotypes visual acuity testing",
   "source_quote": "We also confirmed a strong association between the deterioration of visual acuity and the presence of OPG (Goodman Kruscal gamma coefficient = 0.83 (P<0.0001).",
-  "notes": "Full text read from Unpaywall OA PDF (Neoplasma 2013;60(6):655-665; PMID:23906300; DOI:10.4149/neo_2013_084; received 2013-01-28, accepted 2013-03-19). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. source_date='2013-01-01' per PubMed sortpubdate and Europe PMC firstPublicationDate (PubMed PubDate gives only year 2013; Unpaywall oa_date 2013-08-08). Results ('Clinical manifestations', p. 657; p. 660 writes gamma = 0.833). Visual impairment graded 0-2 (0: normal V5/5; 1: mild V5/7.5 to V5/25; 2: severe V5/25 to blindness)."
+  "notes": "Full text read from Unpaywall OA PDF (Neoplasma 2013;60(6):655-665; PMID:23906300; DOI:10.4149/neo_2013_084; received 2013-01-28, accepted 2013-03-19). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. source_date='2013-01-01' per PubMed sortpubdate and Europe PMC firstPublicationDate (PubMed PubDate gives only year 2013; Unpaywall oa_date 2013-08-08). Results ('Clinical manifestations', p. 657; p. 660 writes gamma = 0.833). Visual impairment graded 0-2 (0: normal V5/5; 1: mild V5/7.5 to V5/25; 2: severe V5/25 to blindness). | Grounded by Otto (2026-12-18): semantic_triple MONDO:0016167 (optic pathway glioma) HAS_PHENOTYPE HP:0007663 (Reduced visual acuity) (Disease -> Phenotype valid in edge_constraints.yaml v2.2; gamma = 0.83, P < 0.0001; matches C3679). related_nodes: MONDO:0016167 (HAS_SUBJECT), HP:0007663 (HAS_OBJECT), MONDO:0018975 (neurofibromatosis type 1, HAS_OBJECT). Context: organism_id=NCBITaxon:9606, assay_id=null (no OBI term for Snellen linear chart / single optotype visual acuity testing), evidence_type=ECO:0000180 verified. RTX-KG2c check: MONDO:0016167 (equiv MONDO:0003235) <-> HP:0007663 has 0 direct edges; MONDO:0018975 (equiv OMIM:162200/DOID:0111253) <-> MONDO:0016167 (equiv MONDO:0003235) has 6 edges (biolink:coexists_with, biolink:manifestation_of, biolink:related_to; 35 PMIDs; PMID:23906300 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ChEBI 258, NCBITaxon 2026-11-09, UBERON & ECO); NCBI Gene & Taxonomy E-utilities (scripts/identifier_lookups.py; rest.hgnc.org timed out); UniProtKB REST API (P21359); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }
