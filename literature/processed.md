@@ -1019,3 +1019,4 @@
 | Okuno S, Bailey H, Mahoney MR et al. (2011) Cancer — phase 2 temsirolimus in general STS (1 neurofibrosarcoma patient, NF1 status and individual outcome unreported); out of scope, 0 NF1 claims | 21287536 | 0 | 2026-12-18 | 0 claims |
 | Chong JA, Moran MM, Teichmann M et al. (2005) — Mol Cell Biol | 15767669 | 11 | 2026-12-18 | e4a6576f, 391d1f91, d6856a8b, a4dd800e, 4909ceea, 4f4f3181, 9bc48b77, c36ebc0d, 93379b4b, 911c81ed, 0ca8f503 |
 | Park KC et al. (2000) J Korean Med Sci | 11068991 | 3 | 2026-12-18 | 4e9fa09c, 052c4a7f, 87adcef8 |
+| Trovó-Marqui AB, Goloni-Bertollo EM, Valério NI et al. (2005) — Braz J Med Biol Res | 16138229 | 22 | 2026-12-18 | 2188a1cd, 9dfd34ba, 48fd8ac0, e7703903, c9c2eb0b, e9b462a9, f011c3a0, 17a6cd3d, e6a20e59, 8e4c95fe, 2be4669c, c8a1b792, 9118c412, 22f9e757, 4672c3bd, 00809d59, 249eab46, 75f477de, d88fdc6d, 30398a11, 4c165bff, 02130dae |
