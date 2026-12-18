@@ -8,7 +8,68 @@
   "source_date": "2017-11-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:15367",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0048384",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1382",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1592",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y69",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -27,6 +88,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -37,5 +103,7 @@
   "construct": null,
   "assay": "qRT-PCR after 2-day ATRA and PD0325901 treatment (S7 Fig, n = 3)",
   "variant": null,
-  "notes": "Full text read from PMC5683628 XML (PLoS One 2017 Nov 13;12(11):e0187700; PMID:29131833; DOI:10.1371/journal.pone.0187700). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. S7 Fig caption. Note internal paper nuance: Results §6 text states 'additive effects due to combination treatment were not seen (S7 Fig)' (and contains typo 'CYP21A1' in Results §6 Conclusions and Discussion), whereas S7 Fig caption specifies mild additive induction of CRABP2 mRNA in T265 and NSF1."
+  "notes": "Full text read from PMC5683628 XML (PLoS One 2017 Nov 13;12(11):e0187700; PMID:29131833; DOI:10.1371/journal.pone.0187700). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. S7 Fig caption. Note internal paper nuance: Results §6 text states 'additive effects due to combination treatment were not seen (S7 Fig)' (and contains typo 'CYP21A1' in Results §6 Conclusions and Discussion), whereas S7 Fig caption specifies mild additive induction of CRABP2 mRNA in T265 and NSF1. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- two-drug combination [ATRA + PD0325901] multi-gene mRNA induction [CRABP2, CYP26A1, RARB] with mild additive CRABP2 induction in T265 and NSF1; no single Biolink predicate fits two-drug multi-gene transcriptional induction). Entities (HAS_OBJECT): CHEBI:15367 (tretinoin / ATRA), CHEBI:88249 (mirdametinib / PD0325901), GO:0048384 (retinoic acid receptor signaling pathway), NCBIGene:1382 (CRABP2), NCBIGene:1592 (CYP26A1), NCBIGene:5915 (RARB), NCBIGene:4763 (NF1), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), CVCL_1Y70 (S462), CVCL_S805 (T265), CVCL_1Y69 (NFS-1/NSF1). Context: organism_id=NCBITaxon:9606, cell_line_id null (multi-line), cell_type_id null (no CL term for 'MPNST cell'), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay), ECO:0000178 verified. RTX-KG2c: CHEBI:15367 -> NCBIGene:1382 (3 edges), -> NCBIGene:1592 (6 edges), -> NCBIGene:5915 (4 edges); CHEBI:88249 -> NCBIGene:1382/1592/5915 (0 edges). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ECO 2026-12-15, ChEBI v258, UBERON 2026-11-05); Cellosaurus API v57.0 (updated 2026-10-22); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000911"
 }
