@@ -18,13 +18,44 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5236144",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0000638",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -33,5 +64,7 @@
   "organism": "human",
   "assay": "Kaplan-Meier survival analysis",
   "source_quote": "Combined two- and five-year overall survival was 48.5% and 29%.",
-  "notes": "Full text read from Unpaywall OA PDF (https://www.scielo.br/pdf/anp/v75n6/0004-282X-anp-75-06-0366.pdf) and cross-verified against SciELO JATS XML (Arq Neuropsiquiatr 2017 Jun;75(6):366-371; PMID:28658406; DOI:10.1590/0004-282X20170052). source_date='2017-06-01' per PubMed PubDate '2017 Jun' (no day or electronic ArticleDate in PubMed XML; matches PaperFetcher/DESIGN.md A3). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Retrospective single-center cohort of 92 consecutive MPNST patients (41 NF1-associated diagnosed by >=2 NIH criteria, 51 sporadic) treated at INCA (Rio de Janeiro, Brazil) from Jan 2, 1990 to Dec 30, 2010 (institutional pathology diagnosis, not centrally re-reviewed). | Abstract (Results); five-year combined overall survival of 29% is also repeated in Discussion paragraph 4 (two-year 48.5% figure appears only in Abstract). Related claim-only INCA overlap: Cunha et al. 2012 (PMID:22948467, C3111) reported 46% 5-year OS in n = 28 INCA patients (1996-2005)."
+  "notes": "Full text read from Unpaywall OA PDF (https://www.scielo.br/pdf/anp/v75n6/0004-282X-anp-75-06-0366.pdf) and cross-verified against SciELO JATS XML (Arq Neuropsiquiatr 2017 Jun;75(6):366-371; PMID:28658406; DOI:10.1590/0004-282X20170052). source_date='2017-06-01' per PubMed PubDate '2017 Jun' (no day or electronic ArticleDate in PubMed XML; matches PaperFetcher/DESIGN.md A3). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Retrospective single-center cohort of 92 consecutive MPNST patients (41 NF1-associated diagnosed by >=2 NIH criteria, 51 sporadic) treated at INCA (Rio de Janeiro, Brazil) from Jan 2, 1990 to Dec 30, 2010 (institutional pathology diagnosis, not centrally re-reviewed). | Abstract (Results); five-year combined overall survival of 29% is also repeated in Discussion paragraph 4 (two-year 48.5% figure appears only in Abstract). Related claim-only INCA overlap: Cunha et al. 2012 (PMID:22948467, C3111) reported 46% 5-year OS in n = 28 INCA patients (1996-2005). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- combined-cohort measured 2-year (48.5%) and 5-year (29%) overall survival across NF1-associated and sporadic MPNST; measured survival rates stay claim-only). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor, Disease), MONDO:0018975 (neurofibromatosis type 1, Disease), UMLS:C5236144 (Sporadic Malignant Peripheral Nerve Sheath Tumor, Disease; eq NCIT:C164314, UMLS fallback absent from MONDO), HP:0100697 (Malignant peripheral nerve sheath tumor, Phenotype), EFO:0000638 (overall survival, Phenotype; EFO fallback absent from HPO). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0200088 (Kaplan Meier), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB (reading message.knowledge_graph, accessed 2026-12-18): MONDO:0018975 <-> MONDO:0017827 has 0 direct edges; DOID:0111253 <-> MONDO:0017827 and OMIM:162200 <-> MONDO:0017827 each have 10 edges (biolink:causes, biolink:coexists_with, biolink:correlated_with, biolink:manifestation_of, biolink:related_to; 18 unique PMIDs); OMIM:162200 <-> HP:0100697 (SRI clique MONDO:0002675) has 3 edges (19 unique PMIDs); NCBIGene:4763 <-> MONDO:0017827 has 11 edges (99 unique PMIDs) and NCBIGene:4763 -> MONDO:0004540 has 1 edge (20 PMIDs); UMLS:C5236144 <-> MONDO:0017827 has 1 biolink:subclass_of edge (0 PMIDs); PMID:28658406 not cited on any checked edge. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3; local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258, NCBITaxon 2026-11-09); NCBI Taxonomy & EBI OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (https://kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0200088"
 }
