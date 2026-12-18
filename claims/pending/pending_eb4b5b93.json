@@ -14,7 +14,38 @@
   "source_tier": "primary",
   "source_quote": "6 Sporadic E12 c.1389_1390delAC Frameshift Novel – CALs (III), SFF, PN",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001480",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,7 +70,15 @@
   "assay": "exon-specific genomic DNA sequencing and clinical examination",
   "variant": {
     "text": "c.1389_1390delAC",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31206368_31206369del",
+    "mane_c_hgvs": "NM_001042492.3:c.1389_1390del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Pro464GlufsTer5)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-17"
   },
-  "notes": "Full text read from PMC4998908 XML (Medicine (Baltimore) 2016 Mar;95(10):e3043; epub 2016-03-11; source_date uses epub/Entrez date 2016-03-11 because PubMed PubDate '2016 Mar' has no day per DESIGN.md A3). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:26962827. Table 4 is embedded as an image (medi-95-e03043-g008.jpg) in PMC4998908 XML and is selectable text on page 9 of PMC4998908.1.pdf (AWS S3 pmc-oa-opendata); source_quote is copied from pdftotext -layout of PMC4998908.1.pdf and visually verified against medi-95-e03043-g008.jpg. Methods screened unaffected parents and 120 unrelated population-matched controls to exclude polymorphisms. Table 4 row 6. Position <= c.4110, so NM_000267.3 matches NM_001042492.3."
+  "notes": "Full text read from PMC4998908 XML (Medicine (Baltimore) 2016 Mar;95(10):e3043; epub 2016-03-11; source_date uses epub/Entrez date 2016-03-11 because PubMed PubDate '2016 Mar' has no day per DESIGN.md A3). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:26962827. Table 4 is embedded as an image (medi-95-e03043-g008.jpg) in PMC4998908 XML and is selectable text on page 9 of PMC4998908.1.pdf (AWS S3 pmc-oa-opendata); source_quote is copied from pdftotext -layout of PMC4998908.1.pdf and visually verified against medi-95-e03043-g008.jpg. Methods screened unaffected parents and 120 unrelated population-matched controls to exclude polymorphisms. Table 4 row 6. Position <= c.4110, so NM_000267.3 matches NM_001042492.3. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — single-patient (Patient 6) novel variant identification (c.1389_1390delAC) with multi-phenotype inventory; matches C11191/C11880.) Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0018975 (NF1), HP:0000957 (CAL), HP:0001480 (Freckling), MONDO:0003304/HP:0009732 (PN). Variant normalized via scripts/variant_normalizer.py (VariantValidator 4.0.1.dev7+gbdab9c72f, 2026-12-17): NC_000017.11:g.31206368_31206369del / NM_001042492.3:c.1389_1390del / NP_001035957.1:p.(Pro464GlufsTer5). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000178, assay_id=null (composite or unmapped tool), ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0018975 returned 0 direct edges (via OMIM:162200 equivalence: 13 edges across 9 sources, 72 PMIDs incl. biolink:gene_associated_with_condition, biolink:causes; PMID:26962827 not cited). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: HP 2026-12-09, MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-15); HGNC REST API (HGNC:7765); UniProtKB REST API (Swiss-Prot P21359); NCBI Gene (4763) & NCBI Taxonomy E-utilities (NCBITaxon:9606); scripts/identifier_lookups.py; scripts/variant_normalizer.py (VariantValidator 4.0.1.dev7+gbdab9c72f); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5 knowledge_graph query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }
