@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31229850dup",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001442",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "curation_history": [
@@ -18,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,11 +63,20 @@
   "assay": "pyrosequencing allele quantification",
   "variant": {
     "text": "c.2866dupA",
-    "reference_sequence": "NM_001042492.1"
+    "reference_sequence": "NM_001042492.1",
+    "genomic_hgvs": "NC_000017.11:g.31229850dup",
+    "mane_c_hgvs": "NM_001042492.3:c.2866dup",
+    "mane_p_hgvs": "NP_001035957.1:p.(Thr956AsnfsTer19)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-18"
   },
   "independence_flags": [
     "familial_pair: Patient #3 (father) and Patient #2 (son) belong to the same family and carry the identical NF1 c.2866dupA variant."
   ],
   "source_quote": "Analysis of the father’s DNA showed the duplication in 12% of the alleles. Since this is a heterozygous condition, an allele percentage of 12% reflects an approximate level of mosaicism of 24% in the father’s peripheral blood cells.",
-  "notes": "Full text read from NCBI PMC JATS XML (PMC2910813; Am J Med Genet A 2010 Aug;152A(8):1973-1978; PMID:20602485; DOI:10.1002/ajmg.a.33525). source_date='2010-08-01' from PubMed PubDate (2010 Aug; no day or epubdate). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Results > Patients #2 and #3 para 3 and Fig 2C. Discussion para 4 notes NF1 genomic Sanger sequencing has an internal validation limit of detection of ~20%, explaining why Sanger only raised suspicion of low-level c.2866dupA in the father while SNaPshot (Fig 2B) and pyrosequencing (Fig 2C) confirmed and quantified it. Strength 2 (n=1 case)."
+  "notes": "Full text read from NCBI PMC JATS XML (PMC2910813; Am J Med Genet A 2010 Aug;152A(8):1973-1978; PMID:20602485; DOI:10.1002/ajmg.a.33525). source_date='2010-08-01' from PubMed PubDate (2010 Aug; no day or epubdate). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Results > Patients #2 and #3 para 3 and Fig 2C. Discussion para 4 notes NF1 genomic Sanger sequencing has an internal validation limit of detection of ~20%, explaining why Sanger only raised suspicion of low-level c.2866dupA in the father while SNaPshot (Fig 2B) and pyrosequencing (Fig 2C) confirmed and quantified it. Strength 2 (n=1 case). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- quantitative pyrosequencing allele quantification [12% mutant alleles, ~24% blood mosaicism] for NF1 c.2866dupA in Patient #3; no Biolink predicate in edge_constraints.yaml v2.2 encodes quantitative VAF/mosaicism fraction). Variant normalized via scripts/variant_normalizer.py (NM_001042492.1 verbatim preserved): NC_000017.11:g.31229850dup / NM_001042492.3:c.2866dup / NP_001035957.1:p.(Thr956AsnfsTer19). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NC_000017.11:g.31229850dup (Mutation), MONDO:0859763 (mosaic neurofibromatosis type 1), MONDO:0018975 (neurofibromatosis type 1), HP:0001442 (Typified by somatic mosaicism). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), assay_id=OBI:0000730 (pyrosequencing assay), ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0859763 (0 edges), MONDO:0018975 (0 direct; 13 edges on equivalent OMIM:162200/DOID:0111253; PMID:20602485 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt v1.5.0, Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, GO 2026-07-26, NCBITaxon 2026-11-09, UBERON release 2026-11-05, ECO release 2026-12-15); NCBI Gene & Taxonomy E-utilities; UniProtKB Swiss-Prot REST API (P21359; rest.hgnc.org timed out); VariantValidator 4.0.1.dev7+gbdab9c72f via scripts/variant_normalizer.py (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178",
+  "assay_id": "OBI:0000730"
 }
