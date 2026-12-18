@@ -8,9 +8,56 @@
   "source_date": "2012-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "SPRED1",
+    "subject_id": "UniProtKB:Q7Z699",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
+  "bel_notation": "p(HGNC:SPRED1) -| bp(GO:\"Ras protein signal transduction\")",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q7Z699",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01111",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04049",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_D585",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +66,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +85,8 @@
   "cell_line": "T-REx-293",
   "construct": "6X-HIS Spred1",
   "assay": "GST-Raf1 RBD Ras-GTP pull-down and immunoblotting",
-  "notes": "Full text read from PMC3403010 HTML (Genes Dev 2012 Jul 1;26(13):1421-1426; PMID:22751498; DOI:10.1101/gad.190876.112; PMC XML download restricted by publisher). PubMed XML erratum check (2026-12-18): no ErratumIn (only CommentIn PMID:22802525). Results and Discussion (p. 1422) and Fig. 1A (10 ng/mL EGF time course at 0, 2, 5, 10 min; panel immunoblots specify Kras-GTP, Nras-GTP, pS338 Raf-1, and pERK; 6X-HIS eGFPf control)."
+  "notes": "Full text read from PMC3403010 HTML (Genes Dev 2012 Jul 1;26(13):1421-1426; PMID:22751498; DOI:10.1101/gad.190876.112; PMC XML download restricted by publisher). PubMed XML erratum check (2026-12-18): no ErratumIn (only CommentIn PMID:22802525). Results and Discussion (p. 1422) and Fig. 1A (10 ng/mL EGF time course at 0, 2, 5, 10 min; panel immunoblots specify Kras-GTP, Nras-GTP, pS338 Raf-1, and pERK; 6X-HIS eGFPf control). | Grounded by Otto (2026-12-18): UniProtKB:Q7Z699 (SPRED1, SPRE1_HUMAN; gene NCBIGene:161742) INHIBITS GO:0007265 (Ras protein signal transduction; biolink:affects with causes/activity/decreased qualifiers) — inducible 6X-HIS Spred1 suppresses EGF-stimulated Kras-GTP (UniProtKB:P01116), Nras-GTP (UniProtKB:P01111), Raf-1 Ser338 (UniProtKB:P04049), and ERK phosphorylation (GO:0070371) in T-REx-293 cells (CVCL_D585). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_D585 (T-REx-293), assay_id=null (composite GST-Raf1 RBD pull-down + immunoblotting; no OBI pull-down term), evidence_type=ECO:0000178 verified. RTX-KG2c check: UniProtKB:Q7Z699/NCBIGene:161742 -> GO:0007265, GO:0070371, KRAS, NRAS, and RAF1 each have 0 edges (PMID:22751498 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, GO 2026-07-26, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO 2026-12-15); UniProtKB REST API (Swiss-Prot; rest.hgnc.org timed out); Cellosaurus API v57.0 (2026-10-22); NCBI Taxonomy E-utilities (scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_D585",
+  "assay_id": null
 }
