@@ -15,7 +15,7 @@
     "text": "c.5902C>T",
     "reference_sequence": "NM_001042492"
   },
-  "notes": "Full text read from PMC2830382 (NCBI PMC OAI-PMH JATS XML; Am J Med Genet A 2010 Mar;152A(3):601-606; PMID:20186797; DOI:10.1002/ajmg.a.33271; source_date='2010-03-01' from PubMed Print PubDate '2010 Mar'). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results paras 1 and 3, Table 1, and Figures 1-2. Results para 1 also reports R1968X was absent on 200 control chromosomes (100 CEPH DNAs) and Table 1 confirms wild-type alleles in lymphoblastoid cells of unaffected relatives I-1, I-3, II-3, II-4, and III-1 (and heterozygosity in affected daughter III-3). Split by cell context per DESIGN.md A5.",
+  "notes": "Full text read from PMC2830382 (NCBI PMC OAI-PMH JATS XML; Am J Med Genet A 2010 Mar;152A(3):601-606; PMID:20186797; DOI:10.1002/ajmg.a.33271; source_date='2010-03-01' from PubMed Print PubDate '2010 Mar'). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results paras 1 and 3, Table 1, and Figures 1-2. Results para 1 also reports R1968X was absent on 200 control chromosomes (100 CEPH DNAs) and Table 1 confirms wild-type alleles in lymphoblastoid cells of unaffected relatives I-1, I-3, II-3, II-4, and III-1 (and heterozygosity in affected daughter III-3). Split by cell context per DESIGN.md A5. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- tissue-specific lymphoblastoid cell line sequencing detection of NF1 R1968X (c.5902C>T) across independent collections 5 years apart in both affected twin II-2 and clinically unaffected MZ twin II-1). Variant normalization: scripts/variant_normalizer.py exited 1 refusing normalization because Dirk's verbatim reference_sequence 'NM_001042492' lacks a RefSeq version suffix (normalized fields left empty and NC_ Mutation node omitted per SKILL.md 5c / node_schemas.yaml v2.1). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765, Gene), MONDO:0018975 (neurofibromatosis type 1, Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id omitted (Cell Ontology has no term for EBV-transformed lymphoblastoid cell; patient-derived LCL has no Cellosaurus entry), assay_id omitted (composite cDNA RT-PCR and genomic DNA Sanger sequencing), ECO:0000180 verified. RTX-KG2c check: NCBIGene:4763 -> MONDO:0018975 has 0 direct MONDO edges (via xrefs: NCBIGene:4763 -> OMIM:162200 13 edges [72 PMIDs], DOID:8712 31 edges [130 PMIDs]; PMID:20186797 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, HP 2026-12-09, MONDO 2026-12-01, ECO 2026-12-15, NCBITaxon 2026-11-09); NCBI Gene, Taxonomy, and dbSNP E-utilities; VariantValidator via scripts/variant_normalizer.py; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph; rest.hgnc.org timed out).",
   "source_pmid": "PMID:20186797",
   "source_doi": "DOI:10.1002/ajmg.a.33271",
   "source_title": "Monozygotic twins discordant for neurofibromatosis 1.",
@@ -25,7 +25,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -34,7 +45,13 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
-  "agent_type": "text_mining_agent"
+  "agent_type": "text_mining_agent",
+  "organism_id": "NCBITaxon:9606"
 }
