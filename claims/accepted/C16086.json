@@ -1,5 +1,5 @@
 {
-  "claim_id": null,
+  "claim_id": "C16086",
   "resurrected_from": null,
   "source_pmid": "PMID:23642185",
   "source_doi": "DOI:10.1186/1471-2407-13-224",
@@ -7,12 +7,12 @@
   "source_year": 2013,
   "source_date": "2013-05-04",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Drug",
       "identifier": "CHEBI:45783",
-      "edge_type": "HAS_OBJECT"
+      "edge_type": "HAS_SUBJECT"
     },
     {
       "label": "Disease",
@@ -28,7 +28,13 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "imatinib",
+    "subject_id": "CHEBI:45783",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
@@ -40,11 +46,16 @@
       "event": "grounded",
       "date": "2026-12-18",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-18",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
-  "pending_id": "1a0b6b2c",
-  "claim_text": "Clinically achievable concentrations of imatinib mesylate (1-5 uM for 5 days) do not inhibit in vitro proliferation of human MPNST cell lines FU-SFT8611 (IC50 16.6 uM) or NF1-associated NMS-2PC (IC50 14.7 uM), and have only a mild inhibitory effect on NF1-associated NMS-2 cells (IC50 4.7 uM).",
+  "pending_id": null,
+  "claim_text": "Imatinib mesylate at clinically achievable concentrations (1-5 uM for 5 days) significantly inhibits in vitro cell proliferation in three of six human MPNST cell lines: FU-SFT9817 (IC50 4.2 uM), HS-Sch-2 (IC50 3.2 uM), and NF1-associated FMS-1 (IC50 4.2 uM; P < 0.01).",
   "claim_type": "drug_response",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000178",
@@ -52,6 +63,6 @@
   "organism": "human",
   "assay": "MTS cell proliferation assay",
   "source_quote": "One to five \u03bcM of imatinib mesylate, which are equivalent to the concentrations achieved clinically in patients treated with imatinib mesylate, had a significant inhibitory effect in three cell lines (FU-SFT9817, HS-Sch-2, and FMS-1 cells) at day 5, only a mild inhibitory effect in NMS-2 cells, but no effect in FU-SFT8611 or NMS-2PC cells. The 50% inhibitory concentration (IC50) of imatinib mesylate at day 5 for FU-SFT8611, FU-SFT9817, HS-Sch-2, NMS-2, NMS-2PC, and FMS-1 cells were 16.6, 4.2, 3.2, 4.7, 14.7, and 4.2 \u03bcM, respectively.",
-  "notes": "Full text read from PMC3654969. Results > Effects of imatinib mesylate on MPNST cell proliferation (Figure 3; n = 4). Resistant/mildly sensitive subset split from sensitive subset. Grounded 2026-12-18 via SRI Name Resolver + Node Normalizer v2.5.1 (Biolink 4.4.4), Cellosaurus API, NCBI Taxonomy, and EBI OLS4; RTX-KG2 check_edge_exists returned 0 edges on 2026-12-18. Claim-only (semantic_triple null): combines resistant lines (FU-SFT8611, NMS-2PC) with mildly sensitive NMS-2 in one statement, so no single polarity triple fits cleanly.",
+  "notes": "Full text read from PMC3654969. Results > Effects of imatinib mesylate on MPNST cell proliferation (Figure 3; n = 4, P < 0.01 vs control by Student's t-test). Grounded 2026-12-18 via SRI Name Resolver + Node Normalizer v2.5.1 (Biolink 4.4.4), Cellosaurus API, NCBI Taxonomy, and EBI OLS4; RTX-KG2 check_edge_exists returned 0 edges on 2026-12-18. Imatinib mesylate canonicalized to CHEBI:45783 (Imatinib); preclinical in vitro proliferation inhibition in 3/6 MPNST cell lines grounded to BENEFICIAL_IN_MODELS_OF.",
   "organism_id": "NCBITaxon:9606"
 }
