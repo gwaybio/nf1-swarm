@@ -9,9 +9,47 @@
   "source_date": "2013-03-20",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "abnormal positive T cell selection",
+    "object_id": "MP:0004919",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0004919",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0045059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:2176057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:2448686",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:3053044",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +59,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Despite reduced DP and CD4 SP cell numbers, the CD4 single-positive to double-positive (CD4 SP/DP) thymocyte ratio is unchanged in AND TCR transgenic Nf1fl/fl plck-cre mice compared with controls, indicating NF1 does not participate in positive selection of AND TCR transgenic T cells.",
@@ -34,5 +77,9 @@
   "tissue": "thymus",
   "genotype": "AND TCR Tg Nf1fl/fl plck-cre",
   "assay": "cell counting and flow cytometry",
-  "notes": "Full text read from PMC3646930 XML (Mol Immunol 2013 Oct;55(3-4):292-302; Epub 2013-03-20; PMID:23522726; DOI:10.1016/j.molimm.2013.03.005; source_date set to 2013-03-20 from PubMed Electronic ArticleDate per DESIGN.md A3 because print PubDate 2013 Oct has no day). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Results 3.2 para 2, Fig. 3A (Nf1fl/fl n = 5, Nf1fl/fl plck-cre n = 10)."
+  "notes": "Full text read from PMC3646930 XML (Mol Immunol 2013 Oct;55(3-4):292-302; Epub 2013-03-20; PMID:23522726; DOI:10.1016/j.molimm.2013.03.005; source_date set to 2013-03-20 from PubMed Electronic ArticleDate per DESIGN.md A3 because print PubDate 2013 Oct has no day). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections / no ErratumIn. Results 3.2 para 2, Fig. 3A (Nf1fl/fl n = 5, Nf1fl/fl plck-cre n = 10). | Grounded by Otto (2026-12-18): semantic_triple NCBIGene:18015 (Nf1, Mus musculus; Gene) GENE_ASSOCIATED_WITH_CONDITION MP:0004919 (abnormal positive T cell selection; Phenotype) with result_polarity='negative' -- unchanged CD4 SP/DP thymocyte ratio indicates NF1 does not participate in positive selection of MHC class II-restricted AND TCR Tg T cells (contrast positive requirement in MHC class I-restricted HY TCR Tg, pending_6dc1a782). Additional HAS_OBJECT: GO:0045059 (positive thymic T cell selection), MGI:2176057, MGI:2448686, MGI:3053044 (Tg(TcrAND)53Hed). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000893, tissue_id=UBERON:0002370, genotype_id=MGI:2176057, assay_id=null (composite cell counting + flow cytometry), ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0004919 (0 for NCBIGene:4763 -> GO:0045059). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3, TRAPI 1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, MP 2026-12-03, GO 2026-07-26, ChEBI 258, ECO 2026-12-15); HGNC REST API (lastModified 2026-12-15); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:2448686 Tg(Lck-cre)1Cwi, MGI:3053044 Tg(TcrAND)53Hed, MGI:3044562 Tg(TcraH-Y,TcrbH-Y)71Vbo, all citing PMID:23522726); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000893",
+  "tissue_id": "UBERON:0002370",
+  "genotype_id": "MGI:2176057"
 }
