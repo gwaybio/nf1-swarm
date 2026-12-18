@@ -13,9 +13,27 @@
   "source_date": "2017-07-05",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "sirolimus",
+    "subject_id": "CHEBI:9168",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -27,11 +45,18 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "72-hour CellTiter-Glo (CTG) luminescent cell viability DSRT assay",
-  "notes": "Full text read from PMC5579334 XML and Figures 1-4 JPGs (Mol Oncol 2017 Sep;11(9):1156-1171; Epub 2017-07-05; PMID:28556483; DOI:10.1002/1878-0261.12086). source_date='2017-07-05' uses Electronic ArticleDate per DESIGN.md A3 (print PubDate '2017 Sep' lacks day). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. Results (Identification of MPNST-specific drugs) para 2, Fig. 1B, Table S5. Five 10-fold dilutions covering 1-10,000 nmol/L; DSS_CTG = 0 (<10% inhibition threshold)."
+  "notes": "Full text read from PMC5579334 XML and Figures 1-4 JPGs (Mol Oncol 2017 Sep;11(9):1156-1171; Epub 2017-07-05; PMID:28556483; DOI:10.1002/1878-0261.12086). source_date='2017-07-05' uses Electronic ArticleDate per DESIGN.md A3 (print PubDate '2017 Sep' lacks day). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. Results (Identification of MPNST-specific drugs) para 2, Fig. 1B, Table S5. Five 10-fold dilutions covering 1-10,000 nmol/L; DSS_CTG = 0 (<10% inhibition threshold). | Grounded by Otto (2026-12-18): CHEBI:9168 (sirolimus, Drug) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for; result_polarity=negative] MONDO:0017827 (malignant peripheral nerve sheath tumor, Disease) -- sirolimus fails to inhibit cell viability (DSS_CTG = 0; <10% inhibition at 1-10,000 nM) across 7 human MPNST cell lines (and 2 primary normal HSC cultures) in 72-h CellTiter-Glo DSRT assays; negative polarity contrasts with positive rapamycin MPNST proliferation/in vivo claims (C9049, C2345). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0003830, ECO:0000178 verified. RTX-KG2c PloverDB: 0 direct edges for CHEBI:9168 <-> MONDO:0017827. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, ChEBI v258, GO 2026-07-26, OBI 2026-11-03, EFO v3.96.0, NCIT 26.02d, ECO); HGNC REST API; UniProtKB Swiss-Prot; Cellosaurus API; NCBI Taxonomy E-utilities; scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003830"
 }
