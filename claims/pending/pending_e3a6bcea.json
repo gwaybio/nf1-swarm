@@ -14,8 +14,30 @@
   "source_tier": "primary",
   "source_quote": "Moreover, 39.2% (95% CI, 35.1%–43.4%) of individuals with NF1 exhibited above-threshold QAT scores (T score ≥60), with 13.2% (95% CI, 10.3%–16.1%) scoring in the most severe range (T score ≥75).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005258",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -27,11 +49,18 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "Social Responsiveness Scale, second edition (SRS-2) and SRS",
-  "notes": "Full text read from PMC5298203 JATS XML and PMC5298203 HTML (NIHMS846584 author manuscript; JAMA Psychiatry 2016 Dec 1;73(12):1276-1284; PMID:27760236; DOI:10.1001/jamapsychiatry.2016.2600). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Online Supplement PDF (NIHMS846584-supplement-Online_Supplement.pdf) behind PMC reCAPTCHA gate (not bypassed); eMethods, eTables 1-7, and eFigures 1-4 not read. Cohort: 691 collected across 6 INFACT centers -> 10 (<30 mo), 71 (invalid SRS), and 79 (ASD-enriched clinical trial subsample) excluded from primary N=531 cohort (247M/284F, 46.5% male; median age 11 y, range 2.5-83.9 y; 420 [79.1%] <18 y, 111 [20.9%] >=18 y; 45.2% sporadic, 33% familial, 21.8% unknown); 5/6 sites convenience clinic samples (UM population-based registry); parent/guardian SRS-2 ratings for children and self-report (10 [1.8%]) or parent/spouse/friend for adults. Strength 3 for large pooled N=531 sample (or 2 for smaller subgroups) due to convenience-sample predominance and questionnaire screening without universal clinical ASD diagnosis. Results para 1 & Table 1 exact numerators (N=531): SRS-2 >= 60 in 208/531 (39.2%; site range 27.7% UCSF to 51.4% UM; UCSF & CNHS < other sites, P=.001), SRS-2 >= 70 in 96/531 (18.1%; UM 29.4% > other sites, P=.004), and SRS-2 >= 75 in 70/531 (13.2%; CNHS 6.1% < other sites, P=.002; Discussion notes >13x the general population first-percentile rate). Relates to WUSM sub-cohort claim C10590 (PMID:26051969, pooled here) and secondary lead pending_15c475d9."
+  "notes": "Full text read from PMC5298203 JATS XML and PMC5298203 HTML (NIHMS846584 author manuscript; JAMA Psychiatry 2016 Dec 1;73(12):1276-1284; PMID:27760236; DOI:10.1001/jamapsychiatry.2016.2600). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Online Supplement PDF (NIHMS846584-supplement-Online_Supplement.pdf) behind PMC reCAPTCHA gate (not bypassed); eMethods, eTables 1-7, and eFigures 1-4 not read. Cohort: 691 collected across 6 INFACT centers -> 10 (<30 mo), 71 (invalid SRS), and 79 (ASD-enriched clinical trial subsample) excluded from primary N=531 cohort (247M/284F, 46.5% male; median age 11 y, range 2.5-83.9 y; 420 [79.1%] <18 y, 111 [20.9%] >=18 y; 45.2% sporadic, 33% familial, 21.8% unknown); 5/6 sites convenience clinic samples (UM population-based registry); parent/guardian SRS-2 ratings for children and self-report (10 [1.8%]) or parent/spouse/friend for adults. Strength 3 for large pooled N=531 sample (or 2 for smaller subgroups) due to convenience-sample predominance and questionnaire screening without universal clinical ASD diagnosis. Results para 1 & Table 1 exact numerators (N=531): SRS-2 >= 60 in 208/531 (39.2%; site range 27.7% UCSF to 51.4% UM; UCSF & CNHS < other sites, P=.001), SRS-2 >= 70 in 96/531 (18.1%; UM 29.4% > other sites, P=.004), and SRS-2 >= 75 in 70/531 (13.2%; CNHS 6.1% < other sites, P=.002; Discussion notes >13x the general population first-percentile rate). Relates to WUSM sub-cohort claim C10590 (PMID:26051969, pooled here) and secondary lead pending_15c475d9. | Grounded by Otto (2026-12-18): MONDO:0018975 (neurofibromatosis type 1, Disease) HAS_PHENOTYPE [biolink:has_phenotype] HP:0000729 (Autistic behavior, Phenotype; capturing 39.2% SRS-2 >= 60 and 13.2% >= 75 threshold prevalence, matching C10590); MONDO:0005258 (autism spectrum disorder) included as HAS_OBJECT for the categorical ASD reference in claim_text. SRI NN conflates HP:0000729 to MONDO:0005258; retained HP:0000729 for trait-level Phenotype range. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003725 (survey administration assay), ECO:0000180 verified. RTX-KG2c check: 0 direct edges under MONDO:0018975; equivalent DOID:0111253 <-> MONDO:0005258/MONDO:0005260 has 2 biolink:coexists_with edges (infores:semmeddb, 6 PMIDs each, with PMID:27760236 directly cited on MONDO:0005260 coexists_with DOID:0111253); gene-level NCBIGene:4763 -> MONDO:0005258/MONDO:0005260 has 4 biolink:gene_associated_with_condition edges (up to 20 PMIDs; PMID:27760236 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO); NCBI Taxonomy & OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003725"
 }

@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "The distribution of SRS-2 total scores was continuous and pathologically shifted by 0.8 SD (1.0 SD for males; 0.6 SD for females) relative to population norms (mean [SD] T score, 58.21 [13.38]) (Figure 1A). This same pathologic shift was observed when analyzing SRS-2 data across all respective levels of treatment scales and DSM-5 subscale scores (social communication and interaction and restricted interests and repetitive behaviors; eTable 2 in the Supplement).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -27,11 +44,18 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "Social Responsiveness Scale, second edition (SRS-2) and SRS",
-  "notes": "Full text read from PMC5298203 JATS XML and PMC5298203 HTML (NIHMS846584 author manuscript; JAMA Psychiatry 2016 Dec 1;73(12):1276-1284; PMID:27760236; DOI:10.1001/jamapsychiatry.2016.2600). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Online Supplement PDF (NIHMS846584-supplement-Online_Supplement.pdf) behind PMC reCAPTCHA gate (not bypassed); eMethods, eTables 1-7, and eFigures 1-4 not read. Cohort: 691 collected across 6 INFACT centers -> 10 (<30 mo), 71 (invalid SRS), and 79 (ASD-enriched clinical trial subsample) excluded from primary N=531 cohort (247M/284F, 46.5% male; median age 11 y, range 2.5-83.9 y; 420 [79.1%] <18 y, 111 [20.9%] >=18 y; 45.2% sporadic, 33% familial, 21.8% unknown); 5/6 sites convenience clinic samples (UM population-based registry); parent/guardian SRS-2 ratings for children and self-report (10 [1.8%]) or parent/spouse/friend for adults. Strength 3 for large pooled N=531 sample (or 2 for smaller subgroups) due to convenience-sample predominance and questionnaire screening without universal clinical ASD diagnosis. Results para 1 & Table 1 (site SRS T score means: WUSM 58.43 [12.76], UCSF 53.81 [15.45], CNHS 55.33 [10.55], UHL 60.76 [12.63], UM 63.05 [14.35], CHW 57.65 [12.29]; UM > UCSF & CNHS, P < .001). Table 1 notes UCSF, CNHS, UM, and CHW used both SRS and SRS-2 while WUSM and UHL used SRS-2. Relates to WUSM sub-cohort claim C10589 (PMID:26051969, pooled here) and independently reinforces pediatric SRS elevation in C2531 (PMID:21184163; candidate literature_history link for Rey)."
+  "notes": "Full text read from PMC5298203 JATS XML and PMC5298203 HTML (NIHMS846584 author manuscript; JAMA Psychiatry 2016 Dec 1;73(12):1276-1284; PMID:27760236; DOI:10.1001/jamapsychiatry.2016.2600). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Online Supplement PDF (NIHMS846584-supplement-Online_Supplement.pdf) behind PMC reCAPTCHA gate (not bypassed); eMethods, eTables 1-7, and eFigures 1-4 not read. Cohort: 691 collected across 6 INFACT centers -> 10 (<30 mo), 71 (invalid SRS), and 79 (ASD-enriched clinical trial subsample) excluded from primary N=531 cohort (247M/284F, 46.5% male; median age 11 y, range 2.5-83.9 y; 420 [79.1%] <18 y, 111 [20.9%] >=18 y; 45.2% sporadic, 33% familial, 21.8% unknown); 5/6 sites convenience clinic samples (UM population-based registry); parent/guardian SRS-2 ratings for children and self-report (10 [1.8%]) or parent/spouse/friend for adults. Strength 3 for large pooled N=531 sample (or 2 for smaller subgroups) due to convenience-sample predominance and questionnaire screening without universal clinical ASD diagnosis. Results para 1 & Table 1 (site SRS T score means: WUSM 58.43 [12.76], UCSF 53.81 [15.45], CNHS 55.33 [10.55], UHL 60.76 [12.63], UM 63.05 [14.35], CHW 57.65 [12.29]; UM > UCSF & CNHS, P < .001). Table 1 notes UCSF, CNHS, UM, and CHW used both SRS and SRS-2 while WUSM and UHL used SRS-2. Relates to WUSM sub-cohort claim C10589 (PMID:26051969, pooled here) and independently reinforces pediatric SRS elevation in C2531 (PMID:21184163; candidate literature_history link for Rey). | Grounded by Otto (2026-12-18): MONDO:0018975 (neurofibromatosis type 1, Disease) HAS_PHENOTYPE [biolink:has_phenotype] HP:0000729 (Autistic behavior, Phenotype). SRI NN conflates HP:0000729 to MONDO:0005258 (autism spectrum disorder); retained HP:0000729 Phenotype because SRS-2 measures quantitative autistic traits rather than clinical ASD diagnosis and HAS_PHENOTYPE requires Phenotype range (matching C10589/C2531). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003725 (survey administration assay), ECO:0000180 verified. RTX-KG2c check: 0 direct edges under MONDO:0018975; equivalent DOID:0111253 <-> MONDO:0005258/MONDO:0005260 has 2 biolink:coexists_with edges (infores:semmeddb, 6 PMIDs each, with PMID:27760236 directly cited on MONDO:0005260 coexists_with DOID:0111253); gene-level NCBIGene:4763 -> MONDO:0005258/MONDO:0005260 has 4 biolink:gene_associated_with_condition edges (up to 20 PMIDs; PMID:27760236 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO); NCBI Taxonomy & OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003725"
 }

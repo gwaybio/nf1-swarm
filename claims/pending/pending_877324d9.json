@@ -14,7 +14,18 @@
   "source_tier": "primary",
   "source_quote": "In contrast to reductions in SRS-2 scores that typically occur during the interval from preschool to school years, QAT burden peaked in children with NF1 between the ages of 8 and 17 years (T score ≥70) (68 of 274 [24.8%]), with mean total scores that were 6.20 points (95% CI, 3.50–8.90) higher than in children aged 2.5 to 7 years old and 7.09 points (95%CI, 4.20–10.02) higher than in adults.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -27,11 +38,18 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
   "assay": "Social Responsiveness Scale, second edition (SRS-2) and SRS",
-  "notes": "Full text read from PMC5298203 JATS XML and PMC5298203 HTML (NIHMS846584 author manuscript; JAMA Psychiatry 2016 Dec 1;73(12):1276-1284; PMID:27760236; DOI:10.1001/jamapsychiatry.2016.2600). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Online Supplement PDF (NIHMS846584-supplement-Online_Supplement.pdf) behind PMC reCAPTCHA gate (not bypassed); eMethods, eTables 1-7, and eFigures 1-4 not read. Cohort: 691 collected across 6 INFACT centers -> 10 (<30 mo), 71 (invalid SRS), and 79 (ASD-enriched clinical trial subsample) excluded from primary N=531 cohort (247M/284F, 46.5% male; median age 11 y, range 2.5-83.9 y; 420 [79.1%] <18 y, 111 [20.9%] >=18 y; 45.2% sporadic, 33% familial, 21.8% unknown); 5/6 sites convenience clinic samples (UM population-based registry); parent/guardian SRS-2 ratings for children and self-report (10 [1.8%]) or parent/spouse/friend for adults. Strength 3 for large pooled N=531 sample (or 2 for smaller subgroups) due to convenience-sample predominance and questionnaire screening without universal clinical ASD diagnosis. Results para 3 (420 participants <18 y, including n=274 aged 8-17 y, implying n=146 aged 2.5-7 y; and 111 adults >=18 y; cross-sectional comparison across age strata). Note PMC5298203 XML/HTML omits space in '95%CI'."
+  "notes": "Full text read from PMC5298203 JATS XML and PMC5298203 HTML (NIHMS846584 author manuscript; JAMA Psychiatry 2016 Dec 1;73(12):1276-1284; PMID:27760236; DOI:10.1001/jamapsychiatry.2016.2600). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Online Supplement PDF (NIHMS846584-supplement-Online_Supplement.pdf) behind PMC reCAPTCHA gate (not bypassed); eMethods, eTables 1-7, and eFigures 1-4 not read. Cohort: 691 collected across 6 INFACT centers -> 10 (<30 mo), 71 (invalid SRS), and 79 (ASD-enriched clinical trial subsample) excluded from primary N=531 cohort (247M/284F, 46.5% male; median age 11 y, range 2.5-83.9 y; 420 [79.1%] <18 y, 111 [20.9%] >=18 y; 45.2% sporadic, 33% familial, 21.8% unknown); 5/6 sites convenience clinic samples (UM population-based registry); parent/guardian SRS-2 ratings for children and self-report (10 [1.8%]) or parent/spouse/friend for adults. Strength 3 for large pooled N=531 sample (or 2 for smaller subgroups) due to convenience-sample predominance and questionnaire screening without universal clinical ASD diagnosis. Results para 3 (420 participants <18 y, including n=274 aged 8-17 y, implying n=146 aged 2.5-7 y; and 111 adults >=18 y; cross-sectional comparison across age strata). Note PMC5298203 XML/HTML omits space in '95%CI'. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- within-NF1 age-stratum quantitative SRS-2 comparison showing peak burden in ages 8-17 y vs 2.5-7 y [+6.20] and adults [+7.09] has no Biolink predicate in edge_constraints.yaml). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0000729 (Autistic behavior; SRI NN conflates to MONDO:0005258). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003725 (survey administration assay), ECO:0000180 verified. RTX-KG2c check: 0 direct edges under MONDO:0018975; equivalent DOID:0111253 <-> MONDO:0005258/MONDO:0005260 has 2 biolink:coexists_with edges (infores:semmeddb, 6 PMIDs each, with PMID:27760236 directly cited on MONDO:0005260 coexists_with DOID:0111253); gene-level NCBIGene:4763 -> MONDO:0005258/MONDO:0005260 has 4 biolink:gene_associated_with_condition edges (up to 20 PMIDs; PMID:27760236 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO); NCBI Taxonomy & OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003725"
 }
