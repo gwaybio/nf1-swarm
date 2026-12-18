@@ -1021,3 +1021,4 @@
 | Park KC et al. (2000) J Korean Med Sci | 11068991 | 3 | 2026-12-18 | 4e9fa09c, 052c4a7f, 87adcef8 |
 | Trovó-Marqui AB, Goloni-Bertollo EM, Valério NI et al. (2005) — Braz J Med Biol Res | 16138229 | 22 | 2026-12-18 | 2188a1cd, 9dfd34ba, 48fd8ac0, e7703903, c9c2eb0b, e9b462a9, f011c3a0, 17a6cd3d, e6a20e59, 8e4c95fe, 2be4669c, c8a1b792, 9118c412, 22f9e757, 4672c3bd, 00809d59, 249eab46, 75f477de, d88fdc6d, 30398a11, 4c165bff, 02130dae |
 | Ohishi et al. (2013) BMC Cancer | 23642185 | 17 | 2026-12-18 | 89b3c9a6, 0f159e27, 2b2bc782, cb5460f5, 8a68b0ef, 1a0b6b2c, 3502b7bf, f73f2a17, b963ebee, df0e429b, e50e5301, 965dfc96, 3417a3dc, 16498a40, 252030bb, 91c32d24, 4cfd0283 |
+| Slomiany et al. (2009) Cancer Res | 19470767 | 13 | 2026-12-18 | 4bbe8dc4, f2d5e83f, e5778c3a, 258ee8c9, dfe5cd41, 802b015d, 3993bed0, 7cb245dc, d338a58d, 4ce73d69, b1a39b12, 00632d16, 88149c14 |
