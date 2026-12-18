@@ -1040,3 +1040,4 @@
 | Hahn JS, Chung JB, Han SH et al. (1992) Korean J Intern Med | 1339078 | 4 | 2026-12-18 | baa24339, 6787c3f3, cce0e204, 941cd523 |
 | Sharland et al. (1992) J Med Genet | 1348095 | 2 | 2026-12-18 | pending_33d127d9, pending_f77aedab |
 | Legius et al. (1995) J Med Genet | 7643367 | 1 | 2026-12-18 | 6ca76358 |
+| Avery et al. (2013) Am J Ophthalmol | 23453281 | 9 | 2026-12-18 | 5edaf3e0, 7d85965c, e7515108, 8bd76a05, f73eae92, 568c7bce, b76e4cb5, 3a1b66a1, f2607132 |
