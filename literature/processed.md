@@ -1025,3 +1025,4 @@
 | Turk et al. 2011 (J Vis Exp) | 21460792 | 7 | 2026-12-18 | pending_b94c9a34, pending_046ac639, pending_52620020, pending_299820c9, pending_cab9ab85, pending_ad8c01d4, pending_b9262279 |
 | Komdeur et al. (2003) Eur J Cancer 39(7):909-916 | 12706359 | 6 | 2026-12-18 | 1e85a547, 14731ff6, d24ca3f9, dcc91566, a6cd6dc6, d419c6d2 |
 | Kobayashi et al. (2006) Mod Pathol | 16554732 | 7 | 2026-12-18 | pending_4e791aee, pending_b230c0d6, pending_c0d4f795, pending_66786b3c, pending_9acb6d26, pending_86a2ecab, pending_d615bd26 |
+| van der Vaart et al. (2016) | 26519538 | 10 | 2026-12-18 | pending_635d178d, pending_b28f34bb, pending_5d608774, pending_6b2dbed6, pending_9d5bf087, pending_31056942, pending_10654625, pending_12a39fc1, pending_14b5256e, pending_20a42231 |
