@@ -1014,3 +1014,4 @@
 | Nair JS, Schwartz GK (2015) — Cell Cycle | 26236920 | 12 | 2026-12-18 | 5f4f7afe, 6b98e5d1, ca689258, 5786271a, 885cace2, d32257ae, 835b0c22, 182cd0b5, a29ad82e, 67b2934b, 17e389da, 18061dba |
 | Teicher et al. 2015 (Mol Cancer Ther) | 26351324 | 4 | 2026-12-18 | deb72984, 6ff64646, 28d861f5, a71427ff |
 | Semenova et al. (2017) Biochimie | 28065690 | 8 | 2026-12-18 | pending_24ad6991, pending_aae60a5a, pending_a4b2e71d, pending_d1c23c93, pending_554587d6, pending_3a488b95, pending_61f5433b, pending_0d44c3c6 |
+| Widemann BC, Lu Y, Reinke D et al. (2019) — Sarcoma | 31427883 | 11 | 2026-12-18 | pending_0ba4d04d, pending_d9371f2f, pending_b727a3ee, pending_052f4c90, pending_7dbad7a5, pending_735a02b1, pending_e0877d0d, pending_a97582ba, pending_a29a6646, pending_43244985, pending_14915904 |
