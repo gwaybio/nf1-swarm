@@ -9,7 +9,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:15422",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19264",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P06800",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "pending_id": "fbeba021",
@@ -32,5 +68,7 @@
   "tissue": "neurofibroma",
   "genotype": "Nf1fl/fl;DhhCre",
   "assay": "EdU and CD45 immunofluorescence",
-  "notes": "Full text read from PMC6251093 XML (Acta Neuropathol Commun 2018 Nov 23;6(1):127; PMID:30470263; DOI:10.1186/s40478-018-0635-9). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Results section 4, Fig. 5f (negative finding: CD45+ hematopoietic cell proliferation did not differ significantly, P = 0.06; 50 mg/kg/day i.p. ATP vs PBS from 1 to 6 months)."
+  "notes": "Full text read from PMC6251093 XML (Acta Neuropathol Commun 2018 Nov 23;6(1):127; PMID:30470263; DOI:10.1186/s40478-018-0635-9). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Results section 4, Fig. 5f (negative finding: CD45+ hematopoietic cell proliferation did not differ significantly, P = 0.06; 50 mg/kg/day i.p. ATP vs PBS from 1 to 6 months). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 -- null statistical finding [P = 0.06] on EdU+/CD45+ hematopoietic cell proliferation proportion inside neurofibromas). Entities (HAS_OBJECT): CHEBI:15422 (ATP), MONDO:0016755 (neurofibroma), NCBIGene:18015 (mouse Nf1), NCBIGene:19264/UniProtKB:P06800 (mouse Ptprc/CD45), GO:0008283 (cell population proliferation). Context: organism_id=NCBITaxon:10090, tissue_id left null (tumor term in MONDO:0016755), genotype_id=MGI:2176057 (Nf1<tm1Par> per Methods ref 89 = PMID:18242511), assay_id unset (EdU + CD45 immunofluorescence), ECO:0000179 verified. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ChEBI v258, CL 2026-11-13, UBERON 2026-11-05, ECO 2026-12-15); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); PubChem PUG REST; Cellosaurus API; Alliance of Genome Resources (via scripts/identifier_lookups.py; rest.hgnc.org timed out); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:2176057"
 }
