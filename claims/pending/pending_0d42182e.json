@@ -9,8 +9,30 @@
   "source_date": "2013-04-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033680",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pilocytic astrocytoma",
+    "object_id": "MONDO:0016691"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +63,8 @@
     "reference_sequence": "not stated"
   },
   "source_quote": "The second, SJLGG001225, showed a germline nonsense mutation, W571*. Loss of wild-type NF1 was due to somatically acquired LOH at this locus.",
-  "notes": "Full text read from PMC3727232 XML (Nat Genet 2013 Jun;45(6):602-612; Epub 2013-04-14; PMID:23583981; DOI:10.1038/ng.2611). source_date='2013-04-14' uses PubMed Electronic ArticleDate per DESIGN.md A3. PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('The genomic landscape of LGGs and LGGNTs', para 7) and Fig. 3 (SJLGG001225_D1, infratentorial pilocytic astrocytoma; note Fig. 3 legend shows Cerebellum as red while heatmap cerebellum columns including SJLGG022_D and SJLGG001225_D1 render blue, so tissue is recorded conservatively as central nervous system). No reference sequence accession stated for W571*."
+  "notes": "Full text read from PMC3727232 XML (Nat Genet 2013 Jun;45(6):602-612; Epub 2013-04-14; PMID:23583981; DOI:10.1038/ng.2611). source_date='2013-04-14' uses PubMed Electronic ArticleDate per DESIGN.md A3. PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('The genomic landscape of LGGs and LGGNTs', para 7) and Fig. 3 (SJLGG001225_D1, infratentorial pilocytic astrocytoma; note Fig. 3 legend shows Cerebellum as red while heatmap cerebellum columns including SJLGG022_D and SJLGG001225_D1 render blue, so tissue is recorded conservatively as central nervous system). No reference sequence accession stated for W571*. | Grounded by Otto (2026-12-18): semantic_triple NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0016691 (pilocytic astrocytoma) [edge_constraints.yaml v2.2; exact Gene->Disease domain/range; germline NF1 W571* nonsense mutation + somatic LOH at NF1 locus in PA SJLGG001225, matching C3279/C6468/C3836]. Clinical NF1 syndrome diagnosis is not stated in the prose so MONDO:0018975 is omitted. Additional entity (HAS_OBJECT): HP:0033680 (Pilocytic astrocytoma). Variant normalization: scripts/variant_normalizer.py --claim refused 'W571*' because reference_sequence is 'not stated' (bare/protein-level change ambiguous between NM_000267 and NM_001042492.3); Dirk's variant object kept untouched. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id=null (composite targeted exon sequencing and copy number analysis), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c check: NCBIGene:4763 <-> MONDO:0016691 (16 edges, 98 distinct PMIDs; PMID:23583981 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, UBERON 2026-11-05, ECO 2026-12-15, NCBITaxon 2026-11-09); HGNC REST API (rest.genenames.org, lastModified 2026-12-15); Reactome ContentService (db v98); NCBI Taxonomy & EBI OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001017",
+  "assay_id": null
 }
