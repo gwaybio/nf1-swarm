@@ -11,7 +11,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62754",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20104",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +62,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Nf1-deficient mouse NPCis glioma cells, rapamycin reduces phospho-S6 (Ser235/236 and Ser240/244) levels by >90% at doses 10-fold lower than those required to inhibit cell proliferation.",
@@ -34,5 +80,6 @@
   "cell_type": "glioma cell",
   "genotype": "Nf1-/-; p53-/-",
   "assay": "Western blotting and [3H]-thymidine incorporation",
-  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Discussion para 3 (Supplementary Fig. S6A-B). Paper refers to the Nf1+/-; p53+/- glioma line K4622 as 'Nf1-deficient NPCis glioma cells' in Discussion. Split from primary brain astrocytes in the same sentence per DESIGN.md A5."
+  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Discussion para 3 (Supplementary Fig. S6A-B). Paper refers to the Nf1+/-; p53+/- glioma line K4622 as 'Nf1-deficient NPCis glioma cells' in Discussion. Split from primary brain astrocytes in the same sentence per DESIGN.md A5. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- 10-fold potency dissociation in NPCis/K4622 glioma cells between >90% phospho-S6 reduction and doses required to inhibit cell proliferation; no Biolink predicate expresses quantitative dose-ratio dissociation). Entities (HAS_OBJECT): CHEBI:9168 (sirolimus / rapamycin), UniProtKB:P62754 (mouse Rps6), NCBIGene:20104 (mouse Rps6), GO:0038202 (TORC1 signaling), GO:0008283 (cell population proliferation), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), MONDO:0021042 (glioma). Context: organism_id=NCBITaxon:10090, cell_line_id/cell_type_id/genotype_id left null, assay_id left null (composite OBI:0000854 western blot + OBI:0000669 [3H]-thymidine incorporation), ECO:0000178 verified. RTX-KG2c: N/A (claim-only pharmacodynamic dose-dissociation observation). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ChEBI 258, MONDO 2026-12-01, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:2656248 Tg(GFAP-cre)8Gtm) via scripts/identifier_lookups.py (rest.hgnc.org timed out); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-18).",
+  "organism_id": "NCBITaxon:10090"
 }

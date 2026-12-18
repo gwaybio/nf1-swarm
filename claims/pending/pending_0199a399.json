@@ -11,7 +11,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:2176057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:2656248",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Nf1GFAPCKO (Nf1flox/flox; GFAP-Cre) mice, intraperitoneal rapamycin increases both blood and brain rapamycin levels, and brain rapamycin levels correlate exponentially with blood rapamycin levels (R2 = 0.8, P < 0.0001).",
@@ -33,5 +59,9 @@
   "tissue": "brain",
   "genotype": "Nf1flox/flox; GFAP-Cre (Nf1GFAPCKO)",
   "assay": "LC/LC-MS/MS",
-  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results Section 1 ('Brain rapamycin levels are exponentially correlated with blood rapamycin levels') and Fig. 1A-C (n = 5 mice per treatment group; 0, 2, 5, or 20 mg/kg/day i.p. 5 d/wk for 2 wk; log-linear dose regression R2 = 0.91, P < 0.0001 for both blood and brain). Note minor age discrepancy in paper: Methods states 5-6 week-old mice ('C57BI/6' in Methods vs 'C57Bl/6' under Cell lines) whereas Results states 6-8 week-old."
+  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results Section 1 ('Brain rapamycin levels are exponentially correlated with blood rapamycin levels') and Fig. 1A-C (n = 5 mice per treatment group; 0, 2, 5, or 20 mg/kg/day i.p. 5 d/wk for 2 wk; log-linear dose regression R2 = 0.91, P < 0.0001 for both blood and brain). Note minor age discrepancy in paper: Methods states 5-6 week-old mice ('C57BI/6' in Methods vs 'C57Bl/6' under Cell lines) whereas Results states 6-8 week-old. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- pharmacokinetic blood-brain barrier penetration and exponential blood-to-brain rapamycin concentration correlation in Nf1GFAPCKO mice; no Biolink PK correlation predicate in edge_constraints.yaml). Entities (HAS_OBJECT): CHEBI:9168 (sirolimus / rapamycin), NCBIGene:18015 (mouse Nf1), MGI:2176057 (Nf1<tm1Par>), MGI:2656248 (Tg(GFAP-cre)8Gtm, Bajenaru et al. 2002). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000955 (brain), genotype_id=MGI:2176057 (flox/flox; Cre driver Tg(GFAP-cre)8Gtm in text/notes), assay_id=OBI:0003930 (liquid chromatography-tandem mass spectrometry assay), ECO:0000179 verified. RTX-KG2c: N/A (claim-only pharmacokinetic distribution/correlation). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ChEBI 258, MONDO 2026-12-01, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:2656248 Tg(GFAP-cre)8Gtm) via scripts/identifier_lookups.py (rest.hgnc.org timed out); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-18).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000955",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0003930"
 }

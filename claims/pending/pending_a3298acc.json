@@ -9,9 +9,71 @@
   "source_date": "2011-01-07",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "sirolimus (rapamycin)",
+    "subject_id": "CHEBI:9168",
+    "predicate": "INHIBITS",
+    "object": "TORC1 signaling",
+    "object_id": "GO:0038202"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62754",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20104",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20848",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q60876",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:13685",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +83,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Nf1- and p53-deficient mouse K4622 glioma cells, rapamycin decreases S6 (Ser235/236), STAT3 (Ser727), and 4EBP1 (Thr37/46) phosphorylation in a dose-dependent manner.",
@@ -34,5 +101,7 @@
   "cell_type": "glioma cell",
   "genotype": "Nf1-/-; p53-/-",
   "assay": "Western blotting",
-  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results Section 4 para 2 and Fig. 4B legend (rapamycin concentrations 0.001 nM, 0.75 nM, and 10 nM for 16-18 h; n >= 3 independent experiments)."
+  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results Section 4 para 2 and Fig. 4B legend (rapamycin concentrations 0.001 nM, 0.75 nM, and 10 nM for 16-18 h; n >= 3 independent experiments). | Grounded by Otto (2026-12-18): CHEBI:9168 (sirolimus / rapamycin, Drug) INHIBITS [biolink:affects + activity/decreased qualifiers] GO:0038202 (TORC1 signaling, Pathway) -- dose-dependent inhibition of all three raptor-mediated TORC1 downstream targets (S6 Ser235/236, STAT3 Ser727, and 4EBP1 Thr37/46 phosphorylation) in mouse K4622 glioma cells (matching C13542 precedent). Entities: CHEBI:9168 (HAS_SUBJECT), GO:0038202 (HAS_OBJECT), UniProtKB:P62754 / NCBIGene:20104 (mouse Rps6), UniProtKB:P42227 / NCBIGene:20848 (mouse Stat3), UniProtKB:Q60876 / NCBIGene:13685 (mouse Eif4ebp1), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), MONDO:0021042 (glioma). Context: organism_id=NCBITaxon:10090, cell_line_id/cell_type_id/genotype_id left null (K4622 Nf1-/-; p53-/-), assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. RTX-KG2c: 0 direct edges for CHEBI:9168 -> GO:0038202; CHEBI:9168 -> NCBIGene:2475 (MTOR) has 6 edges, -> NCBIGene:6774 (STAT3) has 3 edges, -> NCBIGene:1978 (EIF4EBP1) has 3 edges (PMID:21216928 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ChEBI 258, MONDO 2026-12-01, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:2656248 Tg(GFAP-cre)8Gtm) via scripts/identifier_lookups.py (rest.hgnc.org timed out); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-18).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000854"
 }

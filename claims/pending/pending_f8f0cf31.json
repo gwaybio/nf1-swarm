@@ -9,9 +9,61 @@
   "source_date": "2011-01-07",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "dactolisib (NVP-BEZ235)",
+    "subject_id": "CHEBI:71952",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "glioma",
+    "object_id": "MONDO:0021042"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:71952",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:65329",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0031929",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +73,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Nf1- and p53-deficient mouse K4622 glioma cells, NVP-BEZ235 reduces cell growth by approximately 90% (P < 0.0001), similar to combined LY294002 and rapamycin treatment.",
@@ -34,5 +91,7 @@
   "cell_type": "glioma cell",
   "genotype": "Nf1-/-; p53-/-",
   "assay": "[3H]-thymidine incorporation",
-  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Fig. 6B legend and Results Section 5 para 2 (0.5, 1, and 2.5 uM tested in Fig. 6)."
+  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Fig. 6B legend and Results Section 5 para 2 (0.5, 1, and 2.5 uM tested in Fig. 6). | Grounded by Otto (2026-12-18): CHEBI:71952 (dactolisib / NVP-BEZ235, Drug) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MONDO:0021042 (glioma, Disease) -- reduces proliferation of Nf1-/-; p53-/- mouse K4622 glioma cells by ~90% (P < 0.0001), comparable to combined LY294002 and rapamycin (matching C12715 precedent). Entities: CHEBI:71952 (HAS_SUBJECT), MONDO:0021042 (HAS_OBJECT), CHEBI:65329 (LY-294002), CHEBI:9168 (sirolimus / rapamycin), GO:0043491 (PI3K/PKB signal transduction), GO:0031929 (TOR signaling), GO:0008283 (cell population proliferation), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53). Context: organism_id=NCBITaxon:10090, cell_line_id/cell_type_id/genotype_id left null, assay_id=OBI:0000669 (tritiated thymidine incorporation assay), ECO:0000178 verified. RTX-KG2c: 0 edges for CHEBI:71952 -> MONDO:0021042 (CHEBI:71952 -> NCBIGene:2475 MTOR and NCBIGene:5290 PIK3CA each have 2 biolink:affects edges; PMID:21216928 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ChEBI 258, MONDO 2026-12-01, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:2656248 Tg(GFAP-cre)8Gtm) via scripts/identifier_lookups.py (rest.hgnc.org timed out); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-18).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000669"
 }

@@ -11,7 +11,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038202",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038203",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:2176057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "AnimalModel",
+      "identifier": "MGI:2656248",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Nf1GFAPCKO (Nf1flox/flox; GFAP-Cre) mouse brains, 5 mg/kg/day rapamycin induces a 4-fold increase in AKT Ser473 phosphorylation, whereas 2 and 20 mg/kg/day rapamycin do not increase AKT Ser473 phosphorylation.",
@@ -33,5 +74,9 @@
   "tissue": "brain",
   "genotype": "Nf1flox/flox; GFAP-Cre (Nf1GFAPCKO)",
   "assay": "Western blotting",
-  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results Section 4 ('The inability of 5mg/kg/day rapamycin to strongly inhibit glial proliferation in vivo reflects AKT hyperactivation') para 1 and Fig. 4A legend (P = 0.01 at 5 mg/kg/day). Biphasic dose-response extending TORC1 feedback activation of AKT-Ser473 reported in human ST88-14 MPNST cells (PMID:20124472, C4054)."
+  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results Section 4 ('The inability of 5mg/kg/day rapamycin to strongly inhibit glial proliferation in vivo reflects AKT hyperactivation') para 1 and Fig. 4A legend (P = 0.01 at 5 mg/kg/day). Biphasic dose-response extending TORC1 feedback activation of AKT-Ser473 reported in human ST88-14 MPNST cells (PMID:20124472, C4054). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- biphasic dose-specific AKT Ser473 activation at 5 mg/kg/day rapamycin [4-fold] but not 2 or 20 mg/kg/day in Nf1GFAPCKO mouse brain; ACTIVATES domain in edge_constraints.yaml v2.2 is Protein only, not Drug, matching C4054 precedent; pan-phospho-AKT Ser473 antibody does not isolate Akt1/2/3 so GO:0043491 PI3K/AKT signal transduction is used). Entities (HAS_OBJECT): CHEBI:9168 (sirolimus / rapamycin), GO:0043491 (PI3K/PKB signal transduction), GO:0038202 (TORC1 signaling), GO:0038203 (TORC2 signaling), NCBIGene:18015 (mouse Nf1), MGI:2176057, MGI:2656248. Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0000955 (brain), genotype_id=MGI:2176057, assay_id=OBI:0000854 (western blot assay), ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:9168 -> GO:0043491; CHEBI:9168 -> NCBIGene:207 (human AKT1) has 2 edges (PMID:21216928 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ChEBI 258, MONDO 2026-12-01, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:2656248 Tg(GFAP-cre)8Gtm) via scripts/identifier_lookups.py (rest.hgnc.org timed out); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-18).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000955",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0000854"
 }

@@ -11,7 +11,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16449",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9QXX0",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Primary Nf1-/- mouse astrocytes exhibit a 2-fold increase in Jagged-1 protein expression compared with wild-type mouse astrocytes.",
@@ -33,5 +59,8 @@
   "cell_type": "astrocyte",
   "genotype": "Nf1-/- vs wild-type",
   "assay": "Western blotting",
-  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results Section 2 para 2 (Supplementary Fig. S2A). Split from the in vivo Nf1GFAPCKO 2 mg/kg/day rapamycin observation (Supplementary Fig. S2B) per DESIGN.md A5 (one context per claim). Compare with later study PMID:26272820 (C10959), where rapamycin did not affect Jagged1 expression in Nf1-/- TVZ neural stem cells."
+  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results Section 2 para 2 (Supplementary Fig. S2A). Split from the in vivo Nf1GFAPCKO 2 mg/kg/day rapamycin observation (Supplementary Fig. S2B) per DESIGN.md A5 (one context per claim). Compare with later study PMID:26272820 (C10959), where rapamycin did not affect Jagged1 expression in Nf1-/- TVZ neural stem cells. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- quantitative 2-fold increase in Jagged-1 protein abundance in primary Nf1-/- vs wild-type mouse astrocytes; INHIBITS carries object_aspect_qualifier=activity rather than abundance per C10850). Entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1), UniProtKB:Q04690 (mouse neurofibromin), NCBIGene:16449 (mouse Jag1), UniProtKB:Q9QXX0 (mouse Jagged-1). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000127 (astrocyte), genotype_id left null (specific Nf1-/- primary astrocyte allele not stated in PMC3857701 Methods), assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> NCBIGene:16449 or NCBIGene:4763 -> NCBIGene:182 (human NF1 -> JAG1). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ChEBI 258, MONDO 2026-12-01, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:2656248 Tg(GFAP-cre)8Gtm) via scripts/identifier_lookups.py (rest.hgnc.org timed out); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-18).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000127",
+  "assay_id": "OBI:0000854"
 }

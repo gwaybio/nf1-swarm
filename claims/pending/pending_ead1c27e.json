@@ -11,7 +11,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:71952",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038203",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Nf1- and p53-deficient mouse K4622 glioma cells, NVP-BEZ235 inhibits AKT phosphorylation at Ser473 but does not inhibit AKT phosphorylation at Thr308.",
@@ -34,5 +70,7 @@
   "cell_type": "glioma cell",
   "genotype": "Nf1-/-; p53-/-",
   "assay": "Western blotting",
-  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results Section 5 para 2. Verbatim 'NVPBEZ235' without hyphen preserved in source_quote."
+  "notes": "Full text from PMC3857701 XML (Mol Cancer Ther 2011 Feb;10(2):279-291; epub 2011-01-07; PMID:21216928; DOI:10.1158/1535-7163.MCT-10-0654; source_date uses epub date per DESIGN.md A3 because print date lacks day). PubMed XML erratum check on 2026-12-17: 0 CommentsCorrections, no ErratumIn. Results Section 5 para 2. Verbatim 'NVPBEZ235' without hyphen preserved in source_quote. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- phosphosite-selective contrast: dactolisib [NVP-BEZ235] inhibits AKT Ser473 phosphorylation but not AKT Thr308 phosphorylation in K4622 glioma cells; pan-AKT antibodies do not resolve Akt1/2/3 so GO:0043491 is used). Entities (HAS_OBJECT): CHEBI:71952 (dactolisib / NVP-BEZ235), GO:0043491 (PI3K/PKB signal transduction), GO:0038203 (TORC2 signaling), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), MONDO:0021042 (glioma). Context: organism_id=NCBITaxon:10090, cell_line_id/cell_type_id/genotype_id left null, assay_id=OBI:0000854 (western blot assay), ECO:0000178 verified. RTX-KG2c: 0 edges for CHEBI:71952 -> GO:0043491 or NCBIGene:207 (human AKT1). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, ChEBI 258, MONDO 2026-12-01, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Cellosaurus API; Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, MGI:2656248 Tg(GFAP-cre)8Gtm) via scripts/identifier_lookups.py (rest.hgnc.org timed out); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-18).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000854"
 }
