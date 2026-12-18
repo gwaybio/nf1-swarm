@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:11629",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O70200",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008918",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "claim_text": "Optic nerves of 3-month-old female Nf1flox/mut;GFAP-Cre (Nf1-OPG) mice harbor significantly more Iba1-positive microglia than male Nf1-OPG optic nerves (12.96 +/- 5.06% vs. 5.8 +/- 2.11%; n = 10 mice/group, P < 0.001).",
@@ -33,5 +69,9 @@
   "tissue": "optic nerve",
   "genotype": "Nf1flox/mut;GFAP-Cre",
   "assay": "Iba1 immunohistochemistry",
-  "notes": "Full text read from PMC5206494 XML and Figs 1-4 JPGs (J Exp Med 2017 Jan;214(1):17-25; epub 2016-12-06; source_date uses epub date per DESIGN.md A3 because print PubDate has no day). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:27923908. C57BL/6 mice analyzed at 3 months of age across independently generated cohorts. Results section 3 and Fig. 3A (Mann-Whitney test, P < 0.001; replicated in second independent experiment, n = 5/group). Note: Results text reports '2.8-fold more' (Abstract: 'threefold more'), whereas Fig. 3A raw means are 12.96% vs 5.8% (~2.23-fold). Paper also notes as unpublished data that Ccl5 expression did not differ between male and female Nf1-OPG mice."
+  "notes": "Full text read from PMC5206494 XML and Figs 1-4 JPGs (J Exp Med 2017 Jan;214(1):17-25; epub 2016-12-06; source_date uses epub date per DESIGN.md A3 because print PubDate has no day). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn on PMID:27923908. C57BL/6 mice analyzed at 3 months of age across independently generated cohorts. Results section 3 and Fig. 3A (Mann-Whitney test, P < 0.001; replicated in second independent experiment, n = 5/group). Note: Results text reports '2.8-fold more' (Abstract: 'threefold more'), whereas Fig. 3A raw means are 12.96% vs 5.8% (~2.23-fold). Paper also notes as unpublished data that Ccl5 expression did not differ between male and female Nf1-OPG mice. | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null, DESIGN.md A7 — quantitative sex comparison showing female Nf1-OPG optic nerves harbor more Iba1+ microglia than male Nf1-OPG optic nerves [12.96% vs 5.8%]; mirrors C1622). Entities: NCBIGene:18015 (mouse Nf1), NCBIGene:11629 (mouse Aif1 / Iba1), UniProtKB:O70200 (AIF1_MOUSE), MONDO:0016167, MONDO:0018975, MP:0008918 (microgliosis). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000129 (microglial cell), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve), genotype_id=null (compound Nf1flox/mut;GFAP-Cre), assay_id=OBI:0001986 (immunohistochemistry), ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0008918. Sources (2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, ChEBI 258, UBERON & ECO); NCBI Gene & Taxonomy E-utilities; UniProtKB Swiss-Prot; Alliance of Genome Resources (MGI:1857444); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query; rest.hgnc.org timed out, all claims are Mus musculus).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000129",
+  "tissue_id": "UBERON:0000941",
+  "assay_id": "OBI:0001986"
 }
