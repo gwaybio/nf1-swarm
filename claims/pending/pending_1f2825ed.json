@@ -15,7 +15,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5236144",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016757",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -27,6 +58,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +70,8 @@
   "organism": "human",
   "tissue": "peripheral nerve",
   "assay": "histopathologic review and chi-square / Fisher exact test",
-  "notes": "Full text read from PMC5045773 (NIHMS797641) XML and PubMed XML (PMID:27035165, J Neurosurg 2017 Jan;126(1):319-329; epub 2016-04-01; source_date='2016-04-01' and source_year=2016 per DESIGN.md A3 since print PubDate '2017 Jan' lacks a day). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Note: PMC5045773 XML includes two unreferenced trailing tables (T8/T9, H3K27me3 cohort) unrelated to this study, which were excluded. Table 1 columns: Overall | Sporadic | NF1-associated | RT-associated | P Value^a (3-group) (P Value^b, sporadic vs NF1-associated)."
+  "notes": "Full text read from PMC5045773 (NIHMS797641) XML and PubMed XML (PMID:27035165, J Neurosurg 2017 Jan;126(1):319-329; epub 2016-04-01; source_date='2016-04-01' and source_year=2016 per DESIGN.md A3 since print PubDate '2017 Jan' lacks a day). PubMed XML erratum check (2026-12-18): 0 CommentsCorrections, no ErratumIn. Note: PMC5045773 XML includes two unreferenced trailing tables (T8/T9, H3K27me3 cohort) unrelated to this study, which were excluded. Table 1 columns: Overall | Sporadic | NF1-associated | RT-associated | P Value^a (3-group) (P Value^b, sporadic vs NF1-associated). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7) -- comparative histologic subtype frequencies (epithelioid MPNST 1.4% NF1 vs 14.8% sporadic; malignant triton tumor 4.1% vs 3.5%); multi-subtype frequency comparison stays claim-only. Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor, Disease), MONDO:0018975 (neurofibromatosis type 1, Disease), UMLS:C5236144 (Sporadic Malignant Peripheral Nerve Sheath Tumor, Disease), MONDO:0004540 (epithelioid malignant peripheral nerve sheath tumor, Disease), MONDO:0016757 (malignant triton tumor, Disease), HP:0100697 (Malignant peripheral nerve sheath tumor, Phenotype). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve; exact synonym peripheral nerve), assay_id=OBI:0002564 (histopathology assay (paired with chi-square/Fisher tests)), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB (reading message.knowledge_graph, accessed 2026-12-18): MONDO:0018975 <-> MONDO:0017827 has 0 direct edges; OMIM:162200 <-> MONDO:0017827 has 10 edges (biolink:causes, biolink:coexists_with, biolink:correlated_with, biolink:manifestation_of, biolink:related_to; 18 unique PMIDs); OMIM:162200 <-> HP:0100697 (SRI clique MONDO:0002675) has 3 edges (19 unique PMIDs); NCBIGene:4763 <-> MONDO:0017827 (via subclass MONDO:0004540) has 11 edges (99 unique PMIDs, with NCBIGene:4763 biolink:gene_associated_with_condition MONDO:0004540 citing PMID:27035165 via infores:diseases/infores:rtx-kg2). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink Model v4.4.3; local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, EFO 3.96.0, NCIT 26.02d, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy & EBI OLS4 context/ECO verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (https://kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001021",
+  "assay_id": "OBI:0002564"
 }
