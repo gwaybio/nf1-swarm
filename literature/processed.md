@@ -1004,3 +1004,4 @@
 | Frattini et al. (2013) Nat Genet | 23917401 | 1 | 2026-12-18 | pending_d42679e4 |
 | Cancer Genome Atlas Research Network (Brat et al., 2015) — N Engl J Med | 26061751 | 2 | 2026-12-18 | 3531eae5, eb662d20 |
 | Antoszczyk et al. (2014) Neuro Oncol | 24470552 | 14 | 2026-12-18 | 675b12bc, 3316b71d, a7266dd3, 62706f77, a1a55dd4, 43d0722e, 9fe0ff76, b32866c3, 49e01d35, 9ee8cb8d, a54f9adc, a272a958, 9fa9c62a, 0fc37c8e |
+| Garnett MJ, Edelman EJ, Heidorn SJ et al. (2012) Nature — pan-cancer GDSC cell-line drug screen; out of scope, 0 NF1 claims | 22460902 | 0 | 2026-12-18 | 0 claims |
