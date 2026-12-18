@@ -1024,3 +1024,4 @@
 | Slomiany et al. (2009) Cancer Res | 19470767 | 13 | 2026-12-18 | 4bbe8dc4, f2d5e83f, e5778c3a, 258ee8c9, dfe5cd41, 802b015d, 3993bed0, 7cb245dc, d338a58d, 4ce73d69, b1a39b12, 00632d16, 88149c14 |
 | Turk et al. 2011 (J Vis Exp) | 21460792 | 7 | 2026-12-18 | pending_b94c9a34, pending_046ac639, pending_52620020, pending_299820c9, pending_cab9ab85, pending_ad8c01d4, pending_b9262279 |
 | Komdeur et al. (2003) Eur J Cancer 39(7):909-916 | 12706359 | 6 | 2026-12-18 | 1e85a547, 14731ff6, d24ca3f9, dcc91566, a6cd6dc6, d419c6d2 |
+| Kobayashi et al. (2006) Mod Pathol | 16554732 | 7 | 2026-12-18 | pending_4e791aee, pending_b230c0d6, pending_c0d4f795, pending_66786b3c, pending_9acb6d26, pending_86a2ecab, pending_d615bd26 |
