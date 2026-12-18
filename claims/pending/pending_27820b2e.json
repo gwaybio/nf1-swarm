@@ -13,9 +13,26 @@
   "source_date": "2014-10-23",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "imatinib",
+    "subject_id": "CHEBI:45783",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +55,8 @@
   "tissue": "sciatic nerve",
   "genotype": "nu/nu Balb/c",
   "assay": "high-resolution 3D ultrasound imaging of orthotopic sciatic nerve xenograft",
-  "notes": "Full text read from PMC4207688 JATS XML and PMC HTML (PLoS One 2014 Oct 23;9(10):e107760; PMID:25340526; DOI:10.1371/journal.pone.0107760). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. source_date 2014-10-23 uses PubMed electronic publication date per DESIGN.md A3 (print PubDate '2014' lacks month/day; PaperFetcher pubdate was None). Results ('Nilotinib suppressed PNF-xenografts more potently than imatinib') para 2 and Fig. 4A, C, D. Baseline graft volumes were comparable (5.2 ± 3.4 mm3 imatinib vs 6.0 ± 3.7 mm3 control). Note: Results para 2 reports pairwise P<0.05 only for nilotinib vs untreated and nilotinib vs imatinib; Fig. 4D caption states 'Group-means (D) differed significantly among the three groups (P<0.05)' and Discussion para 2 states 'we could detect significantly more grafts size reduction in the drug-treated mice than in the untreated control mice.' Preclinical xenograft animal model -> strength 3."
+  "notes": "Full text read from PMC4207688 JATS XML and PMC HTML (PLoS One 2014 Oct 23;9(10):e107760; PMID:25340526; DOI:10.1371/journal.pone.0107760). PubMed XML erratum check (2026-12-17): 0 CommentsCorrections, no ErratumIn. source_date 2014-10-23 uses PubMed electronic publication date per DESIGN.md A3 (print PubDate '2014' lacks month/day; PaperFetcher pubdate was None). Results ('Nilotinib suppressed PNF-xenografts more potently than imatinib') para 2 and Fig. 4A, C, D. Baseline graft volumes were comparable (5.2 ± 3.4 mm3 imatinib vs 6.0 ± 3.7 mm3 control). Note: Results para 2 reports pairwise P<0.05 only for nilotinib vs untreated and nilotinib vs imatinib; Fig. 4D caption states 'Group-means (D) differed significantly among the three groups (P<0.05)' and Discussion para 2 states 'we could detect significantly more grafts size reduction in the drug-treated mice than in the untreated control mice.' Preclinical xenograft animal model -> strength 3. | Grounded by Otto (2026-12-17): CHEBI:45783 (Imatinib) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MONDO:0003304 (plexiform neurofibroma) -- daily oral imatinib (100 mg/kg/day, 4 weeks, n=7) reduces orthotopic human PNF sciatic nerve xenograft size by 47+/-15% vs 33+/-8% spontaneous reduction in untreated controls (n=8; note for Archie/Rey: Results para 2 does not print a standalone pairwise P-value for imatinib vs untreated; Fig 4D reports 3-group ANOVA P<0.05 and Discussion para 2 states drug-treated mice showed significantly greater graft reduction than untreated controls). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001322 (sciatic nerve), genotype_id=MGI:1856108 (Foxn1<nu>, athymic nu/nu on BALB/c background), assay_id null (no OBI imaging assay term for 3D ultrasound), ECO:0000179 verified. RTX-KG2c check: CHEBI:31690 (imatinib methanesulfonate) -> MONDO:0003304 has 1 biolink:treats_or_applied_or_studied_to_treat edge (n_sources=2 [infores:semmeddb, infores:rtx-kg2], 4 PMIDs incl. PMID:25340526). Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, UBERON, OBI 2026-11-03, ChEBI v258, NCBITaxon 2026-11-09, ECO); NCBI Taxonomy E-utilities & Alliance of Genome Resources (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI 1.5).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001322",
+  "genotype_id": "MGI:1856108"
 }
