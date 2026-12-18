@@ -8,9 +8,26 @@
   "source_date": "2015-10-13",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased hematopoietic precursor cell number",
+    "object_id": "MP:0014400"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0014400",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -38,5 +60,8 @@
     "reference_sequence": "not stated"
   },
   "assay": "methylcellulose colony-forming assay (Methocult M3434)",
-  "notes": "Full text from PMC4714971 XML (Elife 2015 Oct 13;4:e07780; PMID:26460546; DOI:10.7554/eLife.07780). PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results para 14 and Fig. 8G (Nf1+/+ n=21, Nf1GRD/+ n=22, Nf1GRD/GRD n=8; *p<=0.05, ***p<=0.001, one-way ANOVA with Bonferroni multiple comparison test)."
+  "notes": "Full text from PMC4714971 XML (Elife 2015 Oct 13;4:e07780; PMID:26460546; DOI:10.7554/eLife.07780). PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results para 14 and Fig. 8G (Nf1+/+ n=21, Nf1GRD/+ n=22, Nf1GRD/GRD n=8; *p<=0.05, ***p<=0.001, one-way ANOVA with Bonferroni multiple comparison test). | Grounded by Otto (2026-12-17): NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MP:0014400 (increased hematopoietic precursor cell number; flushed E11.5 Nf1GRD/GRD [R1276P] ventricles contain significantly more functional EMPs than WT/het, with a trend toward fewer progenitors than Nf1-/-). Variant normalization: scripts/variant_normalizer.py exited 1 (refused 'R1276P': reference_sequence is 'not stated'). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0002082 (cardiac ventricle), cell_type_id null (no exact CL term for embryonic erythroid and myeloid progenitor; CL:0008001 is broader superclass), genotype_id=MGI:5634367 (Nf1<tm1Joe>), assay_id null (no exact OBI term for methylcellulose colony-forming assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0014400. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, MONDO 2026-12-01, HP 2026-12-09, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources (MGI:5634367 Nf1<tm1Joe>, MGI:1857444 Nf1<tm1Fcr>, MGI:1857478 Nf1<tm1Tyj>, MGI:2176057 Nf1<tm1Par>); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002082",
+  "genotype_id": "MGI:5634367"
 }

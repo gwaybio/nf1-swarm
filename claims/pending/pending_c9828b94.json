@@ -8,9 +8,26 @@
   "source_date": "2015-10-13",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "adrenal medulla hyperplasia",
+    "object_id": "MP:0008301"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008301",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -38,5 +60,8 @@
     "reference_sequence": "not stated"
   },
   "assay": "histology (H and E staining)",
-  "notes": "Full text from PMC4714971 XML (Elife 2015 Oct 13;4:e07780; PMID:26460546; DOI:10.7554/eLife.07780). PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results para 13 and Fig. 7A (P0 Wnt1-Cre; Nf1GRD/flox vs E16.5 Wnt1-Cre; Nf1flox/flox; note authors cite review Gitler and Epstein 2003 PMID:12695655 alongside primary Gitler et al. 2003 PMID:12469121)."
+  "notes": "Full text from PMC4714971 XML (Elife 2015 Oct 13;4:e07780; PMID:26460546; DOI:10.7554/eLife.07780). PubMed XML erratum check (2026-12-17): no ErratumIn / 0 CommentsCorrections. Results para 13 and Fig. 7A (P0 Wnt1-Cre; Nf1GRD/flox vs E16.5 Wnt1-Cre; Nf1flox/flox; note authors cite review Gitler and Epstein 2003 PMID:12695655 alongside primary Gitler et al. 2003 PMID:12469121). | Grounded by Otto (2026-12-17): NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MP:0008301 (adrenal medulla hyperplasia) in Wnt1-Cre; Nf1GRD/flox mice. Variant normalization: scripts/variant_normalizer.py exited 1 (refused 'R1276P': reference_sequence is 'not stated'). Context: organism_id=NCBITaxon:10090, cell_type_id null (no exact CL term for generic 'neural crest-derived cell'; closest CL:0011012), tissue_id=UBERON:0001236 (adrenal medulla), genotype_id null (compound Wnt1-Cre; Nf1GRD/flox carrying MGI:5634367 + MGI:2176057), assay_id=OBI:0600020 (histological assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0008301. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, MONDO 2026-12-01, HP 2026-12-09, NCBITaxon 2026-11-09, UBERON & ECO loaded 2026-12-16); NCBI Gene & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Alliance of Genome Resources (MGI:5634367 Nf1<tm1Joe>, MGI:1857444 Nf1<tm1Fcr>, MGI:1857478 Nf1<tm1Tyj>, MGI:2176057 Nf1<tm1Par>); scripts/identifier_lookups.py; scripts/variant_normalizer.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001236",
+  "assay_id": "OBI:0600020"
 }
