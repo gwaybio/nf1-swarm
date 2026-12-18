@@ -16,7 +16,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4851",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8289",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1496",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7428",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:55803",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005097",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +66,19 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "paired tumor-normal whole-genome sequencing (54x mean coverage) and RNA-sequencing",
-  "notes": "Full text read from PMC3466113 XML (NIHMS392594 author manuscript; Nature 2012 Sep 27;489(7417):519-525; PMID:22960745; DOI:10.1038/nature11404) and verified against Nature published HTML/PDF and Supplementary Data S3.1/S4.2. PubMed XML erratum check (verified 2026-12-17): one ErratumIn entry (Nature 2012 Nov 8;491(7423):288; Corrigendum DOI:10.1038/nature11666), checked directly and confirmed to correct only an author surname spelling (Rogers, Kristen -> Rodgers, Kristen); no scientific data or figures affected. Section Integrated analysis of the tumor suppressor locus for CDKN2A (WGS n=19 tumor/normal pairs, 54x mean coverage). Supplementary Data S3.1 identifies a 230,815-bp somatic deletion on chr17 in LUSC-60-2713 (chr17:29253645-29484442) joining ADAP2 intron (217 bp before exon 3) to NF1 intron (1 kb after exon 2; in-frame ADAP2-NF1). Supplementary Data S4.2 also lists RNA-seq fusion junctions GOSR1-NF1 (chr17:28811788-29701031) and NF1-SLC46A1 (chr17:29509683-26733015). Conservative strength 2 due to small WGS cohort (n=19)."
+  "notes": "Full text read from PMC3466113 XML (NIHMS392594 author manuscript; Nature 2012 Sep 27;489(7417):519-525; PMID:22960745; DOI:10.1038/nature11404) and verified against Nature published HTML/PDF and Supplementary Data S3.1/S4.2. PubMed XML erratum check (verified 2026-12-17): one ErratumIn entry (Nature 2012 Nov 8;491(7423):288; Corrigendum DOI:10.1038/nature11666), checked directly and confirmed to correct only an author surname spelling (Rogers, Kristen -> Rodgers, Kristen); no scientific data or figures affected. Section Integrated analysis of the tumor suppressor locus for CDKN2A (WGS n=19 tumor/normal pairs, 54x mean coverage). Supplementary Data S3.1 identifies a 230,815-bp somatic deletion on chr17 in LUSC-60-2713 (chr17:29253645-29484442) joining ADAP2 intron (217 bp before exon 3) to NF1 intron (1 kb after exon 2; in-frame ADAP2-NF1). Supplementary Data S4.2 also lists RNA-seq fusion junctions GOSR1-NF1 (chr17:28811788-29701031) and NF1-SLC46A1 (chr17:29509683-26733015). Conservative strength 2 due to small WGS cohort (n=19). | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 — multi-gene somatic inactivation via intra- or interchromosomal genomic rearrangement across 6 tumor suppressor genes [NF1, PTEN, NOTCH1, ARID1A, CTNNA2, VHL] in 8 cases plus chimeric ADAP2-NF1 chr17 deletion breakpoint; no Biolink predicate in edge_constraints.yaml v2.2 encodes multi-gene chromosomal rearrangements or fusion/deletion breakpoints). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, HGNC:7765), NCBIGene:5728 (PTEN, HGNC:9588), NCBIGene:4851 (NOTCH1, HGNC:7881), NCBIGene:8289 (ARID1A, HGNC:11110), NCBIGene:1496 (CTNNA2, HGNC:2510), NCBIGene:7428 (VHL, HGNC:12687), NCBIGene:55803 (ADAP2, HGNC:16487), MONDO:0005097 (squamous cell lung carcinoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002048 (lung), assay_id omitted (composite paired WGS [OBI:0002117] + RNA-seq), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB check against MONDO:0005097: NCBIGene:4763 (2 edges), NCBIGene:5728 (4 edges), NCBIGene:4851 (2 edges), NCBIGene:8289 (1 edge), NCBIGene:1496 (0 edges), NCBIGene:7428 (0 edges), NCBIGene:55803 (0 edges); PMID:22960745 not cited on any edge. Sources (accessed 2026-12-17): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, OBI 2026-11-03, UBERON release 2026-11-05, ECO release 2026-12-15); NCBI Gene & Taxonomy (via E-utilities & scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query); rest.hgnc.org timed out (HGNC IDs cross-verified via SRI Node Normalizer)."
 }
