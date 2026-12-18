@@ -9,7 +9,33 @@
   "source_date": "2015-06-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003006",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Fifteen out of 23 relapse samples contained somatic mutations that meet these criteria. In addition, three relapse samples showed structural alterations involving these RAS-MAPK pathway genes, so aberrations in this pathway were detected in 18/23 relapse samples (78%) and all were consistent with pathway activation (Table 2).",
-  "notes": "Full text read from PMC4775079 XML (Nat Genet 2015 Aug;47(8):864-871; epub 2015-06-29 used for source_date per DESIGN.md A3 because print PubDate has no day; PMID:26121087; DOI:10.1038/ng.3333) and Figures 1-3 JPEGs from PMC4775079. PubMed XML erratum check (verified 2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('Enrichment of mutations predicted to activate the RAS-MAPK signalling pathway', para 1) and Table 2. 18/23 relapse tumors had pathway-activating events across ALK (10), NF1 (2: US_PASGAP and NL_N571), PTPN11 (1), FGFR1 (1), BRAF (1), NRAS (1), HRAS (1), and KRAS (1); 11 were detected in matched primary tumors by WGS and 7 were relapse-specific by WGS (only ALK in N607 and ALK rearrangement in N790 were detected at low frequency in primary tumors by ultra-deep sequencing/PCR)."
+  "notes": "Full text read from PMC4775079 XML (Nat Genet 2015 Aug;47(8):864-871; epub 2015-06-29 used for source_date per DESIGN.md A3 because print PubDate has no day; PMID:26121087; DOI:10.1038/ng.3333) and Figures 1-3 JPEGs from PMC4775079. PubMed XML erratum check (verified 2026-12-18): 0 CommentsCorrections, no ErratumIn. Results ('Enrichment of mutations predicted to activate the RAS-MAPK signalling pathway', para 1) and Table 2. 18/23 relapse tumors had pathway-activating events across ALK (10), NF1 (2: US_PASGAP and NL_N571), PTPN11 (1), FGFR1 (1), BRAF (1), NRAS (1), HRAS (1), and KRAS (1); 11 were detected in matched primary tumors by WGS and 7 were relapse-specific by WGS (only ALK in N607 and ALK rearrangement in N790 were detected at low frequency in primary tumors by ultra-deep sequencing/PCR). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- cohort prevalence [18/23, 78%] of somatic point mutations [15] or structural alterations [3] predicted to activate RAS-MAPK signaling in relapsed human neuroblastomas; no Biolink predicate models multi-gene pathway alteration frequency). Entities (HAS_OBJECT): GO:0007265 (Ras protein signal transduction), GO:0000165 (MAPK cascade), REACT:R-HSA-5673001 (RAF/MAP kinase cascade (Homo sapiens)), MONDO:0005072 (neuroblastoma), HP:0003006 (Neuroblastoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity in MONDO:0005072), assay_id=OBI:0002117 (whole genome sequencing assay), ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2c check: multi-gene pathway cohort prevalence is not a single edge; constituent genes -> MONDO:0005072 edges do not cite PMID:26121087. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI v1.5.0; local bmt v1.5.0 Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1, evidence_rubric.yaml v2.0); EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, GO 2026-07-26, OBI 2026-11-03, CL 2026-11-13, ChEBI 258, NCBITaxon 2026-11-09, UBERON & ECO); HGNC REST API (lastModified 2026-12-15T13:20:55.912Z); Cellosaurus API v57.0 (2026-10-22); Reactome ContentService (db v98); NCBI Taxonomy, Alliance of Genome Resources (MGI), Cellosaurus & EBI OLS4 verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": null,
+  "assay_id": "OBI:0002117"
 }
