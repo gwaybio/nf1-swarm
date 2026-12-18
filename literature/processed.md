@@ -1031,3 +1031,4 @@
 | Rutledge et al. (2013) Clin Cancer Res | 23864165 | 5 | 2026-12-18 | 8aa540c7, 78791cc5, 69a0c6fb, 933f3292, c5154bbc |
 | Hennig et al. (2016) Cell Commun Signal | 26861207 | 12 | 2026-12-18 | 2fac0261, a4ac2410, b93919ca, 8832cecd, de50ba9c, bb0e2739, 4860684d, a83509f0, 81c1d967, ec4d059d, 8725ce44, bd55d00d |
 | Detjen et al. (2007) — Twin Res Hum Genet | 17564507 | 5 | 2026-12-18 | 833dc495, 91cc9bbe, 096b9b1e, 5859b193, 08f74e1c |
+| Akesson et al. (1983) | 6424376 | 5 | 2026-12-18 | pending_43014cf0, pending_c151795f, pending_e2d71daa, pending_aa883150, pending_e8543d2a |
