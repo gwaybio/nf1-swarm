@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2194",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P49327",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,9 +43,15 @@
       "event": "extracted",
       "date": "2026-12-17",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-17",
+      "agent": "otto"
     }
   ],
   "organism": "human",
   "assay": "lentiviral shRNA knockdown and MTS cell viability assay",
-  "notes": "Full text parsed from PMC4633928 HTML (Neuro Oncol 2015 Dec;17(12):1599-1608; epub 2015-06-26; PMID:26116612; DOI:10.1093/neuonc/nov076; NCBI PMC XML is publisher-restricted and Europe PMC fullTextXML returned HTTP 500) plus PMC figure JPEGs. PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results section 4 and Fig. 4C–F (two validated TRC shRNAs; day 3 FASN mRNA -3.8-fold vs shNT, day 4 FASN protein reduced). The specific MPNST cell line used in Fig. 4C–G was not stated in text or figure legend, so cell_line is left unset."
+  "notes": "Full text parsed from PMC4633928 HTML (Neuro Oncol 2015 Dec;17(12):1599-1608; epub 2015-06-26; PMID:26116612; DOI:10.1093/neuonc/nov076; NCBI PMC XML is publisher-restricted and Europe PMC fullTextXML returned HTTP 500) plus PMC figure JPEGs. PubMed XML erratum check (2026-12-17): 0 CommentsCorrections / no ErratumIn. Results section 4 and Fig. 4C–F (two validated TRC shRNAs; day 3 FASN mRNA -3.8-fold vs shNT, day 4 FASN protein reduced). The specific MPNST cell line used in Fig. 4C–G was not stated in text or figure legend, so cell_line is left unset. | Grounded by Otto (2026-12-17): claim-only (semantic_triple: null per DESIGN.md A7 and C9694/C9984 precedent -- lentiviral shFASN knockdown confirmation + reduction of MPNST cell viability and MTS metabolic activity). Entities (HAS_OBJECT): NCBIGene:2194 (FASN, HGNC:3594), UniProtKB:P49327 (FASN protein), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:9606, assay_id=null (composite lentiviral shRNA knockdown + MTS cell viability assay), ECO:0000178 verified. RTX-KG2c check: NCBIGene:2194 -> MONDO:0017827 has 0 edges. Sources (accessed 2026-12-17): SRI Name Resolver & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: ChEBI v258, GO 2026-07-26, MONDO 2026-12-01, HP 2026-12-09, MP 2026-12-03, CL 2026-11-13, OBI 2026-11-03, UBERON & ECO loaded 2026-12-16); HGNC REST API; UniProtKB; Cellosaurus API; NCBI Taxonomy E-utilities (verified via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }
