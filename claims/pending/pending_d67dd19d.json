@@ -8,9 +8,46 @@
   "source_date": "2013-01-13",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nrg1 (Rattus norvegicus transgene)",
+    "subject_id": "NCBIGene:112400",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:112400",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P43322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17528",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002030",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001914",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "pending_id": "d67dd19d",
@@ -34,5 +76,7 @@
   "genotype": "P0-GGFβ3 (C57BL/6J×SJL/J)",
   "construct": "P0-GGFβ3 transgene",
   "assay": "complete necropsy and WHO histopathological grading",
-  "notes": "Full text read from PMC3586689 HTML (Am J Pathol 2013 Mar;182(3):646-667; electronic pubdate 2013-01-13; NCBI PMC XML restricted by publisher). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn on PMID:23321323. source_date='2013-01-13' uses PubMed electronic publication date per DESIGN.md A3 (print PubDate '2013 Mar' lacks day). Results para 3 & Fig. 2. Exact fraction 31/44 = 70.45% (Abstract rounds to 70%, Results writes 71%)."
+  "notes": "Full text read from PMC3586689 HTML (Am J Pathol 2013 Mar;182(3):646-667; electronic pubdate 2013-01-13; NCBI PMC XML restricted by publisher). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn on PMID:23321323. source_date='2013-01-13' uses PubMed electronic publication date per DESIGN.md A3 (print PubDate '2013 Mar' lacks day). Results para 3 & Fig. 2. Exact fraction 31/44 = 70.45% (Abstract rounds to 70%, Results writes 71%). | Grounded by Otto (2026-12-18): NCBIGene:112400 (rat Nrg1 / GGFbeta3 transgene; Gene) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition, edge_constraints.yaml v2.2; Gene -> Disease] MONDO:0017827 (malignant peripheral nerve sheath tumor; Disease) -- 31/44 (reported 71%) necropsied outbred P0-GGFbeta3 mice develop MPNSTs. Additional HAS_OBJECT: UniProtKB:P43322 (NRG1_RAT), NCBIGene:17528 (mouse Mpz promoter), MP:0002030 (increased neurofibrosarcoma incidence), MP:0001914 (hemorrhage). RTX-KG2c: 0 edges for NCBIGene:112400 -> MONDO:0017827 or NCBIGene:3084 -> MONDO:0017827 (PMID:23321323 not cited). Context: organism_id=NCBITaxon:10090; tissue_id=UBERON:0001021; genotype_id left null (paper cites Huijbregts et al. 2003 [PMID:12917360] without naming founder/line; MGI:3514148 Tg(Mpz-Nrg1)33Slca was the established breeding colony in PMID:12917360 whereas MGI/Alliance indexes PMID:23321323 on MGI:3514151 Tg(Mpz-Nrg1)34Slca); assay_id=null (composite or no exact OBI term); ECO:0000179 verified. Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-16: CL 2026-11-13, UBERON, OBI 2026-11-03, ECO, MP 2026-12-03, MONDO 2026-12-01, GO 2026-07-26, ChEBI 258); NCBI Gene, Nuccore & Taxonomy E-utilities; UniProtKB REST API (Swiss-Prot); Reactome ContentService; Alliance of Genome Resources (MGI:3514148 Tg(Mpz-Nrg1)33Slca & MGI:3514151 Tg(Mpz-Nrg1)34Slca); scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001021"
 }
