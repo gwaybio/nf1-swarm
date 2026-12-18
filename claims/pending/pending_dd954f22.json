@@ -15,7 +15,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001892",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0010680",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001058",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033126",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-18",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-18",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +69,6 @@
   "organism": "human",
   "assay": "pre- and postoperative neurological examination",
   "source_quote": "Acute surgical complications were bleeding/hematoma (n = 5), delayed wound healing (n = 2), and necrosis (each n = 1).",
-  "notes": "Full text read from Unpaywall OA PDF (https://www.nature.com/articles/gim201330.pdf; Genet Med 2013 Sep;15(9):691-697; advance online publication 2013-04-18; PMID:23598713; DOI:10.1038/gim.2013.30; not in PMC). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. Retrospective single-center cohort of 52 NF1 patients (NIH Diagnostic Criteria; 26M/26F; Table 1 age median 25.3 yr, mean 26.5 yr, range 3.2-64.2 yr; Abstract states mean 25.4 yr and Body Results states median 25.4 yr) with 56 PNs resected at University Hospital Hamburg-Eppendorf (1999-2010) and followed by serial 1.5 T STIR MRI (mean 1.7 yr from surgery to first scan, range 0.1-8.3 yr; mean 2.6 yr between first and second scans, range 0.3-7.0 yr). | Results > Surgical history and complications. Internal discrepancy flagged for Archie: Table 1 lists complications in 6 tumors / 6 patients (10.7% of tumors, 11.5% of patients) totaling 8 events (Pt 2 delayed wound healing; Pt 5 wound necrosis and hematoma; Pt 22 delayed wound healing and bleeding; Pt 23 hematoma; Pt 48 hematoma; Pt 50 tumor 2 bleeding), whereas the Abstract states 'Sixteen percent of all cases experienced acute surgical complication'. Strength 2 (n=6 affected cases <= 10; internal count discrepancy flagged)."
+  "notes": "Full text read from Unpaywall OA PDF (https://www.nature.com/articles/gim201330.pdf; Genet Med 2013 Sep;15(9):691-697; advance online publication 2013-04-18; PMID:23598713; DOI:10.1038/gim.2013.30; not in PMC). PubMed XML erratum check on 2026-12-18: 0 CommentsCorrections / no ErratumIn. Retrospective single-center cohort of 52 NF1 patients (NIH Diagnostic Criteria; 26M/26F; Table 1 age median 25.3 yr, mean 26.5 yr, range 3.2-64.2 yr; Abstract states mean 25.4 yr and Body Results states median 25.4 yr) with 56 PNs resected at University Hospital Hamburg-Eppendorf (1999-2010) and followed by serial 1.5 T STIR MRI (mean 1.7 yr from surgery to first scan, range 0.1-8.3 yr; mean 2.6 yr between first and second scans, range 0.3-7.0 yr). | Results > Surgical history and complications. Internal discrepancy flagged for Archie: Table 1 lists complications in 6 tumors / 6 patients (10.7% of tumors, 11.5% of patients) totaling 8 events (Pt 2 delayed wound healing; Pt 5 wound necrosis and hematoma; Pt 22 delayed wound healing and bleeding; Pt 23 hematoma; Pt 48 hematoma; Pt 50 tumor 2 bleeding), whereas the Abstract states 'Sixteen percent of all cases experienced acute surgical complication'. Strength 2 (n=6 affected cases <= 10; internal count discrepancy flagged). | Grounded by Otto (2026-12-18): claim-only (semantic_triple: null per DESIGN.md A7 -- composite postoperative surgical complication counts (bleeding/hematoma n=5, delayed wound healing n=2, wound necrosis n=1); surgical resection is not a Drug (HAS_ADVERSE_EVENT requires Drug subject)). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma; xref HP:0009732), HP:0001892 (Abnormal bleeding), EFO:0010680 (hematoma; EFO Phenotype fallback, HPO lacks general surgical/wound hematoma), HP:0001058 (Poor wound healing), HP:0033126 (Cutaneous necrosis). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id omitted (no exact OBI term), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: 0 direct edges for MONDO:0018975 <-> MONDO:0003304 or MONDO:0018975/MONDO:0003304 <-> HP:0001892/EFO:0010680/HP:0001058/HP:0033126; NCBIGene:4763 -> HP:0001892 has 1 biolink:gene_associated_with_condition edge (PMID:23598713 not cited). Sources (accessed 2026-12-18): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (TRAPI 1.5.0); local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; EBI OLS4 (loaded 2026-12-16: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, EFO 3.96.0, NCIT 26.02d, ECO); NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, message.knowledge_graph).",
+  "organism_id": "NCBITaxon:9606"
 }
