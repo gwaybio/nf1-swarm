@@ -8,7 +8,18 @@
   "source_date": "2015-10-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011908",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "pending_id": "19343e7e",
@@ -30,11 +46,12 @@
   "knowledge_level": "observation",
   "source_quote": "One patient with a t(11;17) detected on diagnostic cytogenetics had additional evidence of disruption of the NF1 locus on fluorescent in-situ hybridization (data not shown), and was found to have a germline mutation in WES. The NF1 c.2041C>T allele had a fractional abundance of 33% in RNA transcriptome sequencing (15/45 reads).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "bone marrow or peripheral blood mononuclear cells",
   "assay": "whole exome sequencing, FISH, and RNA sequencing",
   "variant": {
     "text": "c.2041C>T",
     "reference_sequence": "not stated"
   },
-  "notes": "Single patient observation in the 29-patient WES discovery cohort; RNA-seq did not detect a chimeric fusion transcript, suggesting intergenic translocation breakpoints."
+  "notes": "Single patient observation in the 29-patient WES discovery cohort; RNA-seq did not detect a chimeric fusion transcript, suggesting intergenic translocation breakpoints. [Otto grounding 2026-12-19] Claim-only (semantic_triple: null): single-patient allele-specific RNA expression fraction (33%, 15/45 reads) of germline NF1 c.2041C>T alongside somatic t(11;17) translocation; no predicate in edge_constraints.yaml v2.2 captures allele-specific expression fraction, so RTX-KG2 edge check is N/A. Variant c.2041C>T not normalized by variant_normalizer.py because reference_sequence is 'not stated' in the paper (preserved unchanged per protocol). Grounded related_nodes (HAS_OBJECT): NCBIGene:4763 (NF1; HGNC:7765), MONDO:0011908 (juvenile myelomonocytic leukemia); organism_id: NCBITaxon:9606; tissue_id and assay_id left null (composite tissue and multi-modal assay). Verified via SRI Name Resolver + Node Normalizer v2.5.1, HGNC REST API, OLS4 (MONDO 2026-12-01, NCBITaxon 2026-11-09), and bmt Biolink v4.4.4."
 }
