@@ -1054,3 +1054,4 @@
 | Donarum EA et al. (2006) BMC Neurosci | 16524466 | 5 | 2026-12-19 | pending_4ea8d56d, pending_ab53bbf9, pending_b89937fe, pending_c0a8d8e6, pending_65498273 |
 | Viana AC, Liberatore Junior R, Goloni Bertollo EM (2004) Rev Assoc Med Bras 50(2):163-166 | 15286864 | 4 | 2026-12-19 | pending_b48d7eb5, pending_d7c4173a, pending_1402a065, pending_a200fcd9 |
 | Zemp et al. (2013) PLoS One | 23762429 | 12 | 2026-12-19 | 94bf30db, b32c18d8, 9f9b0b31, 5f2cac99, 14a51a8a, bff135c7, 603945b3, 98b9e733, 62d5511f, 74a47fa9, c597e9af, c7c17874 |
+| De Winter AE et al. (1999) Neuro Oncol | 11550319 | 2 | 2026-12-19 | 68a9e8af, e67283d5 |
