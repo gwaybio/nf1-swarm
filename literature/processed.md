@@ -1090,3 +1090,4 @@
 | Parrinello et al. 2008 (Genes Dev) | 19056885 | 4 | 2026-12-19 | 1a806932, 04a5a0d2, 8fbfdf1d, 2defeea0 |
 | Fisher MJ, Avery RA, Allen JC et al. (2013) — Neurology (REiNS) | 24249802 | 17 | 2026-12-19 | 1e956e33, be36be6a, 81d49dc2, e11f3733, 371bf87c, ed8884fa, 2fde2d90, 546f5f6b, fe71b360, b6a649ea, b5157fb9, 1485653e, 2a51ce25, f0aaf321, 7b730b82, d44faffa, 16f92f73 |
 | Ono et al. (2013) Hum Mol Genet | 23571107 | 14 | 2026-12-19 | pending_5e0efe41, pending_4d1dc87e, pending_eada6205, pending_b6a193cc, pending_c09a4ac9, pending_a84821d3, pending_e9250141, pending_a65fd668, pending_4f879322, pending_3ad076fb, pending_d12cbb46, pending_dc9c528e, pending_5a2418cd, pending_af465c80 |
+| Lee DY, Cho TJ, Lee HR et al. (2011) Clin Orthop Surg | 21909471 | 10 | 2026-12-19 | c34cdf4f, c445da7d, 56cd4c3d, c610a6be, 93c5ba73, c99a13c9, 44c75aea, d2ddc02b, 35cd3310, e1787bd1 |
