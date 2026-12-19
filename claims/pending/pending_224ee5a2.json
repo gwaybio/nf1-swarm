@@ -8,9 +8,32 @@
   "status": "pending",
   "source_tier": "primary",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased bone mineral density of humerus",
+    "object_id": "MP:0021184",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0021184",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0010124",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "pending_id": "224ee5a2",
@@ -32,5 +60,9 @@
   "tissue": "humerus cortical bone",
   "assay": "phantom-calibrated microCT, energy dispersive X-ray spectroscopy, and small-angle X-ray scattering",
   "source_quote": "Significant reduction of BMD was detected in Nf1Prx1 (ctrl = 1.299±0.020 g/cm3, Nf1Prx1 = 1.102±0.027 g/cm3) and Nf1Col1 mice (ctrl = 1.369±0.007 g/cm3, Nf1Col1 = 1.271±0.024 g/cm3) (Fig. 4C–D, Fig.S1A). Similarly to changes in Ot. lacuna size, the degree of BMD reduction was higher in the Nf1Prx1 mice than in the Nf1Col1 model. Low bone mineral content in Nf1Prx1 humerus was confirmed by energy dispersive X-ray spectroscopy (EDX) on three ROIs (E1–E3) (Fig.S1B). The calcium to phosphorus ratio was unaffected in Nf1Prx1 humerus compared to controls (ctrl = 1.9680±0.0772, Nf1Prx1 = 1.9670±0.0636).",
-  "notes": "Control n=5, Nf1Prx1 n=5 for microCT BMD; EDX n=3 per group; SAXS T-parameter and Rho-parameter were similar between mutant and control samples (Fig. S1C-D)."
+  "notes": "Control n=5, Nf1Prx1 n=5 for microCT BMD; EDX n=3 per group; SAXS T-parameter and Rho-parameter were similar between mutant and control samples (Fig. S1C-D). | Grounded by Otto (2026-12-19): NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION MP:0021184 (decreased bone mineral density of humerus, positive); also linked MP:0010124 (decreased bone mineral content) corroborated by EDX in the same claim. Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0004109 (cortex of humerus), genotype_id=null, assay_id=null (compound assay: microCT, EDX, SAXS), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 direct edges for NCBIGene:18015 -> MP:0021184 or MP:0010124. Sources: SRI Name Resolver, SRI Node Normalizer v2.5.1, EBI OLS4 (MP 2026-12-03, HP 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-12-15), NCBI Taxonomy & scripts/identifier_lookups.py (2026-12-19), RTX-KG2c PloverDB checked 2026-12-19.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0004109",
+  "genotype_id": null,
+  "assay_id": null
 }

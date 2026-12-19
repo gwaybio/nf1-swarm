@@ -10,7 +10,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005791",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010659",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "pending_id": "dccab16f",
@@ -31,5 +52,8 @@
   "tissue": "tibia cortical bone",
   "assay": "microCT",
   "source_quote": "Low-resolution microCT analysis of a pre-fracture NF1 tibial dysplasia sample showed thickening of the tibia bone cortex and increased macro-porosity (Fig. 5A). In the control bone sample, bone mineral density (BMD) distribution was homogeneous as revealed by even yellow/red coloring (Hounsfield unit [HU] calibration) and similar BMD values were measured at two distant sites within the bone shaft (ROI1 5028 and ROI2 4900 HU). In contrast, the NF1 cortical bone sample showed unbalanced mineral distribution with a BMD decrease of approx. 20% between ROI1 (5036 HU) and ROI2 (4460 HU).",
-  "notes": "Single pre-fracture human NF1 tibial dysplasia specimen compared to age-matched control; note 576/5036 is ~11.4% arithmetically, though the paper reports 'approx. 20%'."
+  "notes": "Single pre-fracture human NF1 tibial dysplasia specimen compared to age-matched control; note 576/5036 is ~11.4% arithmetically, though the paper reports 'approx. 20%'. | Grounded by Otto (2026-12-19): claim-only (semantic_triple: null, DESIGN.md A7 — single-patient pre-fracture NF1 tibial dysplasia case observation bundling cortical thickening, macro-porosity, and heterogeneous BMD distribution). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0005791 (Cortical thickening of long bone diaphyses), HP:0010659 (Patchy variation in bone mineral density). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001439 (compact bone tissue; exact synonym cortical bone — UBERON has no cortex of tibia term; tibia is UBERON:0000979), assay_id=OBI:0002986 (computed tomography imaging assay), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> HP:0005791. Sources: SRI Name Resolver, SRI Node Normalizer v2.5.1, EBI OLS4 (MP 2026-12-03, HP 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-12-15), NCBI Taxonomy & scripts/identifier_lookups.py (2026-12-19), RTX-KG2c PloverDB checked 2026-12-19.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001439",
+  "assay_id": "OBI:0002986"
 }

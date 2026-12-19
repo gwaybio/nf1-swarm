@@ -10,7 +10,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0015171",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "pending_id": "f1bb24ca",
@@ -32,5 +48,9 @@
   "tissue": "humerus cortical bone",
   "assay": "high-resolution microCT",
   "source_quote": "In contrast, no significant increase in blood vessel related bone porosity was observed in Nf1Col1 mice (Lc.V/Ct.BV: ctrl = 0.0039±0.0003; Nf1Col1 = 0.0041±0.0017; Lc.N/Ct.BV: ctrl = 28.2±7.3*10−9 n/µm3; Nf1Col1 = 36.2±13.4*10−9 n/µm3) (Table S1).",
-  "notes": "Negative/contrast finding comparing osteoblast-specific Nf1Col1 knockout to limb mesenchymal Nf1Prx1 knockout."
+  "notes": "Negative/contrast finding comparing osteoblast-specific Nf1Col1 knockout to limb mesenchymal Nf1Prx1 knockout. | Grounded by Otto (2026-12-19): claim-only (semantic_triple: null, DESIGN.md A7 — null statistical finding / Cre-driver-specific contrast showing no significant increase in cortical bone macro-porosity in osteoblast-specific Nf1Col1 mice unlike Nf1Prx1). Entities: NCBIGene:18015 (Nf1, Mus musculus), MP:0015171 (increased cortical bone porosity). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0004109 (cortex of humerus), genotype_id=null (specific MGI floxed allele accession not stated), assay_id=OBI:0002986 (computed tomography imaging assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 direct edges for NCBIGene:18015 -> MP:0015171. Sources: SRI Name Resolver, SRI Node Normalizer v2.5.1, EBI OLS4 (MP 2026-12-03, HP 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-12-15), NCBI Taxonomy & scripts/identifier_lookups.py (2026-12-19), RTX-KG2c PloverDB checked 2026-12-19.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0004109",
+  "genotype_id": null,
+  "assay_id": "OBI:0002986"
 }
