@@ -1072,3 +1072,4 @@
 | de la Croix Ndong et al. (2015) J Bone Miner Res | 25043591 | 10 | 2026-12-19 | b64c695d, 05b8e443, 6aae406a, 2b508483, 04743828, 6169c1e1, df003f20, d2f5f6e7, b43404c5, 740367ef |
 | Li XX, Zhang SJ, Chiu AP et al. (2018) | 30112810 | 10 | 2026-12-19 | 7a891762, a14c9ed2, d1d6bd00, eea4413b, 476fcd62, 77966063, b79dfdd6, 22961ab7, aec883f3, f83d214e |
 | Schulte et al. (2020) Int J Mol Sci | 32102484 | 13 | 2026-12-19 | aa1833f2, f285d9b9, 9dc485cb, f4b6732a, 2f602cd3, 7022449d, 216d9969, 347e7c55, a9f1efb5, 24dac04c, 3dfa4726, cb533bf0, ceee8a2b |
+| Tan Q, Wu JY, Liu YX et al. (2020) J Cell Mol Med | 32862562 | 10 | 2026-12-19 | c35653a9, 5ab15aba, 868a8be7, 5f542601, 2c8e15c6, 96dcd9a0, cb761d32, 6df304d6, 8a546729, 03e4dc7b |
