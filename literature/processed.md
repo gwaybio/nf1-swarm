@@ -1087,3 +1087,4 @@
 | Hui P, Li N, Johnson C et al. (2005) Mod Pathol | 16056249 | 4 | 2026-12-19 | 826fe528, a62b0f50, c65f479f, c128190f |
 | Tahaei SE et al. (2018) Bone | 29032173 | 16 | 2026-12-19 | pending_46da1353, pending_cbf5a0ec, pending_74cfd0fb, pending_0b7415f1, pending_474320b5, pending_69421aaf, pending_8b585461, pending_cab16826, pending_8203ca04, pending_ed095291, pending_5f9c8640, pending_4c4e1717, pending_503f6572, pending_7e4bf8fe, pending_9fa9e9d2, pending_c9af9d4e |
 | de la Croix Ndong et al. (2014) Nat Med | 24997609 | 13 | 2026-12-19 | 4ca3b43c, e10b32e3, 5906a5a8, e89f27cc, abbf2f6a, 7c762262, c50ce5f8, f7c01c3a, c7490ad8, d1f92b49, d28396ad, 35648023, 5d23b80a |
+| Parrinello et al. 2008 (Genes Dev) | 19056885 | 4 | 2026-12-19 | 1a806932, 04a5a0d2, 8fbfdf1d, 2defeea0 |
