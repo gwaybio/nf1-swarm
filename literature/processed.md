@@ -1076,3 +1076,4 @@
 | Yang K, Guo W, Ren T et al. (2019) — J Exp Clin Cancer Res | 31053152 | 20 | 2026-12-19 | f1d85e0c, e4ababb0, 6478ad5c, 79234ec3, 95993dc1, 56f07e01, 33006648, 3c935016, a53b1ffe, c6a37ab0, 2cbdfeb2, 9f92ef5a, a5c6da8c, 953d458e, dae3bd9d, 3130dcfe, 83d7f91c, a9b52980, 2e166ce7, 28cd3a1c |
 | Parisi et al. (2013) Ital J Pediatr | 23399325 | 5 | 2026-12-19 | 4f9e7293, cbe35512, 740be445, 9f4a0a99, 2fb39aed |
 | Adviento et al. (2014) J Med Genet — Autism traits in the RASopathies | 24101678 | 9 | 2026-12-19 | 87ab18dc, 89380e5f, 68ef68ac, ce9172a1, ff31fbb1, 38434adf, 1cb2b309, be9e9e82, 3b618717 |
+| Lion-François L, Gueyffier F, Mercier C et al. (2014) Orphanet J Rare Dis | 25205361 | 3 | 2026-12-19 | 1192af4c, 79ced94e, 1f92ad75 |
