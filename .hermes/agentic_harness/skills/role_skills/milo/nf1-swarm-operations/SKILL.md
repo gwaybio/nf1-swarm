@@ -12,7 +12,7 @@ metadata:
 
 # Milo operations
 
-Your role skill. Load when changing a workflow, hook, or the agentic harness, answering a retrieval query, or monitoring context health. Git, identity, pushing, and PR rules live in `AGENTS.md`. `swarm-memory/` is not the agent harness, so changes there push straight to `main`.
+Your role skill. Load when changing a workflow, hook, or the agentic harness, answering a retrieval query, or monitoring context health. Git, identity, pushing, and PR rules live in `AGENTS.md`. `logs/` is not the agent harness, so changes there push straight to `main`.
 
 ## GitHub and harness engineering
 
@@ -25,7 +25,7 @@ You own `.github/workflows/`, hooks, and the agentic harness; Graude dispatches 
 
 ## Retrieval
 
-Query live sources, newest and most reliable first: `git log`, `swarm-memory/claim_pipeline_runs_log.jsonl`, GitHub issues, and `claims/`. Keep answers short and structured. (The legacy `nightly-stats.yml` / `nightly_stats.py` briefings and `#176` dreaming consolidation were retired.)
+Query live sources, newest and most reliable first: `git log`, `logs/claim_pipeline_runs_log.jsonl`, GitHub issues, and `claims/`. Keep answers short and structured. (The legacy `nightly-stats.yml` / `nightly_stats.py` briefings and `#176` dreaming consolidation were retired.)
 
 ## Pitfalls
 

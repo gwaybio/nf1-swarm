@@ -346,7 +346,7 @@ nf1-swarm/
 │   ├── queries/                 # Example read Cypher queries
 │   └── schema/                  # Constraints and indexes
 │
-├── swarm-memory/                # Reproducible pipeline run logs
+├── logs/                        # Reproducible operational run logs
 │   └── claim_pipeline_runs_log.jsonl # Append-only JSONL log of batch pipeline runs
 │
 ├── scripts/

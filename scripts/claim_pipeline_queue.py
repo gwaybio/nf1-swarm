@@ -9,7 +9,7 @@ deterministically:
   - dedup-check:       check candidate PMIDs against claims/, processed.md, queue.md, and GitHub issues
   - queue-cited:       verify new cited primary PMIDs via PubMed and open deduped [DIRK] issues
   - record-processed:  idempotently append a paper row to literature/processed.md
-  - log-run:           append a reproducible run record to swarm-memory/claim_pipeline_runs_log.jsonl
+  - log-run:           append a reproducible run record to logs/claim_pipeline_runs_log.jsonl
                        (and optionally commit + push it cleanly via an isolated Graude worktree)
   - push-worktree:     serialize fetch -> rebase origin/main -> push HEAD:main across parallel worktrees
                        (using a shared flock, never --force or --no-verify) and optionally remove the worktree
@@ -33,7 +33,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_RUN_LOG_REL = Path("swarm-memory") / "claim_pipeline_runs_log.jsonl"
+DEFAULT_RUN_LOG_REL = Path("logs") / "claim_pipeline_runs_log.jsonl"
 DEFAULT_REMOTE = "origin"
 DEFAULT_TARGET_BRANCH = "main"
 DEFAULT_FETCH_TIMEOUT_SECONDS = 30
@@ -1008,7 +1008,7 @@ def log_run_and_push(
     remote: str = "origin",
     target_branch: str = "main",
 ) -> dict[str, Any]:
-    """Append a run record to `swarm-memory/claim_pipeline_runs_log.jsonl` in an isolated Graude worktree and push."""
+    """Append a run record to `logs/claim_pipeline_runs_log.jsonl` in an isolated Graude worktree and push."""
     run_id = str(record.get("run_id") or uuid.uuid4().hex[:8])
     suffix = f"runlog-{re.sub(r'[^a-zA-Z0-9_-]', '', run_id)[:16]}"
     branch = f"graude/pipeline-runlog-{suffix}"
@@ -1114,7 +1114,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_push.add_argument("--record-claim-ids", nargs="*", default=[], help="Claim IDs paired with --record-paper.")
     p_push.add_argument("--record-date", help="ISO date YYYY-MM-DD paired with --record-paper (default: today).")
 
-    p_log = sub.add_parser("log-run", help="Append a pipeline run record to swarm-memory/claim_pipeline_runs_log.jsonl.")
+    p_log = sub.add_parser("log-run", help="Append a pipeline run record to logs/claim_pipeline_runs_log.jsonl.")
     p_log.add_argument("--record-file", type=Path, required=True, help="JSON file containing the run summary record.")
     p_log.add_argument("--log-file", type=Path, help="Local JSONL file path (used when --commit-push is not set).")
     p_log.add_argument("--commit-push", action="store_true", help="Append in an isolated Graude worktree and push to origin/main.")

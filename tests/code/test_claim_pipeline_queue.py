@@ -221,7 +221,7 @@ def test_push_worktree_serializes_concurrent_dirk_worktrees_without_processed_md
 
 
 def test_append_run_log_writes_valid_jsonl_lines(tmp_path):
-    log_path = tmp_path / "swarm-memory" / "claim_pipeline_runs_log.jsonl"
+    log_path = tmp_path / "logs" / "claim_pipeline_runs_log.jsonl"
     rec1 = {"run_id": "20261210T190000Z_aaa111", "papers_attempted": 3, "completed_through_rey": 3}
     rec2 = {"run_id": "20261210T200000Z_bbb222", "papers_attempted": 10, "completed_through_rey": 9}
 
