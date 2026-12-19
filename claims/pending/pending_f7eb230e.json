@@ -7,11 +7,48 @@
   "source_year": 2010,
   "source_date": "2010-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:40303",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002999",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0010926",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0000063",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0004991",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "lovastatin",
+    "subject_id": "CHEBI:40303",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "abnormal bone healing",
+    "object_id": "MP:0002999"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -19,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "pending_id": "f7eb230e",
@@ -33,5 +75,8 @@
   "tissue": "tibia fracture callus",
   "genotype": "2.3-kb alpha1(I) collagen-Cre; Nf1flox/flox (Nf1ob-/-)",
   "assay": "3D micro-computed tomography, histomorphometry, and three-point bending assay",
-  "notes": "Single local injection of 10 mg/kg lovastatin microparticles at fracture (sustained release over 8-10 days), assessed at day 28 postfracture (n = 10 to 12 mice/group, p < 0.05; cartilaginous remnants present in 3/7 lovastatin-treated vs 7/9 vehicle-treated calluses)."
+  "notes": "Single local injection of 10 mg/kg lovastatin microparticles at fracture (sustained release over 8-10 days), assessed at day 28 postfracture (n = 10 to 12 mice/group, p < 0.05; cartilaginous remnants present in 3/7 lovastatin-treated vs 7/9 vehicle-treated calluses). | Grounded by Otto (2026-12-19): CHEBI:40303 (lovastatin) BENEFICIAL_IN_MODELS_OF MP:0002999 (abnormal bone healing) in Nf1ob-/- mice (preclinical evidence_strength 3); also linked NCBIGene:18015 (Nf1), MP:0010926 (increased osteoid volume), MP:0000063 (decreased bone mineral density), and MP:0004991 (decreased bone strength). Context: NCBITaxon:10090 (Mus musculus), CL:0000062 (osteoblast), UBERON:0000979 (tibia); genotype_id and assay_id left null (compound multi-assay readout). RTX-KG2c: 0 edges for CHEBI:40303 -> MP:0002999 (and 0 for CHEBI:40303 -> MONDO:0018975). Sources: SRI Node Normalizer v2.5.1 (checked 2026-12-19); EBI OLS4 (MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-15, ChEBI 258); NCBI Taxonomy (via identifier_lookups.py 2026-12-19); RTX-KG2c PloverDB checked 2026-12-19.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000062",
+  "tissue_id": "UBERON:0000979"
 }

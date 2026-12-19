@@ -7,11 +7,33 @@
   "source_year": 2010,
   "source_date": "2010-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:40303",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "lovastatin",
+    "subject_id": "CHEBI:40303",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "pending_id": "562c8bf7",
@@ -33,5 +60,9 @@
   "tissue": "calvaria",
   "genotype": "Nf1flox/flox + Ad5-CMV-Cre (Nf1-/-)",
   "assay": "Western blot (anti-phospho-ERK1/2)",
-  "notes": "Primary calvaria osteoblasts from 4-day-old Nf1flox/flox pups infected with Ad5-CMV-Cre and treated with 20 uM lovastatin or PBS vehicle for 12 hours (n = 3)."
+  "notes": "Primary calvaria osteoblasts from 4-day-old Nf1flox/flox pups infected with Ad5-CMV-Cre and treated with 20 uM lovastatin or PBS vehicle for 12 hours (n = 3). | Grounded by Otto (2026-12-19): CHEBI:40303 (lovastatin) INHIBITS GO:0070371 (ERK1 and ERK2 cascade) in Nf1-/- osteoblasts; also linked NCBIGene:18015 (Mus musculus Nf1). Context: NCBITaxon:10090 (Mus musculus), CL:0000062 (osteoblast), UBERON:0004339 (vault of skull / calvaria), OBI:0000854 (western blot assay); genotype_id left null. RTX-KG2c: 0 edges for CHEBI:40303 -> GO:0070371. Sources: SRI Node Normalizer v2.5.1 (checked 2026-12-19); EBI OLS4 (MP 2026-12-03, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-15, ChEBI 258); NCBI Taxonomy (via identifier_lookups.py 2026-12-19); RTX-KG2c PloverDB checked 2026-12-19.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000062",
+  "tissue_id": "UBERON:0004339",
+  "assay_id": "OBI:0000854"
 }
