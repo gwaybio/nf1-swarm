@@ -1056,3 +1056,4 @@
 | Zemp et al. (2013) PLoS One | 23762429 | 12 | 2026-12-19 | 94bf30db, b32c18d8, 9f9b0b31, 5f2cac99, 14a51a8a, bff135c7, 603945b3, 98b9e733, 62d5511f, 74a47fa9, c597e9af, c7c17874 |
 | De Winter AE et al. (1999) Neuro Oncol | 11550319 | 2 | 2026-12-19 | 68a9e8af, e67283d5 |
 | Aoki et al. (2006) — Int J Oncol — MPNST cell lines FU-SFT8611, 8710, 9817 | 17088980 | 10 | 2026-12-19 | pending_9f885a35, pending_fd6c912c, pending_339dfeb1, pending_f6d6fb96, pending_b0973aae, pending_71a3ec85, pending_380de547, pending_38353e22, pending_1ebdb7d3, pending_e3ebf5a0 |
+| Stieglitz et al. (2015) Nat Genet | 26457647 | 7 | 2026-12-19 | 3283745a, 19343e7e, f707171f, f2cfb06d, 0598cb23, c46ba6c0, 1f3fed1f |
