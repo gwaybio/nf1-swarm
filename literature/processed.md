@@ -1062,3 +1062,4 @@
 | Rodrigues et al. (2013) BMC Cardiovasc Disord | 23497412 | 4 | 2026-12-19 | pending_ac6881aa, pending_b4b8b560, pending_f18b504d, pending_a16848cf |
 | Souza M et al. (2016) Rev Assoc Med Bras | 28001256 | 9 | 2026-12-19 | pending_482fcb10, pending_6608651d, pending_5e2fae15, pending_6afafd97, pending_4c4e3741, pending_4837deaf, pending_29c703da, pending_a4acf49a, pending_822dd32b |
 | Souza et al. (2009) — Rev Assoc Med Bras 55(4):394-399 | 19750304 | 12 | 2026-12-19 | pending_d7964d2e, pending_b672625b, pending_bc568533, pending_17413ca3, pending_4c1ac6d1, pending_f9ba6e5b, pending_0c1a2a06, pending_1cff3b14, pending_5d9af7dc, pending_3e521ee8, pending_9a4cecc4, pending_70193d4d |
+| Bengesser et al. (2010) Hum Mutat | 20506354 | 13 | 2026-12-19 | 0c6b6e16, 40c5ae00, 38eb0845, 99b7927b, 5283eff9, c95254d1, 080f57d3, cb578be8, 86ed7353, 083a90f4, 8d4017b7, 27e63141, 4bc2137d |
