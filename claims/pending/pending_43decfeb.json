@@ -8,17 +8,44 @@
   "source_date": "2015-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:65329",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "LY-294002",
+    "subject_id": "CHEBI:65329",
+    "predicate": "INHIBITS",
+    "object": "phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "object_id": "GO:0043491"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +61,9 @@
   "knowledge_level": "observation",
   "assay": "Western blot",
   "source_quote": "Increased pAkt levels were restored to baseline by 30 min pretreatment of a PI3-K inhibitor, LY294002, in both WT and Nf1+/− MSPCs.",
-  "notes": "Figure 4; LY294002 used at 10 uM (Methods 4.8); cell viability unaffected."
+  "notes": "Figure 4; LY294002 used at 10 uM (Methods 4.8); cell viability unaffected. | Grounded by Otto (2026-12-19): CHEBI:65329 (LY-294002) INHIBITS GO:0043491 (phosphatidylinositol 3-kinase/protein kinase B signal transduction; restores elevated pAkt to baseline in FBS-stimulated Nf1+/- and WT MSPCs). Related context node: NCBIGene:18015 (Mus musculus Nf1). Context: NCBITaxon:10090 (Mus musculus), CL:0000134 (mesenchymal stem cell), UBERON:0002371 (bone marrow), OBI:0000854 (western blot assay); genotype_id left null (MGI allele accession not stated). RTX-KG2c: 0 edges for CHEBI:65329 -> GO:0043491. Sources: SRI Name Resolver + SRI Node Normalizer v2.5.1 (accessed 2026-12-19); EBI OLS4 (CL 2026-11-13, UBERON 2026-12-18, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-18); RTX-KG2c PloverDB (checked 2026-12-19).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000134",
+  "tissue_id": "UBERON:0002371",
+  "assay_id": "OBI:0000854"
 }

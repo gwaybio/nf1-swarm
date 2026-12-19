@@ -8,7 +8,23 @@
   "source_date": "2015-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:65329",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:14268",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +55,8 @@
   "knowledge_level": "statistical_association",
   "assay": "CH296 fibronectin adhesion assay",
   "source_quote": "A similar trend was noted in the adhesion assay where Nf1+/− MSPCs were significantly more adhesive in comparison to WT in response to either media alone or 10% FBS stimulation. Likewise, adhesion was markedly reduced in the presence of LY294002 and PD0325901 (p < 0.001, Figure 5B).",
-  "notes": "Figure 5B; 3 independent experiments from individual mice."
+  "notes": "Figure 5B; 3 independent experiments from individual mice. | Grounded by Otto (2026-12-19): Claim-only (semantic_triple: null per DESIGN.md A7; drug reduction of in vitro fibronectin adhesion in mouse Nf1+/- MSPCs has no Disease/Phenotype or Pathway object matching edge_constraints.yaml). Related nodes: CHEBI:65329 (LY-294002), NCBIGene:18015 (Mus musculus Nf1), NCBIGene:14268 (Mus musculus Fn1 / fibronectin). Context: NCBITaxon:10090 (Mus musculus), CL:0000134 (mesenchymal stem cell), UBERON:0002371 (bone marrow); assay_id left null (no OBI term for fibronectin adhesion assay); genotype_id left null (MGI allele accession not stated). Sources: SRI Name Resolver + SRI Node Normalizer v2.5.1 (accessed 2026-12-19); EBI OLS4 (CL 2026-11-13, UBERON 2026-12-18, OBI 2026-11-03, GO 2026-07-26, ECO 2026-12-18); RTX-KG2c PloverDB (checked 2026-12-19).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000134",
+  "tissue_id": "UBERON:0002371"
 }
