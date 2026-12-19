@@ -1085,3 +1085,4 @@
 | Birke et al. (2010) J Child Orthop | 22132028 | 3 | 2026-12-19 | f695d459, b7f7f347, f3665826 |
 | Cerello et al. (2013) Cien Saude Colet | 23896918 | 6 | 2026-12-19 | pending_57c8f57d, pending_bf5d4cbc, pending_923bd341, pending_c64a4310, pending_63691b73, pending_241973d5 |
 | Hui P, Li N, Johnson C et al. (2005) Mod Pathol | 16056249 | 4 | 2026-12-19 | 826fe528, a62b0f50, c65f479f, c128190f |
+| Tahaei SE et al. (2018) Bone | 29032173 | 16 | 2026-12-19 | pending_46da1353, pending_cbf5a0ec, pending_74cfd0fb, pending_0b7415f1, pending_474320b5, pending_69421aaf, pending_8b585461, pending_cab16826, pending_8203ca04, pending_ed095291, pending_5f9c8640, pending_4c4e1717, pending_503f6572, pending_7e4bf8fe, pending_9fa9e9d2, pending_c9af9d4e |
