@@ -7,11 +7,38 @@
   "source_year": 2010,
   "source_date": "2010-03-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01101",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008654",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Fos",
+    "subject_id": "UniProtKB:P01101",
+    "predicate": "ACTIVATES",
+    "object": "phospholipid biosynthetic process",
+    "object_id": "GO:0008654"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +66,7 @@
   "construct": "c-Fos mRNA Morpholino antisense oligonucleotide (c-Fos ASO)",
   "assay": "in vitro 32P-phospholipid synthesis assay",
   "source_quote": "Fig. 5B shows the phospholipid synthesis capacity in CP from non-treated NPcis mice (NPcis), or from NPcis mice treated as in Fig. 5A with SO (NPcis+SO) or ASO (NPcis+ASO) dispensed into the right hemisphere; NPcis-ASO corresponds to the non-treated left hemisphere of the ASO-treated animals. Clearly, blocking the expression of c-Fos with ASO abrogates phospholipid synthesis activation to similar rates as those found in WT animals (C57BL/6J WT) whereas SO has no effect.",
-  "notes": "Full text from PMC2832012 XML (PLoS One 2010 Mar 4;5(3):e9544). PubMed XML erratum check: no ErratumIn on PMID:20209053. Results ('In Vivo Blocking of c-Fos Expression Abrogates Phospholipid Synthesis Activation without Affecting AP1 Content'), Fig. 5B; 2 independent experiments in triplicate, *p<0.005 vs WT (Student's t test)."
+  "notes": "Full text from PMC2832012 XML (PLoS One 2010 Mar 4;5(3):e9544). PubMed XML erratum check: no ErratumIn on PMID:20209053. Results ('In Vivo Blocking of c-Fos Expression Abrogates Phospholipid Synthesis Activation without Affecting AP1 Content'), Fig. 5B; 2 independent experiments in triplicate, *p<0.005 vs WT (Student's t test). | Grounded by Otto (2026-12-19): semantic_triple UniProtKB:P01101 (Fos/c-Fos, Protein) ACTIVATES GO:0008654 (phospholipid biosynthetic process, Pathway) — in vivo c-Fos ASO knockdown in NPcis caudate putamen abrogates phospholipid synthesis activation back to WT levels while sense oligo has no effect, demonstrating functional activation of phospholipid biosynthesis by c-Fos. Additional context entities (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus), NCBIGene:22059 (Trp53, Mus musculus). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0005383 (caudate-putamen), genotype_id null (compound cis-linked NPcis vs WT), assay_id null (no exact OBI term for in vitro 32P-phospholipid synthesis assay), ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:14281 <-> GO:0008654 (novel edge relative to RTX-KG2c). Sources (accessed 2026-12-19): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (edge_constraints.yaml v2.2; node_schemas.yaml v2.1), UniProtKB REST API, EBI OLS4 (MONDO 2026-12-01, UBERON loaded 2026-12-18, OBI 2026-11-03, ECO loaded 2026-12-18, GO 2026-07-26), NCBI Gene & NCBI Taxonomy (verified via scripts/identifier_lookups.py), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0005383"
 }
