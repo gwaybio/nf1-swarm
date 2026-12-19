@@ -37,6 +37,7 @@ DEFAULT_RUN_LOG_REL = Path("swarm-memory") / "claim_pipeline_runs_log.jsonl"
 DEFAULT_REMOTE = "origin"
 DEFAULT_TARGET_BRANCH = "main"
 DEFAULT_FETCH_TIMEOUT_SECONDS = 30
+DEFAULT_ISSUE_FETCH_LIMIT = 10000
 _REMOTE_CLAIM_PATHS = (
     "claims/pending",
     "claims/secondary",
@@ -355,7 +356,7 @@ def fetch_github_issues(
     repo_root: Path,
     state: str = "all",
     label: str | None = None,
-    limit: int = 1000,
+    limit: int = DEFAULT_ISSUE_FETCH_LIMIT,
     issues_json: Path | None = None,
 ) -> list[dict[str, Any]]:
     """Load GitHub issues via `gh issue list` (or from a local JSON file for offline tests)."""
@@ -1139,7 +1140,7 @@ def main(argv: list[str] | None = None) -> int:
             repo_root,
             state="open",
             label="dirk",
-            limit=500,
+            limit=DEFAULT_ISSUE_FETCH_LIMIT,
             issues_json=ns.issues_json,
         )
         result = list_ready_issues(
@@ -1156,7 +1157,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if ns.command == "dedup-check":
         issues = None if ns.offline else fetch_github_issues(
-            repo_root, state="all", limit=1000, issues_json=ns.issues_json
+            repo_root, state="all", limit=DEFAULT_ISSUE_FETCH_LIMIT, issues_json=ns.issues_json
         )
         result = dedup_pmids(ns.pmids, repo_root=repo_root, issues=issues, fetch=not ns.no_fetch)
         print(json.dumps(result, indent=2))
@@ -1164,7 +1165,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if ns.command == "queue-cited":
         issues = fetch_github_issues(
-            repo_root, state="all", limit=1000, issues_json=ns.issues_json
+            repo_root, state="all", limit=DEFAULT_ISSUE_FETCH_LIMIT, issues_json=ns.issues_json
         )
         result = queue_cited_pmids(
             pmids=ns.pmids,
@@ -1227,7 +1228,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if ns.command == "rescue-paywalled":
         issues = fetch_github_issues(
-            repo_root, state="open", label="dirk", limit=1500, issues_json=ns.issues_json
+            repo_root, state="open", label="dirk", limit=DEFAULT_ISSUE_FETCH_LIMIT, issues_json=ns.issues_json
         )
         result = rescue_paywalled_issues(
             repo_root=repo_root,
