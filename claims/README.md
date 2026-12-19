@@ -30,7 +30,7 @@ It runs in CI on every push to `main` (the `Claim folder invariants` step) and c
 
 ```bash
 uv run python scripts/check_claim_folders.py          # exit 0 = all hold, 1 = violations, 2 = cannot run
-uv run --extra dev pytest tests/code -q               # the check's own tests (pytest is in the dev extra)
+uv run --extra dev pytest tests -q               # the check's own tests (pytest is in the dev extra)
 ```
 
 It prints one `FAIL` block per offending file and a one-line summary last.

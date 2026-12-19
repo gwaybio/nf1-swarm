@@ -135,14 +135,14 @@ def select_cross_check_files(
 
     if "agent_harness" in categories or any(
         f in {"scripts/refuse_main_push.sh", "scripts/enforce_coauthor.sh", "scripts/new_worktree.sh"}
-        or f.startswith("tests/code/test_push_guard")
-        or f.startswith("tests/code/test_profiles")
+        or f.startswith("tests/test_push_guard")
+        or f.startswith("tests/test_profiles")
         for f in norm_files
     ):
         candidates.extend([
             "scripts/enforce_coauthor.sh",
             "scripts/check_profiles.py",
-            "tests/code/test_push_guard.py",
+            "tests/test_push_guard.py",
         ])
 
     if "scientific_governance" in categories or any(

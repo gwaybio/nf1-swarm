@@ -100,7 +100,7 @@ jobs:
 
       - name: Infrastructure unit tests
         if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.code_or_specs == 'true'
-        run: uv run --extra dev pytest tests/code -q
+        run: uv run --extra dev pytest tests -q
 
       - name: LadybugDB & MCP Oracle unit tests + full-corpus build check
         if: >-
@@ -109,7 +109,7 @@ jobs:
           needs.changes.outputs.code_or_specs == 'true' ||
           needs.changes.outputs.graph_or_seeds == 'true'
         run: |
-          uv run --extra dev --extra ladybug --extra mcp pytest tests/code/test_build_ladybug.py tests/code/test_mcp_oracle.py -q
+          uv run --extra dev --extra ladybug --extra mcp pytest tests/test_build_ladybug.py tests/test_mcp_oracle.py -q
           uv run --extra ladybug python scripts/build_ladybug.py --output /tmp/nf1_ci.lbug --no-validate
           uv run --extra ladybug python scripts/build_ladybug.py --output /tmp/nf1_ci.lbug --check --no-validate
           rm -f /tmp/nf1_ci.lbug /tmp/nf1_ci.lbug.*

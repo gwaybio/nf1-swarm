@@ -10,4 +10,4 @@ When Otto changes a claim's triple or `related_nodes` in the claim file, rebuild
 The builder creates the entity node from the claim's `related_nodes` identifier, with the name from `knowledge-graph/seeds/entity_names.csv` or, failing that, the id alone, and prints it. How a name gets added to that file, and by whom: unknown.
 
 ## Testing
-Use a dry run (no flag) or `--check`; both roll back. Tests of the builder are `tests/code/test_build_graph.py` (offline).
+Use a dry run (no flag) or `--check`; both roll back. Tests of the builder are `tests/test_build_graph.py` (offline).
