@@ -1059,3 +1059,4 @@
 | Stieglitz et al. (2015) Nat Genet | 26457647 | 7 | 2026-12-19 | 3283745a, 19343e7e, f707171f, f2cfb06d, 0598cb23, c46ba6c0, 1f3fed1f |
 | Merchant et al. (2009) J Clin Oncol | 19581536 | 4 | 2026-12-19 | 613c1b13, 056dd7d5, 97e9debb, 28912757 |
 | Chaudhry et al. (2012) Eye (Lond) — Orbitofacial neurofibromatosis: clinical characteristics and treatment outcome | 22193879 | 9 | 2026-12-19 | pending_7da08975, pending_977e751f, pending_c1b51a5d, pending_2f8d4970, pending_7eae39b3, pending_605f4927, pending_4b31b95f, pending_d94f1e65, pending_17545f76 |
+| Rodrigues et al. (2013) BMC Cardiovasc Disord | 23497412 | 4 | 2026-12-19 | pending_ac6881aa, pending_b4b8b560, pending_f18b504d, pending_a16848cf |
