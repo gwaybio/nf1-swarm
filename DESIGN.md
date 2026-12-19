@@ -520,7 +520,7 @@ The specifications:
 
 - Changes to `scientific-governance/` (rules, validation harness, approved snapshots), `claims/schema.json`, `DESIGN.md`, and `.github/CODEOWNERS` need a PR; the pre-push hook (`scripts/refuse_main_push.sh`) refuses a direct push to `main`.
 - CI (`ci.yml`) runs `claim_validator.py`, pytest suites, and `approval_checker.py` on every push to `main` and on manual dispatch; `daily-health.yml` re-runs them daily.
-  Pull-request-triggered workflows run targeted checks (`pr-agent.yml` auto-review, `biolink-mappings.yml`, `cited-pmids.yml`, and Discord PR notification), while full `ci.yml` runs on push to `main`, so run `scientific-governance/claim-validation-harness/run_tests.sh` and `uv run pytest tests/code -q` locally before opening a PR.
+  Pull-request-triggered workflows run targeted checks (`pr-agent.yml` auto-review, `biolink-mappings.yml`, `cited-pmids.yml`, and Discord PR notification), while full `ci.yml` runs on push to `main`, so run `scientific-governance/claim-validation-harness/run_tests.sh` and `uv run pytest tests -q` locally before opening a PR.
 - Agents write test DATA (new CSV rows, new YAML blocks), never harness code.
 
 ## Schema versioning

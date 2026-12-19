@@ -9,7 +9,7 @@ Every non-secret profile file is tracked in `.hermes/profiles/<agent>/` and the 
 | `SOUL.md`, `gitconfig` | the shared checkout | written by a human or a PR, read-only for agents |
 | `config.yaml`, `profile.yaml` | the agent-skills worktree | Hermes writes them (`config set`, UI); the nightly PR carries the change to main |
 
-Never tracked: `.env` (keys), `auth.lock`, `state.db*`, `memories/`, `sessions/`, `cache/`, `logs/`, `pairing/`, `platforms/`, `plugins/`. `config.yaml` holds only settings that differ from Hermes defaults (Hermes merges defaults under it) and no secrets; `tests/code/test_profiles_tracked.py` fails on a secret-looking value, and `scripts/check_profiles.py` (no argument) reports any live file that is not the right link, a wrong `GIT_CONFIG_GLOBAL`, or a dead `external_dirs` entry.
+Never tracked: `.env` (keys), `auth.lock`, `state.db*`, `memories/`, `sessions/`, `cache/`, `logs/`, `pairing/`, `platforms/`, `plugins/`. `config.yaml` holds only settings that differ from Hermes defaults (Hermes merges defaults under it) and no secrets; `tests/test_profiles_tracked.py` fails on a secret-looking value, and `scripts/check_profiles.py` (no argument) reports any live file that is not the right link, a wrong `GIT_CONFIG_GLOBAL`, or a dead `external_dirs` entry.
 
 ## Creating a new agent profile: checklist
 

@@ -10,7 +10,7 @@ Changes under `scientific-governance/scientific-claim-rules/` and `claims/schema
 2. When stacking branches, push each branch to its own remote ref. If two PRs bump the same version line, merge `main` into the second branch after the first merges (no rebase/force-push), keep both changes in logical order, and bump the version past both.
 3. Bump `version` and `last_reviewed` (always from `date +%F`, never memory). State decisions and downstream agent tasks in the commit message / PR body.
 4. For breaking rules, use a machine-readable `enforcement: WARN` block in the contract (with `applies_to` and behavior fields), re-ground affected accepted claims, migrate the graph, then promote to `FAIL`.
-5. Run `uv run pytest tests/code scientific-governance -q` before pushing; grep `tests/` and `scientific-governance/` before deleting any YAML key.
+5. Run `uv run pytest tests scientific-governance -q` before pushing; grep `tests/` and `scientific-governance/` before deleting any YAML key.
 
 ## Merging a paper reprocessing branch
 

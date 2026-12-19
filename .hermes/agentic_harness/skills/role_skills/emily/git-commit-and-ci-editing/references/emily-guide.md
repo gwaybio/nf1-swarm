@@ -54,7 +54,7 @@ scripts directly rather than through `run_tests.sh`.
 
 `scripts/check_claim_folders.py` (not governance, runs in CI) checks that every claim is in the right folder
 and in only one folder. The rules and the reason are in `claims/README.md`. Tests:
-`uv run --extra dev pytest tests/code -q`.
+`uv run --extra dev pytest tests -q`.
 
 ## Local Neo4j for testing
 

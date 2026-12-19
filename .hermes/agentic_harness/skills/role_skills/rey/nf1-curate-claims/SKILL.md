@@ -27,7 +27,7 @@ Your role skill. Load before accepting, rejecting, or editing claims, or decidin
 - **Secondary claims (`claims/secondary/`):** Skip `source_tier: secondary` (`ECO:0000033`, strength ≤ 2, `cited_pmids`) during batch curation — `accept_claim()` hard-refuses them. Do not reject them; they are excluded from graph/README stats.
 - **Consensus/guideline papers:** Adopted recommendations are `ECO:0000034` (strength ≤ 2); restatements of cited studies are secondary; Delphi/survey process stats are not biology claims (reject as `structural`).
 - **Drug approvals are seed facts, not claims:** Selumetinib and mirdametinib approvals live in `knowledge-graph/seeds/03_treatments.cypher`. Do not accept approval claims or invent a `regulatory_approval` evidence type.
-- **Scientific governance needs a PR:** Never direct-push to PR-only paths (`AGENTS.md`). On a governance/spec PR, run `uv run pytest tests/code scientific-governance -q` and grep `tests/` + `scientific-governance/` before removing any YAML block. Do not edit other specialists' code; report bugs to Graude.
+- **Scientific governance needs a PR:** Never direct-push to PR-only paths (`AGENTS.md`). On a governance/spec PR, run `uv run pytest tests scientific-governance -q` and grep `tests/` + `scientific-governance/` before removing any YAML block. Do not edit other specialists' code; report bugs to Graude.
 
 ## On-demand references
 - `references/curation-checklist.md` — routine curation decision patterns, `accept_claim()`/`reject_claim()` usage, secondary triage, accepted-claim corrections.
