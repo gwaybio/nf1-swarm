@@ -13,13 +13,29 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_ZE78",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -32,5 +48,7 @@
   "cell_line": "FU-SFT9817",
   "assay": "subcutaneous xenograft tumorigenicity assay in BALB/c nu/nu nude mice (1x10^7 cells, passage 41)",
   "source_quote": "In contrast, FU-SFT9817 xenografts grew fast and were palpable within 3 weeks after inoculation of the cultured cells. Round nodules continued to develop, growing to at least 1.5 cm in maximum diameter at the sites of injection by 15 weeks after inoculation.",
-  "notes": "Full text read from Unpaywall OA PDF (Int J Oncol 2006 Dec;29(6):1421-1428; PMID:17088980; DOI:10.3892/ijo.29.6.1421). PubMed XML erratum check (2026-12-19): 0 CommentsCorrections / no ErratumIn. Xenografts were solid and white with histopathology and immunoprofile similar to the original tumor; no metastatic lesions identified at autopsy."
+  "notes": "Full text read from Unpaywall OA PDF (Int J Oncol 2006 Dec;29(6):1421-1428; PMID:17088980; DOI:10.3892/ijo.29.6.1421). PubMed XML erratum check (2026-12-19): 0 CommentsCorrections / no ErratumIn. Xenografts were solid and white with histopathology and immunoprofile similar to the original tumor; no metastatic lesions identified at autopsy. | Grounded by Otto (2026-12-19): claim-only (semantic_triple: null per DESIGN.md A7 — xenograft tumorigenicity growth kinetics observation in nude mice has no Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): CVCL_ZE78 (FU-SFT9817), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_ZE78, assay_id omitted (no exact OBI assay term for subcutaneous xenograft tumorigenicity), evidence_type=ECO:0000179 verified. Sources (accessed 2026-12-19): SRI Name Resolver & SRI Node Normalizer v2.5.1 (edge_constraints.yaml v2.2; claim_contract.yaml v3.0); Cellosaurus v57.0 (2026-10-22); EBI OLS4 (MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy via scripts/identifier_lookups.py. RTX-KG2c edge check N/A (claim-only, semantic_triple: null).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_ZE78"
 }
