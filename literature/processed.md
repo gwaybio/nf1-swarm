@@ -1050,3 +1050,4 @@
 | Violante et al. (2013) J Neurodev Disord | 23406822 | 15 | 2026-12-18 | eaaea94a, 345f4b6f, 7e3ab338, f79adf58, 4aa91970, 81b9e68c, 621a7078, dbf4961e, 32cfd70e, 6ec06630, b280b802, 8659ddf9, 7fffc939, 77d92e11, 6eb2843c |
 | Sorbye SW, Kilvaer T, Valkov A et al. (2011) | 21298041 | 1 | 2026-12-18 | pending_a7c1328a |
 | Loitfelder et al. (2015) Brain Connect | 25705926 | 11 | 2026-12-18 | 7fca87e8, 5da95ff0, 2c97fbee, 58a542d5, 888f2c8d, 0e9a94ff, 918e1768, 705a5563, 6073a26e, 0a9d3be1, 7549427e |
+| Chabernaud et al. (2012) Neurosci Lett | 22433254 | 4 | 2026-12-19 | pending_a5e69946, pending_343e91a2, pending_00bed712, pending_b4c901ab |
