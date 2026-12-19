@@ -1057,3 +1057,4 @@
 | De Winter AE et al. (1999) Neuro Oncol | 11550319 | 2 | 2026-12-19 | 68a9e8af, e67283d5 |
 | Aoki et al. (2006) — Int J Oncol — MPNST cell lines FU-SFT8611, 8710, 9817 | 17088980 | 10 | 2026-12-19 | pending_9f885a35, pending_fd6c912c, pending_339dfeb1, pending_f6d6fb96, pending_b0973aae, pending_71a3ec85, pending_380de547, pending_38353e22, pending_1ebdb7d3, pending_e3ebf5a0 |
 | Stieglitz et al. (2015) Nat Genet | 26457647 | 7 | 2026-12-19 | 3283745a, 19343e7e, f707171f, f2cfb06d, 0598cb23, c46ba6c0, 1f3fed1f |
+| Merchant et al. (2009) J Clin Oncol | 19581536 | 4 | 2026-12-19 | 613c1b13, 056dd7d5, 97e9debb, 28912757 |
