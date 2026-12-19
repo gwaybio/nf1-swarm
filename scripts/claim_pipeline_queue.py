@@ -39,6 +39,7 @@ DEFAULT_TARGET_BRANCH = "main"
 DEFAULT_FETCH_TIMEOUT_SECONDS = 30
 _REMOTE_CLAIM_PATHS = (
     "claims/pending",
+    "claims/secondary",
     "claims/accepted",
     "claims/rejected",
 )
@@ -237,7 +238,7 @@ def _collect_git_ref_state(
                 if (
                     len(parts) == 3
                     and parts[0] == "claims"
-                    and parts[1] in ("pending", "accepted", "rejected")
+                    and parts[1] in ("pending", "secondary", "accepted", "rejected")
                     and rel.suffix == ".json"
                 ):
                     pmid = _extract_source_pmid_from_json_bytes(raw)
@@ -260,7 +261,7 @@ def _collect_git_ref_state(
 def _collect_local_claim_source_pmids(repo_root: Path) -> dict[str, set[str]]:
     """Map numeric source_pmid -> set of relative claim paths in the local working tree."""
     found: dict[str, set[str]] = {}
-    for folder in ("pending", "accepted", "rejected"):
+    for folder in ("pending", "secondary", "accepted", "rejected"):
         d = repo_root / "claims" / folder
         if not d.is_dir():
             continue

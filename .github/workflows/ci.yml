@@ -133,7 +133,7 @@ jobs:
           else
             mapfile -t changed_claims < <(
               git diff --name-only --diff-filter=ACMR "$BEFORE" HEAD -- \
-                'claims/pending/*.json' 'claims/accepted/*.json' 'claims/rejected/*.json'
+                'claims/pending/*.json' 'claims/secondary/*.json' 'claims/accepted/*.json' 'claims/rejected/*.json'
             )
             if [ "${#changed_claims[@]}" -eq 0 ]; then
               echo "No added/modified claim JSON files — falling back to full scan"

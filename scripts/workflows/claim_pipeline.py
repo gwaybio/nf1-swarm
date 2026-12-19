@@ -154,7 +154,7 @@ Steps:
    {"- LOCAL PDF SUPPLIED (paywalled full text ready on disk): read `" + local_pdf + "` directly (never commit the PDF). First check `pdftotext '" + local_pdf + "' - | wc -c`: if >= 2000 chars use `uv run python literature/text_cleaner.py --input '" + local_pdf + "'` (or `pdftotext` without `-layout`); if < 2000 chars (image-only scan), run `uv run python literature/text_cleaner.py --input '" + local_pdf + "' --force-ocr` (or render pages via `pdftoppm` + `read_file`) AND set `needs_archie: true` with `archie_reason` noting scanned/OCR PDF so Archie verifies quotes and numbers against page images." if local_pdf else "- Fetch PMC XML / `literature/fetcher.py` (or check `" + str(REPO / "literature" / "paywalled_pdfs") + "` if a local PDF exists)."}
    Extract claims following FETA Stage 1 and DESIGN.md Part A:
    - Primary papers: primary claims (`semantic_triple: null`, `bel_notation: null`, `related_nodes: []`, verbatim `source_quote`, `source_date`, `curation_history` using `date +%F`).
-   - Review/guideline papers: secondary lead claims (`source_tier: secondary`, `evidence_type: ECO:0000033`, strength <= 2, verified `cited_pmids`) plus any adopted consensus recommendations (`ECO:0000034`, strength <= 2).
+   - Review/guideline papers: secondary lead claims (`source_tier: secondary`, `evidence_type: ECO:0000033`, strength <= 2, verified `cited_pmids`, saved to `claims/secondary/pending_<hex>.json`) plus any adopted consensus recommendations (`ECO:0000034`, strength <= 2, saved to `claims/pending/pending_<hex>.json`).
    - Also extract all cited primary NF1 PMIDs (verified via PubMed) so the workflow can deduplicate and queue them.
 5. Validate:
    - `uv run python scientific-governance/claim-validation-harness/claim_validator.py`

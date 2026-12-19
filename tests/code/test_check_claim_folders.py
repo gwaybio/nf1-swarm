@@ -41,8 +41,15 @@ def accepted(cid="C0001", **kw):
     return f"{cid}.json", c
 
 
-def build(tmp_path, pend=(), acc=(), rej=()):
-    for folder, items in (("pending", pend), ("accepted", acc), ("rejected", rej)):
+def secondary(pid="d4e5f6a7", **kw):
+    c = {"claim_id": None, "pending_id": pid, "claim_text": TEXT, "source_pmid": "32187458",
+         "status": "pending", "source_tier": "secondary", "cited_pmids": ["PMID:32187457"]}
+    c.update(kw)
+    return f"pending_{pid}.json", c
+
+
+def build(tmp_path, pend=(), sec=(), acc=(), rej=()):
+    for folder, items in (("pending", pend), ("secondary", sec), ("accepted", acc), ("rejected", rej)):
         d = tmp_path / folder
         d.mkdir(parents=True, exist_ok=True)
         for name, claim in items:
@@ -90,11 +97,20 @@ def test_main_returns_0_and_prints_ok_summary_last(tmp_path, capsys):
     ({"claim_id": "C0004"}, "claim_id is 'C0004'"),
     ({"claim_id": "R0001"}, "claim_id is 'R0001'"),
     ({"pending_id": "bbbbbbbb"}, "does not match the file name"),
+    ({"source_tier": "secondary"}, "belong in claims/secondary/"),
 ])
 def test_pending_violations(tmp_path, mutate, expect):
     name, c = pending("aaaaaaaa", **mutate)
     problems = run(build(tmp_path, pend=[(name, c)]))
     assert any(expect in m for m in problems[f"pending/{name}"]), problems
+
+
+def test_secondary_folder_accepts_valid_secondary_and_rejects_primary(tmp_path):
+    good = secondary("dddddddd", claim_text=other_text(10))
+    assert run(build(tmp_path, sec=[good])) == {}
+    bad = pending("eeeeeeee", claim_text=other_text(11), source_tier="primary")
+    problems = run(build(tmp_path, sec=[bad]))
+    assert any("must be 'secondary' in secondary/" in m for m in problems[f"secondary/{bad[0]}"]), problems
 
 
 def test_pending_file_with_legacy_C_name_is_flagged(tmp_path):

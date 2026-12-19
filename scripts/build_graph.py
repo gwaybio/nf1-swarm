@@ -127,8 +127,11 @@ def counter_floor(root):
     claim ids. Counters are only ever raised to this floor, never lowered."""
     top = {"claim_id": 0, "rejection_id": 0}
     one = re.compile(r"(C|R)(\d{4,})")
-    for sub in ("accepted", "rejected", "pending"):
-        for f in sorted((Path(root) / "claims" / sub).glob("*.json")):
+    for sub in ("accepted", "rejected", "pending", "secondary"):
+        sub_dir = Path(root) / "claims" / sub
+        if not sub_dir.is_dir():
+            continue
+        for f in sorted(sub_dir.glob("*.json")):
             found = [f.stem]
             try:
                 data = json.loads(f.read_text())

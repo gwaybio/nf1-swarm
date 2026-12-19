@@ -18,11 +18,13 @@ SAMPLE_VALID_CLAIM = sorted((REPO_ROOT / "claims" / "accepted").glob("*.json"))[
 
 def _setup_claim_dirs(tmp_path: Path, monkeypatch):
     pending = tmp_path / "pending"
+    secondary = tmp_path / "secondary"
     accepted = tmp_path / "accepted"
     rejected = tmp_path / "rejected"
-    for d in (pending, accepted, rejected):
+    for d in (pending, secondary, accepted, rejected):
         d.mkdir()
     monkeypatch.setattr(cv, "PENDING_DIR", pending)
+    monkeypatch.setattr(cv, "SECONDARY_DIR", secondary)
     monkeypatch.setattr(cv, "ACCEPTED_DIR", accepted)
     monkeypatch.setattr(cv, "REJECTED_DIR", rejected)
     return pending, accepted, rejected
