@@ -139,7 +139,7 @@ async def process_one_paper(item: dict) -> dict:
         # ── Stage 1: Dirk ──────────────────────────────────────────────────────
         dirk_wt = f"/home/gway/repos/nf1-swarm-dirk-i{issue_num}"
         dirk_branch = f"dirk/paper-{pmid}-i{issue_num}"
-        dirk_prompt = f"""You are Dirk (nf1-swarm). Read AGENTS.md, .hermes/profiles/dirk/SOUL.md, and .hermes/agentic_harness/skills/role_skills/dirk/nf1-extract-claims/SKILL.md (plus references/guide.md and references/stage1-extraction-details.md).
+        dirk_prompt = f"""You are Dirk (nf1-swarm). Read AGENTS.md, .hermes/profiles/dirk/SOUL.md, and .hermes/agentic_harness/skills/role_skills/dirk/nf1-extract-claims/SKILL.md (load its `references/` only if needed for a review/consensus paper or edge case).
 
 Task: Process GitHub Issue #{issue_num} (PMID:{pmid}, paper_type={paper_type}):
 Title: {title}
