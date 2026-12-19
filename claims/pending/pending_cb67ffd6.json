@@ -10,7 +10,28 @@
   "source_date": "2018-07-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:4EQZ6YO2HI",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005298",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P13686",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "claim_text": "In a 58-year-old female patient with NF1 and osteoporosis, subcutaneous denosumab therapy markedly reduced the bone resorption markers serum TRACP-5b and urinary NTX after the first administration.",
   "claim_type": "drug_response",
   "source_quote": "Serum TRACP-5b and urinary type I collagen amino-terminal telopeptide (NTX) greatly decreased after the first administration.",
-  "notes": "Full text PMC6052922 (Ther Clin Risk Manag 2018;14:1243-1246; published online 2018-07-16). Erratum check: no ErratumIn on PMID:30038498 in PubMed XML. Single-patient case report (n=1). Table 2 bone turnover marker trajectory: TRACP-5b 688 mU/dL (0 mo) -> 83 (1 mo) -> 84 (3 mo) -> 355 (6 mo) -> 775 (12 mo) -> 1,070 (18 mo) -> 150 (24 mo); urinary NTX 55.9 nmolBCE/mmol/CRE (0 mo) -> 8.3 (1 mo) -> 12.9 (3 mo) -> 51.8 (6 mo) -> 92 (12 mo) -> 198 (18 mo) -> 9.8 (24 mo); BAP 59.6 -> 15.4 ug/L and PINP 66.6 -> 26.4 ng/mL at 24 mo. Note minor reporting discrepancy: Methods states evaluations occurred between 2 and 4 months whereas Table 2 columns report 1 month and 3 months. Markers transiently rebounded between 6 and 18 months (attributed by authors to fragility fracture) before strong inhibition at 24 months."
+  "notes": "Full text PMC6052922 (Ther Clin Risk Manag 2018;14:1243-1246; published online 2018-07-16). Erratum check: no ErratumIn on PMID:30038498 in PubMed XML. Single-patient case report (n=1). Table 2 bone turnover marker trajectory: TRACP-5b 688 mU/dL (0 mo) -> 83 (1 mo) -> 84 (3 mo) -> 355 (6 mo) -> 775 (12 mo) -> 1,070 (18 mo) -> 150 (24 mo); urinary NTX 55.9 nmolBCE/mmol/CRE (0 mo) -> 8.3 (1 mo) -> 12.9 (3 mo) -> 51.8 (6 mo) -> 92 (12 mo) -> 198 (18 mo) -> 9.8 (24 mo); BAP 59.6 -> 15.4 ug/L and PINP 66.6 -> 26.4 ng/mL at 24 mo. Note minor reporting discrepancy: Methods states evaluations occurred between 2 and 4 months whereas Table 2 columns report 1 month and 3 months. Markers transiently rebounded between 6 and 18 months (attributed by authors to fragility fracture) before strong inhibition at 24 months. Grounding (otto, 2026-12-19): Claim-only (semantic_triple: null per DESIGN.md A7) because denosumab indirectly reduces serum/urinary bone resorption biomarkers (TRACP-5b, urinary NTX) via RANKL inhibition rather than directly inhibiting a single protein target, so no Biolink predicate in edge_constraints.yaml fits cleanly. SRI Name Resolver & Node Normalizer (UNII:4EQZ6YO2HI Denosumab, MONDO:0018975 neurofibromatosis type 1, MONDO:0005298 osteoporosis, UniProtKB:P13686 ACP5/TRACP-5b [normalizes to NCBIGene:54]; urinary NTX is a type I collagen cross-link degradation peptide without a single canonical gene/protein CURIE); OLS4 (NCBITaxon:9606 Homo sapiens; no exact OBI term for bone turnover marker assay so assay_id left null)."
 }

@@ -10,7 +10,28 @@
   "source_date": "2018-07-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:4EQZ6YO2HI",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005298",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0041166",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +42,23 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lumbar spine",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0006074",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +69,5 @@
   "claim_text": "In a 58-year-old female patient with NF1 and osteoporosis treated with denosumab, a vertebral fracture occurred at 1 year without lumbar BMD gain, whereas no additional fractures occurred during the second year of therapy.",
   "claim_type": "clinical_outcome",
   "source_quote": "At 1 year of denosumab treatment, her lumbar BMD had not increased and she had suffered a vertebral fracture due to a decline in activity. However, due to the strong inhibition of the increase of bone turnover markers caused by fractures during BP and denosumab therapy, both lumbar and total hip BMD values became increased at 2 years of treatment, with no additional fractures in the latter half of the study.",
-  "notes": "Full text PMC6052922 (Ther Clin Risk Manag 2018;14:1243-1246; published online 2018-07-16). Erratum check: no ErratumIn on PMID:30038498 in PubMed XML. Single-patient case report (n=1). Captures clinical fracture endpoint during 2-year denosumab therapy: incident vertebral fracture at 12 months accompanied by decline in physical activity (wheelchair use) and drop in lumbar BMD to 0.70 g/cm2 (T-score -3.4), followed by zero fractures during months 12-24 as lumbar and total hip BMD increased."
+  "notes": "Full text PMC6052922 (Ther Clin Risk Manag 2018;14:1243-1246; published online 2018-07-16). Erratum check: no ErratumIn on PMID:30038498 in PubMed XML. Single-patient case report (n=1). Captures clinical fracture endpoint during 2-year denosumab therapy: incident vertebral fracture at 12 months accompanied by decline in physical activity (wheelchair use) and drop in lumbar BMD to 0.70 g/cm2 (T-score -3.4), followed by zero fractures during months 12-24 as lumbar and total hip BMD increased. Grounding (otto, 2026-12-19): Claim-only (semantic_triple: null per DESIGN.md A7) because this is a longitudinal clinical outcome with mixed time-course events (incident vertebral fracture at 1 year, no additional fractures in year 2); no single Biolink predicate fits cleanly. SRI Name Resolver & Node Normalizer (UNII:4EQZ6YO2HI Denosumab, MONDO:0018975 neurofibromatosis type 1, MONDO:0005298 osteoporosis, HP:0041166 Fractured vertebra); OLS4 (NCBITaxon:9606 Homo sapiens, UBERON:0006074 lumbar region of vertebral column; no exact OBI term for DXA so assay_id left null)."
 }
