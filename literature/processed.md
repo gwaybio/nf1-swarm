@@ -1081,3 +1081,4 @@
 | van der Voet et al. (2016) Mol Psychiatry | 25962619 | 4 | 2026-12-19 | cacceab6, c36dc718, 413e4e32, a4e83a1d |
 | Wojtkowiak et al. (2008) | 18367665 | 7 | 2026-12-19 | pending_87b916fe, pending_6dcaf521, pending_e4a2fb9c, pending_876f0c8f, pending_6f0c54f1, pending_319805d0, pending_30c26c51 |
 | Uehara M et al. (2018) Ther Clin Risk Manag | 30038498 | 6 | 2026-12-19 | 450e86e6, 13173e48, cb67ffd6, e32aab2b, 6b340f97, 0a513d3a |
+| Brosius SN et al. (2014) J Neuropathol Exp Neurol | 25289889 | 13 | 2026-12-19 | c2059375, 9d017632, eb36c829, 581974bc, ab570fb6, 302a41b9, aac44cb2, 20e22ae8, 04bdc92d, 2fa21bcc, a3327580, 2a0a8c80, ed9245de |
