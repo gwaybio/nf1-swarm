@@ -18,6 +18,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -27,11 +32,33 @@
   "tissue": "proximal tibial chondro-osseous junction",
   "genotype": "Col10-Cre; Nf1 flox/flox (Nf1 Col10cKO)",
   "assay": "TRAP staining and histomorphometry",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0004984",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased osteoclast cell number",
+    "object_id": "MP:0004984"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "TRAP-positive osteoclasts per osteochondral border surface in P0 and P18 proximal tibial sections (n = 5 per group, unpaired t-test, P < 0.05; Fig. 4E-F). Note: Col10-Cre also showed beta-galactosidase reporter activity in osteoblast-like cells in the primary spongiosa."
+  "notes": "TRAP-positive osteoclasts per osteochondral border surface in P0 and P18 proximal tibial sections (n = 5 per group, unpaired t-test, P < 0.05; Fig. 4E-F). Note: Col10-Cre also showed beta-galactosidase reporter activity in osteoblast-like cells in the primary spongiosa. | Grounded by Otto (2026-12-19): triple NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION MP:0004984 (increased osteoclast cell number). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000743 (hypertrophic chondrocyte), tissue_id=null (no exact UBERON term for chondro-osseous junction), genotype_id=null, assay_id=null (TRAP staining and histomorphometry have no exact OBI term), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 direct edges for NCBIGene:18015 -> MP:0004984. Sources: SRI Name Resolver, SRI Node Normalizer v2.5.1, EBI OLS4 (MP 2026-12-03, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-12-15, GO 2026-07-26, CHEBI 258), NCBI Taxonomy & scripts/identifier_lookups.py (2026-12-19), RTX-KG2c PloverDB checked 2026-12-19.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000743",
+  "tissue_id": null,
+  "genotype_id": null,
+  "assay_id": null
 }

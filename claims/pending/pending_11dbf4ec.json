@@ -18,6 +18,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -27,11 +32,38 @@
   "tissue": "growth plate",
   "genotype": "Col2a1-Cre; Nf1 flox/flox (Nf1 Col2cKO)",
   "assay": "phospho-ERK1/2 immunohistochemistry",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63451",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "Infigratinib",
+    "subject_id": "CHEBI:63451",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "BGJ-398 (infigratinib) administered subcutaneously at 10 mg/kg/day from P0 to P18 in PEG300/D5W (2:1, v/v) vehicle (Fig. S3A)."
+  "notes": "BGJ-398 (infigratinib) administered subcutaneously at 10 mg/kg/day from P0 to P18 in PEG300/D5W (2:1, v/v) vehicle (Fig. S3A). | Grounded by Otto (2026-12-19): triple CHEBI:63451 (Infigratinib / BGJ-398) INHIBITS GO:0070371 (ERK1 and ERK2 cascade); context gene NCBIGene:18015 (Nf1, Mus musculus). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0000138 (chondrocyte), tissue_id=UBERON:0002516 (epiphyseal plate), genotype_id=null, assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 direct edges for CHEBI:63451 -> GO:0070371 or NCBIGene:18015. Sources: SRI Name Resolver, SRI Node Normalizer v2.5.1, EBI OLS4 (MP 2026-12-03, UBERON 2026-11-05, CL 2026-11-13, OBI 2026-11-03, ECO 2026-12-15, GO 2026-07-26, CHEBI 258), NCBI Taxonomy & scripts/identifier_lookups.py (2026-12-19), RTX-KG2c PloverDB checked 2026-12-19.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000138",
+  "tissue_id": "UBERON:0002516",
+  "genotype_id": null,
+  "assay_id": "OBI:0001986"
 }
