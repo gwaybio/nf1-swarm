@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:67271",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91329",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +64,8 @@
   "cell_line": "S462sp",
   "genotype": "CB17/lcr-Prkdcscid/lcrlcoCrl",
   "assay": "ultrasound and MRI tumour volume measurement",
-  "notes": "Negative result (for Otto: result_polarity=negative). Fox Chase SCID mice bearing subcutaneous S462sp xenografts (n=8 treated, n=10 DMSO vehicle control), treated 28 days via oral gavage; ultrasound and 7T MRI showed no growth inhibition and a trend toward increased tumour volume."
+  "notes": "Negative result (for Otto: result_polarity=negative). Fox Chase SCID mice bearing subcutaneous S462sp xenografts (n=8 treated, n=10 DMSO vehicle control), treated 28 days via oral gavage; ultrasound and 7T MRI showed no growth inhibition and a trend toward increased tumour volume. | Grounded by Otto (2026-12-19): claim-only (semantic_triple=null; DESIGN.md A7 — negative in vivo efficacy finding for a two-drug combination cannot be attributed to a single drug subject in a binary Biolink triple; result_polarity applies only to non-null semantic_triple). Entities: CHEBI:67271 (MK-2206), CHEBI:91329 (AZD-8055), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), CVCL_1Y70 (S462; S462sp xenografts). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_1Y70, genotype_id=MGI:1857113 (Prkdc<scid>), assay_id=null (composite ultrasound + MRI), evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 existing edges for CHEBI:67271 or CHEBI:91329 -> MONDO:0017827. Sources (accessed 2026-12-19): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0), EBI OLS4 (MONDO, GO, OBI, ECO), Cellosaurus API, Alliance of Genome Resources (MGI), UniProtKB, RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_1Y70",
+  "genotype_id": "MGI:1857113"
 }

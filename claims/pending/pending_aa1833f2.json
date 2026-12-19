@@ -8,9 +8,36 @@
   "source_date": "2020-02-24",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "MK-2206",
+    "subject_id": "CHEBI:67271",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:67271",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +64,8 @@
   "organism": "human",
   "cell_line": "S462sp",
   "assay": "XTT cytotoxicity assay",
-  "notes": "Single-agent MK-2206 concentration-response in S462sp neurospheres (72 h, quadruplicates, one-way ANOVA with Dunnett test vs DMSO, Figure 1A)."
+  "notes": "Single-agent MK-2206 concentration-response in S462sp neurospheres (72 h, quadruplicates, one-way ANOVA with Dunnett test vs DMSO, Figure 1A). | Grounded by Otto (2026-12-19): CHEBI:67271 (MK-2206) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor; preclinical S462sp neurosphere cell viability reduction). Related: MONDO:0018975 (NF1), CVCL_1Y70 (S462; S462sp is S462 grown as neurospheres). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_1Y70, assay_id=OBI:0003583 (cell viability assay), evidence_type=ECO:0000178 verified. RTX-KG2c check: 0 existing edges for CHEBI:67271 -> MONDO:0017827. Sources (accessed 2026-12-19): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0), EBI OLS4 (MONDO, GO, OBI, ECO), Cellosaurus API, Alliance of Genome Resources (MGI), UniProtKB, RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_1Y70",
+  "assay_id": "OBI:0003583"
 }
