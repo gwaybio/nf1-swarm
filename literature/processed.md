@@ -1080,3 +1080,4 @@
 | Mainberger et al. (2013) | 24088225 | 9 | 2026-12-19 | pending_13d3ae1d, pending_64d58b5f, pending_d9a6a12a, pending_3a61d34d, pending_dd9780cd, pending_a6f779e8, pending_1cfff667, pending_d8accc09, pending_714fe634 |
 | van der Voet et al. (2016) Mol Psychiatry | 25962619 | 4 | 2026-12-19 | cacceab6, c36dc718, 413e4e32, a4e83a1d |
 | Wojtkowiak et al. (2008) | 18367665 | 7 | 2026-12-19 | pending_87b916fe, pending_6dcaf521, pending_e4a2fb9c, pending_876f0c8f, pending_6f0c54f1, pending_319805d0, pending_30c26c51 |
+| Uehara M et al. (2018) Ther Clin Risk Manag | 30038498 | 6 | 2026-12-19 | 450e86e6, 13173e48, cb67ffd6, e32aab2b, 6b340f97, 0a513d3a |
