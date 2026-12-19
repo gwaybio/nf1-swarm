@@ -1065,3 +1065,4 @@
 | Bengesser et al. (2010) Hum Mutat | 20506354 | 13 | 2026-12-19 | 0c6b6e16, 40c5ae00, 38eb0845, 99b7927b, 5283eff9, c95254d1, 080f57d3, cb578be8, 86ed7353, 083a90f4, 8d4017b7, 27e63141, 4bc2137d |
 | Roehl AC et al. (2010) Hum Mutat | 20725927 | 11 | 2026-12-19 | cf88dd13, f628da99, 769f9f30, 59a53664, aa0df194, 87b0e8d0, bcae5f62, 9ce8320f, 772343a1, 513644cd, d641c28a |
 | Toonen JA, Ma Y, Gutmann DH (2017) — Neuro Oncol | 28039362 | 18 | 2026-12-19 | 313505b3, c1e297a9, 647ee395, 2bbbb907, d582f472, 60667f96, 6e4a58aa, a814496e, 9104a19b, aef97c4a, b1f60ce5, 8b0367cb, 2d686322, ee3475d6, 90a5e132, 3add6cad, 756ac61b, 6eaddcf9 |
+| Wang W, Nyman JS, Moss HE et al. (2010) — J Bone Miner Res | 20200958 | 11 | 2026-12-19 | 1d420e60, db95d4df, f58b88ef, 96b1de5a, b462d4d2, bcbd3025, cef1462a, 562c8bf7, f7eb230e, e222483f, 91e7eaab |
