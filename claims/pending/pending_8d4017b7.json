@@ -12,8 +12,30 @@
   "source_year": 2010,
   "source_date": "2010-06-01",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Intellectual disability",
+    "object_id": "HP:0001249"
+  },
   "bel_notation": null,
   "source_quote": "Since mental retardation was observed in all three patients with type-3 NF1 deletions described here, we speculate that a modifying gene, located either within the NF1 gene (e.g. the oligodendrocyte-myelin glycoprotein gene, OMG, MIM#164345) or telomeric to it (Figure 1), could have contributed to this phenotype.",
   "curation_history": [
@@ -21,11 +43,17 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "notes": "Full text read from Unpaywall Open Access HAL peer-reviewed manuscript (hal-00552380v1; Hum Mutat 2010 Jun;31(6):742-751; DOI:10.1002/humu.21254) and PubMed abstract. PubMed XML erratum check (2026-12-19): 0 CommentsCorrections / no ErratumIn on PMID:20506354. Discussion and Patients section: Patient TOP had IQ 53; Patient Z41/03 had mental retardation; Patient 2176 had learning problems and appeared cognitively impaired without formal IQ testing. Strength 2 (n=3 patients).",
-  "assay": "clinical phenotyping"
+  "notes": "Full text read from Unpaywall Open Access HAL peer-reviewed manuscript (hal-00552380v1; Hum Mutat 2010 Jun;31(6):742-751; DOI:10.1002/humu.21254) and PubMed abstract. PubMed XML erratum check (2026-12-19): 0 CommentsCorrections / no ErratumIn on PMID:20506354. Discussion and Patients section: Patient TOP had IQ 53; Patient Z41/03 had mental retardation; Patient 2176 had learning problems and appeared cognitively impaired without formal IQ testing. Strength 2 (n=3 patients). | Grounded by Otto (2026-12-19): MONDO:0018975 (neurofibromatosis type 1; Disease) HAS_PHENOTYPE [biolink:has_phenotype] HP:0001249 (Intellectual disability; Phenotype) — observed in 3/3 type-3 NF1 microdeletion patients (parallels C0950/C3438; domain/range [Disease]->[Phenotype] verified). Context (HAS_OBJECT): Gene:NCBIGene:4763 (NF1, HGNC:7765); organism_id=NCBITaxon:9606, assay_id=null, ECO:0000180 verified. RTX-KG2c PloverDB: 0 direct edges for MONDO:0018975 -> HP:0001249; NCBIGene:4763 -> MONDO:0001071 (SRI-normalized equivalent of HP:0001249) has 2 biolink:gene_associated_with_condition edges (2 sources, 20 + 1 PMIDs; PMID:20506354 not cited). Sources (accessed 2026-12-19): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0); EBI OLS4 (loaded 2026-12-18: HP 2026-12-09, MONDO 2026-12-01, CL 2026-11-13, OBI 2026-11-03, UBERON, ECO); HGNC REST API; NCBI Taxonomy & OLS4 via scripts/identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "assay": "clinical phenotyping",
+  "organism_id": "NCBITaxon:9606"
 }
