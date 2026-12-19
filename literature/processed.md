@@ -1069,3 +1069,4 @@
 | Sharma et al. (2013) Hum Mol Genet | 23863460 | 7 | 2026-12-19 | 4d8ec64b, 22596807, b05faa7b, 89a73e52, d33264e3, bc4752e2, ffa0cb8e |
 | Wang et al. (2011) Hum Mol Genet | 21757497 | 6 | 2026-12-19 | 70539604, b4b48ac9, 660be4eb, 9a145e91, c660cc3c, a59ae31f |
 | Silvestre DC, Gil GA, Tomasini N et al. (2010) — PLoS One | 20209053 | 9 | 2026-12-19 | 415e4941, 11d38e1e, 3faa80cc, fa74ce3e, b2a9cdec, 912303ff, 8f6b06ae, e45ec477, 259aade4 |
+| de la Croix Ndong et al. (2015) J Bone Miner Res | 25043591 | 10 | 2026-12-19 | b64c695d, 05b8e443, 6aae406a, 2b508483, 04743828, 6169c1e1, df003f20, d2f5f6e7, b43404c5, 740367ef |
