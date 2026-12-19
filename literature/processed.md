@@ -1089,3 +1089,4 @@
 | de la Croix Ndong et al. (2014) Nat Med | 24997609 | 13 | 2026-12-19 | 4ca3b43c, e10b32e3, 5906a5a8, e89f27cc, abbf2f6a, 7c762262, c50ce5f8, f7c01c3a, c7490ad8, d1f92b49, d28396ad, 35648023, 5d23b80a |
 | Parrinello et al. 2008 (Genes Dev) | 19056885 | 4 | 2026-12-19 | 1a806932, 04a5a0d2, 8fbfdf1d, 2defeea0 |
 | Fisher MJ, Avery RA, Allen JC et al. (2013) — Neurology (REiNS) | 24249802 | 17 | 2026-12-19 | 1e956e33, be36be6a, 81d49dc2, e11f3733, 371bf87c, ed8884fa, 2fde2d90, 546f5f6b, fe71b360, b6a649ea, b5157fb9, 1485653e, 2a51ce25, f0aaf321, 7b730b82, d44faffa, 16f92f73 |
+| Ono et al. (2013) Hum Mol Genet | 23571107 | 14 | 2026-12-19 | pending_5e0efe41, pending_4d1dc87e, pending_eada6205, pending_b6a193cc, pending_c09a4ac9, pending_a84821d3, pending_e9250141, pending_a65fd668, pending_4f879322, pending_3ad076fb, pending_d12cbb46, pending_dc9c528e, pending_5a2418cd, pending_af465c80 |
