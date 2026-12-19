@@ -82,7 +82,7 @@ Use `HAS_PHENOTYPE` (biolink:has_phenotype) for Disease→Phenotype edges. This 
 
 ## Review-sourced claims (source_tier: secondary)
 
-Claims from review articles stay in `claims/pending/` with `source_tier: secondary` and `cited_pmids` listing the primary papers the review cites. They are NOT rejected — they are candidates for confirmation against primary literature.
+Claims from review articles live in `claims/secondary/` with `source_tier: secondary` and `cited_pmids` listing the primary papers the review cites. They are NOT rejected and are excluded from graph and README stats — they are candidates for confirmation against primary literature.
 
 Guards (the accept_claim gate is the hard safety net):
 - `accept_claim()` refuses any claim with `source_tier: secondary`

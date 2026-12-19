@@ -43,10 +43,11 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from neo4j import Session
 
-REPO_ROOT    = Path(__file__).parent.parent
-PENDING_DIR  = REPO_ROOT / "claims" / "pending"
-ACCEPTED_DIR = REPO_ROOT / "claims" / "accepted"
-REJECTED_DIR = REPO_ROOT / "claims" / "rejected"
+REPO_ROOT     = Path(__file__).parent.parent
+PENDING_DIR   = REPO_ROOT / "claims" / "pending"
+SECONDARY_DIR = REPO_ROOT / "claims" / "secondary"
+ACCEPTED_DIR  = REPO_ROOT / "claims" / "accepted"
+REJECTED_DIR  = REPO_ROOT / "claims" / "rejected"
 
 _PENDING_PREFIX = "pending_"
 
@@ -60,6 +61,10 @@ def generate_pending_id() -> str:
 
 def pending_filename(pending_id: str) -> Path:
     return PENDING_DIR / f"{_PENDING_PREFIX}{pending_id}.json"
+
+
+def secondary_filename(pending_id: str) -> Path:
+    return SECONDARY_DIR / f"{_PENDING_PREFIX}{pending_id}.json"
 
 
 def format_claim_id(prefix: str, value: int) -> str:
@@ -124,7 +129,11 @@ def accept_claim(
     """
     src = pending_filename(pending_id)
     if not src.exists():
-        raise FileNotFoundError(f"Pending claim not found: {src}")
+        sec_src = secondary_filename(pending_id)
+        if sec_src.exists():
+            src = sec_src
+        else:
+            raise FileNotFoundError(f"Pending claim not found: {src}")
 
     # Atomically claim exclusive ownership by renaming the pending file.
     # If two callers race, the second rename raises FileNotFoundError.
@@ -186,7 +195,11 @@ def reject_claim(
 
     src = pending_filename(pending_id)
     if not src.exists():
-        raise FileNotFoundError(f"Pending claim not found: {src}")
+        sec_src = secondary_filename(pending_id)
+        if sec_src.exists():
+            src = sec_src
+        else:
+            raise FileNotFoundError(f"Pending claim not found: {src}")
 
     lock = src.with_suffix(".lock")
     os.rename(src, lock)

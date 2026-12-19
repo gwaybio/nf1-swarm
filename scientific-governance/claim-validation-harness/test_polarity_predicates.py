@@ -238,8 +238,8 @@ def test_behaviour_values_are_case_insensitive(tmp_path):
 
 
 # ================================================================= the corpus must not regress
-# Floors, not exact counts: pending grows as Dirk extracts. rejected only grows; accepted fell from 29 to 24 when C0025 to C0029 were demoted.
-EXPECTED_AT_LEAST = {"accepted": 24, "pending": 100, "rejected": 36}
+# Floors, not exact counts: pending can drain to 0 as primary claims are curated; secondary holds review-sourced leads.
+EXPECTED_AT_LEAST = {"accepted": 24, "pending": 0, "secondary": 100, "rejected": 36}
 
 
 def test_whole_corpus_still_has_zero_failures_and_the_expected_counts(tmp_path):

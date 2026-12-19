@@ -32,9 +32,10 @@ CONTRACT_PATH = REPO_ROOT / "scientific-governance" / "scientific-claim-rules" /
 RUBRIC_PATH = REPO_ROOT / "scientific-governance" / "scientific-claim-rules" / "evidence_rubric.yaml"
 EDGE_CONSTRAINTS_PATH = REPO_ROOT / "scientific-governance" / "scientific-claim-rules" / "edge_constraints.yaml"
 NODE_SCHEMAS_PATH = REPO_ROOT / "scientific-governance" / "scientific-claim-rules" / "node_schemas.yaml"
-PENDING_DIR  = REPO_ROOT / "claims" / "pending"
-ACCEPTED_DIR = REPO_ROOT / "claims" / "accepted"
-REJECTED_DIR = REPO_ROOT / "claims" / "rejected"
+PENDING_DIR   = REPO_ROOT / "claims" / "pending"
+SECONDARY_DIR = REPO_ROOT / "claims" / "secondary"
+ACCEPTED_DIR  = REPO_ROOT / "claims" / "accepted"
+REJECTED_DIR  = REPO_ROOT / "claims" / "rejected"
 
 # CURIE format: PREFIX:identifier — no pipes, no whitespace.
 # Valid:   NCBIGene:4763  UniProtKB:P21359  MONDO:0009981  HP:0000957
@@ -796,7 +797,7 @@ def parse_args(argv=None):
         nargs="+",
         type=Path,
         default=None,
-        help="Explicit claim JSON file path(s) to validate (default: all files in claims/{pending,accepted,rejected}).",
+        help="Explicit claim JSON file path(s) to validate (default: all files in claims/{pending,secondary,accepted,rejected}).",
     )
     parser.add_argument(
         "paths",
@@ -830,6 +831,7 @@ def main(argv=None):
     else:
         claim_files = sorted(
             list(PENDING_DIR.glob("*.json"))
+            + list(SECONDARY_DIR.glob("*.json"))
             + list(ACCEPTED_DIR.glob("*.json"))
             + list(REJECTED_DIR.glob("*.json"))
         )

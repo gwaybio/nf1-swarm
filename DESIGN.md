@@ -36,7 +36,7 @@ The claim design has to let the graph populate, but the two are designed on thei
 
 ## A1. What a claim is — Decided
 
-A claim is one falsifiable statement taken from one paper, stored as a JSON file in `claims/pending/`, `claims/accepted/` or `claims/rejected/` according to its status.
+A claim is one falsifiable statement taken from one paper, stored as a JSON file in `claims/pending/`, `claims/secondary/` (review-sourced secondary leads, excluded from graph and README stats), `claims/accepted/` or `claims/rejected/` according to its tier and status.
 It is the source record.
 Required fields: `claim_text`, `claim_type`, `evidence_strength`, `evidence_type`, `status`, `curation_history`, `source_date`, `agent_type` (`claims/schema.json`).
 

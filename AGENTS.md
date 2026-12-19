@@ -10,7 +10,7 @@ Your role, rules and skills are in your `SOUL.md`. This file holds only what eve
 
 A claim moves from paper to graph. Dirk extracts it, Otto grounds it to ontology identifiers, Archie verifies it when needed, Rey accepts or rejects it, Kim writes it to the graph, and Stan scores confidence as evidence accumulates. Papers, claims and infrastructure work move concurrently. Graude routes between agents; Gregory Way is the human PI.
 
-Claims live in `claims/pending/`, `claims/accepted/` and `claims/rejected/`. `claims/schema.json` and the validator define a valid claim.
+Claims live in `claims/pending/` (primary work in progress), `claims/secondary/` (review-sourced secondary leads; not counted in README/graph stats), `claims/accepted/` and `claims/rejected/`. `claims/schema.json` and the validator define a valid claim.
 
 ## Worktrees and the shared checkout
 

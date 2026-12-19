@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the folder invariants of claims/pending, claims/accepted and claims/rejected.
+"""Check the folder invariants of claims/pending, claims/secondary, claims/accepted and claims/rejected.
 
 claim_validator.py validates each claim file in isolation, so it cannot see a claim that
 sits in the wrong folder or in two folders at once. This script checks the things only a
@@ -7,7 +7,10 @@ look across files and folders can catch. It is NOT part of the protected validat
 (scientific-governance/claim-validation-harness/); it is ordinary infrastructure.
 
 Invariants
-  pending/    pending_<pending_id>.json; status 'pending', 'under_verification' or 'verified'; pending_id set; claim_id null
+  pending/    pending_<pending_id>.json; status 'pending', 'under_verification' or 'verified';
+              pending_id set; claim_id null; source_tier must NOT be 'secondary'
+  secondary/  pending_<pending_id>.json; status 'pending', 'under_verification' or 'verified';
+              pending_id set; claim_id null; source_tier must be 'secondary'
   rejected/   R####+.json (4+ digits); status 'rejected'; claim_id equals the file name;
               pending_id null. Exception: the three legacy files in LEGACY_REJECTED_IDS may
               keep their old C#### name (see below); no other C####+ is allowed here.
@@ -32,7 +35,7 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-FOLDERS = ("pending", "accepted", "rejected")
+FOLDERS = ("pending", "secondary", "accepted", "rejected")
 PENDING_STATUSES = ("pending", "under_verification", "verified")
 
 # Claims rejected before R#### ids existed. They keep their original C#### ids, and are the only
@@ -86,6 +89,22 @@ def _check_one(folder: str, path: Path, claim: dict) -> list[str]:
             errs.append(f"pending_id {pending_id!r} does not match the file name")
         if claim_id is not None:
             errs.append(f"claim_id is {claim_id!r}, must be null for a pending claim")
+        if claim.get("source_tier") == "secondary":
+            errs.append("source_tier is 'secondary'; secondary claims belong in claims/secondary/, not pending/")
+    elif folder == "secondary":
+        m = PENDING_NAME.match(name)
+        if not m:
+            errs.append(f"file name must be pending_<8 hex>.json, got {name}")
+        if status not in PENDING_STATUSES:
+            errs.append(f"status is {status!r}, must be one of {list(PENDING_STATUSES)} in secondary/")
+        if not pending_id:
+            errs.append("pending_id is not set")
+        elif m and pending_id != m.group(1):
+            errs.append(f"pending_id {pending_id!r} does not match the file name")
+        if claim_id is not None:
+            errs.append(f"claim_id is {claim_id!r}, must be null for a secondary claim")
+        if claim.get("source_tier") != "secondary":
+            errs.append(f"source_tier is {claim.get('source_tier')!r}, must be 'secondary' in secondary/")
     elif folder == "rejected":
         m = REJECTED_NAME.match(name)
         legacy = ACCEPTED_NAME.match(name)          # C####+.json (closed allowlist below)
@@ -146,9 +165,9 @@ def check(claims_dir: Path) -> tuple[dict[str, list[str]], dict[str, int]]:
         if len(folders) < 2:
             continue
         # A claim in accepted/ or rejected/ has already been decided, so the copy still sitting in
-        # pending/ is the stale one: report that side only. If pending/ is not involved
+        # pending/ or secondary/ is the stale one: report that side only. If neither is involved
         # (accepted vs rejected) nothing says which is right, so report both.
-        flagged = [(f, n) for f, n in where if f == "pending"] or where
+        flagged = [(f, n) for f, n in where if f in ("pending", "secondary")] or where
         for folder, fname in flagged:
             others = sorted(f"{f}/{n}" for f, n in where if (f, n) != (folder, fname))
             problems[f"{folder}/{fname}"].append(
@@ -160,7 +179,7 @@ def check(claims_dir: Path) -> tuple[dict[str, list[str]], dict[str, int]]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--claims-dir", type=Path, default=REPO_ROOT / "claims",
-                    help="directory containing pending/, accepted/, rejected/ (default: claims/)")
+                    help="directory containing pending/, secondary/, accepted/, rejected/ (default: claims/)")
     args = ap.parse_args(argv)
 
     try:
