@@ -153,7 +153,7 @@ flowchart TD
 | **Kim** | Deterministically builds and verifies the Neo4j & LadybugDB knowledge graphs (`scripts/build_graph.py`, `scripts/build_ladybug.py`) |
 | **Rey** | PI/senior curator — final accept/reject curation (`C####+` / `R####+`) and schema rulings |
 | **Emily** | Scientific infrastructure engineer — validator, claim tooling, grounding/fetch code, seeds, databases |
-| **Milo** | GitHub and agentic-harness engineer (DevOps) — workflows, hooks, nightly stats, harness PRs, episodic memory ([MemGPT](https://arxiv.org/abs/2310.08560) / [DACS](https://arxiv.org/abs/2604.07911)) |
+| **Milo** | GitHub and agentic-harness engineer (DevOps) — workflows, hooks, README stats automation, harness PRs, git-first retrieval |
 
 All bot commits are co-authored by Gregory Way (PI).
 Graude coordinates the team across **Hermes** (`message_agent` single-agent routing) and **Antigravity** (`scripts/workflows/claim_pipeline.py` parallel waves and `/swarm`), both converging on the same git history and GitHub issue audit trail.
@@ -346,11 +346,8 @@ nf1-swarm/
 │   ├── queries/                 # Example read Cypher queries
 │   └── schema/                  # Constraints and indexes
 │
-├── swarm-memory/                # Shared episodic memory & pipeline run logs
-│   ├── claim_pipeline_runs_log.jsonl # Reproducible JSONL log of batch pipeline runs
-│   ├── registry.md              # DACS ≤200-token status per agent
-│   ├── episodes/                # Completed work-phase summaries
-│   └── nightly_stats.py         # Nightly status files (02:00 UTC, Milo)
+├── swarm-memory/                # Reproducible pipeline run logs
+│   └── claim_pipeline_runs_log.jsonl # Append-only JSONL log of batch pipeline runs
 │
 ├── scripts/
 │   ├── build_graph.py           # Deterministic full-graph rebuild from accepted claims + seeds (Neo4j)
