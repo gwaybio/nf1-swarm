@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "In our NF1 sample (n=78), the mean T-score was 57, and 30% received a score between 60 and 75. In our study, 12.8% received scores of 75 and above.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -27,11 +44,18 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "assay": "Social Responsiveness Scale (SRS)",
-  "notes": "Full text read from PMC4230531 (NIHMS597979 author manuscript; J Med Genet 2014 Jan;51(1):10-20; PMID:24101678; DOI:10.1136/jmedgenet-2013-101951). PubMed XML erratum check (2026-12-19): 0 CommentsCorrections, no ErratumIn. Recruitment: UCSF NF/Ras Pathway Genetics Clinic, UCLA/CHLA (NF1 aged 10-45 y, FSIQ>70, no MRI intracranial pathology), and national RASopathy family meetings/patient organizations (convenience sample; 12.3% of NF1 reported known molecular testing; sensitivity analyses excluding non-molecular diagnoses and comparing UCSF vs UCLA NF1 showed no significant differences). Note minor paper-internal arithmetic discrepancy in Results: SCQ subgroup counts sum to 211 (66 NF1 + 48 NS + 43 CS + 54 CFC, matching Table 2 102M/109F=211) whereas Results text states n=213 combined RASopathies. Discussion para 1: descriptive SRS severity band frequencies in NF1 cohort (n=78), consistent with Walsh et al. 2013 (PMID:23163951) and Garg et al. 2013 (PMID:23163236). Strength 3."
+  "notes": "Full text read from PMC4230531 (NIHMS597979 author manuscript; J Med Genet 2014 Jan;51(1):10-20; PMID:24101678; DOI:10.1136/jmedgenet-2013-101951). PubMed XML erratum check (2026-12-19): 0 CommentsCorrections, no ErratumIn. Recruitment: UCSF NF/Ras Pathway Genetics Clinic, UCLA/CHLA (NF1 aged 10-45 y, FSIQ>70, no MRI intracranial pathology), and national RASopathy family meetings/patient organizations (convenience sample; 12.3% of NF1 reported known molecular testing; sensitivity analyses excluding non-molecular diagnoses and comparing UCSF vs UCLA NF1 showed no significant differences). Note minor paper-internal arithmetic discrepancy in Results: SCQ subgroup counts sum to 211 (66 NF1 + 48 NS + 43 CS + 54 CFC, matching Table 2 102M/109F=211) whereas Results text states n=213 combined RASopathies. Discussion para 1: descriptive SRS severity band frequencies in NF1 cohort (n=78), consistent with Walsh et al. 2013 (PMID:23163951) and Garg et al. 2013 (PMID:23163236). Strength 3. | Grounded by Otto (2026-12-19): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000729 (Autistic behavior; 30% mild-to-moderate SRS 60-75 and 12.8% severe SRS >=75 in NF1 n=78; SRI NN conflates HP:0000729 to MONDO:0005258, retained HPO Phenotype CURIE for Phenotype range). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003725 (survey administration assay, for SRS), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges under MONDO:0018975 -> HP:0000729/MONDO:0005258; equivalent OMIM:162200/DOID:0111253 -> HP:0000729/MONDO:0005258 has 2 biolink:coexists_with edges (11 unique PMIDs); gene-level NCBIGene:4763 -> HP:0000729/MONDO:0005258 has 4 biolink:gene_associated_with_condition edges (25 unique PMIDs); PMID:24101678 not cited. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO updated 2026-12-18); NCBI Taxonomy (via identifier_lookups.py 2026-12-19); RTX-KG2c PloverDB checked 2026-12-19.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0003725"
 }
