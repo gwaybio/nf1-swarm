@@ -86,6 +86,17 @@ with tempfile.TemporaryDirectory(prefix=f"nf1_pr_review_{PR_NUMBER}_") as tmp_di
     changed_list = "\n".join(f"  - `{p}`" for p in changed_paths) or "  - (none)"
     cross_check_list = "\n".join(f"  - `{p}`" for p in cross_check_files) or "  - (none)"
 
+    harness_note = ""
+    if "agent_harness" in cls.get("categories", []) or any(
+        p == "AGENTS.md" or p.startswith((".hermes/", ".agents/")) for p in changed_paths
+    ):
+        harness_note = (
+            f"\n   - **Agent harness changed:** Run `uv run pytest tests/code/test_harness_integrity.py "
+            f"tests/code/test_profiles_tracked.py -q` and note in `summary` whether the A/B behavioral eval "
+            f"(`scripts/workflows/eval_harness.py` with `base_ref=\"origin/{pr['base_ref']}\"`, "
+            f"`head_ref=\"origin/{pr['head_ref']}\"`, `pr_number={PR_NUMBER}`) has been run."
+        )
+
     reviewer_prompt = f"""You are a read-only senior code & governance reviewer for `gwaybio/nf1-swarm`.
 
 Task: Perform a thorough, high-signal review of Pull Request #{PR_NUMBER}: "{pr['title']}"
@@ -114,7 +125,7 @@ STRICT RULES:
    - Python commands use `uv run python` / `uv run pytest` (never bare `python3`).
    - Worktree/bot identity rules are preserved (never edit shared checkout, never `git config user.name/email`, never `--no-verify` or force-push to `main`).
    - No hardcoded `NEO4J_PASSWORD` or secrets, and no fallback password defaults.
-   - Zero `@`-handles emitted anywhere in generated GitHub output or scripts.
+   - Zero `@`-handles emitted anywhere in generated GitHub output or scripts.{harness_note}
 5. Focus on real bugs, security risks, edge cases, and invariant drift. Skip trivial style nitpicks.
 6. NEVER include any `@`-handles anywhere in `summary` or `comments` (do not tag people or agents; if mentioning a Python decorator, write e.g. "dataclass decorator" without `@`).
 7. Start `summary` with `[Antigravity Reviewer] PR #{PR_NUMBER} Review:` and include a concise verdict + bulleted overview.
