@@ -98,9 +98,12 @@ ARCHIE_SCHEMA = {
     "type": "object",
     "properties": {
         "status": {"type": "string", "enum": ["supported", "contradicted", "blocked"]},
+        "supported_ids": {"type": "array", "items": {"type": "string"}},
+        "contradicted_ids": {"type": "array", "items": {"type": "string"}},
+        "blocked_ids": {"type": "array", "items": {"type": "string"}},
         "summary": {"type": "string"},
     },
-    "required": ["status", "summary"],
+    "required": ["status", "supported_ids", "contradicted_ids", "blocked_ids", "summary"],
 }
 
 REY_SCHEMA = {
@@ -217,6 +220,10 @@ Do NOT accept/reject claims, do NOT open a PR, and do NOT close issue #{issue_nu
             return result
 
         # ── Optional Stage 2.5: Archie ─────────────────────────────────────────
+        rey_target_ids = list(primary_ids)
+        archie_held_ids: list[str] = []
+        archie_verified = False
+
         if INCLUDE_ARCHIE and dirk_out.get("needs_archie"):
             archie_prompt = f"""You are Archie (nf1-swarm). Read AGENTS.md, .hermes/profiles/archie/SOUL.md, and .hermes/agentic_harness/skills/role_skills/archie/nf1-verify-claims/SKILL.md.
 
@@ -225,7 +232,8 @@ Reason flagged by Dirk: {dirk_out.get('archie_reason', 'erratum or quote/number 
 {"Local PDF path (for scanned-page verification via pdftoppm + read_file): `" + local_pdf + "`" if local_pdf else ""}
 Claims: {ids_csv}
 
-Read-only verification: do NOT edit any files or switch branches. Post `[Archie] STATUS:` comment on issue #{issue_num} (ZERO `@` handles) reporting SUPPORTED or CONTRADICTED with verbatim evidence. Return the exact JSON via `finish`."""
+Read-only verification: do NOT edit any files or switch branches. Post `[Archie] STATUS:` comment on issue #{issue_num} (ZERO `@` handles) reporting per-claim verdicts (SUPPORTED, CONTRADICTED, or BLOCKED) with verbatim evidence.
+Partition EVERY claim ID above cleanly into `supported_ids`, `contradicted_ids`, and `blocked_ids` (no overlap, no omissions; set `status` to `"supported"` if all are supported, `"contradicted"` if any are contradicted, else `"blocked"`). Supported claims will proceed straight to Rey while only contradicted/blocked claims are held for PI review. Return the exact JSON via `finish`."""
 
             archie_out = await agent(
                 archie_prompt,
@@ -234,18 +242,47 @@ Read-only verification: do NOT edit any files or switch branches. Post `[Archie]
                 workspace="inherit",
             )
             result["stages"]["archie"] = archie_out
-            if archie_out["status"] != "supported":
+
+            valid_set = set(primary_ids)
+            supported_ids = [cid for cid in archie_out.get("supported_ids", []) if cid in valid_set]
+            contradicted_ids = [cid for cid in archie_out.get("contradicted_ids", []) if cid in valid_set]
+            blocked_ids = [cid for cid in archie_out.get("blocked_ids", []) if cid in valid_set]
+            if archie_out["status"] == "supported" and not supported_ids and not contradicted_ids and not blocked_ids:
+                supported_ids = list(primary_ids)
+
+            supported_set = set(supported_ids)
+            archie_held_ids = [cid for cid in primary_ids if cid not in supported_set]
+            if archie_held_ids:
+                result["held_claim_ids"] = archie_held_ids
+
+            if not supported_ids:
                 result["final_status"] = f"archie_{archie_out['status']}_held_for_pi"
                 return result
+
+            rey_target_ids = supported_ids
+            archie_verified = True
 
         # ── Stage 3: Rey ───────────────────────────────────────────────────────
         rey_wt = f"/home/gway/repos/nf1-swarm-rey-i{issue_num}"
         rey_branch = f"rey/curate-{pmid}-i{issue_num}"
+        rey_ids_csv = ", ".join(rey_target_ids)
+        archie_rey_note = ""
+        if archie_verified:
+            archie_rey_note = (
+                f"\nArchie verified these {len(rey_target_ids)} claim(s) as SUPPORTED on issue #{issue_num}: "
+                'append `{"event": "verified", "date": "<Archie verification date YYYY-MM-DD>", "agent": "archie"}` to `curation_history` for each.'
+            )
+            if archie_held_ids:
+                archie_rey_note += (
+                    f"\nHOLD (do NOT touch, leave in `claims/pending/` for PI review) these Archie-disputed/blocked claim IDs: "
+                    f"{', '.join(archie_held_ids)}."
+                )
+
         rey_prompt = f"""You are Rey (nf1-swarm). Read AGENTS.md, .hermes/profiles/rey/SOUL.md, and .hermes/agentic_harness/skills/role_skills/rey/nf1-curate-claims/SKILL.md.
 
 Task: Stage-3 curation for Issue #{issue_num} (PMID:{pmid}, Otto commit {otto_out['commit_sha']}).
-Curate ONLY these grounded primary pending claim IDs: {ids_csv}
-SKIP all `source_tier: secondary` claims.
+Curate ONLY these grounded primary pending claim IDs: {rey_ids_csv}
+SKIP all `source_tier: secondary` claims.{archie_rey_note}
 
 Steps:
 1. Create an isolated worktree from origin/main:
@@ -257,7 +294,7 @@ Steps:
    - `uv run python scientific-governance/claim-validation-harness/check_cited_pmids.py`
    - `uv run python scripts/check_claim_folders.py`
    All must PASS with 0 failures before pushing.
-4. Commit in `{rey_wt}` (`curation(rey): curate {len(primary_ids)} claims from PMID {pmid} (issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`).
+4. Commit in `{rey_wt}` (`curation(rey): curate {len(rey_target_ids)} claims from PMID {pmid} (issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`).
 5. Push safely and clean up the worktree using the serialized helper:
    `uv run python {QUEUE_CLI} push-worktree --worktree {rey_wt} --remove`
 6. Post `[Rey] STATUS:` comment on issue #{issue_num} via `gh issue comment {issue_num} --body-file ...` (ZERO `@` handles).
@@ -271,7 +308,10 @@ Do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close
             workspace="inherit",
         )
         result["stages"]["rey"] = rey_out
-        result["final_status"] = "completed_through_rey" if rey_out["status"] == "ok" else f"rey_{rey_out['status']}"
+        if rey_out["status"] == "ok":
+            result["final_status"] = "partial_rey_with_archie_held" if archie_held_ids else "completed_through_rey"
+        else:
+            result["final_status"] = f"rey_{rey_out['status']}"
         return result
 
     except Exception as exc:
@@ -438,7 +478,12 @@ summary = {
     "new_issues_queued": len(total_queued_issues),
     "queued_issues": total_queued_issues,
     "held_or_blocked": [
-        {"issue_number": r["issue_number"], "pmid": r["pmid"], "final_status": r["final_status"]}
+        {
+            "issue_number": r["issue_number"],
+            "pmid": r["pmid"],
+            "final_status": r["final_status"],
+            **({"held_claim_ids": r["held_claim_ids"]} if r.get("held_claim_ids") else {}),
+        }
         for r in all_results
         if r["final_status"] not in ("completed_through_rey", "completed_catalogue_or_secondary_only", "dry_run")
     ],
