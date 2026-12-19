@@ -1060,3 +1060,4 @@
 | Merchant et al. (2009) J Clin Oncol | 19581536 | 4 | 2026-12-19 | 613c1b13, 056dd7d5, 97e9debb, 28912757 |
 | Chaudhry et al. (2012) Eye (Lond) — Orbitofacial neurofibromatosis: clinical characteristics and treatment outcome | 22193879 | 9 | 2026-12-19 | pending_7da08975, pending_977e751f, pending_c1b51a5d, pending_2f8d4970, pending_7eae39b3, pending_605f4927, pending_4b31b95f, pending_d94f1e65, pending_17545f76 |
 | Rodrigues et al. (2013) BMC Cardiovasc Disord | 23497412 | 4 | 2026-12-19 | pending_ac6881aa, pending_b4b8b560, pending_f18b504d, pending_a16848cf |
+| Souza M et al. (2016) Rev Assoc Med Bras | 28001256 | 9 | 2026-12-19 | pending_482fcb10, pending_6608651d, pending_5e2fae15, pending_6afafd97, pending_4c4e3741, pending_4837deaf, pending_29c703da, pending_a4acf49a, pending_822dd32b |
