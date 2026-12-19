@@ -8,9 +8,31 @@
   "source_date": "2018-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "DAW22",
+    "subject_id": "PUBCHEM.COMPOUND:11036345",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:11036345",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +59,7 @@
   "organism": "mouse",
   "cell_line": "STS-26T",
   "assay": "subcutaneous STS-26T xenograft tumor growth and endpoint tumor weight assay in immunocompromised nude mice",
-  "notes": "Full text read from PMC XML (PMC6144169; Cancer Med 2018 Sep; epub 2018-08-15; PMID:30112810; DOI:10.1002/cam4.1732). PubMed XML erratum check: no ErratumIn. Results Fig. 5A-D and Fig. S6: 6-week-old immunocompromised nude mice injected subcutaneously with 2e6 sporadic MPNST STS-26T cells; no body weight loss or H&E histopathology in liver, kidney, heart, lung, or spleen."
+  "notes": "Full text read from PMC XML (PMC6144169; Cancer Med 2018 Sep; epub 2018-08-15; PMID:30112810; DOI:10.1002/cam4.1732). PubMed XML erratum check: no ErratumIn. Results Fig. 5A-D and Fig. S6: 6-week-old immunocompromised nude mice injected subcutaneously with 2e6 sporadic MPNST STS-26T cells; no body weight loss or H&E histopathology in liver, kidney, heart, lung, or spleen. [Otto 2026-12-19] Grounded via SRI Name Resolver + Node Normalizer, PubChem (CID 11036345 = DAW22 / CHEMBL517432), OLS4 (MONDO/GO/OBI), and Cellosaurus API. RTX-KG2 edge check: 0 existing edges for DAW22 (PUBCHEM.COMPOUND:11036345) or AZD5363 (CHEBI:229222) -> MPNST/CTNNB1/AKT/ERK.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8917"
 }

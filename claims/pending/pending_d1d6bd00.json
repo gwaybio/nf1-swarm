@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:11036345",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +57,7 @@
   "source_quote": "Cell cycle assay was performed by flow cytometry using cells that were treated with DAW22 at 30 and 60 μmol/L concentrations for 24 hours. DAW22 could not induce cell cycle arrest, with no significant differences in G2/M phase for two representative cell lines (Figures 2A,B and S1).",
   "organism": "human",
   "assay": "propidium iodide flow cytometry cell cycle assay",
-  "notes": "Full text read from PMC XML (PMC6144169; Cancer Med 2018 Sep; epub 2018-08-15; PMID:30112810; DOI:10.1002/cam4.1732). PubMed XML erratum check: no ErratumIn. Negative result (Results Fig. 2A,B and Fig. S1): tested in representative sporadic (STS-26T) and NF1-associated (S462) MPNST cell lines."
+  "notes": "Full text read from PMC XML (PMC6144169; Cancer Med 2018 Sep; epub 2018-08-15; PMID:30112810; DOI:10.1002/cam4.1732). PubMed XML erratum check: no ErratumIn. Negative result (Results Fig. 2A,B and Fig. S1): tested in representative sporadic (STS-26T) and NF1-associated (S462) MPNST cell lines. [Otto 2026-12-19] Grounded via SRI Name Resolver + Node Normalizer, PubChem (CID 11036345 = DAW22 / CHEMBL517432), OLS4 (MONDO/GO/OBI), and Cellosaurus API. RTX-KG2 edge check: 0 existing edges for DAW22 (PUBCHEM.COMPOUND:11036345) or AZD5363 (CHEBI:229222) -> MPNST/CTNNB1/AKT/ERK. Claim-only (DESIGN.md A7): null cell-cycle arrest finding; no Biolink predicate fits cleanly.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0000916"
 }
