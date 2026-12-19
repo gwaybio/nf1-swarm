@@ -24,8 +24,9 @@ What is built (DESIGN.md B5):
     included, gets that type's biolink_predicate and qualifier slots, and every edge between entities that lacks a
     result_polarity gets 'positive' (the default). The seed `approval_date` edges stay as they are.
   * no ABOUT edge, no graph_representation, no flattened triple on the Claim node, no versioning.
-Counter nodes are kept; each is raised to the highest id found in the claim folders (accepted, rejected, pending),
-never lowered.
+Counter nodes are kept defensively for legacy/CI compatibility (scripts/reserve_claim_id.py now uses a local
+file-locked counter under <git-common-dir>); each is raised to the highest id found in the claim folders
+(accepted, rejected, pending), never lowered.
 
 --schema (with --apply) first runs knowledge-graph/schema/*.cypher (drops the old name/symbol constraints, creates the id ones).
 --check builds in a rolled-back transaction and exits 1 if the running graph differs from a fresh build.
