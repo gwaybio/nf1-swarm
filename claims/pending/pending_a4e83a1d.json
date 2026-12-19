@@ -12,9 +12,35 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6887",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007538",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007514",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,8 +56,11 @@
   "knowledge_level": "observation",
   "source_quote": "Upon supplementation of fly food with 1 mg ml−1 MPH, the DAT-, latrophilin- and Nf1-related hyperactivity and sleep phenotypes were normalized (Figures 5a–c), whereas the same concentration of MPH had no effect on wild-type flies (Figures 5a–f).",
   "organism": "Drosophila melanogaster",
+  "organism_id": "NCBITaxon:7227",
   "genotype": "v109637/UAS-Dcr-2; +/elav-GAL4",
+  "genotype_id": null,
   "construct": "UAS-Nf1-RNAi (VDRC v109637), UAS-Dcr-2, elav-GAL4",
   "assay": "Drosophila Activity Monitor (DAM) locomotor activity and sleep profiling with 1 mg/ml methylphenidate food supplementation",
-  "notes": "Epub 2015-05-12; print issue Mol Psychiatry 2016 Apr;21(4):565-73. Note: unlike DAT (RN P=0.01) and latrophilin (RN P=0.03), the paper does not report a statistically significant P-value for Nf1 RNAi -MPH vs +MPH; Figure 5 legend states hyperactivity and sleep induced by Nf1 knockdown are quantitatively reduced."
+  "assay_id": "OBI:0003712",
+  "notes": "Epub 2015-05-12; print issue Mol Psychiatry 2016 Apr;21(4):565-73. Note: unlike DAT (RN P=0.01) and latrophilin (RN P=0.03), the paper does not report a statistically significant P-value for Nf1 RNAi -MPH vs +MPH; Figure 5 legend states hyperactivity and sleep induced by Nf1 knockdown are quantitatively reduced. | Grounded by Otto (2026-12-19): claim-only (semantic_triple: null per DESIGN.md A7 — combines two distinct phenotypes (nighttime locomotor hyperactivity and decreased sleep) in an Nf1 knockdown background plus a wild-type control null-effect arm, and no P-value is reported for Nf1 RNAi -MPH vs +MPH; a single BENEFICIAL_IN_MODELS_OF triple cannot represent both phenotypes and the control comparison cleanly). Entities: CHEBI:6887 (methylphenidate), NCBIGene:43149 (Drosophila Nf1, FBgn0015269), FBcv:0007538 (increased rate of adult locomotory behavior), FBcv:0007514 (decreased sleep). Context: organism_id=NCBITaxon:7227 (Drosophila melanogaster), genotype_id=null (Drosophila genotype; schema restricts genotype_id to MGI), assay_id=OBI:0003712 (assay of organismal behavior), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges between CHEBI:6887 and FBcv:0007538, FBcv:0007514, or NCBIGene:43149. Sources (accessed 2026-12-19): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (ChEBI 258, FBcv 2026-11-27, OBI 2026-11-03, ECO release 2026-12-15, loaded 2026-12-18), NCBI Gene & Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB."
 }

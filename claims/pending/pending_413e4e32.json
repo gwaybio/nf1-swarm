@@ -12,13 +12,35 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007514",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Drosophila melanogaster)",
+    "subject_id": "NCBIGene:43149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased sleep",
+    "object_id": "FBcv:0007514"
+  },
   "bel_notation": null,
   "claim_id": null,
   "resurrected_from": null,
@@ -30,8 +52,11 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Knockdown also resulted in a significant night-specific hyperactivity phenotype (RN P=5E-05; Figure 4a, Supplementary Table 4) and significantly disturbed sleep (RN P=2E-06; Figure 4a, Supplementary Table 4). The activity profile (Figure 4a) strongly resembled the behavioral signatures exhibited by DAT and latrophilin mutant flies: the phenotype was most prominent during the night, where Δactivity was 10-fold increased and Δsleep fivefold decreased (Figure 4a').",
   "organism": "Drosophila melanogaster",
+  "organism_id": "NCBITaxon:7227",
   "genotype": "v109637/UAS-Dcr-2; +/elav-GAL4",
+  "genotype_id": null,
   "construct": "UAS-Nf1-RNAi (VDRC v109637), UAS-Dcr-2, elav-GAL4",
   "assay": "Drosophila Activity Monitor (DAM) sleep profiling (5-min inactivity criterion) on a 12-h light:dark cycle",
-  "notes": "Epub 2015-05-12; print issue Mol Psychiatry 2016 Apr;21(4):565-73. Genetic background control: v60100/UAS-Dcr-2; +/elav-GAL4 (n=31). Knockdown reduced Nf1 head mRNA to 0.63-fold (P=0.01)."
+  "assay_id": "OBI:0003712",
+  "notes": "Epub 2015-05-12; print issue Mol Psychiatry 2016 Apr;21(4):565-73. Genetic background control: v60100/UAS-Dcr-2; +/elav-GAL4 (n=31). Knockdown reduced Nf1 head mRNA to 0.63-fold (P=0.01). | Grounded by Otto (2026-12-19): triple NCBIGene:43149 GENE_ASSOCIATED_WITH_CONDITION FBcv:0007514 (edge_constraints.yaml v2.2; Gene->Phenotype; pan-neuronal Nf1 RNAi significantly reduces nighttime sleep; matches accepted C10654 triple). Entities: NCBIGene:43149 (Drosophila Nf1, FBgn0015269), FBcv:0007514 (decreased sleep); transgenic driver/toolkit alleles (elav-GAL4, UAS-Dcr-2) kept in genotype/construct context. Context: organism_id=NCBITaxon:7227 (Drosophila melanogaster), genotype_id=null (Drosophila genotype; schema restricts genotype_id to MGI), assay_id=OBI:0003712 (assay of organismal behavior), evidence_type=ECO:0000179 verified. Note for Rey: claim_type=model_validation lists required_related_node_labels=[CellLine], which is absent for in vivo Drosophila behavioral models. RTX-KG2c: 0 edges between NCBIGene:43149 and FBcv:0007514. Sources (accessed 2026-12-19): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv 2026-11-27, OBI 2026-11-03, ECO release 2026-12-15, loaded 2026-12-18), NCBI Gene & Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB."
 }
