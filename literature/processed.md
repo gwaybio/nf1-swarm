@@ -1083,3 +1083,4 @@
 | Uehara M et al. (2018) Ther Clin Risk Manag | 30038498 | 6 | 2026-12-19 | 450e86e6, 13173e48, cb67ffd6, e32aab2b, 6b340f97, 0a513d3a |
 | Brosius SN et al. (2014) J Neuropathol Exp Neurol | 25289889 | 13 | 2026-12-19 | c2059375, 9d017632, eb36c829, 581974bc, ab570fb6, 302a41b9, aac44cb2, 20e22ae8, 04bdc92d, 2fa21bcc, a3327580, 2a0a8c80, ed9245de |
 | Birke et al. (2010) J Child Orthop | 22132028 | 3 | 2026-12-19 | f695d459, b7f7f347, f3665826 |
+| Cerello et al. (2013) Cien Saude Colet | 23896918 | 6 | 2026-12-19 | pending_57c8f57d, pending_bf5d4cbc, pending_923bd341, pending_c64a4310, pending_63691b73, pending_241973d5 |
