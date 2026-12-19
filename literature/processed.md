@@ -1073,3 +1073,4 @@
 | Li XX, Zhang SJ, Chiu AP et al. (2018) | 30112810 | 10 | 2026-12-19 | 7a891762, a14c9ed2, d1d6bd00, eea4413b, 476fcd62, 77966063, b79dfdd6, 22961ab7, aec883f3, f83d214e |
 | Schulte et al. (2020) Int J Mol Sci | 32102484 | 13 | 2026-12-19 | aa1833f2, f285d9b9, 9dc485cb, f4b6732a, 2f602cd3, 7022449d, 216d9969, 347e7c55, a9f1efb5, 24dac04c, 3dfa4726, cb533bf0, ceee8a2b |
 | Tan Q, Wu JY, Liu YX et al. (2020) J Cell Mol Med | 32862562 | 10 | 2026-12-19 | c35653a9, 5ab15aba, 868a8be7, 5f542601, 2c8e15c6, 96dcd9a0, cb761d32, 6df304d6, 8a546729, 03e4dc7b |
+| Yang K, Guo W, Ren T et al. (2019) — J Exp Clin Cancer Res | 31053152 | 20 | 2026-12-19 | f1d85e0c, e4ababb0, 6478ad5c, 79234ec3, 95993dc1, 56f07e01, 33006648, 3c935016, a53b1ffe, c6a37ab0, 2cbdfeb2, 9f92ef5a, a5c6da8c, 953d458e, dae3bd9d, 3130dcfe, 83d7f91c, a9b52980, 2e166ce7, 28cd3a1c |
