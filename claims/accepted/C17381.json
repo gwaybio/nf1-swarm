@@ -1,5 +1,5 @@
 {
-  "claim_id": null,
+  "claim_id": "C17381",
   "resurrected_from": null,
   "source_pmid": "PMID:30112810",
   "source_doi": "DOI:10.1002/cam4.1732",
@@ -7,13 +7,13 @@
   "source_year": 2018,
   "source_date": "2018-08-15",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "accepted",
   "semantic_triple": {
     "subject": "DAW22",
     "subject_id": "PUBCHEM.COMPOUND:11036345",
-    "predicate": "BENEFICIAL_IN_MODELS_OF",
-    "object": "malignant peripheral nerve sheath tumor",
-    "object_id": "MONDO:0017827"
+    "predicate": "INHIBITS",
+    "object": "phosphatidylinositol 3-kinase/protein kinase B signal transduction",
+    "object_id": "GO:0043491"
   },
   "bel_notation": null,
   "related_nodes": [
@@ -21,6 +21,11 @@
       "label": "Drug",
       "identifier": "PUBCHEM.COMPOUND:11036345",
       "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043491",
+      "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Disease",
@@ -71,19 +76,24 @@
       "event": "grounded",
       "date": "2026-12-19",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-19",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
-  "pending_id": "7a891762",
-  "claim_text": "DAW22 inhibits cell proliferation across human sporadic (STS-26T) and NF1-associated (S462, S462-TY, ST8814, T265) MPNST cell lines, with 48-hour IC50 values ranging from 30.42 to 46.73 uM.",
-  "claim_type": "drug_response",
+  "pending_id": null,
+  "claim_text": "DAW22 reduces phosphorylated AKT levels in both sporadic (STS-26T) and NF1-associated (S462, S462-TY, ST8814, T265) human MPNST cell lines.",
+  "claim_type": "pathway_interaction",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
-  "source_quote": "Cell proliferation rates were determined, and the concentrations that caused a 50% inhibition of cell viability (IC50) in these five cell lines ranged from 30.42 to 46.73 μmol/L (Figure 1B,C).",
+  "source_quote": "AKT was found to be overexpressed as well as overactivated by phosphorylation in MPNST cell lines. However, DAW22 could remarkably induce a reduction in phosphorylated AKT in both sporadic and NF1\u2010related MPNST cell lines (Figure\u00a04A).",
   "organism": "human",
-  "assay": "MTS cell viability assay (CellTiter 96 AQueous One Solution, 48-hour treatment)",
-  "notes": "Full text read from PMC XML (PMC6144169; Cancer Med 2018 Sep; epub 2018-08-15; PMID:30112810; DOI:10.1002/cam4.1732). PubMed XML erratum check: no ErratumIn. Results Fig. 1B,C: panel of 5 STR-verified human MPNST cell lines (sporadic STS-26T and NF1-associated S462, S462-TY, ST8814, T265); ST8814 and T265 had higher IC50 (~45 uM) than STS-26T, S462, and S462-TY (~30 uM). [Otto 2026-12-19] Grounded via SRI Name Resolver + Node Normalizer, PubChem (CID 11036345 = DAW22 / CHEMBL517432), OLS4 (MONDO/GO/OBI), and Cellosaurus API. RTX-KG2 edge check: 0 existing edges for DAW22 (PUBCHEM.COMPOUND:11036345) or AZD5363 (CHEBI:229222) -> MPNST/CTNNB1/AKT/ERK.",
+  "assay": "Western blot analysis of phospho-AKT and total AKT",
+  "notes": "Full text read from PMC XML (PMC6144169; Cancer Med 2018 Sep; epub 2018-08-15; PMID:30112810; DOI:10.1002/cam4.1732). PubMed XML erratum check: no ErratumIn. Results Fig. 4A and Fig. S4: 48-hour dose-response and time-course treatments across STS-26T, S462, S462-TY, ST8814, and T265 cell lines (3 independent blots). [Otto 2026-12-19] Grounded via SRI Name Resolver + Node Normalizer, PubChem (CID 11036345 = DAW22 / CHEMBL517432), OLS4 (MONDO/GO/OBI), and Cellosaurus API. RTX-KG2 edge check: 0 existing edges for DAW22 (PUBCHEM.COMPOUND:11036345) or AZD5363 (CHEBI:229222) -> MPNST/CTNNB1/AKT/ERK. Pan-AKT phosphorylation grounded to PI3K/AKT pathway GO:0043491 to avoid isoform ambiguity.",
   "organism_id": "NCBITaxon:9606",
-  "assay_id": "OBI:0003583"
+  "assay_id": "OBI:0000854"
 }
