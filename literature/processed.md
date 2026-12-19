@@ -1077,3 +1077,4 @@
 | Parisi et al. (2013) Ital J Pediatr | 23399325 | 5 | 2026-12-19 | 4f9e7293, cbe35512, 740be445, 9f4a0a99, 2fb39aed |
 | Adviento et al. (2014) J Med Genet — Autism traits in the RASopathies | 24101678 | 9 | 2026-12-19 | 87ab18dc, 89380e5f, 68ef68ac, ce9172a1, ff31fbb1, 38434adf, 1cb2b309, be9e9e82, 3b618717 |
 | Lion-François L, Gueyffier F, Mercier C et al. (2014) Orphanet J Rare Dis | 25205361 | 3 | 2026-12-19 | 1192af4c, 79ced94e, 1f92ad75 |
+| Mainberger et al. (2013) | 24088225 | 9 | 2026-12-19 | pending_13d3ae1d, pending_64d58b5f, pending_d9a6a12a, pending_3a61d34d, pending_dd9780cd, pending_a6f779e8, pending_1cfff667, pending_d8accc09, pending_714fe634 |
