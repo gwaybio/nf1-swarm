@@ -19,7 +19,7 @@ This repository's canonical agent definitions live in `.hermes/` and `AGENTS.md`
 | `rey` | PI-level claim curation | `.hermes/profiles/rey/SOUL.md` | `nf1-curate-claims` |
 | `kim` | Neo4j knowledge graph migrations & writes | `.hermes/profiles/kim/SOUL.md` | `nf1-graph-migrations` |
 | `emily` | Scientific infra, validators, seeds | `.hermes/profiles/emily/SOUL.md` | `git-commit-and-ci-editing` |
-| `milo` | GitHub / DevOps / `swarm-memory/` | `.hermes/profiles/milo/SOUL.md` | `nf1-swarm-operations` |
+| `milo` | GitHub / DevOps / agentic harness | `.hermes/profiles/milo/SOUL.md` | `nf1-swarm-operations` |
 
 ## Running as a Single Persona
 
