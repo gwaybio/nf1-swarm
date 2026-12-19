@@ -8,11 +8,58 @@
   "source_date": "2013-07-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231618",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P45983",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "4-hydroxytamoxifen",
+    "subject_id": "CHEBI:231618",
+    "predicate": "INHIBITS",
+    "object": "MAPK cascade",
+    "object_id": "GO:0000165"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +67,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "organism": "Homo sapiens",
@@ -32,5 +84,8 @@
   "knowledge_level": "observation",
   "source_quote": "Immunoblot analyses showed that the levels of phosphorylated forms of Jun N-terminal Kinase (JNK) and p44/42 (Erk1/2) decreased in a time-dependent manner in OHT treated cells (Fig.3A and 3B). We conclude that the degree of K-Ras loss occurring in OHT-treated MPNST cells is sufficient to reduce the activation of at least some Ras-dependent MAPK signaling cascades.",
   "assay": "Phospho-p44/42 (Thr202/Tyr204) and phospho-JNK (Thr183/Tyr185) immunoblotting",
-  "notes": "Full text from PMC3715566. Results, Fig. 3A-B. Strength 2 for single cultured cell-line experiment (ECO:0000178)."
+  "notes": "Full text from PMC3715566. Results, Fig. 3A-B. Strength 2 for single cultured cell-line experiment (ECO:0000178). | Grounded by Otto (2026-12-19): CHEBI:231618 (4-hydroxytamoxifen, Drug) INHIBITS GO:0000165 (MAPK cascade, Pathway) \u2014 time-dependent decrease in phospho-JNK (Thr183/Tyr185) and phospho-ERK1/2 (Thr202/Tyr204) reducing Ras-dependent MAPK signaling (Drug -> Pathway matches INHIBITS in edge_constraints.yaml v2.2). Additional entities (HAS_OBJECT): UniProtKB:P28482 (MAPK1 / ERK2), UniProtKB:P27361 (MAPK3 / ERK1), UniProtKB:P45983 (MAPK8 / JNK1), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), CVCL_S805 (T265-2c). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_S805, assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 verified. RTX-KG2c: 0 direct edges for CHEBI:231618 -> GO:0000165. Sources (2026-12-19): SRI Name Resolver & SRI Node Normalizer (Babel 2026jul22, Biolink v4.4.3; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (ChEBI 258, MONDO 2026-12-01, GO 2026-07-26, OBI 2026-11-03, ECO 2026-12-18, NCBITaxon 2026-11-09); Cellosaurus API (CVCL_S805); UniProtKB; scripts/identifier_lookups.py; RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_S805",
+  "assay_id": "OBI:0000854"
 }
