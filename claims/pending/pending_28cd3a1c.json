@@ -8,11 +8,48 @@
   "source_date": "2019-05-03",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:85990",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8091",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:124540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "panobinostat",
+    "subject_id": "CHEBI:85990",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-19",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-19",
+      "agent": "otto"
     }
   ],
   "pending_id": "28cd3a1c",
@@ -32,5 +74,7 @@
   "cell_line": "sNF96.2",
   "assay": "CCK-8 assay; Western blotting; qRT-PCR",
   "source_quote": "We treated ST8814 and sNF96.2 cells with LBH589 and observed decreased HMGA2 expression and decreased cell proliferation by CCK-8 assays (Fig. 7a).",
-  "notes": "Full text from PMC6500071 XML. Split by cell_line (ST8814 vs sNF96.2) per DESIGN.md A5. Results (Fig. 7a-c; 3 biological replicates; HMGA2 overexpression rescue restores MSI2 levels and proliferation in Fig. 7a-c)."
+  "notes": "Full text from PMC6500071 XML. Split by cell_line (ST8814 vs sNF96.2) per DESIGN.md A5. Results (Fig. 7a-c; 3 biological replicates; HMGA2 overexpression rescue restores MSI2 levels and proliferation in Fig. 7a-c). Grounded 2026-12-19 (Otto): SRI Name Resolver & Node Normalizer (name-resolution-sri.renci.org, nodenormalization-sri.renci.org), HGNC REST API (rest.genenames.org), OLS4 (GO, MONDO, CL, UBERON, OBI, ECO), Cellosaurus, NCBI Taxonomy, and RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query). RTX-KG2c check (CHEBI:85990 -> MONDO:0017827, CHEBI:85990 -> NCBIGene:8091/UniProtKB:P52926): 0 existing edges. assay_id omitted (multi-assay).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281"
 }
