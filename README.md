@@ -47,7 +47,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 Neurofibromatosis type 1 (NF1; [OMIM #162200](https://omim.org/entry/162200)) is a rare autosomal dominant genetic disorder caused by loss-of-function variants in the *NF1* gene, which encodes neurofibromin — a RAS-GTPase activating protein (RAS-GAP).
 Affecting roughly 1 in 3,000 births, NF1 exhibits extraordinary clinical heterogeneity across skin, peripheral and central nervous systems, eyes, bones, vasculature, and cognition, ranging from benign cutaneous neurofibromas to disfiguring plexiform neurofibromas, optic pathway gliomas, and aggressive malignant peripheral nerve sheath tumors (MPNSTs).
 
-Decades of primary NF1 research — spanning clinical descriptions from the 1930s through the 1990 cloning of *NF1*, mechanistic RAS/MAPK signaling studies, and modern targeted-therapy trials — remain fragmented across more than 19,000 biomedical publications.
+Decades of primary NF1 research — spanning clinical descriptions from the 1930s through the 1990 cloning of *NF1*, mechanistic RAS/MAPK signaling studies, and modern targeted-therapy trials — remain fragmented across ~16,000 PubMed publications.
 Static review articles and gene-disease databases cannot capture the full evidence base: they drop cell-type and model-organism context, omit negative results, lose verbatim provenance, and rarely reconcile conflicting cohorts or internal paper discrepancies.
 
 `nf1-swarm` exists to compile that full historical record into an auditable, versioned, evidence-graded knowledge graph where every statement is falsifiable, grounded to canonical biomedical ontologies, and traceable to an exact quote and publication.
@@ -91,7 +91,7 @@ Scientific trust comes from the harness around the agents, not from trusting any
 GitHub is not just storage — it is the swarm's execution ledger, concurrency boundary, and governance plane:
 
 - **Durable audit trail:** Every paper moves through a GitHub `[DIRK]` issue where each specialist logs factual `[AgentName] STATUS:` updates. Every commit is attributed to its specialist identity (`.hermes/profiles/<agent>/gitconfig`) and co-authored by the PI, making git history itself an inspectable, portable episodic store ([Git as RAG, 2026](https://arxiv.org/abs/2607.14390)).
-- **Collision-free parallel execution:** Agents never edit the shared checkout directly; each task runs in an isolated git worktree (`scripts/new_worktree.sh`) and pushes through a file-locked rebase-and-push helper (`scripts/claim_pipeline_queue.py push-worktree`) paired with atomic Neo4j claim-ID counters (`scripts/reserve_claim_id.py`).
+- **Collision-free parallel execution:** Agents never edit the shared checkout directly; each task runs in an isolated git worktree (`scripts/new_worktree.sh`) and pushes through a file-locked rebase-and-push helper (`scripts/claim_pipeline_queue.py push-worktree`) paired with atomic file-locked claim-ID counters (`scripts/reserve_claim_id.py`).
 - **Path-scoped governance and automation:** Pre-push hooks (`scripts/refuse_main_push.sh`) block direct pushes to `main` on human-owned rules, schemas, or agent-harness files, enforcing PR review where policy lives while letting validated claims flow directly to `main`. GitHub Actions runs continuous validation, daily stats, scope-drift checks, and Pages deployment.
 
 ### 2. Harnessing claim derivation
@@ -102,7 +102,7 @@ Claims pass sequentially through a four-stage derivation and verification pipeli
 
 - **Two-stage FETA extraction (*First Extract, Tag Afterwards*, [Shlyk et al., HeaLing 2026](https://doi.org/10.18653/v1/2026.healing-1.11)):** **Dirk** (Stage 1) reads primary literature and extracts falsifiable claims with verbatim `source_quote` strings, biological context, and initial evidence grades while leaving ontology fields blank. **Otto** (Stage 2) then grounds extracted entities and relationships to canonical identifiers. *Why this is essential:* Shlyk et al. showed that asking an LLM to extract scientific statements and emit ontology IDs simultaneously causes systematic identifier hallucination; decoupling extraction from tagging keeps quotes faithful and turns grounding into verifiable lookup. The overall extract → verify → curate structure also draws on [SciClaims (Ortega & Gómez-Pérez, EMNLP 2025)](https://doi.org/10.18653/v1/2025.emnlp-demos.11).
 - **Ontology grounding via [RTX-KG2 (Chamberlain et al., *BMC Bioinformatics* 2023)](https://doi.org/10.1186/s12859-023-05311-2) and standardized vocabularies:** Otto resolves every entity and Biolink predicate against RTX-KG2 (which integrates 73+ biomedical knowledge sources — including [SemMedDB (Kilicoglu & Shin, 2012)](https://doi.org/10.1093/bioinformatics/bts591), [SemRep (Kilicoglu, 2020)](https://doi.org/10.1186/s12859-020-3517-7), UniProt, DrugBank, ChEMBL, OMIM, Reactome, and [HPO (Gargano et al., 2024)](https://doi.org/10.1093/nar/gkad1005)) alongside the SRI Node Normalizer, HGNC, and EBI OLS4. *Why this is essential:* without canonical CURIEs (e.g., `NCBIGene:4763`, `MONDO:0018975`, `HP:0000957`), findings from 1989 and 2023 use incompatible synonyms and cannot join in a single graph or interoperate with external translational graphs. Whenever no Biolink predicate fits cleanly, Otto leaves `semantic_triple: null` rather than forcing an inaccurate edge.
-- **Forensic verification and PI curation:** **Archie** independently audits flagged claims against raw tables, figures, supplementary spreadsheets, scanned pages, and PubMed errata — surfacing internal paper contradictions and expressions of concern directly to the human PI. **Rey** performs final curation (`C####+` accepted or `R####+` rejected) only after `claim_validator.py`, `check_claim_folders.py`, and the full governance test suite pass with zero failures.
+- **Forensic verification and PI curation:** **Archie** independently audits flagged claims against raw tables, figures, supplementary spreadsheets, scanned pages, and PubMed errata — surfacing internal paper contradictions and expressions of concern directly to the human PI while letting verified `SUPPORTED` claims proceed per-claim to Rey. **Rey** performs final curation (`C####+` accepted or `R####+` rejected) only after `claim_validator.py`, `check_cited_pmids.py`, and `check_claim_folders.py` pass with zero failures (CI runs the full `pytest` suite on `main`).
 
 ### 3. Harnessing graph construction and confidence scoring
 
@@ -139,7 +139,7 @@ flowchart TD
 
 - **In the prompt of every session:** the soul (identity and the agent's own rules), `AGENTS.md` (shared rules, found through the working directory set in `config.yaml`), a one-line index of the agent's skills, and the agent's local memory.
 - **Loaded when needed:** the agent loads a skill's full procedure only when its soul or index points to it; role skills are locked and changed only by PR, while agent skills capture learned lessons.
-- **Outside the prompt:** gitconfig, commit/push hooks, and the governance validator enforce identity, provenance, and schema rules regardless of what an agent remembers (`scripts/check_profiles.py` verifies profile alignment across Hermes and Antigravity). On every push to `main`, `.github/workflows/ci.yml` independently runs claim validation, unit tests, a zero-Docker full-corpus LadybugDB build+check (`scripts/build_ladybug.py --check`), and Neo4j graph assertions, while live `--apply` builds auto-close graphed `[DIRK]` issues (`scripts/close_graphed_issues.py`).
+- **Outside the prompt:** gitconfig, commit/push hooks, and the governance validator enforce identity, provenance, and schema rules regardless of what an agent remembers (`scripts/check_profiles.py` and `tests/code/test_harness_integrity.py` verify profile alignment, skill frontmatter, and reference links across Hermes and Antigravity, while `scripts/workflows/eval_harness.py` runs A/B behavioral evals on harness PRs). On every push to `main`, `.github/workflows/ci.yml` independently runs claim validation, harness & unit tests, a zero-Docker full-corpus LadybugDB build+check (`scripts/build_ladybug.py --check`), and Neo4j graph assertions, while live `--apply` builds auto-close graphed `[DIRK]` issues (`scripts/close_graphed_issues.py`).
 
 ## The team
 
@@ -315,13 +315,14 @@ NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python scientific-gove
 
 ```
 nf1-swarm/
-├── AGENTS.md                    # Agent roles, pipeline protocol, communication rules
+├── AGENTS.md                    # Shared rules across all agents (worktrees, identity, PR categories, Neo4j)
 ├── DESIGN.md                    # Architecture, node/edge schema, design decisions
 ├── METHODS.md                   # FETA extraction, RTX-KG2, publication bias methodology
 ├── CITATION.cff                 # Full reference list for all methods used
 │
 ├── claims/
-│   ├── pending/                 # Claims awaiting curation (Dirk deposits, Otto grounds, Rey curates)
+│   ├── pending/                 # Primary claims awaiting curation (Dirk deposits, Otto grounds, Rey curates)
+│   ├── secondary/               # Review-sourced secondary leads (excluded from graph & README stats)
 │   ├── accepted/                # Rey-accepted claims; the graph is built from these and the seeds
 │   ├── rejected/                # Rey-rejected claims (R####+), preserved for auditability & resurrection
 │   ├── provenance.csv           # Generated claim-to-paper provenance index
@@ -352,13 +353,17 @@ nf1-swarm/
 │   └── nightly_stats.py         # Nightly status files (02:00 UTC, Milo)
 │
 ├── scripts/
-│   ├── build_graph.py           # Deterministic full-graph rebuild from accepted claims + seeds
+│   ├── build_graph.py           # Deterministic full-graph rebuild from accepted claims + seeds (Neo4j)
+│   ├── build_ladybug.py         # Zero-Docker embedded LadybugDB graph builder + verification checks
 │   ├── build_pages.py           # Static GitHub Pages builder driven by README.md
 │   ├── claim_pipeline_queue.py  # GitHub issue queue selection, union dedup, and file-locked push helper
-│   ├── reserve_claim_id.py      # Atomic C#### / R#### claim ID allocator and lifecycle helper
+│   ├── close_graphed_issues.py  # Auto-close [DIRK] issues whose claims are accepted and built into Neo4j
+│   ├── mcp_oracle.py            # Read-only MCP oracle server over LadybugDB or Neo4j
+│   ├── plot_graph_overview.py   # Knowledge graph hairball & composition figure generator
+│   ├── reserve_claim_id.py      # Atomic file-locked C#### / R#### claim ID allocator and lifecycle helper
 │   ├── update_stats.py          # README live KPI stats & provenance.csv generator
 │   ├── plot_scope_drift.py      # PubMed-MeSH 100-paper scope drift health-check figure generator
-│   ├── workflows/               # Antigravity batch pipeline (claim_pipeline.py) & PR review (review_pr.py)
+│   ├── workflows/               # Antigravity pipeline (claim_pipeline.py), PR review (review_pr.py), & harness eval (eval_harness.py)
 │   ├── verify_paper.py          # Pre-flight PMID/DOI verification
 │   ├── new_worktree.sh          # Per-agent isolated worktree & git-identity setup
 │   ├── enforce_coauthor.sh      # commit-msg hook — blocks bot commits missing co-author trailer

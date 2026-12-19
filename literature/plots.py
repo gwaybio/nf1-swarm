@@ -367,18 +367,15 @@ def plot_papers_by_year_cdf(
         raise ValueError("No papers with valid publication years found.")
 
     years_all = sorted(p["year"] for p in dated)
-    years_acc = sorted(p["year"] for p in dated if p.get("has_accepted"))
 
     min_yr, max_yr = years_all[0], years_all[-1]
     grid = np.arange(min_yr, max_yr + 1)
 
     counts_all = Counter(years_all)
-    counts_acc = Counter(years_acc)
     cum_all = np.cumsum([counts_all.get(int(y), 0) for y in grid])
-    cum_acc = np.cumsum([counts_acc.get(int(y), 0) for y in grid])
 
     total_all = int(cum_all[-1])
-    total_acc = int(cum_acc[-1])
+    total_acc = sum(1 for p in dated if p.get("has_accepted"))
     median_yr = int(np.median(years_all))
     q25, q75 = int(np.percentile(years_all, 25)), int(np.percentile(years_all, 75))
 
@@ -401,16 +398,7 @@ def plot_papers_by_year_cdf(
         where="post",
         color="#0f766e",
         linewidth=2.4,
-        label=f"All processed papers (n = {total_all:,})",
-    )
-    ax.step(
-        grid,
-        cum_acc,
-        where="post",
-        color="#2563eb",
-        linewidth=1.8,
-        linestyle="--",
-        label=f"Papers with accepted claims (n = {total_acc:,})",
+        label=f"Processed papers (n = {total_all:,})",
     )
 
     y_top = total_all * 1.12
