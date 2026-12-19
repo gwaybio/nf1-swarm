@@ -1084,3 +1084,4 @@
 | Brosius SN et al. (2014) J Neuropathol Exp Neurol | 25289889 | 13 | 2026-12-19 | c2059375, 9d017632, eb36c829, 581974bc, ab570fb6, 302a41b9, aac44cb2, 20e22ae8, 04bdc92d, 2fa21bcc, a3327580, 2a0a8c80, ed9245de |
 | Birke et al. (2010) J Child Orthop | 22132028 | 3 | 2026-12-19 | f695d459, b7f7f347, f3665826 |
 | Cerello et al. (2013) Cien Saude Colet | 23896918 | 6 | 2026-12-19 | pending_57c8f57d, pending_bf5d4cbc, pending_923bd341, pending_c64a4310, pending_63691b73, pending_241973d5 |
+| Hui P, Li N, Johnson C et al. (2005) Mod Pathol | 16056249 | 4 | 2026-12-19 | 826fe528, a62b0f50, c65f479f, c128190f |
