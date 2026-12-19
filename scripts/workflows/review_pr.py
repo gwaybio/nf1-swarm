@@ -91,8 +91,8 @@ with tempfile.TemporaryDirectory(prefix=f"nf1_pr_review_{PR_NUMBER}_") as tmp_di
         p == "AGENTS.md" or p.startswith((".hermes/", ".agents/")) for p in changed_paths
     ):
         harness_note = (
-            f"\n   - **Agent harness changed:** Run `uv run pytest tests/code/test_harness_integrity.py "
-            f"tests/code/test_profiles_tracked.py -q` and note in `summary` whether the A/B behavioral eval "
+            f"\n   - **Agent harness changed:** Run `uv run pytest tests/test_harness_integrity.py "
+            f"tests/test_profiles_tracked.py -q` and note in `summary` whether the A/B behavioral eval "
             f"(`scripts/workflows/eval_harness.py` with `base_ref=\"origin/{pr['base_ref']}\"`, "
             f"`head_ref=\"origin/{pr['head_ref']}\"`, `pr_number={PR_NUMBER}`) has been run."
         )
@@ -118,7 +118,7 @@ Raw unified diff:
 STRICT RULES:
 1. READ-ONLY ONLY: Do NOT edit, create, or delete any repository files. Do NOT switch git branches, commit, push, merge, or approve the PR.
 2. Read `{ctx_file}` (or `{diff_file}`) AND inspect the relevant cross-check files and any referenced files in `{REPO}` to catch subtle bugs, broken assumptions, or cross-file invariant drift.
-3. You may run targeted read-only verification commands if helpful (e.g., `uv run pytest tests/code/ -q`, `git log`, `git show`), never modifying the working tree.
+3. You may run targeted read-only verification commands if helpful (e.g., `uv run pytest tests/ -q`, `git log`, `git show`), never modifying the working tree.
 4. Check nf1-swarm invariants:
    - Category 1 (Agent Harness) / Category 2 (Scientific Governance) / Category 3 boundaries match `AGENTS.md`, `.github/CODEOWNERS`, and `scripts/refuse_main_push.sh`.
    - Rules, schemas, validators, and tests stay in sync (`claim_contract.yaml`, `claims/schema.json`, `claim_validator.py`, `tests/`).
