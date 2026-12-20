@@ -1104,3 +1104,4 @@
 | Wu et al. (2026) Transl Pediatr | 43135482 | 11 | 2026-12-20 | pending_82ddb460, pending_d39f3a21, pending_115dafaf, pending_78690138, pending_2daeb980, pending_e8c304bd, pending_c5c01230, pending_59f2968f, pending_8545b9af, pending_6bd618bd, pending_56d617ac |
 | Kowal K, Domaradzki J (2026) J Community Genet | 43132982 | 8 | 2026-12-20 | pending_4b084398, pending_c653a4b0, pending_367aa6f8, pending_c7e21f92, pending_3c5a9714, pending_a973dd3c, pending_51c811de, pending_094a43e1 |
 | Taşcı et al. (2026) | 43155831 | 3 | 2026-12-20 | pending_505287ba, pending_3f8695a1, pending_86d2ae2d |
+| Chen W, Zhang Y, Yang S et al. (2026) — Front Med (Lausanne) | 43156467 | 4 | 2026-12-20 | 3fc6d2f5, 2468ffa9, 2ca5fec5, c8f2aba6 |
