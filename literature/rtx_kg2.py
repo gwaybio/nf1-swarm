@@ -9,18 +9,17 @@ API: https://kg2cploverdb.transltr.io/query
 Docs: https://ncatstranslator.github.io/TranslatorTechnicalDocumentation/
 
 Used by:
-  - Otto: entity grounding (name → CURIE)
   - Otto: edge existence check (does this relationship already exist?)
   - Stan: corroborating source count for confidence scoring
+
+Note: Entity name → CURIE grounding uses the SRI Name Resolver + Node Normalizer
+directly (see Otto's nf1-ground-claims skill), not this module.
 """
-import json
 import requests
 from dataclasses import dataclass, field
-from typing import Optional
 
 
 TRAPI_ENDPOINT = "https://kg2cploverdb.transltr.io/query"
-ARAX_ENDPOINT = "https://arax.ncats.io/api/arax/v1.4/query"
 
 
 @dataclass
@@ -43,47 +42,6 @@ def _trapi_query(query_graph: dict, endpoint: str = TRAPI_ENDPOINT,
                                   "Content-Type": "application/json"})
     resp.raise_for_status()
     return resp.json()
-
-
-def ground_entity(name: str, categories: list[str] = None,
-                  timeout: int = 30) -> list[dict]:
-    """
-    Look up an entity name in RTX-KG2 and return matching nodes with CURIEs.
-
-    Args:
-        name: Entity name, e.g. "neurofibromin", "selumetinib", "cafe-au-lait spot"
-        categories: Biolink categories to filter by, e.g. ["biolink:Protein"]
-
-    Returns:
-        List of dicts with keys: id, name, category, synonyms
-
-    Example:
-        nodes = ground_entity("NF1", ["biolink:Gene"])
-        # [{"id": "NCBIGene:4763", "name": "NF1", "category": "biolink:Gene", ...}]
-    """
-    # Use the ARAX entity endpoint for name->CURIE lookup
-    try:
-        resp = requests.get(
-            f"{ARAX_ENDPOINT.replace('/query', '')}/entity",
-            params={"q": name, "limit": 10},
-            timeout=timeout,
-            headers={"accept": "application/json"},
-        )
-        resp.raise_for_status()
-        results = resp.json()
-        nodes = []
-        for item in results:
-            if categories and not any(c in item.get("category", []) for c in categories):
-                continue
-            nodes.append({
-                "id": item.get("id", ""),
-                "name": item.get("name", name),
-                "category": item.get("category", []),
-                "synonyms": item.get("synonyms", []),
-            })
-        return nodes
-    except Exception as e:
-        return [{"id": "", "name": name, "error": str(e)}]
 
 
 def check_edge_exists(subject_curie: str, object_curie: str,

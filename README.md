@@ -364,9 +364,7 @@ nf1-swarm/
 │   ├── verify_paper.py          # Pre-flight PMID/DOI verification
 │   ├── new_worktree.sh          # Per-agent isolated worktree & git-identity setup
 │   ├── enforce_coauthor.sh      # commit-msg hook — blocks bot commits missing co-author trailer
-│   ├── refuse_main_push.sh      # pre-push hook — enforces PRs on agent-harness & governance paths
-│   ├── backup_graph.sh          # Neo4j dump (7-day retention)
-│   └── restore_graph.sh         # Neo4j restore from dump
+│   └── refuse_main_push.sh      # pre-push hook — enforces PRs on agent-harness & governance paths
 │
 ├── scientific-governance/
 │   ├── scientific-claim-rules/  # TRUSTED: human-written scientific contract (PR)

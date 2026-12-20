@@ -13,7 +13,7 @@ Your role skill. Load before grounding claims. Extraction is Dirk's job; judging
 
 ## Stage 2 — Ground
 
-1. **Resolve CURIEs via SRI Name Resolver + Node Normalizer** (call directly; `ground_entity()` in `literature/rtx_kg2.py` is broken):
+1. **Resolve CURIEs via SRI Name Resolver + Node Normalizer:**
    ```python
    import requests
    cands = requests.post("https://name-resolution-sri.renci.org/lookup",

@@ -13,7 +13,6 @@ text, Otto's job is CURIEs. Mixing the two causes LLMs to hallucinate IDs.
 from literature.rtx_kg2 import check_edge_exists, get_nf1_edges
 
 # 1. Ground each entity with the SRI Name Resolver and Node Normalizer (SKILL.md).
-#    ground_entity() in this module is buggy; do not use it.
 
 # 2. Check whether the relationship already exists in RTX-KG2 — do this BEFORE
 #    writing semantic_triple. If it exists with many sources, that corroborates
