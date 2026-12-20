@@ -1100,3 +1100,4 @@
 | Al Kiswani S, Omari Z, Qubbaj A et al. (2026) Cancer Rep (Hoboken) — sporadic NF1-negative malignant triton tumor case report; out of scope, 0 NF1 claims | 43168494 | 0 | 2026-12-20 | 0 claims |
 | Mathai G, Mokhale K, Deka T et al. (2026) — J Plast Reconstr Surg | 43195337 | 4 | 2026-12-20 | pending_6596ecdb, pending_f9ce49ac, pending_63c866f9, pending_92938904 |
 | Li X, Gui Y (2026) — Medicine (Baltimore) | 43150507 | 5 | 2026-12-20 | 69e24563, ae64ce1f, c4e21a11, fbcaea7c, 584e56e5 |
+| Mellár et al. (2026) — Int J Mol Sci | 43176497 | 12 | 2026-12-20 | dd816dab, 7669035f, 9075061c, 6b78110f, 5c79bf16, a594bcc9, d43b5770, 7b98c68e, b2292d22, 06594eb6, 68e9f7d5, 8bd5988b |
