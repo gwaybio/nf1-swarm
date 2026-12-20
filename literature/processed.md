@@ -1098,3 +1098,4 @@
 | Stevenson DA, Carey JC, Viskochil DH et al. (2009) — J Pediatr Orthop | 19461382 | 8 | 2026-12-19 | pending_041f7e3b, pending_9628ec8f, pending_34840356, pending_1c39d251, pending_e0d033bc, pending_9b364a5e, pending_5ec0e865, pending_2fedd362 |
 | Miley et al. (2026) — Atypical NF1 microdeletion syndrome case report | 43143949 | 4 | 2026-12-20 | 93482563, b75bafb7, 0e543135, a94798bf |
 | Al Kiswani S, Omari Z, Qubbaj A et al. (2026) Cancer Rep (Hoboken) — sporadic NF1-negative malignant triton tumor case report; out of scope, 0 NF1 claims | 43168494 | 0 | 2026-12-20 | 0 claims |
+| Mathai G, Mokhale K, Deka T et al. (2026) — J Plast Reconstr Surg | 43195337 | 4 | 2026-12-20 | pending_6596ecdb, pending_f9ce49ac, pending_63c866f9, pending_92938904 |
