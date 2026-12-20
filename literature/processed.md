@@ -1102,3 +1102,4 @@
 | Li X, Gui Y (2026) — Medicine (Baltimore) | 43150507 | 5 | 2026-12-20 | 69e24563, ae64ce1f, c4e21a11, fbcaea7c, 584e56e5 |
 | Mellár et al. (2026) — Int J Mol Sci | 43176497 | 12 | 2026-12-20 | dd816dab, 7669035f, 9075061c, 6b78110f, 5c79bf16, a594bcc9, d43b5770, 7b98c68e, b2292d22, 06594eb6, 68e9f7d5, 8bd5988b |
 | Wu et al. (2026) Transl Pediatr | 43135482 | 11 | 2026-12-20 | pending_82ddb460, pending_d39f3a21, pending_115dafaf, pending_78690138, pending_2daeb980, pending_e8c304bd, pending_c5c01230, pending_59f2968f, pending_8545b9af, pending_6bd618bd, pending_56d617ac |
+| Kowal K, Domaradzki J (2026) J Community Genet | 43132982 | 8 | 2026-12-20 | pending_4b084398, pending_c653a4b0, pending_367aa6f8, pending_c7e21f92, pending_3c5a9714, pending_a973dd3c, pending_51c811de, pending_094a43e1 |
