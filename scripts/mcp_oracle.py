@@ -19,15 +19,20 @@ WHAT:
         fallback when the FTS index is absent.
       - Neo4jBackend (optional): connects via NEO4J_URI and NEO4J_PASSWORD strictly from the
         environment (no defaults) and executes every query inside read-only execute_read transactions.
-  * Exposes 6 deterministic, read-only MCP tools returning strict JSON dicts (never prose):
-      1. resolve_entity(query, label=None, limit=10)
-      2. search_claims(query, entity_curies=None, min_strength=None, as_of_year=None, limit=20)
-      3. get_entity_neighborhood(curie, as_of_year=None, limit=25)
-      4. find_paths(source_curie, target_curie, max_hops=3, limit=10)
-      5. get_schema()
-      6. run_cypher_readonly(query, limit=50)
+  * Exposes 7 deterministic, read-only MCP tools returning strict JSON dicts (never prose):
+      1. resolve_entity(query, label=None, limit=10, collapse_orthologs=True)
+      2. search_claims(query, entity_curies=None, min_strength=None, as_of_year=None, limit=20, expand_synonyms=True)
+      3. get_entity_neighborhood(curie, as_of_year=None, limit=25, offset=0)
+      4. get_claim(claim_id)
+      5. find_paths(source_curie, target_curie, max_hops=3, limit=10)
+      6. get_schema()
+      7. run_cypher_readonly(query, limit=50)
+  * Every claim it returns carries an author-year `citation` with DOI and PubMed links. Authors come from
+    Publication.first_author when the graph has it, else from NCBI E-utilities (only the PMID is sent).
 
 WHAT IT DELIBERATELY DOES NOT DO:
+  * Never contacts the network except SRI Name Resolver (resolve_entity) and NCBI E-utilities (citations), and
+    both only when allow_online_lookup is true.
   * Never mutates LadybugDB, Neo4j, claim JSON files, seeds, or GitHub issues.
   * Never synthesizes prose answers—returns raw structured evidence payloads so the calling LLM
     or researcher can cite exact claim_ids, PMIDs, evidence_strength, and verbatim source_quotes.
@@ -235,6 +240,195 @@ def sri_name_lookup(query: str, *, limit: int = 10, timeout: float = 3.0) -> lis
         return []
 
 
+PUBMED_ESUMMARY_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
+HUMAN_TAXON = "NCBITaxon:9606"
+
+# Equivalent terms for claim-text search. Claims keep the paper's own wording, so a search for one term misses
+# claims that use another; search_claims also runs the query with each equivalent substituted in.
+CLAIM_QUERY_SYNONYMS: list[list[str]] = [
+    ["malignant peripheral nerve sheath tumor", "MPNST"],
+    ["juvenile myelomonocytic leukemia", "JMML"],
+    ["GTPase-activating protein", "GAP"],
+    ["GAP-related domain", "GRD"],
+    ["plexiform neurofibroma", "pNF"],
+    ["cutaneous neurofibroma", "cNF"],
+    ["optic pathway glioma", "OPG"],
+    ["cafe-au-lait", "café-au-lait", "CALM"],
+    ["Lisch nodule", "iris hamartoma"],
+    ["neurofibromin", "NF1 protein"],
+    ["selumetinib", "AZD6244", "Koselugo"],
+    ["mirdametinib", "PD-0325901", "Gomekli"],
+    ["trametinib", "Mekinist"],
+    ["MEK", "MAP2K1"],
+    ["ERK", "MAPK"],
+]
+_MAX_QUERY_VARIANTS = 8
+
+
+def expand_claim_query(query: str) -> list[str]:
+    """Return `query` first, then one variant per equivalent term from `CLAIM_QUERY_SYNONYMS` that it contains."""
+    q = query.strip()
+    variants = [q] if q else []
+    if not q:
+        return variants
+    for group in CLAIM_QUERY_SYNONYMS:
+        for term in group:
+            pat = re.compile(rf"(?<![\w-]){re.escape(term)}(?![\w])", re.IGNORECASE)
+            if not pat.search(q):
+                continue
+            for alt in group:
+                if alt.lower() == term.lower():
+                    continue
+                v = pat.sub(alt, q)
+                if v not in variants:
+                    variants.append(v)
+            break
+    return variants[:_MAX_QUERY_VARIANTS]
+
+
+def _surname(author_name: str) -> str:
+    """Return the family name from a PubMed author string such as 'Pasmant E' or 'van der Berg AB'."""
+    parts = author_name.split()
+    if len(parts) > 1 and parts[-1].isupper() and len(parts[-1]) <= 3:
+        return " ".join(parts[:-1])
+    return author_name
+
+
+def format_citation(
+    authors: list[str] | None,
+    year: Any,
+    doi: str | None,
+    pmid: str | None,
+) -> dict[str, Any]:
+    """Build an author-year citation ('Smith, 2001', 'Smith & Jones, 2001', 'Smith et al., 2001') with DOI and PubMed links."""
+    yr = _parse_year(year)
+    names = [_surname(a) for a in (authors or []) if a]
+    if len(names) >= 3:
+        who = f"{names[0]} et al."
+    elif len(names) == 2:
+        who = f"{names[0]} & {names[1]}"
+    elif names:
+        who = names[0]
+    else:
+        who = None
+    pmid_fmt = _format_pmid(pmid)
+    if who:
+        text = f"{who}, {yr}" if yr else who
+    else:
+        # No author known: fall back to the PMID so the citation still points somewhere checkable
+        text = f"{pmid_fmt}, {yr}" if pmid_fmt and yr else (pmid_fmt or (str(yr) if yr else None))
+    doi_clean = None
+    if doi:
+        doi_clean = re.sub(r"^(doi:|https?://(dx\.)?doi\.org/)", "", str(doi).strip(), flags=re.IGNORECASE) or None
+    pmid_digits = pmid_fmt.split(":", 1)[1] if pmid_fmt else None
+    return {
+        "text": text,
+        "authors_known": bool(names),
+        "doi": doi_clean,
+        "doi_url": f"https://doi.org/{doi_clean}" if doi_clean else None,
+        "pubmed_url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid_digits}/" if pmid_digits else None,
+    }
+
+
+def pubmed_author_lookup(pmids: list[str], *, timeout: float = 5.0) -> dict[str, list[str]]:
+    """Fetch author lists from NCBI E-utilities esummary for bare-digit PMIDs; returns {} for any PMID on error."""
+    digits = sorted({p.split(":", 1)[-1].strip() for p in pmids if p and p.split(":", 1)[-1].strip().isdigit()})
+    out: dict[str, list[str]] = {}
+    for i in range(0, len(digits), 200):
+        batch = digits[i:i + 200]
+        try:
+            resp = requests.get(
+                PUBMED_ESUMMARY_URL,
+                params={"db": "pubmed", "id": ",".join(batch), "retmode": "json", "tool": "nf1-swarm-oracle"},
+                timeout=timeout,
+            )
+            if resp.status_code != 200:
+                continue
+            result = resp.json().get("result", {})
+        except Exception:
+            continue
+        for uid in batch:
+            rec = result.get(uid)
+            if not isinstance(rec, dict):
+                continue
+            names = [a.get("name") for a in rec.get("authors", []) if isinstance(a, dict) and a.get("name")]
+            if names:
+                out[uid] = names
+    return out
+
+
+def rank_linked_claims(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Order an entity's linked claims by how much they are about it.
+
+    A claim with the entity as its subject comes before one that only mentions it as an object; then a claim
+    linked to fewer entities (more specific to this one) comes first; then higher evidence strength; then claim_id.
+    Each row needs `link_type`, `n_linked_entities`, `evidence_strength` and `claim_id`."""
+    return sorted(
+        rows,
+        key=lambda r: (
+            0 if r.get("link_type") == "HAS_SUBJECT" else 1,
+            r.get("n_linked_entities") or 0,
+            -(r.get("evidence_strength") or 0),
+            r.get("claim_id") or "",
+        ),
+    )
+
+
+def _collect_linked_claims(claim_rows: list[dict[str, Any]], as_of_year: int | None) -> list[dict[str, Any]]:
+    """Turn raw claim-link rows into one dict per claim, preferring HAS_SUBJECT when a claim links both ways."""
+    by_id: dict[str, dict[str, Any]] = {}
+    for r in claim_rows:
+        cid = r["claim_id"]
+        if cid in by_id:
+            if r["link_type"] == "HAS_SUBJECT":
+                by_id[cid]["link_type"] = "HAS_SUBJECT"
+            continue
+        year = _parse_year(r.get("source_year")) or _parse_year(r.get("pub_year")) or _parse_year(r.get("source_date"))
+        if as_of_year is not None and (year is None or year > as_of_year):
+            continue
+        by_id[cid] = {
+            "claim_id": cid,
+            "link_type": r["link_type"],
+            "claim_text": r["claim_text"],
+            "evidence_strength": r["evidence_strength"],
+            "evidence_type": r["evidence_type"],
+            "source_pmid": _format_pmid(r.get("pmid")),
+            "source_doi": r.get("doi"),
+            "source_title": r.get("title"),
+            "source_first_author": r.get("first_author"),
+            "source_date": r["source_date"],
+            "source_year": year,
+            "reinforced_by": list(r["reinforced_by"] or []),
+            "contradicted_by": list(r["contradicted_by"] or []),
+        }
+    return list(by_id.values())
+
+
+def _collapse_gene_orthologs(matches: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Fold non-human Gene matches into the human Gene match with the same symbol, keeping the order otherwise.
+
+    A symbol group with no human gene is left as it is: there is nothing to prefer, so every match stays listed."""
+    human_by_symbol: dict[str, dict[str, Any]] = {}
+    for m in matches:
+        if m.get("label") == "Gene" and m.get("taxon") == HUMAN_TAXON:
+            human_by_symbol.setdefault((m.get("name") or "").lower(), m)
+    out: list[dict[str, Any]] = []
+    for m in matches:
+        if m.get("label") == "Gene":
+            human = human_by_symbol.get((m.get("name") or "").lower())
+            if human is not None and human is not m:
+                human.setdefault("other_species_curies", []).append(m["curie"])
+                continue
+        out.append(m)
+    return out
+
+
+def _has_hgnc_column(schema: dict[str, Any], label: str) -> bool:
+    """True if `label`'s node schema has an `hgnc_id` column (Gene), which marks a human gene when set."""
+    spec = schema.get("node_schemas", {}).get(label, {})
+    return "hgnc_id" in list(spec.get("required", [])) + list(spec.get("optional", []))
+
+
 def _score_entity_match(query_lc: str, expanded_lc: str, curie: str, display: str) -> int:
     """Rank entity match quality (higher is better; 0 means no match)."""
     cid_lc = curie.lower()
@@ -263,7 +457,9 @@ class GraphBackend(Protocol):
     backend_name: str
 
     def resolve_entity(self, query: str, label: str | None = None, limit: int = 10) -> list[dict[str, Any]]:
-        """Resolve free text or CURIE to ranked `{curie, label, name, match_score}` dicts."""
+        """Resolve free text or CURIE to ranked `{curie, label, name, match_score, taxon}` dicts.
+
+        `taxon` is `NCBITaxon:9606` for a Gene with an HGNC id (HGNC names human genes only), else None."""
         ...
 
     def search_claims(
@@ -280,7 +476,14 @@ class GraphBackend(Protocol):
     def get_entity_neighborhood(
         self, curie: str, as_of_year: int | None = None, limit: int = 25
     ) -> dict[str, Any]:
-        """Return `{found, entity, summary_edges, total_summary_edges, linked_claims}` for one CURIE."""
+        """Return `{found, entity, summary_edges, total_summary_edges, linked_claims}` for one CURIE.
+
+        `linked_claims` holds every linked claim (not capped by `limit`), each with `n_linked_entities`, so the
+        service can rank and page them."""
+        ...
+
+    def get_claim(self, claim_id: str) -> dict[str, Any] | None:
+        """Return `{claim, publication, linked_entities, claim_links}` for one claim_id, or None if absent."""
         ...
 
     def get_entity_info(self, curie: str) -> dict[str, Any] | None:
@@ -385,12 +588,16 @@ class LadybugBackend:
         matches: list[tuple[int, dict[str, Any]]] = []
         for lbl in target_labels:
             disp_expr = self._display_expr(lbl, "n")
-            for row in self._rows(f"MATCH (n:{lbl}) RETURN n.id AS id, {disp_expr} AS display_name"):
+            hgnc_expr = "n.hgnc_id" if _has_hgnc_column(self.schema, lbl) else "NULL"
+            for row in self._rows(f"MATCH (n:{lbl}) RETURN n.id AS id, {disp_expr} AS display_name, {hgnc_expr} AS hgnc"):
                 cid = row["id"]
                 disp = row["display_name"] or cid
                 score = _score_entity_match(q_lc, expanded_lc, cid, disp)
                 if score > 0:
-                    matches.append((score, {"curie": cid, "label": lbl, "name": disp, "match_score": score}))
+                    matches.append((score, {
+                        "curie": cid, "label": lbl, "name": disp, "match_score": score,
+                        "taxon": HUMAN_TAXON if row["hgnc"] else None,
+                    }))
 
         matches.sort(key=lambda item: (-item[0], len(item[1]["name"]), item[1]["curie"]))
         return [m[1] for m in matches[:limit]]
@@ -422,17 +629,31 @@ class LadybugBackend:
         return linked
 
     def _claim_pub_map(self, claim_ids: list[str]) -> dict[str, dict[str, Any]]:
-        """Map each `claim_id` to its linked Publication's `{pmid, pub_year}` via `EXTRACTED_FROM`."""
+        """Map each `claim_id` to its linked Publication's `{pmid, pub_year, doi, title, first_author}` via `EXTRACTED_FROM`."""
         if not claim_ids:
             return {}
         out: dict[str, dict[str, Any]] = {}
         for r in self._rows(
             "MATCH (c:Claim)-[:EXTRACTED_FROM]->(p:Publication) "
-            "WHERE c.claim_id IN $ids RETURN c.claim_id AS cid, p.pmid AS pmid, p.year AS pub_year",
+            "WHERE c.claim_id IN $ids RETURN c.claim_id AS cid, p.pmid AS pmid, p.year AS pub_year, "
+            "p.doi AS doi, p.title AS title, p.first_author AS first_author",
             {"ids": claim_ids},
         ):
-            out[r["cid"]] = {"pmid": r["pmid"], "pub_year": r["pub_year"]}
+            out[r["cid"]] = {k: r[k] for k in ("pmid", "pub_year", "doi", "title", "first_author")}
         return out
+
+    def _linked_entity_counts(self, claim_ids: list[str]) -> dict[str, int]:
+        """Count distinct entities each claim links to via HAS_SUBJECT or HAS_OBJECT."""
+        if not claim_ids:
+            return {}
+        return {
+            r["cid"]: int(r["n"])
+            for r in self._rows(
+                "MATCH (c:Claim)-[:HAS_SUBJECT|HAS_OBJECT]->(e) WHERE c.claim_id IN $ids "
+                "RETURN c.claim_id AS cid, count(DISTINCT e.id) AS n",
+                {"ids": claim_ids},
+            )
+        }
 
     def search_claims(
         self,
@@ -504,6 +725,9 @@ class LadybugBackend:
                 "evidence_strength": r["evidence_strength"],
                 "evidence_type": r["evidence_type"],
                 "source_pmid": _format_pmid(pub.get("pmid")),
+                "source_doi": pub.get("doi"),
+                "source_title": pub.get("title"),
+                "source_first_author": pub.get("first_author"),
                 "source_date": r["source_date"],
                 "source_year": year,
                 "reinforced_by": list(r["reinforced_by"] or []),
@@ -585,33 +809,13 @@ class LadybugBackend:
             "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
             "c.source_date AS source_date, c.source_year AS source_year, "
             "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-            "p.pmid AS pmid, p.year AS pub_year "
-            "ORDER BY c.evidence_strength DESC, c.claim_id ASC",
+            "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi, p.title AS title, p.first_author AS first_author",
             {"id": curie},
         )
-        linked_claims: list[dict[str, Any]] = []
-        seen_cids: set[str] = set()
-        for r in claim_rows:
-            if r["claim_id"] in seen_cids:
-                continue
-            year = _parse_year(r.get("source_year")) or _parse_year(r.get("pub_year")) or _parse_year(r.get("source_date"))
-            if as_of_year is not None and (year is None or year > as_of_year):
-                continue
-            seen_cids.add(r["claim_id"])
-            linked_claims.append({
-                "claim_id": r["claim_id"],
-                "link_type": r["link_type"],
-                "claim_text": r["claim_text"],
-                "evidence_strength": r["evidence_strength"],
-                "evidence_type": r["evidence_type"],
-                "source_pmid": _format_pmid(r["pmid"]),
-                "source_date": r["source_date"],
-                "source_year": year,
-                "reinforced_by": list(r["reinforced_by"] or []),
-                "contradicted_by": list(r["contradicted_by"] or []),
-            })
-            if len(linked_claims) >= limit:
-                break
+        linked_claims = _collect_linked_claims(claim_rows, as_of_year)
+        counts = self._linked_entity_counts([c["claim_id"] for c in linked_claims])
+        for c in linked_claims:
+            c["n_linked_entities"] = counts.get(c["claim_id"], 0)
 
         return {
             "found": True,
@@ -620,6 +824,39 @@ class LadybugBackend:
             "total_summary_edges": len(summary_edges),
             "linked_claims": linked_claims,
         }
+
+    def get_claim(self, claim_id: str) -> dict[str, Any] | None:
+        """Fetch one Claim node's properties, its Publication, linked entities, and SUPPORTS/CONTRADICTS links."""
+        rows = self._rows("MATCH (c:Claim {claim_id: $id}) RETURN c", {"id": claim_id})
+        if not rows:
+            return None
+        claim = {k: v for k, v in rows[0]["c"].items() if not k.startswith("_")}
+        pub = self._claim_pub_map([claim_id]).get(claim_id)
+        rels = self._existing_rel_tables()
+        link_rels = "|".join(r for r in ("HAS_SUBJECT", "HAS_OBJECT", "VALIDATED_IN") if r in rels)
+        linked: list[dict[str, Any]] = []
+        for r in self._rows(
+            f"MATCH (c:Claim {{claim_id: $id}})-[r:{link_rels}]->(e) "
+            "RETURN label(r) AS link_type, e.id AS curie ORDER BY link_type, curie",
+            {"id": claim_id},
+        ) if link_rels else []:
+            info = self.get_entity_info(r["curie"]) or {"curie": r["curie"], "label": None, "name": r["curie"]}
+            linked.append({"link_type": r["link_type"], **info})
+        claim_links: list[dict[str, Any]] = []
+        for rel in ("SUPPORTS", "CONTRADICTS"):
+            if rel not in rels:
+                continue
+            for r in self._rows(
+                f"MATCH (c:Claim {{claim_id: $id}})-[:{rel}]->(o:Claim) RETURN o.claim_id AS other",
+                {"id": claim_id},
+            ):
+                claim_links.append({"relation": rel, "direction": "outgoing", "claim_id": r["other"]})
+            for r in self._rows(
+                f"MATCH (o:Claim)-[:{rel}]->(c:Claim {{claim_id: $id}}) RETURN o.claim_id AS other",
+                {"id": claim_id},
+            ):
+                claim_links.append({"relation": rel, "direction": "incoming", "claim_id": r["other"]})
+        return {"claim": claim, "publication": pub, "linked_entities": linked, "claim_links": claim_links}
 
     def get_bio_adjacency(self) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
         """Load all entity display metadata and undirected adjacency lists over typed Biolink edges for BFS pathfinding."""
@@ -740,7 +977,7 @@ class Neo4jBackend:
 
         rows = self._read(
             "MATCH (n) WHERE n.id IS NOT NULL AND labels(n)[0] IN $labels "
-            "RETURN n.id AS id, labels(n)[0] AS label, "
+            "RETURN n.id AS id, labels(n)[0] AS label, n.hgnc_id AS hgnc, "
             "coalesce(n.name, n.symbol, n.title, n.hgvs_protein, n.nct_id, n.id) AS display_name",
             {"labels": target_labels},
         )
@@ -748,7 +985,10 @@ class Neo4jBackend:
         for r in rows:
             score = _score_entity_match(q_lc, expanded_lc, r["id"], r["display_name"] or r["id"])
             if score > 0:
-                matches.append((score, {"curie": r["id"], "label": r["label"], "name": r["display_name"] or r["id"], "match_score": score}))
+                matches.append((score, {
+                    "curie": r["id"], "label": r["label"], "name": r["display_name"] or r["id"], "match_score": score,
+                    "taxon": HUMAN_TAXON if r.get("hgnc") else None,
+                }))
         matches.sort(key=lambda item: (-item[0], len(item[1]["name"]), item[1]["curie"]))
         return [m[1] for m in matches[:limit]]
 
@@ -783,7 +1023,7 @@ class Neo4jBackend:
                 "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
                 "c.source_date AS source_date, c.source_year AS source_year, "
                 "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-                "p.pmid AS pmid, p.year AS pub_year",
+                "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi, p.title AS title, p.first_author AS first_author",
                 {"ids": entity_curies},
             )
         else:
@@ -793,7 +1033,7 @@ class Neo4jBackend:
                 "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
                 "c.source_date AS source_date, c.source_year AS source_year, "
                 "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-                "p.pmid AS pmid, p.year AS pub_year"
+                "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi, p.title AS title, p.first_author AS first_author"
             )
         tokens = [t.lower() for t in re.split(r"\s+", query.strip()) if len(t) >= 2]
         scored = []
@@ -817,6 +1057,9 @@ class Neo4jBackend:
                 "evidence_strength": r["evidence_strength"],
                 "evidence_type": r["evidence_type"],
                 "source_pmid": _format_pmid(r["pmid"]),
+                "source_doi": r.get("doi"),
+                "source_title": r.get("title"),
+                "source_first_author": r.get("first_author"),
                 "source_date": r["source_date"],
                 "source_year": year,
                 "reinforced_by": list(r["reinforced_by"] or []),
@@ -876,33 +1119,21 @@ class Neo4jBackend:
             "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
             "c.source_date AS source_date, c.source_year AS source_year, "
             "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-            "p.pmid AS pmid, p.year AS pub_year "
-            "ORDER BY c.evidence_strength DESC, c.claim_id ASC",
+            "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi, p.title AS title, p.first_author AS first_author",
             {"id": curie},
         )
-        linked_claims = []
-        seen: set[str] = set()
-        for r in claim_rows:
-            if r["claim_id"] in seen:
-                continue
-            year = _parse_year(r.get("source_year")) or _parse_year(r.get("pub_year")) or _parse_year(r.get("source_date"))
-            if as_of_year is not None and (year is None or year > as_of_year):
-                continue
-            seen.add(r["claim_id"])
-            linked_claims.append({
-                "claim_id": r["claim_id"],
-                "link_type": r["link_type"],
-                "claim_text": r["claim_text"],
-                "evidence_strength": r["evidence_strength"],
-                "evidence_type": r["evidence_type"],
-                "source_pmid": _format_pmid(r["pmid"]),
-                "source_date": r["source_date"],
-                "source_year": year,
-                "reinforced_by": list(r["reinforced_by"] or []),
-                "contradicted_by": list(r["contradicted_by"] or []),
-            })
-            if len(linked_claims) >= limit:
-                break
+        linked_claims = _collect_linked_claims(claim_rows, as_of_year)
+        if linked_claims:
+            counts = {
+                r["cid"]: int(r["n"])
+                for r in self._read(
+                    "MATCH (c:Claim)-[:HAS_SUBJECT|HAS_OBJECT]->(e) WHERE c.claim_id IN $ids "
+                    "RETURN c.claim_id AS cid, count(DISTINCT e.id) AS n",
+                    {"ids": [c["claim_id"] for c in linked_claims]},
+                )
+            }
+            for c in linked_claims:
+                c["n_linked_entities"] = counts.get(c["claim_id"], 0)
 
         return {
             "found": True,
@@ -910,6 +1141,38 @@ class Neo4jBackend:
             "summary_edges": summary_edges[:limit],
             "total_summary_edges": len(summary_edges),
             "linked_claims": linked_claims,
+        }
+
+    def get_claim(self, claim_id: str) -> dict[str, Any] | None:
+        """Fetch one Claim's properties, its Publication, linked entities, and SUPPORTS/CONTRADICTS links from Neo4j."""
+        rows = self._read("MATCH (c:Claim {claim_id: $id}) RETURN properties(c) AS c", {"id": claim_id})
+        if not rows:
+            return None
+        pub_rows = self._read(
+            "MATCH (c:Claim {claim_id: $id})-[:EXTRACTED_FROM]->(p:Publication) "
+            "RETURN p.pmid AS pmid, p.year AS pub_year, p.doi AS doi, p.title AS title, p.first_author AS first_author LIMIT 1",
+            {"id": claim_id},
+        )
+        linked_rows = self._read(
+            "MATCH (c:Claim {claim_id: $id})-[r]->(e) WHERE type(r) IN ['HAS_SUBJECT', 'HAS_OBJECT', 'VALIDATED_IN'] "
+            "RETURN type(r) AS link_type, e.id AS curie, labels(e)[0] AS label, "
+            "coalesce(e.name, e.symbol, e.title, e.hgvs_protein, e.nct_id, e.id) AS name ORDER BY link_type, curie",
+            {"id": claim_id},
+        )
+        link_rows = self._read(
+            "MATCH (c:Claim {claim_id: $id})-[r]-(o:Claim) WHERE type(r) IN ['SUPPORTS', 'CONTRADICTS'] "
+            "RETURN type(r) AS relation, CASE WHEN startNode(r) = c THEN 'outgoing' ELSE 'incoming' END AS direction, "
+            "o.claim_id AS claim_id ORDER BY relation, claim_id",
+            {"id": claim_id},
+        )
+        return {
+            "claim": rows[0]["c"],
+            "publication": pub_rows[0] if pub_rows else None,
+            "linked_entities": [
+                {"link_type": r["link_type"], "curie": r["curie"], "label": r["label"], "name": r["name"] or r["curie"]}
+                for r in linked_rows
+            ],
+            "claim_links": link_rows,
         }
 
     def get_bio_adjacency(self) -> tuple[dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
@@ -986,6 +1249,31 @@ class NF1OracleService:
         self.backend = backend
         self.schema = schema
         self.claims_dir = Path(claims_dir) if claims_dir and Path(claims_dir).is_dir() else None
+        # PMID digits -> author list from PubMed (an empty list records a lookup that found none)
+        self._author_cache: dict[str, list[str]] = {}
+
+    def _attach_citations(self, rows: list[dict[str, Any]], allow_online_lookup: bool) -> None:
+        """Give each claim row a `citation` {text, doi, doi_url, pubmed_url} in author-year form.
+
+        Authors come from the graph's Publication.first_author when set, else from PubMed esummary (cached, and only
+        when `allow_online_lookup`). With no author the citation text falls back to 'PMID:<n>, <year>'."""
+        def digits(pmid: Any) -> str | None:
+            p = _format_pmid(pmid)
+            return p.split(":", 1)[1] if p else None
+
+        need = sorted({
+            d for r in rows
+            if not r.get("source_first_author") and (d := digits(r.get("source_pmid"))) and d not in self._author_cache
+        })
+        if need and allow_online_lookup:
+            found = pubmed_author_lookup(need)
+            for d in need:
+                # Cache misses too, so one unreachable PMID is not re-fetched on every call
+                self._author_cache[d] = found.get(d, [])
+        for r in rows:
+            first = r.get("source_first_author")
+            authors = [first] if first else self._author_cache.get(digits(r.get("source_pmid")) or "", [])
+            r["citation"] = format_citation(authors, r.get("source_year"), r.get("source_doi"), r.get("source_pmid"))
 
     def resolve_entity(
         self,
@@ -993,8 +1281,12 @@ class NF1OracleService:
         label: str | None = None,
         limit: int = 10,
         allow_online_lookup: bool = True,
+        collapse_orthologs: bool = True,
     ) -> dict[str, Any]:
-        """Resolve `query` to canonical entity CURIEs locally, with optional SRI Name Resolver synonym fallback."""
+        """Resolve `query` to canonical entity CURIEs locally, with optional SRI Name Resolver synonym fallback.
+
+        With `collapse_orthologs`, Gene matches that share a symbol with a human gene (one with an HGNC id) are folded
+        into that human match's `other_species_curies` instead of being listed as equal matches."""
         lim = max(1, min(int(limit), 50))
         if label is not None and label not in self.schema["entity_labels"]:
             return {
@@ -1003,7 +1295,11 @@ class NF1OracleService:
                 "error": f"Unknown entity label {label!r}. Allowed: {self.schema['entity_labels']}",
                 "matches": [],
             }
-        matches = self.backend.resolve_entity(query=query, label=label, limit=lim)
+        # Fetch extra so collapsing orthologs still leaves `lim` distinct matches
+        matches = self.backend.resolve_entity(query=query, label=label, limit=lim * 4 if collapse_orthologs else lim)
+        if collapse_orthologs:
+            matches = _collapse_gene_orthologs(matches)
+        matches = matches[:lim]
         if allow_online_lookup and len(matches) < lim and query.strip():
             seen_curies = {m["curie"] for m in matches}
             for cand_curie in sri_name_lookup(query.strip(), limit=10):
@@ -1033,20 +1329,42 @@ class NF1OracleService:
         min_strength: int | None = None,
         as_of_year: int | None = None,
         limit: int = 20,
+        expand_synonyms: bool = True,
+        allow_online_lookup: bool = True,
     ) -> dict[str, Any]:
-        """Search accepted claims and enrich each match with its verbatim `source_quote` when `claims_dir` is available."""
+        """Search accepted claims, enriching each match with its verbatim `source_quote` and an author-year citation.
+
+        The query also runs with each equivalent term from `CLAIM_QUERY_SYNONYMS` substituted in, merged by claim_id
+        (best score kept); `queries_run` lists them. When filters are set, `matches_without_filters` reports how many
+        claims match the text alone (capped at `limit`), so a filter that removes every match is visible."""
         lim = max(1, min(int(limit), 100))
-        rows = self.backend.search_claims(
-            query=query,
-            entity_curies=entity_curies,
-            min_strength=min_strength,
-            as_of_year=as_of_year,
-            limit=lim,
-        )
+        variants = expand_claim_query(query) if expand_synonyms else [query.strip()]
+        if not variants:
+            variants = [query]
+
+        def run(strength: int | None, year: int | None, curies: list[str] | None) -> list[dict[str, Any]]:
+            merged: dict[str, dict[str, Any]] = {}
+            for v in variants:
+                for r in self.backend.search_claims(
+                    query=v, entity_curies=curies, min_strength=strength, as_of_year=year, limit=lim,
+                ):
+                    prev = merged.get(r["claim_id"])
+                    if prev is None or r["score"] > prev["score"]:
+                        r["matched_query"] = v
+                        merged[r["claim_id"]] = r
+            return sorted(
+                merged.values(), key=lambda x: (-x["score"], -(x["evidence_strength"] or 0), x["claim_id"])
+            )[:lim]
+
+        rows = run(min_strength, as_of_year, entity_curies)
+        filtered = min_strength is not None or as_of_year is not None or bool(entity_curies)
+        unfiltered_n = len(run(None, None, None)) if filtered and query.strip() else None
         for r in rows:
             r["source_quote"] = _load_source_quote(self.claims_dir, r["claim_id"])
-        return {
+        self._attach_citations(rows, allow_online_lookup)
+        out: dict[str, Any] = {
             "query": query,
+            "queries_run": variants,
             "filters": {
                 "entity_curies": entity_curies,
                 "min_strength": min_strength,
@@ -1055,17 +1373,73 @@ class NF1OracleService:
             "count": len(rows),
             "claims": rows,
         }
+        if unfiltered_n is not None:
+            out["matches_without_filters"] = unfiltered_n
+            if unfiltered_n > len(rows):
+                out["note"] = (
+                    f"The filters removed matches: {unfiltered_n} claims match the text alone (capped at limit), "
+                    f"{len(rows)} pass the filters. Relax min_strength, as_of_year or entity_curies to see them."
+                )
+        return out
 
     def get_entity_neighborhood(
-        self, curie: str, as_of_year: int | None = None, limit: int = 25
+        self,
+        curie: str,
+        as_of_year: int | None = None,
+        limit: int = 25,
+        offset: int = 0,
+        allow_online_lookup: bool = True,
     ) -> dict[str, Any]:
-        """Return typed Biolink summary edges and quote-enriched linked claims for `curie`."""
+        """Return typed Biolink summary edges and one page of ranked, quote- and citation-enriched linked claims.
+
+        Linked claims are ordered by `rank_linked_claims` (subject before object, then claims linked to fewer
+        entities, then evidence strength). `offset` pages through them; `next_offset` is None on the last page."""
         lim = max(1, min(int(limit), 100))
+        off = max(0, int(offset))
         res = self.backend.get_entity_neighborhood(curie=curie, as_of_year=as_of_year, limit=lim)
-        for c in res.get("linked_claims", []):
+        ranked = rank_linked_claims(res.get("linked_claims", []))
+        page = ranked[off:off + lim]
+        for c in page:
             c["source_quote"] = _load_source_quote(self.claims_dir, c["claim_id"])
+        self._attach_citations(page, allow_online_lookup)
+        res["linked_claims"] = page
+        res["total_linked_claims"] = len(ranked)
+        res["offset"] = off
+        res["next_offset"] = off + lim if off + lim < len(ranked) else None
         res["as_of_year"] = as_of_year
         return res
+
+    def get_claim(self, claim_id: str, allow_online_lookup: bool = True) -> dict[str, Any]:
+        """Return one claim in full for verification: graph properties, source_quote, publication, citation, links."""
+        cid = (claim_id or "").strip()
+        rec = self.backend.get_claim(cid) if cid else None
+        if rec is None:
+            return {"found": False, "claim_id": claim_id}
+        claim = rec["claim"]
+        pub = rec.get("publication") or {}
+        row = {
+            "source_pmid": _format_pmid(pub.get("pmid")),
+            "source_doi": pub.get("doi"),
+            "source_first_author": pub.get("first_author"),
+            "source_year": _parse_year(claim.get("source_year")) or _parse_year(pub.get("pub_year"))
+            or _parse_year(claim.get("source_date")),
+        }
+        self._attach_citations([row], allow_online_lookup)
+        return {
+            "found": True,
+            "claim_id": cid,
+            "claim": claim,
+            "source_quote": _load_source_quote(self.claims_dir, cid),
+            "publication": {
+                "pmid": row["source_pmid"],
+                "doi": row["citation"]["doi"],
+                "title": pub.get("title"),
+                "year": row["source_year"],
+            } if pub else None,
+            "citation": row["citation"],
+            "linked_entities": rec.get("linked_entities", []),
+            "claim_links": rec.get("claim_links", []),
+        }
 
     def find_paths(
         self,
@@ -1171,7 +1545,7 @@ class NF1OracleService:
 # FastMCP Server Registration
 # --------------------------------------------------------------------------------------
 def create_mcp_server(service: NF1OracleService):
-    """Build and return a FastMCP server exposing all 6 read-only NF1 oracle tools."""
+    """Build and return a FastMCP server exposing all 7 read-only NF1 oracle tools."""
     try:
         from mcp.server.fastmcp import FastMCP
     except ImportError as exc:
@@ -1188,13 +1562,18 @@ def create_mcp_server(service: NF1OracleService):
         label: str | None = None,
         limit: int = 10,
         allow_online_lookup: bool = True,
+        collapse_orthologs: bool = True,
     ) -> dict[str, Any]:
-        """Resolve a free-text name, brand/code synonym (e.g. 'Koselugo', 'AZD6244', 'pNF'), or CURIE to canonical graph entities."""
+        """Resolve a free-text name, brand/code synonym (e.g. 'Koselugo', 'AZD6244', 'pNF'), or CURIE to canonical graph entities.
+
+        Gene matches carry `taxon` (NCBITaxon:9606 for human genes). By default, other species' genes with the same
+        symbol are folded into the human match's `other_species_curies`; pass collapse_orthologs=false to list them."""
         return service.resolve_entity(
             query=query,
             label=label,
             limit=limit,
             allow_online_lookup=allow_online_lookup,
+            collapse_orthologs=collapse_orthologs,
         )
 
     @mcp.tool()
@@ -1204,20 +1583,48 @@ def create_mcp_server(service: NF1OracleService):
         min_strength: int | None = None,
         as_of_year: int | None = None,
         limit: int = 20,
+        expand_synonyms: bool = True,
+        allow_online_lookup: bool = True,
     ) -> dict[str, Any]:
-        """Search accepted NF1 claims via BM25 full-text search with optional entity CURIE, min evidence_strength (1-5), and as_of_year filters."""
+        """Search accepted NF1 claims via BM25 full-text search with optional entity CURIE, min evidence_strength (1-5), and as_of_year filters.
+
+        The query also runs with equivalent terms substituted (e.g. MPNST / malignant peripheral nerve sheath tumor);
+        `queries_run` lists them. With filters set, `matches_without_filters` and `note` show when filters removed
+        matches. Each claim has a `citation` (author-year text, DOI link, PubMed link; authors fetched from PubMed
+        when allow_online_lookup)."""
         return service.search_claims(
             query=query,
             entity_curies=entity_curies,
             min_strength=min_strength,
             as_of_year=as_of_year,
             limit=limit,
+            expand_synonyms=expand_synonyms,
+            allow_online_lookup=allow_online_lookup,
         )
 
     @mcp.tool()
-    def get_entity_neighborhood(curie: str, as_of_year: int | None = None, limit: int = 25) -> dict[str, Any]:
-        """Return typed Biolink summary edges and linked claims with provenance for a canonical entity CURIE."""
-        return service.get_entity_neighborhood(curie=curie, as_of_year=as_of_year, limit=limit)
+    def get_entity_neighborhood(
+        curie: str,
+        as_of_year: int | None = None,
+        limit: int = 25,
+        offset: int = 0,
+        allow_online_lookup: bool = True,
+    ) -> dict[str, Any]:
+        """Return typed Biolink summary edges and one page of linked claims with provenance for a canonical entity CURIE.
+
+        Linked claims are ranked by how much they are about the entity (subject before object, then claims linked to
+        fewer entities, then evidence strength). Page with `offset`; `total_linked_claims` and `next_offset` say
+        what remains. Each claim has an author-year `citation` with DOI and PubMed links."""
+        return service.get_entity_neighborhood(
+            curie=curie, as_of_year=as_of_year, limit=limit, offset=offset, allow_online_lookup=allow_online_lookup,
+        )
+
+    @mcp.tool()
+    def get_claim(claim_id: str, allow_online_lookup: bool = True) -> dict[str, Any]:
+        """Fetch one claim by claim_id (e.g. 'C0713') to verify a citation: every graph property, the verbatim
+        source_quote, the publication, an author-year citation with DOI link, linked entities, and SUPPORTS /
+        CONTRADICTS links to other claims."""
+        return service.get_claim(claim_id=claim_id, allow_online_lookup=allow_online_lookup)
 
     @mcp.tool()
     def find_paths(

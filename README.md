@@ -273,18 +273,21 @@ Merge the `nf1-swarm-oracle` entry below into your client's `"mcpServers"` objec
 }
 ```
 
-- **Claude Desktop:** Edit your config file — macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`; Windows: `%APPDATA%\Claude\claude_desktop_config.json`; Linux: `~/.config/Claude/claude_desktop_config.json` — merge the `"mcpServers"` block above, then fully quit and restart Claude Desktop. Click the **Search & Tools** (hammer/sliders) icon in a new chat to confirm all 6 `nf1-swarm-oracle` tools are listed.
+- **Claude Desktop:** Edit your config file — macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`; Windows: `%APPDATA%\Claude\claude_desktop_config.json`; Linux: `~/.config/Claude/claude_desktop_config.json` — merge the `"mcpServers"` block above, then fully quit and restart Claude Desktop. Click the **Search & Tools** (hammer/sliders) icon in a new chat to confirm all 7 `nf1-swarm-oracle` tools are listed.
 - **Cursor / Antigravity:** Paste the same `"mcpServers"` block into `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project-local) for Cursor, or into Antigravity's MCP server configuration (`mcp_config.json`), then reload MCP servers.
 - **Quick test prompt:** After restarting your client, paste: *"Using the nf1-swarm oracle, what evidence links selumetinib to plexiform neurofibroma, including adverse events as of 2020 vs. today? Cite claim IDs, PMIDs, and verbatim quotes."*
 
 | Tool | Purpose |
 |------|---------|
-| `resolve_entity(query, label?, limit?)` | Map free-text names, NF1 abbreviations (`pNF`, `MPNST`, `ERK`), or CURIEs to canonical graph entities |
-| `search_claims(query, entity_curies?, min_strength?, as_of_year?, limit?)` | BM25 full-text search over accepted claims with entity, strength, and temporal filters + verbatim quotes |
-| `get_entity_neighborhood(curie, as_of_year?, limit?)` | Return typed Biolink summary edges + linked claims and `reinforced_by`/`contradicted_by` provenance |
+| `resolve_entity(query, label?, limit?, collapse_orthologs?)` | Map free-text names, NF1 abbreviations (`pNF`, `MPNST`, `ERK`), or CURIEs to canonical graph entities; other species' genes with the same symbol fold into the human gene's `other_species_curies` |
+| `search_claims(query, entity_curies?, min_strength?, as_of_year?, limit?, expand_synonyms?)` | BM25 full-text search over accepted claims with entity, strength, and temporal filters + verbatim quotes; also runs the query with equivalent terms (`MPNST` / malignant peripheral nerve sheath tumor) and says when filters removed every match |
+| `get_entity_neighborhood(curie, as_of_year?, limit?, offset?)` | Return typed Biolink summary edges + one page of linked claims, ranked by how much each is about the entity, with `reinforced_by`/`contradicted_by` provenance |
+| `get_claim(claim_id)` | Fetch one claim in full to verify a citation: graph properties, verbatim quote, publication, linked entities, and SUPPORTS/CONTRADICTS links |
 | `find_paths(source_curie, target_curie, max_hops?, limit?)` | Bounded multi-hop biological paths (`1–4` hops) with supporting `claim_id`s per hop |
 | `get_schema()` | Dynamic governance node labels, Biolink edge types, `Claim` properties, and live graph counts |
 | `run_cypher_readonly(query, limit?)` | Strictly read-only Cypher escape hatch (rejects all write/DDL clauses) with a row cap |
+
+Every claim these tools return carries a `citation`: author-year text (`Messiaen et al., 2009`), a DOI link and a PubMed link. The graph does not yet store authors, so the oracle fetches them from NCBI E-utilities by PMID (cached per session); pass `allow_online_lookup=false` to stay offline, and the citation text falls back to `PMID:<n>, <year>`.
 
 ## Quick start
 

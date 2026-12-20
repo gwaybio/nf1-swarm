@@ -24,6 +24,12 @@ _lb_spec.loader.exec_module(BL)
 ACCEPTED = sorted((ROOT / "claims" / "accepted").glob("*.json"))
 
 
+@pytest.fixture(autouse=True)
+def _no_pubmed(monkeypatch):
+    """Keep every test offline: citations fall back to PMID text unless a test supplies authors."""
+    monkeypatch.setattr(MO, "pubmed_author_lookup", lambda pmids, timeout=5.0: {})
+
+
 # --------------------------------------------------------------------------------------
 # Pure unit tests (run even without optional ladybug / mcp extras)
 # --------------------------------------------------------------------------------------
@@ -76,6 +82,73 @@ def test_load_governance_schema_is_dynamic():
     assert "TREATS" in schema["bio_predicates"]
     assert "INHIBITS" in schema["bio_predicates"]
     assert "claim_text" in schema["claim_properties"]["required"]
+
+
+def test_expand_claim_query_substitutes_equivalent_terms():
+    assert MO.expand_claim_query("MPNST selumetinib")[0] == "MPNST selumetinib"
+    variants = MO.expand_claim_query("MPNST selumetinib")
+    assert "malignant peripheral nerve sheath tumor selumetinib" in variants
+    assert "MPNST AZD6244" in variants
+    # Case-insensitive, and whole terms only: 'MEK' must not match inside 'MEKK'
+    assert "MAP2K1 inhibitor" in MO.expand_claim_query("mek inhibitor")
+    assert MO.expand_claim_query("MEKK signalling") == ["MEKK signalling"]
+    assert MO.expand_claim_query("") == []
+    assert len(MO.expand_claim_query("MPNST JMML GAP pNF OPG selumetinib MEK ERK")) <= MO._MAX_QUERY_VARIANTS
+
+
+@pytest.mark.parametrize(
+    "authors, expected",
+    [
+        (["Messiaen L"], "Messiaen, 2009"),
+        (["Messiaen L", "Legius E"], "Messiaen & Legius, 2009"),
+        (["Messiaen L", "Legius E", "Way GP"], "Messiaen et al., 2009"),
+        (["van der Berg AB", "Smith J", "Doe J"], "van der Berg et al., 2009"),
+        (["NF1 Consortium"], "NF1 Consortium, 2009"),
+    ],
+)
+def test_format_citation_author_year(authors, expected):
+    c = MO.format_citation(authors, 2009, "DOI:10.1001/jama.2009.1663", "PMID:19920235")
+    assert c["text"] == expected
+    assert c["authors_known"] is True
+    assert c["doi"] == "10.1001/jama.2009.1663"
+    assert c["doi_url"] == "https://doi.org/10.1001/jama.2009.1663"
+    assert c["pubmed_url"] == "https://pubmed.ncbi.nlm.nih.gov/19920235/"
+
+
+def test_format_citation_without_authors_or_doi_falls_back_to_pmid():
+    c = MO.format_citation([], "2009-11-18", None, "19920235")
+    assert c["text"] == "PMID:19920235, 2009"
+    assert c["authors_known"] is False
+    assert c["doi_url"] is None
+    assert MO.format_citation(None, 2009, "https://doi.org/10.1/x", None)["doi"] == "10.1/x"
+
+
+def test_collapse_gene_orthologs_keeps_human_and_lists_others():
+    matches = [
+        {"curie": "NCBIGene:18015", "label": "Gene", "name": "Nf1", "taxon": None},
+        {"curie": "NCBIGene:4763", "label": "Gene", "name": "NF1", "taxon": MO.HUMAN_TAXON},
+        {"curie": "NCBIGene:326708", "label": "Gene", "name": "nf1a", "taxon": None},
+        {"curie": "MONDO:0018975", "label": "Disease", "name": "Neurofibromatosis type 1", "taxon": None},
+    ]
+    out = MO._collapse_gene_orthologs(matches)
+    assert [m["curie"] for m in out] == ["NCBIGene:4763", "NCBIGene:326708", "MONDO:0018975"]
+    assert out[0]["other_species_curies"] == ["NCBIGene:18015"]
+    # No human member: nothing to prefer, so both stay
+    mouse_only = [
+        {"curie": "NCBIGene:1", "label": "Gene", "name": "Abc", "taxon": None},
+        {"curie": "NCBIGene:2", "label": "Gene", "name": "abc", "taxon": None},
+    ]
+    assert len(MO._collapse_gene_orthologs(mouse_only)) == 2
+
+
+def test_rank_linked_claims_prefers_subject_then_specific_then_strength():
+    rows = [
+        {"claim_id": "C1", "link_type": "HAS_OBJECT", "n_linked_entities": 1, "evidence_strength": 5},
+        {"claim_id": "C2", "link_type": "HAS_SUBJECT", "n_linked_entities": 9, "evidence_strength": 5},
+        {"claim_id": "C3", "link_type": "HAS_SUBJECT", "n_linked_entities": 2, "evidence_strength": 2},
+        {"claim_id": "C4", "link_type": "HAS_SUBJECT", "n_linked_entities": 2, "evidence_strength": 4},
+    ]
+    assert [r["claim_id"] for r in MO.rank_linked_claims(rows)] == ["C4", "C3", "C2", "C1"]
 
 
 def test_neo4j_backend_requires_env_vars_and_uses_execute_read(monkeypatch):
@@ -288,7 +361,78 @@ def test_get_schema_and_run_cypher_readonly(oracle_fixture):
         service.run_cypher_readonly("CREATE (:Gene {id: 'NCBIGene:1', symbol: 'FAKE'})")
 
 
-def test_fastmcp_registers_all_six_tools(oracle_fixture):
+def test_get_claim_returns_full_record_for_verification(oracle_fixture, monkeypatch):
+    service, tmp, _res = oracle_fixture
+    f = sorted((tmp / "claims" / "accepted").glob("*.json"))[0]
+    j = json.loads(f.read_text(encoding="utf-8"))
+    pmid_digits = j["source_pmid"].split(":", 1)[1]
+    monkeypatch.setattr(MO, "pubmed_author_lookup", lambda pmids, timeout=5.0: {pmid_digits: ["Doe J", "Roe R", "Poe P"]})
+    service._author_cache.clear()
+
+    rec = service.get_claim(j["claim_id"])
+    assert rec["found"] is True
+    assert rec["claim"]["claim_text"] == j["claim_text"]
+    assert rec["source_quote"] == j["source_quote"]
+    assert rec["publication"]["pmid"] == j["source_pmid"]
+    assert rec["citation"]["text"] == f"Doe et al., {j['source_year']}"
+    assert rec["citation"]["pubmed_url"] == f"https://pubmed.ncbi.nlm.nih.gov/{pmid_digits}/"
+    if j.get("source_doi"):
+        assert rec["citation"]["doi_url"] == "https://doi.org/" + j["source_doi"].split(":", 1)[-1]
+    assert rec["linked_entities"] and all("link_type" in e and "curie" in e for e in rec["linked_entities"])
+    service._author_cache.clear()
+
+    assert service.get_claim("C99999999")["found"] is False
+    assert service.get_claim("")["found"] is False
+
+
+def test_get_entity_neighborhood_ranks_and_pages_linked_claims(oracle_fixture):
+    service, _tmp, _res = oracle_fixture
+    full = service.get_entity_neighborhood("NCBIGene:4763", limit=100, allow_online_lookup=False)
+    total = full["total_linked_claims"]
+    assert total >= 2
+    ids = [c["claim_id"] for c in full["linked_claims"]]
+    assert ids == [c["claim_id"] for c in MO.rank_linked_claims(full["linked_claims"])]
+    assert all("citation" in c and "n_linked_entities" in c for c in full["linked_claims"])
+
+    first = service.get_entity_neighborhood("NCBIGene:4763", limit=1, offset=0, allow_online_lookup=False)
+    second = service.get_entity_neighborhood("NCBIGene:4763", limit=1, offset=1, allow_online_lookup=False)
+    assert first["linked_claims"][0]["claim_id"] == ids[0]
+    assert second["linked_claims"][0]["claim_id"] == ids[1]
+    assert first["next_offset"] == 1
+    last = service.get_entity_neighborhood("NCBIGene:4763", limit=1, offset=total - 1, allow_online_lookup=False)
+    assert last["next_offset"] is None
+
+
+def test_search_claims_reports_when_filters_remove_matches(oracle_fixture):
+    service, tmp, _res = oracle_fixture
+    first_claim = json.loads(sorted((tmp / "claims" / "accepted").glob("*.json"))[0].read_text(encoding="utf-8"))
+    token = next(
+        w.strip(".,;:()") for w in first_claim["claim_text"].split()
+        if len(w.strip(".,;:()")) >= 5 and w.strip(".,;:()").isalpha()
+    )
+    res = service.search_claims(token, min_strength=6, allow_online_lookup=False)
+    assert res["count"] == 0
+    assert res["matches_without_filters"] >= 1
+    assert "filters removed" in res["note"]
+    assert res["queries_run"][0] == token
+    unfiltered = service.search_claims(token, allow_online_lookup=False)
+    assert "matches_without_filters" not in unfiltered
+    assert unfiltered["claims"][0]["citation"]["text"]
+
+
+def test_resolve_entity_collapses_gene_orthologs(oracle_fixture):
+    service, _tmp, _res = oracle_fixture
+    res = service.resolve_entity("NF1", label="Gene", allow_online_lookup=False)
+    top = res["matches"][0]
+    assert top["curie"] == "NCBIGene:4763"
+    assert top["taxon"] == MO.HUMAN_TAXON
+    raw = service.resolve_entity("NF1", label="Gene", allow_online_lookup=False, collapse_orthologs=False)
+    assert all("other_species_curies" not in m for m in raw["matches"])
+    # Whatever was folded into the human match is no longer listed on its own
+    assert not set(top.get("other_species_curies", [])) & {m["curie"] for m in res["matches"]}
+
+
+def test_fastmcp_registers_all_seven_tools(oracle_fixture):
     pytest.importorskip("mcp")
     service, _tmp, _res = oracle_fixture
     mcp = MO.create_mcp_server(service)
@@ -297,6 +441,7 @@ def test_fastmcp_registers_all_six_tools(oracle_fixture):
         "resolve_entity",
         "search_claims",
         "get_entity_neighborhood",
+        "get_claim",
         "find_paths",
         "get_schema",
         "run_cypher_readonly",
