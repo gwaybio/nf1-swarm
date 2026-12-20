@@ -12,10 +12,31 @@
       "event": "extracted",
       "date": "2026-12-20",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-20",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005164",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003924",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -28,8 +49,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "para-adrenal region",
+  "tissue_id": null,
   "assay": "contrast-enhanced magnetic resonance imaging; histopathological examination",
+  "assay_id": null,
   "source_quote": "We report the case of a young woman with NF1 in whom a right adrenal-region mass, initially interpreted radiologically as an adenoma, was found after laparoscopic adrenalectomy to be a high-grade para-adrenal fibrosarcoma.",
-  "notes": "Single case report of a 26-year-old Turkish woman with NF1 and hypothyroidism; 62 x 55 mm nonfunctional right adrenal-region mass on MRI (7 cm gross size, AJCC 8th ed. T2N0M0 Stage IIIA, FNCLCC Grade 3)."
+  "notes": "Single case report of a 26-year-old Turkish woman with NF1 and hypothyroidism; 62 x 55 mm nonfunctional right adrenal-region mass on MRI (7 cm gross size, AJCC 8th ed. T2N0M0 Stage IIIA, FNCLCC Grade 3). Grounding (Otto, 2026-12-20): Claim-only (semantic_triple: null, DESIGN.md A7) because this is a single-case radiological-mimic presentation and fibrosarcoma normalizes to Disease MONDO:0005164 (HP:0100244 normalizes to MONDO:0005164 in SRI Node Normalizer), so no Disease-to-Disease predicate in edge_constraints.yaml fits. Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0005164 (fibrosarcoma), MONDO:0003924 (adrenal cortex adenoma); organism_id=NCBITaxon:9606; tissue_id=null (no exact UBERON term for para-adrenal region); assay_id=null (compound imaging + histopathology). RTX-KG2 edge check (kg2cploverdb.transltr.io, 2026-12-20): 0 edges between MONDO:0018975 (or NCBIGene:4763) and MONDO:0005164 (or HP:0100244). Ontologies/sources: MONDO 2026-12-01, NCBITaxon 2026-11-09, ECO 2026-12-15 (via OLS4), SRI Name Resolver & Node Normalizer (2026-12-20)."
 }
