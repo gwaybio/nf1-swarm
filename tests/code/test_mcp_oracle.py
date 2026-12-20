@@ -24,12 +24,6 @@ _lb_spec.loader.exec_module(BL)
 ACCEPTED = sorted((ROOT / "claims" / "accepted").glob("*.json"))
 
 
-@pytest.fixture(autouse=True)
-def _no_pubmed(monkeypatch):
-    """Keep every test offline: citations fall back to PMID text unless a test supplies authors."""
-    monkeypatch.setattr(MO, "pubmed_author_lookup", lambda pmids, timeout=5.0: {})
-
-
 # --------------------------------------------------------------------------------------
 # Pure unit tests (run even without optional ladybug / mcp extras)
 # --------------------------------------------------------------------------------------
@@ -97,30 +91,16 @@ def test_expand_claim_query_substitutes_equivalent_terms():
 
 
 @pytest.mark.parametrize(
-    "authors, expected",
-    [
-        (["Messiaen L"], "Messiaen, 2009"),
-        (["Messiaen L", "Legius E"], "Messiaen & Legius, 2009"),
-        (["Messiaen L", "Legius E", "Way GP"], "Messiaen et al., 2009"),
-        (["van der Berg AB", "Smith J", "Doe J"], "van der Berg et al., 2009"),
-        (["NF1 Consortium"], "NF1 Consortium, 2009"),
-    ],
+    "doi",
+    ["10.1001/jama.2009.1663", "DOI:10.1001/jama.2009.1663", "https://doi.org/10.1001/jama.2009.1663"],
 )
-def test_format_citation_author_year(authors, expected):
-    c = MO.format_citation(authors, 2009, "DOI:10.1001/jama.2009.1663", "PMID:19920235")
-    assert c["text"] == expected
-    assert c["authors_known"] is True
-    assert c["doi"] == "10.1001/jama.2009.1663"
-    assert c["doi_url"] == "https://doi.org/10.1001/jama.2009.1663"
-    assert c["pubmed_url"] == "https://pubmed.ncbi.nlm.nih.gov/19920235/"
+def test_doi_url_normalizes_prefixes(doi):
+    assert MO.doi_url(doi) == "https://doi.org/10.1001/jama.2009.1663"
 
 
-def test_format_citation_without_authors_or_doi_falls_back_to_pmid():
-    c = MO.format_citation([], "2009-11-18", None, "19920235")
-    assert c["text"] == "PMID:19920235, 2009"
-    assert c["authors_known"] is False
-    assert c["doi_url"] is None
-    assert MO.format_citation(None, 2009, "https://doi.org/10.1/x", None)["doi"] == "10.1/x"
+def test_doi_url_empty_is_none():
+    assert MO.doi_url(None) is None
+    assert MO.doi_url("  ") is None
 
 
 def test_collapse_gene_orthologs_keeps_human_and_lists_others():
@@ -361,25 +341,19 @@ def test_get_schema_and_run_cypher_readonly(oracle_fixture):
         service.run_cypher_readonly("CREATE (:Gene {id: 'NCBIGene:1', symbol: 'FAKE'})")
 
 
-def test_get_claim_returns_full_record_for_verification(oracle_fixture, monkeypatch):
+def test_get_claim_returns_full_record_for_verification(oracle_fixture):
     service, tmp, _res = oracle_fixture
     f = sorted((tmp / "claims" / "accepted").glob("*.json"))[0]
     j = json.loads(f.read_text(encoding="utf-8"))
-    pmid_digits = j["source_pmid"].split(":", 1)[1]
-    monkeypatch.setattr(MO, "pubmed_author_lookup", lambda pmids, timeout=5.0: {pmid_digits: ["Doe J", "Roe R", "Poe P"]})
-    service._author_cache.clear()
 
     rec = service.get_claim(j["claim_id"])
     assert rec["found"] is True
     assert rec["claim"]["claim_text"] == j["claim_text"]
     assert rec["source_quote"] == j["source_quote"]
-    assert rec["publication"]["pmid"] == j["source_pmid"]
-    assert rec["citation"]["text"] == f"Doe et al., {j['source_year']}"
-    assert rec["citation"]["pubmed_url"] == f"https://pubmed.ncbi.nlm.nih.gov/{pmid_digits}/"
-    if j.get("source_doi"):
-        assert rec["citation"]["doi_url"] == "https://doi.org/" + j["source_doi"].split(":", 1)[-1]
+    assert rec["source_pmid"] == j["source_pmid"]
+    if rec["source_doi"]:
+        assert rec["source_doi_url"] == MO.doi_url(rec["source_doi"])
     assert rec["linked_entities"] and all("link_type" in e and "curie" in e for e in rec["linked_entities"])
-    service._author_cache.clear()
 
     assert service.get_claim("C99999999")["found"] is False
     assert service.get_claim("")["found"] is False
@@ -387,19 +361,19 @@ def test_get_claim_returns_full_record_for_verification(oracle_fixture, monkeypa
 
 def test_get_entity_neighborhood_ranks_and_pages_linked_claims(oracle_fixture):
     service, _tmp, _res = oracle_fixture
-    full = service.get_entity_neighborhood("NCBIGene:4763", limit=100, allow_online_lookup=False)
+    full = service.get_entity_neighborhood("NCBIGene:4763", limit=100)
     total = full["total_linked_claims"]
     assert total >= 2
     ids = [c["claim_id"] for c in full["linked_claims"]]
     assert ids == [c["claim_id"] for c in MO.rank_linked_claims(full["linked_claims"])]
-    assert all("citation" in c and "n_linked_entities" in c for c in full["linked_claims"])
+    assert all("source_doi_url" in c and "n_linked_entities" in c for c in full["linked_claims"])
 
-    first = service.get_entity_neighborhood("NCBIGene:4763", limit=1, offset=0, allow_online_lookup=False)
-    second = service.get_entity_neighborhood("NCBIGene:4763", limit=1, offset=1, allow_online_lookup=False)
+    first = service.get_entity_neighborhood("NCBIGene:4763", limit=1, offset=0)
+    second = service.get_entity_neighborhood("NCBIGene:4763", limit=1, offset=1)
     assert first["linked_claims"][0]["claim_id"] == ids[0]
     assert second["linked_claims"][0]["claim_id"] == ids[1]
     assert first["next_offset"] == 1
-    last = service.get_entity_neighborhood("NCBIGene:4763", limit=1, offset=total - 1, allow_online_lookup=False)
+    last = service.get_entity_neighborhood("NCBIGene:4763", limit=1, offset=total - 1)
     assert last["next_offset"] is None
 
 
@@ -410,14 +384,14 @@ def test_search_claims_reports_when_filters_remove_matches(oracle_fixture):
         w.strip(".,;:()") for w in first_claim["claim_text"].split()
         if len(w.strip(".,;:()")) >= 5 and w.strip(".,;:()").isalpha()
     )
-    res = service.search_claims(token, min_strength=6, allow_online_lookup=False)
+    res = service.search_claims(token, min_strength=6)
     assert res["count"] == 0
     assert res["matches_without_filters"] >= 1
     assert "filters removed" in res["note"]
     assert res["queries_run"][0] == token
-    unfiltered = service.search_claims(token, allow_online_lookup=False)
+    unfiltered = service.search_claims(token)
     assert "matches_without_filters" not in unfiltered
-    assert unfiltered["claims"][0]["citation"]["text"]
+    assert unfiltered["claims"][0]["source_pmid"]
 
 
 def test_resolve_entity_collapses_gene_orthologs(oracle_fixture):

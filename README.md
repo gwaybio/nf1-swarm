@@ -287,7 +287,7 @@ Merge the `nf1-swarm-oracle` entry below into your client's `"mcpServers"` objec
 | `get_schema()` | Dynamic governance node labels, Biolink edge types, `Claim` properties, and live graph counts |
 | `run_cypher_readonly(query, limit?)` | Strictly read-only Cypher escape hatch (rejects all write/DDL clauses) with a row cap |
 
-Every claim these tools return carries a `citation`: author-year text (`Messiaen et al., 2009`), a DOI link and a PubMed link. The graph does not yet store authors, so the oracle fetches them from NCBI E-utilities by PMID (cached per session); pass `allow_online_lookup=false` to stay offline, and the citation text falls back to `PMID:<n>, <year>`.
+Every claim these tools return carries its paper's `source_pmid`, `source_doi` and a `source_doi_url` link (`https://doi.org/...`).
 
 ## Quick start
 

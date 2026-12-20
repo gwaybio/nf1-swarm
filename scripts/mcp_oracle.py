@@ -27,12 +27,9 @@ WHAT:
       5. find_paths(source_curie, target_curie, max_hops=3, limit=10)
       6. get_schema()
       7. run_cypher_readonly(query, limit=50)
-  * Every claim it returns carries an author-year `citation` with DOI and PubMed links. Authors come from
-    Publication.first_author when the graph has it, else from NCBI E-utilities (only the PMID is sent).
+  * Every claim it returns carries its paper's `source_pmid`, `source_doi` and a `source_doi_url` link.
 
 WHAT IT DELIBERATELY DOES NOT DO:
-  * Never contacts the network except SRI Name Resolver (resolve_entity) and NCBI E-utilities (citations), and
-    both only when allow_online_lookup is true.
   * Never mutates LadybugDB, Neo4j, claim JSON files, seeds, or GitHub issues.
   * Never synthesizes prose answers—returns raw structured evidence payloads so the calling LLM
     or researcher can cite exact claim_ids, PMIDs, evidence_strength, and verbatim source_quotes.
@@ -240,7 +237,6 @@ def sri_name_lookup(query: str, *, limit: int = 10, timeout: float = 3.0) -> lis
         return []
 
 
-PUBMED_ESUMMARY_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
 HUMAN_TAXON = "NCBITaxon:9606"
 
 # Equivalent terms for claim-text search. Claims keep the paper's own wording, so a search for one term misses
@@ -286,75 +282,10 @@ def expand_claim_query(query: str) -> list[str]:
     return variants[:_MAX_QUERY_VARIANTS]
 
 
-def _surname(author_name: str) -> str:
-    """Return the family name from a PubMed author string such as 'Pasmant E' or 'van der Berg AB'."""
-    parts = author_name.split()
-    if len(parts) > 1 and parts[-1].isupper() and len(parts[-1]) <= 3:
-        return " ".join(parts[:-1])
-    return author_name
-
-
-def format_citation(
-    authors: list[str] | None,
-    year: Any,
-    doi: str | None,
-    pmid: str | None,
-) -> dict[str, Any]:
-    """Build an author-year citation ('Smith, 2001', 'Smith & Jones, 2001', 'Smith et al., 2001') with DOI and PubMed links."""
-    yr = _parse_year(year)
-    names = [_surname(a) for a in (authors or []) if a]
-    if len(names) >= 3:
-        who = f"{names[0]} et al."
-    elif len(names) == 2:
-        who = f"{names[0]} & {names[1]}"
-    elif names:
-        who = names[0]
-    else:
-        who = None
-    pmid_fmt = _format_pmid(pmid)
-    if who:
-        text = f"{who}, {yr}" if yr else who
-    else:
-        # No author known: fall back to the PMID so the citation still points somewhere checkable
-        text = f"{pmid_fmt}, {yr}" if pmid_fmt and yr else (pmid_fmt or (str(yr) if yr else None))
-    doi_clean = None
-    if doi:
-        doi_clean = re.sub(r"^(doi:|https?://(dx\.)?doi\.org/)", "", str(doi).strip(), flags=re.IGNORECASE) or None
-    pmid_digits = pmid_fmt.split(":", 1)[1] if pmid_fmt else None
-    return {
-        "text": text,
-        "authors_known": bool(names),
-        "doi": doi_clean,
-        "doi_url": f"https://doi.org/{doi_clean}" if doi_clean else None,
-        "pubmed_url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid_digits}/" if pmid_digits else None,
-    }
-
-
-def pubmed_author_lookup(pmids: list[str], *, timeout: float = 5.0) -> dict[str, list[str]]:
-    """Fetch author lists from NCBI E-utilities esummary for bare-digit PMIDs; returns {} for any PMID on error."""
-    digits = sorted({p.split(":", 1)[-1].strip() for p in pmids if p and p.split(":", 1)[-1].strip().isdigit()})
-    out: dict[str, list[str]] = {}
-    for i in range(0, len(digits), 200):
-        batch = digits[i:i + 200]
-        try:
-            resp = requests.get(
-                PUBMED_ESUMMARY_URL,
-                params={"db": "pubmed", "id": ",".join(batch), "retmode": "json", "tool": "nf1-swarm-oracle"},
-                timeout=timeout,
-            )
-            if resp.status_code != 200:
-                continue
-            result = resp.json().get("result", {})
-        except Exception:
-            continue
-        for uid in batch:
-            rec = result.get(uid)
-            if not isinstance(rec, dict):
-                continue
-            names = [a.get("name") for a in rec.get("authors", []) if isinstance(a, dict) and a.get("name")]
-            if names:
-                out[uid] = names
-    return out
+def doi_url(doi: str | None) -> str | None:
+    """Return `https://doi.org/<doi>` for a bare, `DOI:`-prefixed or doi.org-URL DOI, or None if empty."""
+    bare = re.sub(r"^(doi:|https?://(dx\.)?doi\.org/)", "", str(doi or "").strip(), flags=re.IGNORECASE)
+    return f"https://doi.org/{bare}" if bare else None
 
 
 def rank_linked_claims(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -394,8 +325,7 @@ def _collect_linked_claims(claim_rows: list[dict[str, Any]], as_of_year: int | N
             "evidence_type": r["evidence_type"],
             "source_pmid": _format_pmid(r.get("pmid")),
             "source_doi": r.get("doi"),
-            "source_title": r.get("title"),
-            "source_first_author": r.get("first_author"),
+            "source_doi_url": doi_url(r.get("doi")),
             "source_date": r["source_date"],
             "source_year": year,
             "reinforced_by": list(r["reinforced_by"] or []),
@@ -629,17 +559,17 @@ class LadybugBackend:
         return linked
 
     def _claim_pub_map(self, claim_ids: list[str]) -> dict[str, dict[str, Any]]:
-        """Map each `claim_id` to its linked Publication's `{pmid, pub_year, doi, title, first_author}` via `EXTRACTED_FROM`."""
+        """Map each `claim_id` to its linked Publication's `{pmid, pub_year, doi}` via `EXTRACTED_FROM`."""
         if not claim_ids:
             return {}
         out: dict[str, dict[str, Any]] = {}
         for r in self._rows(
             "MATCH (c:Claim)-[:EXTRACTED_FROM]->(p:Publication) "
             "WHERE c.claim_id IN $ids RETURN c.claim_id AS cid, p.pmid AS pmid, p.year AS pub_year, "
-            "p.doi AS doi, p.title AS title, p.first_author AS first_author",
+            "p.doi AS doi",
             {"ids": claim_ids},
         ):
-            out[r["cid"]] = {k: r[k] for k in ("pmid", "pub_year", "doi", "title", "first_author")}
+            out[r["cid"]] = {k: r[k] for k in ("pmid", "pub_year", "doi")}
         return out
 
     def _linked_entity_counts(self, claim_ids: list[str]) -> dict[str, int]:
@@ -726,8 +656,7 @@ class LadybugBackend:
                 "evidence_type": r["evidence_type"],
                 "source_pmid": _format_pmid(pub.get("pmid")),
                 "source_doi": pub.get("doi"),
-                "source_title": pub.get("title"),
-                "source_first_author": pub.get("first_author"),
+                "source_doi_url": doi_url(pub.get("doi")),
                 "source_date": r["source_date"],
                 "source_year": year,
                 "reinforced_by": list(r["reinforced_by"] or []),
@@ -809,7 +738,7 @@ class LadybugBackend:
             "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
             "c.source_date AS source_date, c.source_year AS source_year, "
             "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-            "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi, p.title AS title, p.first_author AS first_author",
+            "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi",
             {"id": curie},
         )
         linked_claims = _collect_linked_claims(claim_rows, as_of_year)
@@ -1023,7 +952,7 @@ class Neo4jBackend:
                 "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
                 "c.source_date AS source_date, c.source_year AS source_year, "
                 "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-                "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi, p.title AS title, p.first_author AS first_author",
+                "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi",
                 {"ids": entity_curies},
             )
         else:
@@ -1033,7 +962,7 @@ class Neo4jBackend:
                 "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
                 "c.source_date AS source_date, c.source_year AS source_year, "
                 "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-                "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi, p.title AS title, p.first_author AS first_author"
+                "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi"
             )
         tokens = [t.lower() for t in re.split(r"\s+", query.strip()) if len(t) >= 2]
         scored = []
@@ -1058,8 +987,7 @@ class Neo4jBackend:
                 "evidence_type": r["evidence_type"],
                 "source_pmid": _format_pmid(r["pmid"]),
                 "source_doi": r.get("doi"),
-                "source_title": r.get("title"),
-                "source_first_author": r.get("first_author"),
+                "source_doi_url": doi_url(r.get("doi")),
                 "source_date": r["source_date"],
                 "source_year": year,
                 "reinforced_by": list(r["reinforced_by"] or []),
@@ -1119,7 +1047,7 @@ class Neo4jBackend:
             "c.evidence_strength AS evidence_strength, c.evidence_type AS evidence_type, "
             "c.source_date AS source_date, c.source_year AS source_year, "
             "c.reinforced_by AS reinforced_by, c.contradicted_by AS contradicted_by, "
-            "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi, p.title AS title, p.first_author AS first_author",
+            "p.pmid AS pmid, p.year AS pub_year, p.doi AS doi",
             {"id": curie},
         )
         linked_claims = _collect_linked_claims(claim_rows, as_of_year)
@@ -1150,7 +1078,7 @@ class Neo4jBackend:
             return None
         pub_rows = self._read(
             "MATCH (c:Claim {claim_id: $id})-[:EXTRACTED_FROM]->(p:Publication) "
-            "RETURN p.pmid AS pmid, p.year AS pub_year, p.doi AS doi, p.title AS title, p.first_author AS first_author LIMIT 1",
+            "RETURN p.pmid AS pmid, p.year AS pub_year, p.doi AS doi LIMIT 1",
             {"id": claim_id},
         )
         linked_rows = self._read(
@@ -1249,31 +1177,6 @@ class NF1OracleService:
         self.backend = backend
         self.schema = schema
         self.claims_dir = Path(claims_dir) if claims_dir and Path(claims_dir).is_dir() else None
-        # PMID digits -> author list from PubMed (an empty list records a lookup that found none)
-        self._author_cache: dict[str, list[str]] = {}
-
-    def _attach_citations(self, rows: list[dict[str, Any]], allow_online_lookup: bool) -> None:
-        """Give each claim row a `citation` {text, doi, doi_url, pubmed_url} in author-year form.
-
-        Authors come from the graph's Publication.first_author when set, else from PubMed esummary (cached, and only
-        when `allow_online_lookup`). With no author the citation text falls back to 'PMID:<n>, <year>'."""
-        def digits(pmid: Any) -> str | None:
-            p = _format_pmid(pmid)
-            return p.split(":", 1)[1] if p else None
-
-        need = sorted({
-            d for r in rows
-            if not r.get("source_first_author") and (d := digits(r.get("source_pmid"))) and d not in self._author_cache
-        })
-        if need and allow_online_lookup:
-            found = pubmed_author_lookup(need)
-            for d in need:
-                # Cache misses too, so one unreachable PMID is not re-fetched on every call
-                self._author_cache[d] = found.get(d, [])
-        for r in rows:
-            first = r.get("source_first_author")
-            authors = [first] if first else self._author_cache.get(digits(r.get("source_pmid")) or "", [])
-            r["citation"] = format_citation(authors, r.get("source_year"), r.get("source_doi"), r.get("source_pmid"))
 
     def resolve_entity(
         self,
@@ -1330,9 +1233,8 @@ class NF1OracleService:
         as_of_year: int | None = None,
         limit: int = 20,
         expand_synonyms: bool = True,
-        allow_online_lookup: bool = True,
     ) -> dict[str, Any]:
-        """Search accepted claims, enriching each match with its verbatim `source_quote` and an author-year citation.
+        """Search accepted claims, enriching each match with its verbatim `source_quote`.
 
         The query also runs with each equivalent term from `CLAIM_QUERY_SYNONYMS` substituted in, merged by claim_id
         (best score kept); `queries_run` lists them. When filters are set, `matches_without_filters` reports how many
@@ -1361,7 +1263,6 @@ class NF1OracleService:
         unfiltered_n = len(run(None, None, None)) if filtered and query.strip() else None
         for r in rows:
             r["source_quote"] = _load_source_quote(self.claims_dir, r["claim_id"])
-        self._attach_citations(rows, allow_online_lookup)
         out: dict[str, Any] = {
             "query": query,
             "queries_run": variants,
@@ -1388,9 +1289,8 @@ class NF1OracleService:
         as_of_year: int | None = None,
         limit: int = 25,
         offset: int = 0,
-        allow_online_lookup: bool = True,
     ) -> dict[str, Any]:
-        """Return typed Biolink summary edges and one page of ranked, quote- and citation-enriched linked claims.
+        """Return typed Biolink summary edges and one page of ranked, quote-enriched linked claims.
 
         Linked claims are ordered by `rank_linked_claims` (subject before object, then claims linked to fewer
         entities, then evidence strength). `offset` pages through them; `next_offset` is None on the last page."""
@@ -1401,7 +1301,6 @@ class NF1OracleService:
         page = ranked[off:off + lim]
         for c in page:
             c["source_quote"] = _load_source_quote(self.claims_dir, c["claim_id"])
-        self._attach_citations(page, allow_online_lookup)
         res["linked_claims"] = page
         res["total_linked_claims"] = len(ranked)
         res["offset"] = off
@@ -1409,34 +1308,21 @@ class NF1OracleService:
         res["as_of_year"] = as_of_year
         return res
 
-    def get_claim(self, claim_id: str, allow_online_lookup: bool = True) -> dict[str, Any]:
-        """Return one claim in full for verification: graph properties, source_quote, publication, citation, links."""
+    def get_claim(self, claim_id: str) -> dict[str, Any]:
+        """Return one claim in full for verification: graph properties, source_quote, PMID, DOI and links."""
         cid = (claim_id or "").strip()
         rec = self.backend.get_claim(cid) if cid else None
         if rec is None:
             return {"found": False, "claim_id": claim_id}
-        claim = rec["claim"]
         pub = rec.get("publication") or {}
-        row = {
-            "source_pmid": _format_pmid(pub.get("pmid")),
-            "source_doi": pub.get("doi"),
-            "source_first_author": pub.get("first_author"),
-            "source_year": _parse_year(claim.get("source_year")) or _parse_year(pub.get("pub_year"))
-            or _parse_year(claim.get("source_date")),
-        }
-        self._attach_citations([row], allow_online_lookup)
         return {
             "found": True,
             "claim_id": cid,
-            "claim": claim,
+            "claim": rec["claim"],
             "source_quote": _load_source_quote(self.claims_dir, cid),
-            "publication": {
-                "pmid": row["source_pmid"],
-                "doi": row["citation"]["doi"],
-                "title": pub.get("title"),
-                "year": row["source_year"],
-            } if pub else None,
-            "citation": row["citation"],
+            "source_pmid": _format_pmid(pub.get("pmid")),
+            "source_doi": pub.get("doi"),
+            "source_doi_url": doi_url(pub.get("doi")),
             "linked_entities": rec.get("linked_entities", []),
             "claim_links": rec.get("claim_links", []),
         }
@@ -1584,14 +1470,12 @@ def create_mcp_server(service: NF1OracleService):
         as_of_year: int | None = None,
         limit: int = 20,
         expand_synonyms: bool = True,
-        allow_online_lookup: bool = True,
     ) -> dict[str, Any]:
         """Search accepted NF1 claims via BM25 full-text search with optional entity CURIE, min evidence_strength (1-5), and as_of_year filters.
 
         The query also runs with equivalent terms substituted (e.g. MPNST / malignant peripheral nerve sheath tumor);
         `queries_run` lists them. With filters set, `matches_without_filters` and `note` show when filters removed
-        matches. Each claim has a `citation` (author-year text, DOI link, PubMed link; authors fetched from PubMed
-        when allow_online_lookup)."""
+        matches. Each claim has its paper's `source_pmid`, `source_doi` and `source_doi_url`."""
         return service.search_claims(
             query=query,
             entity_curies=entity_curies,
@@ -1599,7 +1483,6 @@ def create_mcp_server(service: NF1OracleService):
             as_of_year=as_of_year,
             limit=limit,
             expand_synonyms=expand_synonyms,
-            allow_online_lookup=allow_online_lookup,
         )
 
     @mcp.tool()
@@ -1608,23 +1491,22 @@ def create_mcp_server(service: NF1OracleService):
         as_of_year: int | None = None,
         limit: int = 25,
         offset: int = 0,
-        allow_online_lookup: bool = True,
     ) -> dict[str, Any]:
         """Return typed Biolink summary edges and one page of linked claims with provenance for a canonical entity CURIE.
 
         Linked claims are ranked by how much they are about the entity (subject before object, then claims linked to
         fewer entities, then evidence strength). Page with `offset`; `total_linked_claims` and `next_offset` say
-        what remains. Each claim has an author-year `citation` with DOI and PubMed links."""
+        what remains. Each claim has its paper's `source_pmid`, `source_doi` and `source_doi_url`."""
         return service.get_entity_neighborhood(
-            curie=curie, as_of_year=as_of_year, limit=limit, offset=offset, allow_online_lookup=allow_online_lookup,
+            curie=curie, as_of_year=as_of_year, limit=limit, offset=offset,
         )
 
     @mcp.tool()
-    def get_claim(claim_id: str, allow_online_lookup: bool = True) -> dict[str, Any]:
+    def get_claim(claim_id: str) -> dict[str, Any]:
         """Fetch one claim by claim_id (e.g. 'C0713') to verify a citation: every graph property, the verbatim
-        source_quote, the publication, an author-year citation with DOI link, linked entities, and SUPPORTS /
+        source_quote, the paper's PMID, DOI and DOI link, linked entities, and SUPPORTS /
         CONTRADICTS links to other claims."""
-        return service.get_claim(claim_id=claim_id, allow_online_lookup=allow_online_lookup)
+        return service.get_claim(claim_id=claim_id)
 
     @mcp.tool()
     def find_paths(
