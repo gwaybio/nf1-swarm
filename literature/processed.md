@@ -1105,3 +1105,4 @@
 | Kowal K, Domaradzki J (2026) J Community Genet | 43132982 | 8 | 2026-12-20 | pending_4b084398, pending_c653a4b0, pending_367aa6f8, pending_c7e21f92, pending_3c5a9714, pending_a973dd3c, pending_51c811de, pending_094a43e1 |
 | Taşcı et al. (2026) | 43155831 | 3 | 2026-12-20 | pending_505287ba, pending_3f8695a1, pending_86d2ae2d |
 | Chen W, Zhang Y, Yang S et al. (2026) — Front Med (Lausanne) | 43156467 | 4 | 2026-12-20 | 3fc6d2f5, 2468ffa9, 2ca5fec5, c8f2aba6 |
+| Goldstein A, Fresno Cañada C, Gispets J et al. (2026) Transl Vis Sci Technol | 43210245 | 9 | 2026-12-20 | pending_7e4ac563, pending_13590595, pending_9de40553, pending_3cd8f938, pending_0f72993f, pending_fc6691a4, pending_03ab2989, pending_e1725bc0, pending_de63f955 |
