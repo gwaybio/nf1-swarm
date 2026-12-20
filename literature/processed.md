@@ -1096,3 +1096,4 @@
 | Kühnisch et al. (2014) PLoS One | 24465906 | 14 | 2026-12-19 | pending_dff9df33, pending_f1bb24ca, pending_bec3f4d4, pending_897f2356, pending_c49a686d, pending_65f6feb7, pending_3be4dfb7, pending_add7af2b, pending_e07cfe76, pending_224ee5a2, pending_5009e3e4, pending_dccab16f, pending_162ed16d, pending_0e070405 |
 | Karolak et al. (2015) | 25616962 | 12 | 2026-12-19 | f6a25ee6, b342e3b5, bd77e3ec, 25eeb45e, aa2417e6, 3d444fea, c971ecb2, 91c6bb22, 5aaa38e6, 274bad35, 11dbf4ec, 92b93bf2 |
 | Stevenson DA, Carey JC, Viskochil DH et al. (2009) — J Pediatr Orthop | 19461382 | 8 | 2026-12-19 | pending_041f7e3b, pending_9628ec8f, pending_34840356, pending_1c39d251, pending_e0d033bc, pending_9b364a5e, pending_5ec0e865, pending_2fedd362 |
+| Miley et al. (2026) — Atypical NF1 microdeletion syndrome case report | 43143949 | 4 | 2026-12-20 | 93482563, b75bafb7, 0e543135, a94798bf |
