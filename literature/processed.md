@@ -1099,3 +1099,4 @@
 | Miley et al. (2026) — Atypical NF1 microdeletion syndrome case report | 43143949 | 4 | 2026-12-20 | 93482563, b75bafb7, 0e543135, a94798bf |
 | Al Kiswani S, Omari Z, Qubbaj A et al. (2026) Cancer Rep (Hoboken) — sporadic NF1-negative malignant triton tumor case report; out of scope, 0 NF1 claims | 43168494 | 0 | 2026-12-20 | 0 claims |
 | Mathai G, Mokhale K, Deka T et al. (2026) — J Plast Reconstr Surg | 43195337 | 4 | 2026-12-20 | pending_6596ecdb, pending_f9ce49ac, pending_63c866f9, pending_92938904 |
+| Li X, Gui Y (2026) — Medicine (Baltimore) | 43150507 | 5 | 2026-12-20 | 69e24563, ae64ce1f, c4e21a11, fbcaea7c, 584e56e5 |
