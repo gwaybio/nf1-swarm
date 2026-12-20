@@ -274,7 +274,7 @@ references:
       OS-inspired hierarchical memory: main context (RAM) + recall storage (disk) +
       archival storage (cold). Agents autonomously page information between tiers via
       memory management function calls. Core inspiration for Milo's tiered retrieval
-      (git log → swarm-memory/episodes/ → GitHub issues) and the principle that
+      (git log → logs/claim_pipeline_runs_log.jsonl → GitHub issues) and the principle that
       context windows should be managed, not just grown.
 
   - type: article
@@ -301,9 +301,9 @@ references:
     notes: >
       Introduced the memory scoring function I = recency + importance + relevance
       and memory reflection (higher-level observations synthesized from raw episodes).
-      It informed the scoring and pruning phases the nightly script once had; those
-      were removed because they had no episodes to act on. Background for a future
-      dreaming design (issue #176).
+      It informed an early scoring and pruning design that was later retired when
+      the swarm standardized on live git/issue retrieval instead of dreaming consolidation
+      (issue #176, closed).
 
   - type: conference-paper
     title: "Dynamic Attentional Context Scoping: Agent-Triggered Focus Sessions for Isolated Per-Agent Steering in Multi-Agent LLM Orchestration"
@@ -321,8 +321,7 @@ references:
       a compact ≤200-token registry entry per agent (REGISTRY mode), switching to
       full context for one agent when it needs steering (FOCUS mode). Shows flat-context
       orchestrator accuracy falls from 60% at N=3 to 21% at N=10 agents.
-      Milo implements the DACS registry pattern: swarm-memory/registry.md holds one
-      status block per agent, fed to Graude for context-efficient oversight.
+      Informed our compact, on-demand per-role skill scoping for Graude.
 
   - type: software
     title: "Claude Code Auto Dream — Offline Memory Consolidation"
@@ -336,8 +335,8 @@ references:
       consolidation for Claude Code (deployed March 2026). Four-phase process:
       merge, deduplicate, prune stale entries, rebuild index — documented in
       "The components of agent memory" (Anthropic, 2026).
-      Background for a future dreaming design (issue #176). The nightly stats
-      script (nightly_stats.py, nightly-stats.yml) does not consolidate memory.
+      Reviewed during the issue #176 evaluation before the swarm retired offline
+      dreaming in favor of live git and GitHub issue queries.
 
   - type: article
     title: "Novel Memory Forgetting Techniques for Autonomous AI Agents: Balancing Relevance and Efficiency"
@@ -372,4 +371,5 @@ references:
       for personal/team agent memory — auditable, portable, no embedding model required.
       Milo uses git log as the primary episodic store: `git log --author=<agent>`
       gives each agent's complete work history; diffs give exact claim content.
-      swarm-memory/episodes/ is the secondary structured summary layer on top.
+      GitHub issues and logs/claim_pipeline_runs_log.jsonl provide the structured
+      audit trail on top.
