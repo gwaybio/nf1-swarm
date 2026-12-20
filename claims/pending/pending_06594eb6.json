@@ -8,7 +8,23 @@
   "source_date": "2026-12-05",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +36,15 @@
       "event": "extracted",
       "date": "2026-12-20",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-20",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Among the 25 patients who underwent genetic testing, we identified copy number variants (CNVs) in three cases (12%), nonsense variants in eight cases (32%), frameshift variants in eight cases (32%), splice-site variants in four cases (16%), and missense variants in two cases (8%).",
-  "notes": "Small genetic subgroup (n=25); three variants were novel (Table 3). Note Table 3 classifies c.4984_4990delinsGGAG p.(Asn1662_Trp1664delinsGlyGly) as frameshift although it is a net 3-bp in-frame delins, and Table 5 has a typo c.653T>A for Table 3 c.635T>A p.(Val212Asp)."
+  "notes": "Small genetic subgroup (n=25); three variants were novel (Table 3). Note Table 3 classifies c.4984_4990delinsGGAG p.(Asn1662_Trp1664delinsGlyGly) as frameshift although it is a net 3-bp in-frame delins, and Table 5 has a typo c.653T>A for Table 3 c.635T>A p.(Val212Asp). | Grounded by Otto (2026-12-20): claim-only (semantic_triple: null per DESIGN.md A7 — cohort variant-class frequency spectrum across nonsense, frameshift, splice-site, CNV, and missense NF1 variants; no Biolink predicate captures mutation-spectrum distributions). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (multi-modality Sanger sequencing, NGS gene panel, and MLPA; no single OBI assay term spans all three). RTX-KG2c check: 0 direct edges for NCBIGene:4763 -> MONDO:0018975. Sources (accessed 2026-12-20): SRI Node Normalizer v2.5.1 (nodenormalization-sri.renci.org); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy (via scripts/identifier_lookups.py); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-20)."
 }
