@@ -18,8 +18,8 @@ run_step() {
     echo ""
 }
 
-run_step "Claim validator"       python3 scientific-governance/claim-validation-harness/claim_validator.py
-run_step "Graph assertions"      python3 scientific-governance/claim-validation-harness/approval_checker.py
+run_step "Claim validator"       uv run python scientific-governance/claim-validation-harness/claim_validator.py
+run_step "Graph assertions"      uv run python scientific-governance/claim-validation-harness/approval_checker.py
 
 echo "========================================"
 echo "Results: $PASS passed, $FAIL failed"

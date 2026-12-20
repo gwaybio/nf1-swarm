@@ -118,13 +118,3 @@ gh run view <run_id> --repo gwaybio/nf1-swarm --log | grep -i <step name or erro
   works, since `bootstrap.py` never calls `next_claim_id()`. Add an explicit
   verification step (see `ci.yml`'s "Verify reserve_claim_id (APOC)" step)
   rather than trusting an unrelated step's green checkmark.
-
-## Backup / restore
-
-```bash
-bash scripts/backup_graph.sh                      # dumps to backups/, keeps last 7
-bash scripts/restore_graph.sh backups/nf1_graph_<timestamp>.dump
-```
-
-Both require `sudo` to stop/start the Neo4j service — run interactively, not
-from an unattended agent call that can't supply a password.
