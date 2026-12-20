@@ -14,8 +14,30 @@
   "source_tier": "primary",
   "source_quote": "Six patients with symptomatic, surgically unresectable plexiform neurofibromas received oral selumetinib and completed serial post-treatment ultrasound surveillance (follow-up 6–24 months; mean 12.5±5.8 months). Post-treatment ultrasound documented measurable lesion shrinkage in 3 patients (50%), with a mean volumetric reduction of 38.2%±12.5% (range, 15.8–62.3%); lesions remained dimensionally stable (volumetric change <5%) in the remaining three (Figures 8,9).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,7 +45,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,14 +56,19 @@
   "genotype_id": null,
   "construct": null,
   "assay": "serial ultrasound",
-  "assay_id": null,
+  "assay_id": "OBI:0000185",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-20",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-20",
+      "agent": "otto"
     }
   ],
-  "notes": "Uncontrolled observational subgroup (n=6); descriptive ellipsoid ultrasound volumes without formal REiNS or RECIST response thresholds."
+  "notes": "Uncontrolled observational subgroup (n=6); descriptive ellipsoid ultrasound volumes without formal REiNS or RECIST response thresholds. Grounded 2026-12-20 via SRI Node Normalizer (CHEBI:90227 Selumetinib, MONDO:0003304 plexiform neurofibroma, MONDO:0018975 neurofibromatosis type 1) and OLS4 (NCBITaxon:9606, OBI:0000185 imaging assay). RTX-KG2 check_edge_exists(CHEBI:90227, MONDO:0003304) returned 0 direct edges."
 }
