@@ -17,6 +17,10 @@ Invoke from Antigravity via `run_workflow`:
             "auto_queue_cited": True,     # dedup & open [DIRK] issues for newly cited primaries
             "max_new_issues_per_paper": 20,
             "include_archie": True,       # auto-verify flagged errata / quote disputes
+            "dirk_model": "inherit",      # per-stage model tier: inherit | pro | flash | flash_lite
+            "otto_model": "inherit",
+            "archie_model": "inherit",
+            "rey_model": "inherit",
             "issues": [],                 # optional explicit issue numbers, e.g. [192, 193, 194]
             "dry_run": False,             # True -> list ready queue without spawning agents
         },
@@ -43,6 +47,27 @@ INCLUDE_ARCHIE = bool(args.get("include_archie", True))
 EXPLICIT_ISSUES = [int(x) for x in args.get("issues", [])]
 DRY_RUN = bool(args.get("dry_run", False))
 LOG_RUN = bool(args.get("log_run", True))
+
+VALID_MODEL_TIERS = {"inherit", "pro", "flash", "flash_lite"}
+
+
+def _parse_model_tier(key: str) -> str:
+    val = str(args.get(key) or "inherit").strip()
+    if val not in VALID_MODEL_TIERS:
+        raise ValueError(f"Invalid {key}={val!r}; expected one of {sorted(VALID_MODEL_TIERS)}")
+    return val
+
+
+DIRK_MODEL = _parse_model_tier("dirk_model")
+OTTO_MODEL = _parse_model_tier("otto_model")
+ARCHIE_MODEL = _parse_model_tier("archie_model")
+REY_MODEL = _parse_model_tier("rey_model")
+STAGE_MODELS = {
+    "dirk": DIRK_MODEL,
+    "otto": OTTO_MODEL,
+    "archie": ARCHIE_MODEL,
+    "rey": REY_MODEL,
+}
 
 
 def git_rev_parse(ref: str) -> str:
@@ -172,6 +197,7 @@ Do NOT ground entities, do NOT open a PR, do NOT close issue #{issue_num}, and d
             schema=DIRK_SCHEMA,
             role=f"Dirk #{issue_num} (PMID:{pmid})",
             workspace="inherit",
+            model=DIRK_MODEL,
         )
         result["stages"]["dirk"] = dirk_out
         result["cited_primary_pmids"] = dirk_out.get("cited_primary_pmids", [])
@@ -213,6 +239,7 @@ Do NOT accept/reject claims, do NOT open a PR, and do NOT close issue #{issue_nu
             schema=OTTO_SCHEMA,
             role=f"Otto #{issue_num} (PMID:{pmid})",
             workspace="inherit",
+            model=OTTO_MODEL,
         )
         result["stages"]["otto"] = otto_out
         if otto_out["status"] != "ok":
@@ -240,6 +267,7 @@ Partition EVERY claim ID above cleanly into `supported_ids`, `contradicted_ids`,
                 schema=ARCHIE_SCHEMA,
                 role=f"Archie #{issue_num} (PMID:{pmid})",
                 workspace="inherit",
+                model=ARCHIE_MODEL,
             )
             result["stages"]["archie"] = archie_out
 
@@ -306,6 +334,7 @@ Do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close
             schema=REY_SCHEMA,
             role=f"Rey #{issue_num} (PMID:{pmid})",
             workspace="inherit",
+            model=REY_MODEL,
         )
         result["stages"]["rey"] = rey_out
         if rey_out["status"] == "ok":
@@ -325,7 +354,8 @@ Do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close
 phase("Initialize")
 log(
     f"Starting NF1 claim pipeline (sliding worker pool): max_papers={MAX_PAPERS}, concurrency={CONCURRENCY}, "
-    f"oa_only={OA_ONLY}, auto_queue_cited={AUTO_QUEUE_CITED}, dry_run={DRY_RUN}, stop_after=rey (no Kim/graph)"
+    f"oa_only={OA_ONLY}, auto_queue_cited={AUTO_QUEUE_CITED}, dry_run={DRY_RUN}, "
+    f"models={STAGE_MODELS}, stop_after=rey (no Kim/graph)"
 )
 
 attempted_issues: set[int] = set()
@@ -468,6 +498,7 @@ summary = {
         "auto_queue_cited": AUTO_QUEUE_CITED,
         "max_new_issues_per_paper": MAX_NEW_PER_PAPER,
         "include_archie": INCLUDE_ARCHIE,
+        "stage_models": STAGE_MODELS,
         "issues": EXPLICIT_ISSUES,
         "dry_run": DRY_RUN,
     },
