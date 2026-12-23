@@ -1181,3 +1181,4 @@
 | Zope M, Blaskey L, Berman JI et al. (2026) J Pediatr Neuropsychol | 42699036 | 12 | 2026-12-23 | 16d88854, f0b4afd5, a5dc1303, 228ab627, fa9c05bf, 78c98bae, 10eada88, 566d3ecf, c1f2662c, a1c24499, 837e17dc, 98ee7461 |
 | Stefanoni Galeazzi D, Stefanoni Pérez G (2026) — Surg Neurol Int | 42695050 | 2 | 2026-12-23 | 4d2240df, 0c761d53 |
 | Ching SL, Hicks SR, Delgado KL et al. (2026) — J Genet Couns | 42681889 | 2 | 2026-12-23 | ec37a09d, f66c3acb |
+| Hu et al. (2026) — Sci Adv | 42685218 | 15 | 2026-12-23 | bf9c05c8, 4ba7525c, 9bb6dffd, 6a38821a, 94c03cf9, f9b7e173, 0405e335, f4cb44f0, 8c55a8d8, 270d156a, f3b9cc6e, 4c7ff1fe, c6fdb322, 6c3c94fd, 1234faa8 |
