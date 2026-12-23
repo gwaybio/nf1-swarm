@@ -13,11 +13,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -30,8 +35,26 @@
   "assay": "targeted next-generation sequencing (Ion AmpliSeq custom NF1 panel, NM_001042492.2)",
   "assay_id": null,
   "variant": null,
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -43,5 +66,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "A total of 5/27 sMPNST patients had a somatically acquired pathogenic variant in the NF1 gene.",
-  "notes": "DISCREPANCY FLAGGED FOR ARCHIE: Abstract and Results text report 5/27 (19%) sMPNST tumors with pathogenic NF1 variants, whereas Table 4 and its footnotes show 4/27 (14.8%) tumors carried pathogenic truncating NF1 variants (Tumors 1–4: p.Gln2513Ter, p.Arg461Ter, p.Arg512Ter, and dual hits c.1393-1G>A + p.Arg1362Ter) and Tumor 5 carried a missense VUS (p.Ser2705Asn) explicitly described as not pathogenic."
+  "notes": "DISCREPANCY FLAGGED FOR ARCHIE: Abstract and Results text report 5/27 (19%) sMPNST tumors with pathogenic NF1 variants, whereas Table 4 and its footnotes show 4/27 (14.8%) tumors carried pathogenic truncating NF1 variants (Tumors 1–4: p.Gln2513Ter, p.Arg461Ter, p.Arg512Ter, and dual hits c.1393-1G>A + p.Arg1362Ter) and Tumor 5 carried a missense VUS (p.Ser2705Asn) explicitly described as not pathogenic. [Otto 2026-12-23] Grounded via SRI Name Resolver/Node Normalizer (2026-12-23): NCBIGene:4763 (NF1), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBITaxon:9606. tissue_id left null (tumor identity belongs in MONDO, not UBERON). RTX-KG2 check (2026-12-23): 0 direct edges for NCBIGene:4763|MONDO:0017827."
 }
