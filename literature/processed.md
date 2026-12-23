@@ -1106,3 +1106,4 @@
 | Taşcı et al. (2026) | 43155831 | 3 | 2026-12-20 | pending_505287ba, pending_3f8695a1, pending_86d2ae2d |
 | Chen W, Zhang Y, Yang S et al. (2026) — Front Med (Lausanne) | 43156467 | 4 | 2026-12-20 | 3fc6d2f5, 2468ffa9, 2ca5fec5, c8f2aba6 |
 | Goldstein A, Fresno Cañada C, Gispets J et al. (2026) Transl Vis Sci Technol | 43210245 | 9 | 2026-12-20 | pending_7e4ac563, pending_13590595, pending_9de40553, pending_3cd8f938, pending_0f72993f, pending_fc6691a4, pending_03ab2989, pending_e1725bc0, pending_de63f955 |
+| Djokic et al. (2026) Cureus | 43129827 | 3 | 2026-12-23 | pending_de9a57af, pending_c38f1ecf, pending_0a663406 |
