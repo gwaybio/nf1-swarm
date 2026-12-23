@@ -1330,3 +1330,4 @@
 | Zhao Y, Cao JY, Li Y et al. (2026) — Front Oncol | 42022323 | 3 | 2026-12-23 | ec3595da, 2a18b0d2, 9d813573 |
 | Zahiri H, Ghanam A, Benhachem M et al. (2026) — Cureus | 42017071 | 2 | 2026-12-23 | 72251071, 0fe7939c |
 | Lyons et al. (2026) Pain Ther | 41999556 | 8 | 2026-12-23 | a8732561, ac0072c9, 7bd66ae6, 3fe40b4d, 662e6f34, 7d906352, 63a75b91, a27d5bc4 |
+| Yang et al. (2026) Neurol Ther | 41998351 | 12 | 2026-12-23 | pending_4ba8fb05, pending_1e8e21ef, pending_c924c087, pending_ff69ced2, pending_3fae6604, pending_dea38261, pending_4c69023d, pending_4582d328, pending_f40fd656, pending_85b9c21f, pending_c909112e, pending_50634310 |
