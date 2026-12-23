@@ -1240,3 +1240,4 @@
 | Hagan et al. (2026) | 42475741 | 4 | 2026-12-23 | pending_f7304f0f, pending_cff97a90, pending_0bbceb04, pending_360a69cc |
 | Nobeyama Y et al. (2026) — Front Immunol | 42454064 | 11 | 2026-12-23 | eca75290, efb3f17d, ad78ef66, 5796212a, 5f6ea841, e68bf88e, 0ce17c2c, c385dec7, 4bafaa69, 0e0f06f0, 33680ea6 |
 | Chalupczak et al. (2026) — Skin Appendage Disord | 42454219 | 5 | 2026-12-23 | fde8b6af, ff5049eb, eddf9698, 5012641b, aff6cdca |
+| Wang et al. (2026) | 42457331 | 5 | 2026-12-23 | pending_a30db408, pending_a0c1311f, pending_6af16fe1, pending_f4578f38, pending_3717e308 |
