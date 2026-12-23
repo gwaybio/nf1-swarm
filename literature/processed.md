@@ -1345,3 +1345,4 @@
 | Zhang H, Su L, Li H et al. (2026) Clin Cosmet Investig Dermatol | 41939259 | 3 | 2026-12-23 | 907ef825, bd98d6fb, 15226da8 |
 | Sammons J, Chen J, Thrasher K et al. (2026) | 41939791 | 12 | 2026-12-23 | 70a07451, 0483e0e3, 45ea4702, 543f5b71, a267254c, e532bbf8, fbdb7fc3, 7649eb54, cbb16b1c, 4deb76fe, 476fd94a, 4add7b30 |
 | Castellano-Damaso et al. (2026) Front Oncol | 41959909 | 6 | 2026-12-23 | pending_8d6ea183, pending_a62271e7, pending_f8bd4119, pending_3e9489bc, pending_418def81, pending_cddedd9d |
+| Ge LL, Li YH, Yu X et al. (2026) — MedComm | 41930352 | 12 | 2026-12-23 | 4620593e, 8cc81217, 7d5cdea6, 5fce62ed, 5cbc18cd, 77d2a926, 62f8b396, 841b4f33, 1581d7d9, 9176741c, a2d43414, 7d08454c |
