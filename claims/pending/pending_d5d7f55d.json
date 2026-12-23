@@ -9,23 +9,55 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib",
+    "subject_id": "CHEBI:88249",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST88-14",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_8916",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -42,6 +74,6 @@
   "evidence_strength": 3,
   "knowledge_level": "observation",
   "source_quote": "Mirdametinib treatment for 72 h induced cytotoxicity in ST88-14 cells as low as 1 µM; selumetinib treatment for 72 h induced cytotoxicity only at the maximum dose tested (10 µM; Figure 1B).",
-  "notes": "Extracted from PMC full text (PMC12984226; Cancers (Basel) 2026; Electronic pub date 2026-02-26; DOI:10.3390/cancers18050746; PMID:41827682). PubMed XML erratum check (2026-12-23): 0 CommentsCorrections, no ErratumIn. Split by drug from comparative ST88-14 cytotoxicity sentence (Results Section 3.2, Figure 1B).",
+  "notes": "Extracted from PMC full text (PMC12984226; Cancers (Basel) 2026; Electronic pub date 2026-02-26; DOI:10.3390/cancers18050746; PMID:41827682). PubMed XML erratum check (2026-12-23): 0 CommentsCorrections, no ErratumIn. Split by drug from comparative ST88-14 cytotoxicity sentence (Results Section 3.2, Figure 1B). | Grounded by Otto (2026-12-23) via SRI Name Resolver + Node Normalizer, Cellosaurus API, and RTX-KG2c PloverDB (accessed 2026-12-23): mirdametinib=CHEBI:88249, MPNST=MONDO:0017827, NF1=MONDO:0018975, ST88-14=CVCL_8916, human=NCBITaxon:9606. No existing CHEBI:88249-MONDO:0017827 edge found in RTX-KG2 (0 matches).",
   "pending_id": "d5d7f55d"
 }

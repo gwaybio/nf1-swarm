@@ -9,7 +9,43 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,12 +56,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST88-14",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_8916",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -34,7 +75,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "Western blotting",
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "variant": null,
   "claim_text": "In human NF1-associated MPNST ST88-14 cells, sub-cytotoxic concentrations of mirdametinib (0.1 uM) and selumetinib (1 uM) inhibit ERK1/2 phosphorylation at 30 min but fail to sustain pERK inhibition at 24 h and do not induce cell death.",
   "claim_type": "drug_response",
@@ -42,6 +83,6 @@
   "evidence_strength": 3,
   "knowledge_level": "observation",
   "source_quote": "Doses of mirdametinib (0.1 µM) and selumetinib (0.1 and 1 µM) that failed to promote ST88-14 cell death failed to inhibit pERK at 24 h of treatment. Some ineffective doses of mirdametinib (0.1 µM) and selumetinib (1 µM) inhibited pERK at 30 min but not at 24 h of treatment.",
-  "notes": "Extracted from PMC full text (PMC12984226; Cancers (Basel) 2026; Electronic pub date 2026-02-26; DOI:10.3390/cancers18050746; PMID:41827682). PubMed XML erratum check (2026-12-23): 0 CommentsCorrections, no ErratumIn. Demonstrates that transient 30-min MEK/ERK inhibition without sustained 24-h pERK suppression is insufficient for ST88-14 cell death (Results Section 3.2, Figure 3D).",
+  "notes": "Extracted from PMC full text (PMC12984226; Cancers (Basel) 2026; Electronic pub date 2026-02-26; DOI:10.3390/cancers18050746; PMID:41827682). PubMed XML erratum check (2026-12-23): 0 CommentsCorrections, no ErratumIn. Demonstrates that transient 30-min MEK/ERK inhibition without sustained 24-h pERK suppression is insufficient for ST88-14 cell death (Results Section 3.2, Figure 3D). | Grounded by Otto (2026-12-23) via SRI Name Resolver + Node Normalizer, Cellosaurus API, and EBI OLS4 OBI (accessed 2026-12-23): mirdametinib=CHEBI:88249, selumetinib=CHEBI:90227, ERK1/MAPK3=UniProtKB:P27361 (normalizes to NCBIGene:5595), ERK2/MAPK1=UniProtKB:P28482 (normalizes to NCBIGene:5594), MPNST=MONDO:0017827, NF1=MONDO:0018975, ST88-14=CVCL_8916, Western blotting=OBI:0000854, human=NCBITaxon:9606. Claim-only (semantic_triple=null): multi-drug transient vs failed sustained pERK inhibition kinetics observation.",
   "pending_id": "46a17709"
 }
