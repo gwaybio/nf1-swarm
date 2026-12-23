@@ -1375,3 +1375,4 @@
 | Kohanbash G, Ryall S, Gary SE et al. (2026) J Neurooncol — PTPN11-related Noonan syndrome CNS tumors (non-NF1 RASopathies; out of scope, 0 NF1 claims) | 41784910 | 0 | 2026-12-23 | 0 claims |
 | Katz et al. (2026) J Pediatr | 41780670 | 6 | 2026-12-23 | bbaf0bca, 3054208c, 2cb6b462, 71381797, bb31bc71, 590243ed |
 | Raza et al. (2026) Clin Case Rep | 41782950 | 3 | 2026-12-23 | 85fd3bb7, d6a1e4ee, 55e36a79 |
+| Olivares Peña et al. (2026) Surg Neurol Int | 41783196 | 2 | 2026-12-23 | pending_14e75b87, pending_a47d935d |
