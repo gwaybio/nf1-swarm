@@ -1163,3 +1163,4 @@
 | Miachin K, Morgan MA, Wang G et al. (2026) — Mol Cell Proteomics | 42759702 | 13 | 2026-12-23 | c9e681d1, 3523787d, ddfa25d2, aff0e4a5, 38a19d69, 89ddd679, 0994fc3e, 3b968296, ed248d31, 2815e95f, 777d99d3, 6f13acde, 1124672f |
 | Rednam SP et al. (2026) — Neurooncol Pract | 42750885 | 10 | 2026-12-23 | ba9e547d, baf07658, 6a21e3d6, e475c02f, f1179269, 647702c9, e42a231b, 04f65914, 7ae82e27, ef5addd8 |
 | Abera et al. (2026) — Radiol Case Rep | 42750758 | 4 | 2026-12-23 | a24a122c, 37e77012, 1a04bf63, 29f8673a |
+| Khorram & Hayatimotlagh (2026) — Radiol Case Rep — Suspected NF1 in monozygotic twins with submucosal cleft palate | 42750679 | 6 | 2026-12-23 | pending_bae98c3b, pending_72e02e1e, pending_d21dfb32, pending_8dd57098, pending_71fe7223, pending_13522ac5 |
