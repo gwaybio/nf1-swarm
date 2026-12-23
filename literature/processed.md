@@ -1341,3 +1341,4 @@
 | Jiang et al. (2026) Front Surg | 41971055 | 5 | 2026-12-23 | b37ab715, a9052d62, 3ea6026a, 773cd7f4, 1e876f14 |
 | Pedun B, Pitua I, Bongomin F et al. (2026) Clin Case Rep — diffuse extra-cranial schwannomatosis without NF1/NF2 features case report; out of scope, 0 NF1 claims | 41970298 | 0 | 2026-12-23 | 0 claims |
 | Pinto C, Santos AP, Faia J et al. (2026) — Cureus | 41943761 | 2 | 2026-12-23 | a4e38629, cb3d1151 |
+| Luna et al. (2026) — Oral Dis | 41940749 | 8 | 2026-12-23 | pending_3a525282, pending_07d7e022, pending_e117f639, pending_a3e7a796, pending_8d49835f, pending_10453097, pending_c1cc5c15, pending_e5a6909d |
