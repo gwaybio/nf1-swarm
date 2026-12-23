@@ -1115,3 +1115,4 @@
 | Jurca et al. (2026) — Molecular Diagnostic Yield of NGS and MLPA/FISH in NF1 | 43088929 | 8 | 2026-12-23 | f1476f50, b6daf579, add6cf0d, 139b1ef7, 50b3a04f, 1de0ec44, b4ca600b, 06472937 |
 | Saad et al. (2026) J Med Case Rep | 43086969 | 5 | 2026-12-23 | ca33282f, 9392546e, fa8db917, 5578f3f3, 64afec7e |
 | Galvin et al. (2026) Curr Oncol — Combined MEK and HDAC inhibition in H3K27-altered DMG | 43082458 | 5 | 2026-12-23 | 87535b34, 176d13c6, a0b33163, e9364bb1, 234e00cb |
+| Santangelo et al. (2026) — Neurooncol Adv | 43075501 | 6 | 2026-12-23 | 0b6e149b, 157d451f, d3203e01, 28459115, d646c035, a3bf2315 |
