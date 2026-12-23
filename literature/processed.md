@@ -1336,3 +1336,4 @@
 | Zong X, Liu D, Wu X et al. (2026) — Neuropsychology | 41989438 | 8 | 2026-12-23 | pending_1c06fb09, pending_31769290, pending_3a8c8a82, pending_3dde370b, pending_79c3b05f, pending_7c8f51aa, pending_ab7cb461, pending_c0947171 |
 | Pytlos et al. (2026) Diagnostics (Basel) 16(7):1047 | 41975758 | 4 | 2026-12-23 | 84969005, e2e94bf2, bacf6c07, c9741366 |
 | Tsurkalenko et al. (2026) AME Case Rep | 41971934 | 3 | 2026-12-23 | pending_71574215, pending_a0fbd1fa, pending_172fae96 |
+| Yin et al. (2026) — Front Oncol — Thoracic NF1 malignant triton tumor case report and scRNA-seq | 41971419 | 8 | 2026-12-23 | cbf74006, d594647f, e3c43418, 779e8f60, 5845e8d4, a8f3881f, 0bea64b7, 0b2a6e87 |
