@@ -1210,3 +1210,4 @@
 | Probal MSI et al. (2026) Int J Surg Case Rep | 42578230 | 3 | 2026-12-23 | 8c1d004b, 16f30088, 5756a111 |
 | Patel D, Gandhi SH, Patel R (2026) — Cureus | 42571340 | 3 | 2026-12-23 | de3934ab, 90c2a34b, 6899446f |
 | Zhou B, Liu B, Lan T (2026) — Front Surg | 42568690 | 4 | 2026-12-23 | pending_3fda409f, pending_1498de11, pending_4927c37a, pending_5bad73d0 |
+| DiFrischia et al. (2026) J Am Acad Dermatol | 42567206 | 3 | 2026-12-23 | 352bdd13, 1c271464, 0c068692 |
