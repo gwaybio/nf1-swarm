@@ -8,7 +8,28 @@
   "source_date": "2026-07-11",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +56,9 @@
   "knowledge_level": "observation",
   "source_quote": "She was treated with cryoablation of the local recurrence as well as the combination oral selumetinib and sirolimus (off-label) for approximately three months without evidence of radiographic response.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "assay": "radiographic imaging",
-  "notes": "Case 2 (germline NF1 17q11.2 microdeletion); single-patient clinical observation."
+  "notes": "Case 2 (germline NF1 17q11.2 microdeletion); single-patient clinical observation. | Grounded by Otto (2026-12-23): claim-only (semantic_triple null, DESIGN.md A7) — single-patient combination therapy (selumetinib + sirolimus) radiographic response observation; a single-drug triple would misattribute combination therapy. Entities: CHEBI:90227 (Selumetinib), CHEBI:9168 (Sirolimus), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: NCBITaxon:9606 (Homo sapiens), UBERON:0001021 (nerve / peripheral nerve). RTX-KG2c PloverDB checked 2026-12-23: 0 direct edges for CHEBI:90227 -> MONDO:0017827 and CHEBI:9168 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), EBI OLS4 (MONDO, UBERON, ECO; accessed 2026-12-23), NCBI Taxonomy, RTX-KG2c PloverDB."
 }
