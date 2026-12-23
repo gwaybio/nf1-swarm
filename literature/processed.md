@@ -1285,3 +1285,4 @@
 | Liu et al. (2026) J Int Neuropsychol Soc | 42265946 | 11 | 2026-12-23 | 522544ff, 174b5891, c891d51f, 960fca77, 14d4f552, d668e264, 41f4d799, 8ab0a368, 70bbd917, c621786e, cfaf9fa1 |
 | Ilumbulumbu et al. (2026) Int Med Case Rep J | 42261403 | 2 | 2026-12-23 | pending_348066fa, pending_5f658124 |
 | Pandey AA, Roy RM, Lamghare P et al. (2026) — Ann Afr Med | 42262336 | 2 | 2026-12-23 | pending_f980df11, pending_ed8c9f8c |
+| Garg et al. (2026) | 42261366 | 2 | 2026-12-23 | d078e783, 6c32917a |
