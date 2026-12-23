@@ -1170,3 +1170,4 @@
 | Matos M et al. (2026) JPRAS Open | 42733612 | 4 | 2026-12-23 | 8aeee046, 92f78dd9, dc306885, c345be6b |
 | Venter T, Rogers AD, Mende K et al. (2026) — Plast Surg (Oakv) | 42733410 | 5 | 2026-12-23 | 9b3f173b, 22afd854, 79274b4f, 687e684d, 5173fd87 |
 | Firouzfar et al. (2026) Ann Med Surg (Lond) | 42725160 | 3 | 2026-12-23 | 1c754f8a, dc0fe6f8, ae36e0f9 |
+| Yamazaki H, Kanazawa S, Ozawa K et al. (2026) — Surg Case Rep | 42719199 | 3 | 2026-12-23 | pending_d98f0e81, pending_56c6a670, pending_85244e81 |
