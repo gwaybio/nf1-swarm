@@ -1221,3 +1221,4 @@
 | Futagami et al. (2026) J Surg Case Rep | 42541031 | 1 | 2026-12-23 | de4f1cdc |
 | Gross AM et al. (2026) — Neurooncol Adv | 42540436 | 6 | 2026-12-23 | e8bf0be3, 914fddf4, 29a638eb, c3051bbd, d86f59b7, d9a31339 |
 | Wang F, Cao W, Lu J et al. (2026) — Front Immunol | 42539570 | 8 | 2026-12-23 | pending_90b5cea6, pending_8f82d567, pending_a00fbdbd, pending_3b3ec8f0, pending_4cc378f7, pending_f690c2a6, pending_9d65380b, pending_01a11d59 |
+| Kolkiran A et al. (2026) Mol Syndromol | 42535214 | 2 | 2026-12-23 | pending_0475c734, pending_75b86863 |
