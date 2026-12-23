@@ -1195,3 +1195,4 @@
 | Kumar et al. (2026) — Cureus — Giant facial PNF difficult airway management | 42626624 | 2 | 2026-12-23 | 12c9e754, 5404aa5f |
 | Chetcuti R, Galea B (2026) — Cureus | 42626217 | 3 | 2026-12-23 | 368ab0d7, 2f6d6c78, 9bf6f8fc |
 | Doss et al. (2026) Adv Radiat Oncol | 42620410 | 7 | 2026-12-23 | 5ac1c239, 7b473fb6, caa691d5, b528b309, 4c6cbefa, 91be3c4a, ef17072e |
+| Steele C, Weaver R, Tomchik SM (2026) bioRxiv | 42619889 | 4 | 2026-12-23 | 70784c6f, 7c281650, 27a40e21, 104b628c |
