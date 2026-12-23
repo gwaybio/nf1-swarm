@@ -1283,3 +1283,4 @@
 | Kolkiran et al. (2026) Mol Syndromol | 42292757 | 3 | 2026-12-23 | 92689d19, d16a5469, f7e1db69 |
 | Karam et al. (2026) Eur J Case Rep Intern Med | 42266391 | 5 | 2026-12-23 | 401a9af5, 12c94715, f2434f67, 864a6efb, a1da05d5 |
 | Liu et al. (2026) J Int Neuropsychol Soc | 42265946 | 11 | 2026-12-23 | 522544ff, 174b5891, c891d51f, 960fca77, 14d4f552, d668e264, 41f4d799, 8ab0a368, 70bbd917, c621786e, cfaf9fa1 |
+| Ilumbulumbu et al. (2026) Int Med Case Rep J | 42261403 | 2 | 2026-12-23 | pending_348066fa, pending_5f658124 |
