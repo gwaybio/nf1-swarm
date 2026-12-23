@@ -3,7 +3,7 @@
   "pending_id": "a612518f",
   "resurrected_from": null,
   "claim_text": "Among adults with NF1-associated plexiform neurofibromas in a prospective cancer center cohort, 8 patients received MEK inhibitor therapy, with treatment discontinuation driven by intolerable side effects.",
-  "claim_type": "drug_response",
+  "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_pmid": "PMID:42026676",
@@ -12,8 +12,24 @@
   "source_year": 2026,
   "source_date": "2026-04-23",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-center adult NF1 cohort (n=100; 44 with plexiform neurofibromas, 8 treated with a MEK inhibitor); 1 additional patient received a MEK inhibitor for a progressive symptomatic optic pathway glioma.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-center adult NF1 cohort (n=100; 44 with plexiform neurofibromas, 8 treated with a MEK inhibitor); 1 additional patient received a MEK inhibitor for a progressive symptomatic optic pathway glioma. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — generic drug class 'MEK inhibitor' has no single canonical Drug CURIE per nf1-ground-claims, and summary tolerability/discontinuation observation has no single Biolink predicate; mechanical fix: changed claim_type drug_response -> clinical_outcome because no single Drug CURIE exists for the generic class, mirroring C0203). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma). organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2 check (2026-12-23): no generic MEK inhibitor class edge; 0 matches returned for MONDO:0018975|MONDO:0003304 and MONDO:0018975|HP:0009732. Sources: SRI Name Resolver & SRI Node Normalizer (checked 2026-12-23; Biolink/MONDO/HPO/NCBI Taxonomy).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,9 +42,15 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "organism": "human"
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606"
 }
