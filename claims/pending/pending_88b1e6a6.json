@@ -13,12 +13,30 @@
   "source_year": 2025,
   "source_date": "2025-12-04",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient clinical case report (Image in medicine, n=1, 36-year-old male) with progressive cutaneous neurofibromas over 7 years (identified as neurofibromas in the figure legend). Note internal text inconsistency: the report earlier states no known family history of cancer or neurological conditions yet later cites family history and unspecified ocular signs in the diagnosis; no molecular NF1 testing was reported.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0200036",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient clinical case report (Image in medicine, n=1, 36-year-old male) with progressive cutaneous neurofibromas over 7 years (identified as neurofibromas in the figure legend). Note internal text inconsistency: the report earlier states no known family history of cancer or neurological conditions yet later cites family history and unspecified ocular signs in the diagnosis; no molecular NF1 testing was reported. | Grounding (Otto, 2026-12-23): MONDO:0018975 (neurofibromatosis type 1) and HP:0200036 (Skin nodule) verified via SRI Name Resolver + Node Normalizer (nf1_core_cache / sri_name_resolver); context IDs NCBITaxon:9606 (Homo sapiens) and UBERON:0002097 (skin of body) verified via EBI OLS4 / identifier_lookups.py; assay_id left null (no exact OBI term for clinical examination). RTX-KG2 check for MONDO:0018975|HP:0200036 (and MONDO:0018975|HP:0001067): 0 existing edges. Grounded object to HP:0200036 (Skin nodule) to match the literal claim_text/source_quote description of cutaneous soft dome-shaped nodules.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Skin nodule",
+    "object_id": "HP:0200036",
+    "result_polarity": "positive"
+  },
   "source_quote": "On clinical examination, multiple soft, dome-shaped nodules ranging from 0.5 to 4 cm in size were seen scattered across the anterior chest and upper back. There were no signs of secondary infection, ulceration, or malignancy. Based on the characteristic skin findings, ocular signs, family history, and clinical criteria, a diagnosis of neurofibromatosis type 1 (NF1) was made.",
   "bel_notation": null,
   "curation_history": [
@@ -26,18 +44,23 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "skin",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
