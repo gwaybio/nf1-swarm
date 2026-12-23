@@ -1338,3 +1338,4 @@
 | Tsurkalenko et al. (2026) AME Case Rep | 41971934 | 3 | 2026-12-23 | pending_71574215, pending_a0fbd1fa, pending_172fae96 |
 | Yin et al. (2026) — Front Oncol — Thoracic NF1 malignant triton tumor case report and scRNA-seq | 41971419 | 8 | 2026-12-23 | cbf74006, d594647f, e3c43418, 779e8f60, 5845e8d4, a8f3881f, 0bea64b7, 0b2a6e87 |
 | Mousa AH, Hafiz B, Turkistani A et al. (2026) — J Neurosurg Case Lessons | 41974064 | 6 | 2026-12-23 | pending_a33b51e6, pending_f90e3123, pending_be7d8799, pending_4e1b9a37, pending_50ede233, pending_083d2354 |
+| Jiang et al. (2026) Front Surg | 41971055 | 5 | 2026-12-23 | b37ab715, a9052d62, 3ea6026a, 773cd7f4, 1e876f14 |
