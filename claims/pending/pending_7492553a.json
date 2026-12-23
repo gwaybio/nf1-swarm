@@ -8,7 +8,23 @@
   "source_date": "2026-08-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50131",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +50,12 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "S462-TY",
+  "cell_line_id": "CVCL_JK02",
   "genotype": "NOD-Rag1null IL2rgnull (NRG)",
   "assay": "immunohistochemistry (F4/80)",
+  "assay_id": "OBI:0001986",
   "source_quote": "While total immune cell infiltration was unchanged, we did observe a decrease in F4/80, a macrophage marker, in decitabine‐treated tumors.",
-  "notes": "Azacitidine-treated tumors showed no significant difference in immune cell infiltration compared to vehicle controls (Figure S4)."
+  "notes": "Azacitidine-treated tumors showed no significant difference in immune cell infiltration compared to vehicle controls (Figure S4). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — tumor microenvironment macrophage infiltration readout; no Biolink predicate in edge_constraints.yaml fits cellular infiltration changes). Entities: CHEBI:50131 (Decitabine), MONDO:0017827 (malignant peripheral nerve sheath tumor), CVCL_JK02 (S462.TY). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_JK02 (S462.TY), assay_id=OBI:0001986 (immunohistochemistry). Sources: SRI Name Resolver / Node Normalizer (via batch_ground_lookup.py 2026-12-23); NCBI Taxonomy / Cellosaurus / EBI OLS4 (via identifier_lookups.py 2026-12-23)."
 }

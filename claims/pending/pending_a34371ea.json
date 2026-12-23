@@ -8,17 +8,39 @@
   "source_date": "2026-08-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:2038",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Azacitidine",
+    "subject_id": "CHEBI:2038",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +51,10 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "MPNST cell",
   "assay": "alamarBlue cell viability assay and Annexin V/Caspase-3/7 flow cytometry",
+  "assay_id": "OBI:0003583",
   "source_quote": "On the other hand, azacitidine effectively kills MPNSTs in cell lines with an average IC50 of 12.5 μM (Figure 2A,B). Consistent with this, only azacitidine induced apoptosis in MPNST cell lines (Figure S3).",
-  "notes": "96 h continuous drug incubation in 12-point dose-response format; apoptosis measured by Annexin V and Caspase-3/7 flow cytometry (Figure 2A,B; Figure S3)."
+  "notes": "96 h continuous drug incubation in 12-point dose-response format; apoptosis measured by Annexin V and Caspase-3/7 flow cytometry (Figure 2A,B; Figure S3). | Grounded by Otto on 2026-12-23 (CHEBI:2038 BENEFICIAL_IN_MODELS_OF MONDO:0017827). Entities: CHEBI:2038 (Azacitidine), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003583 (cell viability assay). RTX-KG2c check: 0 direct edges for CHEBI:2038 -> MONDO:0017827. Sources: SRI Name Resolver / Node Normalizer & RTX-KG2c (via batch_ground_lookup.py 2026-12-23); NCBI Taxonomy / EBI OLS4 (via identifier_lookups.py 2026-12-23)."
 }

@@ -8,7 +8,28 @@
   "source_date": "2026-08-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8726",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UMLS:C3494414",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +55,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "immortalized human Schwann cell",
+  "cell_type_id": "CL:0002573",
   "construct": "NF1-deficient iHSCs with SUZ12 or EED CRISPR knockout",
   "assay": "Oxford Nanopore genome skimming",
   "source_quote": "Though genome skimming is not sufficient to investigate locus‐specific changes, we determined average methylation levels in the iHSCs at all transcription start sites (TSS), CpG islands (CGIs), Alu elements, LINE1 elements, and human endogenous retroviruses (hERVs) (Figure S2). We identified no significant changes in DNA methylation in any of these sites between PRC2‐proficient (two cell lines) and PRC2‐deficient (four cell lines) samples.",
-  "notes": "Authors note genome skimming assesses average methylation across features and does not exclude locus-specific changes (Figure S2)."
+  "notes": "Authors note genome skimming assesses average methylation across features and does not exclude locus-specific changes (Figure S2). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — null statistical finding on feature-level DNA methylation across TSS, CGIs, Alu, LINE1, and hERVs). Entities: NCBIGene:4763 (NF1), NCBIGene:23512 (SUZ12), NCBIGene:8726 (EED), UMLS:C3494414 (Polycomb Repressive Complex 2). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002573 (Schwann cell). Sources: SRI Name Resolver / Node Normalizer (via batch_ground_lookup.py 2026-12-23); NCBI Taxonomy / EBI OLS4 (via identifier_lookups.py 2026-12-23)."
 }
