@@ -1258,3 +1258,4 @@
 | Ghaderian Jahromi M, Safari F, Nabavi A et al. (2026) — J Med Case Rep | 42401964 | 2 | 2026-12-23 | 27b6caf6, f43afb45 |
 | Jones PA et al. (2026) NPJ Precis Oncol | 42401714 | 8 | 2026-12-23 | 990b2479, 1b867027, 88fc9d23, 0bc59da9, c68c9712, 74a953e8, 5367eba2, 63a79063 |
 | Zhang X, Sui W, Zheng H et al. (2026) Front Pharmacol | 42394972 | 8 | 2026-12-23 | f95e80c7, 8f249b5e, 359b4b33, 101c3cd4, c6db0343, 962059fb, c97f7c01, 274688f3 |
+| Aggerholm-Pedersen et al. (2026) | 42397226 | 14 | 2026-12-23 | pending_dbc6000e, pending_17978b50, pending_4d6ed040, pending_73dde397, pending_eaf91ab1, pending_98a763ea, pending_b2f44864, pending_84f9accb, pending_c7d64001, pending_118a5cf9, pending_76bd4dbf, pending_e38720dd, pending_5c85d6d4, pending_51e79778 |
