@@ -1188,3 +1188,4 @@
 | Nishida Y, Kitajima A, Ishii T (2026) Neurooncol Adv — published erratum to PMID:41847168 (duplicate supplementary zip removed); 0 independent NF1 claims | 42662686 | 0 | 2026-12-23 | 0 claims |
 | Alcausin MMLB, Avila CMS, Maceda EBG et al. (2026) — Acta Med Philipp | 42661894 | 8 | 2026-12-23 | 24573348, c491cc9f, c8335deb, 3c8be6fa, 0d57c5a5, 2f5484eb, 71800e57, 66ed0ad3 |
 | Zhao Y, Ren Q, Wan P (2026) Front Neurosci | 42638681 | 4 | 2026-12-23 | pending_2b4508d3, pending_839e80b1, pending_97a70270, pending_4de5cb22 |
+| Su et al. (2026) Front Neurosci | 42656761 | 5 | 2026-12-23 | 18a83867, bc0094e7, 9a4e2109, f26b3dee, 6809bf3e |
