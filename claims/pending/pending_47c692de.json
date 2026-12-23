@@ -14,9 +14,36 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "CCK-8 assays revealed that FTY720 suppressed cell growth in iPNSC (05.5) but not in iNHSC (2λ). The combination of FTY720 and MEKi slowed the growth of iNHSC (2λ), and significantly suppressed iPNSC (05.5) growth (Fig. 4A, B).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "fingolimod",
+    "subject_id": "CHEBI:63115",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63115",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI71",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,11 +54,20 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text read from PMC13366792 (PMID:42116118). Results section 4, Fig. 4A-B (triplicate, >=3 independent repetitions; two-way ANOVA p < 0.05; Methods: 5 uM FTY720, 8 uM selumetinib).",
+  "notes": "Full text read from PMC13366792 (PMID:42116118). Results section 4, Fig. 4A-B (triplicate, >=3 independent repetitions; two-way ANOVA p < 0.05; Methods: 5 uM FTY720, 8 uM selumetinib). Grounded 2026-12-23 via SRI Name Resolver + SRI Node Normalizer, Cellosaurus, CL, UBERON, MGI, and OBI (edge_constraints v2.2); RTX-KG2 check: 0 matching edges. Triple: CHEBI:63115 (fingolimod/FTY720) BENEFICIAL_IN_MODELS_OF MONDO:0003304 (plexiform neurofibroma); selumetinib (CHEBI:90227) combination and iPNSC 05.5 (CVCL_UI71) in related_nodes.",
   "organism": "human",
   "cell_line": "iPNSC 05.5",
   "cell_type": "Schwann cell",
-  "assay": "CCK-8 cell growth assay"
+  "assay": "CCK-8 cell growth assay",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_UI71",
+  "cell_type_id": "CL:0002573",
+  "assay_id": "OBI:0000891"
 }
