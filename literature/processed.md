@@ -1246,3 +1246,4 @@
 | Umamoto K, Uchihara M, Tanase-Nakao K et al. (2026) — JCEM Case Rep | 42453302 | 3 | 2026-12-23 | c88ed74d, b89b9475, 18f87288 |
 | Zhu F, Zhao X, Ouyang Z et al. (2026) Front Oncol — sporadic NF1-negative intramedullary MPNST case report; out of scope, 0 NF1 claims | 42444832 | 0 | 2026-12-23 | 0 claims |
 | Zeal JL, Woodcock MG, Chen KY et al. (2026) — Front Oncol | 42444827 | 5 | 2026-12-23 | 98d00470, 6e197778, 07599c5a, fbd24fe9, 9f4666a0 |
+| Mendiratta V et al. (2026) | 42441148 | 8 | 2026-12-23 | 60ccecca, 10a9f73a, 11c610e8, 07a25864, 4eb3f3a5, ac80cf02, e9202449, b468ef96 |
