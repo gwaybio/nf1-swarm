@@ -1177,3 +1177,4 @@
 | Oki S, Ishi Y, Yamaguchi S et al. (2026) — Neurooncol Adv | 42713391 | 15 | 2026-12-23 | b1d54871, 3c5cd723, b4fc5b15, 1311760f, dea74bb6, 6f2764bf, d89c87e7, b756833b, a133b165, 3e06eaf3, 303c35f0, 474f82c0, bd6647d3, 39c4ba11, 63a45f14 |
 | Bibiloni-Lugo JP, Luigi-Martínez HE, Salem-Hernández J et al. (2026) J Orthop Case Rep — non-NF1 anterolateral tibial bowing case report; out of scope, 0 NF1 claims | 42713146 | 0 | 2026-12-23 | 0 claims |
 | Preza Estrada AP, Prado Rico SC, Palacios Alvarez D et al. (2026) — Cureus | 42699825 | 3 | 2026-12-23 | e0c2bd88, 73fc4f3c, cadd0a73 |
+| McGhee-Deakin et al. (2026) — eNeuro | 42711118 | 5 | 2026-12-23 | pending_2960a1e9, pending_26526fbc, pending_bcbb2ede, pending_ddbdd45a, pending_1d30b123 |
