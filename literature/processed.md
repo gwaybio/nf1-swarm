@@ -1334,3 +1334,4 @@
 | Mousavi et al. (2026) Int Med Case Rep J | 42006548 | 5 | 2026-12-23 | pending_24ea89c7, pending_f9f41cf7, pending_5d3207d8, pending_acc68922, pending_04c3f061 |
 | Shokri Varniab et al. (2026) — Curr Probl Diagn Radiol | 41991447 | 8 | 2026-12-23 | 19873e59, 33072bf4, 6ff04d92, 23123be8, 7a79ac75, 93965ae6, 28e42bb0, a5b642e9 |
 | Zong X, Liu D, Wu X et al. (2026) — Neuropsychology | 41989438 | 8 | 2026-12-23 | pending_1c06fb09, pending_31769290, pending_3a8c8a82, pending_3dde370b, pending_79c3b05f, pending_7c8f51aa, pending_ab7cb461, pending_c0947171 |
+| Pytlos et al. (2026) Diagnostics (Basel) 16(7):1047 | 41975758 | 4 | 2026-12-23 | 84969005, e2e94bf2, bacf6c07, c9741366 |
