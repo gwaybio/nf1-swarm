@@ -1321,3 +1321,4 @@
 | Li S, Hao W, Xue Y et al. (2026) | 42055814 | 3 | 2026-12-23 | 920f2a9e, 841939b6, fd32b806 |
 | Liu D, Zong X, Payne JM et al. (2026) Eur Child Adolesc Psychiatry | 42053808 | 10 | 2026-12-23 | pending_a6f24c61, pending_e5d4e085, pending_708d0544, pending_8e209d36, pending_2d986fd1, pending_3e42d4dc, pending_8353bf0f, pending_b4449dd2, pending_457bcd09, pending_0c402e3b |
 | Faria et al. (2026) Endocrinol Diabetes Metab Case Rep | 42055466 | 3 | 2026-12-23 | 46d9e57c, 46668c4d, 05ed77de |
+| Styczyńska J et al. (2026) — In Vivo | 42049404 | 5 | 2026-12-23 | 291930d2, 062efa3a, 0598282d, e5a40e25, c481306d |
