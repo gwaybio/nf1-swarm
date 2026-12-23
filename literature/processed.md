@@ -1360,3 +1360,4 @@
 | Rebrova et al. (2026) Probl Endokrinol | 41834598 | 6 | 2026-12-23 | f0f633d8, 36e5e0b9, 02534682, 91a844ed, 135fa485, 31faccb3 |
 | Sferopoulos NK (2025) Eplasty | 41822393 | 1 | 2026-12-23 | pending_14c9402f |
 | Cheng et al. (2026) — JAAD Case Rep | 41808682 | 3 | 2026-12-23 | 9a568538, 3316cd3f, 12c6a92d |
+| Hass EW et al. (2026) Cancers (Basel) | 41827682 | 13 | 2026-12-23 | 834604b2, 8406a0e7, b8f891f1, ec4f6f37, 195e4056, d5d7f55d, 888cb0cd, cc7ce8a2, 46a17709, fb73b8c7, 769cd673, c502725d, 1dd66049 |
