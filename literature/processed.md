@@ -1167,3 +1167,4 @@
 | Patricia et al. (2026) — Front Pediatr | 42746057 | 6 | 2026-12-23 | 28165fc2, 80187970, 66d7164b, ad2aefc7, 7255831e, 46942047 |
 | Wu D, Zhou H, Yang X et al. (2026) — J Neurosurg Case Lessons | 42735443 | 2 | 2026-12-23 | 4234fe25, d71c9baf |
 | Su J, Wang Y, Feng S et al. (2026) Urol Case Rep — Isolated scrotal plexiform neurofibroma | 42729883 | 4 | 2026-12-23 | b7c007e8, da69b13a, 7de63710, 96987e50 |
+| Matos M et al. (2026) JPRAS Open | 42733612 | 4 | 2026-12-23 | 8aeee046, 92f78dd9, dc306885, c345be6b |
