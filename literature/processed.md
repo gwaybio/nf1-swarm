@@ -1199,3 +1199,4 @@
 | Womack et al. (2026) Ann Intern Med Clin Cases | 42614189 | 4 | 2026-12-23 | 658e38c9, 82a9419c, ed3fb03e, e7a59910 |
 | Aaron R et al. (2026) Ann Indian Acad Neurol | 42616921 | 10 | 2026-12-23 | pending_1d6e3e38, pending_a975d3c0, pending_9854915e, pending_4c734e5d, pending_d7a77bc9, pending_37341169, pending_9e8f71af, pending_fef4e9f9, pending_4b59ae65, pending_7775f4c7 |
 | Frontiers Production Office (2026) Front Med (Lausanne) — published erratum to PMID:42614571 (wrong manuscript version replaced; queued as issue #3101); 0 independent NF1 claims | 42602924 | 0 | 2026-12-23 | 0 claims |
+| Libit et al. (2026) | 42594404 | 3 | 2026-12-23 | 17b10254, cd3d7593, 61d4b9d0 |
