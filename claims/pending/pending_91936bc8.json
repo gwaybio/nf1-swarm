@@ -7,7 +7,33 @@
   "source_year": 2026,
   "source_date": "2026-05-13",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04439",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0022",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +45,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0022",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -46,5 +77,5 @@
     "text": "K1099E",
     "reference_sequence": "not stated"
   },
-  "notes": "Full text read from PMC13175214 (bioRxiv preprint, 2026-05-13; no ErratumIn on PubMed XML). Results > Computational prediction and experimental validation of NF1-associated neoantigens in brain tumors, Fig. 5C. Split from F2650L into separate variant-specific claim per DESIGN.md A5. Paper notes neurofibromin length as 2,839 aa (isoform 1) but does not explicitly state a reference sequence accession for the variant. Strength 2 for single cell line with synthetic minigene construct in a preprint."
+  "notes": "Full text read from PMC13175214 (bioRxiv preprint, 2026-05-13; no ErratumIn on PubMed XML). Results > Computational prediction and experimental validation of NF1-associated neoantigens in brain tumors, Fig. 5C. Split from F2650L into separate variant-specific claim per DESIGN.md A5. Paper notes neurofibromin length as 2,839 aa (isoform 1) but does not explicitly state a reference sequence accession for the variant. Strength 2 for single cell line with synthetic minigene construct in a preprint. [Otto 2026-12-23] Grounded via SRI Name Resolver + Node Normalizer + Cellosaurus + NCBITaxon (2026-12-23): neurofibromin=UniProtKB:P21359, NF1=NCBIGene:4763, HLA-A=UniProtKB:P04439 (normalizes to NCBIGene:3105; allele HLA-A*02:01), glioblastoma=MONDO:0018177, U87-MG=CVCL_0022, organism=NCBITaxon:9606. Variant K1099E not normalized (reference_sequence not stated in paper). Claim-only (semantic_triple: null, DESIGN.md A7): MHC-I neoepitope presentation of mutant peptide isoforms has no matching Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 checked 2026-12-23: 0 edges between UniProtKB:P21359/NCBIGene:4763 and UniProtKB:P04439/NCBIGene:3105."
 }
