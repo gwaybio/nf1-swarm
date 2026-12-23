@@ -1307,3 +1307,4 @@
 | Yue M, Wang Y, Gu J et al. (2026) — Acta Neuropathol Commun | 42116118 | 22 | 2026-12-23 | a88f8515, b4beedc5, 66a2f6bf, fc5fd39d, 447e8d2e, 4b612d25, c68264f7, 9245ea5d, db1ee8ab, 348e916d, 2c760caa, f62182f5, 9f8c76e5, 47c692de, ec8dd8a3, 9e010c29, 62f01a24, 768b089b, 5e3a21f7, 601fed3c, 3da74d91, 1204551b |
 | Ideyama et al. (2026) | 42113389 | 5 | 2026-12-23 | e0e28158, 7f961cb2, d0fd74c5, aebe5db1, 3ed320a2 |
 | Huang et al. (2026) Front Oncol | 42109682 | 4 | 2026-12-23 | pending_0a737851, pending_ab024385, pending_851613ab, pending_743a6aca |
+| Ikebe et al. (2026) — Radiol Case Rep | 42111423 | 7 | 2026-12-23 | a74c80f1, dee866cd, cbbde636, d6779022, 1871c3b5, f8b6652b, 44d275f2 |
