@@ -1126,3 +1126,4 @@
 | Noordhoek et al. (2026) Neurooncol Pract | 43047368 | 19 | 2026-12-23 | 92a20c7c, e1b5e8c1, 0faa6050, 05691917, 3f51b0fa, 4d8153a7, c87442b8, 4d578f67, 1fffaa2a, 7b641b8e, de628fb0, 77b1a3de, 7d3d4d6e, 259075e9, 095b0080, b9cefdc9, c90e0f29, b8c39613, 69e73aa6 |
 | Stevens M, Oltean S, Housden BE et al. (2026) Oncogenesis | 43039902 | 23 | 2026-12-23 | 87369e15, e9ae6a16, a4ae5854, f749e118, 1e416354, b0ca1ad6, a8152493, da68c4fb, ef884801, 08721211, 2f117098, ba137f88, 38656b20, 446984c4, 6ca2c493, e8512f6e, 4e1fee8e, 094a1112, fa5f0be7, 397322fd, a6868ee7, 1c7d4147, 50afe12c |
 | Ferreira RO et al. (2026) Mol Ther Oncol | 43032681 | 11 | 2026-12-23 | 32664d13, 813f3bea, 194e6ac8, 9c4a0ce8, a9591367, 4bce6aa7, b2e85e12, 6ad04e0a, 3bf8a00b, eed88eed, 6477ff78 |
+| Samà L et al. (2026) Front Oncol | 43031742 | 4 | 2026-12-23 | pending_74ac285a, pending_bec6cd69, pending_217e3c67, pending_582a41ad |
