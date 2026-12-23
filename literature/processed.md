@@ -1280,3 +1280,4 @@
 | Trapani et al. (2026) | 42276973 | 4 | 2026-12-23 | b487df09, 52e9aafb, 641f788d, d18b9d28 |
 | Hartung et al. (2026) Quant Imaging Med Surg | 42273158 | 4 | 2026-12-23 | pending_6c658983, pending_1397a731, pending_34ad003e, pending_916b0766 |
 | Kowal & Domaradzki (2026) Orphanet J Rare Dis | 42286748 | 8 | 2026-12-23 | pending_4417cccb, pending_e6fcb7e6, pending_a034018f, pending_0736af1c, pending_0870354b, pending_2a322cc5, pending_f8a2930e, pending_98c115ab |
+| Kolkiran et al. (2026) Mol Syndromol | 42292757 | 3 | 2026-12-23 | 92689d19, d16a5469, f7e1db69 |
