@@ -1271,3 +1271,4 @@
 | Idrissova et al. (2026) Front Oncol | 42326323 | 4 | 2026-12-23 | a1b534f6, 1b86a3d6, 155ecb93, 8ce08c02 |
 | Sasse A, Ströbel P, Ammer-Herrmenau C (2026) Dtsch Arztebl Int | 42317061 | 3 | 2026-12-23 | 03c03bd5, 11b2532a, 069565e2 |
 | Raj P, Murty TN, Borkar NK et al. (2026) J Indian Assoc Pediatr Surg — Moyamoya syndrome with retroperitoneal ganglioneuroma case report (no NF1 diagnosis or genetic testing; out of scope, 0 NF1 claims) | 42312267 | 0 | 2026-12-23 | 0 claims |
+| Golbasi NC et al. (2026) Skin Appendage Disord | 42312115 | 2 | 2026-12-23 | 28e76667, cee8787e |
