@@ -1323,3 +1323,4 @@
 | Faria et al. (2026) Endocrinol Diabetes Metab Case Rep | 42055466 | 3 | 2026-12-23 | 46d9e57c, 46668c4d, 05ed77de |
 | Styczyńska J et al. (2026) — In Vivo | 42049404 | 5 | 2026-12-23 | 291930d2, 062efa3a, 0598282d, e5a40e25, c481306d |
 | Reisinger et al. (2026) — Mol Psychiatry | 42045433 | 15 | 2026-12-23 | pending_479a5a81, pending_76211a0e, pending_585a8adc, pending_ae48b4eb, pending_ab9ab1be, pending_2eedcc6c, pending_141078bb, pending_9b37fed1, pending_39ddbb89, pending_1d7aaea7, pending_1b453456, pending_b4db1c2b, pending_11682ce6, pending_733aa1b6, pending_73e9c955 |
+| Lozano LP, Boyce TM, Groves AP et al. (2026) — bioRxiv | 42039655 | 6 | 2026-12-23 | 1b898784, c2ec688e, bc80c0a9, f3f4dde2, 1e76d69b, 62b57e63 |
