@@ -15,7 +15,23 @@
   "source_quote": "Although conclusions from a single case report should be interpreted with caution, this case illustrates that an isolated plexiform neurofibroma may represent the earliest manifestation of evolving NF1 and may clinically mimic other cervical lesions, such as lymphangioma.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002013",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +40,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "cervical soft tissue",
   "assay": "clinical and CT radiological evaluation",
-  "notes": "Extracted from PMC full text (PMC13451969). Single pediatric case report (11-year-old female); preoperative CT suggested a multiloculated cystic lymphangioma."
+  "notes": "Extracted from PMC full text (PMC13451969). Single pediatric case report (11-year-old female); preoperative CT suggested a multiloculated cystic lymphangioma. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — differential-diagnosis clinical mimicry between plexiform neurofibroma and lymphangioma has no Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): MONDO:0003304 (plexiform neurofibroma; SRI Node Normalizer canonicalizes HP:0009732 to MONDO:0003304), MONDO:0018975 (neurofibromatosis type 1), MONDO:0002013 (lymphangioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (composite 'cervical soft tissue' has no exact UBERON term; closest region UBERON:0000974 neck); assay_id left null (composite clinical and CT radiological evaluation); evidence_type=ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0003304 / HP:0009732. Sources (accessed 2026-12-23): batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver & SRI Node Normalizer), scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 ECO), RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
