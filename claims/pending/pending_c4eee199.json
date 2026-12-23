@@ -8,7 +8,23 @@
   "source_date": "2026-10-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,13 +35,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype_id": null,
   "construct": null,
   "assay_id": null,
@@ -43,5 +64,5 @@
   "tissue": "brain",
   "genotype": "Nf1+/- vs wild-type C57Bl6 host mice allografted with NPcis Nf1-HGG17",
   "assay": "orthotopic allografting and log-rank survival analysis",
-  "notes": "Negative result (n=8 male mice per arm, powered at 90% to detect a 14-day survival difference). Contrasts with murine plexiform neurofibroma and optic pathway glioma models where Nf1+/- microenvironment promotes tumorigenesis."
+  "notes": "Negative result (n=8 male mice per arm, powered at 90% to detect a 14-day survival difference). Contrasts with murine plexiform neurofibroma and optic pathway glioma models where Nf1+/- microenvironment promotes tumorigenesis. | Grounded by Otto (2026-12-23, claim-only: semantic_triple=null — null statistical survival/latency comparison for host Nf1 heterozygosity in allograft microenvironment; DESIGN.md A7). Entities: NCBIGene:18015 (Mus musculus Nf1), MONDO:0100342 (malignant glioma / high-grade glioma), MONDO:0018975 (neurofibromatosis type 1). Context: NCBITaxon:10090 (Mus musculus), UBERON:0000955 (brain); Nf1-HGG17 lacks Cellosaurus ID; tumor cell type and host comparison genotype left null. RTX-KG2c PloverDB checked 2026-12-23: 0 edges for NCBIGene:18015|MONDO:0100342. Sources: SRI Name Resolver & Node Normalizer (batch_ground_lookup.py), EBI OLS4 (MONDO, UBERON), NCBI Taxonomy, ECO (ECO:0000179)."
 }
