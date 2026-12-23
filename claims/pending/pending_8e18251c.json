@@ -12,8 +12,19 @@
   "source_date": "2026-08-12",
   "source_quote": "Similar institutional differences were observed for pigmentary findings: at Site A, “café -au-lait macules” was the predominant term (48.2%), whereas at Site B, “café-au-lait spots” accounted for the majority of documentation (97.0%), with additional variants such as “CALM(s)” used at both sites.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Note: source_quote preserves the extra space in 'café -au-lait macules' verbatim from PMC13470437.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Note: source_quote preserves the extra space in 'café -au-lait macules' verbatim from PMC13470437. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null per DESIGN.md A7 — observational EHR terminology usage comparison across institutions has no faithful Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000957 (Cafe-au-lait spot). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no exact OBI term for MedSpaCy rule-based EHR NLP). RTX-KG2c check (2026-12-23): MONDO:0018975 -> HP:0000957 has 0 direct edges in batch lookup (EHR documentation claim). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-23); EBI OLS4 (HPO, MONDO, ECO accessed 2026-12-23); NCBI Taxonomy.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "rule-based natural language processing (MedSpaCy) of outpatient electronic health record progress notes"
 }

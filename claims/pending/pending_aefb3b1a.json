@@ -12,8 +12,39 @@
   "source_date": "2026-08-12",
   "source_quote": "Documentation frequency differed across sites: precocious puberty was documented more frequently at Site B, whereas plexiform neurofibromas and family history of NF1 were more commonly documented at Site A. In contrast, skinfold freckling, cutaneous neurofibromas, and cafe-au-lait macules were documented at similar rates across both institutions.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Assessed as proportion of notes lacking explicit positive or negative documentation ('unknown' status) across Site A and Site B.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000088",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001480",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Assessed as proportion of notes lacking explicit positive or negative documentation ('unknown' status) across Site A and Site B. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null per DESIGN.md A7 — inter-institutional EHR documentation frequency comparison has no faithful Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0000088 (precocious puberty; canonical SRI Node Normalizer ID for HP:0000826), MONDO:0003304 (plexiform neurofibroma; canonical SRI Node Normalizer ID for HP:0009732), HP:0001480 (Freckling; closest HPO parent term for skinfold freckling spanning axillary HP:0000997 and inguinal HP:0030052), MONDO:0016755 (neurofibroma; canonical ID for cutaneous neurofibromas, no cutaneous-specific MONDO/HPO term), HP:0000957 (Cafe-au-lait spot). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no exact OBI term for MedSpaCy rule-based EHR NLP). RTX-KG2c check (2026-12-23): 0 direct edges returned in batch lookup for MONDO:0018975 -> MONDO:0000088 / MONDO:0003304 / HP:0001480 / MONDO:0016755 / HP:0000957 (EHR documentation claim). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-23); EBI OLS4 (HPO, MONDO, ECO accessed 2026-12-23); NCBI Taxonomy.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,10 +55,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "rule-based natural language processing (MedSpaCy) of outpatient electronic health record progress notes"
 }
