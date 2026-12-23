@@ -12,12 +12,34 @@
   "source_year": 2026,
   "source_date": "2026-02-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Preliminary strength 2 due to small subset of tumors with available CDKN2A molecular data (n=6).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1010030",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Preliminary strength 2 due to small subset of tumors with available CDKN2A molecular data (n=6). Grounded 2026-12-23 via SRI Name Resolver/Node Normalizer & OLS4 (NCBIGene:1029 CDKN2A, p16 protein UniProtKB:P42771 normalizes to NCBIGene:1029; MONDO:1010030 pediatric high-grade glioma; MONDO:0018975 neurofibromatosis type 1; NCBITaxon:9606; UBERON:0001017). RTX-KG2 (2026-12-23): 0 direct edges for NCBIGene:1029|MONDO:1010030 (and 0 for NCBIGene:1029|UMLS:C4722099).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "CDKN2A",
+    "subject_id": "NCBIGene:1029",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pediatric high-grade glioma",
+    "object_id": "MONDO:1010030"
+  },
   "source_tier": "primary",
   "source_quote": "Likewise, molecular information was only available for a minority of tumors: homozygous deletion of CDKN2A was detected in 4 out of 6 examined tumors, next to another tumor with loss of p16 protein expression, suggesting an additional case of homozygous loss of CDKN2A.",
   "bel_notation": null,
@@ -26,10 +48,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "tissue": "central nervous system"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017"
 }
