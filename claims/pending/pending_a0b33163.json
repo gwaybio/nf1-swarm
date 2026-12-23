@@ -17,13 +17,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "thoracic spinal cord",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0003038",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -33,7 +33,38 @@
     "text": "c.1586T>G (p.Leu529Arg)",
     "reference_sequence": "not stated"
   },
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45716",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1060171",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002014",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002406",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -44,7 +75,12 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Single case report (n=1). Patient also maintained typical development including normal linear growth and initiation of menses during therapy. Full text read from PMC13801608; PubMed XML checked 2026-12-23, no ErratumIn."
+  "notes": "Single case report (n=1). Patient also maintained typical development including normal linear growth and initiation of menses during therapy. Full text read from PMC13801608; PubMed XML checked 2026-12-23, no ErratumIn. [Otto 2026-12-23] Grounded via SRI Name Resolver/Node Normalizer and EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, ChEBI 258, UBERON 2026-11-05, ECO 2026-12-15). Claim-only (semantic_triple: null per DESIGN.md A7 and edge_constraints.yaml: summary tolerability/safety profile of a two-drug combination regimen without cohort incidence). Dermatitis grounded to MONDO:0002406 (exact label 'dermatitis'; SRI normalizes HP:0011123 to MONDO:0002406). Variant c.1586T>G (p.Leu529Arg) left unnormalized because reference_sequence is not stated in PMC13801608. RTX-KG2 (kg2cploverdb.transltr.io): 1 edge for CHEBI:45716 -> MONDO:0001673 (diarrheal disease, biolink:contraindicated_in, n_sources=2: drugcentral, rtx-kg2); 0 edges for CHEBI:90227 -> MONDO:0001673 or CHEBI:90227/CHEBI:45716 -> MONDO:0002406."
 }
