@@ -1242,3 +1242,4 @@
 | Chalupczak et al. (2026) — Skin Appendage Disord | 42454219 | 5 | 2026-12-23 | fde8b6af, ff5049eb, eddf9698, 5012641b, aff6cdca |
 | Wang et al. (2026) | 42457331 | 5 | 2026-12-23 | pending_a30db408, pending_a0c1311f, pending_6af16fe1, pending_f4578f38, pending_3717e308 |
 | Sang et al. (2026) — Front Surg | 42465860 | 5 | 2026-12-23 | pending_b88c56ee, pending_75c84c46, pending_62538b68, pending_9c32e8f2, pending_3fe40335 |
+| Akbaş ENK, Toksoy G, Avcı Ş et al. (2026) — Clin Genet | 42472986 | 5 | 2026-12-23 | f9275900, 2bef56b2, 462f142f, 2d0c2093, 630dc0d9 |
