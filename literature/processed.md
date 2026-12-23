@@ -1194,3 +1194,4 @@
 | Sankaran H, Dombi E, Glassberg B et al. (2026) — Neurooncol Adv | 42631258 | 3 | 2026-12-23 | 46f12a56, bf83741f, 07bb3115 |
 | Kumar et al. (2026) — Cureus — Giant facial PNF difficult airway management | 42626624 | 2 | 2026-12-23 | 12c9e754, 5404aa5f |
 | Chetcuti R, Galea B (2026) — Cureus | 42626217 | 3 | 2026-12-23 | 368ab0d7, 2f6d6c78, 9bf6f8fc |
+| Doss et al. (2026) Adv Radiat Oncol | 42620410 | 7 | 2026-12-23 | 5ac1c239, 7b473fb6, caa691d5, b528b309, 4c6cbefa, 91be3c4a, ef17072e |
