@@ -8,11 +8,38 @@
   "source_date": "2026-08-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:10110",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "zidovudine",
+    "subject_id": "CHEBI:10110",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "pending_id": "a8152493",
@@ -33,5 +65,8 @@
   "cell_line": "sNF96.2",
   "genotype": "NF1-/-",
   "assay": "CellTiter-Glo assay",
-  "notes": "Compared against wild-type immortalised human Schwann cell line ipn02.3 2lambda (Fig. S2B)."
+  "notes": "Compared against wild-type immortalised human Schwann cell line ipn02.3 2lambda (Fig. S2B). Grounded 2026-12-23 via SRI Name Resolver / Node Normalizer (CHEBI, NCBIGene, MONDO, PUBCHEM.COMPOUND, UniProtKB), Cellosaurus REST API, and EBI OLS4 (NCBITaxon, CL, OBI); RTX-KG2 (kg2cploverdb.transltr.io) checked. RTX-KG2: 0 existing edges for CHEBI:10110 -> MONDO:0017827 (novel). sNF96.2 = CVCL_K281; CellTiter-Glo = OBI:0003830.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281",
+  "assay_id": "OBI:0003830"
 }
