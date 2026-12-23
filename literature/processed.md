@@ -1190,3 +1190,4 @@
 | Zhao Y, Ren Q, Wan P (2026) Front Neurosci | 42638681 | 4 | 2026-12-23 | pending_2b4508d3, pending_839e80b1, pending_97a70270, pending_4de5cb22 |
 | Su et al. (2026) Front Neurosci | 42656761 | 5 | 2026-12-23 | 18a83867, bc0094e7, 9a4e2109, f26b3dee, 6809bf3e |
 | Kang et al. (2026) — Sequential stress fractures of the ulna and radius in NF1 | 42635746 | 4 | 2026-12-23 | f9310a3d, dc7ba310, 3397bcfe, 960df725 |
+| Jurca et al. (2026) Biomedicines | 42652130 | 8 | 2026-12-23 | 31b1ea84, f1377734, 2c0403b3, 0930de9e, 4223b9ce, 3fa95438, 43dad1bd, d5718afa |
