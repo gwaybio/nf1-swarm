@@ -8,7 +8,23 @@
   "source_date": "2026-08-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018919",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "pending_id": "0c068692",
   "claim_text": "A Low Rank Adaptation (LoRA)-fine-tuned image classifier updating 1.8% of model parameters achieved 94% accuracy in distinguishing neurofibromatosis type 1 (NF1) from McCune-Albright syndrome cafe-au-lait macules on clinical skin images, with 60% of misclassified lesions having border fractal dimensions outside the expected range for their diagnostic group.",
   "claim_type": "phenotype_association",
@@ -32,5 +55,5 @@
   "knowledge_level": "observation",
   "source_quote": "Updating only 1.8% of the parameters, this fine-tuning method yielded a classifier accuracy of 94%. Of the misclassified CALMs, 60% had fractal dimensions outside of the expected range for their diagnostic group (Supplementary Table, available via Mendeley at https://data.mendeley.com/datasets/9hvxg4wdfx/1).",
   "assay": "Low Rank Adaptation (LoRA)-fine-tuned clinical skin image classification",
-  "notes": "Full text read from PMC13628882 (J Am Acad Dermatol 2026 Dec;95(6):1821-1823; Epub 2026-08-07; no ErratumIn on PubMed XML). Trained/evaluated on public-database clinician-verified CALM images (NF1 and McCune-Albright syndrome); detailed classifier split and per-class metrics reside in Mendeley Supplementary Table (https://data.mendeley.com/datasets/9hvxg4wdfx/1). Strength 2 (single small retrospective public-database image study without external clinical validation or molecular diagnostic confirmation)."
+  "notes": "Full text read from PMC13628882 (J Am Acad Dermatol 2026 Dec;95(6):1821-1823; Epub 2026-08-07; no ErratumIn on PubMed XML). Trained/evaluated on public-database clinician-verified CALM images (NF1 and McCune-Albright syndrome); detailed classifier split and per-class metrics reside in Mendeley Supplementary Table (https://data.mendeley.com/datasets/9hvxg4wdfx/1). Strength 2 (single small retrospective public-database image study without external clinical validation or molecular diagnostic confirmation). [Otto 2026-12-23] Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (MONDO:0018975 neurofibromatosis type 1; MONDO:0018919 McCune-Albright syndrome; HP:0000957 Cafe-au-lait spot; NCBITaxon:9606 Homo sapiens; UBERON:0002097 skin of body; ECO:0000180 clinical study evidence). Claim-only (semantic_triple: null; DESIGN.md A7) because the claim reports a machine-learning image-classifier diagnostic accuracy metric with no fitting Biolink predicate. RTX-KG2 check: MONDO:0018975|HP:0000957 returned 0 edges."
 }

@@ -8,7 +8,23 @@
   "source_date": "2026-08-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018919",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "pending_id": "352bdd13",
   "claim_text": "In multifractal analysis of segmented clinical skin images, neurofibromatosis type 1 (NF1) cafe-au-lait macules have a significantly lower mean border fractal dimension (1.115 +/- 0.051; n=60) than McCune-Albright syndrome cafe-au-lait macules (1.248 +/- 0.060; n=25), quantitatively confirming smoother lesion borders in NF1.",
   "claim_type": "phenotype_association",
@@ -32,5 +55,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Multifractal analysis revealed a significant difference between the fractal dimensions of NF1 versus MA CALMs (P = 3.1 × 10−1) (Fig 1). The average dimension of NF1 CALMs was 1.115 ± 0.051, not significantly different from the dimension of the California coast, 1.100 (P = .442). Likewise, the average dimension of MA CALMs was 1.248 ± 0.060, not significantly different from the Maine coast 1.267 (P = .133).",
   "assay": "multifractal dimension analysis (ImageJ v2.16.0/1.54p FracLac v2.5) of SAM-segmented clinical skin images",
-  "notes": "Full text read from PMC13628882 (J Am Acad Dermatol 2026 Dec;95(6):1821-1823; Epub 2026-08-07; no ErratumIn on PubMed XML). Retrospective public-database image study (311 total CALM images: NF1 n=228, MA n=83; clinician-verified without molecular confirmation; 60 NF1 and 25 MA manually selected accurate segmentations analyzed for fractal dimension). Strength 2 (single small retrospective image study without molecular confirmation or external validation). TYPO FLAG FOR ARCHIE: PMC13628882 XML prints 'P = 3.1 x 10^-1' for the NF1 vs MA fractal dimension comparison, which is mathematically inconsistent with the reported means/SDs (1.115 +/- 0.051 [n=60] vs 1.248 +/- 0.060 [n=25], t ~ 10.4, P << 10^-10) and likely reflects a truncated negative exponent in the NIHMS manuscript; quote preserved verbatim per protocol and flagged for Archie verification against the published JAAD PDF."
+  "notes": "Full text read from PMC13628882 (J Am Acad Dermatol 2026 Dec;95(6):1821-1823; Epub 2026-08-07; no ErratumIn on PubMed XML). Retrospective public-database image study (311 total CALM images: NF1 n=228, MA n=83; clinician-verified without molecular confirmation; 60 NF1 and 25 MA manually selected accurate segmentations analyzed for fractal dimension). Strength 2 (single small retrospective image study without molecular confirmation or external validation). TYPO FLAG FOR ARCHIE: PMC13628882 XML prints 'P = 3.1 x 10^-1' for the NF1 vs MA fractal dimension comparison, which is mathematically inconsistent with the reported means/SDs (1.115 +/- 0.051 [n=60] vs 1.248 +/- 0.060 [n=25], t ~ 10.4, P << 10^-10) and likely reflects a truncated negative exponent in the NIHMS manuscript; quote preserved verbatim per protocol and flagged for Archie verification against the published JAAD PDF. [Otto 2026-12-23] Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (MONDO:0018975 neurofibromatosis type 1; MONDO:0018919 McCune-Albright syndrome; HP:0000957 Cafe-au-lait spot; NCBITaxon:9606 Homo sapiens; UBERON:0002097 skin of body; ECO:0000180 clinical study evidence). Claim-only (semantic_triple: null; DESIGN.md A7) because the claim is a quantitative comparative morphometric measurement (mean border fractal dimension between NF1 and McCune-Albright syndrome CALMs) with no fitting Biolink predicate. RTX-KG2 check: MONDO:0018975|HP:0000957 returned 0 edges."
 }
