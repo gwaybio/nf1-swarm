@@ -1139,3 +1139,4 @@
 | Friedrich et al. (2026) — Intramuscular Myxoma of the Shoulder in NF1 | 42968946 | 5 | 2026-12-23 | pending_58df25df, pending_0fa94f75, pending_6604113f, pending_08f178b4, pending_1e7fdc23 |
 | McDonald B, Ivanovich J, Wetherill L et al. (2026) J Community Genet | 42957923 | 9 | 2026-12-23 | 2683ab7e, 8cf2edd0, 0912f035, b0f20437, 1bfb21fc, ac3f8cdd, eec41c6d, 2296614a, 30684bce |
 | Sandow R, Garg G (2026) — Mol Genet Genomic Med | 42954321 | 3 | 2026-12-23 | a1323fa4, c522c938, 40ee59e4 |
+| Hirbe A, Moertel CL, Babovic-Vuksanovic D et al. (2026) Future Oncol — Plain Language Summary of Publication (PLSP) of ReNeu (PMID:39514826, C8190–C8210); 0 independent NF1 claims | 42954271 | 0 | 2026-12-23 | 0 claims |
