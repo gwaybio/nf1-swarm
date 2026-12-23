@@ -1209,3 +1209,4 @@
 | Wang G, Borcherding DC, Wang J et al. (2026) J Clin Invest | 42579369 | 28 | 2026-12-23 | 37a67635, 932755c9, 8d906076, 467b941a, 4c6b5f8e, 58046aec, 48e168a2, 11a7d353, 0d0e4f2e, 876117e3, d3ee8cae, 3209d24e, ac40468f, 24475025, dedef38d, e628cfe0, 1275f1a2, c8f38ab7, 6ba9dd52, 705bf5a9, efc5b8f2, 7824ef06, bb479985, 4d060b8e, 6ef0d98a, a884287c, 1dbb3845, 786b3219 |
 | Probal MSI et al. (2026) Int J Surg Case Rep | 42578230 | 3 | 2026-12-23 | 8c1d004b, 16f30088, 5756a111 |
 | Patel D, Gandhi SH, Patel R (2026) — Cureus | 42571340 | 3 | 2026-12-23 | de3934ab, 90c2a34b, 6899446f |
+| Zhou B, Liu B, Lan T (2026) — Front Surg | 42568690 | 4 | 2026-12-23 | pending_3fda409f, pending_1498de11, pending_4927c37a, pending_5bad73d0 |
