@@ -1,5 +1,5 @@
 {
-  "claim_id": null,
+  "claim_id": "C17818",
   "resurrected_from": null,
   "source_pmid": "PMID:43039902",
   "source_doi": "DOI:10.1038/s41389-026-00643-z",
@@ -7,12 +7,17 @@
   "source_year": 2026,
   "source_date": "2026-08-21",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Drug",
       "identifier": "CHEBI:10110",
       "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O14746",
+      "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Disease",
@@ -36,9 +41,9 @@
   "semantic_triple": {
     "subject": "zidovudine",
     "subject_id": "CHEBI:10110",
-    "predicate": "BENEFICIAL_IN_MODELS_OF",
-    "object": "malignant peripheral nerve sheath tumor",
-    "object_id": "MONDO:0017827"
+    "predicate": "INHIBITS",
+    "object": "telomerase reverse transcriptase",
+    "object_id": "UniProtKB:O14746"
   },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
@@ -52,21 +57,25 @@
       "event": "grounded",
       "date": "2026-12-23",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-23",
+      "agent": "rey"
     }
   ],
-  "pending_id": "da68c4fb",
-  "claim_text": "Azidothymidine (AZT) reduces cell viability of NF1-/- human malignant peripheral nerve sheath tumour cells (ST8814) relative to wild-type human Schwann cell controls (ipn02.3 2lambda) in CellTiter-Glo assays.",
+  "pending_id": null,
+  "claim_text": "Azidothymidine (AZT) reduces telomerase activity in a dose-dependent manner in human NF1-/- MPNST cells (ST8814) after 48 hours of treatment (n = 6, P < 0.05).",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
-  "knowledge_level": "observation",
-  "source_quote": "Furthermore, the CellTiter-Glo assay was used to assess the effect of AZT on MPNST cell viability in comparison to SC WT control cells (ipn02.3 2λ), indicating that AZT reduced NF1 MPNST cell viability in sNF96.2 and ST8814 cells (Fig. S2B–C).",
+  "knowledge_level": "statistical_association",
+  "source_quote": "Furthermore, AZT resulted in a dose-dependent reduction in telomerase activity in ST8814 NF1\u2212/\u2212 cells (Fig. 5B).",
   "organism": "Homo sapiens",
   "cell_line": "ST8814",
   "genotype": "NF1-/-",
-  "assay": "CellTiter-Glo assay",
-  "notes": "Compared against wild-type immortalised human Schwann cell line ipn02.3 2lambda (Fig. S2C). Grounded 2026-12-23 via SRI Name Resolver / Node Normalizer (CHEBI, NCBIGene, MONDO, PUBCHEM.COMPOUND, UniProtKB), Cellosaurus REST API, and EBI OLS4 (NCBITaxon, CL, OBI); RTX-KG2 (kg2cploverdb.transltr.io) checked. RTX-KG2: 0 existing edges for CHEBI:10110 -> MONDO:0017827 (novel). ST8814 = CVCL_8916; CellTiter-Glo = OBI:0003830.",
+  "assay": "quantitative telomeric repeat amplification protocol (qTRAP)",
+  "notes": "Non-hTERT-immortalised MPNST cell line; one-way ANOVA with Tukey post-hoc test (Fig. 5B). Grounded 2026-12-23 via SRI Name Resolver / Node Normalizer (CHEBI, NCBIGene, MONDO, PUBCHEM.COMPOUND, UniProtKB), Cellosaurus REST API, and EBI OLS4 (NCBITaxon, CL, OBI); RTX-KG2 (kg2cploverdb.transltr.io) checked. RTX-KG2: 1 existing edge for CHEBI:10110 -> NCBIGene:7015 (biolink:affects, n_sources=2). hTERT protein = UniProtKB:O14746 (gene NCBIGene:7015); ST8814 = CVCL_8916.",
   "organism_id": "NCBITaxon:9606",
-  "cell_line_id": "CVCL_8916",
-  "assay_id": "OBI:0003830"
+  "cell_line_id": "CVCL_8916"
 }
