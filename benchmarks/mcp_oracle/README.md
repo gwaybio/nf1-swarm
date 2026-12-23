@@ -22,6 +22,19 @@ issue creation or baseline updates. This measures fixed query plans through
 4. Keep IDs stable. Re-review substantive edits. Never regenerate expected
    quotes from the live corpus during a run.
 
+## v3 review crosswalk
+
+Before the first approved baseline, pending questions were renumbered in tier
+order. v2 001–013 and 016 retain their numbers. 002 now pairs homology with
+direct biochemical activity. v2 015 → 014; 018–020 → 017–019; 014 → 021;
+017 → 022. New 015 asks for the trial code and 020 asks for the criterion
+year separately from 013. Do not compare v2 and v3 by bare ID.
+
+`answer_token` checks a held-out fact in the retrieved claim text, not model
+reasoning. For 002, 015 and 020 the expected token is excluded from the
+query. Check the original paper before approving: the stored quote alone
+may not establish the trial name or full diagnostic criterion.
+
 ## Run from repository root
 
 ```bash

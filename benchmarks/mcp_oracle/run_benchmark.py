@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+import re
 import subprocess
 import sys
 from datetime import date
@@ -47,6 +48,7 @@ class Target(Record):
     claim_id: str | None = Field(default=None, pattern=r"^C[0-9]+$")
     pmid: str | None = Field(default=None, pattern=r"^PMID:[0-9]+$")
     quote: str | None = None
+    answer_token: str | None = None
     as_of_year: int | None = Field(default=None, ge=1800, le=2100)
     year: int | None = None
     assay: str | None = None
@@ -55,6 +57,12 @@ class Target(Record):
 
     @model_validator(mode="after")
     def check_target(self):
+        if self.answer_token and (
+            not self.claim_id or self.answer_token.casefold() in self.query.casefold()
+        ):
+            raise ValueError(
+                "A held-out answer requires a claim and cannot appear in the query"
+            )
         if self.tool == "search_claims":
             if (
                 not self.pmid
@@ -99,8 +107,10 @@ class Chain(Question):
     def check_steps(self):
         if len({step.name for step in self.steps}) != len(self.steps):
             raise ValueError("Duplicate milestone name")
-        if self.tier != 3 and any(not step.curie for step in self.steps):
-            raise ValueError("Claim chains must use tier 3")
+        if self.tier != 3 and any(
+            not (step.curie or step.claim_id) for step in self.steps
+        ):
+            raise ValueError("Every paired lookup needs an explicit target")
         if self.tier == 3:
             years = [s.year for s in self.steps if s.year is not None]
             if len(years) != len(self.steps) or years != sorted(years):
@@ -155,6 +165,12 @@ def score(case, payload, publications=None):
             errors.append("missing")
         else:
             hit = rows[rank - 1]
+            if case.answer_token and not re.search(
+                rf"(?<!\w){re.escape(case.answer_token)}(?!\w)",
+                hit.get("claim_text") or "",
+                re.IGNORECASE,
+            ):
+                errors.append("answer missing")
             for field in ("assay", "evidence_type", "evidence_strength"):
                 expected = getattr(case, field)
                 if expected is not None and hit.get(field) != expected:

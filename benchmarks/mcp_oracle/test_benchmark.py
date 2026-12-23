@@ -111,7 +111,7 @@ def test_chain_and_assay():
         "interpretation": "activity only",
     }
     case = bench.Chain(
-        id="NF1-014",
+        id="NF1-021",
         tier=3,
         question="Chain?",
         category="test",
@@ -166,12 +166,12 @@ def test_label_matters():
 
 
 def test_chain_rollup_does_not_count_gaps_as_retrieval_misses():
-    base = {"id": "NF1-014", "tier": 3, "tool": "search_claims", "ms": 2}
+    base = {"id": "NF1-021", "tier": 3, "tool": "search_claims", "ms": 2}
     stats = bench.summary(
         [dict(base, errors=[], rank=2), dict(base, errors=["knowledge gap"], rank=None)]
     )
     assert stats["questions"] == 1 and stats["questions_failed"] == 1
-    assert stats["recall@10"] == 1 and stats["chains"]["NF1-014"] == "1/2"
+    assert stats["recall@10"] == 1 and stats["chains"]["NF1-021"] == "1/2"
 
 
 def test_strength_filter_checks_every_result():
@@ -196,7 +196,7 @@ def test_unresolved_milestones_cannot_be_approved():
     with pytest.raises(ValueError, match="Resolve publication gaps"):
         bench.Chain.model_validate(
             {
-                "id": "NF1-017",
+                "id": "NF1-022",
                 "tier": 3,
                 "category": "test",
                 "question": "q",
@@ -208,3 +208,28 @@ def test_unresolved_milestones_cannot_be_approved():
                 "steps": [step, dict(step, name="human")],
             }
         )
+
+
+def test_answer_must_be_present_in_retrieved_evidence():
+    case = bench.Case(
+        id="NF1-015",
+        category="trial",
+        question="Trial name?",
+        query="mirdametinib",
+        tool="search_claims",
+        claim_id="C1",
+        pmid="PMID:1",
+        quote="results",
+        answer_token="NF106",
+    )
+    row = {
+        "claim_id": "C1",
+        "source_pmid": "PMID:1",
+        "source_quote": "results",
+        "claim_text": "Results only",
+    }
+    assert bench.score(case, {"claims": [row]})["errors"] == ["answer missing"]
+    row["claim_text"] = "The NF106 trial"
+    assert not bench.score(case, {"claims": [row]})["errors"]
+    with pytest.raises(ValueError):
+        bench.Case.model_validate({**case.model_dump(), "query": "NF106 population"})
