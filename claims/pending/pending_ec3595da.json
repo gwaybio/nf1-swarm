@@ -12,13 +12,37 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "organism_id": "NCBITaxon:9606",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -32,6 +56,6 @@
     "text": "c.4923G>A",
     "reference_sequence": "not stated"
   },
-  "notes": "Single case report of a 55-year-old male with sporadic NF1 (no family history; heterozygous NF1 mutation noted in Discussion) who also developed a dorsal MPNST. Reference sequence for c.4923G>A is not stated in the paper.",
+  "notes": "Single case report of a 55-year-old male with sporadic NF1 (no family history; heterozygous NF1 mutation noted in Discussion) who also developed a dorsal MPNST. Reference sequence for c.4923G>A is not stated in the paper. Grounded 2026-12-23 via nf1_core_cache + SRI Node Normalizer (NCBIGene:4763, MONDO:0018975) and NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py. variant_normalizer.py could not normalize c.4923G>A because no reference transcript is stated in the paper (ambiguous between NM_000267 and NM_001042492.3). RTX-KG2 check for NCBIGene:4763|MONDO:0018975 returned 0 direct edges.",
   "pending_id": "ec3595da"
 }
