@@ -1237,3 +1237,4 @@
 | Musci et al. (2026) Front Neurol | 42494399 | 6 | 2026-12-23 | b319474a, 62955fa7, 352fbcd0, bbbb8a0a, 5da64c44, 816584a5 |
 | Crotty H, Rodriguez-Santiago G, Reyes C et al. (2026) — Cureus | 42491509 | 6 | 2026-12-23 | 2841e75f, cb23dc58, 8790ff96, d67ccff8, 0c72c615, 25e07696 |
 | Kikani et al. (2026) — Ophthalmic screening in phakomatoses (review/guideline) | 42491403 | 11 | 2026-12-23 | 90592632, 763a620a, a3b761af, c4158d92, d9e51e56, c00a6108, 9e3ea95f, e5491751, 3cd05357, 42d1ea87, 09b3bb41 |
+| Hagan et al. (2026) | 42475741 | 4 | 2026-12-23 | pending_f7304f0f, pending_cff97a90, pending_0bbceb04, pending_360a69cc |
