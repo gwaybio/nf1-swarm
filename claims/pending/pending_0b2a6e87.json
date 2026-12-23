@@ -9,7 +9,33 @@
   "source_date": "2026-03-27",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016757",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:712",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6696",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:348",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,11 +46,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "thoracic malignant triton tumor",
   "pending_id": "0b2a6e87",
   "claim_type": "phenotype_association",
@@ -32,6 +64,7 @@
   "claim_text": "The tumor microenvironment of NF1-associated malignant triton tumor contains M2-like tumor-associated macrophages expressing C1QA, SPP1, and APOE.",
   "source_quote": "Beyond the tumor cells, we identified a population of Tumor-Associated Macrophages (TAMs) (Cluster 1, expressing C1QA, SPP1, APOE) with M2-like features, which are known to suppress anti-tumor immunity and promote tissue remodeling, thereby contributing to recurrence.",
   "cell_type": "tumor-associated macrophage",
+  "cell_type_id": "CL:0000235",
   "assay": "single-cell RNA sequencing (scRNA-seq)",
-  "notes": "Single-patient scRNA-seq study (n=1 NF1-associated thoracic MTT)."
+  "notes": "Single-patient scRNA-seq study (n=1 NF1-associated thoracic MTT). Grounding (Otto, 2026-12-23; SRI Name Resolver + SRI Node Normalizer + nf1_core_cache): MONDO:0016757 (malignant triton tumor), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:712 (C1QA), NCBIGene:6696 (SPP1), NCBIGene:348 (APOE), CL:0000235 (macrophage), NCBITaxon:9606 (Homo sapiens). tissue_id left null (tumor identity grounded to MONDO:0016757). Claim-only (semantic_triple: null per DESIGN.md A7): tumor microenvironment macrophage composition and multi-gene marker expression; no Biolink predicate in edge_constraints.yaml fits cleanly."
 }
