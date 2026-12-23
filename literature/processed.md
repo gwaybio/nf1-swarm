@@ -1200,3 +1200,4 @@
 | Aaron R et al. (2026) Ann Indian Acad Neurol | 42616921 | 10 | 2026-12-23 | pending_1d6e3e38, pending_a975d3c0, pending_9854915e, pending_4c734e5d, pending_d7a77bc9, pending_37341169, pending_9e8f71af, pending_fef4e9f9, pending_4b59ae65, pending_7775f4c7 |
 | Frontiers Production Office (2026) Front Med (Lausanne) — published erratum to PMID:42614571 (wrong manuscript version replaced; queued as issue #3101); 0 independent NF1 claims | 42602924 | 0 | 2026-12-23 | 0 claims |
 | Libit et al. (2026) | 42594404 | 3 | 2026-12-23 | 17b10254, cd3d7593, 61d4b9d0 |
+| Simon et al. (2026) Bone Jt Open | 42618055 | 9 | 2026-12-23 | a0774ca4, 5bcc7571, 0d1f550b, 4e5fadef, 4220abd9, 02aae541, ec96292e, fa57d4ec, 8b6e2763 |
