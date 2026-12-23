@@ -14,22 +14,50 @@
   "source_tier": "primary",
   "source_quote": "This left 192 participants in the evaluable sample for estimating autism prevalence. Within this sample:54 (28.1%) met DSM-5-TR criteria for autism (95%CI 21.4%-34.4%);43 (22.4%) exhibited elevated autistic traits but did not meet criteria for autism and were classified as having a broader autistic phenotype;95 (49.5%) had SRS-2 Total T-scores < 60 and were classified as not having autistic traits.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Prospective cross-sectional international cohort (Melbourne, Sydney, Washington DC; N=202 enrolled, n=192 evaluable for DSM-5-TR diagnosis).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000717",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Prospective cross-sectional international cohort (Melbourne, Sydney, Washington DC; N=202 enrolled, n=192 evaluable for DSM-5-TR diagnosis). | Grounded by Otto on 2026-12-23: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000717 (Autism; SRI NN clique leader MONDO:0005260 'autism', HP:0000717 retained as Phenotype to satisfy HAS_PHENOTYPE range); also linked HP:0000729 (Autistic behavior; broader autistic phenotype; SRI NN clique leader MONDO:0005258 'autism spectrum disorder'). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for SRS-2/ADOS-2/ADI-R). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0000717/MONDO:0005260 or MONDO:0018975 -> HP:0000729/MONDO:0005258. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py 2026-12-23), RTX-KG2c PloverDB checked 2026-12-23.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autism",
+    "object_id": "HP:0000717"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "SRS-2, ADOS-2, ADI-R, and multidisciplinary DSM-5-TR diagnostic consensus"
 }
