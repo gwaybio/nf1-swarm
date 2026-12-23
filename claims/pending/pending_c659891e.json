@@ -13,7 +13,23 @@
   "source_date": "2026-02-06",
   "source_quote": "Histopathology confirmed plexiform neurofibroma, with characteristic spindle cell features (Figures 1–4) and supportive S100 and CD34 positivity (Figures 5 and 6).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28906",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -22,14 +38,21 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "upper back",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Single case report (15-year-old female); Figure 6 reports lattice-like network CD34 positivity. Genetic testing for NF1 was pending at the time of report.",
-  "assay": "CD34 immunohistochemistry"
+  "notes": "Single case report (15-year-old female); Figure 6 reports lattice-like network CD34 positivity. Genetic testing for NF1 was pending at the time of report. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null per DESIGN.md A7 — histopathological immunohistochemistry protein marker positivity has no matching Biolink predicate in edge_constraints.yaml). Entities: MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma), UniProtKB:P28906 (Hematopoietic progenitor cell antigen CD34, NCBIGene:947). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry); tissue_id left null (no exact UBERON term for unspecified upper back soft-tissue mass). RTX-KG2c check: 0 edges for NCBIGene:947 -> HP:0009732 or MONDO:0003304. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23 via batch_ground_lookup.py), EBI OLS4 (OBI/ECO/UBERON), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-23.",
+  "assay": "CD34 immunohistochemistry",
+  "assay_id": "OBI:0001986"
 }
