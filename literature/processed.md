@@ -1291,3 +1291,4 @@
 | Fu J, Liu J, Sui X et al. (2026) — Front Oncol | 42245699 | 3 | 2026-12-23 | pending_c9ba4d1d, pending_c938f818, pending_286195a5 |
 | Itankar PB, Sawarkar GR (2025) — Pan Afr Med J | 42232668 | 1 | 2026-12-23 | 88b1e6a6 |
 | Saehee et al. (2026) — Surg Neurol Int | 42232420 | 4 | 2026-12-23 | 31cb38cb, bae939eb, 7b6d4f7d, 4ddda0ad |
+| Weidenkopf TF, Fleming CH, Paruchuri SS et al. (2026) J Neurosurg Case Lessons — bilateral cervical ganglioneuroma in NF1-negative CMT1A case report; out of scope, 0 NF1 claims | 42224724 | 0 | 2026-12-23 | 0 claims |
