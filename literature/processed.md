@@ -1286,3 +1286,4 @@
 | Ilumbulumbu et al. (2026) Int Med Case Rep J | 42261403 | 2 | 2026-12-23 | pending_348066fa, pending_5f658124 |
 | Pandey AA, Roy RM, Lamghare P et al. (2026) — Ann Afr Med | 42262336 | 2 | 2026-12-23 | pending_f980df11, pending_ed8c9f8c |
 | Garg et al. (2026) | 42261366 | 2 | 2026-12-23 | d078e783, 6c32917a |
+| Tao et al. (2026) — Front Oncol | 42245745 | 11 | 2026-12-23 | 927d26c6, 09ec3d19, 1f010fcb, bf20dd16, afbe45b0, d4188ed0, ed9f523d, a7668451, 82e2b44d, 6f63a420, 7d7528c5 |
