@@ -1119,3 +1119,4 @@
 | Ur Rehman S, Husney J (2026) Cureus — sporadic NF1-negative solitary cecal neurofibroma case report; out of scope, 0 NF1 claims | 43069975 | 0 | 2026-12-23 | 0 claims |
 | Goldstein A, Fresno Cañada C, Gispets J et al. (2026) Transl Vis Sci Technol | 43055549 | 9 | 2026-12-23 | pending_6382735c, pending_9a12c642, pending_2ad95f38, pending_3a980a19, pending_741b2c4c, pending_f6c50c64, pending_422d702a, pending_26058187, pending_c07caa5d |
 | Yay et al. 2026 (BMC Pediatr) | 43058632 | 2 | 2026-12-23 | 086a281e, 0a2e87b2 |
+| Beale et al. (2026) Acta Neuropathol Commun | 43053164 | 13 | 2026-12-23 | 39134402, ec81dd73, 72090895, d4ac16c2, 83fcbc96, d3aa7928, d6351b16, 3f6dd2ca, 4616df51, 33e47a3f, 2ff12bd4, 844b4f5e, a5a05de7 |
