@@ -1370,3 +1370,4 @@
 | Pluim et al. (2026) Clin Case Rep | 41797741 | 6 | 2026-12-23 | 0662d040, 22ca639b, 5de4dfaa, fa275017, 8ba6e8dc, 98de9201 |
 | Ouassil S, Touraif M, Mrhar S et al. (2026) Cureus | 41788126 | 5 | 2026-12-23 | 47e20460, 04ef8f08, f6368cc4, 61167fa7, 95cfe745 |
 | Ma Z, Zheng W, Wang N et al. (2026) — Front Surg | 41788354 | 3 | 2026-12-23 | pending_8c8a7919, pending_151c7067, pending_2afae1fa |
+| Jia et al. (2026) | 41796852 | 6 | 2026-12-23 | 86c8db9d, ac5a9b6c, 38f8d716, df05d61f, 92c4bf2c, 4cb42a09 |
