@@ -1138,3 +1138,4 @@
 | Sussman et al. (2026) Front Immunol | 42973577 | 12 | 2026-12-23 | pending_bfeda9a2, pending_68f57eb4, pending_88e99e36, pending_69fa2f94, pending_2e2778fc, pending_6aa52e06, pending_b3aab582, pending_b58478dc, pending_81054dfb, pending_b9b0a0cf, pending_1243526f, pending_42ece04d |
 | Friedrich et al. (2026) — Intramuscular Myxoma of the Shoulder in NF1 | 42968946 | 5 | 2026-12-23 | pending_58df25df, pending_0fa94f75, pending_6604113f, pending_08f178b4, pending_1e7fdc23 |
 | McDonald B, Ivanovich J, Wetherill L et al. (2026) J Community Genet | 42957923 | 9 | 2026-12-23 | 2683ab7e, 8cf2edd0, 0912f035, b0f20437, 1bfb21fc, ac3f8cdd, eec41c6d, 2296614a, 30684bce |
+| Sandow R, Garg G (2026) — Mol Genet Genomic Med | 42954321 | 3 | 2026-12-23 | a1323fa4, c522c938, 40ee59e4 |
