@@ -8,7 +8,28 @@
   "source_date": "2026-04-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:49130",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +40,22 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral nerve",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001021",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +69,5 @@
   "knowledge_level": "statistical_association",
   "assay": "18F-FDG PET/MRI with diffusion-weighted imaging",
   "source_quote": "A significant inverse correlation was observed between SUVmax and ADCmin across all lesions (Spearman’s rho = −0.81, p< 0.0001), suggesting that lesions with higher metabolic activity tend to exhibit lower diffusivity, consistent with increased cellular density (Fig. 4C).",
-  "notes": "Paired PET/MRI lesions in pediatric and young adult NF1 cohort (8 MPNSTs and 11 benign neurofibromas with paired SUVmax and ADC maps)."
+  "notes": "Paired PET/MRI lesions in pediatric and young adult NF1 cohort (8 MPNSTs and 11 benign neurofibromas with paired SUVmax and ADC maps). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — statistical inverse correlation between 18F-FDG PET SUVmax and DWI ADCmin has no faithful Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0016755 (neurofibroma), CHEBI:49130 (Fludeoxyglucose (18F)); context: NCBITaxon:9606 (Homo sapiens), UBERON:0001021 (nerve; exact synonym peripheral nerve); assay_id left null because hybrid 18F-FDG PET/MRI spans OBI:0002987 (PET imaging assay) and OBI:0002985 (MRI assay) with no single combined OBI term. Sources: SRI Name Resolver & Node Normalizer, EBI OLS4 (MONDO, UBERON, OBI, ECO), NCBI Taxonomy; RTX-KG2 checked 2026-12-23 (0 matches for MONDO:0018975|MONDO:0017827 and MONDO:0018975|MONDO:0016755; no imaging biomarker correlation edge)."
 }
