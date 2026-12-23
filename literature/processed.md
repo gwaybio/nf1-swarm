@@ -1212,3 +1212,4 @@
 | Zhou B, Liu B, Lan T (2026) — Front Surg | 42568690 | 4 | 2026-12-23 | pending_3fda409f, pending_1498de11, pending_4927c37a, pending_5bad73d0 |
 | DiFrischia et al. (2026) J Am Acad Dermatol | 42567206 | 3 | 2026-12-23 | 352bdd13, 1c271464, 0c068692 |
 | Bicer A, Karadag HE, Topaloglu E et al. (2026) — Plast Reconstr Surg Glob Open | 42559632 | 4 | 2026-12-23 | c11ce169, 2b0fdc9d, 2647e37e, 1dcea87b |
+| Nalamothu et al. (2026) J Med Cases | 42564404 | 3 | 2026-12-23 | c82040b0, 7a328c46, 4acefacc |
