@@ -1359,3 +1359,4 @@
 | Shogaku M et al. (2026) Front Oncol | 41836229 | 4 | 2026-12-23 | pending_5fde9848, pending_f455027c, pending_0bbb24f4, pending_ada4a8d1 |
 | Rebrova et al. (2026) Probl Endokrinol | 41834598 | 6 | 2026-12-23 | f0f633d8, 36e5e0b9, 02534682, 91a844ed, 135fa485, 31faccb3 |
 | Sferopoulos NK (2025) Eplasty | 41822393 | 1 | 2026-12-23 | pending_14c9402f |
+| Cheng et al. (2026) — JAAD Case Rep | 41808682 | 3 | 2026-12-23 | 9a568538, 3316cd3f, 12c6a92d |
