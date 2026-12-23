@@ -1111,3 +1111,4 @@
 | Wang Y, Fan Q, Wang C et al. (2026) Front Med (Lausanne) | 43105784 | 5 | 2026-12-23 | a01e1173, 1a512be6, 1606f9b9, e36dc85c, a973c142 |
 | Venturin et al. (2004) | 14729829 | 7 | 2026-12-23 | 400e95b4, f8cb5f91, 188ffbb8, abf2c594, 38a02cd5, be464a24, a4afddf9 |
 | Couasnay et al. (2026) Biol Open | 43130000 | 8 | 2026-12-23 | 28fc2ade, 129c4393, c0d3cb7d, 18b7de03, 96179e9c, 08732b72, ed209f3e, 5b94c017 |
+| Diaz Perez et al. (2026) JCEM Case Rep | 43095322 | 2 | 2026-12-23 | pending_9901bc73, pending_0e5422ed |
