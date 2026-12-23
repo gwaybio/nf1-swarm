@@ -1112,3 +1112,4 @@
 | Venturin et al. (2004) | 14729829 | 7 | 2026-12-23 | 400e95b4, f8cb5f91, 188ffbb8, abf2c594, 38a02cd5, be464a24, a4afddf9 |
 | Couasnay et al. (2026) Biol Open | 43130000 | 8 | 2026-12-23 | 28fc2ade, 129c4393, c0d3cb7d, 18b7de03, 96179e9c, 08732b72, ed209f3e, 5b94c017 |
 | Diaz Perez et al. (2026) JCEM Case Rep | 43095322 | 2 | 2026-12-23 | pending_9901bc73, pending_0e5422ed |
+| Jurca et al. (2026) — Molecular Diagnostic Yield of NGS and MLPA/FISH in NF1 | 43088929 | 8 | 2026-12-23 | f1476f50, b6daf579, add6cf0d, 139b1ef7, 50b3a04f, 1de0ec44, b4ca600b, 06472937 |
