@@ -1263,3 +1263,4 @@
 | Muñoz et al. (2026) | 42399989 | 7 | 2026-12-23 | pending_835aa4ce, pending_df8f92a7, pending_9b81356a, pending_dcdca8c1, pending_c1373b97, pending_ee69e363, pending_82c24465 |
 | Hu X, Zhou L, Tian Y et al. (2026) Front Oncol — sporadic NF1-negative primary hepatic MPNST case report; out of scope, 0 NF1 claims | 42370138 | 0 | 2026-12-23 | 0 claims |
 | Terui-Kohbata H, Murai Y, Ebana Y et al. (2026) J Community Genet — Japanese genetic professionals PGT-M attitude survey (no NF1 patients or biology/clinical outcomes; out of scope, 0 NF1 claims) | 42371298 | 0 | 2026-12-23 | 0 claims |
+| Li G, Feng R, Qian H et al. (2026) — Int Orthop | 42350594 | 6 | 2026-12-23 | pending_89670a90, pending_46261c97, pending_24547fae, pending_37043c1e, pending_35c27c1c, pending_bd4d4d46 |
