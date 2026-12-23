@@ -8,7 +8,23 @@
   "source_date": "2026-09-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Dataset",
+      "identifier": "GEO:GSE206527",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "pending_id": "ddfa25d2",
@@ -30,6 +51,8 @@
   "knowledge_level": "statistical_association",
   "organism": "human",
   "assay": "tumor transcriptomics reanalysis (GEO: GSE206527)",
-  "notes": "Computational reanalysis of publicly available primary MPNST tumor RNA-seq dataset GSE206527.",
-  "source_quote": "In addition, we analyzed a publicly available MPNST tumor transcriptomics dataset (GEO: GSE206527) stratified by PRC2 status (loss versus retained). SMARCD3 was the only SWI/SNF gene displaying a significant upregulation in the PRC2 loss tumors, providing additional evidence for an association between increased SMARCD3 expression and PRC2 loss in the MPNST tumor transcriptome (Supplementary Fig. S8)."
+  "notes": "Computational reanalysis of publicly available primary MPNST tumor RNA-seq dataset GSE206527. Grounding (otto, 2026-12-23): claim-only (semantic_triple: null, DESIGN.md A7) because this computational reanalysis reports differential transcript upregulation of SMARCD3 specifically in PRC2-loss vs PRC2-retained MPNST tumors, which cannot be faithfully captured by GENE_ASSOCIATED_WITH_CONDITION without losing PRC2-loss stratification and expression direction. CURIEs verified via SRI Node Normalizer, HGNC REST API, Cellosaurus, and EBI OLS4 (MONDO 2026-12-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO 2026-12-15): MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:6604 (SMARCD3, HGNC:11108), GEO:GSE206527 (MPNST tumor RNA-seq cohort), NCBITaxon:9606 (Homo sapiens); assay_id left null (computational transcriptomics reanalysis). RTX-KG2 check (2026-12-23): 0 edges for NCBIGene:6604 -> MONDO:0017827.",
+  "source_quote": "In addition, we analyzed a publicly available MPNST tumor transcriptomics dataset (GEO: GSE206527) stratified by PRC2 status (loss versus retained). SMARCD3 was the only SWI/SNF gene displaying a significant upregulation in the PRC2 loss tumors, providing additional evidence for an association between increased SMARCD3 expression and PRC2 loss in the MPNST tumor transcriptome (Supplementary Fig. S8).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": null
 }

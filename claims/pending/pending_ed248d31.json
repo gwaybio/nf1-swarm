@@ -8,11 +8,38 @@
   "source_date": "2026-09-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:233318",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1B47",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "FHD-286",
+    "subject_id": "CHEBI:233318",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "pending_id": "ed248d31",
@@ -31,6 +63,9 @@
   "organism": "human",
   "cell_type": "Schwann cell",
   "assay": "clonogenic colony formation assay",
-  "notes": "n = 3 independent biological replicates per cell line; sparse individual cells remained detectable by IncuCyte in 908TL at 100 nM and 1 uM.",
-  "source_quote": "In 908TL, area confluence was reduced by 50% at 10 nM of FHD-286, and no distinguishable colonies were observed at 100 nM and 1 \u03bcM, although sparse cells were still detectable by IncuCyte (Fig. 4, C and D, Supplementary Fig. S18). FHD-286 likewise reduced colony formation ability in STS26T, but the effect was less pronounced and primarily affected colony size. Distinguishable colonies were still present at 100 nM and 1 \u03bcM concentrations."
+  "notes": "n = 3 independent biological replicates per cell line; sparse individual cells remained detectable by IncuCyte in 908TL at 100 nM and 1 uM. Grounding (otto, 2026-12-23): grounded to CHEBI:233318 (FHD-286 / camibirstat) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor) for preclinical clonogenic colony formation inhibition (evidence_strength 3, ECO:0000178). CURIEs verified via SRI Node Normalizer, HGNC REST API, Cellosaurus, and EBI OLS4 (MONDO 2026-12-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO 2026-12-15): CHEBI:233318 (FHD-286), MONDO:0017827 (MPNST), CVCL_1B47 (90-8TL/908TL), CVCL_8917 (STS-26T/STS26T), NCBITaxon:9606 (Homo sapiens), CL:0002573 (Schwann cell); assay_id left null (no exact OBI term for clonogenic colony formation assay). RTX-KG2 check (2026-12-23): 0 edges for CHEBI:233318 -> MONDO:0017827.",
+  "source_quote": "In 908TL, area confluence was reduced by 50% at 10 nM of FHD-286, and no distinguishable colonies were observed at 100 nM and 1 μM, although sparse cells were still detectable by IncuCyte (Fig. 4, C and D, Supplementary Fig. S18). FHD-286 likewise reduced colony formation ability in STS26T, but the effect was less pronounced and primarily affected colony size. Distinguishable colonies were still present at 100 nM and 1 μM concentrations.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573",
+  "assay_id": null
 }

@@ -8,7 +8,28 @@
   "source_date": "2026-09-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:233318",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:95082",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:52615",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "pending_id": "6f13acde",
@@ -33,6 +59,11 @@
   "tissue": "sciatic nerve",
   "genotype": "Suz12 KO",
   "assay": "orthotopic sciatic nerve allograft bioluminescence imaging and caliper tumor volume measurement",
-  "notes": "Oral gavage 5 days on / 2 days off for 4-5 weeks; body weight remained stable throughout treatment.",
-  "source_quote": "In the Suz12 KO arm, FHD-286 treatment resulted in tumor growth inhibition (TGI) of 51.3%. It is important to note that a subset of mice exhibited near background levels of BLI signal (Fig. 6, A and B, Supplementary Fig. S21), suggesting tumor remission. I-BET-762 treatment resulted in uniform reduction of BLI signal across the treatment group with the cumulative TGI of 67.2%. Moreover, the combo regimen has demonstrated superior efficacy compared to both single agents, producing a cumulative TGI of 95.8%."
+  "notes": "Oral gavage 5 days on / 2 days off for 4-5 weeks; body weight remained stable throughout treatment. Grounding (otto, 2026-12-23): claim-only (semantic_triple: null, DESIGN.md A7) because this in vivo efficacy claim reports three distinct treatment arms together (FHD-286 51.3% TGI, I-BET-762 67.2% TGI, and FHD-286 + I-BET-762 combination 95.8% TGI), which cannot be collapsed into a single Drug -> Disease triple without omitting an agent or the combination effect. CURIEs verified via SRI Node Normalizer, HGNC REST API, Cellosaurus, and EBI OLS4 (MONDO 2026-12-01, ChEBI 258, CL 2026-11-13, UBERON 2026-11-05, OBI 2026-11-03, NCBITaxon 2026-11-09, ECO 2026-12-15): CHEBI:233318 (FHD-286 / camibirstat), CHEBI:95082 (Molibresib / I-BET-762 / GSK525762), MONDO:0017827 (MPNST), NCBIGene:52615 (mouse Suz12), NCBITaxon:10090 (Mus musculus), UBERON:0001322 (sciatic nerve); cell_line_id left null (JW18.2 not in Cellosaurus), genotype_id left null (no named MGI allele), assay_id left null (compound orthotopic allograft BLI and caliper measurement). RTX-KG2 check (2026-12-23): 0 edges for CHEBI:233318 -> MONDO:0017827 or CHEBI:95082 -> MONDO:0017827.",
+  "source_quote": "In the Suz12 KO arm, FHD-286 treatment resulted in tumor growth inhibition (TGI) of 51.3%. It is important to note that a subset of mice exhibited near background levels of BLI signal (Fig. 6, A and B, Supplementary Fig. S21), suggesting tumor remission. I-BET-762 treatment resulted in uniform reduction of BLI signal across the treatment group with the cumulative TGI of 67.2%. Moreover, the combo regimen has demonstrated superior efficacy compared to both single agents, producing a cumulative TGI of 95.8%.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": null,
+  "tissue_id": "UBERON:0001322",
+  "genotype_id": null,
+  "assay_id": null
 }
