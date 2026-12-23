@@ -7,7 +7,28 @@
   "source_year": 2026,
   "source_date": "2026-08-12",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31357373_31357376del",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0063",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "pending_id": "9a4e2109",
@@ -30,12 +56,21 @@
   "knowledge_level": "observation",
   "source_quote": "The minigene analysis demonstrated that the c.7970+4_7970+7del variant caused complete skipping of exon 54 in the NF1 gene, resulting in a frameshift and premature translational termination (p.Thr2625Ter), thereby producing a truncated protein (Figure 4B).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "HEK293T",
+  "cell_line_id": "CVCL_0063",
   "construct": "pMini-CopGFP NF1 exon 53-55 minigene carrying c.7970+4_7970+7del",
   "assay": "minigene splicing assay",
+  "assay_id": "OBI:0001170",
   "variant": {
     "text": "c.7970+4_7970+7del",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31357373_31357376del",
+    "mane_c_hgvs": "NM_001042492.3:c.7970+4_7970+7del",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
-  "notes": "Full text from PMC13506871 (Methods & Results, Figure 4). Coded ECO:0000178 (living HEK293T cells transiently transfected with pMini-CopGFP vector). RT-PCR band shifted from 446 bp (WT) to 345 bp (mutant, 101 bp exon 54 skipped), confirmed by Sanger sequencing and concordant with SpliceAI and RNA Splicer predictions. Conclusion notes endogenous NF1 mRNA levels and neurofibromin protein were not directly assessed (transcript may undergo NMD or truncation). Paper contains a copy-paste typo in the section heading (\"Splicing study of NF1 c.996-4A>G by minigene assay\"), while the body text and Figure 4 consistently analyze c.7970+4_7970+7del."
+  "notes": "Full text from PMC13506871 (Methods & Results, Figure 4). Coded ECO:0000178 (living HEK293T cells transiently transfected with pMini-CopGFP vector). RT-PCR band shifted from 446 bp (WT) to 345 bp (mutant, 101 bp exon 54 skipped), confirmed by Sanger sequencing and concordant with SpliceAI and RNA Splicer predictions. Conclusion notes endogenous NF1 mRNA levels and neurofibromin protein were not directly assessed (transcript may undergo NMD or truncation). Paper contains a copy-paste typo in the section heading (\"Splicing study of NF1 c.996-4A>G by minigene assay\"), while the body text and Figure 4 consistently analyze c.7970+4_7970+7del. Grounding (Otto, 2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — no edge_constraints.yaml predicate for Mutation -> exon skipping / mRNA splicing defect). SRI Node Normalizer + UniProt + Cellosaurus (CVCL_0063) + OLS4 (OBI 2026-11-03, ECO 2026-12-15); VariantValidator 4.0.1.dev7+gbdab9c72f; ClinGen CA16620378 / ClinVar Variation 420082."
 }
