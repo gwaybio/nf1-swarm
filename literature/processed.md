@@ -1121,3 +1121,4 @@
 | Yay et al. 2026 (BMC Pediatr) | 43058632 | 2 | 2026-12-23 | 086a281e, 0a2e87b2 |
 | Beale et al. (2026) Acta Neuropathol Commun | 43053164 | 13 | 2026-12-23 | 39134402, ec81dd73, 72090895, d4ac16c2, 83fcbc96, d3aa7928, d6351b16, 3f6dd2ca, 4616df51, 33e47a3f, 2ff12bd4, 844b4f5e, a5a05de7 |
 | Andersen KS (1973) | 4770141 | 4 | 2026-12-23 | pending_697f6f5b, pending_92c2053e, pending_95431673, pending_605a9ddd |
+| Shao et al. 2026 | 43037639 | 9 | 2026-12-23 | b04f4367, 0459c82d, 385af588, aa396270, cd47ca31, dcb284be, 1ff65111, 1546605f, 8f8553e5 |
