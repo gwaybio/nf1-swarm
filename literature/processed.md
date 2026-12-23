@@ -1213,3 +1213,4 @@
 | DiFrischia et al. (2026) J Am Acad Dermatol | 42567206 | 3 | 2026-12-23 | 352bdd13, 1c271464, 0c068692 |
 | Bicer A, Karadag HE, Topaloglu E et al. (2026) — Plast Reconstr Surg Glob Open | 42559632 | 4 | 2026-12-23 | c11ce169, 2b0fdc9d, 2647e37e, 1dcea87b |
 | Nalamothu et al. (2026) J Med Cases | 42564404 | 3 | 2026-12-23 | c82040b0, 7a328c46, 4acefacc |
+| Xia et al. (2026) — Front Surg | 42564614 | 4 | 2026-12-23 | a83062ec, 990cc936, 41754627, 820fd539 |
