@@ -1225,3 +1225,4 @@
 | Miller et al. (2026) Cureus | 42519282 | 6 | 2026-12-23 | pending_12141928, pending_249c6d74, pending_617f0c36, pending_8e9553b8, pending_9ee2847f, pending_ea05615f |
 | Chaaban et al. (2026) — Kidney Med | 42518502 | 1 | 2026-12-23 | pending_12459415 |
 | Zhang S, Xu Y, Zhang J et al. (2026) — Front Pediatr | 42529156 | 3 | 2026-12-23 | pending_3ffb0a21, pending_6025efc6, pending_6deb6193 |
+| Coffey H, Arora K, Giefer MJ (2026) JPGN Rep — non-syndromic colonic ganglioneuroma in NF1-negative juvenile polyposis syndrome case report; out of scope, 0 NF1 claims | 42516733 | 0 | 2026-12-23 | 0 claims |
