@@ -10,11 +10,39 @@
   "source_year": 2026,
   "source_date": "2026-07-09",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5594",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012447",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0033669",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "MAPK1",
+    "subject_id": "NCBIGene:5594",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Abnormal myelination",
+    "object_id": "HP:0012447",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -22,16 +50,21 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "oligodendrocyte",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000128",
   "tissue": "corpus callosum",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002336",
   "genotype": "Mapk1A172V/+",
   "genotype_id": null,
   "construct": null,
@@ -43,5 +76,5 @@
   "claim_type": "genetic_association",
   "knowledge_level": "statistical_association",
   "source_quote": "At 10 weeks of age, we examined mature white-matter structure using transmission electron microscopy (Figure 3J). Like mice with oligodendrocyte-specific deletion of Nf1,64,68 a gain-of-function HRas variant,69 or mutant Ptpn11,65 colossal white matter in Mapk1A172V/+ mice displayed evidence of myelin decompaction (Figure 3K).",
-  "notes": "Full text from PMC13234240 (PMID:42057423). Note: source text contains the typo 'colossal' for 'callosal' (preserved verbatim in source_quote). Two-way repeated-measures ANOVA (n+/+ = 3, nA172V/+ = 4): p_interaction = 0.013, p_genotype = 0.019; Bonferroni post hoc p = 0.013 for myelinated axons with one decompacted quadrant."
+  "notes": "Full text from PMC13234240 (PMID:42057423). Note: source text contains the typo 'colossal' for 'callosal' (preserved verbatim in source_quote). Two-way repeated-measures ANOVA (n+/+ = 3, nA172V/+ = 4): p_interaction = 0.013, p_genotype = 0.019; Bonferroni post hoc p = 0.013 for myelinated axons with one decompacted quadrant. Grounding (Otto, 2026-12-23): NCBIGene:5594 (MAPK1), HP:0012447 (Abnormal myelination), NCBIGene:4763 (NF1), MONDO:0033669 (Noonan syndrome 13), NCBITaxon:10090 (Mus musculus), CL:0000128 (oligodendrocyte), UBERON:0002336 (corpus callosum) via SRI Name Resolver + SRI Node Normalizer + EBI OLS4 (CL, UBERON). genotype_id and assay_id left null. RTX-KG2 check: NCBIGene:5594|HP:0012447 (0 edges)."
 }

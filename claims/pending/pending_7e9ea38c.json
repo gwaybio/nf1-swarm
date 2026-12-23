@@ -10,11 +10,39 @@
   "source_year": 2026,
   "source_date": "2026-07-09",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0033669",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021060",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5594",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Mirdametinib",
+    "subject_id": "CHEBI:88249",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "Noonan syndrome 13",
+    "object_id": "MONDO:0033669",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -22,10 +50,15 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +76,5 @@
   "claim_type": "drug_response",
   "knowledge_level": "statistical_association",
   "source_quote": "In vehicle-treated cages, a high rate of mortality was observed in Mapk1A172V/A172V pups, and the genotype frequency deviated from Mendelian ratios at PD21 (Figure 1E, left). However, no deaths occurred in mirdametinib-treated cages, restoring Mendelian ratios (Figure 1E, right) and confirming that downstream MAPK activation is pathological in mice modeling MRR.",
-  "notes": "Full text from PMC13234240 (PMID:42057423). Vehicle cages deviated from Mendelian ratios at PD21 (4.40% Mapk1A172V/A172V; Chi-squared X2(2, N=91) = 15.79, p = 0.0004); mirdametinib-treated cages restored Mendelian ratios (24.39% Mapk1A172V/A172V; X2(2, N=82) = 0.57, p = 0.75) with zero deaths."
+  "notes": "Full text from PMC13234240 (PMID:42057423). Vehicle cages deviated from Mendelian ratios at PD21 (4.40% Mapk1A172V/A172V; Chi-squared X2(2, N=91) = 15.79, p = 0.0004); mirdametinib-treated cages restored Mendelian ratios (24.39% Mapk1A172V/A172V; X2(2, N=82) = 0.57, p = 0.75) with zero deaths. Grounding (Otto, 2026-12-23): CHEBI:88249 (Mirdametinib), MONDO:0033669 (Noonan syndrome 13 / MAPK1-related Rasopathy), MONDO:0021060 (RASopathy), NCBIGene:5594 (MAPK1), NCBITaxon:10090 (Mus musculus) via SRI Name Resolver + SRI Node Normalizer. genotype_id and assay_id left null (novel knock-in allele; custom survival assay). RTX-KG2 check: CHEBI:88249|MONDO:0033669 (0 edges), CHEBI:88249|MONDO:0021060 (0 edges)."
 }
