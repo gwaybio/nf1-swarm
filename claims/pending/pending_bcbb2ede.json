@@ -19,29 +19,56 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "thalamus",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001897",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "3T T1-weighted structural brain MRI (FreeSurfer volumetric segmentation with ComBat harmonization)",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012694",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0005089",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Enlarged thalamic volume",
+    "object_id": "HP:0012694"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Normative log10(SubcorticalVolume) = beta0 + beta1*log10(TBV) + epsilon fit in TD youth (N=80; thalamus beta=0.74, 95% CI 0.59-0.88, pFDR < 0.001, hypoallometric). Sensitivity analyses controlling for age and imaging pipeline yielded similar hypoallometric scaling. Significant deviation defined by non-overlapping 95% CIs between observed NF1 (N=27) and TD-predicted allometric range (Fig. 2)."
+  "notes": "Normative log10(SubcorticalVolume) = beta0 + beta1*log10(TBV) + epsilon fit in TD youth (N=80; thalamus beta=0.74, 95% CI 0.59-0.88, pFDR < 0.001, hypoallometric). Sensitivity analyses controlling for age and imaging pipeline yielded similar hypoallometric scaling. Significant deviation defined by non-overlapping 95% CIs between observed NF1 (N=27) and TD-predicted allometric range (Fig. 2). | Grounded by Otto on 2026-12-23: semantic_triple MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0012694 (Enlarged thalamic volume; biolink:has_phenotype; domain Disease -> range Phenotype per edge_constraints.yaml v2.2); EFO:0005089 (whole-brain volume) included in related_nodes as scaling reference. RTX-KG2c check (2026-12-23): 0 existing edges for MONDO:0018975 -> HP:0012694 (novel edge in KG2c). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001897 (dorsal plus ventral thalamus), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified. Sources (accessed 2026-12-23): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, EFO 3.97.0, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09); edge_constraints.yaml v2.2; claim_contract.yaml v3.0; RTX-KG2c PloverDB."
 }
