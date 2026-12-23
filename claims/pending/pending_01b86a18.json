@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:QXD8ZW7UVZ",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +46,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST88-14",
+  "cell_line_id": "CVCL_8916",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "pending_id": "01b86a18",
   "claim_text": "Selumetinib-resistant human NF1 MPNST ST88-14 MR II cells exhibit cross-resistance to 15 of 16 tested MEK inhibitors as well as ERK, mTOR, and RTK inhibitors in a 130-drug high-throughput screen, while remaining sensitive to the dual MEK and Aurora kinase inhibitor BI-847325.",
@@ -33,5 +66,5 @@
   "knowledge_level": "observation",
   "assay": "high-throughput drug screen",
   "source_quote": "Many drug sensitivities were unaffected, but the cells were markedly resistant to 15 of the 16 MEK inhibitors tested, with substantial increases in IC50 values. The otherwise MR cell lines continued to be sensitive only to BI-847325, but this drug also targets Aurora kinase, a known MPNST target (Patel et al., 2012). Resistance also developed to other classes of Ras inhibitors, including ERK, mTOR, and RTK inhibitors.",
-  "notes": "Full text read from PMC XML (PMC13470214). High-throughput screen of ~130 NF-focused drugs across 8 concentrations in parental ST88-14 vs selumetinib-resistant ST88-14 MR II cells (Fig. 1A, columns 1-2). Single parental cell line background (ST88-14)."
+  "notes": "Full text read from PMC XML (PMC13470214). High-throughput screen of ~130 NF-focused drugs across 8 concentrations in parental ST88-14 vs selumetinib-resistant ST88-14 MR II cells (Fig. 1A, columns 1-2). Single parental cell line background (ST88-14). [Otto 2026-12-23] Grounded via SRI Name Resolver + Node Normalizer, EBI OLS4 (MONDO), Cellosaurus API, and RTX-KG2 (2026-12-23): selumetinib=CHEBI:90227, BI-847325=UNII:QXD8ZW7UVZ (equiv CHEMBL.COMPOUND:CHEMBL3699142), MPNST=MONDO:0017827, NF1=MONDO:0018975, ST88-14=CVCL_8916, human=NCBITaxon:9606; cell_type_id left null (tumor identity captured by MONDO:0017827). Claim-only (semantic_triple: null): multi-class cross-resistance profile (MEK/ERK/mTOR/RTK inhibitors) with retained BI-847325 sensitivity has no single Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check: 0 edges for CHEBI:90227->MONDO:0017827 and UNII:QXD8ZW7UVZ->MONDO:0017827."
 }
