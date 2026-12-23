@@ -8,7 +8,53 @@
   "source_date": "2026-08-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31327718C>T",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021023",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000286",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000465",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001837",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,24 +66,35 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "skin",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "physical examination",
-  "assay_id": null,
+  "assay_id": "OBI:0002441",
   "variant": {
     "text": "c.5488C>T (p.Arg1830Cys)",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31327718C>T",
+    "mane_c_hgvs": "NM_001042492.3:c.5488C>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg1830Cys)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
   "pending_id": "daf896b7",
   "claim_text": "A 7-year-11-month-old patient with neurofibromatosis type 1 carrying the de novo NF1 c.5488C>T (p.Arg1830Cys) variant and coexisting CAIS presented with scattered café-au-lait macules alongside atypical dysmorphic features including epicanthal folds, webbed neck, and broad thumbs and toes.",
@@ -46,5 +103,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Physical examination revealed scattered café-au-lait macules over the skin, accompanied by epicanthal folds, webbed neck, broad thumbs and toes (Figures 1A,B).",
-  "notes": "Single case report (n=1). WES excluded pathogenic variants in Noonan syndrome genes (PTPN11, SOS1, RAF1, KRAS) and 17q11.2 microdeletions. Patient also carried a maternally inherited AR c.2599G>A (p.Val867Met) variant causing CAIS and a benign 46,XY,15pstk+ polymorphism. Issue #3075."
+  "notes": "Single case report (n=1). WES excluded pathogenic variants in Noonan syndrome genes (PTPN11, SOS1, RAF1, KRAS) and 17q11.2 microdeletions. Patient also carried a maternally inherited AR c.2599G>A (p.Val867Met) variant causing CAIS and a benign 46,XY,15pstk+ polymorphism. Issue #3075. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7) — multi-phenotype clinical case presentation (5 HPO features in a single patient with dual NF1 + CAIS diagnosis); no single Biolink triple captures the composite dysmorphic phenotype without losing context. Variant normalized via scripts/variant_normalizer.py on NM_001042492.3:c.5488C>T (preserving Dirk's verbatim text and reference_sequence): NC_000017.11:g.31327718C>T / NM_001042492.3:c.5488C>T / NP_001035957.1:p.(Arg1830Cys) (ClinVar VCV000208853; VariantValidator 4.0.1.dev7+gbdab9c72f). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NC_000017.11:g.31327718C>T (Mutation), MONDO:0018975 (neurofibromatosis type 1), MONDO:0021023 (complete androgen insensitivity syndrome), HP:0000957 (Cafe-au-lait spot), HP:0000286 (Epicanthus), HP:0000465 (Webbed neck), HP:0011304 (Broad thumb), HP:0001837 (Broad toe). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay_id=OBI:0002441 (physical examination of an organism), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB check (2026-12-23): NCBIGene:4763 -> HP:0000957 has 2 edges (biolink:gene_associated_with_condition, 1 PMID); DOID:0111253 -> HP:0000957 has 4 edges (23 PMIDs; PMID:42719078 not cited). Sources (2026-12-23): SRI Name Resolver & Node Normalizer; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI ClinVar & Taxonomy (via scripts/identifier_lookups.py); VariantValidator 4.0.1.dev7+gbdab9c72f; edge_constraints.yaml v2.2."
 }
