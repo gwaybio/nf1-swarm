@@ -1134,3 +1134,4 @@
 | Guo YX et al. (2026) Orphanet J Rare Dis | 43015836 | 14 | 2026-12-23 | pending_e5cf99b4, pending_8f903a42, pending_5b103907, pending_9e995a6a, pending_e7bb2395, pending_e9e611eb, pending_fa193758, pending_bb27a5cd, pending_58f241b0, pending_857572f8, pending_27655643, pending_d1ac8296, pending_24dabadc, pending_50fd1abe |
 | Panahidizjikan et al. (2026) — MicroPubl Biol | 42997200 | 6 | 2026-12-23 | pending_3bae214a, pending_63f70c14, pending_0c39c774, pending_9af4813e, pending_6bc90269, pending_4a221a39 |
 | Berman Y, Lee BH, Liu AP et al. (2026) iScience — published corrigendum to PMID:42866620 (Asia Pacific NF1 consensus); 0 independent NF1 claims | 42997825 | 0 | 2026-12-23 | 0 claims |
+| Charnay et al. (2026) J Neuroendocrinol | 42971718 | 5 | 2026-12-23 | 1922da85, ebf247e1, 595257cd, e9bdb0cf, 1ac21a53 |
