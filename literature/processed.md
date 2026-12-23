@@ -1129,3 +1129,4 @@
 | Samà L et al. (2026) Front Oncol | 43031742 | 4 | 2026-12-23 | pending_74ac285a, pending_bec6cd69, pending_217e3c67, pending_582a41ad |
 | Gavrila et al. (2026) — Diagnostics (Basel) | 43028490 | 10 | 2026-12-23 | 002e7876, a757edd7, 048b9d31, 48484db8, c68f7483, ef6a02e4, 3dd04c53, c1ec7c84, 2c2ecbfa, ca38612a |
 | Asadigandomani H, Chen X, Stewart JM et al. (2026) Am J Ophthalmol Case Rep | 43022765 | 3 | 2026-12-23 | addb91cb, ec9d7f07, a444356e |
+| Liu et al. 2026 (Ital J Pediatr) — Intrafamilial neurovascular heterogeneity in pediatric NF1-associated moyamoya syndrome | 43021292 | 3 | 2026-12-23 | d8193e36, a6758fc7, a68fcf68 |
