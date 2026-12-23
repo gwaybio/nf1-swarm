@@ -8,7 +8,43 @@
   "source_date": "2026-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C5907968",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:67603",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:24066",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "pending_id": "270d156a",
@@ -29,9 +70,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "plexiform neurofibroma",
   "genotype": "Dhh-Cre;Nf1fl/fl",
   "assay": "qRT-PCR",
+  "assay_id": "OBI:0000911",
   "source_quote": "To provide a further measure of on-target RAS pathway inhibition, we quantified Dusp6 and Spry4, downstream transcriptional targets of the RAS/MEK pathway in this system (25). Expression of both transcripts was substantially decreased in the BI6674 treatment groups (30 and 100 mg/kg), similar to effects of the MEK inhibitor selumetinib (Fig. 4C), confirming on-target inhibition of the RAS/MEK pathway by BI6674 at both doses.",
-  "notes": null
+  "notes": "Grounded by Otto (2026-12-23): claim-only (semantic_triple=null per DESIGN.md A7 — comparative pharmacodynamic mRNA expression readout of two target genes Dusp6 and Spry4 across BI6674 and selumetinib has no single faithful Biolink predicate in edge_constraints.yaml v2.2). Entities: UMLS:C5907968 (KRAS Inhibitor BI 3706674 / BI6674; SRI canonical biolink:Drug, xref NCIT:C202247), CHEBI:90227 (Selumetinib), NCBIGene:18015 (mouse Nf1), NCBIGene:67603 (mouse Dusp6), NCBIGene:24066 (mouse Spry4), GO:0007265 (Ras protein signal transduction), MONDO:0003304 (plexiform neurofibroma). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id omitted (tumor identity belongs in MONDO, not UBERON), genotype_id omitted (composite conditional genotype), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay); evidence_type ECO:0000179 verified. RTX-KG2 check (2026-12-23): 0 edges for CHEBI:90227 -> MONDO:0003304; 0 edges for UMLS:C5907968 -> MONDO:0003304. Sources: SRI Name Resolver & SRI Node Normalizer, EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, NCBITaxon 2026-11-09, OBI 2026-11-03, ECO 2026-12-15, GO 2026-07-26, CHEBI 258, NCIT 26.02d [2026-03-19]), PubChem (CID 168268166), RTX-KG2 PloverDB (2026-12-23)."
 }

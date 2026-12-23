@@ -8,11 +8,33 @@
   "source_date": "2026-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C5907968",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "KRAS Inhibitor BI 3706674",
+    "subject_id": "UMLS:C5907968",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "pending_id": "f3b9cc6e",
@@ -29,9 +56,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "plexiform neurofibroma",
   "genotype": "Dhh-Cre;Nf1fl/fl",
   "assay": "serial 7T MRI volumetric analysis",
+  "assay_id": "OBI:0002985",
   "source_quote": "Tumor volumes, measured by serial MRI, increased in vehicle-treated mice but decreased in BI6674-treated mice: 6 of 12 mice in the group of 30 mg/kg and 9 of 13 mice in the group of 100 mg/kg showed tumor reduction (Fig. 4, E and F). Mixed-model analysis showed that both doses of BI6674 reduced tumor growth rate (both P < 0.0001), with no notable difference between them (P = 0.1867) (table S3).",
-  "notes": "Authors note BI6674 also inhibited HRAS-GTP in vitro, so in vivo regression may reflect combined KRAS and HRAS inhibition."
+  "notes": "Authors note BI6674 also inhibited HRAS-GTP in vitro, so in vivo regression may reflect combined KRAS and HRAS inhibition. | Grounded by Otto (2026-12-23): semantic_triple UMLS:C5907968 BENEFICIAL_IN_MODELS_OF MONDO:0003304 (biolink:beneficial_in_models_for; Drug -> Disease per edge_constraints.yaml v2.2; preclinical single-agent efficacy in Dhh-Cre;Nf1fl/fl mouse PNF model, strength 3). Entities: UMLS:C5907968 (KRAS Inhibitor BI 3706674 / BI6674; SRI canonical biolink:Drug, xref NCIT:C202247), MONDO:0003304 (plexiform neurofibroma), NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id omitted (tumor identity belongs in MONDO, not UBERON), genotype_id omitted (composite conditional genotype), assay_id=OBI:0002985 (magnetic resonance imaging assay); evidence_type ECO:0000179 verified. RTX-KG2 check (2026-12-23): 0 edges for UMLS:C5907968 -> MONDO:0003304. Sources: SRI Name Resolver & SRI Node Normalizer, EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, NCBITaxon 2026-11-09, OBI 2026-11-03, ECO 2026-12-15, GO 2026-07-26, CHEBI 258, NCIT 26.02d [2026-03-19]), PubChem (CID 168268166), RTX-KG2 PloverDB (2026-12-23)."
 }

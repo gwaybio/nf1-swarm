@@ -8,7 +8,38 @@
   "source_date": "2026-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C5907968",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12505",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12524",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "pending_id": "4c7ff1fe",
@@ -29,9 +65,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "plexiform neurofibroma",
   "genotype": "Dhh-Cre;Nf1fl/fl",
   "assay": "high-dimensional flow cytometry",
+  "assay_id": "OBI:0000916",
   "source_quote": "While total immune cell numbers remained unchanged after 60 days of treatment (Fig. 5C), MEK inhibition decreased total tumor-associated macrophages (TAMs; CD45+,TCRβ−, CD11b+, side-scatterlow, Ly6G−, Ly6C−, CD14hi, CD172ahi, and CD163+), whereas KRAS inhibition paradoxically increased macrophage activation markers CD44 and CD86, suggesting enhanced antigen presentation capacity (Fig. 5D). KRAS inhibition also selectively reduced DCs (DC1 and DC2) (CD45+, TCRβ−, CD11c+, and MHCII+) (Fig. 5E) and increased neutrophilic myeloid-derived suppressor cells (nMDSCs; CD45+, TCRβ−, CD11b+, side-scatter low, Ly6C+, and Ly6G+) (Fig. 5F).",
-  "notes": null
+  "notes": "Grounded by Otto (2026-12-23): claim-only (semantic_triple=null per DESIGN.md A7 — comparative tumor immune microenvironment profiling across BI6674 and selumetinib has no faithful Biolink predicate in edge_constraints.yaml v2.2). Entities: UMLS:C5907968 (KRAS Inhibitor BI 3706674 / BI6674; SRI canonical biolink:Drug, xref NCIT:C202247), CHEBI:90227 (Selumetinib), NCBIGene:18015 (mouse Nf1), NCBIGene:12505 (mouse Cd44), NCBIGene:12524 (mouse Cd86), MONDO:0003304 (plexiform neurofibroma). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id omitted (tumor identity belongs in MONDO, not UBERON), genotype_id omitted (composite conditional genotype), assay_id=OBI:0000916 (flow cytometry assay); evidence_type ECO:0000179 verified. RTX-KG2 check (2026-12-23): 0 edges for CHEBI:90227 -> MONDO:0003304; 0 edges for UMLS:C5907968 -> MONDO:0003304. Sources: SRI Name Resolver & SRI Node Normalizer, EBI OLS4 (MONDO 2026-12-01, CL 2026-11-13, UBERON 2026-11-05, NCBITaxon 2026-11-09, OBI 2026-11-03, ECO 2026-12-15, GO 2026-07-26, CHEBI 258, NCIT 26.02d [2026-03-19]), PubChem (CID 168268166), RTX-KG2 PloverDB (2026-12-23)."
 }
