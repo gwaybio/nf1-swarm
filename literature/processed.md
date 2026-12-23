@@ -1219,3 +1219,4 @@
 | Wieniawski et al. (2026) — Am J Case Rep | 42548028 | 4 | 2026-12-23 | pending_04d80367, pending_5bc11888, pending_b7e81986, pending_4d47b71e |
 | Menaker SA, Michel M, Garcia CM et al. (2026) J Neurosurg Case Lessons — sporadic NF1-negative vestibular schwannoma malignant transformation case report; out of scope, 0 NF1 claims | 42546347 | 0 | 2026-12-23 | 0 claims |
 | Futagami et al. (2026) J Surg Case Rep | 42541031 | 1 | 2026-12-23 | de4f1cdc |
+| Gross AM et al. (2026) — Neurooncol Adv | 42540436 | 6 | 2026-12-23 | e8bf0be3, 914fddf4, 29a638eb, c3051bbd, d86f59b7, d9a31339 |
