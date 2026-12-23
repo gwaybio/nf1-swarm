@@ -1156,3 +1156,4 @@
 | Salvador et al. (2026) — Drugs Context — Standalone NF1: guiding the transition from paediatric to adult care | 42820191 | 11 | 2026-12-23 | pending_3d9524ee, pending_55540a1e, pending_b33926a8, pending_1aaf91fa, pending_0ead449c, pending_4307a031, pending_91ec129b, pending_d1116b30, pending_c28f39a5, pending_373dd643, pending_5628f359 |
 | Adeyemi et al. (2026) — Neurol Ther | 42814344 | 9 | 2026-12-23 | b98840b0, c85ce28d, a2c4dd70, 60ccdcba, 4a2fe95b, ad8a8f06, a322633e, 972d2ec0, 5f828fce |
 | Sahneh et al. (2026) — Radiol Case Rep | 42787845 | 2 | 2026-12-23 | 6fe009c4, 6b9d9484 |
+| Geng et al. (2026) Front Med (Lausanne) | 42780616 | 5 | 2026-12-23 | 1c7ade94, 146fdba7, 0fcc7cee, ef616a61, 537ba4b9 |
