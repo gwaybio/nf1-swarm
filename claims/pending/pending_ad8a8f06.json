@@ -14,17 +14,39 @@
   "source_tier": "primary",
   "source_quote": "A few patients in China (n = 2) and Italy (n = 2) reported initial use of selumetinib in adulthood, starting it 2–4 years before the survey, and they noted that it had helped manage their symptoms.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Small anecdotal self-reported subgroup (n=4) within multinational qualitative survey conducted Jan-Apr 2024 prior to adult selumetinib approval.",
+  "notes": "Small anecdotal self-reported subgroup (n=4) within multinational qualitative survey conducted Jan-Apr 2024 prior to adult selumetinib approval. [Otto 2026-12-23] Grounded via OLS4 + SRI Node Normalizer (ChEBI 258, MONDO 2026-12-01, NCBITaxon 2026-11-09, OBI 2026-11-03, ECO 2026-12-15). RTX-KG2 check (CHEBI:90227 -> MONDO:0003304 and MONDO:0018975): 0 existing edges.",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -35,13 +57,18 @@
   "genotype_id": null,
   "construct": null,
   "assay": "web-assisted telephone qualitative survey interview",
-  "assay_id": null,
+  "assay_id": "OBI:0003725",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ]
 }
