@@ -1332,3 +1332,4 @@
 | Lyons et al. (2026) Pain Ther | 41999556 | 8 | 2026-12-23 | a8732561, ac0072c9, 7bd66ae6, 3fe40b4d, 662e6f34, 7d906352, 63a75b91, a27d5bc4 |
 | Yang et al. (2026) Neurol Ther | 41998351 | 12 | 2026-12-23 | pending_4ba8fb05, pending_1e8e21ef, pending_c924c087, pending_ff69ced2, pending_3fae6604, pending_dea38261, pending_4c69023d, pending_4582d328, pending_f40fd656, pending_85b9c21f, pending_c909112e, pending_50634310 |
 | Mousavi et al. (2026) Int Med Case Rep J | 42006548 | 5 | 2026-12-23 | pending_24ea89c7, pending_f9f41cf7, pending_5d3207d8, pending_acc68922, pending_04c3f061 |
+| Shokri Varniab et al. (2026) — Curr Probl Diagn Radiol | 41991447 | 8 | 2026-12-23 | 19873e59, 33072bf4, 6ff04d92, 23123be8, 7a79ac75, 93965ae6, 28e42bb0, a5b642e9 |
