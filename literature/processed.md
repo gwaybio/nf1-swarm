@@ -1377,3 +1377,4 @@
 | Raza et al. (2026) Clin Case Rep | 41782950 | 3 | 2026-12-23 | 85fd3bb7, d6a1e4ee, 55e36a79 |
 | Olivares Peña et al. (2026) Surg Neurol Int | 41783196 | 2 | 2026-12-23 | pending_14e75b87, pending_a47d935d |
 | Kaya et al. (2026) | 41772875 | 3 | 2026-12-23 | 278211a9, 381eacdf, 554607b3 |
+| Liu Q, Long Y (2026) — BMC Pediatr | 41761151 | 3 | 2026-12-23 | pending_f6ad2ae6, pending_60e47b40, pending_26547d37 |
