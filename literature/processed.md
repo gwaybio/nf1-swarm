@@ -1276,3 +1276,4 @@
 | Zhang et al. (2026) | 42311262 | 3 | 2026-12-23 | 3c478381, 546b7117, 7d4f2b8f |
 | Uriarte-Arrazola et al. (2026) Nat Commun | 42310314 | 12 | 2026-12-23 | d98ab831, e3b9718f, 120b6d25, 8ccc23ce, 85f629e6, d4ec29a8, c80836bc, ec09132f, af498642, 4e27b185, dd96d2f1, 402544b7 |
 | Wang H, Liu J, Huang B et al. (2026) — Front Med (Lausanne) | 42305962 | 5 | 2026-12-23 | pending_a9ddb092, pending_9b19b5e0, pending_9e818168, pending_c8c36712, pending_a607606f |
+| Alassaf N (2026) — J Neurosurg Case Lessons | 42296552 | 3 | 2026-12-23 | 6be402b6, dea5dfc9, 132cc7b8 |
