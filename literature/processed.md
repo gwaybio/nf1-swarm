@@ -1230,3 +1230,4 @@
 | Wu et al. (2026) Genes (Basel) | 42510878 | 11 | 2026-12-23 | 70afba2e, 0d3b2f10, 3dba1882, cf050dd7, d42f0e50, b265ee7e, f0f556da, b152723e, 20d8a1b5, dd112c7d, c15b1b65 |
 | Butnariu et al. (2026) Genes (Basel) | 42510883 | 13 | 2026-12-23 | 61df41de, 4e042f20, 44ca625e, fcc4475b, 5affa9ac, 375adf45, c80cad5d, 9636c3ce, 0c9a0076, f19659af, 91c78265, 1e749b50, d49ef999 |
 | Angeloni et al. (2026) Einstein (Sao Paulo) | 42524928 | 8 | 2026-12-23 | 44a26c0e, d04d4373, b046b2c6, d099980f, d9269892, bc221060, cbb2219b, 6ac039c3 |
+| Shioda et al. (2026) J Neurosurg Case Lessons | 42508072 | 4 | 2026-12-23 | e1b8cdf4, be8862d4, 4fea76fe, e1ebef7c |
