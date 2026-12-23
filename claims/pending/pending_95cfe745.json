@@ -8,7 +8,23 @@
   "source_date": "2026-02-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +35,22 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0003398",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "source_quote": "The bowel resection was indicated due to the compromise of the bowel vascular irrigation. The clinical course was marked by a complete resolution of symptoms, with no evidence of recurrence on abdominal US performed three months after the surgical procedure.",
   "tissue": "mid-jejunal mesentery",
   "assay": "surgical resection and abdominal ultrasound follow-up",
-  "notes": "Single pediatric case report (9-year-old male with NF1); approximately 40 cm of small intestine was resected with the mid-jejunal mesenteric mass."
+  "notes": "Single pediatric case report (9-year-old male with NF1); approximately 40 cm of small intestine was resected with the mid-jejunal mesenteric mass. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — measured clinical outcome of surgical resection has no faithful Biolink predicate in edge_constraints.yaml v2.2, per DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma), MONDO:0016755 (neurofibroma). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0003398 (mesentery of jejunum; no mid-jejunal-specific UBERON term), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB checked 2026-12-23: 0 edges for MONDO:0018975|HP:0001067 and MONDO:0018975|MONDO:0016755. Sources: SRI Name Resolver + SRI Node Normalizer (batch_ground_lookup.py, 2026-12-23), edge_constraints.yaml v2.2."
 }
