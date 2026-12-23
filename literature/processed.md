@@ -1147,3 +1147,4 @@
 | Laganovskis et al. (2026) — Diagnostics (Basel) | 42882245 | 4 | 2026-12-23 | efaaa3c6, c669314d, e8ada6ee, 63f3ff17 |
 | Snellings DA, Essuman K, Finander B et al. (2026) bioRxiv | 42856403 | 16 | 2026-12-23 | 6d903b41, 8863ea42, 46e2f2e3, 7925d6ff, ab0f34e6, 11bd9770, 68369ab9, 480056bb, 09426005, ab253305, aeccd748, 62ae2bbe, 1165446e, 3f3f34d3, cf4b6fba, 3cc45817 |
 | Alsabagh F, Chaaban KM, Girardo M et al. (2026) — Explor Neurosci | 42852273 | 3 | 2026-12-23 | pending_568a1a9c, pending_a1f39785, pending_747b4577 |
+| Anggitadewi LGD, Sindrawati O, Irianto KA et al. (2026) — J Orthop Case Rep | 42851894 | 6 | 2026-12-23 | fa302e13, 5d6e2051, c3b41097, 0ab9d268, e5440e2f, 0494ca8f |
