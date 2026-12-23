@@ -1136,3 +1136,4 @@
 | Berman Y, Lee BH, Liu AP et al. (2026) iScience — published corrigendum to PMID:42866620 (Asia Pacific NF1 consensus); 0 independent NF1 claims | 42997825 | 0 | 2026-12-23 | 0 claims |
 | Charnay et al. (2026) J Neuroendocrinol | 42971718 | 5 | 2026-12-23 | 1922da85, ebf247e1, 595257cd, e9bdb0cf, 1ac21a53 |
 | Sussman et al. (2026) Front Immunol | 42973577 | 12 | 2026-12-23 | pending_bfeda9a2, pending_68f57eb4, pending_88e99e36, pending_69fa2f94, pending_2e2778fc, pending_6aa52e06, pending_b3aab582, pending_b58478dc, pending_81054dfb, pending_b9b0a0cf, pending_1243526f, pending_42ece04d |
+| Friedrich et al. (2026) — Intramuscular Myxoma of the Shoulder in NF1 | 42968946 | 5 | 2026-12-23 | pending_58df25df, pending_0fa94f75, pending_6604113f, pending_08f178b4, pending_1e7fdc23 |
