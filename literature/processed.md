@@ -1151,3 +1151,4 @@
 | Ottenhoff MJ et al. (2026) JAACAP Open | 42846182 | 8 | 2026-12-23 | c80715ab, cc15e90b, c1ea805d, e0adb2f9, 41ebb6bf, e64e5ba6, 5bd06a72, d94c0dba |
 | Shi Y, Wang Z, Chen Q et al. (2026) — Front Oncol | 42845568 | 5 | 2026-12-23 | 89190723, 1919117b, 7d1b4792, 9068a997, f77345fb |
 | Yang F, Dai S, Huang L et al. (2026) — Front Oncol | 42840076 | 3 | 2026-12-23 | 9c789004, d195792e, e70579c3 |
+| Adeyemi A, Ferner RE, Nghiemphu PL et al. (2026) — Neurol Ther | 42848139 | 15 | 2026-12-23 | 400e4749, 92388de4, 29310a6b, 198c7f5d, e0dcbbf1, daf89420, 07a8026c, aea8403c, 345da77e, f9875cd2, 02d9a12a, 010d8625, 2c1ebba6, b5f520b9, de1a4208 |
