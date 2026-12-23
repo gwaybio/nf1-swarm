@@ -1257,3 +1257,4 @@
 | Boyd CJ, Muller JN, Wyatt HP et al. (2026) — Plast Reconstr Surg Glob Open | 42422248 | 8 | 2026-12-23 | 81c11c90, 954f7454, a1cf4fc2, 0f432848, b087e3ee, 09ee4281, 11cb2c58, 34652954 |
 | Ghaderian Jahromi M, Safari F, Nabavi A et al. (2026) — J Med Case Rep | 42401964 | 2 | 2026-12-23 | 27b6caf6, f43afb45 |
 | Jones PA et al. (2026) NPJ Precis Oncol | 42401714 | 8 | 2026-12-23 | 990b2479, 1b867027, 88fc9d23, 0bc59da9, c68c9712, 74a953e8, 5367eba2, 63a79063 |
+| Zhang X, Sui W, Zheng H et al. (2026) Front Pharmacol | 42394972 | 8 | 2026-12-23 | f95e80c7, 8f249b5e, 359b4b33, 101c3cd4, c6db0343, 962059fb, c97f7c01, 274688f3 |
