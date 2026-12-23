@@ -14,12 +14,38 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2776",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0971115",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,11 +56,13 @@
   "knowledge_level": "observation",
   "source_quote": "Specimen was GLUT-1 negative and CD31 positive (Fig 4, B). Genetic analysis found GNAQ p.Q209H with an allele frequency of 19% and NF1 exon 28 p.M1260fs with an allele frequency of 46%.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "liver",
+  "tissue_id": "UBERON:0002107",
   "assay": "biopsy histopathology, GLUT-1 and CD31 immunostaining, and genetic analysis",
   "variant": {
     "text": "NF1 exon 28 p.M1260fs",
     "reference_sequence": "not stated"
   },
-  "notes": "Primary case report (n=1, 15-year-old male with NF1; PMC12969465). Authors interpret the 46% NF1 exon 28 p.M1260fs allele frequency as consistent with a germline NF1 mutation and the 19% GNAQ p.Q209H allele frequency as a somatic mutation. No ErratumIn in PubMed XML."
+  "notes": "Primary case report (n=1, 15-year-old male with NF1; PMC12969465). Authors interpret the 46% NF1 exon 28 p.M1260fs allele frequency as consistent with a germline NF1 mutation and the 19% GNAQ p.Q209H allele frequency as a somatic mutation. No ErratumIn in PubMed XML. Grounding (Otto, 2026-12-23): SRI Name Resolver + Node Normalizer (MONDO:0018975 neurofibromatosis type 1; NCBIGene:4763 NF1; NCBIGene:2776 GNAQ; MONDO:0971115 benign vascular tumor; NCBITaxon:9606 human; UBERON:0002107 liver). Claim-only (semantic_triple: null) because the claim reports dual co-occurring mutations (germline NF1 exon 28 p.M1260fs + somatic GNAQ p.Q209H) and GLUT-1-negative/CD31-positive immunophenotype in a benign hepatic vascular lesion. variant_normalizer.py could not normalize NF1 exon 28 p.M1260fs because reference_sequence is not stated. RTX-KG2 (2026-12-23): 0 edges for NCBIGene:4763|MONDO:0018975 and NCBIGene:2776|MONDO:0018975."
 }
