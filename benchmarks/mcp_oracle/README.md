@@ -11,7 +11,7 @@ issue creation or baseline updates. This measures fixed query plans through
 2. Check the original paper by PMID, including the population, endpoint,
    publication date, context and exact quote. For entities, verify the
    namespace and ID against the ontology. Resolve ambiguous wording before
-   approval (especially NF1-004: phenotype vs disease). Check that the query
+   approval. NF1-004 deliberately queries both labels. Check that the query
    is fair; do not tune the target to match today's ranking.
 3. Only after human verification, move the file unchanged in name to
    `questions/approved/` and replace `review: null` with an object containing
@@ -39,7 +39,30 @@ mismatch fails the weekly job, not PR CI. Reports are `summary.md` and
 `report.json` (90-day Actions artifact), including commit, arguments,
 ranked IDs, checks and timings. Use a clean checkout for comparisons.
 
-Each search has one target. Recall@10 is the fraction found; MRR@10 averages
+Tier 1 checks foundations (including IRA1 similarity and both pNF labels).
+Tier 2 uses focused scientific questions. Tier 3 replays ordered, independent
+milestone queries, not autonomous reasoning. A question passes only when all
+its checks pass. Check counts include repeated targets in distinct questions.
+
+For each tier 3 milestone verify the year, study design, assay, ECO type,
+claim-level strength and interpretation against the source and the repository
+`scientific-governance/scientific-claim-rules/evidence_rubric.yaml`. Null assay
+means not annotated, not that no measurement was made. A recorded assay is
+checked verbatim. The rubric grades individual claims, not whether an entire
+mechanism is established. Do not infer a causal history from dates alone.
+
+The runner repeats tier 3 claim searches at minimum strengths 3 and 4. It
+checks every result meets the filter, and reports how many target claims
+remain in the top ten. Excluded targets are not regressions. The filtered
+calls do not enter the main rankings or latency. Review interpretations by
+hand: the runner does not grade prose or independently validate study quality.
+
+Pending PMID-only milestones are checked against accepted primary source IDs.
+They count against chain completeness but not retrieval recall. Once a paper
+appears, select and review its precise claim, quote, grade and assay before
+approving the chain. No placeholder milestone can be approved.
+
+Each scored search has one target. Recall@10 is the fraction found; MRR@10 averages
 reciprocal rank with zero for misses. Citation and exact quote agreement are
 conditional on hits. A dated query checks every returned row against its
 inclusive publication cutoff; missing dates fail. Entity accuracy uses the
