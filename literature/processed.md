@@ -1171,3 +1171,4 @@
 | Venter T, Rogers AD, Mende K et al. (2026) — Plast Surg (Oakv) | 42733410 | 5 | 2026-12-23 | 9b3f173b, 22afd854, 79274b4f, 687e684d, 5173fd87 |
 | Firouzfar et al. (2026) Ann Med Surg (Lond) | 42725160 | 3 | 2026-12-23 | 1c754f8a, dc0fe6f8, ae36e0f9 |
 | Yamazaki H, Kanazawa S, Ozawa K et al. (2026) — Surg Case Rep | 42719199 | 3 | 2026-12-23 | pending_d98f0e81, pending_56c6a670, pending_85244e81 |
+| Chaaban MK, Melville D, Womack Y et al. (2026) | 42719149 | 2 | 2026-12-23 | 645e9ec6, 715dfc4f |
