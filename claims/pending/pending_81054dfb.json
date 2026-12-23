@@ -13,12 +13,44 @@
   "source_date": "2026-10-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC13724378 XML (Results > HLA-class II gene DRB1 associations in NF1 tumors, Table 1: 9/91 carriers, 10.71% observed vs 3.15% expected). Retrospective cohort; requires independent prospective validation.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3123",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC13724378 XML (Results > HLA-class II gene DRB1 associations in NF1 tumors, Table 1: 9/91 carriers, 10.71% observed vs 3.15% expected). Retrospective cohort; requires independent prospective validation. Grounded 2026-12-23 via SRI Name Resolver/Node Normalizer, HGNC REST API, and EBI OLS4 (MONDO 2026-12-01); organism_id=NCBITaxon:9606; assay_id=null (no single OBI term for composite RNA-seq/WES/DNA-seq HLA typing). Allele HLA-DRB1*12:01 grounded to gene-level NCBIGene:3123 (HGNC:4948); HGG grounded to MONDO:0100342 (malignant glioma, exact synonym high grade glioma). RTX-KG2 (kg2cploverdb.transltr.io, accessed 2026-12-23): 0 existing edges between NCBIGene:3123 and MONDO:0021637.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "HLA-DRB1",
+    "subject_id": "NCBIGene:3123",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "low grade glioma",
+    "object_id": "MONDO:0021637"
+  },
   "bel_notation": null,
   "source_quote": "Noteworthy is HLA-DRB1*12:01, which is associated with NF1-LGG (OR = 3.69, CI = 1.62-7.38, p=0.001, Q = 0.049) but is not enriched in the sporadic pediatric LGG or HGG populations nor NF1-HGG and NF1-MPNST.",
   "curation_history": [
@@ -26,12 +58,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

@@ -13,12 +13,39 @@
   "source_date": "2026-10-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC13724378 XML (Results > HLA-class I associations in NF1-LGG, Table 1: 10/91 carriers, 10.87% observed vs 20.81% expected, Q=0.196). Strength 2 because Q=0.20 (borderline exploratory signal between 0.10 and 0.25).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3106",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3107",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC13724378 XML (Results > HLA-class I associations in NF1-LGG, Table 1: 10/91 carriers, 10.87% observed vs 20.81% expected, Q=0.196). Strength 2 because Q=0.20 (borderline exploratory signal between 0.10 and 0.25). Grounded 2026-12-23 via SRI Name Resolver/Node Normalizer, HGNC REST API, and EBI OLS4 (MONDO 2026-12-01); organism_id=NCBITaxon:9606; assay_id=null (no single OBI term for composite RNA-seq/WES/DNA-seq HLA typing). Allele HLA-B*07:02 grounded to gene-level NCBIGene:3106 (HGNC:4932); linked haplotype locus HLA-C*07:02 included as NCBIGene:3107 (HGNC:4933). RTX-KG2 (kg2cploverdb.transltr.io, accessed 2026-12-23): 0 existing edges between NCBIGene:3106 and MONDO:0021637.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "HLA-B",
+    "subject_id": "NCBIGene:3106",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "low grade glioma",
+    "object_id": "MONDO:0021637"
+  },
   "bel_notation": null,
   "source_quote": "A second allele, HLA-B*07:02 was underrepresented with borderline significance (OR = 0.46, CI = 0.22-0.91, p=0.020, Q = 0.20) in the NF1-LGG cohort. These two alleles (HLA-C*07:02 and HLA-B*07:02) are in near-complete linkage disequilibrium in European ancestry populations (32), indicating that this depletion likely represents a single haplotype.",
   "curation_history": [
@@ -26,12 +53,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
