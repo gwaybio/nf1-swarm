@@ -1140,3 +1140,4 @@
 | McDonald B, Ivanovich J, Wetherill L et al. (2026) J Community Genet | 42957923 | 9 | 2026-12-23 | 2683ab7e, 8cf2edd0, 0912f035, b0f20437, 1bfb21fc, ac3f8cdd, eec41c6d, 2296614a, 30684bce |
 | Sandow R, Garg G (2026) — Mol Genet Genomic Med | 42954321 | 3 | 2026-12-23 | a1323fa4, c522c938, 40ee59e4 |
 | Hirbe A, Moertel CL, Babovic-Vuksanovic D et al. (2026) Future Oncol — Plain Language Summary of Publication (PLSP) of ReNeu (PMID:39514826, C8190–C8210); 0 independent NF1 claims | 42954271 | 0 | 2026-12-23 | 0 claims |
+| Iazzetta AM, Sardina F, Rinaldo C (2026) Cells | 42929876 | 13 | 2026-12-23 | 74590a5d, 3c030dcb, 653b136b, 0881f863, 8f99cc5c, 44aa62e5, 13905acc, 8003d249, f92cd4ff, b17a4509, a554423c, 0986708c, 8666caeb |
