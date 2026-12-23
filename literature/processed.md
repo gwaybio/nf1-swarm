@@ -1295,3 +1295,4 @@
 | Zhang J, Pang X, Meng Y et al. (2026) — Front Med (Lausanne) | 42210931 | 4 | 2026-12-23 | pending_9689ecd2, pending_511b027e, pending_cfcac9e7, pending_2269f57b |
 | Armstrong JL, Nedjar OG, Morello A et al. (2026) Cureus — chronic post-craniotomy fistula in NF2 case report; out of scope, 0 NF1 claims | 42199600 | 0 | 2026-12-23 | 0 claims |
 | Zhu H, Tang Y, Dai X et al. (2026) — Quant Imaging Med Surg | 42147884 | 7 | 2026-12-23 | 7ff9ce70, 2c29179e, a27e52f5, bf2989f0, 6316f955, b56db813, ec5e4cda |
+| Silva JM, Canche L, Cheng A et al. (2026) — Proc Natl Acad Sci U S A | 42201959 | 15 | 2026-12-23 | 35591e21, aef49856, 27977a57, aae308b5, b30c3882, bd5cdc2b, 08cdfbd7, 3e655f92, 03ecaabc, dafa6023, f714b60c, 97f2f566, 21170c98, c7328395, 997590c4 |
