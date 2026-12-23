@@ -7,7 +7,43 @@
   "source_year": 2026,
   "source_date": "2026-07-31",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001569",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004349",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +54,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,5 +83,5 @@
   "evidence_type": "ECO:0000034",
   "knowledge_level": "knowledge_assertion",
   "source_quote": "Among the various manifestations of NF1 and SWN, intracranial neoplasms (such as glioma and vestibular schwannoma) and musculoskeletal sequalae of NF1 (e.g., scoliosis, low bone mineral density, long bone dysplasia, tibial pseudoarthrosis) may be more suitable for DCTs based on greater clinical trial experience [45,46,47,48,49,50], established clinical imaging guidelines [51,52], and/or use of more straightforward imaging strategies available at most radiology practices.",
-  "notes": "Informal expert opinion from the REiNS 2023 Winter Meeting (no formal voting); strength 1 per evidence_rubric.yaml. Original paper spellings sequalae and pseudoarthrosis preserved verbatim in source_quote."
+  "notes": "Informal expert opinion from the REiNS 2023 Winter Meeting (no formal voting); strength 1 per evidence_rubric.yaml. Original paper spellings sequalae and pseudoarthrosis preserved verbatim in source_quote. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — clinical trial imaging suitability assessment across multiple manifestations has no faithful Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008075 (schwannomatosis), MONDO:0021042 (glioma), MONDO:0001569 (acoustic neuroma / vestibular schwannoma), HP:0002650 (Scoliosis), HP:0004349 (Reduced bone mineral density), HP:0009736 (Tibial pseudarthrosis); general 'intracranial neoplasms' and 'long bone dysplasia' omitted as no exact canonical MONDO/HPO terms match. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (broad 'clinical imaging' spans multiple modalities). Sources: SRI Name Resolver / Node Normalizer (MONDO, HPO, NCBITaxon, checked 2026-12-23); ECO:0000034 verified via identifier_lookups.py; RTX-KG2c N/A (claim-only methodology assessment)."
 }
