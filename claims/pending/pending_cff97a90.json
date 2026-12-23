@@ -6,7 +6,28 @@
   "source_year": 2026,
   "source_date": "2026-07-20",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016982",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0200059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "curation_history": [
@@ -14,18 +35,26 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "claim_text": "Loss of nuclear H3K27me3 immunohistochemical expression occurs in both primary NF1-associated MPNST and its metastatic heterologous angiosarcoma component, enabling attribution of the pulmonary angiosarcoma metastasis to the primary MPNST.",
   "claim_type": "clinical_outcome",
   "source_quote": "Further staining for H3K27me3, an epigenetic marker that is lost in a significant amount of high-grade MPNSTs, showed loss of expression in the angiosarcoma tumor cells.17,18 The pathologist then went back to the original lumbar subcutaneous MPNST and found the same loss of H3K27me3 as well as a small focus of angiosarcoma, which had originally been missed.",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "immunohistochemistry",
-  "notes": "Single-patient illustrative case report (n=1, 25-year-old man with NF1). Note: paper abstract/Lessons contains a typo \"H327me3\" for H3K27me3.",
+  "assay_id": "OBI:0001986",
+  "notes": "Single-patient illustrative case report (n=1, 25-year-old man with NF1). Note: paper abstract/Lessons contains a typo \"H327me3\" for H3K27me3. | Grounded by Otto (2026-12-23): claim-only (semantic_triple=null, DESIGN.md A7 — diagnostic IHC observation of shared H3K27me3 loss across primary MPNST and metastatic angiosarcoma; no Biolink predicate in edge_constraints.yaml v2.2 models histone PTM loss across tumor components). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0016982 (angiosarcoma), HP:0200059 (Metastatic angiosarcoma). Histone mark H3K27me3 resolves to CHEBI:85045 (biolink:ChemicalEntity, not a Drug/Protein node label in edge_constraints.yaml) and is recorded here in notes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002048 (lung), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000180 verified. Sources (accessed 2026-12-23): SRI Name Resolver, SRI Node Normalizer (Biolink), EBI OLS4 (MONDO, HPO, UBERON, OBI, ECO), NCBI Taxonomy via batch_ground_lookup.py & identifier_lookups.py.",
   "pending_id": "cff97a90"
 }
