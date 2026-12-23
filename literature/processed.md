@@ -1128,3 +1128,4 @@
 | Ferreira RO et al. (2026) Mol Ther Oncol | 43032681 | 11 | 2026-12-23 | 32664d13, 813f3bea, 194e6ac8, 9c4a0ce8, a9591367, 4bce6aa7, b2e85e12, 6ad04e0a, 3bf8a00b, eed88eed, 6477ff78 |
 | Samà L et al. (2026) Front Oncol | 43031742 | 4 | 2026-12-23 | pending_74ac285a, pending_bec6cd69, pending_217e3c67, pending_582a41ad |
 | Gavrila et al. (2026) — Diagnostics (Basel) | 43028490 | 10 | 2026-12-23 | 002e7876, a757edd7, 048b9d31, 48484db8, c68f7483, ef6a02e4, 3dd04c53, c1ec7c84, 2c2ecbfa, ca38612a |
+| Asadigandomani H, Chen X, Stewart JM et al. (2026) Am J Ophthalmol Case Rep | 43022765 | 3 | 2026-12-23 | addb91cb, ec9d7f07, a444356e |
