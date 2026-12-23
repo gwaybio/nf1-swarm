@@ -29,6 +29,7 @@ Invoke from Antigravity via `run_workflow`:
 """
 import importlib.util
 import json
+import re
 import subprocess
 import tempfile
 import uuid
@@ -83,6 +84,60 @@ def run_queue_cli(*cli_args: str) -> dict | list:
     cmd = ["uv", "run", "python", str(QUEUE_CLI), "--repo-root", str(REPO), *cli_args]
     res = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, check=True)
     return json.loads(res.stdout)
+
+
+def post_issue_comment(issue_num: int, agent_name: str, body: str) -> None:
+    """Deterministically post an `[AgentName] STATUS:` comment with zero `@` handles."""
+    clean = re.sub(r"@([A-Za-z0-9_-]+)", r"\1", (body or "").strip())
+    if not clean:
+        return
+    if not clean.startswith(f"[{agent_name}]"):
+        clean = f"[{agent_name}] STATUS: {clean}"
+    with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as tf:
+        tf.write(clean + "\n")
+        path = tf.name
+    try:
+        res = subprocess.run(
+            ["gh", "issue", "comment", str(issue_num), "--repo", "gwaybio/nf1-swarm", "--body-file", path],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if res.returncode != 0:
+            log(f"WARNING: gh issue comment #{issue_num} ({agent_name}) failed: {res.stderr.strip()[:200]}")
+    finally:
+        Path(path).unlink(missing_ok=True)
+
+
+def prefetch_paper_text(pmid: str) -> str | None:
+    """Pre-fetch PubMed/PMC full text into a temp file so Dirk skips fetcher.py turns."""
+    out_path = Path(tempfile.gettempdir()) / f"nf1_prefetch_PMID_{pmid}_{uuid.uuid4().hex[:6]}.txt"
+    code = (
+        "import sys; from pathlib import Path; from literature.fetcher import PaperFetcher; "
+        "p = PaperFetcher().fetch(sys.argv[1]); "
+        "text = p.full_text or p.abstract or ''; "
+        "pdate = getattr(p, 'pub_date', '') or ''; "
+        "header = f'TITLE: {p.title}\\nAUTHORS: {p.authors}\\nJOURNAL: {p.journal}\\nYEAR: {p.year}\\n"
+        "PMID: {p.pmid}\\nPMCID: {p.pmcid}\\nDOI: {p.doi}\\nSOURCE_DATE: {pdate}\\n"
+        "HAS_FULL_TEXT: {bool(p.full_text)}\\n\\nABSTRACT:\\n{p.abstract}\\n\\nFULL_TEXT:\\n{text}'; "
+        "Path(sys.argv[2]).write_text(header, encoding='utf-8')"
+    )
+    try:
+        res = subprocess.run(
+            ["uv", "run", "--project", str(REPO), "python", "-c", code, str(pmid), str(out_path)],
+            cwd=REPO,
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+        )
+        if res.returncode == 0 and out_path.is_file() and out_path.stat().st_size > 200:
+            return str(out_path)
+    except Exception:
+        pass
+    out_path.unlink(missing_ok=True)
+    return None
 
 
 DIRK_SCHEMA = {
@@ -158,37 +213,45 @@ async def process_one_paper(item: dict) -> dict:
         "final_status": "unknown",
     }
 
+    prefetched_path: str | None = None
     try:
         # ── Stage 1: Dirk ──────────────────────────────────────────────────────
+        if not local_pdf:
+            prefetched_path = prefetch_paper_text(pmid)
         dirk_wt = f"/home/gway/repos/nf1-swarm-dirk-i{issue_num}"
         dirk_branch = f"dirk/paper-{pmid}-i{issue_num}"
-        dirk_prompt = f"""You are Dirk (nf1-swarm). Read AGENTS.md, .hermes/profiles/dirk/SOUL.md, and .hermes/agentic_harness/skills/role_skills/dirk/nf1-extract-claims/SKILL.md (load its `references/` only if needed for a review/consensus paper or edge case).
+        if local_pdf:
+            fetch_step = (
+                f"- LOCAL PDF SUPPLIED (paywalled full text ready on disk): read `{local_pdf}` directly (never commit the PDF). "
+                f"First check `pdftotext '{local_pdf}' - | wc -c`: if >= 2000 chars use `uv run python literature/text_cleaner.py --input '{local_pdf}'` "
+                f"(or `pdftotext` without `-layout`); if < 2000 chars (image-only scan), run `uv run python literature/text_cleaner.py --input '{local_pdf}' --force-ocr` "
+                f"(or render pages via `pdftoppm` + `read_file`) AND set `needs_archie: true` with `archie_reason` noting scanned/OCR PDF so Archie verifies quotes and numbers against page images."
+            )
+        elif prefetched_path:
+            fetch_step = (
+                f"- PRE-FETCHED PAPER TEXT READY ON DISK: read `{prefetched_path}` directly (skip re-running `literature/fetcher.py`; "
+                f"only fall back to `literature/fetcher.py` or `{REPO / 'literature' / 'paywalled_pdfs'}` if `HAS_FULL_TEXT: False`)."
+            )
+        else:
+            fetch_step = f"- Fetch PMC XML / `literature/fetcher.py` (or check `{REPO / 'literature' / 'paywalled_pdfs'}` if a local PDF exists)."
+
+        dirk_prompt = f"""You are Dirk (nf1-swarm). Read .hermes/profiles/dirk/SOUL.md and .hermes/agentic_harness/skills/role_skills/dirk/nf1-extract-claims/SKILL.md (AGENTS.md is already in your rules; load `references/` only if needed for a review/consensus paper or edge case).
 
 Task: Process GitHub Issue #{issue_num} (PMID:{pmid}, paper_type={paper_type}):
 Title: {title}
 
 Steps:
-1. Run `gh issue view {issue_num} --comments` to read full details.
-2. Create an isolated worktree from origin/main:
-   `scripts/new_worktree.sh dirk {dirk_branch} i{issue_num} --base origin/main`
-   Work strictly inside `{dirk_wt}`. NEVER touch `{REPO}`.
-3. Verify PMID:{pmid} is not already in `literature/processed.md` or `claims/`. Check PubMed XML for `ErratumIn`.
-4. Fetch full text:
-   {"- LOCAL PDF SUPPLIED (paywalled full text ready on disk): read `" + local_pdf + "` directly (never commit the PDF). First check `pdftotext '" + local_pdf + "' - | wc -c`: if >= 2000 chars use `uv run python literature/text_cleaner.py --input '" + local_pdf + "'` (or `pdftotext` without `-layout`); if < 2000 chars (image-only scan), run `uv run python literature/text_cleaner.py --input '" + local_pdf + "' --force-ocr` (or render pages via `pdftoppm` + `read_file`) AND set `needs_archie: true` with `archie_reason` noting scanned/OCR PDF so Archie verifies quotes and numbers against page images." if local_pdf else "- Fetch PMC XML / `literature/fetcher.py` (or check `" + str(REPO / "literature" / "paywalled_pdfs") + "` if a local PDF exists)."}
+1. Run `gh issue view {issue_num} --comments` to read full details, create an isolated worktree (`scripts/new_worktree.sh dirk {dirk_branch} i{issue_num} --base origin/main`), check `literature/processed.md`/`claims/` for duplicates, and check PubMed XML for `ErratumIn`. Work strictly inside `{dirk_wt}`; NEVER touch `{REPO}`.
+2. Read the paper text:
+   {fetch_step}
    Extract claims following FETA Stage 1 and DESIGN.md Part A:
    - Primary papers: primary claims (`semantic_triple: null`, `bel_notation: null`, `related_nodes: []`, verbatim `source_quote`, `source_date`, `curation_history` using `date +%F`).
    - Review/guideline papers: secondary lead claims (`source_tier: secondary`, `evidence_type: ECO:0000033`, strength <= 2, verified `cited_pmids`, saved to `claims/secondary/pending_<hex>.json`) plus any adopted consensus recommendations (`ECO:0000034`, strength <= 2, saved to `claims/pending/pending_<hex>.json`).
    - Also extract all cited primary NF1 PMIDs (verified via PubMed) so the workflow can deduplicate and queue them.
-5. Validate:
-   - `uv run python scientific-governance/claim-validation-harness/claim_validator.py`
-   - `uv run python scientific-governance/claim-validation-harness/check_cited_pmids.py`
-   - `uv run python scripts/check_claim_folders.py`
-6. Commit ONLY your new claim files in `{dirk_wt}` (`claim(dirk): <short title> (PMID {pmid}, issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`). Do NOT edit `literature/processed.md` before step 7 (step 7 appends it after rebasing inside the push lock so parallel Dirk runs never conflict on `processed.md`).
-7. Push safely, append to `literature/processed.md` atomically after rebase, and clean up the worktree using the serialized helper (NEVER force-push):
+3. In ONE chained command inside `{dirk_wt}`, validate ONLY your new claim files (`claim_validator.py <your_new_files...>`), run `check_cited_pmids.py` and `check_claim_folders.py`, commit ONLY your new claim files (`claim(dirk): <short title> (PMID {pmid}, issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`; do NOT edit `literature/processed.md`), and push/record/remove the worktree via:
    `uv run python {QUEUE_CLI} push-worktree --worktree {dirk_wt} --remove --record-paper "<ShortCitation>" --record-pmid {pmid} --record-claim-count <N> --record-claim-ids <ids...> --record-date $(date +%F)`
-8. Post `[Dirk] STATUS:` comment on issue #{issue_num} via `gh issue comment {issue_num} --body-file ...` (ZERO `@` handles anywhere).
 
-Do NOT ground entities, do NOT open a PR, do NOT close issue #{issue_num}, and do NOT open new GitHub issues yourself. Return the exact JSON via `finish`."""
+Do NOT run `gh issue comment` (the workflow posts `[Dirk] STATUS:` automatically from your `summary`), do NOT ground entities, do NOT open a PR, do NOT close issue #{issue_num}, and do NOT open new GitHub issues yourself. Return the exact JSON via `finish`."""
 
         dirk_out = await agent(
             dirk_prompt,
@@ -199,6 +262,7 @@ Do NOT ground entities, do NOT open a PR, do NOT close issue #{issue_num}, and d
         )
         result["stages"]["dirk"] = dirk_out
         result["cited_primary_pmids"] = dirk_out.get("cited_primary_pmids", [])
+        post_issue_comment(issue_num, "Dirk", dirk_out.get("summary", ""))
 
         if dirk_out["status"] != "ok":
             result["final_status"] = f"dirk_{dirk_out['status']}"
@@ -213,24 +277,22 @@ Do NOT ground entities, do NOT open a PR, do NOT close issue #{issue_num}, and d
         otto_wt = f"/home/gway/repos/nf1-swarm-otto-i{issue_num}"
         otto_branch = f"otto/ground-{pmid}-i{issue_num}"
         ids_csv = ", ".join(primary_ids)
-        otto_prompt = f"""You are Otto (nf1-swarm). Read AGENTS.md, .hermes/profiles/otto/SOUL.md, and .hermes/agentic_harness/skills/role_skills/otto/nf1-ground-claims/SKILL.md.
+        otto_prompt = f"""You are Otto (nf1-swarm). Read .hermes/profiles/otto/SOUL.md and .hermes/agentic_harness/skills/role_skills/otto/nf1-ground-claims/SKILL.md (AGENTS.md is already in your rules).
 
 Task: FETA Stage-2 grounding for Issue #{issue_num} (PMID:{pmid}, Dirk commit {dirk_out['commit_sha']}).
 Ground ONLY these primary pending claim IDs: {ids_csv}
 SKIP all `source_tier: secondary` claims.
 
 Steps:
-1. Create an isolated worktree from origin/main:
-   `scripts/new_worktree.sh otto {otto_branch} i{issue_num} --base origin/main`
-   Work strictly inside `{otto_wt}`. NEVER touch `{REPO}`.
-2. Ground all listed primary claims (canonical CURIEs via `scripts/identifier_lookups.py`, OLS4, HGNC, SRI Node Normalizer, RTX-KG2; leave `semantic_triple: null` / claim-only whenever no Biolink predicate fits cleanly; append `grounded` event with `date +%F`; record ontology versions in `notes`).
-3. Validate with `claim_validator.py` and `check_claim_folders.py` (all PASS).
-4. Commit in `{otto_wt}` (`ontology(otto): ground {len(primary_ids)} claims from PMID {pmid} (issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`).
-5. Push safely and clean up the worktree using the serialized helper:
+1. Create an isolated worktree (`scripts/new_worktree.sh otto {otto_branch} i{issue_num} --base origin/main`). Work strictly inside `{otto_wt}`; NEVER touch `{REPO}`.
+2. Read all listed pending claim files in one batch, then resolve ALL entity names, CURIEs, and RTX-KG2 edge checks in ONE batch CLI call:
+   `uv run python scripts/batch_ground_lookup.py --names "<comma-sep entities>" --curies "<comma-sep curies>" --triples "<SUBJ|OBJ,...>"`
+   (Use `scripts/identifier_lookups.py` / `scripts/variant_normalizer.py` only for context/variant IDs not covered by `batch_ground_lookup.py`.)
+   Leave `semantic_triple: null` / claim-only whenever no Biolink predicate fits cleanly; append `grounded` event with `date +%F`; record ontology versions in `notes`.
+3. In ONE chained command inside `{otto_wt}`, validate ONLY your modified claim files (`claim_validator.py <your_files...>`), run `check_claim_folders.py`, commit (`ontology(otto): ground {len(primary_ids)} claims from PMID {pmid} (issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`), and push/remove via:
    `uv run python {QUEUE_CLI} push-worktree --worktree {otto_wt} --remove`
-6. Post `[Otto] STATUS:` comment on issue #{issue_num} via `gh issue comment {issue_num} --body-file ...` (ZERO `@` handles).
 
-Do NOT accept/reject claims, do NOT open a PR, and do NOT close issue #{issue_num}. Return the exact JSON via `finish`."""
+Do NOT run `gh issue comment` (the workflow posts `[Otto] STATUS:` automatically from your `summary`), do NOT accept/reject claims, do NOT open a PR, and do NOT close issue #{issue_num}. Return the exact JSON via `finish`."""
 
         otto_out = await agent(
             otto_prompt,
@@ -240,6 +302,7 @@ Do NOT accept/reject claims, do NOT open a PR, and do NOT close issue #{issue_nu
             model=OTTO_MODEL,
         )
         result["stages"]["otto"] = otto_out
+        post_issue_comment(issue_num, "Otto", otto_out.get("summary", ""))
         if otto_out["status"] != "ok":
             result["final_status"] = f"otto_{otto_out['status']}"
             return result
@@ -250,14 +313,14 @@ Do NOT accept/reject claims, do NOT open a PR, and do NOT close issue #{issue_nu
         archie_verified = False
 
         if INCLUDE_ARCHIE and dirk_out.get("needs_archie"):
-            archie_prompt = f"""You are Archie (nf1-swarm). Read AGENTS.md, .hermes/profiles/archie/SOUL.md, and .hermes/agentic_harness/skills/role_skills/archie/nf1-verify-claims/SKILL.md.
+            archie_prompt = f"""You are Archie (nf1-swarm). Read .hermes/profiles/archie/SOUL.md and .hermes/agentic_harness/skills/role_skills/archie/nf1-verify-claims/SKILL.md (AGENTS.md is already in your rules).
 
 Task: Independently verify the flagged claims from Issue #{issue_num} (PMID:{pmid}).
 Reason flagged by Dirk: {dirk_out.get('archie_reason', 'erratum or quote/number verification needed')}
-{"Local PDF path (for scanned-page verification via pdftoppm + read_file): `" + local_pdf + "`" if local_pdf else ""}
+{"Local PDF path (for scanned-page verification via pdftoppm + read_file): `" + local_pdf + "`" if local_pdf else ("Pre-fetched paper text path: `" + prefetched_path + "`" if prefetched_path else "")}
 Claims: {ids_csv}
 
-Read-only verification: do NOT edit any files or switch branches. Post `[Archie] STATUS:` comment on issue #{issue_num} (ZERO `@` handles) reporting per-claim verdicts (SUPPORTED, CONTRADICTED, or BLOCKED) with verbatim evidence.
+Read-only verification: do NOT edit any files, switch branches, or run `gh issue comment` (the workflow posts `[Archie] STATUS:` automatically from your `summary`). Include per-claim verdicts (SUPPORTED, CONTRADICTED, or BLOCKED) with verbatim evidence in `summary`.
 Partition EVERY claim ID above cleanly into `supported_ids`, `contradicted_ids`, and `blocked_ids` (no overlap, no omissions; set `status` to `"supported"` if all are supported, `"contradicted"` if any are contradicted, else `"blocked"`). Supported claims will proceed straight to Rey while only contradicted/blocked claims are held for PI review. Return the exact JSON via `finish`."""
 
             archie_out = await agent(
@@ -268,6 +331,7 @@ Partition EVERY claim ID above cleanly into `supported_ids`, `contradicted_ids`,
                 model=ARCHIE_MODEL,
             )
             result["stages"]["archie"] = archie_out
+            post_issue_comment(issue_num, "Archie", archie_out.get("summary", ""))
 
             valid_set = set(primary_ids)
             supported_ids = [cid for cid in archie_out.get("supported_ids", []) if cid in valid_set]
@@ -304,28 +368,19 @@ Partition EVERY claim ID above cleanly into `supported_ids`, `contradicted_ids`,
                     f"{', '.join(archie_held_ids)}."
                 )
 
-        rey_prompt = f"""You are Rey (nf1-swarm). Read AGENTS.md, .hermes/profiles/rey/SOUL.md, and .hermes/agentic_harness/skills/role_skills/rey/nf1-curate-claims/SKILL.md.
+        rey_prompt = f"""You are Rey (nf1-swarm). Read .hermes/profiles/rey/SOUL.md and .hermes/agentic_harness/skills/role_skills/rey/nf1-curate-claims/SKILL.md (AGENTS.md is already in your rules).
 
 Task: Stage-3 curation for Issue #{issue_num} (PMID:{pmid}, Otto commit {otto_out['commit_sha']}).
 Curate ONLY these grounded primary pending claim IDs: {rey_ids_csv}
 SKIP all `source_tier: secondary` claims.{archie_rey_note}
 
 Steps:
-1. Create an isolated worktree from origin/main:
-   `scripts/new_worktree.sh rey {rey_branch} i{issue_num} --base origin/main`
-   Work strictly inside `{rey_wt}`. NEVER touch `{REPO}`.
-2. Review each claim strictly against its verbatim `source_quote` and schema rules. Use the repo's official curation helpers (`accept_claim` / `reject_claim`, dates from `date +%F`).
-3. Validate ALL of (do NOT run `pytest` for claim-only curation commits — CI runs the full test suite on `main`):
-   - `uv run python scientific-governance/claim-validation-harness/claim_validator.py`
-   - `uv run python scientific-governance/claim-validation-harness/check_cited_pmids.py`
-   - `uv run python scripts/check_claim_folders.py`
-   All must PASS with 0 failures before pushing.
-4. Commit in `{rey_wt}` (`curation(rey): curate {len(rey_target_ids)} claims from PMID {pmid} (issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`).
-5. Push safely and clean up the worktree using the serialized helper:
+1. Create an isolated worktree (`scripts/new_worktree.sh rey {rey_branch} i{issue_num} --base origin/main`). Work strictly inside `{rey_wt}`; NEVER touch `{REPO}`.
+2. Read all listed pending claim files in one batch, review each strictly against its verbatim `source_quote` and schema rules, and curate them with the repo's official helpers (`accept_claim` / `reject_claim`, dates from `date +%F`).
+3. In ONE chained command inside `{rey_wt}` (do NOT run `pytest`), validate ONLY your curated claim files (`claim_validator.py <your_curated_files...>`), run `check_cited_pmids.py` and `check_claim_folders.py`, commit (`curation(rey): curate {len(rey_target_ids)} claims from PMID {pmid} (issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`), and push/remove via:
    `uv run python {QUEUE_CLI} push-worktree --worktree {rey_wt} --remove`
-6. Post `[Rey] STATUS:` comment on issue #{issue_num} via `gh issue comment {issue_num} --body-file ...` (ZERO `@` handles).
 
-Do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close issue #{issue_num}. Return the exact JSON via `finish`."""
+Do NOT run `gh issue comment` (the workflow posts `[Rey] STATUS:` automatically from your `summary`), do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close issue #{issue_num}. Return the exact JSON via `finish`."""
 
         rey_out = await agent(
             rey_prompt,
@@ -335,6 +390,7 @@ Do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close
             model=REY_MODEL,
         )
         result["stages"]["rey"] = rey_out
+        post_issue_comment(issue_num, "Rey", rey_out.get("summary", ""))
         if rey_out["status"] == "ok":
             result["final_status"] = "partial_rey_with_archie_held" if archie_held_ids else "completed_through_rey"
         else:
@@ -346,6 +402,9 @@ Do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close
         result["error"] = str(exc)
         log(f"ERROR on issue #{issue_num} (PMID:{pmid}): {exc}")
         return result
+    finally:
+        if prefetched_path:
+            Path(prefetched_path).unlink(missing_ok=True)
 
 
 # ── Main continuous worker pool ────────────────────────────────────────────────
