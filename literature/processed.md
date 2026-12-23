@@ -1174,3 +1174,4 @@
 | Chaaban MK, Melville D, Womack Y et al. (2026) | 42719149 | 2 | 2026-12-23 | 645e9ec6, 715dfc4f |
 | Wang W, Jiao Y, Xiu Y et al. (2026) — Front Pediatr | 42719078 | 4 | 2026-12-23 | pending_5774075a, pending_daf896b7, pending_b6c839be, pending_34f8ee2d |
 | Qi Y, Wang S, Sun Z et al. (2026) — Clin Case Rep | 42719073 | 5 | 2026-12-23 | f347f7a7, 7c583860, a0a4cf12, c210b94e, 74ee35c8 |
+| Oki S, Ishi Y, Yamaguchi S et al. (2026) — Neurooncol Adv | 42713391 | 15 | 2026-12-23 | b1d54871, 3c5cd723, b4fc5b15, 1311760f, dea74bb6, 6f2764bf, d89c87e7, b756833b, a133b165, 3e06eaf3, 303c35f0, 474f82c0, bd6647d3, 39c4ba11, 63a45f14 |
