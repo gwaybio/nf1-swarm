@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "There is a significant effect of genotype on sip number (H test: H 2 = 23.54, P <0.0001). Loss of NF1 significantly increases sip number (+, P <0.0001; het, P <0.0085).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007515",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:43149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased rate of feeding behavior",
+    "object_id": "FBcv:0007515"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,7 +40,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "Drosophila melanogaster",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:7227",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,14 +51,19 @@
   "genotype_id": null,
   "construct": null,
   "assay": "FlyPAD two-choice feeding assay (1 mM vs 5 mM sucrose)",
-  "assay_id": null,
+  "assay_id": "OBI:0003712",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text read from PMC (PMC13741010; MicroPubl Biol 2026 Oct 21; PMID:42997200; DOI:10.17912/micropub.biology.002374). PubMed XML erratum check: no ErratumIn / no CommentsCorrections. Mated ~3-5-day-old male Drosophila melanogaster starved 18 h, tested 60 min at ZT 0-2 at 25C in FlyPAD two-choice assay (1 mM vs 5 mM sucrose in 1% agarose); 4 independent runs; w1118 controls (N=43), NF1^P1 heterozygotes (N=39), NF1^P1 homozygous null mutants (N=55, backcrossed 10 generations to w1118). Fig 1B; Kruskal-Wallis test with Dunn post hoc multiple comparisons."
+  "notes": "Full text read from PMC (PMC13741010; MicroPubl Biol 2026 Oct 21; PMID:42997200; DOI:10.17912/micropub.biology.002374). PubMed XML erratum check: no ErratumIn / no CommentsCorrections. Mated ~3-5-day-old male Drosophila melanogaster starved 18 h, tested 60 min at ZT 0-2 at 25C in FlyPAD two-choice assay (1 mM vs 5 mM sucrose in 1% agarose); 4 independent runs; w1118 controls (N=43), NF1^P1 heterozygotes (N=39), NF1^P1 homozygous null mutants (N=55, backcrossed 10 generations to w1118). Fig 1B; Kruskal-Wallis test with Dunn post hoc multiple comparisons. | Grounded by Otto (2026-12-23): triple NCBIGene:43149 GENE_ASSOCIATED_WITH_CONDITION FBcv:0007515 (edge_constraints.yaml v2.2; Gene->Phenotype; homozygous NF1^P1 loss increases total sucrose sip count over 60 min). Entities: NCBIGene:43149 (Drosophila Nf1, FB:FBgn0015269), FBcv:0007515 (increased rate of feeding behavior); sucrose (CHEBI:17992) kept in assay context rather than Drug node. Context: organism_id=NCBITaxon:7227 (Drosophila melanogaster), genotype_id=null (Drosophila allele; schema restricts genotype_id to MGI), assay_id=OBI:0003712 (assay of organismal behavior), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149 -> FBcv:0007515. Sources (accessed 2026-12-23): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv 2026-11-27, GO 2026-07-26, OBI 2026-11-03, ECO release 2026-12-15, CHEBI 258, loaded 2026-12-18), NCBI Gene & Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB."
 }
