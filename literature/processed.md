@@ -1182,3 +1182,4 @@
 | Stefanoni Galeazzi D, Stefanoni Pérez G (2026) — Surg Neurol Int | 42695050 | 2 | 2026-12-23 | 4d2240df, 0c761d53 |
 | Ching SL, Hicks SR, Delgado KL et al. (2026) — J Genet Couns | 42681889 | 2 | 2026-12-23 | ec37a09d, f66c3acb |
 | Hu et al. (2026) — Sci Adv | 42685218 | 15 | 2026-12-23 | bf9c05c8, 4ba7525c, 9bb6dffd, 6a38821a, 94c03cf9, f9b7e173, 0405e335, f4cb44f0, 8c55a8d8, 270d156a, f3b9cc6e, 4c7ff1fe, c6fdb322, 6c3c94fd, 1234faa8 |
+| Rahimizadeh et al. (2026) Surg Neurol Int | 42694777 | 4 | 2026-12-23 | pending_7746b22a, pending_a4692f99, pending_6af44e66, pending_93d122b3 |
