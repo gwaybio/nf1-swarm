@@ -1244,3 +1244,4 @@
 | Sang et al. (2026) — Front Surg | 42465860 | 5 | 2026-12-23 | pending_b88c56ee, pending_75c84c46, pending_62538b68, pending_9c32e8f2, pending_3fe40335 |
 | Akbaş ENK, Toksoy G, Avcı Ş et al. (2026) — Clin Genet | 42472986 | 5 | 2026-12-23 | f9275900, 2bef56b2, 462f142f, 2d0c2093, 630dc0d9 |
 | Umamoto K, Uchihara M, Tanase-Nakao K et al. (2026) — JCEM Case Rep | 42453302 | 3 | 2026-12-23 | c88ed74d, b89b9475, 18f87288 |
+| Zhu F, Zhao X, Ouyang Z et al. (2026) Front Oncol — sporadic NF1-negative intramedullary MPNST case report; out of scope, 0 NF1 claims | 42444832 | 0 | 2026-12-23 | 0 claims |
