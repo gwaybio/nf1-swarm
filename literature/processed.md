@@ -1255,3 +1255,4 @@
 | Rahimian et al. (2026) BJR Open | 42422568 | 3 | 2026-12-23 | 6f461b70, b71e9760, 4e91f5e3 |
 | Kramchi et al. (2026) — Cureus | 42416955 | 3 | 2026-12-23 | pending_b83c82bc, pending_9bef4ecb, pending_37d7de32 |
 | Boyd CJ, Muller JN, Wyatt HP et al. (2026) — Plast Reconstr Surg Glob Open | 42422248 | 8 | 2026-12-23 | 81c11c90, 954f7454, a1cf4fc2, 0f432848, b087e3ee, 09ee4281, 11cb2c58, 34652954 |
+| Ghaderian Jahromi M, Safari F, Nabavi A et al. (2026) — J Med Case Rep | 42401964 | 2 | 2026-12-23 | 27b6caf6, f43afb45 |
