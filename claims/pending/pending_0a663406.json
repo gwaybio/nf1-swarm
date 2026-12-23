@@ -16,20 +16,43 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "imatinib",
+    "subject_id": "CHEBI:45783",
+    "predicate": "TREATS",
+    "object": "chronic myeloid leukemia",
+    "object_id": "MONDO:0011996",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011996",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -41,8 +64,13 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "literature_history": [],
-  "notes": "Full text read from PMC13829944 (Abstract, Case presentation, Discussion). PubMed XML erratum check: no ErratumIn on PMID:43129827. Single case report (n=1, strength 2): imatinib 400 mg once daily started 3 weeks after diagnosis; at 4 weeks WBC normalized from 60.97 to 6.3 x 10^9/L, Hb 131 g/L, RBC 4.3 x 10^12/L, platelets 170 x 10^9/L. External 3-month BCR::ABL1 molecular monitoring results and long-term follow-up were unavailable."
+  "notes": "Full text read from PMC13829944 (Abstract, Case presentation, Discussion). PubMed XML erratum check: no ErratumIn on PMID:43129827. Single case report (n=1, strength 2): imatinib 400 mg once daily started 3 weeks after diagnosis; at 4 weeks WBC normalized from 60.97 to 6.3 x 10^9/L, Hb 131 g/L, RBC 4.3 x 10^12/L, platelets 170 x 10^9/L. External 3-month BCR::ABL1 molecular monitoring results and long-term follow-up were unavailable. [Otto 2026-12-23] Grounded triple CHEBI:45783 (imatinib) TREATS MONDO:0011996 (chronic myeloid leukemia) [biolink:treats, result_polarity=positive] with MONDO:0018975 (neurofibromatosis type 1) as patient comorbidity context in related_nodes. Entities and context via SRI Node Normalizer and EBI OLS4 (CHEBI 258, MONDO 2026-12-01, UBERON 2026-11-05, NCBITaxon 2026-11-09, ECO 2026-12-15): CHEBI:45783 (Imatinib, CHEMBL.COMPOUND:CHEMBL941), MONDO:0011996 (chronic myeloid leukemia), MONDO:0018975 (neurofibromatosis type 1), NCBITaxon:9606 (Homo sapiens), UBERON:0000178 (blood); assay_id left null as OBI lacks a single composite complete blood count term. RTX-KG2 check (2026-12-23): CHEBI:45783 (normalized to CHEBI:31690 imatinib mesylate) -> MONDO:0011996 has 7 edges including biolink:applied_to_treat (n_sources=2, infores:drugcentral) and biolink:treats_or_applied_or_studied_to_treat (n_sources=2, infores:semmeddb, e.g. PMID:19342894, PMID:19662183, PMID:18362995)."
 }
