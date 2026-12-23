@@ -1266,3 +1266,4 @@
 | Li G, Feng R, Qian H et al. (2026) — Int Orthop | 42350594 | 6 | 2026-12-23 | pending_89670a90, pending_46261c97, pending_24547fae, pending_37043c1e, pending_35c27c1c, pending_bd4d4d46 |
 | Zattar Ribeiro et al. (2026) | 42375231 | 1 | 2026-12-23 | 8e703ff4 |
 | Zhang H, Liu C, Qi H, Yang M (2026) BMC Immunol | 42343224 | 10 | 2026-12-23 | pending_a8c872c5, pending_d5ebcd69, pending_91e9a5e7, pending_b18d172e, pending_4b479886, pending_67d8ebe5, pending_a9650d3d, pending_24c60d76, pending_e4f87270, pending_ecefd6ed |
+| Yang X, Obeng-Kusi M, Dettling T et al. (2026) — BMC Neurol | 42337518 | 10 | 2026-12-23 | pending_1888ed6f, pending_2222e297, pending_4459dfe8, pending_9c54498b, pending_bc224f59, pending_b94f81f0, pending_18421b6e, pending_9180fa77, pending_40e6e07c, pending_38cb682a |
