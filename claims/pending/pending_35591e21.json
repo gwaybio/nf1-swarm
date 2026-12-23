@@ -8,17 +8,40 @@
   "source_date": "2026-06-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
-  "bel_notation": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "KRAS",
+    "object_id": "UniProtKB:P01116",
+    "result_polarity": "positive"
+  },
+  "bel_notation": "p(UP:P21359) -| act(p(UP:P01116), ma(gtp))",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +57,7 @@
   "cell_type": "mouse embryonic fibroblast",
   "construct": "CRISPR-Cas9 sgNF1 knockout",
   "assay": "RAS-GTP pull-down activation assay",
-  "notes": "Corroborated across three additional independent sgNF1 knockout KRAS4b MEF clones; n >= 3 independent experiments."
+  "notes": "Corroborated across three additional independent sgNF1 knockout KRAS4b MEF clones; n >= 3 independent experiments. Grounded 2026-12-23 via SRI Name Resolver / Node Normalizer (nf1_core_cache + live API), Cellosaurus API, EBI OLS4 (CL, UBERON, OBI), and RTX-KG2 (batch_ground_lookup.py). RTX-KG2 edge check for UniProtKB:P21359|UniProtKB:P01116 and NCBIGene:4763|NCBIGene:3845: 0 direct edges.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:2000042"
 }
