@@ -1369,3 +1369,4 @@
 | Meade et al. (2026) | 41798115 | 8 | 2026-12-23 | 0b1f2bdb, 0ae732fc, 8c596d9b, f3c64da0, 25ddd7f6, 59127ebe, cec9627a, 19aeaf53 |
 | Pluim et al. (2026) Clin Case Rep | 41797741 | 6 | 2026-12-23 | 0662d040, 22ca639b, 5de4dfaa, fa275017, 8ba6e8dc, 98de9201 |
 | Ouassil S, Touraif M, Mrhar S et al. (2026) Cureus | 41788126 | 5 | 2026-12-23 | 47e20460, 04ef8f08, f6368cc4, 61167fa7, 95cfe745 |
+| Ma Z, Zheng W, Wang N et al. (2026) — Front Surg | 41788354 | 3 | 2026-12-23 | pending_8c8a7919, pending_151c7067, pending_2afae1fa |
