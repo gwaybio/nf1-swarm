@@ -1312,3 +1312,4 @@
 | Anyfanti P, Marnoutsidou E, Boutou A et al. (2026) — Cureus | 42099309 | 2 | 2026-12-23 | dc504209, 4392a91a |
 | Lei X, Xie B (2026) — Clin Case Rep | 42088742 | 1 | 2026-12-23 | e71cb26a |
 | Kotan R, Göçer EG, Koç MS et al. (2026) — Cureus | 42094219 | 3 | 2026-12-23 | 5c27a546, d73e21df, 82b8684a |
+| Friedrich et al. (2026) — Cancer Diagn Progn | 42078323 | 6 | 2026-12-23 | 43f910e4, 535d109e, 54b54bb9, 77d930dc, 141774b6, 6cf7072d |
