@@ -7,7 +7,32 @@
   "source_date": "2026-04-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6504",
+      "name": "Lithium carbonate",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "name": "S462",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,12 +43,19 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
+  "cell_line_id": "CVCL_1Y70",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "pending_id": "6e372cc0",
   "claim_text": "Soluplus polymeric nanomicelles loaded with lithium carbonate (LM) inhibit the proliferation of human NF1-deficient MPNST S462 cells more potently than free Li2CO3, reducing cell viability to 76.1% versus 94.6% at 3 mmol/L after 24 hours.",
@@ -32,5 +64,5 @@
   "evidence_type": "ECO:0000178",
   "assay": "CCK-8 cell viability assay",
   "source_quote": "Compared with Li2CO3, LM further enhanced the proliferation inhibition of S462 cells (Fig. 3C). When the LM was 3 mmol L−1, the cell activity was significantly reduced to 76.1%, while free Li2CO3 at 3 mmol L−1 had a relatively small effect on the cell activity, which was 94.6%.",
-  "notes": "Single in vitro cell line study (S462, n=3, 24 h). Empty Soluplus carrier showed no significant cytotoxicity up to 0.8 mg/mL. At 6 mmol/L, viability was 43.6% (LM) vs 70% (free Li2CO3); at 8 mmol/L LM reduced viability to 19.5%."
+  "notes": "Single in vitro cell line study (S462, n=3, 24 h). Empty Soluplus carrier showed no significant cytotoxicity up to 0.8 mg/mL. At 6 mmol/L, viability was 43.6% (LM) vs 70% (free Li2CO3); at 8 mmol/L LM reduced viability to 19.5%. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — comparative potency of Soluplus nanomicelle formulation vs free Li2CO3 cannot be represented cleanly by a single Biolink predicate without losing formulation specificity). Entities: CHEBI:6504 (Lithium carbonate), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:4763 (NF1), CVCL_1Y70 (S462). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_1Y70 (S462); cell_type_id omitted (tumor identity belongs in MONDO). RTX-KG2c check: 0 direct edges for CHEBI:6504 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), Cellosaurus/NCBI Taxonomy/ECO via identifier_lookups.py (accessed 2026-12-23), RTX-KG2c PloverDB (checked 2026-12-23)."
 }

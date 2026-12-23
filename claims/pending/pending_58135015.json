@@ -7,23 +7,73 @@
   "source_date": "2026-04-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6504",
+      "name": "Lithium carbonate",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "name": "ERK1 and ERK2 cascade",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28939",
+      "name": "Acetylcysteine",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "name": "S462",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Lithium carbonate",
+    "subject_id": "CHEBI:6504",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
+  "cell_line_id": "CVCL_1Y70",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "pending_id": "58135015",
   "claim_text": "In human NF1-deficient MPNST S462 cells, free lithium carbonate and Li2CO3-loaded Soluplus nanomicelles (LM) reduce ERK phosphorylation (p-ERK), with LM producing the lowest p-ERK levels, and N-acetylcysteine (NAC, 5 mM) treatment restores p-ERK expression, linking ROS elevation to ERK pathway inhibition.",
@@ -32,5 +82,5 @@
   "evidence_type": "ECO:0000178",
   "assay": "Western blot for p-ERK and total ERK",
   "source_quote": "We observed decreased p-ERK expression in the free Li2CO3 treated group, while the LM group showed the lowest levels of p-ERK (Fig. 6E). When cells were treated with NAC, p-ERK levels increased (Fig. 6F), suggesting the association between ROS and ERK activation.",
-  "notes": "S462 cells treated for 24 h with Soluplus, 3 mM free Li2CO3, 3 mM LM, or 3 mM LM + 5 mM NAC (n=3); p-ERK normalized to actin."
+  "notes": "S462 cells treated for 24 h with Soluplus, 3 mM free Li2CO3, 3 mM LM, or 3 mM LM + 5 mM NAC (n=3); p-ERK normalized to actin. | Grounded by Otto on 2026-12-23: CHEBI:6504 (Lithium carbonate) INHIBITS GO:0070371 (ERK1 and ERK2 cascade; SRI Node Normalizer biolink:Pathway, representing p-ERK reduction by both free Li2CO3 and LM in S462 cells; NAC rescue and ROS-dependence captured in claim_text and related_nodes). Entities: CHEBI:6504 (Lithium carbonate), GO:0070371 (ERK1 and ERK2 cascade), CHEBI:28939 (Acetylcysteine), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:4763 (NF1), CVCL_1Y70 (S462). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_1Y70 (S462); cell_type_id omitted (tumor identity belongs in MONDO). RTX-KG2c check: 0 direct edges for CHEBI:6504 -> GO:0070371 or CHEBI:6504 -> GO:0000165. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), Cellosaurus/NCBI Taxonomy/ECO via identifier_lookups.py (accessed 2026-12-23), RTX-KG2c PloverDB (checked 2026-12-23)."
 }

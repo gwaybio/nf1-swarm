@@ -7,23 +7,61 @@
   "source_date": "2026-04-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6504",
+      "name": "Lithium carbonate",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "name": "S462",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Lithium carbonate",
+    "subject_id": "CHEBI:6504",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
+  "cell_line_id": "CVCL_1Y70",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "pending_id": "6251cc41",
   "claim_text": "Free lithium carbonate (Li2CO3) inhibits the proliferation of human NF1-deficient MPNST S462 cells in a concentration-dependent manner, with pronounced inhibition above 6 mmol/L after 24 hours.",
@@ -32,5 +70,5 @@
   "evidence_type": "ECO:0000178",
   "assay": "CCK-8 cell viability assay",
   "source_quote": "Free Li2CO3 inhibited the cell proliferation in a concentration-dependent manner, with pronounced effects observed above 6 mmol L−1 (Fig. 3B).",
-  "notes": "Single in vitro cell line study (S462, n=3, 24 h exposure). Viability was 94.6% at 3 mmol/L, 70% at 6 mmol/L, and 39.3% at 12 mmol/L."
+  "notes": "Single in vitro cell line study (S462, n=3, 24 h exposure). Viability was 94.6% at 3 mmol/L, 70% at 6 mmol/L, and 39.3% at 12 mmol/L. | Grounded by Otto on 2026-12-23: CHEBI:6504 (Lithium carbonate) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor) — preclinical S462 cell model antiproliferative efficacy (ECO:0000178, strength 2). Entities: CHEBI:6504 (Lithium carbonate), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:4763 (NF1), CVCL_1Y70 (S462). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_1Y70 (S462); cell_type_id omitted (tumor identity belongs in MONDO). RTX-KG2c check: 0 direct edges for CHEBI:6504 -> MONDO:0017827 or CHEBI:6504 -> MONDO:0018975. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), Cellosaurus/NCBI Taxonomy/ECO via identifier_lookups.py (accessed 2026-12-23), RTX-KG2c PloverDB (checked 2026-12-23)."
 }
