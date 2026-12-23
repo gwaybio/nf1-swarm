@@ -1189,3 +1189,4 @@
 | Alcausin MMLB, Avila CMS, Maceda EBG et al. (2026) — Acta Med Philipp | 42661894 | 8 | 2026-12-23 | 24573348, c491cc9f, c8335deb, 3c8be6fa, 0d57c5a5, 2f5484eb, 71800e57, 66ed0ad3 |
 | Zhao Y, Ren Q, Wan P (2026) Front Neurosci | 42638681 | 4 | 2026-12-23 | pending_2b4508d3, pending_839e80b1, pending_97a70270, pending_4de5cb22 |
 | Su et al. (2026) Front Neurosci | 42656761 | 5 | 2026-12-23 | 18a83867, bc0094e7, 9a4e2109, f26b3dee, 6809bf3e |
+| Kang et al. (2026) — Sequential stress fractures of the ulna and radius in NF1 | 42635746 | 4 | 2026-12-23 | f9310a3d, dc7ba310, 3397bcfe, 960df725 |
