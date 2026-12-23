@@ -1145,3 +1145,4 @@
 | Michiels S, Leroux A, Fourneau A et al. (2026) — J Vasc Surg Cases Innov Tech | 42893136 | 2 | 2026-12-23 | 9316916c, 91f7ecfa |
 | Mattisson P, Mandal AS, Gardner M et al. (2026) bioRxiv | 42922517 | 6 | 2026-12-23 | pending_6848d7b8, pending_440bde30, pending_f2aadfbd, pending_d78579e8, pending_5dd346be, pending_ab9c1141 |
 | Laganovskis et al. (2026) — Diagnostics (Basel) | 42882245 | 4 | 2026-12-23 | efaaa3c6, c669314d, e8ada6ee, 63f3ff17 |
+| Snellings DA, Essuman K, Finander B et al. (2026) bioRxiv | 42856403 | 16 | 2026-12-23 | 6d903b41, 8863ea42, 46e2f2e3, 7925d6ff, ab0f34e6, 11bd9770, 68369ab9, 480056bb, 09426005, ab253305, aeccd748, 62ae2bbe, 1165446e, 3f3f34d3, cf4b6fba, 3cc45817 |
