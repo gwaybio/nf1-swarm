@@ -1202,3 +1202,4 @@
 | Libit et al. (2026) | 42594404 | 3 | 2026-12-23 | 17b10254, cd3d7593, 61d4b9d0 |
 | Simon et al. (2026) Bone Jt Open | 42618055 | 9 | 2026-12-23 | a0774ca4, 5bcc7571, 0d1f550b, 4e5fadef, 4220abd9, 02aae541, ec96292e, fa57d4ec, 8b6e2763 |
 | Stehn CM, Wang L, Seelig D et al. (2026) — Neurooncol Adv | 42598732 | 12 | 2026-12-23 | 28023cf5, 446f35e5, 20a756c8, 4940b4f7, 992a7be7, 3b521515, 68194796, 1b9d1651, 23307f6a, e34a25a3, 401d6251, 564d7107 |
+| Yang et al. (2026) MicroPubl Biol | 42598033 | 4 | 2026-12-23 | f1712171, 01b86a18, 89a0884c, 094c4cd5 |
