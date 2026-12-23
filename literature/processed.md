@@ -1347,3 +1347,4 @@
 | Castellano-Damaso et al. (2026) Front Oncol | 41959909 | 6 | 2026-12-23 | pending_8d6ea183, pending_a62271e7, pending_f8bd4119, pending_3e9489bc, pending_418def81, pending_cddedd9d |
 | Ge LL, Li YH, Yu X et al. (2026) — MedComm | 41930352 | 12 | 2026-12-23 | 4620593e, 8cc81217, 7d5cdea6, 5fce62ed, 5cbc18cd, 77d2a926, 62f8b396, 841b4f33, 1581d7d9, 9176741c, a2d43414, 7d08454c |
 | Yang & Zhang 2026 (Discov Oncol) | 41927888 | 4 | 2026-12-23 | 86ed0134, 5997ab31, 42eda587, 31b246d9 |
+| Takano K, Inoue Y, Oi Y et al. (2026) Cureus | 41913874 | 3 | 2026-12-23 | 54023db4, a83daa51, f5c2bf8e |
