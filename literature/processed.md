@@ -1364,3 +1364,4 @@
 | Oliveira Machado et al. (2026) — Cureus — PedsQL 3.0 NF1 Module Brazilian Portuguese | 41804412 | 5 | 2026-12-23 | pending_07fd11e2, pending_e07aa9f0, pending_11c1c861, pending_5734409e, pending_972ed9bc |
 | Bustince et al. (2025) Acta Gastroenterol Latinoam | 41800375 | 3 | 2026-12-23 | 11d9308e, ecf7e2ca, 695ce167 |
 | Elizondo EM, Floyd AM, Foy AMH et al. (2026) Ther Adv Rare Dis | 41804372 | 4 | 2026-12-23 | 3d04ab8a, db473b68, adf5605c, 35fd2dfd |
+| Klaus L, Hoh M, Beyersdorf B et al. (2026) Case Reports Plast Surg Hand Surg | 41799357 | 3 | 2026-12-23 | b818bb54, 806b0950, 5ab64acf |
