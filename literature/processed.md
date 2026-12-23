@@ -1249,3 +1249,4 @@
 | Mendiratta V et al. (2026) | 42441148 | 8 | 2026-12-23 | 60ccecca, 10a9f73a, 11c610e8, 07a25864, 4eb3f3a5, ac80cf02, e9202449, b468ef96 |
 | Huang C, Wang S, Yue L et al. (2026) — Ann Med Surg (Lond) | 42433849 | 5 | 2026-12-23 | cd84adc5, e77f7210, e42bbc7c, f3310d6c, fe8a335d |
 | Xue et al. (2026) Front Surg | 42428777 | 3 | 2026-12-23 | f2017d69, 77894be9, c9492ac6 |
+| Goto K, Kijima T, Sato Y et al. (2026) — IJU Case Rep | 42428031 | 4 | 2026-12-23 | e7b1b649, de51e6b5, 98256f94, 502fdc7a |
