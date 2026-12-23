@@ -1290,3 +1290,4 @@
 | Thakkar et al. (2026) — ACG Case Rep J | 42238721 | 5 | 2026-12-23 | 3d90a565, bae00f27, cde4cc07, 018696f7, 0d81a8f0 |
 | Fu J, Liu J, Sui X et al. (2026) — Front Oncol | 42245699 | 3 | 2026-12-23 | pending_c9ba4d1d, pending_c938f818, pending_286195a5 |
 | Itankar PB, Sawarkar GR (2025) — Pan Afr Med J | 42232668 | 1 | 2026-12-23 | 88b1e6a6 |
+| Saehee et al. (2026) — Surg Neurol Int | 42232420 | 4 | 2026-12-23 | 31cb38cb, bae939eb, 7b6d4f7d, 4ddda0ad |
