@@ -17,15 +17,17 @@ Invoke from Antigravity via `run_workflow`:
             "auto_queue_cited": True,     # dedup & open [DIRK] issues for newly cited primaries
             "max_new_issues_per_paper": 20,
             "include_archie": True,       # auto-verify flagged errata / quote disputes
-            "dirk_model": "inherit",      # per-stage model tier: inherit | pro | flash | flash_lite
-            "otto_model": "inherit",
-            "archie_model": "inherit",
-            "rey_model": "inherit",
+            "model_config": "",           # optional YAML path (defaults to scripts/workflows/stage_models.yaml)
+            "dirk_model": "",             # optional per-stage override: inherit | pro | flash | flash_lite
+            "otto_model": "",
+            "archie_model": "",
+            "rey_model": "",
             "issues": [],                 # optional explicit issue numbers, e.g. [192, 193, 194]
             "dry_run": False,             # True -> list ready queue without spawning agents
         },
     )
 """
+import importlib.util
 import json
 import subprocess
 import tempfile
@@ -48,26 +50,22 @@ EXPLICIT_ISSUES = [int(x) for x in args.get("issues", [])]
 DRY_RUN = bool(args.get("dry_run", False))
 LOG_RUN = bool(args.get("log_run", True))
 
-VALID_MODEL_TIERS = {"inherit", "pro", "flash", "flash_lite"}
+_MC_PATH = REPO / "scripts" / "workflows" / "model_config.py"
+_MC_SPEC = importlib.util.spec_from_file_location("nf1_stage_model_config", _MC_PATH)
+_MC_MOD = importlib.util.module_from_spec(_MC_SPEC)
+_MC_SPEC.loader.exec_module(_MC_MOD)
 
-
-def _parse_model_tier(key: str) -> str:
-    val = str(args.get(key) or "inherit").strip()
-    if val not in VALID_MODEL_TIERS:
-        raise ValueError(f"Invalid {key}={val!r}; expected one of {sorted(VALID_MODEL_TIERS)}")
-    return val
-
-
-DIRK_MODEL = _parse_model_tier("dirk_model")
-OTTO_MODEL = _parse_model_tier("otto_model")
-ARCHIE_MODEL = _parse_model_tier("archie_model")
-REY_MODEL = _parse_model_tier("rey_model")
-STAGE_MODELS = {
-    "dirk": DIRK_MODEL,
-    "otto": OTTO_MODEL,
-    "archie": ARCHIE_MODEL,
-    "rey": REY_MODEL,
-}
+_MODEL_CONFIG_ARG = str(args.get("model_config") or "").strip()
+MODEL_CONFIG_PATH = (
+    (Path(_MODEL_CONFIG_ARG) if Path(_MODEL_CONFIG_ARG).is_absolute() else REPO / _MODEL_CONFIG_ARG)
+    if _MODEL_CONFIG_ARG
+    else REPO / "scripts" / "workflows" / "stage_models.yaml"
+)
+STAGE_MODELS = _MC_MOD.load_stage_models(MODEL_CONFIG_PATH, overrides=args)
+DIRK_MODEL = STAGE_MODELS["dirk"]
+OTTO_MODEL = STAGE_MODELS["otto"]
+ARCHIE_MODEL = STAGE_MODELS["archie"]
+REY_MODEL = STAGE_MODELS["rey"]
 
 
 def git_rev_parse(ref: str) -> str:
@@ -498,6 +496,7 @@ summary = {
         "auto_queue_cited": AUTO_QUEUE_CITED,
         "max_new_issues_per_paper": MAX_NEW_PER_PAPER,
         "include_archie": INCLUDE_ARCHIE,
+        "model_config": str(MODEL_CONFIG_PATH.relative_to(REPO)) if MODEL_CONFIG_PATH.is_relative_to(REPO) else str(MODEL_CONFIG_PATH),
         "stage_models": STAGE_MODELS,
         "issues": EXPLICIT_ISSUES,
         "dry_run": DRY_RUN,

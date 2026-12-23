@@ -1,0 +1,16 @@
+# Per-stage model tier configuration for scripts/workflows/claim_pipeline.py
+#
+# Valid tiers (Antigravity run_workflow `agent(..., model=...)`):
+#   - inherit    : coordinator's active model (default)
+#   - pro        : larger model for complex reasoning
+#   - flash      : lighter, faster model
+#   - flash_lite : lightest, fastest model
+#
+# Override any single stage per-run via workflow Args (e.g. {"otto_model": "flash"}),
+# or point to an alternate YAML file via {"model_config": "path/to/file.yaml"}.
+
+stages:
+  dirk: inherit
+  otto: inherit
+  archie: inherit
+  rey: inherit
