@@ -1327,3 +1327,4 @@
 | Urabe et al. (2026) Surg Case Rep | 42027452 | 5 | 2026-12-23 | 952564a8, 277f22a0, 47e443f2, 682399a0, e121d61e |
 | Lipinski LJ et al. (2026) | 42026676 | 7 | 2026-12-23 | f8ba1525, 41fd9471, 4ac8c169, ea846554, 135119ff, 18f4cad1, a612518f |
 | Kaplan et al. (2026) Eur J Hum Genet | 42020528 | 6 | 2026-12-23 | 94d0d59c, 3470a3c1, 7d15972c, 94ca1bc2, 91dc40aa, 15001204 |
+| Zhao Y, Cao JY, Li Y et al. (2026) — Front Oncol | 42022323 | 3 | 2026-12-23 | ec3595da, 2a18b0d2, 9d813573 |
