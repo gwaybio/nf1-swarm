@@ -9,7 +9,18 @@
   "status": "pending",
   "source_tier": "primary",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,15 +31,20 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002080",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +59,5 @@
   "source_quote": "This case highlights the particularly aggressive nature of intracardiac metastases of MPNST. Within <1 month, an RV mass developed and rapidly enlarged, culminating in death only weeks after echocardiographic detection.",
   "tissue": "right ventricle",
   "assay": "transthoracic echocardiography",
-  "notes": "Full text PMC13270952 (Discussion, para 3; Case Presentation: 23-year-old man with NF1 and metastatic pelvic MPNST, n=1 case report). The 2.6 x 2.1 cm RV apical mass was detected ~3 months from initial presentation and <1 month after a normal repeat TTE. Erratum check: no ErratumIn on PMID:42312009."
+  "notes": "Full text PMC13270952 (Discussion, para 3; Case Presentation: 23-year-old man with NF1 and metastatic pelvic MPNST, n=1 case report). The 2.6 x 2.1 cm RV apical mass was detected ~3 months from initial presentation and <1 month after a normal repeat TTE. Erratum check: no ErratumIn on PMID:42312009. | Grounding (Otto, 2026-12-23; SRI Name Resolver + Node Normalizer, EBI OLS4 MONDO/UBERON, RTX-KG2): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBITaxon:9606 (Homo sapiens), UBERON:0002080 (heart right ventricle); assay_id left null (transthoracic echocardiography not in OBI). Claim-only (semantic_triple: null, DESIGN.md A7): n=1 natural-history/clinical outcome observation of rapid RV metastasis enlargement and death. RTX-KG2 check: MONDO:0018975|MONDO:0017827 -> 0 edges."
 }
