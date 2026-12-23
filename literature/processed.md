@@ -1305,3 +1305,4 @@
 | Yang et al. (2026) — MicroPubl Biol | 42125750 | 5 | 2026-12-23 | pending_93a046e3, pending_dce6429d, pending_a1d04723, pending_b3f09285, pending_8e4d201a |
 | Gopalan L, Na Y, Hu L et al. (2026) — Cells | 42121950 | 23 | 2026-12-23 | 9d8492c2, 4f12cf76, f2e199f3, 8c7bdd01, 28965b22, b89dfa34, 054f1325, 68f995a0, 8b7fcabf, 9b3c534b, 5b05e21a, ab162aab, 1593176b, 06987122, 26eb2039, c9631003, f1726877, 9a46bbf9, 6e5c9c2d, db7dc62b, 1876fb94, 51f46402, 5a0f53cb |
 | Yue M, Wang Y, Gu J et al. (2026) — Acta Neuropathol Commun | 42116118 | 22 | 2026-12-23 | a88f8515, b4beedc5, 66a2f6bf, fc5fd39d, 447e8d2e, 4b612d25, c68264f7, 9245ea5d, db1ee8ab, 348e916d, 2c760caa, f62182f5, 9f8c76e5, 47c692de, ec8dd8a3, 9e010c29, 62f01a24, 768b089b, 5e3a21f7, 601fed3c, 3da74d91, 1204551b |
+| Ideyama et al. (2026) | 42113389 | 5 | 2026-12-23 | e0e28158, 7f961cb2, d0fd74c5, aebe5db1, 3ed320a2 |
