@@ -1269,3 +1269,4 @@
 | Yang X, Obeng-Kusi M, Dettling T et al. (2026) — BMC Neurol | 42337518 | 10 | 2026-12-23 | pending_1888ed6f, pending_2222e297, pending_4459dfe8, pending_9c54498b, pending_bc224f59, pending_b94f81f0, pending_18421b6e, pending_9180fa77, pending_40e6e07c, pending_38cb682a |
 | Chow et al. (2026) JAAD Case Rep — Multiple subungual glomus tumors | 42328526 | 4 | 2026-12-23 | pending_29f4c294, pending_e6daa1cc, pending_9e092eae, pending_c7cfea3b |
 | Idrissova et al. (2026) Front Oncol | 42326323 | 4 | 2026-12-23 | a1b534f6, 1b86a3d6, 155ecb93, 8ce08c02 |
+| Sasse A, Ströbel P, Ammer-Herrmenau C (2026) Dtsch Arztebl Int | 42317061 | 3 | 2026-12-23 | 03c03bd5, 11b2532a, 069565e2 |
