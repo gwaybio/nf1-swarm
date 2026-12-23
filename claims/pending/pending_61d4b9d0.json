@@ -18,18 +18,36 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spinal dorsal nerve root",
+  "tissue_id": "UBERON:0002261",
   "assay": "neurological examination",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003306",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC13455438 (single case report, n=1, non-NF1 patient who was paraplegic for 6 months preoperatively with 0/5 bilateral lower extremity motor strength and T7 sensory level). Erratum check on PMID:42594404: no ErratumIn. At 1 month postoperatively, back pain resolved with no wound complications or CSF leak, but sensory, motor, and autonomic functions did not recover; patient was lost to follow-up before 3-month surveillance MRI. Strength 2 (single case report)."
+  "notes": "Full text PMC13455438 (single case report, n=1, non-NF1 patient who was paraplegic for 6 months preoperatively with 0/5 bilateral lower extremity motor strength and T7 sensory level). Erratum check on PMID:42594404: no ErratumIn. At 1 month postoperatively, back pain resolved with no wound complications or CSF leak, but sensory, motor, and autonomic functions did not recover; patient was lost to follow-up before 3-month surveillance MRI. Strength 2 (single case report). | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — measured postoperative neurological outcome after surgical laminectomy and tumor excision; surgery is not a Drug and clinical outcome has no Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): MONDO:0003306 (atypical neurofibroma; closest MONDO term to ANNUBP, exact UMLS:C5552715 / NCIT:C178255), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002261 (dorsal root of spinal cord), assay_id left null (no OBI term for neurological examination), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-23): no surgical outcome edge applicable. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-23); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); scripts/identifier_lookups.py; RTX-KG2c PloverDB."
 }
