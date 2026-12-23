@@ -13,7 +13,32 @@
   "source_tier": "primary",
   "source_quote": "Four malignancies were detected by MRI: 1 atypical lipomatous tumor, 1 breast cancer, and 2 MPNSTs.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "name": "breast cancer",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006097",
+      "name": "atypical lipomatous tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -22,13 +47,19 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "MRI",
-  "notes": "MRI detected 2 of the 4 MPNSTs diagnosed in the cohort (the other 2 were first detected by 18F-FDG PET/CT).",
+  "notes": "MRI detected 2 of the 4 MPNSTs diagnosed in the cohort (the other 2 were first detected by 18F-FDG PET/CT). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — diagnostic imaging yield of MRI detecting 4 malignancies has no matching Biolink predicate in edge_constraints.yaml v2.2). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0007254 (breast cancer), MONDO:0006097 (atypical lipomatous tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check: N/A (claim-only diagnostic yield). Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), ECO via identifier_lookups.py (ECO:0000180 verified 2026-12-23), RTX-KG2c PloverDB (checked 2026-12-23).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ]
 }
