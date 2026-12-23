@@ -14,8 +14,26 @@
   "source_tier": "primary",
   "source_quote": "First, linear regression models examining later ADHD traits revealed no effect of Group on CBCL scores at 24 months (F(2, 62) = 2.76, p = 0.071), but did show a significant effect at 36 months (F(2, 64) = 7.82, p < 0.001). Post-hoc analyses showed that NF1 infants exhibited significantly higher ADHD trait scores than TD infants (t(64) = 3.95, p < 0.001).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007018",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Attention deficit hyperactivity disorder",
+    "object_id": "HP:0007018",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,7 +41,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,7 +59,12 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Sample sizes for CBCL follow-up: 24 months (TD n=22, NF1 n=27, EL-ADHD n=28) and 36 months (TD n=21, NF1 n=16, EL-ADHD n=18). At 36 months, omnibus Group F(2, 64)=7.82, p<0.001; EL-ADHD vs NF1 (t(64)=-1.76, p=0.125) and EL-ADHD vs TD (t(64)=1.90, p=0.125) were not statistically significant."
+  "notes": "Sample sizes for CBCL follow-up: 24 months (TD n=22, NF1 n=27, EL-ADHD n=28) and 36 months (TD n=21, NF1 n=16, EL-ADHD n=18). At 36 months, omnibus Group F(2, 64)=7.82, p<0.001; EL-ADHD vs NF1 (t(64)=-1.76, p=0.125) and EL-ADHD vs TD (t(64)=1.90, p=0.125) were not statistically significant. | Grounded by Otto (2026-12-23): semantic_triple MONDO:0018975 HAS_PHENOTYPE HP:0007018 (biolink:has_phenotype, positive; elevated CBCL ADHD trait scores in NF1 vs TD by 36 months). Entities: MONDO:0018975 (neurofibromatosis type 1, HAS_SUBJECT), HP:0007018 (Attention deficit hyperactivity disorder, HAS_OBJECT; retained as HPO Phenotype per repo convention over SRI NN clique leader MONDO:0005302 inattentive type because CBCL measures general ADHD trait scores). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no OBI term for CBCL 1.5-5). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0007018 (and 0 for NCBIGene:4763 -> HP:0007018). Sources (accessed 2026-12-23): SRI Node Normalizer v2.5.1 (nodenormalization-sri.renci.org); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, NCBITaxon 2026-11-09, OBI 2026-11-03); RTX-KG2c PloverDB (checked 2026-12-23)."
 }
