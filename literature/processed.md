@@ -1355,3 +1355,4 @@
 | Nghiemphu et al. (2026) — Neurooncol Adv | 41847169 | 8 | 2026-12-23 | 86646647, 56b5934c, 15ef454b, db02ad5d, 33b85606, 8a3e8e87, 362283fd, 764c2286 |
 | Alquaimi MM (2026) — Appl Clin Genet | 41891121 | 3 | 2026-12-23 | 2f9c1372, ac335862, c659891e |
 | Tanase et al. (2026) Neurol Genet — 18F-FDG PET/CT surveillance in adult NF1 | 41878223 | 7 | 2026-12-23 | d6e76089, 3bba4716, a74240cb, 9f01b7ec, 2b9a4c81, eb8464d6, cdf8a700 |
+| Parkhurst & Chan (2026) Int J Surg Case Rep | 41836985 | 3 | 2026-12-23 | pending_9655064c, pending_142736dd, pending_c281363b |
