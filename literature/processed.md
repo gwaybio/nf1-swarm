@@ -1262,3 +1262,4 @@
 | Payne et al. (2026) Mol Autism | 42387549 | 10 | 2026-12-23 | 9fd1fa60, e1253229, 7a2b378b, d714724f, 50b883cd, 562ada93, 25736d68, 3e42d980, e60df0f6, 9c6fd5a3 |
 | Muñoz et al. (2026) | 42399989 | 7 | 2026-12-23 | pending_835aa4ce, pending_df8f92a7, pending_9b81356a, pending_dcdca8c1, pending_c1373b97, pending_ee69e363, pending_82c24465 |
 | Hu X, Zhou L, Tian Y et al. (2026) Front Oncol — sporadic NF1-negative primary hepatic MPNST case report; out of scope, 0 NF1 claims | 42370138 | 0 | 2026-12-23 | 0 claims |
+| Terui-Kohbata H, Murai Y, Ebana Y et al. (2026) J Community Genet — Japanese genetic professionals PGT-M attitude survey (no NF1 patients or biology/clinical outcomes; out of scope, 0 NF1 claims) | 42371298 | 0 | 2026-12-23 | 0 claims |
