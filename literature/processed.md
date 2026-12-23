@@ -1315,3 +1315,4 @@
 | Friedrich et al. (2026) — Cancer Diagn Progn | 42078323 | 6 | 2026-12-23 | 43f910e4, 535d109e, 54b54bb9, 77d930dc, 141774b6, 6cf7072d |
 | Brunet et al. (2026) | 42071244 | 11 | 2026-12-23 | 5bf0ae0e, b5703f60, d1bf0fdb, fe6fc46b, 1e91f1df, bab205ce, 8b2c809b, bccb2bda, a9ac3f2f, a34ef2f0, 6b0ff088 |
 | Nido-Cebollero et al. (2026) — Cureus | 42058334 | 3 | 2026-12-23 | pending_30967465, pending_eb03fe12, pending_9fc5796e |
+| Ishii et al. (2026) — Urol Case Rep | 42064254 | 4 | 2026-12-23 | de5f1bf6, c57ab65a, c9058bc9, b5e5bb09 |
