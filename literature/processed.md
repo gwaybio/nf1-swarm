@@ -1372,3 +1372,4 @@
 | Ma Z, Zheng W, Wang N et al. (2026) — Front Surg | 41788354 | 3 | 2026-12-23 | pending_8c8a7919, pending_151c7067, pending_2afae1fa |
 | Jia et al. (2026) | 41796852 | 6 | 2026-12-23 | 86c8db9d, ac5a9b6c, 38f8d716, df05d61f, 92c4bf2c, 4cb42a09 |
 | Botero et al. (2026) | 41785270 | 18 | 2026-12-23 | 50bf63e5, d8de3902, 3d097de8, fd9bbd33, 979b3b76, 71ccc7d4, f4266abc, aa928e10, 8977428a, 5c779c0d, 537a4200, 418ed556, 17628ce8, a91eaac6, 5e455a81, ccbb5be8, 47929124, df89b963 |
+| Kohanbash G, Ryall S, Gary SE et al. (2026) J Neurooncol — PTPN11-related Noonan syndrome CNS tumors (non-NF1 RASopathies; out of scope, 0 NF1 claims) | 41784910 | 0 | 2026-12-23 | 0 claims |
