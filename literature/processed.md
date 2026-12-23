@@ -1379,3 +1379,4 @@
 | Kaya et al. (2026) | 41772875 | 3 | 2026-12-23 | 278211a9, 381eacdf, 554607b3 |
 | Liu Q, Long Y (2026) — BMC Pediatr | 41761151 | 3 | 2026-12-23 | pending_f6ad2ae6, pending_60e47b40, pending_26547d37 |
 | Friedrich RE et al. (2026) | 41778246 | 8 | 2026-12-23 | pending_92d3d75f, pending_37d8e450, pending_5597115b, pending_82ffec43, pending_f2d34ca6, pending_9c88c352, pending_27cd3ae6, pending_5fa75324 |
+| Yin et al. (2026) — Front Oncol — Duodenal ampullary NET, high-risk GIST, and gastric leiomyoma in NF1 | 41756333 | 5 | 2026-12-23 | pending_02788e17, pending_c539cc24, pending_60c9bfe8, pending_cd89772b, pending_a58525e2 |
