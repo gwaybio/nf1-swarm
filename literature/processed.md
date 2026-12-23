@@ -1169,3 +1169,4 @@
 | Su J, Wang Y, Feng S et al. (2026) Urol Case Rep — Isolated scrotal plexiform neurofibroma | 42729883 | 4 | 2026-12-23 | b7c007e8, da69b13a, 7de63710, 96987e50 |
 | Matos M et al. (2026) JPRAS Open | 42733612 | 4 | 2026-12-23 | 8aeee046, 92f78dd9, dc306885, c345be6b |
 | Venter T, Rogers AD, Mende K et al. (2026) — Plast Surg (Oakv) | 42733410 | 5 | 2026-12-23 | 9b3f173b, 22afd854, 79274b4f, 687e684d, 5173fd87 |
+| Firouzfar et al. (2026) Ann Med Surg (Lond) | 42725160 | 3 | 2026-12-23 | 1c754f8a, dc0fe6f8, ae36e0f9 |
