@@ -1108,3 +1108,4 @@
 | Goldstein A, Fresno Cañada C, Gispets J et al. (2026) Transl Vis Sci Technol | 43210245 | 9 | 2026-12-20 | pending_7e4ac563, pending_13590595, pending_9de40553, pending_3cd8f938, pending_0f72993f, pending_fc6691a4, pending_03ab2989, pending_e1725bc0, pending_de63f955 |
 | Djokic et al. (2026) Cureus | 43129827 | 3 | 2026-12-23 | pending_de9a57af, pending_c38f1ecf, pending_0a663406 |
 | Accilien S, VanDyke LB, Ocal E et al. (2026) J Neurosurg Case Lessons — sporadic NF1-negative sphenoid wing dysplasia and arachnoid cyst case report; out of scope, 0 NF1 claims | 43112572 | 0 | 2026-12-23 | 0 claims |
+| Wang Y, Fan Q, Wang C et al. (2026) Front Med (Lausanne) | 43105784 | 5 | 2026-12-23 | a01e1173, 1a512be6, 1606f9b9, e36dc85c, a973c142 |
