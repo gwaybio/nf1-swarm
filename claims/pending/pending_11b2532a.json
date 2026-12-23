@@ -9,20 +9,48 @@
   "source_year": 2026,
   "source_date": "2026-04-03",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PIK3CA",
+    "subject_id": "NCBIGene:5290",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "colon inflammatory polyp",
+    "object_id": "MONDO:0006152"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5290",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006152",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "pending_id": "11b2532a",
@@ -30,6 +58,7 @@
   "claim_type": "genetic_association",
   "source_quote": "Histology confirmed the polyp to be inflammatory. Next generation sequencing (NGS) demonstrated a *PIK3CA* mutation. Inflammatory polyps are described in the literature as rare but specific gastrointestinal manifestations of NF1.",
   "tissue": "cecum",
+  "tissue_id": "UBERON:0001153",
   "assay": "next generation sequencing (NGS)",
-  "notes": "Full text read from PMC13247602 (Dtsch Arztebl Int 2026;123(7):183; DOI:10.3238/arztebl.m2025.0171). PubMed XML erratum check on PMID:42317061: no ErratumIn. Single case report (n=1; 44-year-old female with NF1). Specific PIK3CA HGVS variant is not reported in the paper; variant field left unset."
+  "notes": "Full text read from PMC13247602 (Dtsch Arztebl Int 2026;123(7):183; DOI:10.3238/arztebl.m2025.0171). PubMed XML erratum check on PMID:42317061: no ErratumIn. Single case report (n=1; 44-year-old female with NF1). Specific PIK3CA HGVS variant is not reported in the paper; variant field left unset. Grounding (otto, 2026-12-23; SRI Name Resolver + SRI Node Normalizer + EBI OLS4, edge_constraints.yaml v2.2): NCBIGene:5290 (PIK3CA, Gene, NCBITaxon:9606) GENE_ASSOCIATED_WITH_CONDITION MONDO:0006152 (colon inflammatory polyp, Disease); NF1 patient context MONDO:0018975 (neurofibromatosis type 1, Disease) in related_nodes; context NCBITaxon:9606 (human), UBERON:0001153 (caecum); assay_id unset (no single generic OBI term for NGS). RTX-KG2 check: NCBIGene:5290|MONDO:0006152 (0 matches), NCBIGene:5290|MONDO:0018975 (0 matches)."
 }
