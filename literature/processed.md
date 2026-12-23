@@ -1376,3 +1376,4 @@
 | Katz et al. (2026) J Pediatr | 41780670 | 6 | 2026-12-23 | bbaf0bca, 3054208c, 2cb6b462, 71381797, bb31bc71, 590243ed |
 | Raza et al. (2026) Clin Case Rep | 41782950 | 3 | 2026-12-23 | 85fd3bb7, d6a1e4ee, 55e36a79 |
 | Olivares Peña et al. (2026) Surg Neurol Int | 41783196 | 2 | 2026-12-23 | pending_14e75b87, pending_a47d935d |
+| Kaya et al. (2026) | 41772875 | 3 | 2026-12-23 | 278211a9, 381eacdf, 554607b3 |
