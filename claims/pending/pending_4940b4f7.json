@@ -15,7 +15,13 @@
   "source_quote": "For the most abundant surface protein decile, the Pearson correlation between surface abundance and RNA expression rises to 0.12 (P < .001), implying that there is a positive relationship between the 2. However, the magnitude of this relationship is too small to utilize RNA expression in place of surface protein measurements.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,11 +30,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "notes": "Full text from PMC13472686 (Neurooncol Adv 2026; PMID:42598732; DOI:10.1093/noajnl/vdag189; UpdateOf bioRxiv preprint PMID:41959227). PubMed XML erratum check (2026-12-23): no ErratumIn or RetractionIn. Results > mRNA Abundance Poorly Predicts Surface Protein Abundance; Figure 2A-B. Evaluated across 5 MPNST-derived cell lines and 7 PDX models.",
+  "organism_id": "NCBITaxon:9606",
+  "notes": "Full text from PMC13472686 (Neurooncol Adv 2026; PMID:42598732; DOI:10.1093/noajnl/vdag189; UpdateOf bioRxiv preprint PMID:41959227). PubMed XML erratum check (2026-12-23): no ErratumIn or RetractionIn. Results > mRNA Abundance Poorly Predicts Surface Protein Abundance; Figure 2A-B. Evaluated across 5 MPNST-derived cell lines and 7 PDX models. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7) -- statistical correlation between steady-state mRNA TPM and surface protein abundance across MPNST models (r=0.12). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606, assay_id unset (composite RNA-seq + LC-MS/MS proteomics), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB (checked 2026-12-23): methodological/statistical observation; no direct triple. Sources: SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py, accessed 2026-12-23), edge_constraints.yaml v2.2, node_schemas.yaml v2.1.",
   "assay": "matched RNA-seq and cell surface biotinylation capture LC-MS/MS proteomics"
 }

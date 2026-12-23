@@ -15,7 +15,23 @@
   "source_quote": "When comparing PRC2-inactive samples to PRC2-active samples, fold changes at the RNA and protein level showed a positive correlation (P < .05), with changes in RNA abundance tracking with changes in protein abundance across this experiment (Figure 2D).",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,13 +40,20 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "notes": "Full text from PMC13472686 (Neurooncol Adv 2026; PMID:42598732; DOI:10.1093/noajnl/vdag189; UpdateOf bioRxiv preprint PMID:41959227). PubMed XML erratum check (2026-12-23): no ErratumIn or RetractionIn. Results > mRNA Abundance Poorly Predicts Surface Protein Abundance; Figure 2C-D (text cites Figure 2D, legend notes Figure 2C for fold-change correlation).",
+  "organism_id": "NCBITaxon:9606",
+  "notes": "Full text from PMC13472686 (Neurooncol Adv 2026; PMID:42598732; DOI:10.1093/noajnl/vdag189; UpdateOf bioRxiv preprint PMID:41959227). PubMed XML erratum check (2026-12-23): no ErratumIn or RetractionIn. Results > mRNA Abundance Poorly Predicts Surface Protein Abundance; Figure 2C-D (text cites Figure 2D, legend notes Figure 2C for fold-change correlation). | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7) -- statistical correlation between mRNA fold changes and surface protein fold changes upon PRC2 modulation in S462TY. Entities (HAS_OBJECT): MONDO:0017827 (MPNST), NCBIGene:23512 (SUZ12, inducible construct), CVCL_JK02 (S462TY). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_JK02, assay_id unset (composite RNA-seq + LC-MS/MS proteomics), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB (checked 2026-12-23): NCBIGene:23512 -> MONDO:0017827 has 0 direct edges; statistical correlation observation. Sources: SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py, accessed 2026-12-23), Cellosaurus API, edge_constraints.yaml v2.2, node_schemas.yaml v2.1.",
   "cell_line": "S462TY",
+  "cell_line_id": "CVCL_JK02",
   "construct": "rtTA and TRE-SUZ12 (doxycycline-inducible SUZ12)",
   "assay": "matched RNA-seq and cell surface biotinylation capture LC-MS/MS proteomics"
 }
