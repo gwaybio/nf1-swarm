@@ -1173,3 +1173,4 @@
 | Yamazaki H, Kanazawa S, Ozawa K et al. (2026) — Surg Case Rep | 42719199 | 3 | 2026-12-23 | pending_d98f0e81, pending_56c6a670, pending_85244e81 |
 | Chaaban MK, Melville D, Womack Y et al. (2026) | 42719149 | 2 | 2026-12-23 | 645e9ec6, 715dfc4f |
 | Wang W, Jiao Y, Xiu Y et al. (2026) — Front Pediatr | 42719078 | 4 | 2026-12-23 | pending_5774075a, pending_daf896b7, pending_b6c839be, pending_34f8ee2d |
+| Qi Y, Wang S, Sun Z et al. (2026) — Clin Case Rep | 42719073 | 5 | 2026-12-23 | f347f7a7, 7c583860, a0a4cf12, c210b94e, 74ee35c8 |
