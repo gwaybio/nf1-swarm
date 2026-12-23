@@ -15,7 +15,68 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C0318793",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006954",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0050852",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6348",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6351",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3576",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3627",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1440",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K280",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -26,11 +87,19 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Supernatants measured at 48 hpi with MOI 1; sNF02.2 showed moderate but diverse inflammatory factor induction including high G-CSF.",
+  "notes": "Supernatants measured at 48 hpi with MOI 1; sNF02.2 showed moderate but diverse inflammatory factor induction including high G-CSF. | Grounded by Otto (2026-12-23): claim-only (semantic_triple=null, DESIGN.md A7 — multi-object cytokine/chemokine secretome induction and pathway enrichment in ZIKV-infected sNF02.2; ACTIVATES domain in edge_constraints.yaml v2.2 is Protein only). Entities (HAS_OBJECT): UMLS:C0318793 (Zika virus), GO:0006954 (inflammatory response), GO:0050852 (T cell receptor signaling pathway), NCBIGene:6348 (CCL3), NCBIGene:6351 (CCL4), NCBIGene:3576 (CXCL8), NCBIGene:3627 (CXCL10), NCBIGene:1440 (CSF3), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), NCBIGene:4763 (NF1), CVCL_K280 (sNF02.2). Generic IL-1 family and interferons not grounded to specific isoforms. Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_K280, cell_type_id=CL:0002573 (Schwann cell), assay_id null (composite Luminex + STRING enrichment), ECO:0000178 verified. RTX-KG2c: 0 edges for UMLS:C0318793 -> MONDO:0017827. Sources (accessed 2026-12-23): SRI Name Resolver & SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API, Cellosaurus API, EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, MONDO 2026-12-01, ECO loaded 2026-12-18), scripts/identifier_lookups.py, and RTX-KG2c PloverDB.",
   "organism": "human",
   "cell_line": "sNF02.2",
   "cell_type": "Schwann cell",
-  "assay": "Luminex MAGPIX multiplex cytokine/chemokine bead panel and STRING pathway enrichment"
+  "assay": "Luminex MAGPIX multiplex cytokine/chemokine bead panel and STRING pathway enrichment",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K280",
+  "cell_type_id": "CL:0002573"
 }

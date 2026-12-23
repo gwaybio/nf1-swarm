@@ -15,8 +15,40 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C0318793",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K280",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "Zika virus",
+    "subject_id": "UMLS:C0318793",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -26,11 +58,19 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Single human NF1-associated MPNST cell line (sNF02.2); produced the highest infectious viral titer among tested lines (1.82 x 10^5 PFU/mL) with low caspase-3/7 activation.",
+  "notes": "Single human NF1-associated MPNST cell line (sNF02.2); produced the highest infectious viral titer among tested lines (1.82 x 10^5 PFU/mL) with low caspase-3/7 activation. | Grounded by Otto (2026-12-23): UMLS:C0318793 (Zika virus, equivalent to NCBITaxon:64320 / MESH:D000071244) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor; ~40% viability reduction in sNF02.2). Other entities: MONDO:0018975 (NF1), NCBIGene:4763 (NF1), CVCL_K280 (sNF02.2). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_K280, cell_type_id=CL:0002573 (Schwann cell), assay_id null (composite xCELLigence + MTT), ECO:0000178 verified. RTX-KG2c: 0 edges for UMLS:C0318793/NCBITaxon:64320 -> MONDO:0017827. Sources (accessed 2026-12-23): SRI Name Resolver & SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), HGNC REST API, Cellosaurus API, EBI OLS4 (CL 2026-11-13, OBI 2026-11-03, GO 2026-07-26, MONDO 2026-12-01, ECO loaded 2026-12-18), scripts/identifier_lookups.py, and RTX-KG2c PloverDB.",
   "organism": "human",
   "cell_line": "sNF02.2",
   "cell_type": "Schwann cell",
-  "assay": "xCELLigence real-time cell analysis and MTT cell viability assay"
+  "assay": "xCELLigence real-time cell analysis and MTT cell viability assay",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K280",
+  "cell_type_id": "CL:0002573"
 }
