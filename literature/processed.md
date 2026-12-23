@@ -1131,3 +1131,4 @@
 | Asadigandomani H, Chen X, Stewart JM et al. (2026) Am J Ophthalmol Case Rep | 43022765 | 3 | 2026-12-23 | addb91cb, ec9d7f07, a444356e |
 | Liu et al. 2026 (Ital J Pediatr) — Intrafamilial neurovascular heterogeneity in pediatric NF1-associated moyamoya syndrome | 43021292 | 3 | 2026-12-23 | d8193e36, a6758fc7, a68fcf68 |
 | Fang et al. (2026) — Ital J Pediatr | 43021397 | 4 | 2026-12-23 | e7c8f153, 412f5678, adeb3074, 377aa3c2 |
+| Guo YX et al. (2026) Orphanet J Rare Dis | 43015836 | 14 | 2026-12-23 | pending_e5cf99b4, pending_8f903a42, pending_5b103907, pending_9e995a6a, pending_e7bb2395, pending_e9e611eb, pending_fa193758, pending_bb27a5cd, pending_58f241b0, pending_857572f8, pending_27655643, pending_d1ac8296, pending_24dabadc, pending_50fd1abe |
