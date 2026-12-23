@@ -1328,3 +1328,4 @@
 | Lipinski LJ et al. (2026) | 42026676 | 7 | 2026-12-23 | f8ba1525, 41fd9471, 4ac8c169, ea846554, 135119ff, 18f4cad1, a612518f |
 | Kaplan et al. (2026) Eur J Hum Genet | 42020528 | 6 | 2026-12-23 | 94d0d59c, 3470a3c1, 7d15972c, 94ca1bc2, 91dc40aa, 15001204 |
 | Zhao Y, Cao JY, Li Y et al. (2026) — Front Oncol | 42022323 | 3 | 2026-12-23 | ec3595da, 2a18b0d2, 9d813573 |
+| Zahiri H, Ghanam A, Benhachem M et al. (2026) — Cureus | 42017071 | 2 | 2026-12-23 | 72251071, 0fe7939c |
