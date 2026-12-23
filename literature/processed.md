@@ -1251,3 +1251,4 @@
 | Xue et al. (2026) Front Surg | 42428777 | 3 | 2026-12-23 | f2017d69, 77894be9, c9492ac6 |
 | Goto K, Kijima T, Sato Y et al. (2026) — IJU Case Rep | 42428031 | 4 | 2026-12-23 | e7b1b649, de51e6b5, 98256f94, 502fdc7a |
 | Kalali et al. (2026) Radiol Case Rep | 42403650 | 3 | 2026-12-23 | pending_b124506a, pending_4fa490b4, pending_411a1da9 |
+| Sugihara M, Nakamura S, Huang H et al. (2026) Respirol Case Rep | 42403722 | 4 | 2026-12-23 | 9cdf985e, 461c11a4, 26aa9086, 1a0d0687 |
