@@ -1116,3 +1116,4 @@
 | Saad et al. (2026) J Med Case Rep | 43086969 | 5 | 2026-12-23 | ca33282f, 9392546e, fa8db917, 5578f3f3, 64afec7e |
 | Galvin et al. (2026) Curr Oncol — Combined MEK and HDAC inhibition in H3K27-altered DMG | 43082458 | 5 | 2026-12-23 | 87535b34, 176d13c6, a0b33163, e9364bb1, 234e00cb |
 | Santangelo et al. (2026) — Neurooncol Adv | 43075501 | 6 | 2026-12-23 | 0b6e149b, 157d451f, d3203e01, 28459115, d646c035, a3bf2315 |
+| Ur Rehman S, Husney J (2026) Cureus — sporadic NF1-negative solitary cecal neurofibroma case report; out of scope, 0 NF1 claims | 43069975 | 0 | 2026-12-23 | 0 claims |
