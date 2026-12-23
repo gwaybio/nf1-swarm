@@ -1250,3 +1250,4 @@
 | Huang C, Wang S, Yue L et al. (2026) — Ann Med Surg (Lond) | 42433849 | 5 | 2026-12-23 | cd84adc5, e77f7210, e42bbc7c, f3310d6c, fe8a335d |
 | Xue et al. (2026) Front Surg | 42428777 | 3 | 2026-12-23 | f2017d69, 77894be9, c9492ac6 |
 | Goto K, Kijima T, Sato Y et al. (2026) — IJU Case Rep | 42428031 | 4 | 2026-12-23 | e7b1b649, de51e6b5, 98256f94, 502fdc7a |
+| Kalali et al. (2026) Radiol Case Rep | 42403650 | 3 | 2026-12-23 | pending_b124506a, pending_4fa490b4, pending_411a1da9 |
