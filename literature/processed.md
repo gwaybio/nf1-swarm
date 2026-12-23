@@ -1186,3 +1186,4 @@
 | Ruggiero et al. (2026) J Neurooncol | 42681266 | 7 | 2026-12-23 | 04703e62, 59526853, 59d18504, c4707990, f102f7dd, f6db333f, ff7f5b8e |
 | Dundi POR, Kaki S, Toader AE et al. (2026) — Cureus | 42670468 | 2 | 2026-12-23 | fb02c7f9, 0e812c30 |
 | Nishida Y, Kitajima A, Ishii T (2026) Neurooncol Adv — published erratum to PMID:41847168 (duplicate supplementary zip removed); 0 independent NF1 claims | 42662686 | 0 | 2026-12-23 | 0 claims |
+| Alcausin MMLB, Avila CMS, Maceda EBG et al. (2026) — Acta Med Philipp | 42661894 | 8 | 2026-12-23 | 24573348, c491cc9f, c8335deb, 3c8be6fa, 0d57c5a5, 2f5484eb, 71800e57, 66ed0ad3 |
