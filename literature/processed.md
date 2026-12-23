@@ -1165,3 +1165,4 @@
 | Abera et al. (2026) — Radiol Case Rep | 42750758 | 4 | 2026-12-23 | a24a122c, 37e77012, 1a04bf63, 29f8673a |
 | Khorram & Hayatimotlagh (2026) — Radiol Case Rep — Suspected NF1 in monozygotic twins with submucosal cleft palate | 42750679 | 6 | 2026-12-23 | pending_bae98c3b, pending_72e02e1e, pending_d21dfb32, pending_8dd57098, pending_71fe7223, pending_13522ac5 |
 | Patricia et al. (2026) — Front Pediatr | 42746057 | 6 | 2026-12-23 | 28165fc2, 80187970, 66d7164b, ad2aefc7, 7255831e, 46942047 |
+| Wu D, Zhou H, Yang X et al. (2026) — J Neurosurg Case Lessons | 42735443 | 2 | 2026-12-23 | 4234fe25, d71c9baf |
