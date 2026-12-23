@@ -1245,3 +1245,4 @@
 | Akbaş ENK, Toksoy G, Avcı Ş et al. (2026) — Clin Genet | 42472986 | 5 | 2026-12-23 | f9275900, 2bef56b2, 462f142f, 2d0c2093, 630dc0d9 |
 | Umamoto K, Uchihara M, Tanase-Nakao K et al. (2026) — JCEM Case Rep | 42453302 | 3 | 2026-12-23 | c88ed74d, b89b9475, 18f87288 |
 | Zhu F, Zhao X, Ouyang Z et al. (2026) Front Oncol — sporadic NF1-negative intramedullary MPNST case report; out of scope, 0 NF1 claims | 42444832 | 0 | 2026-12-23 | 0 claims |
+| Zeal JL, Woodcock MG, Chen KY et al. (2026) — Front Oncol | 42444827 | 5 | 2026-12-23 | 98d00470, 6e197778, 07599c5a, fbd24fe9, 9f4666a0 |
