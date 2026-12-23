@@ -1124,3 +1124,4 @@
 | Shao et al. 2026 | 43037639 | 9 | 2026-12-23 | b04f4367, 0459c82d, 385af588, aa396270, cd47ca31, dcb284be, 1ff65111, 1546605f, 8f8553e5 |
 | Wanniarachchi S, Ali JB, Martinez PP et al. (2026) — J Neurodev Disord | 43040223 | 10 | 2026-12-23 | feba6097, 493a1be3, 87104487, be18132f, 532c8b15, ce455f89, 00b1c0f7, 306b1e23, 25051131, 35ad5e21 |
 | Noordhoek et al. (2026) Neurooncol Pract | 43047368 | 19 | 2026-12-23 | 92a20c7c, e1b5e8c1, 0faa6050, 05691917, 3f51b0fa, 4d8153a7, c87442b8, 4d578f67, 1fffaa2a, 7b641b8e, de628fb0, 77b1a3de, 7d3d4d6e, 259075e9, 095b0080, b9cefdc9, c90e0f29, b8c39613, 69e73aa6 |
+| Stevens M, Oltean S, Housden BE et al. (2026) Oncogenesis | 43039902 | 23 | 2026-12-23 | 87369e15, e9ae6a16, a4ae5854, f749e118, 1e416354, b0ca1ad6, a8152493, da68c4fb, ef884801, 08721211, 2f117098, ba137f88, 38656b20, 446984c4, 6ca2c493, e8512f6e, 4e1fee8e, 094a1112, fa5f0be7, 397322fd, a6868ee7, 1c7d4147, 50afe12c |
