@@ -1127,3 +1127,4 @@
 | Stevens M, Oltean S, Housden BE et al. (2026) Oncogenesis | 43039902 | 23 | 2026-12-23 | 87369e15, e9ae6a16, a4ae5854, f749e118, 1e416354, b0ca1ad6, a8152493, da68c4fb, ef884801, 08721211, 2f117098, ba137f88, 38656b20, 446984c4, 6ca2c493, e8512f6e, 4e1fee8e, 094a1112, fa5f0be7, 397322fd, a6868ee7, 1c7d4147, 50afe12c |
 | Ferreira RO et al. (2026) Mol Ther Oncol | 43032681 | 11 | 2026-12-23 | 32664d13, 813f3bea, 194e6ac8, 9c4a0ce8, a9591367, 4bce6aa7, b2e85e12, 6ad04e0a, 3bf8a00b, eed88eed, 6477ff78 |
 | Samà L et al. (2026) Front Oncol | 43031742 | 4 | 2026-12-23 | pending_74ac285a, pending_bec6cd69, pending_217e3c67, pending_582a41ad |
+| Gavrila et al. (2026) — Diagnostics (Basel) | 43028490 | 10 | 2026-12-23 | 002e7876, a757edd7, 048b9d31, 48484db8, c68f7483, ef6a02e4, 3dd04c53, c1ec7c84, 2c2ecbfa, ca38612a |
