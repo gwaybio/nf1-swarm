@@ -17,7 +17,38 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:0A7729F42K",
+      "name": "linrodostat",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3620",
+      "name": "IDO1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6696",
+      "name": "SPP1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI71",
+      "name": "ipNF05.5",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +57,20 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Materials and Methods specifies Linrodostat (BMS-986205, ONO-7701) at 1 uM as the IDO1 inhibitor; Figure 6B specifies ipNF05.5 Schwann cells co-cultured with macrophages.",
+  "notes": "Materials and Methods specifies Linrodostat (BMS-986205, ONO-7701) at 1 uM as the IDO1 inhibitor; Figure 6B specifies ipNF05.5 Schwann cells co-cultured with macrophages. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — in vitro reversal of macrophage-induced Schwann cell migration has no matching Biolink predicate in edge_constraints.yaml). Entities: CHEMBL:CHEMBL4297598 (linrodostat; UNII:0A7729F42K), NCBIGene:3620 (IDO1), NCBIGene:6696 (SPP1), NCBIGene:4763 (NF1), CVCL_UI71 (ipNF05.5). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_UI71 (hTERT NF1 ipNF05.5), cell_type_id=CL:0002573 (Schwann cell). RTX-KG2c check: 0 direct edges for UNII:0A7729F42K -> NCBIGene:3620. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), ChEMBL REST API (accessed 2026-12-23), Cellosaurus API (accessed 2026-12-23), EBI OLS4 CL (accessed 2026-12-23), RTX-KG2c PloverDB (checked 2026-12-23).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ipNF05.5",
+  "cell_line_id": "CVCL_UI71",
   "cell_type": "Schwann cell",
+  "cell_type_id": "CL:0002573",
   "construct": "lentiviral SPP1 overexpression in THP-1-derived macrophages",
   "assay": "48-hour live-cell microscopy single-cell migration analysis with Livecyte kinetic cytometer"
 }

@@ -17,7 +17,50 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "name": "Plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:50943",
+      "name": "FOXP3",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:201633",
+      "name": "TIGIT",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1493",
+      "name": "CTLA4",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5133",
+      "name": "PDCD1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:925",
+      "name": "CD8A",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +69,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "scRNA-seq of 9 PNF and 5 MPNST samples plus mIHC validation of PD-1+CD8A+ T cells (Figure 6E,F).",
+  "notes": "scRNA-seq of 9 PNF and 5 MPNST samples plus mIHC validation of PD-1+CD8A+ T cells (Figure 6E,F). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — tissue immune infiltration composition observation has no matching Biolink predicate in edge_constraints.yaml). Entities: MONDO:0018177 (malignant peripheral nerve sheath tumor), HP:0009732 (Plexiform neurofibroma), NCBIGene:50943 (FOXP3), NCBIGene:201633 (TIGIT), NCBIGene:1493 (CTLA4), NCBIGene:5133 (PDCD1), NCBIGene:925 (CD8A). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000084 (T cell); tissue_id omitted (tumor identity in MONDO). Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), nf1_core_cache, EBI OLS4 CL (accessed 2026-12-23).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "T cell",
+  "cell_type_id": "CL:0000084",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "single-cell RNA sequencing and multiplex immunohistochemistry"
 }

@@ -17,7 +17,32 @@
   "knowledge_level": "statistical_association",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10631",
+      "name": "POSTN",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +51,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Table 2 shows 11 high / 2 low POSTN in MPNST with NF1 vs 10 high / 15 low without NF1 (p = 0.0087).",
+  "notes": "Table 2 shows 11 high / 2 low POSTN in MPNST with NF1 vs 10 high / 15 low without NF1 (p = 0.0087). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — statistical association between IHC POSTN protein expression in MPNST and NF1 mutation status has no matching Biolink predicate in edge_constraints.yaml). Entities: NCBIGene:10631 (POSTN), NCBIGene:4763 (NF1), MONDO:0018177 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id omitted (tumor identity in MONDO). RTX-KG2c check: 0 direct edges for NCBIGene:10631 -> MONDO:0018177. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), nf1_core_cache, RTX-KG2c PloverDB (checked 2026-12-23).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "immunohistochemistry tissue microarray; chi-square test"
 }

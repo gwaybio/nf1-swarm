@@ -17,7 +17,44 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6696",
+      "name": "SPP1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8942",
+      "name": "KYNU",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3620",
+      "name": "IDO1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-71240",
+      "name": "Tryptophan catabolism (Homo sapiens)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "name": "Plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +63,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "scMetabolism pathway activity analysis on scRNA-seq (9 PNF, 5 MPNST) validated by multiplex IHC quantification of SPP1+KYNU+CD163+ and SPP1+IDO1+CD163+ macrophages (Figure 6A).",
+  "notes": "scMetabolism pathway activity analysis on scRNA-seq (9 PNF, 5 MPNST) validated by multiplex IHC quantification of SPP1+KYNU+CD163+ and SPP1+IDO1+CD163+ macrophages (Figure 6A). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — macrophage subpopulation metabolic pathway and comparative expression observation has no matching Biolink predicate in edge_constraints.yaml). Entities: NCBIGene:6696 (SPP1), NCBIGene:8942 (KYNU), NCBIGene:3620 (IDO1), REACT:R-HSA-71240 (Tryptophan catabolism (Homo sapiens)), MONDO:0018177 (malignant peripheral nerve sheath tumor), HP:0009732 (Plexiform neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000235 (macrophage); tissue_id omitted (tumor identity in MONDO). RTX-KG2c check: 0 direct edges for NCBIGene:3620 -> MONDO:0018177 and NCBIGene:8942 -> MONDO:0018177. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), nf1_core_cache, EBI OLS4 CL (accessed 2026-12-23), RTX-KG2c PloverDB (checked 2026-12-23).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "macrophage",
+  "cell_type_id": "CL:0000235",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "single-cell RNA sequencing (scMetabolism) and multiplex immunofluorescence"
 }
