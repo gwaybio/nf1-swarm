@@ -10,7 +10,26 @@
   "source_date": "2026-07-14",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "name": "Pheochromocytoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +40,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "c88ed74d",
   "claim_text": "The heterozygous pathogenic NF1 nonsense variant c.4537C>T (p.Arg1513Ter; NM_000267.3) was identified in a patient with neurofibromatosis type 1 and pheochromocytoma without pathogenic variants in other pheochromocytoma susceptibility genes.",
   "claim_type": "genetic_association",
@@ -33,7 +58,13 @@
   "assay": "genetic testing",
   "variant": {
     "text": "c.4537C>T",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31261733C>T",
+    "mane_c_hgvs": "NM_001042492.3:c.4600C>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg1534Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
-  "notes": "Single-patient case report (58-year-old man with NF1, cutaneous neurofibromas, metastatic pheochromocytoma, MPNST, and GIST; PMC13366533 full text; PubMed XML ErratumIn check clean). Nonsense variant c.4537C>T (p.Arg1513Ter, NM_000267.3) in NF1 exon 34 of 57; negative for pathogenic variants in FH, MAX, RET, SDHA, SDHB, SDHC, SDHD, TMEM127, VHL, SDHAF2, EGLN1, EPAS1, and KIF1B."
+  "notes": "Single-patient case report (58-year-old man with NF1, cutaneous neurofibromas, metastatic pheochromocytoma, MPNST, and GIST; PMC13366533 full text; PubMed XML ErratumIn check clean). Nonsense variant c.4537C>T (p.Arg1513Ter, NM_000267.3) in NF1 exon 34 of 57; negative for pathogenic variants in FH, MAX, RET, SDHA, SDHB, SDHC, SDHD, TMEM127, VHL, SDHAF2, EGLN1, EPAS1, and KIF1B. Grounding (2026-12-23, Otto): SRI Node Normalizer + Name Resolver (2026-12-23); VariantValidator v4.0.1.dev7+gbdab9c72f (NC_000017.11:g.31261733C>T, MANE NM_001042492.3:c.4600C>T / NP_001035957.1:p.(Arg1534Ter)); organism_id NCBITaxon:9606. Claim-only (semantic_triple: null) per DESIGN.md A7: single-patient multi-condition case observation (NF1 + pheochromocytoma + negative 13-gene panel) without a clean single Biolink predicate. RTX-KG2 check (2026-12-23): 0 direct edges for NCBIGene:4763|MONDO:0018975, NCBIGene:4763|HP:0002666, NCBIGene:4763|MONDO:0008233."
 }
