@@ -1350,3 +1350,4 @@
 | Takano K, Inoue Y, Oi Y et al. (2026) Cureus | 41913874 | 3 | 2026-12-23 | 54023db4, a83daa51, f5c2bf8e |
 | Yang A, Meng J, Zhu Z et al. (2026) — Nanoscale Adv | 41909826 | 8 | 2026-12-23 | pending_6251cc41, pending_72ab9f43, pending_6e372cc0, pending_b5aa86c9, pending_92930169, pending_c5640cb4, pending_1e5d8067, pending_58135015 |
 | Brosius SN, Sussman JH, DiStefano IA et al. (2026) — Mol Cancer Ther | 41926771 | 11 | 2026-12-23 | 1c4c599c, b3770859, c4eee199, c5839ff0, b0583f7d, 7242c031, ee15d370, 70eef75a, 881292c1, ce8c3b29, 875018b8 |
+| Bazer et al. (2026) Mult Scler J Exp Transl Clin | 41908794 | 7 | 2026-12-23 | b38a3189, d318bd9f, 61d42ac3, 7a04c423, 1eb24c8e, 9c613336, 2ff52a31 |
