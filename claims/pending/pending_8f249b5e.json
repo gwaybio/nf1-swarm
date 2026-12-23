@@ -14,16 +14,43 @@
   "source_tier": "primary",
   "source_quote": "Based on investigator assessment, at the latest DCO (with all target PN volume assessments standardized at Cycle 42), the median best percentage change in tumor volume from baseline was −47.3% (range, −20.1% to −66.3%) (Figures 2A–B).",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT04590235",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,12 +63,17 @@
   "assay": "volumetric MRI per REiNS criteria",
   "assay_id": null,
   "variant": null,
-  "notes": "Single-center Phase I trial (NCT04590235, N=16) extended follow-up (latest DCO March 1, 2025; median treatment duration 45 cycles).",
+  "notes": "Single-center Phase I trial (NCT04590235, N=16) extended follow-up (latest DCO March 1, 2025; median treatment duration 45 cycles). Grounding (2026-12-23): SRI Name Resolver + Node Normalizer (CHEBI:90227, MONDO:0003304, MONDO:0018975, NCBITaxon:9606); tissue_id left null (tumor identity in MONDO); RTX-KG2 check: 0 matching edges for CHEBI:90227|MONDO:0003304.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ]
 }

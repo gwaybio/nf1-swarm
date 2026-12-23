@@ -14,16 +14,43 @@
   "source_tier": "primary",
   "source_quote": "The ORR based on investigator assessment was 81.3% (95% CI, 54.4–96.0), corresponding to 13/16 patients achieving confirmed partial response (cPR). Best overall response (BOR) included cPR in 13 patients (81.3%), unconfirmed partial response (uPR) in 2 patients (12.5%), stable disease (SD) in 1 patient (6.3%), and no complete response (CR) or progressive disease (PD). Based on ICR, the ORR was 62.5% (95% CI, 35.4–84.8), corresponding to 10/16 patients achieving cPR.",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT04590235",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,12 +63,17 @@
   "assay": "volumetric MRI per REiNS criteria",
   "assay_id": null,
   "variant": null,
-  "notes": "Single-center, open-label, single-arm Phase I trial (NCT04590235) in 16 Chinese pediatric NF1 patients (median age 11 years, range 4-16). Investigator-assessed ORR remained 81.3% at both final (August 15, 2023) and latest (March 1, 2025) data cutoffs.",
+  "notes": "Single-center, open-label, single-arm Phase I trial (NCT04590235) in 16 Chinese pediatric NF1 patients (median age 11 years, range 4-16). Investigator-assessed ORR remained 81.3% at both final (August 15, 2023) and latest (March 1, 2025) data cutoffs. Grounding (2026-12-23): SRI Name Resolver + Node Normalizer (CHEBI:90227, MONDO:0003304, MONDO:0018975, NCBITaxon:9606); tissue_id left null (tumor identity in MONDO); RTX-KG2 check: 0 matching edges for CHEBI:90227|MONDO:0003304.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ]
 }
