@@ -1294,3 +1294,4 @@
 | Weidenkopf TF, Fleming CH, Paruchuri SS et al. (2026) J Neurosurg Case Lessons — bilateral cervical ganglioneuroma in NF1-negative CMT1A case report; out of scope, 0 NF1 claims | 42224724 | 0 | 2026-12-23 | 0 claims |
 | Zhang J, Pang X, Meng Y et al. (2026) — Front Med (Lausanne) | 42210931 | 4 | 2026-12-23 | pending_9689ecd2, pending_511b027e, pending_cfcac9e7, pending_2269f57b |
 | Armstrong JL, Nedjar OG, Morello A et al. (2026) Cureus — chronic post-craniotomy fistula in NF2 case report; out of scope, 0 NF1 claims | 42199600 | 0 | 2026-12-23 | 0 claims |
+| Zhu H, Tang Y, Dai X et al. (2026) — Quant Imaging Med Surg | 42147884 | 7 | 2026-12-23 | 7ff9ce70, 2c29179e, a27e52f5, bf2989f0, 6316f955, b56db813, ec5e4cda |
