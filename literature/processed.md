@@ -1311,3 +1311,4 @@
 | Bazelmans T et al. (2026) J Neurodev Disord | 42106613 | 8 | 2026-12-23 | 07265840, 9b8daee1, 5b39e1cf, 3cc36ad2, 94d1bd4b, bd99b2c7, c8d1e126, 4c948301 |
 | Anyfanti P, Marnoutsidou E, Boutou A et al. (2026) — Cureus | 42099309 | 2 | 2026-12-23 | dc504209, 4392a91a |
 | Lei X, Xie B (2026) — Clin Case Rep | 42088742 | 1 | 2026-12-23 | e71cb26a |
+| Kotan R, Göçer EG, Koç MS et al. (2026) — Cureus | 42094219 | 3 | 2026-12-23 | 5c27a546, d73e21df, 82b8684a |
