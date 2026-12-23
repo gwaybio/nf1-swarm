@@ -6,7 +6,38 @@
   "source_year": 2026,
   "source_date": "2026-07-21",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0132",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,10 +49,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "dd112c7d",
   "claim_text": "Under 1 uM PLX4032 (vemurafenib) treatment for 16 h, human A375 melanoma cells carrying endogenous homozygous NF1 c.6394T>C (p.Ser2132Pro) retain 3.1-fold higher residual phospho-MEK (p = 0.020) and 4.8-fold higher residual phospho-ERK (p = 1.9 x 10^-5) than non-targeting controls.",
   "claim_type": "drug_response",
@@ -30,11 +67,18 @@
   "knowledge_level": "observation",
   "source_quote": "Following PLX4032 treatment, residual MAPK pathway activity was significantly elevated in both variant cell lines. Residual pMEK was 3.1-fold higher in p.Ser2132Pro cells (p = 0.020) and 5.0-fold higher in p.Arg1276Gln cells (p = 7.2 × 10−4) relative to NT, with corresponding residual pERK 4.8-fold higher in p.Ser2132Pro cells (p = 1.9 × 10−5) and 11.8-fold higher in p.Arg1276Gln cells (p = 8.7 × 10−7) (Figure 4c,d).",
   "cell_line": "A375",
+  "cell_line_id": "CVCL_0132",
   "construct": "homozygous NF1 c.6394T>C (p.Ser2132Pro) prime-edited endogenous locus",
   "assay": "Western blot after 1 uM PLX4032 treatment",
   "variant": {
     "text": "c.6394T>C",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31336881T>C",
+    "mane_c_hgvs": "NM_001042492.3:c.6394T>C",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ser2132Pro)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
-  "notes": "Full text from PMC13410078. Section 2.11 & 3.4, Figure 4c-d. In DMSO controls, pMEK and pERK were comparable across all three lines."
+  "notes": "Full text from PMC13410078. Section 2.11 & 3.4, Figure 4c-d. In DMSO controls, pMEK and pERK were comparable across all three lines. Grounded 2026-12-23 (Otto): claim-only (variant-conditioned residual MAPK phosphorylation under vemurafenib treatment; no Biolink predicate fits). CURIEs via SRI Name Resolver/Node Normalizer (CHEBI:63637 Vemurafenib, GO:0000165 MAPK cascade, MONDO:0005105), Cellosaurus (CVCL_0132), NCBITaxon:9606, ECO:0000178, VariantValidator 4.0.1.dev7+gbdab9c72f; RTX-KG2 checked 2026-12-23 (0 edges for NCBIGene:4763|MONDO:0005105)."
 }

@@ -6,7 +6,28 @@
   "source_year": 2026,
   "source_date": "2026-07-21",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0132",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,10 +39,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "3dba1882",
   "claim_text": "Orthogonal introduction of NF1 c.6394T>C (p.Ser2132Pro) into human A375 melanoma cells by adenine base editing (72% editing efficiency) reduces neurofibromin protein abundance to 24% of wild-type controls (p = 0.0039), confirmed to 35% of non-targeting controls using a second distant-epitope antibody (p = 0.0295).",
   "claim_type": "molecular_function",
@@ -30,11 +57,18 @@
   "knowledge_level": "observation",
   "source_quote": "Neurofibromin abundance was again reduced to 24% of WT controls (p = 0.0039, Figure S3c,d). This reduction was independently confirmed using a second anti-neurofibromin antibody recognizing a distant epitope, which likewise showed reduced neurofibromin abundance to 35% of NT controls (p = 0.0295, Figure S3e,f).",
   "cell_line": "A375",
+  "cell_line_id": "CVCL_0132",
   "construct": "NF1 c.6394T>C (p.Ser2132Pro) adenine base-edited endogenous locus cell pool",
   "assay": "Western blot",
   "variant": {
     "text": "c.6394T>C",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31336881T>C",
+    "mane_c_hgvs": "NM_001042492.3:c.6394T>C",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ser2132Pro)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
-  "notes": "Full text from PMC13410078. Section 3.2, Figure S3a-f. ABE8e-NL-SpRY-GFP cell pool (72% editing efficiency with a synonymous bystander edit at codon position 3); second antibody Abcam ab128054 (aa 1501-1650) vs ab17963 (aa 2700-2839)."
+  "notes": "Full text from PMC13410078. Section 3.2, Figure S3a-f. ABE8e-NL-SpRY-GFP cell pool (72% editing efficiency with a synonymous bystander edit at codon position 3); second antibody Abcam ab128054 (aa 1501-1650) vs ab17963 (aa 2700-2839). Grounded 2026-12-23 (Otto): claim-only (orthogonal base-editing variant effect on protein abundance; no Biolink predicate fits). CURIEs via SRI Name Resolver/Node Normalizer, Cellosaurus (CVCL_0132), NCBITaxon:9606, ECO:0000178, VariantValidator 4.0.1.dev7+gbdab9c72f; RTX-KG2 checked 2026-12-23 (0 edges for NCBIGene:4763|MONDO:0005105)."
 }
