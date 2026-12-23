@@ -10,7 +10,28 @@
   "source_date": "2026-06-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007663",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "source_quote": "A particularly notable outcome was the improvement in visual function, which initially stabilized and then showed marked recovery. Specifically, visual acuity substantially improved in all three patients: two experienced bilateral recovery, and one recovered in a single eye.",
   "tissue": "optic pathway",
   "assay": "best-corrected visual acuity (BCVA) ophthalmological assessment",
-  "notes": "Retrospective case series (n=3 pediatric NF1-OPG patients); visual recovery occurred in both first-line (Cases 2 and 3, including Case 3 despite MRI stability) and second-line (Case 1) settings over 18-35 months follow-up."
+  "notes": "Retrospective case series (n=3 pediatric NF1-OPG patients); visual recovery occurred in both first-line (Cases 2 and 3, including Case 3 despite MRI stability) and second-line (Case 1) settings over 18-35 months follow-up. Grounding (2026-12-23, SRI Node Normalizer / EBI OLS4 / NCBI Taxonomy): selumetinib=CHEBI:90227, optic pathway glioma=MONDO:0016167, neurofibromatosis type 1=MONDO:0018975, reduced visual acuity=HP:0007663, human=NCBITaxon:9606; tissue_id left null (no exact UBERON term for composite optic pathway). Claim-only (semantic_triple: null per DESIGN.md A7, measured clinical outcome: visual acuity improvement). RTX-KG2 check (CHEBI:90227|MONDO:0016167, CHEBI:90227|MONDO:0018975): 0 existing edges."
 }
