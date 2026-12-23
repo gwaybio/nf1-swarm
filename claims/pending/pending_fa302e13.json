@@ -12,12 +12,43 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:T472P45MG6",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:52255",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,8 +60,10 @@
   "source_tier": "primary",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "distal tibia",
+  "tissue_id": "UBERON:0000979",
   "assay": "serial clinical and radiographic assessment",
   "source_quote": "Quadruple biological augmentation with UC-MSC secretome (two-stage delivery), allogeneic UC-MSC, rhBMP-2, and synthetic HA scaffold is clinically feasible in NF1-confirmed Crawford type IV CPT, with preliminary evidence of tibial bridging callus at 8 months without refracture.",
-  "notes": "Full text read from PMC13646567 (J Orthop Case Rep 2026 Oct;16(10):286-291; PMID:42851894; DOI:10.13107/jocr.2026.v16.i10.8268). PubMed XML erratum check: no ErratumIn. Single-patient case report (n=1, 6-year-old male, age 6y2m at surgery); strength 2 per rubric. Treatment included radical hamartoma excision, K-wire cross-pinning of distal tibia, synthetic HA scaffold (Bongros), rhBMP-2 (Novosys), 20 million allogeneic UC-MSCs, intraoperative + 8-month percutaneous (1.4 mL) UC-MSC secretome injections, and Ilizarov trans-ankle external fixator. At 6 months tibial callus AP diameter was 9.88 mm with no graft resorption; at 8 months Ilizarov frame was removed without refracture, infection, or hardware complication."
+  "notes": "Full text read from PMC13646567 (J Orthop Case Rep 2026 Oct;16(10):286-291; PMID:42851894; DOI:10.13107/jocr.2026.v16.i10.8268). PubMed XML erratum check: no ErratumIn. Single-patient case report (n=1, 6-year-old male, age 6y2m at surgery); strength 2 per rubric. Treatment included radical hamartoma excision, K-wire cross-pinning of distal tibia, synthetic HA scaffold (Bongros), rhBMP-2 (Novosys), 20 million allogeneic UC-MSCs, intraoperative + 8-month percutaneous (1.4 mL) UC-MSC secretome injections, and Ilizarov trans-ankle external fixator. At 6 months tibial callus AP diameter was 9.88 mm with no graft resorption; at 8 months Ilizarov frame was removed without refracture, infection, or hardware complication. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7) -- measured 8-month clinical/radiographic outcome (tibial bridging callus without refracture) of a multimodal surgical-biologic regimen (radical hamartoma excision, K-wire cross-pinning, Ilizarov fixation, two-stage UC-MSC secretome, allogeneic UC-MSCs, rhBMP-2, and synthetic HA scaffold); attributing TREATS to a single drug/biologic would misrepresent the combination intervention, and UC-MSC/secretome cell therapies lack standard Drug CURIEs. Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis), UNII:T472P45MG6 (Dibotermin alfa / rhBMP-2; ChEMBL CHEMBL2109171, DrugBank DB11639), CHEBI:52255 (hydroxylapatite / synthetic HA scaffold). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000979 (tibia; closest UBERON parent for distal tibia shaft/metaphysis), assay_id=null (composite clinical and radiographic assessment), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (check_edge_exists): 0 direct edges for MONDO:0018975/NCBIGene:4763 -> MONDO:0017462 or HP:0009736, and 0 direct edges for UNII:T472P45MG6 or CHEBI:52255 -> MONDO:0017462 or HP:0009736; PMID:42851894 not cited. Sources (accessed 2026-12-23): SRI Name Resolver & SRI Node Normalizer (edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-18: MONDO 2026-12-01, HP 2026-12-09, ChEBI 258, UBERON & ECO loaded 2026-12-18); ChEMBL REST API; NCBI Taxonomy & context verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB."
 }

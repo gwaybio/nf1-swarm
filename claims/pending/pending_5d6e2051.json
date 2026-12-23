@@ -12,12 +12,43 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005864",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0006390",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,8 +60,10 @@
   "source_tier": "primary",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "distal tibia and fibula",
   "assay": "anteroposterior and lateral radiography",
+  "assay_id": "OBI:0000185",
   "source_quote": "Post-removal radiographs demonstrated bridging callus at the tibial site with cortical continuity forming on both AP and lateral projections; anterior bowing was appreciably reduced; the fibular site showed ongoing healing without internal fixation or bridging.",
-  "notes": "Full text read from PMC13646567 (PMID:42851894). Single-patient case report (n=1); strength 2 per rubric. Discrepancy noted in source text: the Abstract Conclusion states the fibula 'showed no ongoing healing', whereas Post-operative follow-up (Section Case Report), Figure 4 caption, Table 1, and Discussion all consistently report 'ongoing healing' without internal fixation or bridging at the fibular site. Body text, Table 1, and Discussion are used here."
+  "notes": "Full text read from PMC13646567 (PMID:42851894). Single-patient case report (n=1); strength 2 per rubric. Discrepancy noted in source text: the Abstract Conclusion states the fibula 'showed no ongoing healing', whereas Post-operative follow-up (Section Case Report), Figure 4 caption, Table 1, and Discussion all consistently report 'ongoing healing' without internal fixation or bridging at the fibular site. Body text, Table 1, and Discussion are used here. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7) -- measured 8-month post-frame-removal radiographic clinical outcome comparing fixed tibial site (bridging callus, cortical continuity, reduced anterior bowing) versus unfixed fibular site (ongoing healing without bridging) after multimodal biological augmentation and Ilizarov fixation. Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis), HP:0005864 (Pseudoarthrosis; closest HPO parent for concurrent distal fibular pseudarthrosis), HP:0006390 (Anterior tibial bowing). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (composite two-bone string 'distal tibia and fibula' has no single exact UBERON term), assay_id=OBI:0000185 (imaging assay; closest OBI parent class for AP/lateral radiography), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (check_edge_exists): 0 direct edges for MONDO:0018975/NCBIGene:4763 -> MONDO:0017462, HP:0009736, or HP:0006390; PMID:42851894 not cited. Sources (accessed 2026-12-23): SRI Name Resolver & SRI Node Normalizer (edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-18: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, ECO loaded 2026-12-18); NCBI Taxonomy & context verified via scripts/identifier_lookups.py; RTX-KG2c PloverDB."
 }
