@@ -7,7 +7,48 @@
   "source_year": 2026,
   "source_date": "2026-05-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006521",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005898",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004907",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003236",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009887",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,9 +60,15 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "0598282d",
   "claim_text": "In adolescents (>=16 years) with NF1-related plexiform neurofibromas treated with selumetinib, acne-like rash was the most common adverse effect (71.9%, 23/32), followed by paronychia, hair loss, and creatine kinase elevation (31.3%, 10/32 each) and hair color change (28.1%, 9/32).",
   "claim_type": "drug_response",
@@ -30,5 +77,5 @@
   "knowledge_level": "observation",
   "assay": "clinical examination and laboratory adverse event assessment (CTCAE v6.0)",
   "source_quote": "In adolescents the most common adverse effect of selumetinib treatment was acne-like rash, presented by 71.9% (23/32) (Table III). Paronychia, hair loss and kinase creatinine elevation occurred each in 31.3% patients (10/32), whereas hair color change occurred in 28.1% (9/32).",
-  "notes": "The source text writes 'kinase creatinine elevation' (verbatim in source_quote) for creatine kinase elevation. Temporary selumetinib dose reduction was required in 5/32 adolescents (15.6%) and permanent dose reduction in 1/32 (3.1%)."
+  "notes": "The source text writes 'kinase creatinine elevation' (verbatim in source_quote) for creatine kinase elevation. Temporary selumetinib dose reduction was required in 5/32 adolescents (15.6%) and permanent dose reduction in 1/32 (3.1%). Grounding (Otto, 2026-12-23): CHEBI:90227 (selumetinib), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), MONDO:0006521 (acneiform dermatitis / acne-like rash), MONDO:0005898 (paronychia; HP:0001818 normalizes here), MONDO:0004907 (alopecia / hair loss; HP:0001596 normalizes here), HP:0003236 (Elevated circulating creatine kinase concentration), HP:0009887 (Abnormality of hair pigmentation / hair color change), NCBITaxon:9606 (Homo sapiens) via SRI Name Resolver + SRI Node Normalizer (2026-12-23); ECO:0000180 verified. RTX-KG2 check: CHEBI:90227|MONDO:0003304 (0 edges). Claim-only (semantic_triple: null): multi-adverse-event summary toxicity profile in adolescents (per edge_constraints.yaml, HAS_ADVERSE_EVENT is only for single-AE claims)."
 }

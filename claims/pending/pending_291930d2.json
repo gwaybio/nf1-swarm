@@ -7,7 +7,23 @@
   "source_year": 2026,
   "source_date": "2026-05-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,9 +35,15 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "291930d2",
   "claim_text": "In pediatric patients with inoperable symptomatic NF1-related plexiform neurofibromas receiving selumetinib, children (<16 years) achieved a significantly higher partial response rate than adolescents (>=16 years) at the third evaluation time point (56.0% vs. 18.2%; OR=5.7, 95% CI=1.02-32, p=0.035).",
   "claim_type": "drug_response",
@@ -30,5 +52,5 @@
   "knowledge_level": "statistical_association",
   "assay": "volumetric magnetic resonance imaging (MRI)",
   "source_quote": "Response rates at the first and second evaluation time point were similar between the groups. However, at the third time point, the response rate was significantly higher in children vs. adolescents (56.0% vs. 18.2%; odds ratio=5.7; 95% confidence interval=1.02-32; p=0.035).",
-  "notes": "Prospective multicenter Polish NHF cohort (n=111 overall; 36 patients evaluated at third time point: 25 children, 11 adolescents). Results body reports p=0.035 by chi-square test and p=0.067 by Fisher's exact test, and contains a typographical error writing 2/18 instead of 2/11 for the 18.2% adolescent PR rate. Confirmed PR (CPR) at the third time point was 52.0% (13/25) in children vs. 18.2% (2/11) in adolescents (p=0.057)."
+  "notes": "Prospective multicenter Polish NHF cohort (n=111 overall; 36 patients evaluated at third time point: 25 children, 11 adolescents). Results body reports p=0.035 by chi-square test and p=0.067 by Fisher's exact test, and contains a typographical error writing 2/18 instead of 2/11 for the 18.2% adolescent PR rate. Confirmed PR (CPR) at the third time point was 52.0% (13/25) in children vs. 18.2% (2/11) in adolescents (p=0.057). Grounding (Otto, 2026-12-23): CHEBI:90227 (selumetinib), MONDO:0003304 (plexiform neurofibroma; HP:0009732 normalizes here), MONDO:0018975 (neurofibromatosis type 1), NCBITaxon:9606 (Homo sapiens) via SRI Name Resolver + SRI Node Normalizer (2026-12-23); ECO:0000180 verified via identifier_lookups.py. RTX-KG2 check: CHEBI:90227|MONDO:0003304 (0 edges), CHEBI:90227|HP:0009732 (0 edges), CHEBI:90227|MONDO:0018975 (0 edges). Claim-only (semantic_triple: null): age-stratified comparative clinical response outcome (children <16 vs adolescents >=16 at third evaluation time point); no Biolink predicate captures subgroup comparison."
 }
