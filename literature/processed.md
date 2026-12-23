@@ -1261,3 +1261,4 @@
 | Aggerholm-Pedersen et al. (2026) | 42397226 | 14 | 2026-12-23 | pending_dbc6000e, pending_17978b50, pending_4d6ed040, pending_73dde397, pending_eaf91ab1, pending_98a763ea, pending_b2f44864, pending_84f9accb, pending_c7d64001, pending_118a5cf9, pending_76bd4dbf, pending_e38720dd, pending_5c85d6d4, pending_51e79778 |
 | Payne et al. (2026) Mol Autism | 42387549 | 10 | 2026-12-23 | 9fd1fa60, e1253229, 7a2b378b, d714724f, 50b883cd, 562ada93, 25736d68, 3e42d980, e60df0f6, 9c6fd5a3 |
 | Muñoz et al. (2026) | 42399989 | 7 | 2026-12-23 | pending_835aa4ce, pending_df8f92a7, pending_9b81356a, pending_dcdca8c1, pending_c1373b97, pending_ee69e363, pending_82c24465 |
+| Hu X, Zhou L, Tian Y et al. (2026) Front Oncol — sporadic NF1-negative primary hepatic MPNST case report; out of scope, 0 NF1 claims | 42370138 | 0 | 2026-12-23 | 0 claims |
