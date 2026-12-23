@@ -1218,3 +1218,4 @@
 | Kowal K, Domaradzki J (2026) J Community Genet | 42550345 | 8 | 2026-12-23 | pending_310bb2db, pending_67c79056, pending_7ec39127, pending_f7a26523, pending_c465d5a7, pending_8b507414, pending_de201c51, pending_7e672a25 |
 | Wieniawski et al. (2026) — Am J Case Rep | 42548028 | 4 | 2026-12-23 | pending_04d80367, pending_5bc11888, pending_b7e81986, pending_4d47b71e |
 | Menaker SA, Michel M, Garcia CM et al. (2026) J Neurosurg Case Lessons — sporadic NF1-negative vestibular schwannoma malignant transformation case report; out of scope, 0 NF1 claims | 42546347 | 0 | 2026-12-23 | 0 claims |
+| Futagami et al. (2026) J Surg Case Rep | 42541031 | 1 | 2026-12-23 | de4f1cdc |
