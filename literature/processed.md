@@ -1344,3 +1344,4 @@
 | Luna et al. (2026) — Oral Dis | 41940749 | 8 | 2026-12-23 | pending_3a525282, pending_07d7e022, pending_e117f639, pending_a3e7a796, pending_8d49835f, pending_10453097, pending_c1cc5c15, pending_e5a6909d |
 | Zhang H, Su L, Li H et al. (2026) Clin Cosmet Investig Dermatol | 41939259 | 3 | 2026-12-23 | 907ef825, bd98d6fb, 15226da8 |
 | Sammons J, Chen J, Thrasher K et al. (2026) | 41939791 | 12 | 2026-12-23 | 70a07451, 0483e0e3, 45ea4702, 543f5b71, a267254c, e532bbf8, fbdb7fc3, 7649eb54, cbb16b1c, 4deb76fe, 476fd94a, 4add7b30 |
+| Castellano-Damaso et al. (2026) Front Oncol | 41959909 | 6 | 2026-12-23 | pending_8d6ea183, pending_a62271e7, pending_f8bd4119, pending_3e9489bc, pending_418def81, pending_cddedd9d |
