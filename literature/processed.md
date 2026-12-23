@@ -1154,3 +1154,4 @@
 | Adeyemi A, Ferner RE, Nghiemphu PL et al. (2026) — Neurol Ther | 42848139 | 15 | 2026-12-23 | 400e4749, 92388de4, 29310a6b, 198c7f5d, e0dcbbf1, daf89420, 07a8026c, aea8403c, 345da77e, f9875cd2, 02d9a12a, 010d8625, 2c1ebba6, b5f520b9, de1a4208 |
 | Shah MH, Gaur A, Tenkorang PO et al. (2026) Medicine (Baltimore) — bibliometric analysis of top 100 cited OPG papers; out of scope, 0 NF1 claims | 42826282 | 0 | 2026-12-23 | 0 claims |
 | Salvador et al. (2026) — Drugs Context — Standalone NF1: guiding the transition from paediatric to adult care | 42820191 | 11 | 2026-12-23 | pending_3d9524ee, pending_55540a1e, pending_b33926a8, pending_1aaf91fa, pending_0ead449c, pending_4307a031, pending_91ec129b, pending_d1116b30, pending_c28f39a5, pending_373dd643, pending_5628f359 |
+| Adeyemi et al. (2026) — Neurol Ther | 42814344 | 9 | 2026-12-23 | b98840b0, c85ce28d, a2c4dd70, 60ccdcba, 4a2fe95b, ad8a8f06, a322633e, 972d2ec0, 5f828fce |
