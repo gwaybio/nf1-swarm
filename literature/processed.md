@@ -1150,3 +1150,4 @@
 | Anggitadewi LGD, Sindrawati O, Irianto KA et al. (2026) — J Orthop Case Rep | 42851894 | 6 | 2026-12-23 | fa302e13, 5d6e2051, c3b41097, 0ab9d268, e5440e2f, 0494ca8f |
 | Ottenhoff MJ et al. (2026) JAACAP Open | 42846182 | 8 | 2026-12-23 | c80715ab, cc15e90b, c1ea805d, e0adb2f9, 41ebb6bf, e64e5ba6, 5bd06a72, d94c0dba |
 | Shi Y, Wang Z, Chen Q et al. (2026) — Front Oncol | 42845568 | 5 | 2026-12-23 | 89190723, 1919117b, 7d1b4792, 9068a997, f77345fb |
+| Yang F, Dai S, Huang L et al. (2026) — Front Oncol | 42840076 | 3 | 2026-12-23 | 9c789004, d195792e, e70579c3 |
