@@ -1300,3 +1300,4 @@
 | Jung et al. (2026) bioRxiv | 42146370 | 7 | 2026-12-23 | a8126cca, 83570206, bd909699, fd0381b5, 55c0749b, cdf81ee7, 91936bc8 |
 | Ghasemi et al. (2026) | 42131762 | 6 | 2026-12-23 | a61e6444, 2682391f, df3db551, ee30b250, 8d224d3e, 016f9750 |
 | van Dijk et al. (2026) | 42131751 | 11 | 2026-12-23 | 93ca76b2, dde3bc70, b42f745a, b833c07d, 9e752084, 10b3ba02, 3ba67b5e, c45a2741, a969ec38, 8ae60d23, d4217323 |
+| Al-Sabeih K, Babiker A, Alsakka M et al. (2026) Int J Surg Case Rep — sporadic NF1-negative solitary nasal columella neurofibroma case report; out of scope, 0 NF1 claims | 42130581 | 0 | 2026-12-23 | 0 claims |
