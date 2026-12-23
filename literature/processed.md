@@ -1158,3 +1158,4 @@
 | Sahneh et al. (2026) — Radiol Case Rep | 42787845 | 2 | 2026-12-23 | 6fe009c4, 6b9d9484 |
 | Geng et al. (2026) Front Med (Lausanne) | 42780616 | 5 | 2026-12-23 | 1c7ade94, 146fdba7, 0fcc7cee, ef616a61, 537ba4b9 |
 | Nobeyama et al. (2026) JID Innov | 42765103 | 14 | 2026-12-23 | pending_dafc4c62, pending_a5f9bb1d, pending_ef63559f, pending_85d7e719, pending_72087dd7, pending_bf040ccd, pending_08b8c167, pending_231e833e, pending_a1a3d7b0, pending_53d86d39, pending_f17bec8c, pending_5ab894aa, pending_75f33b65, pending_6105b1b6 |
+| Tarabishi M, Alturki AI, Alasbali M et al. (2026) — Cureus | 42751158 | 4 | 2026-12-23 | c719182c, 6919e3ae, d720e8f9, b2ed4253 |
