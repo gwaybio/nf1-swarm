@@ -1142,3 +1142,4 @@
 | Hirbe A, Moertel CL, Babovic-Vuksanovic D et al. (2026) Future Oncol — Plain Language Summary of Publication (PLSP) of ReNeu (PMID:39514826, C8190–C8210); 0 independent NF1 claims | 42954271 | 0 | 2026-12-23 | 0 claims |
 | Iazzetta AM, Sardina F, Rinaldo C (2026) Cells | 42929876 | 13 | 2026-12-23 | 74590a5d, 3c030dcb, 653b136b, 0881f863, 8f99cc5c, 44aa62e5, 13905acc, 8003d249, f92cd4ff, b17a4509, a554423c, 0986708c, 8666caeb |
 | Tazi H, Kharbouch M, Ait Benhamou R et al. (2026) Cureus | 42899008 | 3 | 2026-12-23 | 673f4722, b14fdbe8, ce75e00a |
+| Michiels S, Leroux A, Fourneau A et al. (2026) — J Vasc Surg Cases Innov Tech | 42893136 | 2 | 2026-12-23 | 9316916c, 91f7ecfa |
