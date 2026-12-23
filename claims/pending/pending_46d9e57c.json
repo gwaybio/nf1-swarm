@@ -13,12 +13,45 @@
   "source_date": "2026-04-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1, 48-year-old woman) with synchronous right adrenal pheochromocytoma presenting as reverse Takotsubo syndrome, primary hyperparathyroidism from a right inferior parathyroid adenoma, and triple-positive invasive breast carcinoma. RET mutations were excluded to rule out MEN 2A.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5979",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1, 48-year-old woman) with synchronous right adrenal pheochromocytoma presenting as reverse Takotsubo syndrome, primary hyperparathyroidism from a right inferior parathyroid adenoma, and triple-positive invasive breast carcinoma. RET mutations were excluded to rule out MEN 2A. Grounded 2026-12-23 via SRI Name Resolver & Node Normalizer (NCBIGene:4763 NF1, NCBIGene:5979 RET, MONDO:0018975 neurofibromatosis type 1, HP:0000957 Cafe-au-lait spot, MONDO:0016755 neurofibroma, NCBITaxon:9606 human; ECO:0000180 verified via identifier_lookups.py). RTX-KG2 checked 2026-12-23: 0 edges for NCBIGene:4763|MONDO:0018975, NCBIGene:4763|HP:0000957, and NCBIGene:4763|MONDO:0016755. variant_normalizer.py skipped normalization because reference_sequence is not stated in the paper.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975",
+    "result_polarity": "positive"
+  },
   "source_quote": "Simultaneously, on the physical examination, the patient presented a tanned skin with several café-au-lait spots and neurofibromas scattered over the abdomen and back, highly suggestive of NF1, later confirmed by genetic testing that detected a pathogenic variant in heterozygosity in the NF1 gene – c.2041C>T (p.Arg681*) – and excluded mutations in the RET gene (Fig. 2B).",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +59,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "genetic testing",
   "variant": {
     "text": "c.2041C>T (p.Arg681*)",
