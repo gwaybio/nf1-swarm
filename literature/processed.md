@@ -1302,3 +1302,4 @@
 | van Dijk et al. (2026) | 42131751 | 11 | 2026-12-23 | 93ca76b2, dde3bc70, b42f745a, b833c07d, 9e752084, 10b3ba02, 3ba67b5e, c45a2741, a969ec38, 8ae60d23, d4217323 |
 | Al-Sabeih K, Babiker A, Alsakka M et al. (2026) Int J Surg Case Rep — sporadic NF1-negative solitary nasal columella neurofibroma case report; out of scope, 0 NF1 claims | 42130581 | 0 | 2026-12-23 | 0 claims |
 | Guo S, Yu X, Ma H et al. (2026) — Eye Vis (Lond) | 42129899 | 12 | 2026-12-23 | 927a3ace, ac920507, 335456d9, 43235027, a2434ab4, 0843229a, 3e6bcc4d, 662a00f2, 3318e7a1, 9c15791a, ee44b0e7, 0d152cd3 |
+| Yang et al. (2026) — MicroPubl Biol | 42125750 | 5 | 2026-12-23 | pending_93a046e3, pending_dce6429d, pending_a1d04723, pending_b3f09285, pending_8e4d201a |
