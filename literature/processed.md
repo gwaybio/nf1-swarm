@@ -1113,3 +1113,4 @@
 | Couasnay et al. (2026) Biol Open | 43130000 | 8 | 2026-12-23 | 28fc2ade, 129c4393, c0d3cb7d, 18b7de03, 96179e9c, 08732b72, ed209f3e, 5b94c017 |
 | Diaz Perez et al. (2026) JCEM Case Rep | 43095322 | 2 | 2026-12-23 | pending_9901bc73, pending_0e5422ed |
 | Jurca et al. (2026) — Molecular Diagnostic Yield of NGS and MLPA/FISH in NF1 | 43088929 | 8 | 2026-12-23 | f1476f50, b6daf579, add6cf0d, 139b1ef7, 50b3a04f, 1de0ec44, b4ca600b, 06472937 |
+| Saad et al. (2026) J Med Case Rep | 43086969 | 5 | 2026-12-23 | ca33282f, 9392546e, fa8db917, 5578f3f3, 64afec7e |
