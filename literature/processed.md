@@ -1143,3 +1143,4 @@
 | Iazzetta AM, Sardina F, Rinaldo C (2026) Cells | 42929876 | 13 | 2026-12-23 | 74590a5d, 3c030dcb, 653b136b, 0881f863, 8f99cc5c, 44aa62e5, 13905acc, 8003d249, f92cd4ff, b17a4509, a554423c, 0986708c, 8666caeb |
 | Tazi H, Kharbouch M, Ait Benhamou R et al. (2026) Cureus | 42899008 | 3 | 2026-12-23 | 673f4722, b14fdbe8, ce75e00a |
 | Michiels S, Leroux A, Fourneau A et al. (2026) — J Vasc Surg Cases Innov Tech | 42893136 | 2 | 2026-12-23 | 9316916c, 91f7ecfa |
+| Mattisson P, Mandal AS, Gardner M et al. (2026) bioRxiv | 42922517 | 6 | 2026-12-23 | pending_6848d7b8, pending_440bde30, pending_f2aadfbd, pending_d78579e8, pending_5dd346be, pending_ab9c1141 |
