@@ -1289,3 +1289,4 @@
 | Tao et al. (2026) — Front Oncol | 42245745 | 11 | 2026-12-23 | 927d26c6, 09ec3d19, 1f010fcb, bf20dd16, afbe45b0, d4188ed0, ed9f523d, a7668451, 82e2b44d, 6f63a420, 7d7528c5 |
 | Thakkar et al. (2026) — ACG Case Rep J | 42238721 | 5 | 2026-12-23 | 3d90a565, bae00f27, cde4cc07, 018696f7, 0d81a8f0 |
 | Fu J, Liu J, Sui X et al. (2026) — Front Oncol | 42245699 | 3 | 2026-12-23 | pending_c9ba4d1d, pending_c938f818, pending_286195a5 |
+| Itankar PB, Sawarkar GR (2025) — Pan Afr Med J | 42232668 | 1 | 2026-12-23 | 88b1e6a6 |
