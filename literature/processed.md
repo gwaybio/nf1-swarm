@@ -1260,3 +1260,4 @@
 | Zhang X, Sui W, Zheng H et al. (2026) Front Pharmacol | 42394972 | 8 | 2026-12-23 | f95e80c7, 8f249b5e, 359b4b33, 101c3cd4, c6db0343, 962059fb, c97f7c01, 274688f3 |
 | Aggerholm-Pedersen et al. (2026) | 42397226 | 14 | 2026-12-23 | pending_dbc6000e, pending_17978b50, pending_4d6ed040, pending_73dde397, pending_eaf91ab1, pending_98a763ea, pending_b2f44864, pending_84f9accb, pending_c7d64001, pending_118a5cf9, pending_76bd4dbf, pending_e38720dd, pending_5c85d6d4, pending_51e79778 |
 | Payne et al. (2026) Mol Autism | 42387549 | 10 | 2026-12-23 | 9fd1fa60, e1253229, 7a2b378b, d714724f, 50b883cd, 562ada93, 25736d68, 3e42d980, e60df0f6, 9c6fd5a3 |
+| Muñoz et al. (2026) | 42399989 | 7 | 2026-12-23 | pending_835aa4ce, pending_df8f92a7, pending_9b81356a, pending_dcdca8c1, pending_c1373b97, pending_ee69e363, pending_82c24465 |
