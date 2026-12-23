@@ -8,7 +8,38 @@
   "source_date": "2026-08-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:124921",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2146",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +50,15 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type_id": null,
   "tissue_id": null,
@@ -43,5 +79,5 @@
   "genotype": "NF1-associated MPNST",
   "construct": null,
   "assay": "immunofluorescence immunocytochemistry (nuclear-to-cytoplasmic pERK ratio > 1.5, Welch's unpaired t-test)",
-  "notes": "Cells treated with IC50 of GSK126 for 72 h. Authors note this is an immunostaining-based finding suggestive of a PRC2-independent noncanonical mechanism, and the exact molecular mediator was not elucidated."
+  "notes": "Cells treated with IC50 of GSK126 for 72 h. Authors note this is an immunostaining-based finding suggestive of a PRC2-independent noncanonical mechanism, and the exact molecular mediator was not elucidated. Grounding (otto, 2026-12-23): claim-only (semantic_triple: null; GSK126 alters subcellular localization of pERK to cytoplasm rather than inhibiting ERK phosphorylation/activity, so INHIBITS with activity_decreased qualifier does not fit). CURIEs: CHEBI:124921 (GSK126), NCBIGene:2146 (EZH2; HGNC:3527), NCBIGene:4763 (NF1; HGNC:7765), GO:0070371 (ERK1 and ERK2 cascade; GO 2026-07-26), MONDO:0017827 (MPNST; MONDO 2026-12-01), MONDO:0018975 (NF1; MONDO 2026-12-01), NCBITaxon:9606 (Homo sapiens; NCBITaxon 2026-11-09), ECO:0000178 verified via SRI Name Resolver, SRI Node Normalizer, HGNC, and EBI OLS4 (accessed {DATE}); genotype_id/assay_id left null. RTX-KG2 (kg2cploverdb.transltr.io, accessed 2026-12-23): 0 existing edges for CHEBI:124921 -> GO:0070371 or CHEBI:124921 -> NCBIGene:2146."
 }

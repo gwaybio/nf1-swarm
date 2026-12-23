@@ -8,7 +8,53 @@
   "source_date": "2026-08-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:124921",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2146",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5683057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +65,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281",
   "cell_type_id": null,
   "tissue_id": null,
   "genotype_id": null,
@@ -43,5 +94,5 @@
   "genotype": "NF1-associated, SUZ12 mutant (PRC2 loss)",
   "construct": null,
   "assay": "RNA-seq (DESeq2, |log2FC| >= 1, FDR < 0.05)",
-  "notes": "Three biological replicates per condition treated at IC50 for 5 days. Discussion notes only 1 DEG each among 133 canonical EZH2/PRC2 target genes and 54 MAPK downstream transcriptional targets after GSK126 monotherapy, and no significant expression differences between combination therapy and selumetinib monotherapy."
+  "notes": "Three biological replicates per condition treated at IC50 for 5 days. Discussion notes only 1 DEG each among 133 canonical EZH2/PRC2 target genes and 54 MAPK downstream transcriptional targets after GSK126 monotherapy, and no significant expression differences between combination therapy and selumetinib monotherapy. Grounding (otto, 2026-12-23): claim-only (semantic_triple: null; multi-arm comparative RNA-seq transcriptional profile across GSK126, selumetinib, and combination). CURIEs: CHEBI:124921 (GSK126), CHEBI:90227 (selumetinib), MONDO:0017827 (MPNST; MONDO 2026-12-01), MONDO:0018975 (NF1; MONDO 2026-12-01), NCBIGene:2146 (EZH2; HGNC:3527), NCBIGene:4763 (NF1; HGNC:7765), NCBIGene:23512 (SUZ12), REACT:R-HSA-5683057 (MAPK family signaling cascades; Reactome), CVCL_K281 (sNF96.2; Cellosaurus), NCBITaxon:9606 (Homo sapiens; NCBITaxon 2026-11-09), ECO:0000178 verified via SRI Name Resolver, SRI Node Normalizer, HGNC, Cellosaurus, and EBI OLS4 (accessed 2026-12-23); genotype_id/assay_id left null. RTX-KG2 (kg2cploverdb.transltr.io, accessed 2026-12-23): 0 existing edges for CHEBI:124921 -> MONDO:0017827 or CHEBI:90227 -> MONDO:0017827."
 }
