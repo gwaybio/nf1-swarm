@@ -1135,3 +1135,4 @@
 | Panahidizjikan et al. (2026) — MicroPubl Biol | 42997200 | 6 | 2026-12-23 | pending_3bae214a, pending_63f70c14, pending_0c39c774, pending_9af4813e, pending_6bc90269, pending_4a221a39 |
 | Berman Y, Lee BH, Liu AP et al. (2026) iScience — published corrigendum to PMID:42866620 (Asia Pacific NF1 consensus); 0 independent NF1 claims | 42997825 | 0 | 2026-12-23 | 0 claims |
 | Charnay et al. (2026) J Neuroendocrinol | 42971718 | 5 | 2026-12-23 | 1922da85, ebf247e1, 595257cd, e9bdb0cf, 1ac21a53 |
+| Sussman et al. (2026) Front Immunol | 42973577 | 12 | 2026-12-23 | pending_bfeda9a2, pending_68f57eb4, pending_88e99e36, pending_69fa2f94, pending_2e2778fc, pending_6aa52e06, pending_b3aab582, pending_b58478dc, pending_81054dfb, pending_b9b0a0cf, pending_1243526f, pending_42ece04d |
