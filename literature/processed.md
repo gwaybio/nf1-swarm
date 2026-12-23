@@ -1235,3 +1235,4 @@
 | Zheng J et al. (2026) Front Oncol | 42500293 | 3 | 2026-12-23 | 25d288b4, 62ebf680, a3caee46 |
 | Chakir R, Agdi B, Harbaj S et al. (2026) — Cureus | 42495508 | 5 | 2026-12-23 | pending_849fc513, pending_7894e437, pending_f77b1b1d, pending_30a7dec8, pending_3d723e7b |
 | Musci et al. (2026) Front Neurol | 42494399 | 6 | 2026-12-23 | b319474a, 62955fa7, 352fbcd0, bbbb8a0a, 5da64c44, 816584a5 |
+| Crotty H, Rodriguez-Santiago G, Reyes C et al. (2026) — Cureus | 42491509 | 6 | 2026-12-23 | 2841e75f, cb23dc58, 8790ff96, d67ccff8, 0c72c615, 25e07696 |
