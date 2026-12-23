@@ -1309,3 +1309,4 @@
 | Huang et al. (2026) Front Oncol | 42109682 | 4 | 2026-12-23 | pending_0a737851, pending_ab024385, pending_851613ab, pending_743a6aca |
 | Ikebe et al. (2026) — Radiol Case Rep | 42111423 | 7 | 2026-12-23 | a74c80f1, dee866cd, cbbde636, d6779022, 1871c3b5, f8b6652b, 44d275f2 |
 | Bazelmans T et al. (2026) J Neurodev Disord | 42106613 | 8 | 2026-12-23 | 07265840, 9b8daee1, 5b39e1cf, 3cc36ad2, 94d1bd4b, bd99b2c7, c8d1e126, 4c948301 |
+| Anyfanti P, Marnoutsidou E, Boutou A et al. (2026) — Cureus | 42099309 | 2 | 2026-12-23 | dc504209, 4392a91a |
