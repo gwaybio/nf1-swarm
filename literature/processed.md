@@ -1160,3 +1160,4 @@
 | Nobeyama et al. (2026) JID Innov | 42765103 | 14 | 2026-12-23 | pending_dafc4c62, pending_a5f9bb1d, pending_ef63559f, pending_85d7e719, pending_72087dd7, pending_bf040ccd, pending_08b8c167, pending_231e833e, pending_a1a3d7b0, pending_53d86d39, pending_f17bec8c, pending_5ab894aa, pending_75f33b65, pending_6105b1b6 |
 | Tarabishi M, Alturki AI, Alasbali M et al. (2026) — Cureus | 42751158 | 4 | 2026-12-23 | c719182c, 6919e3ae, d720e8f9, b2ed4253 |
 | Brickler AB et al. (2026) Ann Child Neurol Soc | 42751290 | 10 | 2026-12-23 | a74f895c, 42d11ed8, 3d341f97, dcf12842, ec689c01, 9b02187d, 4500679a, 7f3cbd68, 2dca4620, 9ab459eb |
+| Miachin K, Morgan MA, Wang G et al. (2026) — Mol Cell Proteomics | 42759702 | 13 | 2026-12-23 | c9e681d1, 3523787d, ddfa25d2, aff0e4a5, 38a19d69, 89ddd679, 0994fc3e, 3b968296, ed248d31, 2815e95f, 777d99d3, 6f13acde, 1124672f |
