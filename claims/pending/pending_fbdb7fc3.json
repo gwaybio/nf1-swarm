@@ -8,7 +8,26 @@
   "source_date": "2026-06-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:71455937",
+      "name": "ELX-02",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_B9VA",
+      "name": "i28cNF",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +38,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "Schwann cell",
+  "cell_type_id": "CL:0002573",
   "pending_id": "fbdb7fc3",
   "claim_text": "Co-treatment with ELX-02 (73.7 μM) and SRI-46124 (7.5 μM) for 72 h significantly increases steady-state NF1 mRNA abundance 2-fold in i28cNF (NF1 S1053X/S1078X) human Schwann cells, reaching approximately 25% of wild-type (ipn02.8) levels.",
   "claim_type": "drug_response",
@@ -31,7 +57,9 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "cell_line": "i28cNF",
+  "cell_line_id": "CVCL_B9VA",
   "assay": "quantitative reverse-transcription PCR (RT-qPCR)",
+  "assay_id": "OBI:0000911",
   "source_quote": "Using qPCR, we found that the combination of ELX-02 and SRI-46124 significantly increased the steady-state abundance of NF1 mRNA 2-fold compared to the untreated and DMSO controls, reaching ∼25% of the NF1WT control (Figure 5D).",
-  "notes": "Full text read from PMC13049409 (Figure 5D; hGUSb and hTBP reference genes; one-way ANOVA followed by Dunnett's multiple comparisons test). Suggests attenuation of nonsense-mediated mRNA decay (NMD) of PTC-containing NF1 transcripts."
+  "notes": "Full text read from PMC13049409 (Figure 5D; hGUSb and hTBP reference genes; one-way ANOVA followed by Dunnett's multiple comparisons test). Suggests attenuation of nonsense-mediated mRNA decay (NMD) of PTC-containing NF1 transcripts. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — combination ELX-02 + ungrounded SRI-46124 effect on steady-state NF1 mRNA abundance; no Drug -> Gene mRNA-abundance predicate in edge_constraints.yaml). Entities: PUBCHEM.COMPOUND:71455937 (ELX-02), NCBIGene:4763 (NF1), CVCL_B9VA (i28cNF); comparator WT line CVCL_UI65 (ipn02.8); SRI-46124 ungrounded. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002573 (Schwann cell), cell_line_id=CVCL_B9VA (i28cNF), assay_id=OBI:0000911 (real time reverse-transcription polymerase chain reaction assay). RTX-KG2c check: 0 direct edges for PUBCHEM.COMPOUND:71455937 -> NCBIGene:4763. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), EBI OLS4 (CL, OBI, ECO accessed 2026-12-23), Cellosaurus API (accessed 2026-12-23), RTX-KG2c PloverDB (checked 2026-12-23)."
 }

@@ -8,7 +8,32 @@
   "source_date": "2026-06-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:71455937",
+      "name": "ELX-02",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "name": "ERK1 and ERK2 cascade",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI67",
+      "name": "ipNF95.11b C",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +44,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "Schwann cell",
+  "cell_type_id": "CL:0002573",
   "pending_id": "4add7b30",
   "claim_text": "Treatment with ELX-02 (73.7 μM) and SRI-46124 (7.5 μM), alone or in combination, has no effect on phosphorylated ERK1/2 (p-ERK/total-ERK) levels in ipNF95.11b C human Schwann cells carrying non-PTC NF1 null mutations, demonstrating that p-ERK reduction depends on NF1 PTC readthrough.",
   "claim_type": "drug_response",
@@ -31,7 +63,9 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "cell_line": "ipNF95.11b C",
+  "cell_line_id": "CVCL_UI67",
   "assay": "Western blot",
+  "assay_id": "OBI:0000854",
   "source_quote": "In contrast, treatment with either compound alone or in combination had no effect on p-ERK in NF1WT (Figure 6C) or NF1null (Figure 6D) Schwann cell lines. These results indicate that the changes seen in p-ERK levels were dependent upon readthrough of the NF1PTC allele and restoration of full-length, functional neurofibromin.",
-  "notes": "Full text read from PMC13049409 (Figure 6D). Negative specificity control confirming that p-ERK reduction requires readthrough of an NF1 premature termination codon."
+  "notes": "Full text read from PMC13049409 (Figure 6D). Negative specificity control confirming that p-ERK reduction requires readthrough of an NF1 premature termination codon. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — negative specificity control for ELX-02 and ungrounded SRI-46124 alone or in combination in non-PTC NF1 null cells; claim-only per DESIGN.md A7). Entities: PUBCHEM.COMPOUND:71455937 (ELX-02), NCBIGene:4763 (NF1), GO:0070371 (ERK1 and ERK2 cascade), CVCL_UI67 (ipNF95.11b C); SRI-46124 ungrounded. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002573 (Schwann cell), cell_line_id=CVCL_UI67 (hTERT NF1 ipNF95.11b C), assay_id=OBI:0000854 (western blot assay). RTX-KG2c check: 0 direct edges for PUBCHEM.COMPOUND:71455937 -> NCBIGene:4763. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), EBI OLS4 (CL, GO, OBI, ECO accessed 2026-12-23), Cellosaurus API (accessed 2026-12-23), RTX-KG2c PloverDB (checked 2026-12-23)."
 }

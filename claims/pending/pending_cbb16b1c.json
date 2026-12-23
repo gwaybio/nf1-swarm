@@ -8,7 +8,32 @@
   "source_date": "2026-06-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:71455937",
+      "name": "ELX-02",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "name": "Ras protein signal transduction",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_B9VA",
+      "name": "i28cNF",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +44,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "Schwann cell",
+  "cell_type_id": "CL:0002573",
   "pending_id": "cbb16b1c",
   "claim_text": "Co-treatment with ELX-02 (73.7 μM) and SRI-46124 (7.5 μM) reduces active Ras-GTP levels by approximately 50% in i28cNF (NF1 S1053X/S1078X) human Schwann cells, whereas ELX-02 alone causes an approximately 20% decrease and SRI-46124 alone has no effect.",
   "claim_type": "drug_response",
@@ -31,7 +63,9 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "cell_line": "i28cNF",
+  "cell_line_id": "CVCL_B9VA",
   "assay": "Ras G-LISA Activation Assay (ELISA)",
+  "assay_id": "OBI:0000661",
   "source_quote": "Treatment of these cells with ELX-02 alone caused a modest (∼20%) decrease in Ras-GTP in the NF1PTC cell line, while SRI-46124 alone had no effect of Ras-GTP levels. However, treatment with both ELX-02 + SRI-46124 reduced Ras-GTP levels by ∼50% (Figure 6A).",
-  "notes": "Full text read from PMC13049409 (Figure 6A; one-way ANOVA followed by Tukey's multiple comparisons test; note original paper contains typos 'no effect of Ras-GTP levels' in text and 'Turkey's' in Figure 6 legend, preserved verbatim in quote)."
+  "notes": "Full text read from PMC13049409 (Figure 6A; one-way ANOVA followed by Tukey's multiple comparisons test; note original paper contains typos 'no effect of Ras-GTP levels' in text and 'Turkey's' in Figure 6 legend, preserved verbatim in quote). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — multi-arm combination comparison of ELX-02 + ungrounded SRI-46124 vs monotherapies; Ras-GTP reduction is indirect via NF1 PTC readthrough rather than direct Ras inhibition by ELX-02). Entities: PUBCHEM.COMPOUND:71455937 (ELX-02), NCBIGene:4763 (NF1), GO:0007265 (Ras protein signal transduction), CVCL_B9VA (i28cNF); SRI-46124 ungrounded. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002573 (Schwann cell), cell_line_id=CVCL_B9VA (i28cNF), assay_id=OBI:0000661 (enzyme-linked immunosorbent assay). RTX-KG2c check: 0 direct edges for PUBCHEM.COMPOUND:71455937 -> NCBIGene:4763 or NCBIGene:4763 -> GO:0007265. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-23), EBI OLS4 (CL, GO, OBI, ECO accessed 2026-12-23), Cellosaurus API (accessed 2026-12-23), RTX-KG2c PloverDB (checked 2026-12-23)."
 }
