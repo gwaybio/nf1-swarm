@@ -17,13 +17,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "pleural cavity",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002402",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -32,16 +32,37 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001147",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006811",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single-patient clinical case report (Mousavi et al., 2026, Int Med Case Rep J); evidence_strength 2 per rubric. The right lateral thoracic meningocele was initially misdiagnosed as massive pleural effusion, and repeated pleural tapping aggravated dyspnea, positional headache, and chest pain.",
+  "notes": "Single-patient clinical case report (Mousavi et al., 2026, Int Med Case Rep J); evidence_strength 2 per rubric. The right lateral thoracic meningocele was initially misdiagnosed as massive pleural effusion, and repeated pleural tapping aggravated dyspnea, positional headache, and chest pain. Grounding (Otto, 2026-12-23; SRI Name Resolver + Node Normalizer, MONDO/UBERON/NCBITaxon): claim-only (semantic_triple: null per DESIGN.md A7) because the claim describes an iatrogenic complication of repeated pleural tapping (clinical procedure, not a Drug, so HAS_ADVERSE_EVENT does not apply). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0001147 (meningocele; canonical for HP:0002435), MONDO:0006811 (intracranial hypotension); context: NCBITaxon:9606 (Homo sapiens), UBERON:0002402 (pleural cavity). RTX-KG2 check: 0 edges for MONDO:0018975|MONDO:0001147 and MONDO:0018975|MONDO:0006811.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ]
 }

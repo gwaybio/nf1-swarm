@@ -17,13 +17,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "thoracic spine",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0006073",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -32,16 +32,42 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001147",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002943",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005121",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single-patient clinical case report (Mousavi et al., 2026, Int Med Case Rep J); evidence_strength 2 per rubric. Spinal bony dysplasia and scoliosis co-occurred at the level of the right thoracic meningocele.",
+  "notes": "Single-patient clinical case report (Mousavi et al., 2026, Int Med Case Rep J); evidence_strength 2 per rubric. Spinal bony dysplasia and scoliosis co-occurred at the level of the right thoracic meningocele. Grounding (Otto, 2026-12-23; SRI Name Resolver + Node Normalizer, MONDO/HPO/UBERON/NCBITaxon): claim-only (semantic_triple: null per DESIGN.md A7) because this is a multi-phenotype radiographic observation (scoliosis, posterior vertebral scalloping, intervertebral foraminal widening, and spinal canal expansion) in a single NF1 patient with thoracic meningocele. Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0001147 (meningocele), HP:0002943 (Thoracic scoliosis), HP:0005121 (Posterior scalloping of vertebral bodies); context: NCBITaxon:9606 (Homo sapiens), UBERON:0006073 (thoracic region of vertebral column), assay_id null (composite modalities). RTX-KG2 check: 0 edges for MONDO:0018975|MONDO:0001147, MONDO:0018975|HP:0002943, and MONDO:0018975|HP:0005121.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ]
 }
