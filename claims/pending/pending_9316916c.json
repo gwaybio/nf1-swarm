@@ -8,11 +8,48 @@
   "source_date": "2026-08-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0034179",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012151",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100749",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002094",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001618",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Vertebral artery aneurysm",
+    "object_id": "HP:0034179"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,9 +57,15 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "9316916c",
   "claim_text": "Neurofibromatosis type 1 can present with spontaneous rupture of a left vertebral artery ostial aneurysm causing hemomediastinum, airway displacement, and massive hemothorax, manifesting clinically as acute chest pain, dyspnea, and dysphonia.",
   "claim_type": "phenotype_association",
@@ -30,7 +73,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "tissue": "left vertebral artery",
+  "tissue_id": "UBERON:0001535",
   "assay": "computed tomography angiography",
   "source_quote": "A 44-year-old woman with known neurofibromatosis type 1 presented with acute chest pain, dyspnea, and dysphonia. Computed tomography angiography revealed a 23-mm ruptured aneurysm arising from the ostium of the left vertebral artery that was associated with hemomediastinum, airway displacement, and massive hemothorax.",
-  "notes": "Full text read from PMC13676014 (J Vasc Surg Cases Innov Tech 2026 Dec; PMID:42893136; DOI:10.1016/j.jvscit.2026.102436; source_date 2026-08-01 from PubMed ArticleDate/pmc-release). PubMed XML erratum check: no ErratumIn or CommentsCorrections. Single-patient case report (44-year-old woman with established NF1, no history of trauma; CTA showed 20 x 22 x 23 mm3 irregular saccular aneurysm at the left vertebral artery ostium, hemomediastinum with rightward displacement of trachea and esophagus, and massive left hemothorax)."
+  "notes": "Full text read from PMC13676014 (J Vasc Surg Cases Innov Tech 2026 Dec; PMID:42893136; DOI:10.1016/j.jvscit.2026.102436; source_date 2026-08-01 from PubMed ArticleDate/pmc-release). PubMed XML erratum check: no ErratumIn or CommentsCorrections. Single-patient case report (44-year-old woman with established NF1, no history of trauma; CTA showed 20 x 22 x 23 mm3 irregular saccular aneurysm at the left vertebral artery ostium, hemomediastinum with rightward displacement of trachea and esophagus, and massive left hemothorax). | Grounded by Otto (2026-12-23): Grounded triple MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0034179 (Vertebral artery aneurysm). Secondary rupture/presenting phenotypes captured in related_nodes (HAS_OBJECT): HP:0012151 (Hemothorax), HP:0100749 (Chest pain), HP:0002094 (Dyspnea), HP:0001618 (Dysphonia; SRI NN normalizes to MONDO:0043862 'voice disorders', kept HPO term HP:0001618 as Phenotype); hemomediastinum and airway displacement have no exact HPO/MONDO terms. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001535 (vertebral artery; laterality preserved in tissue text), assay_id=null (no exact OBI term for computed tomography angiography), ECO:0000180 verified. RTX-KG2c check: 0 edges for MONDO:0018975 -> HP:0034179, HP:0012151, HP:0100749, HP:0002094, or HP:0001618. Sources (accessed 2026-12-23): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, ECO 2026-12-15, NCBITaxon 2026-11-09); scripts/identifier_lookups.py; RTX-KG2c PloverDB."
 }
