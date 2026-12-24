@@ -1558,3 +1558,4 @@
 | Chaudhary & Dubey (2025) | 41341331 | 4 | 2026-12-24 | pending_593b7681, pending_108f517b, pending_b4f1de18, pending_a80bfa24 |
 | Xu et al. (2022) Front Genet — NF1 c.871G>T (p.E291*) CPT pedigree | 36246612 | 7 | 2026-12-24 | 9c7d4bd2, 1430b917, b120a4c4, ceb2bbfe, f28e700e, 1fae2a5e, 0f6aa91b |
 | Wang R et al. (2025) Orphanet J Rare Dis | 40462134 | 4 | 2026-12-24 | 696ad870, 24042d85, 32a09dc4, 8cb75da8 |
+| White KA, Swier VJ, Cain JT et al. (2018) — JCI Insight | 29925695 | 16 | 2026-12-24 | 914aeacc, 724c4dfe, f453e6f1, dcd724ec, 882abb6a, fd132a4e, f30125d8, f7fda430, 894452bc, 200a88c7, 378f60e1, f7421d72, 3c8ae779, 07c5aa20, be5dca58, b0621ef7 |
