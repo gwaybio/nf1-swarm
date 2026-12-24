@@ -15,23 +15,49 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16653",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:14580",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "source_quote": "In the context of gender-specific differences in tumor development, a significant disparity in age of MPNST onset was identified. Male mice developed MPNST at a significantly earlier age than female mice (142 versus 162 days, respectively p = 0.015, see Figure 1).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "Mus musculus",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "Schwann progenitor cell",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0002375",
   "tissue": null,
   "tissue_id": null,
   "genotype": "mGFAP-Cre+;Ptenloxp/+;LSL-K-rasG12D/+",
@@ -43,5 +69,5 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Full text PMC4237782 (Results, Figure 1; Methods, Animals). Cohort: 43 littermates (24 males, 19 females); overall median MPNST onset 155 days. Initial time of palpable tumor development (>=4 mm diameter) was used as a surrogate for MPNST development based on prior demonstration of uniform 2-week progression from neurofibroma to MPNST (Gregorian et al., PMID:19846776). Pathologic diagnosis of MPNST confirmed by H&E. Note: this murine gender dimorphism did not replicate in the 916-patient human MPNST meta-dataset. No ErratumIn on PubMed."
+  "notes": "Full text PMC4237782 (Results, Figure 1; Methods, Animals). Cohort: 43 littermates (24 males, 19 females); overall median MPNST onset 155 days. Initial time of palpable tumor development (>=4 mm diameter) was used as a surrogate for MPNST development based on prior demonstration of uniform 2-week progression from neurofibroma to MPNST (Gregorian et al., PMID:19846776). Pathologic diagnosis of MPNST confirmed by H&E. Note: this murine gender dimorphism did not replicate in the 916-patient human MPNST meta-dataset. No ErratumIn on PubMed. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — sex-dimorphic age-of-onset natural-history observation in a murine GEMM; no Biolink predicate in edge_constraints.yaml v2.2 encodes sex-specific age of tumor onset). Entities: MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:19211 (mouse Pten), NCBIGene:16653 (mouse Kras), NCBIGene:14580 (mouse Gfap). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0002375 (Schwann cell precursor), genotype_id=null (compound multi-allele GEMM mGFAP-Cre+;Ptenloxp/+;LSL-K-rasG12D/+), assay_id=null (composite physical exam, tumor palpation, and H&E pathology); ECO:0000179 verified. Sources (accessed 2026-12-23): SRI Name Resolver & SRI Node Normalizer (edge_constraints.yaml v2.2, claim_contract.yaml v3.0), EBI OLS4 (CL, ECO, NCBITaxon), NCBI Gene."
 }
