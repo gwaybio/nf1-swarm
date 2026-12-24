@@ -1509,3 +1509,4 @@
 | Garzon et al. (2024) | 39022906 | 17 | 2026-12-23 | 7ff919ec, 3c87e6c1, 423e4760, b5735087, 9aac9dcd, d0c8edd9, 2635ef73, 829e1856, 81826787, 413aa010, 2619c1bc, c398d0d9, a104b861, 07e2792b, 9ea9d1c2, 04d0e825, abbdb62d |
 | Barke J, Coad J, Harcourt D (2016) J Community Genet | 26201467 | 4 | 2026-12-23 | 91c60e80, db0f14c0, 722e29a4, 14b50718 |
 | Karwacki MW (2020) — Contemp Oncol (Pozn) | 32774141 | 4 | 2026-12-23 | pending_76e9d76f, pending_4958518d, pending_586c51a3, pending_4c8d5a42 |
+| El Mahi et al. (2025) Radiol Case Rep | 40242387 | 3 | 2026-12-23 | 0a93b14c, d694d3c1, 3dfdda86 |
