@@ -1725,3 +1725,4 @@
 | Ehara Y, Koga M, Imafuku S et al. (2020) — J Dermatol | 31849109 | 10 | 2026-12-24 | 259f0583, 59ce4f3a, 56c5ecf9, 23d546f2, 62c5a0de, 1feb4e0c, 36b291d5, 23b32326, a2328b6f, 36bf4958 |
 | Zhu GH, Mei HB, He RG et al. (2015) BMC Musculoskelet Disord 16:216 | 26293924 | 12 | 2026-12-24 | 5c24fe3c, ce45e5d1, 1aa67d6e, ad3e9b67, c28afb8d, bc86ee2c, e139db63, d2bf03c4, 42d22170, 708fba2f, cf61be83, 0c923353 |
 | Gonca Kaçar A et al. (2021) — Turk Arch Pediatr — Neurofibromatosis Type 1 in Children: A Single-Center Experience | 35005728 | 20 | 2026-12-24 | 18d8a69f, e9db797e, a09f9390, add1d463, 7515a3fd, 54c566e5, 5b06508f, 3670d410, a5220ede, 92f8478f, e4ca224e, 4b203bed, c368207b, b5d3831b, 4fbad47f, 597e0062, d886b10c, 645d5b6e, 42495336, ede78f3c |
+| Friedrich RE, Reul A (2017) J Oral Maxillofac Res | 29435207 | 9 | 2026-12-24 | ca8fb4ec, a45af7fe, a8e7a7eb, 9f309bd5, dea4fd55, 0c094d4d, a864109f, cd158f6d, f858b563 |
