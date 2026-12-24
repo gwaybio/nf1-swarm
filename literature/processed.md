@@ -1634,3 +1634,4 @@
 | Otsuki et al. (2024) | 39131410 | 5 | 2026-12-24 | pending_995c5815, pending_2ca3caa5, pending_5de54cda, pending_7b5d643f, pending_0ede38e8 |
 | Hall et al. (2019) | 31032403 | 19 | 2026-12-24 | 9d72971d, 9043cc68, ddb73b5c, 5a6bf09e, 48a3f98d, 45b6f28b, c7a078b4, 2c867600, d7952784, 55b3e782, 54fb6524, 35e6ae6b, c184a2ab, 65c20c51, 45e26f69, a7701f93, a815a116, c48bbe4a, 5e47e5b3 |
 | Pundavela et al. (2024) Sci Adv | 39413183 | 15 | 2026-12-24 | 205d60d5, 8c6dfa5b, 162afed1, 876150f3, bc7d868d, 50c0bcc3, 105a3bf6, b5013d65, 52ec9632, d5af3837, a6d5836a, 9e86b0ac, 0ba50c7b, b918900a, 0c5ba294 |
+| Ramkissoon et al. (2019) — Clin Cancer Res | 30936125 | 16 | 2026-12-24 | 8f950f4b, f4f625ae, a6e7d0cf, ec9bd227, b3d09371, d525c3b5, dc4417ea, af072d4d, 3e420151, c9ce5ebe, 5e4c1f70, 010c19a9, 609dbeea, 06775b8d, cf6416c3, c8432445 |
