@@ -1454,3 +1454,4 @@
 | Ahmari et al. (2025) Life Sci Alliance | 40992926 | 16 | 2026-12-23 | b473b43d, 6b93d12a, 6ba9cb52, 03c5f4d7, 3239f626, 6b81a915, acbb0c8b, 8308d58f, 4262307d, d77b2914, 2e1cd9b7, 0014a268, 7a32a826, 9b262544, d07947a2, 48979c0b |
 | Sobjanek et al. (2014) Segmental neurofibromatosis | 25610358 | 3 | 2026-12-23 | 9c890aa0, 07b5fac9, d5b1d616 |
 | Friedrich RE, Löhmann DM (2024) | 37173460 | 5 | 2026-12-23 | f117f2c1, 8b783860, 17a89b7b, 2cd96696, 9334ef09 |
+| Nasi L, Alexopoulos A, Kokkinou E et al. (2023) — Acta Derm Venereol | 37272364 | 9 | 2026-12-23 | fa4c9bbd, 46d9a9d0, 6bb18fd4, adfcb79f, 56c0a117, ed86c354, 5d0461b5, ca551f87, 139bb837 |
