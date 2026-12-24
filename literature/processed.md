@@ -1547,3 +1547,4 @@
 | Alesi V, Lepri FR, Dentici ML et al. (2022) — Eur J Hum Genet | 35879407 | 3 | 2026-12-24 | 660f6c57, f201f9a3, 04df56cc |
 | Bicudo et al. (2024) | 38493052 | 6 | 2026-12-24 | fe853ec5, cfe08cee, 96bb158e, 788ab0f8, 06e0f3e3, dffdbeb2 |
 | Tonouchi et al. (2024) Hum Genome Var | 38755192 | 3 | 2026-12-24 | 7746f375, 6da4de5d, 4168a19a |
+| Arshad et al. (2024) | 38362057 | 4 | 2026-12-24 | b2e70a39, a394b075, d9723feb, 099156ff |
