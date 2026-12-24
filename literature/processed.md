@@ -1555,3 +1555,4 @@
 | Palma Milla et al. (2018) Ann Hum Genet | 30014477 | 9 | 2026-12-24 | 93ef8023, 455291d4, bea13703, 59b61a97, 5caba458, e4369dc7, 265f5e58, d83a41bd, 09c84586 |
 | Bettinaglio et al. (2023) — Eur J Hum Genet | 37217626 | 6 | 2026-12-24 | pending_3634a711, pending_a6ceb27d, pending_05fd1f4e, pending_b98c3fa6, pending_6b58d105, pending_e2208884 |
 | Kerekes et al. (2026) — J Clin Med | 41598414 | 7 | 2026-12-24 | b33885c8, fa2605e0, 74851c4f, 167a3d2d, 1fcf7193, 75e93881, 44235e74 |
+| Chaudhary & Dubey (2025) | 41341331 | 4 | 2026-12-24 | pending_593b7681, pending_108f517b, pending_b4f1de18, pending_a80bfa24 |
