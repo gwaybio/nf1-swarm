@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "However, the patient in the present case was incidentally diagnosed with pheochromocytoma as a result of adrenal incidentaloma screening, even though there were no symptoms or signs suggesting pheochromocytoma.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report; 40-year-old normotensive (BP 100/60 mmHg) woman with NF1 diagnosed with pheochromocytoma incidentally on abdominal CT.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report; 40-year-old normotensive (BP 100/60 mmHg) woman with NF1 diagnosed with pheochromocytoma incidentally on abdominal CT. | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null — clinical presentation / natural-history observation that NF1-associated pheochromocytoma can present asymptomatically as an adrenal incidentaloma; no Biolink predicate in edge_constraints.yaml v2.2 captures asymptomatic presentation mode). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0008233 (pheochromocytoma), HP:0002666 (Pheochromocytoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001234 (left adrenal gland); assay_id left null (composite screening with plasma normetanephrine and I-123 MIBG scan). RTX-KG2c check (2026-12-24): 0 direct edges for MONDO:0018975 -> MONDO:0008233 or MONDO:0018975 -> HP:0002666. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py 2026-12-24), EBI OLS4 (MONDO/HPO/UBERON/ECO), NCBI Taxonomy, RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,18 +42,23 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "left adrenal gland",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001234",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
