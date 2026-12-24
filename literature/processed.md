@@ -1672,3 +1672,4 @@
 | Kim E, Wang Y, Kim SJ et al. (2014) eLife | 25535838 | 13 | 2026-12-24 | pending_13cb3f9f, pending_26351c74, pending_d5fbaa78, pending_6d88a58d, pending_3958eac1, pending_3b578698, pending_cfd3728d, pending_e3f24bcc, pending_f02f2a4d, pending_e205b721, pending_5e80c7e9, pending_c5a63c9d, pending_4803e04a |
 | Behera KK et al. (2013) Indian J Endocrinol Metab | 23776920 | 4 | 2026-12-24 | 9e97dfb6, 20697b9b, 75646a1f, 1c1ba4a8 |
 | Favere et al. (2015) | 26421674 | 4 | 2026-12-24 | pending_e026214a, pending_fc2d2055, pending_e5bfe9f0, pending_a63af691 |
+| D'Archangel et al. (2022) J Pediatr Neuropsychol | 40874180 | 6 | 2026-12-24 | b143a54c, 17f90901, 7db47608, 41520bb6, 9bd09597, 5f35123d |
