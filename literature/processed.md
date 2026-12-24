@@ -1594,3 +1594,4 @@
 | Zheng Q, Xia B, Zhao X et al. (2023) BMC Pediatr | 37226143 | 5 | 2026-12-24 | pending_9ece855f, pending_a1006c14, pending_e4cbd74c, pending_3e8ca0ab, pending_22c72b9f |
 | Vargiami et al. (2014) Ital J Pediatr | 24952383 | 3 | 2026-12-24 | 41f92d0f, 7bd83029, c9dd3f10 |
 | You MW et al. (2011) Neurointervention | 22125747 | 3 | 2026-12-24 | 360d12d8, fa5b5e20, 0ba95904 |
+| Shang et al. (2019) BMC Cancer | 31805970 | 5 | 2026-12-24 | 22b681df, ac46e198, 961c5f83, ffbfe8d1, 297e8d5d |
