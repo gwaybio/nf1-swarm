@@ -6,7 +6,18 @@
   "source_year": 2021,
   "source_date": "2021-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010566",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +28,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,5 +45,7 @@
   "claim_type": "phenotype_association",
   "source_quote": "Forty-five patients were evaluated with cranial MRI. Hamartomatous or hyperintense lesions were observed in 39 (86%).",
   "assay": "cranial MRI",
-  "notes": "Results -> Imaging. The next sentence specifies: 'These lesions were in the form of hyperintense foci in deep white matter, most commonly in the cerebellum, pons, and medulla oblongata.' Also notes hamartomatous lesions were usually unilocular and mostly in the thalamus and deep white matter of the temporal lobe. Internal discrepancy: Table 2 ('Hamartomatous or hyperintense lesion in cranial MRI | 39 | 84') and Discussion print '84%', while Abstract states '39 of them had cranial hamartomas' without specifying denominator 45 (39/45 = 86.7%; 39/52 = 75.0%)."
+  "notes": "Results -> Imaging. The next sentence specifies: 'These lesions were in the form of hyperintense foci in deep white matter, most commonly in the cerebellum, pons, and medulla oblongata.' Also notes hamartomatous lesions were usually unilocular and mostly in the thalamus and deep white matter of the temporal lobe. Internal discrepancy: Table 2 ('Hamartomatous or hyperintense lesion in cranial MRI | 39 | 84') and Discussion print '84%', while Abstract states '39 of them had cranial hamartomas' without specifying denominator 45 (39/45 = 86.7%; 39/52 = 75.0%). Grounding (Otto, 2026-12-24): claim-only (semantic_triple: null; pooled multi-finding cranial MRI observation of hamartomatous or hyperintense lesions in 39/45 patients across cerebellum, pons, and medulla oblongata). Entities: MONDO:0018975 (NF1), HP:0010566 (Hamartoma; SRI->MONDO:0006499). Ambiguity note: HP:0030890 / HP:0030892 specify 'cerebral white matter', which was not assigned because claim_text locates the foci in cerebellum, pons, and medulla oblongata. Context: NCBITaxon:9606 (Homo sapiens), OBI:0002985 (magnetic resonance imaging assay). SRI Name Resolver + Node Normalizer (2026-12-24); OLS4 versions: MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, UBERON 2026-11-05, ECO 2026-12-15, NCBITaxon 2026-11-09, ChEBI 258. RTX-KG2 (kg2cploverdb.transltr.io/query, HTTP 200, TRAPI knowledge_graph, 2026-12-24): 0 edges for MONDO:0018975|HP:0010566 or MONDO:0006499.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

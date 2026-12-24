@@ -6,17 +6,39 @@
   "source_year": 2021,
   "source_date": "2021-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000238",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Hydrocephalus",
+    "object_id": "HP:0000238"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,5 +51,7 @@
   "claim_type": "phenotype_association",
   "source_quote": "Hydrocephalus developed in 2 patients due to multiple lesions causing an obstruction on the fourth ventricle.",
   "assay": "cranial MRI",
-  "notes": "Results -> Imaging; denominator is 45 patients evaluated by cranial MRI (4.4%) out of 52 total cohort patients (3.8%)."
+  "notes": "Results -> Imaging; denominator is 45 patients evaluated by cranial MRI (4.4%) out of 52 total cohort patients (3.8%). Grounding (Otto, 2026-12-24): MONDO:0018975 HAS_PHENOTYPE HP:0000238 (biolink:has_phenotype; SRI Node Normalizer maps HP:0000238 to MONDO:0001150 hydrocephalus). Context: NCBITaxon:9606 (Homo sapiens), OBI:0002985 (magnetic resonance imaging assay). SRI Name Resolver + Node Normalizer (2026-12-24); OLS4 versions: MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, UBERON 2026-11-05, ECO 2026-12-15, NCBITaxon 2026-11-09, ChEBI 258. RTX-KG2 (kg2cploverdb.transltr.io/query, HTTP 200, TRAPI knowledge_graph, 2026-12-24): 0 edges for MONDO:0018975|HP:0000238.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

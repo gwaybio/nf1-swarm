@@ -6,7 +6,28 @@
   "source_year": 2021,
   "source_date": "2021-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010566",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,5 +55,7 @@
   "claim_type": "phenotype_association",
   "source_quote": "On neurological evaluation, 17% of the patients had epilepsy, and all these patients had hamartomas or hyperintense lesions in the cranial MRI. Most commonly, partial seizure (in 6 patients) was diagnosed in epileptic children.",
   "assay": "cranial MRI",
-  "notes": "Cohort N=52 (Results -> Neurological Findings; Table 2: 'Epilepsy | 9 | 17', 9/52 = 17.3%). The following sentence reports: 'Response to antiepileptic treatment was good, but uncontrolled epilepsy was present in 1 child.' (Specific antiepileptic agents are not named.)"
+  "notes": "Cohort N=52 (Results -> Neurological Findings; Table 2: 'Epilepsy | 9 | 17', 9/52 = 17.3%). The following sentence reports: 'Response to antiepileptic treatment was good, but uncontrolled epilepsy was present in 1 child.' (Specific antiepileptic agents are not named.) Grounding (Otto, 2026-12-24): claim-only (semantic_triple: null; unsplit multi-phenotype finding bundling epilepsy, cranial MRI hamartomas/hyperintense lesions, and partial seizures; consider splitting if individual HAS_PHENOTYPE edges are desired). Entities: MONDO:0018975 (NF1), MONDO:0005027 (epilepsy; HP:0001250 Seizure normalizes here), HP:0007359 (Focal-onset seizure / partial seizure), HP:0010566 (Hamartoma; SRI->MONDO:0006499). Unspecified 'hyperintense lesions' on cranial MRI left unmapped rather than narrowing to cerebral white matter (HP:0030890). Context: NCBITaxon:9606 (Homo sapiens), OBI:0002985 (magnetic resonance imaging assay). SRI Name Resolver + Node Normalizer (2026-12-24); OLS4 versions: MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, UBERON 2026-11-05, ECO 2026-12-15, NCBITaxon 2026-11-09, ChEBI 258. RTX-KG2 (kg2cploverdb.transltr.io/query, HTTP 200, TRAPI knowledge_graph, 2026-12-24): 0 edges for MONDO:0018975|MONDO:0005027, HP:0001250, HP:0007359, or HP:0010566.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002985"
 }

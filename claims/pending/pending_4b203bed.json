@@ -6,7 +6,33 @@
   "source_year": 2021,
   "source_date": "2021-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000939",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002143",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -17,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,5 +59,6 @@
   "claim_text": "In a retrospective cohort of 52 children with NF-1, skeletal problems were observed in 14 patients (27%), with scoliosis most common, plus 2 cases of osteoporosis, 2 cases of spinal cord anomalies, and 1 case of tibial pseudoarthrosis.",
   "claim_type": "phenotype_association",
   "source_quote": "Skeletal problems were seen in 14 patients. Although scoliosis was the most common, 2 patients had osteoporosis, 2 patients had spinal cord anomalies, and 1 patient had pseudoarthrosis of the tibia.",
-  "notes": "Results -> Orthopedic Problems; Table 2 ('Skeletal findings | 14 | 27', listed twice as a duplicate row in Table 2) and Discussion ('14 (27%) of our patients') agree on 14/52 (26.9%). Minor internal discrepancy: Abstract reports 'Orthopedic complications such as scoliosis, tibial pseudoarthrosis, and osteoporosis were observed in 13 patients.'"
+  "notes": "Results -> Orthopedic Problems; Table 2 ('Skeletal findings | 14 | 27', listed twice as a duplicate row in Table 2) and Discussion ('14 (27%) of our patients') agree on 14/52 (26.9%). Minor internal discrepancy: Abstract reports 'Orthopedic complications such as scoliosis, tibial pseudoarthrosis, and osteoporosis were observed in 13 patients.' Grounding (Otto, 2026-12-24): claim-only (semantic_triple: null; unsplit multi-object claim bundling scoliosis, osteoporosis, spinal cord anomalies, and tibial pseudoarthrosis; consider splitting if individual HAS_PHENOTYPE edges are desired). Entities: MONDO:0018975 (NF1), HP:0002650 (Scoliosis; SRI->MONDO:0005392), HP:0000939 (Osteoporosis; SRI->MONDO:0005298), HP:0002143 (Abnormal spinal cord morphology; synonym Abnormality of the spinal cord; SRI->MONDO:0002545), HP:0009736 (Tibial pseudarthrosis). Context: NCBITaxon:9606 (Homo sapiens). SRI Name Resolver + Node Normalizer (2026-12-24); OLS4 versions: MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, UBERON 2026-11-05, ECO 2026-12-15, NCBITaxon 2026-11-09, ChEBI 258. RTX-KG2 (kg2cploverdb.transltr.io/query, HTTP 200, TRAPI knowledge_graph, 2026-12-24): 0 edges for MONDO:0018975 with HP:0002650, HP:0000939, HP:0002143, or HP:0009736.",
+  "organism_id": "NCBITaxon:9606"
 }
