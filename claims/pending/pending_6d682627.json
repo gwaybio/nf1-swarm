@@ -15,7 +15,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +40,20 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lesser sac and hepatic hilum",
+  "tissue_id": null,
   "assay": "liver magnetic resonance imaging",
-  "notes": "Single case report (n=1; Case Report, para 4; same patient from para 1). Crucial caveats: (1) NO histologic confirmation — patient declined biopsy (Case Report, para 4). (2) Internal paper discrepancy between body text and Figure 5 caption: body text states \"low attenuating mass-like lesion, with weak enhancement found in T2-weighted images and hypointensity found in T1-weighted images\", whereas Figure 5 caption states \"(A) Heterogenous high SI on T2WI. (B) Intermediate low SI on T1WI.\""
+  "assay_id": "OBI:0002985",
+  "notes": "Single case report (n=1; Case Report, para 4; same patient from para 1). Crucial caveats: (1) NO histologic confirmation — patient declined biopsy (Case Report, para 4). (2) Internal paper discrepancy between body text and Figure 5 caption: body text states \"low attenuating mass-like lesion, with weak enhancement found in T2-weighted images and hypointensity found in T1-weighted images\", whereas Figure 5 caption states \"(A) Heterogenous high SI on T2WI. (B) Intermediate low SI on T1WI.\" | Grounding (2026-12-24, otto): claim-only (semantic_triple: null) — descriptive n=1 MRI imaging morphology and vascular encasement finding suggesting an unbiopsied PNF (with internal body-text vs Fig. 5 caption discrepancy); no Biolink predicate captures radiological signal characteristics or encasement. Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma, presumed/suggested), HP:0009732 (Plexiform neurofibroma; normalizes to MONDO:0003304). Context: organism_id=NCBITaxon:9606; tissue_id=null (composite 'lesser sac and hepatic hilum': lesser sac=UBERON:0001341, no exact UBERON term for hepatic hilum); assay_id=OBI:0002985 (magnetic resonance imaging assay; closest OBI parent for liver MRI). RTX-KG2 (kg2cploverdb.transltr.io/query, raw TRAPI knowledge_graph): MONDO:0018975|MONDO:0003304 and MONDO:0018975|HP:0009732 -> 0 edges each (positive control MONDO:0018975|HP:0000957 also 0 edges in this Plover build). Sources (accessed 2026-12-24): SRI Name Resolver + Node Normalizer v2.5.1; OLS4 (hp 2026-12-09, mondo 2026-12-01, obi 2026-11-03, chebi 258, ncbitaxon 2026-11-09, uberon/eco updated 2026-12-18)."
 }

@@ -15,7 +15,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005080",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001409",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0948153",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031941",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +60,20 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lesser sac and hepatic hilum",
+  "tissue_id": null,
   "assay": "liver computed tomography and magnetic resonance imaging",
-  "notes": "Single case report (n=1, 49-year-old man with prior NF1 diagnosis; Case Report, para 1). Crucial caveat: NO histologic/biopsy confirmation of plexiform neurofibroma (PNF) — Case Report para 4: \"Biopsies are required to confirm PNF, but we could not have histologic confirmation because the patient didn’t want any invasive procedure.\" Quote retains original paper grammar (\"presumed as plexiform neurofibroma\"). PubMed PubDate is 2016 Jun (source_date 2016-06-01; epubdate 2016-05-20). No ErratumIn in PubMed XML."
+  "assay_id": null,
+  "notes": "Single case report (n=1, 49-year-old man with prior NF1 diagnosis; Case Report, para 1). Crucial caveat: NO histologic/biopsy confirmation of plexiform neurofibroma (PNF) — Case Report para 4: \"Biopsies are required to confirm PNF, but we could not have histologic confirmation because the patient didn’t want any invasive procedure.\" Quote retains original paper grammar (\"presumed as plexiform neurofibroma\"). PubMed PubDate is 2016 Jun (source_date 2016-06-01; epubdate 2016-05-20). No ErratumIn in PubMed XML. | Grounding (2026-12-24, otto): claim-only (semantic_triple: null) — n=1 case report causal attribution of portal hypertension to portal vein compression by a presumed (unbiopsied) PNF; no Biolink predicate captures the compressive-mass mechanism or lack of histologic confirmation. Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma, presumed), HP:0009732 (Plexiform neurofibroma; normalizes to MONDO:0003304), MONDO:0005080 (portal hypertension), HP:0001409 (Portal hypertension; normalizes to MONDO:0005080), UMLS:C0948153 (Portal vein stenosis; closest term for compressive narrowing of portal vein, no MONDO/HP term), HP:0031941 (Abnormal portal venous system morphology; closest HPO structural term). Context: organism_id=NCBITaxon:9606; tissue_id=null (composite 'lesser sac and hepatic hilum': lesser sac=UBERON:0001341, no exact UBERON term for hepatic hilum/porta hepatis); assay_id=null (composite CT+MRI spans OBI:0002986 and OBI:0002985). RTX-KG2 (kg2cploverdb.transltr.io/query, raw TRAPI knowledge_graph; literature/rtx_kg2.py reads 'knowledge-graph' key): MONDO:0018975|MONDO:0005080, MONDO:0018975|HP:0001409, MONDO:0018975|MONDO:0003304, MONDO:0018975|HP:0009732, MONDO:0018975|UMLS:C0948153, MONDO:0018975|HP:0031941 -> 0 edges each (positive control MONDO:0018975|HP:0000957 also 0 edges in this Plover build). Sources (accessed 2026-12-24): SRI Name Resolver + Node Normalizer v2.5.1; OLS4 (hp 2026-12-09, mondo 2026-12-01, obi 2026-11-03, chebi 258, ncbitaxon 2026-11-09, uberon/eco updated 2026-12-18)."
 }

@@ -15,7 +15,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0948153",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031941",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +40,20 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lesser sac, hepatic hilum, and hepatoduodenal ligament",
+  "tissue_id": null,
   "assay": "liver computed tomography",
-  "notes": "Single case report (n=1; Case Report, para 4; same patient from para 1). Lesion was presumed to be a PNF on imaging without histologic confirmation because the patient declined invasive biopsy (Case Report, para 4). Figure 4 caption describes portal phase of liver dynamic CT showing the serpentine low-attenuating mass-like lesion compressing the portal vein in the hepatoduodenal ligament."
+  "assay_id": "OBI:0002986",
+  "notes": "Single case report (n=1; Case Report, para 4; same patient from para 1). Lesion was presumed to be a PNF on imaging without histologic confirmation because the patient declined invasive biopsy (Case Report, para 4). Figure 4 caption describes portal phase of liver dynamic CT showing the serpentine low-attenuating mass-like lesion compressing the portal vein in the hepatoduodenal ligament. | Grounding (2026-12-24, otto): claim-only (semantic_triple: null) — descriptive n=1 CT imaging morphology and compressive mass-effect finding on an unbiopsied lesion (claim_text/quote do not name PNF; no Biolink predicate captures CT morphology or compressive narrowing). Entities: MONDO:0018975 (neurofibromatosis type 1), UMLS:C0948153 (Portal vein stenosis; closest term for compressive narrowing of extrahepatic portal vein, no MONDO/HP term), HP:0031941 (Abnormal portal venous system morphology; closest HPO structural term). Context: organism_id=NCBITaxon:9606; tissue_id=null (composite spans lesser sac UBERON:0001341, hepatoduodenal ligament UBERON:0012472, and hepatic hilum which lacks an exact UBERON term); assay_id=OBI:0002986 (computed tomography imaging assay; closest OBI parent for liver CT). RTX-KG2 (kg2cploverdb.transltr.io/query, raw TRAPI knowledge_graph): MONDO:0018975|UMLS:C0948153 and MONDO:0018975|HP:0031941 -> 0 edges each (positive control MONDO:0018975|HP:0000957 also 0 edges in this Plover build). Sources (accessed 2026-12-24): SRI Name Resolver + Node Normalizer v2.5.1; OLS4 (hp 2026-12-09, mondo 2026-12-01, obi 2026-11-03, chebi 258, ncbitaxon 2026-11-09, uberon/eco updated 2026-12-18)."
 }

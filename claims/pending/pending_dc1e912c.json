@@ -15,7 +15,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001744",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +35,20 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "perihepatic space",
+  "tissue_id": null,
   "assay": "abdominal ultrasonography",
-  "notes": "Single case report (n=1; Case Report, para 1). Same passage shared with the esophagogastroduodenoscopy varices claim; split by imaging/endoscopy modality and anatomical finding. Presumed PNF was NOT histologically confirmed because the patient declined biopsy (Case Report, para 4). Quote retains original spellings (\"parenchyme\", \"spleno megaly\")."
+  "assay_id": null,
+  "notes": "Single case report (n=1; Case Report, para 1). Same passage shared with the esophagogastroduodenoscopy varices claim; split by imaging/endoscopy modality and anatomical finding. Presumed PNF was NOT histologically confirmed because the patient declined biopsy (Case Report, para 4). Quote retains original spellings (\"parenchyme\", \"spleno megaly\"). | Grounding (2026-12-24, otto): claim-only (semantic_triple: null) — n=1 multi-finding descriptive abdominal ultrasonography observation (normal liver parenchyma + splenomegaly + conglomerated echogenic perihepatic nodules; unsplit multi-object claim, no Biolink predicate fits). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0001744 (Splenomegaly); no ontology match for 'conglomerated echogenic nodules in the perihepatic space' (did not map to liver mass UMLS:C0240225) or normal liver parenchyma. Context: organism_id=NCBITaxon:9606; tissue_id=null (no UBERON match for 'perihepatic space'); assay_id=null (no OBI assay term for abdominal ultrasonography/ultrasound; OLS4 has only OBI:0002653 ultrasound-guided needle biopsy and OBI:0001098 ultrasound machine). RTX-KG2 (kg2cploverdb.transltr.io/query, raw TRAPI knowledge_graph): MONDO:0018975|HP:0001744 -> 0 edges (positive control MONDO:0018975|HP:0000957 also 0 edges in this Plover build). Sources (accessed 2026-12-24): SRI Name Resolver + Node Normalizer v2.5.1; OLS4 (hp 2026-12-09, mondo 2026-12-01, obi 2026-11-03, chebi 258, ncbitaxon 2026-11-09, uberon/eco updated 2026-12-18)."
 }

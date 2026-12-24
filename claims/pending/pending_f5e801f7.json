@@ -15,7 +15,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0263008",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,12 +50,20 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin of trunk and lower extremities",
+  "tissue_id": null,
   "assay": "clinical examination",
-  "notes": "Single case report (n=1; Case Report, para 2). Same 49-year-old man with prior NF1 diagnosis described in Case Report para 1 (no other relevant personal or familial history). Routine clinical dermatologic exam supporting the NF1 diagnosis."
+  "assay_id": "OBI:0002441",
+  "notes": "Single case report (n=1; Case Report, para 2). Same 49-year-old man with prior NF1 diagnosis described in Case Report para 1 (no other relevant personal or familial history). Routine clinical dermatologic exam supporting the NF1 diagnosis. | Grounding (2026-12-24, otto): claim-only (semantic_triple: null) — unsplit multi-finding clinical exam observation (3 findings: 15 cafe-au-lait spots >1.5 cm, multiple cutaneous neurofibromas, skin fibrosis); cannot reduce to a single triple without dropping findings (flag for Dirk/Rey if split desired). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000957 (Cafe-au-lait spot; used over HP:0007565 because Node Normalizer maps HP:0007565 to MONDO:0007245, a separate familial disease), MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term), HP:0001067 (Neurofibroma; no cutaneous-specific HPO term, consistent with C0044), UMLS:C0263008 (Fibrosis of the skin; NodeNorm biolink:Disease, no exact HP term — avoided HP:0100324 Scleroderma). Context: organism_id=NCBITaxon:9606; tissue_id=null (composite 'skin of trunk and lower extremities': skin of trunk=UBERON:0001085, no single term covering trunk + lower extremities); assay_id=OBI:0002441 (physical examination of an organism). RTX-KG2 (kg2cploverdb.transltr.io/query, raw TRAPI knowledge_graph): MONDO:0018975|HP:0001067 and MONDO:0018975|MONDO:0016755 -> 5 ontology edges each (exact_match, close_match, subclass_of from infores:efo, infores:mondo, infores:rtx-kg2; 0 PMIDs; no has_phenotype edge); MONDO:0018975|HP:0000957 and MONDO:0018975|UMLS:C0263008 -> 0 edges each. Sources (accessed 2026-12-24): SRI Name Resolver + Node Normalizer v2.5.1; OLS4 (hp 2026-12-09, mondo 2026-12-01, obi 2026-11-03, chebi 258, ncbitaxon 2026-11-09, uberon/eco updated 2026-12-18)."
 }
