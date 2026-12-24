@@ -1420,3 +1420,4 @@
 | Ullrich et al. (2020) Neuro Oncol | 32236425 | 5 | 2026-12-23 | d0e6bcf7, ba0964f1, 5325fe56, 7cdfeb64, 980e8cf6 |
 | Gu et al. (2022) Front Oncol | 35875109 | 13 | 2026-12-23 | cc34f638, 5b37fd27, 4f7e7b1e, 253bf6fc, b37ea9d6, 56e685f3, 577004c3, c6252d07, d850aa71, fef08f1d, 17d353cd, ab38d258, 67f9e0ca |
 | Wang et al. (2020) Cancer Res | 33032988 | 12 | 2026-12-23 | e5049d10, 6d8ea11b, b1616b4b, db4e2815, f80ff930, 36c20385, 52645317, b370957b, 5ad3177b, 5740d29d, 68742cf1, 8ad92eb0 |
+| Kaplan G, Smith DM, Wan MW et al. (2025) J Genet Couns — qualitative interviews of 15 UK HCPs on NF1 pregnancy/reproductive counseling (no NF1 patients or biology/clinical outcomes; out of scope, 0 NF1 claims) | 41216676 | 0 | 2026-12-23 | 0 claims |
