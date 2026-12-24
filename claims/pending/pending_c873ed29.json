@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006639",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "c873ed29",
@@ -32,5 +48,7 @@
   "organism": "human",
   "tissue": "adrenal gland",
   "assay": "histological examination",
-  "notes": "Single case (n=1) (Treatment, para 1). Source text writes 'modified weiss score' verbatim. There was no evidence of tumour progression beyond the resected margins."
+  "notes": "Single case (n=1) (Treatment, para 1). Source text writes 'modified weiss score' verbatim. There was no evidence of tumour progression beyond the resected margins. | Grounding (Otto, 2026-12-24): Claim-only (semantic_triple: null): surgical resection and histopathological diagnostic outcome (9x10 cm mass, modified Weiss score 6). Related nodes (all HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0006639 (adrenal cortex carcinoma, Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0002369 (adrenal gland); assay_id left null (no exact OBI term for 'histological examination'); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 (2026-12-24): MONDO:0018975 -> MONDO:0006639 returned 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (accessed 2026-12-24); local bmt Biolink 4.4.4; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, UBERON & ECO verified 2026-12-24 [API config.version=null, loaded 2026-12-18]); UniProtKB REST API (Swiss-Prot, accessed 2026-12-24); NCBI Taxonomy / nf1_core_cache (NCBITaxon:9606); RTX-KG2 TRAPI endpoint kg2cploverdb.transltr.io/query queried directly (knowledge_graph key; literature/rtx_kg2.py currently reads hyphenated knowledge-graph) on 2026-12-24.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002369"
 }

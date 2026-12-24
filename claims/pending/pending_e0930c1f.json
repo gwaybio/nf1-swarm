@@ -10,7 +10,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006639",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6954",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17650",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0008163",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "e0930c1f",
@@ -30,5 +61,6 @@
   "knowledge_level": "observation",
   "source_quote": "She was also started on hydrocortisone when the cortisol level dropped subsequent to starting mitotane. She has remained in remission 18 months after the surgery.",
   "organism": "human",
-  "notes": "Single case (n=1) (Outcome and follow-up, para 2). Preceding sentences classify the tumour as ENSAT stage 2 ACC; adjuvant mitotane was initiated at 500 mg once daily and escalated to 5 g daily, with most recent serum mitotane level 12.6 mg/l (target 14–20 mg/l)."
+  "notes": "Single case (n=1) (Outcome and follow-up, para 2). Preceding sentences classify the tumour as ENSAT stage 2 ACC; adjuvant mitotane was initiated at 500 mg once daily and escalated to 5 g daily, with most recent serum mitotane level 12.6 mg/l (target 14–20 mg/l). | Grounding (Otto, 2026-12-24): Claim-only (semantic_triple: null): compound single-case clinical outcome combining surgical resection, adjuvant mitotane, cortisol reduction requiring hydrocortisone replacement, and 18-month remission (no single Biolink predicate fits; not HAS_ADVERSE_EVENT without incidence data; flag for Dirk/Rey if splitting is desired). Related nodes (all HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0006639 (adrenal cortex carcinoma, Disease), CHEBI:6954 (Mitotane, Drug), CHEBI:17650 (Hydrocortisone, Drug), HP:0008163 (Decreased circulating cortisol level, Phenotype; matches 'reduced cortisol' / 'cortisol level dropped' verbatim rather than diagnosing adrenocortical insufficiency). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 (2026-12-24): CHEBI:6954 -> MONDO:0006639 EXISTS with 3 edges: biolink:affects (n_sources=2: infores:semmeddb, infores:rtx-kg2; 4 PMIDs incl. PMID:18310271, PMID:33382119, PMID:34771418, PMID:35261634; PMID:25520849 not listed), biolink:related_to (n_sources=2: infores:medrt-umls, infores:rtx-kg2), biolink:in_clinical_trials_for (n_sources=2: infores:multiomics-clinicaltrials, infores:rtx-kg2). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (accessed 2026-12-24); local bmt Biolink 4.4.4; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, UBERON & ECO verified 2026-12-24 [API config.version=null, loaded 2026-12-18]); UniProtKB REST API (Swiss-Prot, accessed 2026-12-24); NCBI Taxonomy / nf1_core_cache (NCBITaxon:9606); RTX-KG2 TRAPI endpoint kg2cploverdb.transltr.io/query queried directly (knowledge_graph key; literature/rtx_kg2.py currently reads hyphenated knowledge-graph) on 2026-12-24.",
+  "organism_id": "NCBITaxon:9606"
 }

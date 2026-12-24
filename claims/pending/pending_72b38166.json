@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006639",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0006744",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "72b38166",
@@ -34,7 +60,15 @@
   "assay": "PCR and sequence chromatogram analysis",
   "variant": {
     "text": "c.5452_5453delAT",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31327745_31327746del",
+    "mane_c_hgvs": "NM_001042492.3:c.5515_5516del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ile1839ProfsTer22)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-24"
   },
-  "notes": "Single case (n=1); first reported case of ACC in NF1 demonstrating LOH at the NF1 locus (Discussion, para 1). Reverse chromatogram (Fig. 4D) corroborated the hemizygous A-T deletion at c.5452_5453 (RefSeq NM_000267.3; p.Ile1818Profs*22), contrasting with heterozygous peaks in peripheral blood DNA (Fig. 4A-B). DNA extracted from three parallel 5-μm sections of FFPE tumour tissue using DNeasy blood and tissue kit (Qiagen) (Genetic analysis, para 2-3: 'confirmed the loss of the WT allele, therefore suggesting loss of heterozygosity (LOH) at the NF1 locus'). Authors hypothesize loss of neurofibromin in adrenal cells may lead to tumour formation."
+  "notes": "Single case (n=1); first reported case of ACC in NF1 demonstrating LOH at the NF1 locus (Discussion, para 1). Reverse chromatogram (Fig. 4D) corroborated the hemizygous A-T deletion at c.5452_5453 (RefSeq NM_000267.3; p.Ile1818Profs*22), contrasting with heterozygous peaks in peripheral blood DNA (Fig. 4A-B). DNA extracted from three parallel 5-μm sections of FFPE tumour tissue using DNeasy blood and tissue kit (Qiagen) (Genetic analysis, para 2-3: 'confirmed the loss of the WT allele, therefore suggesting loss of heterozygosity (LOH) at the NF1 locus'). Authors hypothesize loss of neurofibromin in adrenal cells may lead to tumour formation. | Grounding (Otto, 2026-12-24): Claim-only (semantic_triple: null): somatic loss of heterozygosity (hemizygous deletion of WT allele) at the NF1 locus in one tumor (n=1) has no exact Biolink predicate and avoids duplicating the Layer-1 GENE_ASSOCIATED_WITH_CONDITION edge from the same patient in pending_9b5bc693. Related nodes (all HAS_OBJECT): NCBIGene:4763 (NF1, Gene), MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0006639 (adrenal cortex carcinoma, Disease), HP:0006744 (Adrenocortical carcinoma, Phenotype; normalizes to MONDO:0006639 in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0002369 (adrenal gland); assay_id left null (no exact composite OBI term for 'PCR and sequence chromatogram analysis'); evidence_type=ECO:0000180 (clinical study evidence). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-24): NC_000017.11:g.31327745_31327746del, NM_001042492.3:c.5515_5516del, NP_001035957.1:p.(Ile1839ProfsTer22). RTX-KG2 (2026-12-24): NCBIGene:4763 -> MONDO:0006639 (and HP:0006744) EXISTS as biolink:gene_associated_with_condition (n_sources=2: infores:diseases, infores:rtx-kg2; 20 PMIDs; PMID:25520849 not listed). Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (accessed 2026-12-24); local bmt Biolink 4.4.4; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, UBERON & ECO verified 2026-12-24 [API config.version=null, loaded 2026-12-18]); UniProtKB REST API (Swiss-Prot, accessed 2026-12-24); NCBI Taxonomy / nf1_core_cache (NCBITaxon:9606); RTX-KG2 TRAPI endpoint kg2cploverdb.transltr.io/query queried directly (knowledge_graph key; literature/rtx_kg2.py currently reads hyphenated knowledge-graph) on 2026-12-24.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002369"
 }

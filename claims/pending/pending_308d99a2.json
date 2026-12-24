@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006639",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021227",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "308d99a2",
@@ -32,5 +53,7 @@
   "organism": "human",
   "tissue": "adrenal gland",
   "assay": "whole-body 18F-FDG PET/CT",
-  "notes": "Single case (n=1) (Investigations, para 3 and Fig. 1–2). Chest/abdomen contrast CT showed an enhancing 8.7×8.6 cm left supra-renal mass with areas of heterogeneity and an irregular central cavity probably due to necrosis. Source text spells '18flouro deoxy glucose' verbatim."
+  "notes": "Single case (n=1) (Investigations, para 3 and Fig. 1–2). Chest/abdomen contrast CT showed an enhancing 8.7×8.6 cm left supra-renal mass with areas of heterogeneity and an irregular central cavity probably due to necrosis. Source text spells '18flouro deoxy glucose' verbatim. | Grounding (Otto, 2026-12-24): Claim-only (semantic_triple: null): measured imaging finding (18F-FDG PET/CT SUVmax 25). Related nodes (all HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0006639 (adrenal cortex carcinoma, Disease; suspected in source_quote), MONDO:0021227 (adrenal gland neoplasm, Disease; matches 'left adrenal mass'). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0002369 (adrenal gland; matches Dirk's tissue field; note UBERON:0001234 left adrenal gland matches 'left adrenal mass' in claim_text); assay_id left null (composite PET/CT modality; OBI:0002987 covers PET only); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 (2026-12-24): MONDO:0018975 -> MONDO:0006639 returned 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (accessed 2026-12-24); local bmt Biolink 4.4.4; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, UBERON & ECO verified 2026-12-24 [API config.version=null, loaded 2026-12-18]); UniProtKB REST API (Swiss-Prot, accessed 2026-12-24); NCBI Taxonomy / nf1_core_cache (NCBITaxon:9606); RTX-KG2 TRAPI endpoint kg2cploverdb.transltr.io/query queried directly (knowledge_graph key; literature/rtx_kg2.py currently reads hyphenated knowledge-graph) on 2026-12-24.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002369"
 }

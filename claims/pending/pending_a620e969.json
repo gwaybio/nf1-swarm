@@ -10,7 +10,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000997",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002751",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011003",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005987",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +61,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "a620e969",
@@ -32,7 +78,14 @@
   "organism": "human",
   "variant": {
     "text": "c.5452_5453delAT",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31327745_31327746del",
+    "mane_c_hgvs": "NM_001042492.3:c.5515_5516del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ile1839ProfsTer22)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-24"
   },
-  "notes": "Single case (n=1), 49-year-old female (Case presentation, para 1-2). Also had asymptomatic hypertension (BP 150/99 mmHg, HR 86/min, BMI 31.5 kg/m2, weight 82.5 kg), with no clinical symptoms or signs suggestive of phaeochromocytoma, glucocorticoid excess, or androgen excess."
+  "notes": "Single case (n=1), 49-year-old female (Case presentation, para 1-2). Also had asymptomatic hypertension (BP 150/99 mmHg, HR 86/min, BMI 31.5 kg/m2, weight 82.5 kg), with no clinical symptoms or signs suggestive of phaeochromocytoma, glucocorticoid excess, or androgen excess. | Grounding (Otto, 2026-12-24): Claim-only (semantic_triple: null): unsplit multi-phenotype case observation (6 phenotypes in one claim; flag for Dirk/Rey if splitting into individual HAS_PHENOTYPE triples is wanted). Related nodes (all HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, Disease), NCBIGene:4763 (NF1, Gene), HP:0001067 (Neurofibroma, Phenotype; HPO lacks a cutaneous-specific term distinct from subcutaneous HP:0100698; normalizes to MONDO:0016755 in SRI Node Normalizer), HP:0000957 (Cafe-au-lait spot, Phenotype), HP:0000997 (Axillary freckling, Phenotype), HP:0002751 (Kyphoscoliosis, Phenotype), HP:0011003 (High myopia, Phenotype; matches 'severe myopia'), HP:0005987 (Multinodular goiter, Phenotype; normalizes to MONDO:0000334 in SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-24): NC_000017.11:g.31327745_31327746del, NM_001042492.3:c.5515_5516del, NP_001035957.1:p.(Ile1839ProfsTer22). RTX-KG2 (2026-12-24): MONDO:0018975 -> HP:0001067/MONDO:0016755 has 5 ontology-mapping edges (exact_match/close_match/subclass_of via infores:efo, infores:mondo, infores:rtx-kg2; 0 PMIDs); 0 direct edges for MONDO:0018975 -> HP:0000957, HP:0000997, HP:0002751, HP:0011003, HP:0000545, or HP:0005987. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (accessed 2026-12-24); local bmt Biolink 4.4.4; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, UBERON & ECO verified 2026-12-24 [API config.version=null, loaded 2026-12-18]); UniProtKB REST API (Swiss-Prot, accessed 2026-12-24); NCBI Taxonomy / nf1_core_cache (NCBITaxon:9606); RTX-KG2 TRAPI endpoint kg2cploverdb.transltr.io/query queried directly (knowledge_graph key; literature/rtx_kg2.py currently reads hyphenated knowledge-graph) on 2026-12-24.",
+  "organism_id": "NCBITaxon:9606"
 }

@@ -8,9 +8,36 @@
   "source_date": "2014-11-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "adrenal cortex carcinoma",
+    "object_id": "MONDO:0006639"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006639",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0006744",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "9b5bc693",
@@ -34,7 +66,15 @@
   "assay": "genetic analysis",
   "variant": {
     "text": "c.5452_5453delAT",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31327745_31327746del",
+    "mane_c_hgvs": "NM_001042492.3:c.5515_5516del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ile1839ProfsTer22)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-24"
   },
-  "notes": "Single case (n=1), Afro-Caribbean origin. Full variant annotation in Genetic analysis, para 1: 'germline heterozygous AT deletion, c.5452_5453delAT; p.Ile1818Profs*22 in exon 37 of NF1 (RefSeq NM_000267.3)', previously identified by the Cardiff genetics laboratory in 2011 (Case presentation, para 1) and confirmed in EDTA peripheral blood DNA here. Wording 'due to' in source quote refers to NF1 background rather than proven mutation-specific ACC causality."
+  "notes": "Single case (n=1), Afro-Caribbean origin. Full variant annotation in Genetic analysis, para 1: 'germline heterozygous AT deletion, c.5452_5453delAT; p.Ile1818Profs*22 in exon 37 of NF1 (RefSeq NM_000267.3)', previously identified by the Cardiff genetics laboratory in 2011 (Case presentation, para 1) and confirmed in EDTA peripheral blood DNA here. Wording 'due to' in source quote refers to NF1 background rather than proven mutation-specific ACC causality. | Grounding (Otto, 2026-12-24): Triple: NCBIGene:4763 (NF1, Gene) GENE_ASSOCIATED_WITH_CONDITION MONDO:0006639 (adrenal cortex carcinoma, Disease; not MONDO:0008734 hereditary ACC); also linked HP:0006744 (Adrenocortical carcinoma, Phenotype; normalizes to MONDO:0006639 in SRI Node Normalizer) to satisfy genetic_association required Phenotype label and MONDO:0018975 (neurofibromatosis type 1, Disease). Association predicate only (not CAUSES), matching n=1 case report and Dirk's note on mutation-specific causality. Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000178 (blood; UBERON lacks a separate peripheral blood term); assay_id left null (no exact OBI term for generic 'genetic analysis'); evidence_type=ECO:0000180 (clinical study evidence). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-24): NC_000017.11:g.31327745_31327746del, NM_001042492.3:c.5515_5516del, NP_001035957.1:p.(Ile1839ProfsTer22). RTX-KG2 (2026-12-24): NCBIGene:4763 -> MONDO:0006639 (and HP:0006744) EXISTS as biolink:gene_associated_with_condition (n_sources=2: infores:diseases, infores:rtx-kg2; 20 PMIDs incl. PMID:35371978, PMID:32514340, PMID:28078330, PMID:34671200, PMID:35693940, PMID:32371905; PMID:25520849 not listed); NCBIGene:4763 -> MONDO:0018975 returned 0 direct edges. Sources: SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (accessed 2026-12-24); local bmt Biolink 4.4.4; EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, UBERON & ECO verified 2026-12-24 [API config.version=null, loaded 2026-12-18]); UniProtKB REST API (Swiss-Prot, accessed 2026-12-24); NCBI Taxonomy / nf1_core_cache (NCBITaxon:9606); RTX-KG2 TRAPI endpoint kg2cploverdb.transltr.io/query queried directly (knowledge_graph key; literature/rtx_kg2.py currently reads hyphenated knowledge-graph) on 2026-12-24.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178"
 }
