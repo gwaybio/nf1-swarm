@@ -1684,3 +1684,4 @@
 | Jeong & Yee (2014) — Brain Tumor Res Treat | 24926470 | 4 | 2026-12-24 | pending_9c7815bb, pending_658d45f4, pending_49e85b43, pending_c59b0f27 |
 | Santos et al. (2023) Biol Sex Differ | 37101298 | 12 | 2026-12-24 | 41b9ba2f, 2b1d9738, 1c51a5df, 2e25d046, c36218f8, fdc854d2, 9e74c606, 9bb90fee, b8876dc2, 5386e4fa, 530c0296, 2424c130 |
 | Matsuo T, Nishida K, Tanaka T et al. (2024) — BMC Ophthalmol | 39138420 | 4 | 2026-12-24 | 83b12a11, 083bd22b, 64316466, acee5a5d |
+| Chatterjee J et al. (2025) Neuro Oncol | 39868555 | 5 | 2026-12-24 | 4d4b761d, 47e7a9b9, 63b3cd12, c349fc5f, 7259eeb3 |
