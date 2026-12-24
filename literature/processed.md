@@ -1575,3 +1575,4 @@
 | Newell et al. (2021) Surg Neurol Int | 35350820 | 6 | 2026-12-24 | 630410fb, 074e8133, d3cf40e1, deb803b2, 2c87ff96, 7011c645 |
 | Lima et al. (2023) | 37529773 | 7 | 2026-12-24 | 02cfc00a, 93706718, 0e0af40d, f3a0003a, 4628e56e, 740f2f07, ef07e45f |
 | Witkowski et al. (2020) Mol Genet Genomic Med | 32107864 | 9 | 2026-12-24 | 690abdaa, 6a865da6, 6bba04ef, 4f86ee99, 0a17a218, 3393bced, 925c4237, 29ae5356, 274317f0 |
+| Hataya et al. (2012) | 22728486 | 6 | 2026-12-24 | pending_8688ec51, pending_8c04eab2, pending_487e81e6, pending_1bc75c5b, pending_e8277fdf, pending_0eb6cc18 |
