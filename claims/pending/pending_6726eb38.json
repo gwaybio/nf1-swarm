@@ -10,22 +10,50 @@
   "source_date": "2022-10-24",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0018177"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "6726eb38",
   "claim_text": "Somatic heterozygous deletion of the NF1 coding sequence combined with the germline NF1 c.4771del, p.(Ser1591ValfsTer33) variant resulted in biallelic NF1 inactivation in an NF1-associated retroperitoneal MPNST.",
   "claim_type": "genetic_association",
@@ -34,7 +62,13 @@
   "assay": "next-generation sequencing and multiplex ligation-dependent probe amplification (MLPA)",
   "variant": {
     "text": "c.4771del, p.(Ser1591ValfsTer33)",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31265275del",
+    "mane_c_hgvs": "NM_001042492.3:c.4771del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ser1591ValfsTer33)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
-  "notes": "Single pediatric NF1 case with synchronous grade 2 retroperitoneal MPNST and mesenteric metastases."
+  "notes": "Single pediatric NF1 case with synchronous grade 2 retroperitoneal MPNST and mesenteric metastases. Grounded 2026-12-23 via SRI Node Normalizer / nf1_core_cache (NCBIGene:4763, MONDO:0018177, MONDO:0018975), NCBI Taxonomy (NCBITaxon:9606), and VariantValidator 4.0.1.dev7+gbdab9c72f; tissue_id omitted (tumor entity in MONDO); RTX-KG2 check NCBIGene:4763|MONDO:0018177: 0 matches."
 }
