@@ -13,14 +13,36 @@
   "source_date": "2019-02-28",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "notes": "Table 3 ('Descriptive characteristics of the 1065 Danish persons with NF1 and the 8791 NF1-free persons, born 1965–2000, graduated from grade 9 in Denmark 1981–2015'; columns: NF1 cohort N, %, Grad., Person-years | NF1-free cohort N, %, Grad., Person-years). Note: Table 3 prints birth-year bin '1995–2002' despite caption '1965–2000', and Results states 1981–2014 vs table caption 1981–2015. Footnote g: 'Autism (ICD-10): F84'. ERRATUM CHECK (PMID:30923333 / PMC6777544, Eur J Hum Genet 2019;27(6):994-996): original Table 3 interchanged the 'NF1 cohort' and 'NF1-free cohort' columns in the 'Autismg' and 'Autism/ADHD' rows. Values here come from the updated PMC6777448 HTML and were verified verbatim against PMC6777544. Note: Table 3 footnotes list ICD-8 codes only for bone/joint/soft tissue, nervous system, circulatory, and other medical diseases (with other medical overlapping bone/joint codes 274, 710–718, 720–738). Hospital-contact ascertainment may reflect surveillance/detection bias; counts represent diagnosed or hospitalized persons. ",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000717",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005258",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Table 3 ('Descriptive characteristics of the 1065 Danish persons with NF1 and the 8791 NF1-free persons, born 1965–2000, graduated from grade 9 in Denmark 1981–2015'; columns: NF1 cohort N, %, Grad., Person-years | NF1-free cohort N, %, Grad., Person-years). Note: Table 3 prints birth-year bin '1995–2002' despite caption '1965–2000', and Results states 1981–2014 vs table caption 1981–2015. Footnote g: 'Autism (ICD-10): F84'. ERRATUM CHECK (PMID:30923333 / PMC6777544, Eur J Hum Genet 2019;27(6):994-996): original Table 3 interchanged the 'NF1 cohort' and 'NF1-free cohort' columns in the 'Autismg' and 'Autism/ADHD' rows. Values here come from the updated PMC6777448 HTML and were verified verbatim against PMC6777544. Note: Table 3 footnotes list ICD-8 codes only for bone/joint/soft tissue, nervous system, circulatory, and other medical diseases (with other medical overlapping bone/joint codes 274, 710–718, 720–738). Hospital-contact ascertainment may reflect surveillance/detection bias; counts represent diagnosed or hospitalized persons. | Grounded by Otto (2026-12-24): MONDO:0018975 HAS_PHENOTYPE HP:0000717 (Autism; matches diagnosis label; SRI NN normalizes HP:0000717 to MONDO:0005260). MONDO:0005258 (autism spectrum disorder) also listed as HAS_OBJECT because Table 3 footnote g cites ICD-10 F84 (pervasive developmental disorders broadly; cf. C10577 using HP:0000729). Erratum PMID:30923333 noted by Dirk. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null; ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 with HP:0000717, HP:0000729, MONDO:0005260, or MONDO:0005258. Sources (2026-12-24): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, EFO 3.97.0, NCBITaxon 2026-11-09, ECO 2026-12-15); scripts/identifier_lookups.py (NCBITaxon:9606, ECO:0000180 OK); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, message.knowledge_graph, checked 2026-12-24).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Danish nationwide NF1 registry cohort (National Hospital Register 1977+ and Centers of Rare Disease at Rigshospitalet Copenhagen and Aarhus University Hospital; Table 1 birth years 1965-1984 and Table 3 birth years 1965-2000 overlap)."
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autism",
+    "object_id": "HP:0000717"
+  },
   "source_quote": "Autismg | 23 | 2 | 15 | 92 | 92 | 1 | 75 | 295 Pearson χ2 (1) = 10.21 Pr = 0.001",
   "bel_notation": null,
   "curation_history": [
@@ -28,12 +50,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
