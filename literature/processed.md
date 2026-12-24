@@ -1659,3 +1659,4 @@
 | Soltaninia et al. (2023) | 37974847 | 1 | 2026-12-24 | pending_893b0389 |
 | Cacchione et al. (2021) Diagnostics | 33540839 | 5 | 2026-12-24 | 98a85136, 5b2742c8, 4ad6cd04, 1ccd4cf0, ae95e4b3 |
 | Friedrich et al. (2025) | 40322214 | 6 | 2026-12-24 | 78db4b87, 9de212c3, b7eebad9, f9d0cfea, b293ef0b, d9503c8a |
+| Friedrich RE, Christ G, Scheuer HA (2023) | 38111842 | 9 | 2026-12-24 | 4353eacc, c658489e, d8596a88, fc9fca03, b4fd038a, 93e9d267, e4baff33, 5bdc16b7, 7fa62e22 |
