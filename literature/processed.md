@@ -1548,3 +1548,4 @@
 | Bicudo et al. (2024) | 38493052 | 6 | 2026-12-24 | fe853ec5, cfe08cee, 96bb158e, 788ab0f8, 06e0f3e3, dffdbeb2 |
 | Tonouchi et al. (2024) Hum Genome Var | 38755192 | 3 | 2026-12-24 | 7746f375, 6da4de5d, 4168a19a |
 | Arshad et al. (2024) | 38362057 | 4 | 2026-12-24 | b2e70a39, a394b075, d9723feb, 099156ff |
+| Ye J, Jiang Y, Wang H et al. (2026) — Diagnostics (Basel) | 41515658 | 4 | 2026-12-24 | 84e499cc, f3a52820, eacf1cb2, 44a9ff51 |
