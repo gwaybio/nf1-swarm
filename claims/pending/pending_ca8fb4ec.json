@@ -8,7 +8,23 @@
   "source_date": "2017-12-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011069",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011071",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +53,8 @@
   "knowledge_level": "statistical_association",
   "tissue": "wisdom tooth region",
   "source_quote": "The total number of dysplastic or supernumerary molars was 21 (17 individuals, 4.75%) and predominantly a finding of the maxilla (maxilla: 15, mandible: 1, maxilla and mandible: 1). Differences of dental findings between neurofibromatosis type 1 (NF1) patients (n = 15) and the control group (n = 2) were statistically significant (P < 0.01).",
-  "notes": "Retrospective single-center radiographic case-control study (Eppendorf University Hospital, Caucasian origin). Cohort denominator from Results: 'Panoramic radiographs of 179 adolescents and adult patients with NF1 and 179 radiographs of age and sex-matched controls' (females: 100, males: 79 per group; NF1 age 12.83-68.89 years, mean 34.84; controls 12.57-69.13 years, mean 34.41). Results notes 'Out of this group, 15 were patients with NF1 (88.2%) and two were from the reference group (11.8%). Only two individuals of the reference group showed a dysmorphic dental finding in the region of interest (1.1% of the reference group).' Statistical test from Material and Methods: Fisher's exact test (significance P < 0.05). Caveat (Material and Methods): 'No information was obtained concerning the history of tooth extraction in the region of interest', so 'the true prevalence of the findings cannot be derived from this investigation'."
+  "notes": "Retrospective single-center radiographic case-control study (Eppendorf University Hospital, Caucasian origin). Cohort denominator from Results: 'Panoramic radiographs of 179 adolescents and adult patients with NF1 and 179 radiographs of age and sex-matched controls' (females: 100, males: 79 per group; NF1 age 12.83-68.89 years, mean 34.84; controls 12.57-69.13 years, mean 34.41). Results notes 'Out of this group, 15 were patients with NF1 (88.2%) and two were from the reference group (11.8%). Only two individuals of the reference group showed a dysmorphic dental finding in the region of interest (1.1% of the reference group).' Statistical test from Material and Methods: Fisher's exact test (significance P < 0.05). Caveat (Material and Methods): 'No information was obtained concerning the history of tooth extraction in the region of interest', so 'the true prevalence of the findings cannot be derived from this investigation'. | Grounding (Otto, 2026-12-24): claim-only (semantic_triple: null per DESIGN.md A7) -- composite multi-phenotype case-control frequency contrast pooling dysplastic and supernumerary molars (15/179 NF1 vs 2/179 controls, P < 0.01; 21 teeth in 17/358 = 4.75%) cannot be collapsed into a single HAS_PHENOTYPE edge without loss of fidelity. Related nodes (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0011069 (Supernumerary tooth; SRI normalizes to MONDO:0008533 teeth, supernumerary; retained as HPO Phenotype; no supernumerary-molar-specific HPO term), HP:0011071 (Abnormal permanent molar morphology; closest HPO term for dysplastic adult/adolescent wisdom teeth, no third-molar-specific HPO term). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=null ('wisdom tooth region' spans third molar [UBERON:0018377] and adjacent alveolar region across maxilla [UBERON:0002397] and mandible [UBERON:0001684]); assay_id=null (no OBI assay term for panoramic radiography in OBI 2026-11-03). RTX-KG2: 0 edges for MONDO:0018975|HP:0011069, MONDO:0018975|MONDO:0008533, and MONDO:0018975|HP:0011071. Sources (accessed 2026-12-24): SRI Name Resolver & SRI Node Normalizer (local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, NCBITaxon 2026-11-09, OBI 2026-11-03, UBERON loaded 2026-12-18, ECO loaded 2026-12-18); NCBI Taxonomy via scripts/identifier_lookups.py (NCBITaxon:9606 = Homo sapiens; ECO:0000180 = clinical study evidence); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query; version endpoint HTTP 404, meta HTTP 200).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": null,
+  "assay_id": null
 }
