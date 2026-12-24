@@ -1538,3 +1538,4 @@
 | Stephen E, Kariyattil R, Mittal A et al. (2022) Oman Med J | 35712378 | 3 | 2026-12-23 | pending_b432f189, pending_69bb27c4, pending_3bafe71b |
 | Baek SH, Kim JH, Kim JS et al. (2007) | 17728518 | 3 | 2026-12-23 | pending_04cfca88, pending_fa557102, pending_c70e9114 |
 | Lee J, Kim Y (2021) — J Int Med Res | 34190616 | 4 | 2026-12-23 | 2d4b0407, 88f6f6f7, 963b4a53, 18c3f74f |
+| Okazaki Y, Ichiba T, Fujisaki N (2022) Cureus | 36699773 | 4 | 2026-12-23 | pending_2a6bccc6, pending_5b66f46b, pending_96617e0d, pending_603a8ee4 |
