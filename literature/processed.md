@@ -1596,3 +1596,4 @@
 | You MW et al. (2011) Neurointervention | 22125747 | 3 | 2026-12-24 | 360d12d8, fa5b5e20, 0ba95904 |
 | Shang et al. (2019) BMC Cancer | 31805970 | 5 | 2026-12-24 | 22b681df, ac46e198, 961c5f83, ffbfe8d1, 297e8d5d |
 | Zeng Y, Li X, Zhang J et al. (2023) | 37351268 | 3 | 2026-12-24 | dd109101, d7efa4b0, 55cf6f92 |
+| Hou et al. (2022) Cancers | 36497438 | 11 | 2026-12-24 | bb632b8b, 42e74bd1, f0e94e9d, 7898c96f, cfc66397, 1d4284de, 40c17a05, b21e7d8e, 995250e5, 7b619ce1, fb423ed7 |
