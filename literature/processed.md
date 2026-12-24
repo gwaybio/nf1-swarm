@@ -1523,3 +1523,4 @@
 | Kendir-Demirkol et al. (2024) | 38841328 | 2 | 2026-12-23 | f4fc436c, e9f81ac6 |
 | Friedrich RE, Modemann M (2023) | 37534339 | 7 | 2026-12-23 | c31b0944, 9bc34a04, 5086d7ee, 1038d705, e7372b68, b5518556, 82ec3ba6 |
 | Harder et al. (2010) Twin Res Hum Genet | 21142935 | 5 | 2026-12-23 | pending_ca26217f, pending_9ab0c096, pending_0a352c87, pending_d9256e3d, pending_9c7b3048 |
+| Barton et al. (2025) | 40471421 | 9 | 2026-12-23 | 8d54a621, 7b1ae516, aaa639b4, 6d9c300c, c8d4a2d4, ddfd7175, 46eed620, 5e73da62, 7093bc4e |
