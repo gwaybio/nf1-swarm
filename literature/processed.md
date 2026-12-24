@@ -1477,3 +1477,4 @@
 | Tsuchie H, Nagasawa H, Nanjyo H et al. (2023) — Cureus | 37252482 | 4 | 2026-12-23 | acc0a62c, a4ea7957, 59f9629e, 4d9f7c94 |
 | Grübel N et al. (2024) Front Oncol | 38800392 | 5 | 2026-12-23 | f13bf67a, 30d6af0b, 8b538cb0, d4169586, 90865fe8 |
 | Friedrich RE, Schön M (2024) | 38600934 | 12 | 2026-12-23 | pending_e7941eb2, pending_fa3b4d06, pending_3893c4fd, pending_fe35c9a5, pending_91701e6b, pending_c82d642c, pending_0eea17cf, pending_df069d55, pending_4aef5659, pending_626dc0c4, pending_b573e9af, pending_86f6d2b0 |
+| Gutmann et al. (2025) Genes Dev — CABIN Task Force Perspective | 40127956 | 18 | 2026-12-23 | c679ff80, 83bef823, 8d2f4393, 9ef86680, b1c5da14, bfb4be40, aeccdb3a, 4f07eab9, ed6b9da1, a2015015, bd82554a, 53f5f948, f92751dd, 216f4851, ad1082bb, 285fbc56, 2f5f82b6, e0d8aacf |
