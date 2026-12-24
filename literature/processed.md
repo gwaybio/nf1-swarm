@@ -1418,3 +1418,4 @@
 | Fasih S et al. (2021) Neurooncol Adv | 33959714 | 5 | 2026-12-23 | 28d08829, 06ef6b1d, ec031a4e, 36148edd, 67b3a776 |
 | Tian Z, You Y, Xiao M et al. (2023) Int J Med Sci | 36619222 | 12 | 2026-12-23 | a963c754, 444a2799, 809d5b75, f21a21c8, 30ba65e6, f7bd0462, fa10f7f6, 3c0a5a4b, f17fe98c, 593969c7, c84f0cbf, 37c77177 |
 | Ullrich et al. (2020) Neuro Oncol | 32236425 | 5 | 2026-12-23 | d0e6bcf7, ba0964f1, 5325fe56, 7cdfeb64, 980e8cf6 |
+| Gu et al. (2022) Front Oncol | 35875109 | 13 | 2026-12-23 | cc34f638, 5b37fd27, 4f7e7b1e, 253bf6fc, b37ea9d6, 56e685f3, 577004c3, c6252d07, d850aa71, fef08f1d, 17d353cd, ab38d258, 67f9e0ca |
