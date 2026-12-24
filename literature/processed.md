@@ -1510,3 +1510,4 @@
 | Barke J, Coad J, Harcourt D (2016) J Community Genet | 26201467 | 4 | 2026-12-23 | 91c60e80, db0f14c0, 722e29a4, 14b50718 |
 | Karwacki MW (2020) — Contemp Oncol (Pozn) | 32774141 | 4 | 2026-12-23 | pending_76e9d76f, pending_4958518d, pending_586c51a3, pending_4c8d5a42 |
 | El Mahi et al. (2025) Radiol Case Rep | 40242387 | 3 | 2026-12-23 | 0a93b14c, d694d3c1, 3dfdda86 |
+| Noishiki H, Yamauchi H, Komaki K et al. (2025) — Cureus | 40051696 | 3 | 2026-12-23 | ad4f29de, 5e4ba932, ed7b9d61 |
