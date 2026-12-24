@@ -7,22 +7,44 @@
   "source_year": 2016,
   "source_date": "2016-11-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016063",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Cowden disease",
+    "subject_id": "MONDO:0016063",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Plexiform neurofibroma",
+    "object_id": "HP:0009732"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "evidence_type": "ECO:0000034",
   "knowledge_level": "knowledge_assertion",
   "source_quote": "Rarely, it may also be seen in germline p16 mutationpositive heritable melanoma and Cowden syndrome.",
-  "notes": "Uncited author statement in a 1-page single-author Case Reports article (PMID:27824540; zero references cited; no ErratumIn). Split from paired germline p16 mutation-positive heritable melanoma statement in the same sentence; 'it' refers to 'Plexiform neurofi broma' in the preceding sentence (Paragraph 3). PDF extraction artifact 'mutationpositive' preserved verbatim in source_quote."
+  "notes": "Uncited author statement in a 1-page single-author Case Reports article (PMID:27824540; zero references cited; no ErratumIn). Split from paired germline p16 mutation-positive heritable melanoma statement in the same sentence; 'it' refers to 'Plexiform neurofi broma' in the preceding sentence (Paragraph 3). PDF extraction artifact 'mutationpositive' preserved verbatim in source_quote. | Grounded by Otto on 2026-12-24 (HAS_PHENOTYPE: biolink:has_phenotype; domain Disease -> range Phenotype). MONDO:0016063 (Cowden disease, general) chosen over MONDO:0008021 (Cowden syndrome 1, PTEN-specific) because source does not specify subtype or PTEN. HP:0009732 (Plexiform neurofibroma; SRI normalizes to MONDO:0003304). Source hedges 'Rarely ... may occur' (evidence_strength=1, ECO:0000034). Context: organism_id=NCBITaxon:9606. RTX-KG2c: 0 direct edges for MONDO:0016063->{HP:0009732,MONDO:0003304} (live endpoint confirmed). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); SRI Name Resolver (taxon NCBITaxon:9606); OLS4 (HPO 2026-12-09, MONDO 2026-12-01, UBERON loaded 2026-12-18, OBI 2026-11-03); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading knowledge_graph) checked 2026-12-24."
 }
