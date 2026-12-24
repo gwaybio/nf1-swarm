@@ -8,17 +8,44 @@
   "source_year": 2020,
   "source_date": "2020-10-19",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17877",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0004819",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased skeletal muscle mass",
+    "object_id": "MP:0004819"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -37,5 +64,7 @@
   "tissue": "gastrocnemius and tibialis anterior muscle",
   "genotype": "Myf5Cre;Nf1flox/flox",
   "assay": "muscle dissection and size quantification",
-  "notes": "Results para 1 & Fig 1G caption (n = 3 animals per genotype; two-sided unpaired t-test; exact P-value and numeric means in figure only). Control: Myf5Cre;Nf1flox/+. Wei et al. (2020) J Cachexia Sarcopenia Muscle (PMID:33078583, PMC7749575, DOI:10.1002/jcsm.12632; Epub 2020-10-19, print Dec 2020; source_date 2020-10-19 per DESIGN.md A3). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn. 0 main-text tables; Figures 1-8 and S1-S6 plus Data S1-S3 and Table S1 (additional files not parsed here)."
+  "notes": "Results para 1 & Fig 1G caption (n = 3 animals per genotype; two-sided unpaired t-test; exact P-value and numeric means in figure only). Control: Myf5Cre;Nf1flox/+. Wei et al. (2020) J Cachexia Sarcopenia Muscle (PMID:33078583, PMC7749575, DOI:10.1002/jcsm.12632; Epub 2020-10-19, print Dec 2020; source_date 2020-10-19 per DESIGN.md A3). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn. 0 main-text tables; Figures 1-8 and S1-S6 plus Data S1-S3 and Table S1 (additional files not parsed here). | Grounded by Otto (2026-12-24): NCBIGene:18015 (Nf1, Mus musculus; Gene) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MP:0004819 (decreased skeletal muscle mass; Phenotype) — note: paper states 'decreased muscle size' in dissected 7-week gastrocnemius and TA; MP lacks 'decreased skeletal muscle size', so MP:0004819 is the closest verified term. tissue_id left null (composite: gastrocnemius UBERON:0001388 + tibialis anterior UBERON:0001385). Context: organism_id=NCBITaxon:10090, genotype_id=MGI:2176057; genotype_id=MGI:2176057 (Nf1<tm1Par>). ECO:0000179 verified. RTX-KG2c (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-24): 0 edges for NCBIGene:18015 -> checked MP terms (note: literature/rtx_kg2.py reads hyphenated 'knowledge-graph' instead of 'knowledge_graph', so queries were run directly against PloverDB; sanity check NCBIGene:4763 -> HP:0000957 returned 2 biolink:gene_associated_with_condition edges). Sources (accessed 2026-12-24): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (note: scripts/batch_ground_lookup.py NF1_CORE_CACHE returned human NCBIGene:4763/NCBIGene:2475 for Nf1/Mtor despite --taxon NCBITaxon:10090, so mouse NCBIGene:18015/NCBIGene:56717 were verified directly via SRI Name Resolver + Node Normalizer); local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; EBI OLS4 (loaded 2026-12-18: MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, UBERON & ECO [version null]); UniProtKB REST API (Swiss-Prot, Mus musculus); Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, cited as Zhu et al. 2001 PMID:11297510 in PMC7749575 Methods ref 25; Cre lines Myf5Cre Tallquist et al. 2000 PMID:11060232 ref 23 and Lbx1Cre Vasyutina et al. 2007 PMID:17360543 ref 24).",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:2176057"
 }

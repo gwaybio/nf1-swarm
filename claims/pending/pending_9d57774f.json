@@ -8,7 +8,28 @@
   "source_year": 2020,
   "source_date": "2020-10-19",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17877",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0022904",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0045333",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -37,5 +63,9 @@
   "tissue": "extensor digitorum longus muscle",
   "genotype": "Myf5Cre;Nf1flox/flox",
   "assay": "high-resolution respirometry (Oxygraph-2k, FCCP titration)",
-  "notes": "Split from soleus per DESIGN.md A5 (one tissue per claim; shared verbatim quote). Results 'Increased oxidative metabolism', Methods, & Fig 4E (0.5 uM FCCP; n = 7 per genotype; exact P-value in figure only). Wei et al. (2020) J Cachexia Sarcopenia Muscle (PMID:33078583, PMC7749575, DOI:10.1002/jcsm.12632; Epub 2020-10-19, print Dec 2020; source_date 2020-10-19 per DESIGN.md A3). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn. 0 main-text tables; Figures 1-8 and S1-S6 plus Data S1-S3 and Table S1 (additional files not parsed here)."
+  "notes": "Split from soleus per DESIGN.md A5 (one tissue per claim; shared verbatim quote). Results 'Increased oxidative metabolism', Methods, & Fig 4E (0.5 uM FCCP; n = 7 per genotype; exact P-value in figure only). Wei et al. (2020) J Cachexia Sarcopenia Muscle (PMID:33078583, PMC7749575, DOI:10.1002/jcsm.12632; Epub 2020-10-19, print Dec 2020; source_date 2020-10-19 per DESIGN.md A3). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn. 0 main-text tables; Figures 1-8 and S1-S6 plus Data S1-S3 and Table S1 (additional files not parsed here). | Grounded by Otto (2026-12-24): claim-only (semantic_triple: null per DESIGN.md A7 — FCCP-uncoupled maximum ETS capacity respirometry finding in 5-week Nf1Myf5 EDL fibres). Entities (HAS_OBJECT): NCBIGene:18015, NCBIGene:17877, GO:0022904 (respiratory electron transport chain), GO:0045333 (cellular respiration). assay_id left null (no exact OBI term for Oxygraph-2k respirometry). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0001386, cell_type_id=CL:0008002, genotype_id=MGI:2176057; genotype_id=MGI:2176057 (Nf1<tm1Par>). ECO:0000179 verified. RTX-KG2c (kg2cploverdb.transltr.io/query, TRAPI message.knowledge_graph, accessed 2026-12-24): 0 edges for NCBIGene:18015 -> checked MP terms (note: literature/rtx_kg2.py reads hyphenated 'knowledge-graph' instead of 'knowledge_graph', so queries were run directly against PloverDB; sanity check NCBIGene:4763 -> HP:0000957 returned 2 biolink:gene_associated_with_condition edges). Sources (accessed 2026-12-24): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (note: scripts/batch_ground_lookup.py NF1_CORE_CACHE returned human NCBIGene:4763/NCBIGene:2475 for Nf1/Mtor despite --taxon NCBITaxon:10090, so mouse NCBIGene:18015/NCBIGene:56717 were verified directly via SRI Name Resolver + Node Normalizer); local bmt Biolink Model v4.4.4; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; EBI OLS4 (loaded 2026-12-18: MP 2026-12-03, GO 2026-07-26, CL 2026-11-13, OBI 2026-11-03, UBERON & ECO [version null]); UniProtKB REST API (Swiss-Prot, Mus musculus); Alliance of Genome Resources (MGI:2176057 Nf1<tm1Par>, cited as Zhu et al. 2001 PMID:11297510 in PMC7749575 Methods ref 25; Cre lines Myf5Cre Tallquist et al. 2000 PMID:11060232 ref 23 and Lbx1Cre Vasyutina et al. 2007 PMID:17360543 ref 24).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001386",
+  "cell_type_id": "CL:0008002",
+  "genotype_id": "MGI:2176057"
 }
