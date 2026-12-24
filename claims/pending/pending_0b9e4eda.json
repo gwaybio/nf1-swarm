@@ -14,23 +14,57 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "We report a challenging case of a woman with NF1, who presented with spontaneous rupture of a brachial aneurysm around her right elbow, on a background of previous debulking and soft tissue reconstructive surgery in the same arm.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Arterial rupture",
+    "object_id": "HP:0025019"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025019",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0340616",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Case report of a 34-year-old woman with genetically confirmed NF1 and four prior right-arm plexiform neurofibroma debulking procedures (no prior arterial or venous reconstruction). MRA confirmed a large hematoma surrounding a tortuous proximal brachial artery with two distal fusiform aneurysms (largest 28 mm initially, expanding to 38 mm at 8 months) and normal subclavian/axillary arteries; hemoglobin dropped from 12.2 to 6.6 g/dL. Patient also had mild Factor XI deficiency (64 U/dL).",
+  "notes": "Case report of a 34-year-old woman with genetically confirmed NF1 and four prior right-arm plexiform neurofibroma debulking procedures (no prior arterial or venous reconstruction). MRA confirmed a large hematoma surrounding a tortuous proximal brachial artery with two distal fusiform aneurysms (largest 28 mm initially, expanding to 38 mm at 8 months) and normal subclavian/axillary arteries; hemoglobin dropped from 12.2 to 6.6 g/dL. Patient also had mild Factor XI deficiency (64 U/dL). Grounded 2026-12-24 via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (UBERON:0001398 brachial artery; NCBITaxon:9606 human; no OBI term for MRA). No HPO term exists for brachial artery aneurysm, so UMLS:C0340616 (biolink:Disease) is recorded in related_nodes alongside MONDO:0003304 (plexiform neurofibroma). RTX-KG2 check: 0 existing edges for MONDO:0018975 -> HP:0025019, UMLS:C0340616, or MONDO:0003304.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brachial artery",
+  "tissue_id": "UBERON:0001398",
   "assay": "magnetic resonance angiography (MRA)"
 }
