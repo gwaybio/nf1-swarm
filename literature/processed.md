@@ -1463,3 +1463,4 @@
 | Dash et al. (2023) | 36874697 | 5 | 2026-12-23 | 8aa653ee, 468e7475, 34eee0df, eedf00f9, 57452667 |
 | Sato-Boku et al. (2022) Cureus — Perioperative management of NF1 patient with anticipated difficult airway | 35386150 | 4 | 2026-12-23 | pending_98bfcf73, pending_721fec2b, pending_989c83fa, pending_10ec5beb |
 | Peckham-Gregory et al. (2018) | 29663170 | 7 | 2026-12-23 | b9263f10, 288cf0b5, 3664ccfe, 4eed29a3, 2fb8ac82, dba371aa, c51d6c8d |
+| Bishop et al. (2018) Am J Clin Oncol | 27281262 | 9 | 2026-12-23 | 0375cb78, a0272efd, eb941e35, 38054b9d, 9318b7bd, 65bc2926, 26d580b0, c7c2541c, 5d15cccc |
