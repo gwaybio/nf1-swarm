@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "a963c754",
+  "claim_id": "C19469",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "Selumetinib treatment of human NF1-related plexiform neurofibroma Schwann cells (ipNF95.6) is positively associated with transcriptional activation of the Hippo signaling pathway in GSEA of RNA-sequencing data.",
+  "claim_text": "siRNA-mediated knockdown of YAP sensitizes human NF1-related plexiform neurofibroma Schwann cells (ipNF95.6) to selumetinib, reducing the 72-hour IC50 from 34.62 uM to 16.43 uM.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
@@ -12,8 +12,8 @@
   "source_year": 2023,
   "source_date": "2023-01-01",
   "source_tier": "primary",
-  "source_quote": "GSEA analysis further confirmed that selumetinib positively associated with Hippo transcriptional activation level (Figure 2B).",
-  "status": "pending",
+  "source_quote": "YAP inhibition effectively sensitized both types of Schwann cells to selumetinib. The IC50 for 72 h value was shifted from 36.47 \u03bcM to 17.07 \u03bcM in ipNF95.11bC, from 34.62 \u03bcM to 16.43 \u03bcM in ipNF95.6 cells, and from 32.52 \u03bcM to 19.33 \u03bcM in shNf1-SW10 cells.",
+  "status": "accepted",
   "semantic_triple": null,
   "bel_notation": null,
   "related_nodes": [
@@ -23,8 +23,8 @@
       "edge_type": "HAS_OBJECT"
     },
     {
-      "label": "Pathway",
-      "identifier": "GO:0035329",
+      "label": "Gene",
+      "identifier": "NCBIGene:10413",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -42,7 +42,7 @@
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
-  "knowledge_level": "statistical_association",
+  "knowledge_level": "observation",
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
   "cell_line": "ipNF95.6",
@@ -53,9 +53,9 @@
   "tissue_id": null,
   "genotype": null,
   "genotype_id": null,
-  "construct": null,
-  "assay": "RNA-sequencing, GSEA",
-  "assay_id": "OBI:0001271",
+  "construct": "siYAP2",
+  "assay": "CCK-8 cytotoxicity assay",
+  "assay_id": null,
   "variant": null,
   "curation_history": [
     {
@@ -67,7 +67,12 @@
       "event": "grounded",
       "date": "2026-12-23",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-23",
+      "agent": "rey"
     }
   ],
-  "notes": "Full text read from PMC9812799. Results ('Increased transcriptional activation of Hippo signaling pathway in human neurofibroma cells under selumetinib treatment', Fig. 1A-D, 2A-B). 4,888 DEGs identified (Results states Q<0.05 and fold change >2; Methods states Q<=0.05 and fold change >1.5). Grounded 2026-12-23 via SRI Name Resolver/Node Normalizer, Cellosaurus API, and EBI OLS4 (NCBITaxon, CL, OBI, ECO). Claim-only (semantic_triple: null): GSEA statistical association of drug treatment with pathway transcriptional activation (ACTIVATES requires Protein subject, not Drug). RTX-KG2 (2026-12-23): 0 existing edges for CHEBI:90227|GO:0035329 or CHEBI:90227|MONDO:0003304."
+  "notes": "Full text read from PMC9812799. Results ('Genetic inhibition of YAP sensitized NF1-neurofibroma Schwann cells to selumetinib', Fig. 4A-C). Split by cell line per DESIGN.md A5. Grounded 2026-12-23 via SRI Name Resolver/Node Normalizer, Cellosaurus API (ipNF95.6=CVCL_UI70), and EBI OLS4 (NCBITaxon, CL, ECO). Claim-only (semantic_triple: null): genetic knockdown drug-sensitization / IC50 shift has no matching Biolink predicate in edge_constraints.yaml. RTX-KG2 (2026-12-23): 0 existing edges for CHEBI:90227|NCBIGene:10413 or CHEBI:90227|MONDO:0003304."
 }
