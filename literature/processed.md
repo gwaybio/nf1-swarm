@@ -1568,3 +1568,4 @@
 | Salman MS, Hossain S, Alqublan L et al. (2018) | 30410779 | 17 | 2026-12-24 | dca5c1fc, ff0fbc17, 72530bb5, 8f71f1d2, 7e6bb311, 4d6ae96b, d809c484, 586d2bcc, 477f1715, c460b037, cbc2d901, 9db343de, 443fb70b, f32fdbe7, 3daa64a0, 1320fe96, 2a0f03dc |
 | Miettinen et al. (2017) — Hum Pathol | 28551330 | 15 | 2026-12-24 | b7f03479, e4b0a2d3, 5581a951, fdb76f5d, b0176e52, 1c634601, aea03917, ebdc6fab, 354e664c, 3b4975a6, 7686cb49, 6c683b22, 2fb6ab11, 758fbaad, a52aa814 |
 | Ciotti et al. (2021) Eur J Case Rep Intern Med | 33768065 | 3 | 2026-12-24 | bcc0ba9e, 900ef810, 2a6d59fb |
+| Cui et al. (2025) J Cancer Res Clin Oncol | 40369172 | 12 | 2026-12-24 | 4a8c5a79, 6952ca23, 13c8ab4f, f9527ea5, bcba604f, f7f4bdfe, 69fef311, cf42ce67, 80cc7529, e7fa7740, 3ca35f7a, 9ab85049 |
