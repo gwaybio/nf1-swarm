@@ -1405,3 +1405,4 @@
 | Hou Y, Zong X, Wu X et al. (2025) Pediatrics | 39848286 | 16 | 2026-12-23 | dabbf61b, 6c424eef, cb7a38ea, 35365122, 91a9efad, 23aec161, 69fb8f42, 041b6bc6, 7b6906e9, fce7d9b9, 1e42a766, 89c7e726, 89a21abb, a365c6c8, 1c367442, 98f707c2 |
 | Calvez et al. (2020) AJNR Am J Neuroradiol | 32816766 | 8 | 2026-12-23 | dcaa19fa, 45cf9fde, a9de4b95, 70807ce8, 1b1dd33e, ca384457, 140c9751, 6ba10e40 |
 | Nishizawa et al. (2021) — BMJ Case Rep | 33619142 | 5 | 2026-12-23 | pending_43ba58c1, pending_f9fefdef, pending_fba1017a, pending_05f2d087, pending_3f3bd63c |
+| Kojima et al. (2023) J Neurosurg Case Lessons | 36692067 | 4 | 2026-12-23 | pending_3fbf6b65, pending_345b57a3, pending_8d11ad3a, pending_62def94b |
