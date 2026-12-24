@@ -1625,3 +1625,4 @@
 | Kang et al. (2022) Orphanet J Rare Dis | 35093157 | 10 | 2026-12-24 | 20a6e353, 53b3ebb3, d647b233, 2a40f79c, b6629d1e, db9ce9bc, 8f809d8d, 8bb05483, 43a61755, 60394bc9 |
 | Liu Y, Zhang Z, Liang M et al. (2023) Quant Imaging Med Surg | 37456295 | 5 | 2026-12-24 | 027f44dd, 4823580f, e83bb9ea, 6952776b, 1e22fb26 |
 | Lee YH et al. (2020) Intern Med | 32269189 | 4 | 2026-12-24 | bcb11c1b, 5f47cadd, aa086559, 88d316ac |
+| Moramarco A, Mallone F, Sacchetti M et al. (2021) Orphanet J Rare Dis | 33757576 | 8 | 2026-12-24 | 6fcbd3c3, edc8ac99, 6fc31f4e, 46b07717, b0f5880f, b45f15e1, 4d215da3, 61cf7848 |
