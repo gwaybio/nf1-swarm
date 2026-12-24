@@ -15,19 +15,49 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "source_quote": "Tumors shrank in most treated mice (13/14 in the combo-treated mice, 13/18 in MEK inhibitor–treated mice, and 18/21 in SHP2 inhibitor–treated mice). The percentage of mice with tumor shrinkage was significantly higher in all treatment groups compared with the vehicle controls (P-values for all three comparisons versus vehicle, P <0.0001) but was similar among the non–vehicle-treated mouse groups (all P-values for comparisons among the treated groups [single or combo], P > 0.1).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "cobimetinib",
+    "subject_id": "CHEBI:90851",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90851",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
   "tissue": "plexiform neurofibroma",
   "genotype": "DhhCre;Nf1fl/fl",
   "assay": "volumetric MRI",
-  "notes": "Cobimetinib (GDC-0973) at 5 mg/kg q.d. p.o. on a 5-d-on, 2-d-off schedule for 60 days."
+  "notes": "Cobimetinib (GDC-0973) at 5 mg/kg q.d. p.o. on a 5-d-on, 2-d-off schedule for 60 days. | Grounded by Otto (2026-12-23): CHEBI:90851 (cobimetinib) BENEFICIAL_IN_MODELS_OF MONDO:0003304 (plexiform neurofibroma) — preclinical GEMM efficacy (ECO:0000179, strength 3); context entity NCBIGene:4763 (NF1). Context: NCBITaxon:10090 (Mus musculus), MGI:2176057 (Nf1<tm1Par>), OBI:0002985 (MRI assay); tissue_id left null (tumor identity in MONDO). RTX-KG2c: 0 edges for CHEBI:90851 -> MONDO:0003304. Sources (2026-12-23): SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2), EBI OLS4 (MONDO/CL/UBERON/OBI/ECO), NCBI Taxonomy, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0002985"
 }

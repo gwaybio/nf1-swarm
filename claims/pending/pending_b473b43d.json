@@ -15,19 +15,54 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "source_quote": "Single-agent treatment with MEK inhibitor, and each of the two doses of SHP2 inhibitor, significantly reduced tumor volume as assessed by random-effects analysis (P < 0.0001).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "RMC-4550",
+    "subject_id": "UNII:2Q6NVG4EXB",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:2Q6NVG4EXB",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
   "tissue": "plexiform neurofibroma",
   "genotype": "DhhCre;Nf1fl/fl",
   "assay": "volumetric MRI",
-  "notes": "Tumors shrank in 18/21 RMC-4550-treated mice (P < 0.0001 vs vehicle) without >10% body weight change."
+  "notes": "Tumors shrank in 18/21 RMC-4550-treated mice (P < 0.0001 vs vehicle) without >10% body weight change. | Grounded by Otto (2026-12-23): UNII:2Q6NVG4EXB (RMC-4550) BENEFICIAL_IN_MODELS_OF MONDO:0003304 (plexiform neurofibroma) — preclinical GEMM efficacy (ECO:0000179, strength 3); context entities NCBIGene:5781 (PTPN11/SHP2), NCBIGene:4763 (NF1). Context: NCBITaxon:10090 (Mus musculus), MGI:2176057 (Nf1<tm1Par> floxed allele; DhhCre driver kept in genotype text), OBI:0002985 (MRI assay); tissue_id left null (tumor identity in MONDO). RTX-KG2c: 0 edges for UNII:2Q6NVG4EXB -> MONDO:0003304. Sources (2026-12-23): SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2), EBI OLS4 (MONDO/CL/UBERON/OBI/ECO), NCBI Taxonomy, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "genotype_id": "MGI:2176057",
+  "assay_id": "OBI:0002985"
 }

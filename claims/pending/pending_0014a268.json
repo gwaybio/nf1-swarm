@@ -17,12 +17,33 @@
   "source_quote": "A positive correlation (r = 0.5716) was observed between CD163− tumor macrophages as a percentage of live cells in tumors and tumor volume; CD163+ macrophages were anticorrelated with tumor volume, but only as a percentage of CD45+ cells, suggesting modulation of resident macrophage production.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:9332",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
@@ -30,5 +51,8 @@
   "tissue": "plexiform neurofibroma",
   "genotype": "DhhCre;Nf1fl/fl",
   "assay": "flow cytometry and volumetric MRI",
-  "notes": "CD45+ immune cell percentage also correlated with tumor volume in untreated (r = 0.5479), inhibitor-treated (r = 0.827), and post-withdrawal (r = 0.804) mice; top PC1 loadings were myeloid cells, CD163-;MHCII+ macrophages (r = 0.5716, P = 0.0003), and monocytes."
+  "notes": "CD45+ immune cell percentage also correlated with tumor volume in untreated (r = 0.5479), inhibitor-treated (r = 0.827), and post-withdrawal (r = 0.804) mice; top PC1 loadings were myeloid cells, CD163-;MHCII+ macrophages (r = 0.5716, P = 0.0003), and monocytes. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — statistical correlation between CD163-negative macrophage abundance and MRI tumor volume). Entities (HAS_OBJECT): MONDO:0003304 (plexiform neurofibroma), NCBIGene:9332 (CD163), NCBIGene:4763 (NF1). Context: NCBITaxon:10090, CL:0000235 (macrophage; CD163-negative subset in cell_type text), MGI:2176057; tissue_id and compound assay_id left null. Sources (2026-12-23): SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2), EBI OLS4 (MONDO/CL/UBERON/OBI/ECO), NCBI Taxonomy, Alliance of Genome Resources (MGI:2176057), RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000235",
+  "genotype_id": "MGI:2176057"
 }
