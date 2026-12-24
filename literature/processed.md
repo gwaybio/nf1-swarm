@@ -1673,3 +1673,4 @@
 | Behera KK et al. (2013) Indian J Endocrinol Metab | 23776920 | 4 | 2026-12-24 | 9e97dfb6, 20697b9b, 75646a1f, 1c1ba4a8 |
 | Favere et al. (2015) | 26421674 | 4 | 2026-12-24 | pending_e026214a, pending_fc2d2055, pending_e5bfe9f0, pending_a63af691 |
 | D'Archangel et al. (2022) J Pediatr Neuropsychol | 40874180 | 6 | 2026-12-24 | b143a54c, 17f90901, 7db47608, 41520bb6, 9bd09597, 5f35123d |
+| Robinson et al. (2019) eLife | 31545171 | 16 | 2026-12-24 | ab6c2dc8, 8b17d7e4, dc3c7a8f, 443910c4, d1544559, b8dde4e3, a3255f17, 562ffb15, 42cc6059, e507ea76, 6164514f, d6afc288, 6f6ef6a8, 37aa310e, 9a3b2244, fde954dd |
