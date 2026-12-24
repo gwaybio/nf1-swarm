@@ -8,7 +8,18 @@
   "source_date": "2017-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +30,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "00407621",
   "claim_text": "In multivariate analysis of 140 completely resected MPNST patients, Ki67 immunohistochemical staining was an independent prognostic factor for tumor-free survival (p < 0.05).",
   "claim_type": "clinical_outcome",
@@ -32,5 +49,6 @@
   "source_quote": "3- and 5-year tumor-free survival rates for 140 completely resected patients were 40.0% and 34.0%, respectively. Multivariate analysis showed that AJCC stage, S-100 and Ki67 staining were independent factors of tumor-free survival (p < 0.05 for all).",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "immunohistochemistry",
-  "notes": "Table 5 multivariate Cox model (Ki67 >= 20% vs < 20%): TFS HR 3.818 (95% CI 1.722-8.464, p = 0.001); OS HR 1.885 (95% CI 0.826-4.304, p = 0.132, not significant). Note Discussion erroneously refers to this p = 0.001 Ki67 >= 20% risk as mortality rather than TFS."
+  "assay_id": "OBI:0001986",
+  "notes": "Table 5 multivariate Cox model (Ki67 >= 20% vs < 20%): TFS HR 3.818 (95% CI 1.722-8.464, p = 0.001); OS HR 1.885 (95% CI 0.826-4.304, p = 0.132, not significant). Note Discussion erroneously refers to this p = 0.001 Ki67 >= 20% risk as mortality rather than TFS. [Otto 2026-12-23] Claim-only (clinical prognostic biomarker TFS outcome). Grounded via SRI Name Resolver/Node Normalizer & EBI OLS4 (2026-12-23): MPNST=MONDO:0017827, Ki67=UniProtKB:P46013 (normalizes to NCBIGene:4288), organism=NCBITaxon:9606, assay=OBI:0001986 (tissue_id omitted: tumor identity in MONDO)."
 }
