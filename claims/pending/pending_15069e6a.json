@@ -9,7 +9,18 @@
   "source_date": "2013-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004947",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,6 +33,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Case 2 (NF1 recurrent vertebral AVF), subclavian angiography disclosed a complex AVF fed by numerous collateral flows from muscular branches of the thyrocervical and costocervical trunks converging on the same varix, making total obliteration impossible.",
@@ -32,5 +48,7 @@
   "tissue": "vertebral artery",
   "assay": "diagnostic angiography",
   "source_quote": "Right Sub angiogram disclosed a complex AVF, with numerous collateral flows contributing to the same varix. Those flows arose from muscular branches of thyrocervical and costocervical trunk (Figure 3H). Treatment was complicated and total obliteration was impossible.",
-  "notes": "Case 2 '2ND EMBOLIZATION' section. DISCREPANCY FLAGGED: body text reads 'Right Sub angiogram' whereas Figure 3H caption reads 'H, left SUB angiogram showed multiple collateral from cervical arteries contributing to the fistulae de novo and venous pouch (arrows)' (right vs left laterality conflict). claim_text therefore states 'subclavian angiography' without asserting side. Three short contiguous sentences quoted verbatim."
+  "notes": "Case 2 '2ND EMBOLIZATION' section. DISCREPANCY FLAGGED: body text reads 'Right Sub angiogram' whereas Figure 3H caption reads 'H, left SUB angiogram showed multiple collateral from cervical arteries contributing to the fistulae de novo and venous pouch (arrows)' (right vs left laterality conflict). claim_text therefore states 'subclavian angiography' without asserting side. Three short contiguous sentences quoted verbatim. | Grounding (otto, 2026-12-24): claim-only (semantic_triple: null, DESIGN.md A7) — complex angiographic collateral anatomy and procedural infeasibility outcome (total obliteration impossible); no Biolink predicate in edge_constraints.yaml captures collateral feeder networks or resectability/obliteration feasibility. Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0004947 (Arteriovenous fistula; retained over MONDO:0020296 congenital arteriovenous fistula). Collateral vessels UBERON:8600062 (thyrocervical trunk) and UBERON:0004688 (costo-cervical trunk) noted here rather than in related_nodes (HAS_OBJECT excludes AnatomicalEntity); no generic HPO term for venous varix. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001535 (vertebral artery), assay_id omitted (no OBI term for angiography), ECO:0000180. RTX-KG2 (kg2cploverdb.transltr.io, 2026-12-24): 0 edges for MONDO:0018975|HP:0004947 or MONDO:0018975|MONDO:0020296. Sources: scripts/batch_ground_lookup.py (SRI Name Resolver only_taxa=NCBITaxon:9606 & SRI Node Normalizer, 2026-12-24); EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001535"
 }

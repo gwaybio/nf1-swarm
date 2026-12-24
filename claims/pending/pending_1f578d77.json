@@ -9,7 +9,18 @@
   "source_date": "2013-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004947",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,6 +33,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Case 2 (46-year-old woman with NF1), angiography performed four days after closure of the primary C5 vertebral AVF disclosed a new de novo fistula distal to the previous site between the right vertebral artery and the paravertebral venous plexus at the C2 level.",
@@ -32,5 +48,7 @@
   "tissue": "vertebral artery",
   "assay": "diagnostic angiography",
   "source_quote": "Angiography disclosed that a new fistula, distal to the previous one, was formed between right VA and the paravertebral venous plexus at the C2 level (Figure 3G).",
-  "notes": "Case 2 '2ND EMBOLIZATION' section; timing anchored by opening sentence 'Four days after fistula closure...'. Abstract characterizes these as 'new fistulae were formed following the primary fistula closure' and 'fistulae formation de novo'. Figure 3G caption confirms left VA angiogram demonstrated the new fistula distal to the previous one."
+  "notes": "Case 2 '2ND EMBOLIZATION' section; timing anchored by opening sentence 'Four days after fistula closure...'. Abstract characterizes these as 'new fistulae were formed following the primary fistula closure' and 'fistulae formation de novo'. Figure 3G caption confirms left VA angiogram demonstrated the new fistula distal to the previous one. | Grounding (otto, 2026-12-24): claim-only (semantic_triple: null, DESIGN.md A7) — post-procedural de novo fistula formation 4 days after primary C5 AVF closure (right VA to C2 paravertebral venous plexus); no Biolink predicate in edge_constraints.yaml models temporal post-intervention lesion formation. Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0004947 (Arteriovenous fistula; retained over MONDO:0020296 congenital arteriovenous fistula, noting this fistula formed de novo post-closure). Secondary venous structure UBERON:0039259 (vertebral venous plexus; closest UBERON parent for paravertebral venous plexus) noted here rather than in related_nodes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001535 (vertebral artery), assay_id omitted (no OBI term for angiography), ECO:0000180. RTX-KG2 (kg2cploverdb.transltr.io, 2026-12-24): 0 edges for MONDO:0018975|HP:0004947 or MONDO:0018975|MONDO:0020296. Sources: scripts/batch_ground_lookup.py (SRI Name Resolver only_taxa=NCBITaxon:9606 & SRI Node Normalizer, 2026-12-24); EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001535"
 }

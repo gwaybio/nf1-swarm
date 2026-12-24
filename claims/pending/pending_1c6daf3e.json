@@ -9,7 +9,18 @@
   "source_date": "2013-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004947",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,6 +33,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "claim_text": "The authors hypothesize that occlusion of a primary NF1-associated vertebral AVF may redistribute flow and alter parent-artery hemodynamics, opening congenital fistulae and collaterals, and that combined microvascular, anatomic, and hemodynamic changes may cause mural weakening, leakage, perforation, and rupture into an adjacent vein producing de novo fistulae and a large varix.",
@@ -31,5 +47,7 @@
   "knowledge_level": "prediction",
   "tissue": "vertebral artery",
   "source_quote": "The occlusion of the previous fistula probably resulted in flow redistribution, and abnormal flow in parent artery. This allowed for the development of collaterals and made the congenital fistulae open. Microvascular and anatomic in combination with hemodynamic changes could lead to mural weakening, leakage, perforation, and ultimately rupture into adjacent vein, resulting in the formation of new fistulae *de novo* and huge varix after shunt*.*",
-  "notes": "Discussion paragraph 3: untested mechanistic hypothesis proposed by the authors from Case 2 (hence ECO:0000034, strength 1, knowledge_level 'prediction'). Three contiguous sentences quoted verbatim; trailing '*.*' is a PDF-to-markdown artifact."
+  "notes": "Discussion paragraph 3: untested mechanistic hypothesis proposed by the authors from Case 2 (hence ECO:0000034, strength 1, knowledge_level 'prediction'). Three contiguous sentences quoted verbatim; trailing '*.*' is a PDF-to-markdown artifact. | Grounding (otto, 2026-12-24): claim-only (semantic_triple: null, DESIGN.md A7) — untested multi-step mechanistic hypothesis (ECO:0000034, knowledge_level prediction, evidence_strength 1) proposing flow redistribution, collateral opening, mural weakening, and rupture producing de novo fistulae and a large varix; no single Biolink predicate fits this speculative cascade. Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0004947 (Arteriovenous fistula; retained over MONDO:0020296 congenital arteriovenous fistula). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001535 (vertebral artery), ECO:0000034. RTX-KG2 (kg2cploverdb.transltr.io, 2026-12-24): 0 edges for MONDO:0018975|HP:0004947 or MONDO:0018975|MONDO:0020296. Sources: scripts/batch_ground_lookup.py (SRI Name Resolver only_taxa=NCBITaxon:9606 & SRI Node Normalizer, 2026-12-24); EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001535"
 }

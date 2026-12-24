@@ -9,7 +9,18 @@
   "source_date": "2013-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004947",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,6 +33,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Case 1 (24-year-old woman with NF1 and a C2-3 vertebral AVF), the fistula was fed by proximal antegrade flow in the right vertebral artery and distal retrograde flow from the left vertebral artery converging into the same varix.",
@@ -32,5 +48,7 @@
   "tissue": "vertebral artery",
   "assay": "diagnostic angiography",
   "source_quote": "The fistula was fed by proximal antegrade in right VA and distal retrograde flow in left VA. The flow joined together into the same varix.",
-  "notes": "Case 1 angiographic anatomy following 'Diagnostic angiography defined the vascular anatomy as a vertebral AVF at C2-3 level (Figure 2A, B).' Abstract identifies both patients as 'two female NF-1 patients with a diagnosis of cervical vertebral AVF'."
+  "notes": "Case 1 angiographic anatomy following 'Diagnostic angiography defined the vascular anatomy as a vertebral AVF at C2-3 level (Figure 2A, B).' Abstract identifies both patients as 'two female NF-1 patients with a diagnosis of cervical vertebral AVF'. | Grounding (otto, 2026-12-24): claim-only (semantic_triple: null, DESIGN.md A7) — patient-specific angiographic angioarchitecture (dual proximal antegrade right VA and distal retrograde left VA feeders converging into a single varix); no Biolink predicate in edge_constraints.yaml models vascular feeder anatomy. Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0004947 (Arteriovenous fistula; retained over MONDO:0020296 congenital arteriovenous fistula). No generic HPO/MONDO term exists for vertebral venous varix (only organ-specific terms such as HP:0030169 Gastric varix). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001535 (vertebral artery), assay_id omitted (no OBI term for angiography), ECO:0000180. RTX-KG2 (kg2cploverdb.transltr.io, 2026-12-24): 0 edges for MONDO:0018975|HP:0004947 or MONDO:0018975|MONDO:0020296. Sources: scripts/batch_ground_lookup.py (SRI Name Resolver only_taxa=NCBITaxon:9606 & SRI Node Normalizer, 2026-12-24); EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001535"
 }
