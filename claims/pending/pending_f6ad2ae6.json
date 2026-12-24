@@ -8,11 +8,28 @@
   "source_date": "2026-02-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,10 +37,15 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -37,7 +59,13 @@
   "assay_id": null,
   "variant": {
     "text": "c.3113+5G>T",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31230387G>T",
+    "mane_c_hgvs": "NM_001042492.3:c.3113+5G>T",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
   "pending_id": "f6ad2ae6",
   "claim_text": "The heterozygous paternally inherited NF1 splice-donor variant c.3113+5G>T (NM_001042492.3) is classified as likely pathogenic (ACMG PM2+PM3+PP1+PP3) and is associated with familial neurofibromatosis type 1 in a pediatric patient.",
@@ -46,5 +74,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "WES identified two independent pathogenic variants: a paternally inherited NF1 c.3113 + 5G > T (NM_001042492.3) splice-donor variant and a de novo STK11 c.182del (NM_000455.5; p.Gly61Alafs3) frameshift variant. The NF1 variant disrupts the same nucleotide position as a known pathogenic G > A substitution causing exon 18 skipping, and is classified as likely pathogenic (PM2 + PM3+PP1 + PP3) [21].",
-  "notes": "Full text read from PMC13059480 (BMC Pediatr 2026 Feb 28; PMID:41761151; DOI:10.1186/s12887-026-06662-4). PubMed XML erratum check (2026-12-23): 0 CommentsCorrections, no ErratumIn. Single pediatric case report (n=1, 8-year-old boy with affected father; strength 2). Discussion: Genetic and clinical synergy."
+  "notes": "Full text read from PMC13059480 (BMC Pediatr 2026 Feb 28; PMID:41761151; DOI:10.1186/s12887-026-06662-4). PubMed XML erratum check (2026-12-23): 0 CommentsCorrections, no ErratumIn. Single pediatric case report (n=1, 8-year-old boy with affected father; strength 2). Discussion: Genetic and clinical synergy. Grounding (2026-12-23, Otto): SRI Name Resolver + Node Normalizer (nf1_core_cache) -> NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1); NCBITaxon:9606 (Homo sapiens); VariantValidator 4.0.1.dev7+gbdab9c72f -> NC_000017.11:g.31230387G>T / NM_001042492.3:c.3113+5G>T. RTX-KG2 edge check (NCBIGene:4763|MONDO:0018975): 0 direct matches in local RTX-KG2 lookup."
 }
