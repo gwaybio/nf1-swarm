@@ -1402,3 +1402,4 @@
 | Brockman QR, Scherer A, McGivney GR et al. (2022) — JCI Insight | 36066973 | 14 | 2026-12-23 | 77a20bcc, a3f95654, 30f0333f, 6235626c, 26863eb9, b2cfef5c, 8307bda0, dce666bd, 76573282, e956c59c, ca9df170, b1fcb594, 1ee6fd8a, 611bfc08 |
 | Yang X, Desai K, Agrawal N et al. (2021) Curr Med Res Opin | 34218725 | 7 | 2026-12-23 | a12729ff, 4a7dcc0c, 80921b40, 2e9f4ef8, 6ad77655, 716d01f6, 7d5331be |
 | Magallón-Lorenz M, Terribas E, Ortega-Bertran S et al. (2023) iScience | 36818284 | 14 | 2026-12-23 | 6551daa9, a1431a94, 7f6e027d, fb411814, 7d394792, f698d7fd, fa10b345, 6c7b9e0d, 62261ddd, 16182cb7, 674c46ca, fe019e21, cdf0c136, 294bd7df |
+| Hou Y, Zong X, Wu X et al. (2025) Pediatrics | 39848286 | 16 | 2026-12-23 | dabbf61b, 6c424eef, cb7a38ea, 35365122, 91a9efad, 23aec161, 69fb8f42, 041b6bc6, 7b6906e9, fce7d9b9, 1e42a766, 89c7e726, 89a21abb, a365c6c8, 1c367442, 98f707c2 |
