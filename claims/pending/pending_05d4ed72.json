@@ -8,7 +8,23 @@
   "source_date": "2024-01-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0031219",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001442",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "semantic_triple": null,
@@ -18,6 +34,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +53,8 @@
   "organism": "human",
   "tissue": "blood",
   "assay": "targeted NGS panel",
-  "notes": "Methods (Patients): \"After the identification of a mosaic NF1 in a patient with CMMRD, we questioned the frequency of NF1 mosaicism in a series of 22 French patients diagnosed with CMMRD and for whom blood samples were available for DNA analysis\" (PREDCAP database, IRB00003888). Methods (Nucleic acid extractions and next-generation sequencing): targeted TruSeq Custom Amplicon NGS panel covering entire NF1-coding exons, 25 bp intron boundaries, and 5'/3' UTRs; \"mean sequencing depth per sample: 1500X\"; \"The VAF threshold used for the analysis was set at 3% to detect low mosaic variations.\" Note ascertainment: Discussion reports \"3 out of 23 (13%) patients\" when combining index patient 1 with this retrospective 22-patient cohort; 2/22 (9.1%) excludes the index case. Percentage 9.1% is computed from 2/22. Saliva/skin DNA testing and NF1 phenotype prevalence across the remaining 20 CMMRD patients are not reported."
+  "notes": "Methods (Patients): \"After the identification of a mosaic NF1 in a patient with CMMRD, we questioned the frequency of NF1 mosaicism in a series of 22 French patients diagnosed with CMMRD and for whom blood samples were available for DNA analysis\" (PREDCAP database, IRB00003888). Methods (Nucleic acid extractions and next-generation sequencing): targeted TruSeq Custom Amplicon NGS panel covering entire NF1-coding exons, 25 bp intron boundaries, and 5'/3' UTRs; \"mean sequencing depth per sample: 1500X\"; \"The VAF threshold used for the analysis was set at 3% to detect low mosaic variations.\" Note ascertainment: Discussion reports \"3 out of 23 (13%) patients\" when combining index patient 1 with this retrospective 22-patient cohort; 2/22 (9.1%) excludes the index case. Percentage 9.1% is computed from 2/22. Saliva/skin DNA testing and NF1 phenotype prevalence across the remaining 20 CMMRD patients are not reported.\n[Otto 2026-12-24] Claim-only (semantic_triple: null per DESIGN.md A7 — cohort frequency observation: 2/22 (9.1%) CMMRD patients carried blood mosaic NF1 variants; no Biolink predicate captures cohort prevalence). Entities (HAS_OBJECT): Gene:NCBIGene:4763 (NF1), Disease:MONDO:0031219 (mismatch repair cancer syndrome / CMMRD), Phenotype:HP:0001442 (Typified by somatic mosaicism). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), assay_id=OBI:0002767 (amplicon sequencing assay; Methods specifies TruSeq Custom Amplicon NGS panel). ECO:0000180 verified (clinical study evidence); strength 2 OK (retrospective cohort, n=22). RTX-KG2c: NCBIGene:4763 -> MONDO:0031219 = 1 edge (biolink:gene_associated_with_condition; 2 sources: infores:diseases, infores:rtx-kg2; sample PMIDs: PMID:31658756, PMID:31099061, PMID:25400351, PMID:32016553, PMID:31815888, PMID:33668200, PMID:33785023, PMID:32972053, PMID:34301788, PMID:25018888); NCBIGene:4763 -> HP:0001442 = 0 edges. Sources (accessed 2026-12-24): SRI Name Resolver v1.7.0 (taxon-filtered NCBITaxon:9606); SRI Node Normalizer v2.5.1 (TRAPI 1.5.0); local bmt v1.5.0 (Biolink v4.4.4); edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1; EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, OBI 2026-11-03, CL 2026-11-13, UBERON loaded 2026-12-18, ECO loaded 2026-12-18); VariantValidator 4.0.1.dev7+gbdab9c72f; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, raw knowledge_graph key).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000178",
+  "assay_id": "OBI:0002767"
 }
