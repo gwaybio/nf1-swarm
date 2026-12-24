@@ -184,6 +184,12 @@ ARCHIE_SCHEMA = {
     "required": ["status", "supported_ids", "contradicted_ids", "blocked_ids", "summary"],
 }
 
+_gate_spec = importlib.util.spec_from_file_location("review_gate", REPO / "scripts/check_review_batch.py")
+if _gate_spec is None or _gate_spec.loader is None:
+    raise ImportError("Cannot load review gate")
+gate = importlib.util.module_from_spec(_gate_spec)
+_gate_spec.loader.exec_module(gate)
+
 REY_SCHEMA = {
     "type": "object",
     "properties": {
@@ -191,9 +197,18 @@ REY_SCHEMA = {
         "commit_sha": {"type": "string"},
         "accepted_ids": {"type": "array", "items": {"type": "string"}},
         "rejected_ids": {"type": "array", "items": {"type": "string"}},
+        "dispositions": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False,
+            "properties": {
+                "id": {"type": "string"},
+                "decision": {"type": "string", "enum": ["accept", "reject", "hold"]},
+                "reason": {"type": "string"},
+            },
+            "required": ["id", "decision", "reason"],
+        }},
         "summary": {"type": "string"},
     },
-    "required": ["status", "commit_sha", "accepted_ids", "rejected_ids", "summary"],
+    "required": ["status", "commit_sha", "accepted_ids", "rejected_ids", "summary", "dispositions"],
 }
 
 
@@ -264,11 +279,15 @@ Do NOT run `gh issue comment` (the workflow posts `[Dirk] STATUS:` automatically
         result["cited_primary_pmids"] = dirk_out.get("cited_primary_pmids", [])
         post_issue_comment(issue_num, "Dirk", dirk_out.get("summary", ""))
 
+        # Unsettled until a stage proves otherwise, so every early exit reports the IDs to retry.
+        primary_ids = dirk_out.get("primary_pending_ids", [])
+        if primary_ids:
+            result["held_claim_ids"] = list(primary_ids)
+
         if dirk_out["status"] != "ok":
             result["final_status"] = f"dirk_{dirk_out['status']}"
             return result
 
-        primary_ids = dirk_out.get("primary_pending_ids", [])
         if not primary_ids:
             result["final_status"] = "completed_catalogue_or_secondary_only"
             return result
@@ -331,20 +350,17 @@ Partition EVERY claim ID above cleanly into `supported_ids`, `contradicted_ids`,
                 model=ARCHIE_MODEL,
             )
             result["stages"]["archie"] = archie_out
+            supported_ids = archie_out["supported_ids"]
+            contradicted_ids = archie_out["contradicted_ids"]
+            blocked_ids = archie_out["blocked_ids"]
+            gate.check_partition(primary_ids, supported_ids, contradicted_ids, blocked_ids)
+            status = "contradicted" if contradicted_ids else "blocked" if blocked_ids else "supported"
+            if archie_out["status"] != status:
+                raise ValueError("Archie status conflicts with partition")
             post_issue_comment(issue_num, "Archie", archie_out.get("summary", ""))
-
-            valid_set = set(primary_ids)
-            supported_ids = [cid for cid in archie_out.get("supported_ids", []) if cid in valid_set]
-            contradicted_ids = [cid for cid in archie_out.get("contradicted_ids", []) if cid in valid_set]
-            blocked_ids = [cid for cid in archie_out.get("blocked_ids", []) if cid in valid_set]
-            if archie_out["status"] == "supported" and not supported_ids and not contradicted_ids and not blocked_ids:
-                supported_ids = list(primary_ids)
 
             supported_set = set(supported_ids)
             archie_held_ids = [cid for cid in primary_ids if cid not in supported_set]
-            if archie_held_ids:
-                result["held_claim_ids"] = archie_held_ids
-
             if not supported_ids:
                 result["final_status"] = f"archie_{archie_out['status']}_held_for_pi"
                 return result
@@ -380,6 +396,7 @@ Steps:
 3. In ONE chained command inside `{rey_wt}` (do NOT run `pytest`), validate ONLY your curated claim files (`claim_validator.py <your_curated_files...>`), run `check_cited_pmids.py` and `check_claim_folders.py`, commit (`curation(rey): curate {len(rey_target_ids)} claims from PMID {pmid} (issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`), and push/remove via:
    `uv run python {QUEUE_CLI} push-worktree --worktree {rey_wt} --remove`
 
+Return one disposition per original pending ID (id, decision, reason), including when status is blocked or skipped; use hold for any ID you did not settle. Use final IDs in accepted_ids/rejected_ids. Any hold requires blocked status; ok requires a curation commit and all IDs settled.
 Do NOT run `gh issue comment` (the workflow posts `[Rey] STATUS:` automatically from your `summary`), do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close issue #{issue_num}. Return the exact JSON via `finish`."""
 
         rey_out = await agent(
@@ -389,6 +406,14 @@ Do NOT run `gh issue comment` (the workflow posts `[Rey] STATUS:` automatically 
             workspace="inherit",
             model=REY_MODEL,
         )
+        rey_unsettled, problem = gate.review_rey(rey_target_ids, rey_out)
+        unsettled = {*archie_held_ids, *rey_unsettled}
+        result["held_claim_ids"] = [cid for cid in primary_ids if cid in unsettled]
+        if not unsettled:
+            del result["held_claim_ids"]
+        if problem:
+            result["unverified_rey_response"] = rey_out
+            raise ValueError(f"Rey response failed review gate: {problem}")
         result["stages"]["rey"] = rey_out
         post_issue_comment(issue_num, "Rey", rey_out.get("summary", ""))
         if rey_out["status"] == "ok":
@@ -591,3 +616,5 @@ if LOG_RUN and not DRY_RUN:
         Path(rec_path).unlink(missing_ok=True)
 
 print(json.dumps(summary, indent=2))
+if summary["held_or_blocked"] and not DRY_RUN:
+    raise RuntimeError("Incomplete review: inspect held_or_blocked before retrying individual IDs")

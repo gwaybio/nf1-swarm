@@ -57,7 +57,7 @@ driver.close()
 ## Curation history, `literature_history`, and correcting accepted claims
 
 - A `human` `verified` or `accepted` event sets `agent_type` to `manual_validation_of_automated_agent`.
-- Confirm any `reinforced_by`/`contradicted_by` `literature_history` entry Dirk added (PMID + paper date only). An accepted claim contradicted by a later paper stays `accepted` with `literature_history` recording the contradiction.
+- Require a source-backed explicit replication or challenge after extraction, never a matching edge alone. Confirm any `reinforced_by`/`contradicted_by` `literature_history` entry Dirk added (PMID + paper date only). An accepted claim contradicted by a later paper stays `accepted` with `literature_history` recording the contradiction.
 - **Correcting an accepted claim in place** (e.g., published erratum): fix `claim_text`, do **not** add the erratum to `supporting_dois`, append a dated `CORRECTION` note to `notes` (what changed, `PMID:...`, verifier), never edit Neo4j by hand, and commit `fix(C####): <what changed> per <source>`.
 
 ## Batch curation commit message format

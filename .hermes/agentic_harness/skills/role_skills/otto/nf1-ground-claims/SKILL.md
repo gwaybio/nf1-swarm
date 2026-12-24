@@ -38,6 +38,10 @@ Your role skill. Load before grounding claims. Extraction is Dirk's job; judging
    - Edit only assigned claim IDs. For accepted claims with hand-formatted arrays, use targeted text edits rather than `json.dumps` reflow, and check `git diff`.
    - Run `claim_validator.py` and `scripts/check_claim_folders.py` (0 failures), commit in your worktree, push with explicit refspec, post `[Otto] STATUS:` on the issue (zero `@` handles) listing per-claim triples/null reasons + commit SHA + validator output, and notify Graude.
 
+## Source fidelity
+
+Check required Phenotype and Disease labels by claim type. Never substitute a drug class for a compound or choose among ambiguous forms by name alone. Flag unresolved identity. Preserve analytical method text even without an OBI mapping. For a reported registration check that the result actually uses that study, not another trial in discussion. Use `ClinicalTrial` and `CLINICALTRIALS:NCT…` in `related_nodes` only when the registration is supported; keep unresolved roles explicit in notes. Do not infer cohort identity from an ID. If matching evidence yields nothing, inspect all same-publication siblings, including quotes and claim-only records; distinguish incomplete lookup from absence.
+
 ## Pitfalls
 
 - **Proposing new Biolink predicates:** Verify with `from bmt import Toolkit; t = Toolkit(); t.get_element(name)` and check permissible qualifier values before recommending a spec PR (spec files are PR-only).
