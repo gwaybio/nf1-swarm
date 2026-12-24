@@ -14,18 +14,45 @@
   "source_date": "2024-11-16",
   "source_quote": "The diagnosis was also confirmed by genetic testing indicating a mutation in NF-1 gene.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC11615887 (Int J Surg Case Rep 2024 Dec; epub 2024-11-16; PMID:39561572; DOI:10.1016/j.ijscr.2024.110599; 0 tables, 8 figures; SCARE-reported case report). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn. Single-patient case report (n = 1; strength 2); authors note in Discussion that \"The depth of this rare case report is rather superficial, and it may not significantly contribute to the existing literature.\" Case report para 1. Specific NF1 variant, exon, zygosity, test method, and reference sequence are not reported in the paper.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002947",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC11615887 (Int J Surg Case Rep 2024 Dec; epub 2024-11-16; PMID:39561572; DOI:10.1016/j.ijscr.2024.110599; 0 tables, 8 figures; SCARE-reported case report). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn. Single-patient case report (n = 1; strength 2); authors note in Discussion that \"The depth of this rare case report is rather superficial, and it may not significantly contribute to the existing literature.\" Case report para 1. Specific NF1 variant, exon, zygosity, test method, and reference sequence are not reported in the paper. | Grounding (Otto, 2026-12-24): Triple NCBIGene:4763 (NF1, Gene) -[GENE_ASSOCIATED_WITH_CONDITION / biolink:gene_associated_with_condition]-> MONDO:0018975 (neurofibromatosis type 1, Disease). Gene-level CURIE used (not Mutation/CAUSES) because the specific NF1 variant is unspecified; variant remains null. Additional HAS_OBJECT node: HP:0002947 (Cervical kyphosis, Phenotype; satisfies genetic_association required Phenotype label). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (unspecified 'genetic testing'; method not reported so OBI:0000626 not assigned); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 kg2c-2.10.1: NCBIGene:4763 -> MONDO:0018975 returned 0 direct edges under MONDO:0018975; under OMIM:162200 (mapped to DOID:0111253 in kg2c-2.10.1), 3 biolink:gene_associated_with_condition edges exist (primary sources: infores:diseases [20 PMIDs, e.g. PMID:34050829, PMID:17492495, PMID:21216928], infores:disgenet [1 PMID:17160901], infores:ncit [0 PMIDs]) plus 10 other edges. Canonical MONDO:0018975 retained (Babel 2026jul22 does not equate MONDO:0018975 and OMIM:162200). Sources: SRI Name Resolver & SRI Node Normalizer v2.5.1 (Babel 2026jul22, accessed 2026-12-24); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON loaded 2026-12-18, OBI 2026-11-03, ECO loaded 2026-12-18); nf1_core_cache (NCBITaxon:9606, NCBIGene:4763, MONDO:0018975, HP:0000957); RTX-KG2 kg2c-2.10.1 (Plover build 2024-10-24, https://kg2cploverdb.transltr.io/query queried directly on 2026-12-24 using knowledge_graph key; literature/rtx_kg2.py currently reads hyphenated knowledge-graph).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -37,5 +64,6 @@
   "genotype": null,
   "construct": null,
   "assay": "genetic testing",
-  "variant": null
+  "variant": null,
+  "organism_id": "NCBITaxon:9606"
 }
