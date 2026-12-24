@@ -7,7 +7,28 @@
   "source_year": 2012,
   "source_date": "2012-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,5 +56,7 @@
   "tissue": "skin",
   "assay": "clinical examination",
   "source_quote": "The mother, who was 50 years old, had several soft tissue cutaneous nodules on the body (neurofibroma), including the head and neck, and multiple hyperpigmented macules (Café-au-lait pigmentation) [Figure 1]. She did not have any systemic problems in the organs of her body or any oral manifestation.",
-  "notes": "Full text PMC3491339, Case 1 (mother, n=1). Note terminology inconsistency in the paper: Figure 1 caption states 'Pelexiform neurofibroma [sic] and café-au-lait spots in the mother', whereas Case 1 describes cutaneous nodules and Discussion describes her lesions as 'comparable to the localized neurofibroma' ('Several soft tissue lesions, comparable to the localized neurofibroma, could be seen all over the mother's body. Her offsprings also had these lesions, but to a lesser extent.')."
+  "notes": "Full text PMC3491339, Case 1 (mother, n=1). Note terminology inconsistency in the paper: Figure 1 caption states 'Pelexiform neurofibroma [sic] and café-au-lait spots in the mother', whereas Case 1 describes cutaneous nodules and Discussion describes her lesions as 'comparable to the localized neurofibroma' ('Several soft tissue lesions, comparable to the localized neurofibroma, could be seen all over the mother's body. Her offsprings also had these lesions, but to a lesser extent.'). Grounding (Otto, 2026-12-24): claim-only (semantic_triple: null; multi-phenotype n=1 case observation with pertinent negatives and paper terminology inconsistency [cutaneous/localized vs Figure 1 'Pelexiform']). No distinct HPO/MONDO term for cutaneous/dermal neurofibroma; mapped to neurofibroma MONDO:0016755 / HP:0001067 (HP:0001067 normalizes to MONDO:0016755). HP:0000957 (Cafe-au-lait spot; paper says 'multiple' without stating >=6 for Case 1, so parent term used rather than HP:0007565). Context: NCBITaxon:9606 (Homo sapiens), UBERON:0002097 (skin of body); assay_id left null (no exact OBI match for 'clinical examination'). SRI Name Resolver + Node Normalizer (2026-12-24); OLS4 versions: MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09. RTX-KG2 (kg2cploverdb.transltr.io/query, HTTP 200, message.knowledge_graph, 2026-12-24): 5 ontology edges for MONDO:0018975|MONDO:0016755 and MONDO:0018975|HP:0001067 (biolink:exact_match x2, biolink:close_match x2, biolink:subclass_of x1; n_sources=2 each from infores:efo/infores:mondo + infores:rtx-kg2; 0 PMIDs); 0 edges for MONDO:0018975|HP:0000957. Note: literature/rtx_kg2.py returned 0 due to reading 'knowledge-graph' instead of 'knowledge_graph'.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002097"
 }

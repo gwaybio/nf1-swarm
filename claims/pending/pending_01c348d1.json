@@ -7,7 +7,28 @@
   "source_year": 2012,
   "source_date": "2012-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001250",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001896",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010953",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,5 +56,8 @@
   "tissue": "brain",
   "assay": "CT scan",
   "source_quote": "The third offspring had a history of seizure in his childhood and had an arteriovenus shunt due to operation on his brain. There was no mass or tumor in his CT scan report, but diagnosis was intraventricular obstructive hydrocephaly.",
-  "notes": "Full text PMC3491339, Discussion (neurological pathologies paragraph, n=1, Case 4, 20-year-old male). Case 4 also notes headaches, skin lesions similar to other family members, and no oral manifestation. Note spelling variance: Case 4 writes 'arteriovenous shunt' whereas Discussion writes 'arteriovenus shunt' [sic]; wording is preserved verbatim without inferring shunt subtype (e.g., ventriculoperitoneal)."
+  "notes": "Full text PMC3491339, Discussion (neurological pathologies paragraph, n=1, Case 4, 20-year-old male). Case 4 also notes headaches, skin lesions similar to other family members, and no oral manifestation. Note spelling variance: Case 4 writes 'arteriovenous shunt' whereas Discussion writes 'arteriovenus shunt' [sic]; wording is preserved verbatim without inferring shunt subtype (e.g., ventriculoperitoneal). Grounding (Otto, 2026-12-24): claim-only (semantic_triple: null; multi-object n=1 case observation with negative CT mass/tumor finding and ambiguous 'arteriovenous shunt [sic]' wording kept ungrounded). HP:0001250 (Seizure; note SRI Node Normalizer maps HP:0001250 to MONDO:0005027 epilepsy, whereas quote reports childhood 'seizure' without confirming epilepsy), MONDO:0001896 (obstructive hydrocephalus) / HP:0010953 (Noncommunicating hydrocephalus; def includes obstructive/intraventricular hydrocephalus; normalizes to MONDO:0001896). Context: NCBITaxon:9606 (Homo sapiens), UBERON:0000955 (brain), OBI:0002986 (computed tomography imaging assay). SRI Name Resolver + Node Normalizer (2026-12-24); OLS4 versions: MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09. RTX-KG2 (kg2cploverdb.transltr.io/query, HTTP 200, message.knowledge_graph, 2026-12-24): 0 edges for MONDO:0018975|HP:0001250, MONDO:0018975|MONDO:0001896, and MONDO:0018975|HP:0010953.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000955",
+  "assay_id": "OBI:0002986"
 }
