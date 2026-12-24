@@ -1391,3 +1391,4 @@
 | Blazyte A, Lee H, Yoon C et al. (2026) | 41683605 | 6 | 2026-12-23 | 47e73287, 5fb1eaf6, 3f2b054e, 686ebe62, a1a188ff, 8b0093fc |
 | Shen et al. (2022) World J Clin Cases | 36387817 | 5 | 2026-12-23 | c1449934, 87a58c9d, ba377003, 0596a693, 0f6c50f3 |
 | Zhao J, Zhao G, Lu L et al. (2022) — Medicine (Baltimore) | 36221365 | 6 | 2026-12-23 | 271eb7c4, ed563323, b97b6dc9, 6814f8a1, 714c19ed, 9ef76ed6 |
+| Kitano et al. (2019) | 30738368 | 5 | 2026-12-23 | 2b377d07, 362aea01, 3d1523c5, 564d8768, 537e2267 |
