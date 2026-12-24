@@ -1696,3 +1696,4 @@
 | Glad et al. (2024) Orphanet J Rare Dis | 38475852 | 17 | 2026-12-24 | 5bf85421, e19186d1, b05c3747, d36a922f, 792d70e6, b6ea3859, 6e864e4c, d895f5db, 3a3f5f1f, 9675a8d9, 12ac45a9, 75520530, e9893355, 9775f3eb, eeda7e70, cf4abc62, 79226974 |
 | Yoncheva YN et al. (2017) Psychiatry Res Neuroimaging | 28605662 | 13 | 2026-12-24 | 3c48d71e, 21e68343, 984f32e6, 5cb6f7e7, b84b8404, bebdca75, be25fa99, 4caba15d, 06583896, 78a64c16, 283508dd, 1a79fc74, 4b1af82e |
 | Ioannou et al. (2024) Mol Cancer Ther | 38714355 | 25 | 2026-12-24 | e76f8618, eaa9f93d, f4ccc56e, 25d0c16a, 205143e5, 8714940e, 1ed708c7, 232cdc1f, a45df2c3, ef6a733e, ba0fbf60, 70cb017d, 399c2dbd, 85963a8c, 7576b360, ee7c9ec3, b4374c79, 91ff5dc1, 58661d93, 6d3f3e69, cf399196, e196719f, c873e241, a9520e39, 1125b15e |
+| Guerrini-Rousseau et al. (2024) | 37775264 | 10 | 2026-12-24 | e77e5eb1, 28bc2f6f, 8cc38ac4, ea59fe23, 05d4ed72, e9b0cc4d, a9958fc0, d2ab7aa8, de92bba3, 142751be |
