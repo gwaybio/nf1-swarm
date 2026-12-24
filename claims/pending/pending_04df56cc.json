@@ -10,7 +10,18 @@
   "source_date": "2022-07-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +32,23 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +59,5 @@
   "source_quote": "We report on two unrelated patients presenting with a clinical diagnosis of NF1, harboring structural microrearrangements affecting the coding sequence of NF1 detected by OGM and missed by the standard of care.",
   "assay": "Optical Genome Mapping (OGM)",
   "variant": null,
-  "notes": "Based on two unrelated clinically diagnosed NF1 patients who tested negative on targeted NF1 NGS: in Patient 1, MLPA detected two noncontiguous exon microdeletions (exons 4-7 and 31-35) while OGM revealed the underlying 68.5 Kb intragenic inversion; in Patient 2, both NGS and MLPA were negative and OGM established the molecular diagnosis of a balanced 499 Kb inversion. Strength 2 (small 2-patient case series)."
+  "notes": "Based on two unrelated clinically diagnosed NF1 patients who tested negative on targeted NF1 NGS: in Patient 1, MLPA detected two noncontiguous exon microdeletions (exons 4-7 and 31-35) while OGM revealed the underlying 68.5 Kb intragenic inversion; in Patient 2, both NGS and MLPA were negative and OGM established the molecular diagnosis of a balanced 499 Kb inversion. Strength 2 (small 2-patient case series). | Grounded 2026-12-24 (Otto) via batch_ground_lookup (nf1_core_cache, SRI Node Normalizer, RTX-KG2) and identifier_lookups.py (EBI OLS4); Biolink 4.4.4 / edge_constraints v2.2. Claim-only (semantic_triple: null; diagnostic assay utility of OGM vs targeted NGS/MLPA has no clean Biolink predicate). Entities: NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1). RTX-KG2 check_edge_exists(NCBIGene:4763, MONDO:0018975): 0 direct edges. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000178 (blood), evidence_type=ECO:0000180 (clinical study evidence) verified, assay_id=null (no specific OBI term for optical genome mapping)."
 }

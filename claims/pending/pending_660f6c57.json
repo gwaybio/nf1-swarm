@@ -10,29 +10,51 @@
   "source_date": "2022-07-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -46,5 +68,5 @@
     "text": "NC_000017.11:g.[31162374_31182520del;31182521_31250996inv;31250997_31266506del]",
     "reference_sequence": "NC_000017.11"
   },
-  "notes": "Single patient case report (Patient 1, 11.8-year-old with café-au-lait spots, axillary/inguinal freckling, cutaneous neurofibromas, and bilateral Lisch nodules; normal cognition). Targeted NGS was negative; MLPA detected de novo noncontiguous microdeletions of NF1 exons 4-7 and 31-35; OGM and WGS resolved the underlying 68.5 Kb inversion. Note: paper text has publisher typesetting spaces after underscores in the HGVS coordinate string (31162374_ 31182520del and 31250997_ 31266506del); RNA was not available for expression testing. ClinVar submission SUB11349933/SUB11349931. Strength 2 (case report)."
+  "notes": "Single patient case report (Patient 1, 11.8-year-old with café-au-lait spots, axillary/inguinal freckling, cutaneous neurofibromas, and bilateral Lisch nodules; normal cognition). Targeted NGS was negative; MLPA detected de novo noncontiguous microdeletions of NF1 exons 4-7 and 31-35; OGM and WGS resolved the underlying 68.5 Kb inversion. Note: paper text has publisher typesetting spaces after underscores in the HGVS coordinate string (31162374_ 31182520del and 31250997_ 31266506del); RNA was not available for expression testing. ClinVar submission SUB11349933/SUB11349931. Strength 2 (case report). | Grounded 2026-12-24 (Otto) via batch_ground_lookup (nf1_core_cache, SRI Node Normalizer, RTX-KG2), identifier_lookups.py (EBI OLS4), and variant_normalizer.py (VariantValidator); Biolink 4.4.4 / edge_constraints v2.2. Triple: NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975 (neurofibromatosis type 1) — grounded at gene level because no canonical Mutation CURIE exists for this complex structural variant. RTX-KG2 check_edge_exists(NCBIGene:4763, MONDO:0018975): 0 direct edges. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000178 (blood), evidence_type=ECO:0000180 (clinical study evidence) verified, assay_id=null (multi-assay protocol MLPA/OGM/WGS). Variant normalization: VariantValidator cannot map multi-component complex SV NC_000017.11:g.[31162374_31182520del;31182521_31250996inv;31250997_31266506del] as a single transcript-level variant; retained GRCh38 NC_000017.11 text unnormalized."
 }

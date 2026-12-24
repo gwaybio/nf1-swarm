@@ -10,29 +10,51 @@
   "source_date": "2022-07-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -46,5 +68,5 @@
     "text": "NC_000017.11:g.30660608_31159168inv",
     "reference_sequence": "NC_000017.11"
   },
-  "notes": "FLAG FOR ARCHIE: Internal discrepancy in paper text — Results (and Discussion phrase \"reallocating NF1 promotor and the first 3 exons\") place the distal breakpoint in NF1 intron 3, whereas Discussion twice writes \"intron 1\". Single patient case report (Patient 2, 17.8-year-old with café-au-lait spots, axillary/inguinal freckling, cutaneous neurofibromas, joint laxity, dorso-lumbar scoliosis, mild mitral valve insufficiency, operated umbilical hernia, and hypertelorism; normal cognition). Both targeted NGS and MLPA tested negative; RNA/cDNA was not available and parental inheritance was not stated. ClinVar submission SUB11349933/SUB11349931. Strength 2 (case report)."
+  "notes": "FLAG FOR ARCHIE: Internal discrepancy in paper text — Results (and Discussion phrase \"reallocating NF1 promotor and the first 3 exons\") place the distal breakpoint in NF1 intron 3, whereas Discussion twice writes \"intron 1\". Single patient case report (Patient 2, 17.8-year-old with café-au-lait spots, axillary/inguinal freckling, cutaneous neurofibromas, joint laxity, dorso-lumbar scoliosis, mild mitral valve insufficiency, operated umbilical hernia, and hypertelorism; normal cognition). Both targeted NGS and MLPA tested negative; RNA/cDNA was not available and parental inheritance was not stated. ClinVar submission SUB11349933/SUB11349931. Strength 2 (case report). | Grounded 2026-12-24 (Otto) via batch_ground_lookup (nf1_core_cache, SRI Node Normalizer, RTX-KG2), identifier_lookups.py (EBI OLS4), and variant_normalizer.py (VariantValidator); Biolink 4.4.4 / edge_constraints v2.2. Triple: NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975 (neurofibromatosis type 1) — grounded at gene level because no canonical Mutation CURIE exists for this balanced 499 Kb inversion. RTX-KG2 check_edge_exists(NCBIGene:4763, MONDO:0018975): 0 direct edges. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000178 (blood), evidence_type=ECO:0000180 (clinical study evidence) verified, assay_id=null (multi-assay protocol OGM/WGS). Variant normalization: VariantValidator cannot map NC_000017.11:g.30660608_31159168inv (no single overlapping transcript; genome-level g. description only); retained GRCh38 NC_000017.11 text unnormalized."
 }
