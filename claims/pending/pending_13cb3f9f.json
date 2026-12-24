@@ -8,9 +8,31 @@
   "source_date": "2014-12-23",
   "status": "pending",
   "source_tier": "primary",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Ataxia",
+    "object_id": "HP:0001251"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001251",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "13cb3f9f",
@@ -29,9 +56,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "cerebellum",
+  "tissue_id": "UBERON:0002037",
   "genotype": "hGFAP-cre+;Nf1flox/flox (Nf1hGFAPCKO)",
   "assay": "behavioral observation",
   "source_quote": "The hGFAP-cre driven Nf1 conditional knockout mice (hereafter referred to as Nf1hGFAPCKO) displayed severe defects in motor behaviors including abnormal hind limb crossing and vertical projection of tails. Most of the Nf1hGFAPCKO mice had ataxic hind limbs and some exhibited a unique ‘handstand’ behavior during postnatal stages (Figure 1—figure supplement 1C; Video 1).",
-  "notes": "Mixed C57Bl6/129Svj/FVB genetic background; motor phenotype observed during postnatal stages through adulthood."
+  "notes": "Mixed C57Bl6/129Svj/FVB genetic background; motor phenotype observed during postnatal stages through adulthood. Grounding (2026-12-24, SRI Name Resolver/Node Normalizer + OLS4): NF1=NCBIGene:4763, Ataxia=HP:0001251 (normalizes to MONDO:0000437 in SRI; HP:0001251 retained as Phenotype; covers ataxic hind limbs within broader murine motor defects), NF1 disease=MONDO:0018975; context NCBITaxon:10090, UBERON:0002037, ECO:0000179; genotype_id omitted (composite conditional KO). RTX-KG2: 0 direct edges for NCBIGene:4763|HP:0001251."
 }
