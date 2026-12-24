@@ -1435,3 +1435,4 @@
 | McGhee CA et al. (2024) — Biol Psychiatry Cogn Neurosci Neuroimaging | 38621478 | 8 | 2026-12-23 | 993817af, 6f0d2563, 6261b6e3, 77726058, dca89bbc, aadfa76e, effb6e80, e229dc90 |
 | Serur Y, Russo O, McGhee CA, Green T (2025) | 40725498 | 11 | 2026-12-23 | pending_8386ad7e, pending_e38db2f3, pending_b1b7321f, pending_33c08c33, pending_2903870e, pending_c60ced6c, pending_bcd8fd71, pending_d5ac160a, pending_70477301, pending_46bdfd5e, pending_c9bf0f4a |
 | Siqueiros-Sanchez M et al. (2024) | 39210910 | 3 | 2026-12-23 | fc77203b, f8bbe1c6, 639cb92b |
+| Plank et al. 2024 | 39665502 | 9 | 2026-12-23 | 352bc93a, 7ada0509, 651b4387, c6404e5e, 54885744, a54449fc, 38d655ea, c7ecffb9, f9247775 |
