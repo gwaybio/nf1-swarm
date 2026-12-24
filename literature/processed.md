@@ -1504,3 +1504,4 @@
 | Patel AJ, Warda S, Maag JLV et al. (2022) Cancer Discov | 35789380 | 12 | 2026-12-23 | pending_2f436c0f, pending_1c377345, pending_a662a173, pending_aa381a65, pending_1f804a6c, pending_02a2dc7d, pending_49a13295, pending_896c773f, pending_14b09835, pending_d795ab49, pending_b96366e6, pending_3a501956 |
 | Shurell E, Tran LM, Nakashima J et al. (2014) BMC Cancer | 25398666 | 5 | 2026-12-23 | a84698cc, e709aab7, 2756f686, 805c3835, cefe321c |
 | Moshref R, Mirdad A (2021) Am J Case Rep — intradural extramedullary cervical spine lesions in NF2 case report; out of scope, 0 NF1 claims | 34516541 | 0 | 2026-12-23 | 0 claims |
+| Ju et al. (2025) BMJ Open Qual | 40876937 | 8 | 2026-12-23 | pending_0b787a38, pending_8ff08e78, pending_167d7fc8, pending_26bd6d8f, pending_91da6d3b, pending_2833cf82, pending_799a47a4, pending_b2fd728b |
