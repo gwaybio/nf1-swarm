@@ -13,12 +13,34 @@
   "source_date": "2025-06-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Multiple linear regression controlling for age, sex, highest parent education, and FSIQ (NF1 n=28, TD n=61, NS n=85). No significant irritability-by-group interaction was observed in the NF1 vs. TD or NS vs. NF1 models.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007018",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000737",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Multiple linear regression controlling for age, sex, highest parent education, and FSIQ (NF1 n=28, TD n=61, NS n=85). No significant irritability-by-group interaction was observed in the NF1 vs. TD or NS vs. NF1 models. | Grounded by Otto on 2026-12-24: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0007018 (Attention deficit hyperactivity disorder; retained as Phenotype over SRI Node Normalizer clique leader MONDO:0005302 'attention deficit hyperactivity disorder, inattentive type' because CBCL measures general ADHD symptoms without subtype discrimination; MONDO disorder-level equivalent MONDO:0007743); HP:0000737 (Irritability) as covariate. Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c check (2026-12-24): 0 direct edges for MONDO:0018975 -> HP:0007018 or MONDO:0007743. Sources: SRI Name Resolver + SRI Node Normalizer (via batch_ground_lookup.py, 2026-12-24); RTX-KG2c PloverDB (2026-12-24).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Attention deficit hyperactivity disorder",
+    "object_id": "HP:0007018"
+  },
   "source_quote": "We found significant effects for irritability and group in the RAS and TD model (p <.001, ηp2 = 0.15; p =.009, ηp2 = 0.04), the NF1 and TD model (p <.001, ηp2 = 0.22; p <.001, ηp2 = 0.16) and NS and NF1 model (p =.002, ηp2 = 0.09; p =.013, ηp2 = 0.06). ADHD symptoms were higher in children with irritability and in those with RASopathies or NF1 compared to TD.",
   "bel_notation": null,
   "curation_history": [
@@ -26,10 +48,16 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Child Behavior Checklist (CBCL) attention problems subscale and 3-item irritability scale"
 }
