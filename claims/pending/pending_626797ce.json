@@ -7,7 +7,38 @@
   "source_year": 2019,
   "source_date": "2019-01-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033823",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C35289",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C35160",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +49,16 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -33,7 +69,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "contrast-enhanced computed tomography (CT)",
-  "assay_id": null,
+  "assay_id": "OBI:0002986",
   "variant": null,
   "pending_id": "626797ce",
   "source_tier": "primary",
@@ -43,5 +79,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Solid lesions with rounded margins, the large one being 49 mm in size, that extend from superior mediastinum to posterior mediastinum, left axillary region, and left part of the neck were detected, and they were surrounding the vascular structures in CT [Figure 1]. Since neurofibroma to MPNST could not be distinguished, the patient was referred to FDG-PET/CT scanning.",
-  "notes": "Single case report (n=1; Case Report, para 1, Figure 1; PMC6357707). Patient demographics: 'A 6-year-old male patient who had NF1'. Note Abstract states 'Since neurofibroma, MPNST, and lymphoma could not be distinguished, patient referred to FDG-PET/CT scanning', whereas Case Report para 1 omits lymphoma. Multiple anatomical sites (tissue left null)."
+  "notes": "Single case report (n=1; Case Report, para 1, Figure 1; PMC6357707). Patient demographics: 'A 6-year-old male patient who had NF1'. Note Abstract states 'Since neurofibroma, MPNST, and lymphoma could not be distinguished, patient referred to FDG-PET/CT scanning', whereas Case Report para 1 omits lymphoma. Multiple anatomical sites (tissue left null). Ontology grounding (otto, 2026-12-24): SRI Name Resolver & Node Normalizer (live APIs, taxon NCBITaxon:9606; /get_setid_versions 404); EBI OLS4 versions MONDO 2026-12-01, HP 2026-12-09, NCIT 26.02d (2026-03-19), OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09; RTX-KG2 queried directly via kg2cploverdb.transltr.io/query (message.knowledge_graph; literature/rtx_kg2.py checks hyphenated 'knowledge-graph' so returned 0). CURIEs: NF1 = MONDO:0018975 (neurofibromatosis type 1); benign neurofibroma = MONDO:0016755 (neurofibroma; SRI normalizes HP:0001067 here as biolink:Disease); MPNST = MONDO:0017827 (malignant peripheral nerve sheath tumor; note batch_ground_lookup.py cache erroneously maps mpnst to MONDO:0018177 glioblastoma); mediastinal lesion = HP:0033823 (Mediastinal mass); left axillary lesion = NCIT:C35289 (Axillary Mass; NCIT fallback); left neck lesion = NCIT:C35160 (Neck Mass; NCIT fallback); organism_id = NCBITaxon:9606 (Homo sapiens); assay_id = OBI:0002986 (computed tomography imaging assay; OBI has no narrower contrast-enhanced CT term). semantic_triple = null (claim-only, DESIGN.md A7: single-patient diagnostic inability of CT to distinguish benign neurofibroma from MPNST). RTX-KG2: MONDO:0018975|MONDO:0016755 = 5 ontology-alignment edges (exact_match/close_match/subclass_of, 2 sources, 0 PMIDs); MONDO:0018975|MONDO:0017827 = 0 edges; MONDO:0016755|MONDO:0017827 = 15 edges incl. coexists_with (2 sources, SemMedDB/RTX-KG2, PMIDs: PMID:20686424, PMID:28551330, PMID:9876385, PMID:14673600, PMID:21193222, PMID:503531, PMID:2496638; reverse PMID:8586754, PMID:16565597, PMID:29542544, PMID:13341596, PMID:157612) and manifestation_of (2 sources, OMIM/RTX-KG2, 0 PMIDs); MONDO:0018975|HP:0033823, MONDO:0018975|NCIT:C35289, MONDO:0018975|NCIT:C35160 = 0 edges. ECO:0000180 verified as 'clinical study evidence'."
 }
