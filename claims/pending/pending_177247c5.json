@@ -13,12 +13,29 @@
   "source_date": "1989-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n = 1; 47-year-old male, admitted January 1985; Case Report: 'no history of trauma to the neck or head'; paper uses 'neurofibromatosis' without specifying NF1 vs NF2 or molecular testing). Case Report reports plain x-rays showed atlantoaxial dislocation with erosion of the left half of the C1 posterior arch (Fig. 1). Split from bilateral vertebral arteriovenous fistulas in the same Abstract sentence.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003414",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n = 1; 47-year-old male, admitted January 1985; Case Report: 'no history of trauma to the neck or head'; paper uses 'neurofibromatosis' without specifying NF1 vs NF2 or molecular testing). Case Report reports plain x-rays showed atlantoaxial dislocation with erosion of the left half of the C1 posterior arch (Fig. 1). Split from bilateral vertebral arteriovenous fistulas in the same Abstract sentence. | Grounded by Otto (2026-12-24): MONDO:0021061 (neurofibromatosis; Disease) HAS_PHENOTYPE (biolink:has_phenotype) HP:0003414 (Atlantoaxial dislocation; Phenotype). MONDO:0021061 (neurofibromatosis) used faithfully because the paper does not specify NF1 vs NF2 or molecular testing (clinical features noted in Case Report resemble NF1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0003694 (atlanto-axial joint; exact OLS4 synonym 'atlantoaxial joint'), assay_id left null (no exact OBI assay term for plain x-ray), ECO:0000180 verified. RTX-KG2c check (2026-12-24): 0 edges for MONDO:0021061 -> HP:0003414 (and 0 for MONDO:0018975 -> HP:0003414). Sources (accessed 2026-12-24): SRI Name Resolver & SRI Node Normalizer v2.5.1; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, NCIT 26.02d, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON/ECO loaded 2026-12-18); edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis",
+    "subject_id": "MONDO:0021061",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Atlantoaxial dislocation",
+    "object_id": "HP:0003414"
+  },
   "source_quote": "The authors report a rare case involving neurofibromatosis associated with bilateral vertebral arteriovenous fistulas and atlantoaxial dislocation.",
   "bel_notation": null,
   "curation_history": [
@@ -26,14 +43,21 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_type": null,
   "tissue": "atlantoaxial joint",
+  "tissue_id": "UBERON:0003694",
   "genotype": null,
   "construct": null,
   "assay": "plain x-ray"
