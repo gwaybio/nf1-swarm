@@ -10,7 +10,7 @@ One folder per skill with a `SKILL.md` (and optional `references/`).
 ```
 
 - **Role skills.**
-  Every agent has one, named in its `SOUL.md` ("Your role skill is ..."): Dirk `nf1-extract-claims`, Otto `nf1-ground-claims`, Rey `nf1-curate-claims`, Archie `nf1-verify-claims`, Stan `nf1-score-confidence`, Kim `nf1-graph-migrations`, Emily `git-commit-and-ci-editing`, Milo `nf1-swarm-operations`, Graude `nf1-swarm-orchestration`.
+  Every agent has one, named in its `SOUL.md` ("Your role skill is ..."): Dirk `nf1-extract-claims`, Otto `nf1-ground-claims`, Rey `nf1-curate-claims`, Archie `nf1-verify-claims`, Stan `nf1-assess-evidence`, Kim `nf1-graph-migrations`, Emily `git-commit-and-ci-editing`, Milo `nf1-swarm-operations`, Graude `nf1-swarm-orchestration`.
   Every profile lists the whole `role_skills/` folder of the shared checkout in `skills.external_dirs`, so any agent can read any role skill; its own is the one it loads first.
   The former per-agent guides (Dirk, Otto, Kim, Emily, Stan) are folded in as references or into the skill; there is no second copy.
   Each skill holds what only that role needs; the shared rules stay in `AGENTS.md`.

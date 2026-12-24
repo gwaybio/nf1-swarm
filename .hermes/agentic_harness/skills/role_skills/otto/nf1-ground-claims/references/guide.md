@@ -15,8 +15,7 @@ from literature.rtx_kg2 import check_edge_exists, get_nf1_edges
 # 1. Ground each entity with the SRI Name Resolver and Node Normalizer (SKILL.md).
 
 # 2. Check whether the relationship already exists in RTX-KG2 — do this BEFORE
-#    writing semantic_triple. If it exists with many sources, that corroborates
-#    the claim and should feed Stan's confidence scoring later.
+#    writing semantic_triple. Resource entries are not independent studies.
 triples = check_edge_exists("UniProtKB:P21359", "HP:0009732", predicates=["biolink:causes"])
 for t in triples:
     print(t.n_sources, t.pmids)
@@ -133,10 +132,9 @@ genetic_association claims — forcing BEL onto those produces noise.
 5. **Always record the ontology version used** in the claim's `notes` field —
    RTX-KG2 content drifts over time and future audits need to know what you
    queried against.
-6. **Document, don't duplicate.** If `check_edge_exists()` finds the exact
-   relationship Dirk's claim describes with many independent sources, note the
-   PMIDs in `notes` — don't silently drop the claim. Rey decides whether it's
-   redundant.
+6. **Document, don't duplicate.** Record matching PMIDs as leads in `notes`,
+   not `supporting_dois`. An empty list can mask a failed request; never infer
+   absence or refutation. Keep the claim for Rey to assess redundancy.
 7. **Never put multiple CURIEs in one field** — `subject_id` and `object_id`
    must each be a single CURIE. If a claim involves multiple objects, write
    multiple claims (one per CURIE). The validator will FAIL pipe-delimited

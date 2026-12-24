@@ -32,7 +32,7 @@
 
 ## Review-sourced claims (`source_tier: secondary`)
 
-Claims from reviews live in `claims/secondary/` (`ECO:0000033`, strength ≤ 2, non-empty `cited_pmids`), excluded from graph and README stats. `accept_claim()` hard-refuses them; Otto, Rey, Kim, and Stan skip them. When triaged in batches of 20–30, Rey scores them **A** (corroborates `N_effective < 3`, fills a gap, clinically central, or contradicts an accepted claim), **B** (new/peripheral), or **C** (low-consequence) on the paper issue.
+Claims from reviews live in `claims/secondary/` (`ECO:0000033`, strength ≤ 2, non-empty `cited_pmids`), excluded from graph and README stats. `accept_claim()` hard-refuses them; Otto, Rey, Kim, and Stan skip them. When triaged in batches of 20–30, Rey scores them **A** (could add evidence for a sparsely documented relationship, fills a gap, clinically central, or contradicts an accepted claim), **B** (new/peripheral), or **C** (low-consequence) on the paper issue.
 
 ## Using `accept_claim()` and `reject_claim()`
 

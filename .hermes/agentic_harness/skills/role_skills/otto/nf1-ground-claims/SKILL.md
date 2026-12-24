@@ -22,7 +22,7 @@ Your role skill. Load before grounding claims. Extraction is Dirk's job; judging
        json={"curies": ["CHEBI:90227"]}, timeout=30).json()
    ```
    Always filter Name Resolver by taxon (`NCBITaxon:9606` for human) — non-human orthologs often rank first. Disambiguate using `claim_text` (e.g., NF1 gene = `NCBIGene:4763`; NF1 disease = `MONDO:0018975`, not `MONDO:0009981`). Document grounding source/versions and date in `notes` (or in your STATUS comment if asked not to edit `notes`).
-2. **Check RTX-KG2 for existing edges** (`from literature.rtx_kg2 import check_edge_exists`): note `n_sources` and PMIDs in `notes` for Stan.
+2. **Check RTX-KG2 for existing edges** (`from literature.rtx_kg2 import check_edge_exists`). Record resource counts and PMIDs in `notes` as leads only, never as independent support. Note known failures; an empty response can also mean a failed lookup.
 3. **Fill `semantic_triple`:** Read `scientific-governance/scientific-claim-rules/edge_constraints.yaml` on `main` (`predicate_mapping` is authoritative) and match both evidence level and domain/range:
    - Drug → Disease: `TREATS` (clinical) or `BENEFICIAL_IN_MODELS_OF` (preclinical). Individual AE with incidence: `HAS_ADVERSE_EVENT`.
    - Gene/Mutation → Disease/Phenotype: `GENE_ASSOCIATED_WITH_CONDITION` (never Gene `CAUSES` Disease — `CAUSES` requires Mutation; `ACTIVATES`/`INHIBITS` require Protein, not Gene). Disease → Phenotype: `HAS_PHENOTYPE`. Flip Disease → Gene to Gene → Disease.
