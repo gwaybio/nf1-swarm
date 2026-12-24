@@ -1690,3 +1690,4 @@
 | Pan et al. (2016) Oncol Lett | 27347193 | 4 | 2026-12-24 | f53ce1fd, e609aad6, a170541a, a96dfc47 |
 | Toledano-Alhadef et al. (2020) | 32514759 | 3 | 2026-12-24 | 73015eae, 146448ce, 8036d1cc |
 | Ganetsos A, Farrelly E, Magoulas P et al. (2020) J Pediatr Genet — CFC and Costello syndrome caregiver stress/coping conference study (non-NF1 RASopathies; out of scope, 0 NF1 claims) | 32765926 | 0 | 2026-12-24 | 0 claims |
+| Esposito et al. (2014) Neuropsychiatr Dis Treat | 24489471 | 5 | 2026-12-24 | d1531bc9, 4133d532, ce5c188c, 94d219ff, 6c704e0c |
