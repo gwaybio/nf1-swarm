@@ -13,24 +13,56 @@
   "source_date": "2021-02-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Split per gene from multi-alteration sentence ('CDKN2A/2B', DESIGN.md A5). Results (para 5) additionally reports: 'This tumor carried wild-type RB1'. Results (para 2), first local relapse sample (35-mm chest wall/breast recurrence) from a 14-year-old female with no history or clinical features of NF1 (PRISM trial NCT03336931); the subsequent 6.5-mm second metastatic relapse was not biopsied. Paired tumor-normal WGS (target >30x germline, >90x tumor; PURPLE v2.39 CNA, GRIDSS v2.7.2 SV) showed tumor purity 98% and low tumor mutation burden (3 mutations/megabase); germline WGS confirmed: 'Neither NF1 nor other known cancer predisposition germline mutations were identified.' Erratum check: PubMed CommentsCorrectionsList empty for PMID:33580196. RNAseq expression quantified as TPM via RSEM v1.2.31 relative to n=5 unrelated MPNSTs and n=133 high-risk pediatric PRISM tumors. Internal figure-label caveat: Results text cites '(Fig. 1B-D)' for NF1/SUZ12 and '(Fig. 1E, F)' for ALK/EGFR, whereas the Fig. 1 caption lists panels B-G in order 'ALK, EGFR, NF1, SUZ12, CDKN2A, and CDKN2B'; panel images are not embedded in the PMC text, so raw TPM values are not independently readable here.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT03336931",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Split per gene from multi-alteration sentence ('CDKN2A/2B', DESIGN.md A5). Results (para 5) additionally reports: 'This tumor carried wild-type RB1'. Results (para 2), first local relapse sample (35-mm chest wall/breast recurrence) from a 14-year-old female with no history or clinical features of NF1 (PRISM trial NCT03336931); the subsequent 6.5-mm second metastatic relapse was not biopsied. Paired tumor-normal WGS (target >30x germline, >90x tumor; PURPLE v2.39 CNA, GRIDSS v2.7.2 SV) showed tumor purity 98% and low tumor mutation burden (3 mutations/megabase); germline WGS confirmed: 'Neither NF1 nor other known cancer predisposition germline mutations were identified.' Erratum check: PubMed CommentsCorrectionsList empty for PMID:33580196. RNAseq expression quantified as TPM via RSEM v1.2.31 relative to n=5 unrelated MPNSTs and n=133 high-risk pediatric PRISM tumors. Internal figure-label caveat: Results text cites '(Fig. 1B-D)' for NF1/SUZ12 and '(Fig. 1E, F)' for ALK/EGFR, whereas the Fig. 1 caption lists panels B-G in order 'ALK, EGFR, NF1, SUZ12, CDKN2A, and CDKN2B'; panel images are not embedded in the PMC text, so raw TPM values are not independently readable here. | Grounded by Otto (2026-12-24): NCBIGene:1029 (CDKN2A) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (malignant peripheral nerve sheath tumor). Somatic biallelic loss / low RNA expression and n=1 sporadic relapse context remain in claim_text/notes; MONDO:0017827 used as triple object (SRI Node Normalizer conflates HP:0100697 to obsolete MONDO:0002675). HP:0100697 (Malignant peripheral nerve sheath tumor) included in related_nodes to satisfy claim_contract.yaml genetic_association required Phenotype label; CLINICALTRIALS:NCT03336931 (PRISM, ClinicalTrials.gov API v2). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (composite 'left breast chest wall relapse' spans UBERON:0000310 / UBERON:0016435 / UBERON:0016403); assay_id left null (composite WGS + RNA-seq). RTX-KG2c PloverDB (2026-12-24, message.knowledge_graph): CORROBORATED — 1 exact biolink:gene_associated_with_condition edge for NCBIGene:1029 -> MONDO:0017827 (infores:diseases + infores:rtx-kg2, 20 listed PMIDs incl. PMID:15715087, PMID:18803326, PMID:20205747, PMID:23434321, PMID:25169151). Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy; ClinicalTrials.gov API v2.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "CDKN2A",
+    "subject_id": "NCBIGene:1029",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

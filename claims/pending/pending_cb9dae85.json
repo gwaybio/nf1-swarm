@@ -13,24 +13,61 @@
   "source_date": "2021-02-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1, PRISM trial NCT03336931), Results (para 6) and Fig. 3. 14-year-old female with sporadic (no clinical or germline NF1 features) high-grade left breast MPNST; second metastatic relapse was an unbiopsied 6.5-mm left 4th anterior intercostal nodule treated based on genomic profiling of the first local relapse (biallelic NF1/SUZ12 deletion, ALK 10-copy amplification, EGFR 4-copy gain, biallelic CDKN2A/2B loss, somatic TP53 p.R273H with copy-neutral LOH). Results notes no recurrence of the primary chest lesion since second surgery or at any other site. Internal timeline nuance: Fig. 3 caption reports baseline trametinib start in May 2019, complete radiological response by CT in October 2019 labeled 'after 6 months of treatment' (5 calendar months), and complete metabolic response by FDG-PET/CT in September 2020 labeled 'after 15 months of treatment' (16 calendar months). Erratum check: PubMed CommentsCorrectionsList empty for PMID:33580196.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C4870",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT03336931",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1, PRISM trial NCT03336931), Results (para 6) and Fig. 3. 14-year-old female with sporadic (no clinical or germline NF1 features) high-grade left breast MPNST; second metastatic relapse was an unbiopsied 6.5-mm left 4th anterior intercostal nodule treated based on genomic profiling of the first local relapse (biallelic NF1/SUZ12 deletion, ALK 10-copy amplification, EGFR 4-copy gain, biallelic CDKN2A/2B loss, somatic TP53 p.R273H with copy-neutral LOH). Results notes no recurrence of the primary chest lesion since second surgery or at any other site. Internal timeline nuance: Fig. 3 caption reports baseline trametinib start in May 2019, complete radiological response by CT in October 2019 labeled 'after 6 months of treatment' (5 calendar months), and complete metabolic response by FDG-PET/CT in September 2020 labeled 'after 15 months of treatment' (16 calendar months). Erratum check: PubMed CommentsCorrectionsList empty for PMID:33580196. | Grounded by Otto (2026-12-24): CHEBI:75998 (Trametinib) TREATS MONDO:0017827 (malignant peripheral nerve sheath tumor; note n=1 clinical case report, strength 2). Additional entities: GO:0000165 (MAPK cascade; Reactome equivalent REACT:R-HSA-5683057), NCIT:C4870 (Complete Remission; Phenotype fallback prefix per node_schemas.yaml, absent from HPO), CLINICALTRIALS:NCT03336931 (PRISM: PRecISion Medicine for Children With Cancer, verified via ClinicalTrials.gov API v2). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no exact UBERON term for 'left 4th anterior intercostal region'; closest broader terms UBERON:0016403 thoracic wall / UBERON:0016435 chest wall); assay_id left null (multi-modality CT and FDG-PET/CT imaging has no single OBI term). RTX-KG2c PloverDB (queried 2026-12-24 via message.knowledge_graph): 0 edges for CHEBI:75998 -> MONDO:0017827 (and 0 -> HP:0100697). Note: repo literature/rtx_kg2.py reads hyphenated 'knowledge-graph' instead of 'knowledge_graph' and scripts/batch_ground_lookup.py NF1_CORE_CACHE maps 'mpnst' to MONDO:0018177 (glioblastoma); MONDO:0017827 verified via SRI Node Normalizer + OLS4. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, GO 2026-07-26, ChEBI 258, SO 2026-08-07); Reactome v99; NCBI Taxonomy; ClinicalTrials.gov API v2.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "TREATS",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

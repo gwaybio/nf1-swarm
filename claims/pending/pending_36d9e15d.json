@@ -13,24 +13,51 @@
   "source_date": "2021-02-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1), Results (para 6); the treatment is named two sentences earlier as 'trametinib 2 mg daily' (ongoing complete metabolic response >15 months after second relapse). Discussion (para 7) describes this adverse event as 'moderate acne, which is improving on cessation of the drug'. Erratum check: PubMed CommentsCorrectionsList empty for PMID:33580196.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006521",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1), Results (para 6); the treatment is named two sentences earlier as 'trametinib 2 mg daily' (ongoing complete metabolic response >15 months after second relapse). Discussion (para 7) describes this adverse event as 'moderate acne, which is improving on cessation of the drug'. Erratum check: PubMed CommentsCorrectionsList empty for PMID:33580196. | Grounded by Otto (2026-12-24): CHEBI:75998 (Trametinib) HAS_ADVERSE_EVENT MONDO:0006521 (acneiform dermatitis; exact synonym 'Rash acneiform', non-obsolete; single individual AE observed in n=1 case report, not a multi-AE summary profile; CTCAE Grade 2 equivalent NCIT:C144956 noted). Additional context entity: MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2c PloverDB (queried 2026-12-24 via message.knowledge_graph): 0 edges for CHEBI:75998 -> MONDO:0006521. Sources: SRI Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, ECO 2026-12-15, ChEBI 258); NCBI Taxonomy.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "acneiform dermatitis",
+    "object_id": "MONDO:0006521"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
