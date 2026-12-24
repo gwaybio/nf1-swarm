@@ -1449,3 +1449,4 @@
 | Keen et al. (2018) BMJ Case Rep | 29764827 | 4 | 2026-12-23 | 9b0bfe2c, 454101dd, ab5b80aa, 94f572b9 |
 | Jackson M, Ahmari N, Wu J et al. (2023) — J Pharmacol Exp Ther | 36849412 | 14 | 2026-12-23 | 72fea1ec, 6d5d5388, 613ff79a, ff83cd53, 579c8f01, 67d42ebf, c667bf2b, 02d5f351, 1ea748d1, 7437056d, ca5d4b62, eecfe42b, 98b0f428, afe6dbb2 |
 | Patritti Cram et al. (2022) eLife | 35311647 | 13 | 2026-12-23 | 570af995, a179c459, 42ccdcc6, b19bc5bc, 8da89fb5, a2013a09, 0245fb06, c9c72339, ea2b21d4, 91ebdc7a, 49fe0072, bdc4a343, 08e258f1 |
+| Bai RY, Xu M, Lu Y et al. (2025) — Neurooncol Adv | 40568684 | 10 | 2026-12-23 | 58ce5ac5, 49512e3a, 5722d3b1, 073cdcff, 425f088c, 47c5b747, c80fe847, 8a1720a7, 344d5247, d6983725 |
