@@ -1580,3 +1580,4 @@
 | Cantor E et al. (2022) Childs Nerv Syst | 35648241 | 4 | 2026-12-24 | pending_5fa6909c, pending_b1f0803d, pending_3eb54fd4, pending_8fb3c0c4 |
 | Watanabe K et al. (2023) Hum Genome Var | 37993422 | 4 | 2026-12-24 | c719c3a1, f9fce87f, 5ef829d0, 263cc457 |
 | Di Pietro et al. (2024) | 38893021 | 11 | 2026-12-24 | pending_00149aee, pending_03f065f4, pending_ae9e337d, pending_35487a45, pending_fb70dffb, pending_fd2e330e, pending_79142de9, pending_a9758e2d, pending_2718a71f, pending_64d31c2e, pending_25a5a727 |
+| Santoro C, Bernardo P, Coppola A et al. (2018) | 29566708 | 11 | 2026-12-24 | 78270e12, 1c23df03, 18118576, 13cd25dc, 867f1ac7, 4d94e800, 31e43ae9, 61fef052, e2ade545, ee7e2a11, 5b1d3645 |
