@@ -1662,3 +1662,4 @@
 | Friedrich RE, Christ G, Scheuer HA (2023) | 38111842 | 9 | 2026-12-24 | 4353eacc, c658489e, d8596a88, fc9fca03, b4fd038a, 93e9d267, e4baff33, 5bdc16b7, 7fa62e22 |
 | Friedrich & Hagel (2025) Cancer Diagn Progn | 40034962 | 6 | 2026-12-24 | 665489cc, 506926a6, 0fc5a601, 37a2fa5d, d77daad2, df8be383 |
 | Sun et al. (2021) — Cell Stem Cell — MPNST cancer stem cells | 34010628 | 12 | 2026-12-24 | e962d3ea, e2dff49a, 1b4daa72, 7e89b0c1, 908f1f81, 6c5f818b, 07af3aa9, 76ef52c3, 17c154d9, cc3468e2, fb336e1a, b6c4775a |
+| Ure et al. (2013) Case Rep Urol | 23984171 | 4 | 2026-12-24 | pending_29149f9b, pending_cb963c22, pending_f87464d7, pending_eb2a430b |
