@@ -9,11 +9,33 @@
   "source_year": 2024,
   "source_date": "2024-01-24",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005301",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -40,11 +67,17 @@
   "assay_id": null,
   "variant": {
     "text": "c.1527+4_1527+7delAGTA",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31214589_31214592del",
+    "mane_c_hgvs": "NM_001042492.3:c.1527+4_1527+7del",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-24"
   },
   "pending_id": "b3d4bf9b",
   "claim_type": "genetic_association",
   "claim_text": "A heterozygous de novo NF1 variant (c.1527+4_1527+7delAGTA; NM_000267.3), absent from both parents and classified as likely pathogenic per ACMG guidelines, was identified in a 27-year-old female patient with clinical and radiological evidence of neurofibromatosis type 1 and McDonald-criteria-confirmed multiple sclerosis.",
   "source_quote": "The diagnosis of MS was made according to the McDonald criteria. Furthermore, as there was clinical and radiological evidence of NF1, the patient underwent genetic studies which confirmed a heterozygous de novo NF1 mutation (c.1527+4_1527+7delAGTA; NM_000267.3), that was absent from both parents and classified as likely pathogenic according to the ACMG guidelines.",
-  "notes": "Full text read from PMC10890804 (Case Rep Neurol 2024;16(1):48-54; Epub 2024-01-24). Erratum check: no ErratumIn on PMID:38405018. Single case report (n=1, 27-year-old woman in Cyprus) with concomitant NF1 (cafe-au-lait spots, axillary/groin freckling, iris Lisch nodules, two subcutaneous neurofibromas in right occipital/temporal regions, hippocampal/thalamic FASI, no optic glioma or malignancy) and highly active RRMS."
+  "notes": "Full text read from PMC10890804 (Case Rep Neurol 2024;16(1):48-54; Epub 2024-01-24). Erratum check: no ErratumIn on PMID:38405018. Single case report (n=1, 27-year-old woman in Cyprus) with concomitant NF1 (cafe-au-lait spots, axillary/groin freckling, iris Lisch nodules, two subcutaneous neurofibromas in right occipital/temporal regions, hippocampal/thalamic FASI, no optic glioma or malignancy) and highly active RRMS. | Grounded by Otto (2026-12-24): NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0018975 (neurofibromatosis type 1); coexisting MONDO:0005301 (multiple sclerosis) added as HAS_OBJECT. Variant normalized via scripts/variant_normalizer.py (VariantValidator 4.0.1.dev7+gbdab9c72f; GRCh38 NC_000017.11:g.31214589_31214592del, MANE Select NM_001042492.3:c.1527+4_1527+7del, NP_001035957.1:p.?). Context: organism_id=NCBITaxon:9606; evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-24): NCBIGene:4763|MONDO:0018975 = 0 direct matches; NCBIGene:4763|MONDO:0005301 = 0 matches. Sources (accessed 2026-12-24): SRI Name Resolver, SRI Node Normalizer, nf1_core_cache, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB."
 }

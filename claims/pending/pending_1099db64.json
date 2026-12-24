@@ -9,11 +9,33 @@
   "source_year": 2024,
   "source_date": "2024-01-24",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:3JB47N2Q2P",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005314",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Natalizumab",
+    "subject_id": "UNII:3JB47N2Q2P",
+    "predicate": "TREATS",
+    "object": "relapsing-remitting multiple sclerosis",
+    "object_id": "MONDO:0005314"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +70,5 @@
   "claim_type": "drug_response",
   "claim_text": "In a 27-year-old woman with neurofibromatosis type 1 and highly active relapsing-remitting multiple sclerosis, monthly intravenous natalizumab maintained 18 months of clinical stability (EDSS 0.5, resolution of prior neurological deficits except mild right-eye color desaturation) with no new or active brain or spinal cord MRI lesions.",
   "source_quote": "She has responded well and has remained clinically stable over the next 18 months, with complete resolution of the previous neurological deficits besides residual mild colour desaturation in the right eye (last EDSS score 0.5). Subsequent MRI studies of the brain and spinal cord also showed no further new or active lesions since the initiation of natalizumab.",
-  "notes": "Full text read from PMC10890804 (Case Rep Neurol 2024;16(1):48-54; Epub 2024-01-24). Erratum check: no ErratumIn on PMID:38405018. Single case report (n=1). Initiated monthly IV natalizumab after negative anti-JCV antibody test following IFN-beta-1a failure. No malignancy reported during 18-month follow-up."
+  "notes": "Full text read from PMC10890804 (Case Rep Neurol 2024;16(1):48-54; Epub 2024-01-24). Erratum check: no ErratumIn on PMID:38405018. Single case report (n=1). Initiated monthly IV natalizumab after negative anti-JCV antibody test following IFN-beta-1a failure. No malignancy reported during 18-month follow-up. | Grounded by Otto (2026-12-24): UNII:3JB47N2Q2P (Natalizumab) TREATS (biolink:treats) MONDO:0005314 (relapsing-remitting multiple sclerosis); coexisting MONDO:0018975 (neurofibromatosis type 1) added as HAS_OBJECT. Context: organism_id=NCBITaxon:9606; evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-24): UNII:3JB47N2Q2P|MONDO:0005314 = 0 matches; UNII:3JB47N2Q2P|MONDO:0005301 = 0 matches. Sources (accessed 2026-12-24): SRI Name Resolver, SRI Node Normalizer, nf1_core_cache, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB."
 }
