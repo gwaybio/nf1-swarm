@@ -1505,3 +1505,4 @@
 | Shurell E, Tran LM, Nakashima J et al. (2014) BMC Cancer | 25398666 | 5 | 2026-12-23 | a84698cc, e709aab7, 2756f686, 805c3835, cefe321c |
 | Moshref R, Mirdad A (2021) Am J Case Rep — intradural extramedullary cervical spine lesions in NF2 case report; out of scope, 0 NF1 claims | 34516541 | 0 | 2026-12-23 | 0 claims |
 | Ju et al. (2025) BMJ Open Qual | 40876937 | 8 | 2026-12-23 | pending_0b787a38, pending_8ff08e78, pending_167d7fc8, pending_26bd6d8f, pending_91da6d3b, pending_2833cf82, pending_799a47a4, pending_b2fd728b |
+| Banerjee et al. (2025) Sci Data | 40664660 | 10 | 2026-12-23 | 95126617, 7b8fed5a, fb8ad62f, c18f78ad, a128032a, 8272bfc2, b30f5fd4, 751e019f, 0780487e, 033a6c06 |
