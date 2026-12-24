@@ -1442,3 +1442,4 @@
 | Violante et al. (2016) Neurology | 27473134 | 12 | 2026-12-23 | 810f6c91, 5282acba, af5e1377, 5db3cd59, 4a6ce84f, d1fc9d5e, 89079a23, 9e46e359, 561b8d1f, 7993938b, 70dc01f7, 5923f5b7 |
 | Hocking et al. (2026) | 38864448 | 8 | 2026-12-23 | pending_ee533429, pending_3c94fcce, pending_86b8384b, pending_8fa898c5, pending_6b381070, pending_6317170b, pending_1163d8e1, pending_4dee6d1e |
 | Abdessayed et al. (2017) BMC Cancer | 28851321 | 5 | 2026-12-23 | 85c048f4, 9ff23af3, 784740a9, 0fa2c9f1, de254ff4 |
+| Hoshimoto et al. (2009) Rare Tumors | 21139895 | 3 | 2026-12-23 | 31882f93, 8f2abadd, 437e2e17 |
