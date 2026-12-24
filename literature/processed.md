@@ -1411,3 +1411,4 @@
 | Ait Ali et al. (2021) | 33340979 | 2 | 2026-12-23 | pending_4037b207, pending_afc728cd |
 | Saad et al. (2023) | 37639966 | 5 | 2026-12-23 | 223ea8a3, 4262fc1a, a293b079, 7c29da0c, 3522b801 |
 | Yokogawa Y, Suzuki T, Suzuki H et al. (2023) | 36792186 | 4 | 2026-12-23 | pending_8b6cb241, pending_d4289fcc, pending_d3fa00a7, pending_02b4734c |
+| Kale A, Patil VS, Singh P Jr et al. (2023) Cureus | 38021615 | 4 | 2026-12-23 | 1da94541, 2649b7af, b7251a9d, ee757d59 |
