@@ -9,11 +9,34 @@
   "source_year": 2020,
   "source_date": "2020-06-08",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6437",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012469",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Levetiracetam",
+    "subject_id": "CHEBI:6437",
+    "predicate": "TREATS",
+    "object": "Infantile spasms",
+    "object_id": "HP:0012469",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,12 +44,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +71,5 @@
   "claim_text": "An infant with neurofibromatosis type 1-associated symptomatic infantile spasms remained seizure-free on levetiracetam monotherapy at one-year follow-up.",
   "claim_type": "drug_response",
   "source_quote": "At one-year follow-up, our patient continues to remain seizure-free on levetiracetam monotherapy. Based on this, her infantile spasms were classified as symptomatic IS with NF1 as the etiology.",
-  "notes": "Full text read from PMC7334590 (Epilepsy Behav Rep 2020;14:100374; PMID:32642639). PubMed XML erratum check (2026-12-24): no ErratumIn or RetractionIn. Note: initial levetiracetam did not prevent next-day focal impaired awareness seizures or progression to IS; IS resolved after a one-time course of high-dose steroids, after which continued levetiracetam monotherapy maintained seizure freedom at 1-year follow-up. Single-patient case report (n=1); evidence_strength=2 per rubric."
+  "notes": "Full text read from PMC7334590 (Epilepsy Behav Rep 2020;14:100374; PMID:32642639). PubMed XML erratum check (2026-12-24): no ErratumIn or RetractionIn. Note: initial levetiracetam did not prevent next-day focal impaired awareness seizures or progression to IS; IS resolved after a one-time course of high-dose steroids, after which continued levetiracetam monotherapy maintained seizure freedom at 1-year follow-up. Single-patient case report (n=1); evidence_strength=2 per rubric. [Otto 2026-12-24] Grounded via SRI Name Resolver + Node Normalizer (CHEBI:6437 Levetiracetam, HP:0012469 Infantile spasms, MONDO:0018975 neurofibromatosis type 1; context NCBITaxon:9606). Triple: CHEBI:6437 TREATS HP:0012469 (biolink:treats, result_polarity: positive; reflects 1-year maintenance of seizure freedom on levetiracetam monotherapy after initial steroid-induced resolution). RTX-KG2 check: no existing edge for CHEBI:6437 with HP:0012469 or MONDO:0018097 (n_matches=0)."
 }
