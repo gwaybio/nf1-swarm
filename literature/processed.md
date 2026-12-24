@@ -1423,3 +1423,4 @@
 | Kaplan G, Smith DM, Wan MW et al. (2025) J Genet Couns — qualitative interviews of 15 UK HCPs on NF1 pregnancy/reproductive counseling (no NF1 patients or biology/clinical outcomes; out of scope, 0 NF1 claims) | 41216676 | 0 | 2026-12-23 | 0 claims |
 | Wang et al. (2023) Sci Adv | 38000020 | 16 | 2026-12-23 | 79509307, 8cb2980e, 575e689b, 54975bff, b0d98aaa, 879af344, abea3383, b10ced8e, 0fe83867, 42fd1048, 58a494b7, 78eddb80, 45025bf1, 222946cf, f27e1611, 0b018234 |
 | Soukar et al. (2025) Sci Rep — CoREST inhibition in MPNST | 40128216 | 11 | 2026-12-23 | 0a12df0a, 35b05180, 9009ab02, df4f912e, f9f2d637, 7ea66d47, 69addeb9, e874d951, 1c19e5d4, 87ea16b1, 32979e13 |
+| Kohlmeyer et al. (2023) | 37410426 | 19 | 2026-12-23 | fe568f9c, 4875496e, b3048cf6, e10d5661, d07ec33d, f838b45f, 347cba11, c8b45008, bd725359, 90eba254, 8d9bd7ea, 22dbde04, 5d02779f, 1fdb170f, f8004dcc, a278d85c, c3936ae0, 003e1298, 9277cda1 |
