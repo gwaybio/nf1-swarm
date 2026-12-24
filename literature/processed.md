@@ -1384,3 +1384,4 @@
 | Urbano Ferreira et al. (2026) — Endocrinol Diabetes Metab Case Rep | 41734449 | 3 | 2026-12-23 | pending_f87e9157, pending_a1a97f93, pending_bf35fb50 |
 | Damen L et al. (2026) J Med Genet | 41702693 | 5 | 2026-12-23 | 454b74aa, 2dbab9fa, 2dffb359, 9c2b68e5, 463bde06 |
 | Ye C, Tao H (2026) — J Neurosurg Case Lessons | 41698199 | 4 | 2026-12-23 | 4038e22d, 296401e7, b46bf60f, 0e1efe70 |
+| van Abeelen et al. (2026) J Child Neurol | 41700776 | 11 | 2026-12-23 | 5a4e15c2, 5ba65a04, 73ef8726, 057a908b, b257d9c4, 0d193c8f, cf01dc23, 5911814a, 742c778e, a1dd30fc, f96fb49f |
