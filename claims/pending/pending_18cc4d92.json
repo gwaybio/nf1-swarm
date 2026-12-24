@@ -8,7 +8,48 @@
   "source_date": "2025-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31159051_31159052del",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100545",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001250",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0200036",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001482",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +61,15 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,7 +82,13 @@
   "assay_id": null,
   "variant": {
     "text": "c.246_247del (p.Gln83Valfs*23)",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31159051_31159052del",
+    "mane_c_hgvs": "NM_001042492.3:c.246_247del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Gln83ValfsTer23)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
   "claim_text": "In a family segregating heterozygous NF1 NM_001042492.2:c.246_247del (p.Gln83Valfs*23), the 49-year-old affected father presented with arterial stenosis, multiple cafe-au-lait spots, seizures, and skin and subcutaneous nodules.",
   "claim_type": "phenotype_association",
@@ -45,6 +97,6 @@
   "knowledge_level": "observation",
   "assay": "clinical physical examination and trio whole-exome sequencing",
   "source_quote": "Notably, symptoms indicative of neurofibromatosis type 1 (NF1) were observed in both the patient’s father and one of his siblings. The patient's father, a 49-year-old male, presents with arterial stenosis, multiple café -au-lait spots, seizures, as well as skin and subcutaneous nodules.",
-  "notes": "Extracted from Clinical manifestations section (father confirmed to carry heterozygous NF1 NM_001042492.2:c.246_247del, p.Gln83Valfs*23 in Results). Note that the abstract erroneously attributes the father's arterial stenosis and seizures to the 8-year-old proband.",
+  "notes": "Extracted from Clinical manifestations section (father confirmed to carry heterozygous NF1 NM_001042492.2:c.246_247del, p.Gln83Valfs*23 in Results). Note that the abstract erroneously attributes the father's arterial stenosis and seizures to the 8-year-old proband. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 -- single-patient multi-phenotype clinical presentation summary with arterial stenosis, multiple cafe-au-lait spots, seizures, and skin and subcutaneous nodules; no single Biolink triple cleanly captures all 4 phenotypes). Variant normalized via scripts/variant_normalizer.py (VariantValidator 4.0.1.dev7+gbdab9c72f, GRCh38; coding description NM_001042492.2:c.246_247del normalized while preserving Dirk's verbatim text and reference_sequence): NC_000017.11:g.31159051_31159052del / NM_001042492.3:c.246_247del / NP_001035957.1:p.(Gln83ValfsTer23). Entities (all HAS_OBJECT): NCBIGene:4763 (Gene: NF1), NC_000017.11:g.31159051_31159052del (Mutation), MONDO:0018975 (Disease: neurofibromatosis type 1), HP:0100545 (Phenotype: Arterial stenosis), HP:0000957 (Phenotype: Cafe-au-lait spot), HP:0001250 (Phenotype: Seizure; verified via EBI OLS4 HP — SRI Node Normalizer collapses HP:0001250 to MONDO:0005027 epilepsy, retained HP:0001250 as clinical seizure phenotype), HP:0200036 (Phenotype: Skin nodule), HP:0001482 (Phenotype: Subcutaneous nodule). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite clinical physical examination and trio WES), ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check (PloverDB via batch_ground_lookup.py, 2026-12-23): NCBIGene:4763|MONDO:0018975 returned 0 direct edges. Sources (accessed 2026-12-23): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2), EBI OLS4 (HP), VariantValidator 4.0.1.dev7+gbdab9c72f, RTX-KG2c PloverDB.",
   "pending_id": "18cc4d92"
 }

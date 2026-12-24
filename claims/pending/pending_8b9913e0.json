@@ -8,11 +8,33 @@
   "source_date": "2025-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31159051_31159052del",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1 c.246_247del (p.Gln83Valfs*23)",
+    "subject_id": "NC_000017.11:g.31159051_31159052del",
+    "predicate": "CAUSES",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,10 +42,15 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -33,10 +60,16 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": {
     "text": "c.246_247del (p.Gln83Valfs*23)",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31159051_31159052del",
+    "mane_c_hgvs": "NM_001042492.3:c.246_247del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Gln83ValfsTer23)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
   "claim_text": "The heterozygous frameshift variant NF1 NM_001042492.2:c.246_247del (p.Gln83Valfs*23, rs771115661) introduces a premature stop codon 22 positions downstream and is pathogenic for autosomal dominant neurofibromatosis type 1, confirmed by trio whole-exome sequencing in an 8-year-old boy and his father.",
   "claim_type": "genetic_association",
@@ -45,6 +78,6 @@
   "knowledge_level": "observation",
   "assay": "trio whole-exome sequencing",
   "source_quote": "Following whole-exome sequencing analysis, a harmful heterozygous mutation was found in both the proband and his father in the NF1 gene at codon 83 (NM_001042492.2: c.246_247del, p.Gln83Valfs*23). This mutation causes a frameshift, resulting in a premature stop codon 22 positions downstream (rs771115661).",
-  "notes": "Case report of a nonconsanguineous family; variant classified as pathogenic (ClinVar ID: 527470; ACMG class 1) and confirmed NF1 diagnosis by NIH criteria in both proband and father.",
+  "notes": "Case report of a nonconsanguineous family; variant classified as pathogenic (ClinVar ID: 527470; ACMG class 1) and confirmed NF1 diagnosis by NIH criteria in both proband and father. | Grounded by Otto (2026-12-23): semantic_triple NC_000017.11:g.31159051_31159052del CAUSES (biolink:causes) MONDO:0018975 (pathogenic heterozygous NF1 frameshift variant causing autosomal dominant NF1 in proband and father). Variant normalized via scripts/variant_normalizer.py (VariantValidator 4.0.1.dev7+gbdab9c72f, GRCh38; coding description NM_001042492.2:c.246_247del normalized while preserving Dirk's verbatim text and reference_sequence): NC_000017.11:g.31159051_31159052del / NM_001042492.3:c.246_247del / NP_001035957.1:p.(Gln83ValfsTer23). Entities: NC_000017.11:g.31159051_31159052del (Mutation, HAS_SUBJECT; ClinVar:527470, dbSNP:rs771115661), MONDO:0018975 (Disease: neurofibromatosis type 1, HAS_OBJECT), NCBIGene:4763 (Gene: NF1, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002118 (exome sequencing assay), ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check (PloverDB via batch_ground_lookup.py, 2026-12-23): NCBIGene:4763|MONDO:0018975, CLINVAR:527470|MONDO:0018975, DBSNP:rs771115661|MONDO:0018975 returned 0 direct edges. Sources (accessed 2026-12-23): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2), EBI OLS4, VariantValidator 4.0.1.dev7+gbdab9c72f, RTX-KG2c PloverDB.",
   "pending_id": "8b9913e0"
 }
