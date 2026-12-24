@@ -1588,3 +1588,4 @@
 | Nobeyama et al. (2022) | 36335228 | 9 | 2026-12-24 | d48e15b3, 5d895ca6, a3d21574, d3a0443c, e3cbbde2, d2e04119, 29a48e76, 783a0c92, 4b659bfd |
 | Bilder DA et al. (2016) | 27465244 | 6 | 2026-12-24 | 7260ff2c, 5f03493d, b77b08db, 5ad55e1a, 3a5158f2, 3f0fd10c |
 | Lee D, Lawler S, Kim Y et al. (2026) — NPJ Syst Biol Appl | 41545416 | 10 | 2026-12-24 | 5231c1d6, 92711b83, ee6f8a03, 89e3e965, 43967ac4, c3486bdc, 68b7a052, 3d92f46c, 79215c17, 76dfaa9e |
+| Dermawan JK, DiNapoli SE, Mullaney KA et al. (2023) Genes Chromosomes Cancer — ALK-rearranged mesenchymal neoplasms (non-IMT, non-EFH; no NF1 patients or biology; out of scope, 0 NF1 claims) | 36125853 | 0 | 2026-12-24 | 0 claims |
