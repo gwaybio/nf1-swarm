@@ -12,8 +12,25 @@
   "source_date": "2022-11-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001888",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Decreased total lymphocyte count",
+    "object_id": "HP:0001888"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -24,13 +41,21 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "complete blood count (CBC) testing (XE-5000; Sysmex)",
-  "notes": "Full text read from PMC9637152 (Sci Rep 2022 Nov 5;12:18771; PMID:36335228). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Cohort: 153 Japanese NF1 patients (78 males, 75 females; NIH 1987 criteria; preoperative surgical excision of neurofibroma) vs. 51 age-matched non-NF1 lipoma controls (31 males, 20 females; preoperative surgical excision of lipoma); preoperative CBC within 6 weeks using Sysmex XE-5000 analyzer; Mann-Whitney U test (p < 0.05). Strength 3 (moderate): well-sized single-center clinical cohort with sex stratification, limited by surgical lipoma controls, no CRP/ESR or comorbidity data, and no NF1 severity/tumor burden stratification. Table 1 (lymphocytes: 1430 +/- 348 vs. 2083 +/- 548/uL in males; 1376 +/- 437 vs. 2056 +/- 554/uL in females). Reinforces existing accepted claim C10979 (PMID:27448806) demonstrating lymphopenia in NF1.",
-  "cell_type": "lymphocyte"
+  "notes": "Full text read from PMC9637152 (Sci Rep 2022 Nov 5;12:18771; PMID:36335228). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Cohort: 153 Japanese NF1 patients (78 males, 75 females; NIH 1987 criteria; preoperative surgical excision of neurofibroma) vs. 51 age-matched non-NF1 lipoma controls (31 males, 20 females; preoperative surgical excision of lipoma); preoperative CBC within 6 weeks using Sysmex XE-5000 analyzer; Mann-Whitney U test (p < 0.05). Strength 3 (moderate): well-sized single-center clinical cohort with sex stratification, limited by surgical lipoma controls, no CRP/ESR or comorbidity data, and no NF1 severity/tumor burden stratification. Table 1 (lymphocytes: 1430 +/- 348 vs. 2083 +/- 548/uL in males; 1376 +/- 437 vs. 2056 +/- 554/uL in females). Reinforces existing accepted claim C10979 (PMID:27448806) demonstrating lymphopenia in NF1. | Grounded 2026-12-24 (Otto): MONDO:0018975 HAS_PHENOTYPE HP:0001888 (Decreased total lymphocyte count; HPO exact synonym 'Lymphopenia'; SRI Node Normalizer conflates HP:0001888 to MONDO:0003783, kept HP:0001888 per Phenotype schema and C10979). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000178 (blood, closest UBERON term for peripheral blood), cell_type_id=CL:0000542 (lymphocyte); assay_id left null (no exact OBI term for automated Sysmex XE-5000 CBC). RTX-KG2 check_edge_exists(MONDO:0018975, HP:0001888): 0 edges (0 for MONDO:0003783). Sources (2026-12-24): SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (HP, CL, UBERON, OBI), edge_constraints.yaml v2.2, RTX-KG2c PloverDB.",
+  "cell_type": "lymphocyte",
+  "cell_type_id": "CL:0000542"
 }
