@@ -17,13 +17,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "upper eyelid",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001712",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -32,7 +32,23 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000508",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -41,7 +57,12 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Case 3 (17-year-old male with NF1); a similar right upper eyelid plexiform neurofibroma causing S-shaped mechanical ptosis obscuring the right eyeball was also observed in Case 2 (15-year-old male with NF1). Extracted from PMC5198423 full text."
+  "notes": "Case 3 (17-year-old male with NF1); a similar right upper eyelid plexiform neurofibroma causing S-shaped mechanical ptosis obscuring the right eyeball was also observed in Case 2 (15-year-old male with NF1). Extracted from PMC5198423 full text. Grounded 2026-12-23 via SRI Name Resolver / Node Normalizer and EBI OLS4 (MONDO/HPO/UBERON/NCBITaxon): MONDO:0018975 (neurofibromatosis type 1), HP:0009732 (Plexiform neurofibroma), HP:0000508 (Ptosis), UBERON:0001712 (upper eyelid). RTX-KG2 checked for MONDO:0018975->HP:0009732/MONDO:0003304 and MONDO:0018975->HP:0000508/MONDO:0000728 (0 direct edges). semantic_triple left null (claim-only) because mechanical causation of ptosis by a plexiform neurofibroma has no matching Biolink predicate in edge_constraints.yaml (CAUSES is Mutation-only)."
 }

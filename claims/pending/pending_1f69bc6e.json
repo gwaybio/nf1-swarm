@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -30,9 +30,31 @@
   "assay": "ophthalmic examination and brain MRI",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gaze-evoked nystagmus",
+    "object_id": "HP:0000640"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000640",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -41,7 +63,12 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Case 1 (13-year-old male with NF1); brain MRI showed no optic pathway glioma. Extracted from PMC5198423 full text."
+  "notes": "Case 1 (13-year-old male with NF1); brain MRI showed no optic pathway glioma. Extracted from PMC5198423 full text. Grounded 2026-12-23 via SRI Name Resolver / Node Normalizer and EBI OLS4 (MONDO/HPO/NCBITaxon): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000640 (Gaze-evoked nystagmus); MONDO:0016167 (optic pathway glioma) included in related_nodes as the absent comparator condition. RTX-KG2 checked for MONDO:0018975->HP:0000640, MONDO:0018975->HP:0000639/MONDO:0004843, and MONDO:0018975->MONDO:0016167 (0 direct edges)."
 }
