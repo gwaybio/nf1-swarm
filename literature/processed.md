@@ -1444,3 +1444,4 @@
 | Abdessayed et al. (2017) BMC Cancer | 28851321 | 5 | 2026-12-23 | 85c048f4, 9ff23af3, 784740a9, 0fa2c9f1, de254ff4 |
 | Hoshimoto et al. (2009) Rare Tumors | 21139895 | 3 | 2026-12-23 | 31882f93, 8f2abadd, 437e2e17 |
 | Kinoshita et al. (2019) BMC Surg | 31023294 | 4 | 2026-12-23 | pending_14516ed6, pending_68865f41, pending_2759bab2, pending_5de35323 |
+| Sinichenkova et al. (2022) | 36353528 | 6 | 2026-12-23 | ad4e62ff, 6726eb38, 2a7bd0ad, f00ebb4c, d67d4e89, 6b749a51 |
