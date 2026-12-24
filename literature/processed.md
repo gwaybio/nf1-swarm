@@ -1615,3 +1615,4 @@
 | Ishigaki et al. (2018) EJVES Short Rep | 29276786 | 2 | 2026-12-24 | 94083201, 82611030 |
 | Gokkus et al. (2023) | 38013269 | 4 | 2026-12-24 | 018dd5e2, d86d639a, e9f149f8, 9e7632e9 |
 | Overgaard et al. (2020) — Radiol Case Rep | 31969968 | 4 | 2026-12-24 | 378c874f, 55d61eb8, 5d0ce987, 9b4ddcc6 |
+| Balanescu et al. (2019) | 31376544 | 4 | 2026-12-24 | 0b9e4eda, 46a6ee63, a05e8d76, c8465fc9 |
