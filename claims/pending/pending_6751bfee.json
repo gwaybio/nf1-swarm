@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "Iris dermoscopy was performed, in which brownish-yellow nodules were observed bilaterally, compatible with Lisch nodules (Fig. 2). The combination of these clinical findings allowed the diagnosis of neurofibromatosis type 1, according to the NIH criteria.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Lisch nodules",
+    "object_id": "HP:0009737"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,12 +42,19 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "iris",
+  "tissue_id": "UBERON:0001769",
   "assay": "iris dermoscopy",
-  "notes": "Single case report (n=1, 38-year-old female with light-colored irises, 10 cutaneous neurofibromas, a 10 cm plexiform neurofibroma, and 4 cafe-au-lait macules without axillary/inguinal freckling). Polarized-light iris dermoscopy identified bilateral Lisch nodules, fulfilling NIH diagnostic criteria for NF1. No genetic testing performed; no errata in PubMed XML."
+  "notes": "Single case report (n=1, 38-year-old female with light-colored irises, 10 cutaneous neurofibromas, a 10 cm plexiform neurofibroma, and 4 cafe-au-lait macules without axillary/inguinal freckling). Polarized-light iris dermoscopy identified bilateral Lisch nodules, fulfilling NIH diagnostic criteria for NF1. No genetic testing performed; no errata in PubMed XML. Grounded 2026-12-23 via SRI Name Resolver + Node Normalizer (nf1_core_cache + live SRI lookup): MONDO:0018975 (neurofibromatosis type 1), HP:0009737 (Lisch nodules), UBERON:0001769 (iris), NCBITaxon:9606 (Homo sapiens); ECO:0000180 (clinical study evidence) verified via identifier_lookups.py; assay_id left unset (no specific OBI term for iris dermoscopy). RTX-KG2 check (MONDO:0018975 -> HP:0009737): 0 direct edges found."
 }
