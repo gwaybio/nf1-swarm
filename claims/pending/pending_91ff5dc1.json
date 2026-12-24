@@ -13,8 +13,34 @@
   "source_date": "2024-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "PMC11374499 Results > Effectiveness of radiation and MEKi in in vivo models of NF1-deficient glioblastoma (Fig. 5D). Fig. 5D caption: 'Two tumors from each arm of JHH-136 were collected five hours after the last treatment dose, lysed and subjected to immunoblotting'. Evidence strength 3 (validated NF1 xenograft model; ECO:0000179 per evidence_rubric.yaml v2.0). Caveat: only two tumors per arm from a single xenograft model (JHH-136) were immunoblotted.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_VT28",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "PMC11374499 Results > Effectiveness of radiation and MEKi in in vivo models of NF1-deficient glioblastoma (Fig. 5D). Fig. 5D caption: 'Two tumors from each arm of JHH-136 were collected five hours after the last treatment dose, lysed and subjected to immunoblotting'. Evidence strength 3 (validated NF1 xenograft model; ECO:0000179 per evidence_rubric.yaml v2.0). Caveat: only two tumors per arm from a single xenograft model (JHH-136) were immunoblotted. | Grounded by Otto (2026-12-24): Claim-only (semantic_triple: null, DESIGN.md A7): compound PD/efficacy-dissociation claim (ongoing pERK suppression after final dose is insufficient alone for durable tumor growth inhibition; immunoblot from MEKi arms); INHIBITS GO:0070371 alone would drop the core insufficiency conclusion. Entities: CHEBI:88249 (Mirdametinib), GO:0070371 (ERK1 and ERK2 cascade), NCBIGene:4763 (NF1), MONDO:0018177 (glioblastoma), CVCL_VT28 (JHH-136). Context: organism_id=NCBITaxon:10090 (Mus musculus; NSG host); cell_line_id=CVCL_VT28; cell_type_id left null (tumor identity modeled via MONDO, not CL; CL:0000030 'glioblast' is neural progenitor, not tumor cell). assay_id=OBI:0000854 (western blot assay). RTX-KG2c: 0 edges for CHEBI:88249->GO:0070371; RTX-KG2c: 0 edges for CHEBI:88249->MONDO:0018177; 0 for CHEBI:88249->NCBIGene:4763; upstream target edges exist for CHEBI:88249->NCBIGene:5604 MAP2K1 (4 edges: 2 biolink:affects [PMID:26267534, PMID:26582713], 2 biolink:physically_interacts_with) and CHEBI:88249->NCBIGene:5605 MAP2K2 (2 biolink:affects edges [PMID:23398453]). Sources: SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, NCBITaxon 2026-11-09, OBI 2026-11-03, CL 2026-11-13, HP 2026-12-09, ECO loaded 2026-12-18); Cellosaurus 57.0 (2026-10-22); RTX-KG2c PloverDB (kg2c-2.10.1-v1.0, Biolink 4.2.1; queried directly using message.knowledge_graph on 2026-12-24).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +64,8 @@
   "organism": "NOD scid gamma (NSG) mouse",
   "cell_line": "JHH-136",
   "cell_type": "glioblastoma cell",
-  "assay": "immunoblot (tumor lysate, phospho-ERK)"
+  "assay": "immunoblot (tumor lysate, phospho-ERK)",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_VT28",
+  "assay_id": "OBI:0000854"
 }

@@ -13,8 +13,24 @@
   "source_date": "2024-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "PMC11374499 Results > MEKi does not potentiate temozolomide efficacy in glioblastoma models (Fig. 6A). Fig. 6A caption: neurospheres treated with DMSO, 10 µM TMZ, 10 nM mirdametinib, 5 Gy radiation, or combinations. Five neurosphere lines in study: NF1-deficient (JHH-136, JHH-520, JHU-1016B) and NF1-intact (HSR-GBM1, JHU-0879). Negative result; does not assert equivalence.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72564",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "PMC11374499 Results > MEKi does not potentiate temozolomide efficacy in glioblastoma models (Fig. 6A). Fig. 6A caption: neurospheres treated with DMSO, 10 µM TMZ, 10 nM mirdametinib, 5 Gy radiation, or combinations. Five neurosphere lines in study: NF1-deficient (JHH-136, JHH-520, JHU-1016B) and NF1-intact (HSR-GBM1, JHU-0879). Negative result; does not assert equivalence. | Grounded by Otto (2026-12-24): Claim-only (semantic_triple: null, DESIGN.md A7): drug-drug combination null synergy finding (temozolomide + mirdametinib) in glioblastoma neurospheres; no pairwise drug-synergy predicate in edge_constraints.yaml v2.2. Entities: CHEBI:72564 (Temozolomide), CHEBI:88249 (Mirdametinib), MONDO:0018177 (glioblastoma). Context: organism_id=NCBITaxon:9606; cell_type_id left null (tumor identity modeled via MONDO, not CL; CL:0000030 'glioblast' is neural progenitor, not tumor cell). assay_id null (IncuCyte S3 live-cell growth assay). RTX-KG2c: 15 edges for CHEBI:72564->MONDO:0018177 (incl. 3 biolink:treats_or_applied_or_studied_to_treat [11, 4, 20 PMIDs], 1 biolink:applied_to_treat, 5 biolink:in_clinical_trials_for, 2 biolink:affects, 2 biolink:related_to, 1 biolink:causes, 1 biolink:disrupts). RTX-KG2c: 0 edges for CHEBI:88249->MONDO:0018177; 0 for CHEBI:88249->NCBIGene:4763; upstream target edges exist for CHEBI:88249->NCBIGene:5604 MAP2K1 (4 edges: 2 biolink:affects [PMID:26267534, PMID:26582713], 2 biolink:physically_interacts_with) and CHEBI:88249->NCBIGene:5605 MAP2K2 (2 biolink:affects edges [PMID:23398453]). Sources: SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (MONDO 2026-12-01, ChEBI 258, GO 2026-07-26, NCBITaxon 2026-11-09, OBI 2026-11-03, CL 2026-11-13, HP 2026-12-09, ECO loaded 2026-12-18); Cellosaurus 57.0 (2026-10-22); RTX-KG2c PloverDB (kg2c-2.10.1-v1.0, Biolink 4.2.1; queried directly using message.knowledge_graph on 2026-12-24).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "cell_type": "glioblastoma cell",
-  "assay": "IncuCyte S3 live-cell growth assay"
+  "assay": "IncuCyte S3 live-cell growth assay",
+  "organism_id": "NCBITaxon:9606"
 }
