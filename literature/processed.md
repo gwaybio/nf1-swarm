@@ -1492,3 +1492,4 @@
 | Sugita S, Aoyama T, Emori M et al. (2021) — Diagn Pathol | 34461930 | 6 | 2026-12-23 | 97281f56, 78c1a7dc, 77b73572, e5346edd, 3a0befce, ee67e88d |
 | Hartung et al. (2025) | 41084057 | 7 | 2026-12-23 | 7b95afc1, 9fe481d4, 6009f329, 3efd0280, d875ee9b, c54b8fb1, 28697525 |
 | Yin et al. (2021) — Int J Clin Exp Pathol | 34760042 | 5 | 2026-12-23 | ff60c7a3, 628ae7df, 6a3a3e1f, 74f1dec7, a403e8c9 |
+| Matsunaga K, Kikuno M, Sakamoto H et al. (2024) — Intern Med | 38569908 | 5 | 2026-12-23 | pending_6bfcaa4a, pending_36d55409, pending_f18bf654, pending_61224e55, pending_81fd7be9 |
