@@ -1657,3 +1657,4 @@
 | Friedrich RE et al. (2025) | 40322203 | 5 | 2026-12-24 | f3f4d8cb, 193e6208, 47ae6ba5, fbf63397, cdfcd90a |
 | Rath R, Kaur S, Baig SA et al. (2016) — Case Rep Radiol | 27382495 | 7 | 2026-12-24 | 6899f840, 34121ff5, 6455dc7b, a4f61bcd, d743d0ed, 99ebf699, af8fe989 |
 | Soltaninia et al. (2023) | 37974847 | 1 | 2026-12-24 | pending_893b0389 |
+| Cacchione et al. (2021) Diagnostics | 33540839 | 5 | 2026-12-24 | 98a85136, 5b2742c8, 4ad6cd04, 1ccd4cf0, ae95e4b3 |
