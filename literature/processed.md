@@ -1513,3 +1513,4 @@
 | Noishiki H, Yamauchi H, Komaki K et al. (2025) — Cureus | 40051696 | 3 | 2026-12-23 | ad4f29de, 5e4ba932, ed7b9d61 |
 | Merker VL, Plotkin SR, Charns MP et al. (2021) Patient Educ Couns — qualitative interviews of 18 adults with schwannomatosis on diagnostic communication preferences (no NF1 patients, biology, or clinical outcomes; out of scope, 0 NF1 claims) | 33051127 | 0 | 2026-12-23 | 0 claims |
 | Mandalà S et al. (2021) — Int J Surg Case Rep | 33444965 | 4 | 2026-12-23 | 6236da3b, 85bcab3a, fd9e163b, 5bf72ba0 |
+| Karwacki et al. (2021) Arch Med Sci | 34522251 | 13 | 2026-12-23 | 7be78e22, 9e05c1f3, 7929abe7, 00e0b030, 668b8470, 3517af53, bd234de1, 2f9864ea, 0b02dbda, 84d1684b, 143b2008, b1333277, ee4d435c |
