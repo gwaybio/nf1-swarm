@@ -1545,3 +1545,4 @@
 | Zhang L et al. (2024) | 38884078 | 4 | 2026-12-23 | 4b09f136, b77abcf0, 2da888da, be979e61 |
 | Souldi et al. (2016) | 27518244 | 2 | 2026-12-23 | 39f66773, 044dd277 |
 | Alesi V, Lepri FR, Dentici ML et al. (2022) — Eur J Hum Genet | 35879407 | 3 | 2026-12-24 | 660f6c57, f201f9a3, 04df56cc |
+| Bicudo et al. (2024) | 38493052 | 6 | 2026-12-24 | fe853ec5, cfe08cee, 96bb158e, 788ab0f8, 06e0f3e3, dffdbeb2 |
