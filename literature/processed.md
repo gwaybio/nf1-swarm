@@ -1508,3 +1508,4 @@
 | Banerjee et al. (2025) Sci Data | 40664660 | 10 | 2026-12-23 | 95126617, 7b8fed5a, fb8ad62f, c18f78ad, a128032a, 8272bfc2, b30f5fd4, 751e019f, 0780487e, 033a6c06 |
 | Garzon et al. (2024) | 39022906 | 17 | 2026-12-23 | 7ff919ec, 3c87e6c1, 423e4760, b5735087, 9aac9dcd, d0c8edd9, 2635ef73, 829e1856, 81826787, 413aa010, 2619c1bc, c398d0d9, a104b861, 07e2792b, 9ea9d1c2, 04d0e825, abbdb62d |
 | Barke J, Coad J, Harcourt D (2016) J Community Genet | 26201467 | 4 | 2026-12-23 | 91c60e80, db0f14c0, 722e29a4, 14b50718 |
+| Karwacki MW (2020) — Contemp Oncol (Pozn) | 32774141 | 4 | 2026-12-23 | pending_76e9d76f, pending_4958518d, pending_586c51a3, pending_4c8d5a42 |
