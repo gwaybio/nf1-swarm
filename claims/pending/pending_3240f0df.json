@@ -8,7 +8,23 @@
   "source_date": "2017-07-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +53,8 @@
   "knowledge_level": "observation",
   "assay": "immunohistochemistry for H3K27me3 (rabbit monoclonal clone C36B11, 1:200 dilution)",
   "source_quote": "H3K27me3 staining was evaluated by immunohistochemistry in seven cases (1 sporadic, 2 RT-induced and 4 NF1 associated MPNST), showing loss of expression in all except one NF1-related MPNST (Fig. 3).",
-  "notes": "Split by etiology context per DESIGN.md A5 (NF1-associated subgroup only; see companion RT-induced claim). Table 1 NF1-associated H3K27me3 results: Case 2 (36/M, neck) Retained; Cases 9 (31/F, neck), 12 (27/F, neck), and 13 (20/M, neck) Loss; Cases 3, 4, 6, 8, and 11 not done (ND). Methods scoring criterion: \"A nuclear signal was evaluated and recorded as positive or negative, compared to the internal positive controls (stromal, endothelial and/or inflammatory cells).\" (clone C36B11, Cell Signaling Technology, whole tissue sections). Very small tested subgroup (n=4); strength 2 per evidence_rubric.yaml."
+  "notes": "Split by etiology context per DESIGN.md A5 (NF1-associated subgroup only; see companion RT-induced claim). Table 1 NF1-associated H3K27me3 results: Case 2 (36/M, neck) Retained; Cases 9 (31/F, neck), 12 (27/F, neck), and 13 (20/M, neck) Loss; Cases 3, 4, 6, 8, and 11 not done (ND). Methods scoring criterion: \"A nuclear signal was evaluated and recorded as positive or negative, compared to the internal positive controls (stromal, endothelial and/or inflammatory cells).\" (clone C36B11, Cell Signaling Technology, whole tissue sections). Very small tested subgroup (n=4); strength 2 per evidence_rubric.yaml. | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null — IHC marker loss/retention counts [3/4 loss, 1/4 retained] in NF1-associated HN-MPNST have no faithful Biolink predicate; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor; normalizes to MONDO:0002675 neurofibrosarcoma in SRI Babel). Unmapped: H3K27me3 histone PTM (SRI returns CHEBI:85045 / PR:000037457) omitted from related_nodes because node_schemas.yaml v2.1 has no ChemicalEntity or histone-modification label. Context: NCBITaxon:9606 (Homo sapiens), UBERON:0007811 (craniocervical region; synonym 'head and neck'), OBI:0001986 (immunohistochemistry). ECO:0000180 verified. RTX-KG2: 0 direct edges for MONDO:0017827|CHEBI:85045 and MONDO:0018975|MONDO:0017827. Sources: SRI Name Resolver v1.7.0, SRI Node Normalization v2.5.1, bmt Biolink 4.4.4, EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09, EFO 3.97.0, NCIT 26.02d [2026-03-19]), UniProtKB human Swiss-Prot (2026-12-24); RTX-KG2 (kg2cploverdb.transltr.io/query, live knowledge_graph checked 2026-12-24).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0007811",
+  "assay_id": "OBI:0001986"
 }

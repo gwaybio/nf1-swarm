@@ -8,7 +8,33 @@
   "source_date": "2017-07-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0012817",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0956989",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005212",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0010434",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +63,7 @@
   "knowledge_level": "statistical_association",
   "assay": "Kaplan-Meier survival analysis and log-rank test",
   "source_quote": "On comparing the OS between the HN MPNST study group (n = 13) to other head and neck soft tissue sarcomas (OHNSTS) from our database with confirmed molecular diagnosis (Ewing sarcoma n = 8, Ewing-like sarcoma with CIC-rearrangements n = 11, rhabdomyosarcoma n = 97 and synovial sarcoma n = 34) [31–35], MPNST patients had the worst outcome (p < 0.0001) (Fig. 5).",
-  "notes": "Results — Survival Analysis; SPSS v24.0 univariable log-rank test. Fig. 5 caption reports: \"a Ewing and Ewing-like sarcomas, MPNSTs, rhabdomyosarcomas and synovial sarcomas (p = 0.001), b MPNST patients had a worst outcome compared to OHNSTS (p < 0.0001)\". Cohort heterogeneity caveat: HN-MPNST group mixes 9 NF1-associated, 3 RT-induced, and 1 sporadic case; no adjustment for age, stage, tumor size, or treatment era across institutional cohorts [31–35]. Strength 2 per evidence_rubric.yaml."
+  "notes": "Results — Survival Analysis; SPSS v24.0 univariable log-rank test. Fig. 5 caption reports: \"a Ewing and Ewing-like sarcomas, MPNSTs, rhabdomyosarcomas and synovial sarcomas (p = 0.001), b MPNST patients had a worst outcome compared to OHNSTS (p < 0.0001)\". Cohort heterogeneity caveat: HN-MPNST group mixes 9 NF1-associated, 3 RT-induced, and 1 sporadic case; no adjustment for age, stage, tumor size, or treatment era across institutional cohorts [31–35]. Strength 2 per evidence_rubric.yaml. | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null — multi-disease OS comparison [HN-MPNST vs 4 comparator sarcomas; log-rank p < 0.0001] has no faithful Biolink predicate; DESIGN.md A7). Entities: MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0012817 (Ewing sarcoma), MONDO:0956989 (CIC-rearranged sarcoma), MONDO:0005212 (rhabdomyosarcoma), MONDO:0010434 (synovial sarcoma). Cohort database category soft tissue sarcoma (MONDO:0018078) noted, not added to keep related_nodes focused on compared diseases. Context: NCBITaxon:9606 (Homo sapiens), UBERON:0007811 (craniocervical region; synonym 'head and neck'). assay_id left null (OBI:0200088 covers Kaplan-Meier; no exact OBI term found for log-rank test in compound assay string). ECO:0000180 verified. RTX-KG2: 0 direct edges for MONDO:0018975|MONDO:0005212 (not an NF1-comparator pair). Sources: SRI Name Resolver v1.7.0, SRI Node Normalization v2.5.1, bmt Biolink 4.4.4, EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09, EFO 3.97.0, NCIT 26.02d [2026-03-19]), UniProtKB human Swiss-Prot (2026-12-24); RTX-KG2 (kg2cploverdb.transltr.io/query, live knowledge_graph checked 2026-12-24).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0007811"
 }
