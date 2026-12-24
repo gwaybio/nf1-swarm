@@ -10,21 +10,49 @@
   "source_date": "2024-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Optic glioma",
+    "object_id": "HP:0009734"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "45f2f404",
   "claim_text": "Optic pathway glioma was detected on brain MRI in 52.4% (11/21) of pediatric NF1 patients in a single-center Italian retrospective cohort, most commonly modified Dodge classification grade Ia (6/11).",
   "claim_type": "phenotype_association",
@@ -32,5 +60,6 @@
   "source_quote": "On the other hand, 11 patients out of 21 (52.4%) proved to have an OPG, with more than half of these subjects (6/11) that showed an mDC grade equal to Ia, while the remaining patients that scored either a grade 2b (4/11) or 4b (1/11).",
   "tissue": "optic pathway",
   "assay": "1.5 T brain MRI (STIR T2-weighted sequence) with modified Dodge classification",
-  "notes": "Single-center retrospective MRI-referred cohort of 21 NF1 children (ages 5-18 years); remaining OPG grades were 2b (4/11) and 4b (1/11)."
+  "assay_id": "OBI:0002985",
+  "notes": "Single-center retrospective MRI-referred cohort of 21 NF1 children (ages 5-18 years); remaining OPG grades were 2b (4/11) and 4b (1/11). | Grounded by Otto (2026-12-24): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE (biolink:has_phenotype) HP:0009734 (Optic glioma; SRI NN maps to MONDO:0003235, kept HP:0009734 for Phenotype schema); also linked MONDO:0016167 (optic pathway glioma, Disease) as HAS_OBJECT. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180; tissue_id left null (no single UBERON term spans the full optic pathway). RTX-KG2c PloverDB check (2026-12-24): 0 direct edges for MONDO:0018975 -> HP:0009734. Sources: SRI Name Resolver & Node Normalizer via batch_ground_lookup.py (2026-12-24); edge_constraints.yaml v2.2; HPO/MONDO/OBI/ECO/NCBITaxon verified via identifier_lookups.py."
 }
