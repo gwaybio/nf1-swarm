@@ -1561,3 +1561,4 @@
 | White KA, Swier VJ, Cain JT et al. (2018) — JCI Insight | 29925695 | 16 | 2026-12-24 | 914aeacc, 724c4dfe, f453e6f1, dcd724ec, 882abb6a, fd132a4e, f30125d8, f7fda430, 894452bc, 200a88c7, 378f60e1, f7421d72, 3c8ae779, 07c5aa20, be5dca58, b0621ef7 |
 | Hummel et al. (2024) Curr Oncol | 38785480 | 5 | 2026-12-24 | dc711405, d018e398, 5f6a8c00, bf283fb0, 4440e46a |
 | Perucca et al. (2024) | 38419798 | 3 | 2026-12-24 | ff92a483, 3b92efed, 19bfb990 |
+| Milković Periša et al. (2017) | 29138703 | 5 | 2026-12-24 | 21409923, 93ba254a, f9f67d39, b3109898, 9677cc1c |
