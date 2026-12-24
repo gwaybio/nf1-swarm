@@ -16,17 +16,51 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "genotype": "Nf1OPG",
   "tissue": "optic nerve",
-  "semantic_triple": null,
+  "tissue_id": "UBERON:0000941",
+  "semantic_triple": {
+    "subject": "vancomycin",
+    "subject_id": "CHEBI:28001",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "optic pathway glioma",
+    "object_id": "MONDO:0016167"
+  },
   "bel_notation": null,
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract (publisher restricts PMC XML download and PMC/Europe PMC HTML are bot-walled).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28001",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0020119",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract (publisher restricts PMC XML download and PMC/Europe PMC HTML are bot-walled). | Grounded by Otto on 2026-12-24. Triple: CHEBI:28001 (Vancomycin) BENEFICIAL_IN_MODELS_OF (biolink:beneficial_in_models_for) MONDO:0016167 (optic pathway glioma); additional entities: HP:0020119 (Abnormal retinal nerve fiber layer morphology; closest HPO term for retinal nerve fiber layer thinning), NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve); genotype_id left null (compound Nf1OPG strain; exact MGI alleles not in abstract). RTX-KG2c PloverDB checked 2026-12-24: 0 existing edges for CHEBI:28001|MONDO:0016167 (also 0 for MONDO:0003235, HP:0009734, MONDO:0018975). Sources: SRI Name Resolver + SRI Node Normalizer (accessed 2026-12-24), EBI OLS4 (HPO/UBERON/ECO, accessed 2026-12-24).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ]
 }
