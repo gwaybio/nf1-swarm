@@ -1382,3 +1382,4 @@
 | Yin et al. (2026) — Front Oncol — Duodenal ampullary NET, high-risk GIST, and gastric leiomyoma in NF1 | 41756333 | 5 | 2026-12-23 | pending_02788e17, pending_c539cc24, pending_60c9bfe8, pending_cd89772b, pending_a58525e2 |
 | Alhawsawi et al. (2026) | 41716749 | 1 | 2026-12-23 | pending_e7b50895 |
 | Urbano Ferreira et al. (2026) — Endocrinol Diabetes Metab Case Rep | 41734449 | 3 | 2026-12-23 | pending_f87e9157, pending_a1a97f93, pending_bf35fb50 |
+| Damen L et al. (2026) J Med Genet | 41702693 | 5 | 2026-12-23 | 454b74aa, 2dbab9fa, 2dffb359, 9c2b68e5, 463bde06 |
