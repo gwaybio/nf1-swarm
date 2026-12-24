@@ -1646,3 +1646,4 @@
 | Acem I, Martin E, van Houdt WJ et al. (2021) — Cancers (Basel) | 34680262 | 8 | 2026-12-24 | 74bbf484, 5ebadb7f, c79af045, 346f5a0d, b26ff41f, aaa89638, 732f693d, a96e0392 |
 | Jansma CYMN et al. (2024) BJS Open | 38620136 | 10 | 2026-12-24 | 6f0d7c68, cff9dfff, 191c250e, a762eded, 67be344e, 709ad583, 37525fba, f1f85619, 58d90fd6, 49470571 |
 | Miura H et al. (1997) Thorax | 9227730 | 3 | 2026-12-24 | pending_d493a172, pending_741d4475, pending_517fd171 |
+| Yusuf AS, Pillai A, Menon SK et al. (2014) — J Surg Tech Case Rep | 25013551 | 4 | 2026-12-24 | 6e38184e, 242628b8, 68342d23, fc2c82bd |
