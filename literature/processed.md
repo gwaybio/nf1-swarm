@@ -1396,3 +1396,4 @@
 | Yang X, Desai K, Agrawal N et al. (2020) Pediatric Health Med Ther | 33117057 | 5 | 2026-12-23 | pending_c22479c1, pending_1bcd5a07, pending_f3c5af11, pending_1def5fe8, pending_694a62ba |
 | Wang et al. (2019) | 31783902 | 4 | 2026-12-23 | pending_bcea286b, pending_5ec17f47, pending_da7d1b3c, pending_90c3ddce |
 | Gao Q, Qu S, Ma N et al. (2023) — BMC Surg | 37301968 | 4 | 2026-12-23 | a6aa6cfd, 59cd0a09, f68acc6b, bf629431 |
+| Yasuda KI, Nobeyama Y, Asahina A (2022) Skin Health Dis | 35677927 | 9 | 2026-12-23 | 8e932d4d, 2e2edcbb, 6ca910ff, 95c89653, bf179d6c, ad666454, a84aca5d, 6d21b1ce, 6cfab082 |
