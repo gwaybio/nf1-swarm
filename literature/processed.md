@@ -1451,3 +1451,4 @@
 | Patritti Cram et al. (2022) eLife | 35311647 | 13 | 2026-12-23 | 570af995, a179c459, 42ccdcc6, b19bc5bc, 8da89fb5, a2013a09, 0245fb06, c9c72339, ea2b21d4, 91ebdc7a, 49fe0072, bdc4a343, 08e258f1 |
 | Bai RY, Xu M, Lu Y et al. (2025) — Neurooncol Adv | 40568684 | 10 | 2026-12-23 | 58ce5ac5, 49512e3a, 5722d3b1, 073cdcff, 425f088c, 47c5b747, c80fe847, 8a1720a7, 344d5247, d6983725 |
 | Farschtschi et al. (2015) BMC Med Genet | 25928347 | 6 | 2026-12-23 | 4f9d3b95, c61bd152, fdd03f37, 431f438e, 602b47d3, 620cb150 |
+| Ahmari et al. (2025) Life Sci Alliance | 40992926 | 16 | 2026-12-23 | b473b43d, 6b93d12a, 6ba9cb52, 03c5f4d7, 3239f626, 6b81a915, acbb0c8b, 8308d58f, 4262307d, d77b2914, 2e1cd9b7, 0014a268, 7a32a826, 9b262544, d07947a2, 48979c0b |
