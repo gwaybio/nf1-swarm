@@ -1447,3 +1447,4 @@
 | Sinichenkova et al. (2022) | 36353528 | 6 | 2026-12-23 | ad4e62ff, 6726eb38, 2a7bd0ad, f00ebb4c, d67d4e89, 6b749a51 |
 | Lal S, Damor PK, Tak MS et al. (2025) | 39957956 | 4 | 2026-12-23 | 1c231749, 6b869280, be9f1068, 71c0d26e |
 | Keen et al. (2018) BMJ Case Rep | 29764827 | 4 | 2026-12-23 | 9b0bfe2c, 454101dd, ab5b80aa, 94f572b9 |
+| Jackson M, Ahmari N, Wu J et al. (2023) — J Pharmacol Exp Ther | 36849412 | 14 | 2026-12-23 | 72fea1ec, 6d5d5388, 613ff79a, ff83cd53, 579c8f01, 67d42ebf, c667bf2b, 02d5f351, 1ea748d1, 7437056d, ca5d4b62, eecfe42b, 98b0f428, afe6dbb2 |
