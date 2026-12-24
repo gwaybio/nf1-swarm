@@ -1624,3 +1624,4 @@
 | Di Stasi et al. (2024) Acta Neurol Belg | 37733157 | 7 | 2026-12-24 | 9835bcc4, ba6b196c, 4476b6f8, f1779269, 8e7783df, e1b9039c, 45f2f404 |
 | Kang et al. (2022) Orphanet J Rare Dis | 35093157 | 10 | 2026-12-24 | 20a6e353, 53b3ebb3, d647b233, 2a40f79c, b6629d1e, db9ce9bc, 8f809d8d, 8bb05483, 43a61755, 60394bc9 |
 | Liu Y, Zhang Z, Liang M et al. (2023) Quant Imaging Med Surg | 37456295 | 5 | 2026-12-24 | 027f44dd, 4823580f, e83bb9ea, 6952776b, 1e22fb26 |
+| Lee YH et al. (2020) Intern Med | 32269189 | 4 | 2026-12-24 | bcb11c1b, 5f47cadd, aa086559, 88d316ac |
