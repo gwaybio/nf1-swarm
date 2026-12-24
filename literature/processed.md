@@ -1499,3 +1499,4 @@
 | Năstase et al. (2022) — Exp Ther Med | 35069816 | 4 | 2026-12-23 | 959149fa, 30a4fc8d, aa52fa72, 152a46f0 |
 | McGivney et al. (2025) | 40802750 | 16 | 2026-12-23 | 526c6f4a, 11047c6d, 32b8728b, bc2e7f50, 641ba101, 5788a1ad, 981b051e, c62de09e, 7a4ecffc, c1e5443c, 84cbdefe, a8454d7f, f39027db, 0c21da8c, 415eb23e, dcfedc35 |
 | Jansma CYMN et al. (2024) Cancers (Basel) | 38893158 | 6 | 2026-12-23 | a51697fc, f30c6eaf, 68c09451, 13ac0b5b, ae355f96, 8edbea15 |
+| Gu et al. (2022) Front Oncol | 35965583 | 12 | 2026-12-23 | 2e7e5267, dab777aa, d3ee65db, 6324e052, 06bad79f, 28aad39b, ed9eebd8, cd56b6f8, 8e7d03af, 979b19b2, 65a39421, c0139ddd |
