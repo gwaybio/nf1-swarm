@@ -8,7 +8,23 @@
   "source_date": "2020-02-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033051",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "knowledge_level": "statistical_association",
   "assay": "computerized Arena Maze",
   "source_quote": "Outcome variables of the Arena Maze, such as Dwell Time NW Quadrant Trial 9, and Path Length Trials 3 & 8, did not correlate with other measures of spatial skills or spatial learning, nor with demographic variables. We did not find relationships between the Arena Maze outcome measures and assessments of attention and executive function at baseline.",
-  "notes": "Evaluated via Pearson and Spearman rank correlations at baseline in n=29 children with NF1 aged 8-15 years across Arena Maze outcomes (Dwell Time NW Quadrant Trial 9, Path Length Trials 3 & 8) versus standardized spatial, attention, and executive function assessments. Contrasts with an earlier pilot study (PMID:20139412)."
+  "notes": "Evaluated via Pearson and Spearman rank correlations at baseline in n=29 children with NF1 aged 8-15 years across Arena Maze outcomes (Dwell Time NW Quadrant Trial 9, Path Length Trials 3 & 8) versus standardized spatial, attention, and executive function assessments. Contrasts with an earlier pilot study (PMID:20139412). | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical correlation finding between measured cognitive/clinical outcome instruments). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0100543 (Cognitive impairment), HP:0033051 (Impaired executive functioning). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no specific OBI term for computerized Arena Maze); evidence_type=ECO:0000180 verified. RTX-KG2c check: 0 existing edges for MONDO:0018975|HP:0100543. Grounding sources (accessed 2026-12-23): batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB; edge_constraints.yaml v2.2)."
 }

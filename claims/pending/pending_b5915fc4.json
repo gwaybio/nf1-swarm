@@ -8,7 +8,28 @@
   "source_date": "2020-02-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010794",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033051",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "knowledge_level": "statistical_association",
   "assay": "neuropsychological assessment battery (WASI, BRIEF, TEA-Ch, CANTAB PAL, Conners' CPT, Conners' ADHD DSM-IV scales)",
   "source_quote": "Participant characteristics and measures of spatial skills, intelligence, attention, and executive function at baseline are provided in Table 1. Apart from FSIQ and total errors from the paired associate learning (PAL) task (both, P > 0.91), baseline mean scores for study participants were significantly poorer than normative reference data (all, P < 0.02), confirming the presence of cognitive and behavioral deficits on these outcomes.",
-  "notes": "Baseline one-sample t-tests against normative reference data in n=29 children with NF1 aged 8-15 years (WASI n=25; median age 10.77 years). Note that participants in the parent NF1 STARS trial were required to demonstrate below-average scores on either a spatial learning measure (PAL) or an auditory attention measure (Score!), with most ancillary participants qualifying on auditory attention."
+  "notes": "Baseline one-sample t-tests against normative reference data in n=29 children with NF1 aged 8-15 years (WASI n=25; median age 10.77 years). Note that participants in the parent NF1 STARS trial were required to demonstrate below-average scores on either a spatial learning measure (PAL) or an auditory attention measure (Score!), with most ancillary participants qualifying on auditory attention. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — multi-domain baseline neuropsychological profile combining poorer spatial skills, attention, and executive function with null differences in full-scale IQ and paired associate learning total errors; no single HAS_PHENOTYPE triple captures this combined finding). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0100543 (Cognitive impairment), HP:0010794 (Impaired visuospatial constructive cognition), HP:0033051 (Impaired executive functioning). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (multi-instrument neuropsychological battery); evidence_type=ECO:0000180 verified. RTX-KG2c check: 0 existing edges for MONDO:0018975|HP:0100543. Grounding sources (accessed 2026-12-23): batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB; edge_constraints.yaml v2.2)."
 }
