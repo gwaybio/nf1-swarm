@@ -1381,3 +1381,4 @@
 | Friedrich RE et al. (2026) | 41778246 | 8 | 2026-12-23 | pending_92d3d75f, pending_37d8e450, pending_5597115b, pending_82ffec43, pending_f2d34ca6, pending_9c88c352, pending_27cd3ae6, pending_5fa75324 |
 | Yin et al. (2026) — Front Oncol — Duodenal ampullary NET, high-risk GIST, and gastric leiomyoma in NF1 | 41756333 | 5 | 2026-12-23 | pending_02788e17, pending_c539cc24, pending_60c9bfe8, pending_cd89772b, pending_a58525e2 |
 | Alhawsawi et al. (2026) | 41716749 | 1 | 2026-12-23 | pending_e7b50895 |
+| Urbano Ferreira et al. (2026) — Endocrinol Diabetes Metab Case Rep | 41734449 | 3 | 2026-12-23 | pending_f87e9157, pending_a1a97f93, pending_bf35fb50 |
