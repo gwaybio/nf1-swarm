@@ -1574,3 +1574,4 @@
 | Ristow I, Kaul MG, Stark M et al. (2024) — Neurooncol Adv | 38468867 | 8 | 2026-12-24 | ff99f934, 4729d09a, 77d37f88, b2366e7a, 54921e4b, 6f231313, 236432f0, 248695ed |
 | Newell et al. (2021) Surg Neurol Int | 35350820 | 6 | 2026-12-24 | 630410fb, 074e8133, d3cf40e1, deb803b2, 2c87ff96, 7011c645 |
 | Lima et al. (2023) | 37529773 | 7 | 2026-12-24 | 02cfc00a, 93706718, 0e0af40d, f3a0003a, 4628e56e, 740f2f07, ef07e45f |
+| Witkowski et al. (2020) Mol Genet Genomic Med | 32107864 | 9 | 2026-12-24 | 690abdaa, 6a865da6, 6bba04ef, 4f86ee99, 0a17a218, 3393bced, 925c4237, 29ae5356, 274317f0 |
