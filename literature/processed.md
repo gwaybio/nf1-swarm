@@ -1679,3 +1679,4 @@
 | Pride et al. (2023) — Cancers (Basel) | 37509275 | 7 | 2026-12-24 | a4418fcc, fca5c337, fd9f78c9, ac7de39f, 24ce512e, 4b36ecc1, 67b0fc4d |
 | Teferi et al. (2024) — Eur J Case Rep Intern Med | 39525431 | 4 | 2026-12-24 | 3d72e0c5, b062774b, a8a1b7d9, 56668811 |
 | Schwabe et al. (2019) Sarcoma | 31354382 | 9 | 2026-12-24 | pending_04a1e17f, pending_3c3a6ff5, pending_4801cfea, pending_5fe22c68, pending_7936d043, pending_d8fc7e6c, pending_e1d721f0, pending_e9bd7c98, pending_fe346725 |
+| Kosmas C, Tsakonas G, Evgenidi K et al. (2009) | 19830003 | 8 | 2026-12-24 | pending_b5e6bf1f, pending_03c0b17a, pending_5fc942f2, pending_8ff8c15d, pending_2338aba0, pending_936da8b9, pending_544a64c3, pending_ec2e9946 |
