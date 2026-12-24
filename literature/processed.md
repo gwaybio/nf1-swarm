@@ -1395,3 +1395,4 @@
 | Cavallo et al. (2024) | 39201967 | 6 | 2026-12-23 | 1e5ef98c, 6cae399d, 1ceea252, ed8c62d2, 0d68cc54, 2acbe3a9 |
 | Yang X, Desai K, Agrawal N et al. (2020) Pediatric Health Med Ther | 33117057 | 5 | 2026-12-23 | pending_c22479c1, pending_1bcd5a07, pending_f3c5af11, pending_1def5fe8, pending_694a62ba |
 | Wang et al. (2019) | 31783902 | 4 | 2026-12-23 | pending_bcea286b, pending_5ec17f47, pending_da7d1b3c, pending_90c3ddce |
+| Gao Q, Qu S, Ma N et al. (2023) — BMC Surg | 37301968 | 4 | 2026-12-23 | a6aa6cfd, 59cd0a09, f68acc6b, bf629431 |
