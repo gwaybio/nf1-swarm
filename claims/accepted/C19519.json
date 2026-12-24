@@ -1,9 +1,9 @@
 {
-  "claim_id": null,
-  "pending_id": "fe568f9c",
+  "claim_id": "C19519",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "In NF1 patient-matched tumor tissue microarrays, MPNSTs selectively exhibit pervasive CDKN2A (INK4A) loss and copy number gains of MYC, EGFR, and RABL6 compared to benign plexiform neurofibroma precursors.",
-  "claim_type": "genetic_association",
+  "claim_text": "In human NF1-associated MPNSTs, RABL6 gene and RABL6A protein upregulation positively correlates with MYC, EGFR, and SIAH expression and negatively correlates with loss of the CDK inhibitors p16INK4a and p27.",
+  "claim_type": "phenotype_association",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "source_pmid": "PMID:37410426",
@@ -12,8 +12,8 @@
   "source_year": 2023,
   "source_date": "2023-09-01",
   "source_tier": "primary",
-  "source_quote": "From fluorescence in situ hybridization (FISH) across all tumors in the TMA, we found pervasive loss of INK4A and increased copy number of MYC, EGFR, and RABL6 genes selectively in MPNSTs, not in PNF precursors (Fig. 1B).",
-  "status": "pending",
+  "source_quote": "Significant positive correlations between RABL6A gene and protein upregulation in MPNSTs were found with increased MYC, EGFR, and SIAH expression. Conversely, negative correlations were seen between increased RABL6 gene and protein levels with loss of CDK inhibitors (INK4a and p27 protein) in MPNSTs.",
+  "status": "accepted",
   "semantic_triple": null,
   "bel_notation": null,
   "related_nodes": [
@@ -28,23 +28,13 @@
       "edge_type": "HAS_OBJECT"
     },
     {
-      "label": "Disease",
-      "identifier": "MONDO:0003304",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
       "label": "Phenotype",
       "identifier": "HP:0100697",
       "edge_type": "HAS_OBJECT"
     },
     {
-      "label": "Phenotype",
-      "identifier": "HP:0009732",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
       "label": "Gene",
-      "identifier": "NCBIGene:1029",
+      "identifier": "NCBIGene:55684",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -59,12 +49,22 @@
     },
     {
       "label": "Gene",
-      "identifier": "NCBIGene:55684",
+      "identifier": "NCBIGene:6477",
       "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Gene",
-      "identifier": "NCBIGene:4763",
+      "identifier": "NCBIGene:6478",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1027",
       "edge_type": "HAS_OBJECT"
     }
   ],
@@ -72,7 +72,7 @@
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
-  "knowledge_level": "observation",
+  "knowledge_level": "statistical_association",
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
   "cell_line": null,
@@ -84,10 +84,10 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay": "fluorescence in situ hybridization",
+  "assay": "FISH and immunohistochemistry",
   "assay_id": null,
   "variant": null,
-  "notes": "Evaluated on a TMA of 32 patient-matched PNF and MPNST pairs from 12 NF1 patients. Grounded 2026-12-23 via SRI Name Resolver/Node Normalizer (NCBIGene, MONDO, CHEBI), EBI OLS4 (HP, UBERON, CL, OBI), and Cellosaurus. Claim-only (semantic_triple: null): multi-gene copy-number comparison (CDKN2A loss; MYC, EGFR, RABL6 gains) in MPNST vs PNF. Tissue 'peripheral nerve sheath tumor' left tissue_id null (tumor identity in MONDO). RTX-KG2: 0 edges for NCBIGene:4763|MONDO:0017827.",
+  "notes": "Multivariate analysis across 32 patient-matched PNF and MPNST pairs from 12 NF1 patients. Grounded 2026-12-23 via SRI Name Resolver/Node Normalizer (NCBIGene, MONDO, CHEBI), EBI OLS4 (HP, UBERON, CL, OBI), and Cellosaurus. Claim-only (semantic_triple: null): multi-gene/protein statistical correlation matrix in human MPNSTs. Tissue 'peripheral nerve sheath tumor' left tissue_id null (tumor identity in MONDO).",
   "curation_history": [
     {
       "event": "extracted",
@@ -98,6 +98,11 @@
       "event": "grounded",
       "date": "2026-12-23",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-23",
+      "agent": "rey"
     }
   ]
 }
