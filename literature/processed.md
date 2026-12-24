@@ -1438,3 +1438,4 @@
 | Plank et al. 2024 | 39665502 | 9 | 2026-12-23 | 352bc93a, 7ada0509, 651b4387, c6404e5e, 54885744, a54449fc, 38d655ea, c7ecffb9, f9247775 |
 | Glad DM, Casnar CL, Yund BD et al. (2021) — J Dev Behav Pediatr | 34618723 | 9 | 2026-12-23 | 7b8cdff0, c987a8f9, f4ea0fbe, 6fc35402, b898ea43, 40c7e7b6, f3aabfe9, f94d3402, 9ae34cd8 |
 | Huijbregts et al. (2015) — J Neurodev Disord | 26473019 | 11 | 2026-12-23 | abea08c7, d5154c4d, 0f97c7ec, d8323a31, d843b0d0, 77c26c3f, f8b7747f, ccba3e6a, 6b5418d8, 64ccd934, 6d6f9123 |
+| Payne JM, Hearps SJC, Walsh KS et al. (2019) Ann Clin Transl Neurol | 31797581 | 6 | 2026-12-23 | 3a1ce93b, 3cc38558, 37bc99c2, d88e48e3, 1e412812, 1a512ea0 |
