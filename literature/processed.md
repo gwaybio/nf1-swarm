@@ -1620,3 +1620,4 @@
 | Bender K, Perez E, Chirica M et al. (2021) — J Neurooncol | 33905054 | 4 | 2026-12-24 | a5c8c708, 3de42cee, fb2ed1e6, f63da310 |
 | Boyd et al. (2010) — Phenotypic variability among café-au-lait macules in NF1 | 20605257 | 4 | 2026-12-24 | 74f745a9, 895f8530, 2b0ca134, 74751d2f |
 | Ristow et al. (2022) | 35426432 | 8 | 2026-12-24 | c66933b8, b2cdd737, dd314e9b, ae809dbe, 266c23b6, 6de6ef03, 36f710cf, 1e70c17b |
+| Harriott et al. (2023) | 36608909 | 4 | 2026-12-24 | 00e03c9f, 8e7c3aa9, 7dfc41eb, 08bb0a80 |
