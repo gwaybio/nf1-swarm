@@ -17,31 +17,61 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "magnetic resonance angiography and digital subtraction angiography",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Moyamoya phenomenon",
+    "object_id": "HP:0011834"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011834",
+      "name": "Moyamoya phenomenon",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016820",
+      "name": "Moyamoya disease",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single pediatric case report (5-year-old female with NF1 presenting with acute right spastic hemiplegia and right facial nerve palsy; right ICA and posterior circulation were normal). Source text contains typos \"thalomo-perforator\" and \"collaterals vessels\".",
+  "notes": "Single pediatric case report (5-year-old female with NF1 presenting with acute right spastic hemiplegia and right facial nerve palsy; right ICA and posterior circulation were normal). Source text contains typos \"thalomo-perforator\" and \"collaterals vessels\". | Grounded by Otto (2026-12-24): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0011834 (Moyamoya phenomenon; captures terminal ICA occlusion, proximal MCA/ACA stenosis, and basal collateral vessels); also linked MONDO:0016820 (Moyamoya disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=null (composite MRA + DSA), ECO:0000180 verified. RTX-KG2c check (2026-12-24): 0 direct edges for MONDO:0018975 -> HP:0011834 and 0 direct edges for MONDO:0018975 -> MONDO:0016820. Sources (accessed 2026-12-24): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py; specs edge_constraints.yaml v2.2); RTX-KG2c PloverDB.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ]
 }
