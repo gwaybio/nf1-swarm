@@ -1543,3 +1543,4 @@
 | Wei W, Yang L, Zhu Y et al. (2023) Cureus | 38022201 | 2 | 2026-12-23 | pending_40aba489, pending_7da94e3b |
 | Ando H et al. (2023) Acute Med Surg | 37051092 | 4 | 2026-12-23 | 25bfc504, a8554008, 81c98498, b499c77a |
 | Zhang L et al. (2024) | 38884078 | 4 | 2026-12-23 | 4b09f136, b77abcf0, 2da888da, be979e61 |
+| Souldi et al. (2016) | 27518244 | 2 | 2026-12-23 | 39f66773, 044dd277 |
