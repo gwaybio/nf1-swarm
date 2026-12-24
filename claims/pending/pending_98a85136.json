@@ -13,8 +13,26 @@
   "source_date": "2021-02-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -46,5 +69,5 @@
     "text": "c.1318C > T",
     "reference_sequence": "not stated"
   },
-  "notes": "Single familial case report (PMC7913090; PubMed XML erratum check 2026-12-24: no ErratumIn; issue #4250). Newborn proband presented with a congenital right craniofacial/laterocervical plexiform neurofibroma; his mother had previously undergone surgery for a cutaneous neurofibroma without genetic counseling. Paper does not specify a RefSeq transcript accession for c.1318C > T (reference_sequence: not stated)."
+  "notes": "Single familial case report (PMC7913090; PubMed XML erratum check 2026-12-24: no ErratumIn; issue #4250). Newborn proband presented with a congenital right craniofacial/laterocervical plexiform neurofibroma; his mother had previously undergone surgery for a cutaneous neurofibroma without genetic counseling. Paper does not specify a RefSeq transcript accession for c.1318C > T (reference_sequence: not stated). Grounded 2026-12-24 (Otto) via SRI Name Resolver + Node Normalizer + nf1_core_cache (NCBIGene:4763, MONDO:0018975, NCBITaxon:9606). RTX-KG2 edge check for NCBIGene:4763|MONDO:0018975: 0 direct edges. variant_normalizer.py could not normalize c.1318C > T because reference_sequence is not stated in the paper."
 }
