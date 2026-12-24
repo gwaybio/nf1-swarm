@@ -1562,3 +1562,4 @@
 | Hummel et al. (2024) Curr Oncol | 38785480 | 5 | 2026-12-24 | dc711405, d018e398, 5f6a8c00, bf283fb0, 4440e46a |
 | Perucca et al. (2024) | 38419798 | 3 | 2026-12-24 | ff92a483, 3b92efed, 19bfb990 |
 | Milković Periša et al. (2017) | 29138703 | 5 | 2026-12-24 | 21409923, 93ba254a, f9f67d39, b3109898, 9677cc1c |
+| Bergqvist C, Hemery F, Ferkal S et al. (2020) | 32664938 | 4 | 2026-12-24 | cabe72c2, 18b3342f, 7f85b17d, af23ab0f |
