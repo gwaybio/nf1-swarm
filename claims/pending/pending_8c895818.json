@@ -14,7 +14,23 @@
   "source_tier": "primary",
   "source_quote": "(C) Tumor cells showing positive nuclear expression for S-100; (D) Sox10 immunohistochemistry stains.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,12 +41,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "tumor cells",
@@ -41,7 +62,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "immunohistochemistry",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
-  "notes": "Full text read from pre-fetched PMC5957520 OA text (Cureus, 2018-02-28; PMID:29795773; DOI:10.7759/cureus.2248). PubMed XML checked: no ErratumIn or RetractionIn. Single case report (n=1), so evidence_strength=2. Figure 3 ('Histology Slides') caption. Panel (D) mentions 'Sox10 immunohistochemistry stains', but neither the caption nor body text explicitly states whether Sox10 staining was positive or negative, so no claim is extracted for Sox10 status."
+  "notes": "Full text read from pre-fetched PMC5957520 OA text (Cureus, 2018-02-28; PMID:29795773; DOI:10.7759/cureus.2248). PubMed XML checked: no ErratumIn or RetractionIn. Single case report (n=1), so evidence_strength=2. Figure 3 ('Histology Slides') caption. Panel (D) mentions 'Sox10 immunohistochemistry stains', but neither the caption nor body text explicitly states whether Sox10 staining was positive or negative, so no claim is extracted for Sox10 status. | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null — single case report (n=1) IHC marker positivity observation (nuclear S-100 in tumor cells); no Biolink predicate in edge_constraints.yaml captures subcellular marker positivity, and S-100 identity is unresolved (clinical polyclonal S-100 IHC does not distinguish S100B [NCBIGene:6285] vs S100A1 [NCBIGene:6271] or other S100 family members; SRI Name Resolver top hit PUBCHEM.COMPOUND:139266781 ADU-S100 rejected as unrelated small molecule), so S-100 is omitted from related_nodes pending disambiguation. Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry); cell_type_id left null (generic 'tumor cells'; closest CL term CL:0001063 neoplastic cell not assumed); tissue_id left null (compound: liver and porta hepatis). RTX-KG2c check: 0 matches for MONDO:0018975|HP:0001067, MONDO:0018975|MONDO:0016755. Sources: SRI Name Resolver & Node Normalizer v2.5.1 (local bmt 4.4.4); EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, CL 2026-11-13); NCBI Taxonomy (via identifier_lookups.py 2026-12-24); RTX-KG2c checked 2026-12-24.)"
 }
