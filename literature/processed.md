@@ -1686,3 +1686,4 @@
 | Matsuo T, Nishida K, Tanaka T et al. (2024) — BMC Ophthalmol | 39138420 | 4 | 2026-12-24 | 83b12a11, 083bd22b, 64316466, acee5a5d |
 | Chatterjee J et al. (2025) Neuro Oncol | 39868555 | 5 | 2026-12-24 | 4d4b761d, 47e7a9b9, 63b3cd12, c349fc5f, 7259eeb3 |
 | Merker et al. (2018) BMC Health Serv Res | 30157837 | 5 | 2026-12-24 | 77c1169b, 67030126, 0fdb6a52, 51aa5572, 0cd5f99c |
+| Mansouri et al. (2017) Can J Neurol Sci | 27821212 | 16 | 2026-12-24 | ff55ad15, 96741780, 5ded232c, 9c089919, a8ca3a1a, 76f29213, ac70159a, ec58768f, bcc72e8d, 1426769b, c8bf881d, 4ce45195, ac53bdeb, 1292403c, c84960cc, 3d137b49 |
