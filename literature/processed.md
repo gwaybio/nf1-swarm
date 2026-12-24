@@ -1753,3 +1753,4 @@
 | Narayana RV, Pati R, Dalai S (2015) — Indian J Radiol Imaging 25(1):18-20 (case report; 8 primary, 0 secondary leads) | 25709160 | 8 | 2026-12-24 | 7b24488f, 386ec1a9, a5a7ddea, 7e903da2, 6a70a3c2, 9348d61a, 2065371b, 10670f90 |
 | Han Z, Du Y, Qi H (2019) — Interv Neuroradiol 25(6):692-696 (case report, abstract only; 3 primary, 0 secondary leads) | 31146620 | 3 | 2026-12-24 | cf70c300, 44a0bfd7, 9b53f314 |
 | Shetty B, Umesh Y, Kranti K, Seshan H (2013) — J Indian Soc Periodontol 17(2):253-256 (case report; 12 primary, 0 secondary leads) | 23869137 | 12 | 2026-12-24 | fbeb21df, acb12f3a, 0487bc54, 6f381665, a1793d4f, dd6410ca, 027b3fa7, cba90eba, e65b8b48, 689f5822, 155038e9, 1a8975fb |
+| Thompson LDR, Koh SS, Lau SK (2020) — Head Neck Pathol 14(2):374-380 (case series n=10, abstract only; 7 primary, 0 secondary leads) | 31111316 | 7 | 2026-12-24 | 803a0c79, 68e3b07b, 5e30993f, 5faa50ac, d39927ef, 90421290, ee38751e |
