@@ -1536,3 +1536,4 @@
 | Ardhaoui et al. (2020) — Int J Surg Case Rep | 32062119 | 3 | 2026-12-23 | 48a81ee0, 96163c00, 7284b28d |
 | Machado Almeida et al. (2021) Nat Commun | 34599173 | 7 | 2026-12-23 | pending_7e1dfa4b, pending_c5d537ce, pending_345366a4, pending_d31e2f78, pending_02464a21, pending_eff7449f, pending_a7f7a297 |
 | Stephen E, Kariyattil R, Mittal A et al. (2022) Oman Med J | 35712378 | 3 | 2026-12-23 | pending_b432f189, pending_69bb27c4, pending_3bafe71b |
+| Baek SH, Kim JH, Kim JS et al. (2007) | 17728518 | 3 | 2026-12-23 | pending_04cfca88, pending_fa557102, pending_c70e9114 |
