@@ -1502,3 +1502,4 @@
 | Gu et al. (2022) Front Oncol | 35965583 | 12 | 2026-12-23 | 2e7e5267, dab777aa, d3ee65db, 6324e052, 06bad79f, 28aad39b, ed9eebd8, cd56b6f8, 8e7d03af, 979b19b2, 65a39421, c0139ddd |
 | Zhang L, Maalouf A, Makri SC et al. (2024) — Clin Cancer Res | 39321200 | 13 | 2026-12-23 | ad53cc5e, 28b93324, 34b27522, d1164d81, d70b8feb, b451d089, d951b396, 860d5bb9, bb6f6cd7, 2308900c, a7093b17, 306e7c00, fe2b2d57 |
 | Patel AJ, Warda S, Maag JLV et al. (2022) Cancer Discov | 35789380 | 12 | 2026-12-23 | pending_2f436c0f, pending_1c377345, pending_a662a173, pending_aa381a65, pending_1f804a6c, pending_02a2dc7d, pending_49a13295, pending_896c773f, pending_14b09835, pending_d795ab49, pending_b96366e6, pending_3a501956 |
+| Shurell E, Tran LM, Nakashima J et al. (2014) BMC Cancer | 25398666 | 5 | 2026-12-23 | a84698cc, e709aab7, 2756f686, 805c3835, cefe321c |
