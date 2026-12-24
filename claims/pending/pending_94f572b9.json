@@ -13,12 +13,40 @@
   "source_date": "2018-05-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single pediatric NF1 case report (13-year-old boy). Extracted from PMC5961541 full text.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9925",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002069",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single pediatric NF1 case report (13-year-old boy). Extracted from PMC5961541 full text. Grounded 2026-12-23 via SRI Name Resolver + Node Normalizer (CHEBI:9925 sodium valproate, HP:0002069 Bilateral tonic-clonic seizure [exact HPO synonym: generalized tonic-clonic seizure], MONDO:0018975 neurofibromatosis type 1, HP:0001067 Neurofibroma, NCBITaxon:9606). RTX-KG2 edge check CHEBI:9925|HP:0002069: 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "sodium valproate",
+    "subject_id": "CHEBI:9925",
+    "predicate": "TREATS",
+    "object": "Bilateral tonic-clonic seizure",
+    "object_id": "HP:0002069",
+    "result_polarity": "positive"
+  },
   "source_quote": "He was known to have multiple café-au-lait patches over his abdomen, two cerebral neurofibromas and he suffered from generalised tonic-clonic seizures, which were well controlled on sodium valproate.",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +54,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": null,
   "assay": "clinical history"
 }

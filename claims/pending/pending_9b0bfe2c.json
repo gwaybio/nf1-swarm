@@ -13,12 +13,30 @@
   "source_date": "2018-05-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single pediatric NF1 case report (13-year-old boy; 7.6x7.4 cm mass on ultrasound, biopsy-confirmed benign neurofibroma). Extracted from PMC5961541 full text.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single pediatric NF1 case report (13-year-old boy; 7.6x7.4 cm mass on ultrasound, biopsy-confirmed benign neurofibroma). Extracted from PMC5961541 full text. Grounded 2026-12-23 via SRI Name Resolver + Node Normalizer (MONDO:0018975 neurofibromatosis type 1, HP:0001067 Neurofibroma [normalizes to MONDO:0016755; HP:0001067 used for Phenotype range of HAS_PHENOTYPE], NCBITaxon:9606). RTX-KG2 edge check MONDO:0018975|HP:0001067: 0 matches (MONDO:0018975|MONDO:0016755: 0 matches). Compound tissue ('liver, pancreas, portal vessels') left ungrounded.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067",
+    "result_polarity": "positive"
+  },
   "source_quote": "MRI further characterised a focal, non-aggressive lesion extending from his liver, encapsulating his pancreas, portal vessels and laterally displacing his spleen and left kidney. Biopsy performed at a specialist cancer treatment hospital of our reference later confirmed this to be a benign neurofibroma of a size not previously reported in the literature.",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +44,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "liver, pancreas, portal vessels",
   "assay": "MRI abdomen and biopsy histology"
 }
