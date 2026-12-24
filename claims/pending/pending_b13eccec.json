@@ -7,22 +7,54 @@
   "source_year": 2008,
   "source_date": "2008-04-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031500",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6000285",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -33,7 +65,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "histopathological diagnosis",
-  "assay_id": null,
+  "assay_id": "OBI:0002564",
   "variant": null,
   "pending_id": "b13eccec",
   "source_tier": "primary",
@@ -43,5 +75,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Radiological probability of neurofibromas was suggested, which was confirmed by histopathological diagnosis [Figure 2].",
-  "notes": "Case 1, paragraph 2, sentence 6 (PMC2702901, Rastogi 2008). Patient NF1 status and mass locations anchored in CASE REPORTS intro and Case 1 paragraph 2, sentences 2-3. Paper does not specify which mass(es) were biopsied or immunohistochemistry markers. Single-patient case report (n=1); evidence_strength 2 (Preliminary)."
+  "notes": "Case 1, paragraph 2, sentence 6 (PMC2702901, Rastogi 2008). Patient NF1 status and mass locations anchored in CASE REPORTS intro and Case 1 paragraph 2, sentences 2-3. Paper does not specify which mass(es) were biopsied or immunohistochemistry markers. Single-patient case report (n=1); evidence_strength 2 (Preliminary). | Grounded by Otto (2026-12-24): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0001067 (Neurofibroma; active HPO term, normalizes to MONDO:0016755 in SRI Node Normalizer), following C9865 case-report precedent. Additional entities: HP:0031500 (Abdominal mass), HP:6000285 (Retroperitoneal mass). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id omitted (multi-site; paper does not specify which mass(es) were biopsied); assay_id=OBI:0002564 (histopathology assay). RTX-KG2c check: MONDO:0018975->HP:0001067 (conflated with MONDO:0016755 in KG2c) returned 5 edges including MONDO:0018975 biolink:subclass_of MONDO:0016755 (2 sources: infores:efo, infores:rtx-kg2; 0 PMIDs) and 4 MONDO:0013357 exact/close_match edges; 0 biolink:has_phenotype edges. Sources: SRI Name Resolver v1.7.0 (babel 2026jul22, biolink v4.4.3) & SRI Node Normalizer v2.5.1; EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15); NCBI Taxonomy (identifier_lookups.py 2026-12-24); RTX-KG2c PloverDB (direct TRAPI query 2026-12-24; note literature/rtx_kg2.py reads 'knowledge-graph' instead of 'knowledge_graph')."
 }
