@@ -1628,3 +1628,4 @@
 | Moramarco A, Mallone F, Sacchetti M et al. (2021) Orphanet J Rare Dis | 33757576 | 8 | 2026-12-24 | 6fcbd3c3, edc8ac99, 6fc31f4e, 46b07717, b0f5880f, b45f15e1, 4d215da3, 61cf7848 |
 | Moramarco A, Lucchino L, Mallone F et al. (2022) — Int J Ophthalmol | 35601162 | 6 | 2026-12-24 | pending_10a1ac57, pending_9ac57deb, pending_876ed629, pending_05971c33, pending_594de4a2, pending_4e5d6875 |
 | Muci-Mendoza et al. (2002) Br J Ophthalmol | 11864883 | 3 | 2026-12-24 | bf02cc06, 7b2f2cd6, 26d5b7d6 |
+| Nebbioso et al. (2020) Eye Brain | 33117026 | 5 | 2026-12-24 | pending_ed5a7f35, pending_8452f222, pending_b8fa693f, pending_dc703fae, pending_24d4626c |
