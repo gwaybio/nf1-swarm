@@ -1489,3 +1489,4 @@
 | Vélez R et al. (2013) Case Rep Neurol Med | 23607010 | 4 | 2026-12-23 | 56f59aa4, 2ecdc54a, 6fc3f0c4, f75952e2 |
 | Sharma et al. (2021) Clin Case Rep | 34194752 | 3 | 2026-12-23 | pending_7dee1fe6, pending_180eb9b8, pending_b40c0be2 |
 | Raasveld et al. (2025) | 39987385 | 7 | 2026-12-23 | 48e1c498, 68a2dd7d, 91b8df80, bd26a5cd, 5d62a1ca, 168c5455, 99295c1e |
+| Sugita S, Aoyama T, Emori M et al. (2021) — Diagn Pathol | 34461930 | 6 | 2026-12-23 | 97281f56, 78c1a7dc, 77b73572, e5346edd, 3a0befce, ee67e88d |
