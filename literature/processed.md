@@ -1406,3 +1406,4 @@
 | Calvez et al. (2020) AJNR Am J Neuroradiol | 32816766 | 8 | 2026-12-23 | dcaa19fa, 45cf9fde, a9de4b95, 70807ce8, 1b1dd33e, ca384457, 140c9751, 6ba10e40 |
 | Nishizawa et al. (2021) — BMJ Case Rep | 33619142 | 5 | 2026-12-23 | pending_43ba58c1, pending_f9fefdef, pending_fba1017a, pending_05f2d087, pending_3f3bd63c |
 | Kojima et al. (2023) J Neurosurg Case Lessons | 36692067 | 4 | 2026-12-23 | pending_3fbf6b65, pending_345b57a3, pending_8d11ad3a, pending_62def94b |
+| Wang Y, Yuan C, Shen S et al. (2021) — Front Neurol | 33815242 | 3 | 2026-12-23 | a22c9973, 332211de, c9c6f4ed |
