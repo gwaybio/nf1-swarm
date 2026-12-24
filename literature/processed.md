@@ -1720,3 +1720,4 @@
 | Edwards PC, Fantasia JE, Saini T et al. (2006) — Oral Surg Oral Med Oral Pathol Oral Radiol Endod 102(6):765-772 (abstract-only; Unpaywall OA URL login/CAPTCHA-gated; 4 primary + 1 secondary lead) | 17138179 | 5 | 2026-12-24 | de69083c, 0b2012ab, c23b4538, cc87fb88, f7ce3d9d |
 | Laxmisha C, Thappa DM (2007) — Indian J Dermatol Venereol Leprol 73(4):271-272 (case report; 4 primary + 1 secondary lead) | 17675745 | 5 | 2026-12-24 | 45f47c60, 37947e6a, e00f4d31, 94dc3e76, c95af3b3 |
 | Bakshi SS (2016) — Cleve Clin J Med 83(11):792 (case report; 9 primary, 0 secondary leads) | 27824540 | 9 | 2026-12-24 | fa931aad, b7fbb503, 5267819f, 62321f7c, b70f7375, d1dbc34c, 271503ce, 2dcdf93f, 39a89f20 |
+| Correia C, Reis M, Filipe P (2023) — Acta Med Port 36(12):846-847 (case report; 7 primary + 5 secondary leads) | 37205744 | 12 | 2026-12-24 | b0ca86b0, 9c590234, e2e85c62, e1b3cf47, df380c22, 95304ae6, ecd0fc1a, f3446e6e, 373d0c30, 48f131da, 7f8899a3, bb07a354 |
