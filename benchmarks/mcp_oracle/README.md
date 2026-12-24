@@ -4,6 +4,19 @@ Monday 06:17 UTC or manual dispatch only. No LLM, external resolver, Neo4j,
 issue creation or baseline updates. This measures fixed query plans through
 `scripts/mcp_oracle.py` over stdio, not natural-language interpretation.
 
+## v3 scope — human question review complete
+
+The PI closed the v3 human review on 2026-12-24. The 22-question set has
+36 active checks. NF1-022 covers four available comparisons, not the full
+history of statin translation. Two previously unscored source targets are
+preserved in `deferred/NF1-022.json` outside the runner. The earlier preview
+was 4/6 for this chain. The changed denominator is not a retrieval improvement.
+Do not require new papers to complete v3 or compare the two runs as a trend.
+
+Question review is distinct from signed source-level verification for CI.
+No new source attestations are implied. Do not alter an approved target when
+its evidence disappears: that remains a failure.
+
 ## Review a candidate
 
 1. Read a file in `questions/pending/`. These are provisional targets drawn
