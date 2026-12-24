@@ -616,5 +616,24 @@ if LOG_RUN and not DRY_RUN:
         Path(rec_path).unlink(missing_ok=True)
 
 print(json.dumps(summary, indent=2))
+_ROUTINE_TRIAGE_STATUSES = {
+    "dirk_skipped",
+    "dirk_blocked",
+    "partial_rey_with_archie_held",
+    "archie_contradicted_held_for_pi",
+    "archie_blocked_held_for_pi",
+}
+_unexpected_failures = [
+    item for item in summary["held_or_blocked"]
+    if item["final_status"] not in _ROUTINE_TRIAGE_STATUSES
+]
 if summary["held_or_blocked"] and not DRY_RUN:
-    raise RuntimeError("Incomplete review: inspect held_or_blocked before retrying individual IDs")
+    log(
+        f"Post-run triage: {len(summary['held_or_blocked'])} paper(s) in held_or_blocked "
+        f"({len(_unexpected_failures)} unexpected failure(s))."
+    )
+if _unexpected_failures and not DRY_RUN:
+    raise RuntimeError(
+        f"Incomplete review ({len(_unexpected_failures)} unexpected failure(s)): "
+        "inspect held_or_blocked before retrying individual IDs"
+    )
