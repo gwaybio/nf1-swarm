@@ -1458,3 +1458,4 @@
 | Jain G et al. (2016) J Clin Diagn Res | 28050470 | 6 | 2026-12-23 | pending_759b2773, pending_385f368a, pending_f83b6f60, pending_1f69bc6e, pending_5f266f32, pending_5f698810 |
 | Antoniolli LP, Milman LM, Bonamigo RR (2021) An Bras Dermatol | 34030916 | 1 | 2026-12-23 | 6751bfee |
 | Lins et al. (2025) Genet Mol Biol | 40402550 | 12 | 2026-12-23 | 670245bf, 8812c115, c99c6b4e, 757dc43b, b7dadd95, 6b432e08, dfa0701f, c4781e42, 90c7916d, 124c2d06, b34a4deb, 8993426a |
+| Theodosopoulou et al. (2023) | 33819497 | 4 | 2026-12-23 | a3a8e969, 99dd097b, 8c63ba24, ae19438b |
