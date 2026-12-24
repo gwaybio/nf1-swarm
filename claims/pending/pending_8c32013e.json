@@ -8,7 +8,23 @@
   "source_date": "2024-03-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "8c32013e",
@@ -31,5 +52,6 @@
   "knowledge_level": "statistical_association",
   "assay": "Self-reported plexiform neurofibroma severity (4-point Likert scale) and treatment status",
   "source_quote": "In this study, participants who received treatment perceived their disease as ‘severe/very severe’ significantly more often than the non-treated participants (results not shown). The absence of a significant difference in PlexiQoL scores could be explained by the small number of treated patients: only thirteen participants received treatment, of whom five were treated with a MEK-inhibitor.",
-  "notes": "Discussion paragraph 5 ('results not shown'). Test statistic, contingency counts, and p-value are not reported in the paper. Total treated n=13 (5 receiving a MEK-inhibitor; remainder pain medication per Results). Strength 2 because data/statistics are not shown and the treated subgroup is small (n=13)."
+  "notes": "Discussion paragraph 5 ('results not shown'). Test statistic, contingency counts, and p-value are not reported in the paper. Total treated n=13 (5 receiving a MEK-inhibitor; remainder pain medication per Results). Strength 2 because data/statistics are not shown and the treated subgroup is small (n=13). Grounding (Otto, 2026-12-24): claim-only (semantic_triple: null; observational PRO severity vs generic treatment status, results not shown). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 / HP:0009732 (plexiform neurofibroma; HP:0009732 normalizes to MONDO:0003304). Generic drug classes ('MEK-inhibitor', 'pain medication') intentionally not grounded as Drug nodes. Context: NCBITaxon:9606 (Homo sapiens); assay_id left null (self-reported Likert scale + treatment status). SRI Name Resolver + Node Normalizer (2026-12-24); OLS4 versions: MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09. RTX-KG2 (kg2cploverdb.transltr.io/query, HTTP 200, message.knowledge_graph, 2026-12-24): 0 direct edges for MONDO:0018975<->HP:0009732, MONDO:0018975<->MONDO:0003304, MONDO:0018975->MONDO:0016167, MONDO:0018975->MONDO:0017827, MONDO:0018975->HP:0012531 (literature/rtx_kg2.py reads 'knowledge-graph' instead of 'knowledge_graph').",
+  "organism_id": "NCBITaxon:9606"
 }

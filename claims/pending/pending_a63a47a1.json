@@ -8,7 +8,23 @@
   "source_date": "2024-03-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "a63a47a1",
@@ -31,5 +52,6 @@
   "knowledge_level": "statistical_association",
   "assay": "Dutch PlexiQoL questionnaire; 4-point Likert self-reported PN severity; Mann-Whitney U test",
   "source_quote": "Significant differences in PlexiQoL scores were observed between participants regarding their self-reported general health and plexiform neurofibroma severity (with effect sizes of 0.48 and 0.42, respectively) (Table 4).",
-  "notes": "Results 'Known group validity' and Table 4 ('Self-reported severity of PN': 'Mild & Moderate | 32 | 4.0 (5.0)', 'Severe & Very Severe | 8 | 9.5 (4.5)', 'p-value (effect size) | 0.009 (0.42)'). Original 4-point categories collapsed due to small cell counts (Table 1: Mild n=6, Moderate n=26, Severe n=7, Very severe n=1). Higher PlexiQoL score indicates poorer QoL. Strength 2 because the Severe/Very Severe subgroup has n=8 (<=10). Metric caveat: Methods state Cohen's d; Table 4 omits the metric name."
+  "notes": "Results 'Known group validity' and Table 4 ('Self-reported severity of PN': 'Mild & Moderate | 32 | 4.0 (5.0)', 'Severe & Very Severe | 8 | 9.5 (4.5)', 'p-value (effect size) | 0.009 (0.42)'). Original 4-point categories collapsed due to small cell counts (Table 1: Mild n=6, Moderate n=26, Severe n=7, Very severe n=1). Higher PlexiQoL score indicates poorer QoL. Strength 2 because the Severe/Very Severe subgroup has n=8 (<=10). Metric caveat: Methods state Cohen's d; Table 4 omits the metric name. Grounding (Otto, 2026-12-24): claim-only (semantic_triple: null; PRO known-group validity statistical comparison by self-reported PN severity). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 / HP:0009732 (plexiform neurofibroma; HP:0009732 normalizes to MONDO:0003304). PlexiQoL has no ontology CURIE. Context: NCBITaxon:9606 (Homo sapiens); assay_id left null (composite questionnaire + Likert scale + Mann-Whitney U test). SRI Name Resolver + Node Normalizer (2026-12-24); OLS4 versions: MONDO 2026-12-01, HPO 2026-12-09, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09. RTX-KG2 (kg2cploverdb.transltr.io/query, HTTP 200, message.knowledge_graph, 2026-12-24): 0 direct edges for MONDO:0018975<->HP:0009732, MONDO:0018975<->MONDO:0003304, MONDO:0018975->MONDO:0016167, MONDO:0018975->MONDO:0017827, MONDO:0018975->HP:0012531 (literature/rtx_kg2.py reads 'knowledge-graph' instead of 'knowledge_graph').",
+  "organism_id": "NCBITaxon:9606"
 }
