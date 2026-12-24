@@ -14,8 +14,29 @@
   "source_tier": "primary",
   "source_quote": "In our case, there showed no definite relationship between neurofibromas and bilateral extracranial fusiform aneurysms. And there were other intracranial MCA aneurysms, apart from any suspected neurofibromas.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Observed in a single NF1 case report, contrasting with prior reports where extracranial carotid aneurysms were surrounded by plexiform neurofibromas.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012163",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031056",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Observed in a single NF1 case report, contrasting with prior reports where extracranial carotid aneurysms were surrounded by plexiform neurofibromas. Grounding (2026-12-24, Otto): claim-only (semantic_triple: null per DESIGN.md A7; conditional observation that multifocal aneurysms occurred without adjacent neurofibromas has no clean Biolink predicate). Entities grounded via SRI Name Resolver + Node Normalizer + EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09): MONDO:0018975 (neurofibromatosis type 1), HP:0012163 (Carotid artery dilatation / aneurysm), HP:0031056 (Fusiform cerebral aneurysm), HP:0001067 (Neurofibroma). tissue_id left null because tissue spans two arteries (UBERON:0001532 and UBERON:0001627). RTX-KG2 check: no existing edge for MONDO:0018975 with HP:0012163, HP:0031056, or HP:0001067 (n_matches=0).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +47,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "internal carotid artery and middle cerebral artery",
   "assay": "conventional angiography"
 }
