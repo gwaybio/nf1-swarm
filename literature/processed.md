@@ -1468,3 +1468,4 @@
 | Ullrich et al. (2020) Ann Clin Transl Neurol | 32022434 | 4 | 2026-12-23 | 79fc513a, b5915fc4, 1ef51f31, 09ad2587 |
 | Jansma CYMN et al. (2025) Neuro Oncol | 40795877 | 9 | 2026-12-23 | 063214a7, 3fe00a18, 50a7e382, 6de47cba, c13d0852, cb045cac, cdc021bd, d2a703dc, dca73cc3 |
 | Roohani et al. (2023) J Cancer Res Clin Oncol | 37924493 | 6 | 2026-12-23 | 9b8da2ec, 0bf5833c, 2e5213ef, 2650b1a6, e1cadc34, 78476203 |
+| Maurer et al. (2020) | 32339168 | 11 | 2026-12-23 | 71162d0b, 78128e35, be5c966c, 2edc69b5, 2a8b9570, 3b6b08b6, 40b46942, 9b752932, 798cb8e1, 8bebc692, 41a25ca7 |
