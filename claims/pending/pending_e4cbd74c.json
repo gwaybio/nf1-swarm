@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:947",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +35,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "spindle cell",
@@ -35,7 +56,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "immunohistochemical analysis",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "e4cbd74c",
   "claim_text": "Tumor cells from an ultrasound-guided puncture biopsy of a neonatal NF1 maxillofacial and cervical neurofibroma express S-100 protein and CD34 on immunohistochemical analysis.",
@@ -43,5 +64,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "Immunohistochemical analysis of tumor cells showed S-100 protein (+) and CD34 (+). Histologic examinations were consistent with neurofibromatosis.",
-  "notes": "Full text read from PMC10207855 (BMC Pediatr 2023 May 24; DOI:10.1186/s12887-023-04077-z; PubMed XML erratum check: no ErratumIn). H&E of the same puncture biopsy showed tissue consisting mainly of spindle cells without obvious nuclear division. Strength 2 for single case report."
+  "notes": "Full text read from PMC10207855 (BMC Pediatr 2023 May 24; DOI:10.1186/s12887-023-04077-z; PubMed XML erratum check: no ErratumIn). H&E of the same puncture biopsy showed tissue consisting mainly of spindle cells without obvious nuclear division. Strength 2 for single case report. Grounded 2026-12-24 (Otto): claim-only (semantic_triple: null; DESIGN.md A7 — immunohistochemical marker expression has no Biolink predicate in edge_constraints.yaml). Entities: neurofibromatosis type 1=MONDO:0018975, neurofibroma=HP:0001067 (nf1_core_cache + SRI Node Normalizer), CD34=NCBIGene:947 (SRI Name Resolver + Node Normalizer, human); generic 'S-100 protein' IHC marker omitted from related_nodes because polyclonal S-100 is not specific to a single S100 gene (e.g. S100B NCBIGene:6285). Context: NCBITaxon:9606, OBI:0001986 (identifier_lookups.py); cell_type_id and tissue_id left null (no exact CL/UBERON terms)."
 }

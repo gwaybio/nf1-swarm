@@ -8,9 +8,26 @@
   "source_date": "2023-05-24",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +36,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -35,7 +57,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "whole exome genetic test",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": {
     "text": "c.2540T>C (p.L847P)",
     "reference_sequence": "not stated"
@@ -46,5 +68,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "The results showed a heterozygous variant in their NF1 gene with the mutation locus c.2540T > C (p.L847P), which is a pathogenic mutation. As no mutation at this locus was found in either of her parent, this was a spontaneous germline mutation.",
-  "notes": "Full text read from PMC10207855 (BMC Pediatr 2023 May 24; DOI:10.1186/s12887-023-04077-z; PubMed XML erratum check: no ErratumIn). Single neonatal NF1 case report (4-day-old female infant with large left maxillofacial/cervical mass and >6 cafe-au-lait macules; father had CALMs but neither parent carried c.2540T>C). Strength 2 for single case report."
+  "notes": "Full text read from PMC10207855 (BMC Pediatr 2023 May 24; DOI:10.1186/s12887-023-04077-z; PubMed XML erratum check: no ErratumIn). Single neonatal NF1 case report (4-day-old female infant with large left maxillofacial/cervical mass and >6 cafe-au-lait macules; father had CALMs but neither parent carried c.2540T>C). Strength 2 for single case report. Grounded 2026-12-24 (Otto): NF1=NCBIGene:4763, neurofibromatosis type 1=MONDO:0018975 (nf1_core_cache + SRI Node Normalizer); NCBITaxon:9606, OBI:0002118 (identifier_lookups.py). RTX-KG2 edge check (NCBIGene:4763|MONDO:0018975): 0 direct matches. Variant c.2540T>C (p.L847P) not normalized by variant_normalizer.py because reference_sequence is 'not stated' in source paper."
 }
