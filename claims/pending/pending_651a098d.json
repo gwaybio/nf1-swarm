@@ -7,7 +7,18 @@
   "source_year": 2021,
   "source_date": "2021-01-11",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,22 +29,27 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "posterior scalp, right parietooccipital region",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000403",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "histopathological examination",
-  "assay_id": null,
+  "assay_id": "OBI:0002564",
   "variant": null,
   "pending_id": "651a098d",
   "claim_text": "Pathological evaluation of the recurrent right parietooccipital scalp plexiform neurofibroma showed no sign of malignancy or epidermal tumor cell infiltration, confirming the same benign diagnosis as the initial age-10 resection.",
@@ -43,5 +59,5 @@
   "source_tier": "primary",
   "knowledge_level": "observation",
   "source_quote": "There was no sign of malignancy or tumor cells infiltration to the epidermis layer (Fig. 4). The pathological studies led to the diagnosis of the plexiform neurofibroma, which was the same as previous results.",
-  "notes": "Illustrative Case, Pathological Examination (n=1; 14-year-old girl with NF1). Next sentence confirms: \"It was a recurrent tumor without any sign of malignancy.\" No immunohistochemistry (e.g., S100, Ki-67, p53) is reported. INTERNAL DISCREPANCY: conflicts with Operation and Postoperative Course, which states \"During the operation, the tumor was noted to be highly infiltrative into its epidermis layer.\""
+  "notes": "Illustrative Case, Pathological Examination (n=1; 14-year-old girl with NF1). Next sentence confirms: \"It was a recurrent tumor without any sign of malignancy.\" No immunohistochemistry (e.g., S100, Ki-67, p53) is reported. INTERNAL DISCREPANCY: conflicts with Operation and Postoperative Course, which states \"During the operation, the tumor was noted to be highly infiltrative into its epidermis layer.\" | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null — n=1 benign recurrence pathology conclusion with negative malignancy/epidermal infiltration findings, and internal discrepancy vs claim 58796f83, has no faithful Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1; from case context in notes), HP:0009732 (Plexiform neurofibroma). Context: organism_id=NCBITaxon:9606; tissue_id=UBERON:0000403 (scalp; regional modifier preserved in tissue text); assay_id=OBI:0002564 (histopathology assay). RTX-KG2: MONDO:0018975->HP:0009732 returned 0 direct edges. Sources: SRI Node Normalizer v2.5.1, SRI Name Resolver, OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, ChEBI 258), Biolink 4.4.4 (bmt 1.5.0), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, HTTP 200 checked 2026-12-24; literature/rtx_kg2.py uses 'knowledge-graph' instead of 'knowledge_graph', so PloverDB was queried directly)."
 }
