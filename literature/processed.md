@@ -1474,3 +1474,4 @@
 | Wang et al. (2021) Orphanet J Rare Dis | 34727946 | 8 | 2026-12-23 | 2b8afaa4, 28a661cd, 6430047b, 0088c7a2, 4b26c72b, d3869027, 4a905a62, d68d5fa5 |
 | Dyson A, Ryan M, Garg S et al. (2023) eNeuro | 37185294 | 9 | 2026-12-23 | 7e4f8adf, 0db227c9, 27b5ba0c, 7492328c, 18503f3c, 45dd9e43, 8488cb65, 58563b96, 71cd8c74 |
 | Miyamoto et al. (2022) Case Rep Oncol | 36636686 | 5 | 2026-12-23 | 4684a74d, 3a07f2d7, 57ff518f, 61226e2b, 1af3b57a |
+| Tsuchie H, Nagasawa H, Nanjyo H et al. (2023) — Cureus | 37252482 | 4 | 2026-12-23 | acc0a62c, a4ea7957, 59f9629e, 4d9f7c94 |
