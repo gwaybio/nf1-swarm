@@ -1556,3 +1556,4 @@
 | Bettinaglio et al. (2023) — Eur J Hum Genet | 37217626 | 6 | 2026-12-24 | pending_3634a711, pending_a6ceb27d, pending_05fd1f4e, pending_b98c3fa6, pending_6b58d105, pending_e2208884 |
 | Kerekes et al. (2026) — J Clin Med | 41598414 | 7 | 2026-12-24 | b33885c8, fa2605e0, 74851c4f, 167a3d2d, 1fcf7193, 75e93881, 44235e74 |
 | Chaudhary & Dubey (2025) | 41341331 | 4 | 2026-12-24 | pending_593b7681, pending_108f517b, pending_b4f1de18, pending_a80bfa24 |
+| Xu et al. (2022) Front Genet — NF1 c.871G>T (p.E291*) CPT pedigree | 36246612 | 7 | 2026-12-24 | 9c7d4bd2, 1430b917, b120a4c4, ceb2bbfe, f28e700e, 1fae2a5e, 0f6aa91b |
