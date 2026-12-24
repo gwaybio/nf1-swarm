@@ -191,19 +191,15 @@ def _parse_year(val: Any) -> int | None:
     return None
 
 
-def _load_source_quote(claims_dir: Path | None, claim_id: str) -> str | None:
-    """Read verbatim `source_quote` from `claims/accepted/<claim_id>.json` if present, else None."""
-    if claims_dir is None or not claim_id:
-        return None
-    p = claims_dir / f"{claim_id}.json"
-    if not p.is_file():
-        return None
-    try:
-        data = json.loads(p.read_text(encoding="utf-8"))
-        q = data.get("source_quote")
-        return str(q) if q is not None else None
-    except (OSError, ValueError):
-        return None
+def _source_metadata(claims_dir: Path | None, claim_id: str) -> dict:
+    """Only expose the quoted evidence and its recorded assay, never infer missing assays."""
+    data = {}
+    if claims_dir and re.fullmatch(r"C[0-9]+", claim_id or ""):
+        try:
+            data = json.loads((claims_dir / f"{claim_id}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    return {key: data.get(key) for key in ("source_quote", "assay")}
 
 
 def sri_name_lookup(query: str, *, limit: int = 10, timeout: float = 3.0) -> list[str]:
@@ -1044,7 +1040,7 @@ class NF1OracleService:
             limit=lim,
         )
         for r in rows:
-            r["source_quote"] = _load_source_quote(self.claims_dir, r["claim_id"])
+            r.update(_source_metadata(self.claims_dir, r["claim_id"]))
         return {
             "query": query,
             "filters": {
@@ -1063,7 +1059,7 @@ class NF1OracleService:
         lim = max(1, min(int(limit), 100))
         res = self.backend.get_entity_neighborhood(curie=curie, as_of_year=as_of_year, limit=lim)
         for c in res.get("linked_claims", []):
-            c["source_quote"] = _load_source_quote(self.claims_dir, c["claim_id"])
+            c.update(_source_metadata(self.claims_dir, c["claim_id"]))
         res["as_of_year"] = as_of_year
         return res
 
@@ -1205,7 +1201,7 @@ def create_mcp_server(service: NF1OracleService):
         as_of_year: int | None = None,
         limit: int = 20,
     ) -> dict[str, Any]:
-        """Search accepted NF1 claims via BM25 full-text search with optional entity CURIE, min evidence_strength (1-5), and as_of_year filters."""
+        """Search NF1 claims by BM25, entity, min_strength (1-5) and as_of_year. Returns assay when recorded, evidence_type, evidence_strength and source_quote."""
         return service.search_claims(
             query=query,
             entity_curies=entity_curies,

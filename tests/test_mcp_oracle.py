@@ -301,3 +301,8 @@ def test_fastmcp_registers_all_six_tools(oracle_fixture):
         "get_schema",
         "run_cypher_readonly",
     }
+
+def test_source_metadata_keeps_assay_separate_from_grade(tmp_path):
+    (tmp_path / "C1.json").write_text(json.dumps({"source_quote": "a", "assay": "MRI", "notes": "x"}))
+    assert MO._source_metadata(tmp_path, "C1") == {"source_quote": "a", "assay": "MRI"}
+    assert MO._source_metadata(tmp_path, "C2") == {"source_quote": None, "assay": None}
