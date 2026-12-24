@@ -1434,3 +1434,4 @@
 | Wang S, Friedman JM, Suppa P et al. (2022) — Orphanet J Rare Dis | 35248131 | 9 | 2026-12-23 | 3e41d254, 00307b88, 92f43554, 66894b26, e211d719, 49084df9, e0e97529, 10e7c0e1, 20484628 |
 | McGhee CA et al. (2024) — Biol Psychiatry Cogn Neurosci Neuroimaging | 38621478 | 8 | 2026-12-23 | 993817af, 6f0d2563, 6261b6e3, 77726058, dca89bbc, aadfa76e, effb6e80, e229dc90 |
 | Serur Y, Russo O, McGhee CA, Green T (2025) | 40725498 | 11 | 2026-12-23 | pending_8386ad7e, pending_e38db2f3, pending_b1b7321f, pending_33c08c33, pending_2903870e, pending_c60ced6c, pending_bcd8fd71, pending_d5ac160a, pending_70477301, pending_46bdfd5e, pending_c9bf0f4a |
+| Siqueiros-Sanchez M et al. (2024) | 39210910 | 3 | 2026-12-23 | fc77203b, f8bbe1c6, 639cb92b |
