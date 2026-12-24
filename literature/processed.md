@@ -1541,3 +1541,4 @@
 | Okazaki Y, Ichiba T, Fujisaki N (2022) Cureus | 36699773 | 4 | 2026-12-23 | pending_2a6bccc6, pending_5b66f46b, pending_96617e0d, pending_603a8ee4 |
 | Thacker PG, Hull NC (2019) — Radiol Case Rep | 31695827 | 3 | 2026-12-23 | pending_a0f9e151, pending_a5dc0847, pending_7570faa2 |
 | Wei W, Yang L, Zhu Y et al. (2023) Cureus | 38022201 | 2 | 2026-12-23 | pending_40aba489, pending_7da94e3b |
+| Ando H et al. (2023) Acute Med Surg | 37051092 | 4 | 2026-12-23 | 25bfc504, a8554008, 81c98498, b499c77a |
