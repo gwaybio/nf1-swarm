@@ -1592,3 +1592,4 @@
 | Mahajan et al. (2022) Cureus | 35371718 | 15 | 2026-12-24 | 4750733d, 88c2131a, 0077fe8a, d5d0df65, b1e16da2, bcf1be0f, 02d0eae1, 95518475, 7c019a67, e69f367c, 2917b88e, 1ec1e7d2, 8729f6e8, f2e48a15, 47ce7076 |
 | Nallanchakrava et al. (2020) — J Oral Maxillofac Pathol | 32189916 | 4 | 2026-12-24 | a2df2c06, 2ad79884, e6e956fe, a6fa3dd1 |
 | Zheng Q, Xia B, Zhao X et al. (2023) BMC Pediatr | 37226143 | 5 | 2026-12-24 | pending_9ece855f, pending_a1006c14, pending_e4cbd74c, pending_3e8ca0ab, pending_22c72b9f |
+| Vargiami et al. (2014) Ital J Pediatr | 24952383 | 3 | 2026-12-24 | 41f92d0f, 7bd83029, c9dd3f10 |
