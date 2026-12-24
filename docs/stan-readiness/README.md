@@ -1,10 +1,10 @@
 # Stan should review evidence sets before anyone counts replications
 
-Phase 2 · [#5425](https://github.com/gwaybio/nf1-swarm/issues/5425) · **Decision request, not a live role change.**
+Phase 2 · [#5425](https://github.com/gwaybio/nf1-swarm/issues/5425) · **PI direction recorded; no live role change.**
 
 The present handoff assumes independence has already been established before Stan is called. Reverse it. Give Stan a specific scientific comparison and a bounded set of candidate observations. Ask which observations actually add information, which reuse data and which cannot yet be classified. Do not dispatch a scoring run.
 
-Read in order: [1A · instructions and prior decisions](review.md) → [read-only measurements and replay](audit.md) → 1B below → [proposed contract](contract.md). All evidence here is from accepted records and repository documents, not a new paper review, KG query or assessment of an individual agent's behavior.
+Read in order: [1A · instructions and prior decisions](review.md) → [read-only measurements and replay](audit.md) → 1B below → [Stan’s remit](contract.md) → [transcription layer and MCP example](transcription.md). All evidence here is from accepted records and repository documents, not a new paper review, KG query or assessment of an individual agent's behavior.
 
 ## 1B · Discrepancies after checking the corpus
 
@@ -19,6 +19,10 @@ Read in order: [1A · instructions and prior decisions](review.md) → [read-onl
 | Each claim gets a standing confidence value. | A dated C0009 assessment references articles now present. New papers change evidence sets without changing the original source statement. | **Move the assessment** to a versioned comparison report. Preserve historical notes. Do not rewrite the source claim or turn null into zero. |
 | Notify Rey only when scores diverge. | A correction, double count or ambiguous denominator can matter even without a score. | **Escalate** material source problems to Rey; return comparison limitations to the requester. Keep one batch summary, not a comment per record. |
 
-## What warrants a decision now?
+## Decision and boundary
 
-Approve or revise the [contract](contract.md), especially the comparison as unit of work, abstention rules, and separation of candidate retrieval from adjudication. If approved later, align Graude, Stan, Otto, METHODS and the client guidance in one reviewed harness change. Do not alter existing claim ownership. No new agent, schema, graph rebuild, benchmark change, live scoring, or broad deployment follows from this report.
+Keep one Stan. His unit of work is a named comparison; his job is independence, comparability and synthesis readiness. Deterministic compilation belongs in shared `scripts/`, callable by people, agents and CI without a Stan session. No agent owns a private implementation. RTX-KG2 is a reference and a source of leads, not a count of independent studies.
+
+The [transcription design](transcription.md) proposes two logical record types: an observation describes a measurement and a comparison frames the scientific question. Stan returns a review of their relationship, not new claims or database writes. The first implementation should test the records without committing to graph storage.
+
+This PR documents direction only. It does not change agent instructions, CI, MCP, claims, the graph schema or scoring. Align the existing handoffs in a separate reviewed change. Reassess materialization after the Phase 2 audit.
