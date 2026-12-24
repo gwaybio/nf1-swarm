@@ -1443,3 +1443,4 @@
 | Hocking et al. (2026) | 38864448 | 8 | 2026-12-23 | pending_ee533429, pending_3c94fcce, pending_86b8384b, pending_8fa898c5, pending_6b381070, pending_6317170b, pending_1163d8e1, pending_4dee6d1e |
 | Abdessayed et al. (2017) BMC Cancer | 28851321 | 5 | 2026-12-23 | 85c048f4, 9ff23af3, 784740a9, 0fa2c9f1, de254ff4 |
 | Hoshimoto et al. (2009) Rare Tumors | 21139895 | 3 | 2026-12-23 | 31882f93, 8f2abadd, 437e2e17 |
+| Kinoshita et al. (2019) BMC Surg | 31023294 | 4 | 2026-12-23 | pending_14516ed6, pending_68865f41, pending_2759bab2, pending_5de35323 |
