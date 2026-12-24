@@ -7,7 +7,23 @@
   "source_year": 2021,
   "source_date": "2021-01-07",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,15 +34,20 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0003729",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "tissue": "oral mucosa",
   "assay": "clinical follow-up",
   "source_quote": "The postoperative course was uneventful. Follow-up 11 years later showed no recurrence of the intra-oral lesions as well as no new lesions.",
-  "notes": "Single case report of a 51-year-old male with NF1 followed for 11 years after excisional biopsy of two maxillary gingival neurofibromas."
+  "notes": "Single case report of a 51-year-old male with NF1 followed for 11 years after excisional biopsy of two maxillary gingival neurofibromas. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — surgical excisional biopsy is a procedure rather than a Drug, so TREATS does not apply, and 11-year postoperative recurrence-free clinical outcome has no faithful Biolink predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), HP:0001067 (Neurofibroma; no oral-specific HPO/MONDO term). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0003729 (mouth mucosa / oral mucosa), assay_id=null (no exact OBI term for clinical follow-up). Sources: SRI Name Resolver + SRI Node Normalizer (accessed 2026-12-23), ECO:0000180 verified via identifier_lookups.py; RTX-KG2c PloverDB checked 2026-12-23 (0 direct edges for MONDO:0018975|HP:0001067 and MONDO:0018975|MONDO:0016755)."
 }
