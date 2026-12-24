@@ -1445,3 +1445,4 @@
 | Hoshimoto et al. (2009) Rare Tumors | 21139895 | 3 | 2026-12-23 | 31882f93, 8f2abadd, 437e2e17 |
 | Kinoshita et al. (2019) BMC Surg | 31023294 | 4 | 2026-12-23 | pending_14516ed6, pending_68865f41, pending_2759bab2, pending_5de35323 |
 | Sinichenkova et al. (2022) | 36353528 | 6 | 2026-12-23 | ad4e62ff, 6726eb38, 2a7bd0ad, f00ebb4c, d67d4e89, 6b749a51 |
+| Lal S, Damor PK, Tak MS et al. (2025) | 39957956 | 4 | 2026-12-23 | 1c231749, 6b869280, be9f1068, 71c0d26e |
