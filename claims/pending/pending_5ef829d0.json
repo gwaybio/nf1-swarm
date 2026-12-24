@@ -7,7 +7,33 @@
   "source_year": 2023,
   "source_date": "2023-11-22",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:39867",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:3892",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012469",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001250",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +44,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "5ef829d0",
   "claim_text": "Combination treatment with valproic acid and adrenocorticotropic hormone (ACTH) injection eliminated seizures and normalized EEG findings in an infant with neurofibromatosis type 1 and infantile spasms.",
   "claim_type": "drug_response",
@@ -30,5 +62,5 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "Her seizures disappeared with valproic acid and adrenocorticotropic hormone (ACTH) injection, and the EEG was normalized.",
   "assay": "electroencephalography",
-  "notes": "Single case report (5-month-old Japanese girl with NF1 and infantile spasms); ACTH injections were discontinued at 7 months due to CT-detected cerebral lobe shrinkage and subdural space enlargement."
+  "notes": "Single case report (5-month-old Japanese girl with NF1 and infantile spasms); ACTH injections were discontinued at 7 months due to CT-detected cerebral lobe shrinkage and subdural space enlargement. Otto grounding (2026-12-24): SRI Name Resolver + SRI Node Normalizer (accessed 2026-12-24), Biolink 4.4.4, ECO/NCBITaxon via identifier_lookups.py, RTX-KG2 PloverDB (accessed 2026-12-24). Claim-only (semantic_triple=null): single-case combination treatment (valproic acid CHEBI:39867 + corticotropin/ACTH CHEBI:3892) with composite seizure-elimination and EEG-normalization outcome in NF1 (MONDO:0018975) with infantile spasms (HP:0012469) and seizures (HP:0001250); no single-drug TREATS triple fits without misrepresenting combination therapy. Context: NCBITaxon:9606 (Homo sapiens); assay_id omitted for electroencephalography. RTX-KG2 check: 0 edges returned for CHEBI:39867|HP:0012469, CHEBI:39867|HP:0001250, CHEBI:39867|MONDO:0018097, CHEBI:3892|HP:0012469, and CHEBI:3892|MONDO:0018097."
 }
