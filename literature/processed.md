@@ -1480,3 +1480,4 @@
 | Gutmann et al. (2025) Genes Dev — CABIN Task Force Perspective | 40127956 | 18 | 2026-12-23 | c679ff80, 83bef823, 8d2f4393, 9ef86680, b1c5da14, bfb4be40, aeccdb3a, 4f07eab9, ed6b9da1, a2015015, bd82554a, 53f5f948, f92751dd, 216f4851, ad1082bb, 285fbc56, 2f5f82b6, e0d8aacf |
 | Suarez et al. (2024) | 39149363 | 15 | 2026-12-23 | bf2198aa, f422dffb, c67759df, 46d85481, c13ed5af, 7ba28d23, e766762a, f157183a, 64f5a48b, b9d9d33b, a9996995, 4167f5cb, 6652dd83, dd21b622, 9e8b77cd |
 | Thota et al. (2022) | 35236379 | 8 | 2026-12-23 | e68b51c7, a8f82eec, bc613db5, 8412faa6, 8f2fab84, bcb6c333, 782464c7, 3cf13d34 |
+| Ikuta K, Nishida Y, Sakai T et al. (2022) — J Clin Med | 36233563 | 5 | 2026-12-23 | 1b255134, a51dfb7d, c06bd226, 6a31b1d1, f824f10d |
