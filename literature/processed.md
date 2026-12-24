@@ -1565,3 +1565,4 @@
 | Bergqvist C, Hemery F, Ferkal S et al. (2020) | 32664938 | 4 | 2026-12-24 | cabe72c2, 18b3342f, 7f85b17d, af23ab0f |
 | Lemonaris & Kleopa (2024) Case Rep Neurol | 38405018 | 4 | 2026-12-24 | b3d4bf9b, 33924ce6, 1099db64, d55e7166 |
 | Carvalho et al. (2021) — Cureus | 35103140 | 3 | 2026-12-24 | b4285ff2, 6f10fb39, 1e71c63b |
+| Salman MS, Hossain S, Alqublan L et al. (2018) | 30410779 | 17 | 2026-12-24 | dca5c1fc, ff0fbc17, 72530bb5, 8f71f1d2, 7e6bb311, 4d6ae96b, d809c484, 586d2bcc, 477f1715, c460b037, cbc2d901, 9db343de, 443fb70b, f32fdbe7, 3daa64a0, 1320fe96, 2a0f03dc |
