@@ -1452,3 +1452,4 @@
 | Bai RY, Xu M, Lu Y et al. (2025) — Neurooncol Adv | 40568684 | 10 | 2026-12-23 | 58ce5ac5, 49512e3a, 5722d3b1, 073cdcff, 425f088c, 47c5b747, c80fe847, 8a1720a7, 344d5247, d6983725 |
 | Farschtschi et al. (2015) BMC Med Genet | 25928347 | 6 | 2026-12-23 | 4f9d3b95, c61bd152, fdd03f37, 431f438e, 602b47d3, 620cb150 |
 | Ahmari et al. (2025) Life Sci Alliance | 40992926 | 16 | 2026-12-23 | b473b43d, 6b93d12a, 6ba9cb52, 03c5f4d7, 3239f626, 6b81a915, acbb0c8b, 8308d58f, 4262307d, d77b2914, 2e1cd9b7, 0014a268, 7a32a826, 9b262544, d07947a2, 48979c0b |
+| Sobjanek et al. (2014) Segmental neurofibromatosis | 25610358 | 3 | 2026-12-23 | 9c890aa0, 07b5fac9, d5b1d616 |
