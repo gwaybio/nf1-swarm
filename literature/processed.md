@@ -1650,3 +1650,4 @@
 | Föhrding et al. (2014) J Cardiothorac Surg | 25348553 | 3 | 2026-12-24 | a01adec7, ec83809e, 35563280 |
 | Pulivarthi S, Simmons B, Shearen J et al. (2014) J Neurosci Rural Pract | 25002768 | 2 | 2026-12-24 | 74af8b89, f1a869f8 |
 | Ito Y, Kojima T, Endo M et al. (2024) | 38911485 | 4 | 2026-12-24 | e78b780b, 9945f64f, 6ad151b0, 55c66f23 |
+| Begum-Ali et al. (2025) | 40087579 | 7 | 2026-12-24 | dd194ce0, 6dd87492, e879f840, c1b727ed, 19643e65, 950830ff, 8277e3ae |
