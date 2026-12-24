@@ -8,10 +8,37 @@
   "source_date": "2020-06-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "chromosome 17q11.2 deletion syndrome, 1.4Mb",
+    "subject_id": "MONDO:0013357",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "bel_notation": null,
   "evidence_type": "ECO:0000180",
   "agent_type": "text_mining_agent",
@@ -21,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "9eabb525",
@@ -34,5 +66,6 @@
     "6 of 30 NF1 microdeletion patients overlapped with Mautner et al. 2010 (PMID:20543202)",
     "External general NF1 comparator cohorts from Morris et al. 2016 (PMID:27760236) and Eijk et al. 2018 (PMID:29423604)"
   ],
-  "notes": "Table 6 (ages 4-18 y in this study, N=24): footnote a = Eijk et al. [93] vs this study (p=2.4e-7), footnote b = Morris et al. [105] vs this study (p=1.1e-5), footnote c = two-sided Fisher's exact test. Arithmetic sanity check on printed 2x2 counts yields exact two-sided Fisher p ~ 4.87e-7 (Eijk) and ~ 9.74e-6 (Morris); paper's printed values are retained verbatim. Combined T-score >= 60 was 19/24 (79%). PMC text export omits table cell delimiters (and rendered 'Center' as 'left' in Table 1 caption); verified cell values against PMC7575500 XML. Referenced supplementary material is not included in the fetched article text."
+  "notes": "Table 6 (ages 4-18 y in this study, N=24): footnote a = Eijk et al. [93] vs this study (p=2.4e-7), footnote b = Morris et al. [105] vs this study (p=1.1e-5), footnote c = two-sided Fisher's exact test. Arithmetic sanity check on printed 2x2 counts yields exact two-sided Fisher p ~ 4.87e-7 (Eijk) and ~ 9.74e-6 (Morris); paper's printed values are retained verbatim. Combined T-score >= 60 was 19/24 (79%). PMC text export omits table cell delimiters (and rendered 'Center' as 'left' in Table 1 caption); verified cell values against PMC7575500 XML. Referenced supplementary material is not included in the fetched article text. | Grounded by Otto (2026-12-24): MONDO:0013357 HAS_PHENOTYPE HP:0000729 (Autistic behavior; SRS T-score 60-75, 17/24 [70.8%] vs general NF1 comparators; note SRI NN conflates HP:0000729 to MONDO:0005258 autism spectrum disorder; matches C17972). Context: organism_id=NCBITaxon:9606; assay_id omitted (SRS questionnaire); ECO:0000180 verified. RTX-KG2c: MONDO:0013357->HP:0000729 0 edges; NCBIGene:4763->MONDO:0005258 has 2 gene_associated_with_condition edges (disgenet 1, diseases 20 PMIDs). Sources (accessed 2026-12-24): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1, bmt Biolink Model v4.4.4, EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, NCBITaxon 2026-11-09, ECO 2026-12-15, OBI 2026-11-03), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph; note literature/rtx_kg2.py reads message.knowledge-graph and returns []), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1. Cohort note: MONDO:0013357 ('chromosome 17q11.2 deletion syndrome, 1.4Mb') covers the 27/30 type-1 1.4 Mb deletions; 3/30 atypical deletions (2/3/4.7 Mb) have no separate MONDO term. PMID:32533297 is not cited on any returned RTX-KG2c edge.",
+  "organism_id": "NCBITaxon:9606"
 }

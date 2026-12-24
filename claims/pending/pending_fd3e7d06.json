@@ -8,10 +8,62 @@
   "source_date": "2020-06-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001627",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001629",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001642",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001631",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001659",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001639",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "chromosome 17q11.2 deletion syndrome, 1.4Mb",
+    "subject_id": "MONDO:0013357",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormal heart morphology",
+    "object_id": "HP:0001627"
+  },
   "bel_notation": null,
   "evidence_type": "ECO:0000180",
   "agent_type": "text_mining_agent",
@@ -21,6 +73,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "fd3e7d06",
@@ -33,5 +90,6 @@
   "independence_flags": [
     "6 of 30 NF1 microdeletion patients overlapped with Mautner et al. 2010 (PMID:20543202)"
   ],
-  "notes": "Results ('Heart defects'). Uncontrolled subgroup (n=18) in the present study; authors cite their prior study Nguyen et al. 2013 (PMID:23278345), which found cardiac defects in 6/16 (38%) NF1 microdeletion patients vs 0/16 age-matched intragenic NF1 mutation patients. Referenced supplementary material is not included in the fetched article text."
+  "notes": "Results ('Heart defects'). Uncontrolled subgroup (n=18) in the present study; authors cite their prior study Nguyen et al. 2013 (PMID:23278345), which found cardiac defects in 6/16 (38%) NF1 microdeletion patients vs 0/16 age-matched intragenic NF1 mutation patients. Referenced supplementary material is not included in the fetched article text. | Grounded by Otto (2026-12-24): MONDO:0013357 HAS_PHENOTYPE HP:0001627 (Abnormal heart morphology; SRI NN maps to MONDO:0005453 congenital heart disease; matches C14932). Observed subtypes listed without per-subtype counts as HAS_OBJECT context: HP:0001629 (Ventricular septal defect), HP:0001642 (Pulmonic stenosis), HP:0001631 (Atrial septal defect), HP:0001659 (Aortic regurgitation), HP:0001639 (Hypertrophic cardiomyopathy). Context: organism_id=NCBITaxon:9606; assay_id omitted (no exact OBI assay for echocardiography); ECO:0000180 verified. RTX-KG2c: MONDO:0013357->HP:0001627/MONDO:0005453 0 edges; NCBIGene:4763 has gene_associated_with_condition edges to MONDO:0005453 (diseases 20 PMIDs), MONDO:0002070 VSD (diseases 20 PMIDs), MONDO:0009938 pulmonic stenosis (disgenet 0 PMIDs), MONDO:0006664 ASD (diseases 20 PMIDs), MONDO:0005045 HCM (disgenet 0, diseases 20 PMIDs); HP:0001659 0 direct edges. Sources (accessed 2026-12-24): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1, bmt Biolink Model v4.4.4, EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, NCBITaxon 2026-11-09, ECO 2026-12-15, OBI 2026-11-03), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph; note literature/rtx_kg2.py reads message.knowledge-graph and returns []), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1. Cohort note: MONDO:0013357 ('chromosome 17q11.2 deletion syndrome, 1.4Mb') covers the 27/30 type-1 1.4 Mb deletions; 3/30 atypical deletions (2/3/4.7 Mb) have no separate MONDO term. PMID:32533297 is not cited on any returned RTX-KG2c edge.",
+  "organism_id": "NCBITaxon:9606"
 }

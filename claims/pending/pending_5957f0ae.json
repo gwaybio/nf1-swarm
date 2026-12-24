@@ -8,10 +8,37 @@
   "source_date": "2020-06-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "chromosome 17q11.2 deletion syndrome, 1.4Mb",
+    "subject_id": "MONDO:0013357",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "bel_notation": null,
   "evidence_type": "ECO:0000180",
   "agent_type": "text_mining_agent",
@@ -21,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "5957f0ae",
@@ -33,5 +65,7 @@
   "independence_flags": [
     "6 of 30 NF1 microdeletion patients overlapped with Mautner et al. 2010 (PMID:20543202)"
   ],
-  "notes": "Table 1 cells: cutaneous nf = 0: intragenic 24 (80%) vs microdeletion 12 (40%); >= 1: intragenic 6 (20%) vs microdeletion 18 (60%); p = 0.003 (two-tailed Fisher's exact test). Cohort: 30 children/adolescents with NF1 microdeletions (18 male, 12 female; 27 type-1 1.4 Mb, 3 atypical 2/3/4.7 Mb; 1 familial, 29 de novo; median age 4 y, mean 5.9 y, range 1-15 y). Control cohort: 30 age-matched intragenic NF1 patients (median 5.0 y, mean 5.7 y, range 1-15 y; 'Control group of patients with intragenic NF1 mutations'). Paper also notes 7/30 microdeletion patients had >= 50 cnf or scnf at age <= 18 y (Supp. Table S2). PMC text export omits table cell delimiters (and rendered 'Center' as 'left' in Table 1 caption); verified cell values against PMC7575500 XML. Referenced supplementary material is not included in the fetched article text."
+  "notes": "Table 1 cells: cutaneous nf = 0: intragenic 24 (80%) vs microdeletion 12 (40%); >= 1: intragenic 6 (20%) vs microdeletion 18 (60%); p = 0.003 (two-tailed Fisher's exact test). Cohort: 30 children/adolescents with NF1 microdeletions (18 male, 12 female; 27 type-1 1.4 Mb, 3 atypical 2/3/4.7 Mb; 1 familial, 29 de novo; median age 4 y, mean 5.9 y, range 1-15 y). Control cohort: 30 age-matched intragenic NF1 patients (median 5.0 y, mean 5.7 y, range 1-15 y; 'Control group of patients with intragenic NF1 mutations'). Paper also notes 7/30 microdeletion patients had >= 50 cnf or scnf at age <= 18 y (Supp. Table S2). PMC text export omits table cell delimiters (and rendered 'Center' as 'left' in Table 1 caption); verified cell values against PMC7575500 XML. Referenced supplementary material is not included in the fetched article text. | Grounded by Otto (2026-12-24): MONDO:0013357 HAS_PHENOTYPE HP:0001067 (Neurofibroma; closest HPO term for cutaneous neurofibroma; comparator MONDO:0018975/NCBIGene:4763). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0002441 (physical examination of an organism), ECO:0000180 verified. RTX-KG2c: MONDO:0013357->HP:0001067 0 edges; NCBIGene:4763->HP:0001067 0 direct edges (SRI NN maps HP:0001067 to MONDO:0016755, which has 3 gene_associated_with_condition edges from NCBIGene:4763: ncit 0 PMIDs, disgenet 2 PMIDs, diseases 20 PMIDs; plus related_to reactome/semmeddb). Sources (accessed 2026-12-24): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1, bmt Biolink Model v4.4.4, EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, NCBITaxon 2026-11-09, ECO 2026-12-15, OBI 2026-11-03), RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, reading message.knowledge_graph; note literature/rtx_kg2.py reads message.knowledge-graph and returns []), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1. Cohort note: MONDO:0013357 ('chromosome 17q11.2 deletion syndrome, 1.4Mb') covers the 27/30 type-1 1.4 Mb deletions; 3/30 atypical deletions (2/3/4.7 Mb) have no separate MONDO term. PMID:32533297 is not cited on any returned RTX-KG2c edge.",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002441"
 }
