@@ -8,7 +8,23 @@
   "source_date": "2021-10-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016757",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5441917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "c79af045",
   "claim_text": "In surgically treated primary MPNST, high tumor grade, larger tumor size, triton (rhabdomyoblastic) differentiation, and macroscopically positive (R2) resection margins are independently associated with developing metachronous distant metastasis.",
   "claim_type": "clinical_outcome",
@@ -30,5 +52,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Furthermore, high grade, tumor size, triton and R2 resections were independently associated with the development of DM.",
-  "notes": "Multivariable cause-specific Cox PH model in 383 surgically treated primary MPNST patients from 9 Dutch sarcoma centers (MONACO study)."
+  "notes": "Multivariable cause-specific Cox PH model in 383 surgically treated primary MPNST patients from 9 Dutch sarcoma centers (MONACO study). | Grounded by Otto (2026-12-24): claim-only (semantic_triple=null per DESIGN.md A7 — multi-factor prognostic association of tumor grade, size, triton differentiation, and R2 resection margin with metachronous distant metastasis cannot be reduced to a single Biolink triple). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0016757 (malignant triton tumor), UMLS:C5441917 (Distant Metastasis; UMLS Disease fallback absent from MONDO). Context: organism_id=NCBITaxon:9606 (Homo sapiens); ECO:0000180 verified. RTX-KG2c PloverDB checked 2026-12-24: 0 edges for MONDO:0017827|UMLS:C0027627. Sources (2026-12-24): SRI Name Resolver & Node Normalizer (Babel 2026jul22, Biolink 4.4.3), edge_constraints.yaml v2.2, node_schemas.yaml v2.1, NCBI Taxonomy, RTX-KG2c PloverDB."
 }

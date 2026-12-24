@@ -8,7 +8,18 @@
   "source_date": "2021-10-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5441917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +30,16 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "aaa89638",
   "claim_text": "In metastatic MPNST, multiple metastatic sites are independently associated with worse overall survival after distant metastasis diagnosis, whereas the metastatic site category other (lymph node and rare sites), metastasectomy, and chemotherapy are independently associated with prolonged overall survival.",
   "claim_type": "clinical_outcome",
@@ -30,5 +47,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Number of metastasis sites were also independently associated with a worse OS after DM diagnosis. The metastatic site category ‘other’, metastasectomy and chemotherapy for metastatic disease were independently associated with prolonged OS.",
-  "notes": "Multivariable Cox PH model in 150 metastatic MPNST patients (overall median OS after DM 8.9 months, 2-year OS 23.9%). Authors note treatment associations likely reflect selection bias."
+  "notes": "Multivariable Cox PH model in 150 metastatic MPNST patients (overall median OS after DM 8.9 months, 2-year OS 23.9%). Authors note treatment associations likely reflect selection bias. | Grounded by Otto (2026-12-24): claim-only (semantic_triple=null per DESIGN.md A7 — multi-factor prognostic OS associations involving metastatic site burden, site category 'other', metastasectomy, and generic chemotherapy cannot be reduced to a single Biolink triple). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor), UMLS:C5441917 (Distant Metastasis; UMLS Disease fallback absent from MONDO). Context: organism_id=NCBITaxon:9606 (Homo sapiens); ECO:0000180 verified. RTX-KG2c PloverDB checked 2026-12-24: 0 edges for MONDO:0017827|UMLS:C0027627. Sources (2026-12-24): SRI Name Resolver & Node Normalizer (Babel 2026jul22, Biolink 4.4.3), edge_constraints.yaml v2.2, node_schemas.yaml v2.1, NCBI Taxonomy, RTX-KG2c PloverDB."
 }

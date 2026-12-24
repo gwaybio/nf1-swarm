@@ -8,7 +8,23 @@
   "source_date": "2021-10-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5441917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "5ebadb7f",
   "claim_text": "NF1 status is independently associated with worse overall survival after distant metastasis diagnosis in MPNST compared with non-NF1 MPNST (median OS 6.31 vs. 13.0 months; 2-year OS 10.5% vs. 33.1%; multivariable HR 2.56, 95% CI 1.68-3.90).",
   "claim_type": "clinical_outcome",
@@ -30,5 +52,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Patients with NF1-associated MNPST had a worse 2-year OS (10.5%) compared with no-NF1 patients (33.1%) (median OS: 6.31 and 13.0 months, respectively) (Table 1). The increased risk of mortality after DM in NF1 patients could not be explained by the imbalance of other tumor and treatment characteristics (HR 2.56; 95%CI 1.68–3.90) (Figure 4).",
-  "notes": "MONACO nationwide Dutch multicenter cohort (n=150 metastatic MPNST patients, 57 NF1-associated); multivariable Cox PH model adjusted for age, primary tumor size, grade, triton status, depth, number and site of metastases, DFI, metastasectomy, and chemotherapy. Note: source paper contains a typo ('MNPST') preserved verbatim in source_quote."
+  "notes": "MONACO nationwide Dutch multicenter cohort (n=150 metastatic MPNST patients, 57 NF1-associated); multivariable Cox PH model adjusted for age, primary tumor size, grade, triton status, depth, number and site of metastases, DFI, metastasectomy, and chemotherapy. Note: source paper contains a typo ('MNPST') preserved verbatim in source_quote. | Grounded by Otto (2026-12-24): claim-only (semantic_triple=null per DESIGN.md A7 — measured clinical survival outcome comparing post-metastasis OS in NF1 vs non-NF1 MPNST has no faithful Biolink predicate). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), UMLS:C5441917 (Distant Metastasis; UMLS Disease fallback absent from MONDO). Context: organism_id=NCBITaxon:9606 (Homo sapiens); ECO:0000180 verified. RTX-KG2c PloverDB checked 2026-12-24: 0 edges for MONDO:0018975|MONDO:0017827 and MONDO:0017827|UMLS:C0027627. Sources (2026-12-24): SRI Name Resolver & Node Normalizer (Babel 2026jul22, Biolink 4.4.3), edge_constraints.yaml v2.2, node_schemas.yaml v2.1, NCBI Taxonomy, RTX-KG2c PloverDB."
 }
