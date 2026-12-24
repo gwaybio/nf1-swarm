@@ -1528,3 +1528,4 @@
 | House RRJ, Tovar EA, Redlon LN et al. (2024) Mol Metab | 38216123 | 17 | 2026-12-23 | cdee14d4, a69798b8, 88c95999, 01e1b01e, bcae2370, 9b34dee7, b7e5e4c4, bfa6e4ad, 816d6b10, 2c4149a2, 9eef88d7, 18ff4e23, 4086525d, 65cdf42a, 46c7011b, 7eaf6ec0, 392a57f3 |
 | Bai et al. (2018) Cell Rep | 29590612 | 11 | 2026-12-23 | 8bd6a928, 5ec35050, 632673d4, 6fc16c5a, 5b2fbbfd, d7ea644e, 7103dc2e, 83b577ae, 57d9f6e1, 536b0e73, c7011d48 |
 | Bai L, Sehgal A (2015) PLoS Genet | 26536237 | 7 | 2026-12-23 | pending_0121ccc7, pending_49c82754, pending_986954fd, pending_a51fe5b0, pending_b45f4098, pending_bacb7c22, pending_f5a31538 |
+| Anastasaki et al. (2019) J Sleep Res | 30609083 | 5 | 2026-12-23 | e28f38d6, 67702187, 57b78f49, 6662d9cb, e21cfb08 |
