@@ -13,22 +13,53 @@
   "source_tier": "primary",
   "source_quote": "Using the gold-standard CBE, 14.7% (n = 5) were deemed to meet criteria for an ASD classification.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single small cross-sectional cohort (n = 34, Mage = 10.5 +/- 1.6 years, mean FSIQ = 94.82 +/- 14.51; non-referred NF1 youth); secondary data analysis.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "name": "Autistic behavior",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005258",
+      "name": "autism spectrum disorder",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single small cross-sectional cohort (n = 34, Mage = 10.5 +/- 1.6 years, mean FSIQ = 94.82 +/- 14.51; non-referred NF1 youth); secondary data analysis. | Grounded by Otto (2026-12-23): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000729 (Autistic behavior; SRI NN conflates HP:0000729 to MONDO:0005258, retained HP:0000729 for Phenotype range of HAS_PHENOTYPE and included MONDO:0005258 autism spectrum disorder in related_nodes). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (multi-instrument CBE DSM-5 evaluation). evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-23): 0 direct edges for MONDO:0018975 -> HP:0000729 or MONDO:0005258. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-23; MONDO, HPO, NCBITaxon, ECO).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Clinician Best Estimate (CBE) DSM-5 ASD evaluation (ADOS-2/BOSA, SCQ, SRS-2, OARS, ASI)"
 }

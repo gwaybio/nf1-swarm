@@ -13,22 +13,53 @@
   "source_tier": "primary",
   "source_quote": "More than half of the sample (n = 18, 52.9%) were noted to have a strong suspicion of ADHD based on CBE classification, with 13 of 18 having a previous community ADHD diagnosis based on parent report.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single small non-referred NF1 cohort (n = 34); CBE ADHD suspicion determined from CBCL ratings and medical/educational history without clinical interviews or teacher ratings.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007018",
+      "name": "Attention deficit hyperactivity disorder",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007743",
+      "name": "attention deficit-hyperactivity disorder",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single small non-referred NF1 cohort (n = 34); CBE ADHD suspicion determined from CBCL ratings and medical/educational history without clinical interviews or teacher ratings. | Grounded by Otto (2026-12-23): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0007018 (Attention deficit hyperactivity disorder; retained as Phenotype rather than SRI NN clique leader MONDO:0005302 'inattentive type' because ADHD subtypes were not discriminated; MONDO disorder-level equivalent MONDO:0007743 also included in related_nodes). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (CBE ADHD classification and CBCL). evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-23): 0 direct edges for MONDO:0018975 -> HP:0007018 or MONDO:0007743. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-23; MONDO, HPO, NCBITaxon, ECO).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Attention deficit hyperactivity disorder",
+    "object_id": "HP:0007018"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Clinician Best Estimate (CBE) ADHD classification and Child Behavior Checklist (CBCL)"
 }
