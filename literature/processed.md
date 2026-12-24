@@ -1426,3 +1426,4 @@
 | Kohlmeyer et al. (2023) | 37410426 | 19 | 2026-12-23 | fe568f9c, 4875496e, b3048cf6, e10d5661, d07ec33d, f838b45f, 347cba11, c8b45008, bd725359, 90eba254, 8d9bd7ea, 22dbde04, 5d02779f, 1fdb170f, f8004dcc, a278d85c, c3936ae0, 003e1298, 9277cda1 |
 | Williams et al. (2026) Mol Cancer Ther | 41036607 | 26 | 2026-12-23 | 9bc06e5d, 7bd4f2bb, 242f45e4, 2a5acc6e, 0b37a192, 1690bd68, 7cb8a593, c9942cbe, fc21905a, 7b66de59, a3d14de2, c542cf97, 957f7a59, f4995738, dc792211, 24e5a4a6, ec798a23, b9bfcae6, fa5faed7, 677cf33e, 9f514a8b, 5998bdc5, 9b469c39, 0986659c, 4842ab42, c6a9e4a4 |
 | Pacot et al. (2024) | 39245665 | 6 | 2026-12-23 | f03f4169, b2c584f0, 1ff1c67f, be3e1dc3, 79ddc604, d67650fa |
+| Vernimmen V et al. (2026) — Hum Reprod | 41289058 | 10 | 2026-12-23 | pending_19a6c7d1, pending_ab428dd2, pending_2f8f8370, pending_b3c403ff, pending_54efd87c, pending_02d1b0db, pending_27db0a94, pending_1528de17, pending_391a54b3, pending_13d776ac |
