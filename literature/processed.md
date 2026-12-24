@@ -1653,3 +1653,4 @@
 | Begum-Ali et al. (2025) | 40087579 | 7 | 2026-12-24 | dd194ce0, 6dd87492, e879f840, c1b727ed, 19643e65, 950830ff, 8277e3ae |
 | de Andrade et al. (2003) — Arq Neuropsiquiatr | 14513180 | 4 | 2026-12-24 | pending_d5a33cf9, pending_edce1297, pending_2fb5031e, pending_7fc64610 |
 | Garg et al. (2022) Front Psychol | 35936291 | 9 | 2026-12-24 | pending_9d2b2ef2, pending_cfe358a7, pending_ec0d7c64, pending_020a4478, pending_7596a98a, pending_99a4bbab, pending_e7f886bd, pending_d508e8d9, pending_18a64dd6 |
+| Heimgärtner et al. (2019) | 31915440 | 7 | 2026-12-24 | b8a53d19, 136bf2f3, 1733210c, b8f24882, deebed4c, 40f0f04b, 84c6f3b2 |
