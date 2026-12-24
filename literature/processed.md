@@ -1393,3 +1393,4 @@
 | Zhao J, Zhao G, Lu L et al. (2022) — Medicine (Baltimore) | 36221365 | 6 | 2026-12-23 | 271eb7c4, ed563323, b97b6dc9, 6814f8a1, 714c19ed, 9ef76ed6 |
 | Kitano et al. (2019) | 30738368 | 5 | 2026-12-23 | 2b377d07, 362aea01, 3d1523c5, 564d8768, 537e2267 |
 | Cavallo et al. (2024) | 39201967 | 6 | 2026-12-23 | 1e5ef98c, 6cae399d, 1ceea252, ed8c62d2, 0d68cc54, 2acbe3a9 |
+| Yang X, Desai K, Agrawal N et al. (2020) Pediatric Health Med Ther | 33117057 | 5 | 2026-12-23 | pending_c22479c1, pending_1bcd5a07, pending_f3c5af11, pending_1def5fe8, pending_694a62ba |
