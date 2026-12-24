@@ -9,27 +9,51 @@
   "source_year": 2020,
   "source_date": "2020-10-14",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "everolimus",
+    "subject_id": "CHEBI:68478",
+    "predicate": "TREATS",
+    "object": "low grade glioma",
+    "object_id": "MONDO:0021637"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "d0e6bcf7",
   "claim_text": "In a phase II clinical trial of pediatric patients with recurrent, radiographically progressive NF1-associated low-grade glioma previously treated with carboplatin-containing chemotherapy, continuous daily oral everolimus achieved a tumor response (shrinkage or growth arrest) in 15 of 22 evaluable participants (68%), comprising 1 complete response, 2 partial responses, and 12 stable disease.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "source_quote": "Fifteen of 22 participants (68%) demonstrated a response, defined as either shrinkage (1 complete response, 2 partial response) or arrest of tumor growth (12 stable disease).",
   "assay": "serial MRI",
-  "notes": "Full text unavailable, extracted from abstract. Phase II Neurofibromatosis Clinical Trials Consortium study (n=23 enrolled, n=22 evaluable; 1 patient removed after developing an MPNST). Evidence strength capped at 3 due to abstract-only extraction."
+  "assay_id": "OBI:0002985",
+  "notes": "Full text unavailable, extracted from abstract. Phase II Neurofibromatosis Clinical Trials Consortium study (n=23 enrolled, n=22 evaluable; 1 patient removed after developing an MPNST). Evidence strength capped at 3 due to abstract-only extraction. | Grounded by Otto on 2026-12-23: CHEBI:68478 (everolimus) TREATS MONDO:0021637 (low grade glioma; pediatric subtype MONDO:0859591 childhood low-grade glioma; patient cohort condition MONDO:0018975 neurofibromatosis type 1 and prior therapy CHEBI:31355 carboplatin noted here per dual-encoding two-endpoint rule). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c check (2026-12-23): 0 existing edges for CHEBI:68478 -> MONDO:0021637, CHEBI:68478 -> MONDO:0859591, and CHEBI:68478 -> MONDO:0018975. Sources: nf1_core_cache, SRI Name Resolver & Node Normalizer (accessed 2026-12-23), EBI OLS4/NCBI Taxonomy via scripts/identifier_lookups.py (2026-12-23), RTX-KG2c PloverDB (checked 2026-12-23)."
 }
