@@ -8,7 +8,28 @@
   "source_date": "2025-03-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:232604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,13 +40,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_1Y70",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +69,5 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "Four MPNST cell lines were treated with 1 µM Corin for 24 h and H3K9ac and H3K27ac levels were evaluated by western blot. Interestingly, a major increase in H3K27ac was only seen in S462 cells, while other cell lines showed an increase in H3K9ac (Fig. 3A,B) with the greatest increases noted in S462 cells.",
-  "notes": "N=2 biological replicates (Fig. 3A, 3B). Note: Results state other cell lines showed increased H3K9ac with greatest increases in S462, whereas Discussion states 'no changes in H3K9 acetylation' in S462; claim is restricted to H3K27ac in S462 where Results and Discussion agree."
+  "notes": "N=2 biological replicates (Fig. 3A, 3B). Note: Results state other cell lines showed increased H3K9ac with greatest increases in S462, whereas Discussion states 'no changes in H3K9 acetylation' in S462; claim is restricted to H3K27ac in S462 where Results and Discussion agree. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — drug-induced histone acetylation change H3K27ac has no Biolink predicate in edge_constraints.yaml). Entities: CHEBI:232604 (Corin), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:4763 (NF1), CVCL_1Y70 (S462). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_1Y70. Sources: SRI Name Resolver + Node Normalizer (2026-12-23); Cellosaurus API (2026-12-23); NCBI Taxonomy; ECO via identifier_lookups.py; RTX-KG2 checked 2026-12-23 (0 edges for CHEBI:232604|MONDO:0017827)."
 }

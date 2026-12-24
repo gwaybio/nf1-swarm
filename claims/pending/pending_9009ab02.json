@@ -8,7 +8,28 @@
   "source_date": "2025-03-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:232604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:132082",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "Additionally, all MPNST cells wildtype for PRC2 complex were less responsive to corin and HDACi (Fig. 1A, Table 1), consistent with previously published data10.",
-  "notes": "Comparison of 2 sporadic NF1+/PRC2+ cell lines (MPNST 724, STS26T) vs 8 NF1-/PRC2- cell lines in Table 1 and Fig. 1A."
+  "notes": "Comparison of 2 sporadic NF1+/PRC2+ cell lines (MPNST 724, STS26T) vs 8 NF1-/PRC2- cell lines in Table 1 and Fig. 1A. | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — differential drug sensitivity between PRC2/NF1-wildtype and PRC2/NF1-mutant cell lines for two drugs has no Biolink predicate). Entities: CHEBI:232604 (Corin), CHEBI:132082 (Entinostat), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:4763 (NF1). Context: organism_id=NCBITaxon:9606. Sources: SRI Name Resolver + Node Normalizer (2026-12-23); NCBI Taxonomy; ECO via identifier_lookups.py; RTX-KG2 checked 2026-12-23 (0 edges for CHEBI:232604|MONDO:0017827 and CHEBI:132082|MONDO:0017827)."
 }

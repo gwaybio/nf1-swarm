@@ -8,7 +8,38 @@
   "source_date": "2025-03-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:232604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:132082",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23028",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3065",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23186",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +50,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +79,5 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "Corin and entinostat treatment led to decreased proliferation across all cell lines tested without any notable response to GSK-LSD1 in any of the cell lines evaluated, consistent with data generated in other cell lines, where GSK-LSD1 does not affect cell proliferation21,25. Of note, the IC50 values for corin were consistently lower (1.4x-3.9x) than those observed for the HDACi, entinostat, across all cell lines (Table 1) with an IC50 range of 0.2–1.9 μM for corin versus 0.5–4.5 μM for entinostat.",
-  "notes": "Tested in 10 human MPNST cell lines (8 NF1-/PRC2-: S462, T265, ST8814, 90-8, JH-2-031, JH-2-103, JH-2-079-c, JH-2-002; 2 NF1+/PRC2+: MPNST 724, STS26T; N=4). Note: Table 1 lists entinostat IC50 lower than corin in 90-8 (0.8 vs 1.0 uM) and JH-2-031 (0.5 vs 0.7 uM) despite Results text stating corin IC50 was consistently lower across all cell lines (Archie verification candidate)."
+  "notes": "Tested in 10 human MPNST cell lines (8 NF1-/PRC2-: S462, T265, ST8814, 90-8, JH-2-031, JH-2-103, JH-2-079-c, JH-2-002; 2 NF1+/PRC2+: MPNST 724, STS26T; N=4). Note: Table 1 lists entinostat IC50 lower than corin in 90-8 (0.8 vs 1.0 uM) and JH-2-031 (0.5 vs 0.7 uM) despite Results text stating corin IC50 was consistently lower across all cell lines (Archie verification candidate). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — comparative IC50 potency of two inhibitors, corin vs entinostat, across 10 cell lines has no single Biolink predicate). Entities: CHEBI:232604 (Corin; disambiguated from NCBIGene:10699 CORIN), CHEBI:132082 (Entinostat), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:23028 (KDM1A/LSD1), NCBIGene:3065 (HDAC1), NCBIGene:23186 (RCOR1/CoREST). Context: organism_id=NCBITaxon:9606. Sources: SRI Name Resolver + Node Normalizer (2026-12-23); NCBI Taxonomy; ECO via identifier_lookups.py; RTX-KG2 checked 2026-12-23 (0 edges for CHEBI:232604|MONDO:0017827 and CHEBI:132082|MONDO:0017827)."
 }

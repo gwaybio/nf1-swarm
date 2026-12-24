@@ -8,7 +8,23 @@
   "source_date": "2025-03-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1316",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:232604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0007672",
   "knowledge_level": "statistical_association",
   "source_quote": "We next sought to identify transcription factors associated with increased gene expression following corin treatment of MPNSTs, and performed motif analysis of the 1435 differentially upregulated genes. The top hit in our analysis was KLF6, a known tumor-suppressor transcription factor regulating cellular senescence (Fig. 2H)28,29.",
-  "notes": "Computational motif enrichment (-400 to +100 bp of TSS) on the 1,435 genes upregulated by 1 uM corin across S462, T265, MPNST724, and STS26T (Fig. 2H)."
+  "notes": "Computational motif enrichment (-400 to +100 bp of TSS) on the 1,435 genes upregulated by 1 uM corin across S462, T265, MPNST724, and STS26T (Fig. 2H). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — computational promoter motif enrichment across drug-upregulated genes has no Biolink predicate in edge_constraints.yaml). Entities: NCBIGene:1316 (KLF6), CHEBI:232604 (Corin), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606. Sources: SRI Name Resolver + Node Normalizer (2026-12-23); NCBI Taxonomy; ECO via identifier_lookups.py; RTX-KG2 checked 2026-12-23 (0 edges for NCBIGene:1316|MONDO:0017827)."
 }

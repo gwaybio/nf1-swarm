@@ -8,7 +8,33 @@
   "source_date": "2025-03-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:232604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:132082",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,13 +45,18 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_1Y70",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -34,7 +65,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "ATAC-seq",
-  "assay_id": null,
+  "assay_id": "OBI:0003089",
   "variant": null,
   "pending_id": "1c19e5d4",
   "claim_text": "Treatment of NF1-mutant/PRC2-mutant human S462 MPNST cells with 1 uM corin or 1 uM entinostat for 24 hours does not increase genome-wide chromatin accessibility and instead causes a small decrease in accessibility at a limited number of loci.",
@@ -43,5 +74,5 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "Surprisingly, both corin and HDACi treatments led to a small decrease in chromatin accessibility in S462 cells. Heat map analysis of the ATAC-seq peaks reveals minimal differences in accessibility, suggesting that the observed decrease in accessibility is likely due to few loci, rather than a global reduction in accessibility (Fig. 3C).",
-  "notes": "Single cell line (S462), N=2 biological replicates (Fig. 3C, 3D)."
+  "notes": "Single cell line (S462), N=2 biological replicates (Fig. 3C, 3D). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — chromatin accessibility response to two inhibitors has no Biolink predicate in edge_constraints.yaml). Entities: CHEBI:232604 (Corin), CHEBI:132082 (Entinostat), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:4763 (NF1), CVCL_1Y70 (S462). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_1Y70, assay_id=OBI:0003089 (bulk assay for transposase-accessible chromatin using sequencing). Sources: SRI Name Resolver + Node Normalizer (2026-12-23); Cellosaurus API (2026-12-23); OLS4 OBI (2026-12-23); NCBI Taxonomy; ECO via identifier_lookups.py; RTX-KG2 checked 2026-12-23 (0 edges for CHEBI:232604|MONDO:0017827 and CHEBI:132082|MONDO:0017827)."
 }

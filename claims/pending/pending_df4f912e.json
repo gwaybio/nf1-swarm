@@ -8,22 +8,50 @@
   "source_date": "2025-03-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:232604",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Corin",
+    "subject_id": "CHEBI:232604",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +62,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "Annexin V flow cytometry apoptosis assay",
-  "assay_id": null,
+  "assay_id": "OBI:0000916",
   "variant": null,
   "pending_id": "df4f912e",
   "claim_text": "Treatment with 1 uM corin for 72 hours induces apoptosis and increases cell death in both NF1-mutant/PRC2-mutant (S462, T265) and NF1-wildtype/PRC2-wildtype (MPNST 724, STS26T) human MPNST cell lines.",
@@ -43,5 +71,5 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "Annexin V staining was performed to assess the impact of corin treatment on cellular apoptosis in two NF1/PRC2 wildtype MPNST cell lines (MPNST 724/STS26T) and two NF1-/PRC2- cell lines (S462/T265) using flow cytometry. Consistent with the dose–response data (Fig. 1A), corin induced apoptosis in all four cell lines tested (Fig. 1B, Supplementary Fig. 1) resulting in increased cell death in all cell lines treated with 1 μM corin (Fig. 1C).",
-  "notes": "Evaluated in 4 human MPNST cell lines (S462, T265, MPNST 724, STS26T; N=3; paired t test vs DMSO)."
+  "notes": "Evaluated in 4 human MPNST cell lines (S462, T265, MPNST 724, STS26T; N=3; paired t test vs DMSO). | Grounded by Otto on 2026-12-23 (CHEBI:232604 BENEFICIAL_IN_MODELS_OF MONDO:0017827, result_polarity=positive). Entities: CHEBI:232604 (Corin), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:4763 (NF1). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0000916 (flow cytometry assay). Sources: SRI Name Resolver + Node Normalizer (2026-12-23); OLS4 OBI (2026-12-23); NCBI Taxonomy; ECO via identifier_lookups.py; RTX-KG2 checked 2026-12-23 (0 edges for CHEBI:232604|MONDO:0017827)."
 }

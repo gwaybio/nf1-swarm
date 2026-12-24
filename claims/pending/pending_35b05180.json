@@ -8,22 +8,55 @@
   "source_date": "2025-03-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:232752",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23028",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "GSK-LSD1",
+    "subject_id": "CHEBI:232752",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +76,5 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "Corin and entinostat treatment led to decreased proliferation across all cell lines tested without any notable response to GSK-LSD1 in any of the cell lines evaluated, consistent with data generated in other cell lines, where GSK-LSD1 does not affect cell proliferation21,25.",
-  "notes": "Negative drug response result across 10 human MPNST cell lines (N=4)."
+  "notes": "Negative drug response result across 10 human MPNST cell lines (N=4). | Grounded by Otto on 2026-12-23 (CHEBI:232752 BENEFICIAL_IN_MODELS_OF MONDO:0017827, result_polarity=negative). Entities: CHEBI:232752 (GSK-LSD1), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:23028 (KDM1A/LSD1), NCBIGene:4763 (NF1). Context: organism_id=NCBITaxon:9606. Sources: SRI Name Resolver + Node Normalizer (2026-12-23); NCBI Taxonomy; ECO via identifier_lookups.py; RTX-KG2 checked 2026-12-23 (0 edges for CHEBI:232752|MONDO:0017827)."
 }
