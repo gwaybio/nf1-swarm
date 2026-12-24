@@ -1467,3 +1467,4 @@
 | Yuan et al. (2017) Oncotarget | 29285213 | 12 | 2026-12-23 | c2f43550, bce1df9d, eb9a86b5, 6a18fc64, df8b5afd, abde9a13, 00407621, 4e3f8cff, 03ea0a92, 8b90f479, 6fcba580, 9806d4a4 |
 | Ullrich et al. (2020) Ann Clin Transl Neurol | 32022434 | 4 | 2026-12-23 | 79fc513a, b5915fc4, 1ef51f31, 09ad2587 |
 | Jansma CYMN et al. (2025) Neuro Oncol | 40795877 | 9 | 2026-12-23 | 063214a7, 3fe00a18, 50a7e382, 6de47cba, c13d0852, cb045cac, cdc021bd, d2a703dc, dca73cc3 |
+| Roohani et al. (2023) J Cancer Res Clin Oncol | 37924493 | 6 | 2026-12-23 | 9b8da2ec, 0bf5833c, 2e5213ef, 2650b1a6, e1cadc34, 78476203 |
