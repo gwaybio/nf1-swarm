@@ -1754,3 +1754,4 @@
 | Han Z, Du Y, Qi H (2019) — Interv Neuroradiol 25(6):692-696 (case report, abstract only; 3 primary, 0 secondary leads) | 31146620 | 3 | 2026-12-24 | cf70c300, 44a0bfd7, 9b53f314 |
 | Shetty B, Umesh Y, Kranti K, Seshan H (2013) — J Indian Soc Periodontol 17(2):253-256 (case report; 12 primary, 0 secondary leads) | 23869137 | 12 | 2026-12-24 | fbeb21df, acb12f3a, 0487bc54, 6f381665, a1793d4f, dd6410ca, 027b3fa7, cba90eba, e65b8b48, 689f5822, 155038e9, 1a8975fb |
 | Thompson LDR, Koh SS, Lau SK (2020) — Head Neck Pathol 14(2):374-380 (case series n=10, abstract only; 7 primary, 0 secondary leads) | 31111316 | 7 | 2026-12-24 | 803a0c79, 68e3b07b, 5e30993f, 5faa50ac, d39927ef, 90421290, ee38751e |
+| Amaral FR, Ferreira MVL, Costa LAP et al. (2018) — J Lasers Med Sci 9(3):219-222 (case report; 9 primary, 0 secondary leads) | 30809335 | 9 | 2026-12-24 | 8fc1023f, 52acbfb2, 0cdd1df7, 28c57925, c50ef580, b094ccb5, 380d7d9e, 02cf7241, 073f0f28 |
