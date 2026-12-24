@@ -10,7 +10,28 @@
   "source_date": "2024-01-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007315",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006499",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,20 +42,34 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "Brain MRI in a 9.5-year-old male with genetically confirmed NF1 (NF1 NM_000267.3:c.2205T>A) and cherubism demonstrated multiple hamartomatous lesions in the bilateral cerebellar peduncles, posterior putamen, bilateral hypothalami, and left thalamus.",
   "claim_type": "phenotype_association",
   "source_quote": "Additionally, MRI showed multiple hamartomatous lesions on both the left and the right cerebellar peduncles, the posterior aspect of the putamen, both the hypothalami, and the left thalamus.",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "magnetic resonance imaging (MRI) of the brain",
+  "assay_id": "OBI:0002985",
   "variant": {
     "text": "c.2205T>A, p.(Tyr735*)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31226638T>A",
+    "mane_c_hgvs": "NM_001042492.3:c.2205T>A",
+    "mane_p_hgvs": "NP_001035957.1:p.(Tyr735Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
-  "notes": "Case report (n=1, 9 years 6 months old male) with coexisting cherubism (SH3BP2 c.1253C>T). Full text from PMC10822793.",
+  "notes": "Case report (n=1, 9 years 6 months old male) with coexisting cherubism (SH3BP2 c.1253C>T). Full text from PMC10822793. Grounding (2026-12-23): MONDO:0018975 (neurofibromatosis type 1), MONDO:0007315 (cherubism), MONDO:0006499 (hamartoma), NCBIGene:4763 (NF1), NCBITaxon:9606, UBERON:0000955 (brain), OBI:0002985 (magnetic resonance imaging assay) via SRI Name Resolver/Node Normalizer & OLS4; VariantValidator 4.0.1.dev7+gbdab9c72f (GRCh38/MANE Select). Claim-only (semantic_triple: null): anatomically localized brain MRI hamartomatous lesions in a dual-diagnosis (NF1 + cherubism) patient; hamartoma normalizes to Disease (MONDO:0006499), not Phenotype.",
   "pending_id": "b9236d76"
 }
