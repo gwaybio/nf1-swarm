@@ -13,12 +13,29 @@
   "source_date": "2025-03-24",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract (PMC12890297 publisher disallows XML download and PMC web HTML is CAPTCHA-gated; no local PDF). PubMed Epub 2025-03-24; print issue Mol Syndromol 2026 Feb. Erratum check on PubMed XML: no ErratumIn on PMID:41675685. No RefSeq transcript accession stated in abstract ('not stated'). Strength 2 (n=1 patient observation; abstract-only).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018997",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract (PMC12890297 publisher disallows XML download and PMC web HTML is CAPTCHA-gated; no local PDF). PubMed Epub 2025-03-24; print issue Mol Syndromol 2026 Feb. Erratum check on PubMed XML: no ErratumIn on PMID:41675685. No RefSeq transcript accession stated in abstract ('not stated'). Strength 2 (n=1 patient observation; abstract-only). | Grounded by Otto (2026-12-24): NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] MONDO:0018997 (Noonan syndrome). Variant normalization: scripts/variant_normalizer.py exited 1 (refused 'c.1A>G': reference_sequence is 'not stated', ambiguous between NM_000267 and NM_001042492.3); variant left unnormalized per DESIGN.md A5. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000626 (DNA sequencing assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check (2026-12-24): 0 direct edges for NCBIGene:4763 -> MONDO:0018997. Sources (accessed 2026-12-24): scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB), scripts/identifier_lookups.py (EBI OLS4 OBI/ECO, NCBI Taxonomy), scripts/variant_normalizer.py, edge_constraints.yaml v2.2.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Noonan syndrome",
+    "object_id": "MONDO:0018997"
+  },
   "source_quote": "One patient with Noonan syndrome had a novel variant of the A2ML1 gene (c.1829G>A), but the variant was strictly of uncertain significance, while c.2033G>A in the LZTR1 gene and c.1A>G in the NF1 gene are variants for the first time associated with features of Noonan syndrome.",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,7 +64,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "next-generation sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": {
     "text": "c.1A>G",
     "reference_sequence": "not stated"
