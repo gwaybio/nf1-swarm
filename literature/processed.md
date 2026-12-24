@@ -1571,3 +1571,4 @@
 | Cui et al. (2025) J Cancer Res Clin Oncol | 40369172 | 12 | 2026-12-24 | 4a8c5a79, 6952ca23, 13c8ab4f, f9527ea5, bcba604f, f7f4bdfe, 69fef311, cf42ce67, 80cc7529, e7fa7740, 3ca35f7a, 9ab85049 |
 | Macaulay RA (1978) | 96219 | 2 | 2026-12-24 | 97b43599, 6e0f5724 |
 | Koini M et al. (2017) Brain Imaging Behav | 27796732 | 12 | 2026-12-24 | 52f200da, 072f10b0, c6c08f4f, 1a7a8f46, 35b26125, c938d4c9, 4c99ce79, e78c5b66, 8d51fdcd, 4b0ff0d2, 6346b1f0, 663de17e |
+| Ristow I, Kaul MG, Stark M et al. (2024) — Neurooncol Adv | 38468867 | 8 | 2026-12-24 | ff99f934, 4729d09a, 77d37f88, b2366e7a, 54921e4b, 6f231313, 236432f0, 248695ed |
