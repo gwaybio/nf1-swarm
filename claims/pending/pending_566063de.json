@@ -7,7 +7,33 @@
   "source_year": 2023,
   "source_date": "2023-02-27",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005070",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C35017",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0015376",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +44,16 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,5 +73,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Computed tomography findings showed an extravascular leakage within the tumor (Figure 1B), leading to the observed hemorrhagic shock. Emergency interventional radiology (IVR) was performed, and an extravascular leak was found from the left third lumbar artery, which was embolized with a gelatin sponge.",
-  "notes": "Case Presentation, para 1 (PMC9969759; n=1 case report; 0 tables, 1 figure). Patient and presentation context anchored to Case Presentation para 1: \"A 49‐year‐old man with neurofibromatosis type 1 (NF1) was brought to the emergency room because of swelling and pain in the left side of his abdomen\", \"The patient had only recognized café‐au‐lait spots as symptoms of NF‐1\", and \"The mass on his lateral abdomen appeared upon awakening and was associated with severe pain\". Figure 1 legend states \"(A) Giant mass in the left lateral abdomen. (B) Contrast‐enhanced computed tomography revealed vascular leakage within the tumor (red arrow). (C) Emergency interventional radiology also showed vascular leakage (red arrows).\" Abstract describes the bleeding lesion as \"a neurofibroma\", but no biopsy or histopathologic confirmation is reported in the Case Presentation. PubMed XML erratum check: 0 CommentsCorrections (no ErratumIn or RetractionIn)."
+  "notes": "Case Presentation, para 1 (PMC9969759; n=1 case report; 0 tables, 1 figure). Patient and presentation context anchored to Case Presentation para 1: \"A 49‐year‐old man with neurofibromatosis type 1 (NF1) was brought to the emergency room because of swelling and pain in the left side of his abdomen\", \"The patient had only recognized café‐au‐lait spots as symptoms of NF‐1\", and \"The mass on his lateral abdomen appeared upon awakening and was associated with severe pain\". Figure 1 legend states \"(A) Giant mass in the left lateral abdomen. (B) Contrast‐enhanced computed tomography revealed vascular leakage within the tumor (red arrow). (C) Emergency interventional radiology also showed vascular leakage (red arrows).\" Abstract describes the bleeding lesion as \"a neurofibroma\", but no biopsy or histopathologic confirmation is reported in the Case Presentation. PubMed XML erratum check: 0 CommentsCorrections (no ErratumIn or RetractionIn). | Grounding (Otto, 2026-12-24): Claim-only (semantic_triple: null; single-patient acute imaging/IVR observation of extravascular leakage within a tumor causing hemorrhagic shock; no Biolink predicate in edge_constraints.yaml v2.2 models this cleanly). Grounded nodes (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0005070 (neoplasm, Disease; matches unbiopsied 'tumor' wording rather than neurofibroma), HP:0002027 (Abdominal pain, Phenotype), NCIT:C35017 (Hemorrhagic Shock, Phenotype; more specific than HP:0031273 Shock), UMLS:C0015376 (Extravasation, Disease). Context: organism_id NCBITaxon:9606 (Homo sapiens); tissue_id left null (broader parent UBERON:0006636 lumbar artery; specific left third lumbar artery is UMLS:C0734070, not UBERON); assay_id left null (composite: contrast-enhanced CT [OBI:0002986 / NCIT:C137805] + emergency interventional radiology [NCIT:C63334, no OBI term]); ECO:0000180 verified (clinical study evidence). Versions: SRI NodeNormalizer 2.5.1 / Name Resolver (Babel 2026jul22, Biolink v4.4.3); EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, OBI 2026-11-03, NCIT 26.02d; UBERON/ECO loaded 2026-12-18). RTX-KG2 (kg2cploverdb.transltr.io/query, 2026-12-24, queried directly via 'knowledge_graph' key because literature/rtx_kg2.py checks 'knowledge-graph'): 0 edges for MONDO:0018975 <-> NCIT:C35017, HP:0031273, HP:0002027, or UMLS:C0015376; 5 edges returned for MONDO:0018975 <-> MONDO:0005070 via descendant expansion to MONDO:0016755 (neurofibroma), 0 direct neoplasm edges."
 }

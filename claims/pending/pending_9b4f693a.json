@@ -7,7 +7,23 @@
   "source_year": 2023,
   "source_date": "2023-02-27",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005070",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C26791",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +34,16 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -33,7 +54,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "computed tomography",
-  "assay_id": null,
+  "assay_id": "OBI:0002986",
   "variant": null,
   "pending_id": "9b4f693a",
   "claim_text": "Following endovascular management for NF1-associated tumor hemorrhage, the patient was discharged on day 11 and had no tumor growth on CT follow-up at 1, 3, and 6 months after discharge, when follow-up was terminated.",
@@ -42,5 +63,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The patient was discharged on day 11. CT follow‐up was performed at 1, 3, and 6 months after discharge, and follow‐up was terminated when there was no tumor growth.",
-  "notes": "Case Presentation, para 1 (PMC9969759; n=1 case report). Earlier post-procedure imaging anchored to Case Presentation para 1: \"After the procedure, the patient was admitted to the ICU, and CT was repeated on days 2 and 7 without evidence of tumor growth.\" Prior intervention: Zone I REBOA and embolization of the left first, third (with gelatin sponge), and fourth lumbar arteries. Paper reports \"no tumor growth\" (not tumor regression); separate follow-up status of the unruptured fourth lumbar artery aneurysm is not reported. PubMed XML erratum check: 0 CommentsCorrections (no ErratumIn or RetractionIn)."
+  "notes": "Case Presentation, para 1 (PMC9969759; n=1 case report). Earlier post-procedure imaging anchored to Case Presentation para 1: \"After the procedure, the patient was admitted to the ICU, and CT was repeated on days 2 and 7 without evidence of tumor growth.\" Prior intervention: Zone I REBOA and embolization of the left first, third (with gelatin sponge), and fourth lumbar arteries. Paper reports \"no tumor growth\" (not tumor regression); separate follow-up status of the unruptured fourth lumbar artery aneurysm is not reported. PubMed XML erratum check: 0 CommentsCorrections (no ErratumIn or RetractionIn). | Grounding (Otto, 2026-12-24): Claim-only (semantic_triple: null; measured clinical follow-up outcome: discharge day 11, no tumor growth on CT at 1, 3, and 6 months in n=1 patient). Grounded nodes (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0005070 (neoplasm, Disease), NCIT:C26791 (Hemorrhage, Phenotype; tumor hemorrhage). Context: organism_id NCBITaxon:9606 (Homo sapiens); assay_id OBI:0002986 (computed tomography imaging assay, verified via identifier_lookups.py); ECO:0000180 verified (clinical study evidence). Versions: SRI NodeNormalizer 2.5.1 / Name Resolver (Babel 2026jul22, Biolink v4.4.3); EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, NCIT 26.02d; ECO loaded 2026-12-18). RTX-KG2 (kg2cploverdb.transltr.io/query, 2026-12-24, direct 'knowledge_graph' check): 5 edges for MONDO:0018975 <-> MONDO:0005070 via descendant expansion to MONDO:0016755 (neurofibroma), 0 direct neoplasm edges; 0 edges for MONDO:0018975 <-> NCIT:C26791."
 }
