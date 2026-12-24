@@ -1648,3 +1648,4 @@
 | Miura H et al. (1997) Thorax | 9227730 | 3 | 2026-12-24 | pending_d493a172, pending_741d4475, pending_517fd171 |
 | Yusuf AS, Pillai A, Menon SK et al. (2014) — J Surg Tech Case Rep | 25013551 | 4 | 2026-12-24 | 6e38184e, 242628b8, 68342d23, fc2c82bd |
 | Föhrding et al. (2014) J Cardiothorac Surg | 25348553 | 3 | 2026-12-24 | a01adec7, ec83809e, 35563280 |
+| Pulivarthi S, Simmons B, Shearen J et al. (2014) J Neurosci Rural Pract | 25002768 | 2 | 2026-12-24 | 74af8b89, f1a869f8 |
