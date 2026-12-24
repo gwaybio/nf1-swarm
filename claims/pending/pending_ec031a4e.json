@@ -13,12 +13,34 @@
   "source_date": "2021-02-23",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "notes": "Observed in tumor samples from both adult NF1 patients (2/2) who developed MPNST while on trametinib. Both tumors also shared a similar methylation signature to typical NF1-associated MPNSTs by t-SNE of the top 10,000 most variably methylated probes.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Observed in tumor samples from both adult NF1 patients (2/2) who developed MPNST while on trametinib. Both tumors also shared a similar methylation signature to typical NF1-associated MPNSTs by t-SNE of the top 10,000 most variably methylated probes. [Otto 2026-12-23] Grounded via SRI Name Resolver + Node Normalizer + EBI OLS4 (2026-12-23): NF1=NCBIGene:4763, MPNST=MONDO:0017827, NF1 disease=MONDO:0018975, organism=NCBITaxon:9606. Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827. RTX-KG2 check: 0 edges for NCBIGene:4763|MONDO:0017827.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "source_quote": "Notably, the NF1 gene locus on chromosome 17q and CDKN2A/B locus on chromosome 9p was lost in both samples, consistent with other NF1-associated MPNSTs.",
   "bel_notation": null,
   "curation_history": [
@@ -26,10 +48,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "chromosomal copy number variation profiling from DNA methylation data"
 }
