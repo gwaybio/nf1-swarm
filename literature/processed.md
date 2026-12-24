@@ -1590,3 +1590,4 @@
 | Lee D, Lawler S, Kim Y et al. (2026) — NPJ Syst Biol Appl | 41545416 | 10 | 2026-12-24 | 5231c1d6, 92711b83, ee6f8a03, 89e3e965, 43967ac4, c3486bdc, 68b7a052, 3d92f46c, 79215c17, 76dfaa9e |
 | Dermawan JK, DiNapoli SE, Mullaney KA et al. (2023) Genes Chromosomes Cancer — ALK-rearranged mesenchymal neoplasms (non-IMT, non-EFH; no NF1 patients or biology; out of scope, 0 NF1 claims) | 36125853 | 0 | 2026-12-24 | 0 claims |
 | Mahajan et al. (2022) Cureus | 35371718 | 15 | 2026-12-24 | 4750733d, 88c2131a, 0077fe8a, d5d0df65, b1e16da2, bcf1be0f, 02d0eae1, 95518475, 7c019a67, e69f367c, 2917b88e, 1ec1e7d2, 8729f6e8, f2e48a15, 47ce7076 |
+| Nallanchakrava et al. (2020) — J Oral Maxillofac Pathol | 32189916 | 4 | 2026-12-24 | a2df2c06, 2ad79884, e6e956fe, a6fa3dd1 |
