@@ -11,7 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,12 +41,24 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.6832dupA (p.Thr2278Asnfs*8)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31338779dup",
+    "mane_c_hgvs": "NM_001042492.3:c.6895dup",
+    "mane_p_hgvs": "NP_001035957.1:p.(Thr2299AsnfsTer8)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-24"
   },
   "pending_id": "6da4de5d",
   "claim_text": "Neurofibromatosis type 1 carrying the NF1 NM_000267.3:c.6832dupA (p.Thr2278Asnfs*8) frameshift variant can manifest in childhood with multiple mandibular and perimandibular neurofibromas alongside café-au-lait macules.",
@@ -35,6 +68,8 @@
   "knowledge_level": "observation",
   "source_quote": "Clinical diagnosis of NF1 was based on these macules and multiple neurofibromas observed in the left mandibular coronoid process, left mandibular ramus, left mandibular body (biopsy area), and adipose tissue of the left masticator space on computed tomography (CT) scans at age 9 (Fig. 1b–e).",
   "tissue": "mandible",
+  "tissue_id": "UBERON:0001684",
   "assay": "computed tomography",
-  "notes": "Single-patient case report. Initial mandibular neurofibroma around an unerupted left mandibular first molar was confirmed by biopsy after radiographic presentation at age 7; multiple mandibular and left masticator-space neurofibromas were detected on CT at age 9."
+  "assay_id": "OBI:0002986",
+  "notes": "Single-patient case report. Initial mandibular neurofibroma around an unerupted left mandibular first molar was confirmed by biopsy after radiographic presentation at age 7; multiple mandibular and left masticator-space neurofibromas were detected on CT at age 9. Grounded 2026-12-24 via SRI Name Resolver/Node Normalizer (nf1_core_cache), EBI OLS4 (UBERON:0001684, OBI:0002986), and VariantValidator 4.0.1.dev7+gbdab9c72f. Claim-only (semantic_triple: null) per DESIGN.md A7: natural-history single-patient presentation combining multiple phenotypes (mandibular/perimandibular neurofibromas and cafe-au-lait macules) with childhood onset. RTX-KG2 edge check (MONDO:0018975|HP:0001067, MONDO:0018975|HP:0000957): 0 matches."
 }
