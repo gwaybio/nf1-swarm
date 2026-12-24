@@ -22,7 +22,7 @@ Your role skill. Load it when Graude asks you to verify a claim. Report SUPPORTE
 
 ## Attribution check
 
-For each disputed result map the group, assessor, comparator and time to the actual estimate, denominator, units and uncertainty in the source. Check qualifiers outside the quote at their original locator. Explicitly test for exchanged labels even when every number occurs verbatim. Distinguish residual growth from no inhibition and nonsignificance from equivalence. Report unresolved provenance as INCONCLUSIVE. Do not penalize omission of unrelated secondary outcomes or import context from other papers.
+For each disputed result map the group, assessor, comparator and time to the actual estimate, denominator, units and uncertainty in the source. Check qualifiers outside the quote at their original locator. Explicitly test for exchanged labels even when every number occurs verbatim. Distinguish residual growth from no inhibition and nonsignificance from equivalence. Report unresolved provenance as INCONCLUSIVE. Separate scientific support from missing grounding, grade disputes and a need to split results. Notes cannot supply an unquoted measurement. Do not penalize omission of unrelated secondary outcomes or import context from other papers.
 
 ## Pitfalls
 

@@ -37,7 +37,7 @@ Route immediately when a stage completes cleanly; do not ask Gregory whether to 
 - Claims are strictly sequential per claim (`Dirk -> Otto -> [Archie] -> Rey -> Kim -> [Stan]`); papers run concurrently.
 - In Hermes, dispatch with `expects_reply=true` (use `false` only for pure FYI), one issue per fresh-context agent, and verify live `git log` / `gh issue list` rather than waiting silently. In Antigravity, use native subagents or `run_workflow`.
 
-For machine review batches give Rey the original pending ID list. Check returned dispositions with `scripts/check_review_batch.py` against that list and verify the actual commits. A clean process exit alone is not completion. Retry only missing or invalid work; never redispatch already settled claims. Keep related records out of Dirk’s source packet.
+For machine review batches give Rey the original pending ID list. Check returned dispositions with `scripts/check_review_batch.py` against that list and verify the actual commits. A clean process exit alone is not completion. Propagate nonzero checks as incomplete for that paper and report all held or missing IDs; continue unrelated papers. Retry only missing or invalid work; never redispatch already settled claims. Keep related records out of Dirk’s source packet.
 
 ## Paper issues
 

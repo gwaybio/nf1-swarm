@@ -40,7 +40,7 @@ Your role skill. Load before grounding claims. Extraction is Dirk's job; judging
 
 ## Source fidelity
 
-Preserve analytical method text even without an OBI mapping. For a reported registration check that the result actually uses that study, not another trial in discussion. Use `ClinicalTrial` and `CLINICALTRIALS:NCT…` in `related_nodes` only when the registration is supported; keep unresolved roles explicit in notes. Do not infer cohort identity from an ID. If matching evidence yields nothing, inspect all same-publication siblings, including quotes and claim-only records; distinguish incomplete lookup from absence.
+Check required Phenotype and Disease labels by claim type. Never substitute a drug class for a compound or choose among ambiguous forms by name alone. Flag unresolved identity. Preserve analytical method text even without an OBI mapping. For a reported registration check that the result actually uses that study, not another trial in discussion. Use `ClinicalTrial` and `CLINICALTRIALS:NCT…` in `related_nodes` only when the registration is supported; keep unresolved roles explicit in notes. Do not infer cohort identity from an ID. If matching evidence yields nothing, inspect all same-publication siblings, including quotes and claim-only records; distinguish incomplete lookup from absence.
 
 ## Pitfalls
 
