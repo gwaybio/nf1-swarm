@@ -1389,3 +1389,4 @@
 | Kabacioglu et al. (2026) — BMC Oral Health | 41688969 | 12 | 2026-12-23 | a7a4c4b5, b6a1ced2, 0957e4f8, 39da2aa7, 33d138db, 9e205327, 6844869a, 955674ed, 982c14cb, b0184100, ab8964c8, 43081233 |
 | de Francisco et al. (2026) — Clinics (Sao Paulo) | 41687459 | 6 | 2026-12-23 | 61bbd409, 5518af71, 0abc45c4, 20950365, d9277dd4, 122f90a3 |
 | Blazyte A, Lee H, Yoon C et al. (2026) | 41683605 | 6 | 2026-12-23 | 47e73287, 5fb1eaf6, 3f2b054e, 686ebe62, a1a188ff, 8b0093fc |
+| Shen et al. (2022) World J Clin Cases | 36387817 | 5 | 2026-12-23 | c1449934, 87a58c9d, ba377003, 0596a693, 0f6c50f3 |
