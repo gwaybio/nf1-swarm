@@ -1563,3 +1563,4 @@
 | Perucca et al. (2024) | 38419798 | 3 | 2026-12-24 | ff92a483, 3b92efed, 19bfb990 |
 | Milković Periša et al. (2017) | 29138703 | 5 | 2026-12-24 | 21409923, 93ba254a, f9f67d39, b3109898, 9677cc1c |
 | Bergqvist C, Hemery F, Ferkal S et al. (2020) | 32664938 | 4 | 2026-12-24 | cabe72c2, 18b3342f, 7f85b17d, af23ab0f |
+| Lemonaris & Kleopa (2024) Case Rep Neurol | 38405018 | 4 | 2026-12-24 | b3d4bf9b, 33924ce6, 1099db64, d55e7166 |
