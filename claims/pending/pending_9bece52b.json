@@ -7,7 +7,28 @@
   "source_year": 2015,
   "source_date": "2015-01-09",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001288",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C50535",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,17 +39,22 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "right thigh",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000376",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +69,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "A 55-year-old woman with NF1 was referred to our institution to evaluate a very large right thigh plexiform neurofibroma measuring approximately 40 pounds (Fig. 1). The lesion was affecting the patient's ability to walk and causing her a great deal of discomfort.",
-  "notes": "Single-patient case report (n=1). Case report paragraph 1, sentences 1-2. Examination also documented multiple café-au-lait patches, axillary and inguinal freckling, and multiple small neurofibroma nodules (0.5 to 3 cm), with NF1 diagnosed in both her mother and son (Case report, paragraph 1, sentences 3-5)."
+  "notes": "Single-patient case report (n=1). Case report paragraph 1, sentences 1-2. Examination also documented multiple café-au-lait patches, axillary and inguinal freckling, and multiple small neurofibroma nodules (0.5 to 3 cm), with NF1 diagnosed in both her mother and son (Case report, paragraph 1, sentences 3-5). | Grounding (Otto, 2026-12-24): claim-only (semantic_triple: null per DESIGN.md A7) — n=1 descriptive clinical observation of a giant ~40-lb right thigh PNF causing impaired walking and discomfort; no Biolink predicate captures mass-effect size/functional impact without distorting semantics. Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0009732 (Plexiform neurofibroma; SRI normalizes to MONDO:0003304), HP:0001288 (Gait disturbance; synonym 'Gait difficulties'), NCIT:C50535 (Discomfort; NCIT fallback per node_schemas.yaml, no exact HPO term; Pain HP:0012531 is distinct/narrower). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000376 (hindlimb stylopod, synonym 'thigh'; 'right' laterality retained in tissue text); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, HTTP 200, message.knowledge_graph): 0 edges for MONDO:0018975 with HP:0009732, MONDO:0003304, HP:0001288, or NCIT:C50535 (note: literature/rtx_kg2.py reads 'knowledge-graph' instead of 'knowledge_graph'). Sources (2026-12-24): SRI Name Resolver & Node Normalizer (local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-18: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, ChEBI 258, UBERON/ECO version null)."
 }

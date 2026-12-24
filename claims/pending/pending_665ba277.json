@@ -7,7 +7,23 @@
   "source_year": 2015,
   "source_date": "2015-01-09",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:60030",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,17 +34,22 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "right thigh",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000376",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Pre (A) and Post (B) embolization peripheral angiogram demonstrating successful embolization of the vascular tumor in the right thigh using PVA particles.",
-  "notes": "Single-patient case report (n=1). Source quote taken verbatim from Fig. 3 caption in PMC4353941 (not included in abstract/body text). Discussion paragraph 4 confirms: 'In our case we used polyvinyl alcohol (PVA) particles which have been proven to be safe and effective in many clinical scenarios for decades.' Quantitative reduction in tumor perfusion or intraoperative blood loss is not reported."
+  "notes": "Single-patient case report (n=1). Source quote taken verbatim from Fig. 3 caption in PMC4353941 (not included in abstract/body text). Discussion paragraph 4 confirms: 'In our case we used polyvinyl alcohol (PVA) particles which have been proven to be safe and effective in many clinical scenarios for decades.' Quantitative reduction in tumor perfusion or intraoperative blood loss is not reported. | Grounding (Otto, 2026-12-24): claim-only (semantic_triple: null per DESIGN.md A7) — n=1 interventional procedure outcome (preoperative peripheral angiography and PVA-particle embolization), not pharmacological TREATS. Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0009732 (Plexiform neurofibroma; SRI normalizes to MONDO:0003304), CHEBI:60030 (poly(vinyl alcohol) polymer; verified in ChEBI v258 and SRI Node Normalizer as biolink:ChemicalMixture; mechanical embolic agent rather than systemic drug; note CHEBI:755638 'polyvinyl alcohol' in ChEBI v258 returned None in Node Normalizer, and CHEBI:17246 mis-normalizes to CHEBI:16236 Ethanol). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000376 (hindlimb stylopod, synonym 'thigh'; 'right' laterality retained in tissue text); assay_id=null (no OBI term for peripheral angiography or angiography in OBI 2026-11-03); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, HTTP 200, message.knowledge_graph): 0 edges for MONDO:0018975|HP:0009732, MONDO:0018975|MONDO:0003304, or CHEBI:60030|HP:0009732. Sources (2026-12-24): SRI Name Resolver & Node Normalizer (local bmt Biolink 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-18: MONDO 2026-12-01, HP 2026-12-09, OBI 2026-11-03, NCBITaxon 2026-11-09, ChEBI 258, UBERON/ECO version null)."
 }
