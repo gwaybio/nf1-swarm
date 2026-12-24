@@ -13,7 +13,28 @@
   "source_date": "2013-04-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033309",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0235329",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,18 +45,23 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "ileum",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002116",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +69,5 @@
   "assay_id": null,
   "variant": null,
   "source_quote": "A 48-year-old lady, with no history of neurofibromatosis or other systemic disease, presented with small bowel obstruction secondary to an ileo-ileal intussusception induced by an isolated ileal neurofibromatous mass.",
-  "notes": "Abstract, PRESENTATION OF CASE, sentence 1 (PubMed PMID:23728386). Single-patient case report (n=1; evidence_strength 2, Preliminary). Diagnostic method (imaging, histopathology, IHC), lesion dimensions, NF1 diagnostic criteria assessment, and genetic testing status are unavailable without full text. Full text unavailable, extracted from abstract. PMC3679427 XML is withheld by the publisher (Elsevier comment: \"The publisher of this article does not allow downloading of the full text in XML form.\", pmc-prop-open-access=no), NCBI BioC JSON returned no result, Europe PMC fullTextXML returned HTTP 500 (isOpenAccess=\"N\"), Europe PMC PDF renderer returned HTTP 403 (bot-challenge HTML; stopped, not bypassed), pmc.ncbi.nlm.nih.gov article/PDF URLs returned HTTP 403 (stopped, not bypassed), PaperFetcher Unpaywall fallback returned unavailable, and no local PDF exists in literature/paywalled_pdfs/. PubMed XML erratum check: 0 CommentsCorrections (no ErratumIn or RetractionIn). source_date 2013-04-17 follows DESIGN.md A3 using PubMed Electronic ArticleDate / PMC epub date (print PubDate is year-only 2013)."
+  "notes": "Abstract, PRESENTATION OF CASE, sentence 1 (PubMed PMID:23728386). Single-patient case report (n=1; evidence_strength 2, Preliminary). Diagnostic method (imaging, histopathology, IHC), lesion dimensions, NF1 diagnostic criteria assessment, and genetic testing status are unavailable without full text. Full text unavailable, extracted from abstract. PMC3679427 XML is withheld by the publisher (Elsevier comment: \"The publisher of this article does not allow downloading of the full text in XML form.\", pmc-prop-open-access=no), NCBI BioC JSON returned no result, Europe PMC fullTextXML returned HTTP 500 (isOpenAccess=\"N\"), Europe PMC PDF renderer returned HTTP 403 (bot-challenge HTML; stopped, not bypassed), pmc.ncbi.nlm.nih.gov article/PDF URLs returned HTTP 403 (stopped, not bypassed), PaperFetcher Unpaywall fallback returned unavailable, and no local PDF exists in literature/paywalled_pdfs/. PubMed XML erratum check: 0 CommentsCorrections (no ErratumIn or RetractionIn). source_date 2013-04-17 follows DESIGN.md A3 using PubMed Electronic ArticleDate / PMC epub date (print PubDate is year-only 2013). [Otto 2026-12-24] Grounded claim-only (semantic_triple: null per DESIGN.md A7; single-patient clinical presentation chaining small bowel obstruction secondary to ileo-ileal intussusception induced by an isolated ileal neurofibromatous mass in the absence of systemic neurofibromatosis — no single Biolink predicate fits cleanly). Entities: MONDO:0016755 (neurofibroma; no MONDO term specific to isolated/solitary ileal neurofibroma; UMLS:C0431123 'Circumscribed neurofibroma' not selected because 'isolated' denotes absence of systemic disease rather than confirmed histological circumscription; HP:0005220 'Multiple intestinal neurofibromatosis' rejected as multiple/syndromic), HP:0033309 (Ileoileal intussusception; exact HPO match; parent Disease MONDO:0007835 intussusception), UMLS:C0235329 (Small bowel obstruction; exact UMLS fallback allowed by node_schemas.yaml because small bowel obstruction is absent from MONDO; parent MONDO:0004565 intestinal obstruction), MONDO:0021061 (neurofibromatosis; text states no history of 'neurofibromatosis', not specifically NF1). Context: NCBITaxon:9606 (Homo sapiens), UBERON:0002116 (ileum), ECO:0000180 (clinical study evidence; label verified). Versions (accessed 2026-12-24): SRI Name Resolver v1.7.0 & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3); EBI OLS4 (MONDO 2026-12-01, HP 2026-12-09; UBERON/ECO loaded 2026-12-18); NCBI Taxonomy via identifier_lookups.py; RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query). RTX-KG2 checks (2026-12-24): 0 edges for MONDO:0016755->HP:0033309, MONDO:0016755->UMLS:C0235329, MONDO:0016755->MONDO:0007835, and MONDO:0016755->MONDO:0004565; parent intussusception->obstruction edges exist: MONDO:0007835->UMLS:C0235329 has 1 biolink:causes edge (n_sources=2: infores:semmeddb, infores:rtx-kg2; 20 PMIDs, e.g. PMID:10048281, PMID:10466620, PMID:11351161; excludes PMID:23728386) and MONDO:0007835->MONDO:0004565 has 14 edges including 4 biolink:causes (SemMedDB, 4-20 PMIDs each; excludes PMID:23728386), 1 biolink:coexists_with, 5 biolink:subclass_of, and 4 biolink:related_to."
 }
