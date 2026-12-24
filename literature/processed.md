@@ -1566,3 +1566,4 @@
 | Lemonaris & Kleopa (2024) Case Rep Neurol | 38405018 | 4 | 2026-12-24 | b3d4bf9b, 33924ce6, 1099db64, d55e7166 |
 | Carvalho et al. (2021) — Cureus | 35103140 | 3 | 2026-12-24 | b4285ff2, 6f10fb39, 1e71c63b |
 | Salman MS, Hossain S, Alqublan L et al. (2018) | 30410779 | 17 | 2026-12-24 | dca5c1fc, ff0fbc17, 72530bb5, 8f71f1d2, 7e6bb311, 4d6ae96b, d809c484, 586d2bcc, 477f1715, c460b037, cbc2d901, 9db343de, 443fb70b, f32fdbe7, 3daa64a0, 1320fe96, 2a0f03dc |
+| Miettinen et al. (2017) — Hum Pathol | 28551330 | 15 | 2026-12-24 | b7f03479, e4b0a2d3, 5581a951, fdb76f5d, b0176e52, 1c634601, aea03917, ebdc6fab, 354e664c, 3b4975a6, 7686cb49, 6c683b22, 2fb6ab11, 758fbaad, a52aa814 |
