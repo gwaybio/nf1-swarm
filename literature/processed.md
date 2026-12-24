@@ -1603,3 +1603,4 @@
 | Onu et al. (2013) BMJ Case Rep | 23853192 | 4 | 2026-12-24 | pending_56723b06, pending_e66d1b3d, pending_ef00ac74, pending_2962ecf3 |
 | Girma et al. (2023) Int J Surg Case Rep | 36940542 | 3 | 2026-12-24 | 45e6a0e7, 3decb08a, d8ac5c7d |
 | Zhang et al. (2024) Front Oncol | 39403336 | 5 | 2026-12-24 | pending_8d141122, pending_6b745489, pending_70145aa4, pending_fed6f7c6, pending_e2017078 |
+| Zhao C, Jin L, Tan Y et al. (2023) | 37909015 | 4 | 2026-12-24 | 6a302c90, c6e188aa, 60324911, bb9e7c58 |
