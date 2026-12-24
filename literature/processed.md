@@ -1651,3 +1651,4 @@
 | Pulivarthi S, Simmons B, Shearen J et al. (2014) J Neurosci Rural Pract | 25002768 | 2 | 2026-12-24 | 74af8b89, f1a869f8 |
 | Ito Y, Kojima T, Endo M et al. (2024) | 38911485 | 4 | 2026-12-24 | e78b780b, 9945f64f, 6ad151b0, 55c66f23 |
 | Begum-Ali et al. (2025) | 40087579 | 7 | 2026-12-24 | dd194ce0, 6dd87492, e879f840, c1b727ed, 19643e65, 950830ff, 8277e3ae |
+| de Andrade et al. (2003) — Arq Neuropsiquiatr | 14513180 | 4 | 2026-12-24 | pending_d5a33cf9, pending_edce1297, pending_2fb5031e, pending_7fc64610 |
