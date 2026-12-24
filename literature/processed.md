@@ -1668,3 +1668,4 @@
 | Evans et al. (2023) | 36935842 | 4 | 2026-12-24 | f7513f7f, bb41a135, b79b2e42, c2ff9dcd |
 | Ono R, Tominaga T, Nonaka T et al. (2023) — Surg Case Rep | 37672135 | 4 | 2026-12-24 | pending_99d3f542, pending_9675130a, pending_73abe3c2, pending_e763a9d0 |
 | Iasella MP et al. (2025) Cancers (Basel) | 40282482 | 7 | 2026-12-24 | 20f5c6f2, 7c228e43, b8e66985, dde3333f, 5d5447f0, ac73c685, 890af96c |
+| Geoffray MM, Falissard B, Green J et al. (2020) — Front Psychiatry | 33519543 | 8 | 2026-12-24 | pending_7e032fe3, pending_7c0a45bc, pending_f44aee9d, pending_41fb544f, pending_f5c4a77f, pending_ea6db362, pending_d252c00e, pending_bdf695a0 |
