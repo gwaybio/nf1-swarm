@@ -12,7 +12,23 @@
   "source_tier": "primary",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,15 +37,21 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "3cfc65a6",
   "claim_type": "clinical_outcome",
   "claim_text": "In children with NF1 and plexiform neurofibromas (n=88), age significantly moderated longitudinal change in performance IQ (beta=0.02, SEM=0.01, p<0.001): performance IQ increased over time in adolescents older than 14 years, decreased in children younger than 10 years, and remained stable in 10- to 14-year-olds.",
   "source_quote": "There was a significant interaction effect between age and time on performance IQ (β=0.02, SEM=0.01, p<0.001). Based on tests of the region of significance, performance IQ significantly increased for older children (>14y), significantly decreased for younger children (<10y), whereas it remained relatively stable for 10 to 14-year-olds (Fig. 1a).",
   "assay": "Wechsler Abbreviated Scale of Intelligence (WASI)",
-  "notes": "Conditional multilevel growth model with region-of-significance testing in NCI natural history cohort (NCT00924196, n=88)."
+  "notes": "Conditional multilevel growth model with region-of-significance testing in NCI natural history cohort (NCT00924196, n=88). | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null — age-by-time moderation of quantitative performance IQ trajectory has no faithful Biolink predicate, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma; canonical Node Normalizer ID for HP:0009732), HP:0100543 (Cognitive impairment). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for WASI); evidence_type ECO:0000180 verified. RTX-KG2c PloverDB check (2026-12-24): 0 edges returned for MONDO:0018975 -> HP:0100543, MONDO:0018975 -> HP:0009732 via batch_ground_lookup.py. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-24), MONDO, HPO, NCBI Taxonomy, ECO, RTX-KG2c PloverDB (checked 2026-12-24)."
 }

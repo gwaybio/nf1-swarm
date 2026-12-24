@@ -12,7 +12,38 @@
   "source_tier": "primary",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033051",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033687",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016225",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,15 +52,21 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "41c0ae20",
   "claim_type": "clinical_outcome",
   "claim_text": "Over 6 years of longitudinal follow-up in 88 children with NF1 and plexiform neurofibromas, z-scores declined significantly relative to normative peers in math (beta=-0.10, p<0.001), writing (beta=-0.06, p<0.01), performance-based inhibitory control (beta=-0.07, p=0.03), and performance-based working memory (beta=-0.07, p=0.02).",
   "source_quote": "Regarding general patterns of change, the total sample had a significant decline across time in z-scores for math (β=−0.10, standard error of the mean [SEM]=0.02, p<0.001), writing (β=−0.06, SEM=0.02, p<0.01), inhibitory control (standardized test) (β=−0.07, SEM=−0.03, p=0.03), and working memory (standardized test) (β=−0.07, SEM=0.03, p=0.02), suggesting widening divergence from normative peers in these cognitive domains.",
   "assay": "Woodcock-Johnson Tests of Achievement Third Edition (WJ-III), Conners' Continuous Performance Test Second Edition (CPT-II) Commissions T-score, and WISC-IV Digit Span Backwards",
-  "notes": "Multilevel growth modeling (nlme) across three time points over ~6 years (n=88 at T1, n=65 at T2, n=34 at T3). Note minor typo in source paper text: 'SEM=−0.03' for inhibitory control (preserved verbatim in source_quote)."
+  "notes": "Multilevel growth modeling (nlme) across three time points over ~6 years (n=88 at T1, n=65 at T2, n=34 at T3). Note minor typo in source paper text: 'SEM=−0.03' for inhibitory control (preserved verbatim in source_quote). | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null — longitudinal quantitative z-score decline trajectories across multiple cognitive/academic domains have no faithful Biolink predicate, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma; canonical Node Normalizer ID for HP:0009732), HP:0100543 (Cognitive impairment), HP:0033051 (Impaired executive functioning), HP:0033687 (Short term memory impairment), MONDO:0016225 (specific learning disability; canonical Node Normalizer ID for HP:0001328). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for WJ-III/CPT-II/WISC-IV); evidence_type ECO:0000180 verified. RTX-KG2c PloverDB check (2026-12-24): 0 edges returned for MONDO:0018975 -> HP:0100543, MONDO:0018975 -> HP:0009732, MONDO:0018975 -> HP:0001328 via batch_ground_lookup.py. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-24), MONDO, HPO, NCBI Taxonomy, ECO, RTX-KG2c PloverDB (checked 2026-12-24)."
 }
