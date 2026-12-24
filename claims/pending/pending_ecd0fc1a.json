@@ -7,7 +7,23 @@
   "source_year": 2023,
   "source_date": "2023-12-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005070",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,17 +34,22 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "right thoracic region",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000915",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "at the Dermatology clinic, with no changes in the tumor or development of other neoplasms.",
-  "notes": "Unpaywall OA PDF full text (2-page Medical Images case report, Acta Med Port 2023;36(12):846-847, n=1; published online 2023-05-19, print issue 2023-12-04; no ErratumIn on PMID:37205744). End of Paragraph 1. In the PDF text extraction, the Figure 2 caption interrupts this sentence between 'The patient remains under follow-up' and this contiguous clause. 'the tumor' refers to the biopsy-confirmed right thoracic plexiform neurofibroma. Follow-up duration is not stated."
+  "notes": "Unpaywall OA PDF full text (2-page Medical Images case report, Acta Med Port 2023;36(12):846-847, n=1; published online 2023-05-19, print issue 2023-12-04; no ErratumIn on PMID:37205744). End of Paragraph 1. In the PDF text extraction, the Figure 2 caption interrupts this sentence between 'The patient remains under follow-up' and this contiguous clause. 'the tumor' refers to the biopsy-confirmed right thoracic plexiform neurofibroma. Follow-up duration is not stated. | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null per DESIGN.md A7 — natural-history clinical follow-up observation reporting stable tumor and no new neoplasms over an unstated duration has no faithful Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0009732 (Plexiform neurofibroma; normalizes to MONDO:0003304), MONDO:0005070 (neoplasm, for 'other neoplasms'; HP:0002664 normalizes here). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0000915 (thoracic segment of trunk; laterality 'right' retained in free-text tissue, anterior/posterior not specified). Sources: SRI Name Resolver v1.7.0 / Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON 2026-11-05, ECO 2026-12-15); NCBI Taxonomy. RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, kg2c-2.10.1-v1.0, Biolink 4.2.1, build 2024-10-24) checked directly (workaround for knowledge-graph vs knowledge_graph key bug in literature/rtx_kg2.py): MONDO:0018975 -> MONDO:0005070 returned 5 ontology edges via MONDO:0016755 (notably MONDO:0018975 biolink:subclass_of MONDO:0016755, 2 sources: infores:efo, infores:rtx-kg2; no neoplasm-progression edge) and 0 edges for MONDO:0018975 -> HP:0009732."
 }
