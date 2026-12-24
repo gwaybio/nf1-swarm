@@ -1643,3 +1643,4 @@
 | Harikar et al. (2023) | 37182190 | 3 | 2026-12-24 | a949c9db, 0fa5a503, ffa541f7 |
 | Yoon JH, Lee HS, Chun JI et al. (2014) Case Rep Pediatr — Intrathoracic MPNST in adolescent NF1 | 24971186 | 4 | 2026-12-24 | 392bffbb, c0540a4e, 87d3435c, ada633ac |
 | Zhang L, Lemberg KM, Calizo A et al. (2023) Neurooncol Adv | 38130899 | 10 | 2026-12-24 | d937185d, 221c0794, 36b11773, 6118fd88, 2b126efb, 03a77fb7, 0f6d3acc, e821bbde, 229063d0, d1491e90 |
+| Acem I, Martin E, van Houdt WJ et al. (2021) — Cancers (Basel) | 34680262 | 8 | 2026-12-24 | 74bbf484, 5ebadb7f, c79af045, 346f5a0d, b26ff41f, aaa89638, 732f693d, a96e0392 |
