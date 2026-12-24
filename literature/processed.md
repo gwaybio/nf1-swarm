@@ -1584,3 +1584,4 @@
 | Chatterjee J et al. (2021) Nat Commun | 34880260 | 12 | 2026-12-24 | 9060f90a, 0b094cd7, 6cc9aaaa, a9429f35, a82c55f7, f7ebd019, a7c2100b, 4b52d5d2, 2d12ad12, 259f0948, 0990946c, ba9b028b |
 | Hamoy-Jimenez et al. (2022) — Orphanet J Rare Dis | 35135568 | 6 | 2026-12-24 | b55b2179, 0fb38cb2, 548de63b, c5f359c6, ba3a703c, 3fb24e90 |
 | Sorrentino et al. (2021) — Cancers (Basel) | 34944956 | 14 | 2026-12-24 | 1a94a7dc, 31cb8886, 8f9943c1, 0f0e814d, b206f4c6, fcae84d7, 4aa32e71, 00824fed, ee6869ce, e5c83ac0, d0598bde, 88dbf18b, 5cc3e1ef, ec91f416 |
+| Zhu B, Xiao Y, Liao R et al. (2024) | 39433490 | 8 | 2026-12-24 | pending_b4b4a054, pending_63a2f5e7, pending_7d850018, pending_fe9263f6, pending_d8bdc2fc, pending_b0a82f7e, pending_bccdce99, pending_c70bf683 |
