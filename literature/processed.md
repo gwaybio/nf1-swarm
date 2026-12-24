@@ -1639,3 +1639,4 @@
 | Na et al. (2021) Oncogene | 33293695 | 19 | 2026-12-24 | a77e41cd, 1391b6f1, 9c7612cb, 204f21c7, 2ec329a0, 93210e0f, 0dd9fc07, 2571cbaa, d08a02d3, 7e2d81d4, 2e41bf68, d588a507, bcc6d622, 55342f98, 759d41d5, 9a8e59cc, 4fffd02b, c9145f9f, 94954cfa |
 | Yokoyama et al. (1997) Intern Med | 9213188 | 4 | 2026-12-24 | b236fd55, 7d212c60, 389968df, 0383628c |
 | Pulliam et al. (2022) | 35891854 | 4 | 2026-12-24 | 093a41bc, d950c9bd, 2a7c52c6, 6f298bf3 |
+| Zipfel et al. (2024) Cancers | 39594712 | 10 | 2026-12-24 | 20655fc8, a3c8f808, 1a9ec006, fd23ae1c, 5f70dfe0, 4a98cb5f, e3cbd71c, 1858db28, 0b6bccb1, 0993a095 |
