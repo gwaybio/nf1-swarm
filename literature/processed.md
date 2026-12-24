@@ -1518,3 +1518,4 @@
 | Wotjiuk et al. (2019) | 32440079 | 8 | 2026-12-23 | e417d9f3, d1cd8a9f, cc2d8143, dfd70b01, 2de145dd, 455b4d79, 04b16eb7, a23af7a5 |
 | Sarantou et al. (2024) Mol Biol Rep | 38281202 | 4 | 2026-12-23 | pending_4c9a5bdc, pending_e74c2e98, pending_af6a7e83, pending_b9236d76 |
 | Mondal S, Agrawal N, Chowdhury S (2023) J ASEAN Fed Endocr Soc | 37252421 | 2 | 2026-12-23 | b6c09310, bebab545 |
+| Kafshboran et al. (2025) | 39925447 | 3 | 2026-12-23 | 8b9913e0, 989c5149, 18cc4d92 |
