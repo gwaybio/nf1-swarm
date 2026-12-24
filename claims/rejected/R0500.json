@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "c84960cc",
+  "claim_id": "R0500",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "Attention-deficit/hyperactivity disorder (ADHD) was reported in 20% (13/66) of adults with NF1 in a Canadian multidisciplinary clinic cohort.",
+  "claim_text": "Anxiety and depression were reported in 30% (20/66) and 18% (12/66), respectively, of adults with NF1 in a Canadian multidisciplinary clinic cohort.",
   "claim_type": "phenotype_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
@@ -13,30 +13,29 @@
   "source_year": 2017,
   "source_date": "2017-09-01",
   "source_quote": "Six participants (9%) were diagnosed with a hearing deficit, 13 (20%) with a speech impediment, 18 (27%) with a learning disability, 3 (5%) with mental retardation, 20 (30%) with anxiety, 13 (20%) with ADHD, 12 (18%) with depression and 3 (5%) with an eating disorder.",
-  "status": "pending",
+  "status": "rejected",
   "related_nodes": [
     {
       "label": "Disease",
       "identifier": "MONDO:0018975",
-      "edge_type": "HAS_SUBJECT"
+      "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Phenotype",
-      "identifier": "HP:0007018",
+      "identifier": "HP:0000739",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000716",
       "edge_type": "HAS_OBJECT"
     }
   ],
-  "notes": "Single-center cross-sectional self-reported intake questionnaire (n=66 adults with NIH-diagnosed NF1, UHN Toronto). Note internal paper discrepancy: Results p.580 reports 13 (20%) with ADHD, whereas Discussion p.585 cites 18%. | Grounded by Otto on 2026-12-24: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0007018 (Attention deficit hyperactivity disorder); organism_id=NCBITaxon:9606. Sources: SRI Name Resolver & Node Normalizer, EBI OLS4 (HPO 2026-12-09, MONDO 2026-12-01), NCBI Taxonomy; RTX-KG2 checked 2026-12-24 (0 matching edges).",
+  "notes": "Single-center cross-sectional self-reported intake questionnaire (n=66 adults with NIH-diagnosed NF1, UHN Toronto); not formally confirmed by psychiatric evaluation. Split from other functional disorders for atomic grounding. | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null \u2014 multi-object claim combining two distinct phenotypes, anxiety and depression; flagged for optional split). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000739 (Anxiety), HP:0000716 (Depression); organism_id=NCBITaxon:9606. Sources: SRI Name Resolver & Node Normalizer, EBI OLS4 (HPO 2026-12-09, MONDO 2026-12-01), NCBI Taxonomy; RTX-KG2 checked 2026-12-24 (0 matching edges for either phenotype).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": {
-    "subject": "neurofibromatosis type 1",
-    "subject_id": "MONDO:0018975",
-    "predicate": "HAS_PHENOTYPE",
-    "object": "Attention deficit hyperactivity disorder",
-    "object_id": "HP:0007018"
-  },
+  "semantic_triple": null,
   "bel_notation": null,
   "curation_history": [
     {
@@ -48,6 +47,13 @@
       "event": "grounded",
       "date": "2026-12-24",
       "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-24",
+      "agent": "rey",
+      "rejection_class": "structural",
+      "reason": "Unsplit multi-object claim combining two distinct phenotypes (anxiety, HP:0000739, and depression, HP:0000716) in violation of DESIGN.md A5; split into two atomic phenotype_association claims with HAS_PHENOTYPE triples."
     }
   ],
   "literature_history": [],
