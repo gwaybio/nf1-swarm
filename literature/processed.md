@@ -1517,3 +1517,4 @@
 | Power et al. (2026) Cell Rep | 41533509 | 11 | 2026-12-23 | 8785bd93, e373a786, ba8af947, 39d7d694, d6d0c614, f608c908, 2b9e45b3, bf8d7d7d, 4fc892ca, dd3a8f0e, 75aec8cf |
 | Wotjiuk et al. (2019) | 32440079 | 8 | 2026-12-23 | e417d9f3, d1cd8a9f, cc2d8143, dfd70b01, 2de145dd, 455b4d79, 04b16eb7, a23af7a5 |
 | Sarantou et al. (2024) Mol Biol Rep | 38281202 | 4 | 2026-12-23 | pending_4c9a5bdc, pending_e74c2e98, pending_af6a7e83, pending_b9236d76 |
+| Mondal S, Agrawal N, Chowdhury S (2023) J ASEAN Fed Endocr Soc | 37252421 | 2 | 2026-12-23 | b6c09310, bebab545 |
