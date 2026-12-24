@@ -8,7 +8,18 @@
   "source_date": "2016-08-30",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:5103",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -32,7 +48,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002987",
   "variant": null,
   "pending_id": "d1fc9d5e",
   "claim_text": "Adult patients with neurofibromatosis type 1 exhibit decreased GABAA receptor binding potential ([11C]-flumazenil BP) in the left midbrain and thalamus compared with matched healthy controls (z = 2.95, cluster size k = 447, p < 0.05 corrected, Cohen d = 1.64).",
@@ -43,5 +59,5 @@
   "tissue": "left midbrain and thalamus",
   "assay": "[11C]-flumazenil PET",
   "source_quote": "Whole-brain voxel-based analyses indicated that patients with NF1 have decreased [11C]-flumazenil BP in a left parieto-occipital region that encompasses the precuneus (MNI coordinatesPeak voxel: [−22 −60 30]; z score = 3.65, k = 381, p < 0.05 corrected, d = 1.89) and in a region that includes the left midbrain and thalamus (MNI coordinatesPeak voxel: [−2 −34 −10]; z score = 2.95, k = 447, p < 0.05 corrected, d = 1.64), whereas no brain regions displayed increased BP in patients (figure 3).",
-  "notes": "Whole-brain voxel-based [11C]-flumazenil PET in 14 adult NF1 patients vs 13 matched controls; cluster-level p < 0.05 corrected (10,000 Monte Carlo simulations)."
+  "notes": "Whole-brain voxel-based [11C]-flumazenil PET in 14 adult NF1 patients vs 13 matched controls; cluster-level p < 0.05 corrected (10,000 Monte Carlo simulations). [Otto 2026-12-23] Grounded via SRI Name Resolver & Node Normalizer + EBI OLS4 (MONDO:0018975, CHEBI:5103 [Flumazenil], NCBITaxon:9606, OBI:0002987; GABAA receptor complex = GO:1902711 [CellularComponent, not a graph node label]; tissue_id left null for compound left midbrain + thalamus cluster). Claim-only (semantic_triple: null; quantitative regional PET binding potential measurement with no fitting Biolink predicate in edge_constraints.yaml v2.2). RTX-KG2: 0 edges for MONDO:0018975|CHEBI:5103."
 }
