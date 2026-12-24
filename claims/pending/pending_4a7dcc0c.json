@@ -11,7 +11,28 @@
   "source_date": "2021-07-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:41879",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -22,13 +43,19 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "4a7dcc0c",
   "claim_text": "Among 383 US Medicaid-enrolled pediatric patients with NF1 and plexiform neurofibromas (2014-2017), dexamethasone was the most commonly coded chemotherapy (17.2%), and the MEK inhibitor trametinib dimethyl sulfoxide was the only targeted therapy used.",
   "source_quote": "The most common chemotherapy was dexamethasone (17.2%). The only targeted therapy used in this population was the MEK (MAPK/ERK) inhibitor trametinib dimethyl sulfoxide.",
-  "notes": "Results > Treatment patterns (Table 2). Authors note in Limitations that dexamethasone is listed in the 2017 CRN chemotherapy table though it may be used as non-chemotherapy in non-cancer conditions. IBM MarketScan Multi-State Medicaid retrospective claims cohort (Oct 2014-Dec 2017; N=383 pediatric patients aged <=18 with ICD-10-CM codes for NF1 and PN; mean age 11.4 y, mean follow-up 448 d; descriptive analysis; Merck-funded). Full text from Unpaywall OA preprint (Research Square rs-98302/v1) verified consistent with published PubMed abstract; PubMed XML checked 2026-12-23 (no ErratumIn)."
+  "notes": "Results > Treatment patterns (Table 2). Authors note in Limitations that dexamethasone is listed in the 2017 CRN chemotherapy table though it may be used as non-chemotherapy in non-cancer conditions. IBM MarketScan Multi-State Medicaid retrospective claims cohort (Oct 2014-Dec 2017; N=383 pediatric patients aged <=18 with ICD-10-CM codes for NF1 and PN; mean age 11.4 y, mean follow-up 448 d; descriptive analysis; Merck-funded). Full text from Unpaywall OA preprint (Research Square rs-98302/v1) verified consistent with published PubMed abstract; PubMed XML checked 2026-12-23 (no ErratumIn). | Grounded by Otto on 2026-12-23 (claim-only: semantic_triple=null — descriptive real-world drug utilization frequencies in Medicaid claims without clinical efficacy evaluation have no clean Biolink TREATS predicate, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma; canonicalized from HP:0009732), CHEBI:41879 (Dexamethasone), CHEBI:75998 (trametinib; text specifies the marketed solvate trametinib dimethyl sulfoxide, CHEBI:75991). organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2 check (2026-12-23): 0 direct edges returned for CHEBI:75998|MONDO:0003304, CHEBI:75998|MONDO:0018975, CHEBI:41879|MONDO:0003304, CHEBI:41879|MONDO:0018975, and MONDO:0018975|MONDO:0003304. Sources: SRI Name Resolver + SRI Node Normalizer (batch_ground_lookup.py, checked 2026-12-23), MONDO, ChEBI, NCBI Taxonomy, ECO (ECO:0000180)."
 }
