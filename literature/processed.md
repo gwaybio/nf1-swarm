@@ -1495,3 +1495,4 @@
 | Matsunaga K, Kikuno M, Sakamoto H et al. (2024) — Intern Med | 38569908 | 5 | 2026-12-23 | pending_6bfcaa4a, pending_36d55409, pending_f18bf654, pending_61224e55, pending_81fd7be9 |
 | Zhang X, Guan W, Liang J (2025) Front Oncol | 40630199 | 4 | 2026-12-23 | pending_0652d31a, pending_4f640de0, pending_44cb4079, pending_ab6bd7f0 |
 | Qian et al. (2026) BMC Surg | 41526870 | 4 | 2026-12-23 | 6e3fe3cf, 69c48dbc, 5230b4d8, 1e0dc1bc |
+| Inoue et al. (2026) | 41391863 | 2 | 2026-12-23 | 76454104, facfeb35 |
