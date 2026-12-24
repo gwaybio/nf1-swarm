@@ -1535,3 +1535,4 @@
 | Durkin et al. (2023) Neurobiol Sleep Circadian Rhythms | 37593040 | 13 | 2026-12-23 | pending_eae2c57b, pending_bc0402d2, pending_371952bb, pending_631e6935, pending_957d51a8, pending_1ee247ed, pending_9f84290e, pending_98f321a0, pending_52bdaea3, pending_0b1c28eb, pending_0c7b7a13, pending_5101f76b, pending_ad1c8d2d |
 | Ardhaoui et al. (2020) — Int J Surg Case Rep | 32062119 | 3 | 2026-12-23 | 48a81ee0, 96163c00, 7284b28d |
 | Machado Almeida et al. (2021) Nat Commun | 34599173 | 7 | 2026-12-23 | pending_7e1dfa4b, pending_c5d537ce, pending_345366a4, pending_d31e2f78, pending_02464a21, pending_eff7449f, pending_a7f7a297 |
+| Stephen E, Kariyattil R, Mittal A et al. (2022) Oman Med J | 35712378 | 3 | 2026-12-23 | pending_b432f189, pending_69bb27c4, pending_3bafe71b |
