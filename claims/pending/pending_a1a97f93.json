@@ -12,25 +12,65 @@
   "source_date": "2026-02-18",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "composite pheochromocytoma",
+    "object_id": "UMLS:C5231203"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C5231203",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005033",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "source_quote": "She underwent a left adrenalectomy, and pathology findings revealed a composite pheochromocytoma–ganglioneuroma. Genetic testing disclosed a pathogenic variant in the NF1 gene.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "adrenal gland",
+  "tissue_id": "UBERON:0002369",
   "variant": {
     "text": "c.3827G>A, p.(Arg1276Gln)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31235729G>A",
+    "mane_c_hgvs": "NM_001042492.3:c.3827G>A",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg1276Gln)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
-  "notes": "Full text PMC12921389 (Summary; histopathology details in Outcome and follow-up / Fig. 2: zellballen pheochromocytoma component positive for chromogranin, ganglioneuroma component with Schwann cells and scattered ganglion cells highlighted by S100). Patient carried germline NF1 NM_000267.3:c.3827G>A, p.(Arg1276Gln). Single case report (n=1, 79-year-old woman). Erratum check done: no ErratumIn on PMID:41734449. Strength 2 (single case report).",
+  "notes": "Full text PMC12921389 (Summary; histopathology details in Outcome and follow-up / Fig. 2: zellballen pheochromocytoma component positive for chromogranin, ganglioneuroma component with Schwann cells and scattered ganglion cells highlighted by S100). Patient carried germline NF1 NM_000267.3:c.3827G>A, p.(Arg1276Gln). Single case report (n=1, 79-year-old woman). Erratum check done: no ErratumIn on PMID:41734449. Strength 2 (single case report). Grounded 2026-12-23 via SRI Name Resolver + Node Normalizer (NCBIGene:4763, UMLS:C5231203 [Composite pheochromocytoma], MONDO:0008233 [pheochromocytoma], MONDO:0005033 [ganglioneuroma]), EBI OLS4/identifier_lookups (NCBITaxon:9606, UBERON:0002369, ECO:0000180), and VariantValidator 4.0.1.dev7+gbdab9c72f. RTX-KG2 check: 0 matching edges for NCBIGene:4763|MONDO:0008233 and NCBIGene:4763|MONDO:0005033.",
   "assay": "histopathology"
 }
