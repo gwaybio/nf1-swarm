@@ -1428,3 +1428,4 @@
 | Pacot et al. (2024) | 39245665 | 6 | 2026-12-23 | f03f4169, b2c584f0, 1ff1c67f, be3e1dc3, 79ddc604, d67650fa |
 | Vernimmen V et al. (2026) — Hum Reprod | 41289058 | 10 | 2026-12-23 | pending_19a6c7d1, pending_ab428dd2, pending_2f8f8370, pending_b3c403ff, pending_54efd87c, pending_02d1b0db, pending_27db0a94, pending_1528de17, pending_391a54b3, pending_13d776ac |
 | Well L, Jaeger A, Kehrer-Sawatzki H et al. (2020) — PLoS One | 32343738 | 8 | 2026-12-23 | a2a1258d, 7976596b, 7d1a0b53, 8fbe65a3, 5bced9fe, a5204a4c, b36ef100, f6b6118d |
+| Barkovich MJ, Tan CH, Nillo RM et al. (2018) Radiology | 30179114 | 4 | 2026-12-23 | 5ff72ecc, e59917c0, a2faeee3, e16bf49c |
