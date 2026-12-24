@@ -1519,3 +1519,4 @@
 | Sarantou et al. (2024) Mol Biol Rep | 38281202 | 4 | 2026-12-23 | pending_4c9a5bdc, pending_e74c2e98, pending_af6a7e83, pending_b9236d76 |
 | Mondal S, Agrawal N, Chowdhury S (2023) J ASEAN Fed Endocr Soc | 37252421 | 2 | 2026-12-23 | b6c09310, bebab545 |
 | Kafshboran et al. (2025) | 39925447 | 3 | 2026-12-23 | 8b9913e0, 989c5149, 18cc4d92 |
+| Pálla et al. (2023) BMC Pediatr | 36890482 | 3 | 2026-12-23 | pending_61cf0815, pending_70b1eade, pending_0b0ff6f6 |
