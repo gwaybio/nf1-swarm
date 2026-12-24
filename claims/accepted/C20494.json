@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "13c8ab4f",
+  "claim_id": "C20494",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "In a cohort of 17 confirmed MPNST patients, somatic mutations in SUZ12 occurred in 11.8% (2/17) of patients and somatic mutations in EED occurred in 5.9% (1/17) of patients.",
+  "claim_text": "Combined germline (5) and somatic (10) NF1 mutations were detected in 65% (11/17) of confirmed MPNST patients.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
@@ -11,17 +11,12 @@
   "source_title": "Genomic profiling and pathological assessment of malignant peripheral nerve sheath tumors",
   "source_year": 2025,
   "source_date": "2025-05-14",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Gene",
-      "identifier": "NCBIGene:23512",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:8726",
-      "edge_type": "HAS_OBJECT"
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
     },
     {
       "label": "Disease",
@@ -29,13 +24,19 @@
       "edge_type": "HAS_OBJECT"
     }
   ],
-  "notes": "Single-center Chinese MPNST cohort (n=17 confirmed cases). Grounded 2026-12-24 via SRI Name Resolver + Node Normalizer (NCBIGene:23512, NCBIGene:8726, MONDO:0017827, NCBITaxon:9606). Claim-only (semantic_triple: null): multi-gene cohort somatic mutation frequency summary.",
+  "notes": "Single-center Chinese MPNST cohort (n=17 confirmed cases); includes 9 short variants, 2 CNAs, 1 long-indel, and 3 gene fusions/rearrangements. Grounded 2026-12-24 via SRI Node Normalizer (NCBIGene:4763, MONDO:0017827, NCBITaxon:9606); RTX-KG2 edge check NCBIGene:4763|MONDO:0017827 returned 0 existing edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "source_tier": "primary",
-  "source_quote": "In regard to recurrent genomic alterations of MPNST, SUZ12 was mutated in two (11.8%, 2/17) patients, and EED mutation was detected in one (5.9%, 1/17) patient.",
+  "source_quote": "A total of 15 NF1 mutations, including 5 germline mutations and 10 somatic mutations, occurred in 65% (11/17) of MPNST patients (Fig.\u00a04A).",
   "bel_notation": null,
   "curation_history": [
     {
@@ -47,6 +48,11 @@
       "event": "grounded",
       "date": "2026-12-24",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-24",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
