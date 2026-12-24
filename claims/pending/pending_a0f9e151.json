@@ -17,11 +17,30 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tibial subperiosteum",
+  "tissue_id": "UBERON:0002515",
   "assay": "MRI",
+  "assay_id": "OBI:0002985",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0264129",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,7 +49,12 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Single pediatric case report (9-year-old male with NF1, no antecedent trauma or bleeding disorder, not on anticoagulants); represents the third reported case of subperiosteal neurofibroma with concomitant subperiosteal hemorrhage in NF1."
+  "notes": "Single pediatric case report (9-year-old male with NF1, no antecedent trauma or bleeding disorder, not on anticoagulants); represents the third reported case of subperiosteal neurofibroma with concomitant subperiosteal hemorrhage in NF1. Grounding (2026-12-23, SRI Name Resolver + Node Normalizer, EBI OLS4 UBERON/OBI, RTX-KG2): Claim-only (semantic_triple: null; DESIGN.md A7) because this is an anatomical-site/natural-history case observation of subperiosteal hemorrhage (UMLS:C0264129, biolink:Disease; no HPO term) arising at a pre-existing subperiosteal neurofibroma (MONDO:0016755) in NF1 (MONDO:0018975), with no fitting Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check: 0 edges for MONDO:0018975|UMLS:C0264129 and MONDO:0018975|MONDO:0016755. Context IDs: NCBITaxon:9606 (human), UBERON:0002515 (periosteum), OBI:0002985 (magnetic resonance imaging assay)."
 }
