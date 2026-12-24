@@ -1557,3 +1557,4 @@
 | Kerekes et al. (2026) — J Clin Med | 41598414 | 7 | 2026-12-24 | b33885c8, fa2605e0, 74851c4f, 167a3d2d, 1fcf7193, 75e93881, 44235e74 |
 | Chaudhary & Dubey (2025) | 41341331 | 4 | 2026-12-24 | pending_593b7681, pending_108f517b, pending_b4f1de18, pending_a80bfa24 |
 | Xu et al. (2022) Front Genet — NF1 c.871G>T (p.E291*) CPT pedigree | 36246612 | 7 | 2026-12-24 | 9c7d4bd2, 1430b917, b120a4c4, ceb2bbfe, f28e700e, 1fae2a5e, 0f6aa91b |
+| Wang R et al. (2025) Orphanet J Rare Dis | 40462134 | 4 | 2026-12-24 | 696ad870, 24042d85, 32a09dc4, 8cb75da8 |
