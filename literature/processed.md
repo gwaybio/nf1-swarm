@@ -1521,3 +1521,4 @@
 | Kafshboran et al. (2025) | 39925447 | 3 | 2026-12-23 | 8b9913e0, 989c5149, 18cc4d92 |
 | Pálla et al. (2023) BMC Pediatr | 36890482 | 3 | 2026-12-23 | pending_61cf0815, pending_70b1eade, pending_0b0ff6f6 |
 | Kendir-Demirkol et al. (2024) | 38841328 | 2 | 2026-12-23 | f4fc436c, e9f81ac6 |
+| Friedrich RE, Modemann M (2023) | 37534339 | 7 | 2026-12-23 | c31b0944, 9bc34a04, 5086d7ee, 1038d705, e7372b68, b5518556, 82ec3ba6 |
