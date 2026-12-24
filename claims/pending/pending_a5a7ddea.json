@@ -8,7 +8,23 @@
   "source_date": "2015-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004947",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002341",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +53,8 @@
   "tissue": "cervical spine",
   "assay": "computed tomography (CT) and magnetic resonance imaging (MRI) of cervical spine",
   "source_quote": "CT scan showed erosion of the right pedicle [Figure 1A] of C4 vertebra. MRI demonstrated large areas of flow void extending from C4 to C6 with cord compression [Figure 1B].",
-  "notes": "Case report (n=1). Case Report > Investigations. Figure 1B caption additionally notes: 'features of venous hypertension as suggested by high T2 signals in the cervicomedullary junction in the second panel'. Patient context (Case Report > History): 'A 42-year-old man with neurofibromatosis (NF) Type 1 presented with neck pain, weakness of both the arms, and humming sound on the right side of the neck for past 3 months. The weakness was more on the right arm.' VV AVF attribution (Discussion): 'Our case was a spontaneous VV AVF associated with NF 1.' source_date 2015-01-01 reflects PubMed PubDate '2015 Jan-Mar' and PMC release date 2015-01-01 (PubMed/Entrez indexing date: 2015-02-25)."
+  "notes": "Case report (n=1). Case Report > Investigations. Figure 1B caption additionally notes: 'features of venous hypertension as suggested by high T2 signals in the cervicomedullary junction in the second panel'. Patient context (Case Report > History): 'A 42-year-old man with neurofibromatosis (NF) Type 1 presented with neck pain, weakness of both the arms, and humming sound on the right side of the neck for past 3 months. The weakness was more on the right arm.' VV AVF attribution (Discussion): 'Our case was a spontaneous VV AVF associated with NF 1.' source_date 2015-01-01 reflects PubMed PubDate '2015 Jan-Mar' and PMC release date 2015-01-01 (PubMed/Entrez indexing date: 2015-02-25). | Grounded by Otto (2026-12-24): claim-only (semantic_triple=null, DESIGN.md A7) — n=1 composite CT/MRI imaging observation. Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0004947 (Arteriovenous fistula; NodeNorm maps to MONDO:0020296 congenital AVF, not used), HP:0002341 (Cervical cord compression; cervical-specific child of HP:0002176 Spinal cord compression, matching C4-C6 level). Omitted: right C4 pedicle erosion (no specific HPO term; UMLS:C0587240 Erosion of bone is not an allowed Phenotype prefix; broader HP:0003468 Abnormal vertebral morphology omitted as imprecise) and large flow voids C4-C6 (radiographic sign with no HPO term). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0006072 (cervical region of vertebral column; synonym cervical spine), assay_id left null (composite CT + MRI assay; no single OBI term), ECO:0000180. RTX-KG2: 0 edges for MONDO:0018975 -> HP:0004947, MONDO:0020296, HP:0002341, or HP:0002176. Sources (accessed 2026-12-24): SRI Name Resolver & Node Normalizer v2.5.1 (Babel 2026jul22, Biolink v4.4.3; local specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (HP 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ChEBI 258, NCBITaxon 2026-11-09, ECO 2026-12-15); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, message.knowledge_graph, 2026-12-24).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0006072",
+  "assay_id": null
 }
