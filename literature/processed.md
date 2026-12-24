@@ -1569,3 +1569,4 @@
 | Miettinen et al. (2017) — Hum Pathol | 28551330 | 15 | 2026-12-24 | b7f03479, e4b0a2d3, 5581a951, fdb76f5d, b0176e52, 1c634601, aea03917, ebdc6fab, 354e664c, 3b4975a6, 7686cb49, 6c683b22, 2fb6ab11, 758fbaad, a52aa814 |
 | Ciotti et al. (2021) Eur J Case Rep Intern Med | 33768065 | 3 | 2026-12-24 | bcc0ba9e, 900ef810, 2a6d59fb |
 | Cui et al. (2025) J Cancer Res Clin Oncol | 40369172 | 12 | 2026-12-24 | 4a8c5a79, 6952ca23, 13c8ab4f, f9527ea5, bcba604f, f7f4bdfe, 69fef311, cf42ce67, 80cc7529, e7fa7740, 3ca35f7a, 9ab85049 |
+| Macaulay RA (1978) | 96219 | 2 | 2026-12-24 | 97b43599, 6e0f5724 |
