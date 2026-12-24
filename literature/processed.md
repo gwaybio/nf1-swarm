@@ -1551,3 +1551,4 @@
 | Ye J, Jiang Y, Wang H et al. (2026) — Diagnostics (Basel) | 41515658 | 4 | 2026-12-24 | 84e499cc, f3a52820, eacf1cb2, 44a9ff51 |
 | Hernández-Imaz et al. (2015) PLoS One | 26509978 | 11 | 2026-12-24 | c83d0b78, 36085ebc, 6861014b, 826c4b47, a5130b93, 3d133ef9, 54c4a149, facd30f5, 312ad3da, 856ebafe, d5da6de9 |
 | Corso BM et al. (2026) Mol Syndromol | 41675685 | 2 | 2026-12-24 | 81421daf, 252b74c5 |
+| Paterra et al. (2022) | 36612057 | 13 | 2026-12-24 | 8d894240, 82eb4fe8, ad777b02, 66c36e82, c1f2b562, 86f5348b, 354d1a7b, a251dc75, 7a473eda, ded425fa, 483c08d4, 6ec8da4e, 2e9d2f44 |
