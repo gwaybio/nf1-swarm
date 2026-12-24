@@ -1490,3 +1490,4 @@
 | Sharma et al. (2021) Clin Case Rep | 34194752 | 3 | 2026-12-23 | pending_7dee1fe6, pending_180eb9b8, pending_b40c0be2 |
 | Raasveld et al. (2025) | 39987385 | 7 | 2026-12-23 | 48e1c498, 68a2dd7d, 91b8df80, bd26a5cd, 5d62a1ca, 168c5455, 99295c1e |
 | Sugita S, Aoyama T, Emori M et al. (2021) — Diagn Pathol | 34461930 | 6 | 2026-12-23 | 97281f56, 78c1a7dc, 77b73572, e5346edd, 3a0befce, ee67e88d |
+| Hartung et al. (2025) | 41084057 | 7 | 2026-12-23 | 7b95afc1, 9fe481d4, 6009f329, 3efd0280, d875ee9b, c54b8fb1, 28697525 |
