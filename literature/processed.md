@@ -1637,3 +1637,4 @@
 | Ramkissoon et al. (2019) — Clin Cancer Res | 30936125 | 16 | 2026-12-24 | 8f950f4b, f4f625ae, a6e7d0cf, ec9bd227, b3d09371, d525c3b5, dc4417ea, af072d4d, 3e420151, c9ce5ebe, 5e4c1f70, 010c19a9, 609dbeea, 06775b8d, cf6416c3, c8432445 |
 | Patel AV, Chaney KE, Choi K et al. (2016) — EBioMedicine | 27333032 | 14 | 2026-12-24 | pending_9f0d21b1, pending_2bb85eb4, pending_79bc37d1, pending_606e4ab7, pending_85098788, pending_fc178d29, pending_a2909d12, pending_ad6e4f0f, pending_a34190e8, pending_e7a3d66e, pending_c38ccdf6, pending_5807f4eb, pending_16e52ad5, pending_944507e3 |
 | Na et al. (2021) Oncogene | 33293695 | 19 | 2026-12-24 | a77e41cd, 1391b6f1, 9c7612cb, 204f21c7, 2ec329a0, 93210e0f, 0dd9fc07, 2571cbaa, d08a02d3, 7e2d81d4, 2e41bf68, d588a507, bcc6d622, 55342f98, 759d41d5, 9a8e59cc, 4fffd02b, c9145f9f, 94954cfa |
+| Yokoyama et al. (1997) Intern Med | 9213188 | 4 | 2026-12-24 | b236fd55, 7d212c60, 389968df, 0383628c |
