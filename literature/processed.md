@@ -1667,3 +1667,4 @@
 | Subasinghe et al. (2014) | 24739734 | 2 | 2026-12-24 | 035e7be7, 4d7ef54b |
 | Evans et al. (2023) | 36935842 | 4 | 2026-12-24 | f7513f7f, bb41a135, b79b2e42, c2ff9dcd |
 | Ono R, Tominaga T, Nonaka T et al. (2023) — Surg Case Rep | 37672135 | 4 | 2026-12-24 | pending_99d3f542, pending_9675130a, pending_73abe3c2, pending_e763a9d0 |
+| Iasella MP et al. (2025) Cancers (Basel) | 40282482 | 7 | 2026-12-24 | 20f5c6f2, 7c228e43, b8e66985, dde3333f, 5d5447f0, ac73c685, 890af96c |
