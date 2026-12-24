@@ -1487,3 +1487,4 @@
 | Liu P, Sun Y (2025) — Sci Prog | 40620148 | 6 | 2026-12-23 | 48209a54, 712abe41, 3385cd8b, aeb31936, 79fb0eea, 854be2e4 |
 | Hasibuan et al. (2024) Int J Surg Case Rep | 38428057 | 4 | 2026-12-23 | 86357e02, 76307d82, fff425d6, 2dd4d9b4 |
 | Vélez R et al. (2013) Case Rep Neurol Med | 23607010 | 4 | 2026-12-23 | 56f59aa4, 2ecdc54a, 6fc3f0c4, f75952e2 |
+| Sharma et al. (2021) Clin Case Rep | 34194752 | 3 | 2026-12-23 | pending_7dee1fe6, pending_180eb9b8, pending_b40c0be2 |
