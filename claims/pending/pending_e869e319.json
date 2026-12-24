@@ -17,7 +17,33 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:38484",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0009449",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007214",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "organism": "Drosophila melanogaster",
@@ -34,5 +65,10 @@
   "genotype": "OK72GAL4/+;UASGad RNAi,E2/Gal80ts,E2 vs UASGad RNAi,E2/E2 (paper text omits E2/E2 on experimental parenthetical)",
   "construct": "UAS-Gad RNAi (VDRC #32344); OK72-Gal4; Tub-Gal80ts",
   "assay": "negatively reinforced olfactory associative learning (3 min memory T-maze paradigm, benzaldehyde vs 3-octanol paired with 90 V electric shock)",
-  "notes": "Fig. 3B (Results). Note minor typo in source text parenthetical: writes 'OK72GAL4/+;UASGad RNAi /Gal80 ts vs UASGad RNAi ,E2/E2' omitting E2/E2 on the experimental genotype even though the sentence and Fig. 3B legend specify adult dNf1 E2 homozygotes."
+  "notes": "Fig. 3B (Results). Note minor typo in source text parenthetical: writes 'OK72GAL4/+;UASGad RNAi /Gal80 ts vs UASGad RNAi ,E2/E2' omitting E2/E2 on the experimental genotype even though the sentence and Fig. 3B legend specify adult dNf1 E2 homozygotes. | Grounded by Otto (2026-12-24): claim-only (semantic_triple: null per DESIGN.md A7 — epistatic genetic rescue (adult Gad1 RNAi in OK72-Gal4 neurons restores learning in dNf1 E2 nulls); no Biolink predicate captures cell-type-specific epistatic suppression). Entities: NCBIGene:43149 (Drosophila Nf1/dNf1), NCBIGene:38484 (Drosophila Gad1/Gad; UniProtKB:P20228), FBcv:0007531 (decreased efficacy of learning, OLS4), GO:0009449 (GABA biosynthetic process), GO:0007214 (GABA signaling pathway). Context: organism_id=NCBITaxon:7227 (Drosophila melanogaster), cell_type_id=null, tissue_id=UBERON:6003624, genotype_id=null (Drosophila alleles/transgenes; schema restricts genotype_id to MGI), assay_id=OBI:0003712, evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149|NCBIGene:38484 and NCBIGene:38484|FBcv:0007531 and NCBIGene:38484|GO:0009449. VDRC #32344 targets Drosophila Gad1 (paper writes Gad/GAD); cell_type_id=null (OK72-Gal4 subset). Sources (accessed 2026-12-24): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv 2026-11-27, GO 2026-07-26, CL 2026-11-13, UBERON loaded 2026-12-18, OBI 2026-11-03, ECO loaded 2026-12-18, ChEBI 258), NCBI Gene & Taxonomy (E-utilities and scripts/identifier_lookups.py), UniProt REST API, RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:7227",
+  "cell_type_id": null,
+  "tissue_id": "UBERON:6003624",
+  "genotype_id": null,
+  "assay_id": "OBI:0003712"
 }

@@ -17,7 +17,28 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:53425",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007169",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "organism": "Drosophila melanogaster",
@@ -34,5 +60,10 @@
   "genotype": "ChaGAL4/UASAlk RNAi;E2/E2 vs UASAlk RNAi/+;E2/E2",
   "construct": "UAS-Alk RNAiKK (VDRC #KK107083); Cha-Gal4",
   "assay": "negatively reinforced olfactory associative learning (3 min memory T-maze paradigm, benzaldehyde vs 3-octanol paired with 90 V electric shock)",
-  "notes": "Fig. 5C (Results). α=0.01."
+  "notes": "Fig. 5C (Results). α=0.01. | Grounded by Otto (2026-12-24): claim-only (semantic_triple: null per DESIGN.md A7 — circuit-specific negative epistatic rescue (cholinergic Cha-Gal4 dAlk RNAi fails to rescue dNf1 E2 nulls, p=0.3847)). Entities: NCBIGene:43149 (Drosophila Nf1/dNf1), NCBIGene:53425 (Drosophila Alk/dAlk), FBcv:0007531 (decreased efficacy of learning, OLS4), GO:0007169 (cell surface receptor protein tyrosine kinase signaling pathway). Context: organism_id=NCBITaxon:7227 (Drosophila melanogaster), cell_type_id=CL:0000108, tissue_id=UBERON:6003624, genotype_id=null (Drosophila alleles/transgenes; schema restricts genotype_id to MGI), assay_id=OBI:0003712, evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149|NCBIGene:53425 and NCBIGene:53425|FBcv:0007531. Cha-Gal4/UAS transgenes kept in genotype/construct. Sources (accessed 2026-12-24): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv 2026-11-27, GO 2026-07-26, CL 2026-11-13, UBERON loaded 2026-12-18, OBI 2026-11-03, ECO loaded 2026-12-18, ChEBI 258), NCBI Gene & Taxonomy (E-utilities and scripts/identifier_lookups.py), UniProt REST API, RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:7227",
+  "cell_type_id": "CL:0000108",
+  "tissue_id": "UBERON:6003624",
+  "genotype_id": null,
+  "assay_id": "OBI:0003712"
 }

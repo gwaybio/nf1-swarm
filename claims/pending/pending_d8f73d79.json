@@ -17,7 +17,23 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008355",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "organism": "Drosophila melanogaster",
@@ -34,5 +55,10 @@
   "genotype": "LeoGAL4/+;E2,Gal80ts/UASdNf1,E2 vs LeoGAL4/+;E2,Gal80ts/E2 (dNf1 E2 null mutant)",
   "construct": "UAS-dNf1; Leo-Gal4; Tub-Gal80ts",
   "assay": "negatively reinforced olfactory associative learning (3 min memory T-maze paradigm, benzaldehyde vs 3-octanol paired with 90 V electric shock)",
-  "notes": "Fig. 1A (Results, 'dNf1 is required in OK72 neurons for normal olfactory associative learning'). Electronic publication date 2021-05-10 (print issue 2021-06-16). Mixed-sex adult flies (2-6 d old); TARGET induction 30°C for 48-72 h; Cantonised-w1118 background (6 backcrosses); α=0.01. Note: paper text uses Greek capital Ε in 'Ε2' inside the parenthetical genotype label. Nonsignificant difference (p=0.4050) indicates failure to detect rescue, not strict equivalence."
+  "notes": "Fig. 1A (Results, 'dNf1 is required in OK72 neurons for normal olfactory associative learning'). Electronic publication date 2021-05-10 (print issue 2021-06-16). Mixed-sex adult flies (2-6 d old); TARGET induction 30°C for 48-72 h; Cantonised-w1118 background (6 backcrosses); α=0.01. Note: paper text uses Greek capital Ε in 'Ε2' inside the parenthetical genotype label. Nonsignificant difference (p=0.4050) indicates failure to detect rescue, not strict equivalence. | Grounded by Otto (2026-12-24): claim-only (semantic_triple: null per DESIGN.md A7 — circuit-specific adult mushroom-body (Leo-Gal4) rescue failure in dNf1 E2 null homozygotes (p=0.4050); negative rescue in one circuit does not negate global dNf1-learning association). Entities: NCBIGene:43149 (Drosophila Nf1/dNf1), FBcv:0007531 (decreased efficacy of learning, OLS4), GO:0008355 (olfactory learning). Context: organism_id=NCBITaxon:7227 (Drosophila melanogaster), cell_type_id=null, tissue_id=UBERON:6003624, genotype_id=null (Drosophila alleles/transgenes; schema restricts genotype_id to MGI), assay_id=OBI:0003712, evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149|FBcv:0007531 and NCBIGene:43149|GO:0008355. Gal4/UAS/Gal80ts transgenes kept in genotype/construct; mushroom body has no CL cell-type term (anatomy UBERON:0001058/FBbt:00005801). Sources (accessed 2026-12-24): SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv 2026-11-27, GO 2026-07-26, CL 2026-11-13, UBERON loaded 2026-12-18, OBI 2026-11-03, ECO loaded 2026-12-18, ChEBI 258), NCBI Gene & Taxonomy (E-utilities and scripts/identifier_lookups.py), UniProt REST API, RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
+  "organism_id": "NCBITaxon:7227",
+  "cell_type_id": null,
+  "tissue_id": "UBERON:6003624",
+  "genotype_id": null,
+  "assay_id": "OBI:0003712"
 }
