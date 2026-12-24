@@ -1481,3 +1481,4 @@
 | Suarez et al. (2024) | 39149363 | 15 | 2026-12-23 | bf2198aa, f422dffb, c67759df, 46d85481, c13ed5af, 7ba28d23, e766762a, f157183a, 64f5a48b, b9d9d33b, a9996995, 4167f5cb, 6652dd83, dd21b622, 9e8b77cd |
 | Thota et al. (2022) | 35236379 | 8 | 2026-12-23 | e68b51c7, a8f82eec, bc613db5, 8412faa6, 8f2fab84, bcb6c333, 782464c7, 3cf13d34 |
 | Ikuta K, Nishida Y, Sakai T et al. (2022) — J Clin Med | 36233563 | 5 | 2026-12-23 | 1b255134, a51dfb7d, c06bd226, 6a31b1d1, f824f10d |
+| Salvi et al. (2013) Int J Surg Oncol | 24386562 | 11 | 2026-12-23 | d41935c3, c5f06bc3, f4b2db82, 25a301bd, df2a6d5b, c56bc733, fc26262e, e01398a9, 5f16daaf, e379aacb, 9513a0d9 |
