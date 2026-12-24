@@ -6,11 +6,28 @@
   "source_year": 2018,
   "source_date": "2018-07-28",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100669",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormal pigmentation of the oral mucosa",
+    "object_id": "HP:0100669"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "pending_id": "28c57925",
@@ -30,5 +52,8 @@
   "organism": "human",
   "tissue": "gingiva",
   "assay": "intraoral clinical examination",
-  "notes": "Single-patient case report (n=1; 44-year-old female, Discussion). Split from gingival overgrowth (captured separately from Case Presentation). Intraoral anatomical scope is anchored by Figure 2A caption: \"Intraoral view showing expansion of the alveolar bone, separation of anterior teeth, overgrowth of attached gingiva, and general pigmentation.\" The text does not specify whether pigmentation is melanin or confined strictly to the gingiva, and NF1 was not genetically confirmed."
+  "notes": "Single-patient case report (n=1; 44-year-old female, Discussion). Split from gingival overgrowth (captured separately from Case Presentation). Intraoral anatomical scope is anchored by Figure 2A caption: \"Intraoral view showing expansion of the alveolar bone, separation of anterior teeth, overgrowth of attached gingiva, and general pigmentation.\" The text does not specify whether pigmentation is melanin or confined strictly to the gingiva, and NF1 was not genetically confirmed. | Grounded by Otto on 2026-12-24: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100669 (Abnormal pigmentation of the oral mucosa; syn 'Abnormal pigmentation of the oral mucosa/gingivae'). Chosen over narrower HP:0010284 (Intra-oral hyperpigmentation) because the text says 'general pigmentation' without specifying hyperpigmentation or melanin. Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0001828 (gingiva; matches claim tissue field, though quote does not confirm gingival-only confinement); assay_id=OBI:0002441 (physical examination of an organism; broader parent covering intraoral clinical examination). RTX-KG2c: MONDO:0018975 -> HP:0100669 and HP:0010284 both 0 edges. RTX-KG2c PloverDB returned 0 biolink:has_phenotype edges for MONDO:0018975 overall (including HP:0000957 control), so 0 matches reflects snapshot coverage rather than absence of association. Sources: SRI Name Resolver v1.7.0 / Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (HPO 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-24).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001828",
+  "assay_id": "OBI:0002441"
 }
