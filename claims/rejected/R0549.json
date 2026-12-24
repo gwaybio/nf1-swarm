@@ -1,0 +1,64 @@
+{
+  "claim_id": "R0549",
+  "source_pmid": "PMID:30809335",
+  "source_doi": "DOI:10.15171/jlms.2018.39",
+  "source_title": "Use of Surgical Laser for Excision of a Neurofibroma Associated With Neurofibromatosis Type-1",
+  "source_year": 2018,
+  "source_date": "2018-07-28",
+  "status": "rejected",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009085",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000699",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "supporting_dois": [],
+  "confidence_score": null,
+  "independence_flags": [],
+  "semantic_triple": null,
+  "bel_notation": null,
+  "agent_type": "text_mining_agent",
+  "knowledge_level": "observation",
+  "curation_history": [
+    {
+      "event": "extracted",
+      "date": "2026-12-24",
+      "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-24",
+      "agent": "rey",
+      "rejection_class": "structural",
+      "reason": "Unsplit multi-object phenotype_association claim (DESIGN.md A5) bundling two distinct affirmatively observed intraoral phenotypes in one patient: alveolar bone expansion (closest HPO HP:0009085 Alveolar ridge overgrowth) and separation of anterior teeth (HP:0000699 Diastema). Forces semantic_triple to null (preventing atomic MONDO:0018975 HAS_PHENOTYPE grounding) and applies tissue \"alveolar bone\" to tooth separation. Dirk already split attached gingival overgrowth (C22191, formerly pending 0cdd1df7) from this same sentence; route back to Dirk to split alveolar bone expansion and anterior teeth separation into two atomic claims sharing the verbatim source_quote (matches R0538/R0540/R0541/R0542/R0543 precedent)."
+    }
+  ],
+  "pending_id": null,
+  "claim_text": "On intraoral clinical examination, a 44-year-old female with clinically diagnosed neurofibromatosis type 1 exhibited alveolar bone expansion and separation of the anterior teeth.",
+  "claim_type": "phenotype_association",
+  "evidence_strength": 2,
+  "evidence_type": "ECO:0000180",
+  "source_quote": "Alveolar bone expansion, separation of anterior teeth, and overgrowth of attached gingiva without inflammation were observed (Figure 2A).",
+  "organism": "human",
+  "tissue": "alveolar bone",
+  "assay": "intraoral clinical examination",
+  "notes": "Single-patient case report (n=1; 44-year-old female, Case Presentation). Split from attached gingival overgrowth in the same sentence for atomic phenotype grounding. No quantitative alveolar or interdental measurements reported; NF1 was not genetically confirmed in this report. | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null \u2014 unsplit multi-object claim bundling two distinct phenotypes, alveolar bone expansion and separation of anterior teeth; flagged for Dirk/Rey to split if individual HAS_PHENOTYPE edges are desired). Entities: MONDO:0018975 (neurofibromatosis type 1); HP:0009085 (Alveolar ridge overgrowth; closest HPO term for alveolar bone expansion, exact UMLS:C4325474 not allowed under Phenotype schema); HP:0000699 (Diastema; avoids narrowing 'anterior teeth' strictly to incisors; narrower candidate HP:0006304 Widely-spaced incisors [syn 'Anterior diastema of teeth'] and broader HP:0000687 Widely spaced teeth). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no general UBERON term for 'alveolar bone' without specifying jaw; closest are UBERON:0004103 alveolar ridge, UBERON:0004527 alveolar process of maxilla, UBERON:0004528 alveolar ridge of mandible); assay_id=OBI:0002441 (physical examination of an organism; broader parent covering intraoral clinical examination). RTX-KG2c: MONDO:0018975 -> HP:0009085, HP:0000699, HP:0006304, HP:0000687 all 0 edges. RTX-KG2c PloverDB returned 0 biolink:has_phenotype edges for MONDO:0018975 overall (including HP:0000957 control), so 0 matches reflects snapshot coverage rather than absence of association. Sources: SRI Name Resolver v1.7.0 / Node Normalizer v2.5.1 (Babel 2026jul22, Biolink 4.4.3; local bmt 4.4.4); OLS4 (HPO 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, OBI 2026-11-03, ECO 2026-12-15, NCBITaxon 2026-11-09); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query, checked 2026-12-24).",
+  "organism_id": "NCBITaxon:9606",
+  "assay_id": "OBI:0002441"
+}
