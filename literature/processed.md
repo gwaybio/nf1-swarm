@@ -1484,3 +1484,4 @@
 | Salvi et al. (2013) Int J Surg Oncol | 24386562 | 11 | 2026-12-23 | d41935c3, c5f06bc3, f4b2db82, 25a301bd, df2a6d5b, c56bc733, fc26262e, e01398a9, 5f16daaf, e379aacb, 9513a0d9 |
 | Tchernev et al. (2016) Medicine (Baltimore) | 26871793 | 3 | 2026-12-23 | pending_190368dc, pending_f13fb07e, pending_d5fdc23d |
 | Siddiqui et al. (2017) J Ultrasound | 29204240 | 4 | 2026-12-23 | 5308408a, c78d6174, 09be4ee2, 78cb9796 |
+| Liu P, Sun Y (2025) — Sci Prog | 40620148 | 6 | 2026-12-23 | 48209a54, 712abe41, 3385cd8b, aeb31936, 79fb0eea, 854be2e4 |
