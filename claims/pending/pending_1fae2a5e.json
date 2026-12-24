@@ -14,7 +14,18 @@
   "source_tier": "primary",
   "source_quote": "The Glu291 is located within the N-terminal domain of neurofibromin. This truncated variant resulted in the loss of a series of domains including CSRD, GRD, SEC14-PH, and CTD.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,7 +34,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -44,7 +55,12 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text read from PMC9553987 (no ErratumIn). Discussion & Figure 6 structural mapping onto neurofibromin monomer from PDB 7R04. Note: Results text erroneously states 'near the C-terminal', contradicted by Discussion ('within the N-terminal domain') and Fig 6A schematic. Strength 2 (unvalidated computational prediction)."
+  "notes": "Full text read from PMC9553987 (no ErratumIn). Discussion & Figure 6 structural mapping onto neurofibromin monomer from PDB 7R04. Note: Results text erroneously states 'near the C-terminal', contradicted by Discussion ('within the N-terminal domain') and Fig 6A schematic. Strength 2 (unvalidated computational prediction). | Grounded 2026-12-24 (Otto): claim-only (semantic_triple: null; no Biolink predicate in edge_constraints.yaml fits computational protein domain truncation prediction). Entities grounded via SRI Name Resolver/Node Normalizer (nf1_core_cache, 2026-12-24): UniProtKB:P21359 (Neurofibromin), NCBIGene:4763 (NF1), NCBITaxon:9606 (Homo sapiens). Variant c.871G>T, p.E291* not normalized by variant_normalizer.py (reference_sequence not stated)."
 }

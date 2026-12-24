@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "The genetic test revealed a heterozygous truncation variant (c.871G>T, p. E291*) of the exon eight in the NF1 gene (#OMIM: 162,200). The novel mutation was evaluated as a pathogenic mutation according to ACMG guidelines (2017) (Table 2).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,7 +40,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -44,7 +61,12 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text read from PMC9553987 (Front Genet 2022;13:991314; epub 2022-09-28; no ErratumIn on PubMed XML). Single five-generation Chinese NF1 pedigree (6 members sequenced: 3 affected [V-1, IV-2, III-4], 3 unaffected). Genome alignment referenced hg19 (Chr17:29509666); no RefSeq transcript version stated. Note: Fig 5B caption erroneously writes 'de novo' despite autosomal dominant 3-generation segregation reported in the text and Fig 5A."
+  "notes": "Full text read from PMC9553987 (Front Genet 2022;13:991314; epub 2022-09-28; no ErratumIn on PubMed XML). Single five-generation Chinese NF1 pedigree (6 members sequenced: 3 affected [V-1, IV-2, III-4], 3 unaffected). Genome alignment referenced hg19 (Chr17:29509666); no RefSeq transcript version stated. Note: Fig 5B caption erroneously writes 'de novo' despite autosomal dominant 3-generation segregation reported in the text and Fig 5A. | Grounded 2026-12-24 (Otto): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), NCBITaxon:9606 (Homo sapiens) via SRI Name Resolver/Node Normalizer (batch_ground_lookup.py, nf1_core_cache, 2026-12-24). RTX-KG2 edge check for NCBIGene:4763|MONDO:0018975: 0 matches. Variant c.871G>T, p.E291* not normalized by variant_normalizer.py (reference_sequence not stated in paper). tissue_id left null (peripheral leukocytes is a cell population, not a UBERON tissue)."
 }
