@@ -1587,3 +1587,4 @@
 | Zhu B, Xiao Y, Liao R et al. (2024) | 39433490 | 8 | 2026-12-24 | pending_b4b4a054, pending_63a2f5e7, pending_7d850018, pending_fe9263f6, pending_d8bdc2fc, pending_b0a82f7e, pending_bccdce99, pending_c70bf683 |
 | Nobeyama et al. (2022) | 36335228 | 9 | 2026-12-24 | d48e15b3, 5d895ca6, a3d21574, d3a0443c, e3cbbde2, d2e04119, 29a48e76, 783a0c92, 4b659bfd |
 | Bilder DA et al. (2016) | 27465244 | 6 | 2026-12-24 | 7260ff2c, 5f03493d, b77b08db, 5ad55e1a, 3a5158f2, 3f0fd10c |
+| Lee D, Lawler S, Kim Y et al. (2026) — NPJ Syst Biol Appl | 41545416 | 10 | 2026-12-24 | 5231c1d6, 92711b83, ee6f8a03, 89e3e965, 43967ac4, c3486bdc, 68b7a052, 3d92f46c, 79215c17, 76dfaa9e |
