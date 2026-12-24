@@ -15,21 +15,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012443",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "source_quote": "Larger volumes were found for all subcortical structures for NF1 compared to HC (FDR-corrected for multiple comparisons, q = .05). When adding a covariate for global scaling (serving as a proxy for total intracranial volume), group differences were still observed for the bilateral thalamus, right hippocampus, bilateral globus pallidus, and right nucleus accumbens (FDR-corrected for multiple comparisons, q = .05).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "subcortical gray matter",
   "assay": "3 Tesla T1-weighted MRI with FSL FIRST subcortical segmentation",
-  "notes": "Cross-sectional 3T MRI study of 15 pediatric NF1 patients (mean age 12.9 y) vs 18 healthy controls (mean age 13.8 y), ANCOVA correcting for age, sex, and global scaling (ICV proxy), FDR q < 0.05.",
+  "notes": "Cross-sectional 3T MRI study of 15 pediatric NF1 patients (mean age 12.9 y) vs 18 healthy controls (mean age 13.8 y), ANCOVA correcting for age, sex, and global scaling (ICV proxy), FDR q < 0.05. Grounded 2026-12-23 via SRI Name Resolver / Node Normalizer (MONDO:0018975 neurofibromatosis type 1, HP:0012443 Abnormal brain morphology) and OLS4/identifier_lookups (NCBITaxon:9606 Homo sapiens, ECO:0000180 clinical study evidence); tissue_id left unset as subcortical gray matter lacks an exact UBERON term. Claim-only (semantic_triple: null) per DESIGN.md A7: multi-region quantitative MRI volumetric enlargement without a single matching Biolink/HPO phenotype. RTX-KG2 check (2026-12-23): 0 edges for MONDO:0018975–HP:0012443.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": []
