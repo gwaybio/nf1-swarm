@@ -1577,3 +1577,4 @@
 | Witkowski et al. (2020) Mol Genet Genomic Med | 32107864 | 9 | 2026-12-24 | 690abdaa, 6a865da6, 6bba04ef, 4f86ee99, 0a17a218, 3393bced, 925c4237, 29ae5356, 274317f0 |
 | Hataya et al. (2012) | 22728486 | 6 | 2026-12-24 | pending_8688ec51, pending_8c04eab2, pending_487e81e6, pending_1bc75c5b, pending_e8277fdf, pending_0eb6cc18 |
 | Patel et al. (2020) Epilepsy Behav Rep | 32642639 | 4 | 2026-12-24 | 4d19200b, 89fdf756, cacfb129, 5d9f648d |
+| Cantor E et al. (2022) Childs Nerv Syst | 35648241 | 4 | 2026-12-24 | pending_5fa6909c, pending_b1f0803d, pending_3eb54fd4, pending_8fb3c0c4 |
