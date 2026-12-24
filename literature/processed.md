@@ -1462,3 +1462,4 @@
 | Kahn et al. (2014) Front Oncol | 25452937 | 12 | 2026-12-23 | 87d3f49f, 18ce0b3d, 41eaac8d, eca66335, 10360a86, 021d29bd, 3b9bdf71, 13280a5f, 473cdcc9, 1bc059cb, 61a1e1fe, 587aecd2 |
 | Dash et al. (2023) | 36874697 | 5 | 2026-12-23 | 8aa653ee, 468e7475, 34eee0df, eedf00f9, 57452667 |
 | Sato-Boku et al. (2022) Cureus — Perioperative management of NF1 patient with anticipated difficult airway | 35386150 | 4 | 2026-12-23 | pending_98bfcf73, pending_721fec2b, pending_989c83fa, pending_10ec5beb |
+| Peckham-Gregory et al. (2018) | 29663170 | 7 | 2026-12-23 | b9263f10, 288cf0b5, 3664ccfe, 4eed29a3, 2fb8ac82, dba371aa, c51d6c8d |
