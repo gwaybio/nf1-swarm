@@ -1455,3 +1455,4 @@
 | Sobjanek et al. (2014) Segmental neurofibromatosis | 25610358 | 3 | 2026-12-23 | 9c890aa0, 07b5fac9, d5b1d616 |
 | Friedrich RE, Löhmann DM (2024) | 37173460 | 5 | 2026-12-23 | f117f2c1, 8b783860, 17a89b7b, 2cd96696, 9334ef09 |
 | Nasi L, Alexopoulos A, Kokkinou E et al. (2023) — Acta Derm Venereol | 37272364 | 9 | 2026-12-23 | fa4c9bbd, 46d9a9d0, 6bb18fd4, adfcb79f, 56c0a117, ed86c354, 5d0461b5, ca551f87, 139bb837 |
+| Jain G et al. (2016) J Clin Diagn Res | 28050470 | 6 | 2026-12-23 | pending_759b2773, pending_385f368a, pending_f83b6f60, pending_1f69bc6e, pending_5f266f32, pending_5f698810 |
