@@ -8,7 +8,28 @@
   "source_date": "2020-07-26",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025019",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031625",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002642",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,9 +52,13 @@
   "evidence_type": "ECO:0000180",
   "evidence_strength": 2,
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
+  "cell_line_id": null,
   "cell_type": null,
+  "cell_type_id": null,
   "genotype": null,
+  "genotype_id": null,
   "construct": null,
   "variant": null,
   "pending_id": "19cef1ff",
@@ -36,6 +66,8 @@
   "claim_type": "phenotype_association",
   "source_quote": "The pseudoaneurysm involved multiple arteries (ASPDA, AIPDA, and PIPDA), and selective angiography of the AIPDA showed early visualization of the portal vein at the AIPDA. We believe that a minor arterioportal shunt was created when the pseudoaneurysm ruptured, and an arteriovenous malformation did not exist.",
   "tissue": "anterior inferior pancreaticoduodenal artery",
+  "tissue_id": "UBERON:8920026",
   "assay": "selective angiography",
-  "notes": "Single-patient case report (n=1; 40-year-old woman with NF1; Discussion, para 5). Case presentation para 3 also describes \"a huge pseudoaneurysm and extravasation of the anterior inferior pancreaticoduodenal artery (AIPDA)\" and \"early visualization of the portal vein, indicating an arterioportal fistula (Fig. 3b)\"; initial SMA angiography suspected but did not definitively confirm PIPDA rupture, and selective PIPDA angiography later showed \"multiple minor bleeding sites via tiny its branches\"."
+  "assay_id": null,
+  "notes": "Single-patient case report (n=1; 40-year-old woman with NF1; Discussion, para 5). Case presentation para 3 also describes \"a huge pseudoaneurysm and extravasation of the anterior inferior pancreaticoduodenal artery (AIPDA)\" and \"early visualization of the portal vein, indicating an arterioportal fistula (Fig. 3b)\"; initial SMA angiography suspected but did not definitively confirm PIPDA rupture, and selective PIPDA angiography later showed \"multiple minor bleeding sites via tiny its branches\". | Grounding (2026-12-24, otto): SRI Name Resolver + Node Normalizer (2.5.1, Babel 2026jul22, Biolink v4.4.3); OLS4 (hp 2026-12-09, mondo 2026-12-01, uberon 2026-11-05, obi 2026-11-03, chebi 258, ncbitaxon 2026-11-09, eco 2026-12-15); RTX-KG2 (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph; note literature/rtx_kg2.py reads 'knowledge-graph' key, so checked raw TRAPI response; positive control MONDO:0018975|HP:0000957 also returned 0 edges in this plover build). Claim-only (semantic_triple: null): n=1 interpretive angiographic finding (rupture-induced arterioportal shunt/fistula, ruling out pre-existing AVM). Used HP:0002642 (Arteriovenous fistulas of celiac and mesenteric vessels) rather than HP:0004947 (SRI normalizes HP:0004947 to MONDO:0020296 congenital arteriovenous fistula, conflicting with acquired rupture interpretation). HP:0100026 (AVM; normalizes to MONDO:0001256) excluded from related_nodes because explicitly negated. Tissue 'anterior inferior pancreaticoduodenal artery' -> UBERON:8920026. assay_id left null: no OBI term for selective angiography. RTX-KG2: MONDO:0018975|HP:0025019 -> 0 edges; MONDO:0018975|HP:0031625 -> 0 edges; MONDO:0018975|HP:0002642 -> 0 edges."
 }

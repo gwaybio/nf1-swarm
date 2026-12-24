@@ -8,7 +8,28 @@
   "source_date": "2020-07-26",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025019",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011854",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002615",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,9 +52,13 @@
   "evidence_type": "ECO:0000180",
   "evidence_strength": 2,
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
+  "cell_line_id": null,
   "cell_type": null,
+  "cell_type_id": null,
   "genotype": null,
+  "genotype_id": null,
   "construct": null,
   "variant": null,
   "pending_id": "bbaed444",
@@ -36,6 +66,8 @@
   "claim_type": "phenotype_association",
   "source_quote": "Computed tomography (CT) showed large intraperitoneal bleeding due to PAA rupture. After CT scanning, her systolic blood pressure decreased to 50 mmHg.",
   "tissue": "pancreatic arcade artery",
+  "tissue_id": null,
   "assay": "computed tomography",
-  "notes": "Single-patient case report (n=1; 40-year-old woman diagnosed with NF1; authors state this is the first reported case of spontaneous PAA rupture associated with NF1). Case presentation details (main body, para 1): acute severe back and abdominal pain and syncope; admission BP 85/41 mmHg, HR 129 beats/min; CT showed a large retroperitoneal hematoma with duodenal extravasation and intraperitoneal blood; PT-INR 1.31, APTT 41.0 s, platelets 225 x 1000/uL, no anticoagulant therapy. Paper typo flagged: reports \"haemoglobin, 5.4 mg/mL\" (likely intended as g/dL). Source quote taken from Case presentation summary (also in Abstract)."
+  "assay_id": "OBI:0002986",
+  "notes": "Single-patient case report (n=1; 40-year-old woman diagnosed with NF1; authors state this is the first reported case of spontaneous PAA rupture associated with NF1). Case presentation details (main body, para 1): acute severe back and abdominal pain and syncope; admission BP 85/41 mmHg, HR 129 beats/min; CT showed a large retroperitoneal hematoma with duodenal extravasation and intraperitoneal blood; PT-INR 1.31, APTT 41.0 s, platelets 225 x 1000/uL, no anticoagulant therapy. Paper typo flagged: reports \"haemoglobin, 5.4 mg/mL\" (likely intended as g/dL). Source quote taken from Case presentation summary (also in Abstract). | Grounding (2026-12-24, otto): SRI Name Resolver + Node Normalizer (2.5.1, Babel 2026jul22, Biolink v4.4.3); OLS4 (hp 2026-12-09, mondo 2026-12-01, uberon 2026-11-05, obi 2026-11-03, chebi 258, ncbitaxon 2026-11-09, eco 2026-12-15); RTX-KG2 (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph; note literature/rtx_kg2.py reads 'knowledge-graph' key, so checked raw TRAPI response; positive control MONDO:0018975|HP:0000957 also returned 0 edges in this plover build). Claim-only (semantic_triple: null): n=1 multi-phenotype acute event (spontaneous PAA rupture causing hemoperitoneum and severe hypotension, SBP 50 mmHg after CT). HP:0002615 (Hypotension; SRI normalizes to MONDO:0005468 hypotensive disorder, kept HPO Phenotype). tissue_id left null: no exact UBERON term for 'pancreatic arcade artery' (closest parent: UBERON:0009658 pancreaticoduodenal artery). Assay 'computed tomography' -> OBI:0002986 (computed tomography imaging assay). RTX-KG2: MONDO:0018975|HP:0025019 -> 0 edges; MONDO:0018975|HP:0011854 -> 0 edges; MONDO:0018975|HP:0002615 -> 0 edges."
 }

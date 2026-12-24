@@ -8,7 +8,33 @@
   "source_date": "2020-07-26",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031625",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025019",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:134778",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:749453",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,9 +57,13 @@
   "evidence_type": "ECO:0000180",
   "evidence_strength": 2,
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
+  "cell_line_id": null,
   "cell_type": null,
+  "cell_type_id": null,
   "genotype": null,
+  "genotype_id": null,
   "construct": null,
   "variant": null,
   "pending_id": "dad320a8",
@@ -36,6 +71,8 @@
   "claim_type": "clinical_outcome",
   "source_quote": "Therefore, we added a 1:1 mixture of n-butyl-2 cyanoacrylate (NBCA; Histoacryl Blue; B. Braun, Melsungen, Germany) and iodized oil (Lipiodol; Guerbet, Aulnay- Sous-Bois, France). Complete flow stasis was achieved and the disrupted anterior PAA was isolated successfully.",
   "tissue": "anterior inferior pancreaticoduodenal artery",
+  "tissue_id": "UBERON:8920026",
   "assay": "transcatheter arterial embolization",
-  "notes": "Single-patient case report (n=1; 40-year-old woman with NF1; Case presentation, para 3). Immediately following sentence states: \"There was no overflow of glue into the SMA (Fig. 3d).\" Fig. 3d legend also notes \"maintained normal blood flow in the branch of the SMA near the AIPDA\"."
+  "assay_id": null,
+  "notes": "Single-patient case report (n=1; 40-year-old woman with NF1; Case presentation, para 3). Immediately following sentence states: \"There was no overflow of glue into the SMA (Fig. 3d).\" Fig. 3d legend also notes \"maintained normal blood flow in the branch of the SMA near the AIPDA\". | Grounding (2026-12-24, otto): SRI Name Resolver + Node Normalizer (2.5.1, Babel 2026jul22, Biolink v4.4.3); OLS4 (hp 2026-12-09, mondo 2026-12-01, uberon 2026-11-05, obi 2026-11-03, chebi 258, ncbitaxon 2026-11-09, eco 2026-12-15); RTX-KG2 (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph; note literature/rtx_kg2.py reads 'knowledge-graph' key, so checked raw TRAPI response; positive control MONDO:0018975|HP:0000957 also returned 0 edges in this plover build). Claim-only (semantic_triple: null): n=1 sequential procedural outcome (1:1 NBCA/lipiodol mixture added after incomplete coil embolization achieved flow stasis; not a monotherapy Drug TREATS Disease/Phenotype assertion). NBCA -> CHEBI:134778 (enbucrilate). Iodized oil (Lipiodol) -> CHEBI:749453 (ethiodized oil, syn. Lipiodol in OLS4 ChEBI 258; parent CHEBI:753946 iodized oil; SRI Node Normalizer lacks both ChEBI IDs and returns MESH:D007459 / DRUGBANK:DB00965 / UMLS:C0947677; node_schemas.yaml Drug allows CHEBI: prefix). Tissue 'anterior inferior pancreaticoduodenal artery' -> UBERON:8920026. assay_id left null: no OBI term for transcatheter arterial embolization. RTX-KG2: CHEBI:134778|HP:0031625 -> 0 edges; CHEBI:134778|MONDO:0018975 -> 0 edges (CHEBI:749453 not indexed in SRI)."
 }

@@ -8,7 +8,18 @@
   "source_date": "2020-07-26",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025019",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,9 +42,13 @@
   "evidence_type": "ECO:0000180",
   "evidence_strength": 2,
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
+  "cell_line_id": null,
   "cell_type": null,
+  "cell_type_id": null,
   "genotype": null,
+  "genotype_id": null,
   "construct": null,
   "variant": null,
   "pending_id": "e9016da3",
@@ -36,6 +56,8 @@
   "claim_type": "clinical_outcome",
   "source_quote": "Excellent patency of the stent graft was confirmed on follow-up contrast CT at 28 days after treatment (Fig. 4d). She was discharged at 56 days after treatment.",
   "tissue": "superior mesenteric artery",
+  "tissue_id": "UBERON:0001182",
   "assay": "contrast-enhanced computed tomography",
-  "notes": "Single-patient case report (n=1; 40-year-old woman with NF1; Case presentation, para 5). Preceding sentence states: \"Administration of aspirin (100 mg/day) and edoxaban tosilate hydrate (because of the huge plexiform neurofibromas; Lixiana, Daiichi-Sankyo Co. Ltd., Tokyo, Japan, 30 mg/day) was initiated at 24 days after stent-graft placement, which was changed to aspirin (100 mg/day) and warfarin potassium (3 mg/day) at 31 days after treatment.\" Day-28 CT was performed 4 days after initiating aspirin plus edoxaban and 3 days before switching to aspirin plus warfarin. Discussion para 8 notes planned annual CT and lifelong aspirin (100 mg/day)."
+  "assay_id": "OBI:0002986",
+  "notes": "Single-patient case report (n=1; 40-year-old woman with NF1; Case presentation, para 5). Preceding sentence states: \"Administration of aspirin (100 mg/day) and edoxaban tosilate hydrate (because of the huge plexiform neurofibromas; Lixiana, Daiichi-Sankyo Co. Ltd., Tokyo, Japan, 30 mg/day) was initiated at 24 days after stent-graft placement, which was changed to aspirin (100 mg/day) and warfarin potassium (3 mg/day) at 31 days after treatment.\" Day-28 CT was performed 4 days after initiating aspirin plus edoxaban and 3 days before switching to aspirin plus warfarin. Discussion para 8 notes planned annual CT and lifelong aspirin (100 mg/day). | Grounding (2026-12-24, otto): SRI Name Resolver + Node Normalizer (2.5.1, Babel 2026jul22, Biolink v4.4.3); OLS4 (hp 2026-12-09, mondo 2026-12-01, uberon 2026-11-05, obi 2026-11-03, chebi 258, ncbitaxon 2026-11-09, eco 2026-12-15); RTX-KG2 (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph; note literature/rtx_kg2.py reads 'knowledge-graph' key, so checked raw TRAPI response; positive control MONDO:0018975|HP:0000957 also returned 0 edges in this plover build). Claim-only (semantic_triple: null): n=1 clinical follow-up/discharge outcome (day-28 stent-graft patency on contrast CT, postoperative day-56 discharge). Antithrombotics mentioned in Dirk's notes (aspirin, edoxaban, warfarin) are absent from claim_text/source_quote and therefore excluded from related_nodes. Tissue 'superior mesenteric artery' -> UBERON:0001182; assay 'contrast-enhanced computed tomography' -> OBI:0002986 (computed tomography imaging assay; closest OBI parent, no contrast-enhanced CT subclass in OBI). RTX-KG2: MONDO:0018975|HP:0025019 -> 0 edges."
 }

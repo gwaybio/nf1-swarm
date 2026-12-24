@@ -8,7 +8,13 @@
   "source_date": "2020-07-26",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +25,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,9 +37,13 @@
   "evidence_type": "ECO:0000180",
   "evidence_strength": 2,
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
+  "cell_line_id": null,
   "cell_type": null,
+  "cell_type_id": null,
   "genotype": null,
+  "genotype_id": null,
   "construct": null,
   "variant": null,
   "pending_id": "b318fbd7",
@@ -36,6 +51,8 @@
   "claim_type": "clinical_outcome",
   "source_quote": "However, even after complete TAE of the PAA, minor extravasation around the main trunk of the proximal SMA continued, and her vital signs remained unstable (Fig. 4a).",
   "tissue": "superior mesenteric artery",
+  "tissue_id": "UBERON:0001182",
   "assay": "SMA angiography",
-  "notes": "Single-patient case report (n=1; 40-year-old woman with NF1; Case presentation, para 4). Completed PAA TAE comprised ASPDA (five pushable platinum coils), AIPDA (three detachable microcoils plus 1:1 NBCA/lipiodol), and PIPDA (gelatin sponge particles followed by two detachable microcoils for \"multiple minor bleeding sites via tiny its branches\")."
+  "assay_id": null,
+  "notes": "Single-patient case report (n=1; 40-year-old woman with NF1; Case presentation, para 4). Completed PAA TAE comprised ASPDA (five pushable platinum coils), AIPDA (three detachable microcoils plus 1:1 NBCA/lipiodol), and PIPDA (gelatin sponge particles followed by two detachable microcoils for \"multiple minor bleeding sites via tiny its branches\"). | Grounding (2026-12-24, otto): SRI Name Resolver + Node Normalizer (2.5.1, Babel 2026jul22, Biolink v4.4.3); OLS4 (hp 2026-12-09, mondo 2026-12-01, uberon 2026-11-05, obi 2026-11-03, chebi 258, ncbitaxon 2026-11-09, eco 2026-12-15); RTX-KG2 (kg2cploverdb.transltr.io/query, TRAPI knowledge_graph; note literature/rtx_kg2.py reads 'knowledge-graph' key, so checked raw TRAPI response; positive control MONDO:0018975|HP:0000957 also returned 0 edges in this plover build). Claim-only (semantic_triple: null): n=1 procedural outcome (persistent minor extravasation around proximal SMA main trunk and unstable vital signs after complete PAA TAE). 'Extravasation' lacks an HPO term (SRI returns UMLS:C0015376 typed biolink:Disease; excluded). Rupture term omitted because claim_text/source_quote do not explicitly state rupture. Tissue 'superior mesenteric artery' -> UBERON:0001182. assay_id left null: no OBI term for SMA angiography. RTX-KG2: no applicable direct pair."
 }
