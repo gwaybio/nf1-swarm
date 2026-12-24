@@ -1530,3 +1530,4 @@
 | Bai L, Sehgal A (2015) PLoS Genet | 26536237 | 7 | 2026-12-23 | pending_0121ccc7, pending_49c82754, pending_986954fd, pending_a51fe5b0, pending_b45f4098, pending_bacb7c22, pending_f5a31538 |
 | Anastasaki et al. (2019) J Sleep Res | 30609083 | 5 | 2026-12-23 | e28f38d6, 67702187, 57b78f49, 6662d9cb, e21cfb08 |
 | Lee et al. (2026) | 40801272 | 10 | 2026-12-23 | f38881f2, 707d211c, cd2dae5f, cb9cb1cb, 35cc9db6, d92a83b8, 4f5c00b5, 398822a2, 06f497ad, 2c9cf853 |
+| Carotenuto et al. (2023) Front Neurol | 37538252 | 7 | 2026-12-23 | 83812761, fffa633d, 11bb7fdc, 19fdc140, d75fb3a6, dea53044, f57eb4da |
