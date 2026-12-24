@@ -1611,3 +1611,4 @@
 | Ozaki A et al. (2015) | 26361430 | 3 | 2026-12-24 | 1e41ddd5, 431f60b9, be4430ae |
 | Fukushima et al. (2020) Surg Case Rep | 31932978 | 2 | 2026-12-24 | pending_d73b9cb3, pending_fc6b7b61 |
 | Abdul-Hafez et al. (2025) | 40211109 | 2 | 2026-12-24 | 0514e109, 3e9f5959 |
+| Tsuchida et al. (2023) | 37799844 | 2 | 2026-12-24 | e7ec625b, ccb06476 |
