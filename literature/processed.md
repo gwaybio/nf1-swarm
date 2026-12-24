@@ -1475,3 +1475,4 @@
 | Dyson A, Ryan M, Garg S et al. (2023) eNeuro | 37185294 | 9 | 2026-12-23 | 7e4f8adf, 0db227c9, 27b5ba0c, 7492328c, 18503f3c, 45dd9e43, 8488cb65, 58563b96, 71cd8c74 |
 | Miyamoto et al. (2022) Case Rep Oncol | 36636686 | 5 | 2026-12-23 | 4684a74d, 3a07f2d7, 57ff518f, 61226e2b, 1af3b57a |
 | Tsuchie H, Nagasawa H, Nanjyo H et al. (2023) — Cureus | 37252482 | 4 | 2026-12-23 | acc0a62c, a4ea7957, 59f9629e, 4d9f7c94 |
+| Grübel N et al. (2024) Front Oncol | 38800392 | 5 | 2026-12-23 | f13bf67a, 30d6af0b, 8b538cb0, d4169586, 90865fe8 |
