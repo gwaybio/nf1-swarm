@@ -13,12 +13,37 @@
   "source_date": "2019-01-04",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "notes": "Disrupted bout duration distribution / less consolidated sleep (Figure 2G-I). 6-month-old C57BL/6J Nf1CKO (n=26) vs Nf1flox/flox CTL (n=25) from 14 litters; p<0.05.",
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:18015",
+      "label": "Gene",
+      "name": "Nf1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MP:0009436",
+      "label": "Phenotype",
+      "name": "fragmentation of sleep/wake states",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Disrupted bout duration distribution / less consolidated sleep (Figure 2G-I). 6-month-old C57BL/6J Nf1CKO (n=26) vs Nf1flox/flox CTL (n=25) from 14 litters; p<0.05. | Grounded by Otto (2026-12-23): NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763) GENE_ASSOCIATED_WITH_CONDITION MP:0009436 (fragmentation of sleep/wake states; HPO human equivalent HP:0025199 Fragmented sleep); disease context MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0016530 (parietal cortex); cell_type_id null (composite neurons/astrocytes/progenitors), genotype_id null (exact MGI allele accessions not stated in claim text), assay_id null (composite cortical EEG + nuchal EMG recording). RTX-KG2c: 0 edges for NCBIGene:18015 -> MP:0009436 and 0 edges for NCBIGene:4763 -> HP:0025199 (checked 2026-12-23). Sources: SRI Name Resolver + Node Normalizer (accessed 2026-12-23); EBI OLS4 (MP 2026-12-03, HP 2026-12-09, MONDO 2026-12-01, UBERON 2026-11-05, ECO 2026-12-15); identifier_lookups.py (ECO:0000179 verified).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Mus musculus)",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "fragmentation of sleep/wake states",
+    "object_id": "MP:0009436"
+  },
   "source_quote": "As such, Nf1-mutant mice displayed an increase in the number of short wake bouts (<60 sec; Figure 2G) and displayed less consolidated sleep with an increase in <120-sec NREM bouts (Figure 2H). Analysis of REM sleep showed small differences in overall bout distribution between genotypes, with more 30–60sec REM bouts in Nf1CKO mice (Figure 2I).",
   "bel_notation": null,
   "curation_history": [
@@ -26,13 +51,20 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Mus musculus (C57BL/6J)",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "neurons, astrocytes, and neuroglial progenitor cells",
   "tissue": "brain (parietal cortex)",
+  "tissue_id": "UBERON:0016530",
   "genotype": "Nf1flox/mut; GFAP-Cre (Nf1CKO)",
   "assay": "24-hour bilateral cortical EEG and nuchal EMG recording"
 }
