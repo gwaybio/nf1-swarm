@@ -1740,3 +1740,4 @@
 | Maki Y, Ishibashi R, Fukuda H et al. (2018) — Neurol Med Chir (Tokyo) 58(4):185-188 (case report; 9 primary, 0 secondary leads) | 29479040 | 9 | 2026-12-24 | eeb0b763, 33bfcb1e, 6edaa590, 6e9aae66, a8f6fb9e, 305c9db2, a947d13c, d8b41111, 050fe09c |
 | Gao P, Chen Y, Zhang H et al. (2013) — Turk Neurosurg 23(2):289-293 (case report; 12 primary + 5 secondary leads) | 23546922 | 17 | 2026-12-24 | e01b05d3, 93923fab, 5b3f070e, 6810eb29, eac140d2, 4bac7b3a, 1af62ec6, b39fc6ad, 1f578d77, 15069e6a, f6596337, 1c6daf3e, 1058240a, f1a9498a, 296236fa, 526e0ae7, 1bb9acb7 |
 | Hori Y, Goto K, Ogata N, Uda K (2000) — Interv Neuroradiol (abstract-only; 7 primary claims) | 20667203 | 7 | 2026-12-24 | 14132af6, a8a17ab0, b3a07266, 389f00df, 5570fa82, 6cc0f72e, d4389206 |
+| Hughes DG, Alleyne CH Jr (2012) — BMJ Case Rep (case report, abstract-only; 5 primary: 3 ECO:0000180 + 2 ECO:0000034) | 22744260 | 5 | 2026-12-24 | 3dc51a0b, f94416c7, 333ca889, b34c0f2f, 540ce840 |
