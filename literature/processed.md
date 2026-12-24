@@ -1491,3 +1491,4 @@
 | Raasveld et al. (2025) | 39987385 | 7 | 2026-12-23 | 48e1c498, 68a2dd7d, 91b8df80, bd26a5cd, 5d62a1ca, 168c5455, 99295c1e |
 | Sugita S, Aoyama T, Emori M et al. (2021) — Diagn Pathol | 34461930 | 6 | 2026-12-23 | 97281f56, 78c1a7dc, 77b73572, e5346edd, 3a0befce, ee67e88d |
 | Hartung et al. (2025) | 41084057 | 7 | 2026-12-23 | 7b95afc1, 9fe481d4, 6009f329, 3efd0280, d875ee9b, c54b8fb1, 28697525 |
+| Yin et al. (2021) — Int J Clin Exp Pathol | 34760042 | 5 | 2026-12-23 | ff60c7a3, 628ae7df, 6a3a3e1f, 74f1dec7, a403e8c9 |
