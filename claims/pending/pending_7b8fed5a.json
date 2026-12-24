@@ -14,8 +14,30 @@
   "source_date": "2025-07-15",
   "source_quote": "We identified somatic SNVs in the NF1 gene in 31% of PNF samples and 26% of MPNST samples examined. All consensus variants identified in the NF1 gene were predicted to have moderate or high impact as determined by the Ensembl variant effect predictor (VEP)38 as expected in samples derived from individuals with NF1.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -23,7 +45,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,14 +56,19 @@
   "genotype_id": null,
   "construct": null,
   "assay": "whole exome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
-  "notes": "Johns Hopkins NF1 biospecimen repository WES cohort (19 MPNST samples in Fig. 2); consensus somatic calls via SomaticSeq combining Strelka2 and Mutect2."
+  "notes": "Johns Hopkins NF1 biospecimen repository WES cohort (19 MPNST samples in Fig. 2); consensus somatic calls via SomaticSeq combining Strelka2 and Mutect2. Grounded 2026-12-23 via SRI Name Resolver/Node Normalizer & EBI OLS4 (NCBIGene:4763, MONDO:0017827, MONDO:0018975, NCBITaxon:9606, OBI:0002118); tissue_id left null (tumor identity in MONDO). RTX-KG2 check (NCBIGene:4763|MONDO:0017827): 0 edges."
 }
