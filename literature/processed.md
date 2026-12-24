@@ -1734,3 +1734,4 @@
 | Kolker S, Wunder JS, Roche-Nagle G (2015) — Int J Surg Case Rep 8C:1-4 (case report; 8 primary + 2 secondary leads) | 25603483 | 10 | 2026-12-24 | 9bece52b, 045a259d, 984e5342, 665ba277, c7c045ed, ac618974, ec4df054, 4fdd6c74, 1352ab9b, a37b3e42 |
 | Doser K, Belmonte F, Andersen KK et al. (2022) — Eur J Hum Genet (abstract-only; 5 primary claims) | 35859011 | 5 | 2026-12-24 | 0264611d, 5dd13197, 7614e355, c8b762d0, 31980d03 |
 | Dhaenens BAE, van Dijk SA, Taal W et al. (2024) — J Patient Rep Outcomes (Dutch PlexiQoL validation; 17 primary) | 38499890 | 17 | 2026-12-24 | fb9943f0, 2a29870b, 183ac3d9, 116df997, bb7190ab, fbacd19b, 9534bf83, bffcb39e, 4dfbe191, 9901409f, f9bb1503, d7769743, a63a47a1, 143de9c6, 4d89b8b5, 3e28c6b3, 8c32013e |
+| Makino K, Kurita N, Kanai M et al. (2013) — J Med Case Rep 7:249 (case report; 8 primary, 0 secondary leads) | 24200148 | 8 | 2026-12-24 | 961c7989, 872997df, 1426e084, b0c38e86, 7340605d, f6da8b6d, e50f9435, 3f76435c |
