@@ -7,7 +7,23 @@
   "source_year": 2014,
   "source_date": "2014-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012151",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +34,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +50,10 @@
   "knowledge_level": "observation",
   "source_quote": "Histology showed the segments of hyperplastic nerve tissue, consisting of cells that were S-100-positive by immunohistochemistry, confirming the diagnosis of neurofibroma [Figure 2]. The patient improved after surgery and she was discharged to home in stable condition.",
   "source_tier": "primary",
-  "notes": "Full text read from PMC4078613 (PMID:25002768; DOI:10.4103/0976-3147.133592). Single-patient case report: right thoracoscopy evacuated 2700 mL of blood, frozen section excluded malignancy, and S-100-positive immunohistochemistry confirmed benign neurofibroma; patient recovered and was discharged home in stable condition.",
+  "notes": "Full text read from PMC4078613 (PMID:25002768; DOI:10.4103/0976-3147.133592). Single-patient case report: right thoracoscopy evacuated 2700 mL of blood, frozen section excluded malignancy, and S-100-positive immunohistochemistry confirmed benign neurofibroma; patient recovered and was discharged home in stable condition. | Grounded by Otto (2026-12-24): Claim-only (semantic_triple: null) per DESIGN.md A7 (clinical outcome following surgical intervention via right thoracoscopy; no Biolink Drug->Disease predicate applies). Related nodes (all HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, Disease), HP:0012151 (Hemothorax, Phenotype), MONDO:0016755 (neurofibroma, Disease; canonical SRI Node Normalizer ID for HP:0001067); S-100 immunohistochemistry marker refers to the S100 protein family rather than a single specific gene/protein so left ungrounded. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (no exact UBERON term for 'thoracic apex'), assay_id=OBI:0001986 (immunohistochemistry); ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (2026-12-24): 0 edges for MONDO:0018975 -> HP:0012151, MONDO:0016755 -> HP:0012151, and MONDO:0018975 -> MONDO:0016755. Sources (accessed 2026-12-24): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2), EBI OLS4 (MONDO, HP, UBERON, OBI, ECO, NCBITaxon), scripts/batch_ground_lookup.py, scripts/identifier_lookups.py, RTX-KG2c PloverDB.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "thoracic apex",
-  "assay": "immunohistochemistry"
+  "assay": "immunohistochemistry",
+  "assay_id": "OBI:0001986"
 }

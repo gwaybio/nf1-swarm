@@ -7,17 +7,44 @@
   "source_year": 2014,
   "source_date": "2014-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012151",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Hemothorax",
+    "object_id": "HP:0012151"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +56,10 @@
   "knowledge_level": "observation",
   "source_quote": "We report a case of massive hemothorax due to neurofibroma in a 49-year-old woman with neurofibromatosis type 1.",
   "source_tier": "primary",
-  "notes": "Full text read from PMC4078613 (J Neurosci Rural Pract 2014 Jul;5(3):269-71; PMID:25002768; DOI:10.4103/0976-3147.133592; source_date 2014-07-01 from PubMed Print PubDate). PubMed XML erratum check: no ErratumIn or RetractionIn. Single-patient case report of a 49-year-old woman with NF1 presenting with right pleural effusion, mediastinal shift, hemoglobin drop from 11.2 to 9.6 mg/dL, and 2700 mL blood evacuated on right thoracoscopy from an apical benign neurofibroma; exact bleeding vessel not identified.",
+  "notes": "Full text read from PMC4078613 (J Neurosci Rural Pract 2014 Jul;5(3):269-71; PMID:25002768; DOI:10.4103/0976-3147.133592; source_date 2014-07-01 from PubMed Print PubDate). PubMed XML erratum check: no ErratumIn or RetractionIn. Single-patient case report of a 49-year-old woman with NF1 presenting with right pleural effusion, mediastinal shift, hemoglobin drop from 11.2 to 9.6 mg/dL, and 2700 mL blood evacuated on right thoracoscopy from an apical benign neurofibroma; exact bleeding vessel not identified. | Grounded by Otto (2026-12-24): Triple MONDO:0018975 (neurofibromatosis type 1, Disease) HAS_PHENOTYPE HP:0012151 (Hemothorax, Phenotype); MONDO:0016755 (neurofibroma, Disease; canonical SRI Node Normalizer ID for HP:0001067) included in related_nodes (HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002402 (pleural cavity), assay_id=null (compound 'thoracoscopy and histopathology' has no single exact OBI term); ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (2026-12-24): 0 edges for MONDO:0018975 -> HP:0012151, MONDO:0016755 -> HP:0012151, and MONDO:0018975 -> MONDO:0016755. Sources (accessed 2026-12-24): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2), EBI OLS4 (MONDO, HP, UBERON, ECO, NCBITaxon), scripts/batch_ground_lookup.py, scripts/identifier_lookups.py, RTX-KG2c PloverDB.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "pleural cavity",
+  "tissue_id": "UBERON:0002402",
   "assay": "thoracoscopy and histopathology"
 }
