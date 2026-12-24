@@ -8,7 +8,23 @@
   "source_date": "2025-06-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0001503",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,22 +37,27 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "whole-exome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
   "pending_id": "24042d85",
   "claim_text": "Pathogenic NF1 variants were identified in 61% of patients in a cohort of 159 Han Chinese children with congenital pseudarthrosis of the tibia, with nine patients also carrying loss-of-function variants in another ossification-related gene.",
@@ -45,5 +66,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Pathogenic variants in NF1 were identified in 61% of the patients, with nine patients having LoF variants in both NF1 and another ossification-related gene.",
-  "notes": "Full text from PMC12131354 (Orphanet J Rare Dis 2025-06-03; no ErratumIn on PMID:40462134). Results para 3 reports 97/159 (61%) classified as pathogenic or likely pathogenic per ACMG/AMP and ClinGen criteria (note minor wording discrepancy in Results para 3 saying '61% (97/159) of the SPDVs were in NF1 gene', clarified in Discussion as '61% of the patients'). Among the nine patients with dual variants in NF1 and another ossification-related gene: 2 had GLI3 (M2801, M4041), 3 had MRC2 (M3748, M4108, 56A), 3 had PTH1R (M4363, 52A, 72A), and 1 had RYR1 (M3722). 75 of 159 cases overlapped with Zhu et al. 2019 (PMID:31533797)."
+  "notes": "Full text from PMC12131354 (Orphanet J Rare Dis 2025-06-03; no ErratumIn on PMID:40462134). Results para 3 reports 97/159 (61%) classified as pathogenic or likely pathogenic per ACMG/AMP and ClinGen criteria (note minor wording discrepancy in Results para 3 saying '61% (97/159) of the SPDVs were in NF1 gene', clarified in Discussion as '61% of the patients'). Among the nine patients with dual variants in NF1 and another ossification-related gene: 2 had GLI3 (M2801, M4041), 3 had MRC2 (M3748, M4108, 56A), 3 had PTH1R (M4363, 52A, 72A), and 1 had RYR1 (M3722). 75 of 159 cases overlapped with Zhu et al. 2019 (PMID:31533797). | Grounded by Otto (2026-12-24): claim-only (semantic_triple: null per DESIGN.md A7 -- cohort prevalence observation [61% pathogenic NF1 variants in 159 CPT patients] with dual-hit co-occurrence [9 patients also carrying LoF variants in another ossification-related gene]; no single Biolink predicate in edge_constraints.yaml v2.2 captures cohort prevalence and multi-gene co-occurrence). Entities (HAS_OBJECT): NCBIGene:4763 (NF1, Gene), MONDO:0017462 (congenital pseudoarthrosis of the tibia, Disease), GO:0001503 (ossification, Pathway). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2 check: 0 direct edges for NCBIGene:4763 -> MONDO:0017462. Sources (2026-12-24): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, EBI OLS4 / NCBI Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB."
 }

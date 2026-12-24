@@ -8,35 +8,57 @@
   "source_date": "2025-06-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "75 of 159 CPT probands were previously reported by the same hospital cohort in Zhu et al. 2019 (PMID:31533797)."
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "congenital pseudoarthrosis of the tibia",
+    "object_id": "MONDO:0017462"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "whole-exome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null,
   "pending_id": "696ad870",
   "claim_text": "In whole-exome sequencing of 159 Han Chinese patients with congenital pseudarthrosis of the tibia versus 208 1000 Genomes controls, rare singleton protein-damaging variants in NF1 (65 variants in 66/159 cases, 41.5%) were significantly associated with CPT (gene burden P = 2.63e-23).",
@@ -45,5 +67,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Consistent with the previous research, we also found that NF1, which carried 65 SPDVs in 66 cases (41.5%), was significantly associated with CPT (P = 2.63e-23).",
-  "notes": "Full text from PMC12131354 (Orphanet J Rare Dis 2025-06-03; no ErratumIn on PMID:40462134). Gene burden test (rvtest Clade model C) comparing 159 Han Chinese CPT cases (75 previously reported in PMID:31533797) against 208 Han Chinese controls from the 1000 Genomes Project. Caveat for verification: Results para 3 reports 97/159 (61%) pathogenic/likely pathogenic NF1 variants (worded 'of the SPDVs' in Results, clarified as '61% of the patients' in Discussion), whereas the gene burden test reports 65 SPDVs in 66/159 cases (41.5%); additionally, cross-platform WES vs 1000G controls may inflate genome-wide LoF burden."
+  "notes": "Full text from PMC12131354 (Orphanet J Rare Dis 2025-06-03; no ErratumIn on PMID:40462134). Gene burden test (rvtest Clade model C) comparing 159 Han Chinese CPT cases (75 previously reported in PMID:31533797) against 208 Han Chinese controls from the 1000 Genomes Project. Caveat for verification: Results para 3 reports 97/159 (61%) pathogenic/likely pathogenic NF1 variants (worded 'of the SPDVs' in Results, clarified as '61% of the patients' in Discussion), whereas the gene burden test reports 65 SPDVs in 66/159 cases (41.5%); additionally, cross-platform WES vs 1000G controls may inflate genome-wide LoF burden. | Grounded by Otto (2026-12-24): NCBIGene:4763 (NF1, Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017462 (congenital pseudoarthrosis of the tibia, Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2 check: 0 direct edges for NCBIGene:4763 -> MONDO:0017462 and NCBIGene:4763 -> HP:0009736. Sources (2026-12-24): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, EBI OLS4 / NCBI Taxonomy (via scripts/identifier_lookups.py), RTX-KG2c PloverDB."
 }
