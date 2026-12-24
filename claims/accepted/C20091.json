@@ -1,7 +1,7 @@
 {
-  "claim_id": null,
-  "pending_id": "981b051e",
-  "claim_text": "Murine Nf1/Cdkn2a-deleted MPNST cell lines are more than twofold more sensitive to doxorubicin than Nf1/p53-deleted MPNST cell lines, with average 48-hour IC50 values of approximately 480 nM versus 1120 nM.",
+  "claim_id": "C20091",
+  "pending_id": null,
+  "claim_text": "Combining the G6PD inhibitor DHEA with doxorubicin is more efficacious at reducing viability than either agent alone in both Nf1/Cdkn2a-deleted and Nf1/p53-deleted murine MPNST cell lines, with a more pronounced effect in Nf1/Cdkn2a-deleted cells.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
@@ -11,8 +11,8 @@
   "source_year": 2025,
   "source_date": "2025-08-15",
   "source_tier": "primary",
-  "source_quote": "The MPNST cell lines showed differential, genotype-specific responses to doxorubicin. Average IC50s of doxorubicin in Nf1/Cdkn2a-deleted cells were ~480 nM, while values for Nf1/p53-deleted cells were over twofold higher (~1120 nM) (Fig. 4F and fig. S5C).",
-  "status": "pending",
+  "source_quote": "Notably, the combination of DHEA and doxorubicin proved to be more efficacious than either agent alone (Fig. 4, G and H). While this effect is more pronounced in Nf1/Cdkn2a-deleted versus Nf1/p53-deleted tumors, we note that the doxorubicin/DHEA combination was beneficial in both genotypes.",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
@@ -20,7 +20,17 @@
   "related_nodes": [
     {
       "label": "Drug",
+      "identifier": "CHEBI:28689",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
       "identifier": "CHEBI:28748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2539",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -57,12 +67,17 @@
       "event": "grounded",
       "date": "2026-12-23",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-23",
+      "agent": "rey"
     }
   ],
   "organism": "mouse",
   "cell_type": "MPNST cell",
   "genotype": "Nf1/Cdkn2a-deleted; Nf1/p53-deleted",
   "assay": "48-hour CellTiter-Glo viability assay",
-  "notes": "Claim-only (semantic_triple: null; DESIGN.md A7): comparative genotype-specific IC50 sensitivity to doxorubicin (CHEBI:28748) between two MPNST genotypes has no clean Biolink predicate. RTX-KG2 checked for CHEBI:28748|MONDO:0017827 (0 matches). Grounded 2026-12-23 via SRI Name Resolver & Node Normalizer (NCBIGene, MONDO, CHEBI, Reactome, NCBITaxon), EBI OLS4 (UBERON), and Cellosaurus API; human canonical NCBIGene CURIEs used per nf1-swarm convention.",
+  "notes": "Claim-only (semantic_triple: null; DESIGN.md A7): two-drug combination efficacy (DHEA CHEBI:28689 + doxorubicin CHEBI:28748) vs single agents has no single-subject Biolink predicate. RTX-KG2 checked for CHEBI:28689|MONDO:0017827 and CHEBI:28748|MONDO:0017827 (0 matches). Grounded 2026-12-23 via SRI Name Resolver & Node Normalizer (NCBIGene, MONDO, CHEBI, Reactome, NCBITaxon), EBI OLS4 (UBERON), and Cellosaurus API; human canonical NCBIGene CURIEs used per nf1-swarm convention.",
   "organism_id": "NCBITaxon:10090"
 }
