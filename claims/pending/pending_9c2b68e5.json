@@ -7,7 +7,28 @@
   "source_year": 2026,
   "source_date": "2026-05-25",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +40,17 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -38,7 +64,13 @@
   "assay_id": null,
   "variant": {
     "text": "c.3826C>T p.(Arg1276Ter)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31235728C>T",
+    "mane_c_hgvs": "NM_001042492.3:c.3826C>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg1276Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-23"
   },
   "pending_id": "9c2b68e5",
   "claim_text": "A patient with low-level mosaic NF1 fulfilled clinical diagnostic criteria for NF1 with unilateral Lisch nodules in the right eye and four histologically confirmed neurofibromas on the trunk and breast.",
@@ -46,5 +78,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "At 36 years, ophthalmological examination revealed Lisch noduli in the right eye and four papules from trunk and breast were histologically confirmed to be neurofibromas. As a result, this patient now met the clinical criteria for NF19.",
-  "notes": "Full text read from PMC13217016 (Case 2). The patient also presented with >10 café-au-lait macules (0.5 to >7 cm), subtle asymmetric axillary freckling (more evident on the right than left), and negative family history. Note: 'NF19' in source_quote is the PMC text rendering of 'NF1' followed by superscript reference 9 (Legius et al. 2021). Evidence strength 2 (single case report)."
+  "notes": "Full text read from PMC13217016 (Case 2). The patient also presented with >10 café-au-lait macules (0.5 to >7 cm), subtle asymmetric axillary freckling (more evident on the right than left), and negative family history. Note: 'NF19' in source_quote is the PMC text rendering of 'NF1' followed by superscript reference 9 (Legius et al. 2021). Evidence strength 2 (single case report). Grounded 2026-12-23 via SRI Name Resolver/Node Normalizer (nf1_core_cache), EBI OLS4 (NCBITaxon:9606, ECO:0000180), and VariantValidator 4.0.1.dev7+gbdab9c72f. Left semantic_triple null (claim-only per DESIGN.md A7) because this claim reports composite clinical diagnostic criteria fulfillment spanning two distinct manifestations (unilateral Lisch nodules HP:0009737 and neurofibromas MONDO:0016755) in mosaic NF1; assay_id left null for composite ophthalmological and histological examination. RTX-KG2 check (2026-12-23): 0 matches for MONDO:0018975|HP:0009737 and MONDO:0018975|HP:0001067."
 }
