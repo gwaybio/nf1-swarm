@@ -1526,3 +1526,4 @@
 | Barton et al. (2025) | 40471421 | 9 | 2026-12-23 | 8d54a621, 7b1ae516, aaa639b4, 6d9c300c, c8d4a2d4, ddfd7175, 46eed620, 5e73da62, 7093bc4e |
 | Vetrano IG, Dei Cas M, Nazzi V et al. (2021) — Int J Mol Sci | 35008487 | 5 | 2026-12-23 | 71164d99, 5b3e07e3, db838ac8, 14f5ded3, 160847eb |
 | House RRJ, Tovar EA, Redlon LN et al. (2024) Mol Metab | 38216123 | 17 | 2026-12-23 | cdee14d4, a69798b8, 88c95999, 01e1b01e, bcae2370, 9b34dee7, b7e5e4c4, bfa6e4ad, 816d6b10, 2c4149a2, 9eef88d7, 18ff4e23, 4086525d, 65cdf42a, 46c7011b, 7eaf6ec0, 392a57f3 |
+| Bai et al. (2018) Cell Rep | 29590612 | 11 | 2026-12-23 | 8bd6a928, 5ec35050, 632673d4, 6fc16c5a, 5b2fbbfd, d7ea644e, 7103dc2e, 83b577ae, 57d9f6e1, 536b0e73, c7011d48 |
