@@ -1400,3 +1400,4 @@
 | Cutruzzolà et al. (2020) Sci Rep | 32694667 | 10 | 2026-12-23 | 67cb9d60, 81fc2d0f, 5bcf3d4d, 6f4a549d, 835e4612, 21f46fcf, 16fdab81, 5f4530fc, 4bdea703, e68c4733 |
 | Özdemir Zeydanlı E, Özdek Ş (2023) — Turk J Ophthalmol | 38008934 | 6 | 2026-12-23 | 8c4c89f3, 46e7f0bf, 95e8afed, c0c90733, d27223cd, c5542773 |
 | Brockman QR, Scherer A, McGivney GR et al. (2022) — JCI Insight | 36066973 | 14 | 2026-12-23 | 77a20bcc, a3f95654, 30f0333f, 6235626c, 26863eb9, b2cfef5c, 8307bda0, dce666bd, 76573282, e956c59c, ca9df170, b1fcb594, 1ee6fd8a, 611bfc08 |
+| Yang X, Desai K, Agrawal N et al. (2021) Curr Med Res Opin | 34218725 | 7 | 2026-12-23 | a12729ff, 4a7dcc0c, 80921b40, 2e9f4ef8, 6ad77655, 716d01f6, 7d5331be |
