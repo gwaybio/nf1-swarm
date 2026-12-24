@@ -1552,3 +1552,4 @@
 | Hernández-Imaz et al. (2015) PLoS One | 26509978 | 11 | 2026-12-24 | c83d0b78, 36085ebc, 6861014b, 826c4b47, a5130b93, 3d133ef9, 54c4a149, facd30f5, 312ad3da, 856ebafe, d5da6de9 |
 | Corso BM et al. (2026) Mol Syndromol | 41675685 | 2 | 2026-12-24 | 81421daf, 252b74c5 |
 | Paterra et al. (2022) | 36612057 | 13 | 2026-12-24 | 8d894240, 82eb4fe8, ad777b02, 66c36e82, c1f2b562, 86f5348b, 354d1a7b, a251dc75, 7a473eda, ded425fa, 483c08d4, 6ec8da4e, 2e9d2f44 |
+| Palma Milla et al. (2018) Ann Hum Genet | 30014477 | 9 | 2026-12-24 | 93ef8023, 455291d4, bea13703, 59b61a97, 5caba458, e4369dc7, 265f5e58, d83a41bd, 09c84586 |
