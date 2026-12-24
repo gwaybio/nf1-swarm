@@ -1598,3 +1598,4 @@
 | Zeng Y, Li X, Zhang J et al. (2023) | 37351268 | 3 | 2026-12-24 | dd109101, d7efa4b0, 55cf6f92 |
 | Hou et al. (2022) Cancers | 36497438 | 11 | 2026-12-24 | bb632b8b, 42e74bd1, f0e94e9d, 7898c96f, cfc66397, 1d4284de, 40c17a05, b21e7d8e, 995250e5, 7b619ce1, fb423ed7 |
 | Hou Y, Allen T, Wolters PL et al. (2020) Dev Med Child Neurol | 32052421 | 7 | 2026-12-24 | pending_031e31fb, pending_41c0ae20, pending_3cfc65a6, pending_53e2be59, pending_7b54065c, pending_d0db4378, pending_5ba4bfae |
+| Shen et al. (2023) J Neurosurg Case Lessons | 37782958 | 3 | 2026-12-24 | 26bbf443, 1dcb034e, 40c4d487 |
