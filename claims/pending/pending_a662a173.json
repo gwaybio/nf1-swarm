@@ -17,21 +17,34 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "M3",
   "construct": "CRISPR/Cas9 SUZ12 knockout (sgSUZ12 vs sgCon)",
   "assay": "CellTiter-Glo 2.0 cell viability dose-response and long-term growth assays",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {"label": "Gene", "identifier": "NCBIGene:23512", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:4763", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:1786", "edge_type": "HAS_OBJECT"},
+    {"label": "Drug", "identifier": "CHEBI:50131", "edge_type": "HAS_OBJECT"},
+    {"label": "Drug", "identifier": "PUBCHEM.COMPOUND:132233424", "edge_type": "HAS_OBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0017827", "edge_type": "HAS_OBJECT"}
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Both pan-DNMTi decitabine (DAC) and DNMT1-selective catalytic inhibitor GSK3484862 (GSK862) showed selective cytotoxicity in SUZ12-knockout MPNST cells (Fig. 2A-B).",
+  "notes": "Both pan-DNMTi decitabine (DAC) and DNMT1-selective catalytic inhibitor GSK3484862 (GSK862) showed selective cytotoxicity in SUZ12-knockout MPNST cells (Fig. 2A-B). Grounding (2026-12-23, SRI Name Resolver + Node Normalizer, PubChem CID 132233424 for GSK3484862, CHEBI:50131, MONDO:0017827, NCBITaxon:9606): claim-only (DESIGN.md A7) because multi-drug genetic sensitization has no single fitting Biolink predicate.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ]
 }

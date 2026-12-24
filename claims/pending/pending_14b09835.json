@@ -17,21 +17,31 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "M3",
   "construct": "CRISPR/Cas9 SUZ12 knockout (sgSUZ12 vs sgCon)",
   "assay": "RNA-seq, H3K27me3 ChIP-seq, and capture-based bisulfite-seq",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {"label": "Gene", "identifier": "NCBIGene:23512", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:1786", "edge_type": "HAS_OBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0017827", "edge_type": "HAS_OBJECT"}
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Integrated RNA-seq, ChIP-seq, and Methyl-seq in SUZ12-isogenic M3 cells treated with 50 nM DAC or 4 uM GSK862; ~80% of H3K27me3+ C6 genes have methylated promoter CGIs (Figs. 3-4).",
+  "notes": "Integrated RNA-seq, ChIP-seq, and Methyl-seq in SUZ12-isogenic M3 cells treated with 50 nM DAC or 4 uM GSK862; ~80% of H3K27me3+ C6 genes have methylated promoter CGIs (Figs. 3-4). Grounding (2026-12-23, SRI Name Resolver + Node Normalizer, NCBITaxon:9606, MONDO:0017827): claim-only (DESIGN.md A7) because cooperative transcriptional activation of a gene cluster by combined PRC2 inactivation and generic DNMT1 inhibitor has no fitting Biolink predicate.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ]
 }
