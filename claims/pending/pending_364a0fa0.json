@@ -7,7 +7,23 @@
   "source_year": 2019,
   "source_date": "2019-08-20",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +34,16 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Biochemical testing included measurements of urinary fractionated metanephrines which revealed high normetanephrines with a value of 880 nmol/d (N < 240). However, metanephrines (148 nmol/d: N < 275), dopamine (936 nmol/d: N <2570), epinephrines (undetectable: N < 110), and norepinephrines (456 nmol/d: N < 440) were within the normal limits.",
-  "notes": "Case Report; Table 1 (n=1 case report). Internal discrepancy flagged: the paper writes 'norepinephrines (456 nmol/d: N < 440) were within the normal limits', although 456 nmol/d exceeds the stated upper reference limit of 440 nmol/d. Table 1 summarizes tumor functionality as 'Normetanephrines'."
+  "notes": "Case Report; Table 1 (n=1 case report). Internal discrepancy flagged: the paper writes 'norepinephrines (456 nmol/d: N < 440) were within the normal limits', although 456 nmol/d exceeds the stated upper reference limit of 440 nmol/d. Table 1 summarizes tumor functionality as 'Normetanephrines'. | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null — n=1 quantitative urinary biochemical panel with multiple analytes and internal discrepancy on norepinephrine 456 vs <440 nmol/d). Entities: NCBIGene:4763 (NF1), MONDO:0008233 (pheochromocytoma), HP:0002666 (Pheochromocytoma). No exact HPO term exists for elevated urinary normetanephrine (closest broader/distinct terms: HP:0011976 Elevated urinary catecholamine level, HP:0020439 Elevated urinary metaepinephrine level, HP:6001470 Abnormal concentration of circulating metanephrines; omitted to avoid semantic drift). Reference endogenous analyte CURIEs (not Drugs, so excluded from related_nodes): normetanephrine=CHEBI:89951, metanephrine=CHEBI:89633, dopamine=CHEBI:18243, epinephrine=CHEBI:28918, norepinephrine=CHEBI:18357. Context: organism_id=NCBITaxon:9606, assay_id=null (urinary fractionated metanephrines biochemical testing). RTX-KG2c: NCBIGene:4763 -> MONDO:0008233 has 6 edges (2 biolink:gene_associated_with_condition to MONDO:0008233: infores:diseases [20 PMIDs], infores:disgenet [1 PMID:17426081]; 2 biolink:related_to to MONDO:0008233: infores:semmeddb [9 PMIDs], infores:reactome [0 PMIDs]; 2 biolink:gene_associated_with_condition to MONDO:0000550: infores:diseases [20 PMIDs], infores:disgenet [1 PMID:11151443]; PMID:31551924 not yet listed). 0 direct edges for NCBIGene:4763 -> MONDO:0018975 or MONDO:0018975 -> MONDO:0008233/HP:0002666. Sources: SRI Name Resolver v1.7.0 (taxon NCBITaxon:9606), SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (HPO 2026-12-09, MONDO 2026-12-01, CL 2026-11-13, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON loaded 2026-12-18 [version null], ECO loaded 2026-12-18 [version null]); RTX-KG2c PloverDB (direct TRAPI POST checked 2026-12-24; note literature/rtx_kg2.py reads 'knowledge-graph' instead of 'knowledge_graph' and returned 0). Note: batch_ground_lookup.py NF1_CORE_CACHE maps pheochromocytoma to MONDO:0004975 (Alzheimer disease per SRI Node Normalizer); verified canonical MONDO:0008233 / HP:0002666 used."
 }

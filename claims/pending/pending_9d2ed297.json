@@ -7,7 +7,33 @@
   "source_year": 2019,
   "source_date": "2019-08-20",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001548",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001252",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +44,16 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +74,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Large deletions of the NF1 gene and its flanking regions are frequently associated with a more severe clinical phenotype of NF1 (dysmorphic features, overgrowth, hypotonia, and cognitive impairment) that was not present in this patient (7).",
-  "notes": "Discussion (n=1 case report). Primary claim captures only the negative phenotypic observation in this patient; the cited generalization from Kehrer-Sawatzki et al. 2017 (ref 7, PMID:28213670) is recorded separately in claims/secondary/."
+  "notes": "Discussion (n=1 case report). Primary claim captures only the negative phenotypic observation in this patient; the cited generalization from Kehrer-Sawatzki et al. 2017 (ref 7, PMID:28213670) is recorded separately in claims/secondary/. | Grounded by Otto on 2026-12-24 (claim-only: semantic_triple=null — n=1 negative multi-phenotype observation). Entities: NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), HP:0001548 (Overgrowth), HP:0001252 (Hypotonia), HP:0100543 (Cognitive impairment). Ambiguous/unresolved: 'dysmorphic features' has no exact HPO term (SRI returned UMLS:C0432072 typed biolink:Disease; OLS4 HPO top hit HP:0001999 'Abnormal facial shape' is narrower, so omitted from related_nodes rather than narrowing meaning). Context: organism_id=NCBITaxon:9606, assay_id=null (clinical re-examination). RTX-KG2c: not queried for multi-phenotype negation. Sources: SRI Name Resolver v1.7.0 (taxon NCBITaxon:9606), SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (HPO 2026-12-09, MONDO 2026-12-01, CL 2026-11-13, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON loaded 2026-12-18 [version null], ECO loaded 2026-12-18 [version null]); RTX-KG2c PloverDB (direct TRAPI POST checked 2026-12-24; note literature/rtx_kg2.py reads 'knowledge-graph' instead of 'knowledge_graph' and returned 0). Note: batch_ground_lookup.py NF1_CORE_CACHE maps pheochromocytoma to MONDO:0004975 (Alzheimer disease per SRI Node Normalizer); verified canonical MONDO:0008233 / HP:0002666 used."
 }

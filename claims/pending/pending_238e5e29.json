@@ -7,26 +7,59 @@
   "source_year": 2019,
   "source_date": "2019-08-20",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "pheochromocytoma",
+    "object_id": "MONDO:0008233",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "leukocyte",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000738",
   "tissue": null,
   "tissue_id": null,
   "genotype": null,
@@ -43,5 +76,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "We report a case of a 73-year-old man with PHEO in whom genetic testing revealed a large pathogenic heterozygous deletion of 1.14 Mb encompassing the entire coding sequence of the NF1 gene while the patient showed no signs of clinical NF1.",
-  "notes": "Abstract; Methods; Results; Table 1 (n=1 case report). Methods specify leukocyte DNA tested on a 14-gene PHEO/paraganglioma panel (Invitae: VHL, RET, NF1, SDHD, SDHB, SDHC, SDHA/SDHAF2, TMEM127, MAX, FH, EGLN1, KIF1B, MEN1; 13 comma-separated entries with SDHA/SDHAF2 combined totaling 14 genes), detecting a gross heterozygous germline deletion encompassing the full coding sequence of NF1 (NM_000267.3). Authors note he is, to their knowledge, the oldest reported patient with an entire-NF1 deletion and apparently sporadic PHEO. Table 1 truncates '17q11.2' as '*17q11.'."
+  "notes": "Abstract; Methods; Results; Table 1 (n=1 case report). Methods specify leukocyte DNA tested on a 14-gene PHEO/paraganglioma panel (Invitae: VHL, RET, NF1, SDHD, SDHB, SDHC, SDHA/SDHAF2, TMEM127, MAX, FH, EGLN1, KIF1B, MEN1; 13 comma-separated entries with SDHA/SDHAF2 combined totaling 14 genes), detecting a gross heterozygous germline deletion encompassing the full coding sequence of NF1 (NM_000267.3). Authors note he is, to their knowledge, the oldest reported patient with an entire-NF1 deletion and apparently sporadic PHEO. Table 1 truncates '17q11.2' as '*17q11.'. | Grounded by Otto on 2026-12-24: semantic_triple NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0008233 (positive; n=1 case report; gene-level node represents whole-gene deletion of NF1, spanning flanking genes detailed in c0a65819; absence of clinical NF1 captured in MONDO:0018975 related_node and a8ac88bc). Entities: NCBIGene:4763 (NF1), MONDO:0008233 (pheochromocytoma), HP:0002666 (Pheochromocytoma; normalizes to MONDO:0008233 in SRI), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606, cell_type_id=CL:0000738 (leukocyte), assay_id=null (compound panel + CGH string; OBI:0001393 covers only CGH component). RTX-KG2c: NCBIGene:4763 -> MONDO:0008233 has 6 edges (2 biolink:gene_associated_with_condition to MONDO:0008233: infores:diseases [20 PMIDs], infores:disgenet [1 PMID:17426081]; 2 biolink:related_to to MONDO:0008233: infores:semmeddb [9 PMIDs], infores:reactome [0 PMIDs]; 2 biolink:gene_associated_with_condition to MONDO:0000550: infores:diseases [20 PMIDs], infores:disgenet [1 PMID:11151443]; PMID:31551924 not yet listed). 0 direct edges for NCBIGene:4763 -> MONDO:0018975 or MONDO:0018975 -> MONDO:0008233/HP:0002666. Sources: SRI Name Resolver v1.7.0 (taxon NCBITaxon:9606), SRI Node Normalizer v2.5.1 (local bmt Biolink 4.4.4); EBI OLS4 (HPO 2026-12-09, MONDO 2026-12-01, CL 2026-11-13, OBI 2026-11-03, NCBITaxon 2026-11-09, UBERON loaded 2026-12-18 [version null], ECO loaded 2026-12-18 [version null]); RTX-KG2c PloverDB (direct TRAPI POST checked 2026-12-24; note literature/rtx_kg2.py reads 'knowledge-graph' instead of 'knowledge_graph' and returned 0). Note: batch_ground_lookup.py NF1_CORE_CACHE maps pheochromocytoma to MONDO:0004975 (Alzheimer disease per SRI Node Normalizer); verified canonical MONDO:0008233 / HP:0002666 used."
 }
