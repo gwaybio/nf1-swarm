@@ -8,7 +8,23 @@
   "source_date": "2023-01-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,21 +35,26 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "pending_id": "08bb0a80",
   "claim_text": "In children and adolescents with NF1 (n=28), total brain Unidentified Bright Object (UBO) volume on T2-FLAIR MRI is not significantly associated with full-scale IQ, perceptual reasoning IQ, or verbal IQ on Wechsler intelligence scales.",
@@ -43,5 +64,5 @@
   "knowledge_level": "statistical_association",
   "assay": "3T T1-weighted and T2-FLAIR MRI segmented with Lesion Segmentation Tool (LST) LGA and Wechsler intelligence scales (WISC-IV, WISC-V, WASI-II)",
   "source_quote": "Similar to Denckla and colleagues [47] and unlike Goh and colleagues [48], however, we did not find any significant relationships between UBO volume and IQ, perceptual reasoning IQ, or verbal IQ, as measured by the Weschler intelligence tests for adults and children.",
-  "notes": "Negative/null finding (result_polarity: negative when grounded by Otto). Models for perceptual IQ and full-scale IQ controlled for age, sex, study, and scanner; verbal IQ also controlled for perceptual IQ. Small sample size (n=28) limits power to exclude small effects. Note paper typo Weschler in verbatim quote."
+  "notes": "Negative/null finding (result_polarity: negative when grounded by Otto). Models for perceptual IQ and full-scale IQ controlled for age, sex, study, and scanner; verbal IQ also controlled for perceptual IQ. Small sample size (n=28) limits power to exclude small effects. Note paper typo Weschler in verbatim quote. | Grounded by Otto (2026-12-24): claim-only (semantic_triple=null per DESIGN.md A7 — null statistical association between quantitative total brain UBO volume and continuous Wechsler IQ scores [full-scale, perceptual reasoning, verbal IQ] in NF1; no Biolink predicate in edge_constraints.yaml v2.2 fits Phenotype -> continuous IQ score, and result_polarity applies only within semantic_triple). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality; HPO lacks a general whole-brain UBO term), HP:0100543 (Cognitive impairment; represents cognitive/IQ domain without asserting categorical intellectual disability). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002985 (magnetic resonance imaging assay; no OBI term for Wechsler intelligence scales), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-24): 0 direct edges for MONDO:0018975 <-> HP:0410263 or HP:0100543 (PMID:36608909 not cited). Sources (accessed 2026-12-24): SRI Name Resolver & SRI Node Normalizer via batch_ground_lookup.py, EBI OLS4 / NCBI Taxonomy via identifier_lookups.py, RTX-KG2c PloverDB; specs edge_constraints.yaml v2.2, node_schemas.yaml v2.1."
 }
