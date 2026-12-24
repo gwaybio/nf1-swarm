@@ -1632,3 +1632,4 @@
 | Beauchamp GR (1995) — Trans Am Ophthalmol Soc | 8719691 | 3 | 2026-12-24 | pending_9bd5a344, pending_bcd60b14, pending_f77e9180 |
 | Peng J et al. (2015) Int J Ophthalmol | 26558229 | 4 | 2026-12-24 | pending_c1636e97, pending_eb602074, pending_bac95b1e, pending_eaa552a0 |
 | Otsuki et al. (2024) | 39131410 | 5 | 2026-12-24 | pending_995c5815, pending_2ca3caa5, pending_5de54cda, pending_7b5d643f, pending_0ede38e8 |
+| Hall et al. (2019) | 31032403 | 19 | 2026-12-24 | 9d72971d, 9043cc68, ddb73b5c, 5a6bf09e, 48a3f98d, 45b6f28b, c7a078b4, 2c867600, d7952784, 55b3e782, 54fb6524, 35e6ae6b, c184a2ab, 65c20c51, 45e26f69, a7701f93, a815a116, c48bbe4a, 5e47e5b3 |
