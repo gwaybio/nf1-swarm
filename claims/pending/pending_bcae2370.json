@@ -11,7 +11,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006119",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-8978868",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0009083",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "claim_text": "NF1 deficiency in ER-positive MCF7 human breast cancer cells alters oxidative phosphorylation-related transcription and decreases transcriptional enrichment of fatty acid metabolism, membrane lipid production, and branched-chain amino acid degradation pathways.",
@@ -34,5 +70,10 @@
   "construct": "NF1-45 (CRISPR 5-bp deletion in NF1 exon 21 GRD)",
   "assay": "RNA-seq and KEGG/REACTOME Gene Set Enrichment Analysis (GSEA)",
   "source_quote": "We found that NF1 deficiency altered oxidative phosphorylation-related (OXPHOS) transcription (Figure 2B), a finding that is phenotypically paralleled in our energetic analyses (Figure 3). We also found that NF1 deficiency decreased fatty acid (FA) metabolism, membrane lipid production-related transcription, and branched-chain amino acid degradation-related transcription (Figure 2B).",
-  "notes": "n=3 biological replicates; KEGG and REACTOME pathways enriched across 5 or more NF1-deficient vs NF1-WT comparisons."
+  "notes": "n=3 biological replicates; KEGG and REACTOME pathways enriched across 5 or more NF1-deficient vs NF1-WT comparisons. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — multi-pathway RNA-seq GSEA transcriptional enrichment observation). Entities: NCBIGene:4763 (NF1), GO:0006119 (oxidative phosphorylation), REACT:R-HSA-8978868 (Fatty acid metabolism), GO:0009083 (branched-chain amino acid catabolic process), MONDO:0006512, CVCL_0031. Context: NCBITaxon:9606, CVCL_0031, UBERON:0000310, ECO:0000178. Sources (accessed 2026-12-23): SRI Name Resolver & Node Normalizer (scripts/batch_ground_lookup.py), EBI OLS4 (UBERON, CL, ECO), NCBI Taxonomy, Cellosaurus API (CVCL_0031 MCF-7), scripts/identifier_lookups.py, edge_constraints.yaml v2.2, RTX-KG2c PloverDB (0 existing edges for NCBIGene:4763|MONDO:0006512, NCBIGene:4763|MONDO:0007254, NCBIGene:4763|NCBIGene:2099, NCBIGene:4763|NCBIGene:5594, NCBIGene:4763|NCBIGene:207, CHEBI:90851|MONDO:0006512, CHEBI:68478|MONDO:0006512, CHEBI:41774|MONDO:0006512).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0031",
+  "cell_type_id": null,
+  "tissue_id": "UBERON:0000310",
+  "assay_id": null
 }

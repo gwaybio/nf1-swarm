@@ -11,7 +11,13 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:24592",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +26,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "claim_text": "Nf1 deficiency in ex vivo rat mammary fat pad fibroblasts carrying exon 20 indels (Nf1-IF, Nf1-PS, and Nf1-IFPS) increases 2D cell proliferation compared to Nf1-WT control fibroblasts.",
@@ -33,5 +44,10 @@
   "genotype": "Nf1-IF (54-bp exon 20 deletion), Nf1-PS (8-bp exon 20 deletion), Nf1-IFPS (57-bp exon 20 deletion)",
   "assay": "IncuCyte 2D proliferation assay (10 nM estradiol, 48 h)",
   "source_quote": "Compared to NF1-WT controls (NF1-EV and Nf1-WT), NF1-deficient cells proliferate faster in 2D (Figure 1C).",
-  "notes": "Ex vivo rat mammary fat pad fibroblasts; n=2 biological replicates, 24 technical replicates per n."
+  "notes": "Ex vivo rat mammary fat pad fibroblasts; n=2 biological replicates, 24 technical replicates per n. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — ex vivo rat Nf1-deficient fibroblast 2D proliferation phenotype; primary cells lack Cellosaurus ID). Entities: NCBIGene:24592 (rat Nf1). Context: NCBITaxon:10116, CL:0002555 (fibroblast of mammary gland), UBERON:0012282 (mammary fat pad), genotype_id=null (rat alleles, non-MGI), ECO:0000178. Sources (accessed 2026-12-23): SRI Name Resolver & Node Normalizer (scripts/batch_ground_lookup.py), EBI OLS4 (UBERON, CL, ECO), NCBI Taxonomy, Cellosaurus API (CVCL_0031 MCF-7), scripts/identifier_lookups.py, edge_constraints.yaml v2.2, RTX-KG2c PloverDB (0 existing edges for NCBIGene:4763|MONDO:0006512, NCBIGene:4763|MONDO:0007254, NCBIGene:4763|NCBIGene:2099, NCBIGene:4763|NCBIGene:5594, NCBIGene:4763|NCBIGene:207, CHEBI:90851|MONDO:0006512, CHEBI:68478|MONDO:0006512, CHEBI:41774|MONDO:0006512).",
+  "organism_id": "NCBITaxon:10116",
+  "cell_type_id": "CL:0002555",
+  "tissue_id": "UBERON:0012282",
+  "genotype_id": null,
+  "assay_id": null
 }

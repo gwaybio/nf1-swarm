@@ -11,7 +11,78 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2744",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1374",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8694",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:84649",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:15866",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:3372016",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:95011",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:CQ4M18RLJW",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:71766156",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-70171",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-75109",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +91,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "claim_text": "NF1-deficient ER-positive MCF7 human breast cancer cells (NF1-45) show increased single-agent sensitivity and drug synergy with metabolic inhibitors targeting glycolysis (2DG), glutaminase (BPTES), CPT1 (etomoxir), and DGAT1/2 triglyceride synthesis (PF-04620110 and PF-06424439).",
@@ -34,5 +110,10 @@
   "construct": "NF1-45 (CRISPR 5-bp deletion in NF1 exon 21 GRD)",
   "assay": "IncuCyte proliferation assay and Bliss synergy analysis (48 h with 10 nM beta-estradiol)",
   "source_quote": "Indeed, NF1-deficient NF1-45 cells have increased glycolysis and increased glycolysis inhibitor sensitivity and synergy, increased TCA glutamine incorporation and increased GLS inhibitor sensitivity and synergy, increased AcCa pools and increased CPT1 inhibitor sensitivity and synergy, and increased TG pools and increased DGAT1/2 inhibitor sensitivity and synergy.",
-  "notes": "n=2 biological replicates, 8 technical replicates per biological replicate."
+  "notes": "n=2 biological replicates, 8 technical replicates per biological replicate. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — multi-drug metabolic inhibitor sensitivity and synergy summary across 5 compounds). Entities: NCBIGene:4763 (NF1), NCBIGene:2744 (GLS), NCBIGene:1374 (CPT1A), NCBIGene:8694 (DGAT1), NCBIGene:84649 (DGAT2), CHEBI:15866 (2-deoxy-D-glucose), PUBCHEM.COMPOUND:3372016 (BPTES), CHEBI:95011 (etomoxir), UNII:CQ4M18RLJW (PF-04620110), PUBCHEM.COMPOUND:71766156 (PF-06424439), REACT:R-HSA-70171 (Glycolysis), REACT:R-HSA-75109 (Triglyceride biosynthesis), MONDO:0006512, CVCL_0031. Context: NCBITaxon:9606, CVCL_0031, UBERON:0000310, ECO:0000178. Sources (accessed 2026-12-23): SRI Name Resolver & Node Normalizer (scripts/batch_ground_lookup.py), EBI OLS4 (UBERON, CL, ECO), NCBI Taxonomy, Cellosaurus API (CVCL_0031 MCF-7), scripts/identifier_lookups.py, edge_constraints.yaml v2.2, RTX-KG2c PloverDB (0 existing edges for NCBIGene:4763|MONDO:0006512, NCBIGene:4763|MONDO:0007254, NCBIGene:4763|NCBIGene:2099, NCBIGene:4763|NCBIGene:5594, NCBIGene:4763|NCBIGene:207, CHEBI:90851|MONDO:0006512, CHEBI:68478|MONDO:0006512, CHEBI:41774|MONDO:0006512).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0031",
+  "cell_type_id": null,
+  "tissue_id": "UBERON:0000310",
+  "assay_id": null
 }

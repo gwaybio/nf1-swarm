@@ -11,7 +11,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-75109",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-71403",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "claim_text": "NF1 deficiency in ER-positive MCF7 human breast cancer cells (NF1-45) expands intracellular lipid pools across most lipid classes (especially triglycerides, ~2.5-fold) and increases select TCA cycle and redox intermediates.",
@@ -34,5 +65,10 @@
   "construct": "NF1-45 (CRISPR 5-bp deletion in NF1 exon 21 GRD)",
   "assay": "Untargeted aqueous and organic LC-MS metabolomics and lipidomics",
   "source_quote": "We next analyzed the total aqueous and organic metabolite pools and determined that NF1 deficiency increased select TCA and REDOX intermediates and increased levels of many lipid species, particularly triglycerides (TG) (Figure 4F).",
-  "notes": "Strength 2 (preliminary) because LC-MS metabolomics/lipidomics was performed with n=1 biological replicate (3 technical replicates). All lipid classes increased except PG, PI, PS, and SM."
+  "notes": "Strength 2 (preliminary) because LC-MS metabolomics/lipidomics was performed with n=1 biological replicate (3 technical replicates). All lipid classes increased except PG, PI, PS, and SM. | Grounded by Otto (2026-12-23): claim-only (semantic_triple: null per DESIGN.md A7 — untargeted LC-MS metabolomics/lipidomics pool expansion observation). Entities: NCBIGene:4763 (NF1), REACT:R-HSA-75109 (Triglyceride biosynthesis), REACT:R-HSA-71403 (Citric acid cycle), MONDO:0006512, CVCL_0031. Context: NCBITaxon:9606, CVCL_0031, UBERON:0000310, ECO:0000178. Sources (accessed 2026-12-23): SRI Name Resolver & Node Normalizer (scripts/batch_ground_lookup.py), EBI OLS4 (UBERON, CL, ECO), NCBI Taxonomy, Cellosaurus API (CVCL_0031 MCF-7), scripts/identifier_lookups.py, edge_constraints.yaml v2.2, RTX-KG2c PloverDB (0 existing edges for NCBIGene:4763|MONDO:0006512, NCBIGene:4763|MONDO:0007254, NCBIGene:4763|NCBIGene:2099, NCBIGene:4763|NCBIGene:5594, NCBIGene:4763|NCBIGene:207, CHEBI:90851|MONDO:0006512, CHEBI:68478|MONDO:0006512, CHEBI:41774|MONDO:0006512).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0031",
+  "cell_type_id": null,
+  "tissue_id": "UBERON:0000310",
+  "assay_id": null
 }
