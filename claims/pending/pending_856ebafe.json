@@ -6,7 +6,18 @@
   "source_year": 2015,
   "source_date": "2015-10-28",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3178",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +29,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,12 +45,20 @@
   "evidence_type": "ECO:0000178",
   "source_quote": "On the other hand, when the protein was silenced in HeLa cells before transfecting the minigenes no effect was observed on wild type minigene splicing. By contrast, silencing of hnRNPA1 increased the inclusion of exon 9 for the c.1006T>A and c.1007G>A mutant minigenes around 2.1-fold and 1.77-fold, respectively (Fig 5A).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "HeLa",
+  "cell_line_id": "CVCL_0030",
   "construct": "E9-pSPL3 wild-type, c.1006T>A, and c.1007G>A mutant minigenes with anti-hnRNPA1 siRNA",
   "assay": "siRNA-mediated knockdown and in vivo minigene splicing assay (semiquantitative RT-PCR and Western blot)",
   "variant": {
     "text": "c.1007G>A",
-    "reference_sequence": "NM_000267.2"
+    "reference_sequence": "NM_000267.2",
+    "genomic_hgvs": "NC_000017.11:g.31200540G>A",
+    "mane_c_hgvs": "NM_001042492.3:c.1007G>A",
+    "mane_p_hgvs": "NP_001035957.1:p.(Trp336Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-24"
   },
-  "notes": "Full text read from PMC4624989 (PLoS One 2015 Oct 28; PMID:26509978). PubMed XML erratum check: no ErratumIn. Results (The c.1007G>A mutation creates a novel ESS element recognized by hnRNPA1) and Fig 5A (NM_000267.2; n >= 3, p < 0.001; hnRNPA1 overexpression had no effect, data not shown, attributed to high constitutive hnRNPA1 levels). Strength 3 (replicated siRNA knockdown rescue in HeLa cells)."
+  "notes": "Full text read from PMC4624989 (PLoS One 2015 Oct 28; PMID:26509978). PubMed XML erratum check: no ErratumIn. Results (The c.1007G>A mutation creates a novel ESS element recognized by hnRNPA1) and Fig 5A (NM_000267.2; n >= 3, p < 0.001; hnRNPA1 overexpression had no effect, data not shown, attributed to high constitutive hnRNPA1 levels). Strength 3 (replicated siRNA knockdown rescue in HeLa cells). Grounding (Otto, 2026-12-24): HNRNPA1=NCBIGene:3178 (UniProtKB:P09651), NF1=NCBIGene:4763 (SRI Name Resolver/Node Normalizer, NCBITaxon:9606); organism_id=NCBITaxon:9606, cell_line_id=CVCL_0030 (Cellosaurus), ECO:0000178 verified via identifier_lookups.py; variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f. RTX-KG2 check: 0 existing edges between NCBIGene:3178 and NCBIGene:4763. Claim-only (semantic_triple: null per DESIGN.md A7; mutant-specific pre-mRNA splicing silencing has no clean Biolink predicate in edge_constraints.yaml v2.2)."
 }
