@@ -10,7 +10,18 @@
   "evidence_type": "ECO:0000180",
   "evidence_strength": 3,
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +32,24 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "brain MRI (T2WI and T2-FLAIR)",
+  "assay_id": "OBI:0002985",
   "pending_id": "140c9751",
   "claim_text": "In children with NF1, hippocampal hyperintensities do not disappear with age on follow-up 2D MRI sequences (persisting after 11 years of age), whereas apparent disappearance in 11 of 23 patients (mean age 11.8 years) consistently corresponds to transitioning from 2D to 3D MRI sequences.",
   "claim_type": "phenotype_association",
   "knowledge_level": "observation",
   "tissue": "hippocampus",
+  "tissue_id": "UBERON:0002421",
   "source_quote": "Eleven of 23 patients had at least 1 follow-up MR imaging with negative findings (mean age, 11.8 years; 95% CI, 6.5–17 years), and this consistently corresponded to a transition from 2D to 3D sequences. HH did not disappear on follow-up MR imaging with 2D sequences, including after 11 years of age.",
-  "notes": "Longitudinal subgroup analysis of 23 pediatric NF1 patients with hippocampal hyperintensity (163 MRIs), supporting that hippocampal hyperintensity is distinct from transient FASI."
+  "notes": "Longitudinal subgroup analysis of 23 pediatric NF1 patients with hippocampal hyperintensity (163 MRIs), supporting that hippocampal hyperintensity is distinct from transient FASI. Grounded 2026-12-23 via SRI Name Resolver & Node Normalizer (batch_ground_lookup.py), EBI OLS4 (HPO/UBERON/OBI), and edge_constraints.yaml v2.2; RTX-KG2 check_edge_exists returned 0 edges for MONDO:0018975 to HP:0410263. Claim-only (semantic_triple: null): longitudinal persistence and 2D-to-3D MRI sequence-transition observation; HPO lacks an exact hippocampal hyperintensity term so grounded to parent HP:0410263 (Brain imaging abnormality) in related_nodes with tissue_id UBERON:0002421 (hippocampal formation)."
 }

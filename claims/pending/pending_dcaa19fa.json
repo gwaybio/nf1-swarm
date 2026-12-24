@@ -10,7 +10,33 @@
   "evidence_type": "ECO:0000180",
   "evidence_strength": 3,
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007183",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012692",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +47,24 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "brain MRI (T2WI and T2-FLAIR)",
+  "assay_id": "OBI:0002985",
   "pending_id": "dcaa19fa",
   "claim_text": "In children with NF1 undergoing longitudinal brain MRI (3,268 lesions across 285 scans in 39 patients), focal areas of high signal intensity (FASI) predominantly localize to the infratentorial region (65.2%: cerebellum 35.0%, brain stem 30.3%), capsular lenticular region (21.5%), and thalamus (11.7%), with rare corpus callosum involvement (1.5%) and no caudate or supratentorial white matter lesions.",
   "claim_type": "phenotype_association",
   "knowledge_level": "observation",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "source_quote": "Overall, 3268 FASI were counted, 65.2% in the infratentorial region, of which 35.0% were in the cerebellum; 30.3%, in the brain stem; 21.5%, in the capsular lenticular region; 11.7%, in the thalamus; 1.5%, in the corpus callosum; and none in the caudate or white matter supratentorial clusters.",
-  "notes": "Retrospective longitudinal MRI cohort of 39 pediatric NF1 patients (285 MRIs, median follow-up 7 years) at a single tertiary referral center."
+  "notes": "Retrospective longitudinal MRI cohort of 39 pediatric NF1 patients (285 MRIs, median follow-up 7 years) at a single tertiary referral center. Grounded 2026-12-23 via SRI Name Resolver & Node Normalizer (batch_ground_lookup.py), EBI OLS4 (HPO/UBERON/OBI), and edge_constraints.yaml v2.2; RTX-KG2 check_edge_exists returned 0 edges for MONDO:0018975 to HP:0410263, HP:0012748, HP:0007183, and HP:0012692. Claim-only (semantic_triple: null): multi-region anatomic distribution observation of NF1 FASI; HPO lacks a single pan-brain FASI term, so grounded to parent HP:0410263 (Brain imaging abnormality) plus regional T2 hyperintense lesion terms HP:0012748 (brainstem), HP:0007183 (basal ganglia), and HP:0012692 (thalamus) in related_nodes."
 }

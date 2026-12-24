@@ -10,7 +10,18 @@
   "evidence_type": "ECO:0000180",
   "evidence_strength": 3,
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +32,24 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "brain MRI (T2WI and T2-FLAIR)",
+  "assay_id": "OBI:0002985",
   "pending_id": "70807ce8",
   "claim_text": "In children with NF1, the longitudinal evolution of focal areas of high signal intensity (FASI) shows no statistically significant effect of sex (generalized linear mixed model, P = 0.76), and excluding three high-burden outliers (>750 mm2 total FASI surface area) yields an apex at 6.6 years and a nadir at 16.5 years.",
   "claim_type": "phenotype_association",
   "knowledge_level": "statistical_association",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "source_quote": "From the complete regression model, no effect of sex was observed (P = .76). The same analysis without outliers (3 patients with total FASI surface area of >750 mm2) showed very similar results with an apex of 6.6 years and a nadir of 16.5 years.",
-  "notes": "Generalized linear mixed model (SAS proc mixed) across 285 serial brain MRIs from 39 children with NF1; sex and sex-by-age interactions were non-significant."
+  "notes": "Generalized linear mixed model (SAS proc mixed) across 285 serial brain MRIs from 39 children with NF1; sex and sex-by-age interactions were non-significant. Grounded 2026-12-23 via SRI Name Resolver & Node Normalizer (batch_ground_lookup.py), EBI OLS4 (HPO/UBERON/OBI), and edge_constraints.yaml v2.2; RTX-KG2 check_edge_exists returned 0 edges for MONDO:0018975 to HP:0410263. Claim-only (semantic_triple: null): null statistical finding for sex effect and outlier sensitivity analysis of NF1 FASI natural history; HPO lacks an exact FASI term so grounded to parent HP:0410263 (Brain imaging abnormality) in related_nodes."
 }
