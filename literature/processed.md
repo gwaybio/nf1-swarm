@@ -1459,3 +1459,4 @@
 | Antoniolli LP, Milman LM, Bonamigo RR (2021) An Bras Dermatol | 34030916 | 1 | 2026-12-23 | 6751bfee |
 | Lins et al. (2025) Genet Mol Biol | 40402550 | 12 | 2026-12-23 | 670245bf, 8812c115, c99c6b4e, 757dc43b, b7dadd95, 6b432e08, dfa0701f, c4781e42, 90c7916d, 124c2d06, b34a4deb, 8993426a |
 | Theodosopoulou et al. (2023) | 33819497 | 4 | 2026-12-23 | a3a8e969, 99dd097b, 8c63ba24, ae19438b |
+| Kahn et al. (2014) Front Oncol | 25452937 | 12 | 2026-12-23 | 87d3f49f, 18ce0b3d, 41eaac8d, eca66335, 10360a86, 021d29bd, 3b9bdf71, 13280a5f, 473cdcc9, 1bc059cb, 61a1e1fe, 587aecd2 |
