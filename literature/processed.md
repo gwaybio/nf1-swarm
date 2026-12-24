@@ -1397,3 +1397,4 @@
 | Wang et al. (2019) | 31783902 | 4 | 2026-12-23 | pending_bcea286b, pending_5ec17f47, pending_da7d1b3c, pending_90c3ddce |
 | Gao Q, Qu S, Ma N et al. (2023) — BMC Surg | 37301968 | 4 | 2026-12-23 | a6aa6cfd, 59cd0a09, f68acc6b, bf629431 |
 | Yasuda KI, Nobeyama Y, Asahina A (2022) Skin Health Dis | 35677927 | 9 | 2026-12-23 | 8e932d4d, 2e2edcbb, 6ca910ff, 95c89653, bf179d6c, ad666454, a84aca5d, 6d21b1ce, 6cfab082 |
+| Cutruzzolà et al. (2020) Sci Rep | 32694667 | 10 | 2026-12-23 | 67cb9d60, 81fc2d0f, 5bcf3d4d, 6f4a549d, 835e4612, 21f46fcf, 16fdab81, 5f4530fc, 4bdea703, e68c4733 |
