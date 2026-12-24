@@ -1676,3 +1676,4 @@
 | Robinson et al. (2019) eLife | 31545171 | 16 | 2026-12-24 | ab6c2dc8, 8b17d7e4, dc3c7a8f, 443910c4, d1544559, b8dde4e3, a3255f17, 562ffb15, 42cc6059, e507ea76, 6164514f, d6afc288, 6f6ef6a8, 37aa310e, 9a3b2244, fde954dd |
 | Serur et al. (2025) | 40459753 | 5 | 2026-12-24 | 149ecd9b, 7a3d9f5f, e05a31bf, 3de6d345, 5670e033 |
 | Angara et al. (2020) | 32123116 | 5 | 2026-12-24 | fa2c1615, b973e44e, dd04f76c, 8692159d, 41056b75 |
+| Pride et al. (2023) — Cancers (Basel) | 37509275 | 7 | 2026-12-24 | a4418fcc, fca5c337, fd9f78c9, ac7de39f, 24ce512e, 4b36ecc1, 67b0fc4d |
