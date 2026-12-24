@@ -1387,3 +1387,4 @@
 | van Abeelen et al. (2026) J Child Neurol | 41700776 | 11 | 2026-12-23 | 5a4e15c2, 5ba65a04, 73ef8726, 057a908b, b257d9c4, 0d193c8f, cf01dc23, 5911814a, 742c778e, a1dd30fc, f96fb49f |
 | Weng J, Wang J, Li T et al. (2026) — Front Pediatr | 41695750 | 4 | 2026-12-23 | 274bb8b3, d35cff74, c20bd30e, 9fc6f64d |
 | Kabacioglu et al. (2026) — BMC Oral Health | 41688969 | 12 | 2026-12-23 | a7a4c4b5, b6a1ced2, 0957e4f8, 39da2aa7, 33d138db, 9e205327, 6844869a, 955674ed, 982c14cb, b0184100, ab8964c8, 43081233 |
+| de Francisco et al. (2026) — Clinics (Sao Paulo) | 41687459 | 6 | 2026-12-23 | 61bbd409, 5518af71, 0abc45c4, 20950365, d9277dd4, 122f90a3 |
