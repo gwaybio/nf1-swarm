@@ -1751,3 +1751,4 @@
 | Sakaguchi Y, Okano H, Furuya R et al. (2023) — Clin Case Rep (case report; 5 primary + 4 secondary leads) | 36860722 | 9 | 2026-12-24 | 566063de, 6a50375f, 97de6f3a, ec35690f, 9b4f693a, 2ed4e31f, 59533b67, 157a50ad, 9b09dd64 |
 | Hasegawa H, Bitoh S, Katoh A et al. (1989) — Neurol Med Chir (Tokyo) | 2472569 | 12 | 2026-12-24 | 55e7e08a, 177247c5, 9ee9f8e8, c9ed42f4, 14773f0e, 91e6d9ec, 56ba4520, b6c45d57, 524baec7, a1b98595, ae98fa99, b9a679df |
 | Narayana RV, Pati R, Dalai S (2015) — Indian J Radiol Imaging 25(1):18-20 (case report; 8 primary, 0 secondary leads) | 25709160 | 8 | 2026-12-24 | 7b24488f, 386ec1a9, a5a7ddea, 7e903da2, 6a70a3c2, 9348d61a, 2065371b, 10670f90 |
+| Han Z, Du Y, Qi H (2019) — Interv Neuroradiol 25(6):692-696 (case report, abstract only; 3 primary, 0 secondary leads) | 31146620 | 3 | 2026-12-24 | cf70c300, 44a0bfd7, 9b53f314 |
