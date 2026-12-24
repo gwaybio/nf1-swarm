@@ -12,12 +12,39 @@
   "source_year": 2020,
   "source_date": "2020-04-27",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "pERK standardized to alpha-Tubulin in male heads; representative of two independent experiments (Fig 5E).",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O01397",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3354888",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "pERK standardized to alpha-Tubulin in male heads; representative of two independent experiments (Fig 5E). | Grounded by Otto (2026-12-23): triple UniProtKB:O01397 INHIBITS GO:0007265 (edge_constraints.yaml v2.2; Protein->Pathway; pan-neuronal Nf1 knockdown causes Ras pathway overactivation / increased pERK). Entities: UniProtKB:O01397 (Drosophila Neurofibromin), GO:0007265 (Ras protein signal transduction), NCBIGene:43149 (Drosophila Nf1), NCBIGene:3354888 (Drosophila rl/ERK). Context: organism_id=NCBITaxon:7227, genotype_id=null (Drosophila genotype; schema restricts genotype_id to MGI), tissue_id=UBERON:0000033 (head), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for UniProtKB:O01397|GO:0007265 and UniProtKB:P21359|GO:0007265. Sources (2026-12-23): SRI Name Resolver, SRI Node Normalizer, NCBI Gene, UniProtKB, EBI OLS4 (GO, UBERON, OBI, ECO), RTX-KG2c.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin (Drosophila melanogaster)",
+    "subject_id": "UniProtKB:O01397",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
   "source_tier": "primary",
   "source_quote": "Our data show that silencing nowl or Nf1 individually in the nervous system results in Ras overactivation, reflected in increased pERK levels (Fig 5E).",
   "bel_notation": null,
@@ -26,12 +53,20 @@
       "event": "extracted",
       "date": "2026-12-23",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-23",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Drosophila melanogaster",
+  "organism_id": "NCBITaxon:7227",
   "genotype": "elav>Nf1-RNAi",
   "assay": "Western blotting for phospho-ERK (pERK)",
-  "tissue": "head"
+  "assay_id": "OBI:0000854",
+  "tissue": "head",
+  "tissue_id": "UBERON:0000033"
 }
