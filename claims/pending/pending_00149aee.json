@@ -17,11 +17,30 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic pathway",
   "assay": "1.5T brain and orbit MRI",
-  "semantic_triple": null,
+  "assay_id": "OBI:0002985",
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Optic glioma",
+    "object_id": "HP:0009734"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,7 +49,12 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
-  "notes": "Single-center retrospective cohort of 74 NF1 patients (28M/46F, age 6-57 years, mean 21 +/- 12.67 years) undergoing 1.5T brain and spine MRI (2018-2023). 15/74 (20.3%) had visual pathway lesions."
+  "notes": "Single-center retrospective cohort of 74 NF1 patients (28M/46F, age 6-57 years, mean 21 +/- 12.67 years) undergoing 1.5T brain and spine MRI (2018-2023). 15/74 (20.3%) had visual pathway lesions. Grounded 2026-12-24 via SRI Name Resolver/Node Normalizer, EBI OLS4 (HPO/MONDO/OBI), and nf1_core_cache: MONDO:0018975 HAS_PHENOTYPE HP:0009734 (Optic glioma); tissue_id left null (no exact UBERON term for full optic pathway). RTX-KG2 check: 0 matching edges for MONDO:0018975 -> HP:0009734 or MONDO:0016686."
 }

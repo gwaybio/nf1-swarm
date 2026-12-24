@@ -17,11 +17,35 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "1.5T brain MRI",
+  "assay_id": "OBI:0002985",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007183",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6000416",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012748",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -30,7 +54,12 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
-  "notes": "Single-center retrospective cohort of 74 NF1 patients (28M/46F, age 6-57 years)."
+  "notes": "Single-center retrospective cohort of 74 NF1 patients (28M/46F, age 6-57 years). Grounded 2026-12-24 via SRI Name Resolver/Node Normalizer and EBI OLS4 (HPO/MONDO/UBERON/OBI): claim-only (semantic_triple: null per DESIGN.md A7) because HPO lacks a single general term covering focal abnormal signal intensities (FASI/UBOs) across basal ganglia, cerebellum, and brainstem simultaneously; site-specific HPO terms (HP:0007183 Focal T2 hyperintense basal ganglia lesion, HP:6000416 T2 hyperintense cerebellar lesion, HP:0012748 Focal T2 hyperintense brainstem lesion) linked in related_nodes. RTX-KG2 check: 0 matching edges for MONDO:0018975 -> HP:0007183."
 }
