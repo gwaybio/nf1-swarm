@@ -14,23 +14,51 @@
   "source_tier": "primary",
   "source_quote": "The patient was treated with a tyrosine kinase inhibitor (imatinib mesilate) for multiple GISTs, and there was no evidence of disease progression 1 year after operation.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report; duodenal GIST (~3 cm) and multiple gastric serosal GIST nodules (4-6 mm) were not resected after intraoperative frozen section confirmed GIST.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report; duodenal GIST (~3 cm) and multiple gastric serosal GIST nodules (4-6 mm) were not resected after intraoperative frozen section confirmed GIST. Grounded 2026-12-24 via SRI Name Resolver + Node Normalizer (CHEBI:45783 canonical for imatinib/CHEMBL941, MONDO:0011719, MONDO:0018975, NCBITaxon:9606). RTX-KG2 check: 0 existing edges for CHEBI:45783|MONDO:0011719 and CHEMBL.COMPOUND:CHEMBL941|MONDO:0011719. tissue_id omitted for compound tissue 'stomach and duodenum'.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "imatinib",
+    "subject_id": "CHEBI:45783",
+    "predicate": "TREATS",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "stomach and duodenum",
   "assay": "clinical follow-up"
 }
