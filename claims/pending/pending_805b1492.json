@@ -14,22 +14,51 @@
   "source_tier": "primary",
   "source_quote": "The histology-specific cohorts ceased at the first stage. There were two confirmed PRs in the other cohort (both angiosarcoma) and one unconfirmed PR in dedifferentiated chondrosarcoma.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract. Trial: Alliance A091102 / NCT01653028. Abstract Methods/Results: 'Patients were enrolled into histology-defined cohorts: (i) liposarcoma, (ii) leiomyosarcoma, (iii) undifferentiated sarcoma, (iv) malignant peripheral nerve sheath tumor, or (v) other'; 'Treatment was alisertib 50 mg PO b.i.d. d1-d7 every 21 days'; 'One response in the first 9 patients expanded enrollment in a cohort to 24 using a Simon two-stage design'; 'Seventy-two patients were enrolled at 24 sites [12 LPS, 10 LMS, 11 US, 10 malignant peripheral nerve sheath tumor (MPNST), 29 Other].' NF1 status of the MPNST patients is not stated in the abstract.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:125628",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01653028",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract. Trial: Alliance A091102 / NCT01653028. Abstract Methods/Results: 'Patients were enrolled into histology-defined cohorts: (i) liposarcoma, (ii) leiomyosarcoma, (iii) undifferentiated sarcoma, (iv) malignant peripheral nerve sheath tumor, or (v) other'; 'Treatment was alisertib 50 mg PO b.i.d. d1-d7 every 21 days'; 'One response in the first 9 patients expanded enrollment in a cohort to 24 using a Simon two-stage design'; 'Seventy-two patients were enrolled at 24 sites [12 LPS, 10 LMS, 11 US, 10 malignant peripheral nerve sheath tumor (MPNST), 29 Other].' NF1 status of the MPNST patients is not stated in the abstract. Grounding (2026-12-25, SRI Name Resolver + SRI Node Normalizer): alisertib -> CHEBI:125628; malignant peripheral nerve sheath tumor -> MONDO:0017827; human -> NCBITaxon:9606; trial -> CLINICALTRIALS:NCT01653028. RTX-KG2 edge check (2026-12-25): 0 existing edges for CHEBI:125628-MONDO:0017827. Grounded as TREATS with result_polarity: negative because the phase II MPNST cohort failed to achieve any objective response and ceased at stage 1.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "alisertib",
+    "subject_id": "CHEBI:125628",
+    "predicate": "TREATS",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "phase II clinical trial (Alliance A091102, NCT01653028; Simon two-stage objective response rate)"
 }
