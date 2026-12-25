@@ -2182,3 +2182,4 @@
 | Lee et al. (2005) BMC Cancer | 16042772 | 3 | 2026-12-25 | 35097dd3, f428613a, b72b5a87 |
 | Kramer et al. (2007) | 17659681 | 5 | 2026-12-25 | pending_408f3a4e, pending_81b17617, pending_ca458d87, pending_bc9adcfb, pending_486bea20 |
 | Largaespada et al. (1995) J Virol | 7609078 | 2 | 2026-12-25 | pending_c0a614ac, pending_bf0b1e7b |
+| Stewart DR, Corless CL, Rubin BP et al. (2007) — J Med Genet | 17209131 | 7 | 2026-12-25 | 627fa080, dd125d4d, d570e398, 1bfa5d9c, 0d477deb, 2491f61f, 485dc106 |
