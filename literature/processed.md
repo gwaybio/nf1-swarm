@@ -2061,3 +2061,4 @@
 | Rousseau et al. (2011) BMC Neurol | 21255467 | 8 | 2026-12-25 | 81a7b61e, 84c0181d, 5935b2c1, 887b92e3, 73e93487, 7119a5f6, 31cc21de, aa38e264 |
 | Hulsebos et al. (2007) Am J Hum Genet | 17357086 | 5 | 2026-12-25 | b2199c70, fb5de16e, 35924059, e358a142, bc026021 |
 | Allen TM et al. (2018) | 29570943 | 9 | 2026-12-25 | 35d28c4d, 3b23344f, a1401c9a, ce7df263, 64a7c057, de212a5b, 66ce677b, 63fad64a, 23be6cf1 |
+| Aoki Y, Niihori T, Banjo T et al. (2013) Am J Hum Genet — germline gain-of-function RIT1 mutations causing Noonan syndrome (non-NF1 RASopathy; no NF1 patients, mutations, or biology; out of scope, 0 NF1 claims) | 23791108 | 0 | 2026-12-25 | 0 claims |
