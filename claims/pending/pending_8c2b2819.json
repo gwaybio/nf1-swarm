@@ -8,17 +8,39 @@
   "source_date": "2007-02-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,6 +52,7 @@
   "knowledge_level": "observation",
   "source_quote": "Frameshift mutation c.476delC was detected in the proband and her child, but not in the proband's father. Both N335N and c.476delC were not found in 200 healthy subjects.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "construct": null,
   "assay": "dHPLC, bidirectional sequencing, and chromosome 17 microsatellite linkage analysis",
@@ -37,5 +60,5 @@
     "text": "c.476delC",
     "reference_sequence": "NM_000267"
   },
-  "notes": "Methods (DNA mutation analysis) and Figure 1 report that family NF-01 proband (II-2) and child (III-1) are affected by NF1 and carry c.476delC (exon 4a) and c.1005T>C (N335N, exon 7) in cis on chromosome 17; father (I-1) carried only N335N in germline DNA and presented with three cutaneous neurofibromas without meeting NF1 criteria."
+  "notes": "Methods (DNA mutation analysis) and Figure 1 report that family NF-01 proband (II-2) and child (III-1) are affected by NF1 and carry c.476delC (exon 4a) and c.1005T>C (N335N, exon 7) in cis on chromosome 17; father (I-1) carried only N335N in germline DNA and presented with three cutaneous neurofibromas without meeting NF1 criteria. | Grounded by Otto on 2026-12-25. Triple: NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); variant_normalizer.py skipped normalization because reference_sequence NM_000267 is unversioned (preserved as reported). RTX-KG2c check: 0 direct edges for NCBIGene:4763 -> MONDO:0018975 (checked 2026-12-25). Sources: nf1_core_cache, SRI Node Normalizer, EBI OLS4 / identifier_lookups.py (ECO:0000180 verified), RTX-KG2c PloverDB (accessed 2026-12-25)."
 }
