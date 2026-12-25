@@ -2051,3 +2051,4 @@
 | Chow et al. (1993) Thorax | 8497833 | 1 | 2026-12-25 | a8edbb6c |
 | Niwa et al. (2008) Magn Reson Med Sci | 18460849 | 2 | 2026-12-25 | e2c6055a, ee7cac84 |
 | Awad et al. (2021) | 34945792 | 11 | 2026-12-25 | 9ccd0cbd, 23c980a6, c2abe45e, 616b3c30, d6de263a, 4e418b05, 59467ce5, 518590a4, 90ede7a3, decce0c0, 3acb7e9d |
+| Eckstein et al. (2022) J Clin Oncol | 35363510 | 8 | 2026-12-25 | 281880c6, 711c2d56, e78cadd2, 06c8d32c, e184286d, 42c302ac, b32925e3, b52e15a0 |
