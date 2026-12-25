@@ -1979,3 +1979,4 @@
 | Williams et al. (2020) — J Neurooncol | 32239432 | 8 | 2026-12-25 | 5fbf9472, 8a3eaf6c, ad0d281d, 411a5665, fb2eab72, 322e1974, 87d959da, 01a7df6f |
 | Abdel Al et al. (2020) | 32631436 | 9 | 2026-12-25 | 3a27f987, fea4293b, 82aee985, 82eb2890, 4fcb52f0, b89d8302, e54167ee, 0b7c7cfe, ac78a3e3 |
 | Hirbe et al. (2017) Sarcoma | 28546782 | 3 | 2026-12-25 | pending_46c6f558, pending_fcc38f22, pending_4e1d6f06 |
+| Zipfel et al. (2020) | 32506255 | 15 | 2026-12-25 | c812128d, 6b457454, bb435c18, 353b5600, 4ddb6763, 8c2794ab, ebd2cbcf, 83f2f025, 524686a1, c9c86712, 38c09f25, b8e02193, 61b0c98b, 71bfb0c8, 15e022b8 |
