@@ -1791,3 +1791,4 @@
 | Bizaoui V, Gage J, Brar R et al. (2018) Am J Med Genet B Neuropsychiatr Genet | 29659143 | 8 | 2026-12-25 | 0b13b97a, 2dadb88b, bad0c53d, 5b9d12e3, b8ca34af, 2114ce5b, 28b26c96, 1d627eff |
 | Rai B, Naylor PE, Siqueiros-Sanchez M et al. (2023) Transl Psychiatry — Noonan syndrome (PTPN11/SOS1) structural brain MRI and inhibition study (non-NF1 RASopathy; out of scope, 0 NF1 claims) | 37407569 | 0 | 2026-12-25 | 0 claims |
 | Tomson et al. (2015) Hum Brain Mapp | 26304096 | 10 | 2026-12-25 | 7e8c993f, fd3a4507, 942f0730, 5bdcba6e, 0b245cdf, ac3513da, a1b99c07, 646ce673, fb479ed9, 835b082a |
+| Wiener et al. (2018) | 28735371 | 11 | 2026-12-25 | 3a29d74d, 59ace628, 2908edfe, d09ba0ec, 76a12e20, 644cc400, 99adba6b, 3534249e, 82a8dd4f, 8fc72f12, 61388cab |
