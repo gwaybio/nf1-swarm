@@ -1777,3 +1777,4 @@
 | Kohlmeyer et al. (2021) | 34065204 | 6 | 2026-12-25 | 7a9f5a17, ab38c4b0, 6f65ebc1, a61e6d46, 1211b867, 92b8adcc |
 | Kesieme et al. (2013) Case Rep Pulmonol | 23573448 | 5 | 2026-12-25 | 839cbb9b, 3ee39ca4, 5aa2b9ca, e6852074, 23e1da27 |
 | Sobczuk et al. (2020) J Clin Med | 33003503 | 10 | 2026-12-25 | b040b14b, 26b2173c, 0cf33037, a8d4f33c, 570b08d5, 04c2a35c, a1f71050, ec4f5137, 05caf48c, 5d3bdcf8 |
+| Na Y, Hall A, Yu Y et al. (2023) — Oncogene | 36759572 | 16 | 2026-12-25 | e2365290, 6a6f9e56, 4be5436b, 02695568, 40019349, 3bcc576b, fcfb0218, f8f01a9d, fe711d20, d0bff789, 11dfcf2b, a12c379d, 7c8ec78e, 5e77d897, 4aba8dee, 3e5cf02e |
