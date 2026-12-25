@@ -7,7 +7,18 @@
   "source_year": 2012,
   "source_date": "2012-09-03",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +59,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Cutaneous neurofibromas | 139 (43) | 14 (40) | 0.78 (0.37-1.64) | 0.512",
-  "notes": "Table 2 ('Univariate analysis of selected characteristics for associations with the presence of internal neurofibromas in 357 children with neurofibromatosis-1'; columns: Internal neurofibromas No n=322 | Yes n=35 | Odds ratio (95% CI) adjusted for age | P value by logistic regression). Contrasts with adult NF1Score (PMID:20428190), where absence of cutaneous neurofibromas was associated with internal neurofibromas."
+  "notes": "Table 2 ('Univariate analysis of selected characteristics for associations with the presence of internal neurofibromas in 357 children with neurofibromatosis-1'; columns: Internal neurofibromas No n=322 | Yes n=35 | Odds ratio (95% CI) adjusted for age | P value by logistic regression). Contrasts with adult NF1Score (PMID:20428190), where absence of cutaneous neurofibromas was associated with internal neurofibromas. Grounding (Otto, 2026-12-25, SRI Name Resolver + SRI Node Normalizer + nf1_core_cache): NF1 -> MONDO:0018975 (Disease); cutaneous neurofibroma and internal neurofibroma both map to parent HP:0001067 (Neurofibroma, Phenotype; neither subtype has a distinct HPO/MONDO term; Node Normalizer canonical MONDO:0016755); organism -> NCBITaxon:9606; assay_id left null (composite CT and/or MRI). Claim-only (semantic_triple: null): null statistical finding for phenotype-to-phenotype association within NF1 has no matching Biolink predicate in edge_constraints.yaml. RTX-KG2 check: 0 direct edges for MONDO:0018975|HP:0001067 or MONDO:0018975|MONDO:0016755."
 }
