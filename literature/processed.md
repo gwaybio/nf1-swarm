@@ -2081,3 +2081,4 @@
 | Domingues et al. (2014) Case Rep Genet | 24711935 | 5 | 2026-12-25 | 78d63ba2, 5a857156, 129392ec, ed5c1188, 1465b586 |
 | Kurtelius et al. (2017) PLoS One | 28575128 | 3 | 2026-12-25 | fab3ad89, c247c840, 31cc15ef |
 | Wang Z, Liu Z, Liu B et al. (2015) Oncol Rep | 25955218 | 13 | 2026-12-25 | 2a9778db, 9ef0261b, 96f9a2a3, 84c6dc7c, a09f0682, 3f9a594c, f8358256, b46d11bf, 4f1c5b29, b424d699, c59adcc9, 0b36e8d9, 57f462ff |
+| Erbay et al. (2004) AJNR Am J Neuroradiol — Rapid development of optic glioma in hybrid phakomatosis (NF1 and TS) | 14729526 | 2 | 2026-12-25 | pending_3572c238, pending_aa9e73b4 |
