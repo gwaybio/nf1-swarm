@@ -12,12 +12,39 @@
   "source_year": 2022,
   "source_date": "2022-07-26",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Split from multi-context sentence. STAR Methods 'siRNA experiments': 25 nM NF1 SMARTpool siRNA (L-003916-00-0005) vs scrambled control (D-001810-10-20), lysed for Western blot (Figures 4C and 4D).",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Split from multi-context sentence. STAR Methods 'siRNA experiments': 25 nM NF1 SMARTpool siRNA (L-003916-00-0005) vs scrambled control (D-001810-10-20), lysed for Western blot (Figures 4C and 4D). Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (UniProtKB:P21359 neurofibromin, NCBIGene:4763 NF1, GO:0070371 ERK1 and ERK2 cascade, MONDO:0005072 neuroblastoma, NCBITaxon:9606 Homo sapiens; cell_type_id left null as tumor identity is in MONDO). Semantic triple UniProtKB:P21359 INHIBITS GO:0070371 (edge_constraints.yaml v2.2: Protein -> Pathway) reflects siRNA knockdown of NF1 increasing pERK. RTX-KG2 check: UniProtKB:P21359|GO:0070371 (0 edges).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "source_tier": "primary",
   "source_quote": "Consistent with NF1 known function (Bollag et al., 1996), NF1 mutant models had high basal ERK phosphorylation (Figure 4B) and knockdown of NF1 with siRNA led to increased pERK levels in NF1-expressing NB (Figures 4C and 4D).",
   "bel_notation": null,
@@ -26,12 +53,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "neuroblastoma cell",
