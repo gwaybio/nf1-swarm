@@ -1922,3 +1922,4 @@
 | Morbidoni et al. (2021) | 33673681 | 17 | 2026-12-25 | 154d14b2, 78755b4d, 56d025cf, ee18327b, 2bd9c7c9, 6a933115, 04e27b28, 3319694b, 48807853, 3f203a9b, 1ef95125, d7e493c4, e0a16c8e, cc880065, 025742e0, 5ffe4bd0, 1834730b |
 | He et al. (2022) Am J Transl Res | 35958499 | 3 | 2026-12-25 | 4cb8d678, a9a82be9, 37196dbc |
 | Piovesan et al. (1999) Arq Neuropsiquiatr | 10450358 | 3 | 2026-12-25 | da758737, 3d617748, c41bc54e |
+| Horiguchi et al. (2011) Neurol Med Chir (Tokyo) | 21515957 | 5 | 2026-12-25 | 28dd990a, e79eb91c, c0377cdb, d6ce714b, e206add9 |
