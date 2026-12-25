@@ -1947,3 +1947,4 @@
 | Uzuka et al. (2012) J Cardiothorac Surg | 22531095 | 3 | 2026-12-25 | 96208e06, 9696fb8b, db67a16b |
 | Park YJ, Park KM, Oh J et al. (2012) | 22493769 | 5 | 2026-12-25 | 448a2e62, 55c46c75, e76cf88a, 9846bea5, ca8916de |
 | Moro K, Kameyama H, Abe K et al. (2019) Surg Case Rep | 30673931 | 4 | 2026-12-25 | 904523f2, 3409b2be, 95126401, 84426286 |
+| Awada et al. (2020) — Case Rep Oncol | 33082744 | 10 | 2026-12-25 | f6a0ca6f, 78dbbc29, 469e0eb7, 7f9624d4, 561677dc, 6394c45a, d4a5e768, 02b5e86e, b0afd830, c9de319b |
