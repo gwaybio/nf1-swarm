@@ -8,24 +8,56 @@
   "source_date": "2014-12-04",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P19544",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-1257604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "WT1",
+    "subject_id": "UniProtKB:P19544",
+    "predicate": "ACTIVATES",
+    "object": "PIP3 activates AKT signaling",
+    "object_id": "REACT:R-HSA-1257604"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "sNF96.2",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_K281",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -33,7 +65,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "variant": null,
   "pending_id": "c03c68cd",
   "claim_text": "Silencing WT1 with 50 nM siWT1 decreases phosphorylated AKT (pAKT) protein levels in human MPNST sNF96.2 cells compared with negative control siRNA, with a slight decrease at 48 hours and maximum reduction at 72 hours.",
@@ -43,5 +75,5 @@
   "knowledge_level": "observation",
   "assay": "Western blot analysis",
   "source_quote": "Therefore, we used Western blot analysis to measure the expression of PI3K, AKT/pAKT and Cyclin D1 in sNF96.2 cells treated with siWT1 compared to negative control (Fig. 6). At 50 nM siWT1 the expression of PI3K, pAKT and Cyclin D1 proteins slightly decreased after 48 hours to reach a maximum decrement after 72 hours of treatment (Fig. 6).",
-  "notes": "Methods: mouse monoclonal anti-pAKT (4058, Cell Signaling) and rabbit polyclonal anti-AKT (9272, Cell Signaling); Fig. 6 caption specifies 50 nM p-siWT1 for 48 and 72 h compared with scrambled siNEG (*p<0.05 in Fig. 6B densitometry)."
+  "notes": "Methods: mouse monoclonal anti-pAKT (4058, Cell Signaling) and rabbit polyclonal anti-AKT (9272, Cell Signaling); Fig. 6 caption specifies 50 nM p-siWT1 for 48 and 72 h compared with scrambled siNEG (*p<0.05 in Fig. 6B densitometry). [Otto 2026-12-25] Grounded via SRI Name Resolver/Node Normalizer (UniProtKB:P19544 WT1; REACT:R-HSA-1257604 PIP3 activates AKT signaling; MONDO:0017827 MPNST), Cellosaurus (CVCL_K281 sNF96.2), NCBI Taxonomy (NCBITaxon:9606), EBI OLS4 OBI (OBI:0000854 western blot assay). Triple UniProtKB:P19544 ACTIVATES REACT:R-HSA-1257604 (edge_constraints.yaml v2.2): WT1 silencing reduces pAKT (Ser473), indicating WT1 promotes AKT pathway activation; anti-pAKT (#4058) and anti-AKT (#9272) are pan-AKT (AKT1/2/3 unresolved), so grounded at pathway level. RTX-KG2: 0 edges for UniProtKB:P19544|REACT:R-HSA-1257604 and NCBIGene:7490|REACT:R-HSA-1257604."
 }
