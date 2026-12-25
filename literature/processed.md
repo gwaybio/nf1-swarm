@@ -2158,3 +2158,4 @@
 | Larribère et al. (2020) — Transl Oncol | 32891903 | 15 | 2026-12-25 | 6cd460a8, 4cd3e6a3, f578a7f0, 547ac711, 8f5fd788, be333783, d10d7e1b, 371174fd, 62d96c93, 8bda078a, 4b6fd5cb, 50fa090d, a325c8b5, e9f65936, 15bdd459 |
 | Cai S, Tian Y, Qiu G et al. (2020) — Orthop Surg | 33184974 | 6 | 2026-12-25 | pending_e4b32d3e, pending_c5335a77, pending_a32e08bb, pending_1abde018, pending_a54180b4, pending_174fa78c |
 | Doser et al. (2024) | 39609892 | 9 | 2026-12-25 | e0414387, 349154d0, 3d6a4323, b3a616e7, 722a7dfc, 9e3fee6d, 9aef4bf0, 040487de, 17e2e18d |
+| Vasiljevski et al. (2020) — PLoS One | 32810864 | 14 | 2026-12-25 | 2f32dff0, ed313c7b, 095192e8, 2899f0dc, cc694fcf, 4e92736a, 4355192e, 2f8727de, acafb9e9, 12e4b18e, d59d65bd, 73cc81cb, e921b105, 7747ff2e |
