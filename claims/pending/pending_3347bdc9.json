@@ -8,11 +8,39 @@
   "source_date": "2021-10-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,10 +48,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +76,5 @@
   "knowledge_level": "observation",
   "assay": "NF1 cDNA Sanger sequencing, 13-exon PCR and sequencing, and TaqMan NF1 copy-number assays",
   "source_quote": "In addition, NF1 gene mutation analysis was performed on 27 families with NF1 in which at least one affected family member developed MPNSTs. Of the 27 NF1 germline mutations, five were large deletions spanning (or nearly spanning) the gene (18.5%), substantially more than such deletions in NF1 in general, consistent with increased risk of MPNSTs in such cases.",
-  "notes": "DNA samples from the IRB-approved Wallace Genetics Bank (Section 2.2). Of the 5 large deletions, 4 (14.8%) were whole-gene deletions and 1 (3.7%) spanned exons 2-50 extending beyond the 3-prime end; Discussion compares 14.8% to the 4-5% general NF1 rate (ref 33, PMID:28213670) and notes risk could relate to increased plexiform neurofibroma burden."
+  "notes": "DNA samples from the IRB-approved Wallace Genetics Bank (Section 2.2). Of the 5 large deletions, 4 (14.8%) were whole-gene deletions and 1 (3.7%) spanned exons 2-50 extending beyond the 3-prime end; Discussion compares 14.8% to the 4-5% general NF1 rate (ref 33, PMID:28213670) and notes risk could relate to increased plexiform neurofibroma burden. | Grounded by Otto on 2026-12-25: semantic_triple NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (biolink:gene_associated_with_condition, positive; germline large NF1 deletions associated with elevated MPNST risk in NF1 families). Entities: NCBIGene:4763 (NF1), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor, required Phenotype label for genetic_association), MONDO:0018975 (neurofibromatosis type 1); organism_id=NCBITaxon:9606; assay_id left null (multi-assay: cDNA Sanger sequencing, 13-exon PCR/sequencing, TaqMan copy-number assays). Sources: SRI Name Resolver & Node Normalizer (checked 2026-12-25); NCBI Taxonomy; RTX-KG2 checked 2026-12-25 (0 edges for NCBIGene:4763|MONDO:0017827, NCBIGene:4763|HP:0100697, and NCBIGene:4763|MONDO:0018975)."
 }
