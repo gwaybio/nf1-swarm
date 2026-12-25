@@ -2003,3 +2003,4 @@
 | Repunte-Canonigo et al. (2015) | 25483400 | 11 | 2026-12-25 | 4ac629ee, d723bd27, 77f72c16, e7dfeb16, 29c22184, 62924e11, 8768e0f8, 78d733e8, b401cac9, 5514d667, bd901b74 |
 | Cutting LE & Levine TM (2010) Child Neuropsychol | 20521183 | 9 | 2026-12-25 | f175114a, cf1c8d78, 332dfcf6, e22ec91e, e73c6203, 2d2d91fb, 061d49a7, 8dce8eae, c89352e2 |
 | Gonçalves et al. (2017) Mol Autism | 28932379 | 10 | 2026-12-25 | pending_437a95ea, pending_b1e37566, pending_9e5807f3, pending_a4e47502, pending_b9b99a45, pending_4a0e2fed, pending_17c4708e, pending_d1681fa3, pending_26cacd37, pending_ca78ee6b |
+| Yalcin et al. (2006) Acta Derm Venereol | 16586003 | 4 | 2026-12-25 | 14005c99, 39c70a71, 8ade7668, 6cc220c5 |
