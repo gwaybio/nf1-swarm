@@ -1780,3 +1780,4 @@
 | Na Y, Hall A, Yu Y et al. (2023) — Oncogene | 36759572 | 16 | 2026-12-25 | e2365290, 6a6f9e56, 4be5436b, 02695568, 40019349, 3bcc576b, fcfb0218, f8f01a9d, fe711d20, d0bff789, 11dfcf2b, a12c379d, 7c8ec78e, 5e77d897, 4aba8dee, 3e5cf02e |
 | Nthumba PM, Juma PI (2011) ISRN Surg | 22084762 | 5 | 2026-12-25 | pending_14263328, pending_42d41066, pending_37957520, pending_4b32e2ff, pending_4d1814f9 |
 | Kolberg M et al. (2013) Neuro Oncol | 23161774 | 9 | 2026-12-25 | d625247e, b028c881, 42d2a43a, 74547b75, 69fbadce, 914cba4e, 805d9976, 0b594b6c, cdf0db09 |
+| Malone et al. (2017) Cancer Discov | 28963352 | 19 | 2026-12-25 | a1be691b, 42fe2a24, 8380166e, 86871609, 10f8858f, 70244773, d6ef4fa7, 115898dd, 9b26ec4c, e89f630a, 9530f260, 3f08697f, 90441cfc, c57a86f3, 92a74f36, e132b812, 48e41270, 7938b49e, 7df9b50b |
