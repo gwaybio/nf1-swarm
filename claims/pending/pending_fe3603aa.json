@@ -8,11 +8,53 @@
   "source_date": "2021-06-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P41221",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0035567",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3725",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "WNT5A",
+    "subject_id": "UniProtKB:P41221",
+    "predicate": "ACTIVATES",
+    "object": "JNK cascade",
+    "object_id": "GO:0007254"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +62,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "fe3603aa",
@@ -33,5 +80,6 @@
   "cell_line": "STS-26T, S462-TY",
   "construct": "shWNT5A",
   "assay": "immunoblot",
-  "notes": "Results, 'Knockdown of WNT5A promotes tumor growth in vivo', Supplemental Figure 2; shRNAs targeting exon 3 of WNT5A reduced WNT5A mRNA ~75% and protein ~40% vs shNT controls."
+  "notes": "Results, 'Knockdown of WNT5A promotes tumor growth in vivo', Supplemental Figure 2; shRNAs targeting exon 3 of WNT5A reduced WNT5A mRNA ~75% and protein ~40% vs shNT controls. | Grounded by Otto on 2026-12-25 (triple: UniProtKB:P41221 [WNT5A, Protein] ACTIVATES GO:0007254 [JNK cascade, Pathway]; supported by both shWNT5A reducing c-JUN phosphorylation and exogenous rhWNT5A inducing JNK phosphorylation). Additional entities: GO:0035567 (non-canonical Wnt signaling pathway), NCBIGene:3725 (JUN / c-JUN), MONDO:0017827 (MPNST), CVCL_8917 (STS-26T), CVCL_JK02 (S462-TY). Context: organism_id=NCBITaxon:9606; cell_line_id left null (two cell lines). Sources: SRI Name Resolver & Node Normalizer (Biolink 4.4.3 / local bmt 4.4.4), Cellosaurus REST API, EBI OLS4 (CL, UBERON, ECO, GO, MONDO), NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-25 (0 existing edges for tested WNT5A/ROR1/ROR2/PTK7/JUN/IWP-2 pairs).",
+  "organism_id": "NCBITaxon:9606"
 }
