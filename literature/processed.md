@@ -2023,3 +2023,4 @@
 | Nguyen et al. (2017) Hum Mol Genet | 28934393 | 13 | 2026-12-25 | 19c0ef7b, 0d3e4c49, be7ad1bd, 8ecd1eaa, 8d1895e3, ab00a678, 4fe65780, c7967e9a, f4f1b5f7, 7258e280, 29c814c4, 2533e7ce, 0ada464e |
 | Kobayashi et al. (2014) J Biol Chem | 25092287 | 9 | 2026-12-25 | 650a86be, 67bf0ae1, ba81d6e7, 80a3f2cc, 8a993907, 63800f7e, 4570f6a9, cd573aab, 2f39e4d3 |
 | Park BJ, Hyun SJ, Wui SH et al. (2020) — J Korean Neurosurg Soc | 32512989 | 6 | 2026-12-25 | 49702475, aa7219ed, 54eba95e, 64892d88, 20a5aeeb, c241165a |
+| Wells AE et al. (2019) Gynecol Oncol Rep | 31080864 | 3 | 2026-12-25 | 850c56b1, 76cee992, 7088897b |
