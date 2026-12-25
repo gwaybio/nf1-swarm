@@ -14,10 +14,36 @@
   "source_tier": "primary",
   "source_quote": "Representative neurofibromas (three ALA treated and one placebo treated) from five different subjects were evaluated for apoptotic cell death by TUNEL assay. Figure 5, from one typical subject, shows more apoptotic cells in the ALA-treated neurofibroma samples compared to the vehicle-treated samples. Figure 6 shows individual results for all evaluated tumors for each of five subjects. The average number of apoptotic cells per visual field among all TUNEL-evaluated tumor samples was 42.5 ± 19.9 for ALA-treated tumors and 1.1 ± 1.4 for vehicle-treated tumors (p = 0.002).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17549",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01682811",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Phase I clinical trial NCT01682811, Part 2; punch biopsies taken 48 h (day 2) after single ALA-PDT session (Materials and Methods Part 2; Student's t-test per Materials and Methods).",
+  "notes": "Phase I clinical trial NCT01682811, Part 2; punch biopsies taken 48 h (day 2) after single ALA-PDT session (Materials and Methods Part 2; Student's t-test per Materials and Methods). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null; quantitative TUNEL apoptosis pharmacodynamic result after ALA + 633 nm red light PDT; ACTIVATES domain is Protein-only in edge_constraints.yaml v2.2 so Drug -> Pathway activation is claim-only). Entities: CHEBI:17549 (Aminolevulinic acid), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma; covers cutaneous neurofibroma), GO:0006915 (apoptotic process), CLINICALTRIALS:NCT01682811. Context: organism_id=NCBITaxon:9606 (human); tissue_id left null (tumor identity in MONDO, not UBERON); assay text preserved without OBI mapping. RTX-KG2c: 0 edges for CHEBI:17549 -> MONDO:0018975 or MONDO:0016755. Sources (2026-12-25): SRI Name Resolver, SRI Node Normalizer, nf1_core_cache, RTX-KG2c PloverDB, NCBI Taxonomy, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +52,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "cutaneous neurofibroma",
   "assay": "TUNEL assay"
 }

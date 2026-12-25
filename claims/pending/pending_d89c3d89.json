@@ -14,10 +14,36 @@
   "source_tier": "primary",
   "source_quote": "Excised NF tumor specimens from two subjects whose lesions were treated with topical ALA and incubated for 3 h showed no fluorescence in the apparent tumor zones. There was a faint stain in the dermal regions that bleached quickly (not shown).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17549",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:4971",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01682811",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Phase I clinical trial NCT01682811, Part 1 (n=2 adult NF1 subjects; 3 h topical ALA without microneedling; confocal microscopy excitation 405 nm, emission 600 nm long-pass filter, Materials and Methods Part 1).",
+  "notes": "Phase I clinical trial NCT01682811, Part 1 (n=2 adult NF1 subjects; 3 h topical ALA without microneedling; confocal microscopy excitation 405 nm, emission 600 nm long-pass filter, Materials and Methods Part 1). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null; pharmacokinetic/fluorescence uptake observation without a fitting Biolink predicate). Entities: CHEBI:17549 (Aminolevulinic acid), PUBCHEM.COMPOUND:4971 (protoporphyrin IX), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma; covers cutaneous neurofibroma), CLINICALTRIALS:NCT01682811. Context: organism_id=NCBITaxon:9606 (human); tissue_id left null (tumor identity in MONDO, not UBERON); assay text preserved without OBI mapping. RTX-KG2c: 0 edges for CHEBI:17549 -> MONDO:0018975 or MONDO:0016755. Sources (2026-12-25): SRI Name Resolver, SRI Node Normalizer, nf1_core_cache, RTX-KG2c PloverDB, NCBI Taxonomy, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +52,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "cutaneous neurofibroma",
   "assay": "confocal fluorescence microscopy"
 }
