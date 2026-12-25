@@ -2130,3 +2130,4 @@
 | Mohan et al. (2013) Oncotarget | 23328114 | 16 | 2026-12-25 | pending_67ad52ef, pending_c77da314, pending_32f08f29, pending_0f764ca5, pending_97badd34, pending_0fb0a156, pending_1bfa2736, pending_8024949b, pending_e191d378, pending_b723019b, pending_48fcf75b, pending_051998ea, pending_fc192765, pending_8ea52ef1, pending_a84bf8d7, pending_8ab12c31 |
 | Solanki et al. (2015) J Pediatr Neurosci | 25878737 | 5 | 2026-12-25 | 0b5f4150, d73d8c27, a0889968, af608b4d, a28b7abc |
 | Dickson et al. (2016) Ann Oncol | 27502708 | 3 | 2026-12-25 | f615c246, 805b1492, 703752a6 |
+| Jackson et al. (2016) Mol Cancer Res | 26883073 | 25 | 2026-12-25 | 07de51d0, 6a6fcbf9, e830c995, a3325ec9, 1ede0e21, 024e3afd, 6ee4e1d3, 6ce991b6, 9d4d6470, 33e3a71b, 9070940e, 2ed1dd1e, 116e7497, cf9da91b, 4dc9405f, 2b323819, 0d19d5db, b7618c2e, ea12e44d, ca030531, 33551147, da69ef9c, 053920a9, 0cdb5efc, 82358b2d |
