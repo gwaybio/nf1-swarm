@@ -1964,3 +1964,4 @@
 | Cassiman et al. (2017) Case Rep Ophthalmol | 28512424 | 5 | 2026-12-25 | f8621f31, ad1b7276, 8c156321, 4a5407b3, 4fae22ca |
 | Lubiński et al. (2004) Hered Cancer Clin Pract | 20233463 | 7 | 2026-12-25 | 3fd4c76b, cfcfa049, 9e786172, cd4826f3, 058de0e1, dfae2c90, f909d15b |
 | Abdolrahimzadeh S et al. (2014) BMC Ophthalmol | 25424184 | 5 | 2026-12-25 | 093d3b3f, b6f86dce, 2f9f34d8, 4f33eab4, 532c8566 |
+| Ribeiro MJ, d'Almeida OC, Ramos F et al. (2014) — J Neurodev Disord | 24559228 | 11 | 2026-12-25 | 390d117b, 7a2fb00d, c4742884, 93fbe98a, eea6c8be, 18df9359, fbdba93a, e236a548, cd0dbc39, 6944e4f9, 0cb5e00a |
