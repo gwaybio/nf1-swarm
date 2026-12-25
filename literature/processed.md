@@ -2049,3 +2049,4 @@
 | Gomez et al. (2012) BMJ Case Rep | 22675153 | 4 | 2026-12-25 | aff0c27c, 5c2b95f2, 54072ffe, 8493f184 |
 | el Oakley R, Grotte GJ (1994) Thorax | 8202913 | 3 | 2026-12-25 | 82928a53, db8f2ab5, 3ba16b3e |
 | Chow et al. (1993) Thorax | 8497833 | 1 | 2026-12-25 | a8edbb6c |
+| Niwa et al. (2008) Magn Reson Med Sci | 18460849 | 2 | 2026-12-25 | e2c6055a, ee7cac84 |
