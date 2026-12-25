@@ -10,7 +10,23 @@
   "source_date": "2012-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011090",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +37,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "claim_text": "In a clinical comparison of four neurofibromatosis type 1 (NF1) patients with NF1 deletion and three with NF1 mutation, fused teeth in the mandibular anterior region were observed only in patients with NF1 deletion (2/4 vs. 0/3).",
   "claim_type": "genetic_association",
   "source_quote": "To know the possible differences in oral/dental features between NF1 deletion and NF1 mutation patients, we examined four patients with NF1 deletion and three with NF1 mutation to compare their oral manifestations. Fused teeth in the mandibular anterior region were found only in the patients with deletion (2/4).",
-  "notes": "Full text unavailable, extracted from abstract (PMC5020916 XML not permitted by publisher). Descriptive clinical comparison of 4 NF1 microdeletion vs 3 NF1 mutation patients; no statistical test reported in abstract."
+  "notes": "Full text unavailable, extracted from abstract (PMC5020916 XML not permitted by publisher). Descriptive clinical comparison of 4 NF1 microdeletion vs 3 NF1 mutation patients; no statistical test reported in abstract. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 -- comparative genotype-phenotype observation contrasting NF1 microdeletion vs NF1 intragenic mutation; deletion size/type is not specified in abstract so MONDO:0013357 [1.4Mb] was not assigned, and attributing a multi-gene microdeletion solely to NCBIGene:4763 would be imprecise). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1), HP:0011090 (Fused teeth; SRI Node Normalizer canonicalizes to MONDO:0010103, retained HP:0011090 as Phenotype). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (no exact UBERON term for mandibular anterior region; UBERON:0001684 mandible is broader); evidence_type ECO:0000180 verified. RTX-KG2 check (2026-12-25): 0 edges for MONDO:0018975 -> HP:0011090 and NCBIGene:4763 -> HP:0011090. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (HPO/MONDO/UBERON/ECO via scripts/identifier_lookups.py), RTX-KG2c PloverDB; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

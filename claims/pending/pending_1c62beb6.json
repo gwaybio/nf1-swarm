@@ -10,23 +10,50 @@
   "source_date": "2012-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000668",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Hypodontia",
+    "object_id": "HP:0000668"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +70,5 @@
   "claim_text": "Hypodontia was observed in neurofibromatosis type 1 (NF1) patients with NF1 deletion as well as in NF1 patients with NF1 mutation.",
   "claim_type": "phenotype_association",
   "source_quote": "Other features also noted in patients with both deletions and mutations were high-arched palate, hypodontia and malocclusion.",
-  "notes": "Full text unavailable, extracted from abstract (PMC5020916 XML not permitted by publisher). Cohort in abstract: \"four patients with NF1 deletion and three with NF1 mutation\"; per-group counts for hypodontia were not reported in abstract."
+  "notes": "Full text unavailable, extracted from abstract (PMC5020916 XML not permitted by publisher). Cohort in abstract: \"four patients with NF1 deletion and three with NF1 mutation\"; per-group counts for hypodontia were not reported in abstract. | Grounded by Otto (2026-12-25): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE (biolink:has_phenotype) HP:0000668 (Hypodontia; SRI Node Normalizer canonicalizes to MONDO:0005486 tooth agenesis, retained HP:0000668 as Phenotype for HAS_PHENOTYPE range); additional related_node NCBIGene:4763 (NF1, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type ECO:0000180 verified. RTX-KG2 check (2026-12-25): 0 edges for MONDO:0018975 -> HP:0000668, MONDO:0018975 -> MONDO:0005486, NCBIGene:4763 -> HP:0000668, and NCBIGene:4763 -> MONDO:0005486. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 (HPO/MONDO/ECO via scripts/identifier_lookups.py), RTX-KG2c PloverDB; specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
