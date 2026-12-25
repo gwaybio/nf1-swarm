@@ -8,17 +8,44 @@
   "source_date": "2018-01-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:24592",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0003998",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0005407",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:24592",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased thermal nociceptive threshold",
+    "object_id": "MP:0003998"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,8 +57,10 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Male rats injected with Nf1 sgRNA lentiviral particles (black arrow) show a behavioral deficit in response to the radiant heat in the Hargreaves test in comparison to uninjected rats (n = 12; (*P < 0.05 vs. pre-injection baseline, 2-way ANOVA, post hoc Student-Neuman-Kuels).",
   "organism": "male Sprague-Dawley rat",
+  "organism_id": "NCBITaxon:10116",
   "tissue": "lumbar spinal cord",
+  "tissue_id": "UBERON:0002792",
   "construct": "pL-CRISPR.EFS.tRFP lentivirus expressing Cas9 and Nf1 exon 39 gRNA (GGCAGTAACCCTTTGTCGTT)",
   "assay": "Hargreaves radiant heat paw withdrawal latency test",
-  "notes": "Results text notes hyperalgesia developed 'Over the course of 10 days' measured by decreased paw withdrawal latency. Behavioral experiments were performed by experimenters blinded to randomly assigned groups and treatments in male Sprague-Dawley rats (225 g)."
+  "notes": "Results text notes hyperalgesia developed 'Over the course of 10 days' measured by decreased paw withdrawal latency. Behavioral experiments were performed by experimenters blinded to randomly assigned groups and treatments in male Sprague-Dawley rats (225 g). | Grounded by Otto (2026-12-25): NCBIGene:24592 (rat Nf1; human ortholog NCBIGene:4763) GENE_ASSOCIATED_WITH_CONDITION MP:0003998 (decreased thermal nociceptive threshold, corresponding to thermal hyperalgesia in Hargreaves radiant heat test); also linked MP:0005407 (hyperalgesia; HPO closest synonym is HP:0012534 Dysesthesia). Context: organism_id=NCBITaxon:10116 (Rattus norvegicus), tissue_id=UBERON:0002792 (lumbar spinal cord), assay_id left null (no exact OBI term for Hargreaves test); ECO:0000179 verified. RTX-KG2c PloverDB checked 2026-12-25: 0 edges for NCBIGene:24592 -> MP:0003998 / MP:0005407 and 0 for NCBIGene:4763 -> HP:0012534 / HP:0012531. Sources: SRI Name Resolver & SRI Node Normalizer (Babel 2026jul22, Biolink v4.4.3; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), EBI OLS4 (MP, HP, UBERON, ECO, accessed 2026-12-25), NCBI Taxonomy & Gene, RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query)."
 }
