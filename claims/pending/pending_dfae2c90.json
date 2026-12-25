@@ -9,13 +9,30 @@
   "source_year": 2004,
   "source_date": "2004-09-15",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031155",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "cohort_expansion_of_PMID:11720259_same_group"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Increased Arden ratio of electrooculogram",
+    "object_id": "HP:0031155"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -23,17 +40,22 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "retinal pigment epithelium",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001782",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -45,5 +67,5 @@
   "source_quote": "In the group of patients with NF-1 we found no subnormal EOGs. Supernormal EOGs (AI>mean+2SD - more than 3.19) were detected in 58.3% (21/36) of patients, 58.2% (34/67) of eyes.",
   "evidence_strength": 3,
   "knowledge_level": "observation",
-  "notes": "Full text from PMC2840006 (Hered Cancer Clin Pract 2004;2(4):193; pub date 2004-09-15). PubMed XML erratum check clean (no ErratumIn). Threshold AI > 3.19 matches control mean + 2 SD from Table 1 (2.45 + 2*0.37 = 3.19). INTERNAL PAPER DISCREPANCY (flagged for Archie): Results prints '58.2% (34/67) of eyes', but 34/67 = 50.7% (39/67 = 58.2%); Discussion also states '58% of analyzed eyes'. Patient-level figure 21/36 = 58.3% is arithmetically consistent, so claim_text reports the patient-level figure and preserves the verbatim quote without alteration."
+  "notes": "Full text from PMC2840006 (Hered Cancer Clin Pract 2004;2(4):193; pub date 2004-09-15). PubMed XML erratum check clean (no ErratumIn). Threshold AI > 3.19 matches control mean + 2 SD from Table 1 (2.45 + 2*0.37 = 3.19). INTERNAL PAPER DISCREPANCY (flagged for Archie): Results prints '58.2% (34/67) of eyes', but 34/67 = 50.7% (39/67 = 58.2%); Discussion also states '58% of analyzed eyes'. Patient-level figure 21/36 = 58.3% is arithmetically consistent, so claim_text reports the patient-level figure and preserves the verbatim quote without alteration. Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer + EBI OLS4): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0031155 (Increased Arden ratio of electrooculogram), NCBITaxon:9606 (Homo sapiens), UBERON:0001782 (pigmented layer of retina / retinal pigment epithelium); assay_id left null (no OBI term for electro-oculography). RTX-KG2 TRAPI check (2026-12-25): 0 existing edges for MONDO:0018975–HP:0031155."
 }
