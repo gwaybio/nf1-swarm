@@ -1881,3 +1881,4 @@
 | Moutal et al. (2018) Neuroscience | 29655575 | 12 | 2026-12-25 | aff1d9cf, 2dbf8963, 949d9e98, f051eab0, 3a294bd1, b600e97b, 6ceb0949, 9040c390, f2ea6bdc, 66d0a5a1, bacc6df3, 3a8835a4 |
 | Moutal et al. (2018) | 28837387 | 5 | 2026-12-25 | 43d0ef77, ad8fc496, 6e1b1d92, f7a9e0e9, 6d948511 |
 | Delvecchio et al. (2017) — World J Clin Cases | 29291199 | 2 | 2026-12-25 | 47459c37, 65d5ee6a |
+| Zhu L, Shi L, Wang B et al. (2016) — J Dermatol | 27374410 | 4 | 2026-12-25 | 88bb852f, 42cb8490, efbce448, 381cedc2 |
