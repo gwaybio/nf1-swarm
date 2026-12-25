@@ -1844,3 +1844,4 @@
 | Tsutsumi et al. (2002) | 12206487 | 4 | 2026-12-25 | pending_8107b16f, pending_2ba2cb97, pending_b1fce0ad, pending_532d1646 |
 | Tajima S, Koda K (2015) — Int J Clin Exp Pathol | 26191206 | 3 | 2026-12-25 | 23d23ffe, 1f401d3d, 5f596f39 |
 | Suzuki et al. (2014) Oncol Lett | 24932270 | 3 | 2026-12-25 | pending_8135d301, pending_ca658d16, pending_15ffb7df |
+| Martin et al. (2019) Neurooncol Pract | 31386019 | 9 | 2026-12-25 | a0ef74ca, 1fba12ae, 58dc1528, a43bba60, d9f25bc3, 21580852, c07f0b45, 47666a78, 0c783779 |
