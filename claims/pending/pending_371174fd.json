@@ -8,7 +8,33 @@
   "source_date": "2020-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_6027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_6069",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_4633",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +45,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type_id": null,
@@ -31,7 +62,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": "NF1 siRNAs (NF1.6, NF1.11)",
-  "assay_id": null,
+  "assay_id": "OBI:0003820",
   "variant": null,
   "pending_id": "371174fd",
   "claim_text": "siRNA-mediated NF1 silencing (NF1.6 and NF1.11) increases cell migration in human melanoma cell lines SK-mel-23 and SK-mel-103 (up to 2.5-fold at 6 h) and Mel501 (up to 6-fold at 6 h) compared to scramble siRNA controls.",
@@ -43,5 +74,5 @@
   "cell_type": "melanoma cell",
   "assay": "scratch-like migration assay",
   "source_quote": "NF1 silencing led to an increased cell migration with both siRNAs compared with the scramble siRNA condition (SCR) in all three cell lines mostly at 6 h time point (Fig. 2C). At 6 h, the migration rate of SK-mel-23 and SK-mel-103 increased up to 2,5 folds and that of Mel501 increased up to 6 folds.",
-  "notes": "Scratch-like migration assay over 24 h in SK-mel-23, SK-mel-103, and Mel501 with 1 mM hydroxyurea (Fig. 2C); effect most pronounced at 6 h, less pronounced at 12 h, and weak (SK-mel-23) or not observed (SK-mel-103, Mel501) at 24 h; >=3 independent experiments."
+  "notes": "Scratch-like migration assay over 24 h in SK-mel-23, SK-mel-103, and Mel501 with 1 mM hydroxyurea (Fig. 2C); effect most pronounced at 6 h, less pronounced at 12 h, and weak (SK-mel-23) or not observed (SK-mel-103, Mel501) at 24 h; >=3 independent experiments. Grounding (Otto, 2026-12-25): SRI Name Resolver/Node Normalizer (NCBIGene:4763 NF1; MONDO:0005105 melanoma), Cellosaurus/EBI OLS4 & identifier_lookups.py (CVCL_6027 SK-MEL-23; CVCL_6069 SK-MEL-103; CVCL_4633 501-mel; NCBITaxon:9606 Homo sapiens; OBI:0003820 cell migration assay; ECO:0000178; cell_type_id left null as tumor identity belongs in MONDO). Claim-only (semantic_triple: null) per DESIGN.md A7 (in vitro cell migration phenotype after siRNA knockdown; no matching Biolink predicate in edge_constraints.yaml v2.2). RTX-KG2 edge check (NCBIGene:4763|MONDO:0005105): 0 matches."
 }

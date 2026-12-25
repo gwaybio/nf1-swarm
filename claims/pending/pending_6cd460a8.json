@@ -8,7 +8,18 @@
   "source_date": "2020-09-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,19 +30,24 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000541",
   "tissue": null,
   "tissue_id": null,
   "genotype": "NF1+/-",
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0003820",
   "variant": null,
   "pending_id": "6cd460a8",
   "claim_text": "Heterozygous NF1+/- germline mutations causing >50% reduction in NF1 protein level do not affect the migration capacity of human iPSC-derived melanoblasts compared to healthy donor NF1+/+ wild-type melanoblasts.",
@@ -43,5 +59,5 @@
   "cell_type": "melanoblast",
   "assay": "scratch-like migration assay",
   "source_quote": "Although these NF1 mutations led to >50% reduction of NF1 protein level in melanoblasts, they did not affect the migration capacity of these cells when compared to control NF1+/+ melanoblasts (WT MB), which were generated from healthy donors' fibroblasts (Fig. 1A).",
-  "notes": "hiPSC-derived melanoblasts reprogrammed from skin fibroblasts of two NF1 patients vs healthy donors; scratch-like migration assay at 6 h, 9 h, and 12 h in presence of RAC1 activator CN04 (Fig. 1A); >=3 independent experiments, unpaired Student's t-test."
+  "notes": "hiPSC-derived melanoblasts reprogrammed from skin fibroblasts of two NF1 patients vs healthy donors; scratch-like migration assay at 6 h, 9 h, and 12 h in presence of RAC1 activator CN04 (Fig. 1A); >=3 independent experiments, unpaired Student's t-test. Grounding (Otto, 2026-12-25): SRI Name Resolver/Node Normalizer (NCBIGene:4763 NF1; UniProtKB:P21359 neurofibromin), EBI OLS4 & identifier_lookups.py (NCBITaxon:9606 Homo sapiens; CL:0000541 melanoblast; OBI:0003820 cell migration assay; ECO:0000178 in vivo assay evidence; genotype_id left null for human NF1+/- germline context). Claim-only (semantic_triple: null) per DESIGN.md A7 (null finding on in vitro melanoblast migration capacity; no matching Biolink predicate in edge_constraints.yaml v2.2)."
 }
