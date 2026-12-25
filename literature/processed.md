@@ -1852,3 +1852,4 @@
 | Yotsuya et al. (2020) Spine Surg Relat Res | 33195864 | 4 | 2026-12-25 | 91ddbe03, 66870d02, 5a0d7694, a5f29d70 |
 | Kawano et al. (2023) JA Clin Rep | 37165249 | 3 | 2026-12-25 | pending_165a273e, pending_214789f4, pending_c5905efd |
 | Imura Y et al. (2021) Sarcoma — Clinical Outcomes and Prognostic Factors for Patients with MPNST | 34867073 | 12 | 2026-12-25 | ca69115f, ccaed3ea, 6f138201, 427eab82, f160ee0f, 3a8ae305, 8d8a445d, f7f73e5b, f37cd652, da9cb7ab, 6a506b1f, 1fbcef18 |
+| Hajiabadi MM, Campos B, Sedlaczek O et al. (2020) Langenbecks Arch Surg — interdisciplinary nerve-sparing resection of retroperitoneal PNST/MPNST (12 schwannomas, 3 neurofibromas, 1 ganglioneuroma, 2 MPNSTs; no NF1 diagnosis, genetic testing, or NF1 biology reported; out of scope, 0 NF1 claims) | 31925504 | 0 | 2026-12-25 | 0 claims |
