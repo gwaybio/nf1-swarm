@@ -2093,3 +2093,4 @@
 | Gill et al. (2019) BMJ Case Rep | 31331926 | 3 | 2026-12-25 | fadc7279, 22322d7d, 00590a93 |
 | Wong CL, Fok CK, Tam VH (2018) | 29623209 | 4 | 2026-12-25 | 72415369, 756c2392, 42c735ad, 252d6acd |
 | Xiong M, Gilchrest BA, Obayan OK (2015) — JAAD Case Rep | 27075131 | 1 | 2026-12-25 | pending_ef8eb4ef |
+| Morgan et al. (2007) — Leuk Res | 17222906 | 7 | 2026-12-25 | eb8a7225, 62493834, 2929d76d, cbf4338e, 34f1776c, 4574714a, 82f76efa |
