@@ -1878,3 +1878,4 @@
 | Sheikh et al. (2017) Oncotarget | 29212209 | 17 | 2026-12-25 | 468448b6, 842d9706, 74a76c2c, 3f0d29ed, 531f48d7, f2d04ebb, ff4232d6, d52db527, e569c644, 47c92953, ea40d0bf, fce613d9, 64b97892, f19d97f7, 69449b02, 12f49967, 6ae3464c |
 | Sanchez-Macedo et al. (2013) Cell Death Differ | 23412344 | 8 | 2026-12-25 | 66ca804a, a71499d2, caf4c332, 7574f0bb, 3e35f68a, 33c0b987, f7b417c7, 6590c92b |
 | Degenaar et al. (2019) | 31193623 | 3 | 2026-12-25 | 3de0c4dd, 62075cde, 80514b14 |
+| Moutal et al. (2018) Neuroscience | 29655575 | 12 | 2026-12-25 | aff1d9cf, 2dbf8963, 949d9e98, f051eab0, 3a294bd1, b600e97b, 6ceb0949, 9040c390, f2ea6bdc, 66d0a5a1, bacc6df3, 3a8835a4 |
