@@ -13,17 +13,35 @@
   "source_tier": "primary",
   "source_quote": "A patient was seen who had biopsy-proved neurofibromatosis and renovascular hypertension and retroperitoneal bleeding.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100817",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Renovascular hypertension",
+    "object_id": "HP:0100817",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "notes": "Full text unavailable, extracted from abstract. Single-patient case report (PMCID: PMC1130299; publisher restricts XML full-text download). Abstract also reports: 'Renal vein renin levels were elevated particularly in the right renal vein, supporting the diagnosis of renovascular hypertension.'",
+  "notes": "Full text unavailable, extracted from abstract. Single-patient case report (PMCID: PMC1130299; publisher restricts XML full-text download). Abstract also reports: 'Renal vein renin levels were elevated particularly in the right renal vein, supporting the diagnosis of renovascular hypertension.' | Grounded by Otto on 2026-12-25: MONDO:0018975 (neurofibromatosis type 1 / von Recklinghausen's disease) HAS_PHENOTYPE HP:0100817 (Renovascular hypertension; MONDO disease equivalent: MONDO:0006947). Context: organism_id=NCBITaxon:9606 (human), assay_id=OBI:0002650 (biopsy). Evidence type: ECO:0000180 (clinical study evidence). RTX-KG2 checked 2026-12-25: 0 existing edges for MONDO:0018975 -> HP:0100817 or MONDO:0018975 -> MONDO:0006947. Sources: SRI Name Resolver & Node Normalizer (checked 2026-12-25), EBI OLS4 HPO/MONDO/OBI/ECO (checked 2026-12-25), NF1 core cache, RTX-KG2c.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,13 +52,18 @@
   "genotype_id": null,
   "construct": null,
   "assay": "biopsy",
-  "assay_id": null,
+  "assay_id": "OBI:0002650",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
