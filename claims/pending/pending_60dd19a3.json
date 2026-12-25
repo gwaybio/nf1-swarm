@@ -8,11 +8,48 @@
   "source_date": "2015-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8216",
+      "name": "LZTR1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "name": "schwannomatosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6598",
+      "name": "SMARCB1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "name": "NF2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100008",
+      "name": "Schwannoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "LZTR1",
+    "subject_id": "NCBIGene:8216",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "schwannomatosis",
+    "object_id": "MONDO:0008075"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "60dd19a3",
@@ -29,8 +71,10 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "high-resolution melting analysis (HRMA) and Sanger sequencing",
   "source_quote": "If we focus on the 14 sporadic patients with a confirmed diagnosis of tumors, we found variants in 10 of them (71%), a result comparable to that of the previous report.10",
-  "notes": "Full text PMC4463507 (Discussion, para 1). Molecular tumor diagnosis (distinct somatic NF2 mutations in multiple schwannomas) was performed in 15 patients (1 familial, 14 sporadic). Explicitly compares to and replicates the ~73% sporadic molecularly confirmed detection rate reported by Piotrowski et al. 2014 (PMID:24362817; C22580)."
+  "notes": "Full text PMC4463507 (Discussion, para 1). Molecular tumor diagnosis (distinct somatic NF2 mutations in multiple schwannomas) was performed in 15 patients (1 familial, 14 sporadic). Explicitly compares to and replicates the ~73% sporadic molecularly confirmed detection rate reported by Piotrowski et al. 2014 (PMID:24362817; C22580). | Grounded by Otto on 2026-12-25. Triple: NCBIGene:8216 (LZTR1) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0008075 (schwannomatosis). Related nodes: NCBIGene:8216 (LZTR1), MONDO:0008075 (schwannomatosis), NCBIGene:6598 (SMARCB1), NCBIGene:4771 (NF2), HP:0100008 (Schwannoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct edges for NCBIGene:8216 -> MONDO:0008075 or HP:0100008. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-25), identifier_lookups.py (ECO), RTX-KG2c PloverDB (2026-12-25)."
 }

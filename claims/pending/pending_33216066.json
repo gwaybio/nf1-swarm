@@ -8,7 +8,20 @@
   "source_date": "2015-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8216",
+      "name": "LZTR1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "name": "schwannomatosis",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +33,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "33216066",
@@ -29,12 +47,14 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "exome sequencing and Sanger sequencing",
   "variant": {
     "text": "c.1602delA",
     "reference_sequence": "NM_006767.3"
   },
   "source_quote": "The fourth variant, a frameshift alteration in exon 14, c.1602delA, was confirmed in a patient from family 307 and his unaffected father, but not in his affected brother (Figure 1).",
-  "notes": "Full text PMC4463507 (Results, para 1; Table 1 lists p.(Lys534Asnfs*22), II:1 wild type, II:2 c.1602delA, I:1 unaffected father c.1602delA). Six chromosome 22 microsatellites (D22S420, D22S1174, D22S1154, D22S1163, D22S277, D22S1170) excluded non-paternity and showed the two affected siblings inherited the two different paternal chromosomes 22, with the paternal chromosome retained in both brothers' tumors; mutated LZTR1 allele was retained in two tumors of II:2."
+  "notes": "Full text PMC4463507 (Results, para 1; Table 1 lists p.(Lys534Asnfs*22), II:1 wild type, II:2 c.1602delA, I:1 unaffected father c.1602delA). Six chromosome 22 microsatellites (D22S420, D22S1174, D22S1154, D22S1163, D22S277, D22S1170) excluded non-paternity and showed the two affected siblings inherited the two different paternal chromosomes 22, with the paternal chromosome retained in both brothers' tumors; mutated LZTR1 allele was retained in two tumors of II:2. | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null — intrafamilial non-segregation of LZTR1 c.1602delA in family 307 has no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Related nodes: NCBIGene:8216 (LZTR1), MONDO:0008075 (schwannomatosis). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), evidence_type=ECO:0000180 (clinical study evidence). Variant normalization: variant_normalizer.py checked 2026-12-25 and returned CANNOT NORMALIZE (NM_006767.3:c.1602delA is in LZTR1, not NF1); Dirk's variant text and reference_sequence preserved unchanged. RTX-KG2c check: 0 direct edges for NCBIGene:8216 -> MONDO:0008075. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-25), identifier_lookups.py (ECO), RTX-KG2c PloverDB (2026-12-25)."
 }
