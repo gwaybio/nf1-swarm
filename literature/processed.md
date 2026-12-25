@@ -1899,3 +1899,4 @@
 | Quirk B, Olasz E, Kumar S et al. (2021) — Photobiomodul Photomed Laser Surg | 33470897 | 7 | 2026-12-25 | d89c3d89, 4f36381f, e58ec273, 224261d6, 6d0aa2ec, 7cb4bd8e, b8a8ece2 |
 | Chiang et al. (2012) Dermatol Ther (Heidelb) | 23205330 | 4 | 2026-12-25 | c748f98c, 3ec9af23, 31d82641, 58e4d35a |
 | Mrowczynski et al. (2018) | 29946502 | 5 | 2026-12-25 | pending_fc747eaa, pending_99aa5ffc, pending_e7ee2174, pending_11be95fb, pending_f5df96c1 |
+| Kim et al. (2013) | 23362481 | 5 | 2026-12-25 | f310ba0c, 85b13530, e7802cdf, 6f82508c, 842dbdc7 |
