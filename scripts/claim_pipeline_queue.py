@@ -692,6 +692,18 @@ def queue_cited_pmids(
             )
             url = res.stdout.strip().splitlines()[-1]
             created.append({"pmid": pmid, "access": access_tag, "title": issue_title, "url": url})
+            if issues is not None:
+                m_num = re.search(r"/(\d+)\s*$", url)
+                issues.append(
+                    {
+                        "number": int(m_num.group(1)) if m_num else 0,
+                        "title": issue_title,
+                        "state": "OPEN",
+                        "labels": [{"name": "paper"}, {"name": "dirk"}, {"name": "pending"}],
+                        "body": body,
+                        "url": url,
+                    }
+                )
         finally:
             Path(tf_path).unlink(missing_ok=True)
         if sleep_seconds > 0:
@@ -1177,6 +1189,10 @@ def main(argv: list[str] | None = None) -> int:
             issues=issues,
             fetch=not ns.no_fetch,
         )
+        if ns.issues_json and not ns.dry_run and result.get("created"):
+            tmp_cache = ns.issues_json.with_suffix(ns.issues_json.suffix + ".tmp")
+            tmp_cache.write_text(json.dumps(issues), encoding="utf-8")
+            tmp_cache.replace(ns.issues_json)
         print(json.dumps(result, indent=2))
         return 0
 

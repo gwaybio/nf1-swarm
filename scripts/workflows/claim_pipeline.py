@@ -463,6 +463,27 @@ log(
     f"models={STAGE_MODELS}, stop_after=rey (no Kim/graph)"
 )
 
+_ISSUES_CACHE_PATH: Path | None = None
+try:
+    _cache_res = subprocess.run(
+        [
+            "gh", "issue", "list",
+            "--state", "all",
+            "--limit", "10000",
+            "--json", "number,title,state,labels,body,url",
+        ],
+        cwd=REPO,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    _cache_file = Path(tempfile.gettempdir()) / f"nf1_issues_cache_{RUN_ID}.json"
+    _cache_file.write_text(_cache_res.stdout, encoding="utf-8")
+    _ISSUES_CACHE_PATH = _cache_file
+    log(f"Cached {len(json.loads(_cache_res.stdout))} GitHub issues to {_ISSUES_CACHE_PATH}")
+except Exception as exc:
+    log(f"WARNING: Could not pre-cache GitHub issues ({exc}); falling back to live gh calls.")
+
 attempted_issues: set[int] = set()
 pending_queue: list[dict] = []
 all_results: list[dict] = []
@@ -483,6 +504,8 @@ def refill_queue() -> None:
         list_args.append("--primary-only")
     if EXPLICIT_ISSUES:
         list_args.extend(["--issues", *[str(i) for i in EXPLICIT_ISSUES]])
+    if _ISSUES_CACHE_PATH is not None and _ISSUES_CACHE_PATH.is_file():
+        list_args.extend(["--issues-json", str(_ISSUES_CACHE_PATH)])
 
     raw = None
     for attempt in range(2):
@@ -528,6 +551,8 @@ def maybe_auto_queue(r: dict) -> None:
     ]
     if QUEUE_OA_ONLY:
         q_args.append("--oa-only")
+    if _ISSUES_CACHE_PATH is not None and _ISSUES_CACHE_PATH.is_file():
+        q_args.extend(["--issues-json", str(_ISSUES_CACHE_PATH)])
     try:
         q_res = run_queue_cli(*q_args)
         created = q_res.get("created", [])
@@ -568,11 +593,12 @@ else:
                 return None, dispatched_count
             if not pending_queue:
                 await asyncio.to_thread(refill_queue)
-            if not pending_queue:
+            while not pending_queue:
                 in_flight_aq = [t for t in _auto_queue_tasks if not t.done()]
-                if in_flight_aq:
-                    await asyncio.gather(*in_flight_aq, return_exceptions=True)
-                    await asyncio.to_thread(refill_queue)
+                if not in_flight_aq:
+                    break
+                await asyncio.wait(in_flight_aq, return_when=asyncio.FIRST_COMPLETED)
+                await asyncio.to_thread(refill_queue)
             if not pending_queue:
                 return None, dispatched_count
             item = pending_queue.pop(0)
@@ -607,6 +633,8 @@ else:
         await asyncio.gather(*_auto_queue_tasks, return_exceptions=True)
 
 phase("Summary")
+if _ISSUES_CACHE_PATH is not None:
+    _ISSUES_CACHE_PATH.unlink(missing_ok=True)
 subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
 end_sha = git_rev_parse("origin/main")
 finished_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

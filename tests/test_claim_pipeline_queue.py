@@ -580,3 +580,62 @@ def test_rescue_paywalled_dry_run_promotes_verified_pdf_without_mutating_github(
     assert rescued["new_title"] == "[DIRK] Read: MDPI Gold OA — PMID:81000005 — OA"
     assert rescued["unpaywall_pdf_url"] == "https://www.mdpi.com/2072-6694/16/1/5/pdf"
     assert rescued["applied"] is False
+
+
+def test_queue_cited_updates_issues_list_in_place_for_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    root = _make_fake_repo(tmp_path)
+    issues: list[dict] = []
+
+    def fake_verify(pmid: str) -> dict:
+        return {
+            "pmid": pmid,
+            "pmcid": "PMC9999999",
+            "title": "Cached OA Test Paper",
+            "authors": ["Smith A"],
+            "journal": "Nature",
+            "year": "2024",
+            "doi": "10.1000/test",
+            "pub_types": ["Journal Article"],
+        }
+
+    orig_run = cpq.subprocess.run
+
+    class _FakeRes:
+        returncode = 0
+        stdout = "https://github.com/gwaybio/nf1-swarm/issues/9999\n"
+
+    def fake_run(cmd, *a, **kw):
+        if cmd and cmd[0] == "gh":
+            return _FakeRes()
+        return orig_run(cmd, *a, **kw)
+
+    monkeypatch.setattr(cpq.subprocess, "run", fake_run)
+
+    res1 = cpq.queue_cited_pmids(
+        ["99887766"],
+        repo_root=root,
+        source_issue=1,
+        issues=issues,
+        verifier=fake_verify,
+        unpaywall_resolver=lambda doi: None,
+        sleep_seconds=0,
+        fetch=False,
+    )
+    assert len(res1["created"]) == 1
+    assert len(issues) == 1
+    assert issues[0]["number"] == 9999
+    assert issues[0]["state"] == "OPEN"
+
+    # Second call with the same in-memory issues list deduplicates without creating a second issue.
+    res2 = cpq.queue_cited_pmids(
+        ["99887766"],
+        repo_root=root,
+        source_issue=2,
+        issues=issues,
+        verifier=fake_verify,
+        unpaywall_resolver=lambda doi: None,
+        sleep_seconds=0,
+        fetch=False,
+    )
+    assert res2["created"] == []
+    assert len(res2["duplicates"]) == 1
