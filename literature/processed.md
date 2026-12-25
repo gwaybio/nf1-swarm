@@ -1828,3 +1828,4 @@
 | Evans et al. (2006) J Med Genet | 16155191 | 8 | 2026-12-25 | 883379fc, 369dc3e4, 3273dad1, d3c4a6e4, 50b9c392, 76dbbf61, bef4e9f5, bed231b3 |
 | Martin E, Slooff WM, van Houdt WJ et al. (2020) Sarcoma — international surgeon opinion survey on MPNST oncological treatment considerations (no NF1 patients or biology/clinical outcomes; out of scope, 0 NF1 claims) | 32189989 | 0 | 2026-12-25 | 0 claims |
 | Sellmer et al. 2018 (Orphanet J Rare Dis) | 29685181 | 12 | 2026-12-25 | 045c51c5, c89d9bf2, 93747b7d, f8cacbfc, c2a183e7, 4f3a31eb, cfd2a601, 7a769a13, 6bf7c10e, 154f92f9, 11c3e0ff, 74cfd021 |
+| Nishida et al. (2021) Sci Rep | 34099792 | 5 | 2026-12-25 | 8ef715d4, 46c56e75, b5b7a550, 4b916d18, aac19668 |
