@@ -16,19 +16,48 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "right subclavian artery",
-  "semantic_triple": null,
+  "tissue_id": "UBERON:0001534",
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Hemothorax",
+    "object_id": "HP:0012151"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012151",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025019",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single case report of a 59-year-old woman with von Recklinghausen's disease (NF1; multiple neurofibromas with cafe au lait spots, no family history of VRD, history of smoking-related pulmonary emphysema; Case section). Enhanced chest CT showed massive right hemothorax with no evidence of thoracic tumors or an obvious bleeding point (Case section, Fig. 2); video-assisted thoracic surgery 12 h after admission revealed continuous bleeding from a fragile, tortuous, and dilated branch of the right subclavian artery (Case section, Fig. 3) with approximately 1600 ml total blood loss. Definitive pathological and radiological findings could not be obtained (Discussion).",
+  "notes": "Single case report of a 59-year-old woman with von Recklinghausen's disease (NF1; multiple neurofibromas with cafe au lait spots, no family history of VRD, history of smoking-related pulmonary emphysema; Case section). Enhanced chest CT showed massive right hemothorax with no evidence of thoracic tumors or an obvious bleeding point (Case section, Fig. 2); video-assisted thoracic surgery 12 h after admission revealed continuous bleeding from a fragile, tortuous, and dilated branch of the right subclavian artery (Case section, Fig. 3) with approximately 1600 ml total blood loss. Definitive pathological and radiological findings could not be obtained (Discussion). Grounding (Otto, 2026-12-25, SRI Name Resolver + Node Normalizer via batch_ground_lookup.py, edge_constraints.yaml v2.2): MONDO:0018975 (neurofibromatosis type 1), HP:0012151 (Hemothorax), HP:0025019 (Arterial rupture), NCBITaxon:9606 (Homo sapiens), UBERON:0001534 (right subclavian artery); ECO:0000180 verified. RTX-KG2 check: 0 existing edges for MONDO:0018975|HP:0012151, MONDO:0018975|HP:0025019, and HP:0025019|HP:0012151.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
