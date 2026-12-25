@@ -1820,3 +1820,4 @@
 | Garg et al. (2022) Sci Rep | 36316421 | 13 | 2026-12-25 | d23701c6, 26a451a0, 0ea15d0f, 93ef03f6, 7e13a62b, 85b0572c, 6255c5b3, 57287afd, e2e427ad, da178d66, 0154d133, 46481797, 291a825d |
 | Buono FD, Lalloo C, Larkin K et al. (2022) Contemp Clin Trials Commun — pilot RCT study protocol for iCanCope-NF mobile pain self-management app in adults with NF1 (no results reported; 0 primary claims) | 35036627 | 0 | 2026-12-25 | 0 claims |
 | Jung NH, Egert-Schwender S, Schossow B et al. (2023) Trials — SynCoRAS phase IIa trial protocol (0 primary, 7 secondary) | 37280688 | 7 | 2026-12-25 | b2c9695f, 3305a5e3, 286a288e, 8a867fd6, 9cc03273, cc624961, f8cd4fc1 |
+| Lukkes et al. (2020) J Neurodev Disord | 31941438 | 11 | 2026-12-25 | 495585cd, 9819eb84, 087fd9af, d826c019, 6aa4850e, 207330a5, 06df3131, 289d65f3, e0b34d6a, ca12a9e0, c513be0c |
