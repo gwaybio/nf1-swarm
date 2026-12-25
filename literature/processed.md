@@ -2181,3 +2181,4 @@
 | Itani S, Kunisada T, Morimoto Y et al. (2012) — J Cancer Res Clin Oncol | 22526161 | 4 | 2026-12-25 | f003320e, 8f091e0f, f194b6c8, 5ab4fc58 |
 | Lee et al. (2005) BMC Cancer | 16042772 | 3 | 2026-12-25 | 35097dd3, f428613a, b72b5a87 |
 | Kramer et al. (2007) | 17659681 | 5 | 2026-12-25 | pending_408f3a4e, pending_81b17617, pending_ca458d87, pending_bc9adcfb, pending_486bea20 |
+| Largaespada et al. (1995) J Virol | 7609078 | 2 | 2026-12-25 | pending_c0a614ac, pending_bf0b1e7b |
