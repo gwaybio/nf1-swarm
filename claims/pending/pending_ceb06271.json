@@ -7,11 +7,30 @@
   "source_year": 1995,
   "source_date": "1995-05-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0024331",
+      "label": "Disease",
+      "name": "colorectal carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "colorectal carcinoma",
+    "object_id": "MONDO:0024331"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,11 +38,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +58,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "Southern blot RFLP loss of heterozygosity analysis with probe AE25 (PstI, TaqI, BglII) scored visually by three observers",
-  "assay_id": null,
+  "assay_id": "OBI:0000892",
   "variant": null,
   "pending_id": "ceb06271",
   "claim_text": "Loss of heterozygosity at the NF1 locus (17q11.2, probe AE25) occurs in 57% (21/37) of informative human colorectal carcinomas.",
@@ -43,5 +67,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Locus D17S34 D17S5 D17S58 U I NFI NME1 D17S40 D17S21 D17S4 Probe pl\"D6 pYNZ22 pEW301 AE25 nm23 LOH (%) 57 75 68 53 57 57 pEW101 64 pc63 41 pTHH59 38 NU/NI (31i54) (24/32) (43/63) (18/34) (21/37) (25/4) (14/22) (11/27) (16/42) Figwe 3 Allelic loss at loci on chromosome 17 in a series of 72 colorectal carcinomas. NL/NI, number of tumIours with allelic loss/number of tumours informative at that locus.",
-  "notes": "Extracted from Figure 3 (unselected series of 72 resected colorectal carcinomas from Royal Brisbane Hospital; 37 informative at NF1, 21 with allelic loss = 57%). Materials and methods (DNA extraction and hybridisation) specifies: \"AE25 (PstI, TaqI, BglIl) for Nf1 (Andersen et al., 1991)\". Visual consensus scoring by three observers was validated against Solomon et al. (1987) laser densitometry on 69 neoplasms at DCC. OCR artifacts in Figure 3 text: \"NFI\" = NF1, \"NU/NI\" = NL/NI, \"Figwe 3\" = Figure 3, \"(25/4)\" = (25/44) for NME1. In 11/72 carcinomas with partial 17q deletions excluding TP53, the smallest region of overlap (SRO) was centred distally at D17S40 (17q22-23); Figure 4 OCR was garbled so per-case NF1 retention counts were not extracted."
+  "notes": "Extracted from Figure 3 (unselected series of 72 resected colorectal carcinomas from Royal Brisbane Hospital; 37 informative at NF1, 21 with allelic loss = 57%). Materials and methods (DNA extraction and hybridisation) specifies: \"AE25 (PstI, TaqI, BglIl) for Nf1 (Andersen et al., 1991)\". Visual consensus scoring by three observers was validated against Solomon et al. (1987) laser densitometry on 69 neoplasms at DCC. OCR artifacts in Figure 3 text: \"NFI\" = NF1, \"NU/NI\" = NL/NI, \"Figwe 3\" = Figure 3, \"(25/4)\" = (25/44) for NME1. In 11/72 carcinomas with partial 17q deletions excluding TP53, the smallest region of overlap (SRO) was centred distally at D17S40 (17q22-23); Figure 4 OCR was garbled so per-case NF1 retention counts were not extracted. Grounding (2026-12-25, Otto): NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer); colorectal carcinoma -> MONDO:0024331 (SRI Name Resolver + Node Normalizer); organism -> NCBITaxon:9606 (Homo sapiens); assay -> OBI:0000892 (Southern blot assay, EBI OLS4); tissue_id left null (tumor identity grounded to MONDO, not UBERON). RTX-KG2 check (NCBIGene:4763 | MONDO:0024331): 0 existing edges."
 }
