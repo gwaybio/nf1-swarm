@@ -1883,3 +1883,4 @@
 | Delvecchio et al. (2017) — World J Clin Cases | 29291199 | 2 | 2026-12-25 | 47459c37, 65d5ee6a |
 | Zhu L, Shi L, Wang B et al. (2016) — J Dermatol | 27374410 | 4 | 2026-12-25 | 88bb852f, 42cb8490, efbce448, 381cedc2 |
 | Moerbeek PR, van Buijtenen JM, van den Heuvel B et al. (2015) — Case Rep Med | 25688270 | 2 | 2026-12-25 | pending_87de822b, pending_623188f8 |
+| Larrieu AJ, Hashimoto SA, Allen P (1982) — Thorax | 6805089 | 2 | 2026-12-25 | 98ef7ea1, 51005f67 |
