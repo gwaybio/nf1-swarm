@@ -1961,3 +1961,4 @@
 | Miguel et al. (2015) — Neuropsychiatr Dis Treat | 25848279 | 5 | 2026-12-25 | de8bbd31, fb907c3e, ea2e2ffb, a9f94d84, 66050434 |
 | Bulgheroni et al. (2019) | 30733835 | 10 | 2026-12-25 | 9e246618, 0f59f8e7, 2212d651, d40e8946, 3151d97d, 3a39cd31, 9bf4775f, f9e33e54, 2336e8b8, 281a4bd5 |
 | Venkatesh R, Jain K, Pereira A et al. (2019) | 31755475 | 4 | 2026-12-25 | a595fd9d, 3320156c, 8dfc2c76, 103e1d29 |
+| Cassiman et al. (2017) Case Rep Ophthalmol | 28512424 | 5 | 2026-12-25 | f8621f31, ad1b7276, 8c156321, 4a5407b3, 4fae22ca |
