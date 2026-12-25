@@ -2011,3 +2011,4 @@
 | Antle et al. (1990) Br J Ophthalmol | 2117971 | 3 | 2026-12-25 | 01cdb01a, fc814b68, 92d19400 |
 | Dhingra KK, Mandal S, Roy S, Khurana N (2007) World J Surg Oncol — sporadic non-NF1 breast MPNST case report (extensive examination ruled out NF1: no subcutaneous swellings, café au lait spots, or Lisch nodules; no prior neurofibroma or NF1 genetic testing; out of scope, 0 NF1 claims) | 18154670 | 0 | 2026-12-25 | 0 claims |
 | Cervi et al. (2020) Orphanet J Rare Dis | 32894194 | 7 | 2026-12-25 | 6084f5b1, bfb5e014, 3e04ed15, f2a03029, bdc2acb0, 79a407ad, a1e45e1c |
+| Perez M, Muñoz-Galván S, Jiménez-García MP et al. (2015) | 26528855 | 5 | 2026-12-25 | 55ba230e, 78712fbd, f8109dd6, a9fc4a47, de6c50b0 |
