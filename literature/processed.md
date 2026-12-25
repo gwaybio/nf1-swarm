@@ -1836,3 +1836,4 @@
 | Ozcinar B et al. (2013) Int J Surg Case Rep | 23287063 | 5 | 2026-12-25 | 9b3da962, ba4e2157, 9e0c5bc0, 83c80478, 5c460389 |
 | Maharjan et al. (2017) Medicine (Baltimore) | 28723766 | 4 | 2026-12-25 | 05717315, 3da04445, a73b2c80, 360ae0d5 |
 | Sekiyama et al. (2017) J Dermatol | 28734012 | 3 | 2026-12-25 | 59c325a6, 57d5aa51, e881f130 |
+| Tovo Filho et al. (2020) — JAAD Case Rep | 32382647 | 3 | 2026-12-25 | 59640b60, c1cbf430, 079d65df |
