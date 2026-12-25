@@ -2121,3 +2121,4 @@
 | Conforti et al. (2014) Neuropsychiatr Dis Treat | 24476631 | 3 | 2026-12-25 | 2263e003, f9e23d32, ce23766f |
 | Degbelo FDA et al. (2019) — Am J Case Rep | 31076564 | 5 | 2026-12-25 | 4fa839bb, 2a7aaeea, 76b21c63, f8809e45, 41fefaa2 |
 | Thomas et al. (1978) Br J Ophthalmol | 101230 | 1 | 2026-12-25 | 84178d6d |
+| Laohacharoensombat et al. (2010) Indian J Orthop | 20165684 | 5 | 2026-12-25 | 0ff54176, 41a0ca67, 94f6081f, b5d63f6c, 3f855711 |
