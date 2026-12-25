@@ -2193,3 +2193,4 @@
 | Koster et al. (2021) — Pathogenic NF1 RNA splicing resolved by targeted RNAseq | 34782607 | 12 | 2026-12-25 | 8f0b2e30, 18d223ac, 2dbc2fd6, 8af69976, 2d7b393a, db40cfce, a8f41a42, 1d333ffb, b5c3fee7, ca34d5d6, d8ffd3b6, b1d86bab |
 | Stewart DR, Pemov A, Van Loo P et al. (2012) | 22250039 | 6 | 2026-12-25 | 37125097, f983f0c3, bab46fd6, a33bb523, 354c85c4, 65f5c2b5 |
 | Giugliano et al. (2019) | 31370276 | 16 | 2026-12-25 | pending_fb0c5577, pending_a48b9175, pending_1feb90f6, pending_c127c30c, pending_23789ef8, pending_b7b7fba2, pending_c0764c9e, pending_adb6181c, pending_04f08d5b, pending_c5456f40, pending_4c233657, pending_dd93ab14, pending_26339222, pending_b28b7d93, pending_6c461ce6, pending_fab9e9c1 |
+| Pacot et al. (2019), Genes (Basel) | 31443423 | 12 | 2026-12-25 | 608271ab, ce4abfb3, 330aa0f8, e459f5a1, 62f6fb00, 344a10b0, b77d94a6, b78e0ad3, 256af9ca, 559adf4b, 85cd28c3, 75965215 |
