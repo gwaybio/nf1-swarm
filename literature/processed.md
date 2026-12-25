@@ -2057,3 +2057,4 @@
 | Jacoby LB, Jones D, Davis K et al. (1997) Am J Hum Genet — molecular analysis of the NF2 tumor-suppressor gene in 20 schwannomatosis patients and affected relatives (NF2/chr22 LOH and somatic mosaicism; no NF1 patients, biology, or clinical outcomes; out of scope, 0 NF1 claims) | 9399891 | 0 | 2026-12-25 | 0 claims |
 | Behranwala KA et al. (2004) World J Surg Oncol | 14711379 | 4 | 2026-12-25 | c1c42fbb, fa92f958, 0b578f0a, f6e420aa |
 | Nabi J (2013) | 23691379 | 2 | 2026-12-25 | 04de0640, 9599e76c |
+| Johnston JJ, van der Smagt JJ, Rosenfeld JA et al. (2018) Genet Med — autosomal recessive Noonan syndrome associated with biallelic LZTR1 variants (12 families, 23 affected children; NF1 only listed on 19-gene RASopathy NGS panel; no NF1 patients or biology; out of scope, 0 NF1 claims) | 29469822 | 0 | 2026-12-25 | 0 claims |
