@@ -107,7 +107,7 @@ Claims pass sequentially through a four-stage derivation and verification pipeli
 ### 3. Harnessing graph construction and confidence scoring
 
 - **Deterministic property graphs ([Neo4j](https://neo4j.com/) + [LadybugDB](https://github.com/LadybugDB/ladybug)):** Accepted claims are compiled into **13 node types** (`Gene`, `Protein`, `Pathway`, `Mutation`, `Phenotype`, `Disease`, `Drug`, `ClinicalTrial`, `Publication`, `Claim`, `CellLine`, `AnimalModel`, `Dataset`) and **19 typed relationship types** governed by `scientific-governance/scientific-claim-rules/`. *Why this is essential:* unlike flat tables or embedding-only vector stores, a native property graph supports exact multi-hop mechanistic traversal (e.g., *Drug* → *Pathway* → *Gene* → *CellType* → *Phenotype*) with full claim-level provenance on every edge. **Kim** rebuilds the live Neo4j graph (`bolt://localhost:7687`) deterministically from `claims/accepted/` and seeds via `scripts/build_graph.py` (always running a rolled-back dry run before any PI-approved live `--apply`, which then auto-closes completed `[DIRK]` issues via `scripts/close_graphed_issues.py`). Alongside Neo4j, `scripts/build_ladybug.py` builds a portable single-file embedded `.lbug` graph (with optional BM25 full-text search) from the exact same build plan and runs all 14 verification checks with zero Docker in CI.
-- **Publication-bias-aware confidence grading:** Because publication selection bias and correlated cohorts routinely inflate apparent effect strength in biomedicine ([Ioannidis, *PLOS Medicine* 2005](https://doi.org/10.1371/journal.pmed.0020124); [Bartoš et al., *Research Synthesis Methods* 2024](https://doi.org/10.1002/jrsm.1703); [Langan et al., 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13244164/)), **Stan** scores aggregate `confidence_score` across independent supporting DOIs (`N_effective`) using PET-PEESE and RoBMA-PSMA without overwriting single-paper `evidence_strength`. *Why this is essential:* a graph that treats one unreplicated case series identically to five independent replications cannot support trustworthy clinical or therapeutic inference.
+- **Evidence independence review:** On request, Stan checks whether reports address the same outcome and reuse a cohort, dataset or controls. Two papers can report one study. See [the comparison procedure](METHODS.md#comparing-evidence-before-synthesis).
 
 ### 4. How an agent uses the harness
 
@@ -149,7 +149,7 @@ flowchart TD
 | **Dirk** | Reads primary literature, extracts falsifiable claims with verbatim quotes (FETA Stage 1) |
 | **Otto** | Grounds extracted entities and triples to canonical CURIEs via RTX-KG2 and ontologies (FETA Stage 2) |
 | **Archie** | Independently fact-checks flagged claims against raw tables, figures, scans, and errata (SUPPORTED / CONTRADICTED / BLOCKED) |
-| **Stan** | Statistician — publication bias analysis and confidence scoring (PET-PEESE / RoBMA-PSMA) |
+| **Stan** | Reviews comparability, independence and readiness for synthesis on request |
 | **Kim** | Deterministically builds and verifies the Neo4j & LadybugDB knowledge graphs (`scripts/build_graph.py`, `scripts/build_ladybug.py`) |
 | **Rey** | PI/senior curator — final accept/reject curation (`C####+` / `R####+`) and schema rulings |
 | **Emily** | Scientific infrastructure engineer — validator, claim tooling, grounding/fetch code, seeds, databases |
@@ -185,9 +185,7 @@ These are assigned by Dirk at extraction and may be revised by Rey at curation.
 `ECO:0000033` goes on a secondary claim only, and a secondary claim cannot be accepted.
 The rubric is guidance (`evidence_rubric.yaml`, version 2.0): a strength and type pairing that breaks it is reported as a WARN.
 
-**On convergent evidence:** `evidence_strength` reflects a single paper.
-As more supporting papers accumulate in `supporting_dois`, Stan computes a `confidence_score` (0–1) adjusted for publication bias, correlated evidence, and independence.
-A claim at strength 3 with five independent replications may carry a higher confidence_score than a strength 4 claim with a single study.
+**On convergent evidence:** A shared relationship is a lead, not a replication count. Stan reports overlap and uncertainty for one comparison without assigning a numerical `confidence_score` or changing `evidence_strength`.
 
 ## Biological context fields
 

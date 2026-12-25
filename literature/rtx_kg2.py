@@ -10,7 +10,7 @@ Docs: https://ncatstranslator.github.io/TranslatorTechnicalDocumentation/
 
 Used by:
   - Otto: edge existence check (does this relationship already exist?)
-  - Stan: corroborating source count for confidence scoring
+  - Stan: source leads for requested comparisons, not independent study counts
 
 Note: Entity name → CURIE grounding uses the SRI Name Resolver + Node Normalizer
 directly (see Otto's nf1-ground-claims skill), not this module.
@@ -58,9 +58,9 @@ def check_edge_exists(subject_curie: str, object_curie: str,
     Returns:
         List of TripleResult objects with source counts and PMIDs.
 
-    Use this BEFORE creating a new Claim — if RTX-KG2 already has this edge
-    with 15 sources, that strengthens the claim AND should be reflected in
-    supporting_dois and fed to Stan for confidence scoring.
+    Resource entries are leads, not independent studies. Do not copy them
+    into supporting_dois as evidence of replication. An empty list can also
+    indicate a lookup failure.
     """
     edge_spec = {"subject": "n00", "object": "n01"}
     if predicates:
@@ -112,7 +112,7 @@ def get_nf1_edges(predicate: str = None, timeout: int = 45) -> list[TripleResult
     Get all edges involving the NF1 gene (NCBIGene:4763) in RTX-KG2.
 
     Useful for Kim to see what relationships already exist before creating new nodes,
-    and for Stan to build a baseline of known NF1 biology.
+    and for Stan to identify leads within a requested comparison.
     """
     edge_spec = {"subject": "n00", "object": "n01"}
     if predicate:

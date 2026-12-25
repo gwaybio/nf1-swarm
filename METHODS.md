@@ -47,16 +47,13 @@ agents (Dirk, Otto, Archie, Rey) for each stage rather than a single model.
 ### Pipeline design
 
 The pipeline couples FETA extraction (Dirk/Otto) with claim verification
-(Archie), PI-level curation (Rey), deterministic full-graph rebuild from
-accepted claims via `scripts/build_graph.py` (Kim), and statistical confidence
-assessment (Stan). Each step is logged to Git and tracked via GitHub issues.
-
+(Archie), PI-level curation (Rey), and deterministic full-graph rebuild from
+accepted claims via `scripts/build_graph.py` (Kim). Stan is outside that pipeline.
+Gregory or Graude can request a separate review of one named comparison.
 
 ---
 
-## Knowledge graph backbone: RTX-KG2
-
-We use RTX-KG2 [3] as our external knowledge oracle:
+## RTX-KG2 as a reference
 
 > Chamberlain MT et al. "RTX-KG2: a system for building a semantically standardized
 > knowledge graph for translational biomedicine."
@@ -66,11 +63,11 @@ RTX-KG2 integrates 73+ sources (SemMedDB, UniProt, DrugBank, ChEMBL, DisGeNET,
 OMIM, Orphanet, HPO, Reactome, GO, GTEx, STRING, and more) into a single
 Biolink-compliant graph queryable via TRAPI at `https://kg2cploverdb.transltr.io/query`.
 
-**We use external knowledge oracles for three distinct purposes:**
-1. **Otto:** Entity grounding (name → canonical Biolink/Monarch CURIE via SRI Name Resolver + SRI Node Normalizer, enforced by `node_schemas.yaml` v2.1 prefix allowlists)
-2. **Otto / Kim:** Edge existence check — querying RTX-KG2 TRAPI to check whether RTX-KG2 already has a claimed relationship and how many sources support it
-3. **Stan:** Corroborating source enumeration for publication bias analysis —
-   how many independent sources in RTX-KG2 support a claimed relationship?
+Otto uses SRI Name Resolver and SRI Node Normalizer for entity grounding,
+subject to the allowed prefixes in `node_schemas.yaml`. RTX-KG2 [3] can suggest matching relationships and source publications.
+Record those leads separately from evidence of independent replication. Resource
+entries may refer to the same study. An empty client result can reflect a failed
+lookup; it does not establish that a relationship is absent or novel.
 
 **Periodic validation:** Because RTX-KG2 represents the aggregate literature up to
 its last build, we periodically re-run Otto's grounding on accepted claims to catch
@@ -78,31 +75,25 @@ any CURIE deprecations or ontology term merges.
 
 ---
 
-## Publication bias and confidence scoring
+## Comparing evidence before synthesis
 
-Evidence_strength (1–5) is a human judgment about a **single paper**. It does not
-account for the possibility that multiple confirmatory papers reflect publication bias,
-same-lab replication, or correlated datasets.
+Stan reviews a bounded comparison, not a publication count. Define the population
+or model, intervention or exposure, comparator, outcome, time and experimental
+unit. Pin the accepted records and search scope. Include claim-only findings,
+null results and opposing evidence. Preserve supporting passages, source versions
+and exclusions. Reconcile publication aliases and separate corrections, reused
+samples, shared controls and reanalyses before counting independent contributions.
 
-We draw on the meta-analysis literature for a separate `confidence_score` [7,8,9]:
+Report comparability separately from dependence. Two assessors can measure the
+same cohort, and independent studies can address different endpoints. A registry
+mention alone does not establish membership. Cite the basis for each judgment,
+report unresolved overlap as unknown, and explain whether a separate statistical
+review is warranted. Return one report to the requester. Deterministic routines
+belong in shared `scripts/`, not private agent tooling.
 
-> Bartoš F et al. "Footprint of publication selection bias on meta-analyses in
-> medicine, environmental sciences, psychology, and economics."
-> *Research Synthesis Methods* 2024. DOI: 10.1002/jrsm.1703
-
-> Langan D et al. "Rethinking publication bias analysis methods in clinical
-> meta-analyses." *[PMC13244164]* 2026.
-
-**Stan's approach:**
-- N=1,2: confidence scoring premature; flag as "insufficient replication"
-- N≥3: apply RoBMA-PSMA (Bayesian model averaging) if study precision estimates
-  available; otherwise report descriptive heterogeneity
-- N≥10: full PET-PEESE; Egger's test for small-study effects
-- Always report both unadjusted and bias-adjusted estimates
-- Flag `independence_flags` when correlated evidence is detected
-
-**Key principle:** `confidence_score` is Stan's output, not a replacement for
-`evidence_strength`. Rey uses both when making curation decisions.
+Publication bias remains a concern [7,8,9], but neither a DOI threshold nor a
+shared triple selects a statistical model. This review does not pool estimates,
+write claims, change `evidence_strength` or populate `confidence_score`.
 
 ---
 

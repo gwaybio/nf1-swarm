@@ -22,11 +22,11 @@ Two different things happen here, and we design them separately.
 | What it is | One finding from one paper, as a validated JSON file in `claims/` | Neo4j database of entities and the relationships between them |
 | Job | Hold everything needed to check the finding: verbatim quote, evidence type, context, who handled it, when | Make accepted knowledge traversable and fast to query |
 | Shape | Expressive: free text, quotes, findings that do not fit a triple | Strict: every edge joins grounded, typed entities |
-| Written by | Dirk extracts; Otto grounds; Archie verifies; Stan scores; Rey curates | Kim, only from accepted claims |
+| Written by | Dirk extracts; Otto grounds; Archie verifies; Rey curates | Kim, only from accepted claims |
 | Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, `scripts/build_graph.py` (migrations 001–013 frozen) |
 | State of design | **Decided** (Part A) | **Decided** (Part B: G1–G6, G9, B6; builder implemented 2026-12-11; G7–G8 open) |
 
-A claim moves Dirk → Otto → Rey → Kim, with Archie and Stan joining when a claim needs them.
+A claim moves Dirk → Otto → Rey → Kim, with Archie verifying when needed. Stan reviews comparisons separately on explicit request from Gregory or Graude.
 The claim file accumulates the record at each stop; the graph receives what Rey has accepted.
 The claim design has to let the graph populate, but the two are designed on their own terms.
 
@@ -48,13 +48,13 @@ Fields by purpose:
 | The source | `source_pmid`, `source_doi`, `source_title`, `source_year`, `source_date`, `source_tier` (primary or secondary), `cited_pmids`, `supporting_dois` |
 | The grounding | `semantic_triple` (optional), `related_nodes` |
 | Context | `organism`, `cell_line`, `cell_type`, `tissue`, `genotype`, `construct`, `assay` as text, with `organism_id`, `cell_line_id`, `cell_type_id`, `tissue_id`, `genotype_id`, `assay_id`, and a `variant` object (A5) |
-| Evidence | `evidence_type` (ECO, A6), `evidence_strength` (1–5, `evidence_rubric.yaml`), `knowledge_level`, `agent_type`, `confidence_score` (Stan), `independence_flags` |
+| Evidence | `evidence_type` (ECO, A6), `evidence_strength` (1–5, `evidence_rubric.yaml`), `knowledge_level`, `agent_type`, `confidence_score` (reserved, not assigned during review), `independence_flags` |
 | Handling | `curation_history`, `literature_history` (A4), `status`, `resurrected_from` |
 
 ## A2. The predicate says what the paper found; strength is a property — Decided
 
 The predicate of a claim's triple states the finding.
-How well supported the finding is lives in `evidence_strength`, `evidence_type` and `confidence_score`.
+Evidence annotations include `evidence_strength` and `evidence_type`. A comparison review does not populate `confidence_score`.
 No predicate is chosen by strength.
 Anyone who wants only strong evidence filters on strength.
 
@@ -464,7 +464,7 @@ Questions that were open under this heading, and how the decision answers them:
   An edge has a derived `first_reported`, the earliest `source_date` among its claims.
 - **Edge properties that hold today's value** (`opposing_claim_count`, confidence).
   They are recomputed from the claims when the graph is built, so a rebuild at an older commit gives the value as of then.
-  `opposing_claim_count` is described in the edge spec as set by Stan; no claim has an opposing claim yet, so it is left as it is until one does.
+  `opposing_claim_count` is a legacy edge field. Stan’s comparison review does not write graph properties.
 - **Which clock an "as of" query uses by default.**
   The graph carries the paper clock, and `scripts/graph_as_of.py` (#169, merged) slices it by year, with seed edges dated by `approval_date`.
   The curation clock is a rebuild at a past commit.

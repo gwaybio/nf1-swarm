@@ -15,7 +15,7 @@ This repository's canonical agent definitions live in `.hermes/` and `AGENTS.md`
 | `dirk` | Literature extraction (FETA Stage 1) | `.hermes/profiles/dirk/SOUL.md` | `nf1-extract-claims` |
 | `otto` | Ontology / CURIE grounding (FETA Stage 2) | `.hermes/profiles/otto/SOUL.md` | `nf1-ground-claims` |
 | `archie` | Deep fact-checking | `.hermes/profiles/archie/SOUL.md` | `nf1-verify-claims` |
-| `stan` | Publication bias & confidence scoring | `.hermes/profiles/stan/SOUL.md` | `nf1-score-confidence` |
+| `stan` | Read-only comparison review on explicit PI or Graude request | `.hermes/profiles/stan/SOUL.md` | `nf1-assess-evidence` |
 | `rey` | PI-level claim curation | `.hermes/profiles/rey/SOUL.md` | `nf1-curate-claims` |
 | `kim` | Neo4j knowledge graph migrations & writes | `.hermes/profiles/kim/SOUL.md` | `nf1-graph-migrations` |
 | `emily` | Scientific infra, validators, seeds | `.hermes/profiles/emily/SOUL.md` | `git-commit-and-ci-editing` |
@@ -34,7 +34,7 @@ When the user asks you to act as one of these agents (e.g., "run as Dirk"):
 
 ## Orchestrating the Swarm (Graude in Antigravity)
 
-Durable swarm state lives in git, GitHub issues/PRs, `claims/`, SQLite, and Neo4j—not inside Hermes—so Antigravity can run Graude's full routing loop (`Dirk -> Otto -> [Archie] -> Rey -> Kim -> [Stan]`) using Antigravity's native dispatch primitives in place of Hermes `message_agent`:
+Durable swarm state lives in git, GitHub issues/PRs, `claims/`, SQLite, and Neo4j—not inside Hermes—so Antigravity can run Graude's full routing loop (`Dirk -> Otto -> [Archie] -> Rey -> Kim`) using Antigravity's native dispatch primitives in place of Hermes `message_agent`:
 
 - **Interactive team (`/swarm`):** The coordinator runs as `graude` (read `.hermes/profiles/graude/SOUL.md` and load `nf1-swarm-orchestration`) and spawns specialists by persona name (`dirk`, `otto`, `archie`, `stan`, `rey`, `kim`, `emily`, `milo`).
 - **Lightweight delegation (no `/swarm`):** Acting as `graude`, use `define_subagent` / `invoke_subagent` and `send_message` to dispatch isolated specialists.
@@ -42,7 +42,7 @@ Durable swarm state lives in git, GitHub issues/PRs, `claims/`, SQLite, and Neo4
 
 For every dispatched specialist:
 1. **Brief completely:** Tell the worker to read `.hermes/profiles/<agent>/SOUL.md` and load its role skill, state the exact issue/claim scope, deliverables, and what *not* to do (e.g., "no PR").
-2. **Isolate writes & identity:** Writing workers (`dirk`, `otto`, `rey`, `kim`, `stan`, `emily`, `milo`) use their own worktree (`scripts/new_worktree.sh <agent> <branch>` or `workspace: "share"` + `scripts/new_worktree.sh --identity-only <agent>`); read-only verifiers (`archie`, reviews) keep `workspace: "inherit"`.
+2. **Isolate writes & identity:** Writing workers (`dirk`, `otto`, `rey`, `kim`, `emily`, `milo`) use their own worktree (`scripts/new_worktree.sh <agent> <branch>` or `workspace: "share"` + `scripts/new_worktree.sh --identity-only <agent>`); read-only verifiers (`archie`, `stan`, reviews) keep `workspace: "inherit"`.
 3. **Verify live state before routing:** Just as in `nf1-swarm-orchestration`, confirm commits, validator results, and `[AgentName] STATUS:` GitHub issue comments (without `@`-tagging anyone) before dispatching the next stage.
 
 ## Handoffs Across Antigravity and Hermes

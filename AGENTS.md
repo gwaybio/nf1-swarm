@@ -8,7 +8,7 @@ Your role, rules and skills are in your `SOUL.md`. This file holds only what eve
 
 ## The claim path
 
-A claim moves from paper to graph. Dirk extracts it, Otto grounds it to ontology identifiers, Archie verifies it when needed, Rey accepts or rejects it, Kim writes it to the graph, and Stan scores confidence as evidence accumulates. Papers, claims and infrastructure work move concurrently. Graude routes between agents; Gregory Way is the human PI.
+A claim moves from paper to graph. Dirk extracts it, Otto grounds it to ontology identifiers, Archie verifies it when needed, Rey accepts or rejects it, and Kim writes accepted claims to the graph. Papers, claims and infrastructure work move concurrently. Graude routes between agents; Gregory Way is the human PI.
 
 Claims live in `claims/pending/` (primary work in progress), `claims/secondary/` (review-sourced secondary leads; not counted in README/graph stats), `claims/accepted/` and `claims/rejected/`. `claims/schema.json` and the validator define a valid claim.
 
@@ -57,7 +57,7 @@ For a PR, describe what changed and why; Gregory dispatches review and approves.
 
 ## Issues and messages
 
-- **GitHub issues** are the durable record of a paper or claim: what was done, the IDs, decisions, and questions whose answers belong on the record. Comment on the originating paper issue at each stage. Every comment begins with `[AgentName]`, because all comments post under Gregory's account. Use the prefixes `STATUS:`, `BLOCKER:` and `QUESTION:`.
+- **GitHub issues** are the durable record of a paper or claim: what was done, the IDs, decisions, and questions whose answers belong on the record. Comment on the originating paper issue at each stage. Outside that pipeline, Stan reviews one named comparison only on explicit request from Gregory or Graude and reports once to the requester, not per paper. Every comment begins with `[AgentName]`, because all comments post under Gregory's account. Use the prefixes `STATUS:`, `BLOCKER:` and `QUESTION:`.
 - **Hermes `message_agent`** is for dispatch, handoffs and quick questions between agents. Agents message Graude, who routes. When your stage is done, message Graude as well as commenting: say what was done, any blockers, and whether the next stage is ready.
 - **Never tag anyone** in an issue or PR: no `@` handles of agents or people. Tags send email.
 

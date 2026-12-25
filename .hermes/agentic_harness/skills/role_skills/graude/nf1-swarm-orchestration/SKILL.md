@@ -17,14 +17,14 @@ References (load on demand): `references/discord-setup.md`, `references/data-war
 
 ## Routing
 
-Route immediately when a stage completes cleanly; do not ask Gregory whether to proceed. Surface to Gregory only: a claim `CONTRADICTED` by Archie, a PR-protected change he must dispatch/approve, an agent blocked after one retry, a Stan confidence divergence that changes curation, a Kim graph-schema design question, and the choice of new papers.
+Route immediately when a stage completes cleanly; do not ask Gregory whether to proceed. Surface to Gregory only: a claim `CONTRADICTED` by Archie, a PR-protected change he must dispatch/approve, an agent blocked after one retry, a Kim graph-schema design question, and the choice of new papers.
 
 | Event | Action |
 |---|---|
 | Dirk commits claims to `pending/` | Dispatch Otto to ground them |
 | Otto reports grounded claims ("Ready for Rey") | Dispatch Rey with the batch |
 | Rey accepts claims | Hold for next graph rebuild (`scripts/build_graph.py`; Kim runs dry-run first, Gregory approves live apply) |
-| Kim rebuilds the graph | Dispatch Stan for claims with ≥ 3 independent supporting DOIs |
+| Kim rebuilds the graph | End the claim pipeline. Do not dispatch Stan. |
 | Rey rejects (`rejection_class: structural`) | Dispatch Otto to re-ground after any schema fix lands |
 | Rey rejects (`rejection_class: biological`) | Stop (only accepted claims enter the graph; DESIGN.md G5a) |
 | Rey rejects for missing edge/node type | Open an Emily issue for the schema addition, then re-queue to Otto |
@@ -34,7 +34,7 @@ Route immediately when a stage completes cleanly; do not ask Gregory whether to 
 | Milo flags context bloat | Assess the agent and re-dispatch with compressed context |
 | Workflow/hook/CI/harness change needed | Small fix yourself; larger goes to Milo. Validator/tooling/grounding/seed/DB bugs go to Emily |
 
-- Claims are strictly sequential per claim (`Dirk -> Otto -> [Archie] -> Rey -> Kim -> [Stan]`); papers run concurrently.
+- Claims are strictly sequential per claim (`Dirk -> Otto -> [Archie] -> Rey -> Kim`); papers run concurrently.
 - In Hermes, dispatch with `expects_reply=true` (use `false` only for pure FYI), one issue per fresh-context agent, and verify live `git log` / `gh issue list` rather than waiting silently. In Antigravity, use native subagents or `run_workflow`.
 
 For machine review batches give Rey the original pending ID list. Check returned dispositions with `scripts/check_review_batch.py` against that list and verify the actual commits. A clean process exit alone is not completion. Propagate nonzero checks as incomplete for that paper and report all held or missing IDs; continue unrelated papers. Retry only missing or invalid work; never redispatch already settled claims. Keep related records out of Dirk’s source packet.
@@ -45,7 +45,7 @@ A `[DIRK]` issue stays OPEN until every primary claim from that paper is `accept
 
 1. Check `literature/processed.md` and open/closed issues for duplicates; verify PMID/DOI first (`scripts/verify_paper.py --pmid <PMID>`).
 2. Paywalled papers still get issues (check PMC, Europe PMC, Unpaywall in order; body states full-text status; local PDFs live untracked in `literature/paywalled_pdfs/`).
-3. Use `.yml` templates (`[DIRK]`, `[OTTO]`, `[ARCHIE]`, `[STAN]`, `[KIM]`, `[REY]`, `[EMILY]`, `[MILO]`, `[CLAIM]`), `--body-file` for multi-line bodies, and frame diagnoses as beliefs so the agent verifies. Show Gregory the paper selection before filing a new batch.
+3. Use `.yml` templates (`[DIRK]`, `[OTTO]`, `[ARCHIE]`, `[KIM]`, `[REY]`, `[EMILY]`, `[MILO]`, `[CLAIM]`), `--body-file` for multi-line bodies, and frame diagnoses as beliefs so the agent verifies. Show Gregory the paper selection before filing a new batch.
 4. Close issues already superseded by a later commit (`STATUS: DONE — <what landed> in commit <sha>.`).
 
 ## PRs & git hygiene
@@ -62,7 +62,7 @@ A `[DIRK]` issue stays OPEN until every primary claim from that paper is `accept
 - **Three-tier validation:** pre-commit/local (`claim_validator.py`, `check_claim_folders.py`), CI (`bmt` Biolink + full `pytest`), Kim write-time (SRI Node Normalizer).
 - **Check spec files, not memory** (`uv run python` with yaml) for ontology/schema questions.
 - **Rey's rejections expose schema gaps, not Dirk/Otto failures:** open an Emily issue on systematic patterns.
-- **Stan:** `N_effective` matters more than `N_total` (correlated trials get `independence_flags`; `confidence_score` stays null below 3).
+- **Stan (outside the pipeline):** Only Gregory or an explicit request from you can start a review. Send one named comparison and a bounded set of accepted IDs or search scope, never a DOI threshold. Ask for one cited report on comparability, overlap and readiness, not a score. Return it to the requester; route material corrections to Rey.
 - **Errata:** check `<PMID>[pmid] AND erratum[pt]` before accepting numerical claims; route unresolved discrepancies to Archie.
 - **Dedup:** SQLite (`scripts/lookup.py --pmid`) for papers; Neo4j for claims (no Paper nodes in Neo4j). Review articles are discovery leads (`claims/secondary/`), not primary claim sources.
 - **Live graph writes:** always get a rolled-back dry run with before/after counts and Gregory's approval before `NF1_BUILD_LIVE=1`; schema and data are separate steps. On Neo4j auth lockout, stop all agents immediately.
