@@ -2179,3 +2179,4 @@
 | Pfister S, Janzarik WG, Remke M et al. (2008) J Clin Invest | 18398503 | 11 | 2026-12-25 | 306d7010, b4cdcf68, d2151e89, 98ce5ec4, 405affc5, cc595537, 861df84f, 0ed7ba4b, 1e40aeb7, f9307575, 68dd777a |
 | Brosius SN, Turk AN, Byer SJ et al. (2014) — Acta Neuropathol | 24232507 | 14 | 2026-12-25 | 7c35246d, 2ad1e32e, d57e7126, 4f932e8d, 30328088, bc58ef93, f60215b6, de4cd3d6, 582cab55, 345dcdb4, ac8a38ef, 2ac33d63, 621a86d0, 5366b18f |
 | Itani S, Kunisada T, Morimoto Y et al. (2012) — J Cancer Res Clin Oncol | 22526161 | 4 | 2026-12-25 | f003320e, 8f091e0f, f194b6c8, 5ab4fc58 |
+| Lee et al. (2005) BMC Cancer | 16042772 | 3 | 2026-12-25 | 35097dd3, f428613a, b72b5a87 |
