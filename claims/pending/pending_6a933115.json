@@ -16,7 +16,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0045",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,17 +36,30 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "HEK293",
+  "cell_line_id": "CVCL_0045",
   "construct": "beta-globin hybrid minigene carrying NF1 c.3496+1G>A",
   "assay": "hybrid minigene splicing assay",
   "variant": {
     "text": "c.3496+1G>A",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31232882G>A",
+    "mane_c_hgvs": "NM_001042492.3:c.3496+1G>A",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
-  "notes": "Section 3 (Discussion) and Section 2.2; HEK293 transfection protocol in Section 4.4. Reference sequence NM_000267.3 (Section 4.3)."
+  "notes": "Section 3 (Discussion) and Section 2.2; HEK293 transfection protocol in Section 4.4. Reference sequence NM_000267.3 (Section 4.3). [Otto 2026-12-25] Grounded via SRI Name Resolver/Node Normalizer (NF1: NCBIGene:4763), Cellosaurus (HEK293: CVCL_0045), NCBI Taxonomy (human: NCBITaxon:9606), and VariantValidator 4.0.1.dev7+gbdab9c72f (GRCh38 NC_000017.11 / MANE Select NM_001042492.3). Claim-only (semantic_triple: null): no Biolink predicate in edge_constraints.yaml v2.2 models variant-level effects on mRNA splicing/transcript maturation. RTX-KG2 check N/A (claim-only)."
 }
