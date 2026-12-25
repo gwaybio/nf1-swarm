@@ -1991,3 +1991,4 @@
 | Ueda et al. (2004) Neurol Med Chir (Tokyo) | 14959936 | 3 | 2026-12-25 | 69469c3d, 25eee5bc, 5aca62d8 |
 | Shekar V, Rangdhol V, Baliah WJ et al. (2015) — J Nat Sci Biol Med | 25810680 | 4 | 2026-12-25 | pending_3c0989fb, pending_77fa48f5, pending_470026ba, pending_3b8a78ba |
 | Oztürk O, Tutkun A (2012) Case Rep Otolaryngol | 23198228 | 2 | 2026-12-25 | pending_e007e6c9, pending_c699d2a9 |
+| Rodriguez et al. (2017) | 27666764 | 5 | 2026-12-25 | pending_7fdf3049, pending_494e4c9b, pending_711471f0, pending_38cdd182, pending_3ed3e670 |
