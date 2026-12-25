@@ -2054,3 +2054,4 @@
 | Eckstein et al. (2022) J Clin Oncol | 35363510 | 8 | 2026-12-25 | 281880c6, 711c2d56, e78cadd2, 06c8d32c, e184286d, 42c302ac, b32925e3, b52e15a0 |
 | Geller et al. (2009) Braz J Otorhinolaryngol | 19488578 | 2 | 2026-12-25 | eaec9cf0, 6a0db4fd |
 | Bush ML, Oblinger J, Brendel V et al. (2011) Neuro Oncol — AR42 HDAC inhibitor in NF2 vestibular schwannomas and meningiomas (NF2-only preclinical study; no NF1 patients, models, or biology; out of scope, 0 NF1 claims) | 21778190 | 0 | 2026-12-25 | 0 claims |
+| Jacoby LB, Jones D, Davis K et al. (1997) Am J Hum Genet — molecular analysis of the NF2 tumor-suppressor gene in 20 schwannomatosis patients and affected relatives (NF2/chr22 LOH and somatic mosaicism; no NF1 patients, biology, or clinical outcomes; out of scope, 0 NF1 claims) | 9399891 | 0 | 2026-12-25 | 0 claims |
