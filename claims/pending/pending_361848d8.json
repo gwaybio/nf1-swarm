@@ -13,8 +13,41 @@
   "source_year": 2003,
   "source_date": "2003-08-01",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002435",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis",
+    "subject_id": "MONDO:0021061",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Meningocele",
+    "object_id": "HP:0002435",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -22,18 +55,23 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "tissue": "left thoracic cavity",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002224",
   "assay": "chest X-ray; magnetic resonance imaging (MRI)",
   "assay_id": null,
   "source_quote": "A 47-year-old man was referred to our hospital for further evaluation of an asymptomatic lesion which had been seen on incidental chest X-ray. He had a positive family history of neurofibromatosis, cafe-au-lait spots, widespread cutaneous neurofibroma, and spinal deformity. Chest X-ray showed scoliosis and a sharply delineated homogenous dorsal mass, localized in the left thoracic cavity (Fig. 1). Magnetic resonance imaging (MRI) revealed a thin-walled homogenous low signal intensity paravertebral mass communicating with the spinal canal on Tl-weighted image (Fig. 2), and a diagnosis of intrathoracic meningocele was made.",
-  "notes": "Single-patient clinical image case report (Intern Med 42(8):767-768, 2003). The paper uses 'neurofibromatosis' without explicitly specifying NF1, though the reported clinical features ('positive family history of neurofibromatosis, cafe-au-lait spots, widespread cutaneous neurofibroma, and spinal deformity') are characteristic of NF1. Note OCR artifact 'Tl-weighted' for 'T1-weighted' in the verbatim PDF text; no ErratumIn found in PubMed XML.",
+  "notes": "Single-patient clinical image case report (Intern Med 42(8):767-768, 2003). The paper uses 'neurofibromatosis' without explicitly specifying NF1, though the reported clinical features ('positive family history of neurofibromatosis, cafe-au-lait spots, widespread cutaneous neurofibroma, and spinal deformity') are characteristic of NF1. Note OCR artifact 'Tl-weighted' for 'T1-weighted' in the verbatim PDF text; no ErratumIn found in PubMed XML. Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer + EBI OLS4 HPO/UBERON): subject grounded to MONDO:0021061 (neurofibromatosis) to match source text without over-specifying NF1 (MONDO:0018975); intrathoracic meningocele grounded to HP:0002435 (Meningocele, closest HPO term; normalizes to MONDO:0001147; UMLS:C3640036 is Thoracic Meningocele); co-occurring phenotypes HP:0002650 (Scoliosis), HP:0000957 (Cafe-au-lait spot), HP:0001067 (Neurofibroma); context NCBITaxon:9606, UBERON:0002224 (thoracic cavity); compound assay left null. RTX-KG2 check: 0 matching edges for MONDO:0021061|HP:0002435, MONDO:0021061|MONDO:0001147, MONDO:0018975|HP:0002435, MONDO:0018975|MONDO:0001147, MONDO:0018975|HP:0002650, or MONDO:0021061|HP:0002650.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
