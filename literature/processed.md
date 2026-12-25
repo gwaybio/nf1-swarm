@@ -2034,3 +2034,4 @@
 | Vongsumran et al. (2020) | 32595117 | 6 | 2026-12-25 | 37b828ee, 2dc04959, 2278e8ca, b4781149, 7a1fbd9c, 1cad748e |
 | Voutsinas S, Wynne-Davies R (1983) — J Med Genet | 6417335 | 2 | 2026-12-25 | 4a0b4769, 025bba7e |
 | Alfurayh MA et al. (2023) Cureus | 37181996 | 21 | 2026-12-25 | 7ee11e4d, 4a8b212c, c77aa6c2, 91b7d88d, 3060b59a, 1ceaf97e, f701e845, 7afa4523, 08b8b046, ab3f4cd5, 4270837f, ee0ba346, 13672416, e29ba997, 53419065, 3b2c519b, b21f7869, 7d1b16c0, e44049f0, ee5e111e, 35e41b8d |
+| Mathieu et al. (2008) J Child Orthop | 19308541 | 4 | 2026-12-25 | pending_e02dada8, pending_6e58d463, pending_78f7cbfe, pending_60fd2751 |
