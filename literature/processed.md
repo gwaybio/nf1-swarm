@@ -2145,3 +2145,4 @@
 | Cai et al. (2022) Cell Rep | 35905710 | 10 | 2026-12-25 | be3063c9, 190fbfc2, b3e0e3ce, 0e019cdf, 50f382b2, fa9a2661, 989f1915, d0730175, 8bd167c0, a2e448fb |
 | Kallionpää et al. (2021) — Genet Med — NF1 dementia risk | 34257422 | 8 | 2026-12-25 | 680709f5, 60411caa, d18df594, ff6488f7, ffe39523, 5100bbde, 60ed1d12, fcb13bf6 |
 | Ha et al. (2021) — Genes (Basel) | 34573290 | 12 | 2026-12-25 | 00d84216, 4dc36e67, 07ca4855, f2065baa, 3326ca02, 803ac43b, c495600f, 8b9832f9, d549a132, 2a7fd2f8, 96ff8de9, 3b3e053e |
+| Su Pwint et al. (2025) — Int J Mol Sci | 41155378 | 17 | 2026-12-25 | 8c4c3bf2, 69618fed, 1d210b7f, 14701dd7, 9f1aa9bb, 5817d256, cd1f46b8, 4caeeddd, 76266454, 0fb7c50f, 18d77eb4, baad222a, 82aa794a, 55397d1c, 73a81678, 7db92c95, d22a6984 |
