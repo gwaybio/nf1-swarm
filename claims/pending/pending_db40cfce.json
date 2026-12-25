@@ -8,7 +8,18 @@
   "source_date": "2021-11-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,25 +30,36 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "short-term cultured blood lymphocyte",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000542",
   "tissue": "blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "targeted RNA sequencing with QURNAs enrichment score analysis",
-  "assay_id": null,
+  "assay_id": "OBI:0001271",
   "variant": {
     "text": "c.6580-2A>G",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31337817A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.6643-2A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "pending_id": "db40cfce",
   "claim_text": "The NF1 canonical splice acceptor variant c.6580-2A>G (NM_000267.3) causes exon 43 skipping (ERS 8.5, 136 reads) and 17 nt intronic insertion via an upstream cryptic acceptor site (ERS 7.1, 97 reads) in short-term cultured blood lymphocytes, supporting reclassification from likely pathogenic to pathogenic.",
@@ -46,5 +68,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Patient 2 was included with a likely pathogenic (class 4) variant c.6580–2 A > G, which is predicted to show loss of the acceptor splice site that could lead to exon skipping. The splicing predictions however also indicate multiple cryptic acceptor sites upstream (Supplementary Fig. 8) that could be alternatively used. Experimental analysis showed exon 43 skipping (ERS 8.5, 136 reads) and insertion of 17nt intron sequence through use of the first upstream cryptic acceptor (ERS 7.1, 97 reads) was observed (Supplementary Fig. 8), leading to a drop in ERS of the normal exon-exon junction (Fig. 2a).",
-  "notes": "Undiagnosed patient 2 (Table 3, Results): short-term cultured blood lymphocytes without NMD inhibitor; RNA r.6580_6641del (p.(Ala2194Ilefs*6)) and r.6579_6580ins6580-17_6580-1 (p.(Ala2194Serfs*9)); no allelic imbalance detected; reclassified ACMG pathogenic (PVS1, PS3, PM2)."
+  "notes": "Undiagnosed patient 2 (Table 3, Results): short-term cultured blood lymphocytes without NMD inhibitor; RNA r.6580_6641del (p.(Ala2194Ilefs*6)) and r.6579_6580ins6580-17_6580-1 (p.(Ala2194Serfs*9)); no allelic imbalance detected; reclassified ACMG pathogenic (PVS1, PS3, PM2). Grounding (otto, 2026-12-25): SRI Name Resolver/Node Normalizer (NF1=NCBIGene:4763, neurofibromatosis type 1=MONDO:0018975); EBI OLS4 (NCBITaxon:9606, CL:0000542, UBERON:0000178, OBI:0001271, ECO:0000180); VariantValidator 4.0.1.dev7+gbdab9c72f; RTX-KG2 check NCBIGene:4763|MONDO:0018975 (0 matches). Claim-only (semantic_triple: null per DESIGN.md A7): variant-specific aberrant splicing consequence has no clean Biolink predicate in edge_constraints.yaml v2.2."
 }
