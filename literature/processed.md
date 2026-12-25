@@ -2138,3 +2138,4 @@
 | Friedrich RE, Heiland M, Kehler U, Schmelzle R (2003) — Skull Base | 15912180 | 5 | 2026-12-25 | 49e217fc, d3a6a6ce, 676da535, fa5f29c4, 82aff516 |
 | Bernthal et al. (2013) Cancers (Basel) | 24216989 | 11 | 2026-12-25 | e353cfc8, d599c286, 0375836e, 93610913, ee798382, dd85b529, 9fc18ae4, adc71dbe, 0de44133, 85785a54, 96021045 |
 | Anand 2012 (Radiol Case Rep — facial plexiform neurofibroma case report) | 27326300 | 4 | 2026-12-25 | pending_7bbc902e, pending_0aba37f0, pending_d931a246, pending_c9cf9f5d |
+| Li et al. (2008) | 18313576 | 8 | 2026-12-25 | pending_b729ba7e, pending_bec6ed44, pending_b8b600ff, pending_f6e7b113, pending_77ac9e6f, pending_797f13a9, pending_0ead45e3, pending_e081469f |
