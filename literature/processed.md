@@ -2141,3 +2141,4 @@
 | Li et al. (2008) | 18313576 | 8 | 2026-12-25 | pending_b729ba7e, pending_bec6ed44, pending_b8b600ff, pending_f6e7b113, pending_77ac9e6f, pending_797f13a9, pending_0ead45e3, pending_e081469f |
 | Berghmans et al. (2005) Proc Natl Acad Sci U S A | 15630097 | 3 | 2026-12-25 | 74bb1ee4, b1714b52, c994813b |
 | Mitchell et al. (2024) Clin Cancer Res | 38127282 | 17 | 2026-12-25 | 332c61cc, 47ae010d, 42d1422b, 58a657aa, 260f29ab, 5f4f1bfd, b98c791f, c0b1cc2b, a5b65048, 61ffc90f, ca50b861, 64eb29d3, 784d9039, 53040ad3, e1e163e3, 46201dfd, 21da1525 |
+| Zuliani et al. (2026) Ital J Pediatr | 42443961 | 4 | 2026-12-25 | 049186fc, b5df2746, 2674ef26, 07be963c |
