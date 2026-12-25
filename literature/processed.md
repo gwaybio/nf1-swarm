@@ -1939,3 +1939,4 @@
 | Carman et al. (2013) | 23417386 | 2 | 2026-12-25 | pending_779aecfe, pending_fbd726f0 |
 | Lee et al. (2018) | 29398874 | 5 | 2026-12-25 | 31bbd181, 7d147154, 4c5f4228, 5b5a50ac, cad516e5 |
 | Tomatsu M, Isogaki J, Watanabe T et al. (2016) — Case Rep Surg | 27375917 | 8 | 2026-12-25 | 06764657, 3d3a553a, 9d5d51f3, d6464e3f, 6a7bd708, 76d333a0, bb6ba3ff, 60bb3ea5 |
+| Kim ET et al. (2012) — Oncologic manifestations of NF1 in Korea | 22493760 | 6 | 2026-12-25 | pending_cfd792fc, pending_f0066465, pending_68108682, pending_06b62c3c, pending_c3acddc1, pending_64e53852 |
