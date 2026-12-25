@@ -2036,3 +2036,4 @@
 | Alfurayh MA et al. (2023) Cureus | 37181996 | 21 | 2026-12-25 | 7ee11e4d, 4a8b212c, c77aa6c2, 91b7d88d, 3060b59a, 1ceaf97e, f701e845, 7afa4523, 08b8b046, ab3f4cd5, 4270837f, ee0ba346, 13672416, e29ba997, 53419065, 3b2c519b, b21f7869, 7d1b16c0, e44049f0, ee5e111e, 35e41b8d |
 | Mathieu et al. (2008) J Child Orthop | 19308541 | 4 | 2026-12-25 | pending_e02dada8, pending_6e58d463, pending_78f7cbfe, pending_60fd2751 |
 | Fye et al. (1975) West J Med | 803743 | 3 | 2026-12-25 | c5263763, e050845c, 5d17c8ee |
+| Salla et al. (2009) | 19488471 | 6 | 2026-12-25 | pending_18a62291, pending_543c2a07, pending_c02921ef, pending_0dd11fec, pending_f6da18c9, pending_be3fbbaf |
