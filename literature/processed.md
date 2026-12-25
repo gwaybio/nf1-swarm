@@ -2077,3 +2077,4 @@
 | Minagawa T, Shioya R, Sato C et al. (2011) Case Rep Oncol Med — sporadic non-NF1 foot epithelioid MPNST case report (patient explicitly without neurofibromatosis; no NF1 testing or biology reported; out of scope, 0 NF1 claims) | 22606446 | 0 | 2026-12-25 | 0 claims |
 | Jeon et al. (2015) J Breast Cancer | 25834617 | 4 | 2026-12-25 | pending_62895c15, pending_f3cf3f3f, pending_f5e4f742, pending_a36ed213 |
 | Salamon J et al. (2015) | 26625155 | 10 | 2026-12-25 | pending_475d3898, pending_e7823c83, pending_48e1de32, pending_ed5b8a93, pending_644da543, pending_0e7226e6, pending_feeb8522, pending_b525ff95, pending_ec0e3d9c, pending_2d10d50c |
+| Van Der Gucht et al. (2016) PLoS One | 26987124 | 10 | 2026-12-25 | pending_eebdb2c3, pending_16129068, pending_67117f26, pending_40c7a2c6, pending_e053b638, pending_dbbf34d0, pending_37d3e3c2, pending_eb22d574, pending_fe8a5ce6, pending_47669c8d |
