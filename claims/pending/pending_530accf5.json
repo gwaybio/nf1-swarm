@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "A case of von Recklinghausen's neurofibromatosis with adult polycystic disease of the kidneys and liver (APDK) is reported.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract. PMC2426306 publisher does not allow XML full-text download, Europe PMC PDF returned HTTP 403, and no local PDF is available in literature/paywalled_pdfs/. Single case report (n=1); clinical details, diagnostic methods, and family history are not available in the abstract.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001407",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract. PMC2426306 publisher does not allow XML full-text download, Europe PMC PDF returned HTTP 403, and no local PDF is available in literature/paywalled_pdfs/. Single case report (n=1); clinical details, diagnostic methods, and family history are not available in the abstract. Grounded by Otto on 2026-12-25 via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (scripts/batch_ground_lookup.py): von Recklinghausen's neurofibromatosis -> MONDO:0018975 (neurofibromatosis type 1); adult polycystic disease of the kidneys (APDK) -> MONDO:0004691 (autosomal dominant polycystic kidney disease); liver cyst involvement -> HP:0001407 (Hepatic cysts); human -> NCBITaxon:9606. RTX-KG2 check (2026-12-25): 0 existing edges for MONDO:0018975|MONDO:0004691, MONDO:0018975|MONDO:0020642, MONDO:0018975|HP:0000113, and MONDO:0018975|HP:0001407. Left claim-only (semantic_triple: null, DESIGN.md A7) because the claim reports single-case co-occurrence of two distinct genetic diseases and no Disease->Disease co-occurrence predicate exists in edge_constraints.yaml v2.2.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
