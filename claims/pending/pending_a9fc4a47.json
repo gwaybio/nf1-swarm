@@ -8,7 +8,33 @@
   "source_date": "2015-12-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:85993",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P06400",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P11802",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005089",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +60,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "genotype": "Foxn1nu",
+  "genotype_id": "MGI:1856108",
   "assay": "Western blot (phospho-pRb Ser807/811 and S780, CDK4)",
+  "assay_id": "OBI:0000854",
   "source_quote": "We can appreciate that palbociclib induces a decrease in all cell cycle related proteins, with a clear effect on pRb phosporylation in all models, either responding or not responding, as well as CDK4, confirming the activity of palbociclib in all models.",
-  "notes": "Results (Figure 5B): tumors collected the day after the final dose of 3-week oral palbociclib (2 mg/dose, 5 days/week) vs. solvent control across the 6-model sarcoma PDX panel (which includes MPNST-derived S14; Figure 5B displays 2 representative untreated and treated tumors from 4 models). Source quote preserves the paper's verbatim spelling 'phosporylation'. Paper does not report whether the S14 MPNST donor tumor was NF1-associated or sporadic."
+  "notes": "Results (Figure 5B): tumors collected the day after the final dose of 3-week oral palbociclib (2 mg/dose, 5 days/week) vs. solvent control across the 6-model sarcoma PDX panel (which includes MPNST-derived S14; Figure 5B displays 2 representative untreated and treated tumors from 4 models). Source quote preserves the paper's verbatim spelling 'phosporylation'. Paper does not report whether the S14 MPNST donor tumor was NF1-associated or sporadic. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — multi-object pharmacodynamic Western blot readout combining reduced pRb phosphorylation and reduced CDK4 protein levels across a multi-histology sarcoma PDX panel; one triple holds one object). Entities (HAS_OBJECT): CHEBI:85993 (palbociclib), UniProtKB:P06400 (human RB1/pRb protein; normalizes to NCBIGene:5925), UniProtKB:P11802 (human CDK4 protein; normalizes to NCBIGene:1019), MONDO:0005089 (sarcoma), MONDO:0018177 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:10090 (Mus musculus), genotype_id=MGI:1856108 (Foxn1<nu>), assay_id=OBI:0000854 (Western blot); ECO:0000179 verified. RTX-KG2c PloverDB: 0 existing edges for CHEBI:85993 <-> NCBIGene:1019, CHEBI:85993 <-> MONDO:0005089, and CHEBI:85993 <-> MONDO:0018177. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, scripts/identifier_lookups.py (NCBI Taxonomy, MGI, OBI, ECO), RTX-KG2c PloverDB (kg2cploverdb.transltr.io)."
 }
