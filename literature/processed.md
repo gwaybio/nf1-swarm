@@ -2084,3 +2084,4 @@
 | Erbay et al. (2004) AJNR Am J Neuroradiol — Rapid development of optic glioma in hybrid phakomatosis (NF1 and TS) | 14729526 | 2 | 2026-12-25 | pending_3572c238, pending_aa9e73b4 |
 | Varma et al. (1982) Postgrad Med J | 6808471 | 1 | 2026-12-25 | pending_530accf5 |
 | Zhang et al. (2017) Chin J Cancer | 29020982 | 9 | 2026-12-25 | dc198171, 932c37ea, 822d272c, 80c1180c, 06e4ec65, c4ce77e2, 1eed1036, f3b90b7e, b63dcb1a |
+| Sarmento et al. (2017) An Bras Dermatol | 28538890 | 4 | 2026-12-25 | c0583c07, b1432ca8, c0d2f947, 27270d5d |
