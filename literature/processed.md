@@ -2005,3 +2005,4 @@
 | Gonçalves et al. (2017) Mol Autism | 28932379 | 10 | 2026-12-25 | pending_437a95ea, pending_b1e37566, pending_9e5807f3, pending_a4e47502, pending_b9b99a45, pending_4a0e2fed, pending_17c4708e, pending_d1681fa3, pending_26cacd37, pending_ca78ee6b |
 | Yalcin et al. (2006) Acta Derm Venereol | 16586003 | 4 | 2026-12-25 | 14005c99, 39c70a71, 8ade7668, 6cc220c5 |
 | Thoennissen et al. (2007) Oncol Rep | 17786333 | 6 | 2026-12-25 | 00e53566, a580bf1f, c4126626, c9a1a2c0, ceb3c3b8, ea534293 |
+| Gupta RK, Saran RK, Ghuliani D et al. (2017) Indian J Med Paediatr Oncol | 29200699 | 4 | 2026-12-25 | 966e66da, 67db07d3, a590e3cd, fd8b9851 |
