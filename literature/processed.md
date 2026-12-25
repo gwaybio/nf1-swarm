@@ -2043,3 +2043,4 @@
 | Panteris et al. (2005) — World J Gastroenterol | 16222760 | 2 | 2026-12-25 | pending_a2944ca7, pending_1c67f896 |
 | Popkov et al. (2020) — J Orthop | 32025131 | 3 | 2026-12-25 | ca4029ba, 4f7fda54, 35c5d016 |
 | Seno et al. (2017) Thorac Cancer | 28876532 | 4 | 2026-12-25 | ba32bc50, 11182bc8, 27ac5940, 83721630 |
+| Schofer et al. (2009) | 19830134 | 4 | 2026-12-25 | 7d77b4a0, cb79f3a6, 092a198d, 87c98d19 |
