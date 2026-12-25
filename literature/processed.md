@@ -2189,3 +2189,4 @@
 | Luo et al. (2014) Cell Cycle | 25486365 | 15 | 2026-12-25 | 1f7ed0be, 50aeb9cd, d7cfb1f6, a787ec1b, 1939bc6b, ad545387, 1c6612be, 1d299387, 59502c73, 6cec8da8, 482eff37, 27630019, 5914c834, cb3b9b78, 2efa4f73 |
 | Xu M, Xiong H, Han Y et al. (2018) Front Genet | 30087692 | 7 | 2026-12-25 | ba8ca6d3, 3637044c, e843e64c, c7b07102, 1537d459, 1f3d31b5, 08e828d2 |
 | Cortes-Ciriano et al. (2023) Cancer Discov | 36598417 | 17 | 2026-12-25 | f7d265d2, fa2b151d, 77615028, 41315c98, a61c0b70, f82532ea, 9f3d5408, 06fba94a, 9c3612f8, 8235b198, 41b72177, cb3d392b, 3bc7e4b7, 6c5358c0, f3110050, 2cf17946, c4b36463 |
+| Zheng ZY et al. (2020) Cancer Cell | 32142667 | 26 | 2026-12-25 | 3aa6ca9f, a339f073, 593cc5f9, ed837de8, 606af086, 9977acfc, 5af9fea2, 13645b38, da9b7541, efe5fad1, ebd703f8, fbae5671, 4596e748, bdee86fc, d1e002f4, 2b877933, f38dcbd7, 3ec8641d, 364deb38, 732c3cae, fe1fc9c1, 87f15f6c, a32648a9, 51029bf1, a65eddab, be90ae6c |
