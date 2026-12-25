@@ -1905,3 +1905,4 @@
 | Rafailidis et al. (2014) J Ultrasound | 25177396 | 4 | 2026-12-25 | c90899e8, 1b0f7c99, 882db5aa, cedfa287 |
 | Yang G, Yu H, Liu Y et al. (2021) Exp Biol Med (Maywood) | 33023333 | 4 | 2026-12-25 | ce2701df, 6f5eb887, 7439e948, 2eef83ab |
 | Li Z, Mei H, Liu K et al. (2023) | 36814904 | 6 | 2026-12-25 | 8cc3c88a, 93c814df, ad60f2ee, 0073742d, 26e3e4bf, 235c600f |
+| Sbidian et al. (2011) | 21752287 | 12 | 2026-12-25 | a06e7e1e, 2ca70914, 47b16f55, 3da778b9, a69d9582, 7063f9a8, 53b0f264, 0df685a7, 8e574ed0, 17eae9ef, 713a79ef, b653ad00 |
