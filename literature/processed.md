@@ -1897,3 +1897,4 @@
 | Heaney et al. (2020) Mol Genet Genomic Med | 33085177 | 9 | 2026-12-25 | pending_e68a983c, pending_81ed311e, pending_163eb4a7, pending_854f551e, pending_3637afdb, pending_86cff371, pending_ad96eda0, pending_7493d257, pending_a4488b24 |
 | Bottillo I, De Luca A, Schirinzi A et al. (2007) BMC Med Genet | 17295913 | 11 | 2026-12-25 | 2d184d2c, d08e331a, fd06456a, d0721ce1, 74d74497, cb31ca42, 37ca0ef2, 6b49cdf2, c5a17148, 37702338, 8c2b2819 |
 | Quirk B, Olasz E, Kumar S et al. (2021) — Photobiomodul Photomed Laser Surg | 33470897 | 7 | 2026-12-25 | d89c3d89, 4f36381f, e58ec273, 224261d6, 6d0aa2ec, 7cb4bd8e, b8a8ece2 |
+| Chiang et al. (2012) Dermatol Ther (Heidelb) | 23205330 | 4 | 2026-12-25 | c748f98c, 3ec9af23, 31d82641, 58e4d35a |
