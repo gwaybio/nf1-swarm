@@ -2111,3 +2111,4 @@
 | Fdil et al. (2017) Pan Afr Med J | 29255555 | 2 | 2026-12-25 | dfc5e19d, f9a48c2e |
 | Gorgel A, Cetinkaya DD, Salgur F et al. (2014) Intern Med | 25130111 | 7 | 2026-12-25 | pending_bda8c32b, pending_4e002844, pending_31be779d, pending_7d751af8, pending_bfd2f4e8, pending_de547d6f, pending_60aa97b2 |
 | Leisti EL, Pyhtinen J, Poyhonen M (1996) AJNR Am J Neuroradiol | 8896624 | 2 | 2026-12-25 | 97deef96, 307492dd |
+| Kistler et al. (2014) J Gastrointest Oncol | 25436139 | 2 | 2026-12-25 | 80859a64, 5e4a67df |
