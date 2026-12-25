@@ -1861,3 +1861,4 @@
 | Krakowczyk et al. (2017) | 28138125 | 7 | 2026-12-25 | pending_fff7b30f, pending_f3a1708e, pending_7b173497, pending_62a087b0, pending_221e32ac, pending_018b0c05, pending_8d78a9a9 |
 | Stark AE (2019) Twin Res Hum Genet — stochastic mutation-selection simulation study using speculative published NF1 parameters as illustrative example (no new primary NF1 biological/clinical data; 0 primary claims) | 31342894 | 0 | 2026-12-25 | 0 claims |
 | Cooper et al. (2019) Clin Cancer Res | 30796033 | 10 | 2026-12-25 | d1058f72, 4824f4d6, bb6d345d, 5692d7c6, 67d21449, 8d1b74e1, 906b1638, 8f436cfe, 142613a5, b67c92f0 |
+| Wang et al. (2018) | 28891274 | 4 | 2026-12-25 | 32262630, 36215317, 1f7cf590, 8398b83b |
