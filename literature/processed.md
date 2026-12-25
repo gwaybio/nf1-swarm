@@ -2028,3 +2028,4 @@
 | Choksey KR, Modi JV (2015) — J Orthop Case Rep | 27299072 | 2 | 2026-12-25 | pending_656662df, pending_e1d67ed4 |
 | Cattaneo V, San Martin A, Lew SE, Gelb BD, Pagani MR (2020) Neurobiol Learn Mem — Drosophila Ras85D/Ras-V152G (Noonan syndrome-associated) olfactory memory spacing/repetition study (no NF1/Nf1 manipulation, model, or patient data; out of scope, 0 NF1 claims) | 32360730 | 0 | 2026-12-25 | 0 claims |
 | Li Q, Wang L, Yang H et al. (2024) — Orthop Surg | 38769783 | 4 | 2026-12-25 | 2bdd94df, cb78edb0, 5d8a9a7a, 7dbaf85b |
+| Lin HY et al. (2022) — NF1 cervical kyphosis and vertebral AV fistula | 36050309 | 1 | 2026-12-25 | pending_e6907088 |
