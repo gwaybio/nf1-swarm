@@ -13,8 +13,24 @@
   "source_date": "2018-10-30",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results ('The longest diameter of FASI'): median longest FASI diameter was 1.6 cm on both first MRI (N=49, range 0.8-5.6 cm; 1 degraded by motion artifact) and last MRI (N=31 with repeat MRI and persisting FASI, range 0.7-5.0 cm). FASI >2.5 cm were mostly confluent lesions.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6000416",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0040328",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results ('The longest diameter of FASI'): median longest FASI diameter was 1.6 cm on both first MRI (N=49, range 0.8-5.6 cm; 1 degraded by motion artifact) and last MRI (N=31 with repeat MRI and persisting FASI, range 0.7-5.0 cm). FASI >2.5 cm were mostly confluent lesions. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — null longitudinal statistical finding on FASI longest diameter between first and last MRI; no Biolink predicate fits cleanly). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:6000416 (T2 hyperintense cerebellar lesion; cohort inclusion), HP:0040328 (Focal hyperintensity of cerebral white matter on MRI; closest general HPO focal MRI hyperintensity term for multi-region FASI). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c check (2026-12-25): 0 direct edges for MONDO:0018975 -> HP:6000416 / HP:0040328. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25 via scripts/batch_ground_lookup.py); EBI OLS4 & NCBI Taxonomy (verified via scripts/identifier_lookups.py, 2026-12-25); RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,19 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
-  "assay": "brain MRI (1.5 or 3 Tesla FLAIR)"
+  "tissue_id": "UBERON:0000955",
+  "assay": "brain MRI (1.5 or 3 Tesla FLAIR)",
+  "assay_id": "OBI:0002985"
 }
