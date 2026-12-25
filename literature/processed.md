@@ -2095,3 +2095,4 @@
 | Xiong M, Gilchrest BA, Obayan OK (2015) — JAAD Case Rep | 27075131 | 1 | 2026-12-25 | pending_ef8eb4ef |
 | Morgan et al. (2007) — Leuk Res | 17222906 | 7 | 2026-12-25 | eb8a7225, 62493834, 2929d76d, cbf4338e, 34f1776c, 4574714a, 82f76efa |
 | Sperandio M, Di Poce I, Ricci A et al. (2013) Case Rep Radiol — sporadic non-NF1 parapharyngeal space MPNST CT/MRI case report (71-year-old man explicitly without family history or signs of NF1; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; out of scope, 0 NF1 claims) | 23970990 | 0 | 2026-12-25 | 0 claims |
+| Zhang B, Zou Y, Yang M et al. (2017) Medicine | 29382000 | 5 | 2026-12-25 | pending_ae09b8e9, pending_127bd5c8, pending_4ffced57, pending_6635ff09, pending_75c46880 |
