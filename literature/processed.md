@@ -2074,3 +2074,4 @@
 | Wakuta Y, Mitani T (1988) | 2462179 | 5 | 2026-12-25 | 210e5e8b, 302eb985, 1326d8ca, 252a0d09, 1ace3cab |
 | Bano S et al. (2010) J Pediatr Neurosci | 21042513 | 6 | 2026-12-25 | cf8340cc, 9f18e2fd, 076d82e3, a3bba48c, 604f8b81, 3c225d83 |
 | de Blank et al. (2013) Neuro Oncol | 23658320 | 10 | 2026-12-25 | ff744007, a04ac7cf, 29c067a1, 5b7025f3, 1b6154d9, f9a6ac54, e986f555, 24643147, eea5efe6, 10fd3fa1 |
+| Minagawa T, Shioya R, Sato C et al. (2011) Case Rep Oncol Med — sporadic non-NF1 foot epithelioid MPNST case report (patient explicitly without neurofibromatosis; no NF1 testing or biology reported; out of scope, 0 NF1 claims) | 22606446 | 0 | 2026-12-25 | 0 claims |
