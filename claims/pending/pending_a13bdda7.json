@@ -8,11 +8,33 @@
   "source_date": "2020-01-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016682",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "giant cell glioblastoma",
+    "object_id": "MONDO:0016682"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,16 +42,21 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +70,5 @@
   "knowledge_level": "observation",
   "assay": "gene-targeted next-generation sequencing",
   "source_quote": "Other relevant alterations in this cohort were identified in PTEN, EGFR, RB1, and NF1 and genes, which were altered in 29% (10 tumors), 26% (9 tumors mutated or amplified), 29% (10 tumors), and 17% (6 tumors), respectively.",
-  "notes": "Retrospective cohort of 35 IDH-wildtype GBM FFPE tumor samples (14 with final diagnosis of gcGBM and 21 with multinucleated giant cells in microscopic description, after excluding 1 IDH1 p.R132H mutant secondary GBM). Somatic NF1 alterations detected by custom AmpliSeq 30-gene and routine glioma diagnostic NGS panels. Note typo 'NF1 and genes' is verbatim from Results (Molecular Alterations in gcGBM). Exact NF1 variant details are in Figure 2 and Supplementary Table 2 (not included in PMC text)."
+  "notes": "Retrospective cohort of 35 IDH-wildtype GBM FFPE tumor samples (14 with final diagnosis of gcGBM and 21 with multinucleated giant cells in microscopic description, after excluding 1 IDH1 p.R132H mutant secondary GBM). Somatic NF1 alterations detected by custom AmpliSeq 30-gene and routine glioma diagnostic NGS panels. Note typo 'NF1 and genes' is verbatim from Results (Molecular Alterations in gcGBM). Exact NF1 variant details are in Figure 2 and Supplementary Table 2 (not included in PMC text). Grounding (Otto, 2026-12-25; SRI Name Resolver & Node Normalizer, NF1 core cache, identifier_lookups.py): NF1=NCBIGene:4763, giant cell glioblastoma=MONDO:0016682, glioblastoma=MONDO:0018177, Homo sapiens=NCBITaxon:9606, brain=UBERON:0000955, ECO:0000180 (clinical study evidence). RTX-KG2 check (2026-12-25): 0 existing edges for NCBIGene:4763->MONDO:0016682 and 0 for NCBIGene:4763->MONDO:0018177."
 }
