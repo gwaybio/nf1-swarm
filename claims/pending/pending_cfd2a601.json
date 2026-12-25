@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "Only one of the 52 NF1 patients with OPG (Patient 37) had a tumour that increased in volume during the study period (Fig. 3). The rate of progression was estimated as 2.4% over 5 years (95% confidence intervals: 0.4% to 16%). There was no significant difference in the cumulative rates of progression between children (< 20 years of age) and adults (≥20 years of age) (p = 0.42).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results, 'OPG progression'. Kaplan-Meier 5-year cumulative rate and log-rank test across 283.2 patient-years of follow-up (median 5.2 years, range 0–13.0 years). Additionally, only 1 patient (Patient 8) had a newly-appearing OPG during the study (at age 2.0 years).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results, 'OPG progression'. Kaplan-Meier 5-year cumulative rate and log-rank test across 283.2 patient-years of follow-up (median 5.2 years, range 0–13.0 years). Additionally, only 1 patient (Patient 8) had a newly-appearing OPG during the study (at age 2.0 years). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null per DESIGN.md A7 — longitudinal 5-year cumulative tumor progression rate and null age-group comparison on serial MRI). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma), HP:0009734 (Optic glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay), ECO:0000180 verified; tissue_id left null (no single UBERON term spans the full optic pathway). RTX-KG2c PloverDB (checked 2026-12-25): 0 direct edges for MONDO:0018975 -> HP:0009734 or MONDO:0016167. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25), edge_constraints.yaml v2.2, MONDO/HPO/OBI/ECO/NCBITaxon.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +63,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "serial head MRI",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null
 }

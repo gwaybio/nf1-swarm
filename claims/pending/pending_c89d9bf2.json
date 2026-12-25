@@ -14,24 +14,51 @@
   "source_tier": "primary",
   "source_quote": "In concordance with this finding, we found the prevalence in adults over 19.9 years of age to be 4.9% (95% confidence interval: 3.3% to 7.2%).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "From Discussion (comparing with Créange et al. 1999, 5.8% in adults >18 years). Based on routine head MRIs in 562 unselected NF1 patients.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "From Discussion (comparing with Créange et al. 1999, 5.8% in adults >18 years). Based on routine head MRIs in 562 unselected NF1 patients. | Grounded by Otto (2026-12-25): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0009734 (Optic glioma; Disease-level MONDO:0016167 optic pathway glioma also linked as HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay), ECO:0000180 verified; tissue_id left null (no single UBERON term spans the full optic pathway). RTX-KG2c PloverDB (checked 2026-12-25): 0 direct edges for MONDO:0018975 -> HP:0009734 or MONDO:0016167. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25), edge_constraints.yaml v2.2, MONDO/HPO/OBI/ECO/NCBITaxon.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Optic glioma",
+    "object_id": "HP:0009734"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +69,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "head MRI",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null
 }

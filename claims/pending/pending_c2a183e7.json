@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "Of the 52 OPG patients, the intraorbital optic nerves were affected in 29 patients (56%), the prechiasmatic optic nerves were affected in 32 patients (62%), the optic chiasm was affected in 17 patients (33%) and the optic radiations were affected in 19 patients (37%). 29 patients had two or more areas affected.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Anatomical distribution across the four defined optic pathway regions on head MRI (Abstract / Results summary).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Anatomical distribution across the four defined optic pathway regions on head MRI (Abstract / Results summary). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null per DESIGN.md A7 — quantitative anatomical subregion distribution of OPGs across prechiasmatic/intraorbital optic nerves, optic radiations, and optic chiasm; no Biolink predicate captures regional anatomical prevalence). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma), HP:0009734 (Optic glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay), ECO:0000180 verified; tissue_id left null (no single UBERON term spans the full optic pathway). RTX-KG2c PloverDB (checked 2026-12-25): 0 direct edges for MONDO:0018975 -> HP:0009734 or MONDO:0016167. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25), edge_constraints.yaml v2.2, MONDO/HPO/OBI/ECO/NCBITaxon.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +63,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "head MRI",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null
 }
