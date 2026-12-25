@@ -2038,3 +2038,4 @@
 | Fye et al. (1975) West J Med | 803743 | 3 | 2026-12-25 | c5263763, e050845c, 5d17c8ee |
 | Salla et al. (2009) | 19488471 | 6 | 2026-12-25 | pending_18a62291, pending_543c2a07, pending_c02921ef, pending_0dd11fec, pending_f6da18c9, pending_be3fbbaf |
 | Lefere I, Dalle I, Thieren H et al. (2012) — JBR-BTR | 22880516 | 3 | 2026-12-25 | 16221e83, 996c5ab9, fa639368 |
+| Ozerdem U (2004) Angiogenesis | 15886874 | 7 | 2026-12-25 | ea489a4d, 08cba976, 1ebb7943, f2be6416, bd25a1e5, f513d633, 2d7a453e |
