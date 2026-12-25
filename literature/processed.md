@@ -2162,3 +2162,4 @@
 | Yang et al. (2020) Cell Death Dis | 32606289 | 15 | 2026-12-25 | pending_8a01ce43, pending_cea95c65, pending_e83a78a1, pending_b87355f2, pending_c0acf40c, pending_840a08ee, pending_bc4f71fd, pending_a3b14dfc, pending_41b576a7, pending_dfb57888, pending_830baa34, pending_1d16aa41, pending_39ea01d8, pending_0af38a3c, pending_f4aa9225 |
 | Miranda-Román et al. (2024) Clin Cancer Res | 39269317 | 16 | 2026-12-25 | 77f2a237, 35b2facf, c9858938, e1c267de, f5160201, 90cb2543, 9a941cbe, 0e32fd9c, c635a271, fd140603, 97cbd07f, 1969a9b9, accfcec8, 3113c7e6, 5d220ce0, e85be74c |
 | Plante et al. (2024) | 38900740 | 11 | 2026-12-25 | 5be500e0, ff3b24e3, 2fb7dead, 1919e1f2, 4d5d8dd4, fcb31464, 41dc480e, be4cc083, dfbafe0a, dd5c245d, cfa6098e |
+| Knewitz et al. (2021) Sarcoma | 34646065 | 6 | 2026-12-25 | 3307e0db, 4f8fc659, f0e6468d, 04cc5eec, 3347bdc9, 4d94b9c0 |
