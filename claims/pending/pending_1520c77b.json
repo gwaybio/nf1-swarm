@@ -8,7 +8,38 @@
   "source_date": "2021-01-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002239",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10721",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28906",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q5XXA6",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +50,22 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002114",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +79,5 @@
   "tissue": "second portion of the duodenum",
   "assay": "endoscopic biopsy histopathology, computerized axial tomography, and immunohistochemistry (CD117, CD34, DOG1)",
   "source_quote": "The histopathological study of the biopsy taken by endoscopy reported the presence of a gastrointestinal stromal tumor, the computerized axial tomography scan also reported a tumor in the second portion of the duodenum measuring 42 × 36 mm and the immunohistochemical study was positive for CD117, CD34 and DOG1.",
-  "notes": "Clinical case 1 (N=1). Patient context from opening paragraph of Clinical case 1: '54-year-old female patient with a history of neurofibromatosis diagnosed at 35 years of age. She presented three bleeding episodes, of three, two and one year of evolution, respectively.' Resected duodenal GIST measured 4 x 3 x 3 cm, low risk of malignancy, <2 mitoses/50 HPF, 1 mm tumor-free margins."
+  "notes": "Clinical case 1 (N=1). Patient context from opening paragraph of Clinical case 1: '54-year-old female patient with a history of neurofibromatosis diagnosed at 35 years of age. She presented three bleeding episodes, of three, two and one year of evolution, respectively.' Resected duodenal GIST measured 4 x 3 x 3 cm, low risk of malignancy, <2 mitoses/50 HPF, 1 mm tumor-free margins. [Otto 2026-12-25] Grounded via SRI Name Resolver & Node Normalizer (2026-12-25; MONDO, HPO, UniProtKB, UBERON, NCBITaxon): NF1=MONDO:0018975, GIST=MONDO:0011719 (HP:0100723 normalizes here), GI bleeding=HP:0002239, CD117/KIT=UniProtKB:P10721 (NCBIGene:3815), CD34=UniProtKB:P28906 (NCBIGene:947), DOG1/ANO1=UniProtKB:Q5XXA6 (NCBIGene:55107), duodenum=UBERON:0002114 (no separate UBERON term for descending duodenum), organism=NCBITaxon:9606. Claim-only (semantic_triple: null): single-patient presentation combining Disease-Disease co-occurrence (NF1 + GIST), GI hemorrhage, and IHC protein marker profile with no single matching Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 check: 0 edges for MONDO:0018975|MONDO:0011719 and MONDO:0018975|HP:0100723."
 }
