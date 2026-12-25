@@ -1985,3 +1985,4 @@
 | Sonoda et al. (1994) Neurol Med Chir (Tokyo) | 7526255 | 3 | 2026-12-25 | 8ba92539, 709f3d4a, 6fdedd32 |
 | Begum-Ali et al. (2021) | 34049498 | 8 | 2026-12-25 | dbaba62f, 14ba43df, 70e2f416, b7d62162, f60f8eec, 57a462a6, 518b0de9, 1e479d1d |
 | Park et al. (2001) Korean J Intern Med | 11769579 | 4 | 2026-12-25 | 47e329e7, 346d01fe, 65c035c4, c98ecc51 |
+| Kolesnik et al. (2017) Mol Autism | 29204259 | 11 | 2026-12-25 | 6649a36f, 1311946f, 204fc724, 84ff780c, d4cd87e3, e3f59421, cb8c9b06, 851aa14b, c6805095, 73157ef2, 6e4eefa8 |
