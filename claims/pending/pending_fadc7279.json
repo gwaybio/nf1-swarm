@@ -8,7 +8,23 @@
   "source_date": "2019-07-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0334067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002756",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,16 +35,21 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001438",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "source_quote": "Plain film radiographs of the right knee showed a minimally displaced pathological fracture through the proximal tibia and fibula metaphyses (figure 1). The fracture lines passed through a multiloculated lucent lesion with faint sclerotic margins involving the tibia and fibula metaphyses the features of which were consistent with NOF.",
   "tissue": "proximal tibia and fibula metaphyses",
   "assay": "plain film radiography",
-  "notes": "Case report (n=1, 13-year-old girl with clinically diagnosed maternally inherited NF1 meeting NIH criteria: >30 CALMs, axillary/inguinal freckling, Lisch nodules, first-degree relative with NF1; no genetic testing performed). Case presentation section; Discussion notes proximal tibial lesions were consistent with coalescent NOFs."
+  "notes": "Case report (n=1, 13-year-old girl with clinically diagnosed maternally inherited NF1 meeting NIH criteria: >30 CALMs, axillary/inguinal freckling, Lisch nodules, first-degree relative with NF1; no genetic testing performed). Case presentation section; Discussion notes proximal tibial lesions were consistent with coalescent NOFs. Grounding (otto, 2026-12-25): SRI Name Resolver + Node Normalizer (MONDO:0018975 neurofibromatosis type 1; UMLS:C0334067 Non-Ossifying Fibroma; HP:0002756 Pathologic fracture; NCBITaxon:9606 Homo sapiens), EBI OLS4 (UBERON:0001438 metaphysis; ECO:0000180 clinical study evidence; no exact OBI assay term for plain film radiography, assay_id left null). Claim-only (semantic_triple: null; DESIGN.md A7): single-patient case observation of traumatic pathological fracture through an NOF lesion in NF1; no Disease->Disease predicate exists in edge_constraints.yaml and a direct NF1->Pathologic fracture edge would omit the mediating NOF and trauma. RTX-KG2: 0 edges for MONDO:0018975|HP:0002756 and 0 edges for MONDO:0018975|UMLS:C0334067."
 }
