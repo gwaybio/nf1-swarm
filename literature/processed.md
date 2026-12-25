@@ -2102,3 +2102,4 @@
 | Vandenbroucke et al. (2001) Nucleic Acids Res | 11433044 | 2 | 2026-12-25 | pending_69b5f6ed, pending_58f98e4b |
 | D'souza MM, Jaimini A, Kumar Dhali T et al. (2013) Indian J Nucl Med — sporadic non-NF1 lower-limb MPNST masquerading as infectious dermatoses 18F-FDG PET/CT case report (64-year-old male gardener with sporadic MPNST; no NF1 diagnosis, genetic testing, or primary NF1 biology; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 24250026 | 0 | 2026-12-25 | 0 claims |
 | Lacaze et al. (2003) Br J Cancer | 14647135 | 7 | 2026-12-25 | fd094bf4, 795397a5, 3b3ef780, e46c95c5, 8a57a2b3, beb1e3eb, 384abe64 |
+| Marder CP, Chew FS (2010) Radiol Case Rep | 27307869 | 6 | 2026-12-25 | pending_fcd39120, pending_87dd3fe9, pending_d039d040, pending_3e9c1657, pending_f1e42431, pending_8842a41a |
