@@ -2041,3 +2041,4 @@
 | Ozerdem U (2004) Angiogenesis | 15886874 | 7 | 2026-12-25 | ea489a4d, 08cba976, 1ebb7943, f2be6416, bd25a1e5, f513d633, 2d7a453e |
 | Carter JE, Laurini JA (2008) — World J Gastroenterol | 19030214 | 2 | 2026-12-25 | pending_b825fd42, pending_210c7dc1 |
 | Panteris et al. (2005) — World J Gastroenterol | 16222760 | 2 | 2026-12-25 | pending_a2944ca7, pending_1c67f896 |
+| Popkov et al. (2020) — J Orthop | 32025131 | 3 | 2026-12-25 | ca4029ba, 4f7fda54, 35c5d016 |
