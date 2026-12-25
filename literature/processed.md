@@ -1982,3 +1982,4 @@
 | Zipfel et al. (2020) | 32506255 | 15 | 2026-12-25 | c812128d, 6b457454, bb435c18, 353b5600, 4ddb6763, 8c2794ab, ebd2cbcf, 83f2f025, 524686a1, c9c86712, 38c09f25, b8e02193, 61b0c98b, 71bfb0c8, 15e022b8 |
 | Hyodo et al. (2012) Br J Radiol | 22308222 | 2 | 2026-12-25 | pending_94eaf3fb, pending_24ee90ff |
 | Sakamoto H et al. (2003) Intern Med | 12924511 | 1 | 2026-12-25 | 361848d8 |
+| Sonoda et al. (1994) Neurol Med Chir (Tokyo) | 7526255 | 3 | 2026-12-25 | 8ba92539, 709f3d4a, 6fdedd32 |
