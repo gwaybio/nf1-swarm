@@ -14,8 +14,27 @@
   "source_tier": "primary",
   "source_quote": "The patient was planned for single-agent doxorubicin, but he developed respiratory failure type 2 and elected a “do not resuscitate” status, so he was referred for palliative care. The patient died at home 7 months after the operation, and an autopsy was not done, because it is only indicated in cases of homicide or upon family request in Jordan.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1); NF1 status not reported. Followed disease progression on two cycles of palliative ifosfamide/etoposide and 50 Gy/8-fraction radiotherapy to pulmonary metastases (Case presentation, para 3).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021113",
+      "name": "respiratory failure",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0024883",
+      "name": "metastatic neoplasm",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1); NF1 status not reported. Followed disease progression on two cycles of palliative ifosfamide/etoposide and 50 Gy/8-fraction radiotherapy to pulmonary metastases (Case presentation, para 3). Grounding (Otto, 2026-12-25, SRI Name Resolver/Node Normalizer + EBI OLS4 MONDO/UBERON/NCBITaxon): HP:0002878 normalizes to MONDO:0021113 (respiratory failure); RTX-KG2 check MONDO:0017827|MONDO:0021113 returned 0 edges. Planned doxorubicin (CHEBI:28748) omitted from related_nodes because it was never administered. Claim-only (semantic_triple: null per DESIGN.md A7) because clinical course and mortality outcome have no clean Biolink predicate in edge_constraints.yaml.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +45,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "tissue": "lung"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "lung",
+  "tissue_id": "UBERON:0002048"
 }
