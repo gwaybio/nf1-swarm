@@ -8,7 +8,33 @@
   "source_date": "2019-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:137113",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:57261",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +45,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +74,5 @@
   "genotype": "Nf1-/-; Tp53-/-",
   "construct": "doxycycline-inducible Brd4 shRNA (pTripz) and luciferase",
   "assay": "caliper tumor volume measurement, in vivo bioluminescence imaging, and final tumor weight measurement",
-  "notes": "Results (Figures 5A-F) and Methods (Animal Studies): Female athymic nude mice (>=8 weeks old) implanted with luciferase-expressing Nf1/Tp53-inactivated mMPNST cells (<100 mm3 solid tumors) treated with doxycycline (shBrd4 vs shCONTROL) plus daily vehicle or JQ1 for 20 days; final tumor weight at day 20 was consistent."
+  "notes": "Results (Figures 5A-F) and Methods (Animal Studies): Female athymic nude mice (>=8 weeks old) implanted with luciferase-expressing Nf1/Tp53-inactivated mMPNST cells (<100 mm3 solid tumors) treated with doxycycline (shBrd4 vs shCONTROL) plus daily vehicle or JQ1 for 20 days; final tumor weight at day 20 was consistent. | Grounded by Otto (2026-12-25): Claim-only (semantic_triple: null) because efficacy is specifically for combined Brd4 shRNA knockdown plus JQ1 vs single-agent treatment rather than JQ1 monotherapy. Entities: CHEBI:137113 (JQ1), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:57261 (mouse Brd4; human ortholog NCBIGene:23476), NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763), NCBIGene:22059 (mouse Trp53; human ortholog NCBIGene:7157). Context: NCBITaxon:10090 (Mus musculus); cell_line_id/cell_type_id/genotype_id/assay_id left null. RTX-KG2c: 0 edges for CHEBI:137113 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25); RTX-KG2c PloverDB (checked 2026-12-25); ECO verified via identifier_lookups.py."
 }

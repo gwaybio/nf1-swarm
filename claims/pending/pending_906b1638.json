@@ -8,7 +8,48 @@
   "source_date": "2019-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:230507",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:126619980",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:137113",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O60885",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:142",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:836",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +60,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_1Y70",
   "cell_type_id": null,
   "tissue": null,
   "tissue_id": null,
@@ -43,5 +89,5 @@
   "genotype": null,
   "construct": null,
   "assay": "Western blot, Annexin V flow cytometry apoptosis assay, and ATP CellTiter Glo viability assay",
-  "notes": "Results (Figures 3A-C): 3-day treatment with Cereblon-recruiting ARV825 or VHL-recruiting ARV771 in human S462 MPNST cells; 1 uM ARV771 produced near-undetectable BRD4 levels, slightly more potent than 1 uM ARV825. A hook effect with rising BRD4 levels occurred between 1 uM and 10 uM."
+  "notes": "Results (Figures 3A-C): 3-day treatment with Cereblon-recruiting ARV825 or VHL-recruiting ARV771 in human S462 MPNST cells; 1 uM ARV771 produced near-undetectable BRD4 levels, slightly more potent than 1 uM ARV825. A hook effect with rising BRD4 levels occurred between 1 uM and 10 uM. | Grounded by Otto (2026-12-25): Claim-only (semantic_triple: null) because claim spans two PROTACs (ARV825, ARV771) and multiple cellular/molecular outcomes (BRD4 degradation, cleaved-PARP/Caspase 3, apoptosis, IC50 vs JQ1). Entities: CHEBI:230507 (ARV-825), PUBCHEM.COMPOUND:126619980 (ARV-771), CHEBI:137113 (JQ1), MONDO:0017827 (malignant peripheral nerve sheath tumor), UniProtKB:O60885 (human BRD4 protein; gene NCBIGene:23476), NCBIGene:142 (human PARP1), NCBIGene:836 (human CASP3), CVCL_1Y70 (S462). Context: NCBITaxon:9606 (Homo sapiens), CVCL_1Y70 (Cellosaurus S462); cell_type_id/assay_id left null. RTX-KG2c: 0 edges to MONDO:0017827 for ARV-825, ARV-771, and JQ1. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25); Cellosaurus REST API (accessed 2026-12-25); RTX-KG2c PloverDB (checked 2026-12-25); ECO verified via identifier_lookups.py."
 }

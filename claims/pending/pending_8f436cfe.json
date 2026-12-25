@@ -8,7 +8,38 @@
   "source_date": "2019-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:230507",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:126619980",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9ESU6",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +50,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +79,5 @@
   "genotype": "Nf1-/-; Tp53-/-",
   "construct": null,
   "assay": "Western blot and Annexin V flow cytometry apoptosis assay",
-  "notes": "Results (Figures 3D-F): Both PROTACs also inhibited mMPNST cell viability more potently than JQ1 at their highest dose (Figure 3F), and co-treatment with JQ1 (1 uM) blunted BRD4 depletion and added little to no apoptosis over PROTAC alone."
+  "notes": "Results (Figures 3D-F): Both PROTACs also inhibited mMPNST cell viability more potently than JQ1 at their highest dose (Figure 3F), and co-treatment with JQ1 (1 uM) blunted BRD4 depletion and added little to no apoptosis over PROTAC alone. | Grounded by Otto (2026-12-25): Claim-only (semantic_triple: null) because claim compares two PROTACs (ARV825 vs ARV771) across BRD4 depletion and apoptosis. Entities: CHEBI:230507 (ARV-825), PUBCHEM.COMPOUND:126619980 (ARV-771), MONDO:0017827 (malignant peripheral nerve sheath tumor), UniProtKB:Q9ESU6 (mouse Brd4 protein; gene NCBIGene:57261, human ortholog UniProtKB:O60885), NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763), NCBIGene:22059 (mouse Trp53; human ortholog NCBIGene:7157). Context: NCBITaxon:10090 (Mus musculus); cell_line_id/cell_type_id/genotype_id/assay_id left null. RTX-KG2c: 0 edges to MONDO:0017827 for ARV-825 and ARV-771. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25); RTX-KG2c PloverDB (checked 2026-12-25); ECO verified via identifier_lookups.py."
 }

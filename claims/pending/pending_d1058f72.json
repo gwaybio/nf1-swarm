@@ -8,7 +8,33 @@
   "source_date": "2019-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:137113",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:57261",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +45,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +74,5 @@
   "genotype": "Nf1-/-; Tp53-/-",
   "construct": "doxycycline-inducible Cas9 with Brd4-targeting sgRNA (sgBRD4.1)",
   "assay": "ATP CellTiter Glo viability assay and Annexin V flow cytometry apoptosis assay",
-  "notes": "Results (Figures 1B-D, S1E-F, S2A): Brd4 knockout clones c4 and c13 (loss of BRD4 protein via biallelic indels) were compared against parental, sgControl clones c1 and c2, and unedited sgBrd4 clone c3 in Nf1/Tp53-inactivated mouse SKP-derived mMPNST cells."
+  "notes": "Results (Figures 1B-D, S1E-F, S2A): Brd4 knockout clones c4 and c13 (loss of BRD4 protein via biallelic indels) were compared against parental, sgControl clones c1 and c2, and unedited sgBrd4 clone c3 in Nf1/Tp53-inactivated mouse SKP-derived mMPNST cells. | Grounded by Otto (2026-12-25): Claim-only (semantic_triple: null) because CRISPR/Cas9 Brd4 knockout hypersensitization to JQ1 has no clean Biolink predicate in edge_constraints.yaml v2.2. Entities: CHEBI:137113 (JQ1), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBIGene:57261 (mouse Brd4; human ortholog NCBIGene:23476), NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763), NCBIGene:22059 (mouse Trp53; human ortholog NCBIGene:7157). Context: NCBITaxon:10090 (Mus musculus); cell_line_id/cell_type_id/genotype_id/assay_id left null (lab-derived mMPNST lacks Cellosaurus ID; tumor identity in MONDO; allele accessions unstated; composite assay). RTX-KG2c: 0 edges for CHEBI:137113 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25); RTX-KG2c PloverDB (checked 2026-12-25); ECO verified via identifier_lookups.py."
 }
