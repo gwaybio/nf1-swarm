@@ -2018,3 +2018,4 @@
 | Wolters PL, Reda S, Martin S et al. (2022) | 34536052 | 5 | 2026-12-25 | 414ce6f0, 6664da37, 892fee9d, a7bfa32b, 7a881182 |
 | Schreck KC, Morin A, Zhao G et al. (2021) — Clin Cancer Res | 34433654 | 6 | 2026-12-25 | 39a5c560, 7b60b644, 40c51689, b0b2cb1f, 6d7df767, eb6dcaba |
 | Hakozaki M et al. (2014) PLoS One | 24516579 | 10 | 2026-12-25 | a104291e, d0dd16f0, 3e2dc0c9, ce83f8ee, 77db2838, b443fdac, 495c328d, 13c4dea7, 4cd8788a, 7e55faa1 |
+| Schreck KC, Allen AN, Wang J et al. (2020) — Neurooncol Adv | 33235998 | 14 | 2026-12-25 | b45876a9, b7ec714e, b4fe386b, ebb5a450, 81915ed3, 3c09ef0a, 625e0b89, 5042e298, afeea933, 93fc661c, 4c9985b0, ffd367b9, 2aefb55c, b3b47a80 |
