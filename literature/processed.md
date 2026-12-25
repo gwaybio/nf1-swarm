@@ -2118,3 +2118,4 @@
 | Yamamoto R, Kato S, Maru T et al. (2016) — Intern Med | 26984078 | 3 | 2026-12-25 | 2026c7d3, 911b3c98, cce61d5b |
 | Miyazaki T et al. (2011) Ann Thorac Cardiovasc Surg | 21697796 | 2 | 2026-12-25 | 4eb3303e, 949011c4 |
 | Rodriguez-Guzman et al. (2014) J Clin Med Res | 24578758 | 4 | 2026-12-25 | 12256c90, 5c5ffb6f, 3bcc5b6b, 05c6eb39 |
+| Conforti et al. (2014) Neuropsychiatr Dis Treat | 24476631 | 3 | 2026-12-25 | 2263e003, f9e23d32, ce23766f |
