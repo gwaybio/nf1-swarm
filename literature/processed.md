@@ -1810,3 +1810,4 @@
 | Shirol SS et al. (2015) J Cutan Aesthet Surg | 26644744 | 4 | 2026-12-25 | 3e7b1498, 6c98f5b2, 7d568c4c, f433a45e |
 | Larson et al. (2018) Spine Deform | 30122392 | 7 | 2026-12-25 | 34a4e038, 26f759c5, 0605bed8, 777bc9c2, e0f6b84c, d4e56073, cf8fb95f |
 | Piotrowski et al. (2014) Nat Genet | 24362817 | 8 | 2026-12-25 | a581ae77, 599a4c9f, 930c6e59, 837f300b, cb2dc08b, 61d87879, fe3baf6e, a70c7fa3 |
+| Smith MJ, Isidor B, Beetz C et al. (2015) Neurology — germline LZTR1 mutations in schwannomatosis and unilateral vestibular schwannoma (NF2/SMARCB1/LZTR1 cohort; no NF1 patients or biology; out of scope, 0 NF1 claims) | 25480913 | 0 | 2026-12-25 | 0 claims |
