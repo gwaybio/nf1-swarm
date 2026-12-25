@@ -1781,3 +1781,4 @@
 | Nthumba PM, Juma PI (2011) ISRN Surg | 22084762 | 5 | 2026-12-25 | pending_14263328, pending_42d41066, pending_37957520, pending_4b32e2ff, pending_4d1814f9 |
 | Kolberg M et al. (2013) Neuro Oncol | 23161774 | 9 | 2026-12-25 | d625247e, b028c881, 42d2a43a, 74547b75, 69fbadce, 914cba4e, 805d9976, 0b594b6c, cdf0db09 |
 | Malone et al. (2017) Cancer Discov | 28963352 | 19 | 2026-12-25 | a1be691b, 42fe2a24, 8380166e, 86871609, 10f8858f, 70244773, d6ef4fa7, 115898dd, 9b26ec4c, e89f630a, 9530f260, 3f08697f, 90441cfc, c57a86f3, 92a74f36, e132b812, 48e41270, 7938b49e, 7df9b50b |
+| Zayda et al. (2022) — J Orthop Traumatol | 36149607 | 6 | 2026-12-25 | f7d0a0b3, 7b208f79, 60565d4d, 2bb06a09, b7b56018, c2825558 |
