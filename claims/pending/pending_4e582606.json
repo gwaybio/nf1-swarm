@@ -7,7 +7,18 @@
   "source_year": 2019,
   "source_date": "2019-04-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002857",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +45,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tibia",
+  "tissue_id": "UBERON:0000979",
   "claim_text": "In the 36-tibia Paley cross-union CPT cohort, telescopic rod pull-out from the distal or proximal epiphysis occurred in 6 of 18 external fixator cases and 0 of 18 plate cases (17% combined), and was associated with proximal tibial valgus growth.",
   "source_quote": "The telescopic rod pulled out of the epiphysis distally or proximally in six EF and 0 P cases; 17% C. There was an association of nail pull to cases where the proximal tibia grew into valgus.",
-  "notes": "Unpublished retrospective review by Dr. Anna Hell (accepted for POSNA May 2019) reported in Paley 2019. Following sentence notes valgus deformity at the knee was treated with a medial proximal tibial hemiepiphysiodesis plate in 5 EF and 0 P cases. No p-value reported for the association.",
+  "notes": "Unpublished retrospective review by Dr. Anna Hell (accepted for POSNA May 2019) reported in Paley 2019. Following sentence notes valgus deformity at the knee was treated with a medial proximal tibial hemiepiphysiodesis plate in 5 EF and 0 P cases. No p-value reported for the association. | Grounded by Otto (2026-12-24): claim-only (semantic_triple: null per DESIGN.md A7) -- surgical device complication incidence (telescopic rod pull-out 6/18 EF, 0/18 P) and unquantified observational association with proximal tibial valgus growth; no fitting Biolink predicate in edge_constraints.yaml v2.2. Entities (HAS_OBJECT): MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0002857 (Genu valgum; closest HPO phenotype for proximal tibial valgus growth / valgus deformity at the knee referenced in the adjacent sentence). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000979 (tibia), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c TRAPI 1.5 knowledge_graph check (2026-12-24): 0 direct edges for MONDO:0017462 -> HP:0002857 or NCBIGene:4763/MONDO:0018975/MONDO:0021061 -> MONDO:0017462 (gene-level NCBIGene:4763 -> HP:0009736 has 1 edge, 2 sources, 0 PMIDs). Sources (accessed 2026-12-24): SRI Name Resolver v1.7.0 & SRI Node Normalizer v2.5.1 (local bmt Biolink v4.4.4; edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1); EBI OLS4 (loaded 2026-12-18: MONDO 2026-12-01, HP 2026-12-09, NCBITaxon 2026-11-09, UBERON & ECO); RTX-KG2c PloverDB (kg2cploverdb.transltr.io/query).",
   "pending_id": "4e582606"
 }
