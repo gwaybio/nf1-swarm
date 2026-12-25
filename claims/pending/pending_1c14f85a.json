@@ -12,8 +12,24 @@
   "source_year": 2019,
   "source_date": "2019-06-07",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results (Figure 1b; Supplementary Table 1) and Methods (Reanalysis of publicly available histone modification data): combines the 6 nerve sheath tumor cell lines from this study with public histone MS datasets from LeRoy et al. 2013 (PMID:23826629) and Stafford et al. 2018 (PMID:30402543), z-score normalized across 39 cell lines.",
+  "related_nodes": [
+    {
+      "label": "Pathway",
+      "identifier": "GO:0035098",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results (Figure 1b; Supplementary Table 1) and Methods (Reanalysis of publicly available histone modification data): combines the 6 nerve sheath tumor cell lines from this study with public histone MS datasets from LeRoy et al. 2013 (PMID:23826629) and Stafford et al. 2018 (PMID:30402543), z-score normalized across 39 cell lines. | Grounded by Otto on 2026-12-25: claim-only (semantic_triple=null per DESIGN.md A7 — quantitative z-score normalized histone PTM [H3K27me3/me2/me1] comparison across 39 human cancer cell lines comparing PRC2-loss MPNST vs H3K27M-mutant glioma; no Biolink predicate in edge_constraints.yaml captures comparative chromatin mark profiling). Entities: GO:0035098 (ESC/E(Z) complex / PRC2), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0021042 (glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0003930 (liquid chromatography-tandem mass spectrometry assay). RTX-KG2c check (2026-12-25): 0 edges for GO:0035098 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25), EBI OLS4 (MONDO/GO/OBI, accessed 2026-12-25), NCBI Taxonomy (via identifier_lookups.py 2026-12-25), RTX-KG2c (checked 2026-12-25).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +63,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "liquid chromatography-mass spectrometry (LC-MS/MS) of histones",
-  "assay_id": null,
+  "assay_id": "OBI:0003930",
   "variant": null
 }
