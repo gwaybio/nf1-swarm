@@ -2016,3 +2016,4 @@
 | Campbell et al. (2021) — Cancer Discov | 33563663 | 7 | 2026-12-25 | 688ebe02, e1de2ec9, 810c3a70, a38ffa20, d59de30c, 5ff378fd, 84330b7a |
 | Alotaibi et al. (2008) Mutat Res | 17889038 | 3 | 2026-12-25 | 421cb7bf, 51a4d9ea, c803afa1 |
 | Wolters PL, Reda S, Martin S et al. (2022) | 34536052 | 5 | 2026-12-25 | 414ce6f0, 6664da37, 892fee9d, a7bfa32b, 7a881182 |
+| Schreck KC, Morin A, Zhao G et al. (2021) — Clin Cancer Res | 34433654 | 6 | 2026-12-25 | 39a5c560, 7b60b644, 40c51689, b0b2cb1f, 6d7df767, eb6dcaba |
