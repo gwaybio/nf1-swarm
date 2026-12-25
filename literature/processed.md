@@ -1895,3 +1895,4 @@
 | Ponti et al. (2011) Hered Cancer Clin Pract | 21838856 | 10 | 2026-12-25 | pending_06474d35, pending_9bcc5fb0, pending_8b7b4bb3, pending_6d3c6260, pending_06ea7195, pending_7fb70e89, pending_77da389e, pending_925513ae, pending_a6953f13, pending_798e1320 |
 | Kunisada et al. (2021) | 33878668 | 3 | 2026-12-25 | 289821d5, 96c57508, 10e07557 |
 | Heaney et al. (2020) Mol Genet Genomic Med | 33085177 | 9 | 2026-12-25 | pending_e68a983c, pending_81ed311e, pending_163eb4a7, pending_854f551e, pending_3637afdb, pending_86cff371, pending_ad96eda0, pending_7493d257, pending_a4488b24 |
+| Bottillo I, De Luca A, Schirinzi A et al. (2007) BMC Med Genet | 17295913 | 11 | 2026-12-25 | 2d184d2c, d08e331a, fd06456a, d0721ce1, 74d74497, cb31ca42, 37ca0ef2, 6b49cdf2, c5a17148, 37702338, 8c2b2819 |
