@@ -2136,3 +2136,4 @@
 | Rosenberg et al. (1988) — J Neurol Neurosurg Psychiatry | 2906090 | 1 | 2026-12-25 | pending_423b8981 |
 | Mullins & Hackman (2014) — Case Rep Otolaryngol | 25548703 | 4 | 2026-12-25 | 98529ac8, cfe5d734, e19fd1da, a55de7b7 |
 | Friedrich RE, Heiland M, Kehler U, Schmelzle R (2003) — Skull Base | 15912180 | 5 | 2026-12-25 | 49e217fc, d3a6a6ce, 676da535, fa5f29c4, 82aff516 |
+| Bernthal et al. (2013) Cancers (Basel) | 24216989 | 11 | 2026-12-25 | e353cfc8, d599c286, 0375836e, 93610913, ee798382, dd85b529, 9fc18ae4, adc71dbe, 0de44133, 85785a54, 96021045 |
