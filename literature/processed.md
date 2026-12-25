@@ -2091,3 +2091,4 @@
 | Schaefer IM et al. (2013) Int J Clin Exp Pathol — Soft tissue perineurioma and other unusual tumors in NF1 | 24294391 | 7 | 2026-12-25 | 1841d411, e07975d3, 5057836d, dc81ed15, a118406a, 14877be8, a4b09d3b |
 | Sonar M, Isik M, Ekmekci AY, Solmaz OA (2012) BMJ Case Rep — Jaffe-Campanacci syndrome case report with bilateral pathological lower-limb fractures (NF1 explicitly excluded on clinical differential diagnosis; no NF1 genetic testing or NF1 biology reported; out of scope, 0 NF1 claims) | 23087282 | 0 | 2026-12-25 | 0 claims |
 | Gill et al. (2019) BMJ Case Rep | 31331926 | 3 | 2026-12-25 | fadc7279, 22322d7d, 00590a93 |
+| Wong CL, Fok CK, Tam VH (2018) | 29623209 | 4 | 2026-12-25 | 72415369, 756c2392, 42c735ad, 252d6acd |
