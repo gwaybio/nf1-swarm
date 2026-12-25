@@ -2014,3 +2014,4 @@
 | Perez M, Muñoz-Galván S, Jiménez-García MP et al. (2015) | 26528855 | 5 | 2026-12-25 | 55ba230e, 78712fbd, f8109dd6, a9fc4a47, de6c50b0 |
 | Maertens O, Kuzmickas R, Manchester HE et al. (2019) | 30709805 | 5 | 2026-12-25 | 0fabaebb, dc62fe50, a683192b, 3f5bbdce, a4a9a1dc |
 | Campbell et al. (2021) — Cancer Discov | 33563663 | 7 | 2026-12-25 | 688ebe02, e1de2ec9, 810c3a70, a38ffa20, d59de30c, 5ff378fd, 84330b7a |
+| Alotaibi et al. (2008) Mutat Res | 17889038 | 3 | 2026-12-25 | 421cb7bf, 51a4d9ea, c803afa1 |
