@@ -17,13 +17,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "jejunum",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002115",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -32,7 +32,33 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5156",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -41,7 +67,12 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Case report (n=1): 27-year-old female with known NF1 and a solitary jejunal GIST; genomic DNA was prepared from formalin-fixed tumor tissue (Qiagen). Primer sequences are reported in Table 1 (where PDGFRA is written as \"PDGFA gene\" and \"PDGF-α\" in the preceding sentence)."
+  "notes": "Case report (n=1): 27-year-old female with known NF1 and a solitary jejunal GIST; genomic DNA was prepared from formalin-fixed tumor tissue (Qiagen). Primer sequences are reported in Table 1 (where PDGFRA is written as \"PDGFA gene\" and \"PDGF-α\" in the preceding sentence). Grounding (otto, 2026-12-25): claim-only (semantic_triple: null) because this is an n=1 multi-gene exon-targeted negative sequencing finding (no mutations detected in specific exons of KIT and PDGFRA) that cannot be faithfully encoded as a single GENE_ASSOCIATED_WITH_CONDITION triple. Grounded via SRI Name Resolver/Node Normalizer & EBI OLS4 (NCBIGene:3815 KIT, NCBIGene:5156 PDGFRA, MONDO:0018975, MONDO:0011719, HP:0100723, NCBITaxon:9606, UBERON:0002115)."
 }
