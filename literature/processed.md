@@ -1891,3 +1891,4 @@
 | Moratti C, Andersson T (2012) Interv Neuroradiol | 22958775 | 2 | 2026-12-25 | 2d6a57de, deb1af48 |
 | Kurahashi et al. (2003) Am J Hum Genet | 12557125 | 3 | 2026-12-25 | 3693e8d6, b8af3f0a, 557025c9 |
 | Gupta V, Sabri K, Whelan KF et al. (2015) — Middle East Afr J Ophthalmol | 25624686 | 4 | 2026-12-25 | pending_99f379c3, pending_580d123d, pending_6b3cc5a1, pending_8f271c3b |
+| Sbidian E, Hadj-Rabia S, Riccardi VM et al. (2012) Orphanet J Rare Dis | 22943186 | 7 | 2026-12-25 | pending_e27a15d4, pending_f49b342c, pending_73b5cba1, pending_a34a6196, pending_5f965bae, pending_66cd1434, pending_9c237b3f |
