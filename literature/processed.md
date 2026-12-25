@@ -2059,3 +2059,4 @@
 | Nabi J (2013) | 23691379 | 2 | 2026-12-25 | 04de0640, 9599e76c |
 | Johnston JJ, van der Smagt JJ, Rosenfeld JA et al. (2018) Genet Med — autosomal recessive Noonan syndrome associated with biallelic LZTR1 variants (12 families, 23 affected children; NF1 only listed on 19-gene RASopathy NGS panel; no NF1 patients or biology; out of scope, 0 NF1 claims) | 29469822 | 0 | 2026-12-25 | 0 claims |
 | Rousseau et al. (2011) BMC Neurol | 21255467 | 8 | 2026-12-25 | 81a7b61e, 84c0181d, 5935b2c1, 887b92e3, 73e93487, 7119a5f6, 31cc21de, aa38e264 |
+| Hulsebos et al. (2007) Am J Hum Genet | 17357086 | 5 | 2026-12-25 | b2199c70, fb5de16e, 35924059, e358a142, bc026021 |
