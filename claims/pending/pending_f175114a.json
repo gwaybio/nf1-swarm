@@ -17,19 +17,36 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Brain MRI radiology report (UBO presence/absence) and single-word reading classification (WIAT Basic Reading, WJ-R Word Attack)",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010522",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Results, Initial Analyses (Table 1): UBOs present in 9/13 NF+RD (2 no UBOs, 2 no radiology report) and 6/12 NFnoRD (5 no UBOs, 1 no radiology report); small sample size limits power.",
+  "notes": "Results, Initial Analyses (Table 1): UBOs present in 9/13 NF+RD (2 no UBOs, 2 no radiology report) and 6/12 NFnoRD (5 no UBOs, 1 no radiology report); small sample size limits power. | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null per DESIGN.md A7 — null statistical association between UBO presence/absence and reading disability status within NF1 has no faithful Biolink predicate). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1, Disease), HP:0010522 (Dyslexia / reading disability, Phenotype; SRI NN clique leader MONDO:0001697 reading disorder). Non-region-specific brain MRI T2-weighted hyperintensities (UBOs) left unmapped (HPO only has region-specific terms such as HP:0030890 cerebral white matter or HP:0007183 basal ganglia). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (composite brain MRI radiology report and WIAT/WJ-R reading classification); evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-25): 0 direct edges for MONDO:0018975 -> HP:0010522 or HP:0030890. Sources: batch_ground_lookup.py (SRI Name Resolver + SRI Node Normalizer + RTX-KG2c PloverDB, accessed 2026-12-25; edge_constraints.yaml v2.2; claim_contract.yaml v3.0).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
