@@ -2188,3 +2188,4 @@
 | Lin L, Chen J, Richardson JA et al. (2009) Am J Physiol Gastrointest Liver Physiol | 19661150 | 13 | 2026-12-25 | 8d79d31f, c6cb5883, f7058f13, f45f7a63, be88d968, 582b3989, b3ddd747, e9dce31e, e9ded007, e6cb16e4, 526aab5b, 7a094f27, 1a82bd3a |
 | Luo et al. (2014) Cell Cycle | 25486365 | 15 | 2026-12-25 | 1f7ed0be, 50aeb9cd, d7cfb1f6, a787ec1b, 1939bc6b, ad545387, 1c6612be, 1d299387, 59502c73, 6cec8da8, 482eff37, 27630019, 5914c834, cb3b9b78, 2efa4f73 |
 | Xu M, Xiong H, Han Y et al. (2018) Front Genet | 30087692 | 7 | 2026-12-25 | ba8ca6d3, 3637044c, e843e64c, c7b07102, 1537d459, 1f3d31b5, 08e828d2 |
+| Cortes-Ciriano et al. (2023) Cancer Discov | 36598417 | 17 | 2026-12-25 | f7d265d2, fa2b151d, 77615028, 41315c98, a61c0b70, f82532ea, 9f3d5408, 06fba94a, 9c3612f8, 8235b198, 41b72177, cb3d392b, 3bc7e4b7, 6c5358c0, f3110050, 2cf17946, c4b36463 |
