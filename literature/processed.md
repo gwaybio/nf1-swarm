@@ -1825,3 +1825,4 @@
 | Presciutti et al. (2023) J Neurooncol — 3RP-NF resilience factors RCT secondary analysis | 37440099 | 11 | 2026-12-25 | a958d488, 4806e13d, 6e74dde5, 307ba18d, 59f9cd98, fb6bd27e, 54653b1e, f39fe8ae, fb0bf3cf, ce832e72, f39182cc |
 | Martin et al. (2018) | 29500624 | 2 | 2026-12-25 | 2b8c7bab, 26552cf6 |
 | Shofty et al. (2019) Neurobiol Dis | 31128207 | 6 | 2026-12-25 | 8304b714, 1509ad79, b8852a50, 736e4bd0, 02b6d6d7, f2fe4c81 |
+| Evans et al. (2006) J Med Genet | 16155191 | 8 | 2026-12-25 | 883379fc, 369dc3e4, 3273dad1, d3c4a6e4, 50b9c392, 76dbbf61, bef4e9f5, bed231b3 |
