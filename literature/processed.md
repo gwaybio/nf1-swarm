@@ -2100,3 +2100,4 @@
 | Baker MJ et al. (2016) J Med Genet | 26794401 | 4 | 2026-12-25 | cb86ec92, 082a2634, b341bb8e, 0ca45890 |
 | Hatori et al. (2006) — Tohoku J Exp Med | 16565597 | 2 | 2026-12-25 | pending_7d196c6a, pending_bac30a47 |
 | Vandenbroucke et al. (2001) Nucleic Acids Res | 11433044 | 2 | 2026-12-25 | pending_69b5f6ed, pending_58f98e4b |
+| D'souza MM, Jaimini A, Kumar Dhali T et al. (2013) Indian J Nucl Med — sporadic non-NF1 lower-limb MPNST masquerading as infectious dermatoses 18F-FDG PET/CT case report (64-year-old male gardener with sporadic MPNST; no NF1 diagnosis, genetic testing, or primary NF1 biology; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 24250026 | 0 | 2026-12-25 | 0 claims |
