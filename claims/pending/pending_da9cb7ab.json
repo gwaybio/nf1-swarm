@@ -2,7 +2,7 @@
   "claim_id": null,
   "pending_id": "da9cb7ab",
   "claim_text": "In a retrospective cohort of patients with localised resected MPNST, neoadjuvant and/or adjuvant chemotherapy was not significantly associated with improved survival.",
-  "claim_type": "drug_response",
+  "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_pmid": "PMID:34867073",
@@ -12,11 +12,17 @@
   "source_date": "2021-11-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "source_quote": "The use of neoadjuvant and/or adjuvant chemotherapy was also not significantly associated with an improvement in survival in our study.",
-  "notes": "From Table 3 (n=42 localised resected MPNST; 11 received neoadjuvant/adjuvant chemotherapy vs 31 did not), 5-year OS was 78.7% vs 82.1% (p = 0.692), LRFS 80.8% vs 76.9% (p = 0.621), and MFS 77.9% vs 67.3% (p = 0.818). Authors note potential selection bias because chemotherapy was more often administered to high-risk tumours (Section 4). Non-significance does not establish lack of benefit.",
+  "notes": "From Table 3 (n=42 localised resected MPNST; 11 received neoadjuvant/adjuvant chemotherapy vs 31 did not), 5-year OS was 78.7% vs 82.1% (p = 0.692), LRFS 80.8% vs 76.9% (p = 0.621), and MFS 77.9% vs 67.3% (p = 0.818). Authors note potential selection bias because chemotherapy was more often administered to high-risk tumours (Section 4). Non-significance does not establish lack of benefit. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer (MONDO:0017827 malignant peripheral nerve sheath tumor, NCBITaxon:9606 human). Mechanical fix: claim_type adjusted from drug_response to clinical_outcome because the claim refers to generic chemotherapy across regimens with no specific Drug compound CURIE. Claim-only (semantic_triple: null, DESIGN.md A7): null statistical survival finding for generic chemotherapy modality.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,9 +31,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "organism": "human"
+  "organism": "human",
+  "organism_id": "NCBITaxon:9606"
 }
