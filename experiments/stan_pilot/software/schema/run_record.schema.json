@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stan_pilot/run_record",
+  "title": "Run record written by software after a call (provisional, trial only)",
+  "description": "Keeps the discovery event apart from the candidates it yielded. Candidates point back to the event by run_id; review, equivalence groups and supersession are stored elsewhere. No claim corpus, prompts or reasoning traces are copied here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "outcome",
+    "flags",
+    "issues",
+    "provenance",
+    "retrieval",
+    "harness",
+    "candidates",
+    "abstention_reason",
+    "retrieved_ids",
+    "error"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "transport_failure",
+        "schema_failure",
+        "boundary_violation",
+        "abstention",
+        "valid_candidates"
+      ]
+    },
+    "flags": {
+      "type": "object",
+      "properties": {
+        "retrieval_empty": {
+          "type": "boolean"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "level",
+          "code",
+          "message"
+        ]
+      }
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "retrieval": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Retrieval timing recorded at build time, separate from the harness metrics."
+    },
+    "harness": {
+      "type": "object",
+      "required": [
+        "revision",
+        "metrics"
+      ],
+      "properties": {
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metrics": {
+          "type": "object"
+        }
+      }
+    },
+    "retrieved_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "abstention_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "error": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "trial_candidate_id",
+          "schema_version",
+          "run_id",
+          "statement",
+          "scope",
+          "justification",
+          "limitations",
+          "evidence",
+          "retrieved_not_used"
+        ],
+        "properties": {
+          "trial_candidate_id": {
+            "type": "string"
+          },
+          "schema_version": {
+            "type": "string"
+          },
+          "run_id": {
+            "type": "string"
+          },
+          "retrieved_not_used": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
