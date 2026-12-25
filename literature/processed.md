@@ -1826,3 +1826,4 @@
 | Martin et al. (2018) | 29500624 | 2 | 2026-12-25 | 2b8c7bab, 26552cf6 |
 | Shofty et al. (2019) Neurobiol Dis | 31128207 | 6 | 2026-12-25 | 8304b714, 1509ad79, b8852a50, 736e4bd0, 02b6d6d7, f2fe4c81 |
 | Evans et al. (2006) J Med Genet | 16155191 | 8 | 2026-12-25 | 883379fc, 369dc3e4, 3273dad1, d3c4a6e4, 50b9c392, 76dbbf61, bef4e9f5, bed231b3 |
+| Martin E, Slooff WM, van Houdt WJ et al. (2020) Sarcoma — international surgeon opinion survey on MPNST oncological treatment considerations (no NF1 patients or biology/clinical outcomes; out of scope, 0 NF1 claims) | 32189989 | 0 | 2026-12-25 | 0 claims |
