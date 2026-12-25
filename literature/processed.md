@@ -1932,3 +1932,4 @@
 | Iwama et al. (2023) NMC Case Rep J | 37293196 | 4 | 2026-12-25 | pending_9b762e97, pending_4a806cab, pending_631b4262, pending_a8213b74 |
 | Klein-Tasman BP et al. (2013) Int J Pediatr | 24348581 | 8 | 2026-12-25 | 4c1cb3f4, 264f77ec, 8fdc8c69, 3703ff1f, 6940a6f6, 339617ff, 449aaae7, b75b20b3 |
 | Broekman et al. (2009) | 20029672 | 6 | 2026-12-25 | 4ecca01c, f9ebbe22, 23101ac8, 3a04663b, 4b47759b, 8611b151 |
+| Bono et al. (2020) — Int J Surg Case Rep | 33172812 | 3 | 2026-12-25 | af983a2d, ef56a12d, f3d0864f |
