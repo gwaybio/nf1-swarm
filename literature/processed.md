@@ -1854,3 +1854,4 @@
 | Imura Y et al. (2021) Sarcoma — Clinical Outcomes and Prognostic Factors for Patients with MPNST | 34867073 | 12 | 2026-12-25 | ca69115f, ccaed3ea, 6f138201, 427eab82, f160ee0f, 3a8ae305, 8d8a445d, f7f73e5b, f37cd652, da9cb7ab, 6a506b1f, 1fbcef18 |
 | Hajiabadi MM, Campos B, Sedlaczek O et al. (2020) Langenbecks Arch Surg — interdisciplinary nerve-sparing resection of retroperitoneal PNST/MPNST (12 schwannomas, 3 neurofibromas, 1 ganglioneuroma, 2 MPNSTs; no NF1 diagnosis, genetic testing, or NF1 biology reported; out of scope, 0 NF1 claims) | 31925504 | 0 | 2026-12-25 | 0 claims |
 | Tandon et al. (2019) An Bras Dermatol | 31777370 | 2 | 2026-12-25 | 6d854258, 204724ea |
+| Kong LD, Cheng HX, Nie T (2018) Medicine — non-NF1 congenital pseudarthrosis of the tibia Ilizarov case report (patient explicitly did not have neurofibromatosis; out of scope, 0 NF1 claims) | 30544410 | 0 | 2026-12-25 | 0 claims |
