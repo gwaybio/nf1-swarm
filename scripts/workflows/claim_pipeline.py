@@ -74,6 +74,28 @@ def git_rev_parse(ref: str) -> str:
     return res.stdout.strip() or "unknown"
 
 
+def detect_coordinator_model() -> str:
+    """Best-effort read of the calling conversation's active model from its transcript."""
+    cid = globals().get("CONVERSATION_ID")
+    if not cid:
+        return "unknown"
+    tr = Path.home() / ".gemini" / "antigravity" / "brain" / str(cid) / ".system_generated" / "logs" / "transcript.jsonl"
+    if not tr.is_file():
+        return "unknown"
+    try:
+        for line in reversed(tr.read_text(encoding="utf-8", errors="replace").splitlines()):
+            if '"model"' in line:
+                m = json.loads(line).get("model")
+                if m:
+                    return str(m)
+    except Exception:
+        pass
+    return "unknown"
+
+
+COORDINATOR_MODEL = detect_coordinator_model()
+
+
 RUN_ID = f"{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{uuid.uuid4().hex[:6]}"
 STARTED_AT = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
@@ -380,7 +402,7 @@ Partition EVERY claim ID above cleanly into `supported_ids`, `contradicted_ids`,
             )
             if archie_held_ids:
                 archie_rey_note += (
-                    f"\nHOLD (do NOT touch, leave in `claims/pending/` for PI review) these Archie-disputed/blocked claim IDs: "
+                    f"\nHOLD (do NOT touch, leave in `claims/pending/` for PI review, and do NOT include in `dispositions`) these Archie-disputed/blocked claim IDs: "
                     f"{', '.join(archie_held_ids)}."
                 )
 
@@ -396,7 +418,7 @@ Steps:
 3. In ONE chained command inside `{rey_wt}` (do NOT run `pytest`), validate ONLY your curated claim files (`claim_validator.py <your_curated_files...>`), run `check_cited_pmids.py` and `check_claim_folders.py`, commit (`curation(rey): curate {len(rey_target_ids)} claims from PMID {pmid} (issue #{issue_num})` with `Co-authored-by: Gregory Way <gregory.way@gmail.com>`), and push/remove via:
    `uv run python {QUEUE_CLI} push-worktree --worktree {rey_wt} --remove`
 
-Return one disposition per original pending ID (id, decision, reason), including when status is blocked or skipped; use hold for any ID you did not settle. Use final IDs in accepted_ids/rejected_ids. Any hold requires blocked status; ok requires a curation commit and all IDs settled.
+Return one disposition ONLY for each ID in the curation list above ({rey_ids_csv}) — omit any Archie-held IDs — including when status is blocked or skipped; use hold for any ID you did not settle, and keep each reason concise (<=15 words). Use final IDs in accepted_ids/rejected_ids. Any hold requires blocked status; ok requires a curation commit and all listed IDs settled.
 Do NOT run `gh issue comment` (the workflow posts `[Rey] STATUS:` automatically from your `summary`), do NOT write to Neo4j (Kim is held per #180), do NOT open a PR, and do NOT close issue #{issue_num}. Return the exact JSON via `finish`."""
 
         rey_out = await agent(
@@ -581,6 +603,7 @@ summary = {
         "max_new_issues_per_paper": MAX_NEW_PER_PAPER,
         "include_archie": INCLUDE_ARCHIE,
         "model_config": str(MODEL_CONFIG_PATH.relative_to(REPO)) if MODEL_CONFIG_PATH.is_relative_to(REPO) else str(MODEL_CONFIG_PATH),
+        "coordinator_model": COORDINATOR_MODEL,
         "stage_models": STAGE_MODELS,
         "issues": EXPLICIT_ISSUES,
         "dry_run": DRY_RUN,
