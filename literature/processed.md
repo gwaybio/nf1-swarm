@@ -2127,3 +2127,4 @@
 | Jackson JD et al. (2014) Gene Ther | 25119379 | 12 | 2026-12-25 | 41f8ebc5, 6d23e193, f98ed105, 1cdf36b3, cc3a08d8, 25089cc1, 8f0ae901, 991a8694, bb5f199f, 84734594, d1ee9487, 3a0b3e92 |
 | Wy S, Kim N (2019) | 31179665 | 3 | 2026-12-25 | 8e0f7482, 0dbc8728, d017de8f |
 | Hsu et al. (2013) J Thorac Dis | 23825788 | 3 | 2026-12-25 | e74244c1, 73c68db7, eff96562 |
+| Mohan et al. (2013) Oncotarget | 23328114 | 16 | 2026-12-25 | pending_67ad52ef, pending_c77da314, pending_32f08f29, pending_0f764ca5, pending_97badd34, pending_0fb0a156, pending_1bfa2736, pending_8024949b, pending_e191d378, pending_b723019b, pending_48fcf75b, pending_051998ea, pending_fc192765, pending_8ea52ef1, pending_a84bf8d7, pending_8ab12c31 |
