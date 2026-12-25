@@ -8,7 +8,38 @@
   "source_date": "2024-06-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P02340",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005089",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,22 +50,27 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "sciatic nerve",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001322",
   "genotype": "NPcis (C57BL/6 background)",
   "genotype_id": null,
   "construct": null,
   "assay": "NF1 and p53 immunohistochemistry",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "dd5c245d",
   "claim_text": "By immunohistochemistry in NPcis mice, NF1 and p53 protein expression are largely preserved in non-malignant sciatic nerve tissues (including injury-induced plexiform neurofibromas and non-pNF injured nerves) but are lowly expressed in spontaneous malignant sarcomas.",
@@ -43,5 +79,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Then, the staining intensity was scored and output as a bar graph representing the percentage of tissues assigned to each staining intensity level. The results indicate that NF1 and p53 expression are largely preserved in non-malignant tissues whereas it is lowly expressed in malignant tissues as expected “Fig 7b”.",
-  "notes": "Full text read from PMC11189233. Results ('Fig 7a–7b'): NF1 (Santa Cruz, sc-376886) and p53 (Santa Cruz, sc-126) IHC on normal uninjured WT sciatic nerves (n = 8), injury-induced NPcis sciatic nerves with pNF (n = 12), injury-induced NPcis sciatic nerves without pNF (n = 9), and spontaneous NPcis sarcomas (n = 23)."
+  "notes": "Full text read from PMC11189233. Results ('Fig 7a–7b'): NF1 (Santa Cruz, sc-376886) and p53 (Santa Cruz, sc-126) IHC on normal uninjured WT sciatic nerves (n = 8), injury-induced NPcis sciatic nerves with pNF (n = 12), injury-induced NPcis sciatic nerves without pNF (n = 9), and spontaneous NPcis sarcomas (n = 23). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — differential NF1 and p53 IHC protein expression across non-malignant NPcis sciatic nerves/pNF vs spontaneous sarcomas; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): UniProtKB:Q04690 (NF1_MOUSE), UniProtKB:P02340 (P53_MOUSE), NCBIGene:18015 (Nf1, Mus musculus), NCBIGene:22059 (Trp53, Mus musculus), MONDO:0003304 (plexiform neurofibroma), MONDO:0005089 (sarcoma). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001322 (sciatic nerve), genotype_id null (compound two-gene cis-linked NPcis genotype), assay_id=OBI:0001986 (immunohistochemistry), ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:4763|MONDO:0003304, NCBIGene:4763|MONDO:0005089, NCBIGene:7157|MONDO:0005089. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer via scripts/batch_ground_lookup.py, UniProtKB REST API (Swiss-Prot), EBI OLS4 (MONDO, UBERON, OBI, ECO), NCBI Taxonomy, RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

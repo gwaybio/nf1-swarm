@@ -8,7 +8,23 @@
   "source_date": "2024-06-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,22 +35,27 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "ear",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001690",
   "genotype": "NPcis (C57BL/6 background)",
   "genotype_id": null,
   "construct": null,
   "assay": "necropsy and histological evaluation (H&E, S100 IHC)",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "fcb31464",
   "claim_text": "Ten percent of NPcis mice developed spontaneous ear masses that were histologically identified as malignant peripheral nerve sheath tumors (MPNSTs).",
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Intriguingly, we also noticed that 10% of mice developed an ear mass “Fig 5a and 5b”, “S1 Table”. Histological evaluation revealed that these masses were MPNSTs as in “Figs 1, 5c and 5d”.",
-  "notes": "Full text read from PMC11189233. Results ('Fig 5a–5d', 'S1 Table') and Fig 5b legend: 'A fraction of NPcis mice [6 out of 58 (10%)] developed at least one ear mass but none of the 56 wild-type littermates did'; ear masses coincided with the mice's ear tag identification."
+  "notes": "Full text read from PMC11189233. Results ('Fig 5a–5d', 'S1 Table') and Fig 5b legend: 'A fraction of NPcis mice [6 out of 58 (10%)] developed at least one ear mass but none of the 56 wild-type littermates did'; ear masses coincided with the mice's ear tag identification. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — spontaneous ear MPNST incidence observation in NPcis mouse model; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus), NCBIGene:22059 (Trp53, Mus musculus), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001690 (ear), genotype_id null (compound two-gene cis-linked NPcis genotype), assay_id=OBI:0001986 (immunohistochemistry; preserves necropsy, H&E, S100 IHC text), ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:4763|MONDO:0017827 and NCBIGene:7157|MONDO:0017827. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer via scripts/batch_ground_lookup.py, EBI OLS4 (MONDO, UBERON, OBI, ECO), NCBI Taxonomy, RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

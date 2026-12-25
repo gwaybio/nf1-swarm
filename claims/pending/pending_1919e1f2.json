@@ -8,7 +8,23 @@
   "source_date": "2024-06-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,22 +35,27 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "Schwann cell",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0002573",
   "tissue": "peripheral nerve",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001021",
   "genotype": "NPcis (C57BL/6 background)",
   "genotype_id": null,
   "construct": null,
   "assay": "H&E histology, S100 immunohistochemistry, and toluidine blue staining",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "1919e1f2",
   "claim_text": "NPcis mice can spontaneously develop a peripheral nerve plexiform neurofibroma, confirmed by H&E histology and fading S100 Schwann cell immunostaining in the neurofibroma region.",
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Histological evaluation by H&E revealed the presence of a plexiform neurofibroma “Fig 3b”. This is supported by the S100 (Schwann cells) signal fading in the neurofibroma area.",
-  "notes": "Full text read from PMC11189233. Results ('Fig 3a–3b', 'Table 1'): observed in 1 of 13 symptomatic NPcis mice examined by peripheral nerve dissection ('All peripheral nerve tissues appeared normal except in one case'). Toluidine blue staining did not detect high mast cell infiltration."
+  "notes": "Full text read from PMC11189233. Results ('Fig 3a–3b', 'Table 1'): observed in 1 of 13 symptomatic NPcis mice examined by peripheral nerve dissection ('All peripheral nerve tissues appeared normal except in one case'). Toluidine blue staining did not detect high mast cell infiltration. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — spontaneous peripheral nerve plexiform neurofibroma observation in NPcis mouse model; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus), NCBIGene:22059 (Trp53, Mus musculus), MONDO:0003304 (plexiform neurofibroma); S100 polyclonal/family marker not mapped to a single gene/protein to avoid subunit ambiguity. Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0002573 (Schwann cell), tissue_id=UBERON:0001021 (nerve / peripheral nerve), genotype_id null (compound two-gene cis-linked NPcis genotype), assay_id=OBI:0001986 (immunohistochemistry; preserves H&E, S100 IHC, toluidine blue text), ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:4763|MONDO:0003304. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer via scripts/batch_ground_lookup.py, EBI OLS4 (MONDO, CL, UBERON, OBI, ECO), NCBI Taxonomy, RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
