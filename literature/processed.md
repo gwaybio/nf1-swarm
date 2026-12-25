@@ -2088,3 +2088,4 @@
 | Faris et al. (2021) Cureus | 33907652 | 4 | 2026-12-25 | 8a7fd7ca, 5c89bc99, 71fdd384, 4bf5a07a |
 | Madeira LG, Passos RL, Souza JF et al. (2016) Arq Neuropsiquiatr | 27759804 | 6 | 2026-12-25 | df48a81f, 3a0c2270, 34f01043, b820ac19, 16f5c6ea, 9181dc6a |
 | Qutbi M, Ghanbari S, Asli IN, Shafiei B (2019) World J Nucl Med — Jaffe-Campanacci syndrome 99mTc-MDP bone and 99mTc-octreotide scan case report (no NF1 diagnosis, genetic testing, or primary NF1 biology/clinical outcomes; NF1 mentioned only in Discussion citing prior literature; out of scope, 0 NF1 claims) | 31040754 | 0 | 2026-12-25 | 0 claims |
+| Schaefer IM et al. (2013) Int J Clin Exp Pathol — Soft tissue perineurioma and other unusual tumors in NF1 | 24294391 | 7 | 2026-12-25 | 1841d411, e07975d3, 5057836d, dc81ed15, a118406a, 14877be8, a4b09d3b |
