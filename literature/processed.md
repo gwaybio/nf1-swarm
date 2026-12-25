@@ -2148,3 +2148,4 @@
 | Su Pwint et al. (2025) — Int J Mol Sci | 41155378 | 17 | 2026-12-25 | 8c4c3bf2, 69618fed, 1d210b7f, 14701dd7, 9f1aa9bb, 5817d256, cd1f46b8, 4caeeddd, 76266454, 0fb7c50f, 18d77eb4, baad222a, 82aa794a, 55397d1c, 73a81678, 7db92c95, d22a6984 |
 | Somatilaka et al. (2024) | 38502231 | 21 | 2026-12-25 | b96aa87b, e31d2a41, 593edd14, a2a028f3, 33728cde, 24bc5218, 2f8538d1, de9f8810, 1f10e00a, a3a6cfc6, e808c4fb, 58b43b0e, f638ebb1, 2f379f1d, 0a9e42b0, b9eb792b, a6fdf211, db7bad30, 81af3976, cfd40651, 66caf7e5 |
 | Rance et al. (2021) | 34870681 | 10 | 2026-12-25 | ce038ef9, 419b323b, 5b361c17, fd48e12b, 2b36658b, 0c5d9670, f5b5c44b, e32e6b77, 8af44675, e84c0a04 |
+| Young LC, Goldstein de Salazar R, Han SW et al. (2023) PNAS | 36689660 | 15 | 2026-12-25 | 478f7f01, 16ea97df, 53e1763a, eaab97bb, 0e764a88, 10191ad2, 085ed22b, a3156cda, b37abd09, f4300ab4, 288374a7, 23ec3112, 734c8ab9, 8a819686, 42cc66f9 |
