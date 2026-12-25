@@ -9,7 +9,33 @@
   "source_year": 2020,
   "source_date": "2020-09-07",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000739",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007743",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005618",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005371",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +47,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +74,5 @@
   "knowledge_level": "observation",
   "assay": "Italian version of the TAND Checklist (parent interview) and formal psychiatric assessment",
   "source_quote": "In our cohort of NF1 patients 50.0% were reported to have anxiety symptoms, and no statistically significant differences were noted in the three severity subgroups. Only 15 patients with NF1 had received a formal psychiatric assessment, and 7/15 (46.6%) received a diagnosis of ADHD and 5/15 (33.3%) had been diagnosed with anxious or mood disorders.",
-  "notes": "Denominator for TAND anxiety symptoms is n=42 (21/42, Table 5; severity subgroups chi-square=1.153, p=0.562, Table 4). Denominator for formal psychiatric diagnoses is n=15 formally assessed patients (Table 2; 0/15 had ASD). Note: 7/15 is 46.7% mathematically, reported as 46.6% in the paper."
+  "notes": "Denominator for TAND anxiety symptoms is n=42 (21/42, Table 5; severity subgroups chi-square=1.153, p=0.562, Table 4). Denominator for formal psychiatric diagnoses is n=15 formally assessed patients (Table 2; 0/15 had ASD). Note: 7/15 is 46.7% mathematically, reported as 46.6% in the paper. Grounding (2026-12-25, SRI Name Resolver + Node Normalizer): NF1=MONDO:0018975, anxiety symptoms=HP:0000739 (Anxiety; normalizes to MONDO:0011918), ADHD=MONDO:0007743 (attention deficit-hyperactivity disorder), anxiety disorder=MONDO:0005618, mood disorder=MONDO:0005371, organism=NCBITaxon:9606. Claim-only (semantic_triple=null): combines multiple psychiatric outcomes (anxiety symptoms, ADHD, anxious/mood disorders) with a null severity-subgroup comparison. RTX-KG2 check: MONDO:0018975-HP:0000739 0 edges; MONDO:0018975-HP:0007018 0 edges."
 }
