@@ -1957,3 +1957,4 @@
 | Salman et al. (2018) | 30410778 | 9 | 2026-12-25 | 9494856f, 83bb743b, 7c877b99, b55226f6, ce90d280, 8751fa3d, c5eaa708, 62227de7, 624f7724 |
 | Zografos et al. (2010) | 20219130 | 3 | 2026-12-25 | pending_8334d8e6, pending_4306a02b, pending_936439a9 |
 | Uthoff et al. (2019) — J Neuroradiol | 29958847 | 6 | 2026-12-25 | 368d67fe, 39407166, 7cc58733, ad0df794, 1bf3f966, 264f26b3 |
+| Maani et al. (2019) Cancers (Basel) | 31121919 | 8 | 2026-12-25 | 48e826ec, b3c2d302, fc4a4c67, 3f7ee45e, ac4b5698, 3cdb7663, aa95aac9, 389d8d31 |
