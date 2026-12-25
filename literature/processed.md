@@ -1797,3 +1797,4 @@
 | Bettini R et al. (2007) | 17569151 | 3 | 2026-12-25 | 812da9b4, e6d7c94d, a43ac9e0 |
 | Scheurkogel et al. (2013) European J Pediatr Surg Rep | 25755938 | 3 | 2026-12-25 | 3b91c321, 5284182b, c2a91df7 |
 | Halefoglu AM (2012) Case Rep Med | 23049566 | 2 | 2026-12-25 | b88862a3, c127d160 |
+| Gabhane et al. (2010) — Segmental neurofibromatosis: a report of 3 cases | 20418991 | 4 | 2026-12-25 | pending_6cf57d2b, pending_b2dbb339, pending_82e1ea0c, pending_dbc7a941 |
