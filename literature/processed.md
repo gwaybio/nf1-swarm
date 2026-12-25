@@ -1987,3 +1987,4 @@
 | Park et al. (2001) Korean J Intern Med | 11769579 | 4 | 2026-12-25 | 47e329e7, 346d01fe, 65c035c4, c98ecc51 |
 | Kolesnik et al. (2017) Mol Autism | 29204259 | 11 | 2026-12-25 | 6649a36f, 1311946f, 204fc724, 84ff780c, d4cd87e3, e3f59421, cb8c9b06, 851aa14b, c6805095, 73157ef2, 6e4eefa8 |
 | Tamgadge S, Modak N, Tamgadge AP, Bhalerao S (2014) Dent Res J (Isfahan) — sporadic de novo maxillary intraosseous MPNST case report (non-contributory family history, denied prior neurofibroma/NF, no NF1 diagnosis or genetic testing; out of scope, 0 NF1 claims) | 25097654 | 0 | 2026-12-25 | 0 claims |
+| Friedrich et al. (2017) — Sella turcica measurements on lateral cephalograms of NF1 patients | 28401031 | 7 | 2026-12-25 | 80e27528, 9d1d191c, 3bb5b2e0, e9e9de14, ed07da80, 012e76cb, fea95087 |
