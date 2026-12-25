@@ -1969,3 +1969,4 @@
 | Obo T, Koriyama N, Tokito A et al. (2020) — J Med Case Rep | 32384911 | 7 | 2026-12-25 | 7f759b3b, 24dda2c8, 8086d986, 3ec73c7b, 833ba526, b25c74d6, 0b7bda61 |
 | Nagaratnam et al. (2020) — J ASEAN Fed Endocr Soc | 33442176 | 3 | 2026-12-25 | 7d245456, aba1a0c9, b51b8d91 |
 | Makhlouf Y, Boussaid S, Ajlani H et al. (2021) — Eur J Case Rep Intern Med | 34123954 | 2 | 2026-12-25 | 294e194d, bc8f1f7e |
+| Arealis G, Kazamias K, Malik Tabassum K, Ashwood N (2021) Cureus — sporadic non-NF1 forearm MPNST presenting as retained foreign body abscess case report (patient explicitly had no history of NF1; no NF1 testing or biology reported; out of scope, 0 NF1 claims) | 34178541 | 0 | 2026-12-25 | 0 claims |
