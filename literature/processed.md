@@ -2151,3 +2151,4 @@
 | Young LC, Goldstein de Salazar R, Han SW et al. (2023) PNAS | 36689660 | 15 | 2026-12-25 | 478f7f01, 16ea97df, 53e1763a, eaab97bb, 0e764a88, 10191ad2, 085ed22b, a3156cda, b37abd09, f4300ab4, 288374a7, 23ec3112, 734c8ab9, 8a819686, 42cc66f9 |
 | Garcia B, Catasus N, Ros A et al. (2022) — J Med Genet | 35121649 | 9 | 2026-12-25 | d82f24ec, a79c1237, f27b8c17, bc54969f, db4b01fe, 84408e61, 190c952a, 52feefc6, 7fb1514b |
 | Roy A, Roulin JL, Gras-Le Guen C et al. (2021) — Orphanet J Rare Dis | 34627329 | 14 | 2026-12-25 | 7f65ad7f, ca1e8f2e, cf708fdf, 4567c52b, 74522abe, ded4fa41, e3f47187, 37ac60a0, 1ed5d32e, 6c43c158, 59053b77, 04a542ac, 8e7aaa89, 907f8030 |
+| Touzé R et al. (2022) — Invest Ophthalmol Vis Sci | 35394491 | 8 | 2026-12-25 | 0c097203, d66e5797, ec168df7, df23edc8, 0e936ef8, fab615f4, dde674b6, 29d955e8 |
