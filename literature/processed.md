@@ -2180,3 +2180,4 @@
 | Brosius SN, Turk AN, Byer SJ et al. (2014) — Acta Neuropathol | 24232507 | 14 | 2026-12-25 | 7c35246d, 2ad1e32e, d57e7126, 4f932e8d, 30328088, bc58ef93, f60215b6, de4cd3d6, 582cab55, 345dcdb4, ac8a38ef, 2ac33d63, 621a86d0, 5366b18f |
 | Itani S, Kunisada T, Morimoto Y et al. (2012) — J Cancer Res Clin Oncol | 22526161 | 4 | 2026-12-25 | f003320e, 8f091e0f, f194b6c8, 5ab4fc58 |
 | Lee et al. (2005) BMC Cancer | 16042772 | 3 | 2026-12-25 | 35097dd3, f428613a, b72b5a87 |
+| Kramer et al. (2007) | 17659681 | 5 | 2026-12-25 | pending_408f3a4e, pending_81b17617, pending_ca458d87, pending_bc9adcfb, pending_486bea20 |
