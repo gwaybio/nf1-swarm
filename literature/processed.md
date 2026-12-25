@@ -1830,3 +1830,4 @@
 | Sellmer et al. 2018 (Orphanet J Rare Dis) | 29685181 | 12 | 2026-12-25 | 045c51c5, c89d9bf2, 93747b7d, f8cacbfc, c2a183e7, 4f3a31eb, cfd2a601, 7a769a13, 6bf7c10e, 154f92f9, 11c3e0ff, 74cfd021 |
 | Nishida et al. (2021) Sci Rep | 34099792 | 5 | 2026-12-25 | 8ef715d4, 46c56e75, b5b7a550, 4b916d18, aac19668 |
 | Tydings C et al. (2021) Neurooncol Adv | 34604751 | 6 | 2026-12-25 | pending_a1224128, pending_30ca3891, pending_73b3a5c7, pending_52980308, pending_44842668, pending_cfdf8d33 |
+| Kresbach et al. (2023) Neuro Oncol | 36866403 | 4 | 2026-12-25 | 77ff2802, 5ea988c4, d7ddb6b0, ec930904 |
