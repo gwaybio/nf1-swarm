@@ -1859,3 +1859,4 @@
 | Zhang et al. (2021) Neurosurgery | 34131749 | 11 | 2026-12-25 | 04482238, ce84742d, c0b5c319, 705ad406, 188b45ea, 652f45a6, 27386655, ab706e03, d0983851, 3f33bdff, eff8ee98 |
 | Sun et al. (2014) J Clin Invest | 25083989 | 11 | 2026-12-25 | 63635608, ddc016fb, a13f65ee, 1452f0f2, dc47b378, 11489e72, 1e84e2e3, f3671ec0, 707ef0b4, 2893e78c, 099a0b0c |
 | Krakowczyk et al. (2017) | 28138125 | 7 | 2026-12-25 | pending_fff7b30f, pending_f3a1708e, pending_7b173497, pending_62a087b0, pending_221e32ac, pending_018b0c05, pending_8d78a9a9 |
+| Stark AE (2019) Twin Res Hum Genet — stochastic mutation-selection simulation study using speculative published NF1 parameters as illustrative example (no new primary NF1 biological/clinical data; 0 primary claims) | 31342894 | 0 | 2026-12-25 | 0 claims |
