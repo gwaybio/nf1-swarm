@@ -2134,3 +2134,4 @@
 | Dogra BB, Rana KS (2013) | 23984232 | 4 | 2026-12-25 | 8c61d480, cdc4b875, 19af60c2, c0e2b1db |
 | Fayad et al. (2014) AJNR Am J Neuroradiol | 24287094 | 5 | 2026-12-25 | 48e81c2d, be538f57, 2dc8bd9c, 3642cae2, b94aa656 |
 | Rosenberg et al. (1988) — J Neurol Neurosurg Psychiatry | 2906090 | 1 | 2026-12-25 | pending_423b8981 |
+| Mullins & Hackman (2014) — Case Rep Otolaryngol | 25548703 | 4 | 2026-12-25 | 98529ac8, cfe5d734, e19fd1da, a55de7b7 |
