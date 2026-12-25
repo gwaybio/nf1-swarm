@@ -2097,3 +2097,4 @@
 | Sperandio M, Di Poce I, Ricci A et al. (2013) Case Rep Radiol — sporadic non-NF1 parapharyngeal space MPNST CT/MRI case report (71-year-old man explicitly without family history or signs of NF1; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; out of scope, 0 NF1 claims) | 23970990 | 0 | 2026-12-25 | 0 claims |
 | Zhang B, Zou Y, Yang M et al. (2017) Medicine | 29382000 | 5 | 2026-12-25 | pending_ae09b8e9, pending_127bd5c8, pending_4ffced57, pending_6635ff09, pending_75c46880 |
 | Ars E, Serra E, de la Luna S et al. (2000) — Nucleic Acids Res | 10684924 | 12 | 2026-12-25 | b3a78440, a3568300, 7f45c66d, fd035b62, 3adac698, f617e117, 3b540fc1, 9f4750bb, bfec4eb4, fe5bbd8a, 6094609c, f4855181 |
+| Baker MJ et al. (2016) J Med Genet | 26794401 | 4 | 2026-12-25 | cb86ec92, 082a2634, b341bb8e, 0ca45890 |
