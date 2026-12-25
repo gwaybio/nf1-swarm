@@ -2144,3 +2144,4 @@
 | Zuliani et al. (2026) Ital J Pediatr | 42443961 | 4 | 2026-12-25 | 049186fc, b5df2746, 2674ef26, 07be963c |
 | Cai et al. (2022) Cell Rep | 35905710 | 10 | 2026-12-25 | be3063c9, 190fbfc2, b3e0e3ce, 0e019cdf, 50f382b2, fa9a2661, 989f1915, d0730175, 8bd167c0, a2e448fb |
 | Kallionpää et al. (2021) — Genet Med — NF1 dementia risk | 34257422 | 8 | 2026-12-25 | 680709f5, 60411caa, d18df594, ff6488f7, ffe39523, 5100bbde, 60ed1d12, fcb13bf6 |
+| Ha et al. (2021) — Genes (Basel) | 34573290 | 12 | 2026-12-25 | 00d84216, 4dc36e67, 07ca4855, f2065baa, 3326ca02, 803ac43b, c495600f, 8b9832f9, d549a132, 2a7fd2f8, 96ff8de9, 3b3e053e |
