@@ -1788,3 +1788,4 @@
 | Cohen et al. (2018) | 29629523 | 6 | 2026-12-25 | pending_3a282834, pending_50b457aa, pending_0cb39d1d, pending_90be38ac, pending_226cac60, pending_a775d8de |
 | Pierpont et al. (2018) J Neurodev Disord | 29914349 | 10 | 2026-12-25 | pending_58468e88, pending_2eb62872, pending_91516cca, pending_a5153ff3, pending_51cb2b1d, pending_3bedfdf5, pending_ffd77400, pending_b615beb2, pending_81d73530, pending_aea9cde1 |
 | Provenzano et al. (2014) — J Neurosci | 25274808 | 7 | 2026-12-25 | 4595dc7d, 7e24b14b, 5c08e5a3, 4b86e2d4, ea5f160e, d493ee9f, a94fa18e |
+| Bizaoui V, Gage J, Brar R et al. (2018) Am J Med Genet B Neuropsychiatr Genet | 29659143 | 8 | 2026-12-25 | 0b13b97a, 2dadb88b, bad0c53d, 5b9d12e3, b8ca34af, 2114ce5b, 28b26c96, 1d627eff |
