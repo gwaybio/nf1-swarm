@@ -2001,3 +2001,4 @@
 | Al-Wahhabi B (2005) — Ann Saudi Med | 16119530 | 3 | 2026-12-25 | 885f0514, 710309c8, 7c1e3f25 |
 | Yu et al. (2016) World J Surg Oncol | 27159980 | 11 | 2026-12-25 | 2c7efc70, 4bf959aa, 5a2114a3, 5c555f68, 63ca1ded, 6e7e2ac5, 71e0efde, 9bbfb0ca, c4352a66, c67a8643, e77dc619 |
 | Repunte-Canonigo et al. (2015) | 25483400 | 11 | 2026-12-25 | 4ac629ee, d723bd27, 77f72c16, e7dfeb16, 29c22184, 62924e11, 8768e0f8, 78d733e8, b401cac9, 5514d667, bd901b74 |
+| Cutting LE & Levine TM (2010) Child Neuropsychol | 20521183 | 9 | 2026-12-25 | f175114a, cf1c8d78, 332dfcf6, e22ec91e, e73c6203, 2d2d91fb, 061d49a7, 8dce8eae, c89352e2 |
