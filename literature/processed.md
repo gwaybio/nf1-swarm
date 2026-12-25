@@ -2066,3 +2066,4 @@
 | Baker R, Lewis SM, Sasaki AT et al. (2013) Nat Struct Mol Biol | 23178454 | 5 | 2026-12-25 | pending_bf16e6a0, pending_0c641dce, pending_68dbfe6c, pending_d956e4df, pending_d3587f48 |
 | Paganini I, Chang VY, Capone GL et al. (2015) — Eur J Hum Genet | 25335493 | 9 | 2026-12-25 | eb57180a, 60dd19a3, 7b12d434, 33216066, 0bdc6306, 5ebba8d6, 1b104a55, 5d70f6ba, 845d1234 |
 | Koptan W, ElMiligui Y (2010) Eur Spine J | 20506026 | 9 | 2026-12-25 | 3dca362a, 5046369b, 7c7dc24a, 07834995, c989bd6c, cdde4b0c, 3d11ded8, 83a377db, 75478922 |
+| Chen L, Serdyuk T, Yang B et al. (2017) Mol Brain | 28673309 | 9 | 2026-12-25 | 6b610b1c, 355da692, 7c75f6de, 8ad25036, 727818c1, bb9a156c, 8cbebb0c, 007e6844, 8e8de50b |
