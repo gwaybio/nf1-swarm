@@ -2013,3 +2013,4 @@
 | Cervi et al. (2020) Orphanet J Rare Dis | 32894194 | 7 | 2026-12-25 | 6084f5b1, bfb5e014, 3e04ed15, f2a03029, bdc2acb0, 79a407ad, a1e45e1c |
 | Perez M, Muñoz-Galván S, Jiménez-García MP et al. (2015) | 26528855 | 5 | 2026-12-25 | 55ba230e, 78712fbd, f8109dd6, a9fc4a47, de6c50b0 |
 | Maertens O, Kuzmickas R, Manchester HE et al. (2019) | 30709805 | 5 | 2026-12-25 | 0fabaebb, dc62fe50, a683192b, 3f5bbdce, a4a9a1dc |
+| Campbell et al. (2021) — Cancer Discov | 33563663 | 7 | 2026-12-25 | 688ebe02, e1de2ec9, 810c3a70, a38ffa20, d59de30c, 5ff378fd, 84330b7a |
