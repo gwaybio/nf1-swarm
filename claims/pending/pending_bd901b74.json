@@ -14,8 +14,25 @@
   "source_tier": "primary",
   "source_quote": "Although no single SNP was significant after multiple correction in EAs, 220 SNPs were associated with the dependence trait at P < 0.05 (Supplemental Table S2), which yielded a significant gene-based test result (P = 0.03) for NF1.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007079",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "alcohol dependence",
+    "object_id": "MONDO:0007079"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "assay": "gene-based and single-SNP association analysis of imputed GWAS genotypes (Yale-Penn and SAGE cohorts) using DSM-IV alcohol dependence diagnosis",
   "assay_id": null,
   "variant": null,
-  "notes": "Tested 303 well-imputed NF1 SNPs (equivalent to 32 independent tests, MAF >= 3%) in 4,709 European Americans from Yale-Penn and SAGE (dbGaP phs000092.v1.p1) with all controls alcohol-exposed; high LD across NF1 (Results 'NF1 variants are associated with alcohol dependence risk and severity in humans', Supplemental Table S2, Supplemental Figure S3)."
+  "notes": "Tested 303 well-imputed NF1 SNPs (equivalent to 32 independent tests, MAF >= 3%) in 4,709 European Americans from Yale-Penn and SAGE (dbGaP phs000092.v1.p1) with all controls alcohol-exposed; high LD across NF1 (Results 'NF1 variants are associated with alcohol dependence risk and severity in humans', Supplemental Table S2, Supplemental Figure S3). | Grounded by Otto (2026-12-25): semantic_triple NCBIGene:4763 (NF1, Homo sapiens) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition, edge_constraints.yaml v2.2) MONDO:0007079 (alcohol dependence). Entities: NCBIGene:4763 (Gene, HAS_SUBJECT), MONDO:0007079 (Disease, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), ECO:0000180 verified; assay_id null. RTX-KG2c PloverDB check (2026-12-25): 0 direct edges for NCBIGene:4763|MONDO:0007079. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py; nf1_core_cache), EBI OLS4 (NCBITaxon, ECO), RTX-KG2c PloverDB."
 }
