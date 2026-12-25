@@ -2163,3 +2163,4 @@
 | Miranda-Román et al. (2024) Clin Cancer Res | 39269317 | 16 | 2026-12-25 | 77f2a237, 35b2facf, c9858938, e1c267de, f5160201, 90cb2543, 9a941cbe, 0e32fd9c, c635a271, fd140603, 97cbd07f, 1969a9b9, accfcec8, 3113c7e6, 5d220ce0, e85be74c |
 | Plante et al. (2024) | 38900740 | 11 | 2026-12-25 | 5be500e0, ff3b24e3, 2fb7dead, 1919e1f2, 4d5d8dd4, fcb31464, 41dc480e, be4cc083, dfbafe0a, dd5c245d, cfa6098e |
 | Knewitz et al. (2021) Sarcoma | 34646065 | 6 | 2026-12-25 | 3307e0db, 4f8fc659, f0e6468d, 04cc5eec, 3347bdc9, 4d94b9c0 |
+| Ma et al. (2020) Genet Med | 32601387 | 15 | 2026-12-25 | 8da2b839, 2a422932, 621bd03f, e2ce2c40, 9957881f, d07a736a, a449f12b, 405e3a7a, bf34f65d, 4ca9bd58, 77e8174f, fb2f4d81, 950d3285, b162a83d, 72be18f4 |
