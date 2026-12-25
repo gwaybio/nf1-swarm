@@ -1944,3 +1944,4 @@
 | Varghese P, Abdul Jalal MJ (2015) — Asian J Neurosurg | 26425173 | 4 | 2026-12-25 | 39eafc3c, 1fb99a8c, 63ed14f7, 2783b721 |
 | Singla N, Kapoor A, Radotra BD et al. (2018) Asian J Neurosurg | 30283557 | 3 | 2026-12-25 | 22894441, c0186208, 18b71180 |
 | Cai JW, Chen XY, Chen JY et al. (2021) Medicine (Baltimore) | 33787635 | 3 | 2026-12-25 | pending_273629bd, pending_5f4e2aed, pending_a8b4acb6 |
+| Uzuka et al. (2012) J Cardiothorac Surg | 22531095 | 3 | 2026-12-25 | 96208e06, 9696fb8b, db67a16b |
