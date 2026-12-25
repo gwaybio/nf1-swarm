@@ -1941,3 +1941,4 @@
 | Tomatsu M, Isogaki J, Watanabe T et al. (2016) — Case Rep Surg | 27375917 | 8 | 2026-12-25 | 06764657, 3d3a553a, 9d5d51f3, d6464e3f, 6a7bd708, 76d333a0, bb6ba3ff, 60bb3ea5 |
 | Kim ET et al. (2012) — Oncologic manifestations of NF1 in Korea | 22493760 | 6 | 2026-12-25 | pending_cfd792fc, pending_f0066465, pending_68108682, pending_06b62c3c, pending_c3acddc1, pending_64e53852 |
 | Barresi V et al. (2021) Acta Neuropathol Commun | 34952640 | 4 | 2026-12-25 | 016d00ae, d2a3a5e2, 8ad7d175, 30044b19 |
+| Varghese P, Abdul Jalal MJ (2015) — Asian J Neurosurg | 26425173 | 4 | 2026-12-25 | 39eafc3c, 1fb99a8c, 63ed14f7, 2783b721 |
