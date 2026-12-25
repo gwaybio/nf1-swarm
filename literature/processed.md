@@ -2135,3 +2135,4 @@
 | Fayad et al. (2014) AJNR Am J Neuroradiol | 24287094 | 5 | 2026-12-25 | 48e81c2d, be538f57, 2dc8bd9c, 3642cae2, b94aa656 |
 | Rosenberg et al. (1988) — J Neurol Neurosurg Psychiatry | 2906090 | 1 | 2026-12-25 | pending_423b8981 |
 | Mullins & Hackman (2014) — Case Rep Otolaryngol | 25548703 | 4 | 2026-12-25 | 98529ac8, cfe5d734, e19fd1da, a55de7b7 |
+| Friedrich RE, Heiland M, Kehler U, Schmelzle R (2003) — Skull Base | 15912180 | 5 | 2026-12-25 | 49e217fc, d3a6a6ce, 676da535, fa5f29c4, 82aff516 |
