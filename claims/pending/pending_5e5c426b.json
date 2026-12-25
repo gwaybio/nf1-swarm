@@ -14,8 +14,27 @@
   "source_tier": "primary",
   "source_quote": "SUVmean showed a strong, statistical significant correlation (r = .879; p = .001) as SUVmax showed a moderate, also statistical significant correlation (r = .353; p = .027) between the PET components of both techniques.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single [18F]-FDG injection (mean 225 +/- 64 MBq): PET/CT acquired 45-60 min post-injection and PET/MRI acquired 100-150 min post-injection (Methods/Imaging protocols). Abstract describes this as lesion-based correlation (n = 39 lesions in 12 NF1 patients), while Methods/Qualitative and quantitative image analysis describes 2-cm spherical VOIs over the largest lesion visible on both CT and T1w PET/MR images.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "name": "nerve sheath neoplasm",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "name": "fludeoxyglucose F18",
+      "identifier": "CHEBI:49131",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single [18F]-FDG injection (mean 225 +/- 64 MBq): PET/CT acquired 45-60 min post-injection and PET/MRI acquired 100-150 min post-injection (Methods/Imaging protocols). Abstract describes this as lesion-based correlation (n = 39 lesions in 12 NF1 patients), while Methods/Qualitative and quantitative image analysis describes 2-cm spherical VOIs over the largest lesion visible on both CT and T1w PET/MR images. Grounded 2026-12-25 (Otto) via SRI Name Resolver/Node Normalizer & EBI OLS4 (MONDO/CHEBI/NCBITaxon): MONDO:0018975 (neurofibromatosis type 1), MONDO:0002547 (nerve sheath neoplasm; chosen over benign/malignant subtypes because lesions lacked per-lesion histology), CHEBI:49131 (fludeoxyglucose F18), NCBITaxon:9606 (Homo sapiens). Claim-only (semantic_triple: null, DESIGN.md A7): inter-modality quantitative PET/CT vs PET/MRI SUV correlation has no clean Biolink predicate. RTX-KG2 check (MONDO:0018975|MONDO:0002547): 0 direct edges. tissue_id omitted (tumor identity grounded in MONDO, not UBERON); assay_id omitted (no exact composite OBI term for consecutive FDG-PET/CT and FDG-PET/MRI).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +45,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve sheath tumor",
   "assay": "consecutive same-day [18F]-FDG-PET/CT and 3T [18F]-FDG-PET/MRI"
 }
