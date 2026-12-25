@@ -8,7 +8,23 @@
   "source_date": "2013-06-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tibia",
+  "tissue_id": "UBERON:0000979",
   "pending_id": "d20f73a2",
   "claim_text": "In children with congenital pseudarthrosis of the tibia (6 of 11 with confirmed neurofibromatosis) treated under an incremental surgical protocol, refracture after apparent radiographic union on four cortices was associated with persistent coronal malalignment in both patients who refractured.",
   "claim_type": "clinical_outcome",
@@ -31,5 +54,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "In both cases, refractures were associated with persistent coronal malalignment, with radiographic evidence of bridging bone on four cortices at the previous pseudarthrosis site.",
-  "notes": "Results section, describing the 2 of 11 patients in the long-term cohort who sustained refracture after initial radiological union (Patient 2, who elected below-knee amputation, and Patient 8, Fig. 3; neither had confirmed neurofibromatosis per Table 1, though cohort included 6/11 NF1 patients)."
+  "notes": "Results section, describing the 2 of 11 patients in the long-term cohort who sustained refracture after initial radiological union (Patient 2, who elected below-knee amputation, and Patient 8, Fig. 3; neither had confirmed neurofibromatosis per Table 1, though cohort included 6/11 NF1 patients). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null per DESIGN.md A7 -- surgical refracture complication associated with persistent coronal malalignment; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis), MONDO:0021061 (neurofibromatosis; source does not specify type 1). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000979, ECO:0000180 verified. Sources (2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 / ECO (via scripts/identifier_lookups.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

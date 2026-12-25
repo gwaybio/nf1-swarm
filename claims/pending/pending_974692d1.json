@@ -8,22 +8,46 @@
   "source_date": "2013-06-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis",
+    "subject_id": "MONDO:0021061",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Tibial pseudarthrosis",
+    "object_id": "HP:0009736"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tibia",
+  "tissue_id": "UBERON:0000979",
   "pending_id": "974692d1",
   "claim_text": "In a retrospective case series of 11 children with congenital pseudarthrosis of the tibia followed to skeletal maturity or at least 5 years after radiological union, 6 of 11 patients (54.5%) had a confirmed diagnosis of neurofibromatosis.",
   "claim_type": "phenotype_association",
@@ -31,5 +55,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Six of the 11 patients had a confirmed diagnosis of neurofibromatosis and nine had sustained a fracture before 4 years of age.",
-  "notes": "Single-surgeon retrospective Level IV case series (1998-2012; n=11 with long-term follow-up out of 18 treated). Table 1 ('Demographics and deformity treatment for the patient cohort') confirms 6/11 had neurofibromatosis (Patients 1, 4, 5, 6, 7, 11). Internal paper discrepancy: Abstract states nine sustained a fracture before 4 years of age, whereas Results text ('Eight of the 11 patients had sustained a fracture through the abnormal tibia before the age of 4 years') and Table 1 show 8/11."
+  "notes": "Single-surgeon retrospective Level IV case series (1998-2012; n=11 with long-term follow-up out of 18 treated). Table 1 ('Demographics and deformity treatment for the patient cohort') confirms 6/11 had neurofibromatosis (Patients 1, 4, 5, 6, 7, 11). Internal paper discrepancy: Abstract states nine sustained a fracture before 4 years of age, whereas Results text ('Eight of the 11 patients had sustained a fracture through the abnormal tibia before the age of 4 years') and Table 1 show 8/11. | Grounded by Otto (2026-12-25): MONDO:0021061 (neurofibromatosis) HAS_PHENOTYPE HP:0009736 (Tibial pseudarthrosis; covers congenital pseudarthrosis of the tibia; distinct MONDO disease clique is MONDO:0017462). Source text and Table 1 state 'neurofibromatosis' without specifying type 1, so MONDO:0021061 is retained faithfully rather than over-specifying MONDO:0018975 (NF1). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000979, ECO:0000180 verified. RTX-KG2c check (2026-12-25): 0 direct edges for MONDO:0021061 -> HP:0009736 or MONDO:0018975 -> HP:0009736. Sources (2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 / ECO (via scripts/identifier_lookups.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB."
 }

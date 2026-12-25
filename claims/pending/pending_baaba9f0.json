@@ -8,7 +8,23 @@
   "source_date": "2013-06-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tibia",
+  "tissue_id": "UBERON:0000979",
   "pending_id": "baaba9f0",
   "claim_text": "In a retrospective case series of 11 children with congenital pseudarthrosis of the tibia (6 with confirmed neurofibromatosis), 10 patients underwent intramedullary pinning at least once, but among the 8 patients who reached skeletal maturity, only 1 was managed by intramedullary rodding alone.",
   "claim_type": "clinical_outcome",
@@ -31,5 +54,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Ten patients were treated by intramedullary pinning at least once during their treatment. From the eight subjects to have reached skeletal maturity, only one patient was treated by rodding alone.",
-  "notes": "Results section. Seven of 11 patients required circular frame treatment (5 for pseudarthrosis excision and lengthening, mean frame time 12.3 months, range 9-17 months; 2 for deformity correction or lengthening alone). Per Table 1, Patient 7 (with confirmed neurofibromatosis) was the sole skeletally mature patient treated by rodding alone."
+  "notes": "Results section. Seven of 11 patients required circular frame treatment (5 for pseudarthrosis excision and lengthening, mean frame time 12.3 months, range 9-17 months; 2 for deformity correction or lengthening alone). Per Table 1, Patient 7 (with confirmed neurofibromatosis) was the sole skeletally mature patient treated by rodding alone. | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null per DESIGN.md A7 -- surgical procedure utilization / clinical management observation; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis), MONDO:0021061 (neurofibromatosis; source does not specify type 1). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000979, ECO:0000180 verified. Sources (2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 / ECO (via scripts/identifier_lookups.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

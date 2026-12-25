@@ -8,7 +8,23 @@
   "source_date": "2013-06-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "tibia",
+  "tissue_id": "UBERON:0000979",
   "pending_id": "edd5cd2d",
   "claim_text": "At final follow-up after incremental management of congenital pseudarthrosis of the tibia, patients (n=18) had a mean Activities Scale for Kids (ASK) score of 78.4 (range 54.2-98.5), and the 11-patient long-term cohort (6 with confirmed neurofibromatosis) had mean Oxford Ankle Foot Questionnaire scores of 34 (range 12-50) for children (OxAFQ-C) and 32 (range 13-50) for parents (OxAFQ-P).",
   "claim_type": "clinical_outcome",
@@ -32,5 +55,5 @@
   "knowledge_level": "observation",
   "assay": "Activities Scale for Kids (ASK); Oxford Ankle Foot Questionnaire for Children (OxAFQ-C) and Parent (OxAFQ-P)",
   "source_quote": "The functional scores recorded at the last follow up showed a mean Activities Scale for Kids (ASK©) score of 78.4 (range 54.2–98.5) for all 18 cases. For the 11 patients for which data are presented, they had an Oxford Ankle Foot Questionnaire for Children (OxAFQ-C) mean score of 34 (range 12–50) and an Oxford Ankle Foot Questionnaire for Parent (OxAFQ-P) mean score of 32 (range 13–50).",
-  "notes": "Results section; Discussion notes that ankle and foot functional outcome scores were well below normal. ASK score covers all 18 treated CPT cases (13 boys, 5 girls); OxAFQ-C and OxAFQ-P cover the 11 long-term follow-up patients (6 with confirmed neurofibromatosis)."
+  "notes": "Results section; Discussion notes that ankle and foot functional outcome scores were well below normal. ASK score covers all 18 treated CPT cases (13 boys, 5 girls); OxAFQ-C and OxAFQ-P cover the 11 long-term follow-up patients (6 with confirmed neurofibromatosis). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null per DESIGN.md A7 -- measured functional clinical outcome scores [ASK, OxAFQ-C, OxAFQ-P] after surgical management; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis), MONDO:0021061 (neurofibromatosis; source does not specify type 1). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000979, assay_id left null (no exact OBI term for ASK or OxAFQ questionnaires), ECO:0000180 verified. Sources (2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), EBI OLS4 / ECO (via scripts/identifier_lookups.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
