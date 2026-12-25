@@ -7,11 +7,39 @@
   "source_date": "2025-01-07",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:5801",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "hydroxychloroquine",
+    "subject_id": "CHEBI:5801",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -19,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "d92a9a6b",
@@ -32,5 +65,7 @@
   "tissue": "sciatic nerve",
   "assay": "Kaplan-Meier survival analysis",
   "source_quote": "Single-agent HQ had no detectable effect on tumor growth (39, 40). However, the combination of HQ and SHP2i resulted in significant additional suppression in tumor growth, without evidence of added toxicity (Fig. 4A).",
-  "notes": "Results ('HQ Improves Antitumor Effectiveness of SHP2 Inhibition in NF1 MPNST', Fig. 4A): nude mice orthotopically implanted with 5,000 NP MPNST cells (n = 5-8 mice per group), treated by oral gavage once tumors reached 500 mm3 with HQ 50 mg/kg daily."
+  "notes": "Results ('HQ Improves Antitumor Effectiveness of SHP2 Inhibition in NF1 MPNST', Fig. 4A): nude mice orthotopically implanted with 5,000 NP MPNST cells (n = 5-8 mice per group), treated by oral gavage once tumors reached 500 mm3 with HQ 50 mg/kg daily. | Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (CHEBI/MONDO/NCBIGene/REACT) and identifier_lookups.py (NCBITaxon/UBERON/OBI/ECO). RTX-KG2 check: 0 existing edges for CHEBI:5801|MONDO:0017827. Negative polarity encodes absence of single-agent hydroxychloroquine tumor growth suppression.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001322"
 }
