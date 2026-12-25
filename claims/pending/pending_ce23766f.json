@@ -16,7 +16,44 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28304",
+      "name": "heparin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:10033",
+      "name": "warfarin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018983",
+      "name": "Tolosa-Hunt syndrome",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031056",
+      "name": "Fusiform cerebral aneurysm",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004420",
+      "name": "Arterial thrombosis",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,16 +62,23 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "internal carotid artery",
+  "tissue_id": "UBERON:0001532",
   "assay": "neuro-ophthalmologic examination",
   "variant": {
     "text": "c.1330-?_1476+?del",
     "reference_sequence": "NM_000267.3"
   },
-  "notes": "Case report section (n=1, 25-year-old Caucasian man with NF1, NM_000267.3:c.1330-?_1476+?del, treated at age 22 for symptomatic Tolosa-Hunt syndrome secondary to a partially thrombosed >25 mm left intracavernous ICA aneurysm). Pre-admission periorbital pain had not responded to NSAIDs; Discussion notes complete symptom resolution without neurological sequelae and without corticosteroids. Patient remained on oral anticoagulant therapy at follow-up."
+  "notes": "Case report section (n=1, 25-year-old Caucasian man with NF1, NM_000267.3:c.1330-?_1476+?del, treated at age 22 for symptomatic Tolosa-Hunt syndrome secondary to a partially thrombosed >25 mm left intracavernous ICA aneurysm). Pre-admission periorbital pain had not responded to NSAIDs; Discussion notes complete symptom resolution without neurological sequelae and without corticosteroids. Patient remained on oral anticoagulant therapy at follow-up. Grounding (Otto, 2026-12-25; SRI Name Resolver/Node Normalizer + EBI OLS4 HPO/UBERON): claim-only (semantic_triple: null) because a sequential two-drug anticoagulation regimen (subcutaneous unfractionated heparin followed by oral sodium warfarin) with clinical outcome cannot be represented as a single Drug TREATS Disease triple; unfractionated heparin grounded to canonical CHEBI:28304 and sodium warfarin to canonical CHEBI:10033; related_nodes CHEBI:28304, CHEBI:10033, MONDO:0018975, MONDO:0018983, HP:0031056, HP:0004420; organism_id NCBITaxon:9606, tissue_id UBERON:0001532; VariantValidator cannot normalize uncertain breakpoints NM_000267.3:c.1330-?_1476+?del; RTX-KG2 checked CHEBI:28304|MONDO:0018983 and CHEBI:10033|MONDO:0018983: 0 direct edges."
 }
