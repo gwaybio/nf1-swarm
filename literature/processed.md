@@ -1856,3 +1856,4 @@
 | Tandon et al. (2019) An Bras Dermatol | 31777370 | 2 | 2026-12-25 | 6d854258, 204724ea |
 | Kong LD, Cheng HX, Nie T (2018) Medicine — non-NF1 congenital pseudarthrosis of the tibia Ilizarov case report (patient explicitly did not have neurofibromatosis; out of scope, 0 NF1 claims) | 30544410 | 0 | 2026-12-25 | 0 claims |
 | Gutierrez WR, Scherer A, Rytlewski JD et al. (2022) JCI Insight — Gem + DAC in Kras/p53 UPS mouse model (KRIMS-1); sNF96.2 listed only in Methods with no main-text results and supplemental PDF unavailable; out of scope, 0 NF1 claims | 36227698 | 0 | 2026-12-25 | 0 claims |
+| Zhang et al. (2021) Neurosurgery | 34131749 | 11 | 2026-12-25 | 04482238, ce84742d, c0b5c319, 705ad406, 188b45ea, 652f45a6, 27386655, ab706e03, d0983851, 3f33bdff, eff8ee98 |
