@@ -1901,3 +1901,4 @@
 | Mrowczynski et al. (2018) | 29946502 | 5 | 2026-12-25 | pending_fc747eaa, pending_99aa5ffc, pending_e7ee2174, pending_11be95fb, pending_f5df96c1 |
 | Kim et al. (2013) | 23362481 | 5 | 2026-12-25 | f310ba0c, 85b13530, e7802cdf, 6f82508c, 842dbdc7 |
 | Yahya H, Sani H (2020) Ann Afr Med | 32499474 | 1 | 2026-12-25 | pending_0e61cb9e |
+| Plorina et al. (2023) — J Clin Med | 37959212 | 6 | 2026-12-25 | 68469b6d, c9d2428e, 2d1679c3, e98c4b44, 55c5cc3c, e737011c |
