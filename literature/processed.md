@@ -1930,3 +1930,4 @@
 | Vargas Ávila et al. (2021) — Ann Med Surg (Lond) | 33552495 | 4 | 2026-12-25 | pending_1520c77b, pending_02c07b34, pending_fccf4f1b, pending_a05adc69 |
 | Swain SK, Smile R, Arul T et al. (2013) Indian J Surg | 24426628 | 2 | 2026-12-25 | da36c060, 421a5e91 |
 | Iwama et al. (2023) NMC Case Rep J | 37293196 | 4 | 2026-12-25 | pending_9b762e97, pending_4a806cab, pending_631b4262, pending_a8213b74 |
+| Klein-Tasman BP et al. (2013) Int J Pediatr | 24348581 | 8 | 2026-12-25 | 4c1cb3f4, 264f77ec, 8fdc8c69, 3703ff1f, 6940a6f6, 339617ff, 449aaae7, b75b20b3 |
