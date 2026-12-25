@@ -1900,3 +1900,4 @@
 | Chiang et al. (2012) Dermatol Ther (Heidelb) | 23205330 | 4 | 2026-12-25 | c748f98c, 3ec9af23, 31d82641, 58e4d35a |
 | Mrowczynski et al. (2018) | 29946502 | 5 | 2026-12-25 | pending_fc747eaa, pending_99aa5ffc, pending_e7ee2174, pending_11be95fb, pending_f5df96c1 |
 | Kim et al. (2013) | 23362481 | 5 | 2026-12-25 | f310ba0c, 85b13530, e7802cdf, 6f82508c, 842dbdc7 |
+| Yahya H, Sani H (2020) Ann Afr Med | 32499474 | 1 | 2026-12-25 | pending_0e61cb9e |
