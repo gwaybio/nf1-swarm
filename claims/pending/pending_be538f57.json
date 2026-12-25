@@ -8,7 +8,23 @@
   "source_date": "2014-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016752",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +55,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "3T proton MR spectroscopy (point-resolved sequence, TE 135 ms)",
-  "assay_id": null,
+  "assay_id": "OBI:0000623",
   "variant": null,
   "pending_id": "be538f57",
   "claim_text": "On 3T proton MR spectroscopy of human peripheral nerve sheath tumors, trimethylamine concentrations estimated by phantom replacement were significantly lower in benign (2.2 ± 2.8 institutional units) than in malignant peripheral nerve sheath tumors (6.6 ± 5.8 institutional units; P < .049).",
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Trimethylamine concentrations (2.2 ± 2.8 vs 6.6 ± 5.8 institutional units; P < .049) and the trimethylamine fraction (27 ± 42 vs 88 ± 22%; P < .012) were lower in benign than malignant peripheral nerve sheath tumors.",
-  "notes": "Full text unavailable, extracted from abstract. Method in abstract: \"the trimethylamine concentration estimated by use of phantom replacement methodology... MR spectroscopy results for benign and malignant peripheral nerve sheath tumors were compared by use of a Mann-Whitney test\". Cohort: 20 participants, 24 PNSTs (4 histologically proven MPNSTs, 20 benign PNSTs). Abstract does not state NF1 status."
+  "notes": "Full text unavailable, extracted from abstract. Method in abstract: \"the trimethylamine concentration estimated by use of phantom replacement methodology... MR spectroscopy results for benign and malignant peripheral nerve sheath tumors were compared by use of a Mann-Whitney test\". Cohort: 20 participants, 24 PNSTs (4 histologically proven MPNSTs, 20 benign PNSTs). Abstract does not state NF1 status. [Otto 2026-12-25] Grounded via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (MONDO, ChEBI, OBI, NCBITaxon): nerve sheath neoplasm=MONDO:0002547, benign peripheral nerve sheath tumor=MONDO:0016752, malignant peripheral nerve sheath tumor=MONDO:0017827, human=NCBITaxon:9606, NMR spectroscopy assay=OBI:0000623. Trimethylamine resolves to CHEBI:18139 (endogenous MRS metabolite; omitted from related_nodes because edge_constraints.yaml has no Chemical/Metabolite node label). tissue_id left null (tumor identity captured in MONDO). Claim-only (semantic_triple: null, DESIGN.md A7): quantitative MRS metabolite concentration comparison between benign and malignant tumors has no fitting Biolink predicate in edge_constraints.yaml. RTX-KG2 check: 0 existing edges for MONDO:0017827|CHEBI:18139 or MONDO:0016752|CHEBI:18139."
 }
