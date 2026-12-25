@@ -1794,3 +1794,4 @@
 | Wiener et al. (2018) | 28735371 | 11 | 2026-12-25 | 3a29d74d, 59ace628, 2908edfe, d09ba0ec, 76a12e20, 644cc400, 99adba6b, 3534249e, 82a8dd4f, 8fc72f12, 61388cab |
 | Teixeira et al. (2016) Int J Surg Case Rep | 27529834 | 5 | 2026-12-25 | 620cb9e8, b4f359a5, 7705cee7, b2841787, 2a39cb05 |
 | James AW et al. (2015) J Orthop | 26719605 | 3 | 2026-12-25 | pending_8b6b148e, pending_0b29281d, pending_76f4fccd |
+| Bettini R et al. (2007) | 17569151 | 3 | 2026-12-25 | 812da9b4, e6d7c94d, a43ac9e0 |
