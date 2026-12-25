@@ -2037,3 +2037,4 @@
 | Mathieu et al. (2008) J Child Orthop | 19308541 | 4 | 2026-12-25 | pending_e02dada8, pending_6e58d463, pending_78f7cbfe, pending_60fd2751 |
 | Fye et al. (1975) West J Med | 803743 | 3 | 2026-12-25 | c5263763, e050845c, 5d17c8ee |
 | Salla et al. (2009) | 19488471 | 6 | 2026-12-25 | pending_18a62291, pending_543c2a07, pending_c02921ef, pending_0dd11fec, pending_f6da18c9, pending_be3fbbaf |
+| Lefere I, Dalle I, Thieren H et al. (2012) — JBR-BTR | 22880516 | 3 | 2026-12-25 | 16221e83, 996c5ab9, fa639368 |
