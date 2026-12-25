@@ -12,9 +12,41 @@
   "evidence_strength": 2,
   "claim_id": null,
   "resurrected_from": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "TREATS",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006547",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005898",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -23,17 +55,24 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "d4a5e768",
   "claim_text": "Fourth-line treatment with the MEK inhibitor trametinib (initiated at 2 mg once daily) achieved a partial response in a young NF1 patient with recurrent, heavily pretreated mesencephalic glioblastoma, accompanied by dose-limiting cutaneous toxicity (rash and paronychia).",
   "claim_type": "drug_response",
   "source_quote": "We report the case of a young NF1 patient with a recurrent, heavily pretreated mesencephalic glioblastoma who was treated with the MEK-inhibitor trametinib (2 mg once daily). A partial response was documented, but unfortunately, he developed dose-limiting cutaneous toxicity (rash, paronychia).",
   "tissue": "mesencephalon",
+  "tissue_id": "UBERON:0001891",
   "variant": {
     "text": "c.4466A>G",
     "reference_sequence": "not stated"
   },
-  "notes": "Single-patient case report (n=1). Trametinib was initiated in May 2019, dose-reduced to 1.5 mg once daily after toxicity, and a partial response was documented in August 2019 (Case Presentation, Fig. 1)."
+  "notes": "Single-patient case report (n=1). Trametinib was initiated in May 2019, dose-reduced to 1.5 mg once daily after toxicity, and a partial response was documented in August 2019 (Case Presentation, Fig. 1). [Otto 2026-12-25] Grounded via SRI Name Resolver + Node Normalizer (2026-12-25) and identifier_lookups (NCBITaxon:9606, UBERON:0001891): CHEBI:75998 (trametinib), MONDO:0018177 (glioblastoma), MONDO:0018975 (neurofibromatosis type 1), MONDO:0006547 (exanthem/skin rash; normalized from HP:0000988), MONDO:0005898 (paronychia; normalized from HP:0001818). Triple: CHEBI:75998 TREATS MONDO:0018177 (single-agent clinical partial response). RTX-KG2 check: CHEBI:75998|MONDO:0018177 = 0 matches. Variant c.4466A>G not normalized (reference_sequence not stated; post-c.4110)."
 }
