@@ -2020,3 +2020,4 @@
 | Hakozaki M et al. (2014) PLoS One | 24516579 | 10 | 2026-12-25 | a104291e, d0dd16f0, 3e2dc0c9, ce83f8ee, 77db2838, b443fdac, 495c328d, 13c4dea7, 4cd8788a, 7e55faa1 |
 | Schreck KC, Allen AN, Wang J et al. (2020) — Neurooncol Adv | 33235998 | 14 | 2026-12-25 | b45876a9, b7ec714e, b4fe386b, ebb5a450, 81915ed3, 3c09ef0a, 625e0b89, 5042e298, afeea933, 93fc661c, 4c9985b0, ffd367b9, 2aefb55c, b3b47a80 |
 | Parenti et al. (2014) PLoS One | 25474318 | 6 | 2026-12-25 | 1517d725, 1405784d, 957249fc, c0d85448, c03c68cd, 7aeff219 |
+| Nguyen et al. (2017) Hum Mol Genet | 28934393 | 13 | 2026-12-25 | 19c0ef7b, 0d3e4c49, be7ad1bd, 8ecd1eaa, 8d1895e3, ab00a678, 4fe65780, c7967e9a, f4f1b5f7, 7258e280, 29c814c4, 2533e7ce, 0ada464e |
