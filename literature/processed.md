@@ -1775,3 +1775,4 @@
 | Guo XH, Jin X, Wang B et al. (2023) — Int J Ophthalmol | 36659944 | 5 | 2026-12-24 | pending_75077abb, pending_97075274, pending_0ed0c965, pending_db2747e5, pending_88ee6926 |
 | Ater JL, Zhou T, Holmes E et al. (2012) J Clin Oncol — randomized CV vs TPCV in non-NF1 pediatric LGG (COG A9952; NF1 arm reported separately in PMID:27061921; out of scope, 0 NF1 claims) | 22665535 | 0 | 2026-12-25 | 0 claims |
 | Kohlmeyer et al. (2021) | 34065204 | 6 | 2026-12-25 | 7a9f5a17, ab38c4b0, 6f65ebc1, a61e6d46, 1211b867, 92b8adcc |
+| Kesieme et al. (2013) Case Rep Pulmonol | 23573448 | 5 | 2026-12-25 | 839cbb9b, 3ee39ca4, 5aa2b9ca, e6852074, 23e1da27 |
