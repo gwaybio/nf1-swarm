@@ -1804,3 +1804,4 @@
 | Zhang X, Gopalan V, Syed N et al. (2023) STAR Protoc — scRNA-seq protocol companion to PMID:36130486 (0 primary, 4 secondary) | 37167059 | 4 | 2026-12-25 | 6717bd9e, 91f10ecb, 7724be1b, f2d5d407 |
 | Hsu et al. (2022) — J Pers Med | 35455674 | 6 | 2026-12-25 | 7e8f4da9, 2220d167, 157ef61d, 2142d97d, cb942076, eddf4f6f |
 | Friedrich RE, Diekmeier C (2017) — GMS Interdiscip Plast Reconstr Surg DGPW | 29214122 | 10 | 2026-12-25 | bc198473, 334b8b12, abf71484, 33aadf9b, 984e35f4, 038706bd, b9411626, 2d5e9910, f337b2d2, ae751ddf |
+| Ruggieri M et al. (2004) Br J Ophthalmol | 15489488 | 9 | 2026-12-25 | 6e37a516, 9f7902c9, 7c245412, a8a112ce, 6d79a224, 08fe936d, dfd0b4ba, 33cfe2c6, aea6638c |
