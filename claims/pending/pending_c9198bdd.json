@@ -14,17 +14,40 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Optic nerve glioma",
+    "object_id": "HP:0009734"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "retrospective medical record review",
   "pending_id": "c9198bdd",
   "claim_text": "In a retrospective multicenter cohort of Brazilian patients with NF1, optic nerve gliomas were observed in 13.9% of evaluated patients (55/394 in Table 1).",
@@ -32,5 +55,6 @@
   "evidence_strength": 3,
   "source_quote": "In our series, optic nerve gliomas were observed in 13.9% (55/339) of patients, likewise observed in the literature (Listernick et al., 2007).",
   "tissue": "optic nerve",
-  "notes": "Paper contains a typographical error in Discussion text ('55/339', which would be 16.2%) vs Table 1 ('Optic glioma | 55/394 | 13.9', exact 55/394 = 13.96%)."
+  "tissue_id": "UBERON:0000941",
+  "notes": "Paper contains a typographical error in Discussion text ('55/339', which would be 16.2%) vs Table 1 ('Optic glioma | 55/394 | 13.9', exact 55/394 = 13.96%). [Otto 2026-12-25] Grounded via SRI Name Resolver/Node Normalizer (MONDO:0018975, HP:0009734 [normalizes to MONDO:0003235; retained HP:0009734 as Phenotype for HAS_PHENOTYPE], UBERON:0000941 [cranial nerve II / optic nerve], NCBITaxon:9606). RTX-KG2 edge check MONDO:0018975|HP:0009734 and MONDO:0018975|MONDO:0003235: 0 matches."
 }
