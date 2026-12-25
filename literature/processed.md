@@ -2152,3 +2152,4 @@
 | Garcia B, Catasus N, Ros A et al. (2022) — J Med Genet | 35121649 | 9 | 2026-12-25 | d82f24ec, a79c1237, f27b8c17, bc54969f, db4b01fe, 84408e61, 190c952a, 52feefc6, 7fb1514b |
 | Roy A, Roulin JL, Gras-Le Guen C et al. (2021) — Orphanet J Rare Dis | 34627329 | 14 | 2026-12-25 | 7f65ad7f, ca1e8f2e, cf708fdf, 4567c52b, 74522abe, ded4fa41, e3f47187, 37ac60a0, 1ed5d32e, 6c43c158, 59053b77, 04a542ac, 8e7aaa89, 907f8030 |
 | Touzé R et al. (2022) — Invest Ophthalmol Vis Sci | 35394491 | 8 | 2026-12-25 | 0c097203, d66e5797, ec168df7, df23edc8, 0e936ef8, fab615f4, dde674b6, 29d955e8 |
+| Shi J, Yang Z, Zhang Y et al. (2024) | 38042136 | 11 | 2026-12-25 | pending_29e8f9fe, pending_b8f58ed4, pending_a7d625bc, pending_3b771b2e, pending_629bf462, pending_bba4c13e, pending_387aca43, pending_d0938b59, pending_02201fca, pending_ad4596d7, pending_066ff333 |
