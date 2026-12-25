@@ -7,21 +7,44 @@
   "source_date": "2022-07-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.4508_c.4509delAT",
     "reference_sequence": "not stated"
@@ -33,7 +56,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "whole-exome sequencing and Sanger sequencing",
   "source_quote": "A novel frameshift mutation c.4508_c.4509delAT (p.Asn1503fsTer26) was found in exon 34 of the NF1 gene that introduced a premature stop codon at position 1503 (Figure 3A). The same mutation was found in the daughter of the proband but not in any of the other (healthy) family members (Figure 3B-E).",
-  "notes": "Extracted from PMC9360891 HTML full text (publisher restricts XML download). Methods (Genetic testing): peripheral blood genomic DNA sequenced on MGISEQT7 (>=99% target coverage) and validated by ABI 3730 Sanger sequencing. Figure 3E caption states \"Exon 34 of the NF1 gene harbored the c.4508_c.4509delAT heterozygous mutation\"; tested unaffected relatives (Figure 3B-D) were the proband's mother (I-2), husband (II-5), and son (III-4); the deceased father (I-1) had no similar clinical manifestations while alive (Discussion). Results (Genetic findings): \"The mutation was classified as likely pathogenic (PVS1+PM2) according to American College of Medical Genetics and Genomics guidelines [13]\" and was absent from HGMD, LOVD, and prior NF1 literature. Reference transcript sequence is not stated in the paper. Note: the text writes \"introduced a premature stop codon at position 1503 (p.Asn1503fsTer26)\", whereas p.Asn1503fsTer26 denotes a frameshift starting at Asn1503 with termination 26 residues downstream. Figure 2B-D labels the daughter III-6 while Figure 3E labels her III-5."
+  "notes": "Extracted from PMC9360891 HTML full text (publisher restricts XML download). Methods (Genetic testing): peripheral blood genomic DNA sequenced on MGISEQT7 (>=99% target coverage) and validated by ABI 3730 Sanger sequencing. Figure 3E caption states \"Exon 34 of the NF1 gene harbored the c.4508_c.4509delAT heterozygous mutation\"; tested unaffected relatives (Figure 3B-D) were the proband's mother (I-2), husband (II-5), and son (III-4); the deceased father (I-1) had no similar clinical manifestations while alive (Discussion). Results (Genetic findings): \"The mutation was classified as likely pathogenic (PVS1+PM2) according to American College of Medical Genetics and Genomics guidelines [13]\" and was absent from HGMD, LOVD, and prior NF1 literature. Reference transcript sequence is not stated in the paper. Note: the text writes \"introduced a premature stop codon at position 1503 (p.Asn1503fsTer26)\", whereas p.Asn1503fsTer26 denotes a frameshift starting at Asn1503 with termination 26 residues downstream. Figure 2B-D labels the daughter III-6 while Figure 3E labels her III-5. Grounding (Otto, 2026-12-25): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), NCBITaxon:9606 (Homo sapiens), UBERON:0000178 (blood, for peripheral blood) via SRI Name Resolver/Node Normalizer (nf1_core_cache) & EBI OLS4 (identifier_lookups.py). ECO:0000180 verified. RTX-KG2 edge check (NCBIGene:4763|MONDO:0018975): 0 matches returned via batch_ground_lookup.py. Variant c.4508_c.4509delAT not normalized (reference_sequence 'not stated' is ambiguous between NM_000267 and NM_001042492.3; variant_normalizer.py)."
 }
