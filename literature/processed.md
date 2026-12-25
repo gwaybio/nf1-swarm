@@ -1966,3 +1966,4 @@
 | Abdolrahimzadeh S et al. (2014) BMC Ophthalmol | 25424184 | 5 | 2026-12-25 | 093d3b3f, b6f86dce, 2f9f34d8, 4f33eab4, 532c8566 |
 | Ribeiro MJ, d'Almeida OC, Ramos F et al. (2014) — J Neurodev Disord | 24559228 | 11 | 2026-12-25 | 390d117b, 7a2fb00d, c4742884, 93fbe98a, eea6c8be, 18df9359, fbdba93a, e236a548, cd0dbc39, 6944e4f9, 0cb5e00a |
 | Kaspiris et al. (2022) | 36199714 | 3 | 2026-12-25 | pending_1fff3410, pending_be5157a3, pending_cc934716 |
+| Obo T, Koriyama N, Tokito A et al. (2020) — J Med Case Rep | 32384911 | 7 | 2026-12-25 | 7f759b3b, 24dda2c8, 8086d986, 3ec73c7b, 833ba526, b25c74d6, 0b7bda61 |
