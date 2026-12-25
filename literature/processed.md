@@ -1796,3 +1796,4 @@
 | James AW et al. (2015) J Orthop | 26719605 | 3 | 2026-12-25 | pending_8b6b148e, pending_0b29281d, pending_76f4fccd |
 | Bettini R et al. (2007) | 17569151 | 3 | 2026-12-25 | 812da9b4, e6d7c94d, a43ac9e0 |
 | Scheurkogel et al. (2013) European J Pediatr Surg Rep | 25755938 | 3 | 2026-12-25 | 3b91c321, 5284182b, c2a91df7 |
+| Halefoglu AM (2012) Case Rep Med | 23049566 | 2 | 2026-12-25 | b88862a3, c127d160 |
