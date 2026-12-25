@@ -1974,3 +1974,4 @@
 | Kumagai et al. (2021) — J Orthop Case Rep | 34141652 | 7 | 2026-12-25 | c590fad8, d3a7e467, d64bb396, 80021ba0, 7612c48e, 624f4fac, 189c5e41 |
 | Wilkison BD, Dalton SR, Xia Y (2019) Clin Case Rep — sporadic recurrent MPNST case report (patient denied personal or family history of NF; no NF1 diagnosis, genetic testing, or primary NF1 biology; out of scope, 0 NF1 claims) | 31788244 | 0 | 2026-12-25 | 0 claims |
 | Gupta A, Dwivedi A, Patel P et al. (2015) | 25709169 | 3 | 2026-12-25 | 029f4333, a6b9403b, 6163bead |
+| Currier et al. (2017) Oncotarget | 28147331 | 11 | 2026-12-25 | 23f5f7af, 2b066118, 08fd975b, e4502fc5, d0c6215a, 51c5786d, 8d93cdc5, 25345383, e97a654c, 2f3dcd04, e2d58bb8 |
