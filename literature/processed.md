@@ -2000,3 +2000,4 @@
 | González-Muñoz et al. (2023) | 37432984 | 19 | 2026-12-25 | fa111d4f, cd6ad07f, 9a6b4171, 7a2fff96, 42eaaa05, fbaa8d40, 7c916ee9, 82c9ae09, 4f390004, 7a7fe5a3, d87b5a64, 07c4945f, 8dcd4695, 326ee469, baa242cd, 2b425678, 0ebafad5, f7bee396, 6f5eb970 |
 | Al-Wahhabi B (2005) — Ann Saudi Med | 16119530 | 3 | 2026-12-25 | 885f0514, 710309c8, 7c1e3f25 |
 | Yu et al. (2016) World J Surg Oncol | 27159980 | 11 | 2026-12-25 | 2c7efc70, 4bf959aa, 5a2114a3, 5c555f68, 63ca1ded, 6e7e2ac5, 71e0efde, 9bbfb0ca, c4352a66, c67a8643, e77dc619 |
+| Repunte-Canonigo et al. (2015) | 25483400 | 11 | 2026-12-25 | 4ac629ee, d723bd27, 77f72c16, e7dfeb16, 29c22184, 62924e11, 8768e0f8, 78d733e8, b401cac9, 5514d667, bd901b74 |
