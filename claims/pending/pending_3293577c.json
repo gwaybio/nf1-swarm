@@ -10,31 +10,64 @@
   "source_year": 2020,
   "source_date": "2020-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "name": "KRAS",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "name": "optic pathway glioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "name": "Optic nerve glioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "KRAS",
+    "subject_id": "NCBIGene:3845",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "optic pathway glioma",
+    "object_id": "MONDO:0016167",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "3293577c",
   "claim_text": "Targeted RAS-MAPK panel NGS and Sanger sequencing identified a somatic complex KRAS exon 3 in-frame indel mutation (c.197_203delins13, p.Ala66_Arg68delinsAspCysThrValLeu) in a pediatric NF1-like optic pathway glioma tumor (Patient P11).",
   "claim_type": "genetic_association",
   "source_quote": "In addition, we identified a complex KRAS exon 3 inframe indel mutation (Patient P11) which was confirmed by Sanger sequencing (Figure 3B): c.197_203delins13, p.Ala66_Arg68delinsAspCysThrValLeu.",
   "tissue": "optic pathway",
   "assay": "targeted RAS-MAPK panel NGS (Ion AmpliSeq) and Sanger sequencing",
+  "assay_id": "OBI:0000626",
   "variant": {
     "text": "KRAS c.197_203delins13, p.Ala66_Arg68delinsAspCysThrValLeu",
     "reference_sequence": "not stated"
   },
-  "notes": "Detected in 1/11 surgical tumor samples (Patient P11, pilocytic astrocytoma, radiological group 1 with major extra-optic component and no neurodevelopmental disorder; Tables 2–3). No other NF1 or RAS-MAPK panel mutation was found in this tumor. Authors note the variant affects codons 66–68 adjacent to hotspot codon 61 and is predicted probably damaging in silico."
+  "notes": "Detected in 1/11 surgical tumor samples (Patient P11, pilocytic astrocytoma, radiological group 1 with major extra-optic component and no neurodevelopmental disorder; Tables 2–3). No other NF1 or RAS-MAPK panel mutation was found in this tumor. Authors note the variant affects codons 66–68 adjacent to hotspot codon 61 and is predicted probably damaging in silico. | Grounded by Otto on 2026-12-25: NCBIGene:3845 (KRAS) GENE_ASSOCIATED_WITH_CONDITION MONDO:0016167 (optic pathway glioma; plus HP:0009734 Optic nerve glioma per genetic_association contract). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000626 (DNA sequencing assay), tissue_id left null (no single UBERON term spans the full optic pathway). Variant KRAS c.197_203delins13, p.Ala66_Arg68delinsAspCysThrValLeu not normalized via variant_normalizer.py because reference_sequence is not stated in paper. RTX-KG2c check (2026-12-25): 0 direct edges for NCBIGene:3845 -> MONDO:0016167. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-25), EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py 2026-12-25), RTX-KG2c PloverDB (2026-12-25)."
 }

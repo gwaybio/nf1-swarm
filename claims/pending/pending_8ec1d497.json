@@ -10,22 +10,54 @@
   "source_year": 2020,
   "source_date": "2020-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "name": "BRAF",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "name": "optic pathway glioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "name": "Optic nerve glioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "BRAF",
+    "subject_id": "NCBIGene:673",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "optic pathway glioma",
+    "object_id": "MONDO:0016167",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "8ec1d497",
   "claim_text": "Targeted RAS-MAPK panel NGS of 11 surgical tumor samples from children with NF1-like optic pathway gliomas confirmed somatic BRAF c.1799T>A (p.Val600Glu) mutations in 4 patients.",
   "claim_type": "genetic_association",
@@ -36,5 +68,5 @@
     "text": "BRAF c.1799T>A, p.Val600Glu",
     "reference_sequence": "not stated"
   },
-  "notes": "All four BRAF p.Val600Glu-positive patients (P2, P3, P5, P13) were in radiological group 1 (Tables 2–3); IHC also detected BRAF p.Val600Glu in these 4 patients (note paper typo in Results 'Histopathological Review' listing 'patients P2, P2, P5, and P13' instead of P2, P3, P5, and P13 per Table 3)."
+  "notes": "All four BRAF p.Val600Glu-positive patients (P2, P3, P5, P13) were in radiological group 1 (Tables 2–3); IHC also detected BRAF p.Val600Glu in these 4 patients (note paper typo in Results 'Histopathological Review' listing 'patients P2, P2, P5, and P13' instead of P2, P3, P5, and P13 per Table 3). | Grounded by Otto on 2026-12-25: NCBIGene:673 (BRAF) GENE_ASSOCIATED_WITH_CONDITION MONDO:0016167 (optic pathway glioma; plus HP:0009734 Optic nerve glioma per genetic_association contract). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (no single UBERON term spans the full optic pathway); assay_id left null (composite assay: targeted NGS + IHC). Variant BRAF c.1799T>A, p.Val600Glu not normalized via variant_normalizer.py because reference_sequence is not stated in paper. RTX-KG2c check (2026-12-25): 0 direct edges for NCBIGene:673 -> MONDO:0016167. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-25), EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py 2026-12-25), RTX-KG2c PloverDB (2026-12-25)."
 }

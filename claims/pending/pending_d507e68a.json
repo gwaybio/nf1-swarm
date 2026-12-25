@@ -10,27 +10,61 @@
   "source_year": 2020,
   "source_date": "2020-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "name": "BRAF",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "name": "optic pathway glioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "name": "Optic nerve glioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "BRAF",
+    "subject_id": "NCBIGene:673",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "optic pathway glioma",
+    "object_id": "MONDO:0016167",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "d507e68a",
   "claim_text": "In children with NF1-like optic pathway gliomas, BRAF fusion rearrangements detected by FISH were identified in all patients in radiological group 2 (tumors mainly localized at the optic chiasm with slight bilateral optic radiation fiber changes).",
   "claim_type": "genetic_association",
   "source_quote": "Of note, a BRAF fusion was identified in all patients belonging to group 2 with radiological features closer to sporadic presentation (tumors mainly localized at chiasm with slight bilateral changes at the optic radiation fibers).",
   "tissue": "optic chiasm",
+  "tissue_id": "UBERON:0000959",
   "assay": "BRAF fluorescence in situ hybridization (FISH)",
-  "notes": "All 3 radiological group 2 patients (P14, P15, P16; all pilocytic astrocytomas) harbored BRAF fusion rearrangements by FISH (Results 'Histopathological Review', Table 3; Abstract refers to BRAF:KIAA oncogenic fusions). BRAF FISH was performed on 9/11 surgical tumor samples (P4 and P5 samples were used up) and was negative in all tested radiological group 1 tumors."
+  "assay_id": "OBI:0001686",
+  "notes": "All 3 radiological group 2 patients (P14, P15, P16; all pilocytic astrocytomas) harbored BRAF fusion rearrangements by FISH (Results 'Histopathological Review', Table 3; Abstract refers to BRAF:KIAA oncogenic fusions). BRAF FISH was performed on 9/11 surgical tumor samples (P4 and P5 samples were used up) and was negative in all tested radiological group 1 tumors. | Grounded by Otto on 2026-12-25: NCBIGene:673 (BRAF) GENE_ASSOCIATED_WITH_CONDITION MONDO:0016167 (optic pathway glioma; plus HP:0009734 Optic nerve glioma per genetic_association contract). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000959 (optic chiasma), assay_id=OBI:0001686 (in-situ hybridization assay). RTX-KG2c check (2026-12-25): 0 direct edges for NCBIGene:673 -> MONDO:0016167. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-25), EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py 2026-12-25), RTX-KG2c PloverDB (2026-12-25)."
 }
