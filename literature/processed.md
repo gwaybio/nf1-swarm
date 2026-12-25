@@ -1817,3 +1817,4 @@
 | Abe et al. (2020) Cell Death Differ — LZTR1 facilitates polyubiquitination and degradation of RAS-GTPases | 31337872 | 13 | 2026-12-25 | pending_a0943cd5, pending_27771f42, pending_f433522a, pending_d80e3148, pending_7bbceea3, pending_81353dae, pending_eeb5cfff, pending_b1355d95, pending_767d4c0f, pending_6a8ea31a, pending_440118be, pending_0ec8498c, pending_b20d473f |
 | Barquero LA, Sefcik AM, Cutting LE et al. (2015) — Dev Med Child Neurol | 25907848 | 4 | 2026-12-25 | c0c40f2b, 2ff9c142, 92ac2acc, c36b60f7 |
 | Buono FD, Larkin K, Pham Q et al. (2023) Cancers (Basel) | 37370823 | 9 | 2026-12-25 | pending_aea62f70, pending_ce161750, pending_c13f5627, pending_3564a7be, pending_281b625d, pending_2c42b0e5, pending_51616af1, pending_5d38a277, pending_4e7184a2 |
+| Garg et al. (2022) Sci Rep | 36316421 | 13 | 2026-12-25 | d23701c6, 26a451a0, 0ea15d0f, 93ef03f6, 7e13a62b, 85b0572c, 6255c5b3, 57287afd, e2e427ad, da178d66, 0154d133, 46481797, 291a825d |
