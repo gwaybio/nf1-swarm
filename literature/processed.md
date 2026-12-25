@@ -1838,3 +1838,4 @@
 | Sekiyama et al. (2017) J Dermatol | 28734012 | 3 | 2026-12-25 | 59c325a6, 57d5aa51, e881f130 |
 | Tovo Filho et al. (2020) — JAAD Case Rep | 32382647 | 3 | 2026-12-25 | 59640b60, c1cbf430, 079d65df |
 | Jones RG, Kiatisevi P, Morris DC et al. (2010) Br J Radiol | 20965893 | 1 | 2026-12-25 | 15f7bebf |
+| Ji et al. (2011) J Cardiothorac Surg | 21951471 | 2 | 2026-12-25 | 3489dd75, 58090a89 |
