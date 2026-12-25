@@ -1928,3 +1928,4 @@
 | Purkait et al. (2011) Indian J Dermatol | 21965842 | 8 | 2026-12-25 | f8869072, 7e69e9ef, 37c7cf8f, 1603d9b9, c1d0512a, ebbc7e21, c394809f, 90c20aa3 |
 | Mehkri Y, Rivas LF, Jules R et al. (2021) — Cureus — Moyamoya Disease in a Young Female With Neurofibromatosis Type 1 | 34858759 | 4 | 2026-12-25 | pending_9fdaecc8, pending_4bacc5ad, pending_26072132, pending_765dc5d4 |
 | Vargas Ávila et al. (2021) — Ann Med Surg (Lond) | 33552495 | 4 | 2026-12-25 | pending_1520c77b, pending_02c07b34, pending_fccf4f1b, pending_a05adc69 |
+| Swain SK, Smile R, Arul T et al. (2013) Indian J Surg | 24426628 | 2 | 2026-12-25 | da36c060, 421a5e91 |
