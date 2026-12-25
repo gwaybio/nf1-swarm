@@ -2104,3 +2104,4 @@
 | Lacaze et al. (2003) Br J Cancer | 14647135 | 7 | 2026-12-25 | fd094bf4, 795397a5, 3b3ef780, e46c95c5, 8a57a2b3, beb1e3eb, 384abe64 |
 | Marder CP, Chew FS (2010) Radiol Case Rep | 27307869 | 6 | 2026-12-25 | pending_fcd39120, pending_87dd3fe9, pending_d039d040, pending_3e9c1657, pending_f1e42431, pending_8842a41a |
 | Carlier A, Brems H, Ashbourn JM et al. (2016) Sci Rep | 26822862 | 7 | 2026-12-25 | pending_ae5337d5, pending_e208257f, pending_feb68317, pending_c22aa753, pending_cf3e4df4, pending_5562209e, pending_941166eb |
+| Leena JB, Fernandes H, Swethadri GK (2013) — Indian J Surg | 24426502 | 2 | 2026-12-25 | pending_0155bd0a, pending_3170af2d |
