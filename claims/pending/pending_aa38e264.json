@@ -13,16 +13,43 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6598",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100008",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "PCR amplification and DNA sequencing of SMARCB1 exons and splicing junctions",
   "pending_id": "aa38e264",
   "claim_text": "Three SMARCB1 polymorphisms—rs2229354 (c.897G > A), rs5030613 (c.1119-41G > A), and a third intronic polymorphism—were present together in 12 of 56 NF2-negative non-vestibular schwannoma patients (10 heterozygous, 2 homozygous), indicating complete linkage disequilibrium (Fisher exact test, p < 10^-6).",
@@ -31,5 +58,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Three were present in 12 patients, 10 in a heterozygous and two in a homozygous state indicating a complete linkage disequilibrium (Fisher exact test, p < 10-6). Two of them were present in dbSNP as rs2229354 (c.897G > A) and rs5030613 (c.1119-41G > A); the third change (c.1149-41G > A) was also considered as a polymorphism.",
-  "notes": "Full text read from PMC3037869 (PMID:21255467; no ErratumIn on 2026-12-25). Methods: PCR and SeqScape sequencing of SMARCB1 (NM_003073, NG_009303.1) in 56 NF2-negative patients with non-vestibular schwannomas. Note minor internal notation discrepancy in the paper: Results prose names the third polymorphism 'c.1149-41G > A', whereas Table 2 lists the 12-case haplotype as 'c.[897G > A;986+57_986+58dup;1119-41G > A]'."
+  "notes": "Full text read from PMC3037869 (PMID:21255467; no ErratumIn on 2026-12-25). Methods: PCR and SeqScape sequencing of SMARCB1 (NM_003073, NG_009303.1) in 56 NF2-negative patients with non-vestibular schwannomas. Note minor internal notation discrepancy in the paper: Results prose names the third polymorphism 'c.1149-41G > A', whereas Table 2 lists the 12-case haplotype as 'c.[897G > A;986+57_986+58dup;1119-41G > A]'. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 -- linkage disequilibrium / haplotype co-occurrence among three SMARCB1 polymorphisms [rs2229354, rs5030613, and a third intronic variant] in 12/56 patients; no Biolink predicate in edge_constraints.yaml models intragenic LD between polymorphisms). Entities (HAS_OBJECT): NCBIGene:6598 (SMARCB1), NCBIGene:4771 (NF2), MONDO:0002546 (schwannoma), HP:0100008 (Schwannoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); composite PCR + DNA sequencing assay left without assay_id; ECO:0000180 (clinical study evidence) verified. RTX-KG2c check via scripts/batch_ground_lookup.py (2026-12-25): 0 direct edges for NCBIGene:6598 -> MONDO:0002546. Sources: SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py, accessed 2026-12-25); EBI OLS4 / NCBI Taxonomy (via scripts/identifier_lookups.py, accessed 2026-12-25); edge_constraints.yaml v2.2; claim_contract.yaml v3.0."
 }

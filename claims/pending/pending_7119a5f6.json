@@ -13,16 +13,49 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SMARCB1",
+    "subject_id": "NCBIGene:6598",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "schwannoma",
+    "object_id": "MONDO:0002546"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6598",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100008",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "PCR amplification and DNA sequencing of SMARCB1 exons and splicing junctions",
   "pending_id": "7119a5f6",
   "claim_text": "The unique germline SMARCB1 variant c.971_978delinsTGCTACCT, affecting conserved residues Lys324 and Tyr326 (with Tyr326 involved in the coiled-coil domain), was classified as deleterious in an NF2-negative non-vestibular schwannoma patient.",
@@ -35,5 +68,5 @@
     "reference_sequence": "NM_003073"
   },
   "source_quote": "The variant c.971_978delinsTGCTACCT implicated the highly conserved Lys324 and Tyr326 amino-acids, Tyr326 being involved in the coiled-coil domain and possibly in the nuclear localization signal and/or the binding of Akt. All five were considered deleterious.",
-  "notes": "Full text read from PMC3037869 (PMID:21255467; no ErratumIn on 2026-12-25). Methods: PCR and SeqScape sequencing of SMARCB1 (NM_003073, NG_009303.1) in 56 NF2-negative patients with non-vestibular schwannomas. Table 2 lists patient N00334 (exon 7, c.971_978delinsTGCTACCT, p.Lys324_Tyr326delinsIleLeuPro, male, age 30, unilateral V-, VII-, and spinal schwannomas, sporadic)."
+  "notes": "Full text read from PMC3037869 (PMID:21255467; no ErratumIn on 2026-12-25). Methods: PCR and SeqScape sequencing of SMARCB1 (NM_003073, NG_009303.1) in 56 NF2-negative patients with non-vestibular schwannomas. Table 2 lists patient N00334 (exon 7, c.971_978delinsTGCTACCT, p.Lys324_Tyr326delinsIleLeuPro, male, age 30, unilateral V-, VII-, and spinal schwannomas, sporadic). | Grounded by Otto (2026-12-25): semantic_triple NCBIGene:6598 GENE_ASSOCIATED_WITH_CONDITION MONDO:0002546 (biolink:gene_associated_with_condition). Entities: NCBIGene:6598 (SMARCB1, HAS_SUBJECT), MONDO:0002546 (schwannoma, HAS_OBJECT), HP:0100008 (Schwannoma, HAS_OBJECT), NCBIGene:4771 (NF2, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens); composite PCR + DNA sequencing assay left without assay_id; ECO:0000180 (clinical study evidence) verified. Variant normalization: scripts/variant_normalizer.py refused because paper reports unversioned RefSeq accession 'NM_003073' (preserved verbatim per Otto skill). RTX-KG2c check via scripts/batch_ground_lookup.py (2026-12-25): 0 direct edges for NCBIGene:6598 -> MONDO:0002546. Sources: SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py, accessed 2026-12-25); EBI OLS4 / NCBI Taxonomy (via scripts/identifier_lookups.py, accessed 2026-12-25); edge_constraints.yaml v2.2; claim_contract.yaml v3.0."
 }

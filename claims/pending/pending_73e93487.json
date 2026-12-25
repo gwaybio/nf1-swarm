@@ -13,16 +13,49 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SMARCB1",
+    "subject_id": "NCBIGene:6598",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "schwannoma",
+    "object_id": "MONDO:0002546"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6598",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100008",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "PCR amplification and DNA sequencing of SMARCB1 exons and splicing junctions",
   "pending_id": "73e93487",
   "claim_text": "A unique germline SMARCB1 variant c.500+5G > T was identified in an NF2-negative non-vestibular schwannoma patient and predicted by MaxEnt (score -5.62 vs 0.87 for normal sequence) to suppress the exon 4 donor splice site, leading to p.Arg121_Cys167delinsSer lacking the DNA-binding domain.",
@@ -35,5 +68,5 @@
     "reference_sequence": "NM_003073"
   },
   "source_quote": "The remaining 6 variants were unique: c.30del, c.34C > T and c.832C > T were expected to truncate the protein; c.500+5G > T was predicted to suppress the donor splicing site of exon 4, leading to p.Arg121_Cys167delinsSer and lacking the DNA-binding domain. Using the MaxEnt program, maximum entropy of -5.62 was computed compared to 0.87 with the normal sequence.",
-  "notes": "Full text read from PMC3037869 (PMID:21255467; no ErratumIn on 2026-12-25). Methods: PCR and SeqScape sequencing of SMARCB1 (NM_003073, NG_009303.1) in 56 NF2-negative patients with non-vestibular schwannomas; splice-site prediction by MaxEnt. Results also note that in a rare long isoform with a 51-bp 3' extension of exon 4, the same variant encodes c.505G > T (p.Gly169X) lacking Rpt1, Rpt2, and the coiled-coil domain; classified as deleterious. Table 2 lists patient N00328 (exon 4 ivs, male, age 27, 1 facial nerve schwannoma, 7 spinal schwannomas, 2 meningiomas, sporadic)."
+  "notes": "Full text read from PMC3037869 (PMID:21255467; no ErratumIn on 2026-12-25). Methods: PCR and SeqScape sequencing of SMARCB1 (NM_003073, NG_009303.1) in 56 NF2-negative patients with non-vestibular schwannomas; splice-site prediction by MaxEnt. Results also note that in a rare long isoform with a 51-bp 3' extension of exon 4, the same variant encodes c.505G > T (p.Gly169X) lacking Rpt1, Rpt2, and the coiled-coil domain; classified as deleterious. Table 2 lists patient N00328 (exon 4 ivs, male, age 27, 1 facial nerve schwannoma, 7 spinal schwannomas, 2 meningiomas, sporadic). | Grounded by Otto (2026-12-25): semantic_triple NCBIGene:6598 GENE_ASSOCIATED_WITH_CONDITION MONDO:0002546 (biolink:gene_associated_with_condition). Entities: NCBIGene:6598 (SMARCB1, HAS_SUBJECT), MONDO:0002546 (schwannoma, HAS_OBJECT), HP:0100008 (Schwannoma, HAS_OBJECT), NCBIGene:4771 (NF2, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens); composite PCR + DNA sequencing assay left without assay_id; ECO:0000180 (clinical study evidence) verified. Variant normalization: scripts/variant_normalizer.py refused because paper reports unversioned RefSeq accession 'NM_003073' (preserved verbatim per Otto skill). RTX-KG2c check via scripts/batch_ground_lookup.py (2026-12-25): 0 direct edges for NCBIGene:6598 -> MONDO:0002546. Sources: SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py, accessed 2026-12-25); EBI OLS4 / NCBI Taxonomy (via scripts/identifier_lookups.py, accessed 2026-12-25); edge_constraints.yaml v2.2; claim_contract.yaml v3.0."
 }
