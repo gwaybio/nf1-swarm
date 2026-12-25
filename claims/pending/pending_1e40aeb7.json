@@ -16,7 +16,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91463",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5605",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,23 +46,28 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "NCH492",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "flow cytometry cell-cycle analysis (propidium iodide) and annexin V staining",
   "assay_id": null,
   "variant": null,
-  "notes": "Figure 4 shows NCH492 cells treated with 10 uM U0126 (48 h cell-cycle analysis, 24 h annexin V staining; puromycin positive control for apoptosis); Methods note cell-cycle analysis at 24 h after U0126. Lack of sub-G1 peak and only slight increase in annexin V-positive cells indicated no induction of apoptosis."
+  "notes": "Figure 4 shows NCH492 cells treated with 10 uM U0126 (48 h cell-cycle analysis, 24 h annexin V staining; puromycin positive control for apoptosis); Methods note cell-cycle analysis at 24 h after U0126. Lack of sub-G1 peak and only slight increase in annexin V-positive cells indicated no induction of apoptosis. [Otto 2026-12-25] Grounded via SRI Name Resolver + Node Normalizer (batch_ground_lookup.py), EBI OLS4 (NCBITaxon/UBERON/ECO), and Cellosaurus API: U0126 (CHEBI:91463), pilocytic astrocytoma (MONDO:0016691), MAP2K1/MEK1 (NCBIGene:5604), MAP2K2/MEK2 (NCBIGene:5605). Left claim-only (semantic_triple: null) because it reports mechanistic cell-cycle arrest (G2/M) without apoptosis rather than a direct disease-treatment edge; primary culture NCH492 has no Cellosaurus entry; assay_id left null for composite PI cell-cycle + annexin V assay. RTX-KG2 check (2026-12-25): 0 direct edges for CHEBI:91463|MONDO:0016691."
 }
