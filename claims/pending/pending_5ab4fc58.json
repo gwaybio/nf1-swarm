@@ -8,7 +8,32 @@
   "source_date": "2012-04-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406991",
+      "name": "MIR21",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q53EL6",
+      "name": "Programmed cell death protein 4",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_5192",
+      "name": "YST-1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "5ab4fc58",
@@ -30,8 +60,10 @@
   "knowledge_level": "observation",
   "source_quote": "In MPNST cells, transfection of miR-21 inhibitor significantly increased caspase activity (P < 0.01), significantly suppressed cell growth (P < 0.05), and upregulated protein level of PDCD4, indicating that miR-21 inhibitor could induce cell apoptosis of MPNST cells.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "YST-1",
+  "cell_line_id": "CVCL_5192",
   "cell_type": "MPNST cell",
   "assay": "PDCD4 protein expression analysis following miR-21 inhibitor transfection",
-  "notes": "Full text unavailable, extracted from abstract (PMC11824360 XML restricted by publisher; web page gated by reCAPTCHA). Abstract methods context: \"MPNST cell line (YST-1) was transfected with miR-21 inhibitor to study its effects on cell proliferation, caspase activity, and the expression of miR-21 targets.\" No P-value reported in abstract for PDCD4 protein upregulation; evidence strength 2 (single cell line, abstract-only)."
+  "notes": "Full text unavailable, extracted from abstract (PMC11824360 XML restricted by publisher; web page gated by reCAPTCHA). Abstract methods context: \"MPNST cell line (YST-1) was transfected with miR-21 inhibitor to study its effects on cell proliferation, caspase activity, and the expression of miR-21 targets.\" No P-value reported in abstract for PDCD4 protein upregulation; evidence strength 2 (single cell line, abstract-only). Grounding (Otto, 2026-12-25): Claim-only (semantic_triple: null) because the intervention is a generic miR-21 inhibitor reagent (no Drug CURIE), MIR21 is a microRNA Gene (not Protein/Drug required by ACTIVATES/INHIBITS), and the effect is protein abundance rather than activity. CURIEs resolved via SRI Name Resolver + Node Normalizer (NCBIGene:406991 MIR21 [NCBITaxon:9606], UniProtKB:Q53EL6 PDCD4 [normalizes to NCBIGene:27250], MONDO:0017827 malignant peripheral nerve sheath tumor) and Cellosaurus API (CVCL_5192 YST-1); cell_type_id left null (tumor identity in MONDO). RTX-KG2 check: 0 existing edges for NCBIGene:406991|NCBIGene:27250 and NCBIGene:406991|UniProtKB:Q53EL6."
 }
