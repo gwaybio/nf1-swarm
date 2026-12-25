@@ -8,11 +8,37 @@
   "source_date": "2018-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5684996",
+      "name": "MAPK1/MAPK3 signaling",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "MAPK1/MAPK3 signaling",
+    "object_id": "REACT:R-HSA-5684996",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,18 +46,26 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "13c38d9d",
   "claim_text": "In VEGF-stimulated human endothelial colony forming cells (ECFC), shRNA-mediated NF1 knockdown enhances Erk phosphorylation compared with control shRNA ECFC.",
   "claim_type": "pathway_interaction",
   "evidence_strength": 3,
-  "evidence_type": "ECO:0000178",
+  "evidence_type": "ECO:0000181",
   "knowledge_level": "observation",
   "source_quote": "In response to VEGF, NF1KD ECFC exhibit enhanced Erk phosphorylation as compared with shCtr ECFC.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "endothelial colony forming cell",
+  "cell_type_id": "CL:0009090",
   "construct": "NF1 shRNA",
   "assay": "Western blot",
-  "notes": "VEGF concentration 25 ng/mL from Fig. 2A legend. In the absence of growth factor stimulation, NF1KD ECFC did not enhance Erk or Akt phosphorylation, and VEGF-stimulated Akt phosphorylation appeared similar between shCtr and NF1KD ECFC (Fig. 2A)."
+  "assay_id": "OBI:0000854",
+  "notes": "VEGF concentration 25 ng/mL from Fig. 2A legend. In the absence of growth factor stimulation, NF1KD ECFC did not enhance Erk or Akt phosphorylation, and VEGF-stimulated Akt phosphorylation appeared similar between shCtr and NF1KD ECFC (Fig. 2A). | Grounded by Otto (2026-12-25): UniProtKB:P21359 (Neurofibromin; gene NCBIGene:4763) INHIBITS REACT:R-HSA-5684996 (MAPK1/MAPK3 signaling, representing pan-pErk1/2 enhancement upon NF1 knockdown). Fixed evidence_type ECO:0000178 -> ECO:0000181 (in vitro assay evidence). Context: NCBITaxon:9606 (Homo sapiens), CL:0009090 (endothelial colony forming cell), OBI:0000854 (western blot assay). RTX-KG2c: 0 edges for UniProtKB:P21359 -> REACT:R-HSA-5684996 (checked 2026-12-25). Sources: SRI Name Resolver / Node Normalizer (accessed 2026-12-25 via batch_ground_lookup.py), EBI OLS4 (CL, OBI, ECO), NCBI Taxonomy (via identifier_lookups.py 2026-12-25)."
 }

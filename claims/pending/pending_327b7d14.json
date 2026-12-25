@@ -8,7 +8,26 @@
   "source_date": "2018-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5684996",
+      "name": "MAPK1/MAPK3 signaling",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-1257604",
+      "name": "PIP3 activates AKT signaling",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,17 +39,25 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "327b7d14",
   "claim_text": "VEGF stimulation (25 ng/mL) transiently reduces neurofibromin protein expression in confluent and subconfluent human endothelial colony forming cells (ECFC), corresponding with enhanced Akt and Erk phosphorylation.",
   "claim_type": "pathway_interaction",
   "evidence_strength": 3,
-  "evidence_type": "ECO:0000178",
+  "evidence_type": "ECO:0000181",
   "knowledge_level": "observation",
   "source_quote": "Incubation of human ECFC (Fig. 1A) with VEGF reduced neurofibromin protein expression in confluent and subconfluent (60%–70%) ECFC (Figs. 1B, 1C). These observations corresponded with enhanced phosphorylation of Akt and Erk kinases.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "endothelial colony forming cell",
+  "cell_type_id": "CL:0009090",
   "assay": "Western blot",
-  "notes": "VEGF concentration 25 ng/mL and n = 3 from Fig. 1B-C legend; neurofibromin expression was fully restored by 30 minutes after VEGF treatment (data not shown), and a similar molecular signature was observed in HMVEC (Fig. 1D)."
+  "assay_id": "OBI:0000854",
+  "notes": "VEGF concentration 25 ng/mL and n = 3 from Fig. 1B-C legend; neurofibromin expression was fully restored by 30 minutes after VEGF treatment (data not shown), and a similar molecular signature was observed in HMVEC (Fig. 1D). | Grounded by Otto (2026-12-25, claim-only: semantic_triple=null — transient VEGF-induced reduction in neurofibromin protein abundance coupled with Akt and Erk phosphorylation does not map cleanly to a single activity predicate in edge_constraints.yaml v2.2; generic 'VEGF' not forced to a single isoform). Fixed evidence_type ECO:0000178 -> ECO:0000181 (in vitro assay evidence). Entities: UniProtKB:P21359 (Neurofibromin), REACT:R-HSA-5684996 (MAPK1/MAPK3 signaling), REACT:R-HSA-1257604 (PIP3 activates AKT signaling). Context: NCBITaxon:9606 (Homo sapiens), CL:0009090 (endothelial colony forming cell), OBI:0000854 (western blot assay). Sources: SRI Name Resolver / Node Normalizer (accessed 2026-12-25 via batch_ground_lookup.py), EBI OLS4 (CL, OBI, ECO), NCBI Taxonomy (via identifier_lookups.py 2026-12-25)."
 }

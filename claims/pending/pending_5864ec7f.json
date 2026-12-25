@@ -8,11 +8,37 @@
   "source_date": "2018-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "name": "Nf1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030666",
+      "name": "Retinal neovascularization",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0008046",
+      "name": "Abnormal retinal vascular morphology",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Retinal neovascularization",
+    "object_id": "HP:0030666",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "5864ec7f",
@@ -30,8 +61,10 @@
   "knowledge_level": "observation",
   "source_quote": "However, exposure to hyperoxia from P7 to P12 increased central vessel dropout area and enhanced neovascularization in Nf1+/− mice at P17 when compared with WT mice (Figs. 5A–C).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "retina",
+  "tissue_id": "UBERON:0000966",
   "genotype": "Nf1+/-",
   "assay": "oxygen-induced retinopathy retinal flatmount quantification",
-  "notes": "C57BL/6J background; n = 10-12 per group (Fig. 5B-C legend). Normoxic (21% O2) P9 retinas showed a complete superficial retinal vessel network in both Nf1+/- and WT mice (data not shown)."
+  "notes": "C57BL/6J background; n = 10-12 per group (Fig. 5B-C legend). Normoxic (21% O2) P9 retinas showed a complete superficial retinal vessel network in both Nf1+/- and WT mice (data not shown). | Grounded by Otto (2026-12-25): NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763) GENE_ASSOCIATED_WITH_CONDITION HP:0030666 (Retinal neovascularization); HP:0008046 (Abnormal retinal vascular morphology) also linked for central vessel dropout. Context: NCBITaxon:10090 (Mus musculus), UBERON:0000966 (retina); genotype_id and assay_id left null (exact MGI allele symbol not stated; no exact OBI term). RTX-KG2c: 0 edges for NCBIGene:18015 -> HP:0030666 and 0 for NCBIGene:4763 -> HP:0030666 (checked 2026-12-25). Sources: SRI Name Resolver / Node Normalizer (accessed 2026-12-25 via batch_ground_lookup.py), EBI OLS4 (HP, UBERON, ECO), NCBI Taxonomy (via identifier_lookups.py 2026-12-25)."
 }

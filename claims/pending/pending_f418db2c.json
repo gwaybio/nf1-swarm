@@ -8,11 +8,43 @@
   "source_date": "2018-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "name": "Nf1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12562",
+      "name": "Cdh5",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030666",
+      "name": "Retinal neovascularization",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0008046",
+      "name": "Abnormal retinal vascular morphology",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Retinal neovascularization",
+    "object_id": "HP:0030666",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "f418db2c",
@@ -30,9 +67,12 @@
   "knowledge_level": "observation",
   "source_quote": "In response to OIR, Nf1flox/+;VEcre retinas exhibited increased neovascularization and vessel dropout, which closely resembled our observations in Nf1+/− animals (Figs. 8A, 8B).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "VE-cadherin+ endothelial cell",
+  "cell_type_id": "CL:0000071",
   "tissue": "retina",
+  "tissue_id": "UBERON:0000966",
   "genotype": "Nf1flox/+;VEcre",
   "assay": "oxygen-induced retinopathy retinal flatmount quantification",
-  "notes": "P17 retinal flat mounts compared with Nf1flox/+ controls, n = 7-8 per group (Fig. 8 legend). Authors note in Discussion that VE-cadherin-Cre also recombines in 50%-95% of circulating hematopoietic cells in adult mice."
+  "notes": "P17 retinal flat mounts compared with Nf1flox/+ controls, n = 7-8 per group (Fig. 8 legend). Authors note in Discussion that VE-cadherin-Cre also recombines in 50%-95% of circulating hematopoietic cells in adult mice. | Grounded by Otto (2026-12-25): NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763) GENE_ASSOCIATED_WITH_CONDITION HP:0030666 (Retinal neovascularization); NCBIGene:12562 (mouse Cdh5 / VE-cadherin) and HP:0008046 (Abnormal retinal vascular morphology) also linked. Context: NCBITaxon:10090 (Mus musculus), CL:0000071 (blood vessel endothelial cell), UBERON:0000966 (retina); genotype_id and assay_id left null (exact MGI allele symbols not stated; no exact OBI term). RTX-KG2c: 0 edges for NCBIGene:18015 -> HP:0030666 and 0 for NCBIGene:4763 -> HP:0030666 (checked 2026-12-25). Sources: SRI Name Resolver / Node Normalizer (accessed 2026-12-25 via batch_ground_lookup.py), EBI OLS4 (HP, CL, UBERON, ECO), NCBI Taxonomy (via identifier_lookups.py 2026-12-25)."
 }
