@@ -14,24 +14,67 @@
   "source_tier": "primary",
   "source_quote": "Since BDNF can mediate neuronal growth and neurogenesis through the Ras/p38 and ERK/CREB pathways [30,31], we found that Trk B, the high affinity receptor of BDNF, and phosphorylated p38 (p-p38) were expressed in neurofibroma tissues (Fig. 4c). p-Ras and p-p38 were highly expressed after stimulated by BDNF, while application of BDNF neutralizing antibodies can inhibit the motivation of p38_MAPK pathway.(Fig. 4d)",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "MNSCs at 80-90% confluence were stimulated with BDNF (1:1000) or anti-BDNF (1:1000) for 1 h before Western blot (Methods: Western blot analysis; Results, Fig. 4c-d). Note: authors report a Western blot readout labeled p-Ras (Abcam primary antibody) alongside p-p38 MAPK; Ras activation is conventionally GTP-loading rather than phosphorylation, warranting verification.",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P23560",
+      "name": "BDNF",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038066",
+      "name": "p38MAPK cascade",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q16620",
+      "name": "NTRK2 (TrkB)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "MNSCs at 80-90% confluence were stimulated with BDNF (1:1000) or anti-BDNF (1:1000) for 1 h before Western blot (Methods: Western blot analysis; Results, Fig. 4c-d). Note: authors report a Western blot readout labeled p-Ras (Abcam primary antibody) alongside p-p38 MAPK; Ras activation is conventionally GTP-loading rather than phosphorylation, warranting verification. Grounding (2026-12-25, Otto): SRI Name Resolver/Node Normalizer (UniProtKB:P23560->NCBIGene:627, GO:0038066, UniProtKB:Q16620->NCBIGene:4915, MONDO:0018975, MONDO:0016755, NCBITaxon:9606). RTX-KG2 check: 0 edges for UniProtKB:P23560|GO:0038066 or NCBIGene:627|GO:0038066. Triple encodes BDNF (Protein) ACTIVATES p38MAPK cascade (Pathway) per edge_constraints.yaml v2.2; p-Ras is left ungrounded as a generic Ras-family readout and anti-BDNF is a generic research antibody reagent.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "BDNF",
+    "subject_id": "UniProtKB:P23560",
+    "predicate": "ACTIVATES",
+    "object": "p38MAPK cascade",
+    "object_id": "GO:0038066",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "mesenchymal-like neurofibroma stem cell",
