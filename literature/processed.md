@@ -1925,3 +1925,4 @@
 | Horiguchi et al. (2011) Neurol Med Chir (Tokyo) | 21515957 | 5 | 2026-12-25 | 28dd990a, e79eb91c, c0377cdb, d6ce714b, e206add9 |
 | Gracia et al. (1986) Arq Neuropsiquiatr | 3111450 | 4 | 2026-12-25 | 81eb87fd, bc477553, 3209fd28, 0ccb4ca1 |
 | Siqueira Neto et al. (1998) Arq Neuropsiquiatr | 10029888 | 3 | 2026-12-25 | pending_ccfd533d, pending_92dced3d, pending_428feb98 |
+| Purkait et al. (2011) Indian J Dermatol | 21965842 | 8 | 2026-12-25 | f8869072, 7e69e9ef, 37c7cf8f, 1603d9b9, c1d0512a, ebbc7e21, c394809f, 90c20aa3 |
