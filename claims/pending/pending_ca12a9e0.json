@@ -10,7 +10,28 @@
   "source_date": "2020-01-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:5558",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000733",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "claim_text": "Repeated intraperitoneal administration of guanfacine at 0.3 mg/kg significantly decreases stereotypy rating scores in adult male Nf1+/- mice during the CAR test compared to vehicle-treated controls (p = 0.0007), without inducing ataxia.",
   "assay": "stereotypy and ataxia manual rating during cliff avoidance reaction (CAR) test",
   "source_quote": "Post hoc tests revealed that 0.3 mg/kg GUAN administration decreased stereotypy score in Nf1+/− mice (p = 0.0007; Fig. 5c). No differences were observed in ataxic behavior regardless of genotype and treatment (data not shown; all animals received a 0 score).",
-  "notes": "Experiment 2, Results (CAR test with GUAN administration, Fig. 5c): two-way ANOVA treatment main effect F2,48 = 24.52 (p = 0.0002) and genotype main effect F1,48 = 14.05 (p = 0.0012); VEH (n = 8-9/genotype), 0.1 and 0.3 mg/kg GUAN (n = 9/genotype)."
+  "notes": "Experiment 2, Results (CAR test with GUAN administration, Fig. 5c): two-way ANOVA treatment main effect F2,48 = 24.52 (p = 0.0002) and genotype main effect F1,48 = 14.05 (p = 0.0012); VEH (n = 8-9/genotype), 0.1 and 0.3 mg/kg GUAN (n = 9/genotype). | Grounded 2026-12-25 (Otto) via SRI Name Resolver / Node Normalizer (batch_ground_lookup.py), Biolink 4.4.4, ChEBI (CHEBI:5558 Guanfacine), HPO (HP:0000733 Abnormal repetitive mannerisms / stereotypy; normalizes to MONDO:0002265 in SRI), NCBI Gene (NCBIGene:18015 mouse Nf1), MONDO (MONDO:0018975 neurofibromatosis type 1), NCBI Taxonomy (NCBITaxon:10090), ECO (ECO:0000179 verified). Claim-only (semantic_triple null): composite behavioral rating readout combining reduced stereotypy rating score and absence of ataxia during CAR test. RTX-KG2 check: 0 matches for CHEBI:5558|HP:0000733. genotype_id left null (specific MGI Nf1 allele not stated in claim)."
 }
