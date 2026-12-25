@@ -1849,3 +1849,4 @@
 | Marchione et al. (2019) Mod Pathol | 31175328 | 8 | 2026-12-25 | 025e936e, 1c14f85a, 52070884, 0b857dd6, 456ed73b, c2eb04e3, 452b2235, e2777f26 |
 | Hirozane T et al. (2022) World J Surg Oncol | 34996471 | 3 | 2026-12-25 | f00b0e9b, 636e8039, 3f3ee5aa |
 | Yuan SM, Cui L, Guo Y et al. (2015) Int J Clin Exp Med | 26131098 | 3 | 2026-12-25 | 42feb18d, c46d06af, 164d1b4a |
+| Yotsuya et al. (2020) Spine Surg Relat Res | 33195864 | 4 | 2026-12-25 | 91ddbe03, 66870d02, 5a0d7694, a5f29d70 |
