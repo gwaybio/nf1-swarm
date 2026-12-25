@@ -1831,3 +1831,4 @@
 | Nishida et al. (2021) Sci Rep | 34099792 | 5 | 2026-12-25 | 8ef715d4, 46c56e75, b5b7a550, 4b916d18, aac19668 |
 | Tydings C et al. (2021) Neurooncol Adv | 34604751 | 6 | 2026-12-25 | pending_a1224128, pending_30ca3891, pending_73b3a5c7, pending_52980308, pending_44842668, pending_cfdf8d33 |
 | Kresbach et al. (2023) Neuro Oncol | 36866403 | 4 | 2026-12-25 | 77ff2802, 5ea988c4, d7ddb6b0, ec930904 |
+| Kobayashi et al. (2012) J Pediatr Genet | 27625798 | 6 | 2026-12-25 | e100b5b3, b85aad59, da5aa6d6, 8609f47b, 1c62beb6, 8d957557 |
