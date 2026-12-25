@@ -1802,3 +1802,4 @@
 | Hofmann et al. (2021) Cancer Discov | 32816843 | 3 | 2026-12-25 | 50c9427b, 371b6b1e, 10e8936d |
 | Sait et al. (2025) | 39793045 | 20 | 2026-12-25 | d7305304, 374a2e73, 3b23485e, da6ff93f, d12287e4, 14538928, f2f2f434, 39daf66d, f2ed8c8f, 6f0e81e2, 9c433d32, 65420937, 021cf64e, 0518edea, 63809629, 2c05e470, 570125fd, d92a9a6b, a2b5b7ff, 57f42821 |
 | Zhang X, Gopalan V, Syed N et al. (2023) STAR Protoc — scRNA-seq protocol companion to PMID:36130486 (0 primary, 4 secondary) | 37167059 | 4 | 2026-12-25 | 6717bd9e, 91f10ecb, 7724be1b, f2d5d407 |
+| Hsu et al. (2022) — J Pers Med | 35455674 | 6 | 2026-12-25 | 7e8f4da9, 2220d167, 157ef61d, 2142d97d, cb942076, eddf4f6f |
