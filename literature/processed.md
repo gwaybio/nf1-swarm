@@ -2048,3 +2048,4 @@
 | Wiener L, Battles H, Zadeh S, Widemann BC, Pao M (2017) Psychooncology — psychometric validation of the pediatric Distress Thermometer in a mixed chronic-illness outpatient cohort (N=281 dyads; Table 1 N=289 including 80 [27.7%] NF1, 136 [47.1%] cancer, 36 HIV, 19 SCD, 13 PID, 3 DNA repair, 2 LFS); all results pooled with no NF1-stratified outcomes or NF1 biology (NF1 subgroup analyzed separately in PMID:28735371; out of scope, 0 NF1 claims) | 26620722 | 0 | 2026-12-25 | 0 claims |
 | Gomez et al. (2012) BMJ Case Rep | 22675153 | 4 | 2026-12-25 | aff0c27c, 5c2b95f2, 54072ffe, 8493f184 |
 | el Oakley R, Grotte GJ (1994) Thorax | 8202913 | 3 | 2026-12-25 | 82928a53, db8f2ab5, 3ba16b3e |
+| Chow et al. (1993) Thorax | 8497833 | 1 | 2026-12-25 | a8edbb6c |
