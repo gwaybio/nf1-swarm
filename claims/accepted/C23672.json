@@ -1,5 +1,5 @@
 {
-  "claim_id": null,
+  "claim_id": "C23672",
   "resurrected_from": null,
   "source_pmid": "PMID:25092287",
   "source_doi": "DOI:10.1074/jbc.M114.568253",
@@ -7,17 +7,12 @@
   "source_year": 2014,
   "source_date": "2014-09-19",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
-    {
-      "label": "Protein",
-      "identifier": "UniProtKB:P13693",
-      "edge_type": "HAS_OBJECT"
-    },
     {
       "label": "Drug",
       "identifier": "CHEBI:63918",
-      "edge_type": "HAS_OBJECT"
+      "edge_type": "HAS_SUBJECT"
     },
     {
       "label": "Disease",
@@ -28,7 +23,13 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "artesunate",
+    "subject_id": "CHEBI:63918",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -41,14 +42,20 @@
       "event": "grounded",
       "date": "2026-12-25",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-25",
+      "agent": "rey"
     }
   ],
-  "pending_id": "cd573aab",
-  "claim_text": "TCTP expression level inversely correlates with artesunate sensitivity in MPNST and normal Schwann cell viability assays.",
+  "pending_id": null,
+  "claim_text": "Artesunate significantly suppresses the viability of MPNST cells while not suppressing the viability of normal Schwann cells.",
   "claim_type": "drug_response",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000178",
-  "knowledge_level": "statistical_association",
+  "knowledge_level": "observation",
   "source_quote": "Artesunate significantly suppressed the viability of MPNST cells but not normal Schwann cells, and the TCTP level inversely correlated with artesunate sensitivity.",
-  "notes": "Full text unavailable, extracted from abstract (PMC4176225 XML is restricted by publisher; Europe PMC and JBC PDF endpoints returned HTTP 403). Correlation coefficients and exact cell lines are not reported in the abstract. Grounded 2026-12-25 via SRI Name Resolver / Node Normalizer (TCTP=UniProtKB:P13693 [NCBIGene:7178], artesunate=CHEBI:63918, MPNST=MONDO:0017827). Claim-only (semantic_triple=null): inverse statistical correlation between TCTP expression and artesunate sensitivity has no clean predicate in edge_constraints.yaml."
+  "cell_type": "MPNST cell",
+  "notes": "Full text unavailable, extracted from abstract (PMC4176225 XML is restricted by publisher; Europe PMC and JBC PDF endpoints returned HTTP 403). Comparator: normal Schwann cells; statistical details and doses are not reported in the abstract. Grounded 2026-12-25 via SRI Name Resolver / Node Normalizer (artesunate=CHEBI:63918, MPNST=MONDO:0017827). RTX-KG2 check (2026-12-25): 0 edges for CHEBI:63918|MONDO:0017827."
 }
