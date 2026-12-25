@@ -1875,3 +1875,4 @@
 | Bloomfield et al. (2015) eLife | 25815683 | 13 | 2026-12-25 | 7e35ccae, bdfb850e, bebfa9ee, 35e1dd2f, d10197c4, 626a7352, cac1a063, 8a6f74ba, 1dd230f4, 40cdf57b, edd9e19d, 78f20db0, 0117a1db |
 | Rivera et al. (2023) | 37353803 | 4 | 2026-12-25 | 51a1aa4c, 88f51fc4, e1a7f00e, a56a9934 |
 | Smithson LJ, Gutmann DH (2016) Genes Dev | 27340174 | 20 | 2026-12-25 | pending_92086421, pending_a9aef15d, pending_96a5ed00, pending_c65f5a80, pending_9f5f8358, pending_4b51a2d7, pending_7566eb29, pending_c32e6857, pending_14729354, pending_1edea0bc, pending_481b4b56, pending_c221defa, pending_6fa5431f, pending_fcc7aa30, pending_cc48940e, pending_da7fef30, pending_211b457d, pending_26de334d, pending_ef109703, pending_d7973d1e |
+| Sheikh et al. (2017) Oncotarget | 29212209 | 17 | 2026-12-25 | 468448b6, 842d9706, 74a76c2c, 3f0d29ed, 531f48d7, f2d04ebb, ff4232d6, d52db527, e569c644, 47c92953, ea40d0bf, fce613d9, 64b97892, f19d97f7, 69449b02, 12f49967, 6ae3464c |
