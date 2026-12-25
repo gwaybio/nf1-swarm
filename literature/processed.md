@@ -2177,3 +2177,4 @@
 | Leggett B, Young J, Buttenshaw R et al. (1995) Br J Cancer | 7734302 | 2 | 2026-12-25 | ceb06271, 84df94d7 |
 | Wood W (1829) Trans Med Chir Soc Edinb — pre-NF1 historical monograph on 24 collected cases of peripheral nerve neuroma (predominantly solitary/traumatic neuromas; 3 second-hand generalized nerve tumor cases clinically indistinguishable among NF1/NF2/schwannomatosis; predates von Recklinghausen 1882 and schema source_year minimum 1880; out of scope, 0 NF1 claims) | 29583747 | 0 | 2026-12-25 | 0 claims |
 | Pfister S, Janzarik WG, Remke M et al. (2008) J Clin Invest | 18398503 | 11 | 2026-12-25 | 306d7010, b4cdcf68, d2151e89, 98ce5ec4, 405affc5, cc595537, 861df84f, 0ed7ba4b, 1e40aeb7, f9307575, 68dd777a |
+| Brosius SN, Turk AN, Byer SJ et al. (2014) — Acta Neuropathol | 24232507 | 14 | 2026-12-25 | 7c35246d, 2ad1e32e, d57e7126, 4f932e8d, 30328088, bc58ef93, f60215b6, de4cd3d6, 582cab55, 345dcdb4, ac8a38ef, 2ac33d63, 621a86d0, 5366b18f |
