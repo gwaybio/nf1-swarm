@@ -8,7 +8,23 @@
   "source_date": "2015-04-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010522",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT00624234",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "2ff9c142",
   "claim_text": "In children and adolescents with NF1 and reading deficits (NF+RD), kinesthetic-emphasis multisensory reading instruction (treatment A) produced significantly greater pre- to post-test reading growth (mean +14.5, SD 13.6) than visual-spatial-emphasis instruction (treatment B; mean -1.1, SD 6.9; Fisher's LSD p=0.002), whereas idiopathic reading deficit participants showed no significant difference between programs (p=0.792).",
   "claim_type": "clinical_outcome",
@@ -31,5 +53,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Post hoc analysis for NF+RD using LSD revealed significantly greater reading growth with treatment A than treatment B (A: mean = +14.5, SD = 13.6; B: mean = –1.1, SD = 6.9; p=0.002). IRD showed no difference between treatment programs (treatment A: mean = +5.9, SD = 9.3; treatment B: mean = +3.1, SD = 9.9; p=0.792).",
   "assay": "Woodcock-Johnson Tests of Achievement, Third Edition Normative Update (WJ-III) basic reading composite W score (post- minus pretest difference score)",
-  "notes": "Clinical trial NCT00624234 (ages 8-14y). Randomized block assignment to 15 hours of individualized multisensory reading instruction: treatment A (kinesthetic/tactile emphasis: NF+RD n=8, IRD n=14) vs treatment B (visual-spatial emphasis: NF+RD n=9, IRD n=18). Univariate ANOVA on post- minus pretest WJ-III basic reading W scores with age and Conners' Parent Rating score as covariates showed a significant group-by-treatment interaction (F[1,43]=6.1, p=0.018); rmANOVA time-by-group-by-treatment interaction (F[1,43]=6.07, p=0.018) 'remained significant even when controlling for IQ' (Results). Strength set to 2 due to small subgroup sizes (n=8 vs n=9) and author-noted baseline asymmetry where NF+RD treatment B started at a significantly higher mean pretest reading score than treatment A, plus unequal sex distribution (p=0.04; sex-by-treatment interaction non-significant). Table III effect sizes not included in PMC full-text extraction."
+  "notes": "Clinical trial NCT00624234 (ages 8-14y). Randomized block assignment to 15 hours of individualized multisensory reading instruction: treatment A (kinesthetic/tactile emphasis: NF+RD n=8, IRD n=14) vs treatment B (visual-spatial emphasis: NF+RD n=9, IRD n=18). Univariate ANOVA on post- minus pretest WJ-III basic reading W scores with age and Conners' Parent Rating score as covariates showed a significant group-by-treatment interaction (F[1,43]=6.1, p=0.018); rmANOVA time-by-group-by-treatment interaction (F[1,43]=6.07, p=0.018) 'remained significant even when controlling for IQ' (Results). Strength set to 2 due to small subgroup sizes (n=8 vs n=9) and author-noted baseline asymmetry where NF+RD treatment B started at a significantly higher mean pretest reading score than treatment A, plus unequal sex distribution (p=0.04; sex-by-treatment interaction non-significant). Table III effect sizes not included in PMC full-text extraction. | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null per DESIGN.md A7 — head-to-head comparison of two behavioral/educational reading instruction approaches on measured WJ-III reading growth; no Biolink predicate in edge_constraints.yaml v2.2 fits cleanly). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0010522 (Dyslexia; exact HPO synonym 'Reading disability', SRI Node Normalizer canonical MONDO:0001697 reading disorder), CLINICALTRIALS:NCT00624234 (clinical trial). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0000180 (clinical study evidence, verified via identifier_lookups.py); assay_id omitted (no OBI term for WJ-III). RTX-KG2c check (2026-12-25): 0 direct edges for MONDO:0018975 <-> HP:0010522 or MONDO:0001697. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB (via batch_ground_lookup.py), EBI OLS4 / ECO (via identifier_lookups.py), edge_constraints.yaml v2.2."
 }
