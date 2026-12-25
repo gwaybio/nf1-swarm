@@ -2115,3 +2115,4 @@
 | Griffiths AP, White J, Dawson A (1998) Postgrad Med J | 10197217 | 2 | 2026-12-25 | e25e2ab9, d5fbd10b |
 | Kang MJ, Kang H, Kim HO, Park YM (2008) Ann Dermatol | 27303156 | 3 | 2026-12-25 | pending_77134346, pending_33863ef7, pending_ff286009 |
 | Hashimoto et al. (2021) — J Cardiothorac Surg | 33931082 | 3 | 2026-12-25 | pending_16b7c81d, pending_fedd0d30, pending_d7976920 |
+| Yamamoto R, Kato S, Maru T et al. (2016) — Intern Med | 26984078 | 3 | 2026-12-25 | 2026c7d3, 911b3c98, cce61d5b |
