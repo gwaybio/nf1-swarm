@@ -1916,3 +1916,4 @@
 | Serafini et al. (2017) — An Bras Dermatol | 29364453 | 3 | 2026-12-25 | pending_4fb3c3db, pending_e772ecf9, pending_90791654 |
 | Stella et al. (2022) — Hum Mutat | 35723633 | 6 | 2026-12-25 | 62f8b591, 7e86bc53, f5369e41, 273e94e7, a811ae32, 623e0722 |
 | Mısırlıoğlu et al. (2021) — Jt Dis Relat Surg | 34145809 | 6 | 2026-12-25 | 255a1e89, 6bc61796, 12f12a02, 3c3f9585, b2f09a55, 2ec200be |
+| Jang HM, Park HR, Mun JK et al. (2013) J Epilepsy Res | 24649470 | 6 | 2026-12-25 | pending_77d9ae06, pending_51b85f70, pending_f14252dd, pending_f0b410d1, pending_4933a5c5, pending_5132c62a |
