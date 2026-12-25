@@ -1834,3 +1834,4 @@
 | Kobayashi et al. (2012) J Pediatr Genet | 27625798 | 6 | 2026-12-25 | e100b5b3, b85aad59, da5aa6d6, 8609f47b, 1c62beb6, 8d957557 |
 | Sawalhi et al. (2013) World J Clin Oncol | 23936759 | 4 | 2026-12-25 | 78dd0d0e, 0c158a4a, 4b26998a, 66a3f0e4 |
 | Ozcinar B et al. (2013) Int J Surg Case Rep | 23287063 | 5 | 2026-12-25 | 9b3da962, ba4e2157, 9e0c5bc0, 83c80478, 5c460389 |
+| Maharjan et al. (2017) Medicine (Baltimore) | 28723766 | 4 | 2026-12-25 | 05717315, 3da04445, a73b2c80, 360ae0d5 |
