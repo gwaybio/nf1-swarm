@@ -1855,3 +1855,4 @@
 | Hajiabadi MM, Campos B, Sedlaczek O et al. (2020) Langenbecks Arch Surg — interdisciplinary nerve-sparing resection of retroperitoneal PNST/MPNST (12 schwannomas, 3 neurofibromas, 1 ganglioneuroma, 2 MPNSTs; no NF1 diagnosis, genetic testing, or NF1 biology reported; out of scope, 0 NF1 claims) | 31925504 | 0 | 2026-12-25 | 0 claims |
 | Tandon et al. (2019) An Bras Dermatol | 31777370 | 2 | 2026-12-25 | 6d854258, 204724ea |
 | Kong LD, Cheng HX, Nie T (2018) Medicine — non-NF1 congenital pseudarthrosis of the tibia Ilizarov case report (patient explicitly did not have neurofibromatosis; out of scope, 0 NF1 claims) | 30544410 | 0 | 2026-12-25 | 0 claims |
+| Gutierrez WR, Scherer A, Rytlewski JD et al. (2022) JCI Insight — Gem + DAC in Kras/p53 UPS mouse model (KRIMS-1); sNF96.2 listed only in Methods with no main-text results and supplemental PDF unavailable; out of scope, 0 NF1 claims | 36227698 | 0 | 2026-12-25 | 0 claims |
