@@ -1870,3 +1870,4 @@
 | Peces et al. (2020) | 32533764 | 4 | 2026-12-25 | 4142bbe3, 60a178fe, 733d9776, 60d0e6cf |
 | S Suttur M et al. (2009) Indian J Hum Genet | 20680156 | 2 | 2026-12-25 | ced2a273, d84ee926 |
 | Gengel N, Marshall I (2017) — Pediatr Rep | 28706617 | 2 | 2026-12-25 | b804d93a, 34bd763c |
+| Razavi et al. (2018) Cancer Cell | 30205045 | 7 | 2026-12-25 | 948dba7e, 9218f9db, ebdff304, 5cc8c41a, 291e32d2, 25f96021, e09af00c |
