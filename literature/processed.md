@@ -1886,3 +1886,4 @@
 | Larrieu AJ, Hashimoto SA, Allen P (1982) — Thorax | 6805089 | 2 | 2026-12-25 | 98ef7ea1, 51005f67 |
 | Hoonjan et al. (2014) Int J Surg Case Rep | 24463561 | 4 | 2026-12-25 | pending_caa4254e, pending_50c58fba, pending_1d154e09, pending_5f10b1bf |
 | Higa S et al. (2021) Ann Vasc Dis | 34239644 | 5 | 2026-12-25 | pending_6a8c1e4f, pending_0591d488, pending_34311be6, pending_916ea1a3, pending_3cfb8265 |
+| Stradling et al. 1981 (Thorax) | 6797087 | 2 | 2026-12-25 | ed9b2aec, 7d0cf163 |
