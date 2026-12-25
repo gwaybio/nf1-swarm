@@ -10,7 +10,23 @@
   "source_date": "2023-05-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005557",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410011",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,21 +37,26 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002500",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002986",
   "variant": null,
   "pending_id": "a8213b74",
   "claim_type": "phenotype_association",
@@ -43,5 +64,5 @@
   "source_quote": "Head computed tomography (CT) revealed a right zygomatic arch defect (Fig. 1A), atrophy of the masticatory muscles (Fig. 1B), and extravasation from the STA within the subcutaneous hematoma (Fig. 1C, D); consequently, endovascular treatment was chosen.",
   "tissue": "zygomatic arch",
   "assay": "head computed tomography",
-  "notes": "Case report (n=1, 44-year-old man subsequently diagnosed with NF1 based on >6 trunk cafe-au-lait spots and zygomatic arch defect). Discussion notes enhanced MRI and physical examination revealed no neurofibromas or tumors in the affected region."
+  "notes": "Case report (n=1, 44-year-old man subsequently diagnosed with NF1 based on >6 trunk cafe-au-lait spots and zygomatic arch defect). Discussion notes enhanced MRI and physical examination revealed no neurofibromas or tumors in the affected region. Grounding (Otto, 2026-12-25): claim-only (semantic_triple: null, DESIGN.md A7) because the claim bundles two distinct phenotypes (zygomatic arch bone defect and ipsilateral masticatory muscle atrophy; flagged if splitting into separate HAS_PHENOTYPE claims is desired). SRI Name Resolver + Node Normalizer + EBI OLS4 (MONDO:0018975 neurofibromatosis type 1; HP:0005557 Abnormal zygomatic arch morphology; HP:0410011 Abnormality of masticatory muscle [closest canonical HPO Phenotype for masticatory muscle atrophy]; NCBITaxon:9606; UBERON:0002500 zygomatic arch; OBI:0002986 computed tomography imaging assay). RTX-KG2 (queried 2026-12-25): 0 existing edges for MONDO:0018975->HP:0005557 and MONDO:0018975->HP:0410011."
 }

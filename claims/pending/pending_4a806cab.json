@@ -10,7 +10,23 @@
   "source_date": "2023-05-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001892",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025019",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,17 +37,22 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001614",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "source_quote": "Angiography was performed, and the already embolized parietal branch of the STA was occluded. Furthermore, the frontal branch of the STA was confirmed to be bleeding, which was not observed in the digital subtraction angiography performed the previous day (Fig. 3C, D).",
   "tissue": "superficial temporal artery",
   "assay": "digital subtraction angiography",
-  "notes": "Case report (n=1, 44-year-old man diagnosed with NF1). Enlarged subcutaneous hematoma on postoperative day 1 with new extravascular leak confirmed on contrast CT and cerebral angiography (Case Report, Fig. 3A-D)."
+  "notes": "Case report (n=1, 44-year-old man diagnosed with NF1). Enlarged subcutaneous hematoma on postoperative day 1 with new extravascular leak confirmed on contrast CT and cerebral angiography (Case Report, Fig. 3A-D). Grounding (Otto, 2026-12-25): claim-only (semantic_triple: null, DESIGN.md A7) because the claim describes postoperative hemorrhage recurrence from a separate arterial branch despite prior embolization, which no Biolink predicate captures cleanly. SRI Name Resolver + Node Normalizer + EBI OLS4 (MONDO:0018975 neurofibromatosis type 1; HP:0001892 Abnormal bleeding; HP:0025019 Arterial rupture; NCBITaxon:9606; UBERON:0001614 superficial temporal artery; digital subtraction angiography has no OBI match, assay_id left null). RTX-KG2 (queried 2026-12-25): 0 existing edges for MONDO:0018975->HP:0001892 and MONDO:0018975->HP:0025019."
 }
