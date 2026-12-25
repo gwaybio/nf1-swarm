@@ -1839,3 +1839,4 @@
 | Tovo Filho et al. (2020) — JAAD Case Rep | 32382647 | 3 | 2026-12-25 | 59640b60, c1cbf430, 079d65df |
 | Jones RG, Kiatisevi P, Morris DC et al. (2010) Br J Radiol | 20965893 | 1 | 2026-12-25 | 15f7bebf |
 | Ji et al. (2011) J Cardiothorac Surg | 21951471 | 2 | 2026-12-25 | 3489dd75, 58090a89 |
+| Ponti et al. (2016) Oncol Lett | 27284375 | 4 | 2026-12-25 | pending_9153e8ec, pending_28ccda9d, pending_71066f1b, pending_26cac583 |
