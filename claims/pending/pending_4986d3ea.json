@@ -13,12 +13,29 @@
   "source_date": "2018-06-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract (Nature OA PDF returned HTTP 503; Modern Pathology publisher page returned HTTP 403; not in PMC). Context from abstract: \"a series of malignant peripheral nerve sheath tumors from 100 patients and 38 neurofibromas, including TP53 sequencing, high-resolution copy number analyses of TP53 and MDM2, and gene expression profiling\". Exact denominator for the 5.5% prevalence is not reported in the abstract.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4193",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract (Nature OA PDF returned HTTP 503; Modern Pathology publisher page returned HTTP 403; not in PMC). Context from abstract: \"a series of malignant peripheral nerve sheath tumors from 100 patients and 38 neurofibromas, including TP53 sequencing, high-resolution copy number analyses of TP53 and MDM2, and gene expression profiling\". Exact denominator for the 5.5% prevalence is not reported in the abstract. Grounding (otto, 2026-12-25): SRI Name Resolver + Node Normalizer (2026-12-25) -> MDM2 (NCBIGene:4193, human NCBITaxon:9606), malignant peripheral nerve sheath tumor (MONDO:0017827). Triple: NCBIGene:4193 GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827. RTX-KG2 edge check (2026-12-25): 0 existing edges between NCBIGene:4193 and MONDO:0017827. tissue_id left unset (tumor identity grounded as Disease MONDO:0017827).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "MDM2",
+    "subject_id": "NCBIGene:4193",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "source_quote": "Point mutations in TP53 were accompanied by loss of heterozygosity, resulting in complete loss of protein function in 8.2% of the malignant peripheral nerve sheath tumors. Another 5.5% had MDM2 amplification.",
   "curation_history": [
@@ -26,11 +43,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "high-resolution copy number analysis"
 }
