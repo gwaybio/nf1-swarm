@@ -7,7 +7,18 @@
   "source_date": "2014-08-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15223",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "6d23e193",
@@ -29,8 +45,12 @@
   "knowledge_level": "observation",
   "source_quote": "However, HSV-1 infection of the resistant cell lines selected for further study (STS26T-luc and T265-luc) was found to be dependent on nectin-1 expression alone by nectin-1 neutralization assays (Supplementary Figure 2).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "STS26T-luc",
+  "cell_line_id": null,
   "cell_type": "MPNST cell",
+  "cell_type_id": null,
   "assay": "nectin-1 neutralization assay",
-  "notes": "Results and Discussion paragraph 2 (Supplementary Figure 2); split by cell line per context rules (companion claim covers T265-luc)."
+  "assay_id": null,
+  "notes": "Results and Discussion paragraph 2 (Supplementary Figure 2); split by cell line per context rules (companion claim covers T265-luc). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null, DESIGN.md A7) — HSV-1 viral entry receptor dependency on nectin-1 in STS26T-luc has no Biolink predicate in edge_constraints.yaml v2.2. Entities (HAS_OBJECT): UniProtKB:Q15223 (human nectin-1 / NECTIN1; gene NCBIGene:5818), MONDO:0017827 (malignant peripheral nerve sheath tumor); HSV-1 is an organism taxon rather than a graph entity label. Context: organism_id=NCBITaxon:9606, cell_line_id=null (engineered luciferase derivative STS26T-luc lacks a Cellosaurus accession; parental STS-26T is CVCL_8917), cell_type_id=null (tumor identity in MONDO:0017827), assay_id=null (no exact OBI term for nectin-1 neutralization assay), ECO:0000178 verified. RTX-KG2c check: 0 direct edges for NCBIGene:5818|MONDO:0017827 or UniProtKB:Q15223|MONDO:0017827. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, ECO), Cellosaurus REST API, scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }

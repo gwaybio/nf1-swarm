@@ -7,7 +7,23 @@
   "source_date": "2014-08-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15223",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_L810",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "bb5f199f",
@@ -29,9 +50,13 @@
   "knowledge_level": "observation",
   "source_quote": "The results show that nectin-1 overexpression improved the ability of C101 to undergo cell-to-cell spread and increased the proportion of cells infected from 3 to 27% and from 1 to 7% of the cell population in T265-N1 and STS26T-N1 in multistep replication assays (MOI = 0.1, 24, 48 and 72 h.p.i.) respectively (Figures 3a and b). Despite this improved spread in resistant lines, the maximum spread was much less than that observed in the naturally permissive S462-luc and NMS-2PC MPNST cell lines, where C101 was capable of infecting >80% of the cells (Figure 3c).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "STS26T-N1",
+  "cell_line_id": null,
   "cell_type": "MPNST cell",
+  "cell_type_id": null,
   "construct": "full-length human nectin-1 (nectin-1α) lentivirus LV2114CK (pCK2114)",
   "assay": "multistep replication flow cytometry GFP spread assay (MOI = 0.1, 24, 48, 72 h.p.i.)",
-  "notes": "Results and Discussion paragraph 6 (Figures 3b, 3c); experiments performed in triplicate with 0.01% human AB serum to minimize extracellular spread. Split by cell line (companion claim covers T265-N1)."
+  "assay_id": "OBI:0000916",
+  "notes": "Results and Discussion paragraph 6 (Figures 3b, 3c); experiments performed in triplicate with 0.01% human AB serum to minimize extracellular spread. Split by cell line (companion claim covers T265-N1). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null, DESIGN.md A7) — quantitative cell-to-cell viral spread comparison (1% to 7% vs >80%) for experimental oHSV C101 upon nectin-1 overexpression has no Biolink predicate in edge_constraints.yaml v2.2, and C101 lacks a canonical Drug CURIE. Entities (HAS_OBJECT): UniProtKB:Q15223 (human nectin-1 / NECTIN1; gene NCBIGene:5818), MONDO:0017827 (malignant peripheral nerve sheath tumor), CVCL_L810 (NMS-2PC; comparator S462-luc is an engineered derivative of S462 CVCL_1Y70). Context: organism_id=NCBITaxon:9606, cell_line_id=null (engineered nectin-1 derivative STS26T-N1 lacks a Cellosaurus accession; parental STS-26T is CVCL_8917), cell_type_id=null (tumor identity in MONDO:0017827), assay_id=OBI:0000916 (flow cytometry assay), ECO:0000178 verified. RTX-KG2c check: 0 direct edges for NCBIGene:5818|MONDO:0017827 or UniProtKB:Q15223|MONDO:0017827. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, OBI, ECO), Cellosaurus REST API, scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }

@@ -7,7 +7,18 @@
   "source_date": "2014-08-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15223",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "d1ee9487",
@@ -29,9 +45,14 @@
   "knowledge_level": "observation",
   "source_quote": "Tumors were injected with 1×107 plaque forming units of C101 or C154, and viral recovery was measured on days 3 and 5 post injection. Similar to the in vitro results (Figure 3g and h), the next-generation virus had a >10-fold viral production advantage over the Δγ134.5 oHSV C101, however neither virus demonstrated an increased viral titer between days 3 and 5 even with increased nectin-1 expression.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "STS26T-luc",
+  "cell_line_id": null,
   "genotype": "athymic nude (nu/nu)",
+  "genotype_id": null,
   "tissue": "flank",
+  "tissue_id": "UBERON:0000180",
   "assay": "in vivo intratumoral viral recovery plaque formation assay",
-  "notes": "Results and Discussion paragraph 7 (Figures 3g and h) and Materials and Methods (In vivo viral recovery): bilateral subcutaneous flank xenografts (~300 mm^3, n = 4 tumors per virus and timepoint) of STS26T-luc and nectin-1-overexpressing STS26T-N1."
+  "assay_id": "OBI:0003798",
+  "notes": "Results and Discussion paragraph 7 (Figures 3g and h) and Materials and Methods (In vivo viral recovery): bilateral subcutaneous flank xenografts (~300 mm^3, n = 4 tumors per virus and timepoint) of STS26T-luc and nectin-1-overexpressing STS26T-N1. | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null, DESIGN.md A7) — comparative in vivo intratumoral viral recovery (>10-fold higher C154 vs C101) in MPNST flank xenografts has no Biolink predicate in edge_constraints.yaml v2.2 (not a tumor efficacy/survival endpoint), and C154/C101 lack canonical Drug CURIEs. Entities (HAS_OBJECT): UniProtKB:Q15223 (human nectin-1 / NECTIN1; gene NCBIGene:5818), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=null (engineered derivative STS26T-luc lacks a Cellosaurus accession; parental STS-26T is CVCL_8917), genotype_id=null (generic athymic nude nu/nu without MGI allele accession), tissue_id=UBERON:0000180 (lateral lumbar region of abdomen / flank), assay_id=OBI:0003798 (viral plaque assay), ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:5818|MONDO:0017827 or UniProtKB:Q15223|MONDO:0017827. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, UBERON, OBI, ECO), Cellosaurus REST API, scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }

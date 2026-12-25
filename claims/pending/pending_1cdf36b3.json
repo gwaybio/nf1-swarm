@@ -7,7 +7,18 @@
   "source_date": "2014-08-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q15223",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "1cdf36b3",
@@ -29,7 +45,10 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Pearson’s correlation coefficients were calculated between viral recovery data and nectin-1 expression levels. Possible positive associations were found for the wt M2001 (R = 0.75; P = 0.03) and attenuated second-generation oHSV C134 (R = 0.62, P = 0.10) viruses (Figures 1a and b).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "MPNST cell",
+  "cell_type_id": null,
   "assay": "single-step viral replication assay (MOI = 10, 24 h.p.i.) and flow cytometry nectin-1 quantification",
-  "notes": "Eight human MPNST cell lines (STS-26T, T265-2c, NMS2-PC, S462, YST-1, 90-8, ST88-14, and 2XSB or -luc derivatives); statistical significance cutoff P < 0.05 (Materials and Methods, Correlation of nectin-1 and viral recovery; Figure 1a)."
+  "assay_id": null,
+  "notes": "Eight human MPNST cell lines (STS-26T, T265-2c, NMS2-PC, S462, YST-1, 90-8, ST88-14, and 2XSB or -luc derivatives); statistical significance cutoff P < 0.05 (Materials and Methods, Correlation of nectin-1 and viral recovery; Figure 1a). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null, DESIGN.md A7) — Pearson correlation (R=0.75, P=0.03) between surface nectin-1 expression and wild-type HSV-1 M2001 viral yield across an 8-line human MPNST panel has no Biolink predicate in edge_constraints.yaml v2.2, and experimental wild-type HSV-1 M2001 has no canonical Drug CURIE. Entities (HAS_OBJECT): UniProtKB:Q15223 (human nectin-1 / NECTIN1; gene NCBIGene:5818), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606, cell_type_id=null (tumor identity in MONDO:0017827), assay_id=null (composite viral replication assay + flow cytometry), ECO:0000178 verified. RTX-KG2c check: 0 direct edges for NCBIGene:5818|MONDO:0017827 or UniProtKB:Q15223|MONDO:0017827. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, ECO), scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }
