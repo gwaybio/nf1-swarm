@@ -8,11 +8,39 @@
   "source_date": "2014-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4017",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3084",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "LOXL2",
+    "subject_id": "NCBIGene:4017",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,9 +48,14 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type_id": null,
@@ -43,5 +76,5 @@
   "genotype": "P0-GGFβ3;Trp53+/-",
   "construct": "P0-GGFβ3 transgene with Trp53 null allele",
   "assay": "whole-genome array comparative genomic hybridization (Agilent 4x44K, NCBI37/mm9, n=7 early passage MPNST cultures)",
-  "notes": "Results (Supplemental Table 3, Table 2): among 34 focal CNVs (13 gains, 21 losses) containing 27 cancer-associated genes; a focal loss on chr13:27,351,198-27,897,114 also occurred in 4/7 tumors."
+  "notes": "Results (Supplemental Table 3, Table 2): among 34 focal CNVs (13 gains, 21 losses) containing 27 cancer-associated genes; a focal loss on chr13:27,351,198-27,897,114 also occurred in 4/7 tumors. [Otto 2026-12-25] Grounded via SRI Name Resolver + Node Normalizer (2026-12-25): LOXL2 (NCBIGene:4017), MPNST (MONDO:0017827), NRG1 (NCBIGene:3084), TP53 (NCBIGene:7157), Mus musculus (NCBITaxon:10090); cell_type_id and tissue_id left null (tumor identity belongs in MONDO). Triple: NCBIGene:4017 GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (positive). RTX-KG2 check: NCBIGene:4017|MONDO:0017827 n_matches=0."
 }
