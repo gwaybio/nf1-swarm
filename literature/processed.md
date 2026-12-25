@@ -1952,3 +1952,4 @@
 | Long et al. (2023) | 37591193 | 2 | 2026-12-25 | 331e00ed, a3e9d711 |
 | Tatebe S et al. (2005) — Circ J | 15791051 | 3 | 2026-12-25 | a6eb86c2, 46b347fa, 5a3f05e6 |
 | Topsakal et al. (2001) Neurol Med Chir (Tokyo) | 11758709 | 3 | 2026-12-25 | acec88b7, 6eaa5a1f, db96177b |
+| Gareton et al. (2020) Acta Neuropathol | 31677015 | 2 | 2026-12-25 | d149f5fd, 61542bf5 |
