@@ -1924,3 +1924,4 @@
 | Piovesan et al. (1999) Arq Neuropsiquiatr | 10450358 | 3 | 2026-12-25 | da758737, 3d617748, c41bc54e |
 | Horiguchi et al. (2011) Neurol Med Chir (Tokyo) | 21515957 | 5 | 2026-12-25 | 28dd990a, e79eb91c, c0377cdb, d6ce714b, e206add9 |
 | Gracia et al. (1986) Arq Neuropsiquiatr | 3111450 | 4 | 2026-12-25 | 81eb87fd, bc477553, 3209fd28, 0ccb4ca1 |
+| Siqueira Neto et al. (1998) Arq Neuropsiquiatr | 10029888 | 3 | 2026-12-25 | pending_ccfd533d, pending_92dced3d, pending_428feb98 |
