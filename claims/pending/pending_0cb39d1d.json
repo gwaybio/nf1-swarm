@@ -16,19 +16,44 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "MOXO continuous performance test",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000736",
+      "name": "Short attention span",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007018",
+      "name": "Attention deficit hyperactivity disorder",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Table 3 omission errors in children with NF1 aged 6-12 years (n=25; labeled 'Children with NF1 and ADHD' in Table 3 header though n=25 + n=10 adolescents = all 35 NF1 participants): Baseline 2.68 +/- 2.41, Simple visual 5.32 +/- 3.33 (p=0.001), Combined simple 6.24 +/- 4.75 (p=0.004), Combined complex 6.60 +/- 5.78 (p=0.009). Complex visual (p=0.150), simple auditory (p=0.359), and complex auditory (p=0.045) did not meet the study's p<=0.01 threshold. In adolescents aged 13-18 years (n=10), increases under combined distractors were not statistically significant (Table 3).",
+  "notes": "Table 3 omission errors in children with NF1 aged 6-12 years (n=25; labeled 'Children with NF1 and ADHD' in Table 3 header though n=25 + n=10 adolescents = all 35 NF1 participants): Baseline 2.68 +/- 2.41, Simple visual 5.32 +/- 3.33 (p=0.001), Combined simple 6.24 +/- 4.75 (p=0.004), Combined complex 6.60 +/- 5.78 (p=0.009). Complex visual (p=0.150), simple auditory (p=0.359), and complex auditory (p=0.045) did not meet the study's p<=0.01 threshold. In adolescents aged 13-18 years (n=10), increases under combined distractors were not statistically significant (Table 3). | Grounded by Otto on 2026-12-25: claim-only (semantic_triple: null per DESIGN.md A7 — within-NF1 experimental task-condition comparison of omission errors under distractors vs baseline on MOXO CPT; no Biolink predicate represents stimulus-distractor test error rates). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0000736 (Short attention span), HP:0007018 (Attention deficit hyperactivity disorder; retained as HPO Phenotype matching repo convention since SRI Node Normalizer maps HP:0007018 to narrower MONDO:0005302 inattentive type). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for MOXO CPT). RTX-KG2c check (2026-12-25): 0 direct edges for MONDO:0018975 -> HP:0000736 or HP:0007018. Sources: batch_ground_lookup.py (SRI Name Resolver & SRI Node Normalizer, nf1_core_cache, RTX-KG2c PloverDB; accessed 2026-12-25); edge_constraints.yaml v2.2; claim_contract.yaml v3.0.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }

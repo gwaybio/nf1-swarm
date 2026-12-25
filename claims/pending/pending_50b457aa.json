@@ -16,19 +16,44 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "MOXO continuous performance test",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100710",
+      "name": "Impulsivity",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000752",
+      "name": "Hyperactivity",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Table 2 raw index scores by sex (no per-index p-values printed in Table 2; p<0.01 reported in Abstract/Results): Males (n=16) Impulsivity 23.19 +/- 9.07, Hyperactivity 50.25 +/- 40.94; Females (n=19) Impulsivity 18.21 +/- 11.51, Hyperactivity 38.42 +/- 39.73. Results text also notes males had higher raw scores in attention (234.94 +/- 29.38 vs 232.11 +/- 30.45) and timing (179.69 +/- 49.01 vs 175.47 +/- 44.90) without reporting p-values.",
+  "notes": "Table 2 raw index scores by sex (no per-index p-values printed in Table 2; p<0.01 reported in Abstract/Results): Males (n=16) Impulsivity 23.19 +/- 9.07, Hyperactivity 50.25 +/- 40.94; Females (n=19) Impulsivity 18.21 +/- 11.51, Hyperactivity 38.42 +/- 39.73. Results text also notes males had higher raw scores in attention (234.94 +/- 29.38 vs 232.11 +/- 30.45) and timing (179.69 +/- 49.01 vs 175.47 +/- 44.90) without reporting p-values. | Grounded by Otto on 2026-12-25: claim-only (semantic_triple: null per DESIGN.md A7 — within-NF1 sex-stratified comparison of impulsivity and hyperactivity scores; no Biolink predicate represents a within-disease sex difference). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0100710 (Impulsivity), HP:0000752 (Hyperactivity). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for MOXO CPT). RTX-KG2c check (2026-12-25): 0 direct edges for MONDO:0018975 -> HP:0100710 or HP:0000752. Sources: batch_ground_lookup.py (SRI Name Resolver & SRI Node Normalizer, nf1_core_cache, RTX-KG2c PloverDB; accessed 2026-12-25); edge_constraints.yaml v2.2; claim_contract.yaml v3.0.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
