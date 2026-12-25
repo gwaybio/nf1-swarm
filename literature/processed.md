@@ -1913,3 +1913,4 @@
 | Lisewski D et al. (2006) Int Semin Surg Oncol | 16640782 | 6 | 2026-12-25 | a0b52a8a, 3c8e4ab7, 3f50b0fb, 41992a11, 1cd1248a, 788b45f7 |
 | Carss et al. (2014) Hum Mol Genet | 24476948 | 1 | 2026-12-25 | 95d6ae78 |
 | Ostendorf et al. (2013) Neurology | 23671349 | 2 | 2026-12-25 | 208728de, d43c1c16 |
+| Serafini et al. (2017) — An Bras Dermatol | 29364453 | 3 | 2026-12-25 | pending_4fb3c3db, pending_e772ecf9, pending_90791654 |
