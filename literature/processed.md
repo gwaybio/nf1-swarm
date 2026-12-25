@@ -1914,3 +1914,4 @@
 | Carss et al. (2014) Hum Mol Genet | 24476948 | 1 | 2026-12-25 | 95d6ae78 |
 | Ostendorf et al. (2013) Neurology | 23671349 | 2 | 2026-12-25 | 208728de, d43c1c16 |
 | Serafini et al. (2017) — An Bras Dermatol | 29364453 | 3 | 2026-12-25 | pending_4fb3c3db, pending_e772ecf9, pending_90791654 |
+| Stella et al. (2022) — Hum Mutat | 35723633 | 6 | 2026-12-25 | 62f8b591, 7e86bc53, f5369e41, 273e94e7, a811ae32, 623e0722 |
