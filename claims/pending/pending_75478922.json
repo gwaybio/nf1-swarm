@@ -12,12 +12,34 @@
   "source_date": "2010-05-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "From Patients and methods. Cohort of 32 consecutive NF1 patients (>=2 NIH diagnostic criteria) with severe rigid dystrophic scoliosis (>=3/5 dystrophic criteria: vertebral scalloping, rib penciling, severe apical rotation, spindled transverse processes, foraminal enlargement).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100775",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "From Patients and methods. Cohort of 32 consecutive NF1 patients (>=2 NIH diagnostic criteria) with severe rigid dystrophic scoliosis (>=3/5 dystrophic criteria: vertebral scalloping, rib penciling, severe apical rotation, spindled transverse processes, foraminal enlargement). Grounding (Otto, 2026-12-25): MONDO:0018975 (neurofibromatosis type 1), HP:0100775 (Dural ectasia), HP:0002650 (Scoliosis) via nf1_core_cache + SRI Name Resolver / Node Normalizer; NCBITaxon:9606, UBERON:0001130, and OBI:0002985 verified via EBI OLS4 (identifier_lookups.py). RTX-KG2 check (MONDO:0018975|HP:0100775, MONDO:0018975|HP:0002650): 0 edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Dural ectasia",
+    "object_id": "HP:0100775"
+  },
   "source_quote": "MRI showed dural ectasia in six patients; there was no cord compression, intra spinal anomalies or neurofibromas.",
   "bel_notation": null,
   "curation_history": [
@@ -25,11 +47,19 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spine",
-  "assay": "MRI"
+  "tissue_id": "UBERON:0001130",
+  "assay": "MRI",
+  "assay_id": "OBI:0002985"
 }
