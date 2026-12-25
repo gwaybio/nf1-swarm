@@ -8,7 +8,13 @@
   "source_year": 2020,
   "source_date": "2020-09-29",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,11 +26,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +54,5 @@
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "source_quote": "Patients who received additional palliative local therapy had significantly longer median PFS—8.0 vs. 3.6 months (p = 0.044) in patients treated with surgery and 9.1 vs. 3.3 months (p = 0.041) in those receiving radiotherapy.",
-  "notes": "In first-line palliative treatment, surgery was performed in 20 (17.4%) patients and radiotherapy in 15 (13.0%) patients (Section 3.2.1). Retrospective non-randomized cohort; patients feasible for local therapy may differ in disease burden (Sections 3.2.1, 4)."
+  "notes": "In first-line palliative treatment, surgery was performed in 20 (17.4%) patients and radiotherapy in 15 (13.0%) patients (Section 3.2.1). Retrospective non-randomized cohort; patients feasible for local therapy may differ in disease burden (Sections 3.2.1, 4). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — measured PFS outcome for procedural interventions [surgery, radiotherapy] with systemic chemotherapy has no faithful Biolink predicate). Entities (HAS_OBJECT): MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB checked 2026-12-25: no single-entity triple (procedural interventions). Sources: SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py (2026-12-25; edge_constraints.yaml v2.2; claim_contract.yaml v3.0)."
 }
