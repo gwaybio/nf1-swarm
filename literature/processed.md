@@ -1888,3 +1888,4 @@
 | Higa S et al. (2021) Ann Vasc Dis | 34239644 | 5 | 2026-12-25 | pending_6a8c1e4f, pending_0591d488, pending_34311be6, pending_916ea1a3, pending_3cfb8265 |
 | Stradling et al. 1981 (Thorax) | 6797087 | 2 | 2026-12-25 | ed9b2aec, 7d0cf163 |
 | Azhar AF, Bittle JSH, Kwarcinski TJ et al. (2020) | 32675983 | 2 | 2026-12-25 | 2314400d, bb9ef5a9 |
+| Moratti C, Andersson T (2012) Interv Neuroradiol | 22958775 | 2 | 2026-12-25 | 2d6a57de, deb1af48 |
