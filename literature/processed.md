@@ -1813,3 +1813,4 @@
 | Smith MJ, Isidor B, Beetz C et al. (2015) Neurology — germline LZTR1 mutations in schwannomatosis and unilateral vestibular schwannoma (NF2/SMARCB1/LZTR1 cohort; no NF1 patients or biology; out of scope, 0 NF1 claims) | 25480913 | 0 | 2026-12-25 | 0 claims |
 | Bigenzahn et al. (2018) Science | 30442766 | 12 | 2026-12-25 | 1b7309a1, 779a1ecf, 86987863, 6dc63e4a, 7213dd01, 3a2d3de1, c75da45e, 75a6daee, c7ff3c0d, 07cdd8f6, 225d2552, 5e8c0e4d |
 | Anastasaki et al. (2024) | 38607967 | 4 | 2026-12-25 | pending_c4a4bb05, pending_893e2c7d, pending_370dfb27, pending_c17d1ceb |
+| Steklov M, Pandolfi S, Baietti MF et al. (2018) — Science | 30442762 | 18 | 2026-12-25 | c3cbab0c, 9997e3d0, ed1bb4ed, 5bd05f30, b9613d4f, 9b9e2fef, 23168203, 3a698cdf, 91d39973, acccec24, 0c907732, 184e78f5, 2e648991, 4aea7c25, 7e98527f, 1aef0414, b7583774, 341197b7 |
