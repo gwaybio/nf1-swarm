@@ -8,17 +8,60 @@
   "source_date": "2018-09-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:167670",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5683057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31638",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SCH772984",
+    "subject_id": "CHEBI:167670",
+    "predicate": "INHIBITS",
+    "object": "MAPK family signaling cascades (Homo sapiens)",
+    "object_id": "REACT:R-HSA-5683057",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,10 +73,13 @@
   "knowledge_level": "observation",
   "source_quote": "Furthermore, loss of NF1 expression was associated with reduced fulvestrant sensitivity in these cells (Figure 5G). Treatment with the ERK inhibitor SCH772984 suppressed MAPK signaling and reversed the resistance phenotype (Figures 5F and 5H), as did treatment with other ERK inhibitors (Figures S6D and S6E).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MCF7",
+  "cell_line_id": "CVCL_0031",
   "cell_type": "estrogen receptor-positive breast cancer cell",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "construct": "CRISPR/Cas9 RNP NF1 knockout (4 independent gRNA pools: sgNF1-1, sgNF1-2, sgNF1-3, sgNF1-4)",
   "assay": "western blot and CellTiter-Glo cell viability assay",
-  "notes": "Context from STAR Methods (Experimental Validation): 'For the NF1 experiments, MCF7 cells were seeded in 96 well plates and the next day the indicated treatments were added for 4 days.' Other ERK inhibitors listed in STAR Methods (Compounds) include BVD-523 (Selleck, S7854) and VX-11e (Selleck, S7709) (Figures 5F, 5H, S6D, and S6E)."
+  "notes": "Context from STAR Methods (Experimental Validation): 'For the NF1 experiments, MCF7 cells were seeded in 96 well plates and the next day the indicated treatments were added for 4 days.' Other ERK inhibitors listed in STAR Methods (Compounds) include BVD-523 (Selleck, S7854) and VX-11e (Selleck, S7709) (Figures 5F, 5H, S6D, and S6E). Grounding (Otto, 2026-12-25): SRI Name Resolver + Node Normalizer (accessed 2026-12-25; SCH772984 = CHEBI:167670, fulvestrant = CHEBI:31638), nf1_core_cache, Cellosaurus (CVCL_0031 = MCF-7), and EBI OLS4 (NCBITaxon:9606, UBERON:0000310); cell_type_id left unset because tumor identity is grounded to MONDO:0006512. Semantic triple captures SCH772984 INHIBITS MAPK signaling (REACT:R-HSA-5683057); reversal of fulvestrant resistance in NF1-KO MCF7 cells is preserved in claim text and related_nodes. RTX-KG2 check: 0 existing edges for CHEBI:167670|REACT:R-HSA-5683057 and CHEBI:167670|GO:0000165."
 }

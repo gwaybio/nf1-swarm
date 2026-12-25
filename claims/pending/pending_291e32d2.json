@@ -8,17 +8,50 @@
   "source_date": "2018-09-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5683057",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "MAPK family signaling cascades (Homo sapiens)",
+    "object_id": "REACT:R-HSA-5683057",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,10 +63,13 @@
   "knowledge_level": "observation",
   "source_quote": "We established four independent pools of NF1-knockout MCF7 cells using CRISPR/Cas9 editing with four different NF1-targeted guide RNAs and confirmed loss of NF1 expression by western blot (Figure 5E). Loss of NF1 expression in these breast cancer cells was associated with MAPK pathway activation as measured by increased levels of phosphorylated ERK, MEK and RSK (Figures 5E and 5F).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MCF7",
+  "cell_line_id": "CVCL_0031",
   "cell_type": "estrogen receptor-positive breast cancer cell",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "construct": "CRISPR/Cas9 RNP NF1 knockout (4 independent gRNA pools: sgNF1-1, sgNF1-2, sgNF1-3, sgNF1-4)",
   "assay": "western blot",
-  "notes": "Context from STAR Methods (Experimental Validation): 'For the Ribonucleoproteins (RNP) mediated knockout of NF1 ... Knockout efficiency was analyzed by western blot 5 days post nucleofection' using IDT negative control crRNA (NC#1) and four NF1-targeting crRNAs (sgNF1-1 through sgNF1-4) (Figures 5E and 5F)."
+  "notes": "Context from STAR Methods (Experimental Validation): 'For the Ribonucleoproteins (RNP) mediated knockout of NF1 ... Knockout efficiency was analyzed by western blot 5 days post nucleofection' using IDT negative control crRNA (NC#1) and four NF1-targeting crRNAs (sgNF1-1 through sgNF1-4) (Figures 5E and 5F). Grounding (Otto, 2026-12-25): SRI Name Resolver + Node Normalizer (accessed 2026-12-25), nf1_core_cache, Cellosaurus (CVCL_0031 = MCF-7), and EBI OLS4 (NCBITaxon:9606, UBERON:0000310); cell_type_id left unset because tumor identity is grounded to MONDO:0006512 (estrogen-receptor positive breast cancer). Loss of NF1 activating MAPK signaling supports UniProtKB:P21359 INHIBITS REACT:R-HSA-5683057. RTX-KG2 check: 0 existing edges for UniProtKB:P21359|REACT:R-HSA-5683057, UniProtKB:P21359|GO:0000165, NCBIGene:4763|REACT:R-HSA-5683057, and NCBIGene:4763|GO:0000165."
 }

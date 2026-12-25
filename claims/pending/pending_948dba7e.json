@@ -8,17 +8,45 @@
   "source_date": "2018-09-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0700079",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "hormone receptor-positive breast cancer",
+    "object_id": "MONDO:0700079",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +58,9 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Other genes enriched in the HR+ metastatic context included epigenetic regulators (ARID1A, ARID2, and CREBBP) and members of the mitogen-activated protein kinase (MAPK) signaling cascade (ERBB2, NF1, and FGFR4).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "MSK-IMPACT targeted next-generation sequencing",
-  "notes": "Context from Results (Figure 2B) and STAR Methods: 'Our gene-level enrichment analysis revealed that, overall, mutations in 32 genes were significantly more common in metastases compared with primary tumors (q < 0.05, Figure 2B)' (Fisher exact test with Benjamini-Hochberg correction comparing MSK metastatic samples against combined TCGA and MSK primary breast cancers; prospective cohort of 1,918 breast tumors from 1,756 patients, including 1,501 HR+ tumors and 1,000 metastatic specimens)."
+  "notes": "Context from Results (Figure 2B) and STAR Methods: 'Our gene-level enrichment analysis revealed that, overall, mutations in 32 genes were significantly more common in metastases compared with primary tumors (q < 0.05, Figure 2B)' (Fisher exact test with Benjamini-Hochberg correction comparing MSK metastatic samples against combined TCGA and MSK primary breast cancers; prospective cohort of 1,918 breast tumors from 1,756 patients, including 1,501 HR+ tumors and 1,000 metastatic specimens). Grounding (Otto, 2026-12-25): SRI Name Resolver + Node Normalizer (accessed 2026-12-25), nf1_core_cache, and EBI OLS4 (NCBITaxon:9606, UBERON:0000310); HP:0003002 (Breast carcinoma) included as Phenotype node alongside MONDO:0700079 (hormone receptor-positive breast cancer). RTX-KG2 check: 0 existing edges for NCBIGene:4763|MONDO:0700079, NCBIGene:4763|MONDO:0007254, and NCBIGene:4763|HP:0003002."
 }

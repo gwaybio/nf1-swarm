@@ -8,7 +8,23 @@
   "source_date": "2018-09-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003002",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +51,9 @@
   "knowledge_level": "observation",
   "source_quote": "Two other representative cases harbored loss-of-function NF1 mutations post-endocrine therapy. In both cases, neither NF1 mutation was detected in the pre-treatment primary tumor, with each demonstrating biallelic NF1 inactivation in the tumor collected following progression on hormonal therapy (Figure 4A).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "assay": "whole-exome sequencing and MSK-IMPACT targeted next-generation sequencing",
-  "notes": "Context from Results (Figure 4A and 4C, Table S4): detection sensitivity was ~4% of affected cancer cells by WES and ~1.3% by concomitant high-depth MSK-IMPACT sequencing; authors note rarer pre-existing subpopulations cannot be excluded. Across the broader n = 74 matched pre- and post-progression cohort, oncogenic mutations in downstream MAPK effectors (NF1, KRAS, MAP2K1, BRAF) were undetected in treatment-naive primary tumors in 74% of affected patients (Figure 4C)."
+  "notes": "Context from Results (Figure 4A and 4C, Table S4): detection sensitivity was ~4% of affected cancer cells by WES and ~1.3% by concomitant high-depth MSK-IMPACT sequencing; authors note rarer pre-existing subpopulations cannot be excluded. Across the broader n = 74 matched pre- and post-progression cohort, oncogenic mutations in downstream MAPK effectors (NF1, KRAS, MAP2K1, BRAF) were undetected in treatment-naive primary tumors in 74% of affected patients (Figure 4C). Grounding (Otto, 2026-12-25): SRI Name Resolver + Node Normalizer (accessed 2026-12-25), nf1_core_cache, and EBI OLS4 (NCBITaxon:9606, UBERON:0000310). Left semantic_triple: null (claim-only, DESIGN.md A7) because longitudinal clonal emergence of biallelic mutations on therapy progression has no clean Biolink predicate in edge_constraints.yaml; HP:0003002 (Breast carcinoma) included as Phenotype node alongside MONDO:0007254 (breast cancer). RTX-KG2 check: 0 existing edges for NCBIGene:4763|MONDO:0007254."
 }
