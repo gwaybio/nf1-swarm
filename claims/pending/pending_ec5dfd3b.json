@@ -14,9 +14,31 @@
   "source_date": "2023-06-01",
   "source_quote": "Among the 41 patients, 26 (63.41%) were diagnosed with at least one underlying disease, and the most common underlying disease is NF1 (n = 12, 29.27%), including one patient (2.43%) with a history of radiation exposure (Table 1).",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Malignant peripheral nerve sheath tumor",
+    "object_id": "HP:0100697"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,10 +47,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "notes": "Single-center retrospective cohort at Taipei Veterans General Hospital, Taiwan (Jan 2005-Jan 2021; 54 diagnosed, 41 eligible after exclusions; 29 sporadic [70.73%], 12 NF1 [29.27%]; Section 3 Results and Table 1). Note: paper contains a minor typo in Section 3 ('range, 15--0' vs Table 1 'range 15-90')."
+  "organism_id": "NCBITaxon:9606",
+  "notes": "Single-center retrospective cohort at Taipei Veterans General Hospital, Taiwan (Jan 2005-Jan 2021; 54 diagnosed, 41 eligible after exclusions; 29 sporadic [70.73%], 12 NF1 [29.27%]; Section 3 Results and Table 1). Note: paper contains a minor typo in Section 3 ('range, 15--0' vs Table 1 'range 15-90'). | Grounded by Otto on 2026-12-25: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100697 (Malignant peripheral nerve sheath tumor); related Disease MONDO:0017827 (malignant peripheral nerve sheath tumor); organism_id=NCBITaxon:9606. Sources: SRI Name Resolver + SRI Node Normalizer (checked 2026-12-25 via batch_ground_lookup.py; note MONDO:0018177 in local cache is glioblastoma, verified MONDO:0017827 via Node Normalizer), HPO (HP:0100697), NCBI Taxonomy; RTX-KG2 checked 2026-12-25 (0 matches for MONDO:0018975|HP:0100697 and MONDO:0018975|MONDO:0017827)."
 }
