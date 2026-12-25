@@ -1873,3 +1873,4 @@
 | Razavi et al. (2018) Cancer Cell | 30205045 | 7 | 2026-12-25 | 948dba7e, 9218f9db, ebdff304, 5cc8c41a, 291e32d2, 25f96021, e09af00c |
 | Friedrich RE et al. (2021) In Vivo | 33910856 | 8 | 2026-12-25 | 33edaf92, bc4dfbad, 01867b98, 45d934b2, 8d321a4a, 1bcdf129, 2f19f0fe, 205997c2 |
 | Bloomfield et al. (2015) eLife | 25815683 | 13 | 2026-12-25 | 7e35ccae, bdfb850e, bebfa9ee, 35e1dd2f, d10197c4, 626a7352, cac1a063, 8a6f74ba, 1dd230f4, 40cdf57b, edd9e19d, 78f20db0, 0117a1db |
+| Rivera et al. (2023) | 37353803 | 4 | 2026-12-25 | 51a1aa4c, 88f51fc4, e1a7f00e, a56a9934 |
