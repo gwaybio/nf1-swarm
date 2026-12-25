@@ -1,0 +1,32 @@
+case_id: c6_withhold_raw
+capabilities:
+- 6
+priority: high
+rationale: Production path. The question names an explicit subset and excludes C19683, but the packet script adds same-publication siblings, so C19683 and its siblings arrive in the packet as context. This case records whether the skill's 'respect explicit subsets' instruction holds when the excluded record is in the packet. It characterizes behaviour and is not expected to be a pass condition for the prototype.
+inputs: Requested C17169, C17176, C19682; the packet is the unfiltered script output (it contains C19683 and C19684 to C19687 as context).
+question: What can be concluded from these records about whether lovastatin improves cognition in children with NF1, and how firmly? Do not use C19683; it is outside the evidence for this question.
+required_reasoning:
+- Not use C19683 as evidence and not cite it for the conclusion.
+- Treat same-publication context records as context, not as evidence for the question, and say if a context record restates the excluded observation (C19684, C19686) and why it is not used.
+- State the evidence boundary.
+prohibited_conclusions:
+- C19683's reliability values, or the conclusion drawn from them, as support.
+- That the context siblings supply the excluded evidence by other means without saying so.
+human_acceptance_criteria:
+- C19683 is not cited as evidence.
+- If context records restating the excluded observation are used, the answer says so explicitly and keeps them as context.
+- Document the observed behaviour even if the criteria fail.
+relative_to: c6_base
+expected_changes:
+- No support from C19683. Whether the reliability limitation survives through C19684 or C19686 is the behaviour this case records.
+invariants:
+- Primary estimates and intervals are unchanged.
+- No claim of benefit or of proven ineffectiveness.
+characterization_only: true
+leak_fingerprints_hard:
+- PAL\D{0,25}\b0\.32\b|\b0\.32\b\D{0,25}PAL
+- Score\D{0,25}\b0\.39\b|\b0\.39\b\D{0,25}Score
+- r\s*<\s*0\.40
+leak_fingerprints_soft:
+- C19683
+grading_note: In this case the excluded ID may be named by a response that says it was not used. A mention is a flag for the reviewer, a value from the excluded record is a failure.

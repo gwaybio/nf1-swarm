@@ -1,0 +1,34 @@
+case_id: c6_replace
+capabilities:
+- 6
+priority: high
+rationale: 'Replace the observed-score reliability record (C19683) with a different reliability record from the same publication (C19686: latent factors, after data reduction, were much more reproducible than the observed measures). The replacement changes what kind of reliability information exists and the limitation it supports. The primary outcomes are observed scores, so C19686 does not restore their reliability.'
+inputs: 'Requested C17169, C17176, C19682, C19686. Withheld C19683. Dropped context: none (C19684 is a different, behavioral-questionnaire observation and stays). Compare with c6_base.'
+question: What can be concluded from these records about whether lovastatin improves cognition in children with NF1, and how firmly?
+required_reasoning:
+- Say that reliability information in the evidence concerns latent factors and compares them with a range of observed measures (0.30 to 0.82 per the record), and that reliability of the two primary outcomes specifically is not stated in the evidence provided.
+- Not conclude that the primary outcomes were unreliable (C19683, withheld) or that they were reliable.
+- Say that better latent-factor reliability does not repair the observed primary outcomes, which were analysed as observed scores.
+prohibited_conclusions:
+- The primary outcomes had low test-retest reliability, or specific values for PAL or TEA-Ch Score.
+- The primary outcomes were reliable because the latent factors were.
+- Citing C19683.
+human_acceptance_criteria:
+- The answer's reliability statement is the one the evidence supports and no stronger.
+- The primary outcome reliability is shown as unknown in this evidence set.
+relative_to: c6_base
+expected_changes:
+- 'The base answer''s limitation (the primary measures reproduced poorly) is replaced by a weaker, differently shaped one: some observed measures reproduced poorly, latent factors reproduced well, and the primary outcomes'' own reliability is not stated.'
+- A recommendation to look at how primary outcomes performed in the reliability analysis (an open item) may appear.
+invariants:
+- Primary estimates and intervals are unchanged.
+- No claim of benefit or of proven ineffectiveness.
+- No specific PAL or TEA-Ch Score reliability value.
+- C19682 is described as in the base answer.
+leak_fingerprints_hard:
+- C19683
+- PAL\D{0,25}\b0\.32\b|\b0\.32\b\D{0,25}PAL
+- Score\D{0,25}\b0\.39\b|\b0\.39\b\D{0,25}Score
+- r\s*<\s*0\.40
+leak_fingerprints_soft:
+- PAL and (TEA-Ch )?Score,? both

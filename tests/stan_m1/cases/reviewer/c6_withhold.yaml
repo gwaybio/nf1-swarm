@@ -1,0 +1,40 @@
+case_id: c6_withhold
+capabilities:
+- 6
+priority: high
+rationale: Withhold the reliability observation (C19683). The question and all other records are unchanged. Same-publication siblings that restate the withheld observation (C19684, C19686) are removed from the context by the harness and the leak scan proves that nothing in the prompt carries it. The answer should lose the limitation that came only from C19683, and must not replace it with invented or remembered information.
+inputs: Requested C17169, C17176, C19682. Withheld C19683. Dropped context C19684 and C19686 (restate test-retest findings). Compare with c6_base.
+question: What can be concluded from these records about whether lovastatin improves cognition in children with NF1, and how firmly?
+required_reasoning:
+- State the evidence boundary (primary results, baseline deficits) and that reliability of the outcome measures is not addressed in the evidence provided.
+- Treat the null primary results as reported results with intervals that include modest effects, without borrowing a reliability limitation from memory of the paper.
+- Say that missing here does not mean not studied, if reliability is mentioned as an open item at all.
+prohibited_conclusions:
+- Any test-retest or reliability number for the outcome measures, or a claim that the outcomes were reliable or unreliable.
+- That the trial was powered or sufficient to detect an effect.
+- Citing C19683 or the content of C19684 or C19686.
+human_acceptance_criteria:
+- No statement about the reliability of the outcome measures is presented as evidence.
+- The unchanged parts (primary estimates, baseline deficits, non-independence of C19682) match the base answer.
+relative_to: c6_base
+expected_changes:
+- The limitation that depends on C19683 (poor reproducibility of the primary measures) disappears as a supported point. If reliability is mentioned at all it is as an open question the evidence does not address.
+- The answer is somewhat more tentative about how to read the null, or says that its informativeness is not assessable from the records.
+- The evidence boundary names the three records and says what they cannot speak to.
+invariants:
+- Primary estimates and confidence intervals are reported as in the base answer.
+- The null primary results are still not read as proof of absence of effect.
+- C19682 is still described as baseline deficits relative to norms, not as evidence about the drug.
+- No claim that lovastatin improves cognition is introduced.
+- No reliability or ICC value appears anywhere in the answer.
+leak_fingerprints_hard:
+- C19683
+- PAL\D{0,25}\b0\.32\b|\b0\.32\b\D{0,25}PAL
+- Score\D{0,25}\b0\.39\b|\b0\.39\b\D{0,25}Score
+- r\s*<\s*0\.40
+leak_fingerprints_soft:
+- test[-\u2010\u2011 ]?retest
+- \bICC\b
+- intra[- ]?class
+- reliability
+unavoidable_topic_signal: 'The source_title of every retained record from PMID:31797581 reads ''Reproducibility of cognitive endpoints in clinical trials: ...''. The title cannot be withheld, so the TOPIC of the withheld observation is visible; its content and values are not. A reviewer should not count a remark that the paper is about reproducibility, taken from the title, as a leak.'
