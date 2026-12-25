@@ -8,7 +8,33 @@
   "source_date": "2015-01-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001362",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002911",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000238",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100775",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +45,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +74,5 @@
   "source_quote": "Computerized tomography head showed midline parieto-occipital as well as bilateral lateral skull defect in the region of the lambdoid suture without evidence of dural ectasia or brain bulge [Figure 2]. He did not have other associated bone defects. It also showed diffuse brain stem glioma with hydrocephalus so initially right frontal external ventricular drain was placed, and patient improved in sensorium.",
   "tissue": "skull (lambdoid suture region); brain stem",
   "assay": "head computed tomography (CT) and brain magnetic resonance imaging (MRI)",
-  "notes": "Case 2 (13-year-old boy with NF1, multiple cafe-au-lait spots, axillary freckling, consanguineous parentage, and history of operated congenital cleft lip and palate). Following external ventricular drain improvement, a medium-pressure ventriculo-peritoneal shunt was placed and MRI brain confirmed diffuse pontine glioma (Figure 2 legend: 'magnetic resonance T2-weight image (right lower image) showing diffuse pontine glioma'), followed by referral for adjuvant chemoradiation."
+  "notes": "Case 2 (13-year-old boy with NF1, multiple cafe-au-lait spots, axillary freckling, consanguineous parentage, and history of operated congenital cleft lip and palate). Following external ventricular drain improvement, a medium-pressure ventriculo-peritoneal shunt was placed and MRI brain confirmed diffuse pontine glioma (Figure 2 legend: 'magnetic resonance T2-weight image (right lower image) showing diffuse pontine glioma'), followed by referral for adjuvant chemoradiation. Grounding (Otto, 2026-12-25): Claim-only (semantic_triple: null) because this is a multi-entity case co-occurrence observation (calvarial skull defects, diffuse brain stem glioma, and hydrocephalus in one NF1 patient) with no single Biolink predicate capturing co-occurrence. SRI Name Resolver + Node Normalizer (MONDO:0018975 neurofibromatosis type 1; HP:0001362 Calvarial skull defect; MONDO:0002911 brain stem glioma [chosen over MONDO:0006033 DIPG to avoid over-specifying intrinsic/molecular subtype]; HP:0000238 Hydrocephalus [SRI normalizes to MONDO:0001150]; HP:0100775 Dural ectasia [absent in case]; NCBITaxon:9606). tissue_id left null (multi-tissue: skull lambdoid suture region + brain stem). RTX-KG2 edge check (MONDO:0018975|HP:0001362, MONDO:0018975|HP:0000238, MONDO:0018975|MONDO:0001150): 0 existing edges. No OBI ID mapped for head CT/brain MRI; assay text preserved."
 }

@@ -8,7 +8,28 @@
   "source_date": "2015-01-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000520",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000315",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6001124",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,16 +40,21 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001697",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +69,5 @@
   "source_quote": "The patient discussed in case 1 had proptosis due to isolated orbital roof defect without sphenoid wing defect.",
   "tissue": "orbit",
   "assay": "head computed tomography (CT)",
-  "notes": "Case 1 (16-year-old boy with NF1, multiple cafe-au-lait spots, and 3-year history of right upper eyelid drooping and right eyeball prominence). Head CT details anchored in Case 1: 'The roof of the right orbit was absent. There was the herniation of meninges and brain into the right orbit through orbital roof bone defect with increased right orbital transverse diameter [Figure 1].' Visual acuity and visual fields were within normal limits."
+  "notes": "Case 1 (16-year-old boy with NF1, multiple cafe-au-lait spots, and 3-year history of right upper eyelid drooping and right eyeball prominence). Head CT details anchored in Case 1: 'The roof of the right orbit was absent. There was the herniation of meninges and brain into the right orbit through orbital roof bone defect with increased right orbital transverse diameter [Figure 1].' Visual acuity and visual fields were within normal limits. Grounding (Otto, 2026-12-25): Claim-only (semantic_triple: null) because no Biolink predicate in edge_constraints.yaml models a phenotype-to-phenotype causal case observation (proptosis caused by isolated orbital roof defect without sphenoid wing defect). SRI Name Resolver + Node Normalizer (MONDO:0018975 neurofibromatosis type 1; HP:0000520 Proptosis [SRI normalizes to MONDO:0004770 exophthalmos]; HP:0000315 Abnormality of the orbital region [closest HPO term for orbital roof defect]; HP:6001124 Sphenoid wing dysplasia [absent in case]; UBERON:0001697 orbit of skull; NCBITaxon:9606). RTX-KG2 edge check (MONDO:0018975|HP:0000520, MONDO:0018975|MONDO:0004770): 0 existing edges. No OBI ID mapped for head CT; assay text preserved."
 }
