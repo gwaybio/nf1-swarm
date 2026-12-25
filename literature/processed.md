@@ -1954,3 +1954,4 @@
 | Topsakal et al. (2001) Neurol Med Chir (Tokyo) | 11758709 | 3 | 2026-12-25 | acec88b7, 6eaa5a1f, db96177b |
 | Gareton et al. (2020) Acta Neuropathol | 31677015 | 2 | 2026-12-25 | d149f5fd, 61542bf5 |
 | Reinhardt A, Stichel D, Schrimpf D et al. (2019) Acta Neuropathol Commun — methylation classification of 86 cerebellar glioblastomas (no NF1 mention or prose analysis in main text; somatic NF1 status appears only as an unanalyzed column in Additional file 3a without NF1 syndrome clinical diagnoses; out of scope, 0 NF1 claims) | 31661039 | 0 | 2026-12-25 | 0 claims |
+| Salman et al. (2018) | 30410778 | 9 | 2026-12-25 | 9494856f, 83bb743b, 7c877b99, b55226f6, ce90d280, 8751fa3d, c5eaa708, 62227de7, 624f7724 |
