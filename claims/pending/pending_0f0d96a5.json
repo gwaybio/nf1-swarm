@@ -7,7 +7,18 @@
   "source_year": 2020,
   "source_date": "2020-03-11",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0019",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,12 +46,20 @@
   "knowledge_level": "observation",
   "source_quote": "RT‐PCR amplification of transcripts from the minigenes showed in both cell lines consistently that c.1722‐11T>G clearly leads to exon 16 (12a) or exons 16 (12a) and 15 (11) skipping, while these exons are retained in the vast majority of the transcripts from the wildtype minigene construct (Figure 2c).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "SH-SY5Y",
+  "cell_line_id": "CVCL_0019",
   "construct": "RTB hybrid-minigene containing NF1 exons 15 (11) and 16 (12a) with intron 15 c.1722-11T>G (C2) vs wildtype (C1)",
   "assay": "minigene transient transfection and RT-PCR",
   "variant": {
     "text": "c.1722-11T>G",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31223433T>G",
+    "mane_c_hgvs": "NM_001042492.3:c.1722-11T>G",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
-  "notes": "Results, Figure 2c. Split from HEK293 context per A5. Note: Materials and Methods once prints 'c.1722-11A>G' as a typographical error; Abstract, Results, Table 1, and Figures consistently report c.1722-11T>G (NM_000267.3)."
+  "notes": "Results, Figure 2c. Split from HEK293 context per A5. Note: Materials and Methods once prints 'c.1722-11A>G' as a typographical error; Abstract, Results, Table 1, and Figures consistently report c.1722-11T>G (NM_000267.3). Grounding (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7, molecular exon-skipping outcome has no fitting Biolink predicate); NF1 (NCBIGene:4763) verified via SRI Node Normalizer (nf1_core_cache); organism NCBITaxon:9606 (NCBI Taxonomy), cell_line CVCL_0019 (Cellosaurus), evidence_type ECO:0000178 verified via identifier_lookups.py; variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f."
 }
