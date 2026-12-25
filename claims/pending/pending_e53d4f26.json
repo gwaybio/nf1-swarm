@@ -13,12 +13,30 @@
   "source_date": "2014-12-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case Report section (n=1, 50-year-old female meeting NIH Consensus Development Conference clinical diagnostic criteria for NF1; no genetic testing reported). The patient also had isolated nodules on the upper lip, lower lip, and dorsum of the tongue, and reported that the alveolar ridge nodules appeared after tooth extraction for caries/periodontitis and caused mastication discomfort. Full text obtained from PMC4316354.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case Report section (n=1, 50-year-old female meeting NIH Consensus Development Conference clinical diagnostic criteria for NF1; no genetic testing reported). The patient also had isolated nodules on the upper lip, lower lip, and dorsum of the tongue, and reported that the alveolar ridge nodules appeared after tooth extraction for caries/periodontitis and caused mastication discomfort. Full text obtained from PMC4316354. Grounding (2026-12-25, SRI Name Resolver / Node Normalizer & nf1_core_cache, EBI OLS4 via identifier_lookups.py): MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma; normalizes to MONDO:0016755 in SRI Node Normalizer, retained as HP:0001067 Phenotype for HAS_PHENOTYPE range; no specific HPO term for intraoral/alveolar ridge/palate neurofibroma), NCBITaxon:9606 (Homo sapiens); tissue_id left null (multi-site). RTX-KG2 check: 0 matching edges for MONDO:0018975|HP:0001067 and MONDO:0018975|MONDO:0016755.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067",
+    "result_polarity": "positive"
+  },
   "source_quote": "There were multiple bilaterally distributed nodules on edentulous alveolar ridges of maxilla and mandible which were non-ulcerated, non painful with normal color and firm on palpation [Table/Fig-3a]. The nodules were also present on the palate [Table/Fig-3b].",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +44,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
