@@ -9,7 +9,23 @@
   "source_year": 2017,
   "source_date": "2017-10-11",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P61073",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P24385",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,10 +37,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "sporadic malignant peripheral nerve sheath tumor tissue",
   "pending_id": "822d272c",
   "claim_text": "In sporadic MPNST tumor tissues (n = 58), immunohistochemical CXCR4 protein expression is positively correlated with Cyclin D1 protein expression (Pearson r = 0.309, P = 0.018).",
@@ -32,5 +54,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Correlation analysis revealed positive correlations between CXCR4 expression and that of CXCL12 (r = 0.334, P = 0.010) and Cyclin D1 (r = 0.309, P = 0.018).",
   "assay": "immunohistochemical staining of tissue microarrays and Pearson correlation analysis",
-  "notes": "Single-center retrospective cohort of 58 Chinese patients with sporadic MPNST (diagnosed 1991-01-06 to 2011-12-01; NF1-associated and radiotherapy-induced MPNSTs excluded; follow-up ended 2015-04-14; Tianjin Medical University Cancer Institute and Hospital). TMA IHC scored blindly by two pathologists (final IHC score 0-7; high = 4-7, low = 0-3). PubMed XML erratum check 2026-12-25: 0 CommentsCorrections. Statistical analysis (Methods): Pearson correlation coefficient; P < 0.05 significant. Source: Results."
+  "notes": "Single-center retrospective cohort of 58 Chinese patients with sporadic MPNST (diagnosed 1991-01-06 to 2011-12-01; NF1-associated and radiotherapy-induced MPNSTs excluded; follow-up ended 2015-04-14; Tianjin Medical University Cancer Institute and Hospital). TMA IHC scored blindly by two pathologists (final IHC score 0-7; high = 4-7, low = 0-3). PubMed XML erratum check 2026-12-25: 0 CommentsCorrections. Statistical analysis (Methods): Pearson correlation coefficient; P < 0.05 significant. Source: Results. Grounding (Otto, 2026-12-25): SRI Name Resolver + Node Normalizer (checked 2026-12-25) -> UniProtKB:P61073 (CXCR4; normalizes to NCBIGene:7852), UniProtKB:P24385 (Cyclin D1/CCND1; normalizes to NCBIGene:595), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity in MONDO); assay_id left null. Claim-only (semantic_triple: null): statistical co-expression correlation between proteins has no correlation predicate in edge_constraints.yaml v2.2 (not causal ACTIVATES/INHIBITS). RTX-KG2 check (2026-12-25): 0 existing edges for NCBIGene:7852|NCBIGene:595 or with MONDO:0017827."
 }
