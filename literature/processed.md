@@ -1950,3 +1950,4 @@
 | Awada et al. (2020) — Case Rep Oncol | 33082744 | 10 | 2026-12-25 | f6a0ca6f, 78dbbc29, 469e0eb7, 7f9624d4, 561677dc, 6394c45a, d4a5e768, 02b5e86e, b0afd830, c9de319b |
 | Chew DCY, Zhao DBH, Sittampalam K et al. (2020) — J Radiol Case Rep | 33717399 | 6 | 2026-12-25 | ef5cb015, b9ad79a1, 8d1f7123, 5f89271b, 720cf544, c750d4b1 |
 | Long et al. (2023) | 37591193 | 2 | 2026-12-25 | 331e00ed, a3e9d711 |
+| Tatebe S et al. (2005) — Circ J | 15791051 | 3 | 2026-12-25 | a6eb86c2, 46b347fa, 5a3f05e6 |
