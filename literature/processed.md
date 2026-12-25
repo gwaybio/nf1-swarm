@@ -2083,3 +2083,4 @@
 | Wang Z, Liu Z, Liu B et al. (2015) Oncol Rep | 25955218 | 13 | 2026-12-25 | 2a9778db, 9ef0261b, 96f9a2a3, 84c6dc7c, a09f0682, 3f9a594c, f8358256, b46d11bf, 4f1c5b29, b424d699, c59adcc9, 0b36e8d9, 57f462ff |
 | Erbay et al. (2004) AJNR Am J Neuroradiol — Rapid development of optic glioma in hybrid phakomatosis (NF1 and TS) | 14729526 | 2 | 2026-12-25 | pending_3572c238, pending_aa9e73b4 |
 | Varma et al. (1982) Postgrad Med J | 6808471 | 1 | 2026-12-25 | pending_530accf5 |
+| Zhang et al. (2017) Chin J Cancer | 29020982 | 9 | 2026-12-25 | dc198171, 932c37ea, 822d272c, 80c1180c, 06e4ec65, c4ce77e2, 1eed1036, f3b90b7e, b63dcb1a |
