@@ -10,7 +10,13 @@
   "source_year": 2021,
   "source_date": "2021-08-25",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +27,24 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "leukocyte",
+  "cell_type_id": "CL:0000738",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "pending_id": "3326ca02",
   "claim_text": "For predicting cDNA-confirmed NF1 splicing variants across 285 unique variants, SpliceAI achieved a significantly larger ROC area under the curve than combined MaxEntScan/Splice Site Finder-like (0.975 vs 0.841; difference 0.134, p < 0.0001).",
   "source_quote": "The AUC of MES/SSF was 0.841 (p < 0.0001, area = 0.5); however, SpliceAI showed a significantly larger AUC (difference 0.134, p < 0.0001).",
   "knowledge_level": "statistical_association",
   "assay": "Pairwise ROC curve comparison of SpliceAI vs MaxEntScan/Splice Site Finder-like against cDNA/gDNA sequencing",
-  "notes": "Context: Results 2.2-2.3 and Methods 4.4 (SpliceAI AUC 0.975, p < 0.0001; pairwise ROC comparison using Δ Scores for SpliceAI and reduction ratio for MES/SSF across 285 unique NF1 variants)."
+  "notes": "Context: Results 2.2-2.3 and Methods 4.4 (SpliceAI AUC 0.975, p < 0.0001; pairwise ROC comparison using Δ Scores for SpliceAI and reduction ratio for MES/SSF across 285 unique NF1 variants). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null; comparative ROC AUC benchmark of SpliceAI vs MaxEntScan/Splice Site Finder-like, no Biolink predicate fits per DESIGN.md A7). Entities: NCBIGene:4763 (NF1, HGNC:7765). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000738 (leukocyte), tissue_id=UBERON:0000178 (blood; closest UBERON term for peripheral blood), assay_id left null (composite ROC comparison + cDNA/gDNA sequencing), evidence_type=ECO:0000180 verified. RTX-KG2c check: N/A (claim-only). Sources (accessed 2026-12-25): batch_ground_lookup.py (nf1_core_cache + SRI Node Normalizer + RTX-KG2c), scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 CL/UBERON/ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
