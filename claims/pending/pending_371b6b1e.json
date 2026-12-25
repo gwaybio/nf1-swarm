@@ -8,21 +8,49 @@
   "source_date": "2021-01-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:746963",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q07889",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "BI-3406",
+    "subject_id": "CHEBI:746963",
+    "predicate": "INHIBITS",
+    "object": "SOS1",
+    "object_id": "UniProtKB:Q07889",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type_id": null,
   "tissue_id": null,
@@ -43,5 +71,5 @@
   "genotype": null,
   "construct": "GST-SOS1 (564-1049); recombinant KRAS isoform 4B (UniProt P01116-2) G12D (1-169) and G12C (1-169, C51S/C80L/C118S)",
   "assay": "AlphaScreen protein-protein interaction assay",
-  "notes": "Results ('Discovery of BI-3406, a potent and selective SOS1::KRAS interaction inhibitor', Fig. 1b) and Methods ('Protein-protein interaction assays (AlphaScreen assay technology)'): 10 nM biotinylated KRAS and 10 nM GST-SOS1 in PBS with 0.1% BSA, 0.05% Tween-20, and 10 uM GDP. Exact IC50 values are shown in Fig. 1b (not tabulated in PMC text). Co-crystal structure deposited as PDB 6SCM."
+  "notes": "Results ('Discovery of BI-3406, a potent and selective SOS1::KRAS interaction inhibitor', Fig. 1b) and Methods ('Protein-protein interaction assays (AlphaScreen assay technology)'): 10 nM biotinylated KRAS and 10 nM GST-SOS1 in PBS with 0.1% BSA, 0.05% Tween-20, and 10 uM GDP. Exact IC50 values are shown in Fig. 1b (not tabulated in PMC text). Co-crystal structure deposited as PDB 6SCM. Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer; edge_constraints.yaml v2.2): BI-3406 (CHEBI:746963) INHIBITS SOS1 (UniProtKB:Q07889), result_polarity=positive; KRAS isoform 4B (UniProtKB:P01116-2 -> canonical UniProtKB:P01116); Homo sapiens (NCBITaxon:9606). RTX-KG2 (local): 0 existing edges for CHEBI:746963 with UniProtKB:Q07889 / NCBIGene:6654."
 }

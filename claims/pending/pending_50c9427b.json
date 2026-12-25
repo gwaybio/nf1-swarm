@@ -8,7 +8,28 @@
   "source_date": "2021-01-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:746963",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q07889",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +40,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type_id": null,
   "tissue_id": null,
@@ -33,7 +59,7 @@
   "claim_text": "In a panel of 40 human solid cancer cell lines, 7 of 14 cell lines carrying NF1 aberrations were sensitive to monotherapy with the SOS1 inhibitor BI-3406 irrespective of KRAS mutation status, including several lines without other identified RTK/KRAS/MAPK pathway driver mutations.",
   "claim_type": "drug_response",
   "evidence_strength": 2,
-  "evidence_type": "ECO:0000178",
+  "evidence_type": "ECO:0000181",
   "knowledge_level": "observation",
   "source_quote": "Interestingly 7 out of 14 cell lines carrying NF1 aberrations were sensitive to BI-3406 treatment, irrespective of their KRAS status. No other driver mutations in components of the RTK/KRAS/MAPK pathway could be identified in several of these sensitive cell lines, suggesting NF1 aberrations are a key determinant for sensitivity to BI-3406 in these lines (Supplementary Table S4).",
   "organism": "human",
@@ -43,5 +69,5 @@
   "genotype": null,
   "construct": null,
   "assay": "cell line sensitivity profiling",
-  "notes": "Results ('Association of KRAS mutation status with sensitivity to SOS1 inhibition', Fig. 2f, Supplementary Tables S4 and S5). Supplementary Tables S4 and S5 containing individual cell line names, specific NF1 aberrations, and IC50 values are not included in the PMC full text. Methods ('Cell culture') describes 3D soft agar proliferation assays (5-14 days, AlamarBlue or CellTiter-Glo readout, IC50 defined as curve inflection point)."
+  "notes": "Results ('Association of KRAS mutation status with sensitivity to SOS1 inhibition', Fig. 2f, Supplementary Tables S4 and S5). Supplementary Tables S4 and S5 containing individual cell line names, specific NF1 aberrations, and IC50 values are not included in the PMC full text. Methods ('Cell culture') describes 3D soft agar proliferation assays (5-14 days, AlamarBlue or CellTiter-Glo readout, IC50 defined as curve inflection point). Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer; edge_constraints.yaml v2.2): BI-3406 (CHEBI:746963), NF1 (NCBIGene:4763), KRAS (NCBIGene:3845), SOS1 (UniProtKB:Q07889), Homo sapiens (NCBITaxon:9606). Claim-only (semantic_triple: null): biomarker-stratified drug sensitivity frequency (7/14 NF1-aberrant lines) across a heterogeneous 40-line solid cancer panel has no clean Biolink triple without overclaiming. RTX-KG2 (local): 0 existing edges for CHEBI:746963 with NCBIGene:4763 or UniProtKB:Q07889. Fixed evidence_type from ECO:0000178 (in vivo) to ECO:0000181 (in vitro assay evidence) for 3D soft agar cell line proliferation assay."
 }
