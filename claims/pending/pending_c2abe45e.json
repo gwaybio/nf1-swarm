@@ -15,15 +15,37 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "name": "Ras protein signal transduction",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_F182",
+      "name": "PGP1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "PGP1",
+  "cell_line_id": "CVCL_F182",
   "cell_type": "induced pluripotent stem cell",
+  "cell_type_id": "CL:0002248",
   "construct": "CRISPR/Cas9 knock-in NF1 exon 13 c.1466A>G (p.Y489C) homozygous/nullizygous PGP1 iPSC clone",
   "assay": "RAS-G-LISA assay",
   "variant": {
@@ -35,7 +57,12 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Section 3 (Results), Figure 2C; all assays repeated a minimum of three times with Student t-test in Excel (Section 2.5)."
+  "notes": "Section 3 (Results), Figure 2C; all assays repeated a minimum of three times with Student t-test in Excel (Section 2.5). Grounded 2026-12-25 (Otto): SRI Name Resolver/Node Normalizer (NCBIGene:4763, GO:0007265), Cellosaurus (CVCL_F182), NCBITaxon (NCBITaxon:9606), CL (CL:0002248); no exact OBI term for RAS-G-LISA assay. RTX-KG2 check (NCBIGene:4763|GO:0007265, UniProtKB:P21359|GO:0007265): 0 direct edges. Claim-only (semantic_triple: null): mutant-specific cellular comparison of pan-GTP-Ras levels; Mutation is not in ACTIVATES domain (edge_constraints.yaml v2.2). Variant normalization skipped by variant_normalizer.py because reference_sequence is 'not stated'."
 }
