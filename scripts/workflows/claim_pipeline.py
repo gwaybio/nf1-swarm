@@ -27,6 +27,7 @@ Invoke from Antigravity via `run_workflow`:
         },
     )
 """
+import asyncio
 import importlib.util
 import json
 import re
@@ -254,7 +255,7 @@ async def process_one_paper(item: dict) -> dict:
     try:
         # ── Stage 1: Dirk ──────────────────────────────────────────────────────
         if not local_pdf:
-            prefetched_path = prefetch_paper_text(pmid)
+            prefetched_path = await asyncio.to_thread(prefetch_paper_text, pmid)
         dirk_wt = f"/home/gway/repos/nf1-swarm-dirk-i{issue_num}"
         dirk_branch = f"dirk/paper-{pmid}-i{issue_num}"
         if local_pdf:
@@ -299,7 +300,7 @@ Do NOT run `gh issue comment` (the workflow posts `[Dirk] STATUS:` automatically
         )
         result["stages"]["dirk"] = dirk_out
         result["cited_primary_pmids"] = dirk_out.get("cited_primary_pmids", [])
-        post_issue_comment(issue_num, "Dirk", dirk_out.get("summary", ""))
+        await asyncio.to_thread(post_issue_comment, issue_num, "Dirk", dirk_out.get("summary", ""))
 
         # Unsettled until a stage proves otherwise, so every early exit reports the IDs to retry.
         primary_ids = dirk_out.get("primary_pending_ids", [])
@@ -343,7 +344,7 @@ Do NOT run `gh issue comment` (the workflow posts `[Otto] STATUS:` automatically
             model=OTTO_MODEL,
         )
         result["stages"]["otto"] = otto_out
-        post_issue_comment(issue_num, "Otto", otto_out.get("summary", ""))
+        await asyncio.to_thread(post_issue_comment, issue_num, "Otto", otto_out.get("summary", ""))
         if otto_out["status"] != "ok":
             result["final_status"] = f"otto_{otto_out['status']}"
             return result
@@ -379,7 +380,7 @@ Partition EVERY claim ID above cleanly into `supported_ids`, `contradicted_ids`,
             status = "contradicted" if contradicted_ids else "blocked" if blocked_ids else "supported"
             if archie_out["status"] != status:
                 raise ValueError("Archie status conflicts with partition")
-            post_issue_comment(issue_num, "Archie", archie_out.get("summary", ""))
+            await asyncio.to_thread(post_issue_comment, issue_num, "Archie", archie_out.get("summary", ""))
 
             supported_set = set(supported_ids)
             archie_held_ids = [cid for cid in primary_ids if cid not in supported_set]
@@ -437,7 +438,7 @@ Do NOT run `gh issue comment` (the workflow posts `[Rey] STATUS:` automatically 
             result["unverified_rey_response"] = rey_out
             raise ValueError(f"Rey response failed review gate: {problem}")
         result["stages"]["rey"] = rey_out
-        post_issue_comment(issue_num, "Rey", rey_out.get("summary", ""))
+        await asyncio.to_thread(post_issue_comment, issue_num, "Rey", rey_out.get("summary", ""))
         if rey_out["status"] == "ok":
             result["final_status"] = "partial_rey_with_archie_held" if archie_held_ids else "completed_through_rey"
         else:
@@ -474,7 +475,7 @@ def refill_queue() -> None:
     remaining = MAX_PAPERS - dispatched_count
     if remaining <= 0:
         return
-    fetch_batch = min(remaining, max(CONCURRENCY * 2, 20))
+    fetch_batch = min(remaining, max(CONCURRENCY * 4, 60))
     list_args = ["list-ready", "--limit", str(len(attempted_issues) + fetch_batch)]
     if not OA_ONLY:
         list_args.append("--include-non-oa")
@@ -551,14 +552,41 @@ else:
     worker_count = min(CONCURRENCY, MAX_PAPERS)
     phase(f"Worker Pool ({worker_count} slots, up to {MAX_PAPERS} papers)")
 
+    _queue_lock = asyncio.Lock()
+    _auto_queue_lock = asyncio.Lock()
+    _auto_queue_tasks: list[asyncio.Task] = []
+
+    async def _run_auto_queue_bg(r: dict) -> None:
+        async with _auto_queue_lock:
+            await asyncio.to_thread(maybe_auto_queue, r)
+
+    async def pop_next_candidate_async() -> tuple[dict | None, int]:
+        """Thread-safe async pop: refills queue off the event loop under _queue_lock."""
+        global dispatched_count
+        async with _queue_lock:
+            if dispatched_count >= MAX_PAPERS:
+                return None, dispatched_count
+            if not pending_queue:
+                await asyncio.to_thread(refill_queue)
+            if not pending_queue:
+                in_flight_aq = [t for t in _auto_queue_tasks if not t.done()]
+                if in_flight_aq:
+                    await asyncio.gather(*in_flight_aq, return_exceptions=True)
+                    await asyncio.to_thread(refill_queue)
+            if not pending_queue:
+                return None, dispatched_count
+            item = pending_queue.pop(0)
+            attempted_issues.add(item["issue_number"])
+            dispatched_count += 1
+            return item, dispatched_count
+
     async def worker_slot(slot_idx: int) -> int:
         processed = 0
         while True:
-            item = pop_next_candidate()
+            item, idx = await pop_next_candidate_async()
             if item is None:
                 log(f"[slot {slot_idx + 1}] Queue exhausted or max_papers reached; exiting after {processed} paper(s).")
                 return processed
-            idx = dispatched_count
             log(f"[slot {slot_idx + 1}] Dispatching ({idx}/{MAX_PAPERS}): #{item['issue_number']} (PMID:{item['pmid']})")
             r = await process_one_paper(item)
             all_results.append(r)
@@ -567,9 +595,16 @@ else:
                 f"[slot {slot_idx + 1}] Finished ({len(all_results)}/{MAX_PAPERS}) "
                 f"Issue #{r['issue_number']} (PMID:{r['pmid']}): {r['final_status']}"
             )
-            maybe_auto_queue(r)
+            if AUTO_QUEUE_CITED and r.get("cited_primary_pmids"):
+                _auto_queue_tasks.append(asyncio.create_task(_run_auto_queue_bg(r)))
 
     await parallel(list(range(worker_count)), worker_slot)
+
+    if _auto_queue_tasks:
+        pending_aq = [t for t in _auto_queue_tasks if not t.done()]
+        if pending_aq:
+            log(f"Waiting for {len(pending_aq)} background auto-queue task(s) to finish...")
+        await asyncio.gather(*_auto_queue_tasks, return_exceptions=True)
 
 phase("Summary")
 subprocess.run(["git", "fetch", "origin", "main"], cwd=REPO, capture_output=True, text=True, check=False)
