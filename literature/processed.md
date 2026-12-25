@@ -1773,3 +1773,4 @@
 | Yang et al. (2022) Front Pediatr | 35615635 | 9 | 2026-12-24 | pending_b9fd0c28, pending_3991f818, pending_9b65ee15, pending_03a07276, pending_c431f7c4, pending_ca4bd983, pending_43c61e05, pending_a9eb93c1, pending_b7b36cf6 |
 | Evans W, Chauhan J, Imam A, Hayward J (2025) J Community Genet — UK NHS primary care pathway mapping template (no NF1 biology/clinical outcomes; Appendix A MOESM1/2 gated by reCAPTCHA; out of scope, 0 NF1 claims) | 40608210 | 0 | 2026-12-24 | 0 claims |
 | Guo XH, Jin X, Wang B et al. (2023) — Int J Ophthalmol | 36659944 | 5 | 2026-12-24 | pending_75077abb, pending_97075274, pending_0ed0c965, pending_db2747e5, pending_88ee6926 |
+| Ater JL, Zhou T, Holmes E et al. (2012) J Clin Oncol — randomized CV vs TPCV in non-NF1 pediatric LGG (COG A9952; NF1 arm reported separately in PMID:27061921; out of scope, 0 NF1 claims) | 22665535 | 0 | 2026-12-25 | 0 claims |
