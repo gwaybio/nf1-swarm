@@ -9,7 +9,23 @@
   "source_year": 2022,
   "source_date": "2022-09-23",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,6 +52,8 @@
   "knowledge_level": "observation",
   "source_quote": "Union was achieved in 15 (93.8%) patients; it was achieved without a bone graft in four (25%) patients and with a bone graft in 11 (68.8%) patients (Table 5).",
   "tissue": "tibia",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000979",
   "assay": "radiographic assessment",
-  "notes": "Retrospective single-center cohort (Level IV, N=16 CPT patients; 6/16 [37.5%] had neurofibromatosis, outcomes not stratified by neurofibromatosis status). Mean follow-up 5.8 ± 3.4 years (range 2–15 years); average Ilizarov fixation duration 8.6 ± 1.4 months (range 6–11.5 months); intramedullary rods used in 9 cases and iliac bone graft in 12 cases. Persistent non-union occurred in 1 patient (6.3%, case no. 5; Results, Complications)."
+  "notes": "Retrospective single-center cohort (Level IV, N=16 CPT patients; 6/16 [37.5%] had neurofibromatosis, outcomes not stratified by neurofibromatosis status). Mean follow-up 5.8 ± 3.4 years (range 2–15 years); average Ilizarov fixation duration 8.6 ± 1.4 months (range 6–11.5 months); intramedullary rods used in 9 cases and iliac bone graft in 12 cases. Persistent non-union occurred in 1 patient (6.3%, case no. 5; Results, Complications). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 -- surgical Ilizarov technique is a procedure, not a Drug, and measured bone union rate has no Biolink predicate in edge_constraints.yaml). Entities (HAS_OBJECT): MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis), MONDO:0021061 (neurofibromatosis; source does not specify NF1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000979 (tibia), assay_id left null, ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0021061 -> HP:0009736 (surgical outcome claim-only). Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2, claim_contract.yaml v3.0); EBI OLS4 (UBERON, ECO) & NCBI Taxonomy (via identifier_lookups.py); RTX-KG2c PloverDB."
 }

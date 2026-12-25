@@ -9,11 +9,33 @@
   "source_year": 2022,
   "source_date": "2022-09-23",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis",
+    "subject_id": "MONDO:0021061",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Tibial pseudarthrosis",
+    "object_id": "HP:0009736"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,6 +58,8 @@
   "knowledge_level": "observation",
   "source_quote": "This study included 16 patients, 11 males and 5 females, with an average age of 5.4 ± 2.8 years. Seven cases had multiple previous surgeries. Six patients had neurofibromatosis.",
   "tissue": "tibia",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000979",
   "assay": "clinical examination for stigmata of neurofibromatosis",
-  "notes": "Retrospective single-center case series (Level IV evidence), N=16 CPT patients treated 2005–2018 (mean age 5.4 ± 2.8 years, range 3–14.5 years). Results (Demographics and baseline characteristics) explicitly reports 'Six (37.5%) patients had neurofibromatosis.' (Table 2: No 10 [62.5%], Yes 6 [37.5%])."
+  "notes": "Retrospective single-center case series (Level IV evidence), N=16 CPT patients treated 2005–2018 (mean age 5.4 ± 2.8 years, range 3–14.5 years). Results (Demographics and baseline characteristics) explicitly reports 'Six (37.5%) patients had neurofibromatosis.' (Table 2: No 10 [62.5%], Yes 6 [37.5%]). | Grounded by Otto (2026-12-25): MONDO:0021061 (neurofibromatosis; source states 'neurofibromatosis' without specifying NF1) HAS_PHENOTYPE HP:0009736 (Tibial pseudarthrosis); also linked MONDO:0017462 (congenital pseudoarthrosis of the tibia, Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000979 (tibia), assay_id left null (no exact OBI term for clinical examination for neurofibromatosis stigmata), ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0021061 -> HP:0009736 (and 0 for MONDO:0018975 -> HP:0009736). Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2, claim_contract.yaml v3.0); EBI OLS4 (UBERON, ECO) & NCBI Taxonomy (via identifier_lookups.py); RTX-KG2c PloverDB."
 }

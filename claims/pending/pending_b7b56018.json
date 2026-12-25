@@ -9,7 +9,28 @@
   "source_year": 2022,
   "source_date": "2022-09-23",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005864",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,6 +57,8 @@
   "knowledge_level": "observation",
   "source_quote": "Valgus deformity at the ankle was observed in 11 cases, with a range of 5–15 degrees. In all cases of valgus deformity at the ankle, fibular pseudarthrosis was a frequent association.",
   "tissue": "ankle",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0001488",
   "assay": "radiographic assessment",
-  "notes": "Retrospective single-center cohort (Level IV, N=16 CPT patients; 6/16 [37.5%] had neurofibromatosis, outcomes not stratified by neurofibromatosis status). Mean follow-up 5.8 ± 3.4 years (range 2–15 years). Note minor text inconsistencies in Results (Complications): text reports range 5–15 degrees here but states 3 cases with deformity >15 degrees underwent temporary medial distal tibial hemiepiphysiodesis; Malhotra grades list grade II twice (5 grade 0, 4 grade I, 3 grade II, 4 grade II)."
+  "notes": "Retrospective single-center cohort (Level IV, N=16 CPT patients; 6/16 [37.5%] had neurofibromatosis, outcomes not stratified by neurofibromatosis status). Mean follow-up 5.8 ± 3.4 years (range 2–15 years). Note minor text inconsistencies in Results (Complications): text reports range 5–15 degrees here but states 3 cases with deformity >15 degrees underwent temporary medial distal tibial hemiepiphysiodesis; Malhotra grades list grade II twice (5 grade 0, 4 grade I, 3 grade II, 4 grade II). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 -- postoperative ankle valgus deformity and co-occurring fibular pseudarthrosis after surgical Ilizarov technique have no Biolink predicate in edge_constraints.yaml). Entities (HAS_OBJECT): MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis), MONDO:0021061 (neurofibromatosis; source does not specify NF1), HP:0005864 (Pseudoarthrosis; closest HPO parent for fibular pseudarthrosis). Ankle valgus resolved only to UMLS:C5233604 (biolink:Phenomenon) without an HPO Phenotype CURIE, so omitted from related_nodes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001488 (ankle joint), assay_id left null, ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0021061 -> HP:0009736 (surgical complication claim-only). Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2, claim_contract.yaml v3.0); EBI OLS4 (UBERON, ECO) & NCBI Taxonomy (via identifier_lookups.py); RTX-KG2c PloverDB."
 }
