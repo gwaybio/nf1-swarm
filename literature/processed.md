@@ -1975,3 +1975,4 @@
 | Wilkison BD, Dalton SR, Xia Y (2019) Clin Case Rep — sporadic recurrent MPNST case report (patient denied personal or family history of NF; no NF1 diagnosis, genetic testing, or primary NF1 biology; out of scope, 0 NF1 claims) | 31788244 | 0 | 2026-12-25 | 0 claims |
 | Gupta A, Dwivedi A, Patel P et al. (2015) | 25709169 | 3 | 2026-12-25 | 029f4333, a6b9403b, 6163bead |
 | Currier et al. (2017) Oncotarget | 28147331 | 11 | 2026-12-25 | 23f5f7af, 2b066118, 08fd975b, e4502fc5, d0c6215a, 51c5786d, 8d93cdc5, 25345383, e97a654c, 2f3dcd04, e2d58bb8 |
+| Chang YW, Liao WC (2023) | 37071773 | 12 | 2026-12-25 | ec5dfd3b, 95971ac3, e31268a1, 6ce290e8, c8a60d49, 3a9fbba3, 6d7bb43d, 523d709f, dab83c93, d8561108, 79ef37a9, a3453ce2 |
