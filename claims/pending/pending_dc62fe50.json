@@ -19,18 +19,49 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45716",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "melanoma cell",
@@ -43,5 +74,5 @@
   "assay": "cell counting proliferation assay (72 h)",
   "assay_id": null,
   "variant": null,
-  "notes": "Fig. 1C; Results section (line 31): Cytotoxicity confirmed by cell counting assays in triplicate in 6-well plates after 72 h treatment (Methods, Cell growth assays); vorinostat used as HDAC inhibitor."
+  "notes": "Fig. 1C; Results section (line 31): Cytotoxicity confirmed by cell counting assays in triplicate in 6-well plates after 72 h treatment (Methods, Cell growth assays); vorinostat used as HDAC inhibitor. | Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer (CHEBI/MONDO/NCBIGene/NCBITaxon): trametinib=CHEBI:75998, vorinostat=CHEBI:45716, melanoma=MONDO:0005105, NF1=NCBIGene:4763, NRAS=NCBIGene:4893, Homo sapiens=NCBITaxon:9606. Claim-only (semantic_triple=null): two-drug combination cytotoxicity (trametinib + vorinostat) in sensitive NF1/NRAS-mutant melanoma cell lines cannot be represented as a single-drug BENEFICIAL_IN_MODELS_OF triple. RTX-KG2 check (2026-12-25): 0 matches for CHEBI:75998|MONDO:0005105, CHEBI:45716|MONDO:0005105, NCBIGene:4763|MONDO:0005105. cell_type_id left null (tumor identity grounded via MONDO:0005105)."
 }
