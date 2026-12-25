@@ -2116,3 +2116,4 @@
 | Kang MJ, Kang H, Kim HO, Park YM (2008) Ann Dermatol | 27303156 | 3 | 2026-12-25 | pending_77134346, pending_33863ef7, pending_ff286009 |
 | Hashimoto et al. (2021) — J Cardiothorac Surg | 33931082 | 3 | 2026-12-25 | pending_16b7c81d, pending_fedd0d30, pending_d7976920 |
 | Yamamoto R, Kato S, Maru T et al. (2016) — Intern Med | 26984078 | 3 | 2026-12-25 | 2026c7d3, 911b3c98, cce61d5b |
+| Miyazaki T et al. (2011) Ann Thorac Cardiovasc Surg | 21697796 | 2 | 2026-12-25 | 4eb3303e, 949011c4 |
