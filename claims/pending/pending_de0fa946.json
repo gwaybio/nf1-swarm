@@ -7,7 +7,23 @@
   "source_year": 2019,
   "source_date": "2019-08-09",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "de0fa946",
   "claim_text": "In a retrospective series of 5 Finnish NF1 patients with GIST treated with imatinib (followed by other multikinase inhibitors in 2 patients), no responses to chemotherapy were observed.",
   "claim_type": "drug_response",
@@ -30,5 +52,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Chemotherapy with imatinib was given to five patients, followed by other multikinase inhibitors in two patients. No responses to chemotherapy were observed.",
-  "notes": "Discussion and Results ('The first-line chemotherapy was imatinib in all five patients, followed by sunitinib in two patients, and finally followed by subsequent paclitaxel and sorafenib in one patient'): postoperative sequential chemotherapy lines continued until tumor progression."
+  "notes": "Discussion and Results ('The first-line chemotherapy was imatinib in all five patients, followed by sunitinib in two patients, and finally followed by subsequent paclitaxel and sorafenib in one patient'): postoperative sequential chemotherapy lines continued until tumor progression. | Grounded by Otto (2026-12-25, claim-only: semantic_triple=null — retrospective 5-patient series combining imatinib and generic drug class 'other multikinase inhibitors' with no observed responses in NF1-specific GIST; no single Biolink predicate fits cleanly without conflating sporadic GIST with NF1-GIST or encoding a generic drug class). Entities: CHEBI:45783 (imatinib), MONDO:0018975 (neurofibromatosis type 1), MONDO:0011719 (gastrointestinal stromal tumor). Context: NCBITaxon:9606 (Homo sapiens). RTX-KG2c: 0 edges for CHEBI:45783|MONDO:0011719. Sources: SRI Node Normalizer/Name Resolver via batch_ground_lookup.py, NCBI Taxonomy via identifier_lookups.py, RTX-KG2c PloverDB (checked 2026-12-25)."
 }
