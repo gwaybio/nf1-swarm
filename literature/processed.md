@@ -1937,3 +1937,4 @@
 | Sakai et al. (2020) BMC Ophthalmol | 33097012 | 5 | 2026-12-25 | 79b61bad, 75e59361, 8dcfa4ba, 4829ed92, 2b7ca136 |
 | Chen et al. (2022) Front Neurol | 35572928 | 5 | 2026-12-25 | pending_df780816, pending_2394bb62, pending_d6835222, pending_cd478b68, pending_231cd41e |
 | Carman et al. (2013) | 23417386 | 2 | 2026-12-25 | pending_779aecfe, pending_fbd726f0 |
+| Lee et al. (2018) | 29398874 | 5 | 2026-12-25 | 31bbd181, 7d147154, 4c5f4228, 5b5a50ac, cad516e5 |
