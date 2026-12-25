@@ -1923,3 +1923,4 @@
 | He et al. (2022) Am J Transl Res | 35958499 | 3 | 2026-12-25 | 4cb8d678, a9a82be9, 37196dbc |
 | Piovesan et al. (1999) Arq Neuropsiquiatr | 10450358 | 3 | 2026-12-25 | da758737, 3d617748, c41bc54e |
 | Horiguchi et al. (2011) Neurol Med Chir (Tokyo) | 21515957 | 5 | 2026-12-25 | 28dd990a, e79eb91c, c0377cdb, d6ce714b, e206add9 |
+| Gracia et al. (1986) Arq Neuropsiquiatr | 3111450 | 4 | 2026-12-25 | 81eb87fd, bc477553, 3209fd28, 0ccb4ca1 |
