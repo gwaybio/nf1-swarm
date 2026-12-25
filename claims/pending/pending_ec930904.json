@@ -8,7 +8,28 @@
   "source_date": "2023-09-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003306",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +68,6 @@
   "knowledge_level": "statistical_association",
   "assay": null,
   "source_quote": "21 ANF formed a molecularly distinct cluster in proximity to schwannomas. Tumors in this cluster had a frequent heterozygous or homozygous loss of CDKN2A/B and significantly more lymphocyte infiltration than MPNST, schwannomas, and NF.",
-  "notes": "Full text unavailable, extracted from abstract. Exact statistical test, p-values, comparator sample sizes (MPNST, schwannomas, NF), and lymphocyte quantification method are not reported in the abstract.",
+  "notes": "Full text unavailable, extracted from abstract. Exact statistical test, p-values, comparator sample sizes (MPNST, schwannomas, NF), and lymphocyte quantification method are not reported in the abstract. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 -- comparative tumor-microenvironment lymphocyte infiltration across four peripheral nerve sheath tumor entities; no Biolink predicate in edge_constraints.yaml v2.2 models comparative immune-cell infiltration, and HPO lacks a general tumor lymphocyte infiltration term). Entities (HAS_OBJECT): MONDO:0003306 (atypical neurofibroma), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0002546 (schwannoma), MONDO:0016755 (neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity belongs in MONDO, not UBERON), assay_id=null; evidence_type ECO:0000180 (clinical study evidence) verified. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), MONDO, NCBITaxon, ECO; specs edge_constraints.yaml v2.2.",
   "pending_id": "ec930904"
 }

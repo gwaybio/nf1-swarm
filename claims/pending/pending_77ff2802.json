@@ -8,7 +8,23 @@
   "source_date": "2023-09-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003306",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016752",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +63,6 @@
   "knowledge_level": "observation",
   "assay": "global DNA methylation profiling",
   "source_quote": "We investigated 40 tumors histologically diagnosed as ANF and compared their global methylation profile to other peripheral nerve sheath tumors. Unsupervised class discovery and t-SNE analysis indicated that 36/40 ANF cluster with benign peripheral nerve sheath tumors with clear separation from MPNST.",
-  "notes": "Full text unavailable, extracted from abstract. Unsupervised class discovery and t-SNE analysis of 40 histologically diagnosed atypical neurofibromas (ANF) compared with other peripheral nerve sheath tumors; 36/40 clustered with benign peripheral nerve sheath tumors and separated clearly from MPNST.",
+  "notes": "Full text unavailable, extracted from abstract. Unsupervised class discovery and t-SNE analysis of 40 histologically diagnosed atypical neurofibromas (ANF) compared with other peripheral nerve sheath tumors; 36/40 clustered with benign peripheral nerve sheath tumors and separated clearly from MPNST. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 -- unsupervised global DNA methylation clustering and t-SNE proximity/separation across peripheral nerve sheath tumor entities; no Biolink predicate in edge_constraints.yaml v2.2 models epigenetic cluster proximity). Entities (HAS_OBJECT): MONDO:0003306 (atypical neurofibroma), MONDO:0016752 (benign peripheral nerve sheath tumor), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity belongs in MONDO, not UBERON), assay_id=null (preserved text 'global DNA methylation profiling'); evidence_type ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), MONDO, NCBITaxon, ECO; specs edge_constraints.yaml v2.2.",
   "pending_id": "77ff2802"
 }

@@ -8,7 +8,23 @@
   "source_date": "2023-09-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1030",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003306",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +63,6 @@
   "knowledge_level": "observation",
   "assay": null,
   "source_quote": "21 ANF formed a molecularly distinct cluster in proximity to schwannomas. Tumors in this cluster had a frequent heterozygous or homozygous loss of CDKN2A/B and significantly more lymphocyte infiltration than MPNST, schwannomas, and NF.",
-  "notes": "Full text unavailable, extracted from abstract. Exact frequency and copy-number assay for heterozygous or homozygous CDKN2A/B loss within the 21-ANF methylation cluster are not reported in the abstract.",
+  "notes": "Full text unavailable, extracted from abstract. Exact frequency and copy-number assay for heterozygous or homozygous CDKN2A/B loss within the 21-ANF methylation cluster are not reported in the abstract. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 -- composite two-gene locus CDKN2A/B somatic copy-number loss in the 21-ANF methylation cluster without per-gene breakdown in abstract, so neither NCBIGene:1029 nor NCBIGene:1030 alone captures the reported CDKN2A/B locus alteration; flagged multi-gene locus). Entities (HAS_OBJECT): NCBIGene:1029 (CDKN2A), NCBIGene:1030 (CDKN2B), MONDO:0003306 (atypical neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity belongs in MONDO, not UBERON), assay_id=null; evidence_type ECO:0000180 (clinical study evidence) verified. RTX-KG2 check (2026-12-25, PloverDB via scripts/batch_ground_lookup.py): 0 edges for NCBIGene:1029 -> MONDO:0003306, NCBIGene:1030 -> MONDO:0003306, NCBIGene:1029 -> MONDO:0016755, and NCBIGene:1030 -> MONDO:0016755. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), NCBIGene, MONDO, NCBITaxon, ECO, RTX-KG2c PloverDB; specs edge_constraints.yaml v2.2.",
   "pending_id": "d7ddb6b0"
 }
