@@ -1909,3 +1909,4 @@
 | Gounder et al. (2022) Nat Commun | 35705558 | 5 | 2026-12-25 | 66a4f3d3, b495cf07, e9268a3f, 3111f080, a2a4cb17 |
 | Guo A, Liu A, Wei L et al. (2012) — J Cancer | 22773934 | 5 | 2026-12-25 | 1d3f242b, e8a6fb61, 5817d7b3, 4c1b6150, 5aa390db |
 | Sharafi et al. (2018) | 29143198 | 7 | 2026-12-25 | 74579dff, 4d49ebb9, 8036cc4c, 265d18cb, 1c93b01e, c82b6715, c453067e |
+| Høland M et al. (2018) Mod Pathol | 29946184 | 6 | 2026-12-25 | pending_e1e5fb44, pending_4986d3ea, pending_0239abc9, pending_b2795f85, pending_bdbd40cc, pending_f969deab |
