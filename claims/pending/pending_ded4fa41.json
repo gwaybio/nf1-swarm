@@ -16,7 +16,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -29,9 +29,26 @@
   "assay": "WISC-IV Working Memory Index (WMI), Rey-Osterrieth complex figure (ROCF), NEPSY Auditory attention and response set, Stroop test, and two barrages test (T2B)",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Impaired executive functioning",
+    "object_id": "HP:0033051"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033051",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -40,7 +57,12 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Table 3 (NF1 n=35-40 vs controls n=55-56, Welch t-test, alpha=0.01): WMI d=1.257 (p<0.001), Auditory attention d=0.936 (p<0.001), ROCF planning index d=0.904 (p<0.001), Stroop errors d=0.763 (p=0.001), T2B accuracy d=0.734 (p=0.001), Stroop time interference d=0.648 (p=0.003). T2B speed showed a trend (p=0.028, d=0.472); MCST categories and perseverations did not differ significantly (p>0.60)."
+  "notes": "Table 3 (NF1 n=35-40 vs controls n=55-56, Welch t-test, alpha=0.01): WMI d=1.257 (p<0.001), Auditory attention d=0.936 (p<0.001), ROCF planning index d=0.904 (p<0.001), Stroop errors d=0.763 (p=0.001), T2B accuracy d=0.734 (p=0.001), Stroop time interference d=0.648 (p=0.003). T2B speed showed a trend (p=0.028, d=0.472); MCST categories and perseverations did not differ significantly (p>0.60). Grounding (otto, 2026-12-25; SRI Name Resolver + Node Normalizer + NF1 core cache + RTX-KG2 via batch_ground_lookup.py): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0033051 (Impaired executive functioning), NCBITaxon:9606 (Homo sapiens). RTX-KG2 MONDO:0018975|HP:0033051: 0 matches."
 }

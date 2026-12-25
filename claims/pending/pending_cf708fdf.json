@@ -16,7 +16,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -29,9 +29,26 @@
   "assay": "DSM-5 clinical interview and Conners' rating scales",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Attention deficit hyperactivity disorder",
+    "object_id": "HP:0007018"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007018",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -40,7 +57,12 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Results (Sample characteristics) and Table 1: 11/40 (27.5%) children with NF1 met DSM-5 criteria for ADHD based on semi-structured clinical interview complemented by Conners' rating scales. Three children were receiving methylphenidate, discontinued 48 h before testing."
+  "notes": "Results (Sample characteristics) and Table 1: 11/40 (27.5%) children with NF1 met DSM-5 criteria for ADHD based on semi-structured clinical interview complemented by Conners' rating scales. Three children were receiving methylphenidate, discontinued 48 h before testing. Grounding (otto, 2026-12-25; SRI Name Resolver + Node Normalizer + NF1 core cache + RTX-KG2 via batch_ground_lookup.py): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0007018 (Attention deficit hyperactivity disorder), NCBITaxon:9606 (Homo sapiens). Note: SRI Node Normalizer collapses HP:0007018 to MONDO:0005302 (inattentive type); retained exact HPO term HP:0007018 as Phenotype for DSM-5 ADHD and HAS_PHENOTYPE range. RTX-KG2 MONDO:0018975|HP:0007018: 0 matches."
 }
