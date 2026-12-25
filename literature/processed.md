@@ -2076,3 +2076,4 @@
 | de Blank et al. (2013) Neuro Oncol | 23658320 | 10 | 2026-12-25 | ff744007, a04ac7cf, 29c067a1, 5b7025f3, 1b6154d9, f9a6ac54, e986f555, 24643147, eea5efe6, 10fd3fa1 |
 | Minagawa T, Shioya R, Sato C et al. (2011) Case Rep Oncol Med — sporadic non-NF1 foot epithelioid MPNST case report (patient explicitly without neurofibromatosis; no NF1 testing or biology reported; out of scope, 0 NF1 claims) | 22606446 | 0 | 2026-12-25 | 0 claims |
 | Jeon et al. (2015) J Breast Cancer | 25834617 | 4 | 2026-12-25 | pending_62895c15, pending_f3cf3f3f, pending_f5e4f742, pending_a36ed213 |
+| Salamon J et al. (2015) | 26625155 | 10 | 2026-12-25 | pending_475d3898, pending_e7823c83, pending_48e1de32, pending_ed5b8a93, pending_644da543, pending_0e7226e6, pending_feeb8522, pending_b525ff95, pending_ec0e3d9c, pending_2d10d50c |
