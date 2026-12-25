@@ -2122,3 +2122,4 @@
 | Degbelo FDA et al. (2019) — Am J Case Rep | 31076564 | 5 | 2026-12-25 | 4fa839bb, 2a7aaeea, 76b21c63, f8809e45, 41fefaa2 |
 | Thomas et al. (1978) Br J Ophthalmol | 101230 | 1 | 2026-12-25 | 84178d6d |
 | Laohacharoensombat et al. (2010) Indian J Orthop | 20165684 | 5 | 2026-12-25 | 0ff54176, 41a0ca67, 94f6081f, b5d63f6c, 3f855711 |
+| Herrmann (1950) | 15402794 | 8 | 2026-12-25 | 5e9e2229, f9e0bd4e, 8e3ba96c, eaa84649, 4576aa6a, b907f252, 81fe06ba, 6be00ae1 |
