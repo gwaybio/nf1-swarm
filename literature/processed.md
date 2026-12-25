@@ -1874,3 +1874,4 @@
 | Friedrich RE et al. (2021) In Vivo | 33910856 | 8 | 2026-12-25 | 33edaf92, bc4dfbad, 01867b98, 45d934b2, 8d321a4a, 1bcdf129, 2f19f0fe, 205997c2 |
 | Bloomfield et al. (2015) eLife | 25815683 | 13 | 2026-12-25 | 7e35ccae, bdfb850e, bebfa9ee, 35e1dd2f, d10197c4, 626a7352, cac1a063, 8a6f74ba, 1dd230f4, 40cdf57b, edd9e19d, 78f20db0, 0117a1db |
 | Rivera et al. (2023) | 37353803 | 4 | 2026-12-25 | 51a1aa4c, 88f51fc4, e1a7f00e, a56a9934 |
+| Smithson LJ, Gutmann DH (2016) Genes Dev | 27340174 | 20 | 2026-12-25 | pending_92086421, pending_a9aef15d, pending_96a5ed00, pending_c65f5a80, pending_9f5f8358, pending_4b51a2d7, pending_7566eb29, pending_c32e6857, pending_14729354, pending_1edea0bc, pending_481b4b56, pending_c221defa, pending_6fa5431f, pending_fcc7aa30, pending_cc48940e, pending_da7fef30, pending_211b457d, pending_26de334d, pending_ef109703, pending_d7973d1e |
