@@ -7,7 +7,26 @@
   "source_year": 2014,
   "source_date": "2014-02-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8216",
+      "name": "LZTR1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q8N653",
+      "name": "Leucine-zipper-like transcriptional regulator 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "name": "schwannomatosis",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,11 +53,12 @@
   "evidence_type": "ECO:0007672",
   "knowledge_level": "prediction",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "sequence alignment, secondary structure prediction (Phyre), homology modeling (SWISS-MODEL), and PolyPhen/SIFT/MutationTaster",
   "variant": {
     "text": "c.1449+1G>A (p.Glu453_Lys484del)",
     "reference_sequence": "not stated"
   },
   "source_quote": "All seven missense mutations and the in-frame splice-site mutation c.1449+1G>A (encoding p.Glu453_Lys484del) affect highly evolutionarily conserved residues within functional domains of importance and are therefore predicted to be pathogenic (Figs. 1 and 2 and Supplementary Figs. 2 and 8–11).",
-  "notes": "Results, paragraph 8. Functional domains of LZTR1 include an N-terminal Kelch domain (six Kelch motifs) followed by two BTB domains each followed by a predicted partial BACK domain. Reference transcript not explicitly stated in text (longest ORF noted as 840 residues)."
+  "notes": "Results, paragraph 8. Functional domains of LZTR1 include an N-terminal Kelch domain (six Kelch motifs) followed by two BTB domains each followed by a predicted partial BACK domain. Reference transcript not explicitly stated in text (longest ORF noted as 840 residues). | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null — in silico evolutionary conservation and pathogenicity prediction across 7 missense variants and 1 in-frame splice-site deletion in LZTR1 functional domains has no faithful Biolink predicate in edge_constraints.yaml; DESIGN.md A7). Entities: NCBIGene:8216 (LZTR1), UniProtKB:Q8N653 (LZTR1_HUMAN protein; normalizes to NCBIGene:8216 in SRI), MONDO:0008075 (schwannomatosis). Context: organism_id=NCBITaxon:9606 (Homo sapiens), evidence_type=ECO:0007672 (computational evidence). Variant: left unnormalized per variant_normalizer.py (reference_sequence not stated in paper; LZTR1 variant). RTX-KG2c check: 0 direct edges for NCBIGene:8216 -> MONDO:0008075. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-25); EBI OLS4 (MONDO 2026-12-01); UniProtKB REST API (accessed 2026-12-25); RTX-KG2c PloverDB checked 2026-12-25."
 }
