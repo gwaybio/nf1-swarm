@@ -1869,3 +1869,4 @@
 | Ylä-Outinen et al. (2019) | 31397088 | 14 | 2026-12-25 | d946082e, 3fd021ed, 39410837, 6ee17f8d, 08f78909, 5c7f077d, b8cb5d13, 1c224733, 782d6496, 6a59b862, c11c5665, 17f02c38, 9be4e51d, de0fa946 |
 | Peces et al. (2020) | 32533764 | 4 | 2026-12-25 | 4142bbe3, 60a178fe, 733d9776, 60d0e6cf |
 | S Suttur M et al. (2009) Indian J Hum Genet | 20680156 | 2 | 2026-12-25 | ced2a273, d84ee926 |
+| Gengel N, Marshall I (2017) — Pediatr Rep | 28706617 | 2 | 2026-12-25 | b804d93a, 34bd763c |
