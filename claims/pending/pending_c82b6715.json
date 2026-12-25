@@ -16,7 +16,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001328",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010566",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,10 +43,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "assay": "Spearman's rho correlation with Benjamini-Hochberg correction",
   "assay_id": null,
   "variant": null,
-  "notes": "Table 6 ('The correlation coefficient of coexistence of the symptoms of NF1 ... in sporadic cases') reports Spearman rho = 0.234, p < 0.01 for 'Learning disability and hamartoma', surviving Benjamini-Hochberg correction. Rated strength 2 due to low feature frequencies in the n=121 sporadic cohort (Table 3: learning disability 1.8%-8.3%, hamartoma 0%-5.4%) and single-center un-replicated observation."
+  "notes": "Table 6 ('The correlation coefficient of coexistence of the symptoms of NF1 ... in sporadic cases') reports Spearman rho = 0.234, p < 0.01 for 'Learning disability and hamartoma', surviving Benjamini-Hochberg correction. Rated strength 2 due to low feature frequencies in the n=121 sporadic cohort (Table 3: learning disability 1.8%-8.3%, hamartoma 0%-5.4%) and single-center un-replicated observation. [Otto 2026-12-25] Grounded via SRI Name Resolver/Node Normalizer & nf1_core_cache (MONDO:0018975 neurofibromatosis type 1; HP:0001328 Specific learning disability [normalizes to MONDO:0016225 in SRI]; HP:0010566 Hamartoma [normalizes to MONDO:0006499 in SRI]; NCBITaxon:9606 Homo sapiens). Claim-only (semantic_triple: null): phenotype-phenotype co-occurrence correlation; no Phenotype->Phenotype predicate exists in edge_constraints.yaml. RTX-KG2 check: MONDO:0018975|HP:0001328 and MONDO:0018975|HP:0010566 returned 0 edges."
 }
