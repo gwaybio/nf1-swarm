@@ -2186,3 +2186,4 @@
 | Rietman et al. (2018) Am J Med Genet A | 29681082 | 9 | 2026-12-25 | a8f0988d, 74dfc2c3, 9be585e7, 8b18f06d, b470508a, 34dd3bd7, 96439f72, e363ac06, a8e500bd |
 | Chohan H, Esfandiarei M, Arman D et al. (2018) | 30571760 | 9 | 2026-12-25 | 47dc5558, d2fd3963, 9c70597e, 4c6dce25, 34c90ce4, 3adf149d, 1df2517a, 83c561eb, 173246c1 |
 | Lin L, Chen J, Richardson JA et al. (2009) Am J Physiol Gastrointest Liver Physiol | 19661150 | 13 | 2026-12-25 | 8d79d31f, c6cb5883, f7058f13, f45f7a63, be88d968, 582b3989, b3ddd747, e9dce31e, e9ded007, e6cb16e4, 526aab5b, 7a094f27, 1a82bd3a |
+| Luo et al. (2014) Cell Cycle | 25486365 | 15 | 2026-12-25 | 1f7ed0be, 50aeb9cd, d7cfb1f6, a787ec1b, 1939bc6b, ad545387, 1c6612be, 1d299387, 59502c73, 6cec8da8, 482eff37, 27630019, 5914c834, cb3b9b78, 2efa4f73 |
