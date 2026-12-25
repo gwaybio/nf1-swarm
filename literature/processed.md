@@ -1850,3 +1850,4 @@
 | Hirozane T et al. (2022) World J Surg Oncol | 34996471 | 3 | 2026-12-25 | f00b0e9b, 636e8039, 3f3ee5aa |
 | Yuan SM, Cui L, Guo Y et al. (2015) Int J Clin Exp Med | 26131098 | 3 | 2026-12-25 | 42feb18d, c46d06af, 164d1b4a |
 | Yotsuya et al. (2020) Spine Surg Relat Res | 33195864 | 4 | 2026-12-25 | 91ddbe03, 66870d02, 5a0d7694, a5f29d70 |
+| Kawano et al. (2023) JA Clin Rep | 37165249 | 3 | 2026-12-25 | pending_165a273e, pending_214789f4, pending_c5905efd |
