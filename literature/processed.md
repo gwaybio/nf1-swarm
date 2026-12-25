@@ -1946,3 +1946,4 @@
 | Cai JW, Chen XY, Chen JY et al. (2021) Medicine (Baltimore) | 33787635 | 3 | 2026-12-25 | pending_273629bd, pending_5f4e2aed, pending_a8b4acb6 |
 | Uzuka et al. (2012) J Cardiothorac Surg | 22531095 | 3 | 2026-12-25 | 96208e06, 9696fb8b, db67a16b |
 | Park YJ, Park KM, Oh J et al. (2012) | 22493769 | 5 | 2026-12-25 | 448a2e62, 55c46c75, e76cf88a, 9846bea5, ca8916de |
+| Moro K, Kameyama H, Abe K et al. (2019) Surg Case Rep | 30673931 | 4 | 2026-12-25 | 904523f2, 3409b2be, 95126401, 84426286 |
