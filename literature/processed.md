@@ -2027,3 +2027,4 @@
 | Rahn RM et al. (2021) — J Neurodev Disord | 33743598 | 11 | 2026-12-25 | 04e41a76, 8634e29c, 738dceb9, 45d36f7c, 89b591ca, 2ee6b607, d75c8109, fc0604b1, 0d87eecc, d4d54969, f3e86956 |
 | Choksey KR, Modi JV (2015) — J Orthop Case Rep | 27299072 | 2 | 2026-12-25 | pending_656662df, pending_e1d67ed4 |
 | Cattaneo V, San Martin A, Lew SE, Gelb BD, Pagani MR (2020) Neurobiol Learn Mem — Drosophila Ras85D/Ras-V152G (Noonan syndrome-associated) olfactory memory spacing/repetition study (no NF1/Nf1 manipulation, model, or patient data; out of scope, 0 NF1 claims) | 32360730 | 0 | 2026-12-25 | 0 claims |
+| Li Q, Wang L, Yang H et al. (2024) — Orthop Surg | 38769783 | 4 | 2026-12-25 | 2bdd94df, cb78edb0, 5d8a9a7a, 7dbaf85b |
