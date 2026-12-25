@@ -1912,3 +1912,4 @@
 | Høland M et al. (2018) Mod Pathol | 29946184 | 6 | 2026-12-25 | pending_e1e5fb44, pending_4986d3ea, pending_0239abc9, pending_b2795f85, pending_bdbd40cc, pending_f969deab |
 | Lisewski D et al. (2006) Int Semin Surg Oncol | 16640782 | 6 | 2026-12-25 | a0b52a8a, 3c8e4ab7, 3f50b0fb, 41992a11, 1cd1248a, 788b45f7 |
 | Carss et al. (2014) Hum Mol Genet | 24476948 | 1 | 2026-12-25 | 95d6ae78 |
+| Ostendorf et al. (2013) Neurology | 23671349 | 2 | 2026-12-25 | 208728de, d43c1c16 |
