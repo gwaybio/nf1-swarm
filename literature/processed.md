@@ -2047,3 +2047,4 @@
 | Nicolaou et al. (2013) J Child Orthop | 24432086 | 6 | 2026-12-25 | 974692d1, bb1577db, d20f73a2, 700891bb, baaba9f0, edd5cd2d |
 | Wiener L, Battles H, Zadeh S, Widemann BC, Pao M (2017) Psychooncology — psychometric validation of the pediatric Distress Thermometer in a mixed chronic-illness outpatient cohort (N=281 dyads; Table 1 N=289 including 80 [27.7%] NF1, 136 [47.1%] cancer, 36 HIV, 19 SCD, 13 PID, 3 DNA repair, 2 LFS); all results pooled with no NF1-stratified outcomes or NF1 biology (NF1 subgroup analyzed separately in PMID:28735371; out of scope, 0 NF1 claims) | 26620722 | 0 | 2026-12-25 | 0 claims |
 | Gomez et al. (2012) BMJ Case Rep | 22675153 | 4 | 2026-12-25 | aff0c27c, 5c2b95f2, 54072ffe, 8493f184 |
+| el Oakley R, Grotte GJ (1994) Thorax | 8202913 | 3 | 2026-12-25 | 82928a53, db8f2ab5, 3ba16b3e |
