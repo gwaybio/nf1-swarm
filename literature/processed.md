@@ -1904,3 +1904,4 @@
 | Plorina et al. (2023) — J Clin Med | 37959212 | 6 | 2026-12-25 | 68469b6d, c9d2428e, 2d1679c3, e98c4b44, 55c5cc3c, e737011c |
 | Rafailidis et al. (2014) J Ultrasound | 25177396 | 4 | 2026-12-25 | c90899e8, 1b0f7c99, 882db5aa, cedfa287 |
 | Yang G, Yu H, Liu Y et al. (2021) Exp Biol Med (Maywood) | 33023333 | 4 | 2026-12-25 | ce2701df, 6f5eb887, 7439e948, 2eef83ab |
+| Li Z, Mei H, Liu K et al. (2023) | 36814904 | 6 | 2026-12-25 | 8cc3c88a, 93c814df, ad60f2ee, 0073742d, 26e3e4bf, 235c600f |
