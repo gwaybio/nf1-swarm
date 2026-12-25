@@ -8,7 +8,23 @@
   "source_date": "2013-01-18",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0041143",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003084",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +35,27 @@
       "event": "extracted",
       "date": "2026-12-24",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-24",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "tibia",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000979",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +69,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "A total of 27 lengthening procedures were performed in 17 patients of our study population; mean lengthening was 42 mm (range 7–75 cm). Seven patients fractured at the lengthening site, of whom one patient refractured two times and one patient refractured three times.",
-  "notes": "Results: Further treatment and long-term results (PMC3593014). Two source discrepancies flagged: (1) paper prints 'range 7–75 cm' (likely unit typo for mm given mean 42 mm; preserved verbatim in quote and omitted from claim_text); (2) Results text states 'Seven patients fractured at the lengthening site', whereas Table 1 lists 6 patients (nos. 4: 2, 5: 1, 6: 1, 8: 3, 17: 1, 21: 1) totaling 9 lengthening-site fractures (consistent with Discussion: 'A total of nine fractures through the callotasis regenerated after lengthening were observed in our patients'). Cohort includes 14/22 NF+ patients."
+  "notes": "Results: Further treatment and long-term results (PMC3593014). Two source discrepancies flagged: (1) paper prints 'range 7–75 cm' (likely unit typo for mm given mean 42 mm; preserved verbatim in quote and omitted from claim_text); (2) Results text states 'Seven patients fractured at the lengthening site', whereas Table 1 lists 6 patients (nos. 4: 2, 5: 1, 6: 1, 8: 3, 17: 1, 21: 1) totaling 9 lengthening-site fractures (consistent with Discussion: 'A total of nine fractures through the callotasis regenerated after lengthening were observed in our patients'). Cohort includes 14/22 NF+ patients. | Grounded by Otto (2026-12-24): claim-only (semantic_triple: null per DESIGN.md A7) -- surgical clinical outcome (lengthening procedures and lengthening-site fractures). Entities (HAS_OBJECT): MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis), HP:0041143 (Fractured tibia). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000979 (tibia). Sources (2026-12-24): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2, node_schemas.yaml v2.1, claim_contract.yaml v3.0); HPO/MONDO/UBERON/OBI/NCBITaxon; RTX-KG2c PloverDB (0 direct edges for MONDO:0018975 -> HP:0009736). | Grounded by Otto (2026-12-24): Claim-only (semantic_triple: null; surgical lengthening outcome and fracture counts). MONDO:0017462 = congenital pseudoarthrosis of the tibia; HP:0041143 = Fractured tibia; HP:0003084 = Recurrent long bone fractures; tissue_id UBERON:0000979 (tibia). RTX-KG2c returned 0 edges for MONDO:0017462->HP:0041143/HP:0003084 (positive controls also returned 0). Versions: SRI Name Resolver v1.7.0, SRI Node Normalizer v2.5.1, OLS4 (HP 2026-12-09, MONDO 2026-12-01, UBERON/ECO unversioned OWL, OBI 2026-11-03), RTX-KG2c PloverDB (kg2cploverdb.transltr.io, queried 2026-12-24)."
 }
