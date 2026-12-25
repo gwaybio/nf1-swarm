@@ -1822,3 +1822,4 @@
 | Jung NH, Egert-Schwender S, Schossow B et al. (2023) Trials — SynCoRAS phase IIa trial protocol (0 primary, 7 secondary) | 37280688 | 7 | 2026-12-25 | b2c9695f, 3305a5e3, 286a288e, 8a867fd6, 9cc03273, cc624961, f8cd4fc1 |
 | Lukkes et al. (2020) J Neurodev Disord | 31941438 | 11 | 2026-12-25 | 495585cd, 9819eb84, 087fd9af, d826c019, 6aa4850e, 207330a5, 06df3131, 289d65f3, e0b34d6a, ca12a9e0, c513be0c |
 | Pisapia JM et al. (2020) | 32885166 | 4 | 2026-12-25 | 4ddb1412, f6ff957c, e2aa172d, ee545fbc |
+| Presciutti et al. (2023) J Neurooncol — 3RP-NF resilience factors RCT secondary analysis | 37440099 | 11 | 2026-12-25 | a958d488, 4806e13d, 6e74dde5, 307ba18d, 59f9cd98, fb6bd27e, 54653b1e, f39fe8ae, fb0bf3cf, ce832e72, f39182cc |
