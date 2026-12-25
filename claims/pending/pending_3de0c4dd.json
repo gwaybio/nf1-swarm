@@ -8,7 +8,32 @@
   "source_date": "2019-05-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "UMLS:C0340616",
+      "label": "Disease",
+      "name": "Brachial artery aneurysm",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002617",
+      "label": "Phenotype",
+      "name": "Vascular dilatation",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "EFO:0010680",
+      "label": "Phenotype",
+      "name": "hematoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +44,22 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001398",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +73,5 @@
   "source_quote": "Two large broad based aneurysms were located in the left brachial artery (respectively 24 × 14 mm and 22 × 12 mm), with a small aneurysm between (10 mm). There was active extravasation of contrast from the small aneurysm causing a large soft tissue haematoma (Fig. 1A–C).",
   "tissue": "left brachial artery",
   "assay": "computed tomography angiography",
-  "notes": "Single-patient case report (n=1). Patient context from Case report, para. 1: 'A 48 year old woman presented to the emergency department because of progressive and painful swelling of the left upper arm. She was known to have NF-1. There was no history of trauma or infection.' CTA of chest, abdomen, and upper legs demonstrated no further aneurysms (Case report, para. 4)."
+  "notes": "Single-patient case report (n=1). Patient context from Case report, para. 1: 'A 48 year old woman presented to the emergency department because of progressive and painful swelling of the left upper arm. She was known to have NF-1. There was no history of trauma or infection.' CTA of chest, abdomen, and upper legs demonstrated no further aneurysms (Case report, para. 4). | Grounded by Otto on 2026-12-25: claim-only (semantic_triple=null, DESIGN.md A7; single-patient clinical imaging observation of three true left brachial artery aneurysms with rupture/extravasation causing soft tissue hematoma; HPO lacks a brachial-artery-specific aneurysm term while UMLS:C0340616 is typed biolink:Disease, so no Biolink predicate fits cleanly without losing anatomical/rupture specificity). Entities: MONDO:0018975 (neurofibromatosis type 1), UMLS:C0340616 (Brachial artery aneurysm), HP:0002617 (Vascular dilatation; HPO exact synonym 'Aneurysm'), EFO:0010680 (hematoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001398 (brachial artery; laterality 'left' preserved in tissue text), assay_id=null (no exact OBI term for computed tomography angiography; preserved in assay text). RTX-KG2 check (2026-12-25): 0 direct edges for MONDO:0018975 -> UMLS:C0340616, HP:0002617, or EFO:0010680. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-25), EBI OLS4 (HPO/UBERON/OBI, 2026-12-25), RTX-KG2c PloverDB (2026-12-25)."
 }
