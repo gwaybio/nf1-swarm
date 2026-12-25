@@ -1841,3 +1841,4 @@
 | Ji et al. (2011) J Cardiothorac Surg | 21951471 | 2 | 2026-12-25 | 3489dd75, 58090a89 |
 | Ponti et al. (2016) Oncol Lett | 27284375 | 4 | 2026-12-25 | pending_9153e8ec, pending_28ccda9d, pending_71066f1b, pending_26cac583 |
 | Cruz TZ, Ferreira-Pinto PHC, Brito ACG et al. (2021) Surg Neurol Int | 34345454 | 2 | 2026-12-25 | pending_bf44b6b3, pending_b310654a |
+| Tsutsumi et al. (2002) | 12206487 | 4 | 2026-12-25 | pending_8107b16f, pending_2ba2cb97, pending_b1fce0ad, pending_532d1646 |
