@@ -1956,3 +1956,4 @@
 | Reinhardt A, Stichel D, Schrimpf D et al. (2019) Acta Neuropathol Commun — methylation classification of 86 cerebellar glioblastomas (no NF1 mention or prose analysis in main text; somatic NF1 status appears only as an unanalyzed column in Additional file 3a without NF1 syndrome clinical diagnoses; out of scope, 0 NF1 claims) | 31661039 | 0 | 2026-12-25 | 0 claims |
 | Salman et al. (2018) | 30410778 | 9 | 2026-12-25 | 9494856f, 83bb743b, 7c877b99, b55226f6, ce90d280, 8751fa3d, c5eaa708, 62227de7, 624f7724 |
 | Zografos et al. (2010) | 20219130 | 3 | 2026-12-25 | pending_8334d8e6, pending_4306a02b, pending_936439a9 |
+| Uthoff et al. (2019) — J Neuroradiol | 29958847 | 6 | 2026-12-25 | 368d67fe, 39407166, 7cc58733, ad0df794, 1bf3f966, 264f26b3 |
