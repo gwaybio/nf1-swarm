@@ -2120,3 +2120,4 @@
 | Rodriguez-Guzman et al. (2014) J Clin Med Res | 24578758 | 4 | 2026-12-25 | 12256c90, 5c5ffb6f, 3bcc5b6b, 05c6eb39 |
 | Conforti et al. (2014) Neuropsychiatr Dis Treat | 24476631 | 3 | 2026-12-25 | 2263e003, f9e23d32, ce23766f |
 | Degbelo FDA et al. (2019) — Am J Case Rep | 31076564 | 5 | 2026-12-25 | 4fa839bb, 2a7aaeea, 76b21c63, f8809e45, 41fefaa2 |
+| Thomas et al. (1978) Br J Ophthalmol | 101230 | 1 | 2026-12-25 | 84178d6d |
