@@ -1972,3 +1972,4 @@
 | Arealis G, Kazamias K, Malik Tabassum K, Ashwood N (2021) Cureus — sporadic non-NF1 forearm MPNST presenting as retained foreign body abscess case report (patient explicitly had no history of NF1; no NF1 testing or biology reported; out of scope, 0 NF1 claims) | 34178541 | 0 | 2026-12-25 | 0 claims |
 | Zhang H, Deng A, Guo C et al. (2021) BMC Musculoskelet Disord | 34814912 | 6 | 2026-12-25 | 6cce2086, f1490a0b, 0a2c2d70, ae2c09b0, 3a553dd5, bd43a8cb |
 | Kumagai et al. (2021) — J Orthop Case Rep | 34141652 | 7 | 2026-12-25 | c590fad8, d3a7e467, d64bb396, 80021ba0, 7612c48e, 624f4fac, 189c5e41 |
+| Wilkison BD, Dalton SR, Xia Y (2019) Clin Case Rep — sporadic recurrent MPNST case report (patient denied personal or family history of NF; no NF1 diagnosis, genetic testing, or primary NF1 biology; out of scope, 0 NF1 claims) | 31788244 | 0 | 2026-12-25 | 0 claims |
