@@ -13,8 +13,19 @@
   "source_date": "2021-08-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results (Secondary Model: Imaging Features Alone) and Table 3 report sensitivity 0.607, specificity 0.784, PPV 0.607, NPV 0.784, F1 0.717, accuracy 0.722 (P = .096 vs no-information rate), AUC 0.773 (95% CI 0.693-0.894). Table 4: imaging-only vs primary combined classifier P = .057; vs human expert score imaging-only P = .030.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016752",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results (Secondary Model: Imaging Features Alone) and Table 3 report sensitivity 0.607, specificity 0.784, PPV 0.607, NPV 0.784, F1 0.717, accuracy 0.722 (P = .096 vs no-information rate), AUC 0.773 (95% CI 0.693-0.894). Table 4: imaging-only vs primary combined classifier P = .057; vs human expert score imaging-only P = .030. Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (MONDO:0017827 malignant peripheral nerve sheath tumor, MONDO:0016752 benign peripheral nerve sheath tumor; NCBITaxon:9606 Homo sapiens; UBERON:0001021 nerve). Claim-only (semantic_triple: null, DESIGN.md A7): measured diagnostic classifier performance outcome. RTX-KG2 (kg2cploverdb.transltr.io): not applicable (claim-only).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +37,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "assay": "axial T1-weighted gadolinium-enhanced MRI radiomics (PyRadiomics) and gradient boost classification against surgical pathology"
 }

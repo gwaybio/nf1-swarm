@@ -13,8 +13,29 @@
   "source_date": "2021-08-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cohort of 95 MPNST and 171 BPNST across 3 institutions split 70:30 train:test; features selected via LASSO from 900 PyRadiomics features and clinical variables. Results (Primary Model: Imaging and Clinical Features) and Table 3 report training AUC 0.940, test-set AUC 0.845 (95% CI 0.823-0.979), PPV 0.760, NPV 0.833, F1 0.717, and accuracy 0.810 exceeding no-information rate (P = .001).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016752",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010833",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007039",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort of 95 MPNST and 171 BPNST across 3 institutions split 70:30 train:test; features selected via LASSO from 900 PyRadiomics features and clinical variables. Results (Primary Model: Imaging and Clinical Features) and Table 3 report training AUC 0.940, test-set AUC 0.845 (95% CI 0.823-0.979), PPV 0.760, NPV 0.833, F1 0.717, and accuracy 0.810 exceeding no-information rate (P = .001). Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (MONDO:0017827 malignant peripheral nerve sheath tumor, MONDO:0016752 benign peripheral nerve sheath tumor, HP:0010833 Spontaneous pain sensation, MONDO:0007039 NF2-related schwannomatosis; NCBITaxon:9606 Homo sapiens; UBERON:0001021 nerve). Claim-only (semantic_triple: null, DESIGN.md A7): measured diagnostic classifier performance outcome. RTX-KG2 (kg2cploverdb.transltr.io): not applicable (claim-only).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +47,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "assay": "axial T1-weighted gadolinium-enhanced MRI radiomics (PyRadiomics) and gradient boost classification against surgical pathology"
 }
