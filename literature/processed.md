@@ -1894,3 +1894,4 @@
 | Sbidian E, Hadj-Rabia S, Riccardi VM et al. (2012) Orphanet J Rare Dis | 22943186 | 7 | 2026-12-25 | pending_e27a15d4, pending_f49b342c, pending_73b5cba1, pending_a34a6196, pending_5f965bae, pending_66cd1434, pending_9c237b3f |
 | Ponti et al. (2011) Hered Cancer Clin Pract | 21838856 | 10 | 2026-12-25 | pending_06474d35, pending_9bcc5fb0, pending_8b7b4bb3, pending_6d3c6260, pending_06ea7195, pending_7fb70e89, pending_77da389e, pending_925513ae, pending_a6953f13, pending_798e1320 |
 | Kunisada et al. (2021) | 33878668 | 3 | 2026-12-25 | 289821d5, 96c57508, 10e07557 |
+| Heaney et al. (2020) Mol Genet Genomic Med | 33085177 | 9 | 2026-12-25 | pending_e68a983c, pending_81ed311e, pending_163eb4a7, pending_854f551e, pending_3637afdb, pending_86cff371, pending_ad96eda0, pending_7493d257, pending_a4488b24 |
