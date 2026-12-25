@@ -10,7 +10,26 @@
   "source_date": "2017-09-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "CHEBI:28748",
+      "label": "Drug",
+      "name": "doxorubicin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CHEBI:5864",
+      "label": "Drug",
+      "name": "ifosfamide",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0017827",
+      "label": "Disease",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +40,23 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "middle mediastinum",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0008821",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +67,5 @@
   "claim_text": "In a single human case of locally advanced, unresectable sporadic middle mediastinal MPNST (n=1), intravenous doxorubicin plus ifosfamide (AI) chemotherapy achieved a partial response after four cycles, with six cycles administered in total.",
   "source_quote": "As the mediastinal tumor was considered to be locally advanced and unresectable, the patient was treated with chemotherapy containing doxorubicin and ifosfamide (AI therapy: a total of 5 mg/m2 of ifosfamide and 60 mg/m2 doxorubicin were administered intravenously on days 1–2, and 40 mg of dexamethasone on days 1–3). A partial response was achieved after four cycles of AI therapy and in total six cycles of AI therapy were performed.",
   "assay": "chest radiography and computed tomography response assessment",
-  "notes": "Case report (n=1, 64-year-old woman; Discussion: 'sporadic intrathoracic MPNST'). Paper prints ifosfamide dose as '5 mg/m2' (likely a unit typo for 5 g/m2) with 60 mg/m2 doxorubicin on days 1-2 and 40 mg dexamethasone on days 1-3. Major adverse effect was grade 4 neutropenia, with febrile neutropenia in cycle 1 controlled by G-CSF and antibiotics. Residual tumor remained inoperable due to large vessel involvement (Discussion)."
+  "notes": "Case report (n=1, 64-year-old woman; Discussion: 'sporadic intrathoracic MPNST'). Paper prints ifosfamide dose as '5 mg/m2' (likely a unit typo for 5 g/m2) with 60 mg/m2 doxorubicin on days 1-2 and 40 mg dexamethasone on days 1-3. Major adverse effect was grade 4 neutropenia, with febrile neutropenia in cycle 1 controlled by G-CSF and antibiotics. Residual tumor remained inoperable due to large vessel involvement (Discussion). | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null — two-drug combination chemotherapy [doxorubicin + ifosfamide] partial response in n=1 case cannot be attributed to a single Drug TREATS Disease subject without distorting combination efficacy). Entities: CHEBI:28748 (doxorubicin), CHEBI:5864 (ifosfamide), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0008821 (middle mediastinum), assay_id=null (combined chest radiography and CT response assessment). Evidence: ECO:0000180 verified. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, UBERON, ECO), NCBI Taxonomy; RTX-KG2c checked 2026-12-25 (CHEBI:28748|MONDO:0017827: 0 edges; CHEBI:5864|MONDO:0017827: 0 edges)."
 }
