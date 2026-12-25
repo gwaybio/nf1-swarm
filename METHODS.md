@@ -49,7 +49,7 @@ agents (Dirk, Otto, Archie, Rey) for each stage rather than a single model.
 The pipeline couples FETA extraction (Dirk/Otto) with claim verification
 (Archie), PI-level curation (Rey), and deterministic full-graph rebuild from
 accepted claims via `scripts/build_graph.py` (Kim). Stan is outside that pipeline.
-Gregory or Graude can request a separate review of one named comparison.
+Gregory or Graude can ask Stan to synthesize observations for a scientific question.
 
 ---
 
@@ -75,21 +75,19 @@ any CURIE deprecations or ontology term merges.
 
 ---
 
-## Comparing evidence before synthesis
+## Synthesizing evidence for a question
 
-Stan reviews a bounded comparison, not a publication count. Define the population
-or model, intervention or exposure, comparator, outcome, time and experimental
-unit. Pin the accepted records and search scope. Include claim-only findings,
-null results and opposing evidence. Preserve supporting passages, source versions
-and exclusions. Reconcile publication aliases and separate corrections, reused
-samples, shared controls and reanalyses before counting independent contributions.
+Stan selects observations that change the answer or its limits, including claim-only, null and opposing results.
+The question determines relevance; an incomplete set can still support a bounded answer.
+Pin the accepted records and preserve each measurement’s source passage, experimental context and uncertainty.
+Publication siblings provide context, not automatic additions to the evidence set.
 
-Report comparability separately from dependence. Two assessors can measure the
-same cohort, and independent studies can address different endpoints. A registry
-mention alone does not establish membership. Cite the basis for each judgment,
-report unresolved overlap as unknown, and explain whether a separate statistical
-review is warranted. Return one report to the requester. Deterministic routines
-belong in shared `scripts/`, not private agent tooling.
+Comparability and independence are separate judgments.
+Two assessors can measure the same cohort, and independent studies can address different endpoints.
+Check corrections, reanalyses, reused samples and shared controls; report unresolved overlap as unknown.
+Explain how observations change one another’s interpretation and distinguish source reports from deductions, citing the specific claims for both.
+State plausible alternatives and what remains unresolved, without assessing literature coverage.
+Return the answer to the requester without storing it; reconsider it when the question or observations change.
 
 Publication bias remains a concern [7,8,9], but neither a DOI threshold nor a
 shared triple selects a statistical model. This review does not pool estimates,

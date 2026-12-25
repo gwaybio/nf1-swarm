@@ -26,7 +26,7 @@ Two different things happen here, and we design them separately.
 | Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, `scripts/build_graph.py` (migrations 001–013 frozen) |
 | State of design | **Decided** (Part A) | **Decided** (Part B: G1–G6, G9, B6; builder implemented 2026-12-11; G7–G8 open) |
 
-A claim moves Dirk → Otto → Rey → Kim, with Archie verifying when needed. Stan reviews comparisons separately on explicit request from Gregory or Graude.
+A claim moves Dirk → Otto → Rey → Kim, with Archie verifying when needed. Stan synthesizes evidence separately for a scientific question from Gregory or Graude.
 The claim file accumulates the record at each stop; the graph receives what Rey has accepted.
 The claim design has to let the graph populate, but the two are designed on their own terms.
 
@@ -54,7 +54,7 @@ Fields by purpose:
 ## A2. The predicate says what the paper found; strength is a property — Decided
 
 The predicate of a claim's triple states the finding.
-Evidence annotations include `evidence_strength` and `evidence_type`. A comparison review does not populate `confidence_score`.
+Evidence annotations include `evidence_strength` and `evidence_type`. Evidence synthesis does not populate `confidence_score`.
 No predicate is chosen by strength.
 Anyone who wants only strong evidence filters on strength.
 
@@ -464,7 +464,7 @@ Questions that were open under this heading, and how the decision answers them:
   An edge has a derived `first_reported`, the earliest `source_date` among its claims.
 - **Edge properties that hold today's value** (`opposing_claim_count`, confidence).
   They are recomputed from the claims when the graph is built, so a rebuild at an older commit gives the value as of then.
-  `opposing_claim_count` is a legacy edge field. Stan’s comparison review does not write graph properties.
+  `opposing_claim_count` is a legacy edge field. Stan’s synthesis does not write graph properties.
 - **Which clock an "as of" query uses by default.**
   The graph carries the paper clock, and `scripts/graph_as_of.py` (#169, merged) slices it by year, with seed edges dated by `approval_date`.
   The curation clock is a rebuild at a past commit.

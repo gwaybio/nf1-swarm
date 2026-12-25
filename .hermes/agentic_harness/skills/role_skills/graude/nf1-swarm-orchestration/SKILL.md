@@ -60,7 +60,7 @@ A `[DIRK]` issue stays OPEN until every primary claim from that paper is `accept
 - **Three-tier validation:** pre-commit/local (`claim_validator.py`, `check_claim_folders.py`), CI (`bmt` Biolink + full `pytest`), Kim write-time (SRI Node Normalizer).
 - **Check spec files, not memory** (`uv run python` with yaml) for ontology/schema questions.
 - **Rey's rejections expose schema gaps, not Dirk/Otto failures:** open an Emily issue on systematic patterns.
-- **Stan (outside the pipeline):** Only Gregory or an explicit request from you can start a review. Send one named comparison and a bounded set of accepted IDs or search scope, never a DOI threshold. Ask for one cited report on comparability, overlap and readiness, not a score. Return it to the requester; route material corrections to Rey.
+- **Stan (outside the pipeline):** Only Gregory or an explicit request from you can start a review. Send a scientific question and a bounded set of accepted IDs or search scope, never a DOI threshold. Ask for a cited synthesis of what the observations mean together and what remains uncertain, not a score. Return it to the requester; route material corrections to Rey.
 - **Errata:** check `<PMID>[pmid] AND erratum[pt]` before accepting numerical claims; route unresolved discrepancies to Archie.
 - **Dedup:** SQLite (`scripts/lookup.py --pmid`) for papers; Neo4j for claims (no Paper nodes in Neo4j). Review articles are discovery leads (`claims/secondary/`), not primary claim sources.
 - **Live graph writes:** always get a rolled-back dry run with before/after counts and Gregory's approval before `NF1_BUILD_LIVE=1`; schema and data are separate steps. On Neo4j auth lockout, stop all agents immediately.
