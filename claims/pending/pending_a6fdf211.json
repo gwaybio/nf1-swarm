@@ -8,7 +8,43 @@
   "source_date": "2024-03-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:123131802",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5133",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:836",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:142",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +55,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +74,7 @@
   "tissue": "malignant peripheral nerve sheath tumor (cisMPNST)",
   "assay": "immunohistochemistry (IHC)",
   "source_quote": "Consequently, we observed enhanced tumor growth delay and significantly increased apoptosis upon STING activation followed by ICB compared with STING activation alone (for cleaved caspase 3: ADU-S100 vs. ADU-S100 plus anti–PD-1, P < 0.0001; for cleaved PARP: ADU-S100 vs. ADU-S100 plus anti–PD-1, P = 0.0007).",
-  "notes": "Discussion and Results Figure 5C-D, Supplemental Figure 7B."
+  "notes": "Discussion and Results Figure 5C-D, Supplemental Figure 7B. | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null per DESIGN.md A7 — comparative combination ADU-S100 + anti-PD-1 vs monotherapy apoptosis IHC readout). Entities: PUBCHEM.COMPOUND:123131802 (ADU-S100), MONDO:0017827 (MPNST), NCBIGene:5133 (PDCD1/PD-1), NCBIGene:836 (CASP3), NCBIGene:142 (PARP1), NCBIGene:4763 (NF1), NCBIGene:7157 (TP53). Context: organism_id=NCBITaxon:10090, assay_id=OBI:0001986. Sources (2026-12-25): SRI Name Resolver & SRI Node Normalizer (Babel/Biolink 4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0); PubChem PUG-REST (CID 123131802 ADU-S100 / ML RR-S2 CDA; CID 131986567 STING agonist-3 / SA3); EBI OLS4 (MONDO, HPO, OBI, ECO); NCBI Taxonomy (NCBITaxon:10090); RTX-KG2c PloverDB checked 2026-12-25 ({'PUBCHEM.COMPOUND:123131802|MONDO:0017827': 0, 'PUBCHEM.COMPOUND:123131802|NCBIGene:340061': 0, 'PUBCHEM.COMPOUND:131986567|MONDO:0017827': 0, 'PUBCHEM.COMPOUND:131986567|NCBIGene:340061': 0}).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0001986"
 }

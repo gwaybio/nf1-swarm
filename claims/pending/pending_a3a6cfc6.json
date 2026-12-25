@@ -8,17 +8,55 @@
   "source_date": "2024-03-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:123131802",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:340061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "ADU-S100",
+    "subject_id": "PUBCHEM.COMPOUND:123131802",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +71,6 @@
   "tissue": "malignant peripheral nerve sheath tumor (cisMPNST)",
   "assay": "tumor volume measurement",
   "source_quote": "Of note, we found that the STING agonist alone was able to significantly slow MPNST growth in our cisNP mice (percentage increase in tumor volume for control vs. ADU-S100 treatment, P = 0.0123; Figure 4, D and E); percentage increase in tumor volume for control vs. SA3 treatment, P = 0.0384; Supplemental Figure 2F). However, STING activation alone could not completely ablate the tumor.",
-  "notes": "Discussion (and Results Figure 3D-E, Figure 4D-E): 50 ug intratumoral ADU-S100 on days 1, 4, and 7; 12-day treatment window. Split from SA3 monotherapy."
+  "notes": "Discussion (and Results Figure 3D-E, Figure 4D-E): 50 ug intratumoral ADU-S100 on days 1, 4, and 7; 12-day treatment window. Split from SA3 monotherapy. | Grounded by Otto (2026-12-25): triple PUBCHEM.COMPOUND:123131802 (ADU-S100) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (MPNST, positive polarity; preclinical monotherapy growth delay in cisNP mice, P=0.0123). Related entities: NCBIGene:340061 (STING1), NCBIGene:4763 (NF1), NCBIGene:7157 (TP53). Context: organism_id=NCBITaxon:10090. Sources (2026-12-25): SRI Name Resolver & SRI Node Normalizer (Babel/Biolink 4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0); PubChem PUG-REST (CID 123131802 ADU-S100 / ML RR-S2 CDA; CID 131986567 STING agonist-3 / SA3); EBI OLS4 (MONDO, HPO, OBI, ECO); NCBI Taxonomy (NCBITaxon:10090); RTX-KG2c PloverDB checked 2026-12-25 ({'PUBCHEM.COMPOUND:123131802|MONDO:0017827': 0, 'PUBCHEM.COMPOUND:123131802|NCBIGene:340061': 0, 'PUBCHEM.COMPOUND:131986567|MONDO:0017827': 0, 'PUBCHEM.COMPOUND:131986567|NCBIGene:340061': 0}).",
+  "organism_id": "NCBITaxon:10090"
 }

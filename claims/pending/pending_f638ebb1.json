@@ -8,17 +8,50 @@
   "source_date": "2024-03-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:123131802",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "ADU-S100",
+    "subject_id": "PUBCHEM.COMPOUND:123131802",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +66,6 @@
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "tumor volume measurement",
   "source_quote": "We let tumors develop until they were at least 5 mm in diameter and then treated them with ADU-S100 or vehicle. As in the case of cisMPNST, growth of these tumors was significantly delayed upon ADU-S100 treatment but had not completely regressed (Supplemental Figure 5, B and C).",
-  "notes": "Results, Supplemental Figure 5A-C. Conditional deletion of Nf1 and p53 in Schwann cell precursors induced by 40 ug subcutaneous 4-hydroxytamoxifen at 1 week of age."
+  "notes": "Results, Supplemental Figure 5A-C. Conditional deletion of Nf1 and p53 in Schwann cell precursors induced by 40 ug subcutaneous 4-hydroxytamoxifen at 1 week of age. | Grounded by Otto (2026-12-25): triple PUBCHEM.COMPOUND:123131802 (ADU-S100) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (MPNST, positive polarity; preclinical monotherapy growth delay in conditional PLP-CreERT2; Nf1fl/fl; p53fl/fl mice). Related entities: NCBIGene:4763 (NF1), NCBIGene:7157 (TP53). Context: organism_id=NCBITaxon:10090. Sources (2026-12-25): SRI Name Resolver & SRI Node Normalizer (Babel/Biolink 4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0); PubChem PUG-REST (CID 123131802 ADU-S100 / ML RR-S2 CDA; CID 131986567 STING agonist-3 / SA3); EBI OLS4 (MONDO, HPO, OBI, ECO); NCBI Taxonomy (NCBITaxon:10090); RTX-KG2c PloverDB checked 2026-12-25 ({'PUBCHEM.COMPOUND:123131802|MONDO:0017827': 0, 'PUBCHEM.COMPOUND:123131802|NCBIGene:340061': 0, 'PUBCHEM.COMPOUND:131986567|MONDO:0017827': 0, 'PUBCHEM.COMPOUND:131986567|NCBIGene:340061': 0}).",
+  "organism_id": "NCBITaxon:10090"
 }

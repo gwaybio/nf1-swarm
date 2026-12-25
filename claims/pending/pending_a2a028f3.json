@@ -8,7 +8,48 @@
   "source_date": "2024-03-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:123131802",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-1834941",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:340061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3661",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4790",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +60,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +78,7 @@
   "cell_line": "cisMPNST",
   "assay": "Western blot analysis",
   "source_quote": "We first tested ADU-S100 on 2 different MPNST cell lines: a mouse MPNST cell line derived from Nf1- and p53-null skin progenitor cells (HTS-Luc MPNST) and cisMPNST cells derived from cisNP mice. Cells were treated for 8, 18, 24, or 48 hours and then harvested for Western blot analysis, which showed increased expression of phosphorylated IRF (p-IRF) and p–NF-ĸB, indicating STING pathway activation after 8 hours of ADU-S100 treatment (Supplemental Figure 1, B and C).",
-  "notes": "Results, Supplemental Figure 1B-C; Methods ('Cell culturing'): cells were treated with 10 uM ADU-S100 for 8, 18, 24, or 48 hours. Split from HTS-Luc MPNST cell line context."
+  "notes": "Results, Supplemental Figure 1B-C; Methods ('Cell culturing'): cells were treated with 10 uM ADU-S100 for 8, 18, 24, or 48 hours. Split from HTS-Luc MPNST cell line context. | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null per DESIGN.md A7 — Drug activation of STING pathway/phospho-markers has no Drug-domain ACTIVATES predicate in edge_constraints.yaml v2.2). Entities: PUBCHEM.COMPOUND:123131802 (ADU-S100), REACT:R-HSA-1834941 (STING mediated induction of host immune responses), MONDO:0017827 (MPNST), NCBIGene:340061 (STING1), NCBIGene:3661 (IRF3), NCBIGene:4790 (NFKB1), NCBIGene:4763 (NF1), NCBIGene:7157 (TP53). Context: organism_id=NCBITaxon:10090, assay_id=OBI:0000854 (western blot assay); cell_line_id left null (cisMPNST not in Cellosaurus). Sources (2026-12-25): SRI Name Resolver & SRI Node Normalizer (Babel/Biolink 4.4.3; local bmt 4.4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0); PubChem PUG-REST (CID 123131802 ADU-S100 / ML RR-S2 CDA; CID 131986567 STING agonist-3 / SA3); EBI OLS4 (MONDO, HPO, OBI, ECO); NCBI Taxonomy (NCBITaxon:10090); RTX-KG2c PloverDB checked 2026-12-25 ({'PUBCHEM.COMPOUND:123131802|MONDO:0017827': 0, 'PUBCHEM.COMPOUND:123131802|NCBIGene:340061': 0, 'PUBCHEM.COMPOUND:131986567|MONDO:0017827': 0, 'PUBCHEM.COMPOUND:131986567|NCBIGene:340061': 0}).",
+  "organism_id": "NCBITaxon:10090",
+  "assay_id": "OBI:0000854"
 }
