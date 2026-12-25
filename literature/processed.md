@@ -1812,3 +1812,4 @@
 | Piotrowski et al. (2014) Nat Genet | 24362817 | 8 | 2026-12-25 | a581ae77, 599a4c9f, 930c6e59, 837f300b, cb2dc08b, 61d87879, fe3baf6e, a70c7fa3 |
 | Smith MJ, Isidor B, Beetz C et al. (2015) Neurology — germline LZTR1 mutations in schwannomatosis and unilateral vestibular schwannoma (NF2/SMARCB1/LZTR1 cohort; no NF1 patients or biology; out of scope, 0 NF1 claims) | 25480913 | 0 | 2026-12-25 | 0 claims |
 | Bigenzahn et al. (2018) Science | 30442766 | 12 | 2026-12-25 | 1b7309a1, 779a1ecf, 86987863, 6dc63e4a, 7213dd01, 3a2d3de1, c75da45e, 75a6daee, c7ff3c0d, 07cdd8f6, 225d2552, 5e8c0e4d |
+| Anastasaki et al. (2024) | 38607967 | 4 | 2026-12-25 | pending_c4a4bb05, pending_893e2c7d, pending_370dfb27, pending_c17d1ceb |
