@@ -1871,3 +1871,4 @@
 | S Suttur M et al. (2009) Indian J Hum Genet | 20680156 | 2 | 2026-12-25 | ced2a273, d84ee926 |
 | Gengel N, Marshall I (2017) — Pediatr Rep | 28706617 | 2 | 2026-12-25 | b804d93a, 34bd763c |
 | Razavi et al. (2018) Cancer Cell | 30205045 | 7 | 2026-12-25 | 948dba7e, 9218f9db, ebdff304, 5cc8c41a, 291e32d2, 25f96021, e09af00c |
+| Friedrich RE et al. (2021) In Vivo | 33910856 | 8 | 2026-12-25 | 33edaf92, bc4dfbad, 01867b98, 45d934b2, 8d321a4a, 1bcdf129, 2f19f0fe, 205997c2 |
