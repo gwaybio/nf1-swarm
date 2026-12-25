@@ -2033,3 +2033,4 @@
 | M S, Joseph B, Nath SG et al. (2014) — J Clin Diagn Res | 25654048 | 4 | 2026-12-25 | e53d4f26, a8e690d2, 252eba32, f7d816d9 |
 | Vongsumran et al. (2020) | 32595117 | 6 | 2026-12-25 | 37b828ee, 2dc04959, 2278e8ca, b4781149, 7a1fbd9c, 1cad748e |
 | Voutsinas S, Wynne-Davies R (1983) — J Med Genet | 6417335 | 2 | 2026-12-25 | 4a0b4769, 025bba7e |
+| Alfurayh MA et al. (2023) Cureus | 37181996 | 21 | 2026-12-25 | 7ee11e4d, 4a8b212c, c77aa6c2, 91b7d88d, 3060b59a, 1ceaf97e, f701e845, 7afa4523, 08b8b046, ab3f4cd5, 4270837f, ee0ba346, 13672416, e29ba997, 53419065, 3b2c519b, b21f7869, 7d1b16c0, e44049f0, ee5e111e, 35e41b8d |
