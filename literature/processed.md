@@ -2106,3 +2106,4 @@
 | Carlier A, Brems H, Ashbourn JM et al. (2016) Sci Rep | 26822862 | 7 | 2026-12-25 | pending_ae5337d5, pending_e208257f, pending_feb68317, pending_c22aa753, pending_cf3e4df4, pending_5562209e, pending_941166eb |
 | Leena JB, Fernandes H, Swethadri GK (2013) — Indian J Surg | 24426502 | 2 | 2026-12-25 | pending_0155bd0a, pending_3170af2d |
 | Cantero et al. (2020) Neurooncol Adv | 32642724 | 3 | 2026-12-25 | a13bdda7, ba49ed64, 70125da4 |
+| Zhang H, Hudson FZ, Xu Z et al. (2018) | 29847659 | 13 | 2026-12-25 | 327b7d14, 13c38d9d, bf3e32be, 95f0154f, ed00f29e, 818c936e, fa6d564a, ea577e53, ac650723, 5864ec7f, 53c5518f, cee0a56c, f418db2c |
