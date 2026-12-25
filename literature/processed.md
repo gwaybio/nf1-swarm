@@ -1959,3 +1959,4 @@
 | Uthoff et al. (2019) — J Neuroradiol | 29958847 | 6 | 2026-12-25 | 368d67fe, 39407166, 7cc58733, ad0df794, 1bf3f966, 264f26b3 |
 | Maani et al. (2019) Cancers (Basel) | 31121919 | 8 | 2026-12-25 | 48e826ec, b3c2d302, fc4a4c67, 3f7ee45e, ac4b5698, 3cdb7663, aa95aac9, 389d8d31 |
 | Miguel et al. (2015) — Neuropsychiatr Dis Treat | 25848279 | 5 | 2026-12-25 | de8bbd31, fb907c3e, ea2e2ffb, a9f94d84, 66050434 |
+| Bulgheroni et al. (2019) | 30733835 | 10 | 2026-12-25 | 9e246618, 0f59f8e7, 2212d651, d40e8946, 3151d97d, 3a39cd31, 9bf4775f, f9e33e54, 2336e8b8, 281a4bd5 |
