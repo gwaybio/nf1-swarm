@@ -2113,3 +2113,4 @@
 | Leisti EL, Pyhtinen J, Poyhonen M (1996) AJNR Am J Neuroradiol | 8896624 | 2 | 2026-12-25 | 97deef96, 307492dd |
 | Kistler et al. (2014) J Gastrointest Oncol | 25436139 | 2 | 2026-12-25 | 80859a64, 5e4a67df |
 | Griffiths AP, White J, Dawson A (1998) Postgrad Med J | 10197217 | 2 | 2026-12-25 | e25e2ab9, d5fbd10b |
+| Kang MJ, Kang H, Kim HO, Park YM (2008) Ann Dermatol | 27303156 | 3 | 2026-12-25 | pending_77134346, pending_33863ef7, pending_ff286009 |
