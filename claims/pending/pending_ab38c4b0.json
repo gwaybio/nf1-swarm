@@ -15,20 +15,50 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "RABL6A (Rab-like protein 6)",
+    "subject_id": "UniProtKB:Q3YEC7",
+    "predicate": "INHIBITS",
+    "object": "cellular senescence",
+    "object_id": "GO:0090398"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q3YEC7",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:55684",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0090398",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "Schwann cell",
+  "cell_type_id": "CL:0002573",
   "assay": "Senescence-associated beta-galactosidase staining, hemocytometer cell counting, and Trypan blue viability assay",
-  "notes": "Low-passage (P2-4) primary human spinal nerve Schwann cells transduced with two independent RABL6A shRNAs (KD1, KD2) vs empty vector (CON) (Section 2.2, Figure 2A,F,G; Methods 4.1-4.3). >=100 cells counted per sample across >=3 independent experiments; significantly slower proliferation without increased cell death.",
+  "notes": "Low-passage (P2-4) primary human spinal nerve Schwann cells transduced with two independent RABL6A shRNAs (KD1, KD2) vs empty vector (CON) (Section 2.2, Figure 2A,F,G; Methods 4.1-4.3). >=100 cells counted per sample across >=3 independent experiments; significantly slower proliferation without increased cell death. Grounding (2026-12-25, SRI Name Resolver + Node Normalizer, UniProtKB, EBI OLS4 CL/UBERON): RABL6A -> UniProtKB:Q3YEC7 (NCBIGene:55684), cellular senescence -> GO:0090398 (canonical Node Normalizer ID for REACT:R-HSA-2559583); context NCBITaxon:9606, CL:0002573, UBERON:0001780. RTX-KG2: 0 existing edges for NCBIGene:55684-GO:0090398 and NCBIGene:55684-REACT:R-HSA-2559583.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "tissue": "spinal nerve",
+  "tissue_id": "UBERON:0001780",
   "construct": "pLKO.1 lentiviral RABL6A shRNA (KD1, KD2) vs empty vector control (CON)"
 }
