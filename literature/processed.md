@@ -1862,3 +1862,4 @@
 | Stark AE (2019) Twin Res Hum Genet — stochastic mutation-selection simulation study using speculative published NF1 parameters as illustrative example (no new primary NF1 biological/clinical data; 0 primary claims) | 31342894 | 0 | 2026-12-25 | 0 claims |
 | Cooper et al. (2019) Clin Cancer Res | 30796033 | 10 | 2026-12-25 | d1058f72, 4824f4d6, bb6d345d, 5692d7c6, 67d21449, 8d1b74e1, 906b1638, 8f436cfe, 142613a5, b67c92f0 |
 | Wang et al. (2018) | 28891274 | 4 | 2026-12-25 | 32262630, 36215317, 1f7cf590, 8398b83b |
+| Berzaczy et al. (2017) | 29206885 | 4 | 2026-12-25 | fa4d9cb9, 6f7c040a, 5e5c426b, 4c58dc62 |
