@@ -11,7 +11,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:124540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "Stable shRNA-mediated knockdown of MSI2 significantly suppresses migration and Matrigel invasion of human NF1-deficient MPNST sNF96.2 cells.",
@@ -28,9 +49,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "statistical_association",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "sNF96.2",
+  "cell_line_id": "CVCL_K281",
   "construct": "pLKO.1-MSI2 (shMSI2)",
   "assay": "Transwell migration and Matrigel invasion assay",
   "source_quote": "As shown in the transwell assay (Fig. 1e), knockdown of MSI2 in ST8814 and sNF96.2 cells resulted in an approximately 63–72% reduction of migratory capacity and an approximately 54–73% reduction of invasive capacity.",
-  "notes": "Split by cell line (sNF96.2) per DESIGN.md A5. Combined range reported across ST8814 and sNF96.2 is 63-72% migration reduction and 54-73% invasion reduction (Fig. 1e, *P < 0.05), corroborated by wound-healing assay (Fig. 1f)."
+  "notes": "Split by cell line (sNF96.2) per DESIGN.md A5. Combined range reported across ST8814 and sNF96.2 is 63-72% migration reduction and 54-73% invasion reduction (Fig. 1e, *P < 0.05), corroborated by wound-healing assay (Fig. 1f). Grounding (2026-12-25, SRI Name Resolver/Node Normalizer, Cellosaurus, NCBI Taxonomy): MSI2=NCBIGene:124540, MPNST=MONDO:0017827, NF1=MONDO:0018975, sNF96.2=CVCL_K281, organism_id=NCBITaxon:9606. RTX-KG2 (checked 2026-12-25): 0 edges between NCBIGene:124540 and MONDO:0017827 or MONDO:0018975. Claim-only (semantic_triple: null): in vitro shRNA knockdown assay on cellular migration/invasion has no clean predicate in edge_constraints.yaml v2.2."
 }

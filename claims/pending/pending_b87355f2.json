@@ -11,7 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:124540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q03135",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "shRNA-mediated knockdown of MSI2 inhibits CAV1 ubiquitination and elevates CAV1 protein levels via the proteasomal degradation pathway in human NF1-deficient MPNST ST8814 cells.",
@@ -28,9 +54,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST8814",
+  "cell_line_id": "CVCL_8916",
   "construct": "pLKO.1-MSI2 (shMSI2)",
   "assay": "immunoprecipitation and Western blotting",
   "source_quote": "The results showed that the anti-ubiquitin CAV1 antibody (FK2) showed multiple corresponding bands (Fig. 2i), demonstrating that shMSI2 inhibits the ubiquitination of CAV1 in ST8814 cells. All data indicate that the increase in CAV1 after MSI2 knockdown is due to CAV1 ubiquitination and subsequent proteasomal degradation.",
-  "notes": "Cells treated with MG132 (5 ug/ml, 6 h) before anti-CAV1 IP and anti-ubiquitin (FK2) WB (Methods: Caveolin-1 ubiquitylation assay; Fig. 2i). Supported by elevated CAV1 protein after shMSI2 (Fig. 2f) and MG132-induced CAV1 accumulation in ST8814 (Fig. 2g-h)."
+  "notes": "Cells treated with MG132 (5 ug/ml, 6 h) before anti-CAV1 IP and anti-ubiquitin (FK2) WB (Methods: Caveolin-1 ubiquitylation assay; Fig. 2i). Supported by elevated CAV1 protein after shMSI2 (Fig. 2f) and MG132-induced CAV1 accumulation in ST8814 (Fig. 2g-h). Grounding (2026-12-25, SRI Name Resolver/Node Normalizer, Cellosaurus, NCBI Taxonomy): MSI2=NCBIGene:124540, CAV1=UniProtKB:Q03135, MPNST=MONDO:0017827, NF1=MONDO:0018975, ST8814=CVCL_8916, organism_id=NCBITaxon:9606. RTX-KG2 (checked 2026-12-25): 0 edges between NCBIGene:124540 and NCBIGene:857/UniProtKB:Q03135. Claim-only (semantic_triple: null): shRNA knockdown effect on ubiquitination and proteasomal protein abundance does not cleanly match INHIBITS (activity qualifier) in edge_constraints.yaml v2.2."
 }

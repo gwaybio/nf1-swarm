@@ -11,7 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q96DH6",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q03135",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "In paired human NF1-MPNST clinical specimens, lung metastases show higher MSI2 immunohistochemistry scores and lower CAV1 immunohistochemistry scores than primary tumors.",
@@ -28,8 +54,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "immunohistochemistry",
+  "assay_id": "OBI:0001986",
   "source_quote": "The results showed that in patients with lung metastasis, the MSI2 IHC score in the primary tumour was lower than it was in the lung metastases. In contrast, the CAV1 IHC score in the primary tumour was significantly higher than it was in the lung metastases (Fig. 3e, f).",
-  "notes": "Fig. 3e-f: paired specimens of NF1-MPNST lung metastases and primary lesions; exact number of paired patients and p-value not stated in text, so evidence_strength capped at 2."
+  "notes": "Fig. 3e-f: paired specimens of NF1-MPNST lung metastases and primary lesions; exact number of paired patients and p-value not stated in text, so evidence_strength capped at 2. Grounding (2026-12-25, SRI Name Resolver/Node Normalizer, UBERON, EBI OLS4 OBI, NCBI Taxonomy): MSI2=UniProtKB:Q96DH6, CAV1=UniProtKB:Q03135, MPNST=MONDO:0017827, NF1=MONDO:0018975, lung=UBERON:0002048, assay_id=OBI:0001986, organism_id=NCBITaxon:9606. RTX-KG2 (checked 2026-12-25): 0 edges between NCBIGene:124540/NCBIGene:857 and MONDO:0017827. Claim-only (semantic_triple: null): comparative paired IHC scores for two proteins in metastases vs primary tumors."
 }

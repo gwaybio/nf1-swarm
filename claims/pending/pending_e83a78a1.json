@@ -11,7 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q96DH6",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:857",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "MSI2 protein does not bind CAV1 mRNA in human NF1-deficient MPNST ST8814 cells, as measured by RNA immunoprecipitation relative to IgG control.",
@@ -28,8 +54,10 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST8814",
+  "cell_line_id": "CVCL_8916",
   "assay": "RNA immunoprecipitation",
   "source_quote": "We also found that MSI2 could not bind to CAV1 mRNA through RNA-immunoprecipitation experiments (Fig. 2c).",
-  "notes": "Negative interaction finding (result_polarity: negative). Fig. 2c caption: 'RNA-immunoprecipitation in ST8814 cells using an anti-IgG control or anti-MSI-2 antibody. CAV1 or GAPDH mRNA abundance in immuneprecipitated fraction was determined by qRT-PCR. Results are presented relative to IgG immunoprecipitation, set as 1.'"
+  "notes": "Negative interaction finding (result_polarity: negative). Fig. 2c caption: 'RNA-immunoprecipitation in ST8814 cells using an anti-IgG control or anti-MSI-2 antibody. CAV1 or GAPDH mRNA abundance in immuneprecipitated fraction was determined by qRT-PCR. Results are presented relative to IgG immunoprecipitation, set as 1.' Grounding (2026-12-25, SRI Name Resolver/Node Normalizer, Cellosaurus, NCBI Taxonomy): MSI2=UniProtKB:Q96DH6, CAV1=NCBIGene:857, MPNST=MONDO:0017827, NF1=MONDO:0018975, ST8814=CVCL_8916, organism_id=NCBITaxon:9606. RTX-KG2 (checked 2026-12-25): 0 edges between NCBIGene:124540 and NCBIGene:857. Claim-only (semantic_triple: null): negative protein-mRNA binding finding with no matching predicate in edge_constraints.yaml v2.2."
 }

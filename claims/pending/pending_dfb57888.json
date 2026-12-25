@@ -11,7 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:124540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:857",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "In an NSG mouse tail-vein xenograft model of human NF1-MPNST ST8814 cells (n=4 per group), MSI2 knockdown significantly reduces lung metastasis by bioluminescence at 4 weeks and H&E lung nodule count, and concurrent CAV1 knockdown restores lung metastasis.",
@@ -28,10 +54,13 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "statistical_association",
   "organism": "Mus musculus",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "ST8814",
+  "cell_line_id": "CVCL_8916",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "construct": "pLKO.1-MSI2 (shMSI2); pLKO.1-CAV1 (shCAV1); GFP-luciferase",
   "assay": "tail-vein xenograft bioluminescence imaging and H&E histopathology",
   "source_quote": "Compared with the control group, knockdown of MSI2 significantly inhibited the lung fluorescence value of the animal model after 4 weeks, while the lung fluorescence value was significantly restored in the shMSI2/shCAV1 group (Fig. 5a). Haematoxylin and eosin (HE) staining showed that fewer lung metastatic nodes were detected in the group treated with shMSI2 compared to the control group, but the node number was restored in the shMSI2/shCAV1 group (Fig. 5b).",
-  "notes": "Female NSG mice (6-8 weeks, n=4/group, 2x10^6 GFP-luciferase ST8814 cells via tail vein; *P < 0.05 in Fig. 5a-b). Minor reporting inconsistency in paper: Methods state imaging after 8 weeks, whereas Results and Fig. 5a state 4 weeks, and Fig. 5b caption says 'four nude mice per group' instead of NSG mice."
+  "notes": "Female NSG mice (6-8 weeks, n=4/group, 2x10^6 GFP-luciferase ST8814 cells via tail vein; *P < 0.05 in Fig. 5a-b). Minor reporting inconsistency in paper: Methods state imaging after 8 weeks, whereas Results and Fig. 5a state 4 weeks, and Fig. 5b caption says 'four nude mice per group' instead of NSG mice. Grounding (2026-12-25, SRI Name Resolver/Node Normalizer, Cellosaurus, UBERON, NCBI Taxonomy): MSI2=NCBIGene:124540, CAV1=NCBIGene:857, MPNST=MONDO:0017827, NF1=MONDO:0018975, ST8814=CVCL_8916, lung=UBERON:0002048, organism_id=NCBITaxon:10090. RTX-KG2 (checked 2026-12-25): 0 edges between NCBIGene:124540/NCBIGene:857 and MONDO:0017827. Claim-only (semantic_triple: null): in vivo xenograft knockdown/rescue metastasis experiment."
 }

@@ -10,8 +10,29 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "bel_notation": "complex(p(HGNC:MSI2), p(HGNC:CAV1))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q96DH6",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q03135",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "Endogenous MSI2 protein physically interacts with endogenous CAV1 protein in human NF1-deficient MPNST ST8814 cells, as demonstrated by reciprocal co-immunoprecipitation.",
@@ -28,8 +54,10 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST8814",
+  "cell_line_id": "CVCL_8916",
   "assay": "co-immunoprecipitation",
   "source_quote": "To determine whether MSI2 protein interacts with CAV1 protein in cell lines, we performed co-immunoprecipitation experiments in ST8814 cell using the MSI2 antibody, and we found that CAV1 could be pulled down; further, the CAV1 antibody was used to pull down MSI2 (Fig. 2d), confirming the interaction between MSI2 and CAV1 in NF1-MPNST cells.",
-  "notes": "Reciprocal IP with anti-MSI2 and anti-CAV1 antibodies in ST8814 cells (Fig. 2d), following initial IP-MS screen (Supplemental Table 1)."
+  "notes": "Reciprocal IP with anti-MSI2 and anti-CAV1 antibodies in ST8814 cells (Fig. 2d), following initial IP-MS screen (Supplemental Table 1). Grounding (2026-12-25, SRI Name Resolver/Node Normalizer, Cellosaurus, NCBI Taxonomy): MSI2=UniProtKB:Q96DH6, CAV1=UniProtKB:Q03135, MPNST=MONDO:0017827, NF1=MONDO:0018975, ST8814=CVCL_8916, organism_id=NCBITaxon:9606. RTX-KG2 (checked 2026-12-25): 0 edges between UniProtKB:Q96DH6/NCBIGene:124540 and UniProtKB:Q03135/NCBIGene:857. Claim-only (semantic_triple: null): edge_constraints.yaml v2.2 has no Protein-Protein physical interaction predicate."
 }

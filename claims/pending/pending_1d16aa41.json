@@ -11,7 +11,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:857",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:124540",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Dataset",
+      "identifier": "GEO:GSE41747",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Dataset",
+      "identifier": "GEO:GSE66743",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "CAV1 mRNA expression is negatively correlated with MSI2 mRNA expression in human MPNST patient cohorts GSE41747 (Jessen cohort) and GSE66743 (Kolberg cohort).",
@@ -28,7 +59,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "assay": "microarray gene expression correlation analysis",
   "source_quote": "We first detected the correlation between MSI2 and CAV1 expression in two GEO databases and found that the CAV1 score is negatively correlated with the MSI2 score in two MPNST patient cohorts, Jessen_cohort (GEO: GSE41747) and Kolberg_cohort (GEO: GSE66743) (Fig. 3a, b).",
-  "notes": "Correlation analysis of normalized microarray expression scores in Kolberg cohort (GSE66743) and Jessen cohort (GSE41747) (Fig. 3a, b)."
+  "notes": "Correlation analysis of normalized microarray expression scores in Kolberg cohort (GSE66743) and Jessen cohort (GSE41747) (Fig. 3a, b). Grounding (2026-12-25, SRI Name Resolver/Node Normalizer, NCBI Taxonomy): CAV1=NCBIGene:857, MSI2=NCBIGene:124540, MPNST=MONDO:0017827, datasets=GEO:GSE41747/GEO:GSE66743, organism_id=NCBITaxon:9606. RTX-KG2 (checked 2026-12-25): 0 edges between NCBIGene:124540 and NCBIGene:857. Claim-only (semantic_triple: null): statistical gene-gene mRNA expression correlation has no matching predicate in edge_constraints.yaml v2.2."
 }

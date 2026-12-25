@@ -10,8 +10,19 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "bel_notation": "complex(p(HGNC:MSI2), p(HGNC:CAV1))",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q96DH6",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q03135",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "Human MSI2 protein directly interacts with full-length CAV1 protein in a cell-free GST pull-down assay using purified GST-MSI2 and His-tagged CAV1.",
@@ -28,8 +44,9 @@
   "evidence_type": "ECO:0000181",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "construct": "GST-MSI2; His-CAV1",
   "assay": "GST pull-down assay",
   "source_quote": "To verify that MSI2 can directly interact with CAV1 we performed GST pull-down of GST-tagged MSI2 with His-tagged CAV1, and the pulled down GST-MSI2 and His-tagged full-length CAV1 fractions were analysed by SDS-PAGE and Western blotting (Fig. 2e). The results confirmed that MSI2 can directly interact with CAV1.",
-  "notes": "GST-MSI2 purified from bacteria immobilized on GST beads and incubated with lysates from HEK293T cells transiently transfected with His-tagged full-length CAV1 (Methods: GST pull-down assay; Fig. 2e)."
+  "notes": "GST-MSI2 purified from bacteria immobilized on GST beads and incubated with lysates from HEK293T cells transiently transfected with His-tagged full-length CAV1 (Methods: GST pull-down assay; Fig. 2e). Grounding (2026-12-25, SRI Name Resolver/Node Normalizer, NCBI Taxonomy): MSI2 protein=UniProtKB:Q96DH6 (normalizes to NCBIGene:124540), CAV1 protein=UniProtKB:Q03135 (normalizes to NCBIGene:857), organism_id=NCBITaxon:9606. RTX-KG2 (checked 2026-12-25): 0 edges between UniProtKB:Q96DH6/NCBIGene:124540 and UniProtKB:Q03135/NCBIGene:857. Claim-only (semantic_triple: null): edge_constraints.yaml v2.2 has no Protein-Protein physical interaction predicate."
 }
