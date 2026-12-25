@@ -2069,3 +2069,4 @@
 | Chen L, Serdyuk T, Yang B et al. (2017) Mol Brain | 28673309 | 9 | 2026-12-25 | 6b610b1c, 355da692, 7c75f6de, 8ad25036, 727818c1, bb9a156c, 8cbebb0c, 007e6844, 8e8de50b |
 | Sundar et al. (2016) Asian J Neurosurg | 27695570 | 2 | 2026-12-25 | 925216e9, 668880ef |
 | Radtke et al. (2021) — Orphanet J Rare Dis | 33522938 | 8 | 2026-12-25 | 3d84f7fe, a2b8ae49, 9ad2a02d, fa87114a, 0455bdaa, e1c59534, ec347e4c, 58729ef7 |
+| Higgins EM, Bos JM, Mason-Suares H et al. (2017) JCI Insight — MRAS-mediated Noonan syndrome with cardiac hypertrophy (de novo p.Gly23Val and p.Thr68Ile MRAS variants in Noonan syndrome / non-NF1 RASopathy cohort of 109 patients; zero mentions of NF1 or neurofibromin; out of scope, 0 NF1 claims) | 28289718 | 0 | 2026-12-25 | 0 claims |
