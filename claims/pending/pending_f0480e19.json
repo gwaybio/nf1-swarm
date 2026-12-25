@@ -10,17 +10,60 @@
   "source_date": "2020-03-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231693",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "doxorubicin",
+    "subject_id": "CHEBI:28748",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +73,8 @@
   "claim_type": "drug_response",
   "knowledge_level": "statistical_association",
   "source_quote": "In NF1-MET tumors, doxorubicin treatment caused a significant decrease in tumor growth (Figure 5A; p < 0.0005); however, doxorubicin treatment was inferior to capmatinib or trametinib (Figure 5B).",
-  "notes": "Section 2.4, 3.5: linear mixed-effects models with FDR-adjusted contrasts (alpha = 0.05); doxorubicin 1 mg/kg once s.c., capmatinib 30 mg/kg BID p.o., trametinib 1 mg/kg QD p.o.",
+  "notes": "Section 2.4, 3.5: linear mixed-effects models with FDR-adjusted contrasts (alpha = 0.05); doxorubicin 1 mg/kg once s.c., capmatinib 30 mg/kg BID p.o., trametinib 1 mg/kg QD p.o. Grounded 2026-12-25 via SRI Name Resolver & Node Normalizer (nf1_core_cache/API), EBI OLS4 (OBI), and RTX-KG2 (literature.rtx_kg2). RTX-KG2 check (CHEBI:28748 -> MONDO:0017827): 0 existing edges.",
   "assay": "tumor growth analysis",
-  "genotype": "NF1-MET"
+  "genotype": "NF1-MET",
+  "organism_id": "NCBITaxon:10090"
 }
