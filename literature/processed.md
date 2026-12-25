@@ -1889,3 +1889,4 @@
 | Stradling et al. 1981 (Thorax) | 6797087 | 2 | 2026-12-25 | ed9b2aec, 7d0cf163 |
 | Azhar AF, Bittle JSH, Kwarcinski TJ et al. (2020) | 32675983 | 2 | 2026-12-25 | 2314400d, bb9ef5a9 |
 | Moratti C, Andersson T (2012) Interv Neuroradiol | 22958775 | 2 | 2026-12-25 | 2d6a57de, deb1af48 |
+| Kurahashi et al. (2003) Am J Hum Genet | 12557125 | 3 | 2026-12-25 | 3693e8d6, b8af3f0a, 557025c9 |
