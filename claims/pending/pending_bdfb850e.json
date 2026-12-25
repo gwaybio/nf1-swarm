@@ -7,11 +7,33 @@
   "source_year": 2015,
   "source_date": "2015-03-27",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:W6K4Y2",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Dictyostelium discoideum neurofibromin (axeB)",
+    "subject_id": "UniProtKB:W6K4Y2",
+    "predicate": "HOMOLOGOUS_TO",
+    "object": "Neurofibromin (human NF1)",
+    "object_id": "UniProtKB:P21359"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,7 +56,8 @@
   "evidence_type": "ECO:0000044",
   "knowledge_level": "knowledge_assertion",
   "organism": "Dictyostelium discoideum",
+  "organism_id": "NCBITaxon:44689",
   "assay": "sliding-window and global polypeptide sequence alignment (EMBOSS water and needle)",
-  "notes": "Aligned against Homo sapiens NF1 isoform 2 (NP_000258.1) in Figure 2A-B (Methods: Polypeptide sequence alignments).",
+  "notes": "Aligned against Homo sapiens NF1 isoform 2 (NP_000258.1) in Figure 2A-B (Methods: Polypeptide sequence alignments). | Grounded by Otto (2026-12-25): semantic_triple UniProtKB:W6K4Y2 HOMOLOGOUS_TO UniProtKB:P21359 (biolink:homologous_to; Protein -> Protein per edge_constraints.yaml v2.2). Entities: UniProtKB:W6K4Y2 (HAS_SUBJECT; Dictyostelium discoideum neurofibromin / axeB, strain DdB, 2605 aa, ENA HF565448.1 / EMBL CCP42396.1; archived to UniParc:UPI0003EC98AF as inactive 'Not part of a reference proteome' and lacks an NCBIGene ID because axeB is deleted in the AX4 reference genome), UniProtKB:P21359 (HAS_OBJECT; human neurofibromin, NP_000258.1 isoform 2), NCBIGene:4763 (HAS_OBJECT; human NF1 gene). Context: organism_id=NCBITaxon:44689 (Dictyostelium discoideum; aligned against Homo sapiens NCBITaxon:9606); assay_id left null (no exact OBI term for pairwise protein sequence alignment); evidence_type=ECO:0000044 verified. RTX-KG2c PloverDB check (2026-12-25): 0 existing edges for UniProtKB:W6K4Y2 -> UniProtKB:P21359. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25), UniProtKB/UniParc REST API, NCBI Entrez, EBI OLS4 (GO/ECO), edge_constraints.yaml v2.2, node_schemas.yaml v2.1, claim_contract.yaml v3.0.",
   "source_quote": "The Dictyostelium NF1 gene encodes a protein with the same domain organisation as the human version, with CRAL/TRIO and PH-like domains at the C-terminal side of the catalytic RasGAP domain (Figure 2A). It is also of a similar size, with homology extending across most of the two proteins' lengths (Figure 2B)."
 }
