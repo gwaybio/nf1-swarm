@@ -1996,3 +1996,4 @@
 | Jange RG, Nisar SP (2025) Eye (Lond) | 39424915 | 2 | 2026-12-25 | pending_2dc42e2b, pending_c3dec9f9 |
 | Rizvi et al. (2024) Oman J Ophthalmol | 39132121 | 6 | 2026-12-25 | 7f675b42, af453f87, 92ae2621, ef075321, ae4ae134, bf00f9d8 |
 | Aydin et al. (2004) | 16145592 | 6 | 2026-12-25 | 5519f581, 1a95ac7e, d124d284, dedd76ac, 30566604, 4fedecad |
+| Lucas CG, Gross AM, Romo CG et al. (2025) Neuro Oncol | 39500722 | 17 | 2026-12-25 | 24a45945, f53d80b6, ee8d95a1, b42b15b6, c9a984aa, 832f8c32, 4bdb33e5, 48a08ab9, 1da34748, 1c9e08b0, 67789012, ccae2d94, ac97ae25, 3a27b6e2, 239a1f1f, 5be058f1, 8d86f362 |
