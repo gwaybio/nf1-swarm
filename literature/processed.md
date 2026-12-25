@@ -1784,3 +1784,4 @@
 | Zayda et al. (2022) — J Orthop Traumatol | 36149607 | 6 | 2026-12-25 | f7d0a0b3, 7b208f79, 60565d4d, 2bb06a09, b7b56018, c2825558 |
 | Nichols RJ, Haderk F, Stahlhut C et al. (2018) | 30104724 | 12 | 2026-12-25 | c84d1c37, 4ebe0303, 87e6ec2c, 699891cd, 2f108466, 9f660c59, 709a7460, 549b1313, 8058c8cd, 5a817953, a2fce8a5, 611f7990 |
 | Meyerholz et al. (2017) J Histochem Cytochem | 28846462 | 1 | 2026-12-25 | pending_ee499eb3 |
+| Liu et al. (2021) | 33850471 | 9 | 2026-12-25 | pending_24394695, pending_5e47bc8c, pending_6910bc2c, pending_833d5023, pending_b9c0245d, pending_c37f5c60, pending_d055250f, pending_e3a596c2, pending_f005c99a |
