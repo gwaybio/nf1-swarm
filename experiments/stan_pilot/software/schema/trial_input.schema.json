@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stan_pilot/trial_input",
+  "title": "Stan pilot trial input: one JSON file per call (provisional, trial only)",
+  "description": "Shared boundary with the harness. The harness exposes only question and packet to the model; provenance is opaque to it. Packet claims are full accepted claim records at the revision, only allowed records.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "question",
+    "packet",
+    "provenance"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{3,63}$"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "requested",
+        "claims"
+      ],
+      "properties": {
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "requested": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^C[0-9]+$"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "claim_id",
+              "claim_text",
+              "status"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^C[0-9]+$"
+              },
+              "status": {
+                "const": "accepted"
+              }
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "trigger",
+        "question",
+        "seed",
+        "route",
+        "evidence_revision",
+        "eligible",
+        "supplied_ids",
+        "omitted",
+        "packet_sha256",
+        "caps",
+        "software",
+        "diagnostic"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string"
+        },
+        "trigger": {
+          "enum": [
+            "systematic",
+            "question_driven"
+          ]
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "claim_id",
+            "stratum",
+            "sampling_seed"
+          ],
+          "properties": {
+            "claim_id": {
+              "type": "string",
+              "pattern": "^C[0-9]+$"
+            },
+            "stratum": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sampling_seed": {
+              "type": [
+                "integer",
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "route": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version",
+            "parameters"
+          ],
+          "properties": {
+            "name": {
+              "enum": [
+                "source_study",
+                "entities",
+                "paths",
+                "text"
+              ]
+            },
+            "version": {
+              "type": "string"
+            },
+            "parameters": {
+              "type": "object"
+            },
+            "basis": {
+              "type": "object"
+            }
+          }
+        },
+        "evidence_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "eligible": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count",
+            "ranked_sha256",
+            "ranked_head"
+          ],
+          "description": "Ranked eligible IDs before the cap: total count, hash of the full ranked list, and its first entries. The full list is reproducible by re-running the route.",
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ranked_sha256": {
+              "type": "string"
+            },
+            "ranked_head": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "supplied_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^C[0-9]+$"
+          },
+          "description": "Packet order: the seed, then ascending claim number."
+        },
+        "supplied_basis": {
+          "type": "object",
+          "description": "claim_id -> why the route nominated it (seed: 'seed')."
+        },
+        "omitted": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "claim_id",
+              "reason"
+            ],
+            "properties": {
+              "claim_id": {
+                "type": "string"
+              },
+              "reason": {
+                "enum": [
+                  "cap",
+                  "token_ceiling",
+                  "withdrawn"
+                ]
+              }
+            }
+          }
+        },
+        "omitted_cap_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "packet_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "caps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max_records",
+            "max_input_tokens"
+          ],
+          "properties": {
+            "max_records": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_input_tokens": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "token_estimate_method": {
+              "type": "string"
+            },
+            "packet_token_estimate": {
+              "type": "integer"
+            }
+          }
+        },
+        "software": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "revision",
+            "dirty"
+          ],
+          "properties": {
+            "revision": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "dirty": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "diagnostic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "withdrawn",
+            "base_run_id"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "primary",
+                "rerun",
+                "changed_question",
+                "withdrawal"
+              ]
+            },
+            "withdrawn": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^C[0-9]+$"
+              }
+            },
+            "base_run_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "arm_order": {
+          "type": "object",
+          "properties": {
+            "order_seed": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "position": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
