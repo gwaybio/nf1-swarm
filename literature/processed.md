@@ -1893,3 +1893,4 @@
 | Gupta V, Sabri K, Whelan KF et al. (2015) — Middle East Afr J Ophthalmol | 25624686 | 4 | 2026-12-25 | pending_99f379c3, pending_580d123d, pending_6b3cc5a1, pending_8f271c3b |
 | Sbidian E, Hadj-Rabia S, Riccardi VM et al. (2012) Orphanet J Rare Dis | 22943186 | 7 | 2026-12-25 | pending_e27a15d4, pending_f49b342c, pending_73b5cba1, pending_a34a6196, pending_5f965bae, pending_66cd1434, pending_9c237b3f |
 | Ponti et al. (2011) Hered Cancer Clin Pract | 21838856 | 10 | 2026-12-25 | pending_06474d35, pending_9bcc5fb0, pending_8b7b4bb3, pending_6d3c6260, pending_06ea7195, pending_7fb70e89, pending_77da389e, pending_925513ae, pending_a6953f13, pending_798e1320 |
+| Kunisada et al. (2021) | 33878668 | 3 | 2026-12-25 | 289821d5, 96c57508, 10e07557 |
