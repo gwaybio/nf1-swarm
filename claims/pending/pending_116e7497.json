@@ -19,13 +19,66 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "ruxolitinib",
+    "subject_id": "CHEBI:66919",
+    "predicate": "INHIBITS",
+    "object": "Interferon alpha/beta signaling",
+    "object_id": "REACT:R-HSA-909733",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:66919",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-909733",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9BYX4",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O95786",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P20591",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O14879",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00973",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -36,5 +89,6 @@
   "genotype": null,
   "construct": "ISRE-driven nano-luciferase reporter",
   "assay": "dual luciferase reporter assay and Western blot",
-  "notes": "Tested in STS26T-luc and ST8814-luc cell lines (preceding sentence, Results, Fig. 4H-I)."
+  "notes": "Tested in STS26T-luc and ST8814-luc cell lines (preceding sentence, Results, Fig. 4H-I). Grounded 2026-12-25 via SRI Name Resolver/Node Normalizer, EBI OLS4 (OBI/ECO), NCBI Taxonomy, and RTX-KG2. Triple CHEBI:66919 INHIBITS REACT:R-HSA-909733 (ruxolitinib diminishes basal ISRE activity and 5 ISGs). ST8814-luc not in Cellosaurus (parental ST88-14 = CVCL_8916); composite assay left without assay_id. RTX-KG2: 0 edges for CHEBI:66919|REACT:R-HSA-909733.",
+  "organism_id": "NCBITaxon:9606"
 }
