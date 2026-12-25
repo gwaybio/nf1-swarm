@@ -1807,3 +1807,4 @@
 | Ruggieri M et al. (2004) Br J Ophthalmol | 15489488 | 9 | 2026-12-25 | 6e37a516, 9f7902c9, 7c245412, a8a112ce, 6d79a224, 08fe936d, dfd0b4ba, 33cfe2c6, aea6638c |
 | Lee WY, Shin YS, Lim CS et al. (2013) Korean J Anesthesiol | 24478889 | 2 | 2026-12-25 | b2cf2dfb, 11bf1a21 |
 | Li H, Liu T, Chen X et al. (2015) BMC Ophthalmol | 26514695 | 5 | 2026-12-25 | 7b1f1f43, 5383060e, 4dc61bc9, fc479c9e, 88e3eb01 |
+| Shirol SS et al. (2015) J Cutan Aesthet Surg | 26644744 | 4 | 2026-12-25 | 3e7b1498, 6c98f5b2, 7d568c4c, f433a45e |
