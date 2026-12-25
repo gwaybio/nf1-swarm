@@ -2154,3 +2154,4 @@
 | Touzé R et al. (2022) — Invest Ophthalmol Vis Sci | 35394491 | 8 | 2026-12-25 | 0c097203, d66e5797, ec168df7, df23edc8, 0e936ef8, fab615f4, dde674b6, 29d955e8 |
 | Shi J, Yang Z, Zhang Y et al. (2024) | 38042136 | 11 | 2026-12-25 | pending_29e8f9fe, pending_b8f58ed4, pending_a7d625bc, pending_3b771b2e, pending_629bf462, pending_bba4c13e, pending_387aca43, pending_d0938b59, pending_02201fca, pending_ad4596d7, pending_066ff333 |
 | Lobón-Iglesias et al. (2020) — NF1-like pediatric OPGs | 32642735 | 6 | 2026-12-25 | c59b2f23, 50b4b700, 8ec1d497, d507e68a, 3293577c, 0f41c218 |
+| Swier VJ et al. (2024) Clin Transl Sci | 38932491 | 17 | 2026-12-25 | b7184fc1, 05fdc363, ad3f018b, 11d5ce34, 7d2b2f26, 3c8406be, 58927bc0, 301ae794, 998b62d4, 3d523eae, 965f163f, 1d63c696, bab2f3fc, 077d51ad, b540a068, 167ed4ea, 5ed64ceb |
