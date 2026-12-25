@@ -1902,3 +1902,4 @@
 | Kim et al. (2013) | 23362481 | 5 | 2026-12-25 | f310ba0c, 85b13530, e7802cdf, 6f82508c, 842dbdc7 |
 | Yahya H, Sani H (2020) Ann Afr Med | 32499474 | 1 | 2026-12-25 | pending_0e61cb9e |
 | Plorina et al. (2023) — J Clin Med | 37959212 | 6 | 2026-12-25 | 68469b6d, c9d2428e, 2d1679c3, e98c4b44, 55c5cc3c, e737011c |
+| Rafailidis et al. (2014) J Ultrasound | 25177396 | 4 | 2026-12-25 | c90899e8, 1b0f7c99, 882db5aa, cedfa287 |
