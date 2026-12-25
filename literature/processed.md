@@ -1933,3 +1933,4 @@
 | Klein-Tasman BP et al. (2013) Int J Pediatr | 24348581 | 8 | 2026-12-25 | 4c1cb3f4, 264f77ec, 8fdc8c69, 3703ff1f, 6940a6f6, 339617ff, 449aaae7, b75b20b3 |
 | Broekman et al. (2009) | 20029672 | 6 | 2026-12-25 | 4ecca01c, f9ebbe22, 23101ac8, 3a04663b, 4b47759b, 8611b151 |
 | Bono et al. (2020) — Int J Surg Case Rep | 33172812 | 3 | 2026-12-25 | af983a2d, ef56a12d, f3d0864f |
+| Taddei et al. (2019) | 31717965 | 11 | 2026-12-25 | 8112e5c6, 7ee5af69, 9852967a, 767d7309, 42ee736f, 1c5f7d26, d3e1e297, 061b158e, fd80ab9a, 85ddc49f, dedde63a |
