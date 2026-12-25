@@ -1994,3 +1994,4 @@
 | Rodriguez et al. (2017) | 27666764 | 5 | 2026-12-25 | pending_7fdf3049, pending_494e4c9b, pending_711471f0, pending_38cdd182, pending_3ed3e670 |
 | Jakobiec FA, Font RL, Zimmerman LE (1985) Trans Am Ophthalmol Soc | 3938581 | 3 | 2026-12-25 | edab657f, fb69aff3, 0eff07dc |
 | Jange RG, Nisar SP (2025) Eye (Lond) | 39424915 | 2 | 2026-12-25 | pending_2dc42e2b, pending_c3dec9f9 |
+| Rizvi et al. (2024) Oman J Ophthalmol | 39132121 | 6 | 2026-12-25 | 7f675b42, af453f87, 92ae2621, ef075321, ae4ae134, bf00f9d8 |
