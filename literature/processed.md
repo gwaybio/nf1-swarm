@@ -2173,3 +2173,4 @@
 | Walden et al. (1977) — Br Med J | 192403 | 2 | 2026-12-25 | pending_d2e2e0a0, pending_99d7a1db |
 | Cawkwell et al. (1994) Br J Cancer | 7947085 | 2 | 2026-12-25 | 6d6b1ac8, 02279e33 |
 | Jones DT, Ichimura K, Liu L et al. (2006) J Neuropathol Exp Neurol — 0.97 Mb aCGH of 44 pilocytic astrocytomas showing age-dependent whole chromosomal gains (chr 5, 7, 6, 11, 15, 20); no NF1 status, NF1 cohort stratification, or NF1/neurofibromin biology reported (zero mentions of NF1; out of scope, 0 NF1 claims) | 17086101 | 0 | 2026-12-25 | 0 claims |
+| Vandenbroucke et al. (2002) BMC Genomics | 12057013 | 6 | 2026-12-25 | 2ce8b5bd, 9ed2657b, 253020e1, d295d177, 8cf5fa71, aaa54f65 |
