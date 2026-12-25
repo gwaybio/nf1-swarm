@@ -2099,3 +2099,4 @@
 | Ars E, Serra E, de la Luna S et al. (2000) — Nucleic Acids Res | 10684924 | 12 | 2026-12-25 | b3a78440, a3568300, 7f45c66d, fd035b62, 3adac698, f617e117, 3b540fc1, 9f4750bb, bfec4eb4, fe5bbd8a, 6094609c, f4855181 |
 | Baker MJ et al. (2016) J Med Genet | 26794401 | 4 | 2026-12-25 | cb86ec92, 082a2634, b341bb8e, 0ca45890 |
 | Hatori et al. (2006) — Tohoku J Exp Med | 16565597 | 2 | 2026-12-25 | pending_7d196c6a, pending_bac30a47 |
+| Vandenbroucke et al. (2001) Nucleic Acids Res | 11433044 | 2 | 2026-12-25 | pending_69b5f6ed, pending_58f98e4b |
