@@ -13,20 +13,59 @@
   "source_date": "2017-01-31",
   "source_quote": "On day +34 the patient experienced an episode of graft rejection (grade 2 in a histopathological evaluation), successfully treated with methylprednisolone at a dose of 2 mg/kg per day.",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Methylprednisolone",
+    "subject_id": "CHEBI:6888",
+    "predicate": "TREATS",
+    "object": "transplant rejection",
+    "object_id": "MONDO:1010185"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "CHEBI:6888",
+      "label": "Drug",
+      "name": "Methylprednisolone",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:1010185",
+      "label": "Disease",
+      "name": "transplant rejection",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0001067",
+      "label": "Phenotype",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "face",
+  "tissue_id": "UBERON:0001456",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Single case report (n=1, 28-year-old female with NF1). Induction immunosuppression (Case Report): antithymocyte globulin 1.25 mg/kg/day x 10 days, tacrolimus (12-15 ng/mL), mycophenolate mofetil 2 g/day, methylprednisolone taper; maintenance: tacrolimus (7-10 ng/mL), mycophenolate mofetil 1 g/day, methylprednisolone 4 mg/day. Later in same paragraph: 'Within 34 months after transplantation no signs of graft rejection were detected.'",
-  "assay": "histopathological evaluation"
+  "notes": "Single case report (n=1, 28-year-old female with NF1). Induction immunosuppression (Case Report): antithymocyte globulin 1.25 mg/kg/day x 10 days, tacrolimus (12-15 ng/mL), mycophenolate mofetil 2 g/day, methylprednisolone taper; maintenance: tacrolimus (7-10 ng/mL), mycophenolate mofetil 1 g/day, methylprednisolone 4 mg/day. Later in same paragraph: 'Within 34 months after transplantation no signs of graft rejection were detected.' Grounding (2026-12-25; nf1_core_cache, SRI Name Resolver/Node Normalizer, EBI OLS4 UBERON/NCBITaxon/OBI): grounded CHEBI:6888 TREATS MONDO:1010185 (methylprednisolone 2 mg/kg/day successfully treated grade 2 graft rejection); RTX-KG2 check CHEBI:6888 -> MONDO:1010185 returned 0 edges.",
+  "assay": "histopathological evaluation",
+  "assay_id": "OBI:0002564"
 }
