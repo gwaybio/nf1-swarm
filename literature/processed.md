@@ -2776,3 +2776,4 @@
 | Swier et al. (2020) PLoS One | 32074109 | 13 | 2026-12-26 | d92461bd, b4fbecc0, 97a7e9ec, a93b81ff, 7a6bcd4b, 67ed9e3a, 8a6cd185, 910fe15b, 18d35218, 95122f41, 6700cb57, fed394c1, e15169ec |
 | Lee MJ et al. (2017) PLoS One | 28558025 | 16 | 2026-12-26 | 496e38a9, 488a2084, 1cd0fba8, 1fa5800c, 3baf6055, e5a6f771, 06f00fab, 0536014e, ee77a9c3, eca1e428, 107edc24, f054c5b3, 3b752846, e8461c28, f1ec84c2, d7bb6660 |
 | Muroyama et al. (2024) — Ossification of neurofibroma in neurofibromatosis type 1 | 39128214 | 2 | 2026-12-26 | a778bc59, a768830d |
+| Chen CT, Peng PC, Tsai T et al. (2020) — Pharmaceutics | 32252313 | 10 | 2026-12-26 | 8b653c98, c86f2b6e, de41314d, eb0f7ca6, 63235a9d, a9fe8e0b, 25e868a9, aeebd84b, ee45b8a7, c5f6ba43 |
