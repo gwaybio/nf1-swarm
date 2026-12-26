@@ -2604,3 +2604,4 @@
 | Houpt AC, Schwartz SE, Coover RA (2021) — Cureus | 35004058 | 8 | 2026-12-26 | 59771079, 19695f75, 937248c0, 6d2c1f58, 28721c9a, 33414517, e7cb4e07, c41cab86 |
 | Mazuelas H, Magallón-Lorenz M, Uriarte-Arrazola I et al. (2024) — JCI Insight | 38175707 | 15 | 2026-12-26 | pending_b4508786, pending_38d728ae, pending_2f47c93d, pending_67bcd3e5, pending_608ad93c, pending_36ccbfcc, pending_8268dab9, pending_57f8292c, pending_a833a8b9, pending_bbdb8b06, pending_104d069b, pending_e393f748, pending_3ae94653, pending_9b375c1b, pending_275fae44 |
 | Ottenhoff et al. (2025) | 39340758 | 6 | 2026-12-26 | pending_1dba7052, pending_35f8c8ce, pending_ab9dde7e, pending_84ee7e41, pending_b944340b, pending_4ffed4e0 |
+| Jayalakshmy et al. (2015) — Surg Case Rep | 26943426 | 4 | 2026-12-26 | pending_ade1dbc1, pending_a1172d3d, pending_5bd7c202, pending_ede8fb28 |
