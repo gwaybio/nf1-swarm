@@ -3034,3 +3034,4 @@
 | Krivitzky et al. (2016) Child Neuropsychol | 26143938 | 7 | 2026-12-26 | 4fdece59, f8597789, 19192076, 2a45f64d, cc4d3762, 8e1adf83, b28a0c9a |
 | Picariello et al. (2026) | 42312116 | 9 | 2026-12-26 | 99b2e232, a4edf0d1, 87459b19, 029431cf, 5c927701, 1eb58ca4, e7eae248, 49ea8a03, 4e37531c |
 | Liu et al. (2017) Front Immunol | 29354122 | 15 | 2026-12-26 | pending_919f596e, pending_c99a6ded, pending_c53fa0a6, pending_3609f656, pending_ac32f4ba, pending_f0301a5c, pending_05184633, pending_01d7532c, pending_2b081959, pending_49acf882, pending_2bbebc11, pending_0fb9a817, pending_3e6f6e25, pending_ae3fab31, pending_d3d496df |
+| Behnan et al. (2019) — Brain | 30946477 | 17 | 2026-12-26 | fa113745, f985ad94, 63565828, cad07f2b, 7f452016, c034c06a, 9eb468b4, 63d3342c, 06a0f865, d7d5fa0f, ce226dd2, 7b527ba2, 7c4691c7, 15876b37, f749708a, fab902f9, f807c511 |
