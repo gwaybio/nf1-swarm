@@ -7,8 +7,40 @@
   "source_date": "2024-08-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P13164",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K280",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "IFITM1",
+    "subject_id": "UniProtKB:P13164",
+    "predicate": "INHIBITS",
+    "object": "RAF/MAP kinase cascade",
+    "object_id": "REACT:R-HSA-5673001"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -16,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "27a821f5",
@@ -25,10 +62,13 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "sNF02.2",
+  "cell_line_id": "CVCL_K280",
   "cell_type": "Schwann cell",
+  "cell_type_id": "CL:0002573",
   "construct": "pcDNA3.1(-) human IFITM1 plasmid",
   "assay": "Ras activation assay and Western blot analysis",
   "source_quote": "Conversely, IFITM1 overexpression in the two MPNST Schwann cell lines resulted in a decrease in GTP-Ras and phosphorylated ERK1/2 in both sNF02.2 (Figure 2E,F) and sNF96.2 (Figure 2G,H) cells.",
-  "notes": "Materials and Methods 4.5-4.6 and Figure 2E-F: sNF02.2 cells transiently transfected with empty pcDNA3.1 vector or human IFITM1 plasmid for 24 h; GTP-Ras pulled down with Raf-1-RBD agarose beads and quantified by Western blot normalized to alpha-tubulin."
+  "notes": "Materials and Methods 4.5-4.6 and Figure 2E-F: sNF02.2 cells transiently transfected with empty pcDNA3.1 vector or human IFITM1 plasmid for 24 h; GTP-Ras pulled down with Raf-1-RBD agarose beads and quantified by Western blot normalized to alpha-tubulin. | Grounded by Otto on 2026-12-26: UniProtKB:P13164 (IFITM1) INHIBITS REACT:R-HSA-5673001 (RAF/MAP kinase cascade) — IFITM1 overexpression in sNF02.2 MPNST cells decreases GTP-Ras and pERK1/2. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_K280 (sNF02.2), cell_type_id=CL:0002573 (Schwann cell); assay_id left null (compound Ras activation pull-down + Western blot assay). RTX-KG2 check: 0 direct edges for UniProtKB:P13164/NCBIGene:8519 -> REACT:R-HSA-5673001. Sources: SRI Name Resolver & Node Normalizer (checked 2026-12-26), Cellosaurus API (checked 2026-12-26), EBI OLS4 (CL, checked 2026-12-26), RTX-KG2c (checked 2026-12-26)."
 }

@@ -7,8 +7,35 @@
   "source_date": "2024-08-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:P050J5FWC5",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "interferon gamma",
+    "subject_id": "UNII:P050J5FWC5",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -16,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "71012453",
@@ -25,9 +57,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "S462",
+  "cell_line_id": "CVCL_1Y70",
   "tissue": "malignant peripheral nerve sheath tumor xenograft",
   "assay": "xenograft tumor volume and weight measurement",
   "source_quote": "After 43 d of treatment, IFN-γ-treated tumor tissues presented a 2.7-fold decrease in tumor volume and a 3.1-fold reduction in tumor weight compared with nontreated control tissues (Figure 4B–D).",
-  "notes": "Materials and Methods 4.7 and Figure 4A-D: 5-week-old BALB/c nude mice injected subcutaneously with 1x10^6 S462 cells (n=5 per group, randomized at 80-120 mm3 tumor volume) treated with 33,000 IU/kg IFN-gamma thrice weekly (Methods 4.7 states 43 d; Results 2.4 and Fig 4A caption state 4 weeks of dosing with tumor measurement over 43 d). Body weight did not differ between control and IFN-gamma groups (Supplementary Figure S2)."
+  "notes": "Materials and Methods 4.7 and Figure 4A-D: 5-week-old BALB/c nude mice injected subcutaneously with 1x10^6 S462 cells (n=5 per group, randomized at 80-120 mm3 tumor volume) treated with 33,000 IU/kg IFN-gamma thrice weekly (Methods 4.7 states 43 d; Results 2.4 and Fig 4A caption state 4 weeks of dosing with tumor measurement over 43 d). Body weight did not differ between control and IFN-gamma groups (Supplementary Figure S2). | Grounded by Otto on 2026-12-26: UNII:P050J5FWC5 (INTERFERON GAMMA; DRUGBANK:DB15753 / UMLS:C3539881) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor) — preclinical in vivo xenograft efficacy (ECO:0000179, strength 3; 2.7-fold tumor volume and 3.1-fold tumor weight reduction after 43 d; NF1 disease context MONDO:0018975; xenograft line CVCL_1Y70 S462). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_1Y70 (S462); tissue_id and assay_id left null (tumor identity in MONDO; no exact OBI term for xenograft tumor volume and weight measurement). RTX-KG2 check: 0 direct edges for DRUGBANK:DB15753 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (checked 2026-12-26), Cellosaurus API (checked 2026-12-26), RTX-KG2c (checked 2026-12-26)."
 }
