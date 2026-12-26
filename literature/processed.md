@@ -2350,3 +2350,4 @@
 | Liao et al. (2016) Oncotarget | 27517146 | 9 | 2026-12-25 | e28991a9, e02b1d66, 1bcc9114, f7646729, 01a74ba9, a1147552, 993640e1, 55fee699, 5234ebfa |
 | Johansson et al. (2021) — Clin Genet | 33368180 | 13 | 2026-12-25 | 6c021888, 9b76288f, 9e33d351, ca53bffb, 5bd575b4, eaf672ce, d8342b39, 062152f5, e812d299, 1b1bd0ae, a9965ba0, df53455d, d64df70c |
 | Makino S, Tampo H (2013) Case Rep Ophthalmol Med | 23710396 | 3 | 2026-12-25 | 2206927f, 1909b92a, 70ca60af |
+| Khan et al. (2025) Cancers | 40723243 | 8 | 2026-12-25 | 02626bcf, 219a8998, 3e55f89e, 55cdc6e8, 68b859fa, a88b5f5a, aca84990, b26d82cc |
