@@ -2389,3 +2389,4 @@
 | Zhu G et al. (2019) | 31533797 | 10 | 2026-12-25 | pending_6ea129c5, pending_44ba24e3, pending_5de8af15, pending_b0915381, pending_379e8786, pending_689db27d, pending_23d49802, pending_4d324587, pending_9ae23c3b, pending_d9a1e9d2 |
 | Abdulrazeq HF, Goldstein IM, Elsamna ST et al. (2019) | 31406942 | 5 | 2026-12-25 | da78122e, a97a7690, 391233a8, 7b5facb2, 22ce984c |
 | Pedaprolu AS et al. (2024) | 39149528 | 4 | 2026-12-25 | 39526b2e, 3661bc13, 79e55374, 37f97aa3 |
+| Ibrahimi et al. (2025) | 40106943 | 4 | 2026-12-25 | a19184a9, 82ea535d, 6c499442, e512e3b4 |
