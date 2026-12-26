@@ -2521,3 +2521,4 @@
 | Bins RB, Pinzon CE, da Silva Pereira LD et al. (2021) Int J Surg Case Rep — sporadic non-NF1 pediatric renal malignant triton tumor case report (13-year-old female explicitly without concomitant diagnosis or family history of NF1; no NF1 genetic testing or primary NF1 biology reported; out of scope, 0 NF1 claims) | 34358962 | 0 | 2026-12-25 | 0 claims |
 | Liu F, Su H, Wei W (2025) Sci Rep | 40097489 | 12 | 2026-12-25 | b1cd8a63, 5f8d66a8, 61dbfdc6, f227fff1, ee334628, ec84761b, 69827d9e, 287e5e22, b01529ca, 80e738cc, f721df5d, 31aa3cb7 |
 | Kim M, Han S, Choi CW et al. (2025) — Acta Derm Venereol | 40557967 | 19 | 2026-12-25 | 9a4238e3, 067dd669, 7c48eb9f, 88c82f0f, cfd266e0, 223e2b86, c1dc80c5, bfab6680, 7b3929c8, 9e6ab4bd, b155ae8c, 0c3140db, 435180ff, f7014e6d, e5247f2a, edd91055, ace21eee, 1da95e92, 11525d05 |
+| Tsirikos AI, Dhokia R, Wordie S (2018) | 30627004 | 4 | 2026-12-25 | pending_55084023, pending_59d83997, pending_01556a2f, pending_50affce3 |
