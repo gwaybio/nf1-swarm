@@ -12,10 +12,41 @@
   "source_date": "2023-10-03",
   "source_quote": "For the 74 children (median age 10.3 years; range 3–18.5) enrolled, overall cPR rate was 70% (52/74); median duration of treatment was 57.5 cycles (range 1–100). Responses were generally sustained with 59% (44) lasting ≥ 12 cycles.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
-  "bel_notation": null,
-  "notes": "Abstract Results & Methods (SPRINT NCT01362803, phase 1 n=24 and phase 2 stratum 1 n=50; DCO February 27, 2021; 1 cycle = 28 days). Confirmed PR defined as >=20% target PN volume decrease from baseline on 2 consecutive volumetric MRI evaluations >=3 months apart.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "name": "selumetinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "name": "plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01362803",
+      "name": "SPRINT Phase 1/2 Trial (NCT01362803)",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
+  "bel_notation": "a(CHEBI:selumetinib) -| path(MONDO:\"plexiform neurofibroma\")",
+  "notes": "Abstract Results & Methods (SPRINT NCT01362803, phase 1 n=24 and phase 2 stratum 1 n=50; DCO February 27, 2021; 1 cycle = 28 days). Confirmed PR defined as >=20% target PN volume decrease from baseline on 2 consecutive volumetric MRI evaluations >=3 months apart. | Grounded by Otto (2026-12-25, SRI Name Resolver + SRI Node Normalizer + RTX-KG2 via batch_ground_lookup.py): CHEBI:90227 (selumetinib), MONDO:0003304 (plexiform neurofibroma; HP:0009732 normalizes here), MONDO:0018975 (neurofibromatosis type 1), CLINICALTRIALS:NCT01362803 (SPRINT), NCBITaxon:9606 (Homo sapiens), UBERON:0001021 (nerve). RTX-KG2 check (CHEBI:90227 -> MONDO:0003304): 0 matches returned on 2026-12-25.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -24,13 +55,20 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "assay": "volumetric magnetic resonance imaging analysis",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }

@@ -12,10 +12,41 @@
   "source_date": "2023-10-03",
   "source_quote": "In phase 2, the median best tumor response was −27.2% (range −60.3%, 2.2%) with cPR in 68% ( n = 34) ( Figure 1B ).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
-  "bel_notation": null,
-  "notes": "Results, Tumor Volumetric Response (DCO February 27, 2021; median treatment duration 55.5 cycles, range 1-73). Responses were durable (>=12 cycles) in 28/50 (56%) and median PFS was not reached.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "name": "selumetinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "name": "plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01362803",
+      "name": "SPRINT Phase 1/2 Trial (NCT01362803)",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
+  "bel_notation": "a(CHEBI:selumetinib) -| path(MONDO:\"plexiform neurofibroma\")",
+  "notes": "Results, Tumor Volumetric Response (DCO February 27, 2021; median treatment duration 55.5 cycles, range 1-73). Responses were durable (>=12 cycles) in 28/50 (56%) and median PFS was not reached. | Grounded by Otto (2026-12-25, SRI Name Resolver + SRI Node Normalizer + RTX-KG2 via batch_ground_lookup.py): CHEBI:90227 (selumetinib), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), CLINICALTRIALS:NCT01362803 (SPRINT), NCBITaxon:9606 (Homo sapiens), UBERON:0001021 (nerve). RTX-KG2 check (CHEBI:90227 -> MONDO:0003304): 0 matches returned on 2026-12-25.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -24,13 +55,20 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "assay": "volumetric magnetic resonance imaging analysis",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }

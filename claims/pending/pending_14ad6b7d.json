@@ -12,10 +12,47 @@
   "source_date": "2023-10-03",
   "source_quote": "For cardiac toxicities, there were 16 participants with asymptomatic left ventricular ejection fraction (LVEF) decrease (15 grade 2 (10%–19% drop from baseline), 1 grade 3 (>20% drop from baseline)). The median number of cycles to the first episode of decreased LVEF for a participant was 20 (range 4, 95). Only 3 participants had their first episode of decreased LVEF occur after the prior DCO. The majority of those with decreased LVEF at any point (14/16, 88%) had recovery or stability of LVEF which did not progress or require any further intervention without a drug hold.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "name": "selumetinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012664",
+      "name": "Reduced left ventricular ejection fraction",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "name": "plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01362803",
+      "name": "SPRINT Phase 1/2 Trial (NCT01362803)",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "Reduced left ventricular ejection fraction",
+    "object_id": "HP:0012664"
+  },
   "bel_notation": null,
-  "notes": "Results, AEs of Special Interest (5 participants had asymptomatic LVEF <53%, 2 had dose interruption/reduction, and all 5 recovered to within normal limits and continued selumetinib; 8 had grade 1-2 hypertension resolving without medical therapy; no CK-MB elevation in >=grade 2 CPK cases).",
+  "notes": "Results, AEs of Special Interest (5 participants had asymptomatic LVEF <53%, 2 had dose interruption/reduction, and all 5 recovered to within normal limits and continued selumetinib; 8 had grade 1-2 hypertension resolving without medical therapy; no CK-MB elevation in >=grade 2 CPK cases). | Grounded by Otto (2026-12-25, SRI Name Resolver + SRI Node Normalizer + RTX-KG2 via batch_ground_lookup.py): CHEBI:90227 (selumetinib), HP:0012664 (Reduced left ventricular ejection fraction), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), CLINICALTRIALS:NCT01362803 (SPRINT), NCBITaxon:9606 (Homo sapiens), UBERON:0001021 (nerve). RTX-KG2 check (CHEBI:90227 -> HP:0012664): 0 matches returned on 2026-12-25.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -24,13 +61,20 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "assay": "echocardiogram",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
