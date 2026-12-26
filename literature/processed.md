@@ -2410,3 +2410,4 @@
 | Wang et al. (2018) | 30104415 | 16 | 2026-12-25 | 1f8c26ea, f95fd4f6, 3407bc0c, 75d23f2a, 13984777, ac9badc4, 9128ac18, d60a53ba, c0835978, 10afb96d, f8f6250d, 64356372, e045353c, 3a45b950, d1a221c1, f6aee894 |
 | Benmatallah C, Kirova Y, Loap P et al. (2026) | 41487701 | 9 | 2026-12-25 | pending_1fb16d22, pending_2477717d, pending_e0fa04c2, pending_9e01febc, pending_c6f053df, pending_15c035dc, pending_ca58b43e, pending_e1542cfd, pending_546c2b09 |
 | Freret ME, Anastasaki C, Gutmann DH (2018) | 30065955 | 4 | 2026-12-25 | pending_1bde7363, pending_b29702d5, pending_dc8f8dc0, pending_2b371499 |
+| Tettamanti et al. (2026) — Breast | 41643480 | 9 | 2026-12-25 | f8880f69, 93f91f9d, 46a4bc4a, 5c5fe416, 7037a744, ed7d37ae, 867f303c, 9659fd58, 7a2b38f7 |
