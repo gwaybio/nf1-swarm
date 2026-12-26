@@ -2620,3 +2620,4 @@
 | Flex et al. (2014) Hum Mol Genet | 24705357 | 11 | 2026-12-26 | 63cfcd16, 79ce01cc, a5ec9a41, 16f794dd, 930a2a4d, 176a790c, 14d2b0b0, 628adde0, 6e1bcf1e, 28a3d1b2, 60e09ff2 |
 | Patil et al. (2015) | 26283846 | 4 | 2026-12-26 | 50c7cbf5, ecd8c455, 7697b736, 672d1402 |
 | Ralli et al. (2015) — Iran J Pathol | 26516330 | 3 | 2026-12-26 | 8ff11764, 94fae3bf, c3c63146 |
+| Hadfield KD, Smith MJ, Trump D et al. (2010) J Med Genet | 20472658 | 4 | 2026-12-26 | 34cce01a, a6b21eb9, 3af63dbb, ef87f710 |
