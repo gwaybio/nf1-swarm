@@ -2636,3 +2636,4 @@
 | Hirata et al. (2024) J Biol Chem | 39510187 | 12 | 2026-12-26 | 2885a0aa, ff015939, 92a34cf7, 72be0e24, 4fa20738, 55ae4ece, f5ccca6c, e5a1ca15, 2befa99d, 40ab5b3e, 541f808f, 3909da38 |
 | Frigerio et al. (2014) BMC Med Genet | 24884915 | 4 | 2026-12-26 | b7486dce, 6ce48830, da784c89, 4e41c942 |
 | Lu Y, Shen H, Huang W et al. (2021) — Cell Death Discov | 34795217 | 12 | 2026-12-26 | cfc98a42, 3782a1e9, 72959a65, 89d99951, 9acd4e5f, 184d485e, 0168f373, 3b97cd1a, 3f1edbb3, b5ef0167, 08a6142a, 07bc1ea7 |
+| Arai et al. (2022) Oncogene | 34728807 | 13 | 2026-12-26 | 1fa30b8c, 2dcda872, a20764a6, 1cd8da73, 4e8b3170, f96433f7, 1998c437, aa1e0080, e0ebd97e, a27b16da, 182da84a, c1018027, 229da58c |
