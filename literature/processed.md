@@ -2527,3 +2527,4 @@
 | Lancaster et al. (2010) Muscle Nerve | 19918771 | 1 | 2026-12-25 | fccf2613 |
 | Cho DG, Chang YJ, Cho KD et al. (2015) — J Cardiothorac Surg | 26556010 | 3 | 2026-12-25 | facf1594, 0683f951, f913810a |
 | Doser 2022 (BMJ Open — Danish NF1 cohort profile; 3 primary + 7 secondary) | 36127120 | 10 | 2026-12-25 | pending_ab334f9f, pending_b0e5dc60, pending_3a9e2772, pending_d28539c5, pending_de3ce196, pending_2e4eb3a6, pending_61940983, pending_c2d1e733, pending_e13d5964, pending_89d57fc7 |
+| Lin MJ, Yao H, Vera K et al. (2024) — JAMA Dermatol | 39196570 | 7 | 2026-12-25 | 83b09244, b3ec04d3, 593ff187, 7e621b11, 577d64d4, 30c47ef4, 824f240d |
