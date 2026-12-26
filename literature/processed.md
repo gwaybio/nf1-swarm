@@ -2715,3 +2715,4 @@
 | Yuen et al. (2025) | 40732327 | 4 | 2026-12-26 | c418a986, 457ccdca, 3be64349, 9df574fa |
 | Fukuda M et al. (2024) JCO Precis Oncol | 39116355 | 4 | 2026-12-26 | aa65c76f, 49459bac, e9ee0950, 415d9f1a |
 | Santoro et al. (2026) — Orphanet J Rare Dis | 41527138 | 7 | 2026-12-26 | 9e85791d, 40f428ee, 81a0ecce, 61f4b053, 03598c73, 13b47ef1, 620fe271 |
+| Darle et al. (2024) | 38481529 | 16 | 2026-12-26 | 3e150aad, 16a2fb88, 3d498ce0, dd31defa, b6fa0d6e, a2f77202, ea209e32, 69866acf, ac0ca846, 9d37bbda, daa362ff, bbf8bd95, 0a002a62, 2744f606, bb62e26f, cf10c2bd |
