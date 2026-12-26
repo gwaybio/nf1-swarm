@@ -11,20 +11,31 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6000040",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lumbosacral dorsal root ganglion (L5 and S1)",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000044",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -35,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "32a2ae0a",
@@ -43,5 +59,5 @@
   "evidence_strength": 2,
   "assay": "Receiver operating characteristic (ROC) Youden-index cutoff analysis of 3-T quantitative MRI DRG proton density",
   "source_quote": "The resulting DRG PD threshold for discriminating between pain and non-pain NF1 phenotypes, with thresholds based on the Youden index to find the best values for maximising both sensitivity and specificity, was 0.918 a.u., giving a sensitivity of 0.75 and a specificity of 0.92 for discriminating NF1p from NF1n.",
-  "notes": "Results ('Discriminators between pain and non-pain phenotype in NF1') and Fig. 4. Cutoff derived in-sample from n=20 NF1 patients (8 NF1p, 12 NF1n) without cross-validation or external replication; strength 2."
+  "notes": "Results ('Discriminators between pain and non-pain phenotype in NF1') and Fig. 4. Cutoff derived in-sample from n=20 NF1 patients (8 NF1p, 12 NF1n) without cross-validation or external replication; strength 2. Grounding (Otto, 2026-12-26; SRI Name Resolver/Node Normalizer & EBI OLS4 HPO/UBERON): claim-only (semantic_triple null, DESIGN.md A7) because diagnostic Youden-index threshold sensitivity/specificity is a measured classifier performance metric with no Biolink predicate; MONDO:0018975 (neurofibromatosis type 1), HP:6000040 (Neuropathic pain, OLS4 HPO), NCBITaxon:9606 (Homo sapiens), UBERON:0000044 (dorsal root ganglion); assay_id left null because ROC cutoff analysis has no exact OBI assay term. RTX-KG2 edge check MONDO:0018975|HP:6000040: 0 matches."
 }
