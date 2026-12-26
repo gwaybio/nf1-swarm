@@ -12,12 +12,40 @@
   "source_year": 2019,
   "source_date": "2019-07-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "72-hour panobinostat dose-response curves fit by four-parameter nonlinear regression (Fig. 7E) and DIA proteomics for MHC I expression (Fig. 7F).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:85990",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UMLS:C3494414",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0002474",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "72-hour panobinostat dose-response curves fit by four-parameter nonlinear regression (Fig. 7E) and DIA proteomics for MHC I expression (Fig. 7F). Grounding (2026-12-25, SRI Name Resolver/Node Normalizer + Cellosaurus API + RTX-KG2): Triple CHEBI:85990 BENEFICIAL_IN_MODELS_OF MONDO:0017827 (preclinical PRC2-loss MPNST cell-line sensitivity + MHC I increase; RTX-KG2 edge check: 0 matches). Entities: panobinostat=CHEBI:85990, MPNST=MONDO:0017827, PRC2=UMLS:C3494414, MHC class I antigen presentation=GO:0002474, organism=NCBITaxon:9606.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "panobinostat",
+    "subject_id": "CHEBI:85990",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "source_quote": "MPNSTLOSS cell lines were indeed significantly more sensitive to the HDACi panobinostat (Fig. 7E). Moreover, as with DNMTi, panobinostat markedly increased the expression of MHC I (Fig. 7F).",
   "bel_notation": null,
   "curation_history": [
@@ -25,11 +53,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
   "cell_line": "MPNSTLOSS vs MPNSTRET",
-  "assay": "RealTime-Glo MT cell viability assay (72 h) and quantitative proteomics (DIA LC/MS-MS)"
+  "assay": "RealTime-Glo MT cell viability assay (72 h) and quantitative proteomics (DIA LC/MS-MS)",
+  "organism_id": "NCBITaxon:9606"
 }
