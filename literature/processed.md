@@ -2299,3 +2299,4 @@
 | Veres et al. (2025) | 39857730 | 14 | 2026-12-25 | 8a8d5d33, 19cdb536, 1e239daa, ff243ec9, c896f0b6, 593c3195, 57688c8e, 7f2995a9, dedb9f0c, 31d9ac18, 5f69d3c5, 45c788d2, f3e78e1d, 2eb38af6 |
 | Fei et al. (2025) Orphanet J Rare Dis | 40410838 | 10 | 2026-12-25 | e21c3f3d, 9d9f8123, 20ddd0db, 1647e6d6, 625d926c, b6f53a08, b3b727db, 2f1d4069, c0e9b135, abdeb2e3 |
 | Chen et al. (2019) Mol Genet Genomic Med | 31347283 | 10 | 2026-12-25 | d0fbf972, 69c2dec9, e3326a00, 5cbfb08f, 04957685, 199b9537, 70195b0a, 518fa2e4, 2680ec76, eb49c843 |
+| Lin T, Chen Z, Dong B et al. (2025) Front Genet | 40417234 | 5 | 2026-12-25 | pending_2b5dee9e, pending_e6b33645, pending_db8691d8, pending_50251463, pending_a25645ce |
