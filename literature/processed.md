@@ -2710,3 +2710,4 @@
 | Barkan B, Cox AD, Kloog Y (2013) — Oncotarget | 23530091 | 20 | 2026-12-26 | 5c6d7262, 4305a374, fc59b88a, bbf1c59e, 703f9795, 82f3f3bd, 804024b6, 6fe56e0e, 027a022c, 83cdf4af, dc6431f4, 79b374ac, b9eda9b3, e61795b9, cd23255e, 65d85e50, e04a6576, 28e2a008, 45b8b983, 8a7a5bb7 |
 | Cho WH et al. (2025) bioRxiv | 41292708 | 11 | 2026-12-26 | pending_d074493b, pending_ab22c951, pending_9eeb61f0, pending_30728fcb, pending_c68d4759, pending_64ca724f, pending_f6f7d13e, pending_17e428f3, pending_b69552b1, pending_22630ba6, pending_5ae86aca |
 | Shen et al. (2015) — Br J Cancer | 26461061 | 13 | 2026-12-26 | b24e8be9, 885af275, d5372d10, 64c08673, 2e0b0466, 1c6af352, c479e362, a94fbb14, d6fa34cc, c4fcb110, dc40a5df, 8d36ae57, 568ac173 |
+| Eligator et al. (2025) | 41497446 | 17 | 2026-12-26 | b1c36717, 3d79f0d6, 7e735e5d, 67742dd3, 87740811, c54a4d0b, c2f52b6b, 4cf5225b, cc5acdbf, 1b2eca64, d5f9e3b1, 5e032c79, aec92661, 451f2b25, 39cca864, 0caec4d3, 71132406 |
