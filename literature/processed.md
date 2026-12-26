@@ -3176,3 +3176,4 @@
 | Beauchamp et al. (2014) Mol Cancer Ther | 24296828 | 8 | 2026-12-26 | f05a84e5, 512d172e, 4a818a68, b1c1c5fc, db04d203, d20dc29d, 59e55515, ab70f27e |
 | Singh et al. (2016) Oncotarget | 27078850 | 2 | 2026-12-26 | pending_0282aeb4, pending_bfb938a0 |
 | Sakaguchi H, Okuno Y, Muramatsu H et al. (2013) — Nat Genet | 23832011 | 4 | 2026-12-26 | 2347fe95, 8bade34c, f610e32a, 1b04c8d3 |
+| Butler L, Locatelli C, Allagioti D et al. (2023) — J Biol Chem | 36442513 | 15 | 2026-12-26 | 7214c477, 900338e3, 6a95cbac, 22982daa, bb450b91, 9ae3d8f4, 017b5320, 2fd7a8d1, 6e842e8d, 766100b5, 1a3d22e7, 5c929ed2, 502a4bd0, 3f76476d, c9c506a1 |
