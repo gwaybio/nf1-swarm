@@ -7,9 +7,26 @@
   "source_date": "2013-11-21",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:43149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased body size",
+    "object_id": "FBcv:0000358"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0000358",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "1044392d",
@@ -31,5 +53,8 @@
   "organism": "Drosophila melanogaster",
   "genotype": "dNf1 null mutant",
   "assay": "larval weight measurement",
-  "notes": "Results ('Loss of dNf1 Does Not Phenocopy Starvation or Alter Developmental Timing'), Fig. 1E and Fig. S1; groups of 10 larvae weighed at 8 hr intervals (140 larvae/vial, tested in duplicate). Developmental timing (time of pupariation AED) was unchanged (Fig. 1D)."
+  "notes": "Results ('Loss of dNf1 Does Not Phenocopy Starvation or Alter Developmental Timing'), Fig. 1E and Fig. S1; groups of 10 larvae weighed at 8 hr intervals (140 larvae/vial, tested in duplicate). Developmental timing (time of pupariation AED) was unchanged (Fig. 1D). | Grounded by Otto (2026-12-25): semantic_triple NCBIGene:43149 (Drosophila Nf1) GENE_ASSOCIATED_WITH_CONDITION FBcv:0000358 (decreased body size). Context: organism_id=NCBITaxon:7227, genotype_id=null (Drosophila allele; schema restricts genotype_id to MGI), assay_id=null. RTX-KG2c: 0 edges for NCBIGene:43149. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), EBI OLS4 (FBcv, GO, UBERON, OBI, CL, ECO), Cellosaurus API, RTX-KG2c.",
+  "organism_id": "NCBITaxon:7227",
+  "genotype_id": null,
+  "assay_id": null
 }

@@ -9,7 +9,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:238",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "17558407",
@@ -27,11 +48,16 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
-  "source_quote": "In these experiments, two different primer sets readily detected ALK mRNA in NF1−/− Schwann cells, but not in NF1+/− fibroblasts derived from the same tumors (Figure S6).",
+  "source_quote": "In these experiments, two different primer sets readily detected ALK mRNA in NF1\u2212/\u2212 Schwann cells, but not in NF1+/\u2212 fibroblasts derived from the same tumors (Figure S6).",
   "organism": "Homo sapiens",
   "cell_type": "Schwann cell",
   "tissue": "neurofibroma",
   "genotype": "NF1-/- Schwann cells vs NF1+/- fibroblasts",
   "assay": "RT-PCR",
-  "notes": "Results ('Human ALK Is Expressed in Schwann Cells and May Serve as a Therapeutic Target in NF1'), Fig. S6; two independent primer sets (ALK-N and ALK-C) with +RT and -RT controls and GAPDH loading control."
+  "notes": "Results ('Human ALK Is Expressed in Schwann Cells and May Serve as a Therapeutic Target in NF1'), Fig. S6; two independent primer sets (ALK-N and ALK-C) with +RT and -RT controls and GAPDH loading control. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 \u2014 cell-type-specific mRNA expression contrast between NF1-/- Schwann cells and NF1+/- fibroblasts from human neurofibromas). Entities: NCBIGene:238 (ALK), NCBIGene:4763 (NF1), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0002573 (Schwann cell), tissue_id=null (tumor identity belongs in HPO/MONDO, not UBERON), genotype_id=null, assay_id=OBI:0001170 (reverse transcription polymerase chain reaction assay). RTX-KG2c: 0 edges for NCBIGene:238|NCBIGene:4763. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), EBI OLS4 (FBcv, GO, UBERON, OBI, CL, ECO), Cellosaurus API, RTX-KG2c.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573",
+  "tissue_id": null,
+  "genotype_id": null,
+  "assay_id": "OBI:0001170"
 }
