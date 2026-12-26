@@ -2301,3 +2301,4 @@
 | Chen et al. (2019) Mol Genet Genomic Med | 31347283 | 10 | 2026-12-25 | d0fbf972, 69c2dec9, e3326a00, 5cbfb08f, 04957685, 199b9537, 70195b0a, 518fa2e4, 2680ec76, eb49c843 |
 | Lin T, Chen Z, Dong B et al. (2025) Front Genet | 40417234 | 5 | 2026-12-25 | pending_2b5dee9e, pending_e6b33645, pending_db8691d8, pending_50251463, pending_a25645ce |
 | Ren S, Wang Y, Tong X et al. (2025) Front Neurosci | 40703627 | 5 | 2026-12-25 | 9f5c7138, 524857b9, 2adbabba, 3bc77f4e, 761da127 |
+| Huang et al. (2025) Sci Rep | 40617948 | 10 | 2026-12-25 | e1adde2c, 83cc1b7f, 1f355e00, 7f84a16b, a41aa36b, 640a81e4, 12ec1e1b, aee97adf, ef8c3c67, f1672e81 |
