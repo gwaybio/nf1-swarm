@@ -2504,3 +2504,4 @@
 | Ferrari TA et al. (2023) — Skin Appendage Disord | 38306212 | 3 | 2026-12-25 | a14e651e, 03590173, 731507ab |
 | Mladenov & Stücker (2024) | 39682265 | 10 | 2026-12-25 | e5bee778, 10c4ff04, cb23760c, 86094180, 44a1f8bf, dd698704, b282b7e3, 78676721, 1ba57546, 18587d23 |
 | Puglisi et al. (2022) Front Pediatr | 36405824 | 9 | 2026-12-25 | pending_11f8652d, pending_61434aae, pending_7b5505ad, pending_96946d64, pending_de847e15, pending_51c5f67e, pending_45448cc9, pending_2bfcdc1c, pending_61fc22a5 |
+| Fernández-Rodríguez et al. (2022) Mol Cancer Ther | 35511749 | 12 | 2026-12-25 | fc24d255, 757cfe6d, 2c82a55b, b075549f, 67eead68, 5607016c, 4a15022f, ac7cdee0, e2a8bb48, a1db0bbc, 1f234bc7, 66b19fd9 |
