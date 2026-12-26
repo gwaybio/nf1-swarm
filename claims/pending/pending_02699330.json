@@ -8,7 +8,38 @@
   "source_date": "2019-09-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:PQX0D8J21J",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005575",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0399",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +50,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0399",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +79,5 @@
   "organism": "human",
   "cell_line": "LoVo",
   "assay": "RBD pull-down and Western blot",
-  "notes": "Results ('Validation of Our Mechanism in Additional CRC Cell Lines', Fig. 5D); RBD lysates and whole-cell lysates evaluated by immunoblot for RAS-GTP and phosphorylated ERK."
+  "notes": "Results ('Validation of Our Mechanism in Additional CRC Cell Lines', Fig. 5D); RBD lysates and whole-cell lysates evaluated by immunoblot for RAS-GTP and phosphorylated ERK. | Grounded by Otto (2026-12-26, claim-only: semantic_triple=null — conditional multi-factor signaling modulation where NF1 reintroduction in LoVo enables cetuximab to reduce RAS-GTP and ERK phosphorylation; no predicate in edge_constraints.yaml fits). Entities: UniProtKB:P21359 (Neurofibromin), NCBIGene:3845 (KRAS), UNII:PQX0D8J21J (Cetuximab), MONDO:0005575 (colorectal cancer), GO:0070371 (ERK1 and ERK2 cascade), CVCL_0399 (LoVo). Context: NCBITaxon:9606 (Homo sapiens), CVCL_0399 (LoVo); assay_id left null (combined RBD pull-down and Western blot). RTX-KG2: 0 edges for UNII:PQX0D8J21J|MONDO:0005575 and UniProtKB:P21359|UniProtKB:P01116. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-26); EBI OLS4 (MONDO, GO, UBERON, ECO, accessed 2026-12-26); Cellosaurus API & NCBI Taxonomy (via identifier_lookups.py, accessed 2026-12-26); RTX-KG2c PloverDB checked 2026-12-26 (0 direct edges for checked pairs)."
 }

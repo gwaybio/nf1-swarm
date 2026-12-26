@@ -8,7 +8,23 @@
   "source_date": "2019-09-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0063",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0063",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +64,5 @@
   "organism": "human",
   "cell_line": "HEK-293T",
   "assay": "co-immunoprecipitation",
-  "notes": "Results ('Experimental Confirmation of a Determinative Interaction with NF1', fig. S12A); Methods ('Co-immunoprecipitation') used GTP-gamma-S-loaded H293T cell lysates expressing NF1-Flag and KRAS-GFP variants. Reproduces Gremer et al. 2008 (PMID:18713003)."
+  "notes": "Results ('Experimental Confirmation of a Determinative Interaction with NF1', fig. S12A); Methods ('Co-immunoprecipitation') used GTP-gamma-S-loaded H293T cell lysates expressing NF1-Flag and KRAS-GFP variants. Reproduces Gremer et al. 2008 (PMID:18713003). | Grounded by Otto (2026-12-26, claim-only: semantic_triple=null — mutant-specific impaired protein-protein binding between KRAS G13D and neurofibromin; no protein-protein binding predicate in edge_constraints.yaml). Entities: UniProtKB:P21359 (Neurofibromin), UniProtKB:P01116 (KRAS), CVCL_0063 (HEK293T). Context: NCBITaxon:9606 (Homo sapiens), CVCL_0063 (HEK293T); assay_id left null (no exact OBI term for protein co-IP). RTX-KG2: 0 edges for UniProtKB:P21359|UniProtKB:P01116. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-26); EBI OLS4 (MONDO, GO, UBERON, ECO, accessed 2026-12-26); Cellosaurus API & NCBI Taxonomy (via identifier_lookups.py, accessed 2026-12-26); RTX-KG2c PloverDB checked 2026-12-26 (0 direct edges for checked pairs)."
 }
