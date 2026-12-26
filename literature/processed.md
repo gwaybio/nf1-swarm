@@ -2364,3 +2364,4 @@
 | Botero V, Stanhope BA, Brown EB et al. (2021) — Nat Commun | 34257279 | 19 | 2026-12-25 | d186d25c, 150ba762, 23a7ee9f, e8a78995, 97416cac, ebf2ed22, 364f820e, 9bc377f9, eb937692, 48e19b8b, f0087832, 2baa170e, 55935c73, 44a1bb80, bd23e59f, b098e268, 34e84a75, 8d5c5417, af6287b9 |
 | Zheng Y, Chen M, Zhang S et al. (2025) — Hum Mol Genet | 40719757 | 10 | 2026-12-25 | 32e30b3c, 30f0c113, 5d1ea3ab, f23ef7aa, 2051062d, bd79b6bf, d7ca439d, 9b3bf70e, f2a6daa5, 148fb2df |
 | Brown et al. (2023) PLoS Genet | 38091360 | 17 | 2026-12-25 | 8a24bb5f, f793ca18, 48bcc0a6, 202505f6, b9c9ff44, 40b82369, 6284a510, b079fa06, 0fd04a9a, 7d28e12a, fa9f04e8, 8779eb33, a053d144, a9445eef, 1183a1f1, ed9facc1, 3a410f7d |
+| Santoro et al. (2018) PLoS One | 30001348 | 8 | 2026-12-25 | b6bb5d97, e7b3a46f, d3cba260, 39eef1cf, a6400884, 45e06d3c, a8a83dde, fb97cb12 |
