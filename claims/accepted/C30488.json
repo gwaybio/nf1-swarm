@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "4f370cee",
+  "claim_id": "C30488",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "Somatic EED loss occurs in KIT/PDGFRA wild-type NF1-associated high-risk gastric gastrointestinal stromal tumor, as identified by FoundationOne CDx comprehensive cancer genomic profiling of a pre-treatment resected tumor from a 64-year-old man with NF1.",
+  "claim_text": "Somatic CDKN2A loss and CDKN2B loss occur as secondary genomic alterations in KIT/PDGFRA wild-type NF1-associated high-risk gastric gastrointestinal stromal tumor, as identified by FoundationOne CDx comprehensive cancer genomic profiling of a pre-treatment resected tumor from a 64-year-old man with NF1.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
@@ -12,12 +12,17 @@
   "source_year": 2026,
   "source_date": "2026-05-23",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Gene",
-      "identifier": "NCBIGene:8726",
-      "edge_type": "HAS_SUBJECT"
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1030",
+      "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Disease",
@@ -40,18 +45,11 @@
       "edge_type": "HAS_OBJECT"
     }
   ],
-  "notes": "Single case report (n=1, 64-year-old Japanese man clinically diagnosed with NF1 based on multiple cafe-au-lait spots and cutaneous neurofibromas). Case presentation (p. 2): targeted mutational analysis also confirmed absence of pathogenic variants in KIT exons 8, 9, 11, 13, 14, 17, and 18 and PDGFRA exons 12, 14, and 18. Profiling was performed on the resected gastric specimen prior to molecularly targeted therapy (Discussion). Grounding (2026-12-26, otto): SRI Name Resolver + Node Normalizer (NCBIGene:8726 EED, NCBIGene:3815 KIT, NCBIGene:5156 PDGFRA, MONDO:0011719 gastrointestinal stromal tumor, MONDO:0018975 neurofibromatosis type 1); context NCBITaxon:9606 (human), UBERON:0000945 (stomach); assay_id left null (FoundationOne CDx CGP). RTX-KG2 check (NCBIGene:8726 -> MONDO:0011719): 0 existing edges.",
+  "notes": "Single case report (n=1, 64-year-old Japanese man clinically diagnosed with NF1). Tumor measured 87 x 64 mm with mitotic count 7/50 HPF and Ki-67 labeling index ~30% (Case presentation). Profiling was performed on the resected gastric specimen prior to molecularly targeted therapy. Grounding (2026-12-26, otto): SRI Name Resolver + Node Normalizer (NCBIGene:1029 CDKN2A, NCBIGene:1030 CDKN2B, NCBIGene:3815 KIT, NCBIGene:5156 PDGFRA, MONDO:0011719 gastrointestinal stromal tumor, MONDO:0018975 neurofibromatosis type 1); context NCBITaxon:9606 (human), UBERON:0000945 (stomach); assay_id left null (FoundationOne CDx CGP). Claim-only (semantic_triple: null): compound two-gene claim (CDKN2A loss and CDKN2B loss) cannot be encoded in a single triple without omitting one gene. RTX-KG2 check (NCBIGene:1029 -> MONDO:0011719, NCBIGene:1030 -> MONDO:0011719): 0 existing edges for both.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": {
-    "subject": "EED",
-    "subject_id": "NCBIGene:8726",
-    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
-    "object": "gastrointestinal stromal tumor",
-    "object_id": "MONDO:0011719",
-    "result_polarity": "positive"
-  },
+  "semantic_triple": null,
   "source_quote": "Comprehensive cancer genomic profiling was performed using the FoundationOne CDx assay (Foundation Medicine, Cambridge, MA, USA) on the previously resected gastric specimen, revealing CDKN2A loss, CDKN2B loss, EED loss, and MYC amplification but did not identify pathogenic mutations in KIT or PDGFRA.",
   "bel_notation": null,
   "curation_history": [
@@ -64,6 +62,11 @@
       "event": "grounded",
       "date": "2026-12-26",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-26",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
