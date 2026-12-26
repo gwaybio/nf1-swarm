@@ -3039,3 +3039,4 @@
 | Georgescu MM (2024) — Free Neuropathol | 39835141 | 2 | 2026-12-26 | pending_6d3727f5, pending_254d0ce2 |
 | Azharudeen et al. (2021) — Cureus | 34722092 | 6 | 2026-12-26 | pending_50499651, pending_c86943ae, pending_244770e7, pending_ecce9913, pending_05b1a256, pending_014b6251 |
 | Raut NG et al. (2024) JCI Insight | 38258905 | 13 | 2026-12-26 | 982dd7c5, 10a8fa04, 834cef71, 597d2aec, d2eea406, 56d528f4, fcd81f36, 4591614c, b3122f84, eb814da5, 06415404, 162af227, a01becdd |
+| Guo J, Chaney KE, Choi K et al. (2020) | 32266095 | 13 | 2026-12-26 | 816643e4, fc5d9756, e2344663, 238b311c, eb2c6b8c, fbb4e5be, 2f41ca47, 4fe23d9c, eedd81bd, c1926206, 5379d6bd, 3abd562b, 225733aa |
