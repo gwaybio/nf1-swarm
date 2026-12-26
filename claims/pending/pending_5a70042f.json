@@ -8,11 +8,38 @@
   "source_date": "2023-02-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_6735",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant glioma",
+    "object_id": "MONDO:0100342"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "5a70042f",
@@ -30,8 +62,10 @@
   "knowledge_level": "observation",
   "source_quote": "The IC50s for Trametinib varied between 14 and 17nM for the mouse glioma cell lines and is 97nM for the human serum grown TM-31 line (Fig 2B).",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "TM-31",
+  "cell_line_id": "CVCL_6735",
   "genotype": "NF1-/-; ATRX-/-; TP53-/-; CDKN2A-/-",
   "assay": "2D drug sensitivity assay (72h Incucyte nuclear RFP cell count)",
-  "notes": "72-hour treatment dose-response curve measured in 2D monolayer culture in DMEM with 10% FBS (Results, Sensitivity to MEK and PI3K inhibitors, Fig 2A-2B)."
+  "notes": "72-hour treatment dose-response curve measured in 2D monolayer culture in DMEM with 10% FBS (Results, Sensitivity to MEK and PI3K inhibitors, Fig 2A-2B). Grounding (2026-12-26, SRI Name Resolver & Node Normalizer live API, Cellosaurus, EBI OLS4 NCBITaxon, RTX-KG2): trametinib=CHEBI:75998 BENEFICIAL_IN_MODELS_OF malignant glioma=MONDO:0100342; RTX-KG2 check returned 0 existing edges for CHEBI:75998 -> MONDO:0100342 or MONDO:0018975."
 }
