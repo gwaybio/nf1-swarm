@@ -12,12 +12,30 @@
   "source_year": 2017,
   "source_date": "2017-12-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cohort denominator and filtering context: \"Whole-exome sequencing was performed on tumor DNA extracted from the archived specimens of 5 patients with CM\" (Abstract/Design) and \"Deleterious mutations were identified in all 5 CM samples (Figure).\" (Results), giving 1/5 (20%) with an NF1 mutation. Matched normal blood was unavailable (\"Since matched blood samples were not available, we used a panel of normal tissue samples (n = 117), a high-coverage blood sample, and somatic single-nucleotide and insertion and deletion (indel) variant-caller MuTect2 to call out tumor variants and filter out likely silent germline polymorphisms.\", Methods; filtered for VAF >=20%, coding/splicing regions, >=3 alternate reads, <=0.5% population frequency, and ANNOVAR predicted damaging). Specific NF1 HGVS variant is not stated in the text (shown only in the graphical Figure/Supplement). Patient 2 clinical details (Table): 65-year-old white female, right eye plica/inferior palpebral and caruncle conjunctival melanoma (78 mm2), local recurrence at 10 months treated with exenteration, patient died.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002096",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort denominator and filtering context: \"Whole-exome sequencing was performed on tumor DNA extracted from the archived specimens of 5 patients with CM\" (Abstract/Design) and \"Deleterious mutations were identified in all 5 CM samples (Figure).\" (Results), giving 1/5 (20%) with an NF1 mutation. Matched normal blood was unavailable (\"Since matched blood samples were not available, we used a panel of normal tissue samples (n = 117), a high-coverage blood sample, and somatic single-nucleotide and insertion and deletion (indel) variant-caller MuTect2 to call out tumor variants and filter out likely silent germline polymorphisms.\", Methods; filtered for VAF >=20%, coding/splicing regions, >=3 alternate reads, <=0.5% population frequency, and ANNOVAR predicted damaging). Specific NF1 HGVS variant is not stated in the text (shown only in the graphical Figure/Supplement). Patient 2 clinical details (Table): 65-year-old white female, right eye plica/inferior palpebral and caruncle conjunctival melanoma (78 mm2), local recurrence at 10 months treated with exenteration, patient died. [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (NCBIGene:4763 = NF1, MONDO:0002096 = malignant conjunctival melanoma) and EBI OLS4 (NCBITaxon:9606 = Homo sapiens, UBERON:0001811 = conjunctiva, OBI:0002118 = exome sequencing assay); ECO:0000180 verified via identifier_lookups.py (clinical study evidence). RTX-KG2 edge check (NCBIGene:4763|MONDO:0002096): 0 matching edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant conjunctival melanoma",
+    "object_id": "MONDO:0002096",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "One sample (patient 2) harbored a mutation in the tumor suppressor NF1 (without systemic manifestations), which previously has been reported in CM only in association with neurofibromatosis.7",
   "bel_notation": null,
@@ -26,22 +44,27 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "conjunctiva",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001811",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "whole-exome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": null
 }
