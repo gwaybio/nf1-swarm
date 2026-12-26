@@ -17,31 +17,52 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "head and neck",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0007811",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "contrast-enhanced computed tomography",
-  "assay_id": null,
+  "assay_id": "OBI:0002986",
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Methods (\"CT Image Data Acquisition\"): retrospective cohort from Shanghai Ninth People's Hospital (Dec 2012-Apr 2019), 50 benign head and neck PNF patients (133 slices) and 6 head and neck MPNST patients (33 slices), all pathologically confirmed by biopsy; 5 mm slice thickness, <=10 slices/patient. Results (\"Model Training and Validation\"): validation set was a random 90% selection of the training set; Keras auto imbalanced function used for balanced batch generator; 32,865 trainable parameters. An earlier simpler 16-epoch model achieved 83.33% training and 77.78% validation accuracy. Testing set 1 reused the same training slices and yielded 96.99% resubstitution accuracy. No confidence intervals or patient-level stratification reported.",
+  "notes": "Methods (\"CT Image Data Acquisition\"): retrospective cohort from Shanghai Ninth People's Hospital (Dec 2012-Apr 2019), 50 benign head and neck PNF patients (133 slices) and 6 head and neck MPNST patients (33 slices), all pathologically confirmed by biopsy; 5 mm slice thickness, <=10 slices/patient. Results (\"Model Training and Validation\"): validation set was a random 90% selection of the training set; Keras auto imbalanced function used for balanced batch generator; 32,865 trainable parameters. An earlier simpler 16-epoch model achieved 83.33% training and 77.78% validation accuracy. Testing set 1 reused the same training slices and yielded 96.99% resubstitution accuracy. No confidence intervals or patient-level stratification reported. | Grounding (Otto, 2026-12-26): Claim-only (semantic_triple: null per DESIGN.md A7 — diagnostic CNN accuracy outcome; no Biolink predicate applies). Entities normalized via SRI Node Normalizer (2026-12-26): MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma, canonicalized from HP:0009732), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context verified via EBI OLS4 + identifier_lookups.py (2026-12-26): NCBITaxon:9606 (Homo sapiens), UBERON:0007811 (craniocervical region), OBI:0002986 (computed tomography imaging assay; no narrower contrast-enhanced CT term in OBI). RTX-KG2: N/A for claim-only diagnostic outcome.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
