@@ -10,7 +10,43 @@
   "source_date": "2017-01-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C1831824",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:47575",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:94522",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:39Y89ZRK34",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6387",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,17 +57,26 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
+  "cell_type_id": null,
   "pending_id": "a9bbde47",
   "claim_text": "BH3 mimetics (AT101, ABT-737, obatoclax, and sabutoclax; 24 h) significantly suppress CXCL12 mRNA expression compared with untreated controls in human sporadic STS26T MPNST cells as measured by qRT-PCR (p < 0.05).",
   "evidence_strength": 2,
   "knowledge_level": "statistical_association",
   "cell_line": "STS26T",
+  "cell_line_id": "CVCL_8917",
   "assay": "quantitative real-time PCR (qRT-PCR)",
+  "assay_id": "OBI:0000893",
   "source_quote": "BH3 mimetics suppress CXCL12 mRNA levels in an NF1-derived (90-8) A. and sporadic (STS26T) B. MPNST cell line as demonstrated by qRT-PCR. *p-value <0.05.",
-  "notes": "Figure 3B legend; Results text specifies 24h treatment with AT101, ABT, OBX, and SBX; Strength set to 2 because Statistics states \"All experiments were repeated at least 3 times (except for T265-2c ChIP and STS26T qRT-PCR)\"."
+  "notes": "Figure 3B legend; Results text specifies 24h treatment with AT101, ABT, OBX, and SBX; Strength set to 2 because Statistics states \"All experiments were repeated at least 3 times (except for T265-2c ChIP and STS26T qRT-PCR)\". [Otto 2026-12-26] Grounded claim-only (semantic_triple: null per DESIGN.md A7 — multi-drug panel of four BH3 mimetics suppressing CXCL12 mRNA expression by qRT-PCR in sporadic STS26T cells; no single Biolink triple encodes multi-drug mRNA transcript suppression). Entities (HAS_OBJECT): Drug UMLS:C1831824 (AT 101 / R-(-)-gossypol; parent racemate CHEBI:28584), Drug CHEBI:47575 (ABT-737), Drug CHEBI:94522 (obatoclax; UNII:QN4128B52A), Drug UNII:39Y89ZRK34 (sabutoclax), Gene NCBIGene:6387 (CXCL12), Disease MONDO:0017827 (malignant peripheral nerve sheath tumor), CellLine CVCL_8917 (STS-26T; note Cellosaurus annotates STS-26T as melanoma reflecting later reclassification, whereas this paper treats it as sporadic MPNST; MONDO:0018975 omitted because STS26T is sporadic/non-NF1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_8917, cell_type_id=null (tumor identity in MONDO), assay_id=OBI:0000893 (real time polymerase chain reaction assay), evidence_type=ECO:0000178 (in vivo assay evidence; living cells in culture) verified. RTX-KG2c check (2026-12-26): 0 edges for all four BH3 mimetics vs NCBIGene:6387 and MONDO:0017827. Sources (accessed 2026-12-26): SRI Name Resolver & SRI Node Normalizer (batch_ground_lookup.py), EBI OLS4 (MONDO, OBI, ECO), Cellosaurus API, RTX-KG2c PloverDB."
 }

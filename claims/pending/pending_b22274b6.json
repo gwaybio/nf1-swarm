@@ -10,7 +10,53 @@
   "source_date": "2017-01-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:4356",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C1831824",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:47575",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:94522",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:39Y89ZRK34",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6387",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,17 +67,26 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
+  "cell_type_id": null,
   "pending_id": "b22274b6",
   "claim_text": "The iron chelator and hypoxia mimetic desferrioxamine (DFO) produces only a slight statistically significant reduction in CXCL12 mRNA levels in human NF1-derived T265-2c MPNST cells (24 h, p < 0.05), which is significantly less than the reduction caused by BH3 mimetics AT101, ABT-737, obatoclax, or sabutoclax (p < 0.01).",
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "cell_line": "T265-2c",
+  "cell_line_id": "CVCL_S805",
   "assay": "quantitative real-time PCR (qRT-PCR)",
+  "assay_id": "OBI:0000893",
   "source_quote": "T265-2c cells treated with AT101, ABT, OBX, SBX or DFO significantly suppress CXCL12 mRNA levels compared to no treatment as demonstrated by qRT-PCR. *p-value <0.05. Comparison of DFO with AT101, ABT, OBX or SBX treatment resulted in a statistically significant difference in CXCL12 expression (p-value <0.01).",
-  "notes": "Figure 2 legend; Results text adds: \"DFO produced only a slight, albeit statistically significant, reduction in CXCL12 mRNA that was substantially less than that of BH3 mimetics (Figure 2, Supplementary Figure 6).\""
+  "notes": "Figure 2 legend; Results text adds: \"DFO produced only a slight, albeit statistically significant, reduction in CXCL12 mRNA that was substantially less than that of BH3 mimetics (Figure 2, Supplementary Figure 6).\" [Otto 2026-12-26] Grounded claim-only (semantic_triple: null per DESIGN.md A7 — comparative multi-drug mRNA expression claim comparing deferoxamine against four BH3 mimetics; no Biolink predicate in edge_constraints.yaml encodes comparative magnitude of mRNA suppression). Entities (HAS_OBJECT): Drug CHEBI:4356 (Deferoxamine / DFO), Drug UMLS:C1831824 (AT 101 / R-(-)-gossypol; parent racemate CHEBI:28584), Drug CHEBI:47575 (ABT-737), Drug CHEBI:94522 (obatoclax; UNII:QN4128B52A), Drug UNII:39Y89ZRK34 (sabutoclax), Gene NCBIGene:6387 (CXCL12), Disease MONDO:0017827 (malignant peripheral nerve sheath tumor), Disease MONDO:0018975 (neurofibromatosis type 1), CellLine CVCL_S805 (T265 / T265-2c). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_S805, cell_type_id=null (tumor identity in MONDO), assay_id=OBI:0000893 (real time polymerase chain reaction assay), evidence_type=ECO:0000178 (in vivo assay evidence; living cells in culture) verified. RTX-KG2c check (2026-12-26): 0 edges for CHEBI:4356|NCBIGene:6387, CHEBI:4356|MONDO:0017827, and all four BH3 mimetics vs NCBIGene:6387. Sources (accessed 2026-12-26): SRI Name Resolver & SRI Node Normalizer (batch_ground_lookup.py), EBI OLS4 (MONDO, OBI, ECO), Cellosaurus API, RTX-KG2c PloverDB."
 }

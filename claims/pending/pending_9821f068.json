@@ -10,7 +10,38 @@
   "source_date": "2017-01-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C1831824",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P48061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6387",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,17 +52,26 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "malignant peripheral nerve sheath tumor cell",
+  "cell_type_id": null,
   "pending_id": "9821f068",
   "claim_text": "AT101 treatment (5 uM for 24 h) significantly reduces secreted CXCL12 protein levels compared with untreated controls in human NF1-derived T265-2c MPNST cells as measured by ELISA (p < 0.05).",
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "cell_line": "T265-2c",
+  "cell_line_id": "CVCL_S805",
   "assay": "ELISA",
+  "assay_id": "OBI:0000661",
   "source_quote": "B. AT101 treatment (5μM, 24h) resulted in a significant reduction of secreted CXCL12 protein in T265-2c cells as demonstrated by an ELISA. *p-value <0.05.",
-  "notes": "Figure 1B legend; Materials and Methods (ELISA) notes conditioned media concentrated ~80-fold with 375 ug total protein/well in duplicate across 3 biological replicates; ANOVA with Dunnett post-hoc test."
+  "notes": "Figure 1B legend; Materials and Methods (ELISA) notes conditioned media concentrated ~80-fold with 375 ug total protein/well in duplicate across 3 biological replicates; ANOVA with Dunnett post-hoc test. [Otto 2026-12-26] Grounded claim-only (semantic_triple: null per DESIGN.md A7 — drug-induced reduction in secreted CXCL12 protein abundance in conditioned media by ELISA; edge_constraints.yaml INHIBITS encodes decreased protein activity rather than secreted protein abundance). Entities (HAS_OBJECT): Drug UMLS:C1831824 (AT 101 / R-(-)-gossypol; parent racemate gossypol is CHEBI:28584), Protein UniProtKB:P48061 (CXCL12 / SDF-1), Gene NCBIGene:6387 (CXCL12), Disease MONDO:0017827 (malignant peripheral nerve sheath tumor), Disease MONDO:0018975 (neurofibromatosis type 1), CellLine CVCL_S805 (T265 / T265-2c). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_S805, cell_type_id=null (tumor identity in MONDO), assay_id=OBI:0000661 (enzyme-linked immunosorbent assay), evidence_type=ECO:0000178 (in vivo assay evidence; living cells in culture) verified. RTX-KG2c check (2026-12-26): 0 edges for UMLS:C1831824|NCBIGene:6387, CHEBI:28584|NCBIGene:6387, and UMLS:C1831824|MONDO:0017827. Sources (accessed 2026-12-26): SRI Name Resolver & SRI Node Normalizer (batch_ground_lookup.py), EBI OLS4 (MONDO, OBI, ECO), Cellosaurus API, RTX-KG2c PloverDB."
 }
