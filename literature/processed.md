@@ -3216,3 +3216,4 @@
 | Nirhale DS, Parasnis A, Bora C et al. (2013) Indian J Surg — sporadic non-NF1 retroperitoneal malignant Triton tumour (MPNST with rhabdomyosarcomatous differentiation) case report (explicitly not associated with NF1; PMC3693317 XML full text publisher-restricted, assessed from PubMed abstract and reference list; NF1 mentioned only in background; out of scope, 0 NF1 claims) | 24426497 | 0 | 2026-12-26 | 0 claims |
 | Im KS, Kim S, Lim JU et al. (2015) — Korean J Gastroenterol | 26387700 | 4 | 2026-12-26 | 7cf505e6, 71922d70, 832fbe23, 5c82414d |
 | Saidane et al. (2017) Arch Rheumatol | 30375519 | 3 | 2026-12-26 | pending_cf4b1ab0, pending_da063d97, pending_16498ce4 |
+| Agaram NP et al. (2023) Genes Chromosomes Cancer | 36414547 | 10 | 2026-12-26 | c16727a3, 02977d01, c1613c83, 7a9e95f7, 1570711b, 5c535d01, 839fc42d, 764213f2, 208d8370, 7edeba82 |
