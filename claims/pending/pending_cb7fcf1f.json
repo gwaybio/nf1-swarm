@@ -8,9 +8,40 @@
   "source_date": "2015-03-18",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Vertebral fusion",
+    "object_id": "HP:0002948"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002948",
+      "name": "Vertebral fusion",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003422",
+      "name": "Vertebral segmentation defect",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "name": "Scoliosis",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "cb7fcf1f",
@@ -29,8 +65,10 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The first case involves a 24 year old woman with multiple café-au-lait macules, axillary freckling, dermal neurofibromas, and pectus carinatum presenting with congenital C6–7 vertebral fusion with an absent disc. The second individual was a 7 year old girl with NF1 and dystrophic scoliosis with segmentation and fusion anomalies at the 8th-10th thoracic vertebrae.",
-  "notes": "Two clinical case reports from Results ('C6-7 vertebral fusion in a 24 year old female with NF1' and 'Segmental/fusion anomalies at T8-T10 in 7 year old female with NF1 and dystrophic scoliosis', Fig. 7A-B). Note minor typo in Fig. 7A legend referring to C6-7 as '6th and 7th thoracic vertebrae'; Results text and Discussion confirm C6/C7.",
+  "notes": "Two clinical case reports from Results ('C6-7 vertebral fusion in a 24 year old female with NF1' and 'Segmental/fusion anomalies at T8-T10 in 7 year old female with NF1 and dystrophic scoliosis', Fig. 7A-B). Note minor typo in Fig. 7A legend referring to C6-7 as '6th and 7th thoracic vertebrae'; Results text and Discussion confirm C6/C7. [Otto 2026-12-25] Grounded via nf1_core_cache, SRI Name Resolver/Node Normalizer (HP:0002948, HP:0003422), and EBI OLS4 (NCBITaxon, UBERON); Biolink edge_constraints v2.2. Triple encodes shared phenotype across both cases (Vertebral fusion, HP:0002948); case-2 segmentation defect (HP:0003422) and scoliosis (HP:0002650) captured in related_nodes. RTX-KG2 check (MONDO:0018975|HP:0002948, MONDO:0018975|HP:0003422, MONDO:0018975|HP:0002650): 0 existing edges.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spine",
+  "tissue_id": "UBERON:0001130",
   "assay": "clinical spine radiography and MRI"
 }

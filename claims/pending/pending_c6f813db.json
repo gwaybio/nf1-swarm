@@ -8,9 +8,34 @@
   "source_date": "2015-03-18",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Vertebral fusion",
+    "object_id": "HP:0002948"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002948",
+      "name": "Vertebral fusion",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0008419",
+      "name": "Intervertebral disk degeneration",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "c6f813db",
@@ -29,10 +59,13 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Consistent with these data, Nf1 flox/flox;Col2.3Cre and Nf1 flox/−;Col2.3Cre mice exhibit a similar phenotype, with an increased frequency of vertebral fusion in Nf1 flox/−;Col2.3Cre mice as compared to Nf1 flox/flox;Col2.3Cre animals.",
-  "notes": "Table 2 ('Vertebral fusion anomalies in Nf1flox/flox and Nf1flox/-;PeriCre and Col2.3 mice') reports fusion in 12/20 (60.00%, across T10-12 through L5-6) Nf1flox/-;Col2.3Cre mice vs 1/15 (6.67%, L4-5) Nf1flox/flox;Col2.3Cre mice, 0/29 WT, and 0/18 Nf1+/- controls.",
+  "notes": "Table 2 ('Vertebral fusion anomalies in Nf1flox/flox and Nf1flox/-;PeriCre and Col2.3 mice') reports fusion in 12/20 (60.00%, across T10-12 through L5-6) Nf1flox/-;Col2.3Cre mice vs 1/15 (6.67%, L4-5) Nf1flox/flox;Col2.3Cre mice, 0/29 WT, and 0/18 Nf1+/- controls. [Otto 2026-12-25] Grounded via nf1_core_cache, SRI Name Resolver/Node Normalizer (HP:0002948), and EBI OLS4 (HP:0008419, NCBITaxon, CL, UBERON); Biolink edge_constraints v2.2. Mouse Nf1 mapped to canonical NF1 (NCBIGene:4763) with mouse context NCBITaxon:10090. Triple encodes primary Table 2 endpoint (Vertebral fusion, HP:0002948); accompanying IVD degeneration (HP:0008419) captured in related_nodes. RTX-KG2 check (NCBIGene:4763|HP:0002948, NCBIGene:4763|HP:0008419): 0 existing edges.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "osteoblast",
+  "cell_type_id": "CL:0000062",
   "tissue": "intervertebral disc",
+  "tissue_id": "UBERON:0001066",
   "genotype": "Nf1flox/-;Col2.3Cre",
   "assay": "anterior-posterior and lateral spine radiography"
 }
