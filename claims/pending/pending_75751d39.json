@@ -13,23 +13,63 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Four patients with NF1-mutant high-grade glioma arising in the context of neurofibromatosis type 1 (NF1 c.7258 + 1G > A and p.N420fs; NF1 p.A1523fs*30 and NF1 p.D2163fs*16; NF1 c.1527 + 4_1,527 + 7del; NF1 c.1063-2A > G and NF1 c.5205 + 1G > A) and two patients with sporadic NF1-mutant high-grade glioma received trametinib monotherapy (NF1 p.R1294*, NF1 p.R1947*). Radiographic partial response (PR) or sustained stable disease (SD) was observed in 5 patients treated with trametinib monotherapy among which, 4 had neurofibromatosis type 1; one patient with NF1 mutant sporadic glioma had SD followed by disease progression (Supplementary Table S4).",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "TREATS",
+    "object": "malignant glioma",
+    "object_id": "MONDO:0100342",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3417",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "routine local radiology review",
-  "notes": "Johns Hopkins Molecular Tumor Board real-world cohort (IDH1 wild-type high-grade gliomas; Methods: 'Radiographic response was assessed based on routine local radiology review as part of standard clinical care'; Discussion notes non-RECIST assessment). Variants reported in the 4 neurofibromatosis type 1 patients: NF1 c.7258+1G>A and p.N420fs; NF1 p.A1523fs*30 and NF1 p.D2163fs*16; NF1 c.1527+4_1527+7del; NF1 c.1063-2A>G and NF1 c.5205+1G>A; in the 2 sporadic NF1-mutant patients: NF1 p.R1294* and NF1 p.R1947* (Supplementary Table S4).",
+  "notes": "Johns Hopkins Molecular Tumor Board real-world cohort (IDH1 wild-type high-grade gliomas; Methods: 'Radiographic response was assessed based on routine local radiology review as part of standard clinical care'; Discussion notes non-RECIST assessment). Variants reported in the 4 neurofibromatosis type 1 patients: NF1 c.7258+1G>A and p.N420fs; NF1 p.A1523fs*30 and NF1 p.D2163fs*16; NF1 c.1527+4_1527+7del; NF1 c.1063-2A>G and NF1 c.5205+1G>A; in the 2 sporadic NF1-mutant patients: NF1 p.R1294* and NF1 p.R1947* (Supplementary Table S4). | Grounded by Otto (2026-12-26): CHEBI:75998 (trametinib) TREATS MONDO:0100342 (malignant glioma; exact MONDO synonym high-grade glioma, matching graph convention C0554/C0808); additional related_nodes (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1), NCBIGene:3417 (IDH1). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000955 (brain), assay_id unset (no exact OBI term for routine local radiology review), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2 check (2026-12-26 via batch_ground_lookup.py): 0 edges returned for CHEBI:75998|MONDO:0100342 and CHEBI:75998|MONDO:0018975. Sources: nf1_core_cache, SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (ECO), edge_constraints.yaml v2.2 (2026-12-26).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }

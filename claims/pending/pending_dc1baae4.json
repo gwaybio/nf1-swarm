@@ -13,23 +13,48 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "To evaluate the clinical utility of molecularly-directed therapies for patients with high-grade gliomas and interpret potential therapeutic responses based on a nuanced genomic characterization in conjunction with the biochemical features of the targeted agent administered, we studied a cohort of 50 patients with high-grade gliomas reviewed at the Johns Hopkins Molecular Tumor Board (Methods). All primary brain tumors harbored at least one oncogenic mutation and consistent with the genomic profiles observed in TCGA cohort, TP53 (52%), NF1 (34%), ATRX (32%), IDH1 (24%), PIK3CA (14%), EGFR (20%), and BRAF (8%) were frequently mutated.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant glioma",
+    "object_id": "MONDO:0100342",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "targeted next-generation sequencing",
-  "notes": "Johns Hopkins Molecular Tumor Board cohort (n=50 high-grade gliomas: 34 glioblastoma, 15 high-grade astrocytoma, 1 oligodendroglioma; Methods: '44 tumor-only targeted NGS employing 340–592 gene panels (JHU Solid Tumor Panel, FoundationOne CDx, CARIS MI profile) and 6 matched tumor/normal targeted NGS (Cancer Select) covering 88–125 genes'; Supplementary Tables S4 and S5).",
+  "notes": "Johns Hopkins Molecular Tumor Board cohort (n=50 high-grade gliomas: 34 glioblastoma, 15 high-grade astrocytoma, 1 oligodendroglioma; Methods: '44 tumor-only targeted NGS employing 340–592 gene panels (JHU Solid Tumor Panel, FoundationOne CDx, CARIS MI profile) and 6 matched tumor/normal targeted NGS (Cancer Select) covering 88–125 genes'; Supplementary Tables S4 and S5). | Grounded by Otto (2026-12-26): NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0100342 (malignant glioma; exact MONDO synonym high-grade glioma, matching graph convention C0554/C0808). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000955 (brain), assay_id unset (no exact OBI term for targeted NGS gene panels), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2 check (2026-12-26 via batch_ground_lookup.py): 0 edges returned for NCBIGene:4763|MONDO:0100342. Sources: nf1_core_cache, SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (ECO), edge_constraints.yaml v2.2 (2026-12-26).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }

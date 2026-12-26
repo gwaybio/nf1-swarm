@@ -15,21 +15,40 @@
   "source_quote": "We found that out of 904 genomic sequence alterations with clonality assessments (Methods), 84.7% of mutations were clonal (Figure 1B and Supplementary Table S10). The fraction of sub-clonal sequence alterations varied by gene; 30% of PDGFRA, 28.6% of EGFR, 16.6% of ATM, 13.0% of NF1, 10.1% of PTEN, 8.6% of PIK3CA, and 5.5% of TP53 alterations were found to be sub-clonal.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "whole exome sequencing",
-  "notes": "TCGA MC3 WES cohort (n=388 GBMs, 904 sequence alterations with clonality assessments; Methods: 'mutations with CF < 0.75 for both the reduced purity estimates were assigned as subclonal' after reducing tumor purity by 10% and 20%; Figure 1B and Supplementary Table S10).",
+  "assay_id": "OBI:0002118",
+  "notes": "TCGA MC3 WES cohort (n=388 GBMs, 904 sequence alterations with clonality assessments; Methods: 'mutations with CF < 0.75 for both the reduced purity estimates were assigned as subclonal' after reducing tumor purity by 10% and 20%; Figure 1B and Supplementary Table S10). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative mutational sub-clonality fraction [13.0% of NF1 alterations sub-clonal in TCGA GBM]; no Biolink predicate in edge_constraints.yaml v2.2 captures mutational sub-clonality). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0018177 (glioblastoma). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002118 (exome sequencing assay), evidence_type=ECO:0000180 verified via scripts/identifier_lookups.py. RTX-KG2 check (2026-12-26 via batch_ground_lookup.py): 0 edges returned for NCBIGene:4763|MONDO:0018177. Sources: nf1_core_cache, SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (OBI/ECO), edge_constraints.yaml v2.2 (2026-12-26).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
