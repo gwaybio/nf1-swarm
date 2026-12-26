@@ -3060,3 +3060,4 @@
 | Ji et al. (2024) | 39061138 | 10 | 2026-12-26 | fbc5c5c1, e63755e0, 5e938f52, 13edf0ae, 3c5fc342, a7b2518b, e637a11b, 5a50e8e5, d672eac0, 090a13df |
 | Tritto et al. (2019) | 31694342 | 6 | 2026-12-26 | pending_851cddc4, pending_8120a6c0, pending_302c4ef0, pending_be0a800e, pending_113c3842, pending_81c22e7f |
 | Oppel et al. (2020) — Dis Model Mech | 32651197 | 11 | 2026-12-26 | 23844727, cfce226a, 6509e1f5, a22975e2, ae413021, 88979a89, 1294d6d3, 14384cf9, a02e3f8e, 01b4199e, 06302711 |
+| Merker VL et al. (2025) Orphanet J Rare Dis | 40241092 | 11 | 2026-12-26 | 6202774e, a55f759b, 50ea8a86, 43087cba, e124ea98, 2c26c534, df566b00, 4ef6b522, b31c2586, 494d6aa2, c9c8ba7e |
