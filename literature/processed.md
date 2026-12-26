@@ -2754,3 +2754,4 @@
 | Chen Z, Soni N, Pinero G et al. (2023) Nat Commun | 37012245 | 8 | 2026-12-26 | dee03606, 2096b2bf, 47a1349f, 254c3371, 338eaed8, 3b81d6ea, e15ab9d2, 82beeb3e |
 | Paria N, Oxendine I, Podeszwa D et al. (2025) — J Bone Joint Surg Am | 40168468 | 8 | 2026-12-26 | 88381780, e7100380, 0d9de0e1, 73685eea, 5e12b5b4, cf6c3c5e, cd766f4d, a95a5fec |
 | Su S, Bai Y, Lu Y et al. (2025) — Int J Dev Neurosci | 40891287 | 6 | 2026-12-26 | 0be256cd, 493f85ad, ce1cc25e, 02c00e69, 9e9ad98e, 91f81cd7 |
+| Lu HC et al. (2018) | 29796169 | 8 | 2026-12-26 | db35b2ee, 7c04a6ed, a86fd642, fdb0dccf, 21fffe73, 517a08c9, 0db9aa99, 39074ae9 |
