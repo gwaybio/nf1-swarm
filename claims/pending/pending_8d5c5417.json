@@ -8,28 +8,55 @@
   "source_date": "2021-07-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O01397",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P40417",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin (Drosophila melanogaster)",
+    "subject_id": "UniProtKB:O01397",
+    "predicate": "INHIBITS",
+    "object": "Mitogen-activated protein kinase rolled (ERK, Drosophila melanogaster)",
+    "object_id": "UniProtKB:P40417"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Drosophila melanogaster",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:7227",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "head",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000033",
   "genotype": "Nf1P1; Nf1 RNAi",
   "genotype_id": null,
   "construct": null,
@@ -43,5 +70,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "In both Nf1P1 mutants and Nf1 RNAi lines, there was an increase in pERK, with no detectable change in total ERK levels (Fig. 7d). These results confirm that both loss-of-function conditions elevate pERK levels.",
-  "notes": "Fig. 7d: lysates of heads from 2 to 3-day old adult flies; representative blot from one of two independent experiments, with beta-tubulin loading control; Nf1 protein was eliminated in Nf1P1 mutants and reduced with RNAi knockdown."
+  "notes": "Fig. 7d: lysates of heads from 2 to 3-day old adult flies; representative blot from one of two independent experiments, with beta-tubulin loading control; Nf1 protein was eliminated in Nf1P1 mutants and reduced with RNAi knockdown. | Grounded by Otto (2026-12-25): triple UniProtKB:O01397 INHIBITS UniProtKB:P40417 (edge_constraints.yaml v2.2; Protein->Protein; loss of Nf1 in Nf1P1 mutants and pan-neuronal Nf1 RNAi elevates pERK levels without changing total ERK in adult head lysates). Entities: UniProtKB:O01397 (Drosophila Neurofibromin, encoded by NCBIGene:43149), UniProtKB:P40417 (Drosophila MAPK rolled/ERK, encoded by NCBIGene:3354888), GO:0070371 (ERK1 and ERK2 cascade). Context: organism_id=NCBITaxon:7227, tissue_id=UBERON:0000033 (head), genotype_id=null, assay_id=null (compound assay: OBI:0000854 western blot assay and OBI:0000690 immunoprecipitation), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for UniProtKB:O01397|UniProtKB:P40417 (human ortholog pair UniProtKB:P21359|UniProtKB:P28482 also 0 direct edges in RTX-KG2c). Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv, UPHENO, GO, CL, UBERON, OBI, ECO), NCBI Gene & Taxonomy, RTX-KG2c PloverDB."
 }

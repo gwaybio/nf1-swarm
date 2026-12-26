@@ -8,22 +8,49 @@
   "source_date": "2021-07-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0000708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0042594",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Drosophila melanogaster)",
+    "subject_id": "NCBIGene:43149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "abnormal starvation stress response",
+    "object_id": "FBcv:0000708"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Drosophila melanogaster",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:7227",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +70,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Nf1P1 mutants were significantly more susceptible to starvation than controls, succumbing in less than half the time of control flies when housed on a nutrient-free agar media (Fig. 5h).",
-  "notes": "Fig. 5h: ***p < 0.001 (X2(1) = 154.0, Mantel-Cox test, two-sided; n = 78 Nf1P1, n = 80 wCS10; group housed 20 male flies/vial on 1% agar)."
+  "notes": "Fig. 5h: ***p < 0.001 (X2(1) = 154.0, Mantel-Cox test, two-sided; n = 78 Nf1P1, n = 80 wCS10; group housed 20 male flies/vial on 1% agar). | Grounded by Otto (2026-12-25): triple NCBIGene:43149 GENE_ASSOCIATED_WITH_CONDITION FBcv:0000708 (Gene->Phenotype; Nf1P1 mutants show increased starvation susceptibility on 1% agar). Entities: NCBIGene:43149 (Drosophila Nf1, FBgn0015269), FBcv:0000708 (abnormal starvation stress response), GO:0042594 (response to starvation). Context: organism_id=NCBITaxon:7227, genotype_id=null, assay_id=null (starvation survival assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv, UPHENO, GO, CL, UBERON, OBI, ECO), NCBI Gene & Taxonomy, RTX-KG2c PloverDB."
 }

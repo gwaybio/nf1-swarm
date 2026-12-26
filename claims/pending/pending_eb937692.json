@@ -8,22 +8,49 @@
   "source_date": "2021-07-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "UPHENO:0066778",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0030730",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Drosophila melanogaster)",
+    "subject_id": "NCBIGene:43149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "decreased level of triglyceride",
+    "object_id": "UPHENO:0066778"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Drosophila melanogaster",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:7227",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +70,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "To directly test this, we first quantified triglyceride content using coupled colorimetry40. Triglyceride stores were significantly reduced in Nf1P1 mutants compared to controls (Fig. 5a).",
-  "notes": "Fig. 5a: **p = 0.002 (Mann-Whitney, two-sided; n = 9 Nf1P1, n = 10 wCS10; 5 male flies per sample). By contrast, pan-neuronal nSyb-Gal4 > Nf1 RNAi (p = 0.095, n = 8) and PCB-Gal4 > Nf1 RNAi (p = 0.552, n = 24) showed no significant difference in whole-body TAG levels (Fig. 5b, c)."
+  "notes": "Fig. 5a: **p = 0.002 (Mann-Whitney, two-sided; n = 9 Nf1P1, n = 10 wCS10; 5 male flies per sample). By contrast, pan-neuronal nSyb-Gal4 > Nf1 RNAi (p = 0.095, n = 8) and PCB-Gal4 > Nf1 RNAi (p = 0.552, n = 24) showed no significant difference in whole-body TAG levels (Fig. 5b, c). | Grounded by Otto (2026-12-25): triple NCBIGene:43149 GENE_ASSOCIATED_WITH_CONDITION UPHENO:0066778 (Gene->Phenotype; whole-body triglyceride stores reduced in Nf1P1 mutants). Entities: NCBIGene:43149 (Drosophila Nf1, FBgn0015269), UPHENO:0066778 (decreased level of triglyceride), GO:0030730 (triglyceride storage). Context: organism_id=NCBITaxon:7227, genotype_id=null, assay_id=null (no exact OBI term for coupled colorimetric TAG assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv, UPHENO, GO, CL, UBERON, OBI, ECO), NCBI Gene & Taxonomy, RTX-KG2c PloverDB."
 }

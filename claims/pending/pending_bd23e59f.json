@@ -8,33 +8,60 @@
   "source_date": "2021-07-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007515",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008343",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Drosophila melanogaster)",
+    "subject_id": "NCBIGene:43149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "increased rate of feeding behavior",
+    "object_id": "FBcv:0007515"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Drosophila melanogaster",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:7227",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "neuron",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000540",
   "tissue": "central nervous system",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001017",
   "genotype": "nSyb-Gal4 > UAS-Nf1 RNAi; PCB-Gal4 > UAS-Nf1 RNAi; tsh-Gal4 > UAS-Nf1 RNAi; 69B-Gal4 > UAS-Nf1 RNAi; Ras2(12)-Gal4 > UAS-Nf1 RNAi; Oct-TyrR-Gal4 > UAS-Nf1 RNAi",
   "genotype_id": null,
   "construct": "UAS-Nf1 RNAi (VDRC #109637)",
   "assay": "capillary feeding (CAFE) assay",
-  "assay_id": null,
+  "assay_id": "OBI:0003712",
   "variant": null,
   "pending_id": "bd23e59f",
   "claim_text": "Pan-neuronal Nf1 RNAi knockdown (nSyb-Gal4 > UAS-Nf1 RNAi, p < 0.001, n = 20) as well as knockdown in VNS-biased (tsh) and sparse PCB-Gal4, 69B, Ras2(12), and Oct-TyrR neuronal subsets significantly increases 24-h food intake in adult male Drosophila melanogaster relative to heterozygous controls in a capillary feeding assay.",
@@ -43,5 +70,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Among these lines, significant elevations in feeding were observed when Nf1 was knocked down pan-neuronally (nSyb) (Fig. 6c), biased toward the VNS (tsh), and in subsets of neurons labeled by the 69B, Ras2(12), Oct-TyrR, and PCB-Gal4 drivers (Fig. 6d). No effect was observed when Nf1 was knocked down in GABAergic neurons (GAD) or insulin-like peptides (ILP2, ILP3, ILP5, ILP 6, ILP7) (Fig. 6d).",
-  "notes": "Fig. 6c: nSyb-Gal4 > Nf1 RNAi ***p < 0.001 (Dunn's test, n = 20 per genotype). Fig. 6d: *p < 0.05 to ***p < 0.001 (Sidak, n = 7-20 per genotype)."
+  "notes": "Fig. 6c: nSyb-Gal4 > Nf1 RNAi ***p < 0.001 (Dunn's test, n = 20 per genotype). Fig. 6d: *p < 0.05 to ***p < 0.001 (Sidak, n = 7-20 per genotype). | Grounded by Otto (2026-12-25): triple NCBIGene:43149 GENE_ASSOCIATED_WITH_CONDITION FBcv:0007515 (Gene->Phenotype; pan-neuronal and neuronal-subset Nf1 RNAi knockdown significantly increases 24-h food intake in CAFE assay). Entities: NCBIGene:43149 (Drosophila Nf1, FBgn0015269), FBcv:0007515 (increased rate of feeding behavior), GO:0008343 (adult feeding behavior). Context: organism_id=NCBITaxon:7227, cell_type_id=CL:0000540 (neuron), tissue_id=UBERON:0001017 (central nervous system), genotype_id=null, assay_id=OBI:0003712 (assay of organismal behavior), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv, UPHENO, GO, CL, UBERON, OBI, ECO), NCBI Gene & Taxonomy, RTX-KG2c PloverDB."
 }

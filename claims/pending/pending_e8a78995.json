@@ -8,7 +8,18 @@
   "source_date": "2021-07-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "UPHENO:0055239",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Drosophila melanogaster",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:7227",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "PCB-Gal4+ neuron",
@@ -43,5 +59,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "To directly test the potential role for fat body knockdown of Nf1 in metabolism via the PCB-Gal4 driver, we subtracted neuronal expression from the PCB-Gal4 expression pattern using the neuronal repressor elav-Gal8036 (Fig. 2e and Supplementary Fig. 3a). This eliminated the Nf1-induced metabolic effect, demonstrating that neurons in the PCB driver were responsible for the effect.",
-  "notes": "Fig. 2e: PCB-Gal4 > Nf1 RNAi **p < 0.01, ***p < 0.001 (Dunn's test, n = 7); + elav-Gal80 p = 0.0678 vs UAS/+, p > 0.999 vs Gal4/+ (n = 5); + tsh-Gal80 eliminates the Nf1 metabolic effect (n = 6). Among 49 Gal4 drivers screened, 6 significantly elevated CO2 production: Oct-TyrR, PCB, 69B, Ras2(12), Ras2(41), and tsh (Fig. 2a, b)."
+  "notes": "Fig. 2e: PCB-Gal4 > Nf1 RNAi **p < 0.01, ***p < 0.001 (Dunn's test, n = 7); + elav-Gal80 p = 0.0678 vs UAS/+, p > 0.999 vs Gal4/+ (n = 5); + tsh-Gal80 eliminates the Nf1 metabolic effect (n = 6). Among 49 Gal4 drivers screened, 6 significantly elevated CO2 production: Oct-TyrR, PCB, 69B, Ras2(12), Ras2(41), and tsh (Fig. 2a, b). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — compound genetic perturbation combining PCB-Gal4 neuronal Nf1 RNAi elevation of CO2 production with elav-Gal80 / tsh-Gal80 subtraction eliminating the phenotype). Entities: NCBIGene:43149 (Drosophila Nf1, FBgn0015269), UPHENO:0055239 (increased respiratory gaseous exchange by respiratory system). Context: organism_id=NCBITaxon:7227, cell_type_id=null (PCB-Gal4+ neuronal subset lacks a specific CL term; parent CL:0000540 neuron), tissue_id=null (compound tissue string; UBERON:0001017 CNS and UBERON:0000934 ventral nerve cord), genotype_id=null, assay_id=null (CO2 respirometry), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv, UPHENO, GO, CL, UBERON, OBI, ECO), NCBI Gene & Taxonomy, RTX-KG2c PloverDB."
 }

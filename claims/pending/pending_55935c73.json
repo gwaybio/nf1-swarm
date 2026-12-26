@@ -8,28 +8,55 @@
   "source_date": "2021-07-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0000708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0042594",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Drosophila melanogaster)",
+    "subject_id": "NCBIGene:43149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "abnormal starvation stress response",
+    "object_id": "FBcv:0000708"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Drosophila melanogaster",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:7227",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "PCB-Gal4+ neuron",
   "cell_type_id": null,
   "tissue": "central nervous system",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001017",
   "genotype": "PCB-Gal4 > UAS-Nf1 RNAi",
   "genotype_id": null,
   "construct": "UAS-Nf1 RNAi (VDRC #109637)",
@@ -43,5 +70,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Likewise, Nf1 knockdown in PCB-Gal4+ neurons increased starvation susceptibility (Fig. 5i). These results suggest that loss of Nf1 increases starvation susceptibility through increased lipid turnover, which depletes energy stores more quickly when the animals are without food.",
-  "notes": "Fig. 5i: ***p < 0.001 (X2(2) = 281.3, Mantel-Cox test, two-sided; n = 119 PCB > Nf1 RNAi, n = 120 UAS/+, n = 100 Gal4/+)."
+  "notes": "Fig. 5i: ***p < 0.001 (X2(2) = 281.3, Mantel-Cox test, two-sided; n = 119 PCB > Nf1 RNAi, n = 120 UAS/+, n = 100 Gal4/+). | Grounded by Otto (2026-12-25): triple NCBIGene:43149 GENE_ASSOCIATED_WITH_CONDITION FBcv:0000708 (Gene->Phenotype; PCB-Gal4+ neuronal Nf1 RNAi increases starvation susceptibility). Entities: NCBIGene:43149 (Drosophila Nf1, FBgn0015269), FBcv:0000708 (abnormal starvation stress response), GO:0042594 (response to starvation). Context: organism_id=NCBITaxon:7227, cell_type_id=null (PCB-Gal4+ neuronal subset; parent CL:0000540 neuron), tissue_id=UBERON:0001017 (central nervous system), genotype_id=null, assay_id=null (starvation survival assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv, UPHENO, GO, CL, UBERON, OBI, ECO), NCBI Gene & Taxonomy, RTX-KG2c PloverDB."
 }

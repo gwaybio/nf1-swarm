@@ -8,7 +8,33 @@
   "source_date": "2021-07-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3354888",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P40417",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "UPHENO:0055239",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +45,22 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Drosophila melanogaster",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:7227",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "PCB-Gal4+ neuron",
   "cell_type_id": null,
   "tissue": "central nervous system",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001017",
   "genotype": "PCB-Gal4 > UAS-ERKSem",
   "genotype_id": null,
   "construct": "UAS-ERKSem (UAS-rlSem)",
@@ -43,5 +74,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Activation of ERK in PCB-Gal4+ neurons increased CO2 production, as assayed by respirometry (Fig. 7e), partially phenocopying the effect of knocking down Nf1 in these neurons (Fig. 2e). This suggests that activation of ERK contributes to the enhancement of metabolic rate and increase in CO2 production following loss of Nf1.",
-  "notes": "Fig. 7e: ***p < 0.001 (Sidak, two-sided; n = 10 respirometers of 4 male flies per genotype)."
+  "notes": "Fig. 7e: ***p < 0.001 (Sidak, two-sided; n = 10 respirometers of 4 male flies per genotype). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — gain-of-function transgene UAS-ERKSem / UAS-rlSem expressed in PCB-Gal4+ neurons elevates CO2 production, partially phenocopying Nf1 knockdown; no Biolink predicate cleanly captures cell-subset gain-of-function phenocopy). Entities: NCBIGene:3354888 (Drosophila rl/ERK), UniProtKB:P40417 (Drosophila MAPK rolled/ERK), GO:0070371 (ERK1 and ERK2 cascade), UPHENO:0055239 (increased respiratory gaseous exchange by respiratory system), NCBIGene:43149 (Drosophila Nf1). Context: organism_id=NCBITaxon:7227, cell_type_id=null (PCB-Gal4+ neuronal subset; parent CL:0000540 neuron), tissue_id=UBERON:0001017 (central nervous system), genotype_id=null, assay_id=null (CO2 respirometry), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149|NCBIGene:3354888. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv, UPHENO, GO, CL, UBERON, OBI, ECO), NCBI Gene & Taxonomy, RTX-KG2c PloverDB."
 }

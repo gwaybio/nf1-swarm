@@ -8,7 +8,23 @@
   "source_date": "2021-07-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "UPHENO:0055153",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +35,22 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Drosophila melanogaster",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:7227",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "PCB-Gal4+ neuron",
   "cell_type_id": null,
   "tissue": "central nervous system",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001017",
   "genotype": "PCB-Gal4 > UAS-Nf1 RNAi",
   "genotype_id": null,
   "construct": "UAS-Nf1 RNAi (VDRC #109637)",
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "In this case, we observed a significant increase in 14C scintillation counts following 24 hr on radiolabeled food in the knockdown group, with no significant difference after returning to unlabeled food for 48 h (Fig. 5g). This suggests an increase in lipid turnover rate in the Nf1 knockdown group, with an increase in the initial rate of 14C incorporation and a slightly faster loss of 14C following the return to unlabeled food.",
-  "notes": "Fig. 5g: 0 h **p = 0.010 vs UAS-Nf1 RNAi/+, **p = 0.006 vs PCB-Gal4/+ (n = 12); 48 h p = 0.129 vs UAS/+, p = 0.252 vs Gal4/+ (n = 14; Sidak, two-sided; 20 flies per sample)."
+  "notes": "Fig. 5g: 0 h **p = 0.010 vs UAS-Nf1 RNAi/+, **p = 0.006 vs PCB-Gal4/+ (n = 12); 48 h p = 0.129 vs UAS/+, p = 0.252 vs Gal4/+ (n = 14; Sidak, two-sided; 20 flies per sample). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — two-timepoint 14C-sucrose pulse-chase kinetics in PCB-Gal4 > Nf1 RNAi showing increased 0-h incorporation with no difference at 48 h, indicating increased lipid turnover). Entities: NCBIGene:43149 (Drosophila Nf1, FBgn0015269), UPHENO:0055153 (increased lipid metabolic process), GO:0016042 (lipid catabolic process). Context: organism_id=NCBITaxon:7227, cell_type_id=null (PCB-Gal4+ neuronal subset; parent CL:0000540 neuron), tissue_id=UBERON:0001017 (central nervous system), genotype_id=null, assay_id=null (14C-sucrose pulse-chase assay), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv, UPHENO, GO, CL, UBERON, OBI, ECO), NCBI Gene & Taxonomy, RTX-KG2c PloverDB."
 }
