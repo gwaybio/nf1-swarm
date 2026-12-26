@@ -8,7 +8,33 @@
   "source_date": "2025-01-17",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000716",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT03531814",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +46,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "de4cb84c",
   "claim_text": "In an exploratory pilot analysis of adults with NF1-associated plexiform neurofibromas on a selumetinib clinical trial (N = 12), higher baseline PROMIS depression scores were statistically significantly correlated with poorer MEMS electronic pill cap adherence across treatment cycles 1-18 (Table 3).",
   "claim_type": "phenotype_association",
@@ -31,5 +63,5 @@
   "knowledge_level": "statistical_association",
   "assay": "PROMIS depression 8-item short form and Medication Events Monitoring System (MEMS) electronic pill cap",
   "source_quote": "Poorer MEMSTM adherence rates were correlated with higher depression scores (Table 3).",
-  "notes": "Exploratory Spearman correlations from Table 3 (\"Relationship between participant characteristics and adherence\"): PROMIS Depression at Baseline vs. MEMS Cap adherence: Cycles 1-4 (n=11) r=-0.607, p=0.048; Cycles 5-8 (n=10) r=-0.658, p=0.038; Cycles 9-12 (n=8) r=-0.708, p=0.050; Cycles 13-18 (n=8) r=-0.878, p=0.004. Correlations with medication diary (p=0.057-0.848) and pill count (p=0.057-0.701) were not statistically significant. Authors state these findings should be considered hypothesis-generating given the small sample size (Abstract; Section 2.5)."
+  "notes": "Exploratory Spearman correlations from Table 3 (\"Relationship between participant characteristics and adherence\"): PROMIS Depression at Baseline vs. MEMS Cap adherence: Cycles 1-4 (n=11) r=-0.607, p=0.048; Cycles 5-8 (n=10) r=-0.658, p=0.038; Cycles 9-12 (n=8) r=-0.708, p=0.050; Cycles 13-18 (n=8) r=-0.878, p=0.004. Correlations with medication diary (p=0.057-0.848) and pill count (p=0.057-0.701) were not statistically significant. Authors state these findings should be considered hypothesis-generating given the small sample size (Abstract; Section 2.5). Grounded by Otto (2026-12-26) via nf1_core_cache, SRI Name Resolver, and SRI Node Normalizer: MONDO:0018975 (neurofibromatosis type 1), HP:0009732 (Plexiform neurofibroma; Node Normalizer maps to MONDO:0003304), HP:0000716 (Depression; Node Normalizer maps to MONDO:0002050 depressive disorder, retained HP:0000716 as Phenotype for PROMIS depression symptom score), CHEBI:90227 (selumetinib), CLINICALTRIALS:NCT03531814 (mixed-methods adherence pilot study of PMID:39858077; parent selumetinib phase 2 trial NCT not stated), NCBITaxon:9606 (Homo sapiens); ECO:0000180 confirmed (clinical study evidence); no OBI assay_id mapped. RTX-KG2 check: 0 matching edges for MONDO:0018975|HP:0000716, CHEBI:90227|HP:0009732, and CHEBI:90227|MONDO:0018975. Claim-only (semantic_triple: null, DESIGN.md A7): statistical correlation between baseline depression score and medication adherence with no fitting Biolink predicate in edge_constraints.yaml."
 }
