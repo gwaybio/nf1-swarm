@@ -2851,3 +2851,4 @@
 | Tritto et al. (2024) | 38874808 | 13 | 2026-12-26 | bf93bd40, 7610f7b4, 0e7a0903, 62c841f9, cad10185, ebe79617, d2ab231d, 96f7ffb8, aadeb705, 19c73fb3, f452c31c, e2fb12ef, 77a1d7b8 |
 | Scholz et al. (2018) | 29559732 | 3 | 2026-12-26 | 30a7e1c2, 268c86e0, 9facd043 |
 | Boal et al. (2020) Clin Cancer Res | 32943455 | 6 | 2026-12-26 | pending_dc05f1ba, pending_ceb2d6e2, pending_7bbb492d, pending_c45e59b8, pending_fc49a382, pending_b00f7125 |
+| Jha VC, Alam MS, Sinha VS (2023) — Asian J Neurosurg | 37056889 | 5 | 2026-12-26 | pending_66dfabd2, pending_609412cc, pending_3044557d, pending_9622be36, pending_197310b6 |
