@@ -3023,3 +3023,4 @@
 | Desmond FJ, Buture A, Kavanagh EC et al. (2022) — Radiol Case Rep | 35865363 | 3 | 2026-12-26 | pending_fe411108, pending_51ffb9e2, pending_7bc8825f |
 | Park GH, Park E, Lee SJ et al. (2024) | 39273214 | 11 | 2026-12-26 | fe76f352, 34c86707, 6f2aeff3, cebfdbaa, 27a821f5, 910b9542, 5e5dbe51, 055e325a, 71012453, 5f42c87b, 1471b09c |
 | Aziz N, Nabi W, Makhkamov S et al. (2025) | 40686803 | 3 | 2026-12-26 | pending_a517b84d, pending_b76f3f10, pending_b20d9702 |
+| Pucciarelli et al. (2020) Mol Cancer Ther | 32847978 | 15 | 2026-12-26 | pending_5cdaa296, pending_873c9cbe, pending_48445271, pending_4eb11c0e, pending_98b843e9, pending_5b71de86, pending_c8d899a6, pending_feeb36c6, pending_9a0ca8e2, pending_b0b767f5, pending_ad9e4d4a, pending_a35fe133, pending_1ad116a1, pending_fb1b3d68, pending_4903c4d3 |
