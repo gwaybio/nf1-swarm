@@ -3182,3 +3182,4 @@
 | García-Ortí et al. (2012) — PLoS One | 23077663 | 17 | 2026-12-26 | 5c95f22a, 353d8c17, f66fb5e3, ce59d444, cd14322d, 1105390d, 83e92bc7, 1b0093f7, b9cfffb5, cd520146, 6625013b, 40e8e83c, 5ec9da23, 4af06c51, c7bb4b02, c72cb5c3, d79cb25e |
 | Rieske et al. (2003) Mol Pathol | 14514925 | 3 | 2026-12-26 | 996ddd15, 846334ec, f2d2e561 |
 | Li C et al. (2014) — Oncol Res | 26351209 | 11 | 2026-12-26 | pending_e7fa30fb, pending_abf1fc42, pending_38037132, pending_7445c087, pending_87313f12, pending_e37e7069, pending_354a7056, pending_b1854fa8, pending_d1cc2f93, pending_d8f3e470, pending_5c3e7297 |
+| Ren JY et al. (2020) Front Cell Dev Biol | 33163494 | 21 | 2026-12-26 | 970139f8, a83ffe59, e3f3da8b, 5bea95b4, 1f8aea0d, 0ae97366, e7be1f8d, b5bc4bd2, bc5200c8, 9c09350e, 86314664, 6fc919ea, c0f7d2d8, 1cc0fdd6, 2839a191, c3b91ba6, 4175931a, f60a058e, 912cef29, 4138aadc, 68ab0d92 |
