@@ -7,7 +7,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 <!-- STATS_START -->
 | 🧬 Accepted claims | 🔗 Unique triples | ⏳ Pending claims | 📄 Papers processed | 🕐 Updated |
 |:-----------------:|:-----------------:|:-----------------:|:-------------------:|:----------:|
-| 31863 | 1818 | 339 | 3105 (~19.4%) | 2026-12-26 UTC |
+| 32054 | 1829 | 182 | 3113 (~19.5%) | 2026-12-26 UTC |
 <!-- STATS_END -->
 
 > **What is a claim?** A single, testable scientific finding extracted from one paper, paired with its verbatim source quote, evidence strength, and standardized biological entities. Complex findings (such as cohort statistics or multi-factor clinical outcomes) are stored as **claim-only** entries linked to all entities they mention.
@@ -21,7 +21,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 <!-- GRAPH_STATS_START -->
 | 🕸️ Total nodes | 🧪 Biological entities | 🔀 Total edges | 🧭 Typed biological edges | 🔖 Entity links |
 |:--------------:|:----------------------:|:--------------:|:-------------------------:|:---------------:|
-| 44644 | 9704 | 160020 | 1832 | 126325 |
+| 44902 | 9743 | 160917 | 1843 | 127020 |
 <!-- GRAPH_STATS_END -->
 
 > **What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, their source `Publication` nodes, and all biological entities.
