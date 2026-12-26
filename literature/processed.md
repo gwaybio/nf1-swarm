@@ -2858,3 +2858,4 @@
 | Pei YY, Yang TT, Zhang HD et al. (2024) — Medicine (Baltimore) | 39612400 | 4 | 2026-12-26 | pending_083ba2e4, pending_c67b9f33, pending_be9db1d6, pending_9d9ba5d9 |
 | Legendre CM, Charpentier-Côté C, Drouin R et al. (2011) PLoS One — ethnographic/media study of persisting NF1 vs. Proteus syndrome ('elephant man') confusion (no primary NF1 biology or clinical outcomes; out of scope, 0 NF1 claims) | 21347399 | 0 | 2026-12-26 | 0 claims |
 | Mashiach-Farkash E, Rak R, Elad-Sfadia G et al. (2012) — Oncotarget | 22776759 | 10 | 2026-12-26 | 734be172, 8fa97b47, 5cb16583, 39cfff28, eb7c8f8d, 133d0226, 01386683, 12a1496b, 4986c78e, c99dd188 |
+| Bluschke et al. (2017) | 28262833 | 12 | 2026-12-26 | 352aa2fc, c1c126f4, 0efcc77e, c61ad14a, 367afd83, 7dc6b57b, f0ffad8e, 63ad9291, 5fbf18a0, cf6ccee7, 8448a572, b0310e68 |
