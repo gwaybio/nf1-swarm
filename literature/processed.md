@@ -2529,3 +2529,4 @@
 | Doser 2022 (BMJ Open — Danish NF1 cohort profile; 3 primary + 7 secondary) | 36127120 | 10 | 2026-12-25 | pending_ab334f9f, pending_b0e5dc60, pending_3a9e2772, pending_d28539c5, pending_de3ce196, pending_2e4eb3a6, pending_61940983, pending_c2d1e733, pending_e13d5964, pending_89d57fc7 |
 | Lin MJ, Yao H, Vera K et al. (2024) — JAMA Dermatol | 39196570 | 7 | 2026-12-25 | 83b09244, b3ec04d3, 593ff187, 7e621b11, 577d64d4, 30c47ef4, 824f240d |
 | Serindere M et al. (2017) Case Rep Radiol | 29435380 | 3 | 2026-12-25 | be632ad1, dbb5c14d, 54e93e8a |
+| Li W, Zhou H (2025) — Front Oncol | 41357572 | 4 | 2026-12-25 | ed3c1a8b, efb97c3c, af82b44f, e622f5ba |
