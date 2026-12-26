@@ -2367,3 +2367,4 @@
 | Santoro et al. (2018) PLoS One | 30001348 | 8 | 2026-12-25 | b6bb5d97, e7b3a46f, d3cba260, 39eef1cf, a6400884, 45e06d3c, a8a83dde, fb97cb12 |
 | Ognibene et al. (2023) | 36980803 | 5 | 2026-12-25 | 24f46a1d, c2b000ab, 230bb83e, 0efb3378, b79084fb |
 | Foji et al. (2022) — Health Expect | 35048480 | 6 | 2026-12-25 | d7aca317, c0aa4a3b, 61cc4504, b086a0b7, 31d4fa56, 5465a40b |
+| Zhao F, Yue X, Wang G et al. (2025) Int J Dev Neurosci | 40879249 | 5 | 2026-12-25 | d4e69b9a, 5b37248b, ccf6d809, f5f1bb43, 8fcca737 |
