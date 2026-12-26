@@ -2984,3 +2984,4 @@
 | Shimizu et al. (1998) | 9844401 | 3 | 2026-12-26 | 414c59d2, 0a56e734, fd7a07d3 |
 | Bluschke et al. (2017) | 28289600 | 8 | 2026-12-26 | 0d4b59c7, dcd29fe9, 0a4c8396, 2a074ee8, 33b0a72b, 8ceeb3bd, ff076c69, 260ef565 |
 | Munakomi S (2017) — Oxf Med Case Reports | 28928977 | 2 | 2026-12-26 | 6555a185, 2dd0dd32 |
+| Weber SM, Brossier NM, Prechtl A et al. (2021) Cell Commun Signal | 34530870 | 22 | 2026-12-26 | d03ae2c2, b865d2e7, a480aa6e, 79e73c36, 095eccc2, 5deb4cef, f0068418, dc715974, bcbf40be, 56f70d5f, 80296fdd, 64716f4c, 492abc53, 0d0a4531, 80333619, 0230ccea, cd856d9d, 500fadb5, dd171a29, fb7efe91, 5bf79acf, ed49eca5 |
