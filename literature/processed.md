@@ -2942,3 +2942,4 @@
 | Aguilar-Soto et al. (2025) | 39968302 | 6 | 2026-12-26 | pending_093b06da, pending_287d1d63, pending_32a0d556, pending_b94a6565, pending_bdea5176, pending_f7dbc3e3 |
 | L'heureux-Lebeau & Saliba 2013 (Onco Targets Ther) | 23667313 | 12 | 2026-12-26 | dfe5606f, a42fda2a, d77708d1, 507df04e, 93792b00, 2b75b663, fef3c960, be17090d, d4149f5b, a658a185, 24a67b47, 20bb148f |
 | Booth et al. (2023) | 37608248 | 13 | 2026-12-26 | 7f591678, 533fa0e5, 82b66a9e, b12ee5d4, 2e8d9b76, 62d744f4, 5b9ed224, c252bae8, d4df51ed, 65d10b11, 26da8214, a7fd6b64, 6be36bd4 |
+| Tian T (2024) — Cureus | 39006611 | 3 | 2026-12-26 | 6b3f013c, 403cf6e0, 153e078c |
