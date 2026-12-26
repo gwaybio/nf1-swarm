@@ -8,7 +8,23 @@
   "source_date": "2011-07-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000707",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +35,22 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "skin",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "We noted that there was absolutely no relation between the number of CALMs and neurological manifestations (p=0.97).",
-  "notes": "Prospective 6-year longitudinal cohort of n=33 pediatric NF1 patients (Institute of Child Health, Kolkata; SPSS v12, P<0.05 significant). Discussion, paragraph 2; Results paragraph 4 refers to Table 3 for the CALM-neurological correlation, but Table 3 is image-only/inaccessible in PMC XML."
+  "notes": "Prospective 6-year longitudinal cohort of n=33 pediatric NF1 patients (Institute of Child Health, Kolkata; SPSS v12, P<0.05 significant). Discussion, paragraph 2; Results paragraph 4 refers to Table 3 for the CALM-neurological correlation, but Table 3 is image-only/inaccessible in PMC XML. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 -- null statistical finding [no correlation, P=0.97] between CALM count and neurological manifestations). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0000957 (Cafe-au-lait spot), HP:0000707 (Abnormality of the nervous system). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), evidence_type=ECO:0000180. RTX-KG2 (checked 2026-12-26 via literature.rtx_kg2): 0 direct edges for MONDO:0018975/OMIM:162200 -> HP:0000957 or HP:0000707. Sources: SRI Name Resolver & Node Normalizer, JAX HPO API, edge_constraints.yaml v2.2, claim_contract.yaml v3.0 (2026-12-26)."
 }
