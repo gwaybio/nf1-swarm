@@ -2499,3 +2499,4 @@
 | Ibrahim et al. (2017) — NeuroImage: Clinical | 28725547 | 11 | 2026-12-25 | pending_dfd62d7b, pending_0a0559e1, pending_252c1381, pending_9caff7c7, pending_269cb023, pending_5ea5a5cc, pending_b1a9f7f5, pending_724a6eef, pending_601d9fe0, pending_fcccb92c, pending_7c4b7627 |
 | Cai et al. (2020) World J Surg Oncol | 32998743 | 17 | 2026-12-25 | 598ffbc4, f6e6c72f, 35ca44c1, 7d9da1e5, 8c112db9, e4d6df13, 6fbb19d4, 395ec77f, bd80d692, 569c2744, 6af57a97, b41e0ed1, d8bac68e, 178b4369, 8c7d3e83, a2b15af5, 1c1e5523 |
 | Chisholm et al. (2022) Mol Autism | 34983638 | 8 | 2026-12-25 | a3ef8a01, 7cfe075f, cb1518de, 6f570101, 6e04d514, c2ffbf36, 3f7645bd, 1bbc8079 |
+| Li et al. (2026) BMC Surg | 41545977 | 9 | 2026-12-25 | 4a28e256, 5d4947b0, 8958fbfd, e9a4093f, 846ac6bc, 791466b2, 3d282abc, 092fefcd, dad5a6de |
