@@ -8,7 +8,23 @@
   "source_date": "2020-01-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012378",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "89753974",
   "claim_text": "In adults with NF1 (n = 153 with total scores), the PedsQL NF1 adult module showed high internal consistency (Cronbach's alpha = 0.96), with perceived physical appearance, worry, cognitive functioning, emotional functioning, fatigue, and pain showing the lowest (worst) quality of life domain scores.",
   "claim_type": "clinical_outcome",
@@ -31,5 +53,5 @@
   "knowledge_level": "observation",
   "assay": "PedsQL NF1 adult module",
   "source_quote": "Cronbach’s alpha for the PedsQL NF1 was 0.96. The PedsQL NF1 domains with the lowest scores (worse QoL) were perceived physical appearance, worry, cognitive, emotion, fatigue, and pain.",
-  "notes": "Total PedsQL NF1 scores were obtained for 153 of 162 NF1 patients; domains had <10% missing values except the sexual domain (missing in 20 [18%] patients; Results). Mean domain scores were in Supplementary Table 2 (not included in PMC full text)."
+  "notes": "Total PedsQL NF1 scores were obtained for 153 of 162 NF1 patients; domains had <10% missing values except the sexual domain (missing in 20 [18%] patients; Results). Mean domain scores were in Supplementary Table 2 (not included in PMC full text). | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null — psychometric internal consistency [Cronbach's alpha=0.96] and multi-domain QoL ranking have no Biolink predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0012378 (Fatigue), HP:0012531 (Pain); QoL sub-domains (perceived physical appearance, worry, cognitive/emotional functioning) are survey constructs without exact HPO phenotype terms. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no exact OBI term for PedsQL NF1 adult module). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0012378 or HP:0012531. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-25); MONDO/HPO/NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-25."
 }

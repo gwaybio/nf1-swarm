@@ -8,7 +8,13 @@
   "source_date": "2020-01-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +25,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "a10d074c",
   "claim_text": "In multivariable regression of adults with NF1 (n = 162), worse self-perceived physical appearance (PedsQL NF1 subscore) and being divorced (relative to married/partnered or single) were significantly associated with worse mental health-related quality of life (SF-36 MCS).",
   "claim_type": "clinical_outcome",
@@ -31,5 +43,5 @@
   "knowledge_level": "statistical_association",
   "assay": "SF-36 MCS and PedsQL NF1 adult module",
   "source_quote": "Worse pain interference scores and older age were significantly associated with worse SF-36 PCS, while worse perceived physical appearance and being divorced were associated with worse SF-36 MCS.",
-  "notes": "Bootstrapped multivariable linear regression (Table 3, model R^2 = 0.36, P = 0.0003; adjusted for age, sex, pain interference, known plexiform neurofibroma, optic glioma, history of MPNST, other cancers, and employment status): perceived physical appearance estimate 0.13 (SE 0.04, P = 0.0003; higher PedsQL score indicates better QoL); married/partner estimate 17.5 (SE 7.8, P = 0.028) and single estimate 17.1 (SE 7.73, P = 0.03) compared to divorced. Pain interference was not significant in the MCS model (estimate -0.11, SE 0.12, P = 0.39)."
+  "notes": "Bootstrapped multivariable linear regression (Table 3, model R^2 = 0.36, P = 0.0003; adjusted for age, sex, pain interference, known plexiform neurofibroma, optic glioma, history of MPNST, other cancers, and employment status): perceived physical appearance estimate 0.13 (SE 0.04, P = 0.0003; higher PedsQL score indicates better QoL); married/partner estimate 17.5 (SE 7.8, P = 0.028) and single estimate 17.1 (SE 7.73, P = 0.03) compared to divorced. Pain interference was not significant in the MCS model (estimate -0.11, SE 0.12, P = 0.39). | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null — multivariable regression of mental QoL [SF-36 MCS] predictors [perceived physical appearance, marital status] has no Biolink predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no exact OBI term for SF-36/PedsQL NF1 questionnaires). RTX-KG2c check: N/A (single-entity QoL regression outcome). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-25); MONDO/NCBI Taxonomy; RTX-KG2c PloverDB checked 2026-12-25."
 }
