@@ -2927,3 +2927,4 @@
 | Song et al. (2016) | 27406218 | 5 | 2026-12-26 | c67d2557, dae15419, f8245856, 17726c5b, 23699932 |
 | Modica R, Altieri B, D'Aniello F et al. (2023) — Metabolites | 36837874 | 9 | 2026-12-26 | a91ec562, ae60e7c3, 128df0e4, 1af8404d, fb78d801, 26e23084, 9c79d95c, aed305d3, 85640f37 |
 | Caruana et al. 2020 | 32995446 | 4 | 2026-12-26 | 3369a64f, 9880cb1c, 9861b7b3, ec1b44a2 |
+| Litwińczuk MC, Garg S, Lea-Carnall C, Trujillo-Barreto NJ (2026) — Hum Brain Mapp | 41631643 | 6 | 2026-12-26 | pending_5fb74e30, pending_ddf0fb39, pending_f4834a41, pending_1e5ff43d, pending_a97d6d2a, pending_3fc42084 |
