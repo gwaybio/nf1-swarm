@@ -2227,3 +2227,4 @@
 | Gregory TA, Molina PSB, Phillips GD et al. (2022) — Neurooncol Pract | 35601964 | 9 | 2026-12-25 | f854116d, 15b6865c, 72358a9c, 6e86bff6, 4c75e2bf, d28bb0a3, 523d6423, 27d1300b, cb44a3ac |
 | Nishida Y, Nonobe N, Kidokoro H et al. (2025) — Jpn J Clin Oncol | 39756805 | 8 | 2026-12-25 | f999bd4a, 2f993d37, 9bbd93b3, d7dc3bf0, c8b5d5cd, 6df48b83, 5f8af70b, ba61572b |
 | Cacchione et al. (2023) Cancer Control | 36598023 | 9 | 2026-12-25 | 468ee84a, bab0856d, 962d05b6, e089af53, 0d30be92, c3c465e0, 75a1e5d6, 2404c3ce, 661c64c5 |
+| Mund JA, Park S, Smith AE et al. (2020) — J Biol Chem | 32471868 | 6 | 2026-12-25 | 02233f89, 7a1f4952, 464c143d, e0f19d7e, 26eb770d, 196ba093 |
