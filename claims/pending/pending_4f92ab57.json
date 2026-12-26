@@ -9,7 +9,28 @@
   "source_date": "2020-02-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02436746",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +41,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Wechsler Intelligence Scale",
   "pending_id": "4f92ab57",
   "claim_text": "In 12 monozygotic twin pairs with genetically confirmed NF1 carrying intragenic pathogenic variants (median FSIQ 78, range 56-110), Wechsler FSIQ showed a high within-pair intraclass correlation (rICC=0.90, bootstrapped 95% CI 0.71-0.96), similar to the general adult population (rICC=0.85).",
@@ -31,5 +58,5 @@
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "source_quote": "The median FSIQ in this sample was 78 (range = 56–110; lower quartile = 72; upper quartile = 93). We found a high correlation of FSIQ within pairs (rICC = 0.90 [bootstrapped 95% CI = 0.71–0.96]) (Fig. 3a), which is similar to the general adult population (rICC = 0.85).33",
-  "notes": "Results paragraph 4 (MZ twin case series): 'We, therefore, studied the correlation of FSIQ within 12 NF1 MZ twin pairs (median age = 18.5 years [range = 4-27]; 10 female pairs; all reared together; all had an intragenic NF1 pathogenic variant).' Eight prospective pairs from EMC (NCT02436746) and four retrospective pairs from UHL/CCHMC; zygosity confirmed by AmpFlSTR Identifiler PCR. LMM with age as fixed effect and twin pair as random intercept; 500 bootstrap samples. Enrolment stopped at 12 pairs because 95% CI excluded hypothesized rICC of 0.615. No ErratumIn on PMID:32015538."
+  "notes": "Results paragraph 4 (MZ twin case series): 'We, therefore, studied the correlation of FSIQ within 12 NF1 MZ twin pairs (median age = 18.5 years [range = 4-27]; 10 female pairs; all reared together; all had an intragenic NF1 pathogenic variant).' Eight prospective pairs from EMC (NCT02436746) and four retrospective pairs from UHL/CCHMC; zygosity confirmed by AmpFlSTR Identifiler PCR. LMM with age as fixed effect and twin pair as random intercept; 500 bootstrap samples. Enrolment stopped at 12 pairs because 95% CI excluded hypothesized rICC of 0.615. No ErratumIn on PMID:32015538. [Otto 2026-12-25] Grounded via SRI Name Resolver / Node Normalizer (2026-12-25): neurofibromatosis type 1 (MONDO:0018975), NF1 (NCBIGene:4763), Cognitive impairment (HP:0100543), human (NCBITaxon:9606); CLINICALTRIALS:NCT02436746 covers the 8 prospective EMC MZ twin pairs (the remaining 4 pairs are retrospective from UHL/CCHMC). Claim-only (semantic_triple: null, DESIGN.md A7): within-pair intraclass correlation of continuous Wechsler FSIQ in MZ twins has no fitting Biolink predicate. No OBI assay_id assigned for Wechsler Intelligence Scale. RTX-KG2 check (literature.rtx_kg2.check_edge_exists, 2026-12-25): 0 direct edges for MONDO:0018975|HP:0100543, NCBIGene:4763|HP:0100543, and NCBIGene:4763|MONDO:0018975."
 }
