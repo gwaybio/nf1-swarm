@@ -2856,3 +2856,4 @@
 | Yesodharan et al. (2017) | 29142769 | 3 | 2026-12-26 | pending_6dcb22bf, pending_1184e441, pending_b7774365 |
 | Li L (2024) Front Pharmacol | 39840093 | 9 | 2026-12-26 | c045d93a, a4c1a525, 91a023be, 54f40a1b, da4ae77e, ef3e31d5, 4830c1b5, e7ed7cce, b5f28508 |
 | Pei YY, Yang TT, Zhang HD et al. (2024) — Medicine (Baltimore) | 39612400 | 4 | 2026-12-26 | pending_083ba2e4, pending_c67b9f33, pending_be9db1d6, pending_9d9ba5d9 |
+| Legendre CM, Charpentier-Côté C, Drouin R et al. (2011) PLoS One — ethnographic/media study of persisting NF1 vs. Proteus syndrome ('elephant man') confusion (no primary NF1 biology or clinical outcomes; out of scope, 0 NF1 claims) | 21347399 | 0 | 2026-12-26 | 0 claims |
