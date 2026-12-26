@@ -2685,3 +2685,4 @@
 | Di Giosaffatte et al. (2025) — Breast | 41218342 | 13 | 2026-12-26 | 529ba4e7, 895ff96c, 961bef0e, 780ff563, 04cfe337, 82b6b7ad, 1571fa9f, e950f70d, 7ef75ba2, faa829c1, 6c6ceca3, 86c9c351, 1b71d8fa |
 | Stoddard-Bennett et al. (2024) | 37505911 | 9 | 2026-12-26 | pending_0113a862, pending_8f44be56, pending_94deb70d, pending_b627e562, pending_ca1854be, pending_26d95e6f, pending_74330452, pending_16028782, pending_22c567ff |
 | Park SJ, Lukkes JL, Chan KK et al. (2025) | 40590220 | 17 | 2026-12-26 | 375c1f90, fba7c258, bf7b6b91, 06fbb059, 507f4ac8, 4a8fe902, 8d652b8d, 1d60aaae, d32f6ceb, 85b80234, 1915f873, bf7c6506, 65e0d337, 6334ff0d, 24731c4f, 2ed75a3b, a6769977 |
+| Ji & Schwenkel (2025) | 40862755 | 15 | 2026-12-26 | e1ca87db, e588048e, 2cb64587, 560d21f5, c086b108, 95fc1dea, 74e860e2, 538ceb98, af55cb50, c81d334a, ecc16e6d, 2150b277, 593d8934, ed81c2d4, 0eb701a5 |
