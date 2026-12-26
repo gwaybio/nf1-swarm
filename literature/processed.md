@@ -3142,3 +3142,4 @@
 | Rajasekharan et al. (2013) BMJ Case Rep | 23907965 | 3 | 2026-12-26 | pending_af8b50f8, pending_40bc2845, pending_ad45ddd7 |
 | Hwang HS et al. (2022) — Korean J Gastroenterol | 35746841 | 3 | 2026-12-26 | pending_e91713ee, pending_e7d2afc3, pending_fa522fc8 |
 | Basto et al. (2022) — Orphanet J Rare Dis | 36064430 | 8 | 2026-12-26 | 8391ff66, e0126b0a, 1d33bd51, 264a3ca8, de9cd57a, 6986682d, 18cb4870, 991ffd9d |
+| Otomi et al. (2009) — J Med Invest | 19262018 | 4 | 2026-12-26 | pending_86a432fa, pending_cca34035, pending_14d28dac, pending_eaf39e31 |
