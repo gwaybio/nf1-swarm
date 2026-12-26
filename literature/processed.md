@@ -2998,3 +2998,4 @@
 | Anderson et al. (2020) Cold Spring Harb Mol Case Stud | 31896544 | 1 | 2026-12-26 | 2cb57a4f |
 | Tahiri et al. (2023) | 37009325 | 4 | 2026-12-26 | pending_8b23c374, pending_f84c0c4c, pending_9567f67d, pending_03533313 |
 | Krawczyk et al. (2019) — Cancer Biomark | 30883338 | 8 | 2026-12-26 | 244f4fa1, ca6e1960, f8e07bc9, 1a5cd1c3, 5fff2135, 2d7f1560, e307f5ec, f6810041 |
+| Harigai et al. (2018) | 29666462 | 19 | 2026-12-26 | 563571dd, cdc4821b, ad1d378a, d07e73e4, b7227fef, 874056df, 7a9f61ad, 12b0b93a, db8a9752, 00ebcf78, 4e8f8250, ae50ed1c, 45d6ab85, 19d4baab, 659d1c18, 815d623b, c2460fe7, c29b6735, 451faa36 |
