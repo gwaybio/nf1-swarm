@@ -2452,3 +2452,4 @@
 | Jiang M et al. (2023) | 37203383 | 6 | 2026-12-25 | a44f7e7e, cb49e7b1, 186f8a6f, ca27487b, f1f98fe2, 147fa822 |
 | Han Y, Wang H, Huang Y (2024) — World Neurosurg | 39384109 | 5 | 2026-12-25 | cfd81e15, 5bb99755, 635986c2, 0c3e7fb0, d0476c76 |
 | Santoro et al. (2020) | 32486389 | 14 | 2026-12-25 | pending_b64dd916, pending_84bfb791, pending_c7d34046, pending_7c17af42, pending_16c988ef, pending_0b24a2e6, pending_afbd0fdc, pending_cc61fa8f, pending_c878efbf, pending_cd7e77ce, pending_37ccac2c, pending_f61f6fc3, pending_77bd3f5a, pending_a0b47fea |
+| Srivastava et al. (2024) Afr J Paediatr Surg | 38546256 | 2 | 2026-12-25 | b426e246, 18324d9e |
