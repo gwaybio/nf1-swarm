@@ -3068,3 +3068,4 @@
 | Allouche et al. (2015) Proc Natl Acad Sci U S A | 26150484 | 13 | 2026-12-26 | 216a9617, ead0020d, d7a9f6fd, 5b732273, a2e7ee92, fc8d8cdd, 95635a5c, 4ee84e3a, e59574a2, 8436bc21, 0711f2d8, 8df36856, 776dc664 |
 | Bell DW, Sikdar N, Lee KY et al. (2011) — PLoS Genet | 21901109 | 11 | 2026-12-26 | pending_bdc66f9b, pending_b5ced6a0, pending_22645100, pending_c67486ef, pending_8d72a14d, pending_a142c655, pending_817a1c47, pending_50d44924, pending_d67ac8f0, pending_1741eb89, pending_8d9d5885 |
 | Quinonez et al. (2021) Cureus | 34909339 | 3 | 2026-12-26 | e6cf6bcb, 583fd4ff, b0c302ab |
+| Han et al. (2011) Genes Cancer | 22737269 | 3 | 2026-12-26 | pending_095f41f3, pending_eb8b36a9, pending_0717d3c7 |
