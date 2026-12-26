@@ -2889,3 +2889,4 @@
 | Sun S, Hu C, Yu L et al. (2026) — Cancer Cell Int | 41580779 | 14 | 2026-12-26 | pending_29b58e9b, pending_3a5a7067, pending_5819c7e2, pending_8019e25d, pending_9505d7d5, pending_9fc98f59, pending_ac571b25, pending_b0d24cad, pending_c800aa2d, pending_c89af4c5, pending_dec41615, pending_e3d40128, pending_ebeaa4df, pending_fdf4fba1 |
 | Shi BL, Li Y, Zhu ZZ et al. (2021) — Chin Med J (Engl) | 34354003 | 8 | 2026-12-26 | 6a84839a, b2d2f88d, bc5f03df, 6ec01115, 380bea03, 65fb286e, 7f140c64, be9b7280 |
 | Ottenhoff et al. (2022) Sci Rep | 36351971 | 9 | 2026-12-26 | 80c013c5, 43ddb08d, 3edea98e, ea743d7a, 46afed36, b0230dad, 483aec21, cf62b9b5, 783d385c |
+| McFall et al. (2020) Cell Commun Signal | 33153459 | 7 | 2026-12-26 | 243c0b62, bf5471e8, 5ab1cc94, ecff3637, a85795da, 971cd01a, cd4e26a5 |
