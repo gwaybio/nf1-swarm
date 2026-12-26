@@ -2871,3 +2871,4 @@
 | Schindehütte M, Meller E, Kampf T et al. (2025) — Eur Radiol Exp | 40437318 | 8 | 2026-12-26 | 7ee69069, 561821a0, 833bf2f1, 68ebb01e, b0092bef, c130da4d, 2e0a6584, 32a2ae0a |
 | Roth et al. (2014) Cancer Genet | 24767714 | 5 | 2026-12-26 | c00e7e08, bf7ea571, 7aa96b73, 3059161d, 54eebdd6 |
 | Jubran & Sabiq (2024) | 39050311 | 3 | 2026-12-26 | 911def31, e1fe10ec, e44e1156 |
+| Vargas WS, Heier LA, Rodriguez F et al. (2014) Neuroimage Clin — retrospective brain MRI study of 34 NF2 patients (and 1 NF2 autopsy) characterizing incidental parenchymal T2 hyperintensities and FCD-like lesions in NF2 (no NF1 patients or primary NF1 biology; NF1 mentioned only in background/discussion citing DiPaolo 1995 PMID:7754001, Kraut 2004 PMID:15316979, van Engelen 2008 PMID:18339726, Duong 2011 PMID:21540571; out of scope, 0 NF1 claims) | 24501699 | 0 | 2026-12-26 | 0 claims |
