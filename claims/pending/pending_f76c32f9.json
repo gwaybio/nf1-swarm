@@ -16,7 +16,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -29,18 +29,40 @@
   "assay": "MSK-IMPACT next-generation targeted DNA sequencing",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "embryonal rhabdomyosarcoma",
+    "object_id": "MONDO:0009993"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0009993",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Retrospective MSKCC cohort (Methods, Patient Selection: '93 cases of ERMS were identified in which next-generation targeted DNA sequencing (MSK-IMPACT) was performed... Overall, 26 ERMS were identified harboring RAS mutations, with 22 cases being detected by MSK-IMPACT and 4 by Sanger sequencing'; Results, Additional co-existing genetic abnormalities identified: '17 of the 20 (85%) cases studied' by NGS had additional alterations, including 4 cases with NF1 mutations). Paired tumor/normal MSK-IMPACT panel (up to 468 cancer genes). Supplementary Table 1 (NIHMS1787048-supplement-tS1.docx), which lists individual co-existing variants and RAS isoform pairings, was not accessible in the PMC full-text XML.",
+  "notes": "Retrospective MSKCC cohort (Methods, Patient Selection: '93 cases of ERMS were identified in which next-generation targeted DNA sequencing (MSK-IMPACT) was performed... Overall, 26 ERMS were identified harboring RAS mutations, with 22 cases being detected by MSK-IMPACT and 4 by Sanger sequencing'; Results, Additional co-existing genetic abnormalities identified: '17 of the 20 (85%) cases studied' by NGS had additional alterations, including 4 cases with NF1 mutations). Paired tumor/normal MSK-IMPACT panel (up to 468 cancer genes). Supplementary Table 1 (NIHMS1787048-supplement-tS1.docx), which lists individual co-existing variants and RAS isoform pairings, was not accessible in the PMC full-text XML. Grounded 2026-12-26 (Otto) via SRI Name Resolver & Node Normalizer (nf1_core_cache + live API, Biolink 4.4.4, edge_constraints v2.2): NF1 -> NCBIGene:4763 (Gene), embryonal rhabdomyosarcoma -> MONDO:0009993 (Disease), human -> NCBITaxon:9606; ECO:0000180 verified (clinical study evidence); assay_id left null (MSK-IMPACT panel preserved in assay text). RTX-KG2 check (2026-12-26): 0 existing edges between NCBIGene:4763 and MONDO:0009993.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
