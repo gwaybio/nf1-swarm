@@ -3202,3 +3202,4 @@
 | Langer et al. (2018) Radiol Bras — Calvarial dysplasia in NF1 | 29743742 | 2 | 2026-12-26 | db0496de, 12ca9df8 |
 | Abbas et al. (2024) Diseases | 39727655 | 4 | 2026-12-26 | 07297d8f, c240fae9, 9cea0263, dcab3960 |
 | Vanderstappen et al. (2015) — J Child Orthop | 26266468 | 7 | 2026-12-26 | 3474c513, ffc98c14, fd8b35ed, 867a9ca6, 970af483, 3325cad5, 6aee5fa8 |
+| Way GP et al. (2018) Cell Rep | 29617658 | 8 | 2026-12-26 | 9231fd2c, cba9b198, dd5eae3e, 5a31d250, 719c7c4d, 31ca6bb0, 103e7f66, 72894c2c |
