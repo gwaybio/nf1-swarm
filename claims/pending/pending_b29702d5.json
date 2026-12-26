@@ -8,17 +8,44 @@
   "source_date": "2018-07-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cafe-au-lait spot",
+    "object_id": "HP:0000957"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +56,12 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "melanocyte",
+  "cell_type_id": "CL:0000148",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "direct Sanger sequencing, mixed ligation-dependent probe amplification, and interphase FISH",
   "source_quote": "As shown in the figure, sequencing and FISH revealed that all three CALM-derived melanocyte cultures shared a common 1.4 megabase deletion of the NF1 gene (type 1 total gene deletion [TGD]).",
-  "notes": "Single-patient case report (n=1). Primary skin melanocyte cultures were established from biopsies of three CALMs on the right lower back, hip, and abdomen and analyzed by direct Sanger sequencing, MLPA, and interphase FISH (Paragraph 2)."
+  "notes": "Single-patient case report (n=1). Primary skin melanocyte cultures were established from biopsies of three CALMs on the right lower back, hip, and abdomen and analyzed by direct Sanger sequencing, MLPA, and interphase FISH (Paragraph 2). | Grounded by Otto (2026-12-25): semantic_triple NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION HP:0000957 (biolink:gene_associated_with_condition). Entities: Gene:NCBIGene:4763 (HAS_SUBJECT, NF1), Phenotype:HP:0000957 (HAS_OBJECT, Cafe-au-lait spot), Disease:MONDO:0018975 (HAS_OBJECT, neurofibromatosis type 1; segmental NF1 has no distinct MONDO/OMIM term, SRI Name Resolver returns UMLS:C0432360/C5439205). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000148 (melanocyte), tissue_id=UBERON:0002097 (skin of body), evidence_type=ECO:0000180 (clinical study evidence); primary cultures lack Cellosaurus ID; assay_id omitted for composite multi-assay. RTX-KG2c PloverDB check: NCBIGene:4763|HP:0000957 (0 direct matches), NCBIGene:4763|MONDO:0018975 (0 direct matches). Grounding sources (2026-12-25): scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB), scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 CL/UBERON/ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
