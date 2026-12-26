@@ -2897,3 +2897,4 @@
 | Alshayhan & Hamdy (2025) | 40591546 | 2 | 2026-12-26 | pending_45780838, pending_6f41b854 |
 | Nainani A, Buzacott H, Goh N (2025) Respirol Case Rep | 40027205 | 4 | 2026-12-26 | b9dccc93, 19f021d1, 7749ed58, 231ba717 |
 | Segawa et al. (2024) | 38966763 | 4 | 2026-12-26 | 0788a3f2, 37fdf428, 7e547421, 28fece96 |
+| Motta M, Fasano G, Gredy S et al. (2021) — Am J Hum Genet | 34626534 | 12 | 2026-12-26 | 9b99ccec, e4952c13, 82fd8389, 724f8199, 559c8c2b, c0832524, b4d9460b, 44c0e7a5, 8a3894ce, 8975d8bd, f60c5bb0, b1419902 |
