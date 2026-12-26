@@ -17,7 +17,9 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "RT-PCR and Sanger sequencing",
   "variant": {
     "text": "c.6795C > T",
@@ -25,16 +27,32 @@
   },
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Results (Confirmation of the Exon 45 Skipping): RT-PCR of proband blood RNA yielded two bands of 548 bp (exons 43-48) and 446 bp (exons 43, 44, 46, 47, and part of 48), whereas both unaffected parents and a control showed a single 548 bp band; Sanger sequencing of adjacent introns 44 and 45 revealed no variants (data not shown). Reference sequence reported as NM_000267 (version not stated) in Results.",
+  "notes": "Results (Confirmation of the Exon 45 Skipping): RT-PCR of proband blood RNA yielded two bands of 548 bp (exons 43-48) and 446 bp (exons 43, 44, 46, 47, and part of 48), whereas both unaffected parents and a control showed a single 548 bp band; Sanger sequencing of adjacent introns 44 and 45 revealed no variants (data not shown). Reference sequence reported as NM_000267 (version not stated) in Results. [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (nf1_core_cache) and EBI OLS4/NCBITaxon/UBERON: NF1=NCBIGene:4763, neurofibromatosis type 1=MONDO:0018975, organism_id=NCBITaxon:9606, tissue_id=UBERON:0000178. Claim-only (semantic_triple: null per DESIGN.md A7): variant-induced exon 45 skipping / 34-aa deletion has no matching predicate in edge_constraints.yaml v2.2. Variant NM_000267:c.6795C > T not normalized via variant_normalizer.py because source paper does not state a RefSeq version for NM_000267. RTX-KG2 check: 0 matching edges for NCBIGene:4763|MONDO:0018975.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
