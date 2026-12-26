@@ -15,21 +15,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001362",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "parieto-occipital skull and scalp",
   "assay": "brain MRI",
-  "notes": "Single case report (n=1, 12-year-8-month-old boy) with WES-confirmed NF1. Case presentation describes 'Altered signal-intensity plaque-like infiltrative lesions... at the level of the scalp in the parieto-occipital region' that 'are likely to represent plexiform neurofibromas' alongside the smaller parieto-occipital skull defects seen on CT.",
+  "notes": "Single case report (n=1, 12-year-8-month-old boy) with WES-confirmed NF1. Case presentation describes 'Altered signal-intensity plaque-like infiltrative lesions... at the level of the scalp in the parieto-occipital region' that 'are likely to represent plexiform neurofibromas' alongside the smaller parieto-occipital skull defects seen on CT. Grounding (Otto, 2026-12-26; SRI Name Resolver + Node Normalizer, nf1_core_cache, Biolink/edge_constraints v2.2): MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma; HP:0009732 normalizes to MONDO:0003304), HP:0001362 (Calvarial skull defect), NCBITaxon:9606 (Homo sapiens); composite tissue left ungrounded. semantic_triple left null (claim-only, DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml cleanly captures observational co-localization of skull defects with overlying scalp plexiform neurofibromas in an NF1 patient. RTX-KG2 edge checks MONDO:0018975|MONDO:0003304, MONDO:0018975|HP:0001362, HP:0009732|HP:0001362: 0 matches.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
