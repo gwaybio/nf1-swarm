@@ -3144,3 +3144,4 @@
 | Basto et al. (2022) — Orphanet J Rare Dis | 36064430 | 8 | 2026-12-26 | 8391ff66, e0126b0a, 1d33bd51, 264a3ca8, de9cd57a, 6986682d, 18cb4870, 991ffd9d |
 | Otomi et al. (2009) — J Med Invest | 19262018 | 4 | 2026-12-26 | pending_86a432fa, pending_cca34035, pending_14d28dac, pending_eaf39e31 |
 | Reilly KM (2013) — Cancer Discov (Spotlight commentary on Watson et al. 2013) | 23749527 | 10 | 2026-12-26 | pending_873ee71d, pending_b5b61e6e, pending_aa7ddb5a, pending_eee48065, pending_4067af3a, pending_743bf5aa, pending_3a57300a, pending_90199fa6, pending_b205e748, pending_810e75c4 |
+| Uchiyama et al. (2018) | 29963437 | 4 | 2026-12-26 | ceb7259d, e2fe0e70, 59751a54, 408d1540 |
