@@ -2692,3 +2692,4 @@
 | Jones RE et al. (2017) Oncotarget — Telomere erosion in NF1 tumorigenesis | 28454108 | 7 | 2026-12-26 | cb8a80ef, c68887f1, ac8ac8e8, a662cdfa, bf3b6199, 933eb48d, 660e833b |
 | Crane et al. (2026) J Natl Cancer Inst | 41386267 | 10 | 2026-12-26 | d4dc4c86, a893b5b3, 8fca22d6, 87f83295, 66f27fb5, 1672bca6, 8baf7ff9, f776044c, 90678a06, a9264c7b |
 | Kim F, Borgeaud M, De Vito C et al. (2025) — Front Oncol | 41170454 | 2 | 2026-12-26 | 7efb2000, bd5dc141 |
+| Attiah B, Alewine G, Easter MK et al. (2024) — Pharmaceutics | 38543265 | 8 | 2026-12-26 | af0129c1, 9000078c, eaaedb5a, 9f229741, a833e126, a31024d0, 2f9852a2, 8bb419eb |
