@@ -2990,3 +2990,4 @@
 | Fathi Kazerooni A, Akbari H, Hu X et al. (2025) — Commun Med (Lond) | 40025245 | 5 | 2026-12-26 | pending_009eb435, pending_b07ccba1, pending_a8f18b8d, pending_5863d840, pending_b5c79556 |
 | Pandey D, Verma A, Akhtar A et al. (2015) J Clin Diagn Res — sporadic non-NF1 small-intestine MPNST presenting as ileo-ileal intussusception case report (45-year-old female explicitly without pathological antecedents for NF-1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 26155547 | 0 | 2026-12-26 | 0 claims |
 | Li S et al. (2022) — BMC Musculoskelet Disord | 35337307 | 8 | 2026-12-26 | pending_8a45ab28, pending_785adca8, pending_854d35a3, pending_6a4e6517, pending_3cf1726b, pending_ffc3ac76, pending_e601f6b1, pending_135dcee3 |
+| Weinberg et al. (2018) Haematologica | 29326119 | 3 | 2026-12-26 | ea4f4c73, 35cbbfd5, 9ce552c2 |
