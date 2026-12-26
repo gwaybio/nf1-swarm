@@ -3232,3 +3232,4 @@
 | Alexandrescu S, Korshunov A, Lai SH et al. (2016) Brain Pathol — clinicopathologic, IHC, FISH (ODZ3/EGFR/PTEN), and Illumina 450k methylome study of 11 epithelioid glioblastomas (eGBM) and 5 anaplastic epithelioid pleomorphic xanthoastrocytomas (ePXA) (PMC8029361 full text read via PMC HTML; zero mention of NF1, neurofibromatosis, neurofibromin, or NF1 biology anywhere in text, tables, or references; out of scope, 0 NF1 claims) | 26238627 | 0 | 2026-12-26 | 0 claims |
 | Johnson DB, Frampton GM, Rioth MJ et al. (2016) — Cancer Immunol Res | 27671167 | 3 | 2026-12-26 | pending_761ef05a, pending_60334dbb, pending_3e40f4d0 |
 | O'Mara TA et al. (2018) Nat Commun | 30093612 | 2 | 2026-12-26 | pending_d7dc74f6, pending_5d64f938 |
+| Omura T, Ikawa K, Kudo E et al. (2023) — Surg Case Rep | 37079137 | 4 | 2026-12-26 | 65f06c46, 6224ef76, deb11146, 5f9bd8c9 |
