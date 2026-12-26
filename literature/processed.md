@@ -2625,3 +2625,4 @@
 | Kim ST, Brinjikji W, Kallmes DF et al. (2016) AJNR Am J Neuroradiol | 26992822 | 2 | 2026-12-26 | 08686063, d7dec48d |
 | Heard (1962) Ann R Coll Surg Engl | 13963661 | 10 | 2026-12-26 | 0b4ccfed, c7ddb182, 6fa3677f, 7790657d, b9e80601, fda11ee2, e417c8e2, e40bcd83, bd2bc195, fdc3a544 |
 | Hernández-Porras I, Fabbiano S, Schuhmacher AJ et al. (2014) Proc Natl Acad Sci U S A | 25359213 | 21 | 2026-12-26 | pending_16a3db14, pending_f7472c91, pending_42feabe1, pending_72f738d2, pending_f0223741, pending_82d339f9, pending_0da3f2bd, pending_e4d452d7, pending_f4956c13, pending_ecdb4f45, pending_5ee8bfed, pending_2ce5f694, pending_903aef22, pending_8af6c4e0, pending_6b9fcb9c, pending_a957cedb, pending_6c667c83, pending_41695f46, pending_a824d1b3, pending_069ae37f, pending_c919b0b0 |
+| Wu X, Simpson J, Hong JH et al. (2011) J Clin Invest — Raf1(L613V) Noonan syndrome mouse model & MEK inhibition; out of scope, 0 NF1 claims | 21339642 | 0 | 2026-12-26 | 0 claims |
