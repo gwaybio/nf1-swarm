@@ -16,11 +16,29 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "left suprascapular artery",
+  "tissue_id": "UBERON:0039847",
   "assay": "CT angiography",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C26791",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002781",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +47,12 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Single-patient case report (n=1, same 47-year-old female NF1 patient as pending_4719bcd8). Case Description reports onset 52 hours postadmission with left-sided neck swelling and large cervical hematoma causing complete airway compression, dyspnea, hypoxia, and hemorrhagic shock (~2000 mL blood loss), managed with emergency cricothyrotomy, surgical tracheotomy, hematoma evacuation, and arterial ligation (Fig. 2C-D, Fig. 3)."
+  "notes": "Single-patient case report (n=1, same 47-year-old female NF1 patient as pending_4719bcd8). Case Description reports onset 52 hours postadmission with left-sided neck swelling and large cervical hematoma causing complete airway compression, dyspnea, hypoxia, and hemorrhagic shock (~2000 mL blood loss), managed with emergency cricothyrotomy, surgical tracheotomy, hematoma evacuation, and arterial ligation (Fig. 2C-D, Fig. 3). Grounded 2026-12-25 via SRI Name Resolver/Node Normalizer, EBI OLS4 (HPO/UBERON), and nf1_core_cache: claim-only (semantic_triple: null, DESIGN.md A7) because the claim describes a two-step vascular-to-airway clinical event (spontaneous suprascapular artery hemorrhage resulting in upper airway obstruction) with no clean single Biolink predicate; entities: MONDO:0018975 (neurofibromatosis type 1), NCIT:C26791 (Hemorrhage; NCIT fallback absent from HPO), HP:0002781 (Upper airway obstruction), NCBITaxon:9606, UBERON:0039847 (suprascapular artery; laterality preserved in tissue text). RTX-KG2 check: 0 existing edges between MONDO:0018975 and HP:0002781."
 }

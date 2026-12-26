@@ -16,11 +16,44 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "cerebral artery",
+  "tissue_id": "UBERON:0004449",
   "assay": "cranial MRI",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002138",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0265110",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002679",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0236073",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001269",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +62,12 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Single-patient case report (n=1, same 47-year-old female NF1 patient as pending_4719bcd8). Case Description notes nimodipine prophylaxis (60 mg six times daily) was started on admission and hypertensive therapy (MAP > 110 mm Hg) was initiated for vasospasm; at 18 months follow-up the patient remained in long-term specialized rehabilitation with right-sided hemiparesis and a modified Rankin Scale score of 4."
+  "notes": "Single-patient case report (n=1, same 47-year-old female NF1 patient as pending_4719bcd8). Case Description notes nimodipine prophylaxis (60 mg six times daily) was started on admission and hypertensive therapy (MAP > 110 mm Hg) was initiated for vasospasm; at 18 months follow-up the patient remained in long-term specialized rehabilitation with right-sided hemiparesis and a modified Rankin Scale score of 4. Grounded 2026-12-25 via SRI Name Resolver/Node Normalizer, EBI OLS4 (HPO/UBERON), and nf1_core_cache: claim-only (semantic_triple: null, DESIGN.md A7) because the claim describes a multi-outcome clinical complication cascade (cerebral vasospasm causing cerebral/cerebellar infarctions and hemiparesis) with no Biolink predicate in edge_constraints.yaml for disease/phenotype-to-phenotype causation; entities: MONDO:0018975 (neurofibromatosis type 1), HP:0002138 (Subarachnoid hemorrhage), UMLS:C0265110 (Cerebral Vasospasm; UMLS fallback absent from MONDO), MONDO:0002679 (cerebral infarction), UMLS:C0236073 (Cerebellar infarction; UMLS fallback absent from MONDO), HP:0001269 (Hemiparesis), NCBITaxon:9606, UBERON:0004449 (cerebral artery). RTX-KG2 check: 0 existing edges between MONDO:0018975 and MONDO:0002679 or HP:0002138/MONDO:0005099."
 }
