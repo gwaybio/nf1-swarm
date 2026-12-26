@@ -3180,3 +3180,4 @@
 | Cheng DK et al. (2021) Proc Natl Acad Sci U S A | 34021083 | 9 | 2026-12-26 | cd45bfac, f77eccdb, 840f296b, 6dfaefaf, 154838ca, 200fd42f, 117abd05, e664a36e, fb557217 |
 | Quintanar-Audelo et al. (2011) J Biol Chem | 21531714 | 10 | 2026-12-26 | e63bdcc5, c65cb552, dc32355e, f2ad2f36, 2ca46dcb, 8eae023d, c5c7eb9b, e40b2cca, bd175ac9, eee7eb00 |
 | García-Ortí et al. (2012) — PLoS One | 23077663 | 17 | 2026-12-26 | 5c95f22a, 353d8c17, f66fb5e3, ce59d444, cd14322d, 1105390d, 83e92bc7, 1b0093f7, b9cfffb5, cd520146, 6625013b, 40e8e83c, 5ec9da23, 4af06c51, c7bb4b02, c72cb5c3, d79cb25e |
+| Rieske et al. (2003) Mol Pathol | 14514925 | 3 | 2026-12-26 | 996ddd15, 846334ec, f2d2e561 |
