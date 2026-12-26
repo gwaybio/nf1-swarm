@@ -3091,3 +3091,4 @@
 | Adams EG, Stewart KM, Borges OA et al. (2011) | 22606479 | 1 | 2026-12-26 | 7d6d1002 |
 | Pavone et al. (2022) Children (Basel) | 36138616 | 4 | 2026-12-26 | 0c2873d8, 2b4cac9b, c46c3afa, a4e95788 |
 | Bouirig & Cherkaoui (2022) — Pan Afr Med J | 36034030 | 3 | 2026-12-26 | 5073c4b8, 0f66e8d3, 980e8558 |
+| Arnljots U, Nilsson M, Sandvik U et al. (2022) — Cancers (Basel) | 35053482 | 8 | 2026-12-26 | f3321071, 456f8c90, cd7d6cd0, 2500405c, d4629bbb, 30dfe08a, eed2c9e2, 130ba141 |
