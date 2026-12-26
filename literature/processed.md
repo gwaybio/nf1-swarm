@@ -2788,3 +2788,4 @@
 | Garzon et al. (2026) Am J Med Genet A | 40883613 | 6 | 2026-12-26 | 472b7019, fa5a488b, e76b0c65, bcc0f923, 2ec9185e, c7c14a13 |
 | Deger et al. (2015) J Clin Diagn Res — Retroperitoneal MPNST in NF1 | 26500915 | 4 | 2026-12-26 | f25cf448, d4a14bcc, 65c135cc, 28a4dda4 |
 | Khalaf TM, Alqadhi AA (2025) Cureus | 40271285 | 9 | 2026-12-26 | 3dc8524f, c5a8de24, 5d36e054, b247ad99, 6db340bb, b61b50e3, d36e3a6b, cc6e3c78, 95752584 |
+| Ueda A, Saito K, Murase H et al. (2024) — J Med Case Rep | 38481300 | 3 | 2026-12-26 | a4fcbe30, bb7dcdd8, 44db0916 |
