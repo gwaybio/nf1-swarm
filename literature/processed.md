@@ -2875,3 +2875,4 @@
 | Demirci H, Demirci FY, Ciftci S et al. (2019) — JAMA Ophthalmol | 31647501 | 3 | 2026-12-26 | e47d1018, 1c9133f1, 3e07395f |
 | Hiep et al. (2024) | 39574127 | 4 | 2026-12-26 | 7d4a417e, 71e3b62d, 1bdaaef9, 0a0aa0d4 |
 | Brown et al. (2022) — Brain Sci | 35741605 | 8 | 2026-12-26 | pending_e342224e, pending_c69e11f4, pending_c0ffb4fe, pending_2dd6fbbc, pending_c76fd8d7, pending_24f0b081, pending_444007db, pending_3a336d3c |
+| Aljindan F, Aljehani L, Alsharif B et al. (2021) Case Rep Surg | 34422429 | 2 | 2026-12-26 | 4f7f3fb1, 81eddd9c |
