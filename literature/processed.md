@@ -2237,3 +2237,4 @@
 | Liu D, Zhang Y, Li Y et al. (2017) Oncotarget | 29137312 | 9 | 2026-12-25 | pending_14d67bb0, pending_50eeb15e, pending_7a8ac121, pending_cfc45179, pending_f0433fb9, pending_92b912ba, pending_a0c25c0f, pending_fdd67ef3, pending_06d08d8f |
 | Kanojia D, Nagata Y, Garg M et al. (2015) Oncotarget | 26643872 | 5 | 2026-12-25 | 184680c8, 6b425f4e, 7ee737b9, bfc49f02, 3982abcd |
 | Stark et al. (2015) Oncotarget | 25980496 | 15 | 2026-12-25 | 81d0d901, a6cea7c5, 1edd324a, ef8644b2, 65cee3b4, 508a469b, c7491665, 85b4569c, adb0e5f1, 6ff0a6fb, f128ddf5, 92fada69, a9c9c501, 12ce1e2e, 1a2d4550 |
+| Kurahara Y (2013) Intern Med | 23774566 | 1 | 2026-12-25 | 160fcba3 |
