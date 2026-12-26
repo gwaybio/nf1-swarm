@@ -8,11 +8,38 @@
   "source_date": "2017-01-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17224",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "4-methylumbelliferone",
+    "subject_id": "CHEBI:17224",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "40c5eff2",
@@ -32,5 +64,7 @@
   "cell_line": "sNF96.2",
   "assay": "subcutaneous xenograft tumor volume and weight measurement",
   "source_quote": "Daily administration of MU (10 mg/body weight) for six weeks significantly suppressed the increase of tumor volume of sNF96.2 compared with that with control treatment (4W; <sup>P</sup> = 0.007, 5W; <sup>P</sup> = 0.074, and 6W; <sup>P</sup> = 0.006, respectively; Fig. 4a) and tumor weight (<sup>P</sup> = 0.047; Fig.4b), as compared with those of the control mice treated with a vehicle (Fig. 4c).",
-  "notes": "Materials and methods (in vivo xenograft): 6-week-old female BALB/c nu/nu mice randomized when tumors reached ~100 mm^3 (n = 8 per group); MU 10 mg/mouse (~400-500 mg/kg) in 0.4% CMC i.p. daily for 6 weeks vs 0.4% CMC vehicle; 5W tumor volume P = 0.074; no significant difference in mouse body weight excluding tumor weight (P = 0.147) (Results, Fig. 4a-c, 4f)."
+  "notes": "Materials and methods (in vivo xenograft): 6-week-old female BALB/c nu/nu mice randomized when tumors reached ~100 mm^3 (n = 8 per group); MU 10 mg/mouse (~400-500 mg/kg) in 0.4% CMC i.p. daily for 6 weeks vs 0.4% CMC vehicle; 5W tumor volume P = 0.074; no significant difference in mouse body weight excluding tumor weight (P = 0.147) (Results, Fig. 4a-c, 4f). | Grounded by Otto (2026-12-26): CHEBI:17224 (4-methylumbelliferone/hymecromone, Drug) BENEFICIAL_IN_MODELS_OF [biolink:beneficial_in_models_for] MONDO:0017827 (malignant peripheral nerve sheath tumor, Disease) \u2014 suppresses sNF96.2 human NF1-associated MPNST xenograft tumor volume and final tumor weight in BALB/c nu/nu mice (Drug->Disease domain/range per edge_constraints.yaml v2.2). Additional entities (HAS_OBJECT): MONDO:0018975 (NF1), CVCL_K281 (sNF96.2). Context: organism_id=NCBITaxon:10090, cell_line_id=CVCL_K281, assay_id=null, ECO:0000179 verified. RTX-KG2c: CHEBI:17224 -> MONDO:0017827 has 0 edges. Sources: SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (MONDO), Cellosaurus API (CVCL_K281, CVCL_K280), NCBI Taxonomy (NCBITaxon:9606, NCBITaxon:10090), ECO (verified via scripts/identifier_lookups.py 2026-12-26), RTX-KG2c PloverDB checked 2026-12-26.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_K281"
 }

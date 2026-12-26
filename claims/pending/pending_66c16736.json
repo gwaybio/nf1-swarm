@@ -8,7 +8,33 @@
   "source_date": "2017-01-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17224",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3037",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "66c16736",
@@ -32,5 +63,7 @@
   "cell_line": "sNF96.2",
   "assay": "real-time RT-PCR",
   "source_quote": "Treatment with 1.0mM MU for 12 h significantly reduced mRNA expression of HAS2 in both sNF96.2 and sNF02.2 cell lines compared with that in the control cultures (P < 0.001 and P = 0.009, respectively; Fig. 3f).",
-  "notes": "Materials and methods (Real-time RT-PCR): HAS2 mRNA normalized to GAPDH mRNA and expressed as ratio to 0.1% DMSO control cultures across >3 independent experiments; HAS1 mRNA was undetectable (Results, Fig. 3f)."
+  "notes": "Materials and methods (Real-time RT-PCR): HAS2 mRNA normalized to GAPDH mRNA and expressed as ratio to 0.1% DMSO control cultures across >3 independent experiments; HAS1 mRNA was undetectable (Results, Fig. 3f). | Grounded by Otto (2026-12-26): Claim-only (semantic_triple=null): RT-PCR mRNA expression reduction of HAS2 (NCBIGene:3037, Gene); INHIBITS requires [Protein, Pathway] range and activity aspect. Entities (HAS_OBJECT): CHEBI:17224 (4-methylumbelliferone/hymecromone), NCBIGene:3037 (HAS2), MONDO:0017827 (MPNST), MONDO:0018975 (NF1), CVCL_K281 (sNF96.2). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_K281, assay_id=null, ECO:0000178 verified. RTX-KG2c: CHEBI:17224 -> NCBIGene:3037 has 0 edges. Sources: SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (MONDO), Cellosaurus API (CVCL_K281, CVCL_K280), NCBI Taxonomy (NCBITaxon:9606, NCBITaxon:10090), ECO (verified via scripts/identifier_lookups.py 2026-12-26), RTX-KG2c PloverDB checked 2026-12-26.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K281"
 }
