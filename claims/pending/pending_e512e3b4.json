@@ -14,7 +14,43 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002013",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002014",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:7773",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6532",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -23,16 +59,21 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "proximal ileum",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002116",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +84,5 @@
   "claim_type": "drug_response",
   "source_quote": "The patient tolerated imatinib well overall, with mild adverse effects, including occasional vomiting and diarrhea, which were transient and managed symptomatically with antiemetics (ondansetron) and antidiarrheal agents (loperamide). These side effects did not require any dose adjustment of imatinib.",
   "assay": "clinical follow-up",
-  "notes": "Single-patient case report (n=1): 39-year-old male with NF1 started on adjuvant 'imatinib mesylate, a tyrosine kinase inhibitor (400 mg daily)' planned for 3 years after segmental proximal ileal resection (Case presentation, para 9 and para 11)."
+  "notes": "Single-patient case report (n=1): 39-year-old male with NF1 started on adjuvant 'imatinib mesylate, a tyrosine kinase inhibitor (400 mg daily)' planned for 3 years after segmental proximal ileal resection (Case presentation, para 9 and para 11). Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (NCBITaxon:9606 filter) and EBI OLS4 (HPO HP:0002013 Vomiting, HP:0002014 Diarrhea; UBERON:0002116 ileum, closest term to proximal ileum; NCBITaxon:9606 Homo sapiens). Claim-only (semantic_triple: null per DESIGN.md A7 and edge_constraints.yaml): single-patient summary tolerability/safety profile with multiple transient AEs and symptomatic management rather than an individual AE with cohort incidence; entities CHEBI:45783 (imatinib/imatinib mesylate), MONDO:0018975 (neurofibromatosis type 1), MONDO:0011719 (gastrointestinal stromal tumor), HP:0002013 (Vomiting), HP:0002014 (Diarrhea), CHEBI:7773 (Ondansetron), CHEBI:6532 (Loperamide). RTX-KG2 check: CHEBI:45783|HP:0002013 (0 matches), CHEBI:45783|HP:0002014 (0 matches)."
 }
