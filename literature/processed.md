@@ -2264,3 +2264,4 @@
 | Anastasaki et al. (2019) Front Genet | 30881378 | 8 | 2026-12-25 | 370cacc7, 223375b2, 102a22a8, 70c126ca, 59a4aa53, 4e2b530b, eae4e6f4, 57fe7ff3 |
 | Micaglio et al. (2019) Front Genet | 30828344 | 5 | 2026-12-25 | 67a10961, b86ee34c, 21dd29d3, 7a328d18, 276d33c4 |
 | Kim & Cheon (2014) | 25324867 | 14 | 2026-12-25 | 9f98e0c2, 2d42e231, 4eb62555, cf43b0ad, 544f932d, 6639972a, 45929bdb, 26917a0c, e721f0c2, 82e11459, b8a0e911, 20e1b754, c155fa08, 9ac1b28b |
+| Kiel C, Serrano L (2014) — Mol Syst Biol | 24803665 | 4 | 2026-12-25 | f1538fc0, da92d71c, 893afe04, 1a210d56 |
