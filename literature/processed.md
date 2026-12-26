@@ -2839,3 +2839,4 @@
 | Sunder-Plassmann et al. (2025) Wien Klin Wochenschr | 39264447 | 16 | 2026-12-26 | 77414fc1, 07d92d5d, a256dff9, 6abc2839, 9c56daf6, 7fcdbea8, b9c84969, 2b04ceb4, 30c95a7b, 4372ead2, b243b73f, ae674bda, 658d9fc1, acb02316, aa2fa4fe, 2441cd5c |
 | Ghanem et al. (2023) Front Med (Lausanne) | 38143440 | 5 | 2026-12-26 | 4324eda8, 48531c94, dc1baae4, 75751d39, 9561a66e |
 | Brosseau et al. (2018) Neurology | 29987131 | 23 | 2026-12-26 | ac51c0ae, 0455fca3, 293b4733, a79f5814, 620c0f6d, d8b97b52, e82e127f, 220847d9, 34c4bfdf, c061c76d, ccff135c, a9ac6ad0, 629ec8a4, ad077a75, 84e245c0, 0ed72d7c, 0702800f, b7015ea0, 36de96a2, 05a4ff25, 30d2d532, 491a5334, dd66b899 |
+| Stavrinides V, Nasra S (2012) — Case Rep Med | 22312371 | 4 | 2026-12-26 | 1e17c69e, 91246014, 701dd62f, 1cbf362c |
