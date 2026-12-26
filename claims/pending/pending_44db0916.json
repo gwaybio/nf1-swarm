@@ -9,7 +9,18 @@
   "source_year": 2024,
   "source_date": "2024-03-14",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001856",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +32,23 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "splenic artery",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001194",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +59,5 @@
   "claim_type": "clinical_outcome",
   "source_quote": "The patient underwent robotic resection of the splenic artery aneurysm with preservation of the spleen (Fig. 2A). The postoperative course was uneventful, and the patient was discharged on the eighth day after surgery. At 1 year of follow-up, the patient was doing well, with no evidence of recurrence.",
   "assay": null,
-  "notes": "Single case report (n=1, asymptomatic 41-year-old Asian woman with NF1 and Noonan syndrome). Case presentation notes a '28-mm aneurysm in the splenic hilum' where 'Transcatheter arterial embolization (TAE) was attempted, but it was difficult due to the tortuosity of the splenic artery' prior to robotic resection; Discussion notes preservation of both the pancreas and spleen."
+  "notes": "Single case report (n=1, asymptomatic 41-year-old Asian woman with NF1 and Noonan syndrome). Case presentation notes a '28-mm aneurysm in the splenic hilum' where 'Transcatheter arterial embolization (TAE) was attempted, but it was difficult due to the tortuosity of the splenic artery' prior to robotic resection; Discussion notes preservation of both the pancreas and spleen. | Grounded by Otto on 2026-12-26: claim-only (semantic_triple=null, DESIGN.md A7; surgical clinical outcome—robotic resection with spleen preservation, uneventful postoperative course, discharge on day 8, no recurrence at 1 year in n=1—which has no Drug->Disease TREATS or other Biolink triple in edge_constraints.yaml v2.2). Entities: MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0001856 (splenic artery aneurysm, Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001194 (splenic artery). RTX-KG2c check (2026-12-26): 0 direct edges for MONDO:0018975 -> MONDO:0001856. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (ECO), NCBI Taxonomy (checked 2026-12-26)."
 }
