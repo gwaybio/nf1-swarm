@@ -8,9 +8,56 @@
   "status": "pending",
   "claim_id": null,
   "resurrected_from": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Mirdametinib",
+    "subject_id": "CHEBI:88249",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:794171",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:561871",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:30590",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:326708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:564518",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-DRE-5683057",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +67,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "01b4199e",
@@ -30,8 +82,9 @@
   "knowledge_level": "statistical_association",
   "source_quote": "We observed that MEK inhibition resulted in a decreased tumor size for both p53m/m, nf1b−/−, nf1a+/−, suz12-mutant MPNSTs and p53m/m, nf1b−/−, nf1a+/−, suz12-wild-type MPNSTs (Fig. 5B,C). However, when the responses of the MEK inhibitor-treated suz12-mutant tumors were compared to the suz12-wild-type tumors at 7 dpf, the suz12-mutant tumors were significantly smaller (Fig. 5B,C), indicating an increased dependency on high levels of Ras-Mapk pathway signaling in MPNSTs with loss of suz12 function.",
   "organism": "Danio rerio",
+  "organism_id": "NCBITaxon:7955",
   "genotype": "p53m/m, nf1b-/-, nf1a+/-, suz12a+/-, suz12b-/- vs suz12-wild-type",
   "tissue": "MPNST",
   "assay": "in vivo pericardial transplantation of sox10:mCherry-positive MPNST cells into 2 dpf Casper zebrafish embryos; fluorescence tumor area ratio at 7 dpf vs 3 dpf",
-  "notes": "MEK inhibitor PD-0325901 (written 'PD-3025901 (PD901; 25 or 50 nM)' in Fig. 5B and 'PD-0325901' in Results) vs DMSO vehicle control, n=9 fish per treatment; *P<0.05, **P=0.0064, ***P<0.0001 by Student's t-test (Results, Suz12-depletion sensitizes MPNST cells to pharmacological inhibition of MEK; Fig. 5B,C)."
+  "notes": "MEK inhibitor PD-0325901 (written 'PD-3025901 (PD901; 25 or 50 nM)' in Fig. 5B and 'PD-0325901' in Results) vs DMSO vehicle control, n=9 fish per treatment; *P<0.05, **P=0.0064, ***P<0.0001 by Student's t-test (Results, Suz12-depletion sensitizes MPNST cells to pharmacological inhibition of MEK; Fig. 5B,C). | Grounded by Otto (2026-12-26): CHEBI:88249 (Mirdametinib / PD-0325901) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor), matching preclinical Drug->Disease evidence_strength=3 (edge_constraints.yaml v2.2; compound verified in Results/Fig. 5B). Additional entities: NCBIGene:794171 (suz12a), NCBIGene:561871 (suz12b), NCBIGene:30590 (tp53), NCBIGene:326708 (nf1a), NCBIGene:564518 (nf1b), REACT:R-DRE-5683057 (MAPK family signaling cascades (Danio rerio)). Context: organism_id=NCBITaxon:7955 (Danio rerio), tissue_id null (tumor identity in MONDO), genotype_id null (zebrafish), evidence_type=ECO:0000179. RTX-KG2c check (2026-12-26): 0 edges for CHEBI:88249|MONDO:0017827. Sources: SRI Name Resolver, SRI Node Normalizer, NCBI Gene E-utilities, RTX-KG2c PloverDB."
 }
