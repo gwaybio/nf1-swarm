@@ -7,21 +7,54 @@
   "source_year": 2025,
   "source_date": "2025-10-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "Plexiform neurofibroma",
+    "object_id": "HP:0009732"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "ce1cc25e",
   "claim_text": "In a 17-year-old female NF1 patient with germline c.3113+1G>A and somatic c.2033dup NF1 variants, 6 months of oral selumetinib (25 mg/m2 every 12 h) resulted in patient-reported resolution of a neck mass, smaller and softer arm tumors, and decreased lower-extremity nodular shadows on MRI.",
   "claim_type": "drug_response",
@@ -30,5 +63,5 @@
   "knowledge_level": "observation",
   "assay": "magnetic resonance imaging and clinical follow-up",
   "source_quote": "At the 6‐month follow‐up, the gastrointestinal symptoms had significantly disappeared, and the patient reported that the neck mass had completely resolved. The protruding tumours on the arms had become smaller and softer, and the number of nodular shadows on MRI of the lower extremities had decreased (Figure 6).",
-  "notes": "Single clinical case report. Section 3 (Treatment) specifies dosing: \"Selumetinib is dosed at 25 mg/m2 every 12 h continuously. Based on the patient's weight, the dosage will be 35 mg in the morning and 45 mg in the evening.\" Section 1 specifies \"selumetinib initiation at 17 years\" (surgery at 12 years). Minor internal inconsistency in paper: Section 2 describes \"a tender 4 x 5 cm mass in the right neck\" while Section 5 mentions \"the left neck mass\" at 3 months."
+  "notes": "Single clinical case report. Section 3 (Treatment) specifies dosing: \"Selumetinib is dosed at 25 mg/m2 every 12 h continuously. Based on the patient's weight, the dosage will be 35 mg in the morning and 45 mg in the evening.\" Section 1 specifies \"selumetinib initiation at 17 years\" (surgery at 12 years). Minor internal inconsistency in paper: Section 2 describes \"a tender 4 x 5 cm mass in the right neck\" while Section 5 mentions \"the left neck mass\" at 3 months. Grounded 2026-12-26 via SRI Name Resolver / Node Normalizer and nf1_core_cache (CHEBI:90227, HP:0009732, MONDO:0018975, NCBIGene:4763, NCBITaxon:9606); RTX-KG2 check (batch_ground_lookup.py / literature.rtx_kg2) returned 0 matches for CHEBI:90227|HP:0009732."
 }

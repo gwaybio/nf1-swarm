@@ -7,7 +7,28 @@
   "source_year": 2025,
   "source_date": "2025-10-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002203",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011438",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,10 +39,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "9e9ad98e",
   "claim_text": "In a pediatric NF1 patient treated with oral selumetinib (25 mg/m2 every 12 h), complete blood count, blood chemistry, coagulation function, and urinalysis remained normal at 3 months, while mild constipation and mild facial acne occurred.",
   "claim_type": "drug_response",
@@ -30,5 +57,5 @@
   "knowledge_level": "observation",
   "assay": "clinical laboratory testing and clinical follow-up",
   "source_quote": "At baseline and after 3 months of treatment, laboratory tests including complete blood count, blood chemistry, coagulation function and urinalysis were performed on the patient, and no abnormalities were found. However, the patient experienced mild gastrointestinal reactions, mainly manifesting as constipation, and mild acne appeared on the face.",
-  "notes": "Single clinical case report. Section 3 (Treatment) specifies dosing: \"25 mg/m2 every 12 h continuously\" (35 mg morning, 45 mg evening). Section 5 (Follow-Up) additionally notes that at the 6-month follow-up \"the gastrointestinal symptoms had significantly disappeared\"."
+  "notes": "Single clinical case report. Section 3 (Treatment) specifies dosing: \"25 mg/m2 every 12 h continuously\" (35 mg morning, 45 mg evening). Section 5 (Follow-Up) additionally notes that at the 6-month follow-up \"the gastrointestinal symptoms had significantly disappeared\". Grounded 2026-12-26 via SRI Name Resolver / Node Normalizer and nf1_core_cache (CHEBI:90227, MONDO:0018975, MONDO:0002203 [constipation disorder], MONDO:0011438 [acne], NCBITaxon:9606); claim-only (semantic_triple: null, DESIGN.md A7 / edge_constraints.yaml) because this is a summary clinical safety and laboratory profile with multiple mild adverse events rather than an individual AE with cohort incidence."
 }

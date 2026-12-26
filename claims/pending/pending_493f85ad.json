@@ -7,21 +7,49 @@
   "source_year": 2025,
   "source_date": "2025-10-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Plexiform neurofibroma",
+    "object_id": "HP:0009732"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "493f85ad",
   "claim_text": "In a pediatric NF1 patient carrying germline NF1 c.3113+1G>A, targeted NGS identified a tumor-specific somatic second-hit NF1 frameshift insertion c.2033dup (p.Ile679AspfsTer21) in plexiform neurofibroma tissue at 13.37% VAF (268/2005 reads), absent in matched peripheral blood.",
   "claim_type": "genetic_association",
@@ -32,8 +60,14 @@
   "assay": "targeted next-generation sequencing and Sanger sequencing",
   "variant": {
     "text": "c.2033dup",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31226466dup",
+    "mane_c_hgvs": "NM_001042492.3:c.2033dup",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ile679AspfsTer21)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
   "source_quote": "A frameshift insertion c.2033dup (p.Ile679AspfsTer21) exhibited tumour‐specific mosaicism, with a variant allele frequency of 13.37% (268/2005 reads) in the neurofibroma but absent in matched blood.",
-  "notes": "Single clinical case report. Section 4 (Genetic Analysis) explicitly specifies exon and transcript: \"a somatic c.2033dup variant (exon 18, NM_001042492.3) in the neurofibroma tissue specimen\" and notes \"Sanger sequencing (Figure 5A) independently confirmed both variants.\" Note: the paper abstract cites \"PMID: 77655472\" for ClinVar pathogenicity, which is not a valid PubMed ID."
+  "notes": "Single clinical case report. Section 4 (Genetic Analysis) explicitly specifies exon and transcript: \"a somatic c.2033dup variant (exon 18, NM_001042492.3) in the neurofibroma tissue specimen\" and notes \"Sanger sequencing (Figure 5A) independently confirmed both variants.\" Note: the paper abstract cites \"PMID: 77655472\" for ClinVar pathogenicity, which is not a valid PubMed ID. Grounded 2026-12-26 via SRI Name Resolver / Node Normalizer and nf1_core_cache (NCBIGene:4763, HP:0009732, MONDO:0018975, NCBITaxon:9606); variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f; tissue_id omitted (tumor identity belongs in HP/MONDO, not UBERON); RTX-KG2 check (batch_ground_lookup.py / literature.rtx_kg2) returned 0 matches for NCBIGene:4763|HP:0009732."
 }
