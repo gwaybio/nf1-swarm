@@ -2785,3 +2785,4 @@
 | Motono et al. (2018) Int J Surg Case Rep | 30408738 | 4 | 2026-12-26 | e87cbe67, eb362f11, 1e0d932f, 0daeb797 |
 | Liu M, Liu S, Zhan J et al. (2020) Int J Clin Exp Pathol — sporadic non-NF1 mixed classic and epithelioid MPNST of the right inguinal region case report (79-year-old man; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 32211107 | 0 | 2026-12-26 | 0 claims |
 | Harrabi et al. (2022) | 36510447 | 3 | 2026-12-26 | pending_a4806833, pending_07b6fd5e, pending_e851db7a |
+| Garzon et al. (2026) Am J Med Genet A | 40883613 | 6 | 2026-12-26 | 472b7019, fa5a488b, e76b0c65, bcc0f923, 2ec9185e, c7c14a13 |
