@@ -2820,3 +2820,4 @@
 | Carter Leno V, Begum-Ali J, Goodwin A et al. (2022) | 36482366 | 2 | 2026-12-26 | 10f0617f, cbc99ba0 |
 | Rabara D, Tran TH, Dharmaiah S et al. (2019) — Proc Natl Acad Sci U S A | 31611389 | 4 | 2026-12-26 | 8fc0b8fd, 764c4f26, be1ab795, b51203bc |
 | Chen Z et al. (2023) J Clin Invest | 37733448 | 12 | 2026-12-26 | 31d22b34, fd50e2ed, 58edeebf, c53e26a5, f664722d, 79e2dea7, ca5b027d, c498405c, a380d002, 80bb15aa, 89d50e0e, dfa30caa |
+| Borovika A, Deksnis R, Zariņš J, Isajevs S (2023) Int J Surg Case Rep — sporadic non-NF1 right vagus nerve MPNST case report (62-year-old female explicitly without physical or anamnestic data of NF1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 36857802 | 0 | 2026-12-26 | 0 claims |
