@@ -3178,3 +3178,4 @@
 | Sakaguchi H, Okuno Y, Muramatsu H et al. (2013) — Nat Genet | 23832011 | 4 | 2026-12-26 | 2347fe95, 8bade34c, f610e32a, 1b04c8d3 |
 | Butler L, Locatelli C, Allagioti D et al. (2023) — J Biol Chem | 36442513 | 15 | 2026-12-26 | 7214c477, 900338e3, 6a95cbac, 22982daa, bb450b91, 9ae3d8f4, 017b5320, 2fd7a8d1, 6e842e8d, 766100b5, 1a3d22e7, 5c929ed2, 502a4bd0, 3f76476d, c9c506a1 |
 | Cheng DK et al. (2021) Proc Natl Acad Sci U S A | 34021083 | 9 | 2026-12-26 | cd45bfac, f77eccdb, 840f296b, 6dfaefaf, 154838ca, 200fd42f, 117abd05, e664a36e, fb557217 |
+| Quintanar-Audelo et al. (2011) J Biol Chem | 21531714 | 10 | 2026-12-26 | e63bdcc5, c65cb552, dc32355e, f2ad2f36, 2ca46dcb, 8eae023d, c5c7eb9b, e40b2cca, bd175ac9, eee7eb00 |
