@@ -10,28 +10,60 @@
   "source_date": "2025-07-10",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002249",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastrointestinal stroma tumor",
+    "object_id": "HP:0100723"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002115",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -46,5 +78,5 @@
     "text": "c.2793-2795delAAT (p.Met932del)",
     "reference_sequence": "not stated"
   },
-  "notes": "Single case report. Pathology of the resected jejunal mass (2.5 x 2 cm on abdominal CT; 3-4 cm submucosal ulcerated lesion on pushed endoscopy) confirmed \"small bowel GIST in the jejunum\" (Case presentation) and \"GIST spindle cell type\" (Table 1). Germline whole exome sequencing identified heterozygous NF1 c.2793-2795delAAT (p.Met932del)."
+  "notes": "Single case report. Pathology of the resected jejunal mass (2.5 x 2 cm on abdominal CT; 3-4 cm submucosal ulcerated lesion on pushed endoscopy) confirmed \"small bowel GIST in the jejunum\" (Case presentation) and \"GIST spindle cell type\" (Table 1). Germline whole exome sequencing identified heterozygous NF1 c.2793-2795delAAT (p.Met932del). | Grounded by Otto (2026-12-26): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100723 (Gastrointestinal stroma tumor; active HPO term — SRI Node Normalizer maps HP:0100723 to Disease-level MONDO:0011719 gastrointestinal stromal tumor, following C0888 precedent); additional presenting phenotypes HP:0002027 (Abdominal pain) and HP:0002249 (Melena) in related_nodes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002115 (jejunum), assay_id=null (multi-modality diagnostic workup). Variant c.2793-2795delAAT (p.Met932del) not normalized because reference_sequence is not stated. RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0100723 or MONDO:0011719. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), identifier_lookups.py (ECO:0000180 verified), RTX-KG2c PloverDB checked 2026-12-26."
 }
