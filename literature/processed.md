@@ -2921,3 +2921,4 @@
 | Moutal et al. (2018) Mol Neurobiol | 28660485 | 10 | 2026-12-26 | 0b91bdc5, b0473303, c1992eeb, b17f406a, 8700e427, 71b497b5, a9491e1c, a48b8394, ec23706c, 32c5b5f3 |
 | Nikrad et al. (2024) Mol Ther Oncol | 38595983 | 13 | 2026-12-26 | f8172406, bc1edb6b, 2eded316, 0adc5f9d, d1f4254f, eb064e05, 14ae6837, 628422b0, 934fcf1f, 3cacb267, 5ee55637, 8a972ac9, dc05f4bd |
 | Walz et al. (2023) Dermatologie (Heidelb) | 37728798 | 7 | 2026-12-26 | pending_918be9c4, pending_4bac7f15, pending_4e2f1906, pending_858da90e, pending_8d263534, pending_f851d252, pending_2fc97b49 |
+| Crook et al. (2022) Fam Cancer | 33963463 | 10 | 2026-12-26 | c6dfc089, e5163d4c, 46169b14, e3645d76, bd9191ee, 63e76d1c, 9078b417, 73f67891, 4379de38, 88927db9 |
