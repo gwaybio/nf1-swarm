@@ -2525,3 +2525,4 @@
 | Bowman et al. (2023) — Eye (Lond) | 35562551 | 6 | 2026-12-25 | a031651d, 54aad709, f904b3aa, 39ed0230, a7075930, fc9aac38 |
 | Lau et al. (2024) | 39225289 | 7 | 2026-12-25 | da662095, 2f5ed21b, a70af206, 1f6e5742, 482dfc31, d66e13a4, cdf97596 |
 | Lancaster et al. (2010) Muscle Nerve | 19918771 | 1 | 2026-12-25 | fccf2613 |
+| Cho DG, Chang YJ, Cho KD et al. (2015) — J Cardiothorac Surg | 26556010 | 3 | 2026-12-25 | facf1594, 0683f951, f913810a |
