@@ -3109,3 +3109,4 @@
 | Manji et al. (2021) — Clin Cancer Res | 34321280 | 6 | 2026-12-26 | 20bf92ad, fc21e653, 9c15050d, bd4be6e6, 8fa84166, 984db6e7 |
 | Wei CJ, Yan C, Tang Y et al. (2020) — Front Oncol | 32850344 | 3 | 2026-12-26 | 67227c19, ae1a8cf9, 82f23b41 |
 | Pereira et al. (2007) Interv Neuroradiol | 20566100 | 5 | 2026-12-26 | 10be8c85, 86116e5d, 0b9a769c, d88a79c1, fc8ef33f |
+| Martínez et al. (2017) PLoS One | 28542306 | 8 | 2026-12-26 | pending_e3a156d4, pending_35682278, pending_d78d3fde, pending_827c402a, pending_a6da9df5, pending_5a684b6b, pending_bdcee4c2, pending_32dc2001 |
