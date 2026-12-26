@@ -2360,3 +2360,4 @@
 | Hua et al. (2021) | 34381922 | 5 | 2026-12-25 | fa7c759d, f692196c, b1fe1b48, 1ef5dcf0, ccd676dc |
 | Battiston AJ, Dalvin LA, Shields CL (2019) Indian J Ophthalmol | 31755453 | 3 | 2026-12-25 | 46329064, 40aed821, 5fce443d |
 | de Rivas et al. (2023) Diagnostics (Basel) | 37046566 | 5 | 2026-12-25 | 522db377, a1e27f89, 02788490, d70e67a1, ae5fa597 |
+| Pickel L et al. (2026) J Vitreoretin Dis | 41112495 | 6 | 2026-12-25 | pending_ebd71334, pending_021911d1, pending_ad6e516c, pending_709bdeaa, pending_29b9a9e5, pending_302a180a |
