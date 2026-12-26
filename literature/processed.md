@@ -2814,3 +2814,4 @@
 | Depping et al. (2021) JAMA Psychiatry | 33625502 | 6 | 2026-12-26 | ad2e3f5f, cab3af30, a118689b, f7e77c3d, a8bfcf87, 89bb7f92 |
 | Huson SM, Acosta MT, Belzberg AJ et al. (2011) Am J Med Genet A | 21271647 | 9 | 2026-12-26 | e53b0a84, 4fec0178, f34c6bc5, e6a1c6f8, 8f64298b, 30e26756, 8bc9cb8a, 64bb65d2, b7a47446 |
 | Shete S, Bolde S, Pandit G et al. (2015) | 25879014 | 1 | 2026-12-26 | f2b91d69 |
+| Purkayastha A, Singh S, Kapoor A et al. (2019) World J Nucl Med — sporadic non-NF1 left thigh MPNST with bone/sphenoid and brain metastases 18F-FDG PET/CT case report (48-year-old female explicitly without NF1, no café-au-lait spots or neurofibromas, negative family history; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 31516375 | 0 | 2026-12-26 | 0 claims |
