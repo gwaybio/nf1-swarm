@@ -8,7 +8,26 @@
   "source_date": "2023-07-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0024503",
+      "name": "digestive system neuroendocrine neoplasm",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0100634",
+      "name": "Neuroendocrine neoplasm",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +38,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +67,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Finally, 2.8% (3/108) of patients of this cohort had a GEP-NET detected on abdominal imaging.",
-  "notes": "Context (Results, Gastroenteropancreatic Neuroendocrine Tumors, Table 3): all 3 patients were female (1 prior jejunal NET surgery at age 49 [P25]; 1 20-mm ampulla of Vater somatostatinoma at age 42 [P2]; 1 50-mm grade G2 duodenal NET with Ki67 10% and metachronous liver metastasis at age 63 [P26])."
+  "notes": "Context (Results, Gastroenteropancreatic Neuroendocrine Tumors, Table 3): all 3 patients were female (1 prior jejunal NET surgery at age 49 [P25]; 1 20-mm ampulla of Vater somatostatinoma at age 42 [P2]; 1 50-mm grade G2 duodenal NET with Ki67 10% and metachronous liver metastasis at age 63 [P26]). Grounding (otto, 2026-12-25): SRI Name Resolver/Node Normalizer & EBI OLS4 (MONDO:0018975, MONDO:0024503, HP:0100634, NCBITaxon:9606; tissue_id left null as 'gastroenteropancreatic tract' has no single UBERON term). Claim-only (semantic_triple: null per DESIGN.md A7): GEP-NET maps to MONDO:0024503 (Disease) and HPO lacks a GEP-NET-specific term (broader HP:0100634 included in related_nodes). RTX-KG2 check (MONDO:0018975|MONDO:0024503): 0 matching edges."
 }
