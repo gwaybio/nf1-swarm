@@ -10,7 +10,23 @@
   "source_date": "2017-10-10",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004950",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +37,23 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "06d08d8f",
   "claim_type": "clinical_outcome",
   "claim_text": "In multivariate Cox proportional hazards regression of human gastric cancer patients (n=160), NF1 expression is an independent prognostic factor for overall survival (HR=1.57, 95% CI: 1.216-2.025, P=0.001).",
   "source_quote": "Further univariate and multivariate cox regression analysis showed that NF1 expression (HR, 1.57, 95%CI: 1.216-2.025; P=0.001) was an independent risk factor of survival of GC patients.",
   "tissue": "gastric cancer tissue",
+  "tissue_id": "UBERON:0000945",
   "assay": "immunohistochemistry and real-time quantitative PCR (qRT-PCR)",
-  "notes": "Table 5 reports univariate NF1 expression RR=1.701 (95% CI: 1.322-2.187, P<0.001) and multivariate RR=1.570 (95% CI: 1.216-2.025, P=0.001) alongside T stage (RR=1.560, 95% CI: 1.203-2.023, P=0.001). Caveat: the paper does not explicitly specify whether the 'NF1 expression' covariate in Table 5 is IHC protein or qRT-PCR mRNA, nor the reference-category coding direction for HR>1."
+  "notes": "Table 5 reports univariate NF1 expression RR=1.701 (95% CI: 1.322-2.187, P<0.001) and multivariate RR=1.570 (95% CI: 1.216-2.025, P=0.001) alongside T stage (RR=1.560, 95% CI: 1.203-2.023, P=0.001). Caveat: the paper does not explicitly specify whether the 'NF1 expression' covariate in Table 5 is IHC protein or qRT-PCR mRNA, nor the reference-category coding direction for HR>1. | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null per DESIGN.md A7 — multivariate Cox proportional hazards prognostic survival outcome [HR=1.57]). Entities: NCBIGene:4763 (NF1), UniProtKB:P21359 (Neurofibromin), MONDO:0004950 (gastric carcinoma; distinct from MONDO:0018975 NF1 syndrome). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000945 (stomach); assay_id left null (composite assay combining IHC OBI:0001986 and qRT-PCR OBI:0000911, and Table 5 does not specify which modality was modeled); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 edges for NCBIGene:4763 -> MONDO:0004950 or UniProtKB:P21359 -> MONDO:0004950. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, UBERON, OBI, ECO) & NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB; checked 2026-12-25."
 }
