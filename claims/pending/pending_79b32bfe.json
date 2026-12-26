@@ -10,7 +10,33 @@
   "source_date": "2023-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007039",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008075",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT03406208",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -23,12 +49,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +76,5 @@
   "claim_text": "In adults with neurofibromatosis (N=228; 73% NF1, 14% NF2, 13% schwannomatosis) in RCT NCT03406208, posttreatment-to-12-month durability of WHOQOL-BREF psychological QOL for 3RP-NF vs HEP-NF had a difference of +3.7 (reported 95% CI, 0.2-7.6; unadjusted P=0.06; ES=0.2; lower 1-sided 95% bound 0.4, meeting prespecified noninferiority vs -6.25 MCID).",
   "evidence_strength": 3,
   "source_quote": "The between-group comparisons of the durability of treatment effects from after treatment to 12-month follow-up favored the 3RP-NF group for both physical health QOL score (4.9; 95% CI, 2.1-7.7; P = .001; ES = 0.3; lower 1-sided 95% confidence bound = 2.5) and psychological QOL score (3.7; 95% CI, 0.2-7.6; P = .06; ES = 0.2; lower 1-sided 95% confidence bound = 0.4) (eTable 2 in Supplement 2).",
-  "notes": "Unadjusted P value reported per Methods (Statistical Analysis). Note minor internal numerical discrepancy in published text: reported 2-sided 95% CI '0.2-7.6' excludes 0 despite P=.06 and lower 1-sided 95% bound=0.4 (consistent with a missing minus sign on -0.2); exact published values preserved verbatim in source_quote. Pooled across NF1/NF2/schwannomatosis."
+  "notes": "Unadjusted P value reported per Methods (Statistical Analysis). Note minor internal numerical discrepancy in published text: reported 2-sided 95% CI '0.2-7.6' excludes 0 despite P=.06 and lower 1-sided 95% bound=0.4 (consistent with a missing minus sign on -0.2); exact published values preserved verbatim in source_quote. Pooled across NF1/NF2/schwannomatosis. | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null per DESIGN.md A7 — measured posttreatment-to-12-month durability of WHOQOL-BREF psychological QOL between non-pharmacologic behavioral interventions 3RP-NF and HEP-NF; no Biolink predicate in edge_constraints.yaml fits). Entities: MONDO:0021061 (neurofibromatosis), MONDO:0018975 (neurofibromatosis type 1), MONDO:0007039 (NF2-related schwannomatosis), MONDO:0008075 (schwannomatosis), CLINICALTRIALS:NCT03406208 (RCT NCT03406208); behavioral interventions (3RP-NF, HEP-NF) have no Drug/ChEBI CURIEs and WHOQOL-BREF has no OBI assay_id (retained in assay text). Context: organism_id=NCBITaxon:9606 (Homo sapiens); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c: N/A (claim-only behavioral QOL outcome; no Drug/Gene/Protein triple). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-25), EBI OLS4 (MONDO, ECO; accessed 2026-12-25), NCBI Taxonomy (via identifier_lookups.py 2026-12-25)."
 }
