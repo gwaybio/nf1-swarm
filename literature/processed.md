@@ -2891,3 +2891,4 @@
 | Ottenhoff et al. (2022) Sci Rep | 36351971 | 9 | 2026-12-26 | 80c013c5, 43ddb08d, 3edea98e, ea743d7a, 46afed36, b0230dad, 483aec21, cf62b9b5, 783d385c |
 | McFall et al. (2020) Cell Commun Signal | 33153459 | 7 | 2026-12-26 | 243c0b62, bf5471e8, 5ab1cc94, ecff3637, a85795da, 971cd01a, cd4e26a5 |
 | Georgescu MM (2021) Cancers (Basel) | 34572759 | 8 | 2026-12-26 | pending_22af052e, pending_102bfdcd, pending_4e882950, pending_ade86092, pending_77a65287, pending_55fccab8, pending_9fe9f91c, pending_8a3fa898 |
+| Haebich KM, Pride NA, Walsh KS et al. (2019) BMJ Open — cross-sectional multimodal NF1-ASD study protocol; no empirical results, 0 NF1 claims | 31558455 | 0 | 2026-12-26 | 0 claims |
