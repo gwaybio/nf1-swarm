@@ -2833,3 +2833,4 @@
 | Berrino et al. (2025) | 41243511 | 9 | 2026-12-26 | fa56f408, 570aaec6, 65ffc839, efc37f86, e029ef43, 271e9b7b, 90df2590, a0563d66, 7e364d1d |
 | Qin H, Cressy M, Li W et al. (2012) Curr Biol — Drosophila DopR (dumb1/dumb2) in mushroom body gamma neurons for aversive olfactory memory (no NF1 experiments; NF1 mentioned only in background/discussion citing Buchanan & Davis 2010 PMID:20668197 and Guo et al. 2000 PMID:10706287; out of scope, 0 NF1 claims) | 22425153 | 0 | 2026-12-26 | 0 claims |
 | Cohen-Rabbie et al. (2021) — J Clin Pharmacol | 34196005 | 11 | 2026-12-26 | 6f304bd0, 7b04363a, cebbf4e7, 3ed93365, a8992036, a44c2c96, ce2e5fe8, bbf9febc, 095fb4ef, a29b42d1, 6e6a36da |
+| Zhang P, He F, Bai J et al. (2018) J Clin Invest | 30226831 | 14 | 2026-12-26 | ad33f392, 9de37a69, e91b4004, 7fcde29c, 1bac29ac, 65ff24eb, f42727c0, 4bba48e9, eff1618e, 33a241cd, a2418251, 32fe4ab7, 7f75e0bf, 3c108d42 |
