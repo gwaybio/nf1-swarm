@@ -8,7 +8,18 @@
   "source_date": "2022-09-19",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +50,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "bulk RNA-seq",
-  "assay_id": null,
+  "assay_id": "OBI:0001271",
   "variant": null,
   "pending_id": "738efd46",
   "claim_text": "In the TCGA glioblastoma cohort, NF1 expression is negatively correlated with bulk tumor mesenchymal (MES) scores.",
@@ -43,5 +59,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Accordingly, NF1 expression is negatively correlated with bulk tumor MES scores across the TCGA GBM cohort (Fig. 2G, Additional file 2: S2F).",
-  "notes": "TCGA bulk RNA-seq glioblastoma cohort (n=150 tumors; Methods: \"75 out of 150 tumors were sampled each time\"). Erratum PMID:36224665 corrected Fig. 1 only and does not affect Fig. 2G or NF1 findings."
+  "notes": "TCGA bulk RNA-seq glioblastoma cohort (n=150 tumors; Methods: \"75 out of 150 tumors were sampled each time\"). Erratum PMID:36224665 corrected Fig. 1 only and does not affect Fig. 2G or NF1 findings. Grounding (2026-12-26, Otto): NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer), glioblastoma -> MONDO:0018177 (SRI Name Resolver + Node Normalizer, taxon NCBITaxon:9606), organism -> NCBITaxon:9606 (OLS4/NCBITaxon), assay -> OBI:0001271 (OLS4/OBI; bulk RNA-seq); tissue_id left null (tumor identity in MONDO). Claim-only (semantic_triple: null): expression correlation with bulk tumor mesenchymal (MES) transcriptional signature score has no matching predicate in edge_constraints.yaml v2.2. RTX-KG2 check (NCBIGene:4763|MONDO:0018177): 0 direct edges found."
 }
