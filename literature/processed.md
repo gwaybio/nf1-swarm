@@ -2500,3 +2500,4 @@
 | Cai et al. (2020) World J Surg Oncol | 32998743 | 17 | 2026-12-25 | 598ffbc4, f6e6c72f, 35ca44c1, 7d9da1e5, 8c112db9, e4d6df13, 6fbb19d4, 395ec77f, bd80d692, 569c2744, 6af57a97, b41e0ed1, d8bac68e, 178b4369, 8c7d3e83, a2b15af5, 1c1e5523 |
 | Chisholm et al. (2022) Mol Autism | 34983638 | 8 | 2026-12-25 | a3ef8a01, 7cfe075f, cb1518de, 6f570101, 6e04d514, c2ffbf36, 3f7645bd, 1bbc8079 |
 | Li et al. (2026) BMC Surg | 41545977 | 9 | 2026-12-25 | 4a28e256, 5d4947b0, 8958fbfd, e9a4093f, 846ac6bc, 791466b2, 3d282abc, 092fefcd, dad5a6de |
+| Li H et al. (2022) — Front Pediatr | 36061378 | 8 | 2026-12-25 | 02f0264c, 277d420a, 302c23b7, 0bc9ad30, 65c7e091, b1be39f3, 44060535, 0e0f144a |
