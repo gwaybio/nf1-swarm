@@ -3249,3 +3249,4 @@
 | Ghosh A et al. (2010) Kathmandu Univ Med J (KUMJ) | 21209517 | 5 | 2026-12-26 | 2139eb29, 90fc6b14, 30be5d1f, 7fb9ff10, 23ef61b2 |
 | Li G et al. (2015) Oncol Lett — Malignant triton tumor clinical features and prognosis | 26788168 | 9 | 2026-12-26 | pending_400dd9c4, pending_c5b6f3b0, pending_1b53ccff, pending_4c7ac0cc, pending_c251e390, pending_71877292, pending_2470aed4, pending_bb335924, pending_1704a033 |
 | Lecleire-Collet et al. (2006) — Br J Ophthalmol | 16361684 | 3 | 2026-12-26 | 88ce3f0a, f93aac0c, 9e64de04 |
+| Sachdeva et al. 2015 | 26903735 | 2 | 2026-12-26 | 8d8cc239, 1721e66b |
