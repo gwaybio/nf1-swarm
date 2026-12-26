@@ -2287,3 +2287,4 @@
 | Mudau MM, Dillon B, Smal C et al. (2024) | 38596211 | 13 | 2026-12-25 | f41fa6eb, eb8ad195, 96616572, 4de93355, 9846d93f, 28d7c66d, 31fdb51a, 471329cc, c372145c, f443495a, 71505577, 3accc864, 8afb9a69 |
 | Napolitano et al. (2022) | 35885913 | 18 | 2026-12-25 | 6f0972dc, 030991d7, eff9c9ca, 634d7d60, 18a3a386, 82952441, 82af4c40, 15416905, ea24e79f, d386f7e7, 73d51f49, 4764facf, 9abc3d3e, e8d19a03, 59f07ba4, fddc392e, 92a813fb, 6016d484 |
 | Scala M, Schiavetti I, Madia F et al. (2021) — Cancers (Basel) | 33919865 | 13 | 2026-12-25 | 599506b8, e9e3f7ca, 4803888c, c2481219, 0747028a, 7f0b27b5, b7d2a56c, 54619ed8, 0b1d895b, 9699959c, 3e9cb27d, 85a423aa, 87eb7d1d |
+| Srivastava P, Gupta S, Bamba C et al. (2024) — Heliyon | 38226287 | 16 | 2026-12-25 | ac08b723, 086d5df3, bc83cf14, 12f9b3bb, 473196be, 8975e9a0, 58b57f8b, 7372ccc0, 469de39f, 7a5e5408, d8078adf, 7831609d, 4bfcde12, 7da2d314, 417391f7, 19825c70 |
