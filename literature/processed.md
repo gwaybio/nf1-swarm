@@ -2546,3 +2546,4 @@
 | Komo et al. (2018) Int J Surg Case Rep | 30481737 | 4 | 2026-12-25 | pending_49bc1f97, pending_f095deac, pending_54d39d94, pending_d1d29d1e |
 | Bahl et al. (2025) J Cerebrovasc Endovasc Neurosurg | 40040410 | 2 | 2026-12-25 | 9aa32d75, 745c02e5 |
 | Abbas et al. (2017) — AVM underlying plexiform neurofibroma | 28405554 | 2 | 2026-12-25 | pending_529c3ff7, pending_0b10cbf7 |
+| Simal-Antuña et al. (2024) | 39078031 | 3 | 2026-12-25 | 1ffa011b, b53dd2f4, 1644d195 |
