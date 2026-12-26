@@ -12,21 +12,49 @@
   "source_date": "2018-02-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0023154",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Jaffe-Campanacci syndrome",
+    "object_id": "MONDO:0023154"
+  },
   "bel_notation": null,
   "source_quote": "One patient has c.4030G > T NF1mutation associatedwith Jeff-Campanaccy syndrome.",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Single patient case from the 52-patient Belgian pediatric NF1 cohort (Discussion, Atypical Cases). Source text contains spacing/spelling typos (\"c.4030G > T NF1mutation associatedwith Jeff-Campanaccy syndrome\"); transcript reference sequence for patient variants is not stated in the case report (Fig. 1 mentions NM_000267 without version).",
+  "notes": "Single patient case from the 52-patient Belgian pediatric NF1 cohort (Discussion, Atypical Cases). Source text contains spacing/spelling typos (\"c.4030G > T NF1mutation associatedwith Jeff-Campanaccy syndrome\"); transcript reference sequence for patient variants is not stated in the case report (Fig. 1 mentions NM_000267 without version). [Otto 2026-12-25] Grounded via SRI Name Resolver & Node Normalizer (2026-12-25), edge_constraints.yaml v2.2, NCBITaxon:9606. Jaffe-Campanacci syndrome maps to MONDO:0023154 (canonical label: fibromatosis multiple non ossifying). RTX-KG2 check (NCBIGene:4763|MONDO:0023154): 0 edges. Variant c.4030G>T could not be normalized by variant_normalizer.py because transcript reference_sequence is not stated in the paper.",
   "variant": {
     "text": "c.4030G>T",
     "reference_sequence": "not stated"
