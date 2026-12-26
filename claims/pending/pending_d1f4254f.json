@@ -8,7 +8,28 @@
   "source_date": "2024-02-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5743",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "d1f4254f",
@@ -29,8 +55,9 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "statistical_association",
   "source_quote": "Tumors injected with any of the viral vectors demonstrated reduced tumor growth rates compared with those injected with PBS. The treatment effects on tumor volume were calculated using a linear mixed effects model where each group was compared with PBS. All treatments had a significant negative effect on tumor volume. An average reduction of tumor volumes, within 95% confidence intervals is between 437 and 938 mm3 (RGD-CRAd-COX2), between 405 and 934 mm3 (RGD-WT), and between 293 and 822 mm3 (CRAd-COX2).",
-  "notes": "Figure 5A-B and S5A-B: linear mixed effects model comparing each virus arm against PBS; 95% CI average tumor volume reduction was 437-938 mm3 for RGD-COX2-CRAd, 405-934 mm3 for RGD-WT, and 293-822 mm3 for COX2-CRAd. S462-TY/PBS and RGD-COX2-CRAd n=6; S462-TY/COX2-CRAd and RGD-WT n=4; all STS26T arms n=5.",
+  "notes": "Figure 5A-B and S5A-B: linear mixed effects model comparing each virus arm against PBS; 95% CI average tumor volume reduction was 437-938 mm3 for RGD-COX2-CRAd, 405-934 mm3 for RGD-WT, and 293-822 mm3 for COX2-CRAd. S462-TY/PBS and RGD-COX2-CRAd n=6; S462-TY/COX2-CRAd and RGD-WT n=4; all STS26T arms n=5. Grounded 2026-12-26 (SRI Name Resolver + Node Normalizer, Cellosaurus): MPNST=MONDO:0017827, PTGS2/COX2=NCBIGene:5743, S462-TY=CVCL_JK02, STS26T=CVCL_8917 (cell_line_id omitted because cell_line lists two lines), mouse=NCBITaxon:10090. Claim-only (semantic_triple: null): engineered vectors RGD-COX2-CRAd and COX2-CRAd lack canonical Drug CURIEs; RTX-KG2 edge check N/A.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "S462-TY, STS26T",
   "genotype": "NOD-Rag1nullIL2rgnull (NRG)",
   "assay": "subcutaneous xenograft tumor growth kinetics"
