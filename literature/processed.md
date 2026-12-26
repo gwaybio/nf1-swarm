@@ -2273,3 +2273,4 @@
 | Cieza Rivera et al. (2024) Orphanet J Rare Dis | 38402381 | 6 | 2026-12-25 | 3ccbdf59, fa125583, 1758e441, 77d366ad, 3fb40041, 6fdbcb56 |
 | Kowal K, Domaradzki J (2025) — Orphanet J Rare Dis | 41121384 | 10 | 2026-12-25 | dc77d6f3, 43ed7f15, e3802355, dbe61c7c, f41b11d6, a3d2f499, 08f90157, 5f184e4a, 4f6e1260, 77d127de |
 | Liu Y, Zhang X, Jiang C et al. (2026) — Ann Med Surg (Lond) | 41675747 | 4 | 2026-12-25 | 814d503c, 92a101d9, 68ffa558, 349250fb |
+| Dhaenens et al. (2024) | 38811427 | 9 | 2026-12-25 | pending_08b6e5cc, pending_2a9cca6f, pending_14445973, pending_d7de23cf, pending_4ecd1298, pending_28ddccae, pending_c404ab34, pending_34957189, pending_c2792189 |
