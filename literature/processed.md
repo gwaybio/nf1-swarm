@@ -3089,3 +3089,4 @@
 | Wan W, Nguyen B, Graybill S et al. (2019) — BMJ Case Rep | 31243023 | 4 | 2026-12-26 | pending_b36d16a5, pending_7a096e5b, pending_f9ad22aa, pending_eeeea295 |
 | Papini et al. (2020) Sci Rep | 32094393 | 6 | 2026-12-26 | a5294f41, 0ff1187e, 64268587, 12fe6d29, 3923141b, 57c68b05 |
 | Adams EG, Stewart KM, Borges OA et al. (2011) | 22606479 | 1 | 2026-12-26 | 7d6d1002 |
+| Pavone et al. (2022) Children (Basel) | 36138616 | 4 | 2026-12-26 | 0c2873d8, 2b4cac9b, c46c3afa, a4e95788 |
