@@ -3032,3 +3032,4 @@
 | Lavery et al. (2007) J Neurosci | 17215387 | 3 | 2026-12-26 | 8fbd28be, 55f6ce6e, 1a746fe7 |
 | Sayın Kocakap et al. (2021) Balkan J Med Genet | 36249525 | 3 | 2026-12-26 | pending_a9ff9f5b, pending_955d3eed, pending_9386be69 |
 | Krivitzky et al. (2016) Child Neuropsychol | 26143938 | 7 | 2026-12-26 | 4fdece59, f8597789, 19192076, 2a45f64d, cc4d3762, 8e1adf83, b28a0c9a |
+| Picariello et al. (2026) | 42312116 | 9 | 2026-12-26 | 99b2e232, a4edf0d1, 87459b19, 029431cf, 5c927701, 1eb58ca4, e7eae248, 49ea8a03, 4e37531c |
