@@ -2489,3 +2489,4 @@
 | Dounas M, Mercier FJ, Lhuissier C et al. (1995) — Can J Anaesth | 7614652 | 1 | 2026-12-25 | pending_a05b361a |
 | Kamran et al. (2013) Radiol Oncol | 24133387 | 8 | 2026-12-25 | 893317b6, a9253769, 99a77fe1, 542b5251, 47a73fe9, 91808bc2, feab8cfc, 9d220a0c |
 | Hilton et al. (1990) Postgrad Med J | 2125127 | 2 | 2026-12-25 | 8b72f470, c2610aa1 |
+| Furuzono N, Togami S, Kitazono I et al. (2024) — J Obstet Gynaecol Res | 39497595 | 7 | 2026-12-25 | d2e1fd29, 3c76b2bd, 6dfcddd5, b437d28c, ebcd7aab, fac31d26, af05d712 |
