@@ -2653,3 +2653,4 @@
 | Shih TC, Fan Y, Kiss S et al. (2019) — Neuro Oncol | 31127849 | 8 | 2026-12-26 | 05ff3516, f98e40dd, 647a8a4e, 6522ef05, ebec7d87, e0d41a1d, 4c3ab6ad, 1f54abaa |
 | Chai P, Luo Y, Zhou C et al. (2019) BMC Med Genet | 31533651 | 7 | 2026-12-26 | 1365bde4, 5251d423, 9a7bf06d, ab0c2e80, 51540dce, 97d74f81, e16c33c0 |
 | Lyskjaer et al. (2020) J Pathol | 32666581 | 14 | 2026-12-26 | 423dfff6, 0c0c123f, e0a4cb78, 4343fa44, 90deacc8, 53e18838, 9cb0a51a, 1dee59b2, b81cb24d, c016d218, c380310e, f55eedc7, 57f44e8f, eff492ae |
+| Paschou & Doxakis (2012) | 23056445 | 12 | 2026-12-26 | b14fb405, 65a010cf, ecdc0f86, 2cf372d4, 01293f40, 3fc034ff, 75dbe470, 81b0daee, 579c610e, c74c0067, 5f3bea71, 31b7a58f |
