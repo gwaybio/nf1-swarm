@@ -7,7 +7,33 @@
   "source_year": 2016,
   "source_date": "2016-09-13",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-1257604",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +45,18 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "pending_id": "43aae46b",
   "claim_text": "Across five independent cohorts of adult diffuse gliomas (WHO grades II-IV), patients with RMPAhigh gliomas (low NF1-M and PTEN-M, high SPRY-M expression) have significantly poorer prognosis than patients with RMPAlow gliomas, independent of tumor morphology.",
   "claim_type": "clinical_outcome",
@@ -32,5 +65,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Glioma gene modules co-expressed with NF1 (NF1-M), Sprouty (SPRY-M) and PTEN (PTEN-M) were identified, their signatures enabled robust clustering of adult diffuse gliomas of WHO grades II-IV from five independent data sets into two subtypes with distinct activities of RAS-RAF-MEK-MAPK cascade and PI3K-AKT pathway (named RMPAhigh and RMPAlow subtypes) in a morphology-independent manner. The RMPAhigh gliomas were associated with poor prognosis compared to the RMPAlow gliomas.",
   "assay": "non-negative matrix factorization clustering of gene expression microarrays and mRNA-seq with Kaplan-Meier log-rank survival analysis",
-  "notes": "Results ('Clinical impact of RMPA clustering in adult diffuse gliomas'): 1,552 adult diffuse gliomas (WHO grades II-IV) from five independent datasets (China, Netherlands, USA; Agilent, Affymetrix, mRNA-seq) clustered via NMF; RMPAhigh has high SPRY-M and low NF1-M and PTEN-M expression, RMPAlow has the reversed pattern (Figure 1, Supplementary Figures S1-S2; Supplementary Table S2 inaccessible in PMC text)."
+  "notes": "Results ('Clinical impact of RMPA clustering in adult diffuse gliomas'): 1,552 adult diffuse gliomas (WHO grades II-IV) from five independent datasets (China, Netherlands, USA; Agilent, Affymetrix, mRNA-seq) clustered via NMF; RMPAhigh has high SPRY-M and low NF1-M and PTEN-M expression, RMPAlow has the reversed pattern (Figure 1, Supplementary Figures S1-S2; Supplementary Table S2 inaccessible in PMC text). Grounding (Otto, 2026-12-26): Claim-only (semantic_triple: null) per DESIGN.md A7 (prognosis comparison between RMPAhigh vs RMPAlow expression-module subtypes). Entities grounded via SRI Name Resolver + Node Normalizer (checked 2026-12-26): glioma=MONDO:0021042 (closest canonical MONDO term for adult diffuse glioma, UMLS:C4289690), NF1=NCBIGene:4763, PTEN=NCBIGene:5728, RAF/MAP kinase cascade=REACT:R-HSA-5673001, PIP3 activates AKT signaling=REACT:R-HSA-1257604, human=NCBITaxon:9606, brain=UBERON:0000955; SPRY-M is a multi-gene Sprouty module not mapped to a single gene CURIE. RTX-KG2: N/A (claim-only)."
 }
