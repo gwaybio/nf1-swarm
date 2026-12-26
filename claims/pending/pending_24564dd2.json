@@ -8,7 +8,18 @@
   "source_date": "2005-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +30,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +59,5 @@
   "organism": "human",
   "assay": "translocation breakpoint analysis",
   "source_quote": "Two reported t(17;22)(q11;q11) patients with NF1, whose breakpoints were identified within the 17PATRR, have translocations that are derived from perfect or nearly perfect palindromic alleles.",
-  "notes": "Full text unavailable, extracted from abstract. Based on two reported t(17;22)(q11;q11) NF1 patients whose breakpoints were identified within the 17PATRR; authors infer that the symmetric structure of a PATRR can induce translocation."
+  "notes": "Full text unavailable, extracted from abstract. Based on two reported t(17;22)(q11;q11) NF1 patients whose breakpoints were identified within the 17PATRR; authors infer that the symmetric structure of a PATRR can induce translocation. Grounding (Otto, 2026-12-26; SRI Node Normalizer / nf1_core_cache via batch_ground_lookup.py, NCBIGene, MONDO, NCBITaxon, ECO): NF1 -> NCBIGene:4763 (Gene); NF1 disease -> MONDO:0018975 (Disease); human -> NCBITaxon:9606; assay_id left null (translocation breakpoint analysis). Claim-only (semantic_triple: null, DESIGN.md A7): describes parental palindromic 17PATRR allele origin of t(17;22)(q11;q11) translocation breakpoints rather than a generic Gene-Disease association; no Biolink predicate in edge_constraints.yaml v2.2 fits cleanly. RTX-KG2 edge check (NCBIGene:4763 | MONDO:0018975): 0 direct matches."
 }
