@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -32,7 +32,18 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007010",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -41,7 +52,12 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "Sample size from immediately preceding sentence in Results (Behavioural results: \"patients (n = 18) and controls (n = 19)\"). Synchronous 1 Hz achieved 74% sensitivity and 47% specificity (Fig. 3 caption). Single small cohort without external validation."
+  "notes": "Sample size from immediately preceding sentence in Results (Behavioural results: \"patients (n = 18) and controls (n = 19)\"). Synchronous 1 Hz achieved 74% sensitivity and 47% specificity (Fig. 3 caption). Single small cohort without external validation. Grounding (otto, 2026-12-26): MONDO:0018975 (neurofibromatosis type 1), HP:0007010 (Poor fine motor coordination), NCBITaxon:9606 (Homo sapiens) via SRI Name Resolver + Node Normalizer (2026-12-26); assay_id left null (no exact OBI term). Claim-only (semantic_triple: null, DESIGN.md A7) because ROC AUC diagnostic discrimination of a behavioral tapping metric has no clean Biolink predicate. RTX-KG2 check (2026-12-26): 0 edges for MONDO:0018975|HP:0007010."
 }
