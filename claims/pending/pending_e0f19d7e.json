@@ -16,9 +16,31 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin (Mus musculus)",
+    "subject_id": "UniProtKB:Q04690",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q04690",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,9 +49,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text unavailable, extracted from abstract. Comparator: Nf1flox/flox;PostnCre- littermates. Erratum PMID:33188083 (PMC7667969) corrected only a title typo ('type 17' to 'type 1') and did not affect results.",
+  "notes": "Full text unavailable, extracted from abstract. Comparator: Nf1flox/flox;PostnCre- littermates. Erratum PMID:33188083 (PMC7667969) corrected only a title typo ('type 17' to 'type 1') and did not affect results. | Grounded by Otto (2026-12-25): UniProtKB:Q04690 (NF1_MOUSE neurofibromin; mouse gene NCBIGene:18015, human ortholog UniProtKB:P21359) INHIBITS GO:0070371 (ERK1 and ERK2 cascade; conditional Nf1 loss in Nf1flox/flox;PostnCre+ mice increases phospho-ERK levels vs Nf1flox/flox;PostnCre- littermates). Related disease: MONDO:0003304 (plexiform neurofibroma). Context: NCBITaxon:10090 (Mus musculus); genotype_id left null (specific MGI allele accessions for Nf1flox and PostnCre not stated in abstract). RTX-KG2c: 0 edges for UniProtKB:Q04690 -> GO:0070371 (and 0 for UniProtKB:P21359 -> GO:0070371). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-25); EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py, accessed 2026-12-25); RTX-KG2c PloverDB (checked 2026-12-25).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "genotype": "Nf1flox/flox;PostnCre+"
 }

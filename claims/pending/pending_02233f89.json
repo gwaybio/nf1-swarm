@@ -18,7 +18,18 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5879",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,11 +38,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text unavailable, extracted from abstract. Context: patient-derived NF1-/- Schwann cell line (abstract sentence 4: 'in a patient-derived NF1-/- Schwann cell line'). Erratum PMID:33188083 (PMC7667969) corrected only a title typo ('type 17' to 'type 1') and did not affect results.",
+  "notes": "Full text unavailable, extracted from abstract. Context: patient-derived NF1-/- Schwann cell line (abstract sentence 4: 'in a patient-derived NF1-/- Schwann cell line'). Erratum PMID:33188083 (PMC7667969) corrected only a title typo ('type 17' to 'type 1') and did not affect results. | Grounded by Otto (2026-12-25, claim-only: semantic_triple=null — cell proliferation reduction upon RAC1 shRNA knockdown in NF1-/- Schwann cells has no clean Biolink predicate in edge_constraints.yaml). Entities: NCBIGene:5879 (RAC1, human), NCBIGene:4763 (NF1, human). Context: NCBITaxon:9606 (Homo sapiens), CL:0002573 (Schwann cell); genotype_id and assay_id left null (specific NF1 alleles and OBI shRNA knockdown term not assigned). RTX-KG2c: 0 edges for NCBIGene:4763 <-> NCBIGene:5879. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-25); EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py, accessed 2026-12-25); RTX-KG2c PloverDB (checked 2026-12-25).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "Schwann cell",
+  "cell_type_id": "CL:0002573",
   "genotype": "NF1-/-",
   "construct": "RAC1 shRNA",
   "assay": "shRNA-mediated knockdown"

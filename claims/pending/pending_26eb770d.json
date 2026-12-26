@@ -18,7 +18,23 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:19353",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,9 +43,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text unavailable, extracted from abstract. Comparator: Nf1flox/flox;PostnCre+ mice. Erratum PMID:33188083 (PMC7667969) corrected only a title typo ('type 17' to 'type 1') and did not affect results.",
+  "notes": "Full text unavailable, extracted from abstract. Comparator: Nf1flox/flox;PostnCre+ mice. Erratum PMID:33188083 (PMC7667969) corrected only a title typo ('type 17' to 'type 1') and did not affect results. | Grounded by Otto (2026-12-25, claim-only: semantic_triple=null — compound double-knockout epistasis / tumor-prevention finding in Nf1flox/floxRac1flox/flox;PostnCre+ vs Nf1flox/flox;PostnCre+ mice has no clean Biolink predicate in edge_constraints.yaml). Entities: NCBIGene:19353 (mouse Rac1; human ortholog NCBIGene:5879), NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763), HP:0009732 (Plexiform neurofibroma; normalizes to MONDO:0003304). Context: NCBITaxon:10090 (Mus musculus); genotype_id left null (specific MGI allele accessions for Nf1flox, Rac1flox, and PostnCre not stated in abstract). RTX-KG2c: 0 edges for NCBIGene:19353 -> HP:0009732 / MONDO:0003304 (and 0 for NCBIGene:5879 -> HP:0009732 / MONDO:0003304). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-25); EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py, accessed 2026-12-25); RTX-KG2c PloverDB (checked 2026-12-25).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "genotype": "Nf1flox/floxRac1flox/flox;PostnCre+"
 }
