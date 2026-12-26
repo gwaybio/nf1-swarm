@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "In our case as well, the patient was known to have NF1 and presented with a giant intrathoracic meningocele and significant scoliosis.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (50-year-old female, Discussion paragraph 2). Case Report section specifies: \"Computed tomography and magnetic resonance imaging of the lungs revealed a thin-walled, bilobulated, homogenous cystic mass extending from the second to eighth thoracic segments\" with dilated right T4 and T5 neural foramina and spinal cord compression at T4-T5; \"Scoliotic angle was calculated to be approximately 42 degrees by Cobb's method\"; Discussion paragraph 3 notes \"evident dystrophic curvature\".",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001147",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002943",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (50-year-old female, Discussion paragraph 2). Case Report section specifies: \"Computed tomography and magnetic resonance imaging of the lungs revealed a thin-walled, bilobulated, homogenous cystic mass extending from the second to eighth thoracic segments\" with dilated right T4 and T5 neural foramina and spinal cord compression at T4-T5; \"Scoliotic angle was calculated to be approximately 42 degrees by Cobb's method\"; Discussion paragraph 3 notes \"evident dystrophic curvature\". Grounding (Otto, 2026-12-25, SRI Name Resolver + Node Normalizer): NF1=MONDO:0018975 (Disease), meningocele=MONDO:0001147 (Disease; no distinct intrathoracic meningocele CURIE), thoracic scoliosis=HP:0002943 (Phenotype); organism=NCBITaxon:9606; tissue_id and assay_id left null (compound fields). Claim-only (semantic_triple: null): multi-object presentation combining meningocele (Disease, no Disease->Disease predicate in edge_constraints.yaml v2.2) and thoracic scoliosis (Phenotype). RTX-KG2 check: MONDO:0018975|MONDO:0001147 (0 matches), MONDO:0018975|HP:0002435 (0 matches), MONDO:0018975|HP:0002943 (0 matches), MONDO:0018975|HP:0002650 (0 matches).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
