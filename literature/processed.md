@@ -2845,3 +2845,4 @@
 | Fujiwara et al. (2024) | 39726461 | 3 | 2026-12-26 | 358674ef, 9930207e, a2648ffd |
 | Ma DJ, Galanis E, Anderson SK et al. (2015) — Neuro Oncol | 25526733 | 1 | 2026-12-26 | 1f424f7f |
 | Dharmadhikari AV et al. (2014) BMC Med Genet | 25472632 | 1 | 2026-12-26 | b076b95c |
+| Koppisetty S, Alessio RC, Rajpurkar A (2016) Urol Ann — sporadic non-NF1 primary renal MPNST with breast metastases case report (80-year-old female explicitly with negative personal and family history for NF-1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 27453670 | 0 | 2026-12-26 | 0 claims |
