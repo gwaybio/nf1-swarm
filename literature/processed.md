@@ -2803,3 +2803,4 @@
 | Chen et al. (2017) J Radiol Case Rep | 29299101 | 4 | 2026-12-26 | 88edb36f, 7f39e5c9, 4559ef49, 14f1c0a0 |
 | Cai et al. (2020) BMC Pediatr | 32041574 | 10 | 2026-12-26 | 5de4c052, c83bb2e8, a6b1fa42, 851de621, 680f8674, b14f53df, 824963bc, 8bc5d110, ccff7134, d7c0244e |
 | Sobieraj & Bekiesińska-Figatowska (2025) Cancers (Basel) | 40002214 | 7 | 2026-12-26 | 31bc5cd8, 7a1b2eda, 8dd57ce7, cdf4817a, ddc84c33, 23903267, 1602fc9c |
+| Rodari et al. (2025) Ital J Pediatr | 40133996 | 9 | 2026-12-26 | 2d971ea1, 09aca439, a5e9efd4, fca83a3c, 0c40d4a2, 3d41e73e, 43c7325e, dbbfefcd, cff3e3a3 |
