@@ -2771,3 +2771,4 @@
 | Grit JL, McGee LE, Tovar EA et al. (2024) — Oncogene | 38480916 | 18 | 2026-12-26 | pending_edea85e9, pending_fb5a7eaf, pending_98240a89, pending_f0a351e2, pending_03ba513a, pending_cea5234c, pending_1437c754, pending_df37970b, pending_1f336401, pending_3cb5592d, pending_e5f873ec, pending_080b5ef8, pending_7acd845c, pending_09533aad, pending_5ddc61c1, pending_6bdf87bd, pending_9b457d69, pending_5842aa3f |
 | Anastasaki et al. (2022) | 35188187 | 30 | 2026-12-26 | 5b48551e, 928799b2, e71c40d3, 37d26261, 1a87f75a, a755861e, e0fda280, bef4c922, 480c9b27, 1bf90733, 14490797, 96f5f68e, f7dafc21, cd474aa6, a62465c3, a0e73210, a0845cc1, 94fd930f, 031d50b1, de28c0f3, e8765af9, c97d5ff8, e3dfdca0, 1a73cf7c, 934d035f, 8e49f11a, 1c5ee3b6, 45a31aec, 41e2e9cf, a136e4ac |
 | Abualjubain et al. (2021) — Cureus | 35141069 | 2 | 2026-12-26 | 58187dbd, 544dedee |
+| Plaisier et al. (2016) Cell Syst | 27426982 | 3 | 2026-12-26 | 9330d6e9, f8b157d7, 1083abdb |
