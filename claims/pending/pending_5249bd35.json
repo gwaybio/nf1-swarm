@@ -8,21 +8,82 @@
   "source_date": "2023-01-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4914",
+      "name": "NTRK1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "name": "Malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7170",
+      "name": "TPM3",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4000",
+      "name": "LMNA",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:27101",
+      "name": "CACYBP",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NTRK1",
+    "subject_id": "NCBIGene:4914",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "5249bd35",
   "claim_text": "In a cohort of 21 NF1-related malignant peripheral nerve sheath tumors (MPNSTs), 3 out of 21 (14%) harbored an NTRK1 fusion gene, with fusion partners TPM3, LMNA, and CACYBP.",
   "claim_type": "genetic_association",
@@ -31,5 +92,5 @@
   "knowledge_level": "observation",
   "source_quote": "Three out of 21 (14%) cases of our cohort harbored a NTRK1 fusion gene. The partner genes were TPM3, LMNA and CACYBP (Fig. 2).",
   "assay": "RNA-seq and Archer fusion transcript analysis",
-  "notes": "Table 2 specifies fusion transcript assays and exon junctions: Case 1 TPM3::NTRK1 (exon 7 - exon 10, RNA-seq), Case 2 CACYBP::NTRK1 (exon 2 - exon 10, RNA-seq; authors note CACYBP::NTRK1 had not been previously reported), and Case 3 LMNA::NTRK1 (exon 2 - exon 11, Archer). Epub 2022-11-04; print issue 2023-01."
+  "notes": "Table 2 specifies fusion transcript assays and exon junctions: Case 1 TPM3::NTRK1 (exon 7 - exon 10, RNA-seq), Case 2 CACYBP::NTRK1 (exon 2 - exon 10, RNA-seq; authors note CACYBP::NTRK1 had not been previously reported), and Case 3 LMNA::NTRK1 (exon 2 - exon 11, Archer). Epub 2022-11-04; print issue 2023-01. | Grounded by Otto (2026-12-26): semantic_triple NCBIGene:4914 (NTRK1) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) MONDO:0017827 (malignant peripheral nerve sheath tumor); bel_notation=null. Additional related_nodes (HAS_OBJECT): HP:0100697 (Malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1), NCBIGene:7170 (TPM3), NCBIGene:4000 (LMNA), NCBIGene:27101 (CACYBP). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (composite multi-method assay: RNA-seq and Archer fusion transcript analysis); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-26): 0 existing edges for NCBIGene:4914 <-> MONDO:0017827 and NCBIGene:4914 <-> HP:0100697. Sources: SRI Name Resolver & SRI Node Normalizer (Babel 2026jul22, Biolink 4.4.3; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), NCBI Taxonomy, RTX-KG2c PloverDB (checked 2026-12-26 via scripts/batch_ground_lookup.py)."
 }

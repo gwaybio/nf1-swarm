@@ -8,7 +8,50 @@
   "source_date": "2023-01-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4914",
+      "name": "NTRK1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "name": "Malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "name": "plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "name": "Plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +62,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "602fc23c",
   "claim_text": "Among three NF1-related MPNSTs harboring NTRK1 rearrangements, two originated in a plexiform neurofibroma and harbored biallelic NF1 mutations, while the third patient showed clinical signs of NF1 without confirmed biallelic NF1 hits.",
   "claim_type": "genetic_association",
@@ -31,5 +80,5 @@
   "knowledge_level": "observation",
   "source_quote": "Nonetheless, two tumors originated in a plexiform neurofibroma and harbored biallelic NF1 mutations. The third case showed clinical signs of NF1, but failed to show two hits, possibly due to technical limitations (Tables 1, 2).",
   "assay": "whole-exome sequencing (WES) and copy-number variation (CNV) analysis",
-  "notes": "Table 1 and Table 2 detail the three cases: Case 1 (age 16, knee, MPNST ex plexiform neurofibroma) had focal deletion 17p and second somatic mutation NF1 c.7062_7063ins43 p.(Ser2355Valfs*7) (75%, WES); Case 2 (age 29, sciatic nerve, MPNST ex plexiform neurofibroma) had homozygous loss of NF1 (CNV); Case 3 (age 34, quadriceps muscle, MPNST without signs of preexisting neurofibroma) had loss of one NF1 allele with the other allele not interpretable (CNV)."
+  "notes": "Table 1 and Table 2 detail the three cases: Case 1 (age 16, knee, MPNST ex plexiform neurofibroma) had focal deletion 17p and second somatic mutation NF1 c.7062_7063ins43 p.(Ser2355Valfs*7) (75%, WES); Case 2 (age 29, sciatic nerve, MPNST ex plexiform neurofibroma) had homozygous loss of NF1 (CNV); Case 3 (age 34, quadriceps muscle, MPNST without signs of preexisting neurofibroma) had loss of one NF1 allele with the other allele not interpretable (CNV). | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7 — composite case-series breakdown of tumor origin from plexiform neurofibroma and biallelic vs unconfirmed NF1 inactivation across three NTRK1-rearranged MPNSTs has no single faithful Biolink predicate in edge_constraints.yaml). Related nodes (HAS_OBJECT): NCBIGene:4763 (NF1), NCBIGene:4914 (NTRK1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (composite multi-method assay: WES and CNV analysis); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-26): 0 existing edges for NCBIGene:4763 <-> MONDO:0017827, NCBIGene:4763 <-> MONDO:0003304, and NCBIGene:4914 <-> MONDO:0017827. Sources: SRI Name Resolver & SRI Node Normalizer (Babel 2026jul22, Biolink 4.4.3; edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), NCBI Taxonomy, RTX-KG2c PloverDB (checked 2026-12-26 via scripts/batch_ground_lookup.py)."
 }
