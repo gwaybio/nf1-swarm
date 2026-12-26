@@ -2577,3 +2577,4 @@
 | Shackleford et al. (2018) PNAS | 29351992 | 18 | 2026-12-26 | 53aecd78, 38256632, bf98255b, f8b12418, 355280c0, a0343dae, ed9ac826, da917357, 3e5a3a53, 22c53713, 7dfbc0a4, fa425384, 196bd8c0, 437936c0, 9813f39f, f4a1a62e, 20a807c4, 85e87475 |
 | Gangoso et al. (2021) Cell | 33857425 | 11 | 2026-12-26 | 59716ba3, ca02bb41, 7db1da18, b3806016, ae60ff29, 9dd73582, af6a2e9d, 67389eca, 20a2895e, 53226430, 1460b8fe |
 | Plank JR, Gozdas E, Bruno J et al. (2025) | 40316128 | 6 | 2026-12-26 | ea60506a, d4217c14, 68056a34, af4e4bc2, a56dc5e8, 1856b50f |
+| Kośmider et al. (2022) | 35767770 | 3 | 2026-12-26 | pending_783e150e, pending_41ea0d3b, pending_c9f65732 |
