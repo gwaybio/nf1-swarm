@@ -2864,3 +2864,4 @@
 | Madhuri V et al. (2016) Bone Rep | 28580399 | 7 | 2026-12-26 | 21a4a2d6, 468cc3f5, 55a14833, c27f371f, 105164c1, 7a0b3634, 7eb7db55 |
 | Ho CY, Kindler JM, Persohn S et al. (2020) Sci Rep | 33082502 | 5 | 2026-12-26 | 1ed50a8c, e8277365, 6d3c6f6c, b8637c4a, 1b989ee1 |
 | Pan R et al. (2022) Front Oncol | 36505786 | 2 | 2026-12-26 | e8a88e44, ec33d2a3 |
+| Rauen KA et al. (2019) Am J Med Genet A | 30908877 | 11 | 2026-12-26 | 33db8a05, 35f3f358, 46a08f50, 51b33624, 78965196, a4005c2d, ab0af32f, c05ca1aa, dcfd73a5, f4670b1a, fde5c043 |
