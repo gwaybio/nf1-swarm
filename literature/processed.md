@@ -2664,3 +2664,4 @@
 | Tao et al. (2025) | 41261655 | 2 | 2026-12-26 | f0a5f9c8, d0509530 |
 | Hongo H et al. (2026) — Pediatr Blood Cancer | 41454800 | 7 | 2026-12-26 | c4f073f9, ba8ca357, 3ca4e757, 4f34e02c, 57b55ef9, 22211b74, c5502e4c |
 | Matthies et al. (2024) | 38603731 | 5 | 2026-12-26 | 5f271bb0, 26c78bf0, 6944265b, 0783c9ba, 52e0e6ce |
+| Bang K, Shenoi R, Waghchoure AV (2024) | 39211690 | 5 | 2026-12-26 | 91dbb979, 66b3caaf, 9e796d67, c20a7c9c, e81c9367 |
