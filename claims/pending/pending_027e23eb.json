@@ -12,16 +12,43 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009733",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "027e23eb",
   "claim_text": "In the single-institution WUSM retrospective cohort of 37 individuals with NF1 (14 with MRI-confirmed glioma, 23 without glioma), neither NF1 germline mutation location nor mutation type was significantly associated with glioma, whereas a priori power analysis indicated n = 307 participants are required to evaluate their predictive value.",
   "claim_type": "genetic_association",
@@ -30,5 +57,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "While no statistical significance was observed between the location and type of the NF1 mutation and glioma in the WUSM cohort, power calculations revealed that a sample size of 307 participants would be required to determine the predictive value of the position or type of the NF1 gene mutation.",
   "assay": "retrospective clinical cohort analysis; brain MRI; NF1 germline mutation analysis; a priori power analysis (G*power 3.0.10)",
-  "notes": "WUSM cohort (Methods, 'Study population'): 37 participants with clinical NF1 diagnosis, known NF1 mutation (UAB Medical Genomics Laboratory), and brain MRI (14 with glioma: optic, cerebellar, brainstem, temporal lobe; 23 without glioma, negative scan after age 10 years). Results: G*power 3.0.10 power analysis for effect size 0.16, 80% power, chi-square test, alpha = 0.05; supplementary table e-1 inaccessible."
+  "notes": "WUSM cohort (Methods, 'Study population'): 37 participants with clinical NF1 diagnosis, known NF1 mutation (UAB Medical Genomics Laboratory), and brain MRI (14 with glioma: optic, cerebellar, brainstem, temporal lobe; 23 without glioma, negative scan after age 10 years). Results: G*power 3.0.10 power analysis for effect size 0.16, 80% power, chi-square test, alpha = 0.05; supplementary table e-1 inaccessible. | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null per DESIGN.md A7 — null statistical association for NF1 mutation position/type in an underpowered cohort plus a priori sample-size power calculation; no Biolink predicate in edge_constraints.yaml v2.2 fits cleanly). Entities: NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0021042 (glioma), HP:0009733 (Glioma; SRI Node Normalizer normalizes to MONDO:0021042, kept as Phenotype for genetic_association coverage). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (composite retrospective cohort, MRI, mutation analysis, and power analysis workflow). RTX-KG2 check (2026-12-25 via batch_ground_lookup.py): 0 matches for NCBIGene:4763|MONDO:0021042, NCBIGene:4763|MONDO:0018975, MONDO:0018975|MONDO:0021042, and MONDO:0018975|HP:0009733. Sources: SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py + nf1_core_cache, 2026-12-25); edge_constraints.yaml v2.2; claim_contract.yaml v3.0."
 }

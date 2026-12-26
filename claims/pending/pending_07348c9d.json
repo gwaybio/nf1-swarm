@@ -12,16 +12,43 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009733",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "07348c9d",
   "claim_text": "As stand-alone clinical predictors in individuals with NF1, germline NF1 mutation position and type lack sufficient specificity (0.49 for all 5'-end, 0.71 for 5'-end nonsense, and 0.54 for 5'-end truncating mutations) and sensitivity (0.67, 0.62, and 0.67, respectively) for accurate glioma risk assessment, and identical NF1 mutations occur in individuals both with and without glioma.",
   "claim_type": "clinical_outcome",
@@ -30,5 +57,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Unfortunately, as stand-alone factors, the position and type of the NF1 gene mutation lack sufficient specificity (0.49, 0.71, and 0.54) or sensitivity (0.67, 0.62, and 0.67 for all 5′-end, 5′-end nonsense, and 5′-end truncation mutations, respectively) to enable accurate risk assessment. This point is underscored by the finding that the same mutation can be found in participants with and without glioma (table e-7).",
   "assay": "sensitivity and specificity analysis of pooled clinical cohort data; brain MRI; NF1 germline mutation analysis",
-  "notes": "Diagnostic performance evaluated in the pooled multi-cohort NF1 dataset (n = 310; Figures 1A, 2A, 2C). Specific shared NF1 mutations observed in both glioma and non-glioma participants are listed in inaccessible supplementary table e-7."
+  "notes": "Diagnostic performance evaluated in the pooled multi-cohort NF1 dataset (n = 310; Figures 1A, 2A, 2C). Specific shared NF1 mutations observed in both glioma and non-glioma participants are listed in inaccessible supplementary table e-7. | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null per DESIGN.md A7 — measured clinical risk-prediction diagnostic accuracy metrics [specificity 0.49/0.71/0.54, sensitivity 0.67/0.62/0.67] and shared-mutation overlap; no Biolink predicate in edge_constraints.yaml v2.2 encodes diagnostic performance). Entities: NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0021042 (glioma), HP:0009733 (Glioma; SRI Node Normalizer normalizes to MONDO:0021042). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (composite sensitivity/specificity, MRI, and mutation analysis workflow). RTX-KG2 check (2026-12-25 via batch_ground_lookup.py): 0 matches for NCBIGene:4763|MONDO:0021042, NCBIGene:4763|MONDO:0018975, MONDO:0018975|MONDO:0021042, and MONDO:0018975|HP:0009733. Sources: SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py + nf1_core_cache, 2026-12-25); edge_constraints.yaml v2.2; claim_contract.yaml v3.0."
 }

@@ -12,16 +12,43 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009733",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "2f9887d1",
   "claim_text": "Among individuals with NF1 stratified by germline mutation type across the pooled cohorts, 5'-end NF1 nonsense mutations (exons 1-26) were significantly associated with glioma in unadjusted analysis (OR = 3.93, 95% CI 1.52-10.18, p = 0.005) and in inverse-variance weighted sensitivity meta-analysis of controlled cohorts (n = 73; weighted OR = 3.46, 95% CI 1.19-10.10, p = 0.023).",
   "claim_type": "genetic_association",
@@ -30,5 +57,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "When mutations were stratified by type, the unadjusted OR for glioma was 3.93 (95% CI: 1.52–10.18; p = 0.005; figure 2A), and following meta-analysis, the weighted OR was 3.46 (95% CI: 1.19–10.10; p = 0.023; figure 2B and table e-4B) for participants with 5′-end nonsense mutations.",
   "assay": "stratified pooled multi-cohort odds ratio analysis and inverse-variance weighted meta-analysis; brain MRI; NF1 germline mutation analysis",
-  "notes": "Stratified subgroup analysis of pooled NF1 cohorts (WUSM + 4 prior cohorts; 5'-end defined as exons 1-26 in Figure 2A-B legend). Sensitivity meta-analysis included n = 73 patients across cohorts with control groups (Figure 2B legend; supplementary table e-4B inaccessible). Results: excluding the 3 WUSM patients with non-optic glioma left significance unchanged (table e-5 inaccessible)."
+  "notes": "Stratified subgroup analysis of pooled NF1 cohorts (WUSM + 4 prior cohorts; 5'-end defined as exons 1-26 in Figure 2A-B legend). Sensitivity meta-analysis included n = 73 patients across cohorts with control groups (Figure 2B legend; supplementary table e-4B inaccessible). Results: excluding the 3 WUSM patients with non-optic glioma left significance unchanged (table e-5 inaccessible). | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null per DESIGN.md A7 — within-NF1 positional and variant-class subgroup association [5'-end exons 1-26 NF1 nonsense mutations vs 3'-end]; no exon-region/nonsense-class CURIE exists and gene-level encoding would lose positional and mutation-type specificity). Entities: NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0021042 (glioma), HP:0009733 (Glioma; SRI Node Normalizer normalizes to MONDO:0021042, kept as Phenotype for genetic_association coverage). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (composite stratified meta-analysis, MRI, and mutation analysis workflow). RTX-KG2 check (2026-12-25 via batch_ground_lookup.py): 0 matches for NCBIGene:4763|MONDO:0021042, NCBIGene:4763|MONDO:0018975, MONDO:0018975|MONDO:0021042, and MONDO:0018975|HP:0009733. Sources: SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py + nf1_core_cache, 2026-12-25); edge_constraints.yaml v2.2; claim_contract.yaml v3.0."
 }
