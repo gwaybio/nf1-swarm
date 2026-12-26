@@ -2739,3 +2739,4 @@
 | Köllő et al. (2026) CPT Pharmacometrics Syst Pharmacol | 41321074 | 6 | 2026-12-26 | e3563b95, dabf8036, 0c547ca0, 6f5aee6e, a266d361, 23ef80ac |
 | Georgescu MM, Li Y, Islam MZ et al. (2019) — Oncotarget | 31258848 | 5 | 2026-12-26 | 47422bdd, 57dc65d6, 1485ee13, 9fa71746, 7c6a6b66 |
 | Neftel C, Laffy J, Filbin MG et al. (2019) — Cell | 31327527 | 1 | 2026-12-26 | 41dbe5f2 |
+| Liu L, Mao C (2025) | 41029115 | 2 | 2026-12-26 | pending_ad7dc3f3, pending_dfb29b49 |
