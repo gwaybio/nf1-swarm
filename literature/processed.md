@@ -2762,3 +2762,4 @@
 | Farrer et al. (2013) J Biol Chem | 23457304 | 12 | 2026-12-26 | d2d9736f, fd6c77fc, b49b9203, ff6831a6, e8edd5ff, c058708a, 56926fee, 9dc14d6e, 4582fbfd, d6635420, 24cf20f6, bbcfed63 |
 | van Gelder et al. (2024) | 38774799 | 2 | 2026-12-26 | 36ed72ff, 2f05d04d |
 | Oppel et al. (2019) PLoS Genet | 30970016 | 10 | 2026-12-26 | 466e1c3d, fe185013, 08484db5, 0055ea2e, 828554d3, 299e0e21, 37b816a8, 6328466e, cec73865, 676c4acb |
+| Pandey A, Kamalesh R, Patel A et al. (2025) | 41185817 | 3 | 2026-12-26 | pending_0243cf01, pending_7676362f, pending_772add5f |
