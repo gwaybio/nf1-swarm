@@ -3228,3 +3228,4 @@
 | Bhat KPL et al. (2013) Cancer Cell | 23993863 | 7 | 2026-12-26 | dc7d9c27, 19dd2ec9, cacf121d, 1bd8b601, b06b36a5, ecaf5d25, 1a7a0ada |
 | Yoo et al. (2009) — Ann Dermatol | 20548855 | 5 | 2026-12-26 | pending_106f4f81, pending_5dcff1cc, pending_267dc210, pending_82fe2fb5, pending_dc3e57af |
 | Ugwu et al. (2017) | 29089742 | 3 | 2026-12-26 | d236f619, efeb7f3b, 57983a20 |
+| Summers MA et al. (2015) J Musculoskelet Neuronal Interact [Review] | 26032208 | 23 | 2026-12-26 | 0685f316, 612f67af, bb9ce3ca, 3737cb21, 76c670e4, 72ea4787, f37220cd, aa369c4e, d4a1d282, 750839f9, 34b1e3e4, 3c393cc4, 4644d3da, 269dc1c2, 86f106f5, 49fe03eb, 2dda001c, f232b921, 56aca08c, 71275651, 5b12301b, a95969d9, 6b1b008e |
