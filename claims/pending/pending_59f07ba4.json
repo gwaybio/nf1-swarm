@@ -9,13 +9,34 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -28,8 +49,15 @@
   "assay": "whole-exome sequencing, Sanger sequencing, and histological MPNST diagnosis",
   "variant": {
     "text": "c.2540T>G, p.Leu847Arg",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31229155T>G",
+    "mane_c_hgvs": "NM_001042492.3:c.2540T>G",
+    "mane_p_hgvs": "NP_001035957.1:p.(Leu847Arg)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "source_quote": "NF_127 was affected by a rare condition of intracranial MPNST linked to c.2540T>G, p.Leu847Arg missense mutation in the cysteine and serine-rich domain (CSRD).",
-  "notes": "Monocentric retrospective cohort of 85 adult NF1 patients (47 females, 38 males; 20 familial from 9 families, 65 sporadic) with >=5 years follow-up at 'Luigi Vanvitelli' University Hospital; NF1 variants annotated to RefSeq NM_000267.3 via WES, Sanger sequencing, Varseq CNV/RT-PCR, and MLPA (Materials and Methods 2.1-2.2). Patient NF_127 in G3 clinical group (Discussion)."
+  "notes": "Monocentric retrospective cohort of 85 adult NF1 patients (47 females, 38 males; 20 familial from 9 families, 65 sporadic) with >=5 years follow-up at 'Luigi Vanvitelli' University Hospital; NF1 variants annotated to RefSeq NM_000267.3 via WES, Sanger sequencing, Varseq CNV/RT-PCR, and MLPA (Materials and Methods 2.1-2.2). Patient NF_127 in G3 clinical group (Discussion). | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null — single-patient variant-specific observation for NF1 c.2540T>G / p.Leu847Arg in intracranial MPNST). Entities: NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor); organism_id=NCBITaxon:9606. Variant normalized from NM_000267.3:c.2540T>G. Sources: SRI Name Resolver + Node Normalizer (2026-12-25); RTX-KG2 checked 2026-12-25 (0 matching edges for tested pairs); NCBI Taxonomy; VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-25).",
+  "organism_id": "NCBITaxon:9606"
 }
