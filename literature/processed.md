@@ -3186,3 +3186,4 @@
 | Post et al. (2019) | 30858928 | 12 | 2026-12-26 | 935ca352, f2edfe6d, ddbcc276, 521e77c5, 72072374, 260f075e, 42914c6e, eaf511e4, fac0a87f, 4c526297, 64878e37, b03e609b |
 | Evans et al. (2005) — J Med Genet — Multiple meningiomas: differential involvement of the NF2 gene in children and adults | 15635074 | 3 | 2026-12-26 | dad2ae8c, 35ea8907, 8078dfd9 |
 | Yamamoto et al. (2015) | 26442164 | 4 | 2026-12-26 | a89600b6, a3061c68, fd916fad, 12c55958 |
+| Kim SJ, Seo JH, Lee SW et al. (2003) — Korean J Intern Med | 14619393 | 3 | 2026-12-26 | 9fa61d0f, b06d16d3, bb49496f |
