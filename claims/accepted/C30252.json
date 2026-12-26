@@ -1,17 +1,17 @@
 {
-  "claim_id": null,
-  "pending_id": "3c399afa",
+  "claim_id": "C30252",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "shRNA-mediated knockdown of NF1 confers resistance to 100 nM tipifarnib in human HRAS-mutant anaplastic thyroid cancer C643 cells in 6-day in vitro proliferation assays compared to control shRNA (p<0.05, t-test, performed in triplicate).",
+  "claim_text": "shRNA-mediated knockdown of NF1 confers resistance to tipifarnib and increases ERK phosphorylation (pERK) in human HRAS-mutant C643 thyroid cancer xenografts in nude mice compared to tipifarnib-treated control shRNA xenografts (tumor volume at 16 days: p<0.001, Mann-Whitney test, n=3 per group; pERK: p<0.001, t-test).",
   "claim_type": "drug_response",
   "evidence_strength": 3,
-  "evidence_type": "ECO:0000178",
+  "evidence_type": "ECO:0000179",
   "source_pmid": "PMID:29760048",
   "source_doi": "DOI:10.1158/0008-5472.CAN-17-1925",
   "source_title": "Tipifarnib Inhibits HRAS-Driven Dedifferentiated Thyroid Cancers",
   "source_year": 2018,
   "source_date": "2018-08-15",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Gene",
@@ -30,7 +30,12 @@
     },
     {
       "label": "Disease",
-      "identifier": "MONDO:0006468",
+      "identifier": "MONDO:0002108",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -39,7 +44,7 @@
       "edge_type": "HAS_OBJECT"
     }
   ],
-  "notes": "Fig. 5B: Six-day proliferation assays of C643 cells expressing NF1 or control shRNAs in the presence of 100 nM tipifarnib, performed in triplicate (*p<0.05, t-test). Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (NCBIGene:4763 NF1, NCBIGene:3265 HRAS, CHEBI:141969 tipifarnib, MONDO:0006468 thyroid gland undifferentiated (anaplastic) carcinoma), Cellosaurus API (CVCL_5969 C643), and EBI OLS4 (UBERON:0002046 thyroid gland, OBI:0000891 cell proliferation assay; NCBITaxon:9606 human). RTX-KG2 check (2026-12-26): 0 edges for NCBIGene:4763|CHEBI:141969, CHEBI:141969|MONDO:0006468, NCBIGene:4763|MONDO:0006468. Claim-only (semantic_triple: null, DESIGN.md A7): gene knockdown conferring drug resistance has no matching Biolink predicate in edge_constraints.yaml.",
+  "notes": "Fig. 5C-E: Human C643 xenografts in nude mice; shNf1 #1 + tipifarnib vs shCTRL + tipifarnib ***p<0.001 (n=3 per group) at 16 days (Mann-Whitney test); pERK quantification from Western blot in Fig. 5D-E (***p<0.001, t-test). Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (NCBIGene:4763 NF1, NCBIGene:3265 HRAS, CHEBI:141969 tipifarnib, MONDO:0002108 thyroid cancer, GO:0070371 ERK1 and ERK2 cascade), Cellosaurus API (CVCL_5969 C643), and EBI OLS4 (UBERON:0002046 thyroid gland; NCBITaxon:10090 mouse host); composite assay_id left null. RTX-KG2 check (2026-12-26): 0 edges for NCBIGene:4763|CHEBI:141969, CHEBI:141969|MONDO:0002108, NCBIGene:4763|MONDO:0002108, NCBIGene:4763|GO:0070371. Claim-only (semantic_triple: null, DESIGN.md A7): gene knockdown conferring in vivo drug resistance and increasing pERK in xenografts has no matching Biolink predicate in edge_constraints.yaml.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -57,12 +62,17 @@
       "event": "grounded",
       "date": "2026-12-26",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-26",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "organism": "human",
-  "organism_id": "NCBITaxon:9606",
+  "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "C643",
   "cell_line_id": "CVCL_5969",
   "cell_type": null,
@@ -72,7 +82,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": "NF1 shRNA (pLKO vector)",
-  "assay": "6-day cell proliferation assay",
-  "assay_id": "OBI:0000891",
+  "assay": "xenograft tumor growth and immunoblot",
+  "assay_id": null,
   "variant": null
 }
