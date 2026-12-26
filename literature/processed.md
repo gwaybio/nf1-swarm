@@ -2668,3 +2668,4 @@
 | Hernáiz Driever et al. (2026) J Clin Oncol | 41592259 | 14 | 2026-12-26 | 72c2e9ed, cdb19a38, 9d35a553, a4f4858b, d4b10766, c4d55e41, d7a53c9a, efac2877, 2e1d3368, a21d7185, 527bf03d, a9ba320d, 889b8844, a40b0c1b |
 | Nakamura et al. (2024) — Sci Rep | 39367156 | 13 | 2026-12-26 | e55072ac, 8e9f9dc8, 86b38188, 21ad47ca, 91504463, bf9a2dc8, 22729faf, 758b9105, d517c6f7, e2e7bb3c, 483aa2aa, 3b7c354b, 40275b30 |
 | Sivadasan A et al. (2026) — Orphanet J Rare Dis | 41588513 | 11 | 2026-12-26 | 19768660, 3dea4545, 084fb7c3, 2aa75e18, 1c4945fe, 49172365, 938782f3, 6c2da5ca, feb824af, 5ab6e89b, 4842d95a |
+| Kim S, Do H, Heo SH et al. (2025) — MedComm (2020) | 41256734 | 16 | 2026-12-26 | 8449df66, 5cade712, 08e9b1ec, 7907c597, 98d92f97, cf7039a5, 2c6be9b2, 51926f89, e905ba11, d1334a32, b68af4ef, d5f99b7c, 0f6fd7f1, 21a3602a, 27dc2348, e009b1fc |
