@@ -10,7 +10,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q7Z699",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "bc51e42e",
@@ -29,8 +50,10 @@
   "knowledge_level": "observation",
   "source_quote": "We found that WT-GRD overexpression in HEK293 cells enhanced the SPRED1-mediated suppression of ERK activity, whereas ΔN-GRD did not (Fig. 1D).",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "HEK293",
+  "cell_line_id": "CVCL_0045",
   "construct": "hSPRED1 (10 ng/well) with WT-GRD or ΔN-GRD expression vectors",
   "assay": "Elk-1 luciferase reporter assay (50 ng/ml EGF for 6 h)",
-  "notes": "Results p. 3126, Fig. 1D: moderate hSPRED1 alone reduced EGF-induced Elk-1 luciferase activity to ~50%; WT-GRD significantly enhanced suppression (p < 0.01) whereas ΔN-GRD showed no significant effect."
+  "notes": "Results p. 3126, Fig. 1D: moderate hSPRED1 alone reduced EGF-induced Elk-1 luciferase activity to ~50%; WT-GRD significantly enhanced suppression (p < 0.01) whereas ΔN-GRD showed no significant effect. Grounded 2026-12-25 via SRI Name Resolver / Node Normalizer (batch_ground_lookup.py), Cellosaurus API (CVCL_0045), and NCBI Taxonomy: Neurofibromin=UniProtKB:P21359, SPRED1=UniProtKB:Q7Z699, ERK1 and ERK2 cascade=GO:0070371, organism=NCBITaxon:9606, cell_line=CVCL_0045. Claim-only (semantic_triple=null): comparative WT-GRD vs ΔN-GRD enhancement of SPRED1-mediated ERK suppression does not map cleanly to a binary edge in edge_constraints.yaml v2.2. RTX-KG2 edge check (UniProtKB:P21359|GO:0070371): 0 matches."
 }

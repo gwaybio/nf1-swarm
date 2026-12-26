@@ -8,9 +8,36 @@
   "source_date": "2016-02-12",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SPRED1",
+    "subject_id": "NCBIGene:161742",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Legius syndrome",
+    "object_id": "MONDO:0012669"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0012669",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "5f9173da",
@@ -29,10 +61,11 @@
   "knowledge_level": "observation",
   "source_quote": "However, some SPRED1 mutations (R24Q, L80R, and T102M), especially R24Q, have only a modest effect on the GRD interaction, but they clearly are associated with a Legius syndrome phenotype with café-au-lait macules in three generations.",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "assay": "clinical pedigree analysis and yeast two-hybrid / IP-Western blotting",
   "variant": {
     "text": "p.Arg24Gln",
     "reference_sequence": "NP_689807.1"
   },
-  "notes": "Discussion p. 3132 and Fig. 5 (three-generation family pedigree and clinical table for R24Q; protein reference sequence NP_689807.1 / cDNA NM_152594.2 per Experimental Procedures p. 3125). Strength 2 for single-family pedigree observation."
+  "notes": "Discussion p. 3132 and Fig. 5 (three-generation family pedigree and clinical table for R24Q; protein reference sequence NP_689807.1 / cDNA NM_152594.2 per Experimental Procedures p. 3125). Strength 2 for single-family pedigree observation. Grounded 2026-12-25 via SRI Name Resolver / Node Normalizer (batch_ground_lookup.py) and NCBI Taxonomy: SPRED1=NCBIGene:161742, Legius syndrome=MONDO:0012669, Cafe-au-lait spot=HP:0000957, Neurofibromin=UniProtKB:P21359, organism=NCBITaxon:9606. variant_normalizer.py: cannot normalize NP_689807.1:p.Arg24Gln (protein-level HGVS maps to >1 genomic change; SPRED1 variant). RTX-KG2 edge check (NCBIGene:161742|MONDO:0012669, NCBIGene:161742|HP:0000957): 0 matches."
 }
