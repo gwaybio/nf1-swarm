@@ -3136,3 +3136,4 @@
 | Wang Y, He B, Yang J et al. (2020) | 32243391 | 3 | 2026-12-26 | 155cbe8e, 32ba5a7e, 8f70f8fa |
 | Alves Júnior SF, Irion KL, de Melo ASA et al. (2021) Radiol Bras | 34866697 | 9 | 2026-12-26 | 147d81f4, efcd97e2, 067ef44a, e2f15fd2, d821e452, 0f31f137, b104bb88, a46a18aa, a5738e24 |
 | Kampitsi CE et al. (2023) JAMA Netw Open | 37490289 | 3 | 2026-12-26 | 1b8d21f4, 27e4a052, f421413e |
+| Rakotonjanahary et al. (2019) | 30849081 | 6 | 2026-12-26 | pending_595e46b4, pending_847c7614, pending_f8594f22, pending_1d719cbb, pending_01b555e7, pending_9ebe3d4b |
