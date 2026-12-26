@@ -3169,3 +3169,4 @@
 | Schmitz U, Mueller W, Weber M et al. (2001) — Br J Cancer (out of scope: INI1/NF2 meningiomas, no NF1) | 11161377 | 0 | 2026-12-26 | 0 claims |
 | Doulias et al. (2013) BMJ Case Rep | 23744851 | 5 | 2026-12-26 | ce0da9b7, f50215df, b5e0aa9d, e8d8405a, 906f213b |
 | Jongmans MC, van der Burgt I, Hoogerbrugge PM et al. (2011) Eur J Hum Genet — retrospective cohort study of cancer risk in 297 Dutch Noonan syndrome patients carrying germline PTPN11 mutations (no NF1 patients, gene testing, or primary NF1 biology; NF1 mentioned only once in discussion citing Sharif et al. 2007 PMID:17369502; out of scope, 0 NF1 claims) | 21407260 | 0 | 2026-12-26 | 0 claims |
+| Saville et al. (1955) Br Med J | 14363873 | 5 | 2026-12-26 | 40f14175, a0c627ef, f2f0a4c9, 6a543b15, d9f3e6cc |
