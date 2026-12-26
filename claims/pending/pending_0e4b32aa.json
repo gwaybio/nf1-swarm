@@ -8,7 +8,18 @@
   "source_date": "2018-01-13",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -33,7 +49,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "0e4b32aa",
   "claim_text": "In pediatric patients with advanced MPNST assessable for neo-adjuvant chemotherapy response (n=21), high initial tumor immunohistochemical expression of p53 was associated with poor response to neo-adjuvant chemotherapy (9/11 high-p53 patients responded poorly vs 2/10 low-p53 patients).",
@@ -43,5 +59,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "In our study, 8 of 10 patients with low tumor p53 expression responded well to naCHT, while 9 of 11 children with high p53 immunoreactivity responded poor.",
   "assay": "immunohistochemistry on tissue microarrays of FFPE primary chemo-naive MPNST",
-  "notes": "Discussion and Results (Table 3): p53(+) n=11 (2 good, 9 poor) vs p53(-) n=10 (8 good, 2 poor), Fisher's exact p=0.00892 in Table 3. Note for Archie/Rey: Results text reports p=0.012 for p53 and p=0.009 for survivin (swapped relative to Table 3), and reports 40% p53(+) among good responders vs 20% (2/10) in Table 3."
+  "notes": "Discussion and Results (Table 3): p53(+) n=11 (2 good, 9 poor) vs p53(-) n=10 (8 good, 2 poor), Fisher's exact p=0.00892 in Table 3. Note for Archie/Rey: Results text reports p=0.012 for p53 and p=0.009 for survivin (swapped relative to Table 3), and reports 40% p53(+) among good responders vs 20% (2/10) in Table 3. Grounding (Otto, 2026-12-26; SRI Node Normalizer + EBI OLS4): UniProtKB:P04637 (cellular tumor antigen p53/TP53 protein; normalizes to NCBIGene:7157), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBITaxon:9606 (Homo sapiens), OBI:0001986 (immunohistochemistry); tissue_id left null (tumor identity in MONDO). RTX-KG2 check: 0 edges for NCBIGene:7157|MONDO:0017827. semantic_triple left null (claim-only, DESIGN.md A7: measured clinical outcome — biomarker IHC expression vs naCHT response)."
 }
