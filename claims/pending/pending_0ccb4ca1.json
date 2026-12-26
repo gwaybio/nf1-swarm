@@ -12,12 +12,43 @@
   "source_year": 1986,
   "source_date": "1986-12-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (n=1, 33-year-old female with NF1 and bilateral moyamoya vasculopathy; Portuguese full text). English translation of quote: one month earlier she began to present right-sided simple partial motor seizures, controlled with diphenylhydantoin (phenytoin).",
+  "related_nodes": [
+    {
+      "identifier": "CHEBI:8107",
+      "name": "Phenytoin",
+      "label": "Drug",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "HP:0020217",
+      "name": "Focal aware motor seizure",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0011834",
+      "name": "Moyamoya phenomenon",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (n=1, 33-year-old female with NF1 and bilateral moyamoya vasculopathy; Portuguese full text). English translation of quote: one month earlier she began to present right-sided simple partial motor seizures, controlled with diphenylhydantoin (phenytoin). [Otto 2026-12-26] Grounded via SRI Name Resolver & SRI Node Normalizer (accessed 2026-12-26; edge_constraints.yaml v2.2): CHEBI:8107 (Phenytoin) TREATS HP:0020217 (Focal aware motor seizure; modern ILAE/HPO term for simple partial motor seizure); context MONDO:0018975 (neurofibromatosis type 1), HP:0011834 (Moyamoya phenomenon), organism_id=NCBITaxon:9606 (Homo sapiens); assay_id unset (no exact OBI term for clinical observation); ECO:0000180 verified. RTX-KG2c (PloverDB kg2cploverdb.transltr.io/query, checked 2026-12-26): 0 direct edges for CHEBI:8107 -> HP:0020217, HP:0002349, MONDO:0006891, or MONDO:0005027.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Phenytoin",
+    "subject_id": "CHEBI:8107",
+    "predicate": "TREATS",
+    "object": "Focal aware motor seizure",
+    "object_id": "HP:0020217"
+  },
   "source_quote": "Um mês antes começou a apresentar crises parciais simples motoras à direita, controladas com difenil-hidantoína.",
   "bel_notation": null,
   "curation_history": [
@@ -25,10 +56,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "clinical observation"
 }
