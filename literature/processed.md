@@ -2741,3 +2741,4 @@
 | Neftel C, Laffy J, Filbin MG et al. (2019) — Cell | 31327527 | 1 | 2026-12-26 | 41dbe5f2 |
 | Liu L, Mao C (2025) | 41029115 | 2 | 2026-12-26 | pending_ad7dc3f3, pending_dfb29b49 |
 | Mitchell et al. (2025) | 40063513 | 19 | 2026-12-26 | cd771456, db091d8c, f9bd2c57, 760082f3, 1d5f5fce, 7faedb0d, 8315e96b, efcddf9d, 91e4c454, cfdfce1b, e4bb25d6, e6d3f166, 93033dab, 586a01d5, 9d4784f7, 098d5eea, 4f5a6720, ecdfa8e7, 4aaff40c |
+| Gu WJ, Chang PY, Wang LJ et al. (2020) J Int Med Res — sporadic non-NF1 nasopharyngeal/oropharyngeal MPNST case report (3-year-old boy explicitly without NF1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 31937162 | 0 | 2026-12-26 | 0 claims |
