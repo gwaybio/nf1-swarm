@@ -2597,3 +2597,4 @@
 | Loponen et al. (2024) | 38131619 | 11 | 2026-12-26 | 093e0736, 7f4ec3e6, 36433577, 4fe657b8, 2dced2a1, fc3cd517, 4001d46b, d0e535f4, 4c20047d, 954459f4, b056be2b |
 | Vishnoi et al. (2024) Indian J Otolaryngol Head Neck Surg | 39559002 | 1 | 2026-12-26 | pending_d0fc6c78 |
 | Tachibana et al. (2023) — IJU Case Rep | 37667758 | 3 | 2026-12-26 | pending_8f548ee8, pending_bbc6e085, pending_32fe96f0 |
+| Droubi et al. (2023) Cureus | 37323322 | 3 | 2026-12-26 | e3fd2903, 52ada724, af2c43c7 |
