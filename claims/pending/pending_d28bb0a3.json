@@ -14,8 +14,25 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "About 30.5% of NF1 patients had documented hypertension (n = 40).",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000822",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Hypertension",
+    "object_id": "HP:0000822"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "assay": "retrospective electronic medical record case-control chart review",
   "assay_id": null,
   "variant": null,
-  "notes": "Retrospective EMR review of adult NF1 cohort (130 clinically definite cases; Results section \"Other Disease Features\")."
+  "notes": "Retrospective EMR review of adult NF1 cohort (130 clinically definite cases; Results section \"Other Disease Features\"). [Otto 2026-12-25] Grounded via SRI Name Resolver + Node Normalizer (MONDO, HPO, NCBITaxon) and nf1_core_cache: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000822 (Hypertension; biolink:has_phenotype; SRI Node Normalizer clique canonical ID MONDO:0005044 hypertensive disorder), NCBITaxon:9606 (Homo sapiens). RTX-KG2 check: 0 edges for MONDO:0018975|HP:0000822 and MONDO:0018975|MONDO:0005044."
 }

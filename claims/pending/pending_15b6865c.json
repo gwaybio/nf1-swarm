@@ -14,8 +14,30 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Behavioral health diagnoses of any kind were present in 60.3% (n = 79) compared with 36.6% of controls (n = 45) [P < .001, OR 2.61 (1.52–4.50)].",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005084",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Atypical behavior",
+    "object_id": "HP:0000708"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,12 +47,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +70,5 @@
   "assay": "retrospective electronic medical record case-control chart review",
   "assay_id": null,
   "variant": null,
-  "notes": "Retrospective EMR case-control study (122 matched pairs; 130 total confirmed adult NF1 cases). Note minor count discrepancy between Results text (60.3%, n = 79 vs 36.6%, n = 45) and Table 2 (Behavioral Health Problem: 73 [60.0%] cases vs 44 [36.1%] controls, P = .001, OR 2.61 [1.52-4.50]). Specific diagnoses among cases included depression (n = 36), anxiety (n = 35), ADHD (n = 11), intellectual impairment (n = 11), insomnia (n = 7), and opioid dependence (n = 6)."
+  "notes": "Retrospective EMR case-control study (122 matched pairs; 130 total confirmed adult NF1 cases). Note minor count discrepancy between Results text (60.3%, n = 79 vs 36.6%, n = 45) and Table 2 (Behavioral Health Problem: 73 [60.0%] cases vs 44 [36.1%] controls, P = .001, OR 2.61 [1.52-4.50]). Specific diagnoses among cases included depression (n = 36), anxiety (n = 35), ADHD (n = 11), intellectual impairment (n = 11), insomnia (n = 7), and opioid dependence (n = 6). [Otto 2026-12-25] Grounded via SRI Name Resolver + Node Normalizer (MONDO, HPO, NCBITaxon) and nf1_core_cache: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000708 (Atypical behavior; biolink:has_phenotype), plus MONDO:0005084 (mental disorder) in related_nodes; NCBITaxon:9606 (Homo sapiens). RTX-KG2 check: 0 edges for MONDO:0018975|HP:0000708 and MONDO:0018975|MONDO:0005084."
 }
