@@ -3191,3 +3191,4 @@
 | Wang S et al. (2016) Sci Rep | 27827403 | 10 | 2026-12-26 | pending_475f61d9, pending_aa808171, pending_b557b831, pending_6234bbef, pending_31058a3c, pending_8b26e354, pending_5dba03fb, pending_f7c62585, pending_1f98a259, pending_f3f69eef |
 | Yu H, Li Z, Tan Q et al. (2023) — BMJ Paediatr Open | 36863762 | 3 | 2026-12-26 | pending_6ebe2896, pending_60cd0ef0, pending_56194680 |
 | Li K, Won CH, Moon SE (2005) Acta Derm Venereol | 16396811 | 4 | 2026-12-26 | f4e7e195, 3ed1538e, 3059c22e, 42e0a1ed |
+| Niddam et al. (2017) — Plast Reconstr Surg Glob Open | 28831354 | 4 | 2026-12-26 | 02e02f48, a658437a, 32c78a17, 5bd4c26e |
