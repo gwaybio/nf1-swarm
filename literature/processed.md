@@ -3235,3 +3235,4 @@
 | Omura T, Ikawa K, Kudo E et al. (2023) — Surg Case Rep | 37079137 | 4 | 2026-12-26 | 65f06c46, 6224ef76, deb11146, 5f9bd8c9 |
 | Lubeck et al. (2015) J Immunol | 26002977 | 9 | 2026-12-26 | ba2e7d32, c83f7a53, 9ba90e97, f21fe6f5, 6170d72c, 5e98cc63, 48199df2, c3e7c262, 237c3be0 |
 | Swaminathan SS, Field MG, Sant D et al. (2017) JAMA Ophthalmol | 29121185 | 1 | 2026-12-26 | pending_669374b2 |
+| Khalil et al. (2015) J Med Case Rep | 25889501 | 5 | 2026-12-26 | 64de38f3, bd5de53d, a9d4bb6d, 4973b684, 604fd1af |
