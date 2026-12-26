@@ -2862,3 +2862,4 @@
 | Margraf et al. (2017) J Mol Diagn | 28433079 | 5 | 2026-12-26 | 1cdd2b66, d2ed67b9, ba028185, 31f45149, 6f3d7141 |
 | Yang FC, Staser K, Clapp DW (2012) Cancer Microenviron | 22821631 | 13 | 2026-12-26 | ebdbba8f, 90bf7c7f, f52a3104, 09a695d0, 7f992c9f, 4877de92, 9c2b91e0, c80675ab, 4021d764, d259df61, 7ad778c4, 0cea4425, f41a2ebe |
 | Madhuri V et al. (2016) Bone Rep | 28580399 | 7 | 2026-12-26 | 21a4a2d6, 468cc3f5, 55a14833, c27f371f, 105164c1, 7a0b3634, 7eb7db55 |
+| Ho CY, Kindler JM, Persohn S et al. (2020) Sci Rep | 33082502 | 5 | 2026-12-26 | 1ed50a8c, e8277365, 6d3c6f6c, b8637c4a, 1b989ee1 |
