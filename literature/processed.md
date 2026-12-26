@@ -2978,3 +2978,4 @@
 | Ambade R, Malik S (2024) | 38420230 | 1 | 2026-12-26 | pending_051f61b5 |
 | Patterson et al. 2019 (JAAD Case Rep) | 31388536 | 3 | 2026-12-26 | 05b4daa5, d19bfe24, fef37786 |
 | Tanaka S et al. (2019) Case Rep Cardiol | 31428480 | 2 | 2026-12-26 | abf7d82d, e22c08e6 |
+| Ordaya-Gonzales et al. (2023) Cureus | 37711936 | 2 | 2026-12-26 | dfbb1afb, e8db85c7 |
