@@ -10,7 +10,13 @@
   "source_year": 2024,
   "source_date": "2024-03-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +27,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +54,5 @@
   "claim_text": "In a US commercial claims cohort of 476 children with optic pathway glioma (OPG; NF1 status not stratified), 52.9% had at least one visual field (VF) or optical coherence tomography (OCT) claim during follow-up (mean 2.6 +/- 4.7 claims, range 0-35), and 40.1% had at least one OCT claim (mean age 9.2 +/- 4.2 years).",
   "source_quote": "For neuro-ophthalmic testing, 52.9% of children had at least one VF or OCT claim, with a mean of 2.6 \u00b1 4.7 claims and a range of 0\u201335 claims throughout follow-up (Table 4). OCT scans were billed at least once in 40.1% of OPG children, with a mean age of 9.2 \u00b1 4.2.",
   "assay": "retrospective insurance claims database analysis (CPT neuro-ophthalmic testing claims)",
-  "notes": "N = 476 pediatric OPG patients with >=6 months follow-up in OLDW (2016-2021); Table 4 reports 252 children with VF or OCT claims, 191 with OCT claims, and 173 (36.3%) with VF claims (mean age 11.7 +/- 3.7 years). NF1 status not stratified."
+  "notes": "N = 476 pediatric OPG patients with >=6 months follow-up in OLDW (2016-2021); Table 4 reports 252 children with VF or OCT claims, 191 with OCT claims, and 173 (36.3%) with VF claims (mean age 11.7 +/- 3.7 years). NF1 status not stratified. | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7 — clinical neuro-ophthalmic testing utilization observation; no Biolink predicate applies). Entities (HAS_OBJECT): MONDO:0016167 (optic pathway glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=null (no single UBERON term spans the full optic pathway); assay_id=null (no OBI term for retrospective insurance claims analysis); ECO:0000180 verified. RTX-KG2c: N/A (single-entity claim-only). Sources (2026-12-26): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2), EBI OLS4 (MONDO), scripts/identifier_lookups.py (ECO, NCBI Taxonomy)."
 }

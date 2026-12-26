@@ -10,7 +10,13 @@
   "source_year": 2024,
   "source_date": "2024-03-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +27,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +54,5 @@
   "claim_text": "Among 476 commercially insured US children with optic pathway glioma (OPG; NF1 status not stratified), 88.9% had at least one MRI scan and 15.3% had at least one CT scan, and children receiving MRI scans were significantly younger than those without MRI scans (mean age 9.2 vs 11.6 years, p < 0.001).",
   "source_quote": "Of the OPG patients analyzed, 15.3% had at least one CT scan and 88.9% had at least one MRI scan. There were no demographic differences among children with CT scans. However, patients receiving MRI scans were younger than those without MRI scans with mean ages of 9.2 and 11.6 years respectively (p < 0.001).",
   "assay": "retrospective insurance claims database analysis (CPT neuroimaging claims)",
-  "notes": "N = 476 pediatric OPG patients with >=6 months follow-up in OLDW (2016-2021); Table 3 reports CT Brain in 73 (15.3%) and MRI Brain in 423 (88.9%). NF1 status not stratified."
+  "notes": "N = 476 pediatric OPG patients with >=6 months follow-up in OLDW (2016-2021); Table 3 reports CT Brain in 73 (15.3%) and MRI Brain in 423 (88.9%). NF1 status not stratified. | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7 — clinical neuroimaging utilization and age comparison; no Biolink predicate applies). Entities (HAS_OBJECT): MONDO:0016167 (optic pathway glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=null (no single UBERON term spans the full optic pathway); assay_id=null (no OBI term for retrospective insurance claims analysis); ECO:0000180 verified. RTX-KG2c: N/A (single-entity claim-only). Sources (2026-12-26): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2), EBI OLS4 (MONDO), scripts/identifier_lookups.py (ECO, NCBI Taxonomy)."
 }

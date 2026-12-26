@@ -10,7 +10,28 @@
   "source_year": 2024,
   "source_date": "2024-03-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28445",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:2S9ZZM9Q9V",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +42,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "claim_text": "Among 476 commercially insured US children with optic pathway glioma (OPG; NF1 status not stratified) from 2016 to 2021, the only billed chemotherapy agents were carboplatin (8.0%, mean age 6.8 +/- 4.2 years), vincristine (7.1%, mean age 6.5 +/- 4.4 years), and bevacizumab (6.7%, mean age 8.6 +/- 3.6 years).",
   "source_quote": "The most common medication submitted to insurance was carboplatin in 8.0% of children at a mean age of 6.8 \u00b1 4.2 years. Vincristine, a vinca alkaloid, was documented in 7.1% of children at an average age of 6.5 \u00b1 4.4 years. Bevacizumab, a VEGF inhibitor, was administered to 6.7% of children at an average age of 8.6 \u00b1 3.6 years.",
   "assay": "retrospective insurance claims database analysis (HCPCS chemotherapy claims)",
-  "notes": "N = 476 pediatric OPG patients with >=6 months follow-up in OLDW (2016-2021); Table 3 reports carboplatin in 38 (8.0%), vincristine in 34 (7.1%), and bevacizumab in 32 (6.7%), with 7.6% receiving 1 agent, 6.5% receiving 2 agents, and 0% receiving >=3 agents. Note: Results text contains a typographical error listing carboplatin again among agents with no claims. NF1 status not stratified."
+  "notes": "N = 476 pediatric OPG patients with >=6 months follow-up in OLDW (2016-2021); Table 3 reports carboplatin in 38 (8.0%), vincristine in 34 (7.1%), and bevacizumab in 32 (6.7%), with 7.6% receiving 1 agent, 6.5% receiving 2 agents, and 0% receiving >=3 agents. Note: Results text contains a typographical error listing carboplatin again among agents with no claims. NF1 status not stratified. | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7 — multi-drug billing frequency / utilization summary across three chemotherapy agents, not a single-agent TREATS efficacy claim). Entities (HAS_OBJECT): MONDO:0016167 (optic pathway glioma), CHEBI:31355 (Carboplatin), CHEBI:28445 (vincristine), UNII:2S9ZZM9Q9V (Bevacizumab; CHEMBL.COMPOUND:CHEMBL1201583 normalizes to UNII:2S9ZZM9Q9V). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=null (no single UBERON term spans the full optic pathway); assay_id=null; ECO:0000180 verified. RTX-KG2c check: 0 direct edges for CHEBI:31355 -> MONDO:0016167, CHEBI:28445 -> MONDO:0016167, or UNII:2S9ZZM9Q9V -> MONDO:0016167. Sources (2026-12-26): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2), EBI OLS4 (MONDO, ChEBI), scripts/identifier_lookups.py (ECO, NCBI Taxonomy), RTX-KG2c PloverDB."
 }

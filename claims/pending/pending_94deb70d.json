@@ -10,22 +10,59 @@
   "source_year": 2024,
   "source_date": "2024-03-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000486",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000577",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000565",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025587",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "optic pathway glioma",
+    "subject_id": "MONDO:0016167",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "strabismus",
+    "object_id": "HP:0000486"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +80,5 @@
   "claim_text": "Strabismus occurred in 27.9% (133/476) of commercially insured US children with optic pathway glioma (OPG; NF1 status not stratified), with exotropia (49.6%, 66/133) and esotropia (44.3%, 59/133) as the most frequent subtypes, followed by hypertropia (21.0%, 28/133) and unspecified strabismus (11.2%, 15/133).",
   "source_quote": "We found that 133 (27.9%) of children with OPG claims had claims for strabismus. Among OPG children with claims for strabismus, 59 (44.3%) had esotropia, 66 (49.6%) with exotropia, 28 (21.0%) with hypertropia, and 15 (11.2%) not specified (Table 2).",
   "assay": "retrospective insurance claims database analysis (ICD-10-CM)",
-  "notes": "N = 476 pediatric OPG patients with >=6 months follow-up in OLDW (2016-2021); NF1 status not stratified. Mean age at first strabismus claim was 8.6 +/- 4.4 years, occurring on average 6 months after first OPG claim (Results, Table 2). Subtype counts exceed 133 because patients could carry more than one strabismus subtype code."
+  "notes": "N = 476 pediatric OPG patients with >=6 months follow-up in OLDW (2016-2021); NF1 status not stratified. Mean age at first strabismus claim was 8.6 +/- 4.4 years, occurring on average 6 months after first OPG claim (Results, Table 2). Subtype counts exceed 133 because patients could carry more than one strabismus subtype code. | Grounded by Otto (2026-12-26): triple MONDO:0016167 HAS_PHENOTYPE (biolink:has_phenotype) HP:0000486 (strabismus in 27.9% of OPG children); strabismus subtypes listed as additional HAS_OBJECT Phenotype nodes. Entities: MONDO:0016167 (optic pathway glioma, HAS_SUBJECT), HP:0000486 (Strabismus; SRI conflates to MONDO:0003432, HPO kept for Phenotype), HP:0000577 (Exotropia; SRI conflates to MONDO:0001286), HP:0000565 (Esotropia; SRI conflates to MONDO:0004896), HP:0025587 (Hyperdeviation/hypertropia; MONDO exact term MONDO:0004893). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=null (no single UBERON term spans the full optic pathway); assay_id=null; ECO:0000180 verified. RTX-KG2c check: 0 edges for MONDO:0016167 -> HP:0000486 (and 0 for MONDO:0016167 -> MONDO:0003432). Sources (2026-12-26): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2), EBI OLS4 (MONDO, HPO), scripts/identifier_lookups.py (ECO, NCBI Taxonomy), RTX-KG2c PloverDB."
 }
