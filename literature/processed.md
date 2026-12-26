@@ -2658,3 +2658,4 @@
 | Gross AM, Achée C, Hart SE et al. (2024) Future Oncol — Plain Language Summary of Publication (PLSP) of SPRINT (PMID:32187457, 90 accepted claims); 0 independent NF1 claims | 38869947 | 0 | 2026-12-26 | 0 claims |
 | D'Amico et al. (2018) | 29490631 | 4 | 2026-12-26 | 16bf28cc, 1ef46c3a, 0494f71e, 577afa00 |
 | Santoro et al. (2014) BMC Med Genet | 24767283 | 3 | 2026-12-26 | b3c51304, 104b58ea, d3c068ff |
+| Fischer-Huchzermeyer et al. (2018) | 30055648 | 11 | 2026-12-26 | pending_3174d70b, pending_180a4359, pending_dd53c218, pending_b772316a, pending_92462e7c, pending_47ea5bca, pending_d9184cc3, pending_2685f419, pending_c1399434, pending_96d7177f, pending_70633d62 |
