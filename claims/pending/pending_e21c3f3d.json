@@ -8,7 +8,13 @@
   "source_date": "2025-05-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +26,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "e21c3f3d",
@@ -29,12 +40,20 @@
   "evidence_type": "ECO:0000181",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "RT-PCR and cDNA Sanger sequencing",
   "variant": {
     "text": "c.3497-2A>G",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31233000A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.3497-2A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "source_quote": "However, the functional analysis showed that the c.3497–2 A > G variant activated a new cryptic 3′ acceptor splice site within exon 27, resulting in a 6-bp in-frame deletion of the NF1 gene. The mRNA level of NF1 in the carrier was comparable to the healthy control (Supplementary Fig. 2B-D).",
-  "notes": "Table 1 footnote '#' specifies the resulting in-frame deletion as 'c.3497_3502del, p.Leu1167_Gly1168del' (transcript NM_000267.3, Methods). Variant was identified incidentally by WES in an induced fetal labor case with cleft lip and palate (Family 10) and in the asymptomatic father; classified as VUS (PVS1_Moderate, PM2_Supporting). Methods: total blood RNA isolated via PaxGene Blood RNA Collection Kit, reverse-transcribed, PCR-amplified, and Sanger sequenced."
+  "notes": "Table 1 footnote '#' specifies the resulting in-frame deletion as 'c.3497_3502del, p.Leu1167_Gly1168del' (transcript NM_000267.3, Methods). Variant was identified incidentally by WES in an induced fetal labor case with cleft lip and palate (Family 10) and in the asymptomatic father; classified as VUS (PVS1_Moderate, PM2_Supporting). Methods: total blood RNA isolated via PaxGene Blood RNA Collection Kit, reverse-transcribed, PCR-amplified, and Sanger sequenced. [Otto 2026-12-25] Grounded NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer), organism -> NCBITaxon:9606, tissue -> UBERON:0000178 (blood); variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (GRCh38 NC_000017.11, MANE Select NM_001042492.3/NP_001035957.1). Claim-only (semantic_triple: null): no Biolink predicate in edge_constraints.yaml v2.2 represents a splice-site variant activating a cryptic acceptor splice site with preserved mRNA abundance."
 }
