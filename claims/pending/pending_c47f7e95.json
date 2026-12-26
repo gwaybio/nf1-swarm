@@ -7,7 +7,32 @@
   "source_date": "2021-04-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:29014",
+      "name": "Cordycepin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "name": "S462TY",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "name": "T265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,17 +43,22 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_JK02",
   "cell_type_id": null,
   "tissue_id": null,
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0003583",
   "variant": null,
   "pending_id": "c47f7e95",
   "claim_text": "Cordycepin inhibits the viability of human S462TY MPNST cells in a dose-dependent manner with an IC50 of 768.6 uM after 24 hours, whereas normal human Schwann cells (HSC) and T265 MPNST cells do not show a dose-dependent decrease.",
@@ -42,5 +72,5 @@
   "cell_type": "MPNST cell",
   "tissue": null,
   "assay": "MTT cell viability assay",
-  "notes": "Results, Figure 1A; Methods 'Cell proliferation assay': cells treated with 0-1200 uM cordycepin for 24 h vs 0.025% DMSO control. ST8814 and STS26T were more sensitive than S462TY, T265, and HSC."
+  "notes": "Results, Figure 1A; Methods 'Cell proliferation assay': cells treated with 0-1200 uM cordycepin for 24 h vs 0.025% DMSO control. ST8814 and STS26T were more sensitive than S462TY, T265, and HSC. Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (CHEBI/MONDO/NCBIGene/UniProtKB), Cellosaurus, NCBITaxon, OBI, and ECO (scripts/batch_ground_lookup.py, scripts/identifier_lookups.py). Claim-only (semantic_triple: null): contrasts dose-dependent response in S462TY vs lack of dose-dependent response in HSC and T265 MPNST cells. RTX-KG2 edge check (CHEBI:29014|MONDO:0017827): 0 matches."
 }

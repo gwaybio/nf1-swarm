@@ -7,7 +7,32 @@
   "source_date": "2021-04-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04637",
+      "name": "p53 (TP53)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P08047",
+      "name": "Sp1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "name": "S462TY",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,17 +43,22 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_JK02",
   "cell_type_id": null,
   "tissue_id": null,
   "genotype": null,
   "genotype_id": null,
   "construct": "sh-p53 (TRCN0000003755, TRCN0000003756); sh-Sp1 (TRCN0000274208, TRCN0000274153)",
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "variant": null,
   "pending_id": "01522db7",
   "claim_text": "Stable shRNA knockdown of p53 (sh-p53) reduces p53, Sp1, alpha-tubulin, and beta-tubulin protein levels in S462TY human MPNST cells, whereas shRNA knockdown of Sp1 (sh-Sp1) does not reduce p53 or tubulin levels.",
@@ -42,5 +72,5 @@
   "cell_type": "MPNST cell",
   "tissue": null,
   "assay": "Western blotting",
-  "notes": "Results, Figure 8C (left panel); Methods 'Knockdown methods': puromycin-selected stable shRNA S462TY clones."
+  "notes": "Results, Figure 8C (left panel); Methods 'Knockdown methods': puromycin-selected stable shRNA S462TY clones. Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (CHEBI/MONDO/NCBIGene/UniProtKB), Cellosaurus, NCBITaxon, OBI, and ECO (scripts/batch_ground_lookup.py, scripts/identifier_lookups.py). Claim-only (semantic_triple: null): multi-object shRNA knockdown epistasis experiment (sh-p53 vs sh-Sp1) measuring p53, Sp1, and isoform-unspecified alpha-/beta-tubulin protein levels."
 }
