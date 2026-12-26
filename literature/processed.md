@@ -2672,3 +2672,4 @@
 | Liu et al. (2024) — Zhongguo Xiu Fu Chong Jian Wai Ke Za Zhi | 39433491 | 9 | 2026-12-26 | cca727d9, 7bc57d58, 3736e8ad, fdfb825d, c4771c24, 875a4851, f8d82c55, f5f36520, bb3ce44e |
 | Creus-Bachiller et al. (2024) Mol Oncol | 37798904 | 15 | 2026-12-26 | f459d991, a4497aea, f4fab770, 80e59a73, f15fc496, c2828ab9, 1796ffc7, 316d8068, 7a8623ec, cf9c0f2f, 6ffaaf7d, d9df6d60, c4c7a32f, d8dc27f5, 41479705 |
 | Zaidi et al. (2025) Cell Rep | 40279245 | 18 | 2026-12-26 | d22ed412, aafaae58, 3b5f78f0, e649d5d6, 41a5ec93, 016535d0, 345ef0bf, 9f1c9acd, 9365526f, 0b5f472d, d1464a2d, f9093c94, 9678c212, e96ad3af, 0b5be64e, 95b962af, 65f02cab, 00e67157 |
+| Ge et al. (2024) Front Oncol | 39669368 | 6 | 2026-12-26 | pending_551f9c21, pending_9f6b9f4e, pending_03a68816, pending_4f41f1e0, pending_6f6fc283, pending_684e8071 |
