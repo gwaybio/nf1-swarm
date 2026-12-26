@@ -2289,3 +2289,4 @@
 | Scala M, Schiavetti I, Madia F et al. (2021) — Cancers (Basel) | 33919865 | 13 | 2026-12-25 | 599506b8, e9e3f7ca, 4803888c, c2481219, 0747028a, 7f0b27b5, b7d2a56c, 54619ed8, 0b1d895b, 9699959c, 3e9cb27d, 85a423aa, 87eb7d1d |
 | Srivastava P, Gupta S, Bamba C et al. (2024) — Heliyon | 38226287 | 16 | 2026-12-25 | ac08b723, 086d5df3, bc83cf14, 12f9b3bb, 473196be, 8975e9a0, 58b57f8b, 7372ccc0, 469de39f, 7a5e5408, d8078adf, 7831609d, 4bfcde12, 7da2d314, 417391f7, 19825c70 |
 | Zhang ZY, Wu YY, Cai XY et al. (2021) — Front Genet | 33767727 | 4 | 2026-12-25 | ca4e4e8f, 9106d748, fbf56815, 91175f49 |
+| Khair et al. (2022) | 36249667 | 8 | 2026-12-25 | pending_b0e0a9a6, pending_fbdff863, pending_a7ba77aa, pending_28fc1d0f, pending_b0365f3f, pending_fe4c4c6a, pending_90e5bf23, pending_ff771e63 |
