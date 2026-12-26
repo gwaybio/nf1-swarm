@@ -12,8 +12,21 @@
   "source_date": "2025-11-01",
   "source_quote": "GPT outperformed other LLMs with >0.85 F1-scores on 26/32 phenotypes in phase 1 and 22/32 in phase 2 after refinement, compared to Gemma3-27B (21 in phase 1 and 19/32 in phase 2) and DeepSeek-14B (22/32 in phase 1 and 20/32 in phase 2). The rule-based model eclipsed GPT by having 32/32 phenotypes in phase 1 and 29/32 phenotypes in phase 2 with F1-scores of >0.85.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC12626218 (Results > Comparison of rule-based vs LLM pipeline performance; Table 4; Table S2). In Phase 2, MPNST and asthma received 'unknown' annotations for all 30 notes so Phase 2 F1-scores were not reported for those 2 phenotypes (denominators reported as /32 in text). Phase 2 refinements were evaluated on the same 30 Phase 2 notes used for refinement. No ErratumIn on PubMed.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000118",
+      "name": "Phenotypic abnormality",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC12626218 (Results > Comparison of rule-based vs LLM pipeline performance; Table 4; Table S2). In Phase 2, MPNST and asthma received 'unknown' annotations for all 30 notes so Phase 2 F1-scores were not reported for those 2 phenotypes (denominators reported as /32 in text). Phase 2 refinements were evaluated on the same 30 Phase 2 notes used for refinement. No ErratumIn on PubMed. [Otto 2026-12-25] Grounded via SRI Name Resolver and SRI Node Normalizer (MONDO, HPO, NCBITaxon; verified 2026-12-25). Left semantic_triple: null (claim-only per DESIGN.md A7: NLP vs LLM phenotype extraction benchmark threshold counts; no Biolink predicate in edge_constraints.yaml fits). RTX-KG2c check (2026-12-25): N/A (no biological entity pair triple). Context: organism_id=NCBITaxon:9606; assay_id=null (no exact OBI term for clinical note NLP/LLM phenotype extraction evaluation).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,10 +37,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "assay": "rule-based NLP (MedSpaCy) and LLM (GPT-4, Gemma3-27B, DeepSeek-14B) phenotype extraction from pediatric NF1 clinical progress notes evaluated against SME gold-standard annotations"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "rule-based NLP (MedSpaCy) and LLM (GPT-4, Gemma3-27B, DeepSeek-14B) phenotype extraction from pediatric NF1 clinical progress notes evaluated against SME gold-standard annotations",
+  "assay_id": null
 }

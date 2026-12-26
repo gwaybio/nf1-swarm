@@ -12,8 +12,21 @@
   "source_date": "2025-11-01",
   "source_quote": "The rule-based pipeline experienced a statistically significant drop in F1 scores from Phase 1 to Phase 2, and then a substantial rebound after the rules are refined (Figure 4B). No statistically significant drop and rebound is observed with the LLMs.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC12626218 (Results > Comparison of rule-based vs LLM pipeline performance; Figure 4B). Statistical significance evaluated by Wilcoxon signed-rank test with Bonferroni correction across 30 phenotypes (MPNST and asthma excluded due to all 'unknown' annotations in Phase 2). Unmodified Phase 2 notes (N=30) were strictly unseen data from a second physician at Washington University School of Medicine/Barnes-Jewish Hospital. No ErratumIn on PubMed.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000118",
+      "name": "Phenotypic abnormality",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC12626218 (Results > Comparison of rule-based vs LLM pipeline performance; Figure 4B). Statistical significance evaluated by Wilcoxon signed-rank test with Bonferroni correction across 30 phenotypes (MPNST and asthma excluded due to all 'unknown' annotations in Phase 2). Unmodified Phase 2 notes (N=30) were strictly unseen data from a second physician at Washington University School of Medicine/Barnes-Jewish Hospital. No ErratumIn on PubMed. [Otto 2026-12-25] Grounded via SRI Name Resolver and SRI Node Normalizer (MONDO, HPO, NCBITaxon; verified 2026-12-25). Left semantic_triple: null (claim-only per DESIGN.md A7: cross-physician generalizability comparison of NLP vs LLM phenotype extraction pipelines; no Biolink predicate in edge_constraints.yaml fits). RTX-KG2c check (2026-12-25): N/A (no biological entity pair triple). Context: organism_id=NCBITaxon:9606; assay_id=null (no exact OBI term for clinical note NLP/LLM phenotype extraction evaluation).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,10 +37,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "assay": "rule-based NLP (MedSpaCy) and LLM (GPT-4, Gemma3-27B, DeepSeek-14B) phenotype extraction from pediatric NF1 clinical progress notes evaluated against SME gold-standard annotations"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "rule-based NLP (MedSpaCy) and LLM (GPT-4, Gemma3-27B, DeepSeek-14B) phenotype extraction from pediatric NF1 clinical progress notes evaluated against SME gold-standard annotations",
+  "assay_id": null
 }

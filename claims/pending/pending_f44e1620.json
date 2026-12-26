@@ -12,8 +12,33 @@
   "source_date": "2025-11-01",
   "source_quote": "The refined rule-based model’s success is further demonstrated in Figure 4B, where the distribution of F1-scores for the NLP model was significantly greater than the GPT’s scores during the Phase 1 and Phase 2 after refinement sections. Further illustrating this trend, the mean phenotype F1-score for the NLP model was 0.950 and 0.968 for phase 1 and 2 respectively, compared to 0.907 and 0.902 for GPT, 0.848 and 0.853 for Gemma3-27B, and 0.875 and 0.874 for DeepSeek-14B.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC12626218 (Results > Comparison of rule-based vs LLM pipeline performance; Figure 4B; Table 4). Single-institution retrospective pediatric NF1 cohort (Washington University School of Medicine/Barnes-Jewish Hospital, children <18 years, ICD-10 Q85.01, mosaic/segmental NF1 excluded). Figure 4B excludes MPNST and asthma (annotated 'unknown' for all Phase 2 notes). Limitation noted by authors (Study limitations and future work): Phase 2 refinements were evaluated on the same 30 Phase 2 notes used for refinement rather than an independent post-refinement test set. No ErratumIn on PubMed.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004979",
+      "name": "asthma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000118",
+      "name": "Phenotypic abnormality",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC12626218 (Results > Comparison of rule-based vs LLM pipeline performance; Figure 4B; Table 4). Single-institution retrospective pediatric NF1 cohort (Washington University School of Medicine/Barnes-Jewish Hospital, children <18 years, ICD-10 Q85.01, mosaic/segmental NF1 excluded). Figure 4B excludes MPNST and asthma (annotated 'unknown' for all Phase 2 notes). Limitation noted by authors (Study limitations and future work): Phase 2 refinements were evaluated on the same 30 Phase 2 notes used for refinement rather than an independent post-refinement test set. No ErratumIn on PubMed. [Otto 2026-12-25] Grounded via SRI Name Resolver and SRI Node Normalizer (MONDO, HPO, NCBITaxon; verified 2026-12-25). Left semantic_triple: null (claim-only per DESIGN.md A7: clinical NLP vs LLM phenotype extraction benchmark comparison; no Biolink predicate in edge_constraints.yaml fits). RTX-KG2c check (2026-12-25): 0 direct edges for MONDO:0018975|MONDO:0017827 and MONDO:0018975|MONDO:0004979. Note: nf1_core_cache mapped MPNST to MONDO:0018177 (glioblastoma); used SRI Node Normalizer canonical MONDO:0017827. Context: organism_id=NCBITaxon:9606; assay_id=null (no exact OBI term for clinical note NLP/LLM phenotype extraction evaluation).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,10 +49,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "assay": "rule-based NLP (MedSpaCy) and LLM (GPT-4, Gemma3-27B, DeepSeek-14B) phenotype extraction from pediatric NF1 clinical progress notes evaluated against SME gold-standard annotations"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "rule-based NLP (MedSpaCy) and LLM (GPT-4, Gemma3-27B, DeepSeek-14B) phenotype extraction from pediatric NF1 clinical progress notes evaluated against SME gold-standard annotations",
+  "assay_id": null
 }

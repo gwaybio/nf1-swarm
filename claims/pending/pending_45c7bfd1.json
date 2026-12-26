@@ -12,8 +12,21 @@
   "source_date": "2025-11-01",
   "source_quote": "No statistically significant drop and rebound is observed with the LLMs. This trend is also seen in the average F1-score decreasing from phase 1 to the unmodified phase 2 by 0.083 (8.8% decrease) for the rule-based pipeline compared to 0.04 (4.9% decrease) for GPT, 0.037 (4.4% decrease) for Gemma3-27B, and 0.044 (5.1% decrease) for DeepSeek-14B.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text read from PMC12626218 (Results > Comparison of rule-based vs LLM pipeline performance). Same trends in performance and generalizability were reported using macro-F1 scores and restricting to phenotypes with >10% minority class prevalence (Figure S2). Unmodified Phase 2 notes (N=30) were unseen notes from a second physician at the same institution. No ErratumIn on PubMed.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000118",
+      "name": "Phenotypic abnormality",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text read from PMC12626218 (Results > Comparison of rule-based vs LLM pipeline performance). Same trends in performance and generalizability were reported using macro-F1 scores and restricting to phenotypes with >10% minority class prevalence (Figure S2). Unmodified Phase 2 notes (N=30) were unseen notes from a second physician at the same institution. No ErratumIn on PubMed. [Otto 2026-12-25] Grounded via SRI Name Resolver and SRI Node Normalizer (MONDO, HPO, NCBITaxon; verified 2026-12-25). Left semantic_triple: null (claim-only per DESIGN.md A7: quantitative cross-physician F1-score drop comparison across NLP and LLM pipelines; no Biolink predicate in edge_constraints.yaml fits). RTX-KG2c check (2026-12-25): N/A (no biological entity pair triple). Context: organism_id=NCBITaxon:9606; assay_id=null (no exact OBI term for clinical note NLP/LLM phenotype extraction evaluation).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,10 +37,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "assay": "rule-based NLP (MedSpaCy) and LLM (GPT-4, Gemma3-27B, DeepSeek-14B) phenotype extraction from pediatric NF1 clinical progress notes evaluated against SME gold-standard annotations"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "rule-based NLP (MedSpaCy) and LLM (GPT-4, Gemma3-27B, DeepSeek-14B) phenotype extraction from pediatric NF1 clinical progress notes evaluated against SME gold-standard annotations",
+  "assay_id": null
 }
