@@ -3251,3 +3251,4 @@
 | Lecleire-Collet et al. (2006) — Br J Ophthalmol | 16361684 | 3 | 2026-12-26 | 88ce3f0a, f93aac0c, 9e64de04 |
 | Sachdeva et al. 2015 | 26903735 | 2 | 2026-12-26 | 8d8cc239, 1721e66b |
 | Kankane et al. (2016) J Pediatr Neurosci | 28217149 | 3 | 2026-12-26 | pending_56a55e3b, pending_fdc3be50, pending_4b8a4e34 |
+| Iwamuro M, Omote R, Tanaka T et al. (2017) Intern Med | 29021449 | 5 | 2026-12-26 | 4fb96f7f, 487d7dc3, ce1a86d3, 590b8d6c, 5d1be939 |
