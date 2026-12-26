@@ -16,13 +16,40 @@
   "source_quote": "For example, cluster 2, which is expressed in pNF, NF, and MPNST more than it is expressed in cNF, has correlated VIPER proteins that are enriched for both clinically approved drugs (dovitinib) and drug-like small molecules (Figure 6D).",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:I35H55G906",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "nerve sheath tumor",
   "assay": "metaVIPER protein regulatory activity inference and Drug Target Explorer GSEA",
   "curation_history": [
@@ -30,7 +57,12 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "Section 3.6 (Figure 6B-D, Table S7) and Methods Section 2.7: significant positive drug target enrichment defined as Benjamini-Hochberg adjusted p < 0.05 using clusterProfiler GSEA against Drug Target Explorer across 77 NF1 tumors. Unvalidated computational target-enrichment prediction."
+  "notes": "Section 3.6 (Figure 6B-D, Table S7) and Methods Section 2.7: significant positive drug target enrichment defined as Benjamini-Hochberg adjusted p < 0.05 using clusterProfiler GSEA against Drug Target Explorer across 77 NF1 tumors. Unvalidated computational target-enrichment prediction. Grounding (2026-12-26, Otto): SRI Name Resolver + Node Normalizer (UNII:I35H55G906 / CHEBI:91395 dovitinib, MONDO:0018975 NF1, MONDO:0003304 pNF, MONDO:0016755 neurofibroma, MONDO:0017827 MPNST; NCBITaxon:9606). semantic_triple=null (claim-only, DESIGN.md A7: unvalidated computational drug-target GSEA enrichment of LV cluster 2; neither experimental treatment nor direct binding)."
 }
