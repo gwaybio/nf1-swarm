@@ -8,7 +8,18 @@
   "source_date": "2024-10-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012760",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +30,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "de7e049d",
   "claim_text": "On the parent-rated Vineland Adaptive Behavior Scales (VABS) Socialization domain from 5 to 36 months of age, no statistically significant overall group difference was observed between children with NF1 and typically developing children, although a significant difference was present at the 24-month timepoint.",
   "claim_type": "phenotype_association",
@@ -31,5 +48,5 @@
   "knowledge_level": "statistical_association",
   "assay": "Vineland Adaptive Behavior Scales (VABS) Third Edition",
   "source_quote": "However, there was no significant difference between children with NF1 and TD children on the Socialization domain, apart from at the 24 month time-point (Fig. 2).",
-  "notes": "EDEN prospective longitudinal cohort (NF1 n=35, TD n=29). Table 4 VABS Socialization linear mixed model adjusted for maternal education and sex: Group F(1,59)=2.02, p=0.160; Group x Timepoint F(4,150)=5.31, p<0.001. Authors note non-significance may reflect limited power due to small sample size or reduced parental recognition of early social communication differences in families with inherited NF1 (Discussion)."
+  "notes": "EDEN prospective longitudinal cohort (NF1 n=35, TD n=29). Table 4 VABS Socialization linear mixed model adjusted for maternal education and sex: Group F(1,59)=2.02, p=0.160; Group x Timepoint F(4,150)=5.31, p<0.001. Authors note non-significance may reflect limited power due to small sample size or reduced parental recognition of early social communication differences in families with inherited NF1 (Discussion). | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null — null overall statistical group comparison on VABS Socialization domain with an isolated 24-month difference; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0012760 (Reduced social responsiveness). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for VABS-3). RTX-KG2 check (2026-12-25): 0 direct edges for MONDO:0018975 -> HP:0012760. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, nf1_core_cache, MONDO, HPO, NCBITaxon) and RTX-KG2 checked 2026-12-25."
 }
