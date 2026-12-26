@@ -17,10 +17,37 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "CTCAE v5.0 / MedDRA v26.1 clinical safety assessment",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003236",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT05309668",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +56,12 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "SPRINKLE (NCT05309668) Results: Safety and Tolerability (Table 3 reports 13/36 [36.1%] participants had any AESI; full AESI list in online-only Data Supplement Table S10)."
+  "notes": "SPRINKLE (NCT05309668) Results: Safety and Tolerability (Table 3 reports 13/36 [36.1%] participants had any AESI; full AESI list in online-only Data Supplement Table S10). [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (2026-12-26): selumetinib=CHEBI:90227, NF1=MONDO:0018975, plexiform neurofibroma=MONDO:0003304 (HP:0009732 normalized), elevated circulating creatine kinase concentration=HP:0003236, SPRINKLE=CLINICALTRIALS:NCT05309668, human=NCBITaxon:9606. Claim-only (semantic_triple: null) per DESIGN.md A7 (summary AESI severity/dose-modification profile). RTX-KG2 check (2026-12-26): 0 matches for CHEBI:90227|HP:0003236."
 }

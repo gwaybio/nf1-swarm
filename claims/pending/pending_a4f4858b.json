@@ -17,10 +17,32 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "noncompartmental plasma pharmacokinetic analysis (Phoenix WinNonlin v8.1+)",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT05309668",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +51,12 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "SPRINKLE (NCT05309668) Results: PK Profiles at C1D1 (single dose), Table 2 (Total in GCs n=28 evaluable at C1D1: median tmax 1.97 h; GC1 n=13 median 1.83 h; GC2 n=15 median 2.00 h)."
+  "notes": "SPRINKLE (NCT05309668) Results: PK Profiles at C1D1 (single dose), Table 2 (Total in GCs n=28 evaluable at C1D1: median tmax 1.97 h; GC1 n=13 median 1.83 h; GC2 n=15 median 2.00 h). [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (2026-12-26): selumetinib=CHEBI:90227, NF1=MONDO:0018975, plexiform neurofibroma=MONDO:0003304 (HP:0009732 normalized), SPRINKLE=CLINICALTRIALS:NCT05309668, human=NCBITaxon:9606. Claim-only (semantic_triple: null) per DESIGN.md A7 (measured clinical PK absorption/tmax outcome). RTX-KG2 check (2026-12-26): 0 matches for CHEBI:90227|MONDO:0018975 and CHEBI:90227|HP:0009732."
 }

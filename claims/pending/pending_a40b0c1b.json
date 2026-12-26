@@ -17,10 +17,37 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "baseline clinical morbidity assessment",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0006536",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT05309668",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +56,12 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "SPRINKLE (NCT05309668) Results: Participant Demographics and Baseline Characteristics, Table 1 (N=36, median age 3.9 years, range 1.1-7.0): disfigurement 26/36 (72.2%), pain 16/36 (44.4%), airway 9/36 (25.0%), motor 8/36 (22.2%), vision 4/36 (11.1%), bowel/bladder 1/36 (2.8%)."
+  "notes": "SPRINKLE (NCT05309668) Results: Participant Demographics and Baseline Characteristics, Table 1 (N=36, median age 3.9 years, range 1.1-7.0): disfigurement 26/36 (72.2%), pain 16/36 (44.4%), airway 9/36 (25.0%), motor 8/36 (22.2%), vision 4/36 (11.1%), bowel/bladder 1/36 (2.8%). [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (2026-12-26): NF1=MONDO:0018975, plexiform neurofibroma=MONDO:0003304 (HP:0009732 normalized), pain=HP:0012531, airway obstruction=HP:0006536 (retained HPO term; SRI normalizes to MONDO:0002267 obstructive lung disease, which is too narrow for PN airway compression), SPRINKLE=CLINICALTRIALS:NCT05309668, human=NCBITaxon:9606; disfigurement has no exact HPO CURIE. Claim-only (semantic_triple: null) per DESIGN.md A7 (multi-morbidity baseline cohort summary). RTX-KG2 check (2026-12-26): 0 matches for MONDO:0018975|HP:0012531 and MONDO:0018975|HP:0006536."
 }
