@@ -8,11 +8,34 @@
   "source_date": "2017-03-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:G8RGG88B68",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "peginterferon alfa-2b",
+    "subject_id": "UNII:G8RGG88B68",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "neurofibroma",
+    "object_id": "MONDO:0016755",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "4e0136a7",
@@ -29,9 +57,12 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "neurofibroma",
   "genotype": "Nf1fl/fl;DhhCre",
+  "genotype_id": "MGI:2176057",
   "assay": "volumetric magnetic resonance imaging",
+  "assay_id": "OBI:0002985",
   "source_quote": "We administered PEGylated (stabilized) IFN-α2b to neurofibroma-bearing mice Nf1fl/fl;DhhCre mice for 8 weeks (7 to 9 months of age). In this paradigm, MEK inhibition shrinks 75% of neurofibromas, while PEGylated IFN-α2b does not shrink tumors significantly (not shown).",
-  "notes": "n = 19 tumor-bearing Nf1fl/fl;DhhCre mice of both sexes evaluated by volumetric MRI after 8 weekly subcutaneous doses of 10,000 IU PEGylated IFN-alpha-2b (Methods, \"PEGylated interferon alpha-2b treatment\"). Caveat: tumor volume data are reported as \"(not shown)\" in the paper."
+  "notes": "n = 19 tumor-bearing Nf1fl/fl;DhhCre mice of both sexes evaluated by volumetric MRI after 8 weekly subcutaneous doses of 10,000 IU PEGylated IFN-alpha-2b (Methods, \"PEGylated interferon alpha-2b treatment\"). Caveat: tumor volume data are reported as \"(not shown)\" in the paper. | Grounded by Otto (2026-12-25) via SRI Name Resolver/Node Normalizer & EBI OLS4: UNII:G8RGG88B68 (Peginterferon alfa-2b) BENEFICIAL_IN_MODELS_OF MONDO:0016755 (neurofibroma) with result_polarity=negative (preclinical mouse model showing no significant tumor shrinkage). Context: NCBITaxon:10090 (Mus musculus), MGI:2176057 (Nf1<tm1Par>; DhhCre kept in genotype text), OBI:0002985 (magnetic resonance imaging assay); tissue_id left null (tumor identity in MONDO). RTX-KG2: 0 existing edges for UNII:G8RGG88B68 -> MONDO:0016755 (or MONDO:0003304)."
 }
