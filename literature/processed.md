@@ -2490,3 +2490,4 @@
 | Kamran et al. (2013) Radiol Oncol | 24133387 | 8 | 2026-12-25 | 893317b6, a9253769, 99a77fe1, 542b5251, 47a73fe9, 91808bc2, feab8cfc, 9d220a0c |
 | Hilton et al. (1990) Postgrad Med J | 2125127 | 2 | 2026-12-25 | 8b72f470, c2610aa1 |
 | Furuzono N, Togami S, Kitazono I et al. (2024) — J Obstet Gynaecol Res | 39497595 | 7 | 2026-12-25 | d2e1fd29, 3c76b2bd, 6dfcddd5, b437d28c, ebcd7aab, fac31d26, af05d712 |
+| Castricum et al. (2022) | 33978520 | 11 | 2026-12-25 | 84777422, dc2e6848, f5bcfb05, 241b06ae, 53dfd5ea, d0507e6f, 50b1557c, 054c826a, 44d44969, f7304906, 465a3afd |
