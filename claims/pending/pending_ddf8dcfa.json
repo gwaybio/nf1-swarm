@@ -7,18 +7,60 @@
   "source_year": 2021,
   "source_date": "2021-03-03",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P05231",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P40763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-1059683",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1B47",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "IL6",
+    "subject_id": "UniProtKB:P05231",
+    "predicate": "ACTIVATES",
+    "object": "STAT3",
+    "object_id": "UniProtKB:P40763"
+  },
   "source_tier": "primary",
-  "bel_notation": null,
+  "bel_notation": "p(HGNC:IL6) -> p(HGNC:STAT3, pmod(Ph, Tyr, 705))",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +73,6 @@
   "source_quote": "NF90-8, ST88-14 and RHT-92 all responded to IL-6 stimulation as seen by the 17–300-fold increase in Y705 phosphorylation.",
   "organism": "human",
   "assay": "western blot",
-  "notes": "Stimulation with IL-6 at 50 ng/mL for 15 min; densitometry fold change quantified via BioRad Image Lab (Fig. 2b)."
+  "notes": "Stimulation with IL-6 at 50 ng/mL for 15 min; densitometry fold change quantified via BioRad Image Lab (Fig. 2b). Grounded 2026-12-26 (SRI Name Resolver/NodeNormalizer, UniProtKB, Cellosaurus, Reactome): IL6 (UniProtKB:P05231) ACTIVATES STAT3 (UniProtKB:P40763); Interleukin-6 signaling (REACT:R-HSA-1059683); NF90-8 (CVCL_1B47), ST88-14 (CVCL_8916); RHT-92 not in Cellosaurus; RTX-KG2 check (UniProtKB:P05231|UniProtKB:P40763 and NCBIGene:3569|NCBIGene:6774): 0 matches.",
+  "organism_id": "NCBITaxon:9606"
 }
