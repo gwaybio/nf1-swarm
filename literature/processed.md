@@ -3122,3 +3122,4 @@
 | Thabet et al. (2008) Clin Orthop Relat Res | 18953621 | 6 | 2026-12-26 | 21925458, a8f6a071, 63479a1e, 29d2bbba, 2bc7e0dc, fc8ef7de |
 | Kreahling et al. (2013) | 23520471 | 3 | 2026-12-26 | a8d967a2, 0fffb1cb, 3f7a0715 |
 | Scaravilli et al. (2015) | 25674553 | 2 | 2026-12-26 | pending_338b197b, pending_bdfc2b7c |
+| Anpalakhan S et al. (2013) BMJ Case Rep | 23299694 | 1 | 2026-12-26 | pending_d992b849 |
