@@ -2572,3 +2572,4 @@
 | Fung JW, Lam KS (1995) — Postgrad Med J | 7567757 | 2 | 2026-12-26 | a18b12e9, 0ea6f543 |
 | Banerjee et al. (2020) | 32098059 | 13 | 2026-12-26 | a9d2ec8e, 194c181e, eac36dc5, d4dfe5cc, 065b66b9, d1d2d480, 11ecc4d7, cfe51bcf, 8110d77a, 1c76aaa9, 334a945e, e55603ca, a5b980e0 |
 | Jackson BS et al. (2021) — BMJ Case Rep | 33972293 | 2 | 2026-12-26 | 8291e36f, 93a3cf7a |
+| Chung MH et al. (2023) Cell Oncol (Dordr) | 37086345 | 28 | 2026-12-26 | 568e2843, 17d77651, 7791049f, ef576b3f, 69076f96, 570bd206, 8d55135a, 99f2561f, a5a8850f, 7bce1e62, c34177cd, db4bb447, 0c9b8132, 5d17af3c, 71b6834c, 19109376, ca4eab60, 604608ab, 01ea3c56, 332a1af1, f2cbec54, f29b0de9, 7a94d3a7, 221fef5d, 6480dcf0, 69bbd283, 971441f4, 917d0e83 |
