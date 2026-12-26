@@ -2563,3 +2563,4 @@
 | Sharma S, Shah JS, Bali H (2020) J Oral Maxillofac Pathol — sporadic de novo non-NF1 oral cavity MPNST case report (40-year-old female explicitly without NF Type I, noncontributory family history, denied prior neurofibroma/NF; no NF1 genetic testing or primary NF1 biology reported; out of scope, 0 NF1 claims) | 32189912 | 0 | 2026-12-26 | 0 claims |
 | de Traux de Wardin et al. (2024) | 38603649 | 16 | 2026-12-26 | 0e1e9097, c45f9c07, 3dc40bb9, b61062cb, 9ece2e21, c97fd423, 9cad7969, 19a3dc8e, c1d2cc79, 8b6cd79b, c604b088, 081aee1a, acbb628e, 5e1d85d0, cc076062, 18fa5a47 |
 | de Pinho Montovani et al. (2026) J Oral Pathol Med | 40958590 | 12 | 2026-12-26 | bbd3e2dc, 4294c4f0, 4c1194e4, 84a3b38b, f38fa5dd, e0a9e548, 003ce5da, 06e1d5e2, 65c371c6, 6445fcaf, 0b302a81, 69ae57e6 |
+| Farschtschi S, Kluwe L, Park SJ et al. (2020) Cancer Immunol Immunother | 32193699 | 8 | 2026-12-26 | fada1ab1, bb0b731b, 1220be85, 9c5b0c83, ddc1d96f, 311ce2d3, f0799093, d827c765 |
