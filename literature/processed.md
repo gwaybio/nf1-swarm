@@ -3099,3 +3099,4 @@
 | Shrestha RM, Bhatt S, Shrestha P et al. (2022) — JNMA J Nepal Med Assoc | 35690984 | 2 | 2026-12-26 | dbd14825, f4a67fbc |
 | Byun YS, Park YH (2012) | 22670083 | 3 | 2026-12-26 | 86c104bf, cbf2c075, 873b8f9b |
 | Kilgore DA, Sanders R, Uwaydat S (2020) | 33437232 | 2 | 2026-12-26 | 612554cc, 71fc8406 |
+| Tritz et al. (2021) Sci Rep | 34934133 | 11 | 2026-12-26 | 49766be0, a16e7611, 61040d6e, 3c8b6e7c, 49508b4b, 0fb67916, fbcbc4d5, e8364e7a, a0526364, 7396dd89, ccf4f9ac |
