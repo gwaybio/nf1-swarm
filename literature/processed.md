@@ -2764,3 +2764,4 @@
 | Oppel et al. (2019) PLoS Genet | 30970016 | 10 | 2026-12-26 | 466e1c3d, fe185013, 08484db5, 0055ea2e, 828554d3, 299e0e21, 37b816a8, 6328466e, cec73865, 676c4acb |
 | Pandey A, Kamalesh R, Patel A et al. (2025) | 41185817 | 3 | 2026-12-26 | pending_0243cf01, pending_7676362f, pending_772add5f |
 | Gogate BP, Anand M, Deshmukh SD, Purandare SN (2013) J Oral Maxillofac Pathol — sporadic non-NF1 facial nerve/parotid MPNST case report (78-year-old male explicitly without neurofibromatosis; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 23798847 | 0 | 2026-12-26 | 0 claims |
+| Gross AM et al. (2020) Am J Med Genet A | 31913576 | 5 | 2026-12-26 | 855747cd, 4b68e66c, d2133a77, 44a50b00, ad9c558f |
