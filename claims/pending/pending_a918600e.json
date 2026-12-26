@@ -9,7 +9,28 @@
   "source_year": 2024,
   "source_date": "2024-03-20",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003236",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +42,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +60,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "pending_id": "a918600e",
   "claim_text": "Among pediatric NF1 patients with inoperable plexiform neurofibromas who discontinued or altered selumetinib therapy due to adverse events (3 due to cutaneous AEs and 1 due to elevated serum creatine kinase; 4/20 total), 75% (3/4) exhibited plexiform neurofibroma regrowth on MRI after 6 months of the altered treatment regimen.",
@@ -43,5 +69,5 @@
   "tissue": "plexiform neurofibroma",
   "assay": "MRI",
   "source_quote": "Another discontinuation was due to elevated serum creatine kinase levels. Interestingly 75% (three out of four patients) displayed pNF regrowth, evidenced by MRI evaluations conducted after 6 months of the altered treatment regimen.",
-  "notes": "Results, paragraph 14: 3/20 patients (15%) discontinued selumetinib due to cutaneous AEs (2 paronychia, 1 acneiform rash who did not resume) plus 1 due to elevated serum creatine kinase (4/20 = 20% treatment suspension). Note: Discussion paragraph 8 states permanent discontinuation was 5.26% (1/19), an apparent denominator discrepancy with Results (1/20 = 5%)."
+  "notes": "Results, paragraph 14: 3/20 patients (15%) discontinued selumetinib due to cutaneous AEs (2 paronychia, 1 acneiform rash who did not resume) plus 1 due to elevated serum creatine kinase (4/20 = 20% treatment suspension). Note: Discussion paragraph 8 states permanent discontinuation was 5.26% (1/19), an apparent denominator discrepancy with Results (1/20 = 5%). Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer, EBI OLS4 OBI): claim-only clinical_outcome pNF regrowth after treatment discontinuation/alteration (DESIGN.md A7); CHEBI:90227 (selumetinib), MONDO:0018975 (NF1), MONDO:0003304 (plexiform neurofibroma), HP:0003236 (Elevated circulating creatine kinase concentration), NCBITaxon:9606, OBI:0002985 (magnetic resonance imaging assay); tissue_id left null because tumor identity is grounded as MONDO:0003304. RTX-KG2: 0 edges for CHEBI:90227 with MONDO:0003304 or HP:0003236."
 }
