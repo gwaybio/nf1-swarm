@@ -12,8 +12,30 @@
   "source_date": "2012-01-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009918",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Lisch nodules",
+    "object_id": "HP:0009737"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -24,12 +46,19 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "eye",
-  "notes": "Single case report (18-year-old girl clinically diagnosed with NF1). Discussion refers to the corneal finding as \"keratoconus\" and general examination in Case Report also noted \"features of hypertelorism\".",
+  "tissue_id": "UBERON:0000970",
+  "notes": "Single case report (18-year-old girl clinically diagnosed with NF1). Discussion refers to the corneal finding as \"keratoconus\" and general examination in Case Report also noted \"features of hypertelorism\". Grounding (2026-12-26, SRI Name Resolver + Node Normalizer + EBI OLS4 HPO/UBERON): NF1=MONDO:0018975, Lisch nodules=HP:0009737, Ectopia pupillae (eccentric pupils)=HP:0009918; altered corneal curvature left ungrounded to avoid over-specifying keratoconus beyond the Case Report wording; tissue=UBERON:0000970 (eye); assay_id left unset (no exact OBI term for ophthalmological examination). RTX-KG2 check: MONDO:0018975|HP:0009737 (0 matches).",
   "assay": "ophthalmological examination"
 }
