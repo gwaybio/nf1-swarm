@@ -7,7 +7,28 @@
   "source_year": 2020,
   "source_date": "2020-02-19",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_YU16",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_YU16",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "thigh soft tissue",
@@ -46,5 +72,5 @@
   "organism": "human",
   "cell_line": "NCC-MPNST4-C1",
   "assay": "NCC Oncopanel v4 hybridization capture next-generation sequencing",
-  "notes": "Results, Table 3 ('Mutations in the established cell lines by NCC Oncopanel'; verbatim table-row slice from PMC XML extraction; paper formats '+3' with thin spaces around '+'). Case 4 was a 48-year-old man without clinical NF1. NCC-MPNST4-C1 also harbored CDKN2A, KDM6A, and ARAF homozygous deletions and TP53 NM_001126112.2:c.745A>G (p.R249G)."
+  "notes": "Results, Table 3 ('Mutations in the established cell lines by NCC Oncopanel'; verbatim table-row slice from PMC XML extraction; paper formats '+3' with thin spaces around '+'). Case 4 was a 48-year-old man without clinical NF1. NCC-MPNST4-C1 also harbored CDKN2A, KDM6A, and ARAF homozygous deletions and TP53 NM_001126112.2:c.745A>G (p.R249G). | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — single-cell-line somatic NF1 splice-site deletion observation; no Mutation CURIE available and a gene-level triple would drop variant specificity). Entities: NCBIGene:4763 (NF1), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor), CVCL_YU16 (NCC-MPNST4-C1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_YU16; tissue_id left null ('thigh soft tissue'), assay_id left null (targeted NGS panel). Variant normalization note: VariantValidator 4.0.1.dev7+gbdab9c72f could not map NM_001042492.2:c.5812+3delAGTA (redundant reference bases / NM_001042492.2 missing from UTA); original paper notation preserved. Sources: SRI Node Normalizer (accessed 2026-12-26); EBI OLS4 (MONDO, HPO, UBERON, ECO; accessed 2026-12-26); Cellosaurus REST API (accessed 2026-12-26); NCBI Taxonomy (NCBITaxon:9606); VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-26); RTX-KG2c via batch_ground_lookup.py (checked 2026-12-26: 0 direct edges for NCBIGene:4763 -> MONDO:0017827)."
 }

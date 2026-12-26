@@ -7,7 +7,33 @@
   "source_year": 2020,
   "source_date": "2020-02-19",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_YU17",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +45,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_YU17",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "popliteal fossa soft tissue",
@@ -34,7 +65,13 @@
   "assay_id": null,
   "variant": {
     "text": "NM_001042492.2:c.1756_1759del",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31223478_31223481del",
+    "mane_c_hgvs": "NM_001042492.3:c.1756_1759del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Thr586ValfsTer18)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
   "pending_id": "4011c397",
   "claim_text": "The pediatric NF1-associated MPNST cell line NCC-MPNST5-C1 harbors the NF1 frameshift deletion NM_001042492.2:c.1756_1759del (p.T586Vfs*18, COSM6853566).",
@@ -46,5 +83,5 @@
   "organism": "human",
   "cell_line": "NCC-MPNST5-C1",
   "assay": "NCC Oncopanel v4 hybridization capture next-generation sequencing",
-  "notes": "Results, Table 3 ('Mutations in the established cell lines by NCC Oncopanel'; verbatim table-row slice from PMC XML extraction; paper writes 'T586Vfs*18' without 'p.' prefix). Case 5 was a 9-year-old girl with NF1. NCC-MPNST5-C1 also harbored a CDKN2A homozygous deletion."
+  "notes": "Results, Table 3 ('Mutations in the established cell lines by NCC Oncopanel'; verbatim table-row slice from PMC XML extraction; paper writes 'T586Vfs*18' without 'p.' prefix). Case 5 was a 9-year-old girl with NF1. NCC-MPNST5-C1 also harbored a CDKN2A homozygous deletion. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — single-cell-line NF1 frameshift variant observation [COSM6853566]; a gene-level triple would drop variant specificity). Entities: NCBIGene:4763 (NF1), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), HP:0100697 (Malignant peripheral nerve sheath tumor), CVCL_YU17 (NCC-MPNST5-C1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_YU17; tissue_id left null ('popliteal fossa soft tissue'), assay_id left null (targeted NGS panel). Variant normalized to NC_000017.11:g.31223478_31223481del / NM_001042492.3:c.1756_1759del / NP_001035957.1:p.(Thr586ValfsTer18). Sources: SRI Node Normalizer (accessed 2026-12-26); EBI OLS4 (MONDO, HPO, UBERON, ECO; accessed 2026-12-26); Cellosaurus REST API (accessed 2026-12-26); NCBI Taxonomy (NCBITaxon:9606); VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-26); RTX-KG2c via batch_ground_lookup.py (checked 2026-12-26: 0 direct edges for NCBIGene:4763 -> MONDO:0017827)."
 }
