@@ -11,7 +11,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0858958",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0850335",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:546",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +51,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "glioma",
   "pending_id": "2959b753",
   "claim_text": "Molecular high-grade NF1-associated gliomas (n=14 profiled by DNA methylation) did not form a distinct epigenomic cluster but instead aligned with sporadic CNS tumor reference entities, most frequently high-grade astrocytoma with piloid features (HGAP, 36%, all 5 having co-occurring CDKN2A homozygous deletion and ATRX truncating mutations) and IDH-wildtype glioblastoma subclasses (43%).",
@@ -32,5 +69,5 @@
   "knowledge_level": "observation",
   "source_quote": "The 14 NF1-associated gliomas belonging to the molecular high-grade group did not form a distinct epigenomic cluster but instead aligned with other sporadic reference entities, most frequently high-grade astrocytoma with piloid features (HGAP, 36%) and various subclasses of IDH-wildtype glioblastoma (43%) (Fig. 5, Supplementary Fig. 4 [Online Resource 2], Supplementary Table 10 [Online Resource 1]). The five tumors that clustered together with HGAP all had co-occurring CDKN2A homozygous deletion and ATRX truncating mutations.",
   "assay": "genome-wide DNA methylation profiling (Illumina Infinium EPIC 850k BeadChip) and targeted next-generation DNA sequencing",
-  "notes": "Results, 'High-grade NF1-associated gliomas are epigenetically heterogeneous'. Among the 6 IDH-wildtype GBM-aligning tumors, 4 aligned with mesenchymal, 1 with MYCN, and 1 with midline subclasses; 1 tumor aligned with PXA and 1 with H3 K27-altered DMG."
+  "notes": "Results, 'High-grade NF1-associated gliomas are epigenetically heterogeneous'. Among the 6 IDH-wildtype GBM-aligning tumors, 4 aligned with mesenchymal, 1 with MYCN, and 1 with midline subclasses; 1 tumor aligned with PXA and 1 with H3 K27-altered DMG. [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer + nf1_core_cache (batch_ground_lookup.py, 2026-12-26): glioma=MONDO:0021042, high-grade astrocytoma with piloid features=MONDO:0858958, IDH-wildtype glioblastoma=MONDO:0850335, neurofibromatosis type 1=MONDO:0018975, CDKN2A=NCBIGene:1029, ATRX=NCBIGene:546, organism=NCBITaxon:9606 (tissue_id left null). Claim-only (semantic_triple: null): epigenetic methylation alignment and multi-gene co-occurrence classification observation."
 }

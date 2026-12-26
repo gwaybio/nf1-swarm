@@ -11,7 +11,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:546",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +46,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "glioma",
   "pending_id": "f4e42ad0",
   "claim_text": "In longitudinal genomic analysis of three paired initial and recurrent or synchronous metastatic NF1-associated gliomas, biallelic NF1 inactivation was shared across all three tumor pairs and CDKN2A homozygous deletion and ATRX mutation were shared in two pairs each, whereas recurrent specimens lacked newly acquired oncogenic drivers and showed private chromosomal copy number gains and losses.",
@@ -32,5 +64,5 @@
   "knowledge_level": "observation",
   "source_quote": "This demonstrated multiple chromosomal copy number gains and losses that were private to either the initial or recurrent/metastatic tumors, and an absence of newly acquired oncogenic drivers in the recurrent glioma specimens. Shared biallelic NF1 inactivation was present in all three tumor pairs, as well as shared CDKN2A homozygous deletion and ATRX mutation in two tumor pairs each, thereby indicating these were initiating truncal events critical to gliomagenesis in the setting of NF1.",
   "assay": "targeted next-generation DNA sequencing and copy number analysis (UCSF500 NGS Panel)",
-  "notes": "Paired initial and recurrent glioma specimens for 2 patients and paired primary glioma and synchronous bone metastasis for 1 patient (Results, 'Longitudinal genomic analysis of clinically aggressive NF1-associated gliomas', Fig. 6)."
+  "notes": "Paired initial and recurrent glioma specimens for 2 patients and paired primary glioma and synchronous bone metastasis for 1 patient (Results, 'Longitudinal genomic analysis of clinically aggressive NF1-associated gliomas', Fig. 6). [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer + nf1_core_cache (batch_ground_lookup.py, 2026-12-26): NF1=NCBIGene:4763, CDKN2A=NCBIGene:1029, ATRX=NCBIGene:546, glioma=MONDO:0021042, neurofibromatosis type 1=MONDO:0018975, organism=NCBITaxon:9606 (tissue_id left null). Claim-only (semantic_triple: null): longitudinal paired-specimen clonality observation of shared truncal alterations vs private CNVs."
 }

@@ -9,9 +9,31 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioma",
+    "object_id": "MONDO:0021042"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +42,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "glioma",
   "pending_id": "f5cd1171",
   "claim_text": "Biallelic inactivation of the NF1 gene was identified by targeted next-generation sequencing in 100% (47/47) of gliomas arising in patients with neurofibromatosis type 1, with the majority of NF1 mutations being truncating events (nonsense, frameshift, or splice site).",
@@ -32,5 +60,5 @@
   "knowledge_level": "observation",
   "source_quote": "Next-generation sequencing of gliomas arising in 47 NF1 patients revealed biallelic inactivation of the NF1 gene in all tumors (Fig. 1a, Supplementary Tables 5–7 [Online Resource 1]). The majority of NF1 mutations were truncating events (e.g., nonsense, frameshift, or splice site), with a lesser number of missense substitutions that were scattered across the coding sequence (Fig. 1b).",
   "assay": "targeted next-generation DNA sequencing (UCSF500 NGS Panel)",
-  "notes": "UCSF500 NGS Panel targeting 479 cancer-related genes and genome-wide copy number/zygosity across 47 NF1-associated gliomas (Results, 'Gliomas arising in the setting of neurofibromatosis type 1 are driven by biallelic NF1 inactivation via diverse mechanisms')."
+  "notes": "UCSF500 NGS Panel targeting 479 cancer-related genes and genome-wide copy number/zygosity across 47 NF1-associated gliomas (Results, 'Gliomas arising in the setting of neurofibromatosis type 1 are driven by biallelic NF1 inactivation via diverse mechanisms'). [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer + nf1_core_cache (batch_ground_lookup.py, 2026-12-26): NF1=NCBIGene:4763, glioma=MONDO:0021042, neurofibromatosis type 1=MONDO:0018975, organism=NCBITaxon:9606 (tissue 'glioma' is tumor disease in MONDO, tissue_id left null). RTX-KG2 check: NCBIGene:4763|MONDO:0021042 returned 0 matches."
 }

@@ -11,7 +11,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +36,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "glioma",
   "pending_id": "a3f8e341",
   "claim_text": "In 47 NF1-associated gliomas, somatic inactivation of the remaining wild-type NF1 allele occurred via a single event in 36/47 tumors—most often loss of heterozygosity (22/47), truncating or missense mutation (12/47), or structural rearrangement (2/47)—whereas 11/47 tumors harbored two or more somatic events contributing to inactivation of the remaining wild-type NF1 allele.",
@@ -32,5 +54,5 @@
   "knowledge_level": "observation",
   "source_quote": "In 36 of the 47 gliomas, the second NF1 allele was somatically inactivated by a single event, most often via LOH (n = 22) or less frequently via truncating or missense mutation (n = 12) or structural rearrangement (n = 2). The other 11 gliomas demonstrated two or more somatic events contributing to inactivation of the remaining wild-type NF1 allele.",
   "assay": "targeted next-generation DNA sequencing and copy number/zygosity analysis (UCSF500 NGS Panel)",
-  "notes": "Results, 'Gliomas arising in the setting of neurofibromatosis type 1 are driven by biallelic NF1 inactivation via diverse mechanisms'. Constitutional normal DNA was sequenced for 21/47 patients (19 heterozygous germline, 2 constitutional mosaic at 37% and 38% VAF)."
+  "notes": "Results, 'Gliomas arising in the setting of neurofibromatosis type 1 are driven by biallelic NF1 inactivation via diverse mechanisms'. Constitutional normal DNA was sequenced for 21/47 patients (19 heterozygous germline, 2 constitutional mosaic at 37% and 38% VAF). [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer + nf1_core_cache (batch_ground_lookup.py, 2026-12-26): NF1=NCBIGene:4763, glioma=MONDO:0021042, neurofibromatosis type 1=MONDO:0018975, organism=NCBITaxon:9606 (tissue_id left null as glioma is a MONDO tumor term). Claim-only (semantic_triple: null): descriptive spectrum of somatic second-hit inactivation mechanisms (single event LOH/mutation/rearrangement vs >=2 events) has no fitting Biolink predicate. RTX-KG2 check: NCBIGene:4763|MONDO:0021042 returned 0 matches."
 }

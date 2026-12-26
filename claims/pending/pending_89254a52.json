@@ -11,7 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +41,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "glioma",
   "pending_id": "89254a52",
   "claim_text": "Among four patients with molecular high-grade NF1-associated gliomas treated with MEK inhibitors, three experienced glioma progression on single-agent MEK inhibitor therapy, whereas the fourth achieved stable disease with absence of tumor growth on combination therapy with trametinib plus the mTOR inhibitor everolimus.",
@@ -32,5 +59,5 @@
   "knowledge_level": "observation",
   "source_quote": "Of the four patients with NF1-associated gliomas belonging to the molecular high-grade group, three demonstrated glioma progression during treatment with MEK inhibitor as a single agent. The fourth patient experienced stable disease and absence of tumor growth while on the combination of trametinib and everolimus (a small molecule mTOR inhibitor).",
   "assay": "clinical radiographic response assessment",
-  "notes": "Results, 'Treatment with MEK inhibitors for patients with NF1-associated gliomas' (Fig. 4)."
+  "notes": "Results, 'Treatment with MEK inhibitors for patients with NF1-associated gliomas' (Fig. 4). [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer + nf1_core_cache (batch_ground_lookup.py, 2026-12-26): trametinib=CHEBI:75998, everolimus=CHEBI:68478, glioma=MONDO:0021042, neurofibromatosis type 1=MONDO:0018975, organism=NCBITaxon:9606 (tissue_id left null). Claim-only (semantic_triple: null): multi-agent / generic MEK inhibitor progression vs trametinib + everolimus combination clinical response observation. RTX-KG2 check: CHEBI:75998|MONDO:0021042 and CHEBI:68478|MONDO:0021042 returned 0 matches."
 }
