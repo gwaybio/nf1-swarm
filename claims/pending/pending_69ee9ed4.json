@@ -13,12 +13,37 @@
   "source_date": "2025-05-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case 1 (Section 2.1): 18-year-old male with sporadic NF1 and inoperable lumbosacral plexus PN extending along the left lower leg (initial baseline volume 2794 cm3 prior to first initiation at age 13). Selumetinib was restarted 53 weeks after an initial 16-week course; the 41% volume reduction was documented at cycle 38 relative to the second restart date.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "name": "selumetinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "name": "plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case 1 (Section 2.1): 18-year-old male with sporadic NF1 and inoperable lumbosacral plexus PN extending along the left lower leg (initial baseline volume 2794 cm3 prior to first initiation at age 13). Selumetinib was restarted 53 weeks after an initial 16-week course; the 41% volume reduction was documented at cycle 38 relative to the second restart date. Grounded 2026-12-25 via nf1_core_cache, SRI Name Resolver, and SRI Node Normalizer (CHEBI:90227, MONDO:0003304 [HP:0009732 normalized], MONDO:0018975, NCBITaxon:9606). Triple CHEBI:90227 TREATS MONDO:0003304 reflects clinical 41% volumetric PN reduction on selumetinib monotherapy. RTX-KG2 queried 2026-12-25: 0 existing edges for CHEBI:90227|MONDO:0003304 and CHEBI:90227|MONDO:0018975.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "source_quote": "The patient continued to receive selumetinib monotherapy, with radiological confirmation of a 41% reduction in target PN volume documented at the 38th cycle, in comparison to the second restart date. The patient exhibited complete pain control (VAS = 0) from a clinical perspective.",
   "bel_notation": null,
   "curation_history": [
@@ -26,10 +51,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "radiological imaging; Visual Analog Scale (VAS)"
 }
