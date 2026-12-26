@@ -3097,3 +3097,4 @@
 | Mukhtar et al. (2005) — Can J Surg | 16248144 | 3 | 2026-12-26 | e368b871, ed2374ad, 604badee |
 | Jia et al. (2020) | 32323813 | 19 | 2026-12-26 | 2b67a36c, 556a127a, 20eeb7eb, 99fe428d, 8314cd6f, 3f045081, 37c5b4fd, b0ea5106, f13f0466, 874d1fc0, b04244a7, 36008309, 57c49287, a9b173f2, a09c165a, f3e78b59, 62433c5b, 3c8052c7, cc2a63c5 |
 | Shrestha RM, Bhatt S, Shrestha P et al. (2022) — JNMA J Nepal Med Assoc | 35690984 | 2 | 2026-12-26 | dbd14825, f4a67fbc |
+| Byun YS, Park YH (2012) | 22670083 | 3 | 2026-12-26 | 86c104bf, cbf2c075, 873b8f9b |
