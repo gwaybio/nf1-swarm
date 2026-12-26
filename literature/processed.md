@@ -3187,3 +3187,4 @@
 | Evans et al. (2005) — J Med Genet — Multiple meningiomas: differential involvement of the NF2 gene in children and adults | 15635074 | 3 | 2026-12-26 | dad2ae8c, 35ea8907, 8078dfd9 |
 | Yamamoto et al. (2015) | 26442164 | 4 | 2026-12-26 | a89600b6, a3061c68, fd916fad, 12c55958 |
 | Kim SJ, Seo JH, Lee SW et al. (2003) — Korean J Intern Med | 14619393 | 3 | 2026-12-26 | 9fa61d0f, b06d16d3, bb49496f |
+| Woodfield et al. (2016) BMC Cancer | 26925841 | 6 | 2026-12-26 | 3e96f896, 6dbacbe9, 1bf51972, b60ce135, 2a244183, 32eab3ce |
