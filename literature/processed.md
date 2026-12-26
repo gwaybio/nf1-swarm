@@ -2267,3 +2267,4 @@
 | Kiel C, Serrano L (2014) — Mol Syst Biol | 24803665 | 4 | 2026-12-25 | f1538fc0, da92d71c, 893afe04, 1a210d56 |
 | Dai et al. (2012) J Clin Invest | 22945628 | 20 | 2026-12-25 | 08a3d60f, 56897c07, 06f324ea, 4192794b, f6fab7b7, a3ad239e, 33126d79, dad8962f, 3f96ce1e, 558d2407, 71a90490, c750f594, 05794522, 1e6d520b, 6aba43a9, c6cc32fb, 66fa6d68, d30857c1, 59d45eae, 3395159b |
 | Chen et al. (2015) | 26400094 | 8 | 2026-12-25 | ebc4837d, a3a1d241, 81175d19, 8e8f6409, 94508cb3, cf8b7428, 022b41f2, e1f69b13 |
+| Merker VL et al. (2024) Clin Trials | 38140900 | 5 | 2026-12-25 | c47b7020, 3958f799, 486ce47e, 9d672d6e, eb4a766a |
