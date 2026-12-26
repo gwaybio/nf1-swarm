@@ -3095,3 +3095,4 @@
 | Kecer et al. (2024) — Cesk Slov Oftalmol | 38413225 | 6 | 2026-12-26 | pending_3c2cce18, pending_27f1a7cd, pending_2dbea7ce, pending_8a5e169c, pending_cb166166, pending_784cf778 |
 | Seth A, Ghosh B, Gupta A, Goel N (2016) Saudi J Ophthalmol | 26949362 | 3 | 2026-12-26 | 07ccb743, e83d9057, 24e9d7cf |
 | Mukhtar et al. (2005) — Can J Surg | 16248144 | 3 | 2026-12-26 | e368b871, ed2374ad, 604badee |
+| Jia et al. (2020) | 32323813 | 19 | 2026-12-26 | 2b67a36c, 556a127a, 20eeb7eb, 99fe428d, 8314cd6f, 3f045081, 37c5b4fd, b0ea5106, f13f0466, 874d1fc0, b04244a7, 36008309, 57c49287, a9b173f2, a09c165a, f3e78b59, 62433c5b, 3c8052c7, cc2a63c5 |
