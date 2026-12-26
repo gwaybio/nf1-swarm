@@ -3160,3 +3160,4 @@
 | Kim BK, Choi YS, Gwoo S et al. (2012) — J Med Case Rep | 22747746 | 3 | 2026-12-26 | pending_c6d6f02b, pending_b53ac5e0, pending_a7f650d0 |
 | Deo, Huang & Van Raamsdonk (2013) PLoS One | 23555837 | 4 | 2026-12-26 | 315bfd89, a5cd2fa3, cc48034d, e830014d |
 | Johansson et al. (2022) — NF1 as a source of hereditary economic inequality | 34955382 | 7 | 2026-12-26 | pending_cd31084b, pending_a8b16ced, pending_efe686b4, pending_e53894f0, pending_75363266, pending_f457052d, pending_71a79edb |
+| Güler S, Yeşil G, Önal H (2017) — Balkan Med J | 28552839 | 9 | 2026-12-26 | f4f56ba8, 2b3fd80a, fd58e9d1, 7fa9da57, abb450a4, 4127a9c0, 6757a874, 08241d9c, 211fda1d |
