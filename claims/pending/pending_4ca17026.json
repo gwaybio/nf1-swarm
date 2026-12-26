@@ -10,7 +10,23 @@
   "source_date": "2024-01-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007010",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,15 +37,20 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "oligodendrocyte",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000128",
   "tissue": null,
   "tissue_id": null,
   "genotype_id": null,
@@ -42,6 +63,6 @@
   "genotype": "PlpCreERT2; Nf1FLOX/FLOX",
   "assay": "complex wheel (CW) voluntary running fine motor skill learning test",
   "source_quote": "The max speed achieved per night during the first introduction to the CWs showed modest but statistically significantly lower values only in pNf1f/f males (two-way ANOVA; p = 0.036, genotype as source of variability); nonetheless, the max speed slopes for both pNf1 mutants were significantly different compared with that of the WTs (Figure 3C, inset, two-tailed simple linear regression). A decrease in max speed on N12–14 was found in pNf1f/f vs. WT mice (Bonferroni’s post hoc test).",
-  "notes": "Both pNf1 f/+ and pNf1 f/f males had significantly different max speed slopes vs WT (two-tailed simple linear regression), but only pNf1 f/f males showed significantly lower overall max speed by two-way ANOVA (p = 0.036; Section 3.4, Figure 3C).",
+  "notes": "Both pNf1 f/+ and pNf1 f/f males had significantly different max speed slopes vs WT (two-tailed simple linear regression), but only pNf1 f/f males showed significantly lower overall max speed by two-way ANOVA (p = 0.036; Section 3.4, Figure 3C). | Grounded by Otto (2026-12-25, claim-only: semantic_triple=null — specific measured behavioral metric [nightly maximum running speed] and homozygous-vs-hemizygous gene-dose contrast; no Biolink predicate in edge_constraints.yaml captures allele-dosage kinetic differences per DESIGN.md A7). Entities: NCBIGene:18015 (mouse Nf1), HP:0007010 (Poor fine motor coordination), MONDO:0018975 (neurofibromatosis type 1). Context: NCBITaxon:10090 (Mus musculus), CL:0000128 (oligodendrocyte); genotype_id null; assay_id null. RTX-KG2c PloverDB: 0 edges for NCBIGene:18015 -> HP:0007010. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, Biolink v4.4.4), ECO:0000179 verified via identifier_lookups.py, RTX-KG2c PloverDB; accessed 2026-12-25.",
   "pending_id": "4ca17026"
 }
