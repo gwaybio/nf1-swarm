@@ -17,13 +17,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "sacroiliac joint",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001365",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -32,7 +32,23 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100781",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -41,7 +57,12 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "Discussion; Case Report: 33-year-old female patient with von Recklinghausen’s disease; sacroiliac biopsy showed \"histological patterns consistent with NF, with fusiform cells and fibrillary cytoplasm making a typical lemuroid appearance\". Note: source quote contains author spelling \"malign transformation\"."
+  "notes": "Discussion; Case Report: 33-year-old female patient with von Recklinghausen’s disease; sacroiliac biopsy showed \"histological patterns consistent with NF, with fusiform cells and fibrillary cytoplasm making a typical lemuroid appearance\". Note: source quote contains author spelling \"malign transformation\". | Grounding (Otto, 2026-12-26): SRI Name Resolver + Node Normalizer (MONDO:0018975 neurofibromatosis type 1; HP:0009732 Plexiform neurofibroma [canonical MONDO:0003304]; HP:0100781 Abnormal sacroiliac joint morphology; UBERON:0001365 sacro-iliac joint; NCBITaxon:9606 Homo sapiens), ECO:0000180 verified; assay_id left null for compound assay (MRI [OBI:0002985] + histological examination). Claim-only (semantic_triple: null per DESIGN.md A7): clinical diagnostic-utility observation (MRI insufficient to exclude malignant transformation; histology required). RTX-KG2 check: 0 existing edges for MONDO:0018975->HP:0009732, MONDO:0018975->MONDO:0003304, or MONDO:0018975->HP:0100781."
 }
