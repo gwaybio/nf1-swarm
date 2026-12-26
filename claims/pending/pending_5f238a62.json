@@ -17,20 +17,42 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "right hemifacial mass",
   "assay": "biopsy histopathology (haematoxylin and eosin)",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0432361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011986",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Case report (n=1, 20-year-old man) and Figure 3 (H&E x20 and x100). Preceding sentence in Case report notes \"histopathological examination revealed spindle-shaped cells with serpentine nuclei in a collagenous matrix\", and Figure 3 caption notes \"ossified bone and fragments of spindle cell lesion\" and \"Diffuse proliferation of spindle cells with wavy nuclei\".",
+  "notes": "Case report (n=1, 20-year-old man) and Figure 3 (H&E x20 and x100). Preceding sentence in Case report notes \"histopathological examination revealed spindle-shaped cells with serpentine nuclei in a collagenous matrix\", and Figure 3 caption notes \"ossified bone and fragments of spindle cell lesion\" and \"Diffuse proliferation of spindle cells with wavy nuclei\". Grounding (Otto, 2026-12-26; SRI Name Resolver + Node Normalizer, HPO/MONDO/UMLS/NCBITaxon, ECO verified via identifier_lookups.py): UMLS:C0432361 (Diffuse neurofibroma), MONDO:0021061 (neurofibromatosis; kept general rather than MONDO:0018975 NF1 because paper does not molecularly confirm NF1), HP:0011986 (Ectopic ossification, for intralesional mineralized osteoid), NCBITaxon:9606 (Homo sapiens). RTX-KG2 check: 0 existing edges for MONDO:0021061|HP:0011986 and MONDO:0016755|HP:0011986. Claim-only (semantic_triple: null): single-case intralesional histopathology observation.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
