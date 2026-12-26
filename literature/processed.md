@@ -2756,3 +2756,4 @@
 | Su S, Bai Y, Lu Y et al. (2025) — Int J Dev Neurosci | 40891287 | 6 | 2026-12-26 | 0be256cd, 493f85ad, ce1cc25e, 02c00e69, 9e9ad98e, 91f81cd7 |
 | Lu HC et al. (2018) | 29796169 | 8 | 2026-12-26 | db35b2ee, 7c04a6ed, a86fd642, fdb0dccf, 21fffe73, 517a08c9, 0db9aa99, 39074ae9 |
 | Jendi et al. (2019) | 31763299 | 1 | 2026-12-26 | pending_7dbde16b |
+| Pai B, Ramos SI, Cheng WS et al. (2025) Cancer Res — spatial multiomics (snRNA-seq, snATAC-seq, Visium ST) of grade 4 HGG/GBM core vs. margin identifying EGFR/TEAD1-regulated glioma infiltration signature; NF1 mentioned only once in abstract as mutational driver of one of four profiled sporadic HGG specimens with no NF1-specific results or analysis reported (out of scope, 0 NF1 claims) | 40759029 | 0 | 2026-12-26 | 0 claims |
