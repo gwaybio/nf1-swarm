@@ -8,7 +8,23 @@
   "source_date": "2021-04-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012443",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +36,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,8 +64,14 @@
   "assay": "multivariable logistic regression of brain MRI findings and NF1 NGS/cDNA sequencing",
   "variant": {
     "text": "c.3721C>T; p.(R1241*)",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31235623C>T",
+    "mane_c_hgvs": "NM_001042492.3:c.3721C>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg1241Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "source_quote": "The presence of structural brain lesions on brain magnetic resonance imaging (MRI) (e.g., meningocele, syringomyelia, and Chiari II malformation) did positively correlate with the stop-gain variant c.3721C>T; p.(R1241*) (OR = 7.65; 95%CI = 1.21–48.36; p = 0.031) (Table 8).",
-  "notes": "Section 2.4 (Table 8), group A (n=365; 5 unrelated carriers in group A per Section 2.3; 29 with neuroimaging abnormalities). Reference transcript NM_001042492.3 (NP_001035957.1) stated in Section 2.3. Strength 2 due to small carrier count (n=5), wide CI, nominal p-value, and heterogeneous outcome noted by authors in Section 3."
+  "notes": "Section 2.4 (Table 8), group A (n=365; 5 unrelated carriers in group A per Section 2.3; 29 with neuroimaging abnormalities). Reference transcript NM_001042492.3 (NP_001035957.1) stated in Section 2.3. Strength 2 due to small carrier count (n=5), wide CI, nominal p-value, and heterogeneous outcome noted by authors in Section 3. Grounding (2026-12-25, SRI Name Resolver + Node Normalizer + nf1_core_cache, VariantValidator 4.0.1.dev7+gbdab9c72f): NCBIGene:4763 (NF1), MONDO:0018975 (NF1), HP:0012443 (Abnormal brain morphology), NCBITaxon:9606. RTX-KG2 check: 0 edges for NCBIGene:4763|HP:0012443. Claim-only (semantic_triple: null, DESIGN.md A7) due to within-NF1-cohort variant OR comparison and heterogeneous composite neuroimaging outcome."
 }
