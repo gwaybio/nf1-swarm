@@ -2402,3 +2402,4 @@
 | Lee J, Kim Y (2025) | 40300560 | 2 | 2026-12-25 | 56da9411, 517e88b0 |
 | Ishibashi et al. (2025) | 40922847 | 3 | 2026-12-25 | f7878470, 05a4d0e9, d056cc31 |
 | Koike et al. (2024) — Cureus | 39411370 | 3 | 2026-12-25 | 01b28ab0, 723c5162, 886cfb8c |
+| Rühlmann M, Gawlitza M, Dinc N et al. (2025) — Crit Care Explor | 41359294 | 4 | 2026-12-25 | pending_4719bcd8, pending_f4a85b73, pending_ce4493cf, pending_c82602b2 |
