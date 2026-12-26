@@ -2378,3 +2378,4 @@
 | Ottenhoff et al. (2020) | 32015538 | 7 | 2026-12-25 | pending_3e7a587e, pending_28f9a931, pending_9036135f, pending_4f92ab57, pending_a3be282d, pending_3ddffe0e, pending_deb09a34 |
 | Curtis KL et al. (2025) JAAD Int | 39618916 | 19 | 2026-12-25 | 98e278d8, 80dfa6b6, 50285204, f903fa4f, fb1da84d, 9c4410b9, 5c9bd40c, 0c0b80a5, 60c50e42, 8a7306f8, 7c5acde1, c646d4c3, 07cc9ec8, 77c8a578, 466edb86, 622c75b6, 38bc7234, de00e4b9, 56d7c36d |
 | Perez-Valencia JA, Gallon R, Chen Y et al. (2020) Genet Med | 32773772 | 6 | 2026-12-25 | 5a9bf9bc, 08fdd015, 5f56bc5c, efee26eb, 5f4e581f, 3909ff79 |
+| Evans DG, Ingham SL (2013) Appl Clin Genet | 23935382 | 14 | 2026-12-25 | 0301e8f2, 0d50122d, 1ac0b745, 25736411, 4d97d04a, 657e1e93, 67ed33bb, 6b235404, 82551c52, b57d9171, d5afc051, e8843dc6, fd52e05d, ffa6975a |
