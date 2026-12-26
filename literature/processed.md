@@ -3041,3 +3041,4 @@
 | Raut NG et al. (2024) JCI Insight | 38258905 | 13 | 2026-12-26 | 982dd7c5, 10a8fa04, 834cef71, 597d2aec, d2eea406, 56d528f4, fcd81f36, 4591614c, b3122f84, eb814da5, 06415404, 162af227, a01becdd |
 | Guo J, Chaney KE, Choi K et al. (2020) | 32266095 | 13 | 2026-12-26 | 816643e4, fc5d9756, e2344663, 238b311c, eb2c6b8c, fbb4e5be, 2f41ca47, 4fe23d9c, eedd81bd, c1926206, 5379d6bd, 3abd562b, 225733aa |
 | Gharekhanloo et al. (2022) — Gastroenterol Hepatol Bed Bench | 36311967 | 5 | 2026-12-26 | 5aceed57, 31d2f5d9, 2ed3f440, f77d1e94, cd294e77 |
+| Jonas RK et al. (2017) Biol Psychiatry Cogn Neurosci Neuroimaging | 28736755 | 10 | 2026-12-26 | 1d1c9650, 64a6c0ff, 94f15c08, 42c24668, d13cf79e, d71780e2, 2f8b6bb6, 151cffde, 8af00cb9, 284fe41f |
