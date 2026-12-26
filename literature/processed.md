@@ -2427,3 +2427,4 @@
 | Gururangan S, Fisher MJ, Allen JC et al. (2007) Neuro Oncol — Temozolomide in children with progressive low-grade glioma | 17347491 | 6 | 2026-12-25 | pending_b9065879, pending_59ab7975, pending_e315465b, pending_142fb6a2, pending_dfdc29bc, pending_4f226450 |
 | Lubbers et al. (2026) J Autism Dev Disord | 39395123 | 5 | 2026-12-25 | 01f1cd3c, 3ae76526, 7cefd0eb, 573548b2, b8772a10 |
 | Stivaros et al. (2018) Mol Autism — SANTA RCT of simvastatin for autism in young children with NF1 | 29484149 | 9 | 2026-12-25 | 4bc74b46, f9662e0b, 7c232c81, b5881d57, ca376321, d634ff46, 6051f617, 3513269d, bdc6aa98 |
+| Yoo et al. (2023) BMC Neurol — UK NF1 PN HRQoL and caregiver productivity | 37996843 | 10 | 2026-12-25 | d2da26b8, b826cca0, 5d9afa64, ea2931b5, 30d0265b, 1f68d1be, bdb7ea46, 5bfe8ab2, 2b365432, 130c66c7 |
