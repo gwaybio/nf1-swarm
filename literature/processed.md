@@ -2502,3 +2502,4 @@
 | Li et al. (2026) BMC Surg | 41545977 | 9 | 2026-12-25 | 4a28e256, 5d4947b0, 8958fbfd, e9a4093f, 846ac6bc, 791466b2, 3d282abc, 092fefcd, dad5a6de |
 | Li H et al. (2022) — Front Pediatr | 36061378 | 8 | 2026-12-25 | 02f0264c, 277d420a, 302c23b7, 0bc9ad30, 65c7e091, b1be39f3, 44060535, 0e0f144a |
 | Ferrari TA et al. (2023) — Skin Appendage Disord | 38306212 | 3 | 2026-12-25 | a14e651e, 03590173, 731507ab |
+| Mladenov & Stücker (2024) | 39682265 | 10 | 2026-12-25 | e5bee778, 10c4ff04, cb23760c, 86094180, 44a1f8bf, dd698704, b282b7e3, 78676721, 1ba57546, 18587d23 |
