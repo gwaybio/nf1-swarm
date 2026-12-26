@@ -3108,3 +3108,4 @@
 | Garty et al. (1994) — J Med Genet — NF1 in Israel survey of young adults | 7853369 | 7 | 2026-12-26 | a380c302, 0426fc95, e96a94d2, e90c591f, d2cf9387, 5dd52222, 4c88cb47 |
 | Manji et al. (2021) — Clin Cancer Res | 34321280 | 6 | 2026-12-26 | 20bf92ad, fc21e653, 9c15050d, bd4be6e6, 8fa84166, 984db6e7 |
 | Wei CJ, Yan C, Tang Y et al. (2020) — Front Oncol | 32850344 | 3 | 2026-12-26 | 67227c19, ae1a8cf9, 82f23b41 |
+| Pereira et al. (2007) Interv Neuroradiol | 20566100 | 5 | 2026-12-26 | 10be8c85, 86116e5d, 0b9a769c, d88a79c1, fc8ef33f |
