@@ -10,12 +10,48 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:122191576",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-2219528",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P23443",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "In STX3451-treated human NF1 MPNST ST88 cells, detached floating cells show significantly lower phosphorylation of AKT (S473 and T308) and S6K1 (T389) than attached cells, whereas attached cells show slightly increased pS6K1.",
@@ -24,9 +60,12 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST88",
+  "cell_line_id": "CVCL_8916",
   "cell_type": "malignant peripheral nerve sheath tumour cell",
   "assay": "Western blot",
+  "assay_id": "OBI:0000854",
   "source_quote": "We found that both attached and floating STX3451-treated cells had lower levels of pAKT S473 and T308, but the floating cells had significantly lower levels of S473 and T308 than those of the attached cells (Figure 4D and E). Phosphorylation of S6K1 was found to be slightly increased in attached cells, but was significantly reduced in floating cells (Figure 4E), indicating that levels of pS6K1 correlate with the ability of cells to attach to the substratum.",
-  "notes": "Western blots using antibodies to pAKT S473, pAKT T308, and pS6K1 T389; significance determined by Student's t-test, P<0.05 (Materials and methods: Western blots; Figure 4D-E)."
+  "notes": "Western blots using antibodies to pAKT S473, pAKT T308, and pS6K1 T389; significance determined by Student's t-test, P<0.05 (Materials and methods: Western blots; Figure 4D-E). | Grounded by Otto on 2026-12-26 (SRI Name Resolver/Node Normalizer, PubChem PUG-REST, EBI OLS4, Cellosaurus, RTX-KG2): claim-only (semantic_triple=null; differential subpopulation comparison between detached floating vs attached STX3451-treated cells with opposite pS6K1 directionality, DESIGN.md A7). Entities: STX3451=PUBCHEM.COMPOUND:122191576 (CHEMBL3622051), PI3K/AKT Signaling in Cancer=REACT:R-HSA-2219528 (pan-AKT isoform not resolved), S6K1/RPS6KB1=UniProtKB:P23443, MPNST=MONDO:0017827, NF1=MONDO:0018975, ST88-14=CVCL_8916. Context: NCBITaxon:9606, CVCL_8916, OBI:0000854 (cell_type_id omitted: tumor identity in MONDO). RTX-KG2: 0 edges for PUBCHEM.COMPOUND:122191576 -> REACT:R-HSA-2219528."
 }

@@ -8,14 +8,56 @@
   "source_date": "2015-10-20",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "STX3451",
+    "subject_id": "PUBCHEM.COMPOUND:122191576",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:122191576",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50114",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17026",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "STX3451 (300 nM) induces apoptosis in human NF1 MPNST ST88 cells even in the presence of 1 uM oestrogen or 1 uM progesterone, which otherwise significantly increase ST88 cell proliferation.",
@@ -24,9 +66,12 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST88",
+  "cell_line_id": "CVCL_8916",
   "cell_type": "malignant peripheral nerve sheath tumour cell",
   "assay": "CellTiter 96 cell viability assay",
+  "assay_id": "OBI:0003583",
   "source_quote": "In each of the cell lines ST88, S462, and PNF, proliferation significantly increased after progesterone or oestrogen treatment. However, STX3451 caused apoptosis in ST88 cells even when these hormones were present and demonstrably promoting cell growth.",
-  "notes": "1 uM oestrogen and/or 1 uM progesterone added alone or with 300 nM STX3451, replenished after 2 days (Materials and methods: Cell viability assays; Figure 1E)."
+  "notes": "1 uM oestrogen and/or 1 uM progesterone added alone or with 300 nM STX3451, replenished after 2 days (Materials and methods: Cell viability assays; Figure 1E). | Grounded by Otto on 2026-12-26 (SRI Name Resolver/Node Normalizer, PubChem PUG-REST, EBI OLS4, Cellosaurus, RTX-KG2): PUBCHEM.COMPOUND:122191576 (STX3451, CHEMBL3622051) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (MPNST); co-treatment context entities estrogen=CHEBI:50114, progesterone=CHEBI:17026, NF1=MONDO:0018975, ST88-14=CVCL_8916. Context: NCBITaxon:9606, CVCL_8916, OBI:0003583 (cell_type_id omitted: tumor identity in MONDO). RTX-KG2: 0 edges for PUBCHEM.COMPOUND:122191576 -> MONDO:0017827."
 }

@@ -10,12 +10,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:122191576",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "STX3451 (0.3 uM) disrupts actin microfilaments in human NF1 MPNST ST88 cells at 24 and 48 h, replacing long straight stress fibres seen in DMSO controls with prominent peripheral lamellipodia and shorter disorganised stress fibres.",
@@ -24,9 +50,12 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST88",
+  "cell_line_id": "CVCL_8916",
   "cell_type": "malignant peripheral nerve sheath tumour cell",
   "assay": "Alexa Fluor 488-phalloidin fluorescence microscopy",
+  "assay_id": "OBI:0003855",
   "source_quote": "Using phalloidin, we observed that instead of the long, straight actin-based stress fibres seen in DMSO-treated cells, ST88 cells that were still attached after 24 and 48 h in STX3451 had more prominent peripheral lamellipodia with spikes and shorter, disorganised stress fibres (Figure 2A). This suggests that in addition to breaking down microtubules, STX3451 caused reorganisation of actin molecules and disrupted long microfilaments.",
-  "notes": "ST88 cells treated with 0.3 uM STX3451 for 24 and 48 h versus DMSO control (Materials and methods: Immunohistochemistry; Figure 2A)."
+  "notes": "ST88 cells treated with 0.3 uM STX3451 for 24 and 48 h versus DMSO control (Materials and methods: Immunohistochemistry; Figure 2A). | Grounded by Otto on 2026-12-26 (SRI Name Resolver/Node Normalizer, PubChem PUG-REST, EBI OLS4, Cellosaurus, RTX-KG2): claim-only (semantic_triple=null; cellular actin cytoskeleton morphology observation, no matching Biolink predicate in edge_constraints.yaml, DESIGN.md A7). Entities: STX3451=PUBCHEM.COMPOUND:122191576 (CHEMBL3622051), MPNST=MONDO:0017827, NF1=MONDO:0018975, ST88-14=CVCL_8916. Context: NCBITaxon:9606, CVCL_8916, OBI:0003855 (cell_type_id omitted: tumor identity in MONDO). RTX-KG2: 0 edges for PUBCHEM.COMPOUND:122191576 -> MONDO:0017827."
 }

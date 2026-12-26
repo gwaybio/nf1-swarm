@@ -8,14 +8,61 @@
   "source_date": "2015-10-20",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "STX3451",
+    "subject_id": "PUBCHEM.COMPOUND:122191576",
+    "predicate": "INHIBITS",
+    "object": "PI3K/AKT Signaling in Cancer",
+    "object_id": "REACT:R-HSA-2219528"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:122191576",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-2219528",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:52289",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:85572",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "STX3451 (0.3 uM) reduces phosphorylation of AKT at S473 and T308 downstream of PI3K in human NF1 MPNST ST88 cells, though less strongly than the PI3K inhibitor wortmannin or the mTORC1/2 inhibitor KU0063794.",
@@ -24,9 +71,12 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST88",
+  "cell_line_id": "CVCL_8916",
   "cell_type": "malignant peripheral nerve sheath tumour cell",
   "assay": "Western blot",
+  "assay_id": "OBI:0000854",
   "source_quote": "Our results showed that although STX3451 indeed caused alterations in downstream PI3K phosphorylated components, reducing levels of both pAKT S473 and T308 (Figure 4A–C), the effect of STX3451 was not as pronounced as either wortmannin or KU0063794 (Figure 4A–C).",
-  "notes": "Cells serum-starved 18-24 h, pre-treated 30 min in serum-free medium, then treated 24 h in complete medium; bands quantified with ImageJ (Materials and methods: Western blots; Figure 4A-C)."
+  "notes": "Cells serum-starved 18-24 h, pre-treated 30 min in serum-free medium, then treated 24 h in complete medium; bands quantified with ImageJ (Materials and methods: Western blots; Figure 4A-C). | Grounded by Otto on 2026-12-26 (SRI Name Resolver/Node Normalizer, PubChem PUG-REST, EBI OLS4, Cellosaurus, RTX-KG2): PUBCHEM.COMPOUND:122191576 (STX3451, CHEMBL3622051) INHIBITS REACT:R-HSA-2219528 (PI3K/AKT Signaling in Cancer; pathway-level object used because anti-pAKT S473/T308 detects pan-AKT without isoform resolution). Comparators: wortmannin=CHEBI:52289, KU0063794=CHEBI:85572; MPNST=MONDO:0017827, NF1=MONDO:0018975, ST88-14=CVCL_8916. Context: NCBITaxon:9606, CVCL_8916, OBI:0000854 (cell_type_id omitted: tumor identity in MONDO). RTX-KG2: 0 edges for PUBCHEM.COMPOUND:122191576 -> REACT:R-HSA-2219528."
 }

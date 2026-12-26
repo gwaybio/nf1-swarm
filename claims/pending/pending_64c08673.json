@@ -8,14 +8,36 @@
   "source_date": "2015-10-20",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "STX3451",
+    "subject_id": "PUBCHEM.COMPOUND:122191576",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:122191576",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "STX3451 (300 nM) severely reduces proliferation of human benign plexiform neurofibroma PNF cells without reducing the viability of remaining cells or inducing apoptosis.",
@@ -24,9 +46,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "PNF",
   "cell_type": "plexiform neurofibroma cell",
   "assay": "CellTiter 96 cell viability assay",
+  "assay_id": "OBI:0003583",
   "source_quote": "Addition of STX3451 to the PNF cell culture severely reduced the proliferation of PNF cells, although the viability of the remaining PNF cells was not affected (Figure 1E) and we found no evidence of apoptosis.",
-  "notes": "Tested at 300 nM STX3451 alone or with 1 uM oestrogen or progesterone in CellTiter 96 assay (Materials and methods: Cell viability assays; Figure 1E)."
+  "notes": "Tested at 300 nM STX3451 alone or with 1 uM oestrogen or progesterone in CellTiter 96 assay (Materials and methods: Cell viability assays; Figure 1E). | Grounded by Otto on 2026-12-26 (SRI Name Resolver/Node Normalizer, PubChem PUG-REST, EBI OLS4, RTX-KG2): PUBCHEM.COMPOUND:122191576 (STX3451, CHEMBL3622051) BENEFICIAL_IN_MODELS_OF MONDO:0003304 (plexiform neurofibroma). Context: NCBITaxon:9606, OBI:0003583 (cell_line_id omitted: 'PNF' lacks a specific Cellosaurus accession in claim; cell_type_id omitted: tumor identity in MONDO). RTX-KG2: 0 edges for PUBCHEM.COMPOUND:122191576 -> MONDO:0003304."
 }

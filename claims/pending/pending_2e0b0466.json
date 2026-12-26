@@ -10,12 +10,43 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:122191576",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42574",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "STX3451 (0.3 uM) increases caspase-3 activation in attached human NF1 MPNST ST88 cells to 40% at 24 h and 67% at 48 h, compared with 11% in DMSO vehicle controls.",
@@ -24,9 +55,12 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST88",
+  "cell_line_id": "CVCL_8916",
   "cell_type": "malignant peripheral nerve sheath tumour cell",
   "assay": "anti-phospho-caspase-3 immunocytochemistry",
+  "assay_id": "OBI:0002174",
   "source_quote": "We found that by 24 h after treatment with STX3451, the percentage of phospho-caspase-3 positive cells was >3 times (40%) of that of cells grown under DMSO control conditions. By 48 h, 67% of the remaining attached cells treated with STX3451 were caspase-3 positive, about six times of that of cells in DMSO control, although the percentage was the same (11%) between 24 and 48 h in DMSO (Figure 2B).",
-  "notes": "ST88 cells treated with 0.3 uM STX3451 and stained with anti-phospho-caspase-3 antibody (Materials and methods: Immunohistochemistry; Results, Figure 2B)."
+  "notes": "ST88 cells treated with 0.3 uM STX3451 and stained with anti-phospho-caspase-3 antibody (Materials and methods: Immunohistochemistry; Results, Figure 2B). | Grounded by Otto on 2026-12-26 (SRI Name Resolver/Node Normalizer, PubChem PUG-REST, EBI OLS4, Cellosaurus, RTX-KG2): claim-only (semantic_triple=null; quantitative cellular caspase-3 activation marker observation, and ACTIVATES domain is Protein-only rather than Drug, DESIGN.md A7). Entities: STX3451=PUBCHEM.COMPOUND:122191576 (CHEMBL3622051), CASP3=UniProtKB:P42574, MPNST=MONDO:0017827, NF1=MONDO:0018975, ST88-14=CVCL_8916. Context: NCBITaxon:9606, CVCL_8916, OBI:0002174 (cell_type_id omitted: tumor identity in MONDO). RTX-KG2: 0 edges for PUBCHEM.COMPOUND:122191576 -> MONDO:0017827."
 }

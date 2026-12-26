@@ -8,14 +8,46 @@
   "source_date": "2015-10-20",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "STX3451",
+    "subject_id": "PUBCHEM.COMPOUND:122191576",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:122191576",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "In 3D agarose spheroid culture, STX3451 reduces human NF1 MPNST ST88 spheroid diameter to 57% of original size after 4 days, compared with approximately 20% diameter growth in DMSO vehicle controls.",
@@ -24,9 +56,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ST88",
+  "cell_line_id": "CVCL_8916",
   "cell_type": "malignant peripheral nerve sheath tumour cell",
   "assay": "3D cell spheroid formation and diameter assay",
   "source_quote": "Our results showed that 4 days after treatment with DMSO vehicle, ST88 spheroids grew ∼20% in diameter (Figure 6A and B), whereas spheroids treated with STX3451 decreased in diameter to 57% of their original size.",
-  "notes": "10,000 ST88 cells per well formed spheroids over 60 h before 4-day treatment with 0.3 uM STX3451 or DMSO (Materials and methods: 3D cell spheroid formation and testing; Figure 6A-B)."
+  "notes": "10,000 ST88 cells per well formed spheroids over 60 h before 4-day treatment with 0.3 uM STX3451 or DMSO (Materials and methods: 3D cell spheroid formation and testing; Figure 6A-B). | Grounded by Otto on 2026-12-26 (SRI Name Resolver/Node Normalizer, PubChem PUG-REST, EBI OLS4, Cellosaurus, RTX-KG2): PUBCHEM.COMPOUND:122191576 (STX3451, CHEMBL3622051) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (MPNST). Context: NCBITaxon:9606, CVCL_8916 (cell_type_id omitted: tumor identity in MONDO; assay_id omitted: no OBI term for 3D spheroid diameter assay). RTX-KG2: 0 edges for PUBCHEM.COMPOUND:122191576 -> MONDO:0017827."
 }

@@ -8,14 +8,46 @@
   "source_date": "2015-10-20",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "STX3451",
+    "subject_id": "PUBCHEM.COMPOUND:122191576",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:122191576",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "STX3451 promotes cell death in human NF1 MPNST S462 cells compared with DMSO vehicle control.",
@@ -24,9 +56,12 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
+  "cell_line_id": "CVCL_1Y70",
   "cell_type": "malignant peripheral nerve sheath tumour cell",
   "assay": "CellTiter 96 cell viability assay",
+  "assay_id": "OBI:0003583",
   "source_quote": "We found that STX3451 promoted cell death in S462 cells and slowed the growth of HEK293 cells, compared with the DMSO control treatment.",
-  "notes": "Cell viability assessed using CellTiter 96 assay versus DMSO vehicle control (Materials and methods: Cell viability assays; Figure 1D)."
+  "notes": "Cell viability assessed using CellTiter 96 assay versus DMSO vehicle control (Materials and methods: Cell viability assays; Figure 1D). | Grounded by Otto on 2026-12-26 (SRI Name Resolver/Node Normalizer, PubChem PUG-REST, EBI OLS4, Cellosaurus, RTX-KG2): PUBCHEM.COMPOUND:122191576 (STX3451, CHEMBL3622051) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (MPNST). Context: NCBITaxon:9606, CVCL_1Y70 (S462), OBI:0003583 (cell_type_id omitted: tumor identity in MONDO). RTX-KG2: 0 edges for PUBCHEM.COMPOUND:122191576 -> MONDO:0017827."
 }
