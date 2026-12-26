@@ -13,8 +13,19 @@
   "source_date": "2023-11-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Table 2 reports PROMIS GH PHS SD as 9.19 (rounded to 9.2 in Results text), median 44.9 (IQR 13.4), MHS median 38.8 (IQR 17.0), and INF1-QOL median 11.00 (IQR 7.00, range 1-26; scale 0-42, higher indicates worse HRQoL).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Table 2 reports PROMIS GH PHS SD as 9.19 (rounded to 9.2 in Results text), median 44.9 (IQR 13.4), MHS median 38.8 (IQR 17.0), and INF1-QOL median 11.00 (IQR 7.00, range 1-26; scale 0-42, higher indicates worse HRQoL). Grounded 2026-12-25 via SRI Name Resolver/Node Normalizer & nf1_core_cache (MONDO:0018975, HP:0009732 [normalizes to MONDO:0003304]; organism NCBITaxon:9606). Claim-only (DESIGN.md A7): measured PROMIS Global Health and INF1-QOL HRQoL outcomes; questionnaires have no OBI ID. RTX-KG2 check (2026-12-25): 0 direct edges for MONDO:0018975->HP:0009732.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +37,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
