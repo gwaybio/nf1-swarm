@@ -9,9 +9,32 @@
   "status": "pending",
   "source_tier": "primary",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastrointestinal stroma tumor",
+    "object_id": "HP:0100723",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002249",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,16 +43,21 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "jejunum",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002115",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +71,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "We here present a rare case of a 57-year-old male diagnosed with NF1 30 years back, presented in our emergency department with complaints of black, tarry stools later diagnosed to have multiple GIST in jejunum.",
-  "notes": "Single-patient case report (n=1, 57-year-old male with NF1 diagnosed 30 years prior and diffuse cutaneous neurofibromas). Case report macroscopic examination: \"seven submucosal small to large nodular masses extending up to the serosa wall\" ranging from 0.5 cm to 10.5 cm, with mucosal ulceration overlying the largest mass explaining melena and severe iron deficiency anemia."
+  "notes": "Single-patient case report (n=1, 57-year-old male with NF1 diagnosed 30 years prior and diffuse cutaneous neurofibromas). Case report macroscopic examination: \"seven submucosal small to large nodular masses extending up to the serosa wall\" ranging from 0.5 cm to 10.5 cm, with mucosal ulceration overlying the largest mass explaining melena and severe iron deficiency anemia. Grounding (otto, 2026-12-25): SRI Name Resolver + Node Normalizer & EBI OLS4 (MONDO:0018975 neurofibromatosis type 1, HP:0100723 Gastrointestinal stroma tumor [normalizes to MONDO:0011719 in SRI], HP:0002249 Melena, NCBITaxon:9606 Homo sapiens, UBERON:0002115 jejunum, ECO:0000180 clinical study evidence); RTX-KG2 check: 0 edges for MONDO:0018975|HP:0100723, 0 for MONDO:0018975|MONDO:0011719, 0 for MONDO:0018975|HP:0002249."
 }

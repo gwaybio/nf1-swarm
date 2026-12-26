@@ -11,7 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10721",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q5XXA6",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,16 +41,21 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "jejunum",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002115",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +69,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The microscopic examination of the specimen showed spindle shaped tumor cells while immunohistochemistry showed CD117 (c-KIT) and DOG-1 positivity.",
-  "notes": "Single-patient case report (n=1, 57-year-old male with NF1 and seven jejunal GIST nodules). Case report microscopy: \"spindle shaped tumor cells arranged in fascicles and bundles occupying the submucosa and muscularis propria\", histological grade G1 (1/50 hpf mitotic figures), no lymphatic/vascular/perineural invasion, AJCC/CAP 2020 pT4 stage, high risk per Joensuu criteria. Fig. 4A,B caption notes \"focal weak membranous immunoreactivity\" for both CD117 and DOG1."
+  "notes": "Single-patient case report (n=1, 57-year-old male with NF1 and seven jejunal GIST nodules). Case report microscopy: \"spindle shaped tumor cells arranged in fascicles and bundles occupying the submucosa and muscularis propria\", histological grade G1 (1/50 hpf mitotic figures), no lymphatic/vascular/perineural invasion, AJCC/CAP 2020 pT4 stage, high risk per Joensuu criteria. Fig. 4A,B caption notes \"focal weak membranous immunoreactivity\" for both CD117 and DOG1. Grounding (otto, 2026-12-25): SRI Name Resolver + Node Normalizer & EBI OLS4 (MONDO:0018975 neurofibromatosis type 1, MONDO:0011719 gastrointestinal stromal tumor, UniProtKB:P10721 KIT/CD117 [normalizes to NCBIGene:3815], UniProtKB:Q5XXA6 ANO1/DOG-1 [normalizes to NCBIGene:55107], NCBITaxon:9606 Homo sapiens, UBERON:0002115 jejunum, ECO:0000180 clinical study evidence); RTX-KG2 check: 0 edges for MONDO:0018975|MONDO:0011719. Claim-only (semantic_triple: null): tumor histopathological morphology and IHC marker positivity profile have no Biolink predicate."
 }
