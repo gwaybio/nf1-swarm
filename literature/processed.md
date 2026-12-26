@@ -3209,3 +3209,4 @@
 | Karpinsky et al. (2018) J Cancer Res Clin Oncol | 29332262 | 8 | 2026-12-26 | ef2a70b7, 142fc3c6, 0e4b32aa, 8e80550b, 569f25de, e6e3ec83, fed9ff3b, 58ec6361 |
 | Nemoto et al. (2022) CVIR Endovasc | 35922696 | 2 | 2026-12-26 | 50f14966, 0ede2fbe |
 | Takata et al. (2022) — J Vasc Surg Cases Innov Tech | 36248389 | 3 | 2026-12-26 | pending_e7e44ff9, pending_a9fcdcf3, pending_f3e8440e |
+| Rajahram D, Satchithanantham V, Veerasingam S et al. (2023) — Int J Surg Case Rep | 37487355 | 2 | 2026-12-26 | 13d14568, 3cc8c805 |
