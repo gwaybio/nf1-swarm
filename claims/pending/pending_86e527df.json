@@ -14,24 +14,54 @@
   "source_tier": "primary",
   "source_quote": "During upper endoscopy, a mass was observed stretching from the lower esophagus to the gastric cardia, leading to partial esophageal obstruction ( Fig. 1 b). Endoscopic ultrasound depicted a hypoechoic submucosal mass, distinguished by several anechoic lesions extending into the esophageal lumen ( Fig. 1 c).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n = 1; 72-year-old woman with 'a 20-year history of intermittent subxiphoid pain, which intensified in the past 2 months' and 'dermal manifestations suggestive of neurofibromatosis'). Context from Case Presentation: 'Enhanced computed tomography identified thickening of the distal esophageal wall'; resected specimen 'measured 3.0 × 5.0 × 5.0 cm' and 'Histopathological evaluation confirmed neurofibromatosis, identified by neurofibromatous cells encircling the specimen.'",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005240",
+      "name": "Esophageal obstruction",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021355",
+      "name": "neoplasm of esophagus",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n = 1; 72-year-old woman with 'a 20-year history of intermittent subxiphoid pain, which intensified in the past 2 months' and 'dermal manifestations suggestive of neurofibromatosis'). Context from Case Presentation: 'Enhanced computed tomography identified thickening of the distal esophageal wall'; resected specimen 'measured 3.0 × 5.0 × 5.0 cm' and 'Histopathological evaluation confirmed neurofibromatosis, identified by neurofibromatous cells encircling the specimen.' Grounding (Otto, 2026-12-26; SRI Name Resolver + Node Normalizer + nf1_core_cache; MONDO, HP, UBERON, NCBITaxon): grounded Disease->Phenotype HAS_PHENOTYPE triple MONDO:0018975 -> HP:0005240 (Esophageal obstruction) with MONDO:0021355 (neoplasm of esophagus) as additional related_node. Compound tissue 'lower esophagus; gastric cardia' maps to UBERON:0001043 (esophagus) and UBERON:0001162 (cardia of stomach); tissue_id left null to avoid dropping either structure. RTX-KG2 check: MONDO:0018975|HP:0005240 -> 0 existing edges; MONDO:0018975|MONDO:0021355 -> 0 existing edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Esophageal obstruction",
+    "object_id": "HP:0005240"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
