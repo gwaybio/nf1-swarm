@@ -2881,3 +2881,4 @@
 | Furlong W, Barr RD, Feeny D et al. (2005) — Health Qual Life Outcomes | 15647118 | 7 | 2026-12-26 | 6076334a, 4f61d248, d940c7da, 7d40cd41, d43c4f72, 62a1f2bd, 8e33ca8a |
 | Mao et al. (2021) Cureus | 33659131 | 2 | 2026-12-26 | fdf68353, a1d4640e |
 | Felker et al. (2026) — Genet Med — All of Us NF1 genotype-first penetrance | 41277540 | 9 | 2026-12-26 | pending_933f714f, pending_a55e3cd1, pending_18066994, pending_39e4992f, pending_369bcbd7, pending_175166b6, pending_9c55cd6d, pending_c526226b, pending_f0b9780d |
+| Masica & Karchin (2011) Cancer Res | 21555372 | 1 | 2026-12-26 | pending_bc0ee4b1 |
