@@ -3233,3 +3233,4 @@
 | Johnson DB, Frampton GM, Rioth MJ et al. (2016) — Cancer Immunol Res | 27671167 | 3 | 2026-12-26 | pending_761ef05a, pending_60334dbb, pending_3e40f4d0 |
 | O'Mara TA et al. (2018) Nat Commun | 30093612 | 2 | 2026-12-26 | pending_d7dc74f6, pending_5d64f938 |
 | Omura T, Ikawa K, Kudo E et al. (2023) — Surg Case Rep | 37079137 | 4 | 2026-12-26 | 65f06c46, 6224ef76, deb11146, 5f9bd8c9 |
+| Lubeck et al. (2015) J Immunol | 26002977 | 9 | 2026-12-26 | ba2e7d32, c83f7a53, 9ba90e97, f21fe6f5, 6170d72c, 5e98cc63, 48199df2, c3e7c262, 237c3be0 |
