@@ -2982,3 +2982,4 @@
 | Chu YC, Yoon YH, Han HS et al. (2003) J Korean Med Sci — sporadic non-NF1 intrathoracic ancient neurilemmoma with malignant transformation case report (39-year-old man explicitly without stigmata of von Recklinghausen's disease/NF1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in discussion citing prior MPNST literature; out of scope, 0 NF1 claims) | 12692434 | 0 | 2026-12-26 | 0 claims |
 | Levin et al. (2026) Neurooncol Adv | 42677329 | 4 | 2026-12-26 | pending_20cd6da6, pending_76181877, pending_3fec590d, pending_f61b7d3d |
 | Shimizu et al. (1998) | 9844401 | 3 | 2026-12-26 | 414c59d2, 0a56e734, fd7a07d3 |
+| Bluschke et al. (2017) | 28289600 | 8 | 2026-12-26 | 0d4b59c7, dcd29fe9, 0a4c8396, 2a074ee8, 33b0a72b, 8ceeb3bd, ff076c69, 260ef565 |
