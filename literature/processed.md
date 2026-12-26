@@ -3111,3 +3111,4 @@
 | Pereira et al. (2007) Interv Neuroradiol | 20566100 | 5 | 2026-12-26 | 10be8c85, 86116e5d, 0b9a769c, d88a79c1, fc8ef33f |
 | Martínez et al. (2017) PLoS One | 28542306 | 8 | 2026-12-26 | pending_e3a156d4, pending_35682278, pending_d78d3fde, pending_827c402a, pending_a6da9df5, pending_5a684b6b, pending_bdcee4c2, pending_32dc2001 |
 | Merker VL, Lessing AJ, Moss I et al. (2021) Neurology — qualitative formative evaluation survey of REiNS International Collaboration members (63/172 respondents; 18/30 patient representatives) on facilitators, barriers, motivations, and perceived impact of patient representative engagement in NF clinical trial outcome measure working groups (no primary NF1 biology or clinical outcomes; out of scope, 0 NF1 claims) | 34230208 | 0 | 2026-12-26 | 0 claims |
+| Grau LE, Larkin K, Lalloo C et al. (2022) — BMJ Open | 35840301 | 5 | 2026-12-26 | 336ab99f, 056d888a, c5d26706, c590ed59, 876a9664 |
