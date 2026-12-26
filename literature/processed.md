@@ -2790,3 +2790,4 @@
 | Khalaf TM, Alqadhi AA (2025) Cureus | 40271285 | 9 | 2026-12-26 | 3dc8524f, c5a8de24, 5d36e054, b247ad99, 6db340bb, b61b50e3, d36e3a6b, cc6e3c78, 95752584 |
 | Ueda A, Saito K, Murase H et al. (2024) — J Med Case Rep | 38481300 | 3 | 2026-12-26 | a4fcbe30, bb7dcdd8, 44db0916 |
 | Biayna et al. (2021) — Sci Rep | 33574490 | 15 | 2026-12-26 | pending_42fcb431, pending_ce6f5ea5, pending_97ee26ae, pending_dc7cbc86, pending_882aa85f, pending_1db79927, pending_55bf172c, pending_1f4c2b28, pending_38f2838a, pending_5631edc1, pending_5828ca87, pending_e9bd3787, pending_3a1f2405, pending_da3c703e, pending_0752a692 |
+| Friedrich RE, Scheuer HT, Kersten JF, Scheuer HA (2021) In Vivo 35(1):349-361 | 33402484 | 6 | 2026-12-26 | 5e83145a, 8507d3bd, c7a34e8f, d93b3a78, 969c4644, bea7b463 |
