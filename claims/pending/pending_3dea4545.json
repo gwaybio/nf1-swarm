@@ -12,8 +12,19 @@
   "source_year": 2026,
   "source_date": "2026-01-26",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Internal paper discrepancy: Results text states cancer prevalence in controls is 2.3% (SMD: 0.37), whereas Table 1 ('Demographics at the end of the observation window') reports 141/1,210 (11.7%) NF1 cases vs. 183/6,050 (3.0%) controls, SMD = 0.33.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Internal paper discrepancy: Results text states cancer prevalence in controls is 2.3% (SMD: 0.37), whereas Table 1 ('Demographics at the end of the observation window') reports 141/1,210 (11.7%) NF1 cases vs. 183/6,050 (3.0%) controls, SMD = 0.33. [Otto 2026-12-26] Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (edge_constraints.yaml v2.2, claim_contract.yaml v3.0): MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0004992 (cancer, Disease), organism_id NCBITaxon:9606. Claim-only (semantic_triple: null): MONDO:0004992 (cancer) is used rather than HP:0002664 (Neoplasm, which includes benign tumors such as neurofibromas), and no Disease->Disease predicate exists in edge_constraints.yaml v2.2. RTX-KG2 edge check (MONDO:0018975|MONDO:0004992): 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +37,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "standardized mean difference comparison in population-based matched cohort linked to ICES administrative health databases"
 }

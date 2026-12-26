@@ -12,12 +12,29 @@
   "source_year": 2026,
   "source_date": "2026-01-26",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Table 1 ('Demographics at the end of the observation window') reports hypertension in 105/1,210 (8.7%) NF1 cases vs. 362/6,050 (6.0%) controls, SMD = 0.10 (Results text states 6.1% for controls). SMD >= 0.1 indicates a significant difference between groups.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000822",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Table 1 ('Demographics at the end of the observation window') reports hypertension in 105/1,210 (8.7%) NF1 cases vs. 362/6,050 (6.0%) controls, SMD = 0.10 (Results text states 6.1% for controls). SMD >= 0.1 indicates a significant difference between groups. [Otto 2026-12-26] Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (edge_constraints.yaml v2.2, claim_contract.yaml v3.0): MONDO:0018975 (neurofibromatosis type 1, Disease) HAS_PHENOTYPE HP:0000822 (Hypertension, Phenotype; Node Normalizer canonical MONDO:0005044); organism_id NCBITaxon:9606. RTX-KG2 edge check (MONDO:0018975|HP:0000822, MONDO:0018975|MONDO:0005044): 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Hypertension",
+    "object_id": "HP:0000822"
+  },
   "source_tier": "primary",
   "source_quote": "More individuals with NF1 had a diagnosis of hypertension (8.7% vs. 6.1%, SMD = 0.1) and cancer (11.7% vs. 2.3%, SMD:0.37) compared to the controls.",
   "bel_notation": null,
@@ -26,10 +43,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "standardized mean difference comparison in population-based matched cohort linked to ICES administrative health databases"
 }
