@@ -2419,3 +2419,4 @@
 | Asleh et al. (2020) PNAS | 32839340 | 7 | 2026-12-25 | 324f19f1, ce24325d, 78e17b7c, d5fb2157, a146bdb9, 7136e146, 0f077d16 |
 | Hernandez et al. (2024) | 38339230 | 11 | 2026-12-25 | 045d3650, 5d779166, 86dca2b6, ce01fda4, 694437dc, 4ca17026, 204f7868, 087dc019, 564776c9, 406fece2, 1efec1a8 |
 | Wang Z, Zhang X, Li C et al. (2024) Clin Transl Med | 38456222 | 9 | 2026-12-25 | 4b95a7f4, d7a7be16, 4931df3f, 2881f06e, b330e44b, 6e72cc64, 9e02093b, ac00e2a1, 90282f1e |
+| Hu et al. (2023) BMC Med | 37400844 | 8 | 2026-12-25 | 8430fbd2, b2b4c5fb, effd5efc, 2584de2e, d4d5041f, 407fc451, 46723458, af70b8fa |
