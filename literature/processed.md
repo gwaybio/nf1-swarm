@@ -2623,3 +2623,4 @@
 | Hadfield KD, Smith MJ, Trump D et al. (2010) J Med Genet | 20472658 | 4 | 2026-12-26 | 34cce01a, a6b21eb9, 3af63dbb, ef87f710 |
 | Shahcheraghi & Tavakoli (2010) | 21629380 | 7 | 2026-12-26 | 169a7784, 94668dff, e04d89c9, 311ac229, 8a8543bc, e97d2ea9, cedd13ee |
 | Kim ST, Brinjikji W, Kallmes DF et al. (2016) AJNR Am J Neuroradiol | 26992822 | 2 | 2026-12-26 | 08686063, d7dec48d |
+| Heard (1962) Ann R Coll Surg Engl | 13963661 | 10 | 2026-12-26 | 0b4ccfed, c7ddb182, 6fa3677f, 7790657d, b9e80601, fda11ee2, e417c8e2, e40bcd83, bd2bc195, fdc3a544 |
