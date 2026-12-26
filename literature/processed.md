@@ -2791,3 +2791,4 @@
 | Ueda A, Saito K, Murase H et al. (2024) — J Med Case Rep | 38481300 | 3 | 2026-12-26 | a4fcbe30, bb7dcdd8, 44db0916 |
 | Biayna et al. (2021) — Sci Rep | 33574490 | 15 | 2026-12-26 | pending_42fcb431, pending_ce6f5ea5, pending_97ee26ae, pending_dc7cbc86, pending_882aa85f, pending_1db79927, pending_55bf172c, pending_1f4c2b28, pending_38f2838a, pending_5631edc1, pending_5828ca87, pending_e9bd3787, pending_3a1f2405, pending_da3c703e, pending_0752a692 |
 | Friedrich RE, Scheuer HT, Kersten JF, Scheuer HA (2021) In Vivo 35(1):349-361 | 33402484 | 6 | 2026-12-26 | 5e83145a, 8507d3bd, c7a34e8f, d93b3a78, 969c4644, bea7b463 |
+| Li et al. (2025) BMC Pediatr | 39799317 | 11 | 2026-12-26 | df95981f, 519ce563, ca4f5db1, 2efc9e40, 69dffe8a, 5ed4124d, 8f827f2e, 5ef70509, acd07582, 7be86fdb, b49749db |
