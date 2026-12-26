@@ -3075,3 +3075,4 @@
 | Wu et al. (2022) | 36339945 | 3 | 2026-12-26 | daeb8969, 731f53b2, 6ac29876 |
 | Prathibha et al. (2018) — Indian J Ophthalmol | 29283150 | 4 | 2026-12-26 | c780faf0, 2357ccd8, 77967ae7, e28b0229 |
 | Lewis SM, Chen S, Strathern JN, Rattray AJ (2005) | 16340004 | 6 | 2026-12-26 | pending_c806bab4, pending_391fb475, pending_1bca29ad, pending_53ed2255, pending_6c42f120, pending_35280fd7 |
+| Xu et al. (2025) | 39840811 | 13 | 2026-12-26 | cf288fbf, b5a258d2, 68077b1d, 13c4107f, 463e225d, a4309cbe, 15aa53dd, 137b4c23, a5fdbac6, 46070b54, d4b61e2e, beac5266, ad440b1e |
