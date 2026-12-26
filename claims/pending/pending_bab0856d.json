@@ -9,7 +9,32 @@
   "source_year": 2023,
   "source_date": "2023-01-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "name": "selumetinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "name": "plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +46,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +73,5 @@
   "knowledge_level": "observation",
   "assay": "volumetric magnetic resonance imaging (1.5T STIR, REiNS consensus criteria) and histological biopsy",
   "source_quote": "Only 1 patient of 13 experienced a case of progressive disease (PD), with a considerable growth at the first control (+245%). A biopsy was performed and a malignant peripheral nerve sheath tumor (MPNST) was diagnosed at the histological examination, so MEKi treatment was stopped.",
-  "notes": "Full text read from PMC9830579 (Cancer Control 2023; single-center retrospective cohort at Bambino Gesu Children's Hospital, Rome, Italy; N=13 pediatric NF1 patients with inoperable or symptomatic plexiform neurofibromas: 12 treated with selumetinib 25 mg/m2 BID [max 50 mg] and 1 with trametinib 0.032 mg/kg QD oral suspension). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:36598023. Strength 2 per rubric (small single-center retrospective series, n=13). Results: Radiological evaluation, Table 2 & Table 3 (Patient 1: right supraclavicular PN on selumetinib 35 mg BID, 12 cycles; volume increased from 59 cm3 at T0 to 204 cm3 at T1 [6 months], +245%)."
+  "notes": "Full text read from PMC9830579 (Cancer Control 2023; single-center retrospective cohort at Bambino Gesu Children's Hospital, Rome, Italy; N=13 pediatric NF1 patients with inoperable or symptomatic plexiform neurofibromas: 12 treated with selumetinib 25 mg/m2 BID [max 50 mg] and 1 with trametinib 0.032 mg/kg QD oral suspension). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn on PMID:36598023. Strength 2 per rubric (small single-center retrospective series, n=13). Results: Radiological evaluation, Table 2 & Table 3 (Patient 1: right supraclavicular PN on selumetinib 35 mg BID, 12 cycles; volume increased from 59 cm3 at T0 to 204 cm3 at T1 [6 months], +245%). Grounding (2026-12-25): Claim-only (semantic_triple: null; DESIGN.md A7) because this is a single-patient clinical progression/malignant transformation (MPNST) outcome on selumetinib without a clean Biolink predicate. CURIEs verified via SRI Name Resolver + SRI Node Normalizer (nodenormalization-sri.renci.org, 2026-12-25; MPNST verified as MONDO:0017827, not MONDO:0018177 which is glioblastoma; HP:0009732 -> MONDO:0003304); ECO:0000180 verified against claim_contract.yaml v3.0; assay_id left null. RTX-KG2 (kg2cploverdb.transltr.io, 2026-12-25): 0 direct edges for CHEBI:90227 -> MONDO:0003304 or MONDO:0018975."
 }
