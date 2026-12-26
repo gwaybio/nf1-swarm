@@ -2607,3 +2607,4 @@
 | Jayalakshmy et al. (2015) — Surg Case Rep | 26943426 | 4 | 2026-12-26 | pending_ade1dbc1, pending_a1172d3d, pending_5bd7c202, pending_ede8fb28 |
 | Poredska et al. (2019) Diagn Pathol | 31301733 | 5 | 2026-12-26 | e4191550, 3bc6993c, f6bbef15, 20bad2f7, 01b2186d |
 | Kim WB, Park YS, Park JH et al. (2015) Korean J Spine | 26512279 | 3 | 2026-12-26 | 90814080, 96b6e528, 760fbaf4 |
+| Kalra B, Kingsley PA, Bedi HS et al. (2014) Rare Tumors — sporadic non-NF1 anterior mediastinal MPNST case report (46-year-old man explicitly with neither symptoms nor family history of NF1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 25568746 | 0 | 2026-12-26 | 0 claims |
