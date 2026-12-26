@@ -2454,3 +2454,4 @@
 | Santoro et al. (2020) | 32486389 | 14 | 2026-12-25 | pending_b64dd916, pending_84bfb791, pending_c7d34046, pending_7c17af42, pending_16c988ef, pending_0b24a2e6, pending_afbd0fdc, pending_cc61fa8f, pending_c878efbf, pending_cd7e77ce, pending_37ccac2c, pending_f61f6fc3, pending_77bd3f5a, pending_a0b47fea |
 | Srivastava et al. (2024) Afr J Paediatr Surg | 38546256 | 2 | 2026-12-25 | b426e246, 18324d9e |
 | Taal W, Zick B, Emmer BJ et al. (2024) | 39795595 | 10 | 2026-12-25 | 289242be, fedc844c, ccd4015f, 9e7a16bb, 74d60015, f4cd69af, 48cdddef, d7a1519c, 3a85d6fb, fdc66fb4 |
+| Gaydarski et al. (2025) | 40700245 | 3 | 2026-12-25 | pending_1aa52248, pending_0e011b47, pending_fcfcb0d3 |
