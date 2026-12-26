@@ -3114,3 +3114,4 @@
 | Grau LE, Larkin K, Lalloo C et al. (2022) — BMJ Open | 35840301 | 5 | 2026-12-26 | 336ab99f, 056d888a, c5d26706, c590ed59, 876a9664 |
 | Bidad et al. (2019) — Clin Pract Cases Emerg Med — Fatal tension hemothorax due to vertebral artery pseudoaneurysm rupture in NF1 | 31763589 | 4 | 2026-12-26 | 6b2197c6, fd9f2ad4, c2f70370, ce2d1d68 |
 | Ikuta et al. (2017) Int J Cancer | 27706810 | 20 | 2026-12-26 | 85072565, 965816c2, fa4bd8eb, 9dc4d66d, 57de9a3d, 4e56e7aa, 8ea630d6, ae47d353, 02ea3da7, 7987015b, 6d43b989, 80155bfd, a2f11ca8, 66c16736, f9a8a48c, 235fe74a, 24db9253, dd6c3873, 40c5eff2, 04411a28 |
+| Lester EG, Popok PJ, Grunberg VA et al. (2021) — J Patient Exp | 34869834 | 5 | 2026-12-26 | 53b6e9ed, 20ced9f0, ffed68a5, 37c01e3c, 13aebdf3 |
