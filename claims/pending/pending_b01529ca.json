@@ -14,8 +14,25 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Blood creatine phosphokinase increased in 54 cases with signal intensity of ROR 122.79 (92.59–162.84), PRR 110.74 (5816.32), IC 6.78 (4.84), and EBGM 109.59 (82.64).",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003236",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "Elevated circulating creatine kinase concentration",
+    "object_id": "HP:0003236"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -27,10 +44,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "assay": "FAERS disproportionality analysis (ROR, PRR, BCPNN, MGPS)",
   "assay_id": null,
   "variant": null,
-  "notes": "FAERS retrospective pharmacovigilance study of primary-suspect selumetinib reports (Q3 2020-Q1 2024; n=546 reports, 1,437 AE cases; reported indications included neurofibromatosis in 222/546 [40.66%] and neurofibroma in 70/546 [12.82%]). Spontaneous reporting disproportionality analysis cannot establish causality. Results ('Disproportionality analysis') and Table 2 (SOC: Investigations; PT: Blood creatine phosphokinase increased)."
+  "notes": "FAERS retrospective pharmacovigilance study of primary-suspect selumetinib reports (Q3 2020-Q1 2024; n=546 reports, 1,437 AE cases; reported indications included neurofibromatosis in 222/546 [40.66%] and neurofibroma in 70/546 [12.82%]). Spontaneous reporting disproportionality analysis cannot establish causality. Results ('Disproportionality analysis') and Table 2 (SOC: Investigations; PT: Blood creatine phosphokinase increased). | Grounded by Otto (2026-12-25): CHEBI:90227 (Selumetinib) HAS_ADVERSE_EVENT HP:0003236 (Elevated circulating creatine kinase concentration). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null; evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 edges for CHEBI:90227 -> HP:0003236. Sources: SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), HPO, NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-25."
 }

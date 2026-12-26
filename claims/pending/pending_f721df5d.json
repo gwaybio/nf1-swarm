@@ -14,8 +14,25 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "In addition, this study also identified signals for AEs associated with nephrotoxicity. In SOC: renal and urinary disorders, proteinuria was reported in 4 cases with signal intensities of ROR 7.70 (2.88–20.61), PRR 7.66 (23.15), IC 2.94 (0.32), and EBGM 7.65 (2.86).",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003634",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "proteinuria",
+    "object_id": "MONDO:0003634"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -27,10 +44,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "assay": "FAERS disproportionality analysis (ROR, PRR, BCPNN, MGPS)",
   "assay_id": null,
   "variant": null,
-  "notes": "FAERS retrospective pharmacovigilance study of primary-suspect selumetinib reports (Q3 2020-Q1 2024; n=546 reports, 1,437 AE cases; reported indications included neurofibromatosis in 222/546 [40.66%] and neurofibroma in 70/546 [12.82%]). Spontaneous reporting disproportionality analysis cannot establish causality. Results ('Disproportionality analysis') and Table 2 (SOC: Renal and urinary disorders; PT: Proteinuria). Discussion notes that no BRAF inhibitors were documented as concomitant medications in the selumetinib proteinuria/pollakiuria AE reports."
+  "notes": "FAERS retrospective pharmacovigilance study of primary-suspect selumetinib reports (Q3 2020-Q1 2024; n=546 reports, 1,437 AE cases; reported indications included neurofibromatosis in 222/546 [40.66%] and neurofibroma in 70/546 [12.82%]). Spontaneous reporting disproportionality analysis cannot establish causality. Results ('Disproportionality analysis') and Table 2 (SOC: Renal and urinary disorders; PT: Proteinuria). Discussion notes that no BRAF inhibitors were documented as concomitant medications in the selumetinib proteinuria/pollakiuria AE reports. | Grounded by Otto (2026-12-25): CHEBI:90227 (Selumetinib) HAS_ADVERSE_EVENT MONDO:0003634 (proteinuria; SRI Node Normalizer canonical for HP:0000093). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null; evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 edges for CHEBI:90227 -> MONDO:0003634. Sources: SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), MONDO, NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-25."
 }

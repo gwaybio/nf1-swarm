@@ -14,8 +14,25 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Cardiotoxicity was reported in 4 cases with signal intensities of ROR 14.69 (5.49–39.31), PRR 14.59 (50.58), IC 3.86 (0.58), and EBGM 14.57 (5.44).",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0876994",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "Cardiotoxicity",
+    "object_id": "UMLS:C0876994"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -27,10 +44,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "assay": "FAERS disproportionality analysis (ROR, PRR, BCPNN, MGPS)",
   "assay_id": null,
   "variant": null,
-  "notes": "FAERS retrospective pharmacovigilance study of primary-suspect selumetinib reports (Q3 2020-Q1 2024; n=546 reports, 1,437 AE cases; reported indications included neurofibromatosis in 222/546 [40.66%] and neurofibroma in 70/546 [12.82%]). Spontaneous reporting disproportionality analysis cannot establish causality. Results ('Disproportionality analysis') and Table 2 (SOC: Cardiac disorders; PT: Cardiotoxicity)."
+  "notes": "FAERS retrospective pharmacovigilance study of primary-suspect selumetinib reports (Q3 2020-Q1 2024; n=546 reports, 1,437 AE cases; reported indications included neurofibromatosis in 222/546 [40.66%] and neurofibroma in 70/546 [12.82%]). Spontaneous reporting disproportionality analysis cannot establish causality. Results ('Disproportionality analysis') and Table 2 (SOC: Cardiac disorders; PT: Cardiotoxicity). | Grounded by Otto (2026-12-25): CHEBI:90227 (Selumetinib) HAS_ADVERSE_EVENT UMLS:C0876994 (Cardiotoxicity; SRI Node Normalizer canonical biolink:Disease). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null; evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 edges for CHEBI:90227 -> UMLS:C0876994. Sources: SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-25."
 }
