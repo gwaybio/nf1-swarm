@@ -2547,3 +2547,4 @@
 | Bahl et al. (2025) J Cerebrovasc Endovasc Neurosurg | 40040410 | 2 | 2026-12-25 | 9aa32d75, 745c02e5 |
 | Abbas et al. (2017) — AVM underlying plexiform neurofibroma | 28405554 | 2 | 2026-12-25 | pending_529c3ff7, pending_0b10cbf7 |
 | Simal-Antuña et al. (2024) | 39078031 | 3 | 2026-12-25 | 1ffa011b, b53dd2f4, 1644d195 |
+| Murata T et al. (1983) | 6200792 | 4 | 2026-12-25 | 15d802b5, 8eb938e5, 9b0338b8, cccdb948 |
