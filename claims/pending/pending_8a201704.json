@@ -9,13 +9,34 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01362803",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT00924196",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "semantic_triple": null,
   "bel_notation": null,
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -26,7 +47,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "volumetric MRI analysis (MEDx software) and Cox proportional hazards regression of progression-free survival",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "independence_flags": [
     "post hoc reanalysis of SPRINT phase 2 stratum 1 (NCT01362803, data cutoff March 31, 2021) and NCI NF1 Natural History (NCT00924196) cohorts previously reported in PMID:32187457 and PMID:37115514",
@@ -37,6 +58,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "8a201704",
@@ -46,5 +72,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "In the multivariable regression analyses with study (SPRINT versus NH) as the dependent variable, age was no longer prognostic for progression (P > .05), whereas weight (P = .038) and PN status (P = .001) remained associated with PFS (Supplementary Table S3).",
-  "notes": "Combined cohort (n=125: SPRINT n=50 + NCI NH n=75). Note manuscript wording in Results ('with study (SPRINT versus NH) as the dependent variable') contrasts with Materials and Methods ('A Cox model that adjusted for all covariates was used to assess the magnitude of the prognostic effect of baseline characteristics using data from both cohorts, reported as adjusted HRs'). Exact adjusted HRs and direction of weight/PN-status effects are in Supplementary Table S3, which is not included in the PMC full-text XML."
+  "notes": "Combined cohort (n=125: SPRINT n=50 + NCI NH n=75). Note manuscript wording in Results ('with study (SPRINT versus NH) as the dependent variable') contrasts with Materials and Methods ('A Cox model that adjusted for all covariates was used to assess the magnitude of the prognostic effect of baseline characteristics using data from both cohorts, reported as adjusted HRs'). Exact adjusted HRs and direction of weight/PN-status effects are in Supplementary Table S3, which is not included in the PMC full-text XML. | Grounded by Otto (2026-12-25): Claim-only (semantic_triple: null, DESIGN.md A7 — multivariable clinical prognostic covariate associations with progression-free survival across combined cohorts; no Biolink predicate in edge_constraints.yaml v2.2 fits). Related nodes: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), CLINICALTRIALS:NCT01362803 (SPRINT), CLINICALTRIALS:NCT00924196 (NCI NF1 Natural History). Context: NCBITaxon:9606 (Homo sapiens); OBI:0002985 (magnetic resonance imaging assay; closest OBI parent for volumetric MRI); tissue_id left null (tumor identity in MONDO:0003304). ECO:0000180 verified (clinical study evidence). Sources: batch_ground_lookup.py (nf1_core_cache + SRI Node Normalizer); identifier_lookups.py (ECO/OBI/NCBITaxon, checked 2026-12-25)."
 }
