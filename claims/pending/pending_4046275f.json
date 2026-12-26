@@ -8,17 +8,44 @@
   "source_date": "2019-03-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31230381A>G",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1 NM_000267.3:c.3112A>G p.(Arg1038Gly)",
+    "subject_id": "NC_000017.11:g.31230381A>G",
+    "predicate": "CAUSES",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,10 +57,17 @@
   "knowledge_level": "knowledge_assertion",
   "source_quote": "Population, in silico and clinical data (segregation with the cutaneous phenotype in multiple family members with cosegregation analysis of 1/32 according to Jarvik & Browning, 2016 and de novo appearance in a sporadic case) allow to classify this variant as pathogenic (class 5) according to the American College of Medical Genetics and Genomics Standards and Guidelines (Richards et al., 2015).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "targeted NGS (Illumina MiSeq, Agilent Haloplex), familial cosegregation analysis, and ACMG/AMP variant classification",
   "variant": {
     "text": "NM_000267.3:c.3112A>G p.(Arg1038Gly)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31230381A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.3112A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg1038Gly)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
-  "notes": "Results section reports absence from HGMD, LOVD, ExAC, gnomAD, and dbSNP (submitted to LOVD as DB-ID NF1_002517); de novo occurrence in Family 2 proband (1/732 in-house NF1 cohort) with confirmed parental identity and unaffected parents; Arg1038 conserved up to arthropods (Figure 1b); in silico scores CADD 30 and REVEL 0.661 (PolyPhen2, SIFT, Mutation Taster also favor pathogenicity)."
+  "notes": "Results section reports absence from HGMD, LOVD, ExAC, gnomAD, and dbSNP (submitted to LOVD as DB-ID NF1_002517); de novo occurrence in Family 2 proband (1/732 in-house NF1 cohort) with confirmed parental identity and unaffected parents; Arg1038 conserved up to arthropods (Figure 1b); in silico scores CADD 30 and REVEL 0.661 (PolyPhen2, SIFT, Mutation Taster also favor pathogenicity). Grounding (2026-12-25): SRI Name Resolver/Node Normalizer & nf1_core_cache (NCBIGene:4763, MONDO:0018975), VariantValidator 4.0.1.dev7+gbdab9c72f (NC_000017.11:g.31230381A>G, MANE NM_001042492.3:c.3112A>G / NP_001035957.1:p.(Arg1038Gly)), EBI OLS4/NCBI Taxonomy (NCBITaxon:9606), ECO:0000180 verified. RTX-KG2 check: NCBIGene:4763|MONDO:0018975 returned 0 matches in batch lookup; variant-level edge not indexed in RTX-KG2."
 }

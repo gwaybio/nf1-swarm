@@ -8,7 +8,18 @@
   "source_date": "2019-03-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31230381A>G",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,11 +46,19 @@
   "knowledge_level": "observation",
   "source_quote": "Since the c.3112A>G variant involves the penultimate nucleotide of exon 23 (exon 18 according to the NF1 Consortium Nomenclature) and in silico analyses with different software (Human Splicing Finder, Mutation Taster) predict a possible effect on splicing with the creation of an exonic ESS site, we analyzed cDNA from fresh blood in patient III, 5 as detailed elsewhere (Heim et al., 1995). Direct sequencing of the RT‐PCR amplicon containing exon 13‐27 did not detect any aberrant splicing.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "fresh blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "RT-PCR and direct sequencing of NF1 exons 13-27 cDNA",
   "variant": {
     "text": "NM_000267.3:c.3112A>G",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31230381A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.3112A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg1038Gly)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
-  "notes": "Tested on cDNA from fresh blood of Family 1 proband (patient III,5) following Heim et al. (1995) because Human Splicing Finder and Mutation Taster predicted a possible splicing effect (creation of an exonic ESS site). Negative result for aberrant splicing; complemented by a HeLa minigene assay to rule out nonsense-mediated mRNA decay."
+  "notes": "Tested on cDNA from fresh blood of Family 1 proband (patient III,5) following Heim et al. (1995) because Human Splicing Finder and Mutation Taster predicted a possible splicing effect (creation of an exonic ESS site). Negative result for aberrant splicing; complemented by a HeLa minigene assay to rule out nonsense-mediated mRNA decay. Grounding (2026-12-25): SRI Node Normalizer (NCBIGene:4763), VariantValidator 4.0.1.dev7+gbdab9c72f (NC_000017.11:g.31230381A>G), EBI OLS4 (NCBITaxon:9606, UBERON:0000178, ECO:0000181). Claim-only (semantic_triple: null) per DESIGN.md A7 because no Biolink predicate in edge_constraints.yaml captures a null variant splicing assay result."
 }
