@@ -2983,3 +2983,4 @@
 | Levin et al. (2026) Neurooncol Adv | 42677329 | 4 | 2026-12-26 | pending_20cd6da6, pending_76181877, pending_3fec590d, pending_f61b7d3d |
 | Shimizu et al. (1998) | 9844401 | 3 | 2026-12-26 | 414c59d2, 0a56e734, fd7a07d3 |
 | Bluschke et al. (2017) | 28289600 | 8 | 2026-12-26 | 0d4b59c7, dcd29fe9, 0a4c8396, 2a074ee8, 33b0a72b, 8ceeb3bd, ff076c69, 260ef565 |
+| Munakomi S (2017) — Oxf Med Case Reports | 28928977 | 2 | 2026-12-26 | 6555a185, 2dd0dd32 |
