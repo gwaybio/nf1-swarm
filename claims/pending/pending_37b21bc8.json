@@ -11,8 +11,27 @@
   "source_year": 2022,
   "source_date": "2022-08-26",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results (Assessing billing patterns on EMR databases) and Table 4 ('Selected commonly used OHIP outpatient diagnostic billing codes in 71 patients with confirmed NF1 and 28,409 clinical encounters'): code 999 ('No diagnosis') = 9,838 (34.6%), code 304 ('Drug dependence/drug addiction') = 1,216 (4.3%). Encounter-level billing frequency in n=71 patients; authors note further work is needed to assess patient-level substance dependence prevalence.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005303",
+      "name": "drug dependence",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030858",
+      "name": "Addictive behavior",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results (Assessing billing patterns on EMR databases) and Table 4 ('Selected commonly used OHIP outpatient diagnostic billing codes in 71 patients with confirmed NF1 and 28,409 clinical encounters'): code 999 ('No diagnosis') = 9,838 (34.6%), code 304 ('Drug dependence/drug addiction') = 1,216 (4.3%). Encounter-level billing frequency in n=71 patients; authors note further work is needed to assess patient-level substance dependence prevalence. Grounding (otto, 2026-12-25): MONDO:0018975 (neurofibromatosis type 1), MONDO:0005303 (drug dependence), HP:0030858 (Addictive behavior), and NCBITaxon:9606 (Homo sapiens) verified via SRI Name Resolver & Node Normalizer (2026-12-25). RTX-KG2 edge check (MONDO:0018975|MONDO:0005303 and MONDO:0018975|HP:0030858): 0 existing edges. Claim-only (semantic_triple: null): encounter-level administrative billing code frequency observation rather than an established patient-level biological phenotype association.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,10 +44,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "retrospective OHIP outpatient diagnostic billing code frequency analysis in confirmed NF1 EMR cohort"
 }
