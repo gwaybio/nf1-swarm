@@ -15,24 +15,51 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.6934_6936delGCAinsTGCT",
     "reference_sequence": "NM_000267"
   },
   "source_quote": "Mental retardation was found only in the proband, and the other members with NF-1 showed normal behavior. Moreover, the proband's aunt and father had cutaneous neurofibroma, but the proband did not.",
-  "notes": "Full text read from PMC8721095 (Front Pediatr 2021 Dec 20; PMID:34988040; DOI:10.3389/fped.2021.785982). PubMed XML erratum check (2026-12-26): no ErratumIn or RetractionIn. Discussion paragraph 5 ('In family 2, the types and degrees of clinical manifestations of the affected members varied.') and Results (Clinical Manifestations; Genetic Analysis): all three affected members in family 2 (proband III-1, age 14; father II-2; aunt II-4) carried heterozygous NF1 c.6934_6936delGCAinsTGCT (NM_000267). Authors note that NF-1 is an age-dependent progressive disorder, so age differences may partly explain the absence of cutaneous neurofibromas in the 14-year-old proband.",
+  "notes": "Full text read from PMC8721095 (Front Pediatr 2021 Dec 20; PMID:34988040; DOI:10.3389/fped.2021.785982). PubMed XML erratum check (2026-12-26): no ErratumIn or RetractionIn. Discussion paragraph 5 ('In family 2, the types and degrees of clinical manifestations of the affected members varied.') and Results (Clinical Manifestations; Genetic Analysis): all three affected members in family 2 (proband III-1, age 14; father II-2; aunt II-4) carried heterozygous NF1 c.6934_6936delGCAinsTGCT (NM_000267). Authors note that NF-1 is an age-dependent progressive disorder, so age differences may partly explain the absence of cutaneous neurofibromas in the 14-year-old proband. Grounding (Otto, 2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7) because intrafamilial phenotypic variability contrasting presence/absence of multiple phenotypes across family members has no single Biolink predicate. Resolved via SRI Name Resolver/Node Normalizer and nf1_core_cache (batch_ground_lookup.py, edge_constraints.yaml v2.2): NF1=NCBIGene:4763, neurofibromatosis type 1=MONDO:0018975, intellectual disability=HP:0001249 (normalizes to MONDO:0001071), cutaneous neurofibroma/neurofibroma=HP:0001067 (normalizes to MONDO:0016755), Homo sapiens=NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py. variant_normalizer.py could not normalize unversioned RefSeq NM_000267 (version not guessed per policy, as MANE Select differs after c.4110). RTX-KG2 edge check: NCBIGene:4763|MONDO:0018975 (0 matches), MONDO:0018975|HP:0001249 (0 matches).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
