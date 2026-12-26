@@ -2631,3 +2631,4 @@
 | Nose et al. (2013) J Med Invest | 24190034 | 3 | 2026-12-26 | pending_551b6f86, pending_87c4ef75, pending_654b5f4b |
 | Mitsui et al. (2001) Intern Med | 11579963 | 2 | 2026-12-26 | a4c71cf5, 80bcd7e6 |
 | Uegaki et al. (1983) Neurol Med Chir (Tokyo) | 6196671 | 5 | 2026-12-26 | 1c3333af, c41858a9, 14a4ab59, 465be27a, 8273ed60 |
+| Lodish et al. (2012) Endocr Relat Cancer | 23089139 | 9 | 2026-12-26 | ff2985da, 6b42e4a7, e27c4121, a7ac894b, 1e56fd79, fc0a6003, 0232bb48, aca1b1c4, 2403d4f7 |
