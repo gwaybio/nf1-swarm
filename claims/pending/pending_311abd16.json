@@ -9,11 +9,30 @@
   "source_year": 2026,
   "source_date": "2026-04-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "name": "Autistic behavior",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,15 +40,21 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "311abd16",
   "claim_text": "Preschool children with NF1 (n=25, aged 3–5 years) demonstrated significantly elevated autistic traits relative to population norms (p<0.01).",
   "evidence_strength": 2,
   "source_quote": "Relative to population norms, children with NF1 demonstrated elevated autistic traits and ADHD symptoms (all, p < 0.01).",
   "assay": "Social Responsiveness Scale, Second Edition (preschool parent report)",
-  "notes": "Results (Sample characteristics) and Table 1: Autistic behaviours T-score mean 60.1 (SD 14.7, range 39–91) vs population norm (mean 50, SD 10), Cohen's d=1.0**, one-sample t-test p<0.01. Table 1 also reports 8/25 (32%) of the NF1 group had an autism diagnosis."
+  "notes": "Results (Sample characteristics) and Table 1: Autistic behaviours T-score mean 60.1 (SD 14.7, range 39–91) vs population norm (mean 50, SD 10), Cohen's d=1.0**, one-sample t-test p<0.01. Table 1 also reports 8/25 (32%) of the NF1 group had an autism diagnosis. | Grounded by Otto on 2026-12-25: MONDO:0018975 (neurofibromatosis type 1, Disease) HAS_PHENOTYPE HP:0000729 (Autistic behavior, Phenotype; retained as HPO Phenotype rather than SRI NN clique leader MONDO:0005258 autism spectrum disorder because SRS-2 measures autistic traits/behaviors). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for SRS-2). RTX-KG2c PloverDB check (2026-12-25): 0 direct edges for MONDO:0018975 -> HP:0000729. Sources: NF1 core cache, SRI Name Resolver / Node Normalizer, JAX HPO API, NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-25."
 }
