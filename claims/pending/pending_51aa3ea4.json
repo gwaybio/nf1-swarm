@@ -8,7 +8,33 @@
   "source_date": "2005-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10721",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28906",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +45,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "small intestine",
+  "tissue_id": "UBERON:0002108",
   "pending_id": "51aa3ea4",
   "claim_text": "In three patients with neurofibromatosis type 1 and multiple small intestinal stromal tumors (3, 5, and >10 nodules), all tumors showed characteristic gastrointestinal stromal tumor histology and stained strongly for CD117 and CD34.",
   "claim_type": "phenotype_association",
@@ -31,6 +64,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "assay": "immunohistochemistry for CD117 and CD34",
+  "assay_id": "OBI:0001986",
   "source_quote": "One patient had three tumors, one had five, and one had greater than 10 tumor nodules, all of which demonstrated histologic features characteristic of gastrointestinal stromal tumors and stained strongly for CD117 and CD34.",
-  "notes": "Full text unavailable, extracted from abstract (Unpaywall Nature PDF returned HTTP 503). Cohort context (abstract): \"three patients with type 1 neuro-fibromatosis and multiple small intestinal stromal tumors\" (mean age 56 years, range 37-86, M:F 2:1); \"Immunostains for CD117, CD34, desmin, actins, S-100 protein, and keratins were performed on all of the tumors.\""
+  "notes": "Full text unavailable, extracted from abstract (Unpaywall Nature PDF returned HTTP 503). Cohort context (abstract): \"three patients with type 1 neuro-fibromatosis and multiple small intestinal stromal tumors\" (mean age 56 years, range 37-86, M:F 2:1); \"Immunostains for CD117, CD34, desmin, actins, S-100 protein, and keratins were performed on all of the tumors.\" | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null per DESIGN.md A7 — multi-attribute clinicopathologic/IHC profile [tumor multiplicity, characteristic GIST histology, strong CD117 and CD34 immunostaining] in 3 NF1 patients cannot be reduced to a single Biolink predicate). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0011719 (gastrointestinal stromal tumor), HP:0100723 (Gastrointestinal stroma tumor; active HPO term, SRI Node Normalizer conflates to MONDO:0011719, retained for phenotype_association Phenotype coverage), UniProtKB:P10721 (CD117/KIT protein; normalizes to NCBIGene:3815), UniProtKB:P28906 (CD34 protein; normalizes to NCBIGene:947). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002108 (small intestine), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2 check (2026-12-25): 0 direct edges returned for MONDO:0018975|MONDO:0011719, MONDO:0018975|HP:0100723, NCBIGene:3815|MONDO:0011719, NCBIGene:3815|HP:0100723, NCBIGene:3815|MONDO:0018975. Sources: SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py, accessed 2026-12-25); EBI OLS4 (HPO, OBI, accessed 2026-12-25); ECO/NCBI Taxonomy/UBERON verified via scripts/identifier_lookups.py (2026-12-25); RTX-KG2c via literature.rtx_kg2 (2026-12-25)."
 }
