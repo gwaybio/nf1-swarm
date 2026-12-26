@@ -3243,3 +3243,4 @@
 | Tripolszki K, Farkas K, Sulák A et al. (2017) — Clin Exp Dermatol | 28598037 | 3 | 2026-12-26 | 02e28375, fefc4b7e, 600540e5 |
 | Chaudhry IU et al. (2016) — BMJ Case Rep | 27932435 | 3 | 2026-12-26 | pending_814c1a4c, pending_672fd9ca, pending_4edc712a |
 | Meshikhes AW et al. (2016) — Int J Surg Case Rep | 27388706 | 3 | 2026-12-26 | c60be3b0, c2912592, e9924e32 |
+| Staedtke V, Gray-Bethke T, Riggins GJ, Bai R-Y (2020) | 32650362 | 10 | 2026-12-26 | 97249d4e, 5300ca5a, 41ff8e12, 54f8917b, 18ca1d0c, daffeadb, 01090663, de040129, 64b46493, 6a236783 |
