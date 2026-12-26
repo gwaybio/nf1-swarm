@@ -2681,3 +2681,4 @@
 | Wei et al. (2024) — Nat Commun | 38360927 | 19 | 2026-12-26 | 501e2550, b69d189e, 76dd05d0, 02534bc4, e97cdff7, 32b95256, 905f8340, b5f12d58, 6b0ec2cf, 0cc2ad7b, d18bde4a, c163ead7, 2672b01a, cd2cbb2c, c98a7471, 9a06bd76, 69480c0d, 8a11f70a, 0fe8b309 |
 | Alkharusi et al. (2025) Cureus | 41613666 | 2 | 2026-12-26 | pending_6aaf3de0, pending_c17fc9d1 |
 | Li et al. (2024) | 38344572 | 3 | 2026-12-26 | pending_c3855b71, pending_1c66c4d0, pending_b67b98ac |
+| Zimmermann CM et al. (2024) — Neuroophthalmology | 38357619 | 8 | 2026-12-26 | c6c3aeaf, 04fb4787, 400e5411, 814eadfe, d2df0554, c277ff9c, f372496c, 9702eeaa |
