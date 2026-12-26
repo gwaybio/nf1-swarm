@@ -2243,3 +2243,4 @@
 | Kim A et al. (2020) — Sarcoma — SARC023 sirolimus + ganetespib in MPNST | 32089640 | 11 | 2026-12-25 | 5ce362d5, d5f2e979, 5c7ffb6b, 1a691609, d7de605e, 695a4088, 1a7c733c, 5497a863, 3f4876ea, 00ef65dd, 5e50ca50 |
 | Wang J, Pollard K, Calizo A et al. (2021) | 33203698 | 17 | 2026-12-25 | 80705b81, 691928a7, c437f675, ce7f54c7, c1e1ef20, 8dc14cee, 31a37caf, e7e3ec85, efad56dd, 056501df, ad601667, 6ec5d0a4, a4e4e1fd, bd07708c, ef1fc307, 0d18becc, 5a751e30 |
 | Wood et al. (2011) Mol Cancer Ther | 21697395 | 14 | 2026-12-25 | a770367d, 7bf76c10, 3a138bdb, a73b9bf8, c38beb92, 2e043ced, ea020ba1, c9f73851, 78c69716, 83c01ed2, 64b33c44, 4d63ea3b, 81d35c43, 5a9929b0 |
+| Ehara et al. (2018) | 28891076 | 9 | 2026-12-25 | 2d4ab247, a7ea6a23, a89e91c2, b602f211, 97a27300, 2d1cf5a4, 99240430, 518f149f, dcccfb52 |
