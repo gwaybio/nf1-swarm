@@ -2731,3 +2731,4 @@
 | Sargen MR, Kim J, Potjer TP et al. (2023) — JAMA Dermatol | 37585199 | 4 | 2026-12-26 | 1836acc6, 8bc18ac9, c658228a, e4e2a4a7 |
 | De Santis et al. (2024) | 38270845 | 2 | 2026-12-26 | bb71668a, 03612fd2 |
 | Melean G, Hernández AM, Valero MC et al. (2010) — BMC Cancer | 20687928 | 4 | 2026-12-26 | 4909bbd5, d87f4df3, c5098e5b, 298a273c |
+| Slopis JM, Arevalo O, Bell CS et al. (2018) | 30284154 | 7 | 2026-12-26 | 6094755b, e2d700a2, a82f068e, 9ce7d8b7, 2c245df4, f35514c4, 1ef29237 |
