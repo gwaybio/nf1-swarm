@@ -16,7 +16,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015263",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6331",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025580",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,16 +51,29 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "echocardiogram",
   "variant": {
     "text": "c.7686delG",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31356530del",
+    "mane_c_hgvs": "NM_001042492.3:c.7686del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ile2563SerfsTer7)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
-  "notes": "Case Presentation, Nephew (IV-2): 18-year-old male twin brother of IV-1 and son of III-1; also had multiple café au lait spots, axillary and groin freckling, positive ajmaline test and VA inducibility on EPS.",
-  "tissue": "heart"
+  "notes": "Case Presentation, Nephew (IV-2): 18-year-old male twin brother of IV-1 and son of III-1; also had multiple café au lait spots, axillary and groin freckling, positive ajmaline test and VA inducibility on EPS. Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (nf1_core_cache; MONDO:0018975 neurofibromatosis type 1, NCBIGene:4763 NF1, MONDO:0015263 Brugada syndrome, NCBIGene:6331 SCN5A, UMLS:C0265868 Chiari network [no exact HP/NCIT term; grounded to parent HP:0025580 Abnormal right atrium morphology via EBI OLS4 HPO]; NCBITaxon:9606; UBERON:0000948 heart). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f. Claim-only (semantic_triple: null per DESIGN.md A7): single-case incidental echocardiographic finding in a dual-affected NF1 + Brugada syndrome patient.",
+  "tissue": "heart",
+  "tissue_id": "UBERON:0000948"
 }
