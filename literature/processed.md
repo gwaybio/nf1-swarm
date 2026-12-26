@@ -2904,3 +2904,4 @@
 | AlAli BM, Amr SS (2021) | 33791136 | 2 | 2026-12-26 | pending_fc1deb18, pending_5434de54 |
 | Broadfoot & Kumarapeli (2020) Acad Forensic Pathol | 32983295 | 4 | 2026-12-26 | 51db4eac, 6981f1bf, d9a14a11, 5340e602 |
 | Ghosh et al. (2019) | 31741938 | 4 | 2026-12-26 | 8ae3c18c, e92178aa, c8d8eff0, c1d7baa4 |
+| Almuqbil et al. (2025) Hered Cancer Clin Pract | 41299544 | 9 | 2026-12-26 | 01e04df4, ac276d27, 9cd6f6ec, f2a26237, 7f862c69, 7c0a60b4, 6b203b1b, 70adfdb1, 46b6250c |
