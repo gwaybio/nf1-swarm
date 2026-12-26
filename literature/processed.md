@@ -2965,3 +2965,4 @@
 | Choi E, Lee J, Kim H et al. (2024) | 39488637 | 12 | 2026-12-26 | 6a3b9b1d, b58d54fe, 65989a62, 15ccf4b7, 396978c2, 86dc86b2, 332ff60d, 9199009f, 426c2ae7, 565f3656, f462ded3, cf735b7d |
 | Iwamuro M et al. (2026) Clin J Gastroenterol | 42176217 | 6 | 2026-12-26 | 4f370cee, 15af21c4, 0bb309cb, 768bdb99, 3a0bc230, 2e2fd07e |
 | Cheng F, Wan X, Wang B et al. (2022) — Int J Oncol | 36169178 | 1 | 2026-12-26 | pending_00e10ec5 |
+| Kolokoltsova et al. (2008) Virology | 18485440 | 5 | 2026-12-26 | d1567c48, 326768dc, bebad037, d77265e7, 801334ad |
