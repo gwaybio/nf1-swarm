@@ -2609,3 +2609,4 @@
 | Kim WB, Park YS, Park JH et al. (2015) Korean J Spine | 26512279 | 3 | 2026-12-26 | 90814080, 96b6e528, 760fbaf4 |
 | Kalra B, Kingsley PA, Bedi HS et al. (2014) Rare Tumors — sporadic non-NF1 anterior mediastinal MPNST case report (46-year-old man explicitly with neither symptoms nor family history of NF1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 25568746 | 0 | 2026-12-26 | 0 claims |
 | Alshahrani et al. (2022) — Avicenna J Med | 35586386 | 6 | 2026-12-26 | 53c50a58, 46a2e204, 61c60175, 8abbbc88, 2163b8d3, 7f0edd69 |
+| Mackay et al. (2017) Cancer Cell | 28966033 | 2 | 2026-12-26 | 70b8f19d, 85bd5d6a |
