@@ -2732,3 +2732,4 @@
 | De Santis et al. (2024) | 38270845 | 2 | 2026-12-26 | bb71668a, 03612fd2 |
 | Melean G, Hernández AM, Valero MC et al. (2010) — BMC Cancer | 20687928 | 4 | 2026-12-26 | 4909bbd5, d87f4df3, c5098e5b, 298a273c |
 | Slopis JM, Arevalo O, Bell CS et al. (2018) | 30284154 | 7 | 2026-12-26 | 6094755b, e2d700a2, a82f068e, 9ce7d8b7, 2c245df4, f35514c4, 1ef29237 |
+| Viskochil et al. (2024) | 38721358 | 7 | 2026-12-26 | pending_783b9a26, pending_40068bc2, pending_5e507913, pending_6698204f, pending_718c31f5, pending_410cb92c, pending_de1df1e6 |
