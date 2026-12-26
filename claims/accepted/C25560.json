@@ -1,5 +1,5 @@
 {
-  "claim_id": null,
+  "claim_id": "C25560",
   "resurrected_from": null,
   "source_pmid": "PMID:23318430",
   "source_doi": "DOI:10.1038/onc.2012.579",
@@ -7,25 +7,13 @@
   "source_year": 2014,
   "source_date": "2014-01-09",
   "source_tier": "primary",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
     {
       "identifier": "PUBCHEM.COMPOUND:68019246",
       "name": "FLLL32",
       "label": "Drug",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "identifier": "CHEBI:91406",
-      "name": "AZD1480",
-      "label": "Drug",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "identifier": "CHEBI:87103",
-      "name": "JAK inhibitor I",
-      "label": "Drug",
-      "edge_type": "HAS_OBJECT"
+      "edge_type": "HAS_SUBJECT"
     },
     {
       "identifier": "MONDO:0017827",
@@ -34,9 +22,21 @@
       "edge_type": "HAS_OBJECT"
     },
     {
+      "identifier": "UniProtKB:O60674",
+      "name": "JAK2",
+      "label": "Protein",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
       "identifier": "UniProtKB:P40763",
       "name": "STAT3",
       "label": "Protein",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "label": "Gene",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -73,7 +73,14 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "FLLL32",
+    "subject_id": "PUBCHEM.COMPOUND:68019246",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
@@ -85,6 +92,11 @@
       "event": "grounded",
       "date": "2026-12-25",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-25",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -95,19 +107,19 @@
   "genotype_id": null,
   "assay_id": null,
   "variant": null,
-  "pending_id": "3d942ff8",
-  "claim_text": "In human MPNST cell lines, the JAK/STAT3 inhibitors FLLL32, AZD1480, and JAK inhibitor I induce apoptosis without significantly affecting cell proliferation as measured by BrdU incorporation.",
+  "pending_id": null,
+  "claim_text": "Four-day treatment with the JAK2/STAT3 inhibitor FLLL32 decreases cell survival in all five tested human MPNST cell lines (four NF1 patient-derived) with an average IC50 of approximately 200 nM.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
-  "source_quote": "These inhibitors had no significant effects on cell proliferation as evidenced by BrdU incorporation (Figure 3E), but FLLL32, JAK inhibitor I, and AZD1480 induced cell apoptosis (Figure 3F).",
+  "source_quote": "After four days of treatment, FLLL32 decreased cell survival in 5/5 tested cell lines. The average IC50 was around 200 nM (Figure 3C).",
   "organism": "human",
   "cell_line": "T265, ST8814, S462, S462TY, STS26T",
   "cell_type": null,
   "tissue": null,
   "genotype": null,
   "construct": null,
-  "assay": "BrdU incorporation and apoptosis assay",
-  "notes": "Results section 'JAK2/STAT3 inhibition prevents MPNST cells growth in vitro' (Figure 3E, 3F). Western blots in 8814 and S462TY cells showed FLLL32, AZD1480, and JAK inhibitor I inhibited pSTAT3 and pJAK2 without affecting pERK (Supplemental figure 1C, 1D). [Otto 2026-12-25] Claim-only (semantic_triple: null): multi-drug mechanistic cellular assay (apoptosis induction with null BrdU proliferation effect across 3 inhibitors; DESIGN.md A7). Grounded via SRI Name Resolver/Node Normalizer, Cellosaurus, & EBI OLS4 (PUBCHEM.COMPOUND:68019246, CHEBI:91406, CHEBI:87103, MONDO:0017827, UniProtKB:P40763, CVCL_S805/8916/1Y70/JK02/8917, NCBITaxon:9606)."
+  "assay": "MTS cell viability assay",
+  "notes": "Results section 'JAK2/STAT3 inhibition prevents MPNST cells growth in vitro' and Materials and methods 'Cell culture': 5 MPNST cell lines (T265, ST8814, S462, S462TY, STS26T; four from NF1 patients), MTS assays performed at day 4. In contrast, 0.5 uM FLLL32 did not affect viability of normal human Schwann cells (Supplemental figure 1A). [Otto 2026-12-25] Grounded via SRI Name Resolver/Node Normalizer, Cellosaurus, & EBI OLS4 (PUBCHEM.COMPOUND:68019246, MONDO:0017827, UniProtKB:O60674, UniProtKB:P40763, NCBIGene:4763, CVCL_S805/8916/1Y70/JK02/8917, NCBITaxon:9606; cell_line_id null due to 5 lines listed in related_nodes); RTX-KG2 check PUBCHEM.COMPOUND:68019246|MONDO:0017827: 0 matches."
 }
