@@ -3181,3 +3181,4 @@
 | Quintanar-Audelo et al. (2011) J Biol Chem | 21531714 | 10 | 2026-12-26 | e63bdcc5, c65cb552, dc32355e, f2ad2f36, 2ca46dcb, 8eae023d, c5c7eb9b, e40b2cca, bd175ac9, eee7eb00 |
 | García-Ortí et al. (2012) — PLoS One | 23077663 | 17 | 2026-12-26 | 5c95f22a, 353d8c17, f66fb5e3, ce59d444, cd14322d, 1105390d, 83e92bc7, 1b0093f7, b9cfffb5, cd520146, 6625013b, 40e8e83c, 5ec9da23, 4af06c51, c7bb4b02, c72cb5c3, d79cb25e |
 | Rieske et al. (2003) Mol Pathol | 14514925 | 3 | 2026-12-26 | 996ddd15, 846334ec, f2d2e561 |
+| Li C et al. (2014) — Oncol Res | 26351209 | 11 | 2026-12-26 | pending_e7fa30fb, pending_abf1fc42, pending_38037132, pending_7445c087, pending_87313f12, pending_e37e7069, pending_354a7056, pending_b1854fa8, pending_d1cc2f93, pending_d8f3e470, pending_5c3e7297 |
