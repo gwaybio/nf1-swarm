@@ -2335,3 +2335,4 @@
 | Doherty AC, Huddleston DA, Horn PS et al. (2023) — Pediatr Neurol | 36996759 | 11 | 2026-12-25 | f10f95b4, 96559c7f, 5a2e8176, 454b8c34, 1f534fd4, de758ad3, 5cbcfd2b, 5cb89747, 609055d0, 760fab9b, d1a1f6c1 |
 | Rietman et al. (2017) J Neurodev Disord | 28529667 | 9 | 2026-12-25 | pending_6e4b0a7c, pending_09c92cca, pending_1b74ad15, pending_e32ddcec, pending_11c833c2, pending_4254841d, pending_cb256a2b, pending_c81deb6d, pending_063a5c77 |
 | Slevin H et al. (2024) | 39407332 | 7 | 2026-12-25 | f0839902, 508bd15e, de7e049d, 3d461917, 866c36c9, fbd8739a, 5bd1f7fa |
+| Pardej et al. (2022) J Pediatr Psychol | 34664663 | 6 | 2026-12-25 | afafab1d, 3367b51f, b3ebfe9a, 3381be4c, 42ed7fae, a5722148 |
