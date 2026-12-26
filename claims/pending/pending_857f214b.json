@@ -7,7 +7,26 @@
   "source_year": 2024,
   "source_date": "2024-03-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "name": "optic pathway glioma",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "name": "Abnormal choroid morphology",
+      "identifier": "HP:0000610",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,16 +38,21 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001776",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +67,5 @@
   "tissue": "choroid",
   "assay": "age-appropriate best-corrected visual acuity (logMAR) testing and SD-OCT with near-infrared reflectance (NIR) imaging",
   "source_quote": "In the regression analyses, the visual acuity was not significantly associated with the presence, total number, and area of CAs at baseline (P = 0.15, P = 0.27, P = 0.34, respectively) or last follow-up (P = 0.18, P = 0.09, P = 0.09, respectively).",
-  "notes": "Null statistical association (does not prove equivalence). Study context (Methods, Statistical Analysis & Results, para 1): 41 children (82 eyes) with NF1-OPGs, mean follow-up 20.4 ± 7.2 months; BCVA converted to logMAR (mean 0.08 ± 0.31 at baseline, 0.08 ± 0.29 at last visit); cross-sectional associations evaluated by \"generalized regression models with adjustment by age and gender, and inter-eye correlation was account for by using generalized estimating equations\" (two-sided P < 0.05). Table 2 was not included in the extracted PMC full text."
+  "notes": "Null statistical association (does not prove equivalence). Study context (Methods, Statistical Analysis & Results, para 1): 41 children (82 eyes) with NF1-OPGs, mean follow-up 20.4 ± 7.2 months; BCVA converted to logMAR (mean 0.08 ± 0.31 at baseline, 0.08 ± 0.29 at last visit); cross-sectional associations evaluated by \"generalized regression models with adjustment by age and gender, and inter-eye correlation was account for by using generalized estimating equations\" (two-sided P < 0.05). Table 2 was not included in the extracted PMC full text. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — null statistical association between measured visual acuity and choroidal abnormality presence, count, and area has no faithful Biolink predicate; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma), HP:0000610 (Abnormal choroid morphology); continuous visual acuity measurement (NCIT:C87149) not mapped to HP:0007663 (Reduced visual acuity) to preserve fidelity. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001776 (optic choroid), assay_id=null (no OBI term for logMAR BCVA + SD-OCT/NIR imaging), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0000610 or MONDO:0016167 -> HP:0000610. Sources: SRI Name Resolver + Node Normalizer v2.5.1, EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON, ECO), NCBI Taxonomy, RTX-KG2c PloverDB (checked 2026-12-26)."
 }

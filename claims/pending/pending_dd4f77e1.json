@@ -7,7 +7,26 @@
   "source_year": 2024,
   "source_date": "2024-03-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "name": "optic pathway glioma",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "name": "Abnormal choroid morphology",
+      "identifier": "HP:0000610",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,16 +38,21 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000966",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +67,5 @@
   "tissue": "retina",
   "assay": "spectral-domain optical coherence tomography (SD-OCT) with near-infrared reflectance (NIR) imaging",
   "source_quote": "Neither RNFL nor GCIPL was associated with the presence, number, or total area of CAs (P > 0.08 in all comparisons, Table 2).",
-  "notes": "Null statistical association (does not prove equivalence). Study context (Methods, Optical Coherence Tomography Parameters & Statistical Analysis): 41 children (82 eyes) with NF1-OPGs, mean follow-up 20.4 ± 7.2 months; circumpapillary RNFL (mean 84.0 ± 24.0 microns at baseline, 83.1 ± 24.1 at last follow-up) and macular GCIPL/GCC measured via Heidelberg Spectralis SD-OCT with manual segmentation error correction; analyzed with age- and gender-adjusted generalized regression models with GEE for inter-eye correlation. Table 2 referenced in the quote was not included in the extracted PMC full text, so individual effect sizes and exact P-values (> 0.08) are unavailable."
+  "notes": "Null statistical association (does not prove equivalence). Study context (Methods, Optical Coherence Tomography Parameters & Statistical Analysis): 41 children (82 eyes) with NF1-OPGs, mean follow-up 20.4 ± 7.2 months; circumpapillary RNFL (mean 84.0 ± 24.0 microns at baseline, 83.1 ± 24.1 at last follow-up) and macular GCIPL/GCC measured via Heidelberg Spectralis SD-OCT with manual segmentation error correction; analyzed with age- and gender-adjusted generalized regression models with GEE for inter-eye correlation. Table 2 referenced in the quote was not included in the extracted PMC full text, so individual effect sizes and exact P-values (> 0.08) are unavailable. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — null statistical association between continuous RNFL/GCIPL thickness measurements and choroidal abnormality presence, count, and area has no faithful Biolink predicate; DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma), HP:0000610 (Abnormal choroid morphology); continuous RNFL and GCIPL thickness measurements not mapped to abnormality HPO terms (e.g., HP:0020119 Abnormal retinal nerve fiber layer morphology) to preserve fidelity. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000966 (retina), assay_id=null (no OBI term for SD-OCT/NIR imaging), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0000610 or MONDO:0016167 -> HP:0000610. Sources: SRI Name Resolver + Node Normalizer v2.5.1, EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, UBERON, ECO), NCBI Taxonomy, RTX-KG2c PloverDB (checked 2026-12-26)."
 }
