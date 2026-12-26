@@ -2488,3 +2488,4 @@
 | Mallikarjuna et al. (2023) | 36923202 | 3 | 2026-12-25 | 08e8491e, a980368e, 3f1aee13 |
 | Dounas M, Mercier FJ, Lhuissier C et al. (1995) — Can J Anaesth | 7614652 | 1 | 2026-12-25 | pending_a05b361a |
 | Kamran et al. (2013) Radiol Oncol | 24133387 | 8 | 2026-12-25 | 893317b6, a9253769, 99a77fe1, 542b5251, 47a73fe9, 91808bc2, feab8cfc, 9d220a0c |
+| Hilton et al. (1990) Postgrad Med J | 2125127 | 2 | 2026-12-25 | 8b72f470, c2610aa1 |
