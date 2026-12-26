@@ -3018,3 +3018,4 @@
 | Ak EB, Lubis IAM, Hayati RAN (2026) — Radiol Case Rep | 41625572 | 4 | 2026-12-26 | pending_b2fc36a2, pending_24235d16, pending_77edd1f3, pending_4b36cf7a |
 | Jiang et al. (2023) Annu Int Conf IEEE Eng Med Biol Soc | 38083430 | 2 | 2026-12-26 | 541b73de, 1ea4b2a4 |
 | Kim JG, Sung WJ, Kim DH et al. (2005) | 15906964 | 5 | 2026-12-26 | 408aebd2, 3a15aadb, 2f35e65c, c49ef929, 56f811e2 |
+| Shetty AP et al. (2024) Asian Spine J | 38454755 | 8 | 2026-12-26 | pending_dfe4f0fc, pending_a0c2f0d5, pending_93d4c3fc, pending_54b4c8b0, pending_972bb666, pending_c8e0c0b7, pending_5f3cdd81, pending_034dcc50 |
