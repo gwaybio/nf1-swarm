@@ -2579,3 +2579,4 @@
 | Plank JR, Gozdas E, Bruno J et al. (2025) | 40316128 | 6 | 2026-12-26 | ea60506a, d4217c14, 68056a34, af4e4bc2, a56dc5e8, 1856b50f |
 | Kośmider et al. (2022) | 35767770 | 3 | 2026-12-26 | pending_783e150e, pending_41ea0d3b, pending_c9f65732 |
 | Sutcliffe et al. (2021) Cancer Res | 33531372 | 13 | 2026-12-26 | 43f7cd2e, a45a0a75, 8a50a3dd, d304c737, ff5a2689, e6ef2087, 3403c5ba, eb4197ba, 871d4847, b389ca6c, 73a58651, b0c948dd, f970f29c |
+| Lee YJ, Park BS, Lee DA, Park KM (2023) Medicine (Baltimore) | 37933055 | 8 | 2026-12-26 | fc2bfba5, af1d89bf, cf85436f, 1e27295a, 719b8565, 64e76645, e753f338, 96f4d9f4 |
