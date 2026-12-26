@@ -3064,3 +3064,4 @@
 | Raad et al. (2018) World J Nucl Med | 30505221 | 4 | 2026-12-26 | pending_e100abcf, pending_7647c568, pending_1c624b70, pending_45a226aa |
 | Louvrier C, Pasmant E, Briand-Suleau A et al. (2018) Neuro Oncol — targeted NGS of NF2, SMARCB1, LZTR1, SMARCE1, and SUFU for differential diagnosis of NF2, schwannomatosis, and meningiomatosis (196 patients + 74 negative-cohort patients; no NF1 patients, gene testing, or primary NF1 biology; NF1 appears only in Reference 24 citing Pasmant et al. 2015 PMID:25074460; out of scope, 0 NF1 claims) | 29409008 | 0 | 2026-12-26 | 0 claims |
 | Collins NC et al. (2018) | 29868161 | 2 | 2026-12-26 | 476c2544, ef0dbf76 |
+| Sendrasoa et al. (2022) Med Trop Sante Int — Clinical aspects of NF1 in Madagascar | 35919256 | 10 | 2026-12-26 | ba416cb2, a5f80675, 2673adbb, da3e861b, a2339534, 34d3f7c4, 5facda8b, 2a979732, a9dc7bec, ab23af5c |
