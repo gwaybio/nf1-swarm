@@ -2870,3 +2870,4 @@
 | Chen JJ et al. (2024) | 38832183 | 4 | 2026-12-26 | pending_735ce6bd, pending_ae8ca87e, pending_a881118c, pending_f7870e77 |
 | Schindehütte M, Meller E, Kampf T et al. (2025) — Eur Radiol Exp | 40437318 | 8 | 2026-12-26 | 7ee69069, 561821a0, 833bf2f1, 68ebb01e, b0092bef, c130da4d, 2e0a6584, 32a2ae0a |
 | Roth et al. (2014) Cancer Genet | 24767714 | 5 | 2026-12-26 | c00e7e08, bf7ea571, 7aa96b73, 3059161d, 54eebdd6 |
+| Jubran & Sabiq (2024) | 39050311 | 3 | 2026-12-26 | 911def31, e1fe10ec, e44e1156 |
