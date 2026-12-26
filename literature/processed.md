@@ -2384,3 +2384,4 @@
 | Fay et al. (2025) Sci Rep | 39890807 | 22 | 2026-12-25 | 1de55c08, e0db9ccc, c51807f6, a00f5188, 2f6f4e48, e0c7b799, 642ef0be, 63d8925d, cc1eb8c0, bc248ae0, f1bb9c45, 81593ef5, dd2576a7, 55c2aa59, 330aa09b, 32949cf0, 37f24c79, 98a6ba68, ad5ceee3, 7808139a, 54634892, c4edfd26 |
 | Hiramatsu et al. (2007) Interv Neuroradiol | 20566083 | 4 | 2026-12-25 | pending_646b081d, pending_4fccb80e, pending_473eaaa3, pending_85fda995 |
 | Chieng GH, Bhatnagar A, Mirza M et al. (2010) — BMJ Case Rep | 22778282 | 1 | 2026-12-25 | pending_f947c1fb |
+| Hiramatsu et al. (2012) | 22729080 | 2 | 2026-12-25 | 40bb4059, 5d88495c |
