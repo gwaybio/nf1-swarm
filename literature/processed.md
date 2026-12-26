@@ -3045,3 +3045,4 @@
 | Chen X, Gao L, Zhang Y et al. (2026) — Ann Hematol | 42440143 | 7 | 2026-12-26 | 4527ba64, 5fc54097, 22916828, 1788883c, d313fe52, 7f216dcd, 48e8bac4 |
 | Ghahvehchian H, Latifi G, Aghsaei Fard M (2025) | 41315322 | 4 | 2026-12-26 | pending_d76ec7ac, pending_07a7ba91, pending_60700806, pending_f168ed0b |
 | Sun et al. (2013) | 24473510 | 5 | 2026-12-26 | 34068824, 28370da1, 6eb6a19d, dc6a59f2, a4ae77ab |
+| Williams S (2018) Cureus | 30116681 | 2 | 2026-12-26 | pending_43941367, pending_c9362f39 |
