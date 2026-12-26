@@ -6,17 +6,45 @@
   "source_year": 2025,
   "source_date": "2025-09-23",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,10 +54,13 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
   "knowledge_level": "statistical_association",
-  "source_quote": "Consistent with this observation, selumetinib significantly extended survival in both NF1-mutant GBM43 and Nras-mutant SB28, but not NF1 wild-type GBM6, intracranial tumors in vivo (Supplemental Figure 10, A–C).",
+  "source_quote": "Consistent with this observation, selumetinib significantly extended survival in both NF1-mutant GBM43 and Nras-mutant SB28, but not NF1 wild-type GBM6, intracranial tumors in vivo (Supplemental Figure 10, A\u2013C).",
   "organism": "mouse",
   "cell_line": "GBM6",
   "tissue": "brain",
   "assay": "intracranial tumor survival assay",
-  "notes": "Intracranial tumor model treated with selumetinib 25 mg/kg or vehicle control by oral gavage twice daily (Methods: 'Mouse intracranial tumor establishment, bioluminescence imaging, and drug treatment'; Results, Supplemental Figure 10, A-C)."
+  "notes": "Intracranial tumor model treated with selumetinib 25 mg/kg or vehicle control by oral gavage twice daily (Methods: 'Mouse intracranial tumor establishment, bioluminescence imaging, and drug treatment'; Results, Supplemental Figure 10, A-C). | Grounding (Otto, 2026-12-26, SRI Name Resolver + SRI Node Normalizer + Cellosaurus API + RTX-KG2): CHEBI:90227 (Selumetinib), MONDO:0018177 (glioblastoma), NCBIGene:4763 (NF1); context: NCBITaxon:10090 (Mus musculus host), CVCL_DG62 (GBM6), UBERON:0000955 (brain); assay_id left null; ECO:0000179 verified. Triple: CHEBI:90227 BENEFICIAL_IN_MODELS_OF MONDO:0018177 (result_polarity: negative; no significant survival extension in NF1 wild-type GBM6 intracranial xenografts). RTX-KG2 check (2026-12-26): 0 matching edges for CHEBI:90227|MONDO:0018177.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_DG62",
+  "tissue_id": "UBERON:0000955"
 }
