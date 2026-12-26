@@ -13,8 +13,34 @@
   "source_date": "2024-12-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (N=1) of a 17-year-old male with Jaffe-Campanacci syndrome carrying a \"pathogenic heterozygous mutation in the NF1 gene, precisely a c.3758_3762del DNA sequence\" in excised distal right femur non-ossifying fibroma tissue (Case presentation). Surgery used \"grafting from the iliac crest\" and \"osteosynthesis with a plate and screws\"; \"After two months, the patient could mobilize without pain and had no discomfort in other extremities\" (Case presentation).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0334067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0023154",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002756",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (N=1) of a 17-year-old male with Jaffe-Campanacci syndrome carrying a \"pathogenic heterozygous mutation in the NF1 gene, precisely a c.3758_3762del DNA sequence\" in excised distal right femur non-ossifying fibroma tissue (Case presentation). Surgery used \"grafting from the iliac crest\" and \"osteosynthesis with a plate and screws\"; \"After two months, the patient could mobilize without pain and had no discomfort in other extremities\" (Case presentation). Grounding (2026-12-25, Otto): Claim-only (semantic_triple: null, DESIGN.md A7) because surgical outcome (curettage, bone grafting, internal fixation -> no complications at 1-year follow-up) has no fitting Biolink predicate. Entities via SRI Name Resolver + NodeNormalizer: non-ossifying fibroma -> UMLS:C0334067; Jaffe-Campanacci syndrome -> MONDO:0023154; pathological fracture -> HP:0002756; pain -> HP:0012531; NF1 -> NCBIGene:4763; organism -> NCBITaxon:9606; tissue -> UBERON:0000981 (femur; distal right specificity retained in text). Variant c.3758_3762del not normalized by variant_normalizer.py because reference sequence is not stated in paper. RTX-KG2 check (2026-12-25): N/A (claim-only; 0 existing edges for NCBIGene:4763|UMLS:C0334067 and NCBIGene:4763|MONDO:0023154).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +52,19 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "distal right femur",
+  "tissue_id": "UBERON:0000981",
   "variant": {
     "text": "c.3758_3762del",
     "reference_sequence": "not stated"

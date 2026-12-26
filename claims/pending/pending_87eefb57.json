@@ -13,12 +13,34 @@
   "source_date": "2024-12-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (N=1) of a 17-year-old male diagnosed with Jaffe-Campanacci syndrome presenting with \"multiple café-au-lait spots and axillary freckling\", \"mild intellectual disability\", \"a slightly broad nose with thickened nasal wings\", and \"multiple NOFs\" in \"Bilateral femur and right tibia\", with \"No dermal lesions suggest neurofibromas or schwannomas, and no Lisch nodules were detected in the eyes\" (Case presentation). \"Genetic analysis was requested from the excised material\" from the distal right femur lesion; histology showed \"a storiform pattern with multinucleated giant cells and spindle cells surrounding areas of bleeding, along with histiocytes loaded with hemosiderin\" (Case presentation). Reference sequence for c.3758_3762del was not stated in the paper.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0334067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0023154",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (N=1) of a 17-year-old male diagnosed with Jaffe-Campanacci syndrome presenting with \"multiple café-au-lait spots and axillary freckling\", \"mild intellectual disability\", \"a slightly broad nose with thickened nasal wings\", and \"multiple NOFs\" in \"Bilateral femur and right tibia\", with \"No dermal lesions suggest neurofibromas or schwannomas, and no Lisch nodules were detected in the eyes\" (Case presentation). \"Genetic analysis was requested from the excised material\" from the distal right femur lesion; histology showed \"a storiform pattern with multinucleated giant cells and spindle cells surrounding areas of bleeding, along with histiocytes loaded with hemosiderin\" (Case presentation). Reference sequence for c.3758_3762del was not stated in the paper. Grounding (2026-12-25, Otto): NF1 -> NCBIGene:4763 (nf1_core_cache / SRI NodeNormalizer); non-ossifying fibroma -> UMLS:C0334067 (SRI Name Resolver + NodeNormalizer, canonical Disease CURIE, distinct from MONDO:0002119 ossifying fibroma); Jaffe-Campanacci syndrome -> MONDO:0023154 (fibromatosis multiple non ossifying, SRI Name Resolver + NodeNormalizer); organism -> NCBITaxon:9606; tissue -> UBERON:0000981 (femur; distal right specificity retained in text); assay 'genetic test' left without OBI ID (generic). Variant c.3758_3762del not normalized by variant_normalizer.py because reference sequence is not stated in paper. RTX-KG2 check (2026-12-25): 0 existing edges for NCBIGene:4763|UMLS:C0334067 and 0 for NCBIGene:4763|MONDO:0023154.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "non-ossifying fibroma",
+    "object_id": "UMLS:C0334067"
+  },
   "source_quote": "These findings were consistent with a diagnosis of NOF. The genetic test confirmed a pathogenic heterozygous mutation in the NF1 gene, c.3758_3762del DNA sequence.",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +48,19 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "distal right femur",
+  "tissue_id": "UBERON:0000981",
   "variant": {
     "text": "c.3758_3762del",
     "reference_sequence": "not stated"
