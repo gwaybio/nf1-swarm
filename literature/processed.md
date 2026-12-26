@@ -2222,3 +2222,4 @@
 | Yan et al. (2020) Cell Rep | 32697994 | 25 | 2026-12-25 | e5662746, e3f3ece0, ab1ecca0, cdd711ab, b551799d, b3fc60e8, a9d37b9c, 56d3863a, 7481edeb, f035e8ae, 4acf603b, f11bcf3c, 9cafd304, d5f41f9a, b5fa63a3, 0837d8d2, 19cec38a, a67ed7dd, d538bc3b, 8509b496, 7ca591c8, 897e0c60, dcd83165, e172b196, c2c2735b |
 | Wu LMN, Deng Y, Wang J et al. (2018) | 29438698 | 18 | 2026-12-25 | 2697e126, 66ddfbab, 189bde5f, 3f39c8fc, 4e969bcf, 33e1d489, d4c94161, 10ad4c1c, e03646c0, 1ee895bf, 23f57aba, 628713c9, 7fc48417, b8893fac, 01612665, 192011b0, b0f5f24d, cd90a05d |
 | Lucas et al. (2020) — Neurooncol Adv | 33880447 | 4 | 2026-12-25 | cdedb235, 23056780, 89862afd, 1823a888 |
+| Dehner C, Moon CI, Zhang X et al. (2021) — JCI Insight | 33591953 | 14 | 2026-12-25 | 31b30eb5, 97b94b03, 6ec220fa, 75936e38, 30a1ec5f, 0d7968b8, 155d799d, b9997741, 9bbcc237, e7f7aa3f, 699f0633, a57184c3, 131d85db, 2bc433df |
