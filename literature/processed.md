@@ -2853,3 +2853,4 @@
 | Boal et al. (2020) Clin Cancer Res | 32943455 | 6 | 2026-12-26 | pending_dc05f1ba, pending_ceb2d6e2, pending_7bbb492d, pending_c45e59b8, pending_fc49a382, pending_b00f7125 |
 | Jha VC, Alam MS, Sinha VS (2023) — Asian J Neurosurg | 37056889 | 5 | 2026-12-26 | pending_66dfabd2, pending_609412cc, pending_3044557d, pending_9622be36, pending_197310b6 |
 | Sun et al. (2020) — BMC Cancer | 33054725 | 1 | 2026-12-26 | 0bb7d9a6 |
+| Yesodharan et al. (2017) | 29142769 | 3 | 2026-12-26 | pending_6dcb22bf, pending_1184e441, pending_b7774365 |
