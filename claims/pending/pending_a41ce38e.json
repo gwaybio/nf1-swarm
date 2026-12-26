@@ -8,7 +8,32 @@
   "source_date": "2022-11-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0003111",
+      "name": "gastric neuroendocrine neoplasm",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CHEBI:27899",
+      "name": "Cisplatin",
+      "label": "Drug",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CHEBI:4911",
+      "name": "Etoposide",
+      "label": "Drug",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +44,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "a41ce38e",
   "claim_text": "A 44-year-old man with neurofibromatosis type 1 developed a gastric neuroendocrine tumor with multiple hepatic metastases at age 38 requiring 14 cycles of palliative cisplatin and etoposide chemotherapy.",
   "claim_type": "phenotype_association",
@@ -31,5 +62,6 @@
   "knowledge_level": "observation",
   "source_quote": "The patient received 14 cycles of palliative combination chemotherapy with cisplatin and etoposide for about 4 years due to gastric NET with multiple hepatic metastases since he was 38.",
   "tissue": "stomach",
-  "notes": "Single-patient case report (n=1, 44-year-old man with genetically confirmed NF1 c.2410-16A > G, 2409ins15, Section 2 Case presentation). Patient later developed carcinoid heart disease with right heart failure 5 weeks after thoracic spinal surgery."
+  "tissue_id": "UBERON:0000945",
+  "notes": "Single-patient case report (n=1, 44-year-old man with genetically confirmed NF1 c.2410-16A > G, 2409ins15, Section 2 Case presentation). Patient later developed carcinoid heart disease with right heart failure 5 weeks after thoracic spinal surgery. Grounding (Otto, 2026-12-25): resolved via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (MONDO/CHEBI/UBERON/NCBITaxon); used MONDO:0003111 (gastric neuroendocrine neoplasm) because tumor grade is unstated in the paper. Left semantic_triple: null (claim-only) because no Disease->Disease predicate exists in edge_constraints.yaml and the claim spans tumor occurrence with hepatic metastases plus palliative chemotherapy."
 }

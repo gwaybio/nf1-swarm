@@ -8,21 +8,58 @@
   "source_date": "2022-11-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "label": "Gene",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0007565",
+      "name": "Multiple cafe-au-lait spots",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "46bb9cc7",
   "claim_text": "A heterozygous NF1 splicing variant (c.2410-16A > G, 2409ins15) was identified in a 44-year-old man with neurofibromatosis type 1 who had multiple café-au-lait spots and neurofibromas since adolescence.",
   "claim_type": "genetic_association",
@@ -34,5 +71,5 @@
     "text": "c.2410-16A > G",
     "reference_sequence": "not stated"
   },
-  "notes": "Single-patient case report (n=1, 44-year-old man, Section 2 Case presentation). Paper writes '(c.2410-16A > G, 2409ins15)' without specifying a reference transcript."
+  "notes": "Single-patient case report (n=1, 44-year-old man, Section 2 Case presentation). Paper writes '(c.2410-16A > G, 2409ins15)' without specifying a reference transcript. Grounding (Otto, 2026-12-25): resolved via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (HPO/NCBITaxon); RTX-KG2 edge check for NCBIGene:4763|MONDO:0018975 returned 0 matches. variant_normalizer.py could not normalize c.2410-16A > G because no reference transcript was stated in the paper."
 }
