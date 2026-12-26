@@ -3219,3 +3219,4 @@
 | Agaram NP et al. (2023) Genes Chromosomes Cancer | 36414547 | 10 | 2026-12-26 | c16727a3, 02977d01, c1613c83, 7a9e95f7, 1570711b, 5c535d01, 839fc42d, 764213f2, 208d8370, 7edeba82 |
 | Ton et al. (2010) Pediatr Radiol | 20680620 | 5 | 2026-12-26 | pending_fb49a17e, pending_06a24763, pending_6abe7323, pending_da9c370c, pending_6846b959 |
 | Hiemcke-Jiwa LS et al. (2023) Acta Neuropathol | 36331594 | 5 | 2026-12-26 | 5249bd35, 602fc23c, eda4cd43, feb5d635, afe16e43 |
+| Friedrich RE et al. (2018) | 30574278 | 2 | 2026-12-26 | pending_dbea002b, pending_483fe9d0 |
