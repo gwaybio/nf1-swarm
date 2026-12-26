@@ -14,27 +14,64 @@
   "source_tier": "primary",
   "source_quote": "In ipNF95.11bC cells, treatment with CI-1040 or U0126 suppressed ERK phosphorylation at all examined time points (5 min, 30 min, and 48 h), demonstrating sustained inhibition of ERK signaling.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Section 3.2 and Figure 4A,B: ipNF95.11bC (NF1-/-) cells treated with CI-1040 vs DMSO vehicle control; densitometry normalized to GAPDH across n = 3 independent experiments.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91353",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5684996",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI67",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Section 3.2 and Figure 4A,B: ipNF95.11bC (NF1-/-) cells treated with CI-1040 vs DMSO vehicle control; densitometry normalized to GAPDH across n = 3 independent experiments. [Otto] Grounded 2026-12-26 via SRI Name Resolver/Node Normalizer (ChEBI, MONDO, NCBIGene, Reactome), Cellosaurus API, and EBI OLS4 (OBI); RTX-KG2 check: 0 existing edges for drug-pathway/drug-disease pairs. Grounded ERK phosphorylation suppression to pathway-level MAPK1/MAPK3 signaling (REACT:R-HSA-5684996) because immunoblot pERK does not distinguish MAPK1 vs MAPK3. cell_type_id left null.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "CI-1040",
+    "subject_id": "CHEBI:91353",
+    "predicate": "INHIBITS",
+    "object": "MAPK1/MAPK3 signaling",
+    "object_id": "REACT:R-HSA-5684996"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "literature_history": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ipNF95.11bC",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_UI67",
   "cell_type": "plexiform neurofibroma tumor cell",
   "cell_type_id": null,
   "tissue": null,
@@ -43,6 +80,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "immunoblotting with densitometric quantification",
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "variant": null
 }
