@@ -3130,3 +3130,4 @@
 | Harigai et al. (2022) Cancers (Basel) | 35625983 | 13 | 2026-12-26 | 541470d9, 0d66253f, 80e890bd, 106c5df8, daefe043, 9ed75161, 2df97b2e, 09fef42d, 3ce53dac, 2f3a4986, 4090d0dd, d7ef20a6, c9927842 |
 | Wang D, Ge L, Guo Z et al. (2022) — Pharmaceuticals (Basel) | 36015104 | 9 | 2026-12-26 | 30f1a1db, 78a42024, 24b84885, 08e2ee1e, 9301f7e1, 155e2291, 27317f54, 8c699f77, eea44026 |
 | Melloh et al. (2013) — Evid Based Spine Care J | 24436700 | 3 | 2026-12-26 | pending_5b8e4d59, pending_f4808ced, pending_f2ac5e1e |
+| Kim et al. (2011) Korean J Thorac Cardiovasc Surg | 22263195 | 3 | 2026-12-26 | c9985079, 538d345a, 77a46b78 |
