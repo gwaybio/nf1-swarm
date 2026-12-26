@@ -2635,3 +2635,4 @@
 | Lopez et al. (2023) — J Biol Chem | 37149146 | 12 | 2026-12-26 | pending_a06221e0, pending_daffdeff, pending_f19564e2, pending_1c5a52e5, pending_b7e63023, pending_7cd2b975, pending_28917fb4, pending_7a454155, pending_186aa203, pending_3b227953, pending_e4bb53f5, pending_40a1d065 |
 | Hirata et al. (2024) J Biol Chem | 39510187 | 12 | 2026-12-26 | 2885a0aa, ff015939, 92a34cf7, 72be0e24, 4fa20738, 55ae4ece, f5ccca6c, e5a1ca15, 2befa99d, 40ab5b3e, 541f808f, 3909da38 |
 | Frigerio et al. (2014) BMC Med Genet | 24884915 | 4 | 2026-12-26 | b7486dce, 6ce48830, da784c89, 4e41c942 |
+| Lu Y, Shen H, Huang W et al. (2021) — Cell Death Discov | 34795217 | 12 | 2026-12-26 | cfc98a42, 3782a1e9, 72959a65, 89d99951, 9acd4e5f, 184d485e, 0168f373, 3b97cd1a, 3f1edbb3, b5ef0167, 08a6142a, 07bc1ea7 |
