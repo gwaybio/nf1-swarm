@@ -2829,3 +2829,4 @@
 | Schulte JD et al. (2020) Neurooncol Adv | 33354667 | 1 | 2026-12-26 | pending_680eb416 |
 | Hadad S, Gupta R, Oberheim Bush NA et al. (2023) — Acta Neuropathol | 38079020 | 2 | 2026-12-26 | 2c41e147, 4a0dd860 |
 | Schütze et al. (2018) | 30192842 | 3 | 2026-12-26 | f3ff878f, 8cc246e6, 4fe92020 |
+| Alsakran WA et al. (2024) — Cureus | 39759687 | 5 | 2026-12-26 | 0748edde, a677b392, 30a880cd, d5c5e1d1, a826812b |
