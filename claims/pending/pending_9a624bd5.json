@@ -14,7 +14,18 @@
   "source_tier": "primary",
   "source_quote": "In addition, although Alu elements are present throughout NF1 (282 kb), 10/18 instances of Alu-mediated NAHR cluster in a 40.7-kb interval (chr17: 29,470,913–29,511-646) between intron 1 and intron 8, suggesting an Alu-mediated-NAHR hot zone within NF1.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,14 +34,21 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "breakpoint-spanning PCR, Sanger sequencing, and RepeatMasker junction analysis",
-  "notes": "Discussion (Alu Elements Do Not Demonstrate Equal NAHR Ability); note minor paper typo in coordinate '29,511-646' (meant 29,511,646, hg19) preserved verbatim in source_quote.",
+  "notes": "Discussion (Alu Elements Do Not Demonstrate Equal NAHR Ability); note minor paper typo in coordinate '29,511-646' (meant 29,511,646, hg19) preserved verbatim in source_quote. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — spatial clustering of 10/18 Alu-mediated NAHR events in a 40.7-kb NF1 intron 1-8 hot zone; no Biolink predicate captures intragenic breakpoint clustering). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), assay_id omitted (compound assay), ECO:0000180 verified. RTX-KG2 edge check (NCBIGene:4763|MONDO:0018975): 0 direct matches returned. Sources (2026-12-25): batch_ground_lookup.py (nf1_core_cache, SRI Node Normalizer, RTX-KG2c PloverDB) and scripts/identifier_lookups.py (NCBI Taxonomy, UBERON, ECO); edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
