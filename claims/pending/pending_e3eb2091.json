@@ -8,7 +8,18 @@
   "source_date": "2021-07-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +30,22 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "peripheral blood mononuclear cells",
-  "cell_type_id": null,
+  "cell_type_id": "CL:2000001",
   "tissue": "peripheral whole blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -37,7 +53,13 @@
   "assay_id": null,
   "variant": {
     "text": "c.1A>G",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31095310A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.1A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.(Met1?)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
   "pending_id": "e3eb2091",
   "claim_text": "In NF1 patient NF_20 carrying the start codon variant NM_000267.3:c.1A>G (p.Met1Val), no NF1 splicing abnormalities were detected by rLAS, although mutant allele mRNA levels appeared potentially reduced.",
@@ -46,5 +68,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Additionally, NF_20 is a start codon mutation, NM_000267.3:c.1A>G p.Met1Val, being classified as missense mutation, but the mRNA level of the mutant allele may be decreased. However, no splicing abnormalities were observed in rLAS.",
-  "notes": "Section 3.6 (patient NF_20, newly recruited clinically definite NF1 case carrying a known start codon mutation per Section 3.3). RNA extracted from PBMCs per Section 2.2."
+  "notes": "Section 3.6 (patient NF_20, newly recruited clinically definite NF1 case carrying a known start codon mutation per Section 3.3). RNA extracted from PBMCs per Section 2.2. | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7 — null splicing finding and qualitative mRNA expression observation have no faithful Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:2000001 (peripheral blood mononuclear cell), tissue_id=UBERON:0000178 (blood), assay_id=null (custom rLAS protocol), evidence_type=ECO:0000180 (clinical study evidence, verified). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-26). RTX-KG2 edge check: NCBIGene:4763|MONDO:0018975 = 0 matches in local snapshot (claim-only). Sources (2026-12-26): SRI Node Normalizer / nf1_core_cache (batch_ground_lookup.py), EBI OLS4 / identifier_lookups.py (NCBI Taxonomy, CL, UBERON, ECO), VariantValidator 4.0.1.dev7+gbdab9c72f, edge_constraints.yaml v2.2."
 }
