@@ -2752,3 +2752,4 @@
 | Deng Y, Lin X, Wei J et al. (2025) Eur J Med Res — endothelial iron overload and ferroptosis via exosomal miR-32-5p/NF2 (Neurofibromin-2/Merlin) pathway in thromboangiitis obliterans (TAO/Buerger disease) patients and rat model (zero mentions of NF1 or neurofibromin 1; out of scope, 0 NF1 claims) | 40481609 | 0 | 2026-12-26 | 0 claims |
 | Warejko et al. (2018) | 29483232 | 5 | 2026-12-26 | fcd24eb7, 86323fd5, 25f39fd9, d4091eef, 5a9aa3f4 |
 | Chen Z, Soni N, Pinero G et al. (2023) Nat Commun | 37012245 | 8 | 2026-12-26 | dee03606, 2096b2bf, 47a1349f, 254c3371, 338eaed8, 3b81d6ea, e15ab9d2, 82beeb3e |
+| Paria N, Oxendine I, Podeszwa D et al. (2025) — J Bone Joint Surg Am | 40168468 | 8 | 2026-12-26 | 88381780, e7100380, 0d9de0e1, 73685eea, 5e12b5b4, cf6c3c5e, cd766f4d, a95a5fec |
