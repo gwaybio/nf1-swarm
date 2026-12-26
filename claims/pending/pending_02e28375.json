@@ -8,17 +8,44 @@
   "source_date": "2017-06-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010496",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,12 +56,14 @@
   "knowledge_level": "observation",
   "source_quote": "Direct sequencing of genomic DNA isolated from the peripheral blood sample revealed a novel frameshift mutation (c.5727insT, p.V1909fsX1912) in exon 39 of the NF1 gene (Fig. 2). The patient carried the mutation in heterozygous form (Fig. 2a), while unrelated controls (n=50) carried the wild-type sequence (Fig. 2b).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "direct sequencing",
   "variant": {
     "text": "c.5727insT, p.V1909fsX1912",
     "reference_sequence": "not stated"
   },
-  "notes": "Single case report (n=1; 52-year-old Hungarian woman; clinically unaffected family members unwilling to provide DNA for testing; 50 unrelated healthy controls). Report p. 764 states the patient had neurofibromas, cafe-au-lait macules, axillary freckling, Lisch nodules, and congenital unilateral left-leg osteohypertrophy. Reference transcript for c.5727insT / p.V1909fsX1912 is not stated in the paper.",
+  "notes": "Single case report (n=1; 52-year-old Hungarian woman; clinically unaffected family members unwilling to provide DNA for testing; 50 unrelated healthy controls). Report p. 764 states the patient had neurofibromas, cafe-au-lait macules, axillary freckling, Lisch nodules, and congenital unilateral left-leg osteohypertrophy. Reference transcript for c.5727insT / p.V1909fsX1912 is not stated in the paper. Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (NCBIGene:4763, MONDO:0018975, HP:0010496, NCBITaxon:9606, UBERON:0000178) and identifier_lookups.py (ECO:0000180 = clinical study evidence). variant_normalizer.py could not normalize c.5727insT / p.V1909fsX1912 because reference_sequence is not stated (bare c. position >4110 is ambiguous between NM_000267 and NM_001042492.3); Dirk's variant fields preserved verbatim. RTX-KG2 check: 0 direct edges returned for NCBIGene:4763|MONDO:0018975 and NCBIGene:4763|HP:0010496.",
   "pending_id": "02e28375"
 }
