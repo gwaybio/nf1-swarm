@@ -8,9 +8,46 @@
   "source_year": 2022,
   "source_date": "2022-12-22",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "name": "gastrointestinal stromal tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "name": "KIT",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5156",
+      "name": "PDGFRA",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +56,22 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002108",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -45,6 +87,6 @@
   "evidence_type": "ECO:0000180",
   "tissue": "small intestine",
   "source_quote": "The resected GIST tumor tissues fixed with formalin and embedded with paraffin from the proband were also subjected to next-generation sequencing by the same gene panel. The results revealed no other mutations detected (such as KIT, PDGFRA) except the same NF1 frameshift mutation (NM_000267: exon2: c.71_75del: p. K24fs).",
-  "notes": "Case report (n=1 patient). Resected FFPE GIST tumor tissue from the lateral wall of the small intestine (1.5 cm diameter, intact envelope, <=5 mitoses/5 mm2, low risk of invasion; Postoperative pathology) sequenced with a 1123-gene panel (ChosenMed Technology, Illumina NextSeq 550Dx; Gene analysis).",
+  "notes": "Case report (n=1 patient). Resected FFPE GIST tumor tissue from the lateral wall of the small intestine (1.5 cm diameter, intact envelope, <=5 mitoses/5 mm2, low risk of invasion; Postoperative pathology) sequenced with a 1123-gene panel (ChosenMed Technology, Illumina NextSeq 550Dx; Gene analysis). Grounding (2026-12-26, SRI Name Resolver + Node Normalizer): NCBIGene:4763 (NF1), MONDO:0011719 (gastrointestinal stromal tumor), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:3815 (KIT, wild-type/no mutation detected), NCBIGene:5156 (PDGFRA, wild-type/no mutation detected), NCBITaxon:9606 (Homo sapiens), UBERON:0002108 (small intestine), ECO:0000180 (clinical study evidence); assay_id left null (no exact OBI term for generic NGS). RTX-KG2 edge check (NCBIGene:4763|MONDO:0011719): 0 matching edges. variant_normalizer.py could not normalize NM_000267:c.71_75del because the source reports unversioned NM_000267 (preserved verbatim).",
   "pending_id": "e2dc62c1"
 }
