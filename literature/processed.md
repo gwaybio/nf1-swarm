@@ -3010,3 +3010,4 @@
 | Dahlgaard et al. (2012) PNAS | 22493273 | 13 | 2026-12-26 | 27622d96, eba0319f, caa9f472, f90c8121, e5e2d303, d09aa243, 3b4f1d31, 1868647b, 1722b5e0, b498fb58, cc7ad98e, 7cd55f33, b1e2b11b |
 | Shah MS, Akbary K, Patel PM et al. (2020) — J Orthop Case Rep | 33623757 | 4 | 2026-12-26 | c71b6191, 19f25070, 06503860, d9083edd |
 | Motta et al. (2017) Case Rep Ophthalmol | 28690538 | 1 | 2026-12-26 | pending_785ca73d |
+| Yasuda KI, Nobeyama Y, Ishiji T et al. (2020) — Clin Case Rep | 33235741 | 2 | 2026-12-26 | 00fee4fd, 8ce7fedf |
