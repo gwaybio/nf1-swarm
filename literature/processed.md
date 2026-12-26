@@ -2860,3 +2860,4 @@
 | Mashiach-Farkash E, Rak R, Elad-Sfadia G et al. (2012) — Oncotarget | 22776759 | 10 | 2026-12-26 | 734be172, 8fa97b47, 5cb16583, 39cfff28, eb7c8f8d, 133d0226, 01386683, 12a1496b, 4986c78e, c99dd188 |
 | Bluschke et al. (2017) | 28262833 | 12 | 2026-12-26 | 352aa2fc, c1c126f4, 0efcc77e, c61ad14a, 367afd83, 7dc6b57b, f0ffad8e, 63ad9291, 5fbf18a0, cf6ccee7, 8448a572, b0310e68 |
 | Margraf et al. (2017) J Mol Diagn | 28433079 | 5 | 2026-12-26 | 1cdd2b66, d2ed67b9, ba028185, 31f45149, 6f3d7141 |
+| Yang FC, Staser K, Clapp DW (2012) Cancer Microenviron | 22821631 | 13 | 2026-12-26 | ebdbba8f, 90bf7c7f, f52a3104, 09a695d0, 7f992c9f, 4877de92, 9c2b91e0, c80675ab, 4021d764, d259df61, 7ad778c4, 0cea4425, f41a2ebe |
