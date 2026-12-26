@@ -8,7 +8,33 @@
   "status": "pending",
   "claim_id": null,
   "resurrected_from": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C50536",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01362803",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,10 +44,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Disfigurement Severity Score for Plexiform Neurofibroma (DSS-PN)",
   "pending_id": "1be7dbc8",
   "claim_text": "In children with NF1-related plexiform neurofibromas treated with selumetinib for 1 year (SPRINT, NCT01362803; n=20), change in blinded observer-rated DSS-PN disfigurement score from baseline to 1 year was moderately correlated with percentage change in PN tumor volume (r=0.60, p=0.005).",
@@ -33,5 +65,5 @@
   "independence_flags": [
     "SPRINT phase 2 trial subset (NCT01362803; PMID:32187457)"
   ],
-  "notes": "Correlation between paired mean DSS-PN change (28 blinded raters) and MRI volumetric percent change from baseline to 1 year (~12 cycles) on selumetinib (Results: Validity of disfigurement rating scale; Figure 4)."
+  "notes": "Correlation between paired mean DSS-PN change (28 blinded raters) and MRI volumetric percent change from baseline to 1 year (~12 cycles) on selumetinib (Results: Validity of disfigurement rating scale; Figure 4). | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — statistical correlation between two measured clinical outcomes [DSS-PN disfigurement score change and MRI PN tumor volume percent change] has no faithful Biolink predicate, DESIGN.md A7). Entities: CHEBI:90227 (selumetinib), MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), NCIT:C50536 (Disfigurement; NCIT fallback as absent from HPO), CLINICALTRIALS:NCT01362803 (SPRINT); organism_id=NCBITaxon:9606; assay_id=null (DSS-PN has no OBI term). Sources: SRI Name Resolver & Node Normalizer (queried 2026-12-26); RTX-KG2c PloverDB checked 2026-12-26 (no single-edge clinical outcome correlation relation)."
 }

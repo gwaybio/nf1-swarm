@@ -8,7 +8,33 @@
   "status": "pending",
   "claim_id": null,
   "resurrected_from": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C50536",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01362803",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,10 +44,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Disfigurement Severity Score for Plexiform Neurofibroma (DSS-PN)",
   "pending_id": "48767779",
   "claim_text": "Among children with NF1-related plexiform neurofibromas treated with selumetinib for 1 year (SPRINT, NCT01362803; n=20, ages 5.5-17.4 years), younger baseline age was moderately correlated with greater improvement in observer-rated DSS-PN disfigurement score (r=0.56, p=0.01), whereas baseline age did not significantly correlate with PN tumor volume change (r=0.17, p=0.47).",
@@ -33,5 +65,5 @@
   "independence_flags": [
     "SPRINT phase 2 trial subset (NCT01362803; PMID:32187457)"
   ],
-  "notes": "Exploratory association in n=20 SPRINT participants (median age 9.8 years, range 5.5-17.4) rated by 28 blinded observers across baseline and 1-year photographs (Results: Association of DSS-PN ratings with rater and participant variables)."
+  "notes": "Exploratory association in n=20 SPRINT participants (median age 9.8 years, range 5.5-17.4) rated by 28 blinded observers across baseline and 1-year photographs (Results: Association of DSS-PN ratings with rater and participant variables). | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — correlation of baseline age with measured DSS-PN disfigurement score improvement and null correlation with MRI PN tumor volume change have no faithful Biolink predicate, DESIGN.md A7). Entities: CHEBI:90227 (selumetinib), MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), NCIT:C50536 (Disfigurement; NCIT fallback as absent from HPO), CLINICALTRIALS:NCT01362803 (SPRINT); organism_id=NCBITaxon:9606; assay_id=null (DSS-PN has no OBI term). Sources: SRI Name Resolver & Node Normalizer (queried 2026-12-26); RTX-KG2c PloverDB checked 2026-12-26 (no single-edge age-outcome correlation relation)."
 }

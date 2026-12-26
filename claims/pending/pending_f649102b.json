@@ -8,7 +8,33 @@
   "status": "pending",
   "claim_id": null,
   "resurrected_from": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C50536",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01362803",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,10 +44,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Disfigurement Severity Score for Plexiform Neurofibroma (DSS-PN)",
   "pending_id": "f649102b",
   "claim_text": "Among children with NF1-related plexiform neurofibromas treated with selumetinib for 1 year (SPRINT, NCT01362803), participants with a partial volumetric response (>=20% PN volume reduction; n=16) had significantly greater improvement in observer-rated DSS-PN disfigurement scores (mean change -1.15) than non-responders (n=4; mean change -0.47; p=0.038).",
@@ -33,5 +65,5 @@
   "independence_flags": [
     "SPRINT phase 2 trial subset (NCT01362803; PMID:32187457)"
   ],
-  "notes": "Wilcoxon rank-sum test comparing baseline-to-1-year DSS-PN paired mean differences across 28 blinded raters between SPRINT participants achieving partial response (>20% / at least 20% decrease in PN volume on MRI) and non-responders (Methods: Statistical analysis; Results: Validity of disfigurement rating scale)."
+  "notes": "Wilcoxon rank-sum test comparing baseline-to-1-year DSS-PN paired mean differences across 28 blinded raters between SPRINT participants achieving partial response (>20% / at least 20% decrease in PN volume on MRI) and non-responders (Methods: Statistical analysis; Results: Validity of disfigurement rating scale). | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — subgroup comparison of measured DSS-PN disfigurement score change between MRI volumetric partial responders and non-responders has no faithful Biolink predicate, DESIGN.md A7). Entities: CHEBI:90227 (selumetinib), MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), NCIT:C50536 (Disfigurement; NCIT fallback as absent from HPO), CLINICALTRIALS:NCT01362803 (SPRINT); organism_id=NCBITaxon:9606; assay_id=null (DSS-PN has no OBI term). Sources: SRI Name Resolver & Node Normalizer (queried 2026-12-26); RTX-KG2c PloverDB checked 2026-12-26 (0 edges for CHEBI:90227|MONDO:0003304)."
 }
