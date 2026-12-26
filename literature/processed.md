@@ -3241,3 +3241,4 @@
 | Chaudhry et al. (2019) | 31494456 | 6 | 2026-12-26 | 11f2f557, 23d00ee1, c8ae3b8f, 176f9690, eed59a7f, f1111c39 |
 | Sievert AJ, Jackson EM, Gai X et al. (2009) — Brain Pathol | 19016743 | 7 | 2026-12-26 | 4d53038e, 6cfb5566, 64d02770, a413e47d, 0ba01d21, 2366fb5b, 71c0deb7 |
 | Tripolszki K, Farkas K, Sulák A et al. (2017) — Clin Exp Dermatol | 28598037 | 3 | 2026-12-26 | 02e28375, fefc4b7e, 600540e5 |
+| Chaudhry IU et al. (2016) — BMJ Case Rep | 27932435 | 3 | 2026-12-26 | pending_814c1a4c, pending_672fd9ca, pending_4edc712a |
