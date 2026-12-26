@@ -2481,3 +2481,4 @@
 | Chelleri et al. (2023) | 36923276 | 3 | 2026-12-25 | 778ec635, 3fa92369, 0f85f186 |
 | Joshi et al. (2008) Cases J | 18823533 | 2 | 2026-12-25 | pending_68aeb5b8, pending_93c96c2f |
 | Filopanti M, Verga U, Ulivieri FM et al. (2019) — Calcif Tissue Int | 30421324 | 4 | 2026-12-25 | 5a860cce, 24329f93, 0470215c, 000837a7 |
+| Poswal P, Bhutani N, Arora S, Kumar R (2020) — Ann Med Surg (Lond) | 32913647 | 3 | 2026-12-25 | 74579638, abcc1fb1, e6c0e896 |
