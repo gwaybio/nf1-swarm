@@ -8,7 +8,18 @@
   "source_date": "2021-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q03145",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +45,9 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "67C-4",
   "assay": "limiting plaque dilution viral recovery and IncuCyte ZOOM confluence assay",
   "source_quote": "Consistent with the CT2A studies, C170 had no replication or cytopathic advantage over the parent C134 virus (figure 7A, B).",
-  "notes": "In vitro viral replication kinetics and cytopathic effect in murine 67C-4 MPNST cells (Results, Figure 7A-B)."
+  "notes": "In vitro viral replication kinetics and cytopathic effect in murine 67C-4 MPNST cells (Results, Figure 7A-B). | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null, DESIGN.md A7) — null comparative in vitro viral replication/cytopathic effect between experimental oHSVs C170 (no ontology CURIE) and parent C134 (NCIT:C162635 is unnormalized in SRI Node Normalizer, matching C24225/C24230 precedent) has no Biolink predicate in edge_constraints.yaml v2.2. Entities (HAS_OBJECT): UniProtKB:Q03145 (mouse Epha2 / EPHA2_MOUSE encoded by C170; gene NCBIGene:13836), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:10090, cell_line_id=null (67C-4 not in Cellosaurus), assay_id=null (composite plaque dilution + IncuCyte confluence assay), ECO:0000178 verified. RTX-KG2c check: 0 direct edges for NCBIGene:13836|MONDO:0017827 or NCBIGene:1969|MONDO:0017827. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer, UniProtKB REST API, EBI OLS4 (MONDO, NCIT, ECO), Cellosaurus REST API, scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }

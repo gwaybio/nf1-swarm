@@ -8,7 +8,18 @@
   "source_date": "2021-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q03145",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +45,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "statistical_association",
   "organism": "mouse (C57BL/6)",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "67C-4",
   "tissue": "flank (subcutaneous)",
+  "tissue_id": "UBERON:0002072",
   "assay": "caliper tumor volume measurement",
   "source_quote": "In contrast, treatment with the C134-based EphA2 expressing virus (C170) signficanctly reduced tumor growth in comparison to C134 treatment (C170 (n=7) vs C134 (n=8), p=0.0021; C170 (n=7) vs saline (n=6), p<0.0001; figure 7E; C170 (n=7) vs C134 (n=10), p=0.0011; adjusted p value by pairwise analysis (Tukey-Kramer); figure 7F).",
-  "notes": "Syngeneic C57BL/6 mice implanted subcutaneously with 2x10^6 67C-4 MPNST cells and treated intratumorally when tumors reached 25-200 mm^3 (Results, Figure 7D-F; Methods notes 3.5x10^7 PFU while Results text states 3x10^7 PFU). Original text contains typo 'signficanctly' preserved verbatim in source_quote."
+  "notes": "Syngeneic C57BL/6 mice implanted subcutaneously with 2x10^6 67C-4 MPNST cells and treated intratumorally when tumors reached 25-200 mm^3 (Results, Figure 7D-F; Methods notes 3.5x10^7 PFU while Results text states 3x10^7 PFU). Original text contains typo 'signficanctly' preserved verbatim in source_quote. | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null, DESIGN.md A7) — experimental recombinant oHSV C170 has no canonical Drug CURIE (and parent C134 NCIT:C162635 is unnormalized in SRI Node Normalizer, matching C24225/C24230 precedent), precluding a Drug->Disease BENEFICIAL_IN_MODELS_OF triple. Entities (HAS_OBJECT): UniProtKB:Q03145 (mouse Epha2 / EPHA2_MOUSE encoded by C170; gene NCBIGene:13836), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:10090, cell_line_id=null (67C-4 not in Cellosaurus), tissue_id=UBERON:0002072 (hypodermis / subcutaneous tissue), assay_id=null (caliper tumor volume measurement has no exact OBI term), ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:13836|MONDO:0017827 or NCBIGene:1969|MONDO:0017827. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer, UniProtKB REST API, EBI OLS4 (MONDO, UBERON, NCIT, ECO), Cellosaurus REST API, scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }

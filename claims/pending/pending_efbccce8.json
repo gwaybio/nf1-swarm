@@ -8,7 +8,23 @@
   "source_date": "2021-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q03145",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_ZJ44",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +50,12 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse (C57BL/6)",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "CT2A",
+  "cell_line_id": "CVCL_ZJ44",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "Kaplan-Meier survival analysis",
   "source_quote": "The result show that the CT2A model is oHSV resistant, and neither C134 nor C172 produced significantly improved survival (figure 3B).",
-  "notes": "Orthotopic CT2A malignant glioma in C57BL/6 mice treated with 1x10^7 PFU C134 or C172 vs saline (Results, Figure 3A-B)."
+  "notes": "Orthotopic CT2A malignant glioma in C57BL/6 mice treated with 1x10^7 PFU C134 or C172 vs saline (Results, Figure 3A-B). | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null, DESIGN.md A7) — null preclinical survival outcome for experimental oHSVs C134 (NCIT:C162635 unnormalized in SRI Node Normalizer) and C172 (no ontology CURIE). Entities (HAS_OBJECT): UniProtKB:Q03145 (mouse Epha2 secreted extracellular domain encoded by C172; gene NCBIGene:13836), MONDO:0100342 (malignant glioma), CVCL_ZJ44 (CT-2A). Context: organism_id=NCBITaxon:10090, cell_line_id=CVCL_ZJ44 (CT-2A), tissue_id=UBERON:0000955 (brain), assay_id=null, ECO:0000179 verified. RTX-KG2c check: 0 direct edges for NCBIGene:13836|MONDO:0100342 or NCBIGene:1969|MONDO:0100342. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer, UniProtKB REST API, EBI OLS4 (MONDO, UBERON, NCIT, ECO), Cellosaurus REST API, scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }

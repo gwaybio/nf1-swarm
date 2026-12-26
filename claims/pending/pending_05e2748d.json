@@ -8,7 +8,18 @@
   "source_date": "2021-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_ZJ44",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +45,12 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "statistical_association",
   "organism": "mouse (C57BL/6)",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "CT2A",
+  "cell_line_id": "CVCL_ZJ44",
   "tissue": "flank (subcutaneous)",
+  "tissue_id": "UBERON:0002072",
   "assay": "caliper tumor volume measurement",
   "source_quote": "Endpoint analysis showed that C170 reduced tumor size compared with either the C134 or saline controls (saline-d16 vs C170 d35: difference=1069.2, ****p value<0.0001; C134-d29 vs C170-d35: difference=945.49, **p value=0.0011).",
-  "notes": "C57BL/6 mice implanted subcutaneously with 2x10^6 CT2A cells, randomized at 25-200 mm^3, treated intratumorally with 3x10^7 PFU C170, C134, or saline (n=4/group per Figure 5A legend; Results, Figure 5A)."
+  "notes": "C57BL/6 mice implanted subcutaneously with 2x10^6 CT2A cells, randomized at 25-200 mm^3, treated intratumorally with 3x10^7 PFU C170, C134, or saline (n=4/group per Figure 5A legend; Results, Figure 5A). | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null, DESIGN.md A7) — experimental oHSV C170 (no ontology CURIE) and parent C134 (NCIT:C162635 unnormalized in SRI Node Normalizer) lack canonical Drug CURIEs, precluding a Drug->Disease BENEFICIAL_IN_MODELS_OF triple. Entities (HAS_OBJECT): MONDO:0100342 (malignant glioma), CVCL_ZJ44 (CT-2A). Context: organism_id=NCBITaxon:10090, cell_line_id=CVCL_ZJ44 (CT-2A), tissue_id=UBERON:0002072 (hypodermis / subcutaneous tissue), assay_id=null, ECO:0000179 verified. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer, EBI OLS4 (MONDO, UBERON, NCIT, ECO), Cellosaurus REST API, scripts/identifier_lookups.py."
 }
