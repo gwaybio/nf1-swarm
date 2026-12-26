@@ -3030,3 +3030,4 @@
 | Debnam et al. (2014) Scoliosis | 25852768 | 6 | 2026-12-26 | pending_e7dfea50, pending_d7a51099, pending_f1abb423, pending_15abf544, pending_05a1331b, pending_671d3f66 |
 | Knirsh et al. (2016) | 27494896 | 5 | 2026-12-26 | 6278eb3b, 871bb7bd, fdf1a012, 97bebe47, b14e8fc0 |
 | Lavery et al. (2007) J Neurosci | 17215387 | 3 | 2026-12-26 | 8fbd28be, 55f6ce6e, 1a746fe7 |
+| Sayın Kocakap et al. (2021) Balkan J Med Genet | 36249525 | 3 | 2026-12-26 | pending_a9ff9f5b, pending_955d3eed, pending_9386be69 |
