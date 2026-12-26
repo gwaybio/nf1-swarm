@@ -8,7 +8,43 @@
   "source_date": "2024-03-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50826",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:30512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:49468",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI67",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI69",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +55,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_UI67",
   "cell_type_id": null,
   "tissue": null,
   "tissue_id": null,
@@ -43,5 +84,5 @@
   "cell_type": null,
   "construct": null,
   "assay": "cell viability assay",
-  "notes": "Section 3.3 (Figure 3): ipNF95.11bC (pNF) and ipnNF95.11C (patient-matched Schwann cells) treated with equivalent silver mass using intact AgNP as a source of Ag0 versus silver nitrate as a source of Ag+."
+  "notes": "Section 3.3 (Figure 3): ipNF95.11bC (pNF) and ipnNF95.11C (patient-matched Schwann cells) treated with equivalent silver mass using intact AgNP as a source of Ag0 versus silver nitrate as a source of Ag+. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 -- comparative chemical speciation/formulation requirement contrasting intact zero-valent Ag0 nanoparticles vs ionic Ag+ silver nitrate). Entities (HAS_OBJECT): CHEBI:50826 (silver nanoparticle), CHEBI:30512 (silver / Ag0), CHEBI:49468 (silver cation / Ag+), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), CVCL_UI67 (ipNF95.11bC), CVCL_UI69 (ipnNF95.11C). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_UI67, ECO:0000178 verified. RTX-KG2 (2026-12-26): 0 existing edges for CHEBI:50826|MONDO:0003304 or CHEBI:30512|MONDO:0018975. Sources (2026-12-26): SRI Name Resolver & Node Normalizer (batch_ground_lookup.py), Cellosaurus API, EBI OLS4 / identifier_lookups.py, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
