@@ -2606,3 +2606,4 @@
 | Ottenhoff et al. (2025) | 39340758 | 6 | 2026-12-26 | pending_1dba7052, pending_35f8c8ce, pending_ab9dde7e, pending_84ee7e41, pending_b944340b, pending_4ffed4e0 |
 | Jayalakshmy et al. (2015) — Surg Case Rep | 26943426 | 4 | 2026-12-26 | pending_ade1dbc1, pending_a1172d3d, pending_5bd7c202, pending_ede8fb28 |
 | Poredska et al. (2019) Diagn Pathol | 31301733 | 5 | 2026-12-26 | e4191550, 3bc6993c, f6bbef15, 20bad2f7, 01b2186d |
+| Kim WB, Park YS, Park JH et al. (2015) Korean J Spine | 26512279 | 3 | 2026-12-26 | 90814080, 96b6e528, 760fbaf4 |
