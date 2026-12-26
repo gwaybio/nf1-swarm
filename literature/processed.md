@@ -3006,3 +3006,4 @@
 | Hones et al. (2022) BMJ Case Rep | 36192032 | 1 | 2026-12-26 | 43640232 |
 | Kallionpää RA et al. (2025) Br J Cancer | 40394150 | 18 | 2026-12-26 | e878eeab, 6b98fd78, db6944da, 8ab33606, 8631717c, a92cc3f3, 2857a7a7, 4d8e0980, eb54b0b2, e218a7dd, b224307f, e891ea65, 3d0c43fa, a3a159fe, 6918059c, 51d4f951, 70ed3f00, 23b67d53 |
 | Aykut et al. (2016) — Int J Surg Case Rep | 26975033 | 4 | 2026-12-26 | 1b8c4d96, 7b252f12, e04e32e6, bf766efa |
+| Hayashi et al. (2018) Clin Cancer Res | 29127119 | 14 | 2026-12-26 | 06ea14c5, fe6c15b1, 5a5eb2ab, 2d501b2f, 0d0c3bed, 26e3ecec, 8fc84207, ca577c25, 28b19150, 13273989, b28c69b4, 54145ebf, a4f24915, b2914e19 |
