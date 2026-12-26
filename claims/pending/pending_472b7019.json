@@ -8,29 +8,60 @@
   "source_date": "2026-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT05238909",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormal sacroiliac joint morphology",
+    "object_id": "HP:0100781",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "472b7019",
   "claim_text": "In a longitudinal NF1 whole-body MRI cohort (NCT05238909, n=105), the incidence of sacroiliac joint deformity was 3.8% (4/105).",
   "claim_type": "phenotype_association",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "tissue": "sacroiliac joint",
+  "tissue_id": "UBERON:0001365",
   "assay": "whole-body magnetic resonance imaging (WB-MRI)",
+  "assay_id": "OBI:0002985",
   "source_quote": "The estimated incidence of SI joint deformity remains unknown, but in our cohort, it is 3.8% (4/105).",
-  "notes": "Results and Methods: retrospective imaging review of 105 individuals with NF1 (of 113 enrolled) who underwent non-contrast 1.5 T WB-MRI (axial, coronal, sagittal STIR) in NCT05238909 (IRB 2022-4928) at Ann & Robert H. Lurie Children's Hospital of Chicago in collaboration with the NIH."
+  "notes": "Results and Methods: retrospective imaging review of 105 individuals with NF1 (of 113 enrolled) who underwent non-contrast 1.5 T WB-MRI (axial, coronal, sagittal STIR) in NCT05238909 (IRB 2022-4928) at Ann & Robert H. Lurie Children's Hospital of Chicago in collaboration with the NIH. | Grounded by Otto (2026-12-26): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100781 (Abnormal sacroiliac joint morphology; closest HPO term for sacroiliac joint deformity), CLINICALTRIALS:NCT05238909. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001365 (sacro-iliac joint), assay_id=OBI:0002985 (magnetic resonance imaging assay); ECO:0000180 verified. RTX-KG2c PloverDB check (2026-12-26): MONDO:0018975|HP:0100781 has 0 edges. Sources (2026-12-26): SRI Name Resolver & Node Normalizer (nf1_core_cache, Babel 2026jul22, Biolink 4.4.3), EBI OLS4 (HPO, UBERON, OBI, ECO), edge_constraints.yaml v2.2."
 }

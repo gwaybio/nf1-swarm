@@ -8,7 +8,28 @@
   "source_date": "2026-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:6001124",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002992",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT05238909",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +40,24 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "fa5a488b",
   "claim_text": "In an NF1 whole-body MRI cohort (NCT05238909, n=105), the incidences of other bone dysplasias were 4.7% (5/105) for sphenoid wing dysplasia, 1.9% (2/105) for tibial dysplasia, and 5.7% (6/105) for scalloping of the vertebral bodies and long bones (femur and humeral head).",
   "claim_type": "phenotype_association",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "assay": "whole-body magnetic resonance imaging (WB-MRI)",
+  "assay_id": "OBI:0002985",
   "source_quote": "The incidence of other bone dysplasia in this cohort was 4.7% (5/105) sphenoid wing dysplasia, 1.9% (2/105) tibial dysplasia, and 5.7% (6/105) scalloping in of the vertebral bodies and long bones (femur and humeral head).",
-  "notes": "Results and Methods: retrospective review of non-contrast 1.5 T STIR WB-MRI in 105 NF1 individuals from NCT05238909 (Lurie Children's Hospital of Chicago / NIH). Note verbatim phrase 'scalloping in of' in published text."
+  "notes": "Results and Methods: retrospective review of non-contrast 1.5 T STIR WB-MRI in 105 NF1 individuals from NCT05238909 (Lurie Children's Hospital of Chicago / NIH). Note verbatim phrase 'scalloping in of' in published text. | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7 — multi-object cohort incidence summary across three distinct bone dysplasias). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:6001124 (Sphenoid wing dysplasia), HP:0002992 (Abnormal tibia morphology; closest HPO parent for tibial dysplasia), CLINICALTRIALS:NCT05238909. No single HPO term covers unspecified vertebral and long-bone scalloping (closest vertebral term: HP:0005121 Posterior scalloping of vertebral bodies; omitted to avoid over-specifying posterior). Context: organism_id=NCBITaxon:9606, assay_id=OBI:0002985; ECO:0000180 verified. RTX-KG2c PloverDB check (2026-12-26): MONDO:0018975|HP:6001124 has 0 edges. Sources (2026-12-26): SRI Name Resolver & Node Normalizer (nf1_core_cache, Babel 2026jul22, Biolink 4.4.3), EBI OLS4 (HPO, OBI, ECO), edge_constraints.yaml v2.2."
 }
