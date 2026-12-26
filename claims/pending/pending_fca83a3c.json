@@ -10,28 +10,55 @@
   "source_date": "2025-03-25",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004349",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002148",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Reduced bone mineral density",
+    "object_id": "HP:0004349"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lumbar spine",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0006074",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +70,5 @@
   "claim_type": "phenotype_association",
   "knowledge_level": "observation",
   "source_quote": "After correction for bone age, BMAD Z-score was below -2 SDS in 5/31 patients (16.1%) aged between 11.9 and 15.2 years (mean 13.86 ± 1.24 years). None of them reported hypophosphatemia.",
-  "notes": "Table 4 reports mean LS BMAD L1-L4 Z-score -0.81 +/- 1.28 SD, LS aBMD Z-score -1.14 +/- 1.21 SD, and TB aBMD Z-score -1.51 +/- 1.21 SD across N=31 pediatric NF1 patients. Methods define low BMD as lumbar BMAD Z-score <= -2."
+  "notes": "Table 4 reports mean LS BMAD L1-L4 Z-score -0.81 +/- 1.28 SD, LS aBMD Z-score -1.14 +/- 1.21 SD, and TB aBMD Z-score -1.51 +/- 1.21 SD across N=31 pediatric NF1 patients. Methods define low BMD as lumbar BMAD Z-score <= -2. [Otto 2026-12-26] Grounded via SRI Name Resolver/Node Normalizer & EBI OLS4 (HPO/UBERON): NF1=MONDO:0018975, Reduced bone mineral density=HP:0004349, Hypophosphatemia=HP:0002148 (SRI normalizes to MONDO:0000313; retained as HPO Phenotype); context NCBITaxon:9606, UBERON:0006074 (lumbar region of vertebral column), assay_id left null (no exact OBI DXA term). Triple: MONDO:0018975 HAS_PHENOTYPE HP:0004349. RTX-KG2 check (MONDO:0018975|HP:0004349): 0 edges."
 }
