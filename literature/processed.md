@@ -2957,3 +2957,4 @@
 | Paparella et al. (2022) | 35420598 | 4 | 2026-12-26 | 6e756312, 9b568641, 01b4f701, 8a6d581b |
 | Traunwieser et al. (2020) — Neurooncol Adv | 32968720 | 6 | 2026-12-26 | 28e28069, 263405df, 4b8e16ee, f39f3007, b2ff159d, cd7c42a8 |
 | Siano MA, Pivonello R, Salerno M et al. (2022) — Front Endocrinol (Lausanne) | 36483002 | 1 | 2026-12-26 | 0ad72edc |
+| Watanabe SN et al. (2025) Surg Case Rep | 40861330 | 6 | 2026-12-26 | pending_cc31030c, pending_86af6d4c, pending_bb58ab81, pending_c806224d, pending_c7c3d2a2, pending_cd1802b9 |
