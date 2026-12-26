@@ -16,7 +16,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,12 +43,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "Mus musculus",
+  "organism_id": "NCBITaxon:10090",
   "genotype": "wild-type 129/SvJ (Ad-NP-Cas9-induced MPNST tumour-derived cell lines)",
   "construct": "Ad-NP-Cas9 (adenovirus expressing sgNf1 targeting Nf1 exon 7, sgTrp53 targeting Trp53 exon 7, and Cas9)",
   "assay": "Surveyor nuclease assay and western blotting",
-  "notes": "Methods (Genomic DNA isolation and indel analysis; Western blot analysis of p53 and Nf1 knockout): PCR of mouse Nf1 exon 7 and Trp53 exon 7 followed by Surveyor Mutation Detection Kit; MPNST tumour cell lines treated with 0.5 ug/ml doxorubicin for 8 h before harvest for western blot with anti-Nf1 (A300-A140M) and anti-p53 (1C12) antibodies. Results (Fig. 5c, Supplementary Fig. 6D).",
+  "notes": "Methods (Genomic DNA isolation and indel analysis; Western blot analysis of p53 and Nf1 knockout): PCR of mouse Nf1 exon 7 and Trp53 exon 7 followed by Surveyor Mutation Detection Kit; MPNST tumour cell lines treated with 0.5 ug/ml doxorubicin for 8 h before harvest for western blot with anti-Nf1 (A300-A140M) and anti-p53 (1C12) antibodies. Results (Fig. 5c, Supplementary Fig. 6D). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — molecular validation of dual-gene CRISPR-Cas9 indels and protein knockout in MPNST tumour-derived cell lines has no single Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), MONDO:0017827 (malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:10090 (Mus musculus); cell_type_id/genotype_id/assay_id left null (tumor identity belongs in MONDO, not CL; primary tumour-derived cell lines lack Cellosaurus IDs; composite Surveyor + western blot assay); evidence_type=ECO:0000178 verified (living cells in culture). RTX-KG2c (checked 2026-12-25): 0 edges for NCBIGene:18015|MONDO:0017827, NCBIGene:22059|MONDO:0017827, NCBIGene:4763|MONDO:0017827, NCBIGene:7157|MONDO:0017827. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB.",
   "cell_type": "MPNST tumour cell"
 }
