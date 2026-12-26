@@ -2316,3 +2316,4 @@
 | Wojcik et al. (2019) | 30898839 | 24 | 2026-12-25 | b559db89, 77221a1c, 2d704715, 87f8117f, 8976ac60, 194379ad, 307f8450, 463e0052, 6aca941c, 0a0eca3e, 951ab990, b0f1bb39, 4f0d589c, 3ed9cfd2, 11f1a7e6, e5eb5522, 0cdd44b3, 0be406e2, 471a5b28, 956919cd, 06d70f34, e477f306, 5abb4d18, 9fb5dbdf |
 | Jana et al. (2011) Indian J Urol | 22022073 | 5 | 2026-12-25 | 47242026, 2320602b, c8055d33, 29840f2b, 945ec5cf |
 | Ţarcă E, Cojocaru E, Trandafir LM et al. (2022) — Diagnostics (Basel) | 36553133 | 4 | 2026-12-25 | 80e3c5ae, 61aed886, 629e360c, 57178a41 |
+| Chan MCY, Fung KKF, Ng WF et al. (2024) Front Oncol | 39070150 | 7 | 2026-12-25 | bfcd895c, 7368dded, 0ac9a7c1, 6eaca58a, 344e3ac5, 7e4ea952, feeb84b9 |
