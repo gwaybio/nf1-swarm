@@ -2343,3 +2343,4 @@
 | Cuvelier et al. (2025) | 40043354 | 8 | 2026-12-25 | 174cf30f, b0121c3f, cf9fa70d, 30ba9c2b, d810c641, 10489547, b9cfb977, 1954d351 |
 | Takeuchi H et al. (2009) Case Rep Gastroenterol | 21103251 | 2 | 2026-12-25 | a7ecc017, ea0a30c6 |
 | Sakashita et al. (2024) | 39542941 | 5 | 2026-12-25 | 88631ac2, 2e4269f3, 6f9e58ab, f0a4eb05, ea3961c5 |
+| Mishra et al. (2021) Int J Surg Case Rep | 34274754 | 3 | 2026-12-25 | pending_72e10327, pending_a1bf0ed6, pending_a00290c1 |
