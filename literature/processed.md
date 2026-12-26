@@ -3165,3 +3165,4 @@
 | Carrascosa et al. (2010) BMJ Case Rep | 22798089 | 2 | 2026-12-26 | pending_e10259fc, pending_d7318e07 |
 | Prochnow et al. (2022) — J Int Neuropsychol Soc | 33573707 | 7 | 2026-12-26 | e883d412, bfb35cf4, 1c221f10, 868d2a51, ec1cf54c, b4008c73, 8cdfdef8 |
 | Mohyuddin A, Neary WJ, Wallace A et al. (2002) J Med Genet — molecular genetic analysis of NF2 gene mutations and LOH in 45 young patients (<=30 y) with unilateral vestibular schwannomas (blood n=45, tumor n=28; NF2 somatic mosaicism; no NF1 patients, gene testing, or primary NF1 biology; PMC1735110 abstract-only XML; out of scope, 0 NF1 claims) | 12011146 | 0 | 2026-12-26 | 0 claims |
+| Simeoni S, Puccetti A, Chilosi M et al. (2007) — J Med Invest | 17878687 | 5 | 2026-12-26 | e7041b2f, 4cc4ade5, 70f03757, 46e076b4, ad49698d |
