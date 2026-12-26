@@ -3153,3 +3153,4 @@
 | Agaram NP, Huang SC, Tap WD et al. (2022) — Genes Chromosomes Cancer | 34755412 | 1 | 2026-12-26 | f76c32f9 |
 | Carr & Warren 1993 (J Clin Pathol) | 8432898 | 2 | 2026-12-26 | f200d836, 03738a05 |
 | Seki et al. (2015) Nat Commun | 26138366 | 1 | 2026-12-26 | 48494d7d |
+| Bergqvist et al. (2021) | 34011343 | 5 | 2026-12-26 | ddbdc9ee, 1f350cff, 5ae9b2b1, b8a5e7e1, a97a5e2f |
