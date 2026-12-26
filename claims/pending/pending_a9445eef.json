@@ -13,12 +13,39 @@
   "source_date": "2023-12-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "S14A-B Fig legend: 0.1 mg/mL gaboxadol in standard Drosophila media (Methods). Daytime sleep two-way ANOVA F1,182 = 59.14, P<0.0001.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:34373",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0007514",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:39054",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "S14A-B Fig legend: 0.1 mg/mL gaboxadol in standard Drosophila media (Methods). Daytime sleep two-way ANOVA F1,182 = 59.14, P<0.0001. | Grounded by Otto (2026-12-25): triple CHEBI:34373 BENEFICIAL_IN_MODELS_OF FBcv:0007514 (Gaboxadol -> decreased sleep in preclinical Drosophila Rdl-GAL4/Nf1RNAi model; evidence_strength 3; note: increases sleep duration across all genotypes tested, without restoring arousal threshold per sibling claim 1183a1f1). Entities: CHEBI:34373 (Gaboxadol), FBcv:0007514 (decreased sleep), NCBIGene:43149 (Drosophila Nf1, FBgn0015269), NCBIGene:39054 (Drosophila Rdl, FBgn0004244). Context: organism_id=NCBITaxon:7227, cell_type_id=null, genotype_id=null, assay_id=OBI:0003712, ECO:0000179 verified. RTX-KG2c: 0 edges for CHEBI:34373|FBcv:0007514. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2; claim_contract.yaml v3.0; node_schemas.yaml v2.1), EBI OLS4 (FBcv 2026-11-27, UPHENO 2026-10-19, CL 2026-11-13, OBI 2026-11-03, UBERON/ECO/EFO loaded 2026-12-18), RTX-KG2c (0 matching edges).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Gaboxadol",
+    "subject_id": "CHEBI:34373",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "decreased sleep",
+    "object_id": "FBcv:0007514"
+  },
   "source_quote": "Gaboxadol increases daytime sleep in all genotypes tested (Rdl/+, P<0.0023; Nf1RNAi/+, P<0.0001; Rdl/Nf1RNAi, P<0.0001). B. There is a significant effect of gaboxadol on nighttime sleep duration (two-way ANOVA: F1,182 = 92.63, P<0.0001). Gaboxadol increases nighttime sleep in all genotypes tested (Rdl/+, P<0.0001; Nf1RNAi/+, P<0.0018; Rdl/Nf1RNAi, P<0.0001). N = 30–32.",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +53,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "Drosophila melanogaster",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:7227",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "GABAA receptor (Rdl)-expressing neuron",
@@ -42,6 +74,6 @@
   "genotype_id": null,
   "construct": "UAS-Nf1RNAi;UAS-dicer2 driven by Rdl-GAL4",
   "assay": "Drosophila Activity Monitoring (DAM) system",
-  "assay_id": null,
+  "assay_id": "OBI:0003712",
   "variant": null
 }
