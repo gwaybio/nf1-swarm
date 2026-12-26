@@ -10,7 +10,38 @@
   "resurrected_from": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406895",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406928",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0045",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +51,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0045",
   "cell_type_id": null,
   "tissue_id": null,
   "genotype": null,
@@ -43,5 +79,5 @@
   "tissue": null,
   "construct": "mutagenized psiCHECK2-Nf1 3'-UTR (seed site mutations for miR-103 pos 148-154, miR-137 pos 579-586, miR-128 pos 1110-1117)",
   "assay": "Dual-Luciferase reporter assay",
-  "notes": "Results (Fig. 2B) and Materials and Methods ('Site-directed Mutagenesis'): three point mutations, one in each predicted seed sequence in murine Nf1 3'-UTR, compared against wild-type reporter in HEK293 cells (6 independent transfections)."
+  "notes": "Results (Fig. 2B) and Materials and Methods ('Site-directed Mutagenesis'): three point mutations, one in each predicted seed sequence in murine Nf1 3'-UTR, compared against wild-type reporter in HEK293 cells (6 independent transfections). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 & edge_constraints.yaml v2.2 -- multi-miRNA seed-site mutagenesis rescue of 3'-UTR reporter activity has no single Biolink predicate). Entities (HAS_OBJECT): NCBIGene:18015 (murine Nf1 3'-UTR), NCBIGene:406895 (MIR103A1), NCBIGene:406928 (MIR137), NCBIGene:406915 (MIR128-1), NCBIGene:406916 (MIR128-2; both paralogs listed as pri-mir-128 locus is not disambiguated), CVCL_0045 (HEK293). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0045 (HEK293), assay_id=null (no exact OBI term for Dual-Luciferase reporter assay), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: 0 existing edges for MIR128-1/MIR137/MIR103A1 -> NF1. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer (scripts/batch_ground_lookup.py), NCBI Gene E-utilities, EBI OLS4 (NCBITaxon/ECO/OBI), Cellosaurus API (scripts/identifier_lookups.py), RTX-KG2c PloverDB; specs edge_constraints.yaml v2.2, node_schemas.yaml v2.1."
 }

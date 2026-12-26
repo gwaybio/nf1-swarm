@@ -10,7 +10,38 @@
   "resurrected_from": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406916",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406895",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406928",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0045",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,15 +51,20 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0045",
   "cell_type_id": null,
   "tissue_id": null,
   "genotype": null,
   "genotype_id": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001361",
   "variant": null,
   "pending_id": "3fc034ff",
   "claim_text": "Overexpression of miR-128 alone or in tandem with miR-103 or miR-137 does not significantly alter endogenous NF1 mRNA levels in human HEK293 cells at 48 hours post-transfection.",
@@ -43,5 +79,5 @@
   "tissue": null,
   "construct": "pri-mir-128, pri-mir-128/103, and pri-mir-128/137 expression vectors",
   "assay": "semi-quantitative RT-PCR",
-  "notes": "Results (Fig. 4A). Endogenous human NF1 mRNA normalized to U6 RNA across 4 independent experiments in HEK293 cells at 48 hours. Authors also report unaltered Nf1 mRNA in primary mouse hippocampal neurons after pri-mir-128 lentiviral infection (data not shown)."
+  "notes": "Results (Fig. 4A). Endogenous human NF1 mRNA normalized to U6 RNA across 4 independent experiments in HEK293 cells at 48 hours. Authors also report unaltered Nf1 mRNA in primary mouse hippocampal neurons after pri-mir-128 lentiviral infection (data not shown). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 & edge_constraints.yaml v2.2 -- null statistical finding on endogenous NF1 mRNA levels across single and tandem miRNA constructs; miRNAs are non-coding RNA Genes). Entities (HAS_OBJECT): NCBIGene:406915 (MIR128-1), NCBIGene:406916 (MIR128-2; both paralogs listed as pri-mir-128 locus is not disambiguated), NCBIGene:406895 (MIR103A1), NCBIGene:406928 (MIR137), NCBIGene:4763 (human NF1), CVCL_0045 (HEK293). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0045 (HEK293), assay_id=OBI:0001361 (transcription profiling by RT-PCR assay), evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB: 0 existing edges for MIR128-1/MIR137/MIR103A1 -> NF1. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer (scripts/batch_ground_lookup.py), NCBI Gene E-utilities, EBI OLS4 (NCBITaxon/ECO/OBI), Cellosaurus API (scripts/identifier_lookups.py), RTX-KG2c PloverDB; specs edge_constraints.yaml v2.2, node_schemas.yaml v2.1."
 }
