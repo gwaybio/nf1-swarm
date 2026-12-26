@@ -10,7 +10,23 @@
   "source_date": "2026-05-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI67",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +37,25 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "Schwann cell-derived plexiform neurofibroma tumor cell",
   "genotype": "NF1-/-",
   "pending_id": "c97c7b21",
   "claim_type": "model_validation",
   "cell_line": "ipNF95.11bC",
+  "cell_line_id": "CVCL_UI67",
   "assay": "Confocal Brillouin microscopy of living 3D hydrogel cultures (1.5 kPa soft vs. 7 kPa stiff LunaX PureMatrix)",
   "claim_text": "In 3D hydrogel cultures over 9 days, human NF1-/- plexiform neurofibroma ipNF95.11bC cells in stiff extracellular matrix (7 kPa) undergo progressive intracellular cytosolic softening (average Brillouin shift dropping from 6.50 GHz on Day 7 to 6.32 GHz on Day 9; p < 0.01 vs. Day 1), whereas cells in soft extracellular matrix (1.5 kPa) maintain stable intracellular stiffness (6.44-6.48 GHz).",
   "source_quote": "Cells in soft ECM maintained relatively stable intracellular stiffness throughout the culture period (the average Brillouin shifts were within the range of 6.44 GHz and 6.48 GHz) whereas cells in stiff ECM exhibited progressive cytosolic softening over time (the average Brillouin shift dropped from 6.50 GHz on Day 7 to 6.32 GHz on Day 9) (Figure 2).",
-  "notes": "Measured longitudinally by confocal Brillouin microscopy in ipNF95.11bC 3D cultures (Figure 2 legend: * p < 0.01 vs. Day 1, n = 3). Control Brillouin measurements of surrounding hydrogels confirmed distinct, stable stiffness between 1.5 kPa (~6.25-6.30 GHz) and 7 kPa (~6.30-6.40 GHz) ECM (Figure A1, n = 3)."
+  "notes": "Measured longitudinally by confocal Brillouin microscopy in ipNF95.11bC 3D cultures (Figure 2 legend: * p < 0.01 vs. Day 1, n = 3). Control Brillouin measurements of surrounding hydrogels confirmed distinct, stable stiffness between 1.5 kPa (~6.25-6.30 GHz) and 7 kPa (~6.30-6.40 GHz) ECM (Figure A1, n = 3). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — biophysical observation of intracellular cytosolic softening in stiff vs. soft ECM via Brillouin microscopy has no matching Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): CellLine CVCL_UI67 (hTERT NF1 ipNF95.11b C), Disease MONDO:0003304 (plexiform neurofibroma), Gene NCBIGene:4763 (NF1). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_UI67; cell_type_id/genotype_id/assay_id left null (tumor identity in MONDO; no OBI term for Brillouin microscopy). evidence_type=ECO:0000178 verified. RTX-KG2 (batch_ground_lookup.py, 2026-12-26): 0 edges for NCBIGene:4763|MONDO:0003304. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer (nf1_core_cache + live API), Cellosaurus API, EBI OLS4 (ECO, OBI), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
