@@ -8,33 +8,66 @@
   "source_date": "2024-08-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "TREATS",
+    "object": "gastrointestinal stromal tumor",
+    "object_id": "MONDO:0011719",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "small intestine",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002108",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "computed tomography",
-  "assay_id": null,
+  "assay_id": "OBI:0002986",
   "variant": {
     "text": "R1362*",
     "reference_sequence": "not stated"
@@ -46,5 +79,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Plane CT performed before (A) and after 4, 6, 10, 18, and 30 months of trametinib therapy (B-F), and tumor (\u25b2) originally 41 mm of size shrank to 27 mm at 4-month CT and has been stable to date.",
-  "notes": "Single case report (n=1, BELIEVE trial jCRTs031190104; Case Presentation and Fig 1 caption). Trametinib started at 2 mg daily, reduced to 1.5 mg daily, then maintained at 1 mg daily due to grade 3 CPK elevation. Body text reports CT partial response at 4 months with mean CT density decreasing from 96.22 HU to 93.77 HU (Choi criteria) and response continuing >10 months to date; Fig 1 shows CT follow-up through 30 months. A non-biopsied left chest wall mass showed no size change throughout treatment. Tumor also carried subclonal KIT D816H (1.1% VAF)."
+  "notes": "Single case report (n=1, BELIEVE trial jCRTs031190104; Case Presentation and Fig 1 caption). Trametinib started at 2 mg daily, reduced to 1.5 mg daily, then maintained at 1 mg daily due to grade 3 CPK elevation. Body text reports CT partial response at 4 months with mean CT density decreasing from 96.22 HU to 93.77 HU (Choi criteria) and response continuing >10 months to date; Fig 1 shows CT follow-up through 30 months. A non-biopsied left chest wall mass showed no size change throughout treatment. Tumor also carried subclonal KIT D816H (1.1% VAF). [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer and EBI OLS4 (UBERON/OBI/ECO) on 2026-12-26: Trametinib (CHEBI:75998; CHEMBL2103875 normalized), GIST (MONDO:0011719), NF1 disease (MONDO:0018975), NF1 gene (NCBIGene:4763); context NCBITaxon:9606, UBERON:0002108 (small intestine), OBI:0002986 (computed tomography imaging assay). Triple: CHEBI:75998 TREATS MONDO:0011719 (biolink:treats, positive). RTX-KG2 check: CHEBI:75998|MONDO:0011719 (0 matches). BELIEVE trial registration is jRCT (jCRTs031190104), not ClinicalTrials.gov NCT. Variant normalization skipped: reference_sequence is 'not stated' in paper."
 }
