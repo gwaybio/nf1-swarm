@@ -2217,3 +2217,4 @@
 | Radomska et al. (2019) — Cancer Discov | 30348676 | 15 | 2026-12-25 | 3d9bee18, c78b955b, ed5088b2, dc486024, 4185254f, 35a90619, 366ca2cb, 46b8fc01, 7aba2006, 3559ea93, 36496f39, 0f8029a4, 2cb6de21, cf7f6f13, 1b733669 |
 | Suppiah S, Mansouri S, Mamatjan Y et al. (2023) Nat Commun | 37164978 | 21 | 2026-12-25 | 60609c58, 8a9c3cf7, 8f981965, 28fd46de, f10dbc83, fb71302e, 7d90db95, c3156e72, f01fc030, e57b9eba, 241cf254, b5396481, 7a9dd1be, 2a2b8bd1, 04365e98, 09be10b2, a86b5b36, 4d84634f, d7bfe02c, 3ac2a481, 88876809 |
 | Naschberger et al. (2021) Nature | 34707296 | 12 | 2026-12-25 | f703238a, 5f5c8ad4, 834b8b82, e60b41e1, 026b90ed, 329a05a8, b5c524d9, c7f194c2, 182b4d99, 57d4e0e9, 248d0577, a3df16a2 |
+| Lupton et al. (2021) Nat Struct Mol Biol | 34887559 | 13 | 2026-12-25 | 212b17b5, 4e0638ad, c2c547fe, b94c0b81, 57a3e9ee, 48e34e97, f867d81c, f0cb3059, d20cb0b4, a32eff90, 86c87683, abd89ad4, f7e54163 |
