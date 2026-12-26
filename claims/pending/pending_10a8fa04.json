@@ -8,11 +8,37 @@
   "source_date": "2024-01-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "label": "Gene",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "HP:0012531",
+      "name": "Pain",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Pain",
+    "object_id": "HP:0012531",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "10a8fa04",
@@ -32,5 +63,6 @@
   "genotype": "Nf1+/-",
   "assay": "mechanical conflict avoidance (MCA) assay",
   "source_quote": "In the MCA test, 4-month-old Nf1+/– animals displayed enhanced mechanical avoidance, indicating that this assay is sensitive for assessing pain-like behaviors in models of NF1 (Figure 1D).",
-  "notes": "In contrast, Nf1+/- mice showed no significant difference in evoked cutaneous mechanical responsiveness over time in the Randall-Selitto test compared to littermate controls (Figure 1A)."
+  "notes": "In contrast, Nf1+/- mice showed no significant difference in evoked cutaneous mechanical responsiveness over time in the Randall-Selitto test compared to littermate controls (Figure 1A). Grounded 2026-12-26 via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (NCBITaxon, CL, UBERON, OBI, HPO, GO, MONDO, ChEBI, PubChem). Mechanical avoidance in MCA grounded to HP:0012531 (Pain); NF1 grounded to canonical NCBIGene:4763 with mouse model context NCBITaxon:10090. RTX-KG2 edge check (NCBIGene:4763|HP:0012531): 0 existing edges.",
+  "organism_id": "NCBITaxon:10090"
 }
