@@ -2736,3 +2736,4 @@
 | Ozdal B, Oz M, Korkmaz E et al. (2014) Int J Surg Case Rep — sporadic non-NF1 vulvar MPNST case report (52-year-old woman explicitly without NF1 or stigmata of NF1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 25290384 | 0 | 2026-12-26 | 0 claims |
 | John AM, Ruggieri M, Ferner R, Upadhyaya M (2000) J Med Genet | 10633134 | 3 | 2026-12-26 | 5f9a96df, bd4446c0, b953311d |
 | Brinkman et al. (2007) | 17997819 | 5 | 2026-12-26 | pending_b1cc10c4, pending_ba21ca70, pending_dd37b161, pending_c3c0212e, pending_a393f17e |
+| Köllő et al. (2026) CPT Pharmacometrics Syst Pharmacol | 41321074 | 6 | 2026-12-26 | e3563b95, dabf8036, 0c547ca0, 6f5aee6e, a266d361, 23ef80ac |
