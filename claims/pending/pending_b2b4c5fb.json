@@ -10,7 +10,28 @@
   "source_date": "2023-07-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C5417912",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT04954001",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +42,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -35,7 +61,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "pending_id": "b2b4c5fb",
   "claim_text": "In adults with NF1-related unresectable plexiform neurofibromas treated with FCN-159 (4-12 mg once daily) in phase 1 trial NCT04954001 (n=16 evaluable), baseline target tumor volume did not correlate with the extent of tumor volume reduction.",
@@ -43,5 +69,5 @@
   "knowledge_level": "observation",
   "assay": "MRI volumetric analysis per REiNS criteria",
   "source_quote": "The largest reduction in tumor volume was 84.2% (Fig. 3). There was no correlation between tumor volume at baseline and the extent of tumor reduction.",
-  "notes": "Results (Efficacy) and Discussion note no correlation between baseline target lesion volume (median 47.8 cm3, range 2-4670 cm3 across N=19 enrolled; Table 1) and extent of tumor reduction on FCN-159 (n=16 evaluable), contrasting with prior observations for imatinib (ref 32)."
+  "notes": "Results (Efficacy) and Discussion note no correlation between baseline target lesion volume (median 47.8 cm3, range 2-4670 cm3 across N=19 enrolled; Table 1) and extent of tumor reduction on FCN-159 (n=16 evaluable), contrasting with prior observations for imatinib (ref 32). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null, DESIGN.md A7 — null statistical correlation finding between baseline tumor volume and extent of tumor reduction has no faithful Biolink predicate). Entities: UMLS:C5417912 (MEK 1/2 Inhibitor FCN-159), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), CLINICALTRIALS:NCT04954001. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity is in MONDO, not UBERON), assay_id=OBI:0002985 (magnetic resonance imaging assay). RTX-KG2c PloverDB check (2026-12-25): 0 edges for UMLS:C5417912 -> MONDO:0003304 and UMLS:C5417912 -> MONDO:0018975. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (MONDO, HP, OBI, ECO), NCBI Taxonomy, RTX-KG2c PloverDB; edge_constraints.yaml v2.2."
 }

@@ -10,7 +10,33 @@
   "source_date": "2023-07-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C5417912",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT04954001",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +47,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +74,5 @@
   "knowledge_level": "observation",
   "assay": "11-point numerical rating scale (NRS-11) pain assessment",
   "source_quote": "Among patients with definite tumor pain (NRS-11 score ≥ 2 points) at baseline, 72.7% (16/22) of them had a reduction in pain intensity of at least 2 points at the assessment of cycles 4 and 5, which was considered clinically meaningful pain improvement; of them, 13 patients achieved complete pain relief at least once (the score reduced to 0). Pain scores decreased by an average of 2.4 points across all patients.",
-  "notes": "Results (Efficacy) report updated pain outcomes as of 9 August 2022 (later than the 1 December 2021 primary cutoff when N=19 were enrolled in phase 1 dose escalation, yielding a denominator of n=22 with baseline NRS-11 >= 2). In the 8 mg dose group specifically, 75% (15/20) achieved clinically meaningful improvement with a mean pain score reduction of 2.5 points."
+  "notes": "Results (Efficacy) report updated pain outcomes as of 9 August 2022 (later than the 1 December 2021 primary cutoff when N=19 were enrolled in phase 1 dose escalation, yielding a denominator of n=22 with baseline NRS-11 >= 2). In the 8 mg dose group specifically, 75% (15/20) achieved clinically meaningful improvement with a mean pain score reduction of 2.5 points. | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null, DESIGN.md A7 — measured clinical pain-score outcome on NRS-11 has no faithful Biolink predicate). Entities: UMLS:C5417912 (MEK 1/2 Inhibitor FCN-159), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), HP:0012531 (Pain), CLINICALTRIALS:NCT04954001. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity is in MONDO, not UBERON), assay_id=null (no specific OBI term for NRS-11 pain rating scale). RTX-KG2c PloverDB check (2026-12-25): 0 edges for UMLS:C5417912 -> MONDO:0003304 and UMLS:C5417912 -> MONDO:0018975. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (MONDO, HP, ECO), NCBI Taxonomy, RTX-KG2c PloverDB; edge_constraints.yaml v2.2."
 }

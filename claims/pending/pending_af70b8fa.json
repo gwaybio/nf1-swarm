@@ -10,7 +10,28 @@
   "source_date": "2023-07-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C5417912",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT04954001",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +42,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "knowledge_level": "observation",
   "assay": "non-compartmental plasma pharmacokinetic analysis (Phoenix WinNonlin v8.2)",
   "source_quote": "FCN-159 was absorbed rapidly, with a median Tmax of 1.21–2.18 h across all dosing regimens and a mean terminal T1/2 from 11.4 to 16.2 h for single dose. The geometric mean Cmax and AUCtau of multiple doses over 4 mg to 8 mg ranged from 45.0 to 82.5 ng/mL and 392 to 723 h*ng/mL, respectively.",
-  "notes": "Results (Pharmacokinetics): steady-state Cmax and AUCtau were roughly dose-proportional over 4-8 mg with mean AUC accumulation ratio 1.5-2.0; no steady-state PK profile was available for 12 mg because all four participants had dose reductions for folliculitis. Note minor wording difference in Discussion listing terminal T1/2 as 11.74-16.32 h."
+  "notes": "Results (Pharmacokinetics): steady-state Cmax and AUCtau were roughly dose-proportional over 4-8 mg with mean AUC accumulation ratio 1.5-2.0; no steady-state PK profile was available for 12 mg because all four participants had dose reductions for folliculitis. Note minor wording difference in Discussion listing terminal T1/2 as 11.74-16.32 h. | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null, DESIGN.md A7 — measured clinical pharmacokinetic parameters have no faithful Biolink predicate). Entities: UMLS:C5417912 (MEK 1/2 Inhibitor FCN-159), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1), CLINICALTRIALS:NCT04954001. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity is in MONDO, not UBERON), assay_id=null (no specific OBI term for non-compartmental plasma PK analysis). RTX-KG2c PloverDB check (2026-12-25): 0 edges for UMLS:C5417912 -> MONDO:0003304 and UMLS:C5417912 -> MONDO:0018975. Sources (accessed 2026-12-25): SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (MONDO, ECO), NCBI Taxonomy, RTX-KG2c PloverDB; edge_constraints.yaml v2.2."
 }
