@@ -2573,3 +2573,4 @@
 | Banerjee et al. (2020) | 32098059 | 13 | 2026-12-26 | a9d2ec8e, 194c181e, eac36dc5, d4dfe5cc, 065b66b9, d1d2d480, 11ecc4d7, cfe51bcf, 8110d77a, 1c76aaa9, 334a945e, e55603ca, a5b980e0 |
 | Jackson BS et al. (2021) — BMJ Case Rep | 33972293 | 2 | 2026-12-26 | 8291e36f, 93a3cf7a |
 | Chung MH et al. (2023) Cell Oncol (Dordr) | 37086345 | 28 | 2026-12-26 | 568e2843, 17d77651, 7791049f, ef576b3f, 69076f96, 570bd206, 8d55135a, 99f2561f, a5a8850f, 7bce1e62, c34177cd, db4bb447, 0c9b8132, 5d17af3c, 71b6834c, 19109376, ca4eab60, 604608ab, 01ea3c56, 332a1af1, f2cbec54, f29b0de9, 7a94d3a7, 221fef5d, 6480dcf0, 69bbd283, 971441f4, 917d0e83 |
+| Dougherty et al. (2023) PLoS One | 36730269 | 14 | 2026-12-26 | a949da88, b2307ad8, d5711c1e, 53eaee7f, e816cf26, 5a70042f, e9570673, 1e00cde4, ef7632e8, 7768a2fd, b17f75ff, 9e890a39, daeead5c, 50d81504 |
