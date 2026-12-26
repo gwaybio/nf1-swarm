@@ -2780,3 +2780,4 @@
 | Ali MM, Gilliam AE, Ruben BS et al. (2021) Am J Med Genet A — juvenile xanthogranuloma in a 10-month-old girl with Noonan syndrome (PTPN11 c.184T>G / SHP2 p.Y62D; commercial NS panel lacked NF1; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 34032360 | 0 | 2026-12-26 | 0 claims |
 | Barrette AM, Bouhaddou M, Birtwistle MR (2018) — ACS Chem Neurosci | 28950062 | 2 | 2026-12-26 | 6dd726cf, 2509534d |
 | Zhao J et al. (2024) | 38773970 | 17 | 2026-12-26 | 7c54268e, 3eb73d37, 16b333b0, 57a61baf, 137bb27d, 3c879085, e231f43f, 088ac0b0, 6c6d330f, 7b2d0779, 56e8d776, c211aa31, 289abde8, e428ce23, 77ab68ab, 421be906, 6d0bd829 |
+| Loucas et al. (2022) Eur J Paediatr Neurol | 35334353 | 6 | 2026-12-26 | 4d8b71ca, 9a8547c8, 54e80dcb, fa7be32b, 4db72cf9, be4f5225 |
