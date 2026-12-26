@@ -2510,3 +2510,4 @@
 | Zamora et al. (2023) Cancers (Basel) | 38136356 | 23 | 2026-12-25 | pending_f3d1cce1, pending_9255efd0, pending_fde56d7d, pending_6d8c523a, pending_f18ed8b1, pending_d83287ab, pending_781219e4, pending_79670462, pending_631c665d, pending_e733a338, pending_b09bc6d1, pending_a53e3454, pending_ac718de3, pending_6bb33c8f, pending_957c2a93, pending_04dc374b, pending_7ca78272, pending_86bfd3b6, pending_cdd43d15, pending_0c2c4ee9, pending_9eecb307, pending_6f5b4f2b, pending_4b1328a2 |
 | Vannelli et al. (2020) Ital J Pediatr | 32393377 | 7 | 2026-12-25 | c78a23b8, 1be95bc7, ae3d7ae7, 6e39c79d, fef754ac, 8c856f57, 2b9c9bd4 |
 | Jiang & Liu (2024) | 38660072 | 1 | 2026-12-25 | dcb38770 |
+| Cherix et al. (2014) | 24965055 | 4 | 2026-12-25 | 6e0524e9, b58195bd, 59857288, 1ca59554 |
