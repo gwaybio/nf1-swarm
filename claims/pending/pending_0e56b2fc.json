@@ -12,16 +12,38 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859591",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "0e56b2fc",
@@ -31,5 +53,5 @@
   "knowledge_level": "statistical_association",
   "assay": "3T diffusion tensor imaging (DTI) ADC histogram analysis of total tumor volume (FLAIR) with mixed-effects longitudinal modeling",
   "source_quote": "Longitudinal change with time on treatment of ADC_total mode was significantly associated with response (P = .03, q = 0.07), with responders showing a greater decrease across time than nonresponders.",
-  "notes": "Full text (PMC8910799 HTML). Exploratory imaging analysis of multicenter Phase II trial PBTC029B Stratum 3 (n=25 NF1-associated WHO grade I-II pLGGs, mean age 10.2 y, range 3.5-16.6 y; oral selumetinib 25 mg/m2 twice daily in 28-day courses up to 26 courses; 3T DTI b=1000 s/mm2, 35 directions, ADC thresholded 600-2600 x 10^-6 mm2/s, FDR significance threshold q <= 0.10; Methods 'Subjects', 'DTI Acquisition and ADC Histogram Analysis', 'Statistical Methods'; Results 'Stratum 3'). Same PBTC029B cohort as Fangusaro et al. 2019 (PMID:31151904); note Results 'Stratum 3' states 9 sustained PRs (central review) while next paragraph states 'Five of 10 responders showed a transient increase in the ADC followed by a decrease by 24 months'."
+  "notes": "Full text (PMC8910799 HTML). Exploratory imaging analysis of multicenter Phase II trial PBTC029B Stratum 3 (n=25 NF1-associated WHO grade I-II pLGGs, mean age 10.2 y, range 3.5-16.6 y; oral selumetinib 25 mg/m2 twice daily in 28-day courses up to 26 courses; 3T DTI b=1000 s/mm2, 35 directions, ADC thresholded 600-2600 x 10^-6 mm2/s, FDR significance threshold q <= 0.10; Methods 'Subjects', 'DTI Acquisition and ADC Histogram Analysis', 'Statistical Methods'; Results 'Stratum 3'). Same PBTC029B cohort as Fangusaro et al. 2019 (PMID:31151904); note Results 'Stratum 3' states 9 sustained PRs (central review) while next paragraph states 'Five of 10 responders showed a transient increase in the ADC followed by a decrease by 24 months'. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null per DESIGN.md A7 — quantitative longitudinal DTI ADC_total mode biomarker association with radiographic response has no faithful Biolink predicate). Entities: CHEBI:90227 (selumetinib), MONDO:0018975 (neurofibromatosis type 1), MONDO:0859591 (childhood low-grade glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no single OBI term for 3T DTI ADC histogram analysis with mixed-effects longitudinal modeling); no NCT ID cited in claim text so ClinicalTrial node omitted. RTX-KG2c check (2026-12-26): 0 direct edges for CHEBI:90227|MONDO:0018975 and CHEBI:90227|MONDO:0859591. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-26), NF1 core cache, ECO:0000180 verified via identifier_lookups.py."
 }
