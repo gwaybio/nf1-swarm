@@ -2425,3 +2425,4 @@
 | Huang J et al. (2024) Int J Surg | 38935102 | 18 | 2026-12-25 | 9a353fa0, 5bb91246, c822d099, 73490455, dbb2258e, b038a879, 3ed6c98c, 38c2044b, 959865b6, d4045c07, 3c243d0a, a57e5eaa, 98a0727c, 32e10c54, 4a9663d4, 1690ff9f, a01fb976, 39320eaa |
 | Lubbers et al. (2022) Front Psychiatry | 35651825 | 9 | 2026-12-25 | pending_dfc9204a, pending_2b461b25, pending_080c5e7a, pending_00f4ef43, pending_3c79403f, pending_19f774e3, pending_fa4d3d70, pending_f1037d79, pending_dd0793cc |
 | Gururangan S, Fisher MJ, Allen JC et al. (2007) Neuro Oncol — Temozolomide in children with progressive low-grade glioma | 17347491 | 6 | 2026-12-25 | pending_b9065879, pending_59ab7975, pending_e315465b, pending_142fb6a2, pending_dfdc29bc, pending_4f226450 |
+| Lubbers et al. (2026) J Autism Dev Disord | 39395123 | 5 | 2026-12-25 | 01f1cd3c, 3ae76526, 7cefd0eb, 573548b2, b8772a10 |
