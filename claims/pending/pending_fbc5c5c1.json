@@ -8,7 +8,23 @@
   "source_date": "2024-07-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI67",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +35,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_UI67",
   "cell_type": "plexiform neurofibroma Schwann cell-derived tumor cell",
   "cell_type_id": null,
   "tissue": "plexiform neurofibroma",
@@ -42,6 +63,6 @@
   "cell_line": "ipNF95.11b C",
   "assay": "3D reconstituted basement membrane overlay coculture with confocal microscopy and Volocity 3D quantitative analysis",
   "source_quote": "While there was a slight increase in the number of fibroblasts in the cocultures compared to the monocultures, a significant increase in the growth of pNF1 spheroids in the cocultures was observed (Figure 2A,C). An increase in the growth of pNF1 spheroids in the cocultures was verified by 3D quantitative analysis (Figure 2B,D).",
-  "notes": "Methods 2.3 and Results 3.1: 4:1 seeding ratio of pNF1 cells (ipNF95.11b C) to pNF1 patient-derived primary fibroblasts on Cultrex:collagen I rBM overlay for 6 days; also verified against equal-seeding-density pNF1 monocultures (Figure 3A,B). Exact p-values/n are in Figure 2/3 panels (not embedded in PMC body text).",
+  "notes": "Methods 2.3 and Results 3.1: 4:1 seeding ratio of pNF1 cells (ipNF95.11b C) to pNF1 patient-derived primary fibroblasts on Cultrex:collagen I rBM overlay for 6 days; also verified against equal-seeding-density pNF1 monocultures (Figure 3A,B). Exact p-values/n are in Figure 2/3 panels (not embedded in PMC body text). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — 3D coculture spheroid growth model observation; no edge_constraints.yaml v2.2 predicate models fibroblast coculture stimulation of 3D spheroid growth). Entities (HAS_OBJECT): CellLine CVCL_UI67 (hTERT NF1 ipNF95.11b C), Disease MONDO:0003304 (plexiform neurofibroma), Gene NCBIGene:4763 (NF1; Nf1-/- tumor cells and Nf1+/- primary fibroblasts). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_UI67, cell_type_id/tissue_id left null (tumor identity in MONDO:0003304; primary fibroblasts lack Cellosaurus ID), genotype_id left null (human cells, not MGI allele), assay_id left null (composite 3D rBM overlay coculture + confocal Volocity analysis), evidence_type=ECO:0000178 verified. RTX-KG2: N/A (claim-only, no triple). Sources (accessed 2026-12-26): batch_ground_lookup.py (nf1_core_cache + SRI Name Resolver + SRI Node Normalizer), Cellosaurus REST API, EBI OLS4 (OBI/ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1.",
   "pending_id": "fbc5c5c1"
 }

@@ -8,7 +8,18 @@
   "source_date": "2024-07-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type": "plexiform neurofibroma Schwann cell-derived tumor cell",
   "cell_type_id": null,
@@ -42,6 +58,6 @@
   "cell_line": null,
   "assay": "3D reconstituted basement membrane overlay monoculture with live-cell/DIC microscopy",
   "source_quote": "Moreover, pNF1 spheroids cultured in Fib-CM were significantly larger than pNF1s cultured in CtrlM, and the pNF1s cultured in Fib-CM exhibited multicellular invasive outgrowths from pNF1 spheroids at day 1 (Figure 6B), whereas these outgrowths were not observed under control media conditions (Figure 6A).",
-  "notes": "Results 3.3 (Figure 6A-D): by day 5, Fib-CM spheroids formed large cell clusters connected through long cell extensions, whereas CtrlM spheroids were smaller and lacked long invasive outgrowths. Specific cell line (ipNF95.11b C vs ipNF05.5) is not stated in Results 3.3 body text.",
+  "notes": "Results 3.3 (Figure 6A-D): by day 5, Fib-CM spheroids formed large cell clusters connected through long cell extensions, whereas CtrlM spheroids were smaller and lacked long invasive outgrowths. Specific cell line (ipNF95.11b C vs ipNF05.5) is not stated in Results 3.3 body text. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — 3D spheroid morphological/invasive outgrowth observation in fibroblast-conditioned media; no edge_constraints.yaml v2.2 predicate applies). Entities (HAS_OBJECT): Disease MONDO:0003304 (plexiform neurofibroma), Gene NCBIGene:4763 (NF1). Unresolved cell-line identity: neither Results 3.3 body text nor Figure 6 caption (PMC11274591) states whether ipNF95.11b C (CVCL_UI67) or ipNF05.5 (CVCL_UI71) was used, so cell_line_id is left null and no CellLine node is guessed. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id/tissue_id left null (tumor identity in MONDO:0003304), genotype_id left null (human cells, not MGI allele), assay_id left null, evidence_type=ECO:0000178 verified. RTX-KG2: N/A (claim-only, no triple). Sources (accessed 2026-12-26): batch_ground_lookup.py (nf1_core_cache + SRI Name Resolver + SRI Node Normalizer), Cellosaurus REST API, EBI OLS4 (OBI/ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1.",
   "pending_id": "a7b2518b"
 }
