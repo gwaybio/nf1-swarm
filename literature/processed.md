@@ -2347,3 +2347,4 @@
 | Avery RA et al. (2016) J AAPOS | 27108842 | 4 | 2026-12-25 | 2bd64bcb, 879ce392, c3675b78, ab393762 |
 | Noordhoek et al. (2026) Ann Neurol | 40843989 | 14 | 2026-12-25 | 47b69c22, 0ae6ad16, f9d516f0, 5fa23888, 5af8be11, 3b56f5ee, 981d53bb, 224720b0, 9c0fb023, db56e040, f058f20e, 1e8b8636, 67906110, 5c6212e5 |
 | Nguyen et al. (2024) Cell Rep Methods | 38744290 | 11 | 2026-12-25 | pending_62cc7d3a, pending_0f760d48, pending_b9e03f48, pending_ba56e800, pending_b05f9aeb, pending_727b3aa3, pending_96e15c5a, pending_951da240, pending_d783f0e7, pending_5b371767, pending_3eb97025 |
+| Liao et al. (2016) Oncotarget | 27517146 | 9 | 2026-12-25 | e28991a9, e02b1d66, 1bcc9114, f7646729, 01a74ba9, a1147552, 993640e1, 55fee699, 5234ebfa |
