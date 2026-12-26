@@ -8,7 +8,33 @@
   "source_date": "2023-02-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006936",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017870",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002870",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,11 +61,13 @@
   "knowledge_level": "observation",
   "source_quote": "Echocardiography that was performed in neonatal period because of a cardiac murmur was consistent with vulvar and supra vulvar pulmonary stenosis, and mild tricuspid regurgitation. These findings were still present in serial and recent echocardiography.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "heart",
+  "tissue_id": "UBERON:0000948",
   "assay": "echocardiography",
   "variant": {
     "text": "c.4375-4377delGAA (p.Glu1459del)",
     "reference_sequence": "not stated"
   },
-  "notes": "Single case report (n=1, 7-year-old girl). Paper typo \"vulvar and supra vulvar\" (for valvular and supravalvular) preserved verbatim in source_quote. Clinical analysis also notes \"grade 2-3 systolic ejection murmurs on the left second intercostal, below the margin of sternum.\""
+  "notes": "Single case report (n=1, 7-year-old girl). Paper typo \"vulvar and supra vulvar\" (for valvular and supravalvular) preserved verbatim in source_quote. Clinical analysis also notes \"grade 2-3 systolic ejection murmurs on the left second intercostal, below the margin of sternum.\" Grounding (2026-12-26, SRI Name Resolver + Node Normalizer): claim-only (semantic_triple: null) because claim describes a multi-lesion cardiac presentation and all three cardiac lesions normalize to MONDO Disease nodes rather than HPO Phenotypes. Entities: NFNS1=MONDO:0011035, NF1=NCBIGene:4763, pulmonary valve stenosis=MONDO:0006936, supravalvular pulmonary stenosis=MONDO:0017870, tricuspid valve insufficiency=MONDO:0002870, human=NCBITaxon:9606, heart=UBERON:0000948. Variant c.4375-4377delGAA (p.Glu1459del) not normalized (no reference transcript stated; ambiguous after c.4110). RTX-KG2 check (MONDO:0011035|MONDO:0006936): 0 matches."
 }
