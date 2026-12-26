@@ -2614,3 +2614,4 @@
 | Christiaans I, Kenter SB, Brink HC et al. (2011) J Med Genet — germline SMARCB1 (c.143C>T, p.P48L) and somatic NF2 mutations in familial multiple meningiomas (5 affected members of one family; none had neurofibromas, café-au-lait spots, or freckling; zero mentions of NF1 or neurofibromin; out of scope, 0 NF1 claims) | 20930055 | 0 | 2026-12-26 | 0 claims |
 | Strickland B, Wolverson MK (1974) | 4208747 | 2 | 2026-12-26 | pending_04fc6218, pending_7adeb023 |
 | Coelho SG, Loureiro MJ (2020) — BMJ Case Rep | 32665279 | 1 | 2026-12-26 | pending_10a71553 |
+| Foster PN, Stewart M, Lowe JS et al. (1987) — Gut | 3123332 | 2 | 2026-12-26 | pending_85654894, pending_3a75c63e |
