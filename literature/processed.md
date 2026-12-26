@@ -2330,3 +2330,4 @@
 | Bhatia S, Chen Y, Wong FL et al. (2019) — J Clin Oncol | 31532722 | 5 | 2026-12-25 | f9c3ce9d, 7bb9266e, fb23b2b8, 50bef540, f88c4e61 |
 | Han et al. (2024) | 39242760 | 8 | 2026-12-25 | d4d88602, e764f3a0, 097ec18a, 123c26c4, 2a75ff9b, cb3a51b7, 84442ec3, 98d3d552 |
 | Romo et al. (2023) Neuro Oncol | 36840626 | 6 | 2026-12-25 | pending_6e9eb90a, pending_7dad97ca, pending_553daaf7, pending_71698873, pending_b8d6b8ff, pending_3a20b8cc |
+| Arnljots et al. (2024) | 38990917 | 12 | 2026-12-25 | 0b4096d6, 12fb35ef, 22f5ba72, 33208836, 34ca25cf, 3e8e22dd, 41a0eb06, 6f2c62e1, 86c552c3, b0113b33, c0a7fceb, c340d3e1 |
