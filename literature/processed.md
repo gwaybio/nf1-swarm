@@ -2675,3 +2675,4 @@
 | Ge et al. (2024) Front Oncol | 39669368 | 6 | 2026-12-26 | pending_551f9c21, pending_9f6b9f4e, pending_03a68816, pending_4f41f1e0, pending_6f6fc283, pending_684e8071 |
 | Cannon A, Sarin KY, Petersen AK et al. (2024) — Clin Trials | 37269078 | 8 | 2026-12-26 | 0b87c702, 3bccbf3e, 9089e615, 9cf917d0, 17ebca66, 1996fe25, a7de0045, f9472acf |
 | Senanayake et al. (2024) PLoS One | 39110684 | 7 | 2026-12-26 | 8ceacf99, 5ccfb78b, 75173a4f, 7f376aff, f475f6be, 6a8be11f, ff97a513 |
+| Tomkinson et al. (2025) | 40291747 | 5 | 2026-12-26 | e4dc3807, f505f9d4, 3d87c9d8, 14223737, 1fdd2206 |
