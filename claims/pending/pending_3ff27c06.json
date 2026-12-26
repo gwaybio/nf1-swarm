@@ -9,7 +9,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:K5T4I78IYZ",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "3ff27c06",
@@ -29,7 +60,8 @@
   "knowledge_level": "observation",
   "source_quote": "Phosphorylated ERK (p-ERK) suppression was observed in human cNF explants after application of 0.1 and 0.5% NFX-179 Topical Gel but was not observed in cNF explants treated with the vehicle only (fig. S1, B and C).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "cutaneous neurofibroma",
   "assay": "ex vivo cNF explant Western blot and immunohistochemistry for phospho-p44/42 MAPK (Erk1/2) (Thr202/Tyr204)",
-  "notes": "Results (Application of NFX-179 Topical Gel suppresses MAPK signaling in cNF explants ex vivo) and Methods (Ex vivo cNF explant analysis): 0.1%, 0.5%, or vehicle gel applied to epidermal surface of surgically excised human cNF tumors semi-immersed in media for 4 hours (n = 3 per dose)."
+  "notes": "Results (Application of NFX-179 Topical Gel suppresses MAPK signaling in cNF explants ex vivo) and Methods (Ex vivo cNF explant analysis): 0.1%, 0.5%, or vehicle gel applied to epidermal surface of surgically excised human cNF tumors semi-immersed in media for 4 hours (n = 3 per dose). | Grounded by Otto on 2026-12-25: claim-only (semantic_triple=null, DESIGN.md A7; ex vivo pharmacodynamic biomarker readout measuring dual-isoform phospho-ERK1/2 levels across two doses vs vehicle in cNF explants). Entities: UNII:K5T4I78IYZ (NFX-179 / nedometinib), UniProtKB:P27361 (ERK1 / MAPK3), UniProtKB:P28482 (ERK2 / MAPK1), MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in MONDO, not UBERON). RTX-KG2c PloverDB checked 2026-12-25: 0 direct edges for UNII:K5T4I78IYZ -> MONDO:0016755. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25), EBI OLS4 (NCIt, MONDO, HP), PubChem, ChEMBL, UniProtKB, NCBI Taxonomy, RTX-KG2c PloverDB."
 }

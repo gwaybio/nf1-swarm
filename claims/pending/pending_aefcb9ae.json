@@ -7,9 +7,41 @@
   "source_date": "2024-05-03",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NFX-179",
+    "subject_id": "UNII:K5T4I78IYZ",
+    "predicate": "TREATS",
+    "object": "neurofibroma",
+    "object_id": "MONDO:0016755"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:K5T4I78IYZ",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT04435665",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "aefcb9ae",
@@ -29,7 +66,8 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Notably, 20.3% of cNF tumors in the 0.5% NFX-179 Topical Gel arm shrank by 50% or more compared to 5.6% in the vehicle group (P = 0.021, nonparametric ANOVA; Fig. 3B and table S5).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "cutaneous neurofibroma",
   "assay": "ruler measurement of longest diameter and height with cylinder-calculated tumor volume",
-  "notes": "Results (Reduction of cNF tumor volume observed after 28 days of treatment with 0.5% NFX-179 Topical Gel, Fig. 3B, table S5): 224 cNF tumors analyzed across 4 arms (NCT04435665). Note: Results text reports nonparametric ANOVA (P = 0.021) for Fig. 3B/table S5, whereas Statistics section describes Chi-square for dichotomized >=50% reduction."
+  "notes": "Results (Reduction of cNF tumor volume observed after 28 days of treatment with 0.5% NFX-179 Topical Gel, Fig. 3B, table S5): 224 cNF tumors analyzed across 4 arms (NCT04435665). Note: Results text reports nonparametric ANOVA (P = 0.021) for Fig. 3B/table S5, whereas Statistics section describes Chi-square for dichotomized >=50% reduction. | Grounded by Otto on 2026-12-25: UNII:K5T4I78IYZ (NFX-179 / nedometinib) TREATS MONDO:0016755 (neurofibroma; closest canonical MONDO term as no cutaneous-specific MONDO term exists; HP:0001067 Neurofibroma, MONDO:0018975 neurofibromatosis type 1, and CLINICALTRIALS:NCT04435665 also in related_nodes). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity belongs in MONDO, not UBERON). RTX-KG2c PloverDB checked 2026-12-25: 0 direct edges for UNII:K5T4I78IYZ -> MONDO:0016755/MONDO:0018975. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25), EBI OLS4 (NCIt, MONDO, HP), PubChem, ChEMBL, NCBI Taxonomy, RTX-KG2c PloverDB."
 }
