@@ -12,12 +12,50 @@
   "source_year": 2025,
   "source_date": "2025-02-26",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Trial NCT02839720 (N=11 enrolled of 16 target; 8 with >=1 restaging; 209 baseline cNFs measured across back, abdomen, extremities). Methods: 'Participants received selumetinib, 50 mg, twice daily for up to 24 cycles (1 cycle = 28 days), with restaging every 4 cycles.' Results (Treatment Duration, Safety, and Tolerability): 'Three participants had dose escalation to selumetinib, 75 mg orally, twice daily at some point after the first cycle'. Results (Tumor Response): post-cycle 4 mean volume change across 126 cNFs was -17.9% (participant range -43.1% to +24.8%); post-cycle 12 (n=5) mean volume reduction per participant was -36.7% (range -81.4% to -8.3%). Limitations note caliper measurement variability and lack of study-team validation.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "name": "Selumetinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02839720",
+      "name": "NCT02839720",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Trial NCT02839720 (N=11 enrolled of 16 target; 8 with >=1 restaging; 209 baseline cNFs measured across back, abdomen, extremities). Methods: 'Participants received selumetinib, 50 mg, twice daily for up to 24 cycles (1 cycle = 28 days), with restaging every 4 cycles.' Results (Treatment Duration, Safety, and Tolerability): 'Three participants had dose escalation to selumetinib, 75 mg orally, twice daily at some point after the first cycle'. Results (Tumor Response): post-cycle 4 mean volume change across 126 cNFs was -17.9% (participant range -43.1% to +24.8%); post-cycle 12 (n=5) mean volume reduction per participant was -36.7% (range -81.4% to -8.3%). Limitations note caliper measurement variability and lack of study-team validation. | Grounded by Otto on 2026-12-26: semantic_triple CHEBI:90227 TREATS MONDO:0016755 (biolink:treats, positive) for clinical tumor volume shrinkage of cutaneous neurofibromas in pilot trial NCT02839720. Entities: CHEBI:90227 (Selumetinib), MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term), MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma; closest active HPO term for cutaneous neurofibroma, normalizes to MONDO:0016755), CLINICALTRIALS:NCT02839720. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay text preserved (no specific OBI term). RTX-KG2c check (2026-12-26): 0 direct edges for CHEBI:90227 -> MONDO:0016755, CHEBI:90227 -> HP:0001067, or CHEBI:90227 -> MONDO:0018975. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-26), NF1 core cache, RTX-KG2c PloverDB (2026-12-26).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "neurofibroma",
+    "object_id": "MONDO:0016755",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "The median (IQR) best response across all tumors through 24 cycles of treatment was −28.5% (−40.9% to −12.5%). At best response, of the 8 participants with at least 1 restaging evaluation, 6 participants achieved 20% or more mean cNF volume shrinkage; 1 had shrinkage between 0 and −20%; and 1 had an increase in tumor volume of 20% or more above baseline (Figure 1B).",
   "bel_notation": null,
@@ -26,11 +64,18 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "caliper volumetric measurement"
 }

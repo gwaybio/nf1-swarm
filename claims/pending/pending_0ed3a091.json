@@ -12,12 +12,50 @@
   "source_year": 2025,
   "source_date": "2025-02-26",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Trial NCT02839720; 5 of 11 enrolled participants completed 12 cycles of selumetinib (1 cycle = 28 days; 50 mg twice daily, escalated to 75 mg twice daily in 3 participants overall). Results (Tumor Response) and Figure 2.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "name": "Selumetinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02839720",
+      "name": "NCT02839720",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Trial NCT02839720; 5 of 11 enrolled participants completed 12 cycles of selumetinib (1 cycle = 28 days; 50 mg twice daily, escalated to 75 mg twice daily in 3 participants overall). Results (Tumor Response) and Figure 2. | Grounded by Otto on 2026-12-26: semantic_triple CHEBI:90227 TREATS MONDO:0016755 (biolink:treats, positive) for clinical reduction in visible cutaneous neurofibroma count (-33%, median -7 tumors) after 12 cycles of selumetinib in pilot trial NCT02839720. Entities: CHEBI:90227 (Selumetinib), MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term), MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma; closest active HPO term for cutaneous neurofibroma, normalizes to MONDO:0016755), CLINICALTRIALS:NCT02839720. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay text preserved (no specific OBI term). RTX-KG2c check (2026-12-26): 0 direct edges for CHEBI:90227 -> MONDO:0016755, CHEBI:90227 -> HP:0001067, or CHEBI:90227 -> MONDO:0018975. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-26), NF1 core cache, RTX-KG2c PloverDB (2026-12-26).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "neurofibroma",
+    "object_id": "MONDO:0016755",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "On standardized photography, several participants had decreased visibility of their cNF that corresponded with measured tumor shrinkage (Figure 2). For the 5 participants that completed 12 cycles of treatment, the total number of cNFs counted in the 10 × 10 cm frames per participant decreased by a median (range) of 7 (−30 to +4) cNFs (−33% of the total number of cNFs per participant) between the baseline and post–cycle 12 evaluation.",
   "bel_notation": null,
@@ -26,11 +64,18 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "assay": "standardized clinical photography"
 }
