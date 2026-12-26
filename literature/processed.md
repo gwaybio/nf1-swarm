@@ -2745,3 +2745,4 @@
 | Way GP, Allaway RJ, Bouley SJ et al. (2017) BMC Genomics | 28166733 | 9 | 2026-12-26 | 947d51da, f96b72fd, f8615552, faa9bb57, 68778534, a6d2b0a3, fa020a39, 828a6fde, dfc01776 |
 | Kotch et al. (2025) | 41091164 | 8 | 2026-12-26 | pending_2a257123, pending_854770e4, pending_c9160f33, pending_e5273d23, pending_516f444c, pending_a29d625e, pending_e7adde5b, pending_b871268f |
 | Chillura et al. (2022) | 36411470 | 4 | 2026-12-26 | pending_3bff05bc, pending_b672327f, pending_2055238b, pending_31ca360a |
+| Zheng W, Xie Y, Gu J et al. (2025) — PLoS Genet | 41411243 | 6 | 2026-12-26 | 359d9919, e09d3f81, 4d74dcf5, b8ef05ec, f2c46b4e, f663bb80 |
