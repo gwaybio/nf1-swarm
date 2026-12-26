@@ -2696,3 +2696,4 @@
 | Rios et al. (2024) JCI Insight | 38990653 | 12 | 2026-12-26 | pending_5404d61e, pending_40840f9f, pending_255ba1ba, pending_3c4a34ef, pending_43b1f438, pending_5b078078, pending_fab16340, pending_25ba5f75, pending_1f0c995a, pending_7f601521, pending_9c1755e8, pending_beb44621 |
 | Garrido et al. (2024) | 38419521 | 3 | 2026-12-26 | 3f541c87, 7d03fd29, 2ea0aac6 |
 | Pride NA, Barton B, Hutchins P et al. (2018) — BMJ Open — MPH crossover RCT study protocol (ACTRN12611000765921; 0 primary, 11 secondary) | 30166301 | 11 | 2026-12-26 | a9cec0e2, e0bec53f, a37dca02, e7e91c5e, 82bbe983, fd3c865e, 40ab39bc, 0f0cbc57, a9f30824, 05a0ef13, f332a02b |
+| Almahmood et al. (2024) | 38380111 | 3 | 2026-12-26 | 041ccbd7, 5bca30cc, a47cb324 |
