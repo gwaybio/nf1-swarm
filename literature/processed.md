@@ -2433,3 +2433,4 @@
 | Yang X, Done N, Cunnington M et al. (2026) — Neurol Ther | 41579299 | 14 | 2026-12-25 | 29376a49, 4bebd320, 68362547, 8fa3cb2e, 8b4d2567, 5f2a0d83, 95036c97, b6a00d36, 2324a4da, dc2719d0, 118a5aab, 6a6833f2, e6d6558c, f5fef532 |
 | Heaney et al. (2019) SAGE Open Med — pNF impact on need fulfilment in adults with NF1 | 30800298 | 6 | 2026-12-25 | 3c460d68, 19234a65, 9a62c01f, b0415216, 146d1edd, 7e313f40 |
 | Barnett et al. (2022) | 36028856 | 6 | 2026-12-25 | db47481a, 3903613f, 963a050e, 0b71be63, 37b21bc8, a4493e00 |
+| Siegel et al. (2024) | 38366576 | 9 | 2026-12-25 | pending_88c53781, pending_edd611bb, pending_80c82cfa, pending_2e009e91, pending_18868a59, pending_1d7db138, pending_a512c20c, pending_aef0e53d, pending_51786b8d |
