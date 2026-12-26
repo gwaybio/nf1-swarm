@@ -10,7 +10,23 @@
   "source_date": "2020-10-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -23,11 +39,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -37,7 +58,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "pending_id": "1b989ee1",
   "claim_text": "In 14 NF1 patients (35 multi-b-value diffusion-weighted MRI scans) enrolled in a phase II clinical trial of imatinib mesylate, no statistically significant change from pre-treatment baseline was detected in plexiform neurofibroma intravoxel incoherent motion (IVIM) parameters (f, D, and D*) at 6 and 12 months of imatinib mesylate treatment (one-way ANOVA, p > 0.05).",
@@ -45,5 +66,5 @@
   "knowledge_level": "observation",
   "source_quote": "Despite the differences in tissue IVIM parameters, there was no significant change from Imatinib treatment baseline (pre-treatment) when comparing tissues through time (Fig. 6).",
   "assay": "multiple b-value diffusion-weighted MRI with bi-exponential intravoxel incoherent motion (IVIM) modeling",
-  "notes": "Longitudinal comparison of PN IVIM parameters across baseline, 6-month, and 12-month scans during phase II imatinib mesylate treatment (PMID:23099009) using one-way ANOVA with significance threshold p <= 0.05 (Methods: IVIM analysis; Results; Fig. 6). Nonsignificant change indicates no detected treatment effect on IVIM parameters at these time points rather than equivalence."
+  "notes": "Longitudinal comparison of PN IVIM parameters across baseline, 6-month, and 12-month scans during phase II imatinib mesylate treatment (PMID:23099009) using one-way ANOVA with significance threshold p <= 0.05 (Methods: IVIM analysis; Results; Fig. 6). Nonsignificant change indicates no detected treatment effect on IVIM parameters at these time points rather than equivalence. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical finding [one-way ANOVA p > 0.05] for longitudinal MRI IVIM imaging parameters [f, D, D*] during imatinib mesylate treatment; not a direct clinical efficacy negation for TREATS). Entities (HAS_OBJECT): CHEBI:45783 (Imatinib; SRI Name Resolver canonical for imatinib mesylate; mesylate salt form is CHEBI:31690 / CHEMBL.COMPOUND:CHEMBL1642), MONDO:0018975 (neurofibromatosis type 1), HP:0009732 (Plexiform neurofibroma; SRI Node Normalizer canonical MONDO:0003304). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity represented via HPO/MONDO, not UBERON), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB (checked 2026-12-26): 0 direct edges for CHEBI:45783 -> HP:0009732 / MONDO:0003304 / MONDO:0018975 or MONDO:0018975 -> HP:0009732 / MONDO:0003304. Sources: scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB), scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 OBI/ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

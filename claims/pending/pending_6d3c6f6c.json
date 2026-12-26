@@ -10,7 +10,18 @@
   "source_date": "2020-10-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -23,11 +34,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -37,7 +53,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "pending_id": "6d3c6f6c",
   "claim_text": "In 14 NF1 patients (35 multi-b-value diffusion-weighted MRI scans), intravoxel incoherent motion (IVIM) true molecular diffusion coefficient (D) was significantly higher in plexiform neurofibroma tissue than in normal non-tumor tissue (0.0018 ± 0.0003 vs. 0.0012 ± 0.0002, two-tailed paired t-test p < 0.0001).",
@@ -45,5 +61,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Perfusion fraction (i.e. f) was significantly higher for tumor versus normal tissue (0.47 ± 0.42 vs. 0.30 ± 0.22, p = 0.02), similarly, D was significantly higher for PN tumor versus normal tissue (0.0018 ± 0.0003 vs. 0.0012 ± 0.0002, p < 0.0001).",
   "assay": "multiple b-value diffusion-weighted MRI with bi-exponential intravoxel incoherent motion (IVIM) modeling",
-  "notes": "Measured across 35 1.5T multi-b-value DWI scans from 14 NF1 patients at baseline, 6 months, and 12 months in a phase II imatinib trial (PMID:23099009); normal non-tumor comparator excluded bladder, brain, eyes, and spinal fluid (Methods: IVIM analysis). Note: the paper prints units for D as sec/mm2 (Methods) and s/mm2 (Fig. 6 caption), though standard diffusion coefficient units are mm2/s; numeric values are reported verbatim from Results."
+  "notes": "Measured across 35 1.5T multi-b-value DWI scans from 14 NF1 patients at baseline, 6 months, and 12 months in a phase II imatinib trial (PMID:23099009); normal non-tumor comparator excluded bladder, brain, eyes, and spinal fluid (Methods: IVIM analysis). Note: the paper prints units for D as sec/mm2 (Methods) and s/mm2 (Fig. 6 caption), though standard diffusion coefficient units are mm2/s; numeric values are reported verbatim from Results. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative MRI IVIM true molecular diffusion coefficient [D] comparison between plexiform neurofibroma and normal non-tumor tissue; no Biolink predicate in edge_constraints.yaml v2.2 captures quantitative imaging parameter differences). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0009732 (Plexiform neurofibroma; SRI Node Normalizer canonical MONDO:0003304). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity represented via HPO/MONDO, not UBERON), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB (checked 2026-12-26): 0 direct edges for MONDO:0018975 -> HP:0009732 or MONDO:0003304. Sources: scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB), scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 OBI/ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

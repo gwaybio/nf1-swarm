@@ -10,7 +10,23 @@
   "source_date": "2020-10-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:45783",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -23,11 +39,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -37,7 +58,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "pending_id": "1ed50a8c",
   "claim_text": "In 14 NF1 patients (35 MRI scans) from a phase II imatinib trial, semi-automated multi-spectral neural network (MSNN) segmentation of plexiform neurofibromas from multiple b-value diffusion-weighted MRI with manual removal of misclassified normal anatomy achieved a Sørensen-Dice coefficient of 0.77 ± 0.016 (SEM; range 0.54-0.96) and correlated significantly with manual 3D-T2 SPAIR volumetric segmentation (r = 0.51, p = 0.002).",
@@ -45,5 +66,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Linear regression (Fig. 5) showed significant correlation (r = 0.51, p = 0.002). The Sørensen–Dice coefficient was 0.77 ± 0.016 (± SEM, range 0.54–0.96).",
   "assay": "multiple b-value diffusion-weighted MRI with multi-spectral neural network (MSNN) segmentation compared to manual 3D T2-weighted SPAIR volumetric segmentation",
-  "notes": "Prospective Indiana University substudy of a phase II imatinib mesylate trial (PMID:23099009); 35 MRI scans from 14 NF1 subjects (mean age 22.6 years, range 2-51; 11 females, 3 males; largest PN locations: head/neck n=9, chest n=3, abdomen/pelvis n=1, right thigh n=1; 1 randomly selected NF1 training subject excluded from analysis; Results, Methods). MSNN (Analyze 12.0; 15 hidden layers, 3 nodes/layer, 200 epochs) required manual removal of misclassified normal anatomy (bladder, brain, eyes, spinal fluid) and took on average 6 min vs 18 min for manual segmentation; greatest Bland-Altman discordance occurred in head/neck and chest cases prone to echo-planar imaging susceptibility artifact (Table 1, Figs. 3-5, Discussion)."
+  "notes": "Prospective Indiana University substudy of a phase II imatinib mesylate trial (PMID:23099009); 35 MRI scans from 14 NF1 subjects (mean age 22.6 years, range 2-51; 11 females, 3 males; largest PN locations: head/neck n=9, chest n=3, abdomen/pelvis n=1, right thigh n=1; 1 randomly selected NF1 training subject excluded from analysis; Results, Methods). MSNN (Analyze 12.0; 15 hidden layers, 3 nodes/layer, 200 epochs) required manual removal of misclassified normal anatomy (bladder, brain, eyes, spinal fluid) and took on average 6 min vs 18 min for manual segmentation; greatest Bland-Altman discordance occurred in head/neck and chest cases prone to echo-planar imaging susceptibility artifact (Table 1, Figs. 3-5, Discussion). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — measured imaging segmentation performance outcome [Sørensen-Dice 0.77 ± 0.016, correlation r=0.51]; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0009732 (Plexiform neurofibroma; SRI Node Normalizer canonical MONDO:0003304), CHEBI:45783 (imatinib; trial cohort context). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (tumor identity represented via HPO/MONDO, not UBERON), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c PloverDB (checked 2026-12-26): 0 direct edges for CHEBI:45783 -> HP:0009732 / MONDO:0003304 / MONDO:0018975 or MONDO:0018975 -> HP:0009732 / MONDO:0003304. Sources: scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB), scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 OBI/ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
