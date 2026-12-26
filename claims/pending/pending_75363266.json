@@ -8,7 +8,13 @@
   "source_date": "2022-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,12 +27,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +56,5 @@
   "evidence_strength": 4,
   "evidence_type": "ECO:0000180",
   "source_quote": "There was no difference between familial and sporadic NF1 in the fully adjusted models.",
-  "notes": "Table 2 fully adjusted models (NF1 x inherited NF1 interaction term): probability of earning work income beta=0.022 (SE 0.025), log annual earnings beta=-0.040 (SE 0.056), probability of social transfers beta=0.026 (SE 0.024), log social transfers beta=0.034 (SE 0.055), log total income beta=0.017 (SE 0.031); all non-significant. Demographics-adjusted models also showed no significant effect of inheritance on any outcome (Results, p. 9). In sex-stratified Table 3 (women), NF1 x inherited NF1 had beta=0.075 (SE 0.029, 0.05>P>=0.01) for transfer probability only."
+  "notes": "Table 2 fully adjusted models (NF1 x inherited NF1 interaction term): probability of earning work income beta=0.022 (SE 0.025), log annual earnings beta=-0.040 (SE 0.056), probability of social transfers beta=0.026 (SE 0.024), log social transfers beta=0.034 (SE 0.055), log total income beta=0.017 (SE 0.031); all non-significant. Demographics-adjusted models also showed no significant effect of inheritance on any outcome (Results, p. 9). In sex-stratified Table 3 (women), NF1 x inherited NF1 had beta=0.075 (SE 0.029, 0.05>P>=0.01) for transfer probability only. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 -- null statistical comparison between familial and sporadic NF1 subgroups across labor market outcomes; no Biolink predicate in edge_constraints.yaml v2.2 fits null subgroup comparisons). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1; biolink:Disease). Unmapped outcomes: labor market outcomes (income/employment are biolink:InformationContentEntity in SRI Node Normalizer; no permitted node_schemas.yaml label). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite register-based matched cohort study with linear panel data regression; no single OBI term), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check: N/A (single-entity claim-only). Sources (checked 2026-12-26): scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver & SRI Node Normalizer, RTX-KG2c PloverDB); scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 ECO); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

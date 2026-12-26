@@ -8,7 +8,13 @@
   "source_date": "2022-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,12 +27,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +56,5 @@
   "evidence_strength": 4,
   "evidence_type": "ECO:0000180",
   "source_quote": "Although the effect of NF1 was larger on annual work earnings than total income, NF1 did have a negative effect on total income (Table 2, columns 3-4 and 9-10).",
-  "notes": "Random-effects linear panel regression (Table 2, N=115,252 person-years): log total income beta=-0.199 (SE 0.020, P<0.001) demographics-adjusted and beta=-0.047 (SE 0.019, 0.05>P>=0.01) fully adjusted, compared with log annual work earnings beta=-0.305 and -0.111. Indicates Finnish social security transfers partly but incompletely compensated labor market losses."
+  "notes": "Random-effects linear panel regression (Table 2, N=115,252 person-years): log total income beta=-0.199 (SE 0.020, P<0.001) demographics-adjusted and beta=-0.047 (SE 0.019, 0.05>P>=0.01) fully adjusted, compared with log annual work earnings beta=-0.305 and -0.111. Indicates Finnish social security transfers partly but incompletely compensated labor market losses. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 -- measured socioeconomic outcome [annual total income vs annual work earnings]; no Biolink predicate in edge_constraints.yaml v2.2 fits income outcomes). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1; biolink:Disease). Unmapped outcomes: annual total income and annual work earnings (UMLS:C0021162 Income is biolink:InformationContentEntity in SRI Node Normalizer; no permitted node_schemas.yaml label). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite register-based matched cohort study with linear panel data regression; no single OBI term), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check: N/A (single-entity claim-only). Sources (checked 2026-12-26): scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver & SRI Node Normalizer, RTX-KG2c PloverDB); scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 ECO); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

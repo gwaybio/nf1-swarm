@@ -8,7 +8,18 @@
   "source_date": "2022-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0011015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,12 +32,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +61,5 @@
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "source_quote": "Individuals with familial NF1 had, compared to individuals with sporadic NF1, more hospital visits and stays, a higher likelihood of secondary education only and a lower likelihood of tertiary education.",
-  "notes": "Unadjusted cohort characteristics (Table 1): familial NF1 (N=274, 3,807 person-years) vs sporadic NF1 (N=418, 5,996 person-years): hospital visits/year mean 2.75 (SD 6.23) vs 2.39 (SD 5.06), P<0.01; secondary education 63% (173) vs 57% (237), P<0.01; tertiary education 14% (38) vs 21% (88), P<0.01. Familial NF1 individuals were also younger on average (mean 40.00 vs 43.99 years, P<0.01) and younger at cohort entry (mean 29.42 vs 34.23 years, P<0.01)."
+  "notes": "Unadjusted cohort characteristics (Table 1): familial NF1 (N=274, 3,807 person-years) vs sporadic NF1 (N=418, 5,996 person-years): hospital visits/year mean 2.75 (SD 6.23) vs 2.39 (SD 5.06), P<0.01; secondary education 63% (173) vs 57% (237), P<0.01; tertiary education 14% (38) vs 21% (88), P<0.01. Familial NF1 individuals were also younger on average (mean 40.00 vs 43.99 years, P<0.01) and younger at cohort entry (mean 29.42 vs 34.23 years, P<0.01). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 -- unadjusted subgroup comparison of familial vs sporadic NF1 across hospital visits/stays and secondary vs tertiary educational attainment; no Biolink predicate in edge_constraints.yaml v2.2 fits subgroup comparisons). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1; biolink:Disease), EFO:0011015 (educational attainment; biolink:PhenotypicFeature in SRI Node Normalizer, EFO fallback absent from HPO, matching C15708/C21844). Unmapped outcome: hospital visits and stays (UMLS:C0019993 Hospitalization is biolink:ClinicalIntervention in SRI Node Normalizer; no permitted node_schemas.yaml label). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite register-based matched cohort study with linear panel data regression; no single OBI term), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check: 0 direct edges for MONDO:0018975 | EFO:0011015 and NCBIGene:4763 | EFO:0011015. Sources (checked 2026-12-26): scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver & SRI Node Normalizer, RTX-KG2c PloverDB); scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 ECO); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

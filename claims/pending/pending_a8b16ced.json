@@ -8,7 +8,13 @@
   "source_date": "2022-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,12 +27,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +56,5 @@
   "evidence_strength": 4,
   "evidence_type": "ECO:0000180",
   "source_quote": "Accordingly, individuals with NF1 were more likely to obtain social income transfers and the amount of social income transfers per year was higher than among controls.",
-  "notes": "Random-effects linear panel regression (Table 2): probability of obtaining positive social income transfers beta=0.113 (SE 0.012, P<0.001) demographics-adjusted and beta=0.064 (SE 0.016, P<0.001) fully adjusted (N=116,950 person-years); log social income transfers beta=0.336 (SE 0.037, P<0.001) demographics-adjusted and beta=0.104 (SE 0.033, 0.01>P>=0.001) fully adjusted (N=68,502 person-years). Social transfers include all public-sector transfers except parental benefits."
+  "notes": "Random-effects linear panel regression (Table 2): probability of obtaining positive social income transfers beta=0.113 (SE 0.012, P<0.001) demographics-adjusted and beta=0.064 (SE 0.016, P<0.001) fully adjusted (N=116,950 person-years); log social income transfers beta=0.336 (SE 0.037, P<0.001) demographics-adjusted and beta=0.104 (SE 0.033, 0.01>P>=0.001) fully adjusted (N=68,502 person-years). Social transfers include all public-sector transfers except parental benefits. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 -- measured socioeconomic outcomes [probability and annual amount of public-sector social income transfers]; no Biolink predicate in edge_constraints.yaml v2.2 fits income transfer outcomes). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1; biolink:Disease). Unmapped outcomes: public-sector social income transfers (UMLS:C0021162 Income is biolink:InformationContentEntity in SRI Node Normalizer; no permitted node_schemas.yaml label). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite register-based matched cohort study with linear panel data regression; no single OBI term), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check: N/A (single-entity claim-only). Sources (checked 2026-12-26): scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver & SRI Node Normalizer, RTX-KG2c PloverDB); scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 ECO); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

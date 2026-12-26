@@ -8,7 +8,13 @@
   "source_date": "2022-04-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,12 +27,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +56,5 @@
   "evidence_strength": 4,
   "evidence_type": "ECO:0000180",
   "source_quote": "The effects of NF1 on the outcomes were stronger for men than women. Among women, the effect of NF1 was largely explained by the adjustment factors included in the models, but a significant unexplained effect of NF1 remained among men.",
-  "notes": "Sex-stratified random-effects linear panel regression models (Table 3 women, N=65,909 person-years; Table 4 men, N=51,041 person-years). In fully adjusted models for men, NF1 remained significant across all five outcomes: work income probability beta=-0.114 (P<0.001), log annual earnings beta=-0.246 (P<0.001), transfer probability beta=0.138 (P<0.001), log transfers beta=0.170 (P<0.01), log total income beta=-0.105 (P<0.001). For women in fully adjusted models, only work income probability remained significant (beta=-0.116, P<0.001), while log annual earnings (-0.023), transfer probability (0.012), log transfers (0.028), and log total income (-0.020) were non-significant."
+  "notes": "Sex-stratified random-effects linear panel regression models (Table 3 women, N=65,909 person-years; Table 4 men, N=51,041 person-years). In fully adjusted models for men, NF1 remained significant across all five outcomes: work income probability beta=-0.114 (P<0.001), log annual earnings beta=-0.246 (P<0.001), transfer probability beta=0.138 (P<0.001), log transfers beta=0.170 (P<0.01), log total income beta=-0.105 (P<0.001). For women in fully adjusted models, only work income probability remained significant (beta=-0.116, P<0.001), while log annual earnings (-0.023), transfer probability (0.012), log transfers (0.028), and log total income (-0.020) were non-significant. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 -- sex-stratified comparison of NF1 effects on labor market outcomes between men and women; no Biolink predicate in edge_constraints.yaml v2.2 fits stratified socioeconomic regression findings). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1; biolink:Disease). Unmapped outcomes: labor market outcomes (income/employment are biolink:InformationContentEntity in SRI Node Normalizer; no permitted node_schemas.yaml label). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (composite register-based matched cohort study with linear panel data regression; no single OBI term), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c check: N/A (single-entity claim-only). Sources (checked 2026-12-26): scripts/batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver & SRI Node Normalizer, RTX-KG2c PloverDB); scripts/identifier_lookups.py (NCBI Taxonomy, EBI OLS4 ECO); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
