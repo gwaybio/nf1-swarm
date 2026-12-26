@@ -3119,3 +3119,4 @@
 | Abadin et al. (2015) J Pediatr | 26028287 | 8 | 2026-12-26 | a179af92, b23639f3, 473e8d83, edee6552, f4410324, 80d0056a, 8441a705, 242db5e9 |
 | Johnson KJ et al. (2012) Fam Cancer | 22829012 | 3 | 2026-12-26 | 90b22644, ca5c566f, 93d63489 |
 | Buono FD, Grau LE, Sprong ME et al. (2019), J Pain Res | 31692483 | 7 | 2026-12-26 | pending_0920021c, pending_29eee142, pending_54d347c6, pending_770eef89, pending_78c92b51, pending_8054c641, pending_97d052c9 |
+| Thabet et al. (2008) Clin Orthop Relat Res | 18953621 | 6 | 2026-12-26 | 21925458, a8f6a071, 63479a1e, 29d2bbba, 2bc7e0dc, fc8ef7de |
