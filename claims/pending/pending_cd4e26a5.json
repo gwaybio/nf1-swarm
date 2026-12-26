@@ -10,7 +10,20 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "name": "KRAS",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +32,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "cd4e26a5",
@@ -29,8 +47,10 @@
   "knowledge_level": "observation",
   "source_quote": "To investigate if the residual BRET signal observed in cells expressing KRAS G13D-GFP and NF1-NanoLuc is due to their specific interaction, we co-transfected Flag-tagged KRAS proteins. Flag-tagged KRAS G12V, KRAS G12D, or KRAS G13D did not reduce the measured BRET response suggesting the low-level BRET signal is due to non-specific interactions between GFP and NanoLuc (Fig. 3c).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "HEK-293T",
+  "cell_line_id": "CVCL_0063",
   "construct": "NF1-NanoLuc; KRAS G13D-EGFP; Flag-tagged KRAS G12V, G12D, and G13D",
   "assay": "competitive bioluminescence resonance energy transfer (BRET) assay",
-  "notes": "Negative result ruling out specific KRAS G13D-NF1 interaction in HEK-293T cells: 0.2 ug KRAS G13D-EGFP donor, 0.2 ug competing RAS-FLAG (G12V, G12D, or G13D), and 0.1 ug NF1-NanoLuc; 3 independent assays with 8 biological replicates each (Methods, 'Bioluminescence resonance energy transfer (BRET) assay'; Fig. 3c, n=3)."
+  "notes": "Negative result ruling out specific KRAS G13D-NF1 interaction in HEK-293T cells: 0.2 ug KRAS G13D-EGFP donor, 0.2 ug competing RAS-FLAG (G12V, G12D, or G13D), and 0.1 ug NF1-NanoLuc; 3 independent assays with 8 biological replicates each (Methods, 'Bioluminescence resonance energy transfer (BRET) assay'; Fig. 3c, n=3). Grounded 2026-12-26 via SRI Name Resolver & Node Normalizer (batch_ground_lookup.py: UniProtKB:P21359, UniProtKB:P01116), identifier_lookups.py (NCBITaxon:9606, Cellosaurus CVCL_0063, ECO:0000178 verified against claim_contract.yaml v3.0); semantic_triple left null (claim-only, DESIGN.md A7) because edge_constraints.yaml v2.2 has no Protein-Protein physical binding predicate (TARGETS is Drug-only) and this is a mutant-specific negative binding result for KRAS G13D. RTX-KG2 edge check (2026-12-26): 0 matches for UniProtKB:P21359|UniProtKB:P01116 and NCBIGene:4763|NCBIGene:3845."
 }
