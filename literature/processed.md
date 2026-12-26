@@ -3053,3 +3053,4 @@
 | Tosun HB et al. (2015) Int Med Case Rep J | 26604833 | 3 | 2026-12-26 | pending_ed9ec3a6, pending_63113a54, pending_f41844c0 |
 | Li Y et al. (2024) | 39187975 | 5 | 2026-12-26 | b34e6b0f, e0b3ae49, 072aea54, bf2cd5b7, 6d95a43d |
 | Zheng T, Zhu B, Wang Z, Li Q (2024) Zhongguo Xiu Fu Chong Jian Wai Ke Za Zhi — Chinese-language narrative review of NF1 gene therapy strategies (PMC10796236; publisher restricts XML full text, Europe PMC fullTextXML HTTP 500; English abstract only with no original primary data and no inline citations; 0 claims extracted; 29 cited primary NF1 PMIDs extracted from PubMed XML) | 38225833 | 0 | 2026-12-26 | 0 claims |
+| Armand ML et al. (2019) — Orphanet J Rare Dis | 31053133 | 8 | 2026-12-26 | 0fbdb90b, 98d5ca5a, e3db5510, 594bfe47, 35966dbb, 11f43591, 95c7d4a8, 20f2cfa7 |
