@@ -2726,3 +2726,4 @@
 | Gross AM, Reid OH, Baldwin LA et al. (2025) — JAMA Dermatol | 40009403 | 6 | 2026-12-26 | f758e410, 0ed3a091, 3931ccc5, e8ab86a3, 12bcdcbf, fe8e44e7 |
 | Kapusta et al. (2024) | 38739321 | 7 | 2026-12-26 | 3c26f42a, e5ae398e, 0ba15749, 8b8bb0fd, 5481557f, b925557d, f3ea4919 |
 | Ronsley et al. (2021) Cancer Med | 33939292 | 7 | 2026-12-26 | 321b9405, 960142cd, c7c118a3, 7ac00a56, b8e94dc7, 3fbbbc1d, 8085294d |
+| Wei et al. (2025) NPJ Digit Med | 39863790 | 6 | 2026-12-26 | d0d27e9b, 59be3c8c, 38f945ac, dea6baf7, 8c6123d5, 4d59e1fe |
