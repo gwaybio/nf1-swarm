@@ -12,7 +12,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "Transplantation of Nf1-deficient Schwann cells from Prss56-Nf1fl/fl mice at the tibial fracture site of wild-type host mice induces tibial pseudarthrosis with absent bone bridging and fibrous accumulation at 14 and 28 days post-fracture, unlike transplanted Nf1-deficient pSSPCs where fibrosis resolves and bone bridging occurs by day 28.",
@@ -34,5 +55,7 @@
   "tissue": "fracture callus",
   "genotype": "Prss56Cre; R26tdTom; Nf1fl/fl",
   "assay": "cell transplantation at tibial fracture site",
-  "notes": "Demonstrates that Nf1-deficient Schwann cells exert a dominant paracrine pro-fibrotic effect driving tibial pseudarthrosis in wild-type hosts (Results, Figure 5A, Figure S11F-G). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended."
+  "notes": "Demonstrates that Nf1-deficient Schwann cells exert a dominant paracrine pro-fibrotic effect driving tibial pseudarthrosis in wild-type hosts (Results, Figure 5A, Figure S11F-G). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — comparative cell-transplantation experiment showing Nf1-deficient Schwann cells vs pSSPCs induce persistent tibial pseudarthrosis in wild-type hosts). Entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1), HP:0009736 (Tibial pseudarthrosis), MONDO:0017462 (congenital pseudoarthrosis of the tibia). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0002573 (Schwann cell), tissue_id null (fracture callus), genotype_id null, assay_id null. Sources (2026-12-25): SRI Name Resolver & Node Normalizer (Biolink 4.4.4; edge_constraints.yaml v2.2); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573"
 }

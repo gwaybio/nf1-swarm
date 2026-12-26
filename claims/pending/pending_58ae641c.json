@@ -12,7 +12,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:234265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "In Prss56-Nf1fl/- mice with tibial fractures, daily oral combined treatment with selumetinib (MEK inhibitor) and SHP099 (SHP2 inhibitor) achieves an 83% bone union rate, compared with 0% in vehicle-treated controls, 25% with selumetinib alone, and 60% with SHP099 alone.",
@@ -33,5 +64,7 @@
   "tissue": "tibia",
   "genotype": "Prss56Cre; R26tdTom; Nf1fl/-",
   "assay": "tibial fracture bone union assessment",
-  "notes": "10-day daily oral treatment protocol (Results, Figure 6E-G; Discussion: 'The effect of a 10-day oral treatment'). Assessed one month after fracture. Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended."
+  "notes": "10-day daily oral treatment protocol (Results, Figure 6E-G; Discussion: 'The effect of a 10-day oral treatment'). Assessed one month after fracture. Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — multi-arm quantitative bone union comparison of combination selumetinib + SHP099 [83%] vs selumetinib [25%], SHP099 [60%], and vehicle [0%]). Entities (HAS_OBJECT): CHEBI:90227 (selumetinib), CHEBI:234265 (SHP099), NCBIGene:18015 (mouse Nf1), HP:0009736 (Tibial pseudarthrosis), MONDO:0017462 (congenital pseudoarthrosis of the tibia). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0000979 (tibia), genotype_id null, assay_id null. RTX-KG2c: 0 edges for CHEBI:90227/CHEBI:234265 -> HP:0009736/MONDO:0017462. Sources (2026-12-25): SRI Name Resolver & Node Normalizer (Biolink 4.4.4; edge_constraints.yaml v2.2); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000979"
 }

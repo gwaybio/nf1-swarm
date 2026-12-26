@@ -12,7 +12,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20674",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:17196",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:50706",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "In tibial fracture calluses of Prss56-Nf1fl/fl mice, Nf1-deficient boundary cap-derived (tdTom+) Schwann cells within POSTN+ fibrotic tissue exhibit a repair Schwann cell phenotype characterized by SOX2 positivity, absence of Myelin Basic Protein (MBP) expression, and localization outside nerves.",
@@ -34,5 +65,7 @@
   "tissue": "fracture callus",
   "genotype": "Prss56Cre; R26tdTom; Nf1fl/fl",
   "assay": "immunostaining",
-  "notes": "Lineage tracing and immunostaining of Prss56-Nf1fl/fl fracture calluses at day 14 post-injury (Results, Figure 2G, Figure S8E). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended."
+  "notes": "Lineage tracing and immunostaining of Prss56-Nf1fl/fl fracture calluses at day 14 post-injury (Results, Figure 2G, Figure S8E). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — cellular repair-Schwann-cell marker and localization phenotype in Nf1-deficient callus fibrosis). Entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1), NCBIGene:20674 (mouse Sox2), NCBIGene:17196 (mouse Mbp), NCBIGene:50706 (mouse Postn), HP:0009736 (Tibial pseudarthrosis). Context: organism_id=NCBITaxon:10090, cell_type_id=CL:0002573 (Schwann cell), tissue_id null (fracture callus), genotype_id null, assay_id null. Sources (2026-12-25): SRI Name Resolver & Node Normalizer (Biolink 4.4.4; edge_constraints.yaml v2.2); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0002573"
 }

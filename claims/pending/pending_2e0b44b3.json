@@ -10,9 +10,31 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Tibial pseudarthrosis",
+    "object_id": "HP:0009736"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "Prss56-Nf1fl/fl and Prss56-Nf1fl/- mice with Nf1 inactivation in boundary cap-derived periosteal SSPCs and Schwann cells develop tibial fracture nonunion with absent bone bridging and fibrotic callus accumulation at 28 days post-fracture, with a significantly different bone union rate versus Prss56-Nf1+/+ controls (p=0.0067) and no significant difference between mutant genotypes (p=0.52).",
@@ -33,5 +60,7 @@
   "tissue": "tibia",
   "genotype": "Prss56Cre; R26tdTom; Nf1fl/fl and Prss56Cre; R26tdTom; Nf1fl/-",
   "assay": "micro-computed tomography (microCT)",
-  "notes": "Tibial fractures induced in 3-month-old mice; Chi-squared test for bone bridging between mutants and control groups (Materials and Methods, 'Statistical analyses'; Results, Figure 2C-D, Figure S6). Confirmed in a semi-stabilized fracture model (Figure S7). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended."
+  "notes": "Tibial fractures induced in 3-month-old mice; Chi-squared test for bone bridging between mutants and control groups (Materials and Methods, 'Statistical analyses'; Results, Figure 2C-D, Figure S6). Confirmed in a semi-stabilized fracture model (Figure S7). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended. | Grounded by Otto (2026-12-25): NCBIGene:18015 (mouse Nf1) GENE_ASSOCIATED_WITH_CONDITION HP:0009736 (Tibial pseudarthrosis); MONDO:0017462 (congenital pseudoarthrosis of the tibia) in related_nodes. Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000979 (tibia), genotype_id null (compound Cre/reporter/floxed genotype), assay_id null. RTX-KG2c: 0 edges for NCBIGene:18015|HP:0009736 and NCBIGene:18015|MONDO:0017462. Sources (2026-12-25): SRI Name Resolver & Node Normalizer (Biolink 4.4.4; edge_constraints.yaml v2.2); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000979"
 }

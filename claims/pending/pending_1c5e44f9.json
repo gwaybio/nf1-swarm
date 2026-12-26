@@ -12,7 +12,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:234265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "In the Prx1-Nf1 knockout mouse model of congenital pseudarthrosis of the tibia, in vivo combined selumetinib and SHP099 treatment achieves bone union in 100% of fracture calluses with a marked decrease in fibrotic accumulation one month after fracture.",
@@ -33,5 +64,6 @@
   "tissue": "fracture callus",
   "genotype": "Prx1-Nf1 KO",
   "assay": "tibial fracture bone union assessment",
-  "notes": "Confirmed efficacy in Prx1-Nf1 KO model where Nf1 is inactivated in all pSSPCs (Results, Fig. S14; Discussion). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended."
+  "notes": "Confirmed efficacy in Prx1-Nf1 KO model where Nf1 is inactivated in all pSSPCs (Results, Fig. S14; Discussion). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — combination selumetinib + SHP099 regimen achieving 100% bone union in Prx1-Nf1 KO mouse model; single-drug triple would misattribute combination efficacy). Entities (HAS_OBJECT): CHEBI:90227 (selumetinib), CHEBI:234265 (SHP099), NCBIGene:18015 (mouse Nf1), HP:0009736 (Tibial pseudarthrosis), MONDO:0017462 (congenital pseudoarthrosis of the tibia). Context: organism_id=NCBITaxon:10090, tissue_id null (fracture callus), genotype_id null, assay_id null. RTX-KG2c: 0 edges for CHEBI:90227/CHEBI:234265 -> HP:0009736/MONDO:0017462. Sources (2026-12-25): SRI Name Resolver & Node Normalizer (Biolink 4.4.4; edge_constraints.yaml v2.2); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090"
 }

@@ -12,7 +12,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "Human pseudarthrosis-derived NF1-deficient periosteal SSPCs grafted at the tibial fracture site of immunodeficient mice switch from a chondrogenic to a fibrotic fate, increasing total callus fibrosis and altering bone healing at 28 days post-injury compared with unaffected iliac crest-derived pSSPCs.",
@@ -33,5 +54,6 @@
   "cell_type": "periosteal skeletal stem/progenitor cell",
   "tissue": "fracture callus",
   "assay": "xenograft cell transplantation at tibial fracture site",
-  "notes": "Human PA-derived vs IC-derived pSSPCs grafted into immunodeficient nude CD1 host mice (Results, Figure 3F-H; Materials and Methods, 'Mice'). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended."
+  "notes": "Human PA-derived vs IC-derived pSSPCs grafted into immunodeficient nude CD1 host mice (Results, Figure 3F-H; Materials and Methods, 'Mice'). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — human xenograft pSSPC chondrogenic-to-fibrotic fate switch and altered bone healing in mouse host). Entities (HAS_OBJECT): NCBIGene:4763 (human NF1 in grafted pSSPCs), MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis). Context: organism_id=NCBITaxon:10090 (mouse host), cell_type_id null (periosteal SSPC), tissue_id null (fracture callus), assay_id null. Sources (2026-12-25): SRI Name Resolver & Node Normalizer (Biolink 4.4.4; edge_constraints.yaml v2.2); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090"
 }

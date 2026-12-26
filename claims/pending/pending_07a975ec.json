@@ -12,7 +12,23 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:20682",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "In day 7 tibial fracture calluses of Prss56-Nf1fl/fl mice, Nf1-deficient boundary cap-derived (tdTom+) cells exhibit persistently high phosphorylated ERK (pERK) and reduced SOX9 signals compared with Prss56-Nf1+/+ control cells, which display a negative correlation between pERK and SOX9.",
@@ -34,5 +55,6 @@
   "tissue": "fracture callus",
   "genotype": "Prss56Cre; R26tdTom; Nf1fl/fl",
   "assay": "SOX9 and pERK co-immunostaining",
-  "notes": "Co-immunostaining on day 7 post-fracture callus sections (Results, Figure 4E-F). Indicates MAPK overactivation prevents transition from fibrogenic to chondrogenic stage. Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended."
+  "notes": "Co-immunostaining on day 7 post-fracture callus sections (Results, Figure 4E-F). Indicates MAPK overactivation prevents transition from fibrogenic to chondrogenic stage. Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — signaling state and pERK/SOX9 immunostaining correlation in Nf1-deficient vs control callus cells). Entities (HAS_OBJECT): NCBIGene:18015 (mouse Nf1), NCBIGene:20682 (mouse Sox9), GO:0000165 (MAPK cascade, for pERK). Context: organism_id=NCBITaxon:10090, cell_type_id null (periosteal SSPC), tissue_id null (fracture callus), genotype_id null, assay_id null. Sources (2026-12-25): SRI Name Resolver & Node Normalizer (Biolink 4.4.4; edge_constraints.yaml v2.2); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:10090"
 }

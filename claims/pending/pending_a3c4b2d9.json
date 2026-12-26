@@ -10,9 +10,31 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "congenital pseudoarthrosis of the tibia",
+    "object_id": "MONDO:0017462"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "In a cohort of 17 patients with congenital pseudarthrosis of the tibia undergoing surgical treatment, NF1 targeted sequencing detected biallelic NF1 inactivation primarily in periosteum at the affected pseudarthrosis site (13/17 patients).",
@@ -32,5 +59,7 @@
   "organism": "human",
   "tissue": "periosteum",
   "assay": "NF1 targeted sequencing",
-  "notes": "Cohort comprised 17 CPT patients (7 NF1-associated, 10 isolated CPT; Materials and Methods, 'Cohort and ethical approval'). Biallelic NF1 inactivation was not detected in blood or unaffected iliac crest, and was detected in both NF1-related and isolated CPT (Results, Figure 1C-D). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended."
+  "notes": "Cohort comprised 17 CPT patients (7 NF1-associated, 10 isolated CPT; Materials and Methods, 'Cohort and ethical approval'). Biallelic NF1 inactivation was not detected in blood or unaffected iliac crest, and was detected in both NF1-related and isolated CPT (Results, Figure 1C-D). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended. | Grounded by Otto (2026-12-25): NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017462 (congenital pseudoarthrosis of the tibia); HP:0009736 (Tibial pseudarthrosis) in related_nodes. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0002515 (periosteum), assay_id null (NF1 targeted sequencing). RTX-KG2c: 0 edges for NCBIGene:4763|MONDO:0017462 and NCBIGene:4763|HP:0009736. Sources (2026-12-25): SRI Name Resolver & Node Normalizer (Biolink 4.4.4; edge_constraints.yaml v2.2); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002515"
 }

@@ -12,7 +12,43 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:234265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "claim_text": "In primary human NF1-deficient periosteal SSPCs from patients with congenital pseudarthrosis of the tibia, combined MEK (selumetinib) and SHP2 (SHP099) inhibition starting at 1 uM substantially reduces MAPK activation, significantly decreases in vitro proliferation, and increases chondrogenic differentiation compared with DMSO-treated controls, whereas single-agent treatment does not substantially reduce MAPK activation.",
@@ -33,5 +74,7 @@
   "cell_type": "periosteal skeletal stem/progenitor cell",
   "tissue": "periosteum",
   "assay": "in vitro MAPK activation, proliferation, and chondrogenic differentiation assays",
-  "notes": "Single-agent comparators were selumetinib (MEK inhibitor) alone and SHP099 (SHP2 inhibitor) alone versus combined selumetinib + SHP099 and DMSO control (Results, Figure 6A-D). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended."
+  "notes": "Single-agent comparators were selumetinib (MEK inhibitor) alone and SHP099 (SHP2 inhibitor) alone versus combined selumetinib + SHP099 and DMSO control (Results, Figure 6A-D). Erratum check: PubMed lists ErratumIn PMID:39196963 (DOI:10.1126/scitranslmed.ads3171, 2024-08-28), whose full text is unavailable in PMC/EuropePMC/Crossref; Archie verification recommended. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — combination drug regimen [selumetinib + SHP099] with single-agent negative comparators and multiple in vitro cellular readouts; single-drug triple would distort combination requirement). Entities (HAS_OBJECT): CHEBI:90227 (selumetinib), CHEBI:234265 (SHP099), NCBIGene:4763 (NF1), NCBIGene:5781 (PTPN11/SHP2), GO:0000165 (MAPK cascade), MONDO:0017462 (congenital pseudoarthrosis of the tibia), HP:0009736 (Tibial pseudarthrosis). Context: organism_id=NCBITaxon:9606, cell_type_id null (periosteal SSPC), tissue_id=UBERON:0002515 (periosteum), assay_id null. RTX-KG2c: 0 edges for CHEBI:90227|HP:0009736, CHEBI:90227|MONDO:0017462, CHEBI:234265|HP:0009736, CHEBI:234265|MONDO:0017462. Sources (2026-12-25): SRI Name Resolver & Node Normalizer (Biolink 4.4.4; edge_constraints.yaml v2.2); RTX-KG2c PloverDB.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0002515"
 }
