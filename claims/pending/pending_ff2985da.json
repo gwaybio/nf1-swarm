@@ -16,20 +16,55 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "bone",
+  "tissue_id": "UBERON:0002481",
   "assay": "Hologic dual-energy X-ray absorptiometry (DXA)",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Reduced bone mineral density",
+    "object_id": "HP:0004349",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004349",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT00924196",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Retrospective chart review within NIH/NCI NF-1 Natural History study (NCT00924196; n=69, ages 5.2-24.8 years, mean 13.7+/-4.8 years; 94% with PN in Results, 91% in Discussion). Final DXA Z-scores available for LS BMAD in n=50, FN BMAD in n=53, and BMC/height in n=51 (Results). Impaired BMAD defined as Z-score <= -2.00 using Stanford pediatric Hologic normative data (Methods, Assessment of bone density).",
+  "notes": "Retrospective chart review within NIH/NCI NF-1 Natural History study (NCT00924196; n=69, ages 5.2-24.8 years, mean 13.7+/-4.8 years; 94% with PN in Results, 91% in Discussion). Final DXA Z-scores available for LS BMAD in n=50, FN BMAD in n=53, and BMC/height in n=51 (Results). Impaired BMAD defined as Z-score <= -2.00 using Stanford pediatric Hologic normative data (Methods, Assessment of bone density). [Otto 2026-12-26] Grounded via SRI Name Resolver/Node Normalizer (MONDO:0018975, MONDO:0003304, HP:0004349), EBI OLS4 + identifier_lookups.py (NCBITaxon:9606, UBERON:0002481, ECO:0000180; no OBI term for DXA). RTX-KG2 check: MONDO:0018975|HP:0004349 n_matches=0.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
