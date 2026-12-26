@@ -2501,3 +2501,4 @@
 | Chisholm et al. (2022) Mol Autism | 34983638 | 8 | 2026-12-25 | a3ef8a01, 7cfe075f, cb1518de, 6f570101, 6e04d514, c2ffbf36, 3f7645bd, 1bbc8079 |
 | Li et al. (2026) BMC Surg | 41545977 | 9 | 2026-12-25 | 4a28e256, 5d4947b0, 8958fbfd, e9a4093f, 846ac6bc, 791466b2, 3d282abc, 092fefcd, dad5a6de |
 | Li H et al. (2022) — Front Pediatr | 36061378 | 8 | 2026-12-25 | 02f0264c, 277d420a, 302c23b7, 0bc9ad30, 65c7e091, b1be39f3, 44060535, 0e0f144a |
+| Ferrari TA et al. (2023) — Skin Appendage Disord | 38306212 | 3 | 2026-12-25 | a14e651e, 03590173, 731507ab |
