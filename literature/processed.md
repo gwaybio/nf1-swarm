@@ -2932,3 +2932,4 @@
 | Lai et al. (2021) — Medicine (Baltimore) | 34678901 | 2 | 2026-12-26 | 268a3908, 66459600 |
 | Pan et al. (2025) JCI Insight | 40985888 | 18 | 2026-12-26 | 95ec056f, ae250f20, 31a50e8b, 3d4aaba1, 604b9284, a978a53e, e4c6dca6, 31ad979f, a3e6fa3f, a8794aea, d5b254b6, 616f14ed, d2f48499, d8723b1f, e6cb7568, d9beb26b, 1e4a4f2d, dd646012 |
 | Zhang et al. (2016) Oncotarget | 27385209 | 7 | 2026-12-26 | pending_43aae46b, pending_0a3958c4, pending_36cdbc05, pending_712e8167, pending_bd9fcdb4, pending_e827a93e, pending_2d499592 |
+| Zhou Z, Li Q, Huo R et al. (2025) — Int J Oncol | 39749698 | 23 | 2026-12-26 | 0ec7caf8, 44117733, b0359439, 0f8b0a2f, a955d196, 1bbc9c7a, 3a9aa18b, 22894390, 6db3b378, 90310fca, e15b090f, 1c2c01f5, d0267f69, 7cbb04f7, 30211c92, 874487ce, f4ea8d70, a09f23e9, 86cb4051, 68348878, 74f90b4c, 7b95c460, b940b546 |
