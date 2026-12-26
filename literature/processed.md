@@ -2914,3 +2914,4 @@
 | Coleman DM et al. (2022) Hum Mol Genet | 34476477 | 6 | 2026-12-26 | 37188d3b, 1c591177, b37bccb8, 69ce60a7, 5e3a1142, 128d34d9 |
 | Rance G et al. (2022) Neurol Sci | 35723774 | 4 | 2026-12-26 | f1e1b258, dfb15fb8, 94132422, acdf5219 |
 | Deryugina et al. (2025) Probl Endokrinol (Mosk) | 41640150 | 4 | 2026-12-26 | 2411ca51, 5fb3a7da, a2f91a44, d0e331ce |
+| Untch et al. (2018) Cancer Res | 29760048 | 6 | 2026-12-26 | pending_0f245fd9, pending_89097584, pending_8676ba94, pending_3c399afa, pending_f6f5db50, pending_cbaaa8f1 |
