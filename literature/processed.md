@@ -3167,3 +3167,4 @@
 | Mohyuddin A, Neary WJ, Wallace A et al. (2002) J Med Genet — molecular genetic analysis of NF2 gene mutations and LOH in 45 young patients (<=30 y) with unilateral vestibular schwannomas (blood n=45, tumor n=28; NF2 somatic mosaicism; no NF1 patients, gene testing, or primary NF1 biology; PMC1735110 abstract-only XML; out of scope, 0 NF1 claims) | 12011146 | 0 | 2026-12-26 | 0 claims |
 | Simeoni S, Puccetti A, Chilosi M et al. (2007) — J Med Invest | 17878687 | 5 | 2026-12-26 | e7041b2f, 4cc4ade5, 70f03757, 46e076b4, ad49698d |
 | Schmitz U, Mueller W, Weber M et al. (2001) — Br J Cancer (out of scope: INI1/NF2 meningiomas, no NF1) | 11161377 | 0 | 2026-12-26 | 0 claims |
+| Doulias et al. (2013) BMJ Case Rep | 23744851 | 5 | 2026-12-26 | ce0da9b7, f50215df, b5e0aa9d, e8d8405a, 906f213b |
