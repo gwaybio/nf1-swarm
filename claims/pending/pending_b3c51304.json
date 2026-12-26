@@ -10,22 +10,75 @@
   "source_date": "2014-04-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5781",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001003",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018997",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PTPN11",
+    "subject_id": "NCBIGene:5781",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Noonan syndrome with multiple lentigines",
+    "object_id": "MONDO:0007893"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "b3c51304",
   "claim_text": "The heterozygous PTPN11 mutation c.1403C>T (p.Thr468Met) causes LEOPARD syndrome in a child and his father, presenting in childhood with multiple café-au-lait macules, lentigines, and Noonan-like features that mimicked Neurofibromatosis-Noonan syndrome despite absence of an NF1 mutation and typical NF1 features.",
   "claim_type": "genetic_association",
@@ -35,5 +88,5 @@
     "text": "c.1403 C>T, p.(Thr468Met)",
     "reference_sequence": "not stated"
   },
-  "notes": "Case presentation (proband evaluated at ages 8 and 12; 50-year-old father): proband had six CALMs >=5 mm, no UBOs on cranial MRI, no Lisch nodules or neurofibromas, and negative NF1, SPRED1, and BRAF mutation analyses. Quote from Abstract (Case presentation); note typo \"LEOPARD syndrome, The diagnosis\" is verbatim in source."
+  "notes": "Case presentation (proband evaluated at ages 8 and 12; 50-year-old father): proband had six CALMs >=5 mm, no UBOs on cranial MRI, no Lisch nodules or neurofibromas, and negative NF1, SPRED1, and BRAF mutation analyses. Quote from Abstract (Case presentation); note typo \"LEOPARD syndrome, The diagnosis\" is verbatim in source. Grounding (otto, 2026-12-26): SRI Name Resolver + Node Normalizer + nf1_core_cache; MONDO:0007893 (Noonan syndrome with multiple lentigines / LEOPARD syndrome; parent of PTPN11-specific MONDO:0100082); RTX-KG2 edge check: 0 edges for NCBIGene:5781|MONDO:0007893 and NCBIGene:5781|MONDO:0100082; PTPN11 variant c.1403 C>T, p.(Thr468Met) not normalized (reference_sequence not stated in paper; variant_normalizer.py targets NF1 transcripts); organism_id=NCBITaxon:9606."
 }
