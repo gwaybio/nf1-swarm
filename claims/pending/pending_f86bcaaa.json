@@ -8,11 +8,42 @@
   "source_date": "2026-02-12",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "name": "plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "name": "Plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50845",
+      "name": "Doxycycline",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,12 +51,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
-  "cell_type_id": null,
-  "tissue_id": null,
+  "cell_type_id": "CL:0002573",
+  "tissue_id": "UBERON:0001322",
   "genotype_id": null,
   "assay_id": null,
   "variant": null,
@@ -43,5 +79,5 @@
   "construct": "pLKO-TetON-shNF1 (doxycycline-inducible shRNA targeting human NF1)",
   "assay": "sciatic nerve xenograft; blinded H&E histological evaluation",
   "source_quote": "We then performed an experiment where 2-months-old immunocompromised mice were implanted with ipNF95.11 C TetON-shNF1 and allowed to drink doxycycline for one month to knockdown NF1 expression to stimulate neurofibroma development (Fig. 3B, group 3). These mice developed tumors with high penetrance (14 out of 16 nerves) (Fig. 3C, D, Supplementary Fig. 3E–G).",
-  "notes": "Results (Fig. 3B-D, group 3, Supplementary Fig. 3E-G): doxycycline drinking water (1 g in 500 mL water with 5% sucrose) was started 24 h after cell implantation and continued for 1 month; in vitro qPCR confirmed reduced human NF1 mRNA upon doxycycline induction (Fig. 3A, t-test p <= 0.01)."
+  "notes": "Results (Fig. 3B-D, group 3, Supplementary Fig. 3E-G): doxycycline drinking water (1 g in 500 mL water with 5% sucrose) was started 24 h after cell implantation and continued for 1 month; in vitro qPCR confirmed reduced human NF1 mRNA upon doxycycline induction (Fig. 3A, t-test p <= 0.01). [Otto 2026-12-25] Grounded via SRI Name Resolver/Node Normalizer, EBI OLS4 (NCBITaxon, CL, UBERON, ECO), Cellosaurus API, and RTX-KG2 (2026-12-25; 0 matches for NCBIGene:4763|MONDO:0003304 and NCBIGene:4763|HP:0009732). Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0003304. cell_line_id left null for 'ipNF95.11 C' (likely Cellosaurus CVCL_UI69 hTERT NF1 ipnNF95.11c, not confirmed by exact synonym)."
 }
