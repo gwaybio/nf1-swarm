@@ -2944,3 +2944,4 @@
 | Booth et al. (2023) | 37608248 | 13 | 2026-12-26 | 7f591678, 533fa0e5, 82b66a9e, b12ee5d4, 2e8d9b76, 62d744f4, 5b9ed224, c252bae8, d4df51ed, 65d10b11, 26da8214, a7fd6b64, 6be36bd4 |
 | Tian T (2024) — Cureus | 39006611 | 3 | 2026-12-26 | 6b3f013c, 403cf6e0, 153e078c |
 | Lois et al. (2022) Biomedicines | 36009591 | 9 | 2026-12-26 | 1e8ef1b5, 99c4b1f8, 948623e1, d84684fb, 20e0d94d, 117064a4, 1e162831, d57bcd34, 5974f082 |
+| Pasquinelli E, Casamassima G, Brunelli G et al. (2025) — Sci Rep | 40653509 | 12 | 2026-12-26 | e136c5a3, 0bbc950e, 2dac5711, f32e53c8, 7e0806dd, 31bf0d27, 0db3a77c, 612a73eb, b5bcd491, c1f5b9c1, 599975ff, 83980ac4 |
