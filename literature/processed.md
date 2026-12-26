@@ -2679,3 +2679,4 @@
 | Morin A, Allodji R, Kariyawasam D et al. (2024) | 38465768 | 7 | 2026-12-26 | 25e2842a, f3de42b0, f5d89233, 67160efe, 3b5469bc, 1590606f, c9ddfe1d |
 | Siegel et al. (2024) Child Neuropsychol | 38318699 | 10 | 2026-12-26 | 6dc51869, d6c5e911, a1762293, d7b435fa, 3709a776, dd324764, fd13ea07, a13c36c5, b5d9ac61, 23fc9b93 |
 | Wei et al. (2024) — Nat Commun | 38360927 | 19 | 2026-12-26 | 501e2550, b69d189e, 76dd05d0, 02534bc4, e97cdff7, 32b95256, 905f8340, b5f12d58, 6b0ec2cf, 0cc2ad7b, d18bde4a, c163ead7, 2672b01a, cd2cbb2c, c98a7471, 9a06bd76, 69480c0d, 8a11f70a, 0fe8b309 |
+| Alkharusi et al. (2025) Cureus | 41613666 | 2 | 2026-12-26 | pending_6aaf3de0, pending_c17fc9d1 |
