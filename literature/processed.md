@@ -2975,3 +2975,4 @@
 | Dalili et al. (2023) — Hum Genomics | 36803953 | 6 | 2026-12-26 | pending_6f483638, pending_43ae0bf6, pending_63491a74, pending_7846f252, pending_d53e2a30, pending_bd4996ef |
 | Dong et al. (2025) Medicine (Baltimore) | 40153767 | 2 | 2026-12-26 | pending_448246ca, pending_c0c9aea0 |
 | Denayer E, Legius E (2020) Acta Derm Venereol | 32147744 | 17 | 2026-12-26 | pending_ee48914e, pending_49ae111c, pending_f0e75309, pending_214b463a, pending_3e95c769, pending_58b3eed8, pending_cdfcfc6f, pending_39e0f1da, pending_dd478f6d, pending_45c5edc0, pending_a8eae8cd, pending_821bdb38, pending_fcb5b47b, pending_ad5e61d1, pending_5a824b29, pending_368a1576, pending_04972f32 |
+| Ambade R, Malik S (2024) | 38420230 | 1 | 2026-12-26 | pending_051f61b5 |
