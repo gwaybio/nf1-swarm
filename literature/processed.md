@@ -2947,3 +2947,4 @@
 | Pasquinelli E, Casamassima G, Brunelli G et al. (2025) — Sci Rep | 40653509 | 12 | 2026-12-26 | e136c5a3, 0bbc950e, 2dac5711, f32e53c8, 7e0806dd, 31bf0d27, 0db3a77c, 612a73eb, b5bcd491, c1f5b9c1, 599975ff, 83980ac4 |
 | Tavasoly A, Javanbakht J, Khaki F et al. (2013) Diagn Pathol — RETRACTED (PMID:27802820, 2016-11-02; plagiarism and peer-review/authorship manipulation) & out of scope: sporadic canine ulnar MPNST case report in an 8-year-old mixed-breed dog (NF1 mentioned only once in abstract background; 0 NF1 claims) | 23688209 | 0 | 2026-12-26 | 0 claims |
 | Nelson et al. (2020) J Biol Chem | 32393580 | 4 | 2026-12-26 | fde3ba14, 352015ea, 9900055b, 1a861134 |
+| Pillay-Smiley N, Leach J, Lane A et al. (2023) — Cancers (Basel) | 37046770 | 7 | 2026-12-26 | pending_14c865f7, pending_2dc1d747, pending_95b453c1, pending_ca0089e2, pending_dc2283f1, pending_ef5d6fdb, pending_f64bbe0f |
