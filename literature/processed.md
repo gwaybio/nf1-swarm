@@ -2491,3 +2491,4 @@
 | Hilton et al. (1990) Postgrad Med J | 2125127 | 2 | 2026-12-25 | 8b72f470, c2610aa1 |
 | Furuzono N, Togami S, Kitazono I et al. (2024) — J Obstet Gynaecol Res | 39497595 | 7 | 2026-12-25 | d2e1fd29, 3c76b2bd, 6dfcddd5, b437d28c, ebcd7aab, fac31d26, af05d712 |
 | Castricum et al. (2022) | 33978520 | 11 | 2026-12-25 | 84777422, dc2e6848, f5bcfb05, 241b06ae, 53dfd5ea, d0507e6f, 50b1557c, 054c826a, 44d44969, f7304906, 465a3afd |
+| Doorley et al. (2021) — J Neurooncol — Depression explains pain interference in NF | 34409538 | 8 | 2026-12-25 | e2f8e839, 6defd001, f24d94fd, d3f4a638, 1e8a1727, 53d69a63, c32fc643, ade2e2dc |
