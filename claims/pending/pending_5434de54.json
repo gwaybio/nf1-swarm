@@ -7,7 +7,28 @@
   "source_year": 2021,
   "source_date": "2021-03-18",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016757",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P17661",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P15173",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P08247",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,19 +39,24 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001492",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "claim_text": "A sporadic radial nerve malignant triton tumor with malignant glandular epithelium showed patchy nuclear and cytoplasmic S100 expression in spindle cells, strong desmin positivity with nuclear myogenin expression in rhabdoid cells, and pan-cytokeratin positivity with chromogranin and synaptophysin negativity in malignant glandular epithelial cells.",
   "claim_type": "phenotype_association",
@@ -42,6 +68,6 @@
   "tissue": "left radial nerve",
   "assay": "immunohistochemistry",
   "source_quote": "Immunohistochemically, the spindle cell component showed patchy nuclear and cytoplasmic S100 protein expression (Figure 3(a)), while the rhabdoid cells were strongly positive for desmin (Figure 3(b)), and within the desmin-positive areas, there were cells showing nuclear myogenin expression (Figure 3(c)). The malignant epithelial cells of the glandular component were positive for pan-cytokeratin (pan-CK) (Figure 3(d)), but were negative for chromogranin and synaptophysin.",
-  "notes": "Single case report context from Section 2 (Case Presentation): 'A 26-year-old male, not known to have NF1', 'revised diagnosis was MPNST with rhabdomyoblastic differentiation (MTT) that contained foci of malignant glandular epithelium' arising in the left radial nerve.",
+  "notes": "Single case report context from Section 2 (Case Presentation): 'A 26-year-old male, not known to have NF1', 'revised diagnosis was MPNST with rhabdomyoblastic differentiation (MTT) that contained foci of malignant glandular epithelium' arising in the left radial nerve. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — multi-marker immunohistochemical expression profile across spindle, rhabdoid, and malignant glandular epithelial components; no Biolink predicate in edge_constraints.yaml models IHC marker staining profiles). Entities: MONDO:0016757 (malignant triton tumor), UniProtKB:P17661 (desmin, DES/NCBIGene:1674), UniProtKB:P15173 (myogenin, MYOG/NCBIGene:4656), UniProtKB:P08247 (synaptophysin, SYP/NCBIGene:6855). Unresolved/ambiguous IHC targets left ungrounded in related_nodes rather than guessed: S100 (protein family), pan-cytokeratin/pan-CK (cytokeratin family), chromogranin (unspecified isoform, e.g., CHGA vs CHGB). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001492 (radial nerve; laterality preserved in tissue text), assay_id=OBI:0001986 (immunohistochemistry), ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: N/A (claim-only IHC profile). Sources (accessed 2026-12-26): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), scripts/identifier_lookups.py (EBI OLS4 / NCBI Taxonomy / UBERON / OBI / ECO), edge_constraints.yaml v2.2.",
   "pending_id": "5434de54"
 }
