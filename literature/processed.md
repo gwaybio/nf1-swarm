@@ -3131,3 +3131,4 @@
 | Wang D, Ge L, Guo Z et al. (2022) — Pharmaceuticals (Basel) | 36015104 | 9 | 2026-12-26 | 30f1a1db, 78a42024, 24b84885, 08e2ee1e, 9301f7e1, 155e2291, 27317f54, 8c699f77, eea44026 |
 | Melloh et al. (2013) — Evid Based Spine Care J | 24436700 | 3 | 2026-12-26 | pending_5b8e4d59, pending_f4808ced, pending_f2ac5e1e |
 | Kim et al. (2011) Korean J Thorac Cardiovasc Surg | 22263195 | 3 | 2026-12-26 | c9985079, 538d345a, 77a46b78 |
+| Chen et al. (2014) J Cardiothorac Surg | 24886418 | 3 | 2026-12-26 | eb23c266, 0ea33ecb, 33e56a81 |
