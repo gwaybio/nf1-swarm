@@ -2324,3 +2324,4 @@
 | Pinti et al. (2021) — BMC Pediatr | 34325699 | 8 | 2026-12-25 | 1fed09c3, 330aaa3a, 63915c5d, b307e8b4, c997ee74, d80730e8, ec21cdc2, ec9adea7 |
 | Wang X, Min S, Liu H et al. (2019) — EMBO Mol Med | 31036704 | 20 | 2026-12-25 | 8bd3bc28, adce71b2, 32e9ccfc, 26d7a430, 0fd30c8d, 387531f7, 506983e6, e499bf01, 2319b6f8, e2fcb938, 6952455d, 2a4e281a, edaa77c6, cad8bec8, 0a303145, 76bffda0, e3bb75a2, 846a13de, 5e0aa5b5, bd34bf92 |
 | Abedi et al. (2025) | 39981478 | 4 | 2026-12-25 | 3ec9304b, 399d99e9, 7a6b6608, 4e99a0e9 |
+| Gross AM, O'Sullivan Coyne G, Dombi E et al. (2025) Nat Med | 39762421 | 15 | 2026-12-25 | 20fb70bb, c733e40f, 5875036d, 5709f7be, efcefa58, 1801f5d5, 03a400bc, 279c2e80, e6543952, c5d7d54c, 4a7b1ab4, 8242773f, 49f5a0ae, 190f2ae0, c735116a |
