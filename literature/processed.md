@@ -2992,3 +2992,4 @@
 | Li S et al. (2022) — BMC Musculoskelet Disord | 35337307 | 8 | 2026-12-26 | pending_8a45ab28, pending_785adca8, pending_854d35a3, pending_6a4e6517, pending_3cf1726b, pending_ffc3ac76, pending_e601f6b1, pending_135dcee3 |
 | Weinberg et al. (2018) Haematologica | 29326119 | 3 | 2026-12-26 | ea4f4c73, 35cbbfd5, 9ce552c2 |
 | Wang et al. (2024) Endoscopy | 38917974 | 2 | 2026-12-26 | c45c1a97, 86e527df |
+| Gao et al. (2022) — J Pediatr Orthop | 34999632 | 7 | 2026-12-26 | pending_c8c28dfa, pending_1dd5425e, pending_e53c1e37, pending_84437c78, pending_935c6c26, pending_442af8ab, pending_61fdcf0f |
