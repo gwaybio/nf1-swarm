@@ -8,7 +8,26 @@
   "source_date": "2018-02-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9150",
+      "name": "Simvastatin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005258",
+      "name": "autism spectrum disorder",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +38,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "b5881d57",
   "claim_text": "In children aged 4.5-10.5 years with NF1 and ASD (SANTA RCT; pre-post n=13 simvastatin, n=12 placebo), 12 weeks of simvastatin vs. placebo showed no change in deep grey nuclei MEGA-PRESS MRS GABA+ but a post-treatment reduction in Glx (ANCOVA p<0.05, Mann-Whitney p<0.01), uncorrected for multiple regions and uncorrected for lower baseline Glx in the simvastatin group (t(18)=-3.08, p=0.006).",
   "claim_type": "drug_response",
@@ -32,5 +57,5 @@
   "tissue": "deep grey nuclei",
   "assay": "MEGA-PRESS magnetic resonance spectroscopy",
   "source_quote": "Pre-post analysis was possible on 13 simvastatin and 12 placebo; it showed no change in GABA+ value but a significant post-treatment reduction in Glx compared to placebo (ANCOVA p < 0.05, Mann-Whitney p < 0.01; Fig. 3b), although uncorrected for a significantly lower Glx in the treatment group at baseline (t(18) = − 3.08, p = .006).",
-  "notes": "SANTA trial (EudraCT 2012-005742-38); Methods - GABA spectroscopy: 'No correction was made for testing across multiple regions.' Note baseline imbalance (significantly lower Glx in the simvastatin group at baseline, t(18)=-3.08, p=0.006)."
+  "notes": "SANTA trial (EudraCT 2012-005742-38); Methods - GABA spectroscopy: 'No correction was made for testing across multiple regions.' Note baseline imbalance (significantly lower Glx in the simvastatin group at baseline, t(18)=-3.08, p=0.006). Grounding (Otto, 2026-12-25): SRI Name Resolver/Node Normalizer & EBI OLS4 (CHEBI:9150, MONDO:0018975, MONDO:0005258, NCBITaxon:9606, ECO:0000180); tissue_id and assay_id left null (composite 'deep grey nuclei' ROI and MEGA-PRESS MRS lack single exact UBERON/OBI terms; text preserved). Claim-only (semantic_triple: null, DESIGN.md A7): measured MRS neuroimaging metabolite outcome. RTX-KG2 check: 0 existing edges for CHEBI:9150/CHEMBL.COMPOUND:CHEMBL1064 to MONDO:0018975 or MONDO:0005258."
 }
