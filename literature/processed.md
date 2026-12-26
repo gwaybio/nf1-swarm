@@ -2584,3 +2584,4 @@
 | Mohebi 2015 (Neurol Int — relapsing remitting multiple sclerosis in an Iranian patient with NF1) | 26487929 | 2 | 2026-12-26 | pending_1535e3fd, pending_989ffffa |
 | Cook et al. (2017) | 28589254 | 5 | 2026-12-26 | 41ccae20, 88ad62c3, ab936b10, a7eccb68, d5f32fa3 |
 | Thompson S, Kaplan SS, Poppiti RJ Jr et al. (2012) Radiol Case Rep — sporadic non-NF1 solitary breast neurofibroma case report (61-year-old asymptomatic woman explicitly without personal or family history of neurofibromatosis; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; out of scope, 0 NF1 claims) | 27330588 | 0 | 2026-12-26 | 0 claims |
+| Geitenbeek et al. (2022) — J Neurooncol | 35025020 | 11 | 2026-12-26 | 2e001378, d0405e43, 4e2fbfc0, 32758de7, ba1e9aff, 1b6e0a7e, 64ac74b3, c955c2ab, ebc2352f, 8678d214, ed17e75a |
