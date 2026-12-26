@@ -3189,3 +3189,4 @@
 | Kim SJ, Seo JH, Lee SW et al. (2003) — Korean J Intern Med | 14619393 | 3 | 2026-12-26 | 9fa61d0f, b06d16d3, bb49496f |
 | Woodfield et al. (2016) BMC Cancer | 26925841 | 6 | 2026-12-26 | 3e96f896, 6dbacbe9, 1bf51972, b60ce135, 2a244183, 32eab3ce |
 | Wang S et al. (2016) Sci Rep | 27827403 | 10 | 2026-12-26 | pending_475f61d9, pending_aa808171, pending_b557b831, pending_6234bbef, pending_31058a3c, pending_8b26e354, pending_5dba03fb, pending_f7c62585, pending_1f98a259, pending_f3f69eef |
+| Yu H, Li Z, Tan Q et al. (2023) — BMJ Paediatr Open | 36863762 | 3 | 2026-12-26 | pending_6ebe2896, pending_60cd0ef0, pending_56194680 |
