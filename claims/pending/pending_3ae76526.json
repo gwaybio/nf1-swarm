@@ -19,17 +19,45 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Autism Diagnostic Observation Schedule (ADOS-G / ADOS-2) latent profile analysis",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005258",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Table 2 ('Summary statistics of the ADOS profiles') NF1 distribution (n=278): Non-spectrum 69 (24.8%), RRB 87 (31.3%), SA 77 (27.7%), Autism 45 (16.2%), totaling 209/278 (75.2%) in clinical profiles. Clinical DSM-IV/DSM-V ASD classification in the NF1 ADOS sample was 39/278 (14.0%, Table 1)."
+  "notes": "Table 2 ('Summary statistics of the ADOS profiles') NF1 distribution (n=278): Non-spectrum 69 (24.8%), RRB 87 (31.3%), SA 77 (27.7%), Autism 45 (16.2%), totaling 209/278 (75.2%) in clinical profiles. Clinical DSM-IV/DSM-V ASD classification in the NF1 ADOS sample was 39/278 (14.0%, Table 1). | Grounded by Otto (2026-12-25): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000729 (Autistic behavior; SRI NN conflates to MONDO:0005258, retained HP:0000729 for Phenotype range of HAS_PHENOTYPE and added MONDO:0005258 to related_nodes for ASD). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for ADOS latent profile analysis), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 direct edges for MONDO:0018975 -> HP:0000729 and MONDO:0018975 -> MONDO:0005258. Sources: SRI Name Resolver, SRI Node Normalizer, and RTX-KG2c via batch_ground_lookup.py (2026-12-25); edge_constraints.yaml v2.2; claim_contract.yaml v3.0."
 }
