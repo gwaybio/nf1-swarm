@@ -13,9 +13,32 @@
   "source_tier": "primary",
   "source_quote": "We also identified somatic RRAS mutations (p.Gly39dup and p.Gln87Leu) in 2 of 110 cases of non-syndromic juvenile myelomonocytic leukaemia, a childhood myeloproliferative/myelodysplastic disease caused by upregulated RAS signalling, defining an atypical form of this haematological disorder rapidly progressing to acute myeloid leukaemia.",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "RRAS",
+    "subject_id": "NCBIGene:6237",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "juvenile myelomonocytic leukemia",
+    "object_id": "MONDO:0011908",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6237",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011908",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "curation_history": [
@@ -23,10 +46,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "Results (Identification of candidate disease genes and RRAS mutation analysis) reports c.116_118dup (p.Gly39dup) and c.260A>T (p.Gln87Leu) (NM_006270.3/NP_006261.1), absent in non-leukaemic DNA, both co-occurring with somatic NRAS mutations.",
+  "notes": "Results (Identification of candidate disease genes and RRAS mutation analysis) reports c.116_118dup (p.Gly39dup) and c.260A>T (p.Gln87Leu) (NM_006270.3/NP_006261.1), absent in non-leukaemic DNA, both co-occurring with somatic NRAS mutations. [Otto 2026-12-26] Grounded via SRI Name Resolver/Node Normalizer (2026-12-26): RRAS=NCBIGene:6237, juvenile myelomonocytic leukemia=MONDO:0011908, acute myeloid leukemia=MONDO:0018874, organism=NCBITaxon:9606. tissue_id left unset because tissue is a composite ('bone marrow aspirates and circulating leukocytes'). RTX-KG2 check: 0 edges for NCBIGene:6237|MONDO:0011908 and NCBIGene:6237|MONDO:0018874.",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "bone marrow aspirates and circulating leukocytes",
   "assay": "DHPLC and direct bidirectional sequencing of RRAS coding exons and flanking intronic regions"
 }

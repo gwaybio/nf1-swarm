@@ -15,7 +15,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10301",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "curation_history": [
@@ -23,10 +34,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "Materials and Methods (Biochemical and functional characterization of RRAS mutants) specifies the GAP used as 'GAP (neurofibromin, residues 1–333)-stimulated GTPase activity'. Figure 3B legend states kobs values are averages of five to seven independent measurements; Supplementary Fig. S5 is referenced for GAP-stimulated kinetics and is not included in the PMC main text.",
+  "notes": "Materials and Methods (Biochemical and functional characterization of RRAS mutants) specifies the GAP used as 'GAP (neurofibromin, residues 1–333)-stimulated GTPase activity'. Figure 3B legend states kobs values are averages of five to seven independent measurements; Supplementary Fig. S5 is referenced for GAP-stimulated kinetics and is not included in the PMC main text. [Otto 2026-12-26] Grounded via SRI Name Resolver/Node Normalizer and UniProtKB REST API (2026-12-26): RRAS=UniProtKB:P10301, neurofibromin=UniProtKB:P21359, organism=NCBITaxon:9606. RTX-KG2 check: 0 edges for UniProtKB:P21359|UniProtKB:P10301 and NCBIGene:4763|NCBIGene:6237. Left claim-only (semantic_triple: null per DESIGN.md A7) because mutant-specific GTPase/GAP kinetics lack a clean Biolink predicate. Variant NP_006261.1:p.Gly39dup is protein-level and cannot be uniquely normalized to genomic coordinates without cDNA/genomic syntax.",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "construct": "RRASG39dup",
   "assay": "HPLC intrinsic GTP hydrolysis assay and stopped-flow neurofibromin (residues 1–333) GAP-stimulated mantGTP hydrolysis assay",
   "variant": {

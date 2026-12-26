@@ -15,7 +15,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10301",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-1257604",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "curation_history": [
@@ -23,10 +39,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "Results and Figure 4B legend (representative blots of three performed experiments in COS-7 cells cultured in medium with 10% FCS serum or basal medium).",
+  "notes": "Results and Figure 4B legend (representative blots of three performed experiments in COS-7 cells cultured in medium with 10% FCS serum or basal medium). [Otto 2026-12-26] Grounded via SRI Name Resolver/Node Normalizer, UniProtKB REST API, and Cellosaurus API (2026-12-26): RRAS=UniProtKB:P10301, RAF/MAP kinase cascade=REACT:R-HSA-5673001, PIP3 activates AKT signaling=REACT:R-HSA-1257604, COS-7=CVCL_0224. MEK/ERK and AKT represent protein families (isoforms not individually disambiguated by phospho-antibodies), so represented at pathway level. Left claim-only (semantic_triple: null per DESIGN.md A7) for multi-pathway mutant-specific signaling enhancement vs wild-type RRAS. Variant NP_006261.1:p.Gly39dup is protein-level and cannot be uniquely normalized to genomic coordinates without cDNA/genomic syntax.",
   "cell_line": "COS-7",
+  "cell_line_id": "CVCL_0224",
   "construct": "FLAG-tagged RRASG39dup",
   "assay": "Immunoblotting for phospho-MEK1/2 (Ser217/221), phospho-ERK1/2 (Thr202/Tyr204), and phospho-AKT (Thr308) in transiently transfected COS-7 cells",
   "variant": {
