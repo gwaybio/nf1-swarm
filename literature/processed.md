@@ -2476,3 +2476,4 @@
 | Kaster et al. (2025) JAMIA | 40966762 | 6 | 2026-12-25 | f44e1620, ad115cdf, 66144577, 8774e381, 45c7bfd1, bb90ef6b |
 | Friedrich RE, Reul A (2018) — J Clin Exp Dent | 29670726 | 8 | 2026-12-25 | 3f480585, 7fc7bd97, f918b769, dd1c05da, b88f0940, ab3872ea, cf9e9340, be8e2eea |
 | Luna et al. (2021) | 33602260 | 14 | 2026-12-25 | cc6c38fb, 23b6f0fd, b742b2a0, 6bc77ff7, 6dc9139a, 4b368282, 653a66fb, f55c013c, ad68f7fe, 5df92611, dc7c70d5, 921048a3, 89ec18f0, 9f03a030 |
+| Sarin KY, Bradshaw M, O'Mara C et al. (2024) — Sci Adv | 38691597 | 9 | 2026-12-25 | 7624fe21, 2dcfd7de, 3ff27c06, 0c581a7d, aefcb9ae, 57c6d76a, 3bfedc04, b5688960, d5003a35 |
