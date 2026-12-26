@@ -13,14 +13,36 @@
   "source_date": "2024-06-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cross-sectional cohort of 100 adults with NF1 attending an Australian NF1 skin clinic (July 2015–August 2021; Northern Sydney LHD Ethics 2019/ETH08177). Table 1 reports 42/100 (42.0%) with itch symptoms and 58/100 (58.0%) without. Skin-related QoL and severity scores from the first 40 patients were previously published (ref 7, PMID:34230204).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000989",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cross-sectional cohort of 100 adults with NF1 attending an Australian NF1 skin clinic (July 2015–August 2021; Northern Sydney LHD Ethics 2019/ETH08177). Table 1 reports 42/100 (42.0%) with itch symptoms and 58/100 (58.0%) without. Skin-related QoL and severity scores from the first 40 patients were previously published (ref 7, PMID:34230204). Grounding (2026-12-25, Otto): NF1 -> MONDO:0018975 (nf1_core_cache / SRI Node Normalizer), itch/pruritus -> HP:0000989 (SRI Name Resolver + Node Normalizer), cutaneous neurofibroma -> HP:0001067 (Neurofibroma, nf1_core_cache; no cutaneous-specific HPO term distinct from subcutaneous HP:0100698), organism -> NCBITaxon:9606, tissue -> UBERON:0002097 (skin of body). RTX-KG2 check: MONDO:0018975 -> HP:0000989 has 0 direct edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "first 40 of 100 participants previously reported for skin-related QoL and severity in PMID:34230204"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Pruritus",
+    "object_id": "HP:0000989"
+  },
   "source_quote": "We recruited 100 participants (response rate: 95%). Of these, 42% reported itch and 23% had probable clinical anxiety.",
   "bel_notation": null,
   "curation_history": [
@@ -28,11 +50,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "patient self-report survey",
-  "tissue": "skin"
+  "tissue": "skin",
+  "tissue_id": "UBERON:0002097"
 }

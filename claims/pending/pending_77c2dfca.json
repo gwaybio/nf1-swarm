@@ -13,12 +13,34 @@
   "source_date": "2024-06-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "HADS was introduced in May 2018; Table 2 reports n=60 HADS respondents (Anxiety: 32 [53.3%] normal 0–7, 14 [23.3%] borderline 8–10, 14 [23.4%] abnormal >11; Depression: 48 [80.0%] normal, 9 [14.9%] borderline, 3 [5.1%] abnormal). Control comparison details in Table S2 (Data S1) are not included in PMC full text.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000739",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "HADS was introduced in May 2018; Table 2 reports n=60 HADS respondents (Anxiety: 32 [53.3%] normal 0–7, 14 [23.3%] borderline 8–10, 14 [23.4%] abnormal >11; Depression: 48 [80.0%] normal, 9 [14.9%] borderline, 3 [5.1%] abnormal). Control comparison details in Table S2 (Data S1) are not included in PMC full text. Grounding (2026-12-25, Otto): NF1 -> MONDO:0018975 (nf1_core_cache / SRI Node Normalizer), anxiety -> HP:0000739 (HPO Phenotype for HAS_PHENOTYPE range; SRI Node Normalizer canonicalizes HP:0000739 to MONDO:0011918), cutaneous neurofibroma -> HP:0001067 (Neurofibroma, nf1_core_cache), organism -> NCBITaxon:9606. RTX-KG2 check: MONDO:0018975 -> HP:0000739 has 0 direct edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Anxiety",
+    "object_id": "HP:0000739"
+  },
   "source_quote": "Our cohort had higher levels of anxiety and HADS Total scores compared to a control population (Table S2), with 23% exhibiting likely clinical anxiety.",
   "bel_notation": null,
   "curation_history": [
@@ -26,10 +48,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Hospital Anxiety and Depression Scale (HADS)"
 }
