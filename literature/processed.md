@@ -2390,3 +2390,4 @@
 | Abdulrazeq HF, Goldstein IM, Elsamna ST et al. (2019) | 31406942 | 5 | 2026-12-25 | da78122e, a97a7690, 391233a8, 7b5facb2, 22ce984c |
 | Pedaprolu AS et al. (2024) | 39149528 | 4 | 2026-12-25 | 39526b2e, 3661bc13, 79e55374, 37f97aa3 |
 | Ibrahimi et al. (2025) | 40106943 | 4 | 2026-12-25 | a19184a9, 82ea535d, 6c499442, e512e3b4 |
+| Mandal AS et al. (2026) — Neurology | 41468561 | 7 | 2026-12-25 | 443c5734, 0d67ef5a, be1ce3fa, 9b0e4a0c, cde6063b, b2ecbba4, 196a2aba |
