@@ -2935,3 +2935,4 @@
 | Zhou Z, Li Q, Huo R et al. (2025) — Int J Oncol | 39749698 | 23 | 2026-12-26 | 0ec7caf8, 44117733, b0359439, 0f8b0a2f, a955d196, 1bbc9c7a, 3a9aa18b, 22894390, 6db3b378, 90310fca, e15b090f, 1c2c01f5, d0267f69, 7cbb04f7, 30211c92, 874487ce, f4ea8d70, a09f23e9, 86cb4051, 68348878, 74f90b4c, 7b95c460, b940b546 |
 | Gourti M et al. (2025) | 39912006 | 2 | 2026-12-26 | bed70f9d, 74eb41f4 |
 | Joergenson & Weibel (1951) Calif Med | 14886743 | 1 | 2026-12-26 | f3f39ac2 |
+| Pandey M, Xiu J, Mittal S et al. (2022) Neurooncol Adv | 35821680 | 4 | 2026-12-26 | pending_3e834b2b, pending_abd399f2, pending_edfeb189, pending_f26036d8 |
