@@ -2616,3 +2616,4 @@
 | Coelho SG, Loureiro MJ (2020) — BMJ Case Rep | 32665279 | 1 | 2026-12-26 | pending_10a71553 |
 | Foster PN, Stewart M, Lowe JS et al. (1987) — Gut | 3123332 | 2 | 2026-12-26 | pending_85654894, pending_3a75c63e |
 | Schittenhelm et al. (2010) Cancer Biomark | 21178265 | 5 | 2026-12-26 | 8ce10188, 3a32d616, 2c2bd71c, 7fb18ad4, 4c0fe211 |
+| Hirayama et al. (2013) Mol Cell Proteomics | 23358504 | 11 | 2026-12-26 | 6acbc552, d708a282, 8712ad1d, 62c49dec, ee56f944, c955bfb5, 2d326468, 3153acc1, a66b4349, 41fa241a, c5e0ba66 |
