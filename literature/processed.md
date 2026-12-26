@@ -2322,3 +2322,4 @@
 | Rhodes et al. (2015) PLoS One | 25786243 | 12 | 2026-12-25 | 9383755e, 0b6511e0, 311808f0, c9746613, 4397becd, 5ba6710e, 212e4694, 760b748f, c6f813db, a7dc80b7, 4ede7fe9, cb7fcf1f |
 | Gjorgjievska et al. (2023) Balkan Med J | 37073110 | 8 | 2026-12-25 | pending_c0b0100c, pending_e73ee72b, pending_796271a4, pending_4c910587, pending_eaee5304, pending_43748aa0, pending_c6cf47f1, pending_28ab0d2f |
 | Pinti et al. (2021) — BMC Pediatr | 34325699 | 8 | 2026-12-25 | 1fed09c3, 330aaa3a, 63915c5d, b307e8b4, c997ee74, d80730e8, ec21cdc2, ec9adea7 |
+| Wang X, Min S, Liu H et al. (2019) — EMBO Mol Med | 31036704 | 20 | 2026-12-25 | 8bd3bc28, adce71b2, 32e9ccfc, 26d7a430, 0fd30c8d, 387531f7, 506983e6, e499bf01, 2319b6f8, e2fcb938, 6952455d, 2a4e281a, edaa77c6, cad8bec8, 0a303145, 76bffda0, e3bb75a2, 846a13de, 5e0aa5b5, bd34bf92 |
