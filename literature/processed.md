@@ -2428,3 +2428,4 @@
 | Lubbers et al. (2026) J Autism Dev Disord | 39395123 | 5 | 2026-12-25 | 01f1cd3c, 3ae76526, 7cefd0eb, 573548b2, b8772a10 |
 | Stivaros et al. (2018) Mol Autism — SANTA RCT of simvastatin for autism in young children with NF1 | 29484149 | 9 | 2026-12-25 | 4bc74b46, f9662e0b, 7c232c81, b5881d57, ca376321, d634ff46, 6051f617, 3513269d, bdc6aa98 |
 | Yoo et al. (2023) BMC Neurol — UK NF1 PN HRQoL and caregiver productivity | 37996843 | 10 | 2026-12-25 | d2da26b8, b826cca0, 5d9afa64, ea2931b5, 30d0265b, 1f68d1be, bdb7ea46, 5bfe8ab2, 2b365432, 130c66c7 |
+| Allen R, Epelman M, Cruz-Diaz O et al. (2021) | 34307048 | 4 | 2026-12-25 | 9d031170, e50a46e6, caa3099d, a370df3a |
