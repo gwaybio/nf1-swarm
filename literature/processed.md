@@ -2381,3 +2381,4 @@
 | Evans DG, Ingham SL (2013) Appl Clin Genet | 23935382 | 14 | 2026-12-25 | 0301e8f2, 0d50122d, 1ac0b745, 25736411, 4d97d04a, 657e1e93, 67ed33bb, 6b235404, 82551c52, b57d9171, d5afc051, e8843dc6, fd52e05d, ffa6975a |
 | Friedrich & Tuzcu (2021) | 33622881 | 6 | 2026-12-25 | pending_773989ad, pending_624e06ee, pending_95ad4ccb, pending_a9e4272b, pending_f1bcb975, pending_9af1edcc |
 | Esposito et al. (2017) Nutrients | 28754004 | 7 | 2026-12-25 | 143ba8dc, 697b8b8a, ee7db381, 967b6b5c, 9f04ec3d, c15299a5, c1b26bc9 |
+| Fay et al. (2025) Sci Rep | 39890807 | 22 | 2026-12-25 | 1de55c08, e0db9ccc, c51807f6, a00f5188, 2f6f4e48, e0c7b799, 642ef0be, 63d8925d, cc1eb8c0, bc248ae0, f1bb9c45, 81593ef5, dd2576a7, 55c2aa59, 330aa09b, 32949cf0, 37f24c79, 98a6ba68, ad5ceee3, 7808139a, 54634892, c4edfd26 |
