@@ -7,7 +7,23 @@
   "source_year": 2024,
   "source_date": "2024-07-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31326244T>C",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +35,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,8 +64,14 @@
   "assay": "whole-exome sequencing (WES) and Sanger sequencing",
   "variant": {
     "text": "c.5197T>C (p.S1733P)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31326244T>C",
+    "mane_c_hgvs": "NM_001042492.3:c.5260T>C",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ser1754Pro)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
   "source_quote": "The novel variant was absent in GnomAD and 1000G, as well as the 500 normal controls. Based on the ACMG standards, missense variant c.5197T>C (p.S1733P) was classified as a variant of uncertain significance, while the nonsense variant c.783_797delinsC was classified as pathogenic.",
-  "notes": "Family 6 proband (25-year-old female with CALMs, cutaneous nodules, and biopsy-confirmed NF1; variant cosegregated with affected father); Table 2 reports NM_000267.3, SIFT Tolerated, PolyPhen-2 Probably damaging, ACMG Uncertain significance; p.Ser1733 conserved across species (Figure 2). Discrepancy: Results text reports freckling in patient 11 whereas Table 1 lists '-'."
+  "notes": "Family 6 proband (25-year-old female with CALMs, cutaneous nodules, and biopsy-confirmed NF1; variant cosegregated with affected father); Table 2 reports NM_000267.3, SIFT Tolerated, PolyPhen-2 Probably damaging, ACMG Uncertain significance; p.Ser1733 conserved across species (Figure 2). Discrepancy: Results text reports freckling in patient 11 whereas Table 1 lists '-'. Otto grounding (2026-12-26): SRI Name Resolver + SRI Node Normalizer (accessed 2026-12-26), Biolink 4.4.4, ECO:0000180 verified via scripts/identifier_lookups.py, VariantValidator 4.0.1.dev7+gbdab9c72f (GRCh38 NC_000017.11 / MANE Select NM_001042492.3, NP_001035957.1; normalized from c. portion NM_000267.3:c.5197T>C while preserving Dirk's verbatim text), RTX-KG2 PloverDB (accessed 2026-12-26). Entities: NC_000017.11:g.31326244T>C, NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1); context: NCBITaxon:9606, assay_id=null (composite WES + Sanger). Claim-only (semantic_triple=null per DESIGN.md A7): ACMG VUS classification does not establish condition association. RTX-KG2 check: 0 direct edges returned for NCBIGene:4763 -> MONDO:0018975."
 }
