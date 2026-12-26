@@ -2915,3 +2915,4 @@
 | Rance G et al. (2022) Neurol Sci | 35723774 | 4 | 2026-12-26 | f1e1b258, dfb15fb8, 94132422, acdf5219 |
 | Deryugina et al. (2025) Probl Endokrinol (Mosk) | 41640150 | 4 | 2026-12-26 | 2411ca51, 5fb3a7da, a2f91a44, d0e331ce |
 | Untch et al. (2018) Cancer Res | 29760048 | 6 | 2026-12-26 | pending_0f245fd9, pending_89097584, pending_8676ba94, pending_3c399afa, pending_f6f5db50, pending_cbaaa8f1 |
+| Ni et al. (2024) Transl Cancer Res | 39816564 | 5 | 2026-12-26 | 475f2157, 4b4d302b, 194c3868, 5a8e440e, f2c2b73e |
