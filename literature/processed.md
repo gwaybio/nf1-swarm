@@ -2714,3 +2714,4 @@
 | Mo Y, Wu C, Ning B et al. (2024) | 39433495 | 5 | 2026-12-26 | pending_43c0674b, pending_fe98f905, pending_93f0d6db, pending_86ed6093, pending_9d920b09 |
 | Yuen et al. (2025) | 40732327 | 4 | 2026-12-26 | c418a986, 457ccdca, 3be64349, 9df574fa |
 | Fukuda M et al. (2024) JCO Precis Oncol | 39116355 | 4 | 2026-12-26 | aa65c76f, 49459bac, e9ee0950, 415d9f1a |
+| Santoro et al. (2026) — Orphanet J Rare Dis | 41527138 | 7 | 2026-12-26 | 9e85791d, 40f428ee, 81a0ecce, 61f4b053, 03598c73, 13b47ef1, 620fe271 |
