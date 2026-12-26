@@ -10,7 +10,33 @@
   "source_date": "2017-05-30",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27902",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17549",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,8 +61,10 @@
   "knowledge_level": "observation",
   "source_quote": "Isoborogram analysis to test for a synergistic effect showed that the addition of minocycline to ALA-PDT treatment demonstrated a positive synergism (the right panel of Fig 6B), but only an additive effect was seen for the combination of ALA-PDT and tetracycline (Fig 6B, left panel).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
+  "cell_line_id": "CVCL_1Y70",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "MTT cell viability assay and isobologram analysis",
-  "notes": "Results (Fig 6A-B): S462 cells incubated with 1 mM ALA + 50 ug/mL tetracycline for 24 h; light LD50 was ~6.2 J/cm2 vs ~8-9 J/cm2 for ALA-PDT alone (Fig 6A). Split from minocycline contrast because interpretation differs (additive vs synergistic). Note paper typo 'Isoborogram' preserved verbatim in source_quote."
+  "notes": "Results (Fig 6A-B): S462 cells incubated with 1 mM ALA + 50 ug/mL tetracycline for 24 h; light LD50 was ~6.2 J/cm2 vs ~8-9 J/cm2 for ALA-PDT alone (Fig 6A). Split from minocycline contrast because interpretation differs (additive vs synergistic). Note paper typo 'Isoborogram' preserved verbatim in source_quote. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — additive rather than synergistic interaction between tetracycline and ALA-PDT; no binary predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): CHEBI:27902 (Drug, tetracycline), CHEBI:17549 (Drug, 5-aminolevulinic acid), MONDO:0017827 (Disease), MONDO:0018975 (Disease), CVCL_1Y70 (CellLine). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_1Y70; tissue_id omitted (tumor identity belongs in MONDO). RTX-KG2c check (2026-12-26): CHEBI:27902|MONDO:0017827 (0 edges), CHEBI:17549|MONDO:0017827 (0 edges). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-26; Biolink v4.4.4, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1), Cellosaurus (CVCL_1Y70), NCBI Taxonomy, ECO:0000178 verified."
 }

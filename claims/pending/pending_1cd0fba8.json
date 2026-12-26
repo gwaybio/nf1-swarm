@@ -10,7 +10,33 @@
   "source_date": "2017-05-30",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17549",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +47,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,8 +61,10 @@
   "knowledge_level": "statistical_association",
   "source_quote": "ALA-PDT treatment alone under a light dose of 8 J/cm2 resulted in a cell viability of 54.9 ± 4.5%; however, in combination with doxycycline treatment (10 μg/mL), survival was significantly reduced to 44.0 ± 1.8%. More strikingly, cell viability decreased to 8.5 ± 5.7% of the control when the cells were treated with ALA-PDT and 50 μg/mL of doxycycline (left panel of Fig 1C).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
+  "cell_line_id": "CVCL_1Y70",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "MTT cell viability assay",
-  "notes": "Results (Fig 1C left panel): 1 mM ALA for 24 h + 8 J/cm2 635 nm laser +/- 10 or 50 ug/mL doxycycline for 24 h; MTT assay, mean +/- SD from >=3 independent experiments, p < 0.05."
+  "notes": "Results (Fig 1C left panel): 1 mM ALA for 24 h + 8 J/cm2 635 nm laser +/- 10 or 50 ug/mL doxycycline for 24 h; MTT assay, mean +/- SD from >=3 independent experiments, p < 0.05. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — two-agent combination efficacy comparison of ALA-PDT + doxycycline vs ALA-PDT alone; no binary predicate in edge_constraints.yaml v2.2 models drug-combination potentiation). Entities (HAS_OBJECT): CHEBI:17549 (Drug), CHEBI:50845 (Drug), MONDO:0017827 (Disease), MONDO:0018975 (Disease), CVCL_1Y70 (CellLine). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_1Y70; tissue_id omitted (tumor identity belongs in MONDO). RTX-KG2c check (2026-12-26): CHEBI:17549|MONDO:0017827 (0 edges), CHEBI:50845|MONDO:0017827 (0 edges). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-26; Biolink v4.4.4, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1), Cellosaurus (CVCL_1Y70), NCBI Taxonomy, ECO:0000178 verified."
 }

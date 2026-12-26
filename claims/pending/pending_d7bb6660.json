@@ -10,7 +10,43 @@
   "source_date": "2017-05-30",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16865",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17549",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0015812",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,8 +71,10 @@
   "knowledge_level": "observation",
   "source_quote": "As shown in Fig 7, compared to ALA alone, cellular uptake of ALA was significantly suppressed in S462 cells pretreated with GABA. However, when comparing cells treated with GABA (ALA + GABA, Fig 7) and those treated with both GABA and doxycycline (ALA + Doxy + GABA, Fig 7), the increased ALA uptake induced by doxycycline could still be found in cells pre-treated with GABA.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
+  "cell_line_id": "CVCL_1Y70",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "HPLC intracellular ALA uptake assay",
-  "notes": "Results (Fig 7): 1 mM ALA, 50 ug/mL doxycycline, and 10 mM GABA (Fig 7 legend). Following sentence states 'These findings suggest that the mechanism for doxycycline-induced increasing ALA uptake might not only depend on the function of the BETA transporter.'"
+  "notes": "Results (Fig 7): 1 mM ALA, 50 ug/mL doxycycline, and 10 mM GABA (Fig 7 legend). Following sentence states 'These findings suggest that the mechanism for doxycycline-induced increasing ALA uptake might not only depend on the function of the BETA transporter.' | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — three-agent uptake assay showing doxycycline still increases ALA uptake under GABA pretreatment; no predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): CHEBI:50845 (Drug, doxycycline), CHEBI:16865 (Drug, GABA), CHEBI:17549 (Drug, 5-aminolevulinic acid), GO:0015812 (Pathway, gamma-aminobutyric acid transport), MONDO:0017827 (Disease), MONDO:0018975 (Disease), CVCL_1Y70 (CellLine). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_1Y70; tissue_id omitted (tumor identity belongs in MONDO). RTX-KG2c check (2026-12-26): CHEBI:50845|MONDO:0017827 (0 edges), CHEBI:17549|MONDO:0017827 (0 edges). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-26; Biolink v4.4.4, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1), Cellosaurus (CVCL_1Y70), NCBI Taxonomy, ECO:0000178 verified."
 }

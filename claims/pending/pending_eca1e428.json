@@ -10,7 +10,38 @@
   "source_date": "2017-05-30",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:724125",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:4971",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,8 +66,10 @@
   "knowledge_level": "statistical_association",
   "source_quote": "As shown in Fig 4A, the uptake of me-ALA significantly increased after incubation with doxycycline for one or two hours. Similarly, PpIX levels also increased in those samples post-treatment for either three or six hours (Fig 4B).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "S462",
+  "cell_line_id": "CVCL_1Y70",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "HPLC uptake assay and flow cytometry PpIX fluorometry",
-  "notes": "Results (Fig 4A-B): p < 0.05 in Fig 4 legend."
+  "notes": "Results (Fig 4A-B): p < 0.05 in Fig 4 legend. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — drug-modulated cellular uptake of methyl aminolevulinate and intracellular PpIX accumulation; no predicate in edge_constraints.yaml v2.2 models drug-enhanced uptake). Entities (HAS_OBJECT): CHEBI:50845 (Drug, doxycycline), CHEBI:724125 (Drug, methyl aminolevulinate), PUBCHEM.COMPOUND:4971 (Drug, protoporphyrin IX), MONDO:0017827 (Disease), MONDO:0018975 (Disease), CVCL_1Y70 (CellLine). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_1Y70; tissue_id omitted (tumor identity belongs in MONDO). RTX-KG2c check (2026-12-26): CHEBI:50845|MONDO:0017827 (0 edges). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-26; Biolink v4.4.4, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1), Cellosaurus (CVCL_1Y70), NCBI Taxonomy, ECO:0000178 verified."
 }
