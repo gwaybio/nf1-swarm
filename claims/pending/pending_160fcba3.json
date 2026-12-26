@@ -14,7 +14,28 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "A 62-year-old man had been previously diagnosed with neurofibromatosis type 1. He was a never-smoker. He was referred to our hospital due to exertional dyspnea. A chest X-ray and computed tomography revealed diffuse cystic lung lesions (Pictures 1, 2). A pulmonary function test showed obstructive impairment with a forced expiratory volume in one second of 31% of the predicted value. The serum alpha-1-antitrypsin level was normal at 122 mg/dL (normal value: 94-150 mg/dL). These findings were consistent with a diagnosis of chronic obstructive pulmonary disease; however, the patient was a never-smoker and had no history of passive smoking.",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004849",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005002",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0032445",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,23 +46,28 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lung",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002048",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "chest X-ray, computed tomography, pulmonary function test, and serum alpha-1-antitrypsin measurement",
   "assay_id": null,
   "variant": null,
-  "notes": "Single-patient clinical case report ('Pictures in Clinical Medicine', Intern Med 52: 1431-1432, 2013). Title: 'Neurofibromatosis Type 1-associated Pulmonary Emphysema in a Never-smoker'. The author notes in paragraph 2 that 'the present case suggests that neurofibromatosis per se may cause emphysematous lesions.'"
+  "notes": "Single-patient clinical case report ('Pictures in Clinical Medicine', Intern Med 52: 1431-1432, 2013). Title: 'Neurofibromatosis Type 1-associated Pulmonary Emphysema in a Never-smoker'. The author notes in paragraph 2 that 'the present case suggests that neurofibromatosis per se may cause emphysematous lesions.' [Otto 2026-12-25] Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (edge_constraints.yaml v2.2): MONDO:0018975 (neurofibromatosis type 1), MONDO:0004849 (pulmonary emphysema; HP:0002097 normalizes to MONDO:0004849), MONDO:0005002 (chronic obstructive pulmonary disease), HP:0032445 (Pulmonary cyst); context: NCBITaxon:9606 (Homo sapiens), UBERON:0002048 (lung); assay_id left null (multi-modality workup). Left semantic_triple=null (claim-only) because the primary NF1-to-emphysema/COPD association is Disease-to-Disease (no Biolink Disease->Disease predicate in edge_constraints.yaml v2.2) and the single-case observation spans multiple pulmonary findings. RTX-KG2 edge check (2026-12-25): 0 matches for MONDO:0018975|MONDO:0004849, MONDO:0018975|MONDO:0005002, and MONDO:0018975|HP:0002097. ECO:0000180 verified via identifier_lookups.py."
 }
