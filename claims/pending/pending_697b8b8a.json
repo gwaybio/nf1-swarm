@@ -8,7 +8,28 @@
   "source_date": "2017-07-21",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:3962",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "source_quote": "After six months, patients adopting a traditional MedDiet enriched with 1200 mg curcumin per day (MedDietCurcumin) presented a significant reduction in the number and volume of cutaneous neurofibromas; these results were confirmed in subsequent evaluations. Notably, in one patient, a large cranial plexiform neurofibroma exhibited a reduction in volume (28%) confirmed by Magnetic Resonance Imaging.",
   "tissue": "left fronto-parietal-temporal and orbital region",
   "assay": "1.5 T head MRI (Philips Gyroscan) volumetric analysis using OsiriX with intergap correction",
-  "notes": "Single-patient observation (Patient 11, 50-year-old man, Section 3.1 Follow-Up) within the MedDietCurcumin arm (n=3) of an 11-patient NF1 case series. The lesion was a residual histologically confirmed plexiform neurofibroma in the left orbito-temporal/fronto-parietal-temporal region that had been growing over the prior two years after partial resection at age 44. Section 3.1 reports \"around 28%\" volume reduction; Section 4 Discussion reports \"28.2%\". Table 1 was not included in the prefetched PMC text."
+  "notes": "Single-patient observation (Patient 11, 50-year-old man, Section 3.1 Follow-Up) within the MedDietCurcumin arm (n=3) of an 11-patient NF1 case series. The lesion was a residual histologically confirmed plexiform neurofibroma in the left orbito-temporal/fronto-parietal-temporal region that had been growing over the prior two years after partial resection at age 44. Section 3.1 reports \"around 28%\" volume reduction; Section 4 Discussion reports \"28.2%\". Table 1 was not included in the prefetched PMC text. | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null — combined traditional Mediterranean diet + 1200 mg/day oral curcumin co-intervention with single-patient volumetric MRI clinical outcome; no Biolink predicate fits a synergistic diet-plus-supplement regimen, DESIGN.md A7). Entities: CHEBI:3962 (Curcumin), MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (compound cranio-orbital anatomical site), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB checked 2026-12-25: 0 edges for CHEBI:3962 -> MONDO:0018975, MONDO:0003304, or HP:0009732. Sources: SRI Name Resolver & Node Normalizer (batch_ground_lookup.py, 2026-12-25), EBI OLS4 / NCBI Taxonomy (identifier_lookups.py, 2026-12-25)."
 }
