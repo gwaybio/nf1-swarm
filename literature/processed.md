@@ -3225,3 +3225,4 @@
 | Galbraith et al. (2011) | 21410948 | 3 | 2026-12-26 | pending_e58f8aaa, pending_9b904bd7, pending_c653defe |
 | Waheed et al. (2016) — BMJ Case Rep | 27932436 | 3 | 2026-12-26 | 082b71f8, 1fa40564, 12471927 |
 | Mataliotakis GI, Bounakis N, Garrido-Stratenwerth E et al. (2016) Case Rep Orthop | 27446620 | 6 | 2026-12-26 | pending_610e6821, pending_4232a9bf, pending_46c8b892, pending_bbf5de07, pending_d1fdc307, pending_8711a8dd |
+| Bhat KPL et al. (2013) Cancer Cell | 23993863 | 7 | 2026-12-26 | dc7d9c27, 19dd2ec9, cacf121d, 1bd8b601, b06b36a5, ecaf5d25, 1a7a0ada |
