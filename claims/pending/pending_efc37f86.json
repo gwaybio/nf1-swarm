@@ -8,11 +8,28 @@
   "source_date": "2025-09-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000544",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mucosal melanoma",
+    "object_id": "MONDO:0000544"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,10 +37,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +64,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Considering the cancer type, cBioPortal reported 23 ARMMs out of 67,030 tumors. Of these 23 ARMM cases annotated in cBioPortal, 5 carried a pathogenic NF1 variant and 2 had mutations affecting splice-sites, involving other nucleotide residues (Suppl. Tab. II).",
-  "notes": "Query scope (Materials and methods, cBioPortal query; Results, para 3): \"218 manually curated studies with no overlapping samples, including TCGA and non-TCGA studies\" (70,655 samples, 67,030 patients; last accessed 2023-12-12).",
+  "notes": "Query scope (Materials and methods, cBioPortal query; Results, para 3): \"218 manually curated studies with no overlapping samples, including TCGA and non-TCGA studies\" (70,655 samples, 67,030 patients; last accessed 2023-12-12). Grounded 2026-12-26 via SRI Name Resolver/Node Normalizer (NCBIGene:4763 NF1; MONDO:0000544 mucosal melanoma as closest MONDO parent for anorectal mucosal melanoma [UMLS:C6049762]; NCBITaxon:9606 human; tissue_id left null as tumor identity belongs in MONDO). RTX-KG2 check: 0 edges for NCBIGene:4763|MONDO:0000544 and NCBIGene:4763|UMLS:C6049762.",
   "pending_id": "efc37f86"
 }
