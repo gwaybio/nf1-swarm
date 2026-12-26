@@ -3246,3 +3246,4 @@
 | Staedtke V, Gray-Bethke T, Riggins GJ, Bai R-Y (2020) | 32650362 | 10 | 2026-12-26 | 97249d4e, 5300ca5a, 41ff8e12, 54f8917b, 18ca1d0c, daffeadb, 01090663, de040129, 64b46493, 6a236783 |
 | Graham CD et al. (2017) Oncotarget | 28055968 | 12 | 2026-12-26 | 82d45637, 9821f068, 0d2d246e, b22274b6, 1f1d4bbd, a9bbde47, 792dd174, 110d6b34, d7a55546, d50db8e7, ce7b8eed, 54702d87 |
 | Kumar et al. (2021) Endocr Connect | 34662294 | 7 | 2026-12-26 | 5df5c411, e7a92873, 6ae9d077, ea39dfda, 029dbbf0, e75d154a, 97683f25 |
+| Ghosh A et al. (2010) Kathmandu Univ Med J (KUMJ) | 21209517 | 5 | 2026-12-26 | 2139eb29, 90fc6b14, 30be5d1f, 7fb9ff10, 23ef61b2 |
