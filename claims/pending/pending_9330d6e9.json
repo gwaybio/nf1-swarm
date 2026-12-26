@@ -16,32 +16,58 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5290",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3659",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "SYGNAL multi-omics network edge orienting (NEO) causal analysis of TCGA GBM",
   "assay_id": null,
   "variant": null,
-  "notes": "Results (\"NF1 and PIK3CA modulate IRF1 which regulates antigen processing and presentation and is associated with tumor lymphocyte infiltration\", Figures 2C, 2F, 5A, 5B). Cohort: TCGA GBM multi-omics dataset (422 patients and 9 normal post-mortem controls; co-expression biclusters validated in at least one independent GBM cohort: GSE7696, GSE16011, or E-MTAB-3073). Somatic driver mutations in NF1 and PIK3CA were tested as a combined group (\"either NF1 or PIK3CA\").",
+  "notes": "Results (\"NF1 and PIK3CA modulate IRF1 which regulates antigen processing and presentation and is associated with tumor lymphocyte infiltration\", Figures 2C, 2F, 5A, 5B). Cohort: TCGA GBM multi-omics dataset (422 patients and 9 normal post-mortem controls; co-expression biclusters validated in at least one independent GBM cohort: GSE7696, GSE16011, or E-MTAB-3073). Somatic driver mutations in NF1 and PIK3CA were tested as a combined group (\"either NF1 or PIK3CA\"). Grounding (Otto, 2026-12-26; SRI Name Resolver + Node Normalizer live API, nf1_core_cache): NF1=NCBIGene:4763 (Gene), PIK3CA=NCBIGene:5290 (Gene), IRF1=NCBIGene:3659 (Gene), glioblastoma=MONDO:0018177 (Disease), organism=NCBITaxon:9606, tissue=UBERON:0000955. Bicluster PITA_282 is a study-specific co-expression module with no canonical ontology CURIE. semantic_triple left null (claim-only per DESIGN.md A7): multi-step causal network link from a combined somatic mutation group (NF1 or PIK3CA) to IRF1 up-regulation and downstream bicluster expression has no fitting Biolink predicate in edge_constraints.yaml. RTX-KG2 check (2026-12-26): 0 existing edges for NCBIGene:4763|MONDO:0018177, NCBIGene:5290|MONDO:0018177, NCBIGene:3659|MONDO:0018177, NCBIGene:4763|NCBIGene:3659, and NCBIGene:5290|NCBIGene:3659.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
