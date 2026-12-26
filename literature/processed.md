@@ -2760,3 +2760,4 @@
 | Al Ghriwati et al. (2025) | 40304934 | 7 | 2026-12-26 | 20bc2356, 2c01b65a, 24a6a9a7, ea09c907, 1f3aafcf, 8f74b372, 6f208909 |
 | Zhang T, Jia C, Dong Z et al. (2021) | 33764694 | 4 | 2026-12-26 | 219b5ab5, 7b5cb7e4, e118791c, 78530ee2 |
 | Farrer et al. (2013) J Biol Chem | 23457304 | 12 | 2026-12-26 | d2d9736f, fd6c77fc, b49b9203, ff6831a6, e8edd5ff, c058708a, 56926fee, 9dc14d6e, 4582fbfd, d6635420, 24cf20f6, bbcfed63 |
+| van Gelder et al. (2024) | 38774799 | 2 | 2026-12-26 | 36ed72ff, 2f05d04d |
