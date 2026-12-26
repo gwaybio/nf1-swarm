@@ -2699,3 +2699,4 @@
 | Almahmood et al. (2024) | 38380111 | 3 | 2026-12-26 | 041ccbd7, 5bca30cc, a47cb324 |
 | Fangusaro J et al. (2025) Neuro Oncol | 40241281 | 2 | 2026-12-26 | b947e62f, 67de984f |
 | John L, Singh G, Dombi E et al. (2024) Clin Trials | 37877369 | 8 | 2026-12-26 | 01313497, f649102b, 1be7dbc8, f5b57395, 48767779, 4e5d5a52, cd5d61d6, 43b5e648 |
+| Pulh P, Coulpier F, Onfroy A et al. (2025) Acta Neuropathol Commun | 40684195 | 15 | 2026-12-26 | 38e4d5ba, 83ad12a3, 0b785029, ea440e07, 990fa453, a1a629df, 800f10db, 448d536f, a3cb1594, f7ecdc76, 9ecebfbc, 1f5d5dcf, c5d705f1, 77079d51, f65bab0e |
