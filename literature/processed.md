@@ -2966,3 +2966,4 @@
 | Iwamuro M et al. (2026) Clin J Gastroenterol | 42176217 | 6 | 2026-12-26 | 4f370cee, 15af21c4, 0bb309cb, 768bdb99, 3a0bc230, 2e2fd07e |
 | Cheng F, Wan X, Wang B et al. (2022) — Int J Oncol | 36169178 | 1 | 2026-12-26 | pending_00e10ec5 |
 | Kolokoltsova et al. (2008) Virology | 18485440 | 5 | 2026-12-26 | d1567c48, 326768dc, bebad037, d77265e7, 801334ad |
+| Cohen-Rabbie et al. (2022) Clin Transl Sci | 35170228 | 6 | 2026-12-26 | dc385774, 93b4d1e9, 83cb9859, 059b4731, ebcdf3b1, 7d74712f |
