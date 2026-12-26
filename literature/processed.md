@@ -3066,3 +3066,4 @@
 | Collins NC et al. (2018) | 29868161 | 2 | 2026-12-26 | 476c2544, ef0dbf76 |
 | Sendrasoa et al. (2022) Med Trop Sante Int — Clinical aspects of NF1 in Madagascar | 35919256 | 10 | 2026-12-26 | ba416cb2, a5f80675, 2673adbb, da3e861b, a2339534, 34d3f7c4, 5facda8b, 2a979732, a9dc7bec, ab23af5c |
 | Allouche et al. (2015) Proc Natl Acad Sci U S A | 26150484 | 13 | 2026-12-26 | 216a9617, ead0020d, d7a9f6fd, 5b732273, a2e7ee92, fc8d8cdd, 95635a5c, 4ee84e3a, e59574a2, 8436bc21, 0711f2d8, 8df36856, 776dc664 |
+| Bell DW, Sikdar N, Lee KY et al. (2011) — PLoS Genet | 21901109 | 11 | 2026-12-26 | pending_bdc66f9b, pending_b5ced6a0, pending_22645100, pending_c67486ef, pending_8d72a14d, pending_a142c655, pending_817a1c47, pending_50d44924, pending_d67ac8f0, pending_1741eb89, pending_8d9d5885 |
