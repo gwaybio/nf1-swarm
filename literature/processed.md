@@ -2253,3 +2253,4 @@
 | Hirata et al. (2016) J Biol Chem | 26635368 | 14 | 2026-12-25 | ba6ba9a6, 09927766, 0a20f96e, bc51e42e, e7af4519, 1d1d6087, 8de34992, a48d2059, e4228114, 1bb13bc5, ac65f1f8, d6b603e6, 8fcceb72, 5f9173da |
 | Patmore DM et al. (2012) Cancer Res | 22918885 | 22 | 2026-12-25 | 931ea76e, 08e9affc, dac095b4, 5d81aff3, 73378a18, fa8e73b4, 190afdcf, 5d905fba, ab4d7d1c, 2b063ade, 053f86ed, 9c1bbf4c, 3bb22133, 5475904e, ead41225, edf35fc2, 03ef005e, b7afd0da, d0961385, efe34118, c96ddb0b, 6e21ae6d |
 | Flint AC, Mitchell DK, Angus SP et al. (2023) — Clin Cancer Res | 37406085 | 15 | 2026-12-25 | 060eb7d5, d1eaee56, afadbe6f, 88392e31, 09894b2e, 7dec5dae, 7418ef68, 71544e81, 45ca83ad, dcd39b48, ba87f0d2, 7f550430, 1d791298, f8dbf0f2, ea8d9b67 |
+| Chen Z, Mo J, Brosseau JP et al. (2019) | 30348677 | 14 | 2026-12-25 | 14cd1ef7, 4822cf1a, 4a71213a, 236360b4, cab28fe7, 960c1356, 6afa14ef, 5d82dd83, 7d4f4203, a38f75ee, c47811e7, 7082da0d, 0fb8b98c, abcde24c |
