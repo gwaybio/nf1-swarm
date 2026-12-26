@@ -2698,3 +2698,4 @@
 | Pride NA, Barton B, Hutchins P et al. (2018) — BMJ Open — MPH crossover RCT study protocol (ACTRN12611000765921; 0 primary, 11 secondary) | 30166301 | 11 | 2026-12-26 | a9cec0e2, e0bec53f, a37dca02, e7e91c5e, 82bbe983, fd3c865e, 40ab39bc, 0f0cbc57, a9f30824, 05a0ef13, f332a02b |
 | Almahmood et al. (2024) | 38380111 | 3 | 2026-12-26 | 041ccbd7, 5bca30cc, a47cb324 |
 | Fangusaro J et al. (2025) Neuro Oncol | 40241281 | 2 | 2026-12-26 | b947e62f, 67de984f |
+| John L, Singh G, Dombi E et al. (2024) Clin Trials | 37877369 | 8 | 2026-12-26 | 01313497, f649102b, 1be7dbc8, f5b57395, 48767779, 4e5d5a52, cd5d61d6, 43b5e648 |
