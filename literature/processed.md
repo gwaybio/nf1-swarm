@@ -2740,3 +2740,4 @@
 | Georgescu MM, Li Y, Islam MZ et al. (2019) — Oncotarget | 31258848 | 5 | 2026-12-26 | 47422bdd, 57dc65d6, 1485ee13, 9fa71746, 7c6a6b66 |
 | Neftel C, Laffy J, Filbin MG et al. (2019) — Cell | 31327527 | 1 | 2026-12-26 | 41dbe5f2 |
 | Liu L, Mao C (2025) | 41029115 | 2 | 2026-12-26 | pending_ad7dc3f3, pending_dfb29b49 |
+| Mitchell et al. (2025) | 40063513 | 19 | 2026-12-26 | cd771456, db091d8c, f9bd2c57, 760082f3, 1d5f5fce, 7faedb0d, 8315e96b, efcddf9d, 91e4c454, cfdfce1b, e4bb25d6, e6d3f166, 93033dab, 586a01d5, 9d4784f7, 098d5eea, 4f5a6720, ecdfa8e7, 4aaff40c |
