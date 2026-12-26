@@ -14,8 +14,34 @@
   "source_tier": "primary",
   "source_quote": "We quantified this assay (Figure 7F) that showed a significant decrease of living cells in both cotreatments compared with selumetinib alone, supporting the GPR68 specificity in this physiological change. In addition, we analyzed sphere viability using the Cell Titer Glo 3D viability assay and observed that selumetinib-PAM71 cotreatment also elicited a significant decrease in cell viability when compared with selumetinib treatment alone (Figure 7G).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results Figure 7E-G: 'both cotreatments' refers to selumetinib-ogerin and selumetinib-PAM71 at 72 h in 3D neurofibromaspheres (~70% iPSC-derived NF1-/- differentiating SCs + ~30% cNF-derived FBs); 1-tailed unpaired t test (P <= 0.05) with Holm-Bonferroni adjustment.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8111",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results Figure 7E-G: 'both cotreatments' refers to selumetinib-ogerin and selumetinib-PAM71 at 72 h in 3D neurofibromaspheres (~70% iPSC-derived NF1-/- differentiating SCs + ~30% cNF-derived FBs); 1-tailed unpaired t test (P <= 0.05) with Holm-Bonferroni adjustment. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — two-drug combination reduction of living cells and 3D viability vs selumetinib alone cannot be faithfully encoded as a binary triple; DESIGN.md A7). Entities: CHEBI:90227 (Selumetinib), MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term), HP:0001067 (Neurofibroma), NCBIGene:4763 (NF1), NCBIGene:8111 (GPR68, cited in source quote). Unresolved entity: PAM71 (experimental GPR68 positive allosteric modulator; no canonical chemical CURIE in SRI Name Resolver/Node Normalizer — only Arabidopsis protein UniProtKB:Q9T0H9-1 returned, excluded). Context: organism_id=NCBITaxon:9606 (Homo sapiens); cell_type_id left null (mixed iPSC-SC and FB 3D spheroid), tissue_id left null (tumor identity in MONDO), assay_id left null (composite of 2 assays). RTX-KG2c check: 0 edges for CHEBI:90227 -> MONDO:0016755/HP:0001067. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-26), EBI OLS4 (MONDO/HPO/ECO), NCBI Taxonomy, RTX-KG2c PloverDB (checked 2026-12-26).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +52,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "iPSC-derived Schwann cell and fibroblast 3D neurofibromasphere",
