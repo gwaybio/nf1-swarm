@@ -7,7 +7,28 @@
   "source_date": "2025-06-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31638",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7026",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,7 +54,8 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "assay": "PDX and PDOX tumor growth assay",
   "source_quote": "The PDX_7aS1 and PDOX_64aS1-sgNF1 tumors did not respond to fulvestrant treatment, while NR2F2 depletion (PDX_7aS1-sgNR2F2 and PDOX_64aS1-DKO) showed near complete inhibition of tumor growth (Fig. 1F-G).",
-  "notes": "Results, 'NR2F2 mediates survival of NF1 loss ER+ tumors' (Fig. 1F-G, Fig. S1N-O). Earlier in the same paragraph, PDX_7aS1 is described as carrying an endogenous NF1 truncating mutation (Q1841Lfs*20) and PDOX_64aS1-sgNF1 as an ER+ primary tumor-derived organoid xenograft with CRISPR-Cas9 NF1 KO."
+  "notes": "Results, 'NR2F2 mediates survival of NF1 loss ER+ tumors' (Fig. 1F-G, Fig. S1N-O). Earlier in the same paragraph, PDX_7aS1 is described as carrying an endogenous NF1 truncating mutation (Q1841Lfs*20) and PDOX_64aS1-sgNF1 as an ER+ primary tumor-derived organoid xenograft with CRISPR-Cas9 NF1 KO. [Otto 2026-12-26] Claim-only (DESIGN.md A7): genetic drug-resistance/resensitization in PDX/PDOX models has no clean Biolink predicate in edge_constraints.yaml; PDX/PDOX models have no Cellosaurus IDs. Grounded via SRI Name Resolver + Node Normalizer (CHEBI:31638 fulvestrant, NCBIGene:4763, NCBIGene:7026, MONDO:0006512) and EBI OLS4 (NCBITaxon:10090)."
 }

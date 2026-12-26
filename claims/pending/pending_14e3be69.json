@@ -7,7 +7,33 @@
   "source_date": "2025-06-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P24468",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P03372",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,10 +59,13 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MCF7",
+  "cell_line_id": "CVCL_0031",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "construct": "NF1 KO",
   "assay": "proximity ligation assay (PLA) and NR2F2_ChIP-ER_ReChIP",
   "source_quote": "To corroborate ER and NR2F2 binding to the same or proximal chromatin sites, we performed NR2F2-ER proximity ligation assays (PLA) and NR2F2_ChIP-ER_ReChIP. We found that NR2F2 interacts with ER, with the interaction being increased in NF1 KO cells (Fig. 4D, S4C).",
-  "notes": "Results, 'NR2F2 modulates ER chromatin binding' (Fig. 4D, Fig. S4C). Reinforced NR2F2-ER interaction in NF1 KO cells was also detected by qPLEX-RIME (Fig. 5A, Table S8)."
+  "notes": "Results, 'NR2F2 modulates ER chromatin binding' (Fig. 4D, Fig. S4C). Reinforced NR2F2-ER interaction in NF1 KO cells was also detected by qPLEX-RIME (Fig. 5A, Table S8). [Otto 2026-12-26] Claim-only (DESIGN.md A7): protein-protein physical interaction modulated by NF1 KO has no Protein-Protein interaction predicate in edge_constraints.yaml (TARGETS is Drug -> Gene/Protein). Grounded via SRI Name Resolver + Node Normalizer (UniProtKB:P24468 NR2F2, UniProtKB:P03372 ESR1, NCBIGene:4763 NF1, MONDO:0006512), Cellosaurus (CVCL_0031), and EBI OLS4 (NCBITaxon:9606, UBERON:0000310). RTX-KG2 edge check (UniProtKB:P24468 -> UniProtKB:P03372): 0 matching edges."
 }

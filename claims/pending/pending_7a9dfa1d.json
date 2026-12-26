@@ -7,7 +7,38 @@
   "source_date": "2025-06-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7026",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-9018519",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-8939211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +49,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,10 +64,14 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MCF7",
+  "cell_line_id": "CVCL_0031",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "construct": "NF1 KO; NR2F2 KO; dual NF1/NR2F2 KO (DKO)",
   "assay": "RNA-seq",
+  "assay_id": "OBI:0001271",
   "source_quote": "Consistently, gene set enrichment analysis (GSEA) using hallmark gene sets revealed that, among the top enriched gene signatures, estrogen response gene sets were negatively enriched in NF1 loss cells and positively enriched in NR2F2 loss cells, whereas these signatures were either slightly or not enriched in DKO cells (Fig. 3C and table S5).",
-  "notes": "Results, 'NR2F2 interferes with ER signaling' (Fig. 3C, Table S5). Canonical ER target gene expression changes were validated by RT-qPCR (Fig. 3D)."
+  "notes": "Results, 'NR2F2 interferes with ER signaling' (Fig. 3C, Table S5). Canonical ER target gene expression changes were validated by RT-qPCR (Fig. 3D). [Otto 2026-12-26] Claim-only (DESIGN.md A7): multi-condition GSEA gene-set enrichment pattern across single and dual knockouts. Grounded via SRI Name Resolver + Node Normalizer (NCBIGene:4763, NCBIGene:7026, REACT:R-HSA-9018519 Estrogen-dependent gene expression, REACT:R-HSA-8939211 ESR-mediated signaling, MONDO:0006512), Cellosaurus (CVCL_0031), and EBI OLS4 (NCBITaxon:9606, UBERON:0000310, OBI:0001271)."
 }

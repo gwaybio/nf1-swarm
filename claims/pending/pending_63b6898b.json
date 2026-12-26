@@ -7,7 +7,28 @@
   "source_date": "2025-06-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P24468",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0031",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -28,10 +54,13 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MCF7",
+  "cell_line_id": "CVCL_0031",
   "tissue": "breast",
+  "tissue_id": "UBERON:0000310",
   "construct": "NF1 KO",
   "assay": "qPLEX-RIME",
   "source_quote": "NR2F2 showed similar balance of interactions with coactivators and corepressors in control cells, while relative interactions with corepressors were dramatically induced compared to coactivators in NF1 KO cells, suggesting a reordering of NR2F2-mediated regulatory cofactors dynamics.",
-  "notes": "Results, 'NR2F2 interacts with multiple chromatin remodelers and transcriptional coregulators' (Fig. 5F, Table S8). Measured by qPLEX-RIME across four biological replicates in sgNT control, NF1 KO, and DKO MCF7 cells."
+  "notes": "Results, 'NR2F2 interacts with multiple chromatin remodelers and transcriptional coregulators' (Fig. 5F, Table S8). Measured by qPLEX-RIME across four biological replicates in sgNT control, NF1 KO, and DKO MCF7 cells. [Otto 2026-12-26] Claim-only (DESIGN.md A7): shift in interactome class balance (corepressors vs coactivators) has no direct Biolink predicate in edge_constraints.yaml. Grounded via SRI Name Resolver + Node Normalizer (NCBIGene:4763, UniProtKB:P24468 NR2F2, MONDO:0006512), Cellosaurus (CVCL_0031), and EBI OLS4 (NCBITaxon:9606, UBERON:0000310)."
 }
