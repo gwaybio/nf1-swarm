@@ -3210,3 +3210,4 @@
 | Nemoto et al. (2022) CVIR Endovasc | 35922696 | 2 | 2026-12-26 | 50f14966, 0ede2fbe |
 | Takata et al. (2022) — J Vasc Surg Cases Innov Tech | 36248389 | 3 | 2026-12-26 | pending_e7e44ff9, pending_a9fcdcf3, pending_f3e8440e |
 | Rajahram D, Satchithanantham V, Veerasingam S et al. (2023) — Int J Surg Case Rep | 37487355 | 2 | 2026-12-26 | 13d14568, 3cc8c805 |
+| Athanasiou et al. (2014) Hippokratia | 26052212 | 3 | 2026-12-26 | pending_e2261600, pending_4bfdbab0, pending_07f0821e |
