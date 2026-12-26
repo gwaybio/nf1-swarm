@@ -14,8 +14,30 @@
   "source_date": "2021-08-23",
   "source_quote": "Molecular testing revealed a heterozygous mutation in NF1 gene [IVS38-2A>G (c.5610-2A>G) both in our patient and his brother. There was no NF1-related mutation in his mother.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015277",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,14 +47,20 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.5610-2A>G",
     "reference_sequence": "not stated"
   },
-  "notes": "Single-family case report (n=1 proband, plus brother and mother tested). Proband is \"a 15-year-old male patient diagnosed with both NF1 and MTC\" (Introduction) with \"multiple café-au-lait macules, and inguinal and axillary freckling\", \"Lisch nodule\", and cranial MRI showing \"focal areas of signal intensity and bilateral optic glioma\" (Case Report); his brother and mother had \"similar findings\" and his mother had \"a diagnosis of neurofibromas\" (Case Report). The proband also carried a homozygous RET germline mutation c.2671T>G (p.Ser891Ala), heterozygous in his mother, father, and brother (Case Report); authors state \"these two diseases occurred coincidentally\" (Discussion)."
+  "notes": "Single-family case report (n=1 proband, plus brother and mother tested). Proband is \"a 15-year-old male patient diagnosed with both NF1 and MTC\" (Introduction) with \"multiple café-au-lait macules, and inguinal and axillary freckling\", \"Lisch nodule\", and cranial MRI showing \"focal areas of signal intensity and bilateral optic glioma\" (Case Report); his brother and mother had \"similar findings\" and his mother had \"a diagnosis of neurofibromas\" (Case Report). The proband also carried a homozygous RET germline mutation c.2671T>G (p.Ser891Ala), heterozygous in his mother, father, and brother (Case Report); authors state \"these two diseases occurred coincidentally\" (Discussion). Grounding (2026-12-26, Otto): SRI Name Resolver + Node Normalizer (nf1_core_cache + live API) — NF1=NCBIGene:4763, neurofibromatosis type 1=MONDO:0018975, medullary thyroid gland carcinoma=MONDO:0015277, Homo sapiens=NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py (clinical study evidence). RTX-KG2 edge check for NCBIGene:4763|MONDO:0018975 returned 0 matches. Variant c.5610-2A>G not normalized by variant_normalizer.py because reference_sequence is not stated in the paper (ambiguous between NM_000267 and NM_001042492.3 after c.4110)."
 }
