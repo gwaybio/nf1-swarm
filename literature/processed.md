@@ -2903,3 +2903,4 @@
 | Woerner BM, Luo J, Brown KR et al. (2012) Mol Cancer Res — GRK3 suppression in Classical GBM (TCGA n=202, primary GBM qPCR/TMA/IHC, GBM cell lines/HBMEC co-culture; no NF1 patients, models, or primary NF1 biology; NF1 mentioned only in background citing Warrington 2007 PMID:17875698 and as a Verhaak 2010 Mesenchymal GBM subtyping marker; out of scope, 0 NF1 claims) | 22086906 | 0 | 2026-12-26 | 0 claims |
 | AlAli BM, Amr SS (2021) | 33791136 | 2 | 2026-12-26 | pending_fc1deb18, pending_5434de54 |
 | Broadfoot & Kumarapeli (2020) Acad Forensic Pathol | 32983295 | 4 | 2026-12-26 | 51db4eac, 6981f1bf, d9a14a11, 5340e602 |
+| Ghosh et al. (2019) | 31741938 | 4 | 2026-12-26 | 8ae3c18c, e92178aa, c8d8eff0, c1d7baa4 |
