@@ -3134,3 +3134,4 @@
 | Chen et al. (2014) J Cardiothorac Surg | 24886418 | 3 | 2026-12-26 | eb23c266, 0ea33ecb, 33e56a81 |
 | Nakazawa et al. (2024) JA Clin Rep | 38369643 | 4 | 2026-12-26 | d2d535b8, 50245a3a, 86638888, 0b9706ce |
 | Wang Y, He B, Yang J et al. (2020) | 32243391 | 3 | 2026-12-26 | 155cbe8e, 32ba5a7e, 8f70f8fa |
+| Alves Júnior SF, Irion KL, de Melo ASA et al. (2021) Radiol Bras | 34866697 | 9 | 2026-12-26 | 147d81f4, efcd97e2, 067ef44a, e2f15fd2, d821e452, 0f31f137, b104bb88, a46a18aa, a5738e24 |
