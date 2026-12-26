@@ -2602,3 +2602,4 @@
 | Mellid et al. (2022) | 36760809 | 12 | 2026-12-26 | 587cd146, 472b0e58, 27f6a1e6, ea481649, 53e17597, 02bc4cb1, 8a2f0048, 2ee5c6d9, 9aa08c27, 588c0f26, 233c0cbd, 132c2dfc |
 | Longakit et al. (2025) — Cancer Res Commun | 39804140 | 13 | 2026-12-26 | 9727f2d2, 419fff96, ed115720, a08b1cdc, aca12409, 71bdb1a3, c5805cd0, e2924dba, 0cfd2fc1, 40e76faf, 0a498ac0, 5f5ee2e3, efbfb665 |
 | Houpt AC, Schwartz SE, Coover RA (2021) — Cureus | 35004058 | 8 | 2026-12-26 | 59771079, 19695f75, 937248c0, 6d2c1f58, 28721c9a, 33414517, e7cb4e07, c41cab86 |
+| Mazuelas H, Magallón-Lorenz M, Uriarte-Arrazola I et al. (2024) — JCI Insight | 38175707 | 15 | 2026-12-26 | pending_b4508786, pending_38d728ae, pending_2f47c93d, pending_67bcd3e5, pending_608ad93c, pending_36ccbfcc, pending_8268dab9, pending_57f8292c, pending_a833a8b9, pending_bbdb8b06, pending_104d069b, pending_e393f748, pending_3ae94653, pending_9b375c1b, pending_275fae44 |
