@@ -3027,3 +3027,4 @@
 | Alharbi B (2013) Int J Surg Case Rep — sporadic non-NF1 primary renal MPNST case report (30-year-old female with no medical illnesses; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 23995478 | 0 | 2026-12-26 | 0 claims |
 | Dweik et al. (2025) Front Oncol | 40708944 | 3 | 2026-12-26 | a73048b7, 89ea16bd, ac2bcf45 |
 | Wang HC, Torres KE, Xia R et al. (2025) — Cells | 40214469 | 19 | 2026-12-26 | a025cb83, 1723b9bd, 6ea364f7, 31c1e933, 873fdfd4, 5102951c, 20348cda, 9ca071cf, ebd949eb, 754c8e7a, a3370f7f, 91482d0b, c146d7ea, 4264aaca, 2f38ac88, 8512dadd, 43df17d3, 27e327b3, a3868cc2 |
+| Debnam et al. (2014) Scoliosis | 25852768 | 6 | 2026-12-26 | pending_e7dfea50, pending_d7a51099, pending_f1abb423, pending_15abf544, pending_05a1331b, pending_671d3f66 |
