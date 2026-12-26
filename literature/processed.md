@@ -2292,3 +2292,4 @@
 | Khair et al. (2022) | 36249667 | 8 | 2026-12-25 | pending_b0e0a9a6, pending_fbdff863, pending_a7ba77aa, pending_28fc1d0f, pending_b0365f3f, pending_fe4c4c6a, pending_90e5bf23, pending_ff771e63 |
 | Idrissova et al. (2025) | 41300842 | 13 | 2026-12-25 | 3bd53ab8, e9c96bd7, e2fb75b9, c9755a8a, 0a62d1e4, aec5223d, 3e2d691c, 39d6d894, 73445c2e, 477da104, ff088399, 63bc007c, 4efe00bb |
 | Futagawa et al. (2024) Hum Genome Var | 39592598 | 11 | 2026-12-25 | a1bfff10, 6e60f991, b1bd6ed2, b5171a23, fd93a7db, ed64159b, 18c7ae09, 20d0e64f, 07fed030, 920c360c, 907d27cb |
+| Ahlawat S, Ly KI, Fayad LM et al. (2021) Neurology — REiNS practitioner imaging utilization survey for NF1 plexiform neurofibromas (n=30 clinicians; no NF1 patients, biology, clinical outcomes, or adopted consensus guidelines; out of scope, 0 NF1 claims) | 34230200 | 0 | 2026-12-25 | 0 claims |
