@@ -3058,3 +3058,4 @@
 | Uhlenbusch N et al. (2019) BMJ Open | 31888936 | 9 | 2026-12-26 | 8e8c0155, dd73617c, 488ab26d, b8b07847, bb5ba6fc, eb4e6e06, 4e5bbce5, c6157953, e02a6f2f |
 | Kim IY, Cho MY, Kim YW (2014) Ann Surg Treat Res | 25247170 | 4 | 2026-12-26 | pending_2942dfb1, pending_6734a1d7, pending_c5a9049a, pending_622f83f6 |
 | Ji et al. (2024) | 39061138 | 10 | 2026-12-26 | fbc5c5c1, e63755e0, 5e938f52, 13edf0ae, 3c5fc342, a7b2518b, e637a11b, 5a50e8e5, d672eac0, 090a13df |
+| Tritto et al. (2019) | 31694342 | 6 | 2026-12-26 | pending_851cddc4, pending_8120a6c0, pending_302c4ef0, pending_be0a800e, pending_113c3842, pending_81c22e7f |
