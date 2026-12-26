@@ -3199,3 +3199,4 @@
 | Li MZ, Yuan L, Zhuo ZQ (2020) — World J Clin Cases | 33344560 | 4 | 2026-12-26 | 6202417f, 28e49aa5, aa8b4634, 5064f1c8 |
 | Paria N, Khalid A, Shen B et al. (2023) — J Bone Miner Res | 36459048 | 15 | 2026-12-26 | b24e682a, 1d41fe1e, cbb13c77, 1e27f300, 67ab698d, 6c0b5bfe, 03401069, d86a089e, 3ae0f2dc, 2b69ce4d, 4364734e, 2596b4db, ecf5a48a, 8750d5c3, bd3c1356 |
 | Chen et al. (2020) Glia | 32639068 | 11 | 2026-12-26 | 9634cd10, 25c83590, b25acfc8, 06f63c86, c0788d93, 4be28483, f3f0e4c8, f1fcabd2, cda4b030, 0b5d0a5f, e0837757 |
+| Langer et al. (2018) Radiol Bras — Calvarial dysplasia in NF1 | 29743742 | 2 | 2026-12-26 | db0496de, 12ca9df8 |
