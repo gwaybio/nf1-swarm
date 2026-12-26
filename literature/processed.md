@@ -2230,3 +2230,4 @@
 | Mund JA, Park S, Smith AE et al. (2020) — J Biol Chem | 32471868 | 6 | 2026-12-25 | 02233f89, 7a1f4952, 464c143d, e0f19d7e, 26eb770d, 196ba093 |
 | Gross AM et al. (2018) Neuro Oncol | 29718344 | 3 | 2026-12-25 | pending_671f28b5, pending_22305659, pending_85511d13 |
 | Chen et al. (2025) Lancet — KOMET phase 3 selumetinib in adult NF1-PN | 40473450 | 11 | 2026-12-25 | 925dbed4, ab2ce310, 9a5493aa, ef34d6b5, 2c3417b5, d3a9fb39, 802cb5dd, 4e115bef, 78b9b9c7, 9d03d611, 6c35eebf |
+| Miele G et al. (2025) Genes (Basel) | 40565537 | 6 | 2026-12-25 | 34e005e0, 77efa7da, 69ee9ed4, defdeeb1, 0e9dab79, bf2f2db3 |
