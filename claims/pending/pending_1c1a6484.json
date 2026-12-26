@@ -13,17 +13,36 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "bone marrow",
+  "tissue_id": "UBERON:0002371",
   "cell_type": "bone marrow mononuclear cell",
+  "cell_type_id": "CL:0010004",
   "pending_id": "1c1a6484",
   "claim_text": "In 16 adult patients with de novo non-APL acute myeloid leukemia, methylation rate at SPRED1 promoter CpG unit #1_CpG_11 (Sequenom MassARRAY) was negatively correlated with SPRED1 mRNA expression (qRT-PCR; Spearman r = -0.558, P = 0.013).",
   "source_quote": "A correlation analysis was performed in patients with non-APL to identify any relationship between SPRED1 methylation status and respective mRNA levels. The methylation rate of #1_CpG_11 was negatively correlated with the SPRED1 mRNA level (r = -0.558, P = 0.013, Fig. 2A).",
@@ -32,5 +51,5 @@
   "evidence_strength": 2,
   "knowledge_level": "statistical_association",
   "assay": "Sequenom MassARRAY DNA methylation analysis and qRT-PCR",
-  "notes": "Methods (Statistical analysis: Spearman correlation analysis) and Results (Relationship between SPRED1 methylation status and mRNA expression levels, Fig. 2A). Cohort: n = 16 adult de novo non-APL AML patients."
+  "notes": "Methods (Statistical analysis: Spearman correlation analysis) and Results (Relationship between SPRED1 methylation status and mRNA expression levels, Fig. 2A). Cohort: n = 16 adult de novo non-APL AML patients. Grounded 2026-12-26 (Otto): claim-only (semantic_triple: null) because this is an intra-gene correlation between SPRED1 promoter methylation and SPRED1 mRNA expression within AML patients (no Biolink predicate for self-referential methylation-expression correlation). Entities SPRED1 (NCBIGene:161742) and acute myeloid leukemia (MONDO:0018874) verified via SRI Name Resolver & Node Normalizer (taxon NCBITaxon:9606); context IDs NCBITaxon:9606, UBERON:0002371, CL:0010004 verified via EBI OLS4 (assay_id left null for composite assay). RTX-KG2 check: 0 existing edges between NCBIGene:161742 and MONDO:0018874."
 }
