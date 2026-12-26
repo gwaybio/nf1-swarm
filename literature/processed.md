@@ -2578,3 +2578,4 @@
 | Gangoso et al. (2021) Cell | 33857425 | 11 | 2026-12-26 | 59716ba3, ca02bb41, 7db1da18, b3806016, ae60ff29, 9dd73582, af6a2e9d, 67389eca, 20a2895e, 53226430, 1460b8fe |
 | Plank JR, Gozdas E, Bruno J et al. (2025) | 40316128 | 6 | 2026-12-26 | ea60506a, d4217c14, 68056a34, af4e4bc2, a56dc5e8, 1856b50f |
 | Kośmider et al. (2022) | 35767770 | 3 | 2026-12-26 | pending_783e150e, pending_41ea0d3b, pending_c9f65732 |
+| Sutcliffe et al. (2021) Cancer Res | 33531372 | 13 | 2026-12-26 | 43f7cd2e, a45a0a75, 8a50a3dd, d304c737, ff5a2689, e6ef2087, 3403c5ba, eb4197ba, 871d4847, b389ca6c, 73a58651, b0c948dd, f970f29c |
