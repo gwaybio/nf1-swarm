@@ -2205,3 +2205,4 @@
 | Brosseau et al. (2018) Nat Commun | 30479396 | 9 | 2026-12-25 | f8b1c9cb, 47f1fac1, 8c13d219, 0b60648c, c7e6630a, 85fc28ef, 5dd34b21, 43736b52, 55490ca2 |
 | Choi et al. (2017) Sci Rep | 28256556 | 13 | 2026-12-25 | b684fb5c, 0497297d, 5f8fbec5, a38e953f, 5165bb9f, bbac7ba3, bf11c819, 9e04858d, 4a4aa2a1, 7d52c3d7, 59fc77f7, c06f288a, 4e0136a7 |
 | Barrea et al. (2018) Neuropediatrics | 29471550 | 7 | 2026-12-25 | pending_6a414c3b, pending_3012d90a, pending_e33e2e7b, pending_7e184caf, pending_7cb37e16, pending_dd2a7db0, pending_fa4b77d7 |
+| Woycinck Kowalski et al. (2020) — Cancers (Basel) | 32858845 | 6 | 2026-12-25 | 7d2d51f8, db8bafa5, 9c7f256c, fcb80e3e, 43e2b0be, d27b903e |
