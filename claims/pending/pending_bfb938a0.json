@@ -9,8 +9,24 @@
   "source_year": 2016,
   "source_date": "2016-05-17",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Detected by whole exome sequencing of 7 tumor/normal pairs of formalin-fixed archival human urachal adenocarcinoma specimens (Results). One of the three NF1-mutant tumors co-harbored an oncogenic KRAS G13D mutation.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004331",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Detected by whole exome sequencing of 7 tumor/normal pairs of formalin-fixed archival human urachal adenocarcinoma specimens (Results). One of the three NF1-mutant tumors co-harbored an oncogenic KRAS G13D mutation. Grounding (2026-12-26, Otto): NF1 -> NCBIGene:4763, KRAS -> NCBIGene:3845 (SRI Node Normalizer / nf1_core_cache); urachal adenocarcinoma -> MONDO:0004331 (bladder urachal adenocarcinoma; SRI Name Resolver + Node Normalizer); organism -> NCBITaxon:9606; assay -> OBI:0002118 (exome sequencing assay; EBI OLS4). Left semantic_triple null (claim-only per DESIGN.md A7) because somatic mutation co-occurrence (NF1 frameshift + KRAS G13D in 1/7 tumors) has no fitting Biolink predicate in edge_constraints.yaml. RTX-KG2 edge check (NCBIGene:4763 -> MONDO:0004331; NCBIGene:3845 -> MONDO:0004331): 0 existing edges for both.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -23,12 +39,19 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "whole exome sequencing",
+  "assay_id": "OBI:0002118",
   "claim_id": null,
   "pending_id": "bfb938a0"
 }
