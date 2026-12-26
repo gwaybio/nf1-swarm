@@ -3162,3 +3162,4 @@
 | Johansson et al. (2022) — NF1 as a source of hereditary economic inequality | 34955382 | 7 | 2026-12-26 | pending_cd31084b, pending_a8b16ced, pending_efe686b4, pending_e53894f0, pending_75363266, pending_f457052d, pending_71a79edb |
 | Güler S, Yeşil G, Önal H (2017) — Balkan Med J | 28552839 | 9 | 2026-12-26 | f4f56ba8, 2b3fd80a, fd58e9d1, 7fa9da57, abb450a4, 4127a9c0, 6757a874, 08241d9c, 211fda1d |
 | Kallionpää et al. (2024) | 37460655 | 13 | 2026-12-26 | d95309aa, 3cfa0036, 6c577eb3, 2da6daa4, 0fcc7b07, 727f8e60, ea343c14, 7118fbd6, 3c947f54, d8dd6d06, dc99ab89, ec03be5a, bd775f44 |
+| Carrascosa et al. (2010) BMJ Case Rep | 22798089 | 2 | 2026-12-26 | pending_e10259fc, pending_d7318e07 |
