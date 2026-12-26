@@ -2642,3 +2642,4 @@
 | Qiao G, Jia X, Zhang Y et al. (2019) | 31933988 | 4 | 2026-12-26 | 79655d12, 61061d40, 0a6ebaf7, 46835e69 |
 | Ueda-Consolvo et al. (2012) Clin Ophthalmol | 22888215 | 7 | 2026-12-26 | 8ab2e863, f083d6ea, 0e2787e1, c0b8e60c, 97af93f1, d2882cb9, e259630e |
 | Ghonime MG, Saini U, Kelly MC et al. (2021) — J Immunother Cancer — PMID:34599026 | 34599026 | 11 | 2026-12-26 | d4fb7fb1, 6d77561b, 423a62c7, b4ba3249, 0af23366, dc372f7f, efbccce8, b5d02636, 05e2748d, 870362e7, 14ee5e75 |
+| Inoue et al. (2021) — Postnatal Nf1;Trp53 MPNST mouse model | 34647023 | 12 | 2026-12-26 | e962abe8, 0c8b095e, 5972a7b6, 96e4b517, 5f263eb1, ff836860, ddf5be73, bc1a5e1a, ae6a73b4, 158a47d2, 201a02b9, d420c162 |
