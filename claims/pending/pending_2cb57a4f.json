@@ -12,12 +12,44 @@
   "source_year": 2020,
   "source_date": "2020-02-03",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1, 37-year-old Caucasian woman with IDH wild-type gliosarcoma). Whole-genome sequencing (~70x mean coverage, aligned to human_g1k_v37_decoy, Mutect2/FreeBayes vs matched germline blood) was performed on four longitudinal tumor specimens: primary left frontal lobe (P), first left frontal recurrence (R1), second left frontal recurrence (R2), and right iliac bone extracranial metastasis (M). Table 1 (\"Variants identified from genomic profiling\") specifies the shared somatic NF1 variant as chromosome 17, c.6992_7006del (p.Tyr2331_Ala2336delinsSer), in-frame deletion, heterozygous (transcript reference sequence not stated).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016681",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5925",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1029",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1, 37-year-old Caucasian woman with IDH wild-type gliosarcoma). Whole-genome sequencing (~70x mean coverage, aligned to human_g1k_v37_decoy, Mutect2/FreeBayes vs matched germline blood) was performed on four longitudinal tumor specimens: primary left frontal lobe (P), first left frontal recurrence (R1), second left frontal recurrence (R2), and right iliac bone extracranial metastasis (M). Table 1 (\"Variants identified from genomic profiling\") specifies the shared somatic NF1 variant as chromosome 17, c.6992_7006del (p.Tyr2331_Ala2336delinsSer), in-frame deletion, heterozygous (transcript reference sequence not stated). Grounded 2026-12-26 via SRI Name Resolver/Node Normalizer (NF1=NCBIGene:4763, TP53=NCBIGene:7157, RB1=NCBIGene:5925, CDKN2A=NCBIGene:1029, gliosarcoma=MONDO:0016681) and EBI OLS4 (NCBITaxon:9606, OBI:0002117, ECO:0000180). RTX-KG2 edge check (NCBIGene:4763|MONDO:0016681): 0 matches. Variant c.6992_7006del not normalized by variant_normalizer.py because transcript reference sequence is not stated in the paper (ambiguous between NM_000267 and NM_001042492.3).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gliosarcoma",
+    "object_id": "MONDO:0016681"
+  },
   "source_tier": "primary",
   "source_quote": "All four tumors shared mutations in TP53, NF1, and RB1 and homozygous deletions of CDKN2A (Fig. 2B).",
   "bel_notation": null,
@@ -26,12 +58,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,7 +79,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "whole-genome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002117",
   "variant": {
     "text": "c.6992_7006del",
     "reference_sequence": "not stated"
