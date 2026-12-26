@@ -2890,3 +2890,4 @@
 | Shi BL, Li Y, Zhu ZZ et al. (2021) — Chin Med J (Engl) | 34354003 | 8 | 2026-12-26 | 6a84839a, b2d2f88d, bc5f03df, 6ec01115, 380bea03, 65fb286e, 7f140c64, be9b7280 |
 | Ottenhoff et al. (2022) Sci Rep | 36351971 | 9 | 2026-12-26 | 80c013c5, 43ddb08d, 3edea98e, ea743d7a, 46afed36, b0230dad, 483aec21, cf62b9b5, 783d385c |
 | McFall et al. (2020) Cell Commun Signal | 33153459 | 7 | 2026-12-26 | 243c0b62, bf5471e8, 5ab1cc94, ecff3637, a85795da, 971cd01a, cd4e26a5 |
+| Georgescu MM (2021) Cancers (Basel) | 34572759 | 8 | 2026-12-26 | pending_22af052e, pending_102bfdcd, pending_4e882950, pending_ade86092, pending_77a65287, pending_55fccab8, pending_9fe9f91c, pending_8a3fa898 |
