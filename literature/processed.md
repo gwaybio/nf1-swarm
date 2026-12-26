@@ -2665,3 +2665,4 @@
 | Hongo H et al. (2026) — Pediatr Blood Cancer | 41454800 | 7 | 2026-12-26 | c4f073f9, ba8ca357, 3ca4e757, 4f34e02c, 57b55ef9, 22211b74, c5502e4c |
 | Matthies et al. (2024) | 38603731 | 5 | 2026-12-26 | 5f271bb0, 26c78bf0, 6944265b, 0783c9ba, 52e0e6ce |
 | Bang K, Shenoi R, Waghchoure AV (2024) | 39211690 | 5 | 2026-12-26 | 91dbb979, 66b3caaf, 9e796d67, c20a7c9c, e81c9367 |
+| Hernáiz Driever et al. (2026) J Clin Oncol | 41592259 | 14 | 2026-12-26 | 72c2e9ed, cdb19a38, 9d35a553, a4f4858b, d4b10766, c4d55e41, d7a53c9a, efac2877, 2e1d3368, a21d7185, 527bf03d, a9ba320d, 889b8844, a40b0c1b |
