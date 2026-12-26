@@ -12,12 +12,39 @@
   "source_year": 2024,
   "source_date": "2024-05-20",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results ('High-throughput drug sensitivity screening'), Figure 6; n = 43 drugs screened at 1 uM (two treatments 24 h apart, CellTiter-Glo 3D ATP assay 24 h after last treatment, normalized to 1% DMSO vehicle; staurosporine 1 uM positive control) on 5 specimens from 4 patients (NF0002, NF0004 [2 samples], NF0009, NF0012) in StemPro base medium with varying supplementation.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:140592",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results ('High-throughput drug sensitivity screening'), Figure 6; n = 43 drugs screened at 1 uM (two treatments 24 h apart, CellTiter-Glo 3D ATP assay 24 h after last treatment, normalized to 1% DMSO vehicle; staurosporine 1 uM positive control) on 5 specimens from 4 patients (NF0002, NF0004 [2 samples], NF0009, NF0012) in StemPro base medium with varying supplementation. | Grounded by Otto (2026-12-25): CHEBI:140592 (onalespib, equiv CHEMBL1214827) BENEFICIAL_IN_MODELS_OF MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term); also linked HP:0001067 (Neurofibroma) and MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606, tissue_id=null (tumor identity in MONDO/HP), assay_id=OBI:0003830 (cell viability assay using luciferase to detect ATP in the cell), ECO:0000178 verified. RTX-KG2c PloverDB check (2026-12-25): 0 existing edges for CHEBI:140592 -> MONDO:0016755, HP:0001067, or MONDO:0018975. Sources (accessed 2026-12-25): SRI Name Resolver & Node Normalizer (Biolink v4.4.4, edge_constraints.yaml v2.2); EBI OLS4 (OBI, ECO); NCBI Taxonomy; RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "onalespib",
+    "subject_id": "CHEBI:140592",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "neurofibroma",
+    "object_id": "MONDO:0016755"
+  },
   "source_tier": "primary",
   "source_quote": "Thus, we elected to focus on those drugs that were able to significantly inhibit the growth of cNF organoids across all samples regardless of patient or supplementation. These include copanlisib, a PI3K inhibitor; onalespib, an Hsp90 inhibitor; linsitinib, an IGF-1R inhibitor; and digoxin, an Na+/K+ ATPase inhibitor, which induced an average residual viability of ≤50% across all samples (Figure 6).",
   "bel_notation": null,
@@ -26,11 +53,19 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "tissue": "cutaneous neurofibroma",
-  "assay": "mini-ring organoid ATP-release viability assay"
+  "assay": "mini-ring organoid ATP-release viability assay",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": null,
+  "assay_id": "OBI:0003830"
 }
