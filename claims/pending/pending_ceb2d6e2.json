@@ -16,7 +16,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:145373",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02390752",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +51,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +74,5 @@
   "assay": "volumetric MRI analysis",
   "assay_id": null,
   "variant": null,
-  "notes": "Trial NCT02390752. Three NF1 PN patients were enrolled (Table 1, Table 5): Patient 4 (DL1, 400 mg/m2/day, off after Cycle 4), Patient 5 (DL2, 600 mg/m2/day, withdrew after Cycle 1 / 23 doses due to patient preference), and Patient 6 (DL2, 600 mg/m2/day, off after Cycle 6). One patient with NF1 MPNST (Patient 9, DL3, 800 mg/m2/day) had progressive disease at Cycle 2 Day 28 (Table 5). Note: verbatim quote preserves source paper typo 'initate'."
+  "notes": "Trial NCT02390752. Three NF1 PN patients were enrolled (Table 1, Table 5): Patient 4 (DL1, 400 mg/m2/day, off after Cycle 4), Patient 5 (DL2, 600 mg/m2/day, withdrew after Cycle 1 / 23 doses due to patient preference), and Patient 6 (DL2, 600 mg/m2/day, off after Cycle 6). One patient with NF1 MPNST (Patient 9, DL3, 800 mg/m2/day) had progressive disease at Cycle 2 Day 28 (Table 5). Note: verbatim quote preserves source paper typo 'initate'. Grounding (Otto, 2026-12-26; SRI Name Resolver + Node Normalizer, EBI OLS4): pexidartinib=CHEBI:145373, NF1=MONDO:0018975, plexiform neurofibroma=MONDO:0003304, pain=HP:0012531, trial=CLINICALTRIALS:NCT02390752, organism=NCBITaxon:9606; MEK inhibitor is a generic drug class (not grounded as a single compound); assay_id left null (no exact OBI term for volumetric MRI analysis). RTX-KG2 check: 0 edges for CHEBI:145373 with MONDO:0018975 or MONDO:0003304. Claim-only (semantic_triple: null) per DESIGN.md A7: descriptive clinical outcome (stable disease/pain improvement in 2 patients) and discontinuation to generic drug class."
 }
