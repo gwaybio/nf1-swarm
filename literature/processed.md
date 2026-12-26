@@ -2677,3 +2677,4 @@
 | Senanayake et al. (2024) PLoS One | 39110684 | 7 | 2026-12-26 | 8ceacf99, 5ccfb78b, 75173a4f, 7f376aff, f475f6be, 6a8be11f, ff97a513 |
 | Tomkinson et al. (2025) | 40291747 | 5 | 2026-12-26 | e4dc3807, f505f9d4, 3d87c9d8, 14223737, 1fdd2206 |
 | Morin A, Allodji R, Kariyawasam D et al. (2024) | 38465768 | 7 | 2026-12-26 | 25e2842a, f3de42b0, f5d89233, 67160efe, 3b5469bc, 1590606f, c9ddfe1d |
+| Siegel et al. (2024) Child Neuropsychol | 38318699 | 10 | 2026-12-26 | 6dc51869, d6c5e911, a1762293, d7b435fa, 3709a776, dd324764, fd13ea07, a13c36c5, b5d9ac61, 23fc9b93 |
