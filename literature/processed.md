@@ -2949,3 +2949,4 @@
 | Nelson et al. (2020) J Biol Chem | 32393580 | 4 | 2026-12-26 | fde3ba14, 352015ea, 9900055b, 1a861134 |
 | Pillay-Smiley N, Leach J, Lane A et al. (2023) — Cancers (Basel) | 37046770 | 7 | 2026-12-26 | pending_14c865f7, pending_2dc1d747, pending_95b453c1, pending_ca0089e2, pending_dc2283f1, pending_ef5d6fdb, pending_f64bbe0f |
 | Moye SL et al. (2024) JAAD Case Rep | 39687068 | 4 | 2026-12-26 | 25b80287, 01a5ed47, 09115f12, a46ae55a |
+| Ambrogio F, Perillo T, Bonamonte D et al. (2025) — J Clin Med | 40004635 | 3 | 2026-12-26 | pending_e40d087d, pending_af8eda1c, pending_add4805b |
