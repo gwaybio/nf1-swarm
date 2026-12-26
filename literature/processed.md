@@ -2290,3 +2290,4 @@
 | Srivastava P, Gupta S, Bamba C et al. (2024) — Heliyon | 38226287 | 16 | 2026-12-25 | ac08b723, 086d5df3, bc83cf14, 12f9b3bb, 473196be, 8975e9a0, 58b57f8b, 7372ccc0, 469de39f, 7a5e5408, d8078adf, 7831609d, 4bfcde12, 7da2d314, 417391f7, 19825c70 |
 | Zhang ZY, Wu YY, Cai XY et al. (2021) — Front Genet | 33767727 | 4 | 2026-12-25 | ca4e4e8f, 9106d748, fbf56815, 91175f49 |
 | Khair et al. (2022) | 36249667 | 8 | 2026-12-25 | pending_b0e0a9a6, pending_fbdff863, pending_a7ba77aa, pending_28fc1d0f, pending_b0365f3f, pending_fe4c4c6a, pending_90e5bf23, pending_ff771e63 |
+| Idrissova et al. (2025) | 41300842 | 13 | 2026-12-25 | 3bd53ab8, e9c96bd7, e2fb75b9, c9755a8a, 0a62d1e4, aec5223d, 3e2d691c, 39d6d894, 73445c2e, 477da104, ff088399, 63bc007c, 4efe00bb |
