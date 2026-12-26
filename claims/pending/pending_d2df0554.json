@@ -10,11 +10,28 @@
   "source_date": "2024-02-12",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000610",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormal choroid morphology",
+    "object_id": "HP:0000610"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -22,16 +39,21 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "choroid",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001776",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +65,5 @@
   "claim_type": "phenotype_association",
   "knowledge_level": "observation",
   "source_quote": "Thirty-seven participants had imaging that allowed evaluation for choroidal abnormalities, and 28 (76%) had choroidal lesions.",
-  "notes": "Full text unavailable, extracted from abstract (PMC10863344 XML download restricted by publisher and HTML gated by reCAPTCHA; evidence_strength capped at 3). Subset of 37 of 119 children with NF1 from retrospective chart review who had imaging suitable for evaluating choroidal abnormalities."
+  "notes": "Full text unavailable, extracted from abstract (PMC10863344 XML download restricted by publisher and HTML gated by reCAPTCHA; evidence_strength capped at 3). Subset of 37 of 119 children with NF1 from retrospective chart review who had imaging suitable for evaluating choroidal abnormalities. | Grounded by Otto on 2026-12-26: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000610 (Abnormal choroid morphology; HPO has no narrower term for NF1 choroidal nodules/lesions; SRI Node Normalizer maps HP:0000610 to MONDO:0001898 optic choroid disorder). Context: organism_id=NCBITaxon:9606; tissue_id=UBERON:0001776 (optic choroid); assay_id=null (generic imaging text preserved without OBI match). RTX-KG2c check (2026-12-26): MONDO:0018975 -> HP:0000610 / MONDO:0001898 has 0 edges. Sources: SRI Name Resolver + Node Normalizer (accessed 2026-12-26 via batch_ground_lookup.py), EBI OLS4 (MONDO/HPO/UBERON), identifier_lookups.py (ECO:0000180 verified)."
 }

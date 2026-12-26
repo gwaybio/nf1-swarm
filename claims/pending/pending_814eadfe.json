@@ -10,11 +10,28 @@
   "source_date": "2024-02-12",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -22,10 +39,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "claim_type": "phenotype_association",
   "knowledge_level": "observation",
   "source_quote": "The study included 119 participants with 238 total eyes. The most common clinical manifestations of NF1 in this cohort were café au lait macules (98%), axillary or inguinal freckling (91%), Lisch nodules (66%), and cutaneous neurofibromas (57%).",
-  "notes": "Full text unavailable, extracted from abstract (PMC10863344 XML download restricted by publisher and HTML gated by reCAPTCHA; evidence_strength capped at 3). Retrospective chart review of 119 children with NF1 (238 total eyes)."
+  "notes": "Full text unavailable, extracted from abstract (PMC10863344 XML download restricted by publisher and HTML gated by reCAPTCHA; evidence_strength capped at 3). Retrospective chart review of 119 children with NF1 (238 total eyes). | Grounded by Otto on 2026-12-26: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0001067 (Neurofibroma; HPO has no separate Cutaneous neurofibroma term—HP:0100698 is Subcutaneous neurofibroma—so grounded to parent HP:0001067 per nf1_core_cache and EBI OLS4). Context: organism_id=NCBITaxon:9606; assay_id=null (no OBI term for retrospective chart review). RTX-KG2c check (2026-12-26): MONDO:0018975 -> HP:0001067 has 0 edges. Sources: SRI Name Resolver + Node Normalizer (accessed 2026-12-26 via batch_ground_lookup.py), EBI OLS4 (MONDO/HPO), identifier_lookups.py (ECO:0000180 verified)."
 }
