@@ -2687,3 +2687,4 @@
 | Park SJ, Lukkes JL, Chan KK et al. (2025) | 40590220 | 17 | 2026-12-26 | 375c1f90, fba7c258, bf7b6b91, 06fbb059, 507f4ac8, 4a8fe902, 8d652b8d, 1d60aaae, d32f6ceb, 85b80234, 1915f873, bf7c6506, 65e0d337, 6334ff0d, 24731c4f, 2ed75a3b, a6769977 |
 | Ji & Schwenkel (2025) | 40862755 | 15 | 2026-12-26 | e1ca87db, e588048e, 2cb64587, 560d21f5, c086b108, 95fc1dea, 74e860e2, 538ceb98, af55cb50, c81d334a, ecc16e6d, 2150b277, 593d8934, ed81c2d4, 0eb701a5 |
 | Chan et al. (2024) — Neuro Oncol | 39023130 | 15 | 2026-12-26 | e191b738, 9ab86cc9, eb8ef522, 79df69a8, dc5faa4a, 20a037d3, 31b071a6, 541f0f60, 25c18548, 1365495a, f93046c5, def629ff, 16597dba, 10b38f78, b3148435 |
+| Gupta et al. (2024) — J Neurosurg Case Lessons | 39133944 | 5 | 2026-12-26 | pending_292cd888, pending_c7bf466f, pending_fb4f5672, pending_99f17941, pending_1030ceef |
