@@ -8,17 +8,59 @@
   "source_date": "2020-07-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6704",
+      "name": "Mebendazole",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "name": "Ras protein signal transduction",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1B47",
+      "name": "NF90-8",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Mebendazole",
+    "subject_id": "CHEBI:6704",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +71,10 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "NF90-8",
+  "cell_line_id": "CVCL_1B47",
   "assay": "GST-Raf1-RBD active Ras pulldown assay and anti-Ras Western blot",
   "source_quote": "Because NF1-associated tumors are mainly driven by Ras hyperactivation, we studied MBZ’s ability to inhibit Ras activity in the NF90-8 cell line by exposing NF90-8 cells to different concentrations of MBZ (0.2 and 1 μM) for 24 h. The activated form of GTP-bound Ras, detected by GST-Raf1-RBD fusion protein binding, was reduced in MBZ-treated NF90-8 cells in a concentration-dependent manner (Figure 1B).",
-  "notes": "Method context (Section 2.3, Assays): Active Ras Detection Kit (Cell Signaling Technology #8821) with GST-Raf1-RBD pulldown and anti-Ras Western blotting; GTPgammaS-treated lysates used as positive control. Section 2.1 notes cell lines were not authenticated."
+  "notes": "Method context (Section 2.3, Assays): Active Ras Detection Kit (Cell Signaling Technology #8821) with GST-Raf1-RBD pulldown and anti-Ras Western blotting; GTPgammaS-treated lysates used as positive control. Section 2.1 notes cell lines were not authenticated. Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (CHEBI:6704, GO:0007265 biolink:Pathway for pan-Ras GTP-bound activity, MONDO:0017827, MONDO:0018975) and Cellosaurus API (CVCL_1B47). RTX-KG2 check (CHEBI:6704|GO:0007265): 0 edges."
 }

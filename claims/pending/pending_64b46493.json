@@ -8,17 +8,54 @@
   "source_date": "2020-07-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9352",
+      "name": "Sulindac",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "name": "cancer",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:41423",
+      "name": "Celecoxib",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Sulindac",
+    "subject_id": "CHEBI:9352",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "cancer",
+    "object_id": "MONDO:0004992",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +66,9 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "statistical_association",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "genotype": "cis Nf1+/-;Tp53+/- (NPcis, C57BL/6 background)",
   "assay": "Kaplan-Meier survival analysis (Mantel-Cox log-rank test)",
   "source_quote": "Furthermore, CXB was substantially more effective in delaying the onset of malignancies than SUL, which showed a median survival of 171.5 days and failed to demonstrate any effect in male or female mice compared to controls (Figure 5A,B).",
-  "notes": "Method context (Section 2.4): sulindac added to drinking water at 160 ppm (0.5 mg/day) in 4 mM sodium phosphate buffer starting at day 60 after birth. Negative efficacy finding for sulindac in NPcis mice. Exact group n values appear only in Figure 5."
+  "notes": "Method context (Section 2.4): sulindac added to drinking water at 160 ppm (0.5 mg/day) in 4 mM sodium phosphate buffer starting at day 60 after birth. Negative efficacy finding for sulindac in NPcis mice. Exact group n values appear only in Figure 5. Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (CHEBI:9352, MONDO:0004992, MONDO:0018975, CHEBI:41423); result_polarity='negative' on BENEFICIAL_IN_MODELS_OF for absence of efficacy. RTX-KG2 check (CHEBI:9352|MONDO:0004992, CHEBI:9352|MONDO:0018975): 0 edges."
 }

@@ -8,17 +8,53 @@
   "source_date": "2020-07-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6704",
+      "name": "Mebendazole",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "name": "sNF96.2",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Mebendazole",
+    "subject_id": "CHEBI:6704",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +65,10 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "sNF96.2",
+  "cell_line_id": "CVCL_K281",
   "assay": "WST-8 cell proliferation assay (Cell Counting Kit-8)",
   "source_quote": "Human MPNST cells NF90-8 and sNF96.2, both derived from NF1 patients, were treated with MBZ for 72 h at indicated concentrations, revealing favorable IC50 levels at 0.18 and 0.32 μM, respectively (Figure 1A).",
-  "notes": "Method context (Section 2.3, Assays): cell proliferation measured using Cell Counting Kit-8 (WST-8) after 72 h incubation; Section 2.1 notes cell lines were not authenticated (tested mycoplasma-free)."
+  "notes": "Method context (Section 2.3, Assays): cell proliferation measured using Cell Counting Kit-8 (WST-8) after 72 h incubation; Section 2.1 notes cell lines were not authenticated (tested mycoplasma-free). Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (CHEBI:6704, MONDO:0017827, MONDO:0018975) and Cellosaurus API (CVCL_K281). RTX-KG2 check (CHEBI:6704|MONDO:0017827): 0 edges."
 }
