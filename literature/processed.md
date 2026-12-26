@@ -2479,3 +2479,4 @@
 | Sarin KY, Bradshaw M, O'Mara C et al. (2024) — Sci Adv | 38691597 | 9 | 2026-12-25 | 7624fe21, 2dcfd7de, 3ff27c06, 0c581a7d, aefcb9ae, 57c6d76a, 3bfedc04, b5688960, d5003a35 |
 | Mirkovic et al. (2025) | 40710016 | 3 | 2026-12-25 | d54496ac, bb649e76, 5a61fccf |
 | Chelleri et al. (2023) | 36923276 | 3 | 2026-12-25 | 778ec635, 3fa92369, 0f85f186 |
+| Joshi et al. (2008) Cases J | 18823533 | 2 | 2026-12-25 | pending_68aeb5b8, pending_93c96c2f |
