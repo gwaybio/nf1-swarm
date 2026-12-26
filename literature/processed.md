@@ -2592,3 +2592,4 @@
 | Rotili et al. (2018) Solitary breast neurofibroma: imaging aspects | 29456617 | 5 | 2026-12-26 | pending_9afe7345, pending_7d8ae69d, pending_fbd1c0a9, pending_4f657b84, pending_78c02095 |
 | Shen Y, Chen F (2019) | 31577713 | 4 | 2026-12-26 | pending_b092bcac, pending_e4bdf247, pending_ef23b3cf, pending_2b521080 |
 | van Lierop et al. (2018) | 30023349 | 5 | 2026-12-26 | 31480350, 91db51a5, 5e742d86, ae7834fd, 949c385e |
+| van Berkel et al. (2019) J Nucl Med | 30413658 | 3 | 2026-12-26 | 7b4ecbb0, cfaf9ea1, 7e33177a |
