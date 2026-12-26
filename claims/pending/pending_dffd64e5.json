@@ -8,11 +8,44 @@
   "source_date": "2024-06-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9UHD2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P11234",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005184",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "TBK1",
+    "object_id": "UniProtKB:Q9UHD2",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +53,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "dffd64e5",
@@ -30,8 +68,10 @@
   "knowledge_level": "observation",
   "source_quote": "We found that suppression of NF1 led to increased TBK1 phosphorylation in SW1990 expressing KRAS-G12D, whereas NF1 depletion abrogated the difference in TBK1 activity between SW1990 cells expressing KRAS-G12D or KRAS-G12D/ K128R mutants (Fig. 5H; Appendix Fig. S9C). These results indicate that the ubiquitination of the KRAS-G12D mutant at K128 suppresses the RALB-TBK1 branch of the RAS signaling pathway in an NF1-dependent manner.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "SW1990",
+  "cell_line_id": "CVCL_1723",
   "construct": "KRAS-G12D; conditional CRISPR knock-in KRAS-G12D/K128R; shNF1",
   "assay": "immunoblotting; shRNA knockdown",
-  "notes": "Results section (Fig. 5H; Appendix Fig. S9C): SW1990 cells harbor homozygous KRAS-G12D; compared shNF1 vs shGFP control by immunoblotting for phosphorylated and total TBK1."
+  "notes": "Results section (Fig. 5H; Appendix Fig. S9C): SW1990 cells harbor homozygous KRAS-G12D; compared shNF1 vs shGFP control by immunoblotting for phosphorylated and total TBK1. [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (2026-12-26; UniProtKB:P21359 Neurofibromin, UniProtKB:Q9UHD2 TBK1, UniProtKB:P01116 KRAS, UniProtKB:P11234 RALB, MONDO:0005184 pancreatic ductal adenocarcinoma) and NCBITaxon:9606 + Cellosaurus CVCL_1723 (identifier_lookups.py). Triple UniProtKB:P21359 INHIBITS UniProtKB:Q9UHD2 (edge_constraints.yaml v2.2; shNF1 increases TBK1 phosphorylation in KRAS-G12D SW1990 cells). RTX-KG2 check: 0 existing edges for UniProtKB:P21359|UniProtKB:Q9UHD2 and NCBIGene:4763|NCBIGene:29110."
 }

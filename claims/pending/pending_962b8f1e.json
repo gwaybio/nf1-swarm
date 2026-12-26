@@ -8,7 +8,28 @@
   "source_date": "2024-06-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5921",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005097",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0090398",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "962b8f1e",
@@ -30,7 +56,9 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Concordantly, the gene set enrichment analysis (GSEA) of the TCGA data from LUSC patients revealed that loss of NF1 or RASA1 was associated with senescence expression signatures, SenMayo (Saul et al, 2022) and Fridman_Senescence_up (Fridman and Tainsky, 2008) (Fig. 4H).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": "gene set enrichment analysis (GSEA) of TCGA LUSC RNA-seq data",
-  "notes": "Results section (Fig. 4H) and Methods (Gene expression analysis): TCGA LUSC tumors stratified by combined NF1/RASA1 status; preranked GSEA v4.3.2 with 1000 permutations."
+  "notes": "Results section (Fig. 4H) and Methods (Gene expression analysis): TCGA LUSC tumors stratified by combined NF1/RASA1 status; preranked GSEA v4.3.2 with 1000 permutations. [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (2026-12-26; NCBIGene:4763 NF1, NCBIGene:5921 RASA1, MONDO:0005097 squamous cell lung carcinoma, GO:0090398 cellular senescence) and NCBITaxon:9606 + UBERON:0002048 (identifier_lookups.py). Claim-only (semantic_triple: null): composite NF1/RASA1 loss associated with senescence gene-expression signature enrichment within LUSC cohort does not fit GENE_ASSOCIATED_WITH_CONDITION (requires Disease/Phenotype object). RTX-KG2 check: 0 existing edges for NCBIGene:4763|MONDO:0005097 and NCBIGene:4763|REACT:R-HSA-2559583."
 }
