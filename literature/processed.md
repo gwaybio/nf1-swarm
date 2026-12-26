@@ -2929,3 +2929,4 @@
 | Caruana et al. 2020 | 32995446 | 4 | 2026-12-26 | 3369a64f, 9880cb1c, 9861b7b3, ec1b44a2 |
 | Litwińczuk MC, Garg S, Lea-Carnall C, Trujillo-Barreto NJ (2026) — Hum Brain Mapp | 41631643 | 6 | 2026-12-26 | pending_5fb74e30, pending_ddf0fb39, pending_f4834a41, pending_1e5ff43d, pending_a97d6d2a, pending_3fc42084 |
 | Nakagawa E, Miura A, Suzuki K et al. (2023) Gen Thorac Cardiovasc Surg Cases — radiation-associated non-NF1 cervical esophageal low-grade MPNST with schwannoma-like margin case report in 67-year-old female (explicitly without NF1; literature review of 17 esophageal MPNST cases showed no association with NF1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 39516973 | 0 | 2026-12-26 | 0 claims |
+| Lai et al. (2021) — Medicine (Baltimore) | 34678901 | 2 | 2026-12-26 | 268a3908, 66459600 |
