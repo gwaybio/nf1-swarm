@@ -8,7 +8,28 @@
   "source_date": "2023-03-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012692",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007183",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +60,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "T2-weighted MRI bidirectional cross-product measurement",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "claim_text": "In an unplanned paired sub-analysis of children with NF1 harboring thalamic or lentiform FASI (n=6 age-matched pairs), selumetinib-treated FASI showed worse size outcomes (more growth or less shrinkage in bidirectional cross-product) than untreated NF1 control FASI (Wilcoxon signed-rank p=0.03).",
   "claim_type": "drug_response",
@@ -42,6 +68,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "In each of the six pairs, the outcome for thalamic or lentiform FASI after treatment was worse (more growth or less shrinkage) than without treatment. In a Wilcoxon signed rank test, the change in cross product for untreated FASI was less than the change in cross product for their treated counterpart (p = 0.03).",
-  "notes": "Small unplanned sub-analysis (Results, Figure 5; Discussion): overall 7 treated (median change -0.48%, range -27.36% to 253.59%) vs 14 untreated (median change -16.01%, range -57.24% to 23.67%) patients with thalamic/lentiform FASI, 6 age-matched pairs at paired time points. Authors explicitly caution that causality is uncertain given the small sample size.",
+  "notes": "Small unplanned sub-analysis (Results, Figure 5; Discussion): overall 7 treated (median change -0.48%, range -27.36% to 253.59%) vs 14 untreated (median change -16.01%, range -57.24% to 23.67%) patients with thalamic/lentiform FASI, 6 age-matched pairs at paired time points. Authors explicitly caution that causality is uncertain given the small sample size. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — unplanned paired sub-analysis comparing measured lesion cross-product change in treated vs untreated thalamic/lentiform FASI [n=6 pairs, p=0.03]; no Biolink predicate fits cleanly). Entities (HAS_OBJECT): CHEBI:90227 (Selumetinib), MONDO:0018975 (neurofibromatosis type 1), HP:0012692 (Focal T2 hyperintense thalamic lesion), HP:0007183 (Focal T2 hyperintense basal ganglia lesion; covers lentiform nucleus). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (compound tissue 'thalamus and lentiform nucleus' spans two distinct structures), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB (checked 2026-12-26): 0 direct edges for MONDO:0018975->HP:0012692, MONDO:0018975->HP:0007183, CHEBI:90227->MONDO:0018975. Sources (2026-12-26): SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (MONDO/HP/OBI/ECO), NCBI Taxonomy, edge_constraints.yaml v2.2.",
   "pending_id": "ef5d6fdb"
 }
