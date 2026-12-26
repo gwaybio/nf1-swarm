@@ -10,7 +10,33 @@
   "source_date": "2025-08-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:5864",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:4911",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +47,23 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "scalp",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000403",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +74,5 @@
   "source_quote": "The patient began adjuvant chemotherapy following the SARC006 protocol4 with doxorubicin/ifosfamide and ifosfamide/etoposide. Following 4 cycles of chemotherapy, she underwent re-excision of the scar and underlying periosteum, with no residual MPNST found on pathology.",
   "assay": "pathology",
   "variant": null,
-  "notes": "Single pediatric case report (n=1; Case Presentation). Baseline MRI/PET staging after subtotal excision showed residual neurofibroma and no metastatic disease. Patient completed a total of 6 cycles of chemotherapy with good scalp wound healing."
+  "notes": "Single pediatric case report (n=1; Case Presentation). Baseline MRI/PET staging after subtotal excision showed residual neurofibroma and no metastatic disease. Patient completed a total of 6 cycles of chemotherapy with good scalp wound healing. Grounding (2026-12-26, SRI Name Resolver + Node Normalizer + curie-registry): CHEBI:28748 (doxorubicin), CHEBI:5864 (ifosfamide), CHEBI:4911 (etoposide), MONDO:0017827 (MPNST), MONDO:0018975 (neurofibromatosis type 1), NCBITaxon:9606 (Homo sapiens), UBERON:0000403 (scalp). Claim-only (semantic_triple: null, DESIGN.md A7): multimodal adjuvant combination chemotherapy plus surgical re-excision clinical/pathologic outcome cannot be reduced to a single Drug TREATS Disease triple. SARC006 is referenced as the published protocol followed rather than trial enrollment, so no ClinicalTrial node was added."
 }
