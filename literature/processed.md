@@ -2370,3 +2370,4 @@
 | Zhao F, Yue X, Wang G et al. (2025) Int J Dev Neurosci | 40879249 | 5 | 2026-12-25 | d4e69b9a, 5b37248b, ccf6d809, f5f1bb43, 8fcca737 |
 | Fleming et al. (2023) Mol Genet Genomic Med | 36444392 | 16 | 2026-12-25 | 851b3b37, 5c3906fa, 77bc7704, 14afead2, b0420375, 734a4ea9, 87e1fe5e, 6d662ac2, 700fd67b, 7063f2cb, 486eee62, 3756d013, 40f2e9fc, 7d15cc60, a8b8ffc4, 71dbdc3f |
 | Oukassem S, Abourak C, Sqalli Houssaini A et al. (2025) Radiol Case Rep — sporadic non-NF1 left shoulder MPNST case report (26-year-old male explicitly without personal/family history or clinical stigmata of NF1; no NF1 genetic testing or primary NF1 biology reported; out of scope, 0 NF1 claims) | 40600120 | 0 | 2026-12-25 | 0 claims |
+| Dupuis et al. (2023) — J Endocr Soc | 37409183 | 10 | 2026-12-25 | fbd77574, e11f65b9, 412768a9, 886bd453, d495cccf, 8af4175c, f98535f8, e721a275, 012d0292, 4f7cf6c9 |
