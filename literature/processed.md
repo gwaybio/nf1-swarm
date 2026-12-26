@@ -2534,3 +2534,4 @@
 | Malla et al. (2016) J Korean Neurosurg Soc | 27847582 | 4 | 2026-12-25 | pending_2ebdbee1, pending_9f278b68, pending_405e7e5f, pending_6280aa70 |
 | Jeong et al. (2010), Korean J Intern Med | 20526399 | 2 | 2026-12-25 | a98649a8, 71521997 |
 | VandeVrede et al. (2016) Neurology | 27765822 | 2 | 2026-12-25 | 0cefeb01, 5d39a3fb |
+| Kang et al. (2022) — Sensory neuronopathy in a patient with NF1 | 36397418 | 5 | 2026-12-25 | 46bb9cc7, cc388d3b, a41ce38e, cf608636, e19b8ab6 |
