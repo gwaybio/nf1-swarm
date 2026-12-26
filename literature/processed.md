@@ -2223,3 +2223,4 @@
 | Wu LMN, Deng Y, Wang J et al. (2018) | 29438698 | 18 | 2026-12-25 | 2697e126, 66ddfbab, 189bde5f, 3f39c8fc, 4e969bcf, 33e1d489, d4c94161, 10ad4c1c, e03646c0, 1ee895bf, 23f57aba, 628713c9, 7fc48417, b8893fac, 01612665, 192011b0, b0f5f24d, cd90a05d |
 | Lucas et al. (2020) — Neurooncol Adv | 33880447 | 4 | 2026-12-25 | cdedb235, 23056780, 89862afd, 1823a888 |
 | Dehner C, Moon CI, Zhang X et al. (2021) — JCI Insight | 33591953 | 14 | 2026-12-25 | 31b30eb5, 97b94b03, 6ec220fa, 75936e38, 30a1ec5f, 0d7968b8, 155d799d, b9997741, 9bbcc237, e7f7aa3f, 699f0633, a57184c3, 131d85db, 2bc433df |
+| Cavallo ND, Maggi G, Ferraiuolo F et al. (2023) Children (Basel) | 36832459 | 9 | 2026-12-25 | pending_0fddc19a, pending_0ca8dbf3, pending_c89d1286, pending_773d063d, pending_b6a4aae9, pending_041907a1, pending_039395aa, pending_3f082d5a, pending_1efe1716 |
