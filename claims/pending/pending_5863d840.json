@@ -8,11 +8,43 @@
   "source_date": "2025-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0850335",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "IDH-wildtype glioblastoma",
+    "object_id": "MONDO:0850335"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,15 +52,20 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +80,5 @@
   "source_quote": "The trajectory of GBM progression was inferred based on mutated genes included in the six signaling pathways that were present in more than 10% of all samples. The model captured the early drivers including EGFR amplification, and somatic mutations in NF1, PTEN and TP53 (Supplementary Fig 4).",
   "tissue": "brain",
   "assay": "targeted next-generation sequencing, copy number variation analysis (CNVkit), and CAPRI/TRONCO evolutionary trajectory inference",
-  "notes": "Cross-sectional evolutionary trajectory inference using CAPRI in TRONCO on n=177 IDH-wildtype glioblastoma samples with SNV (MAF >= 5%) and CNV data (Fig. 4, Supplementary Fig 4)."
+  "notes": "Cross-sectional evolutionary trajectory inference using CAPRI in TRONCO on n=177 IDH-wildtype glioblastoma samples with SNV (MAF >= 5%) and CNV data (Fig. 4, Supplementary Fig 4). [Otto grounding 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (NCBIGene:1956 EGFR, NCBIGene:5728 PTEN, MONDO:0850335 IDH-wildtype glioblastoma, UBERON:0000955 brain, NCBITaxon:9606 Homo sapiens), NF1 core cache (NCBIGene:4763 NF1, NCBIGene:7157 TP53), and ECO (ECO:0000180 clinical study evidence). Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0850335 (biolink:gene_associated_with_condition). RTX-KG2 check (2026-12-26): 0 direct edges for NCBIGene:4763|MONDO:0850335 (and 0 for NCBIGene:4763|MONDO:0018177, NCBIGene:1956|MONDO:0850335, NCBIGene:5728|MONDO:0850335, NCBIGene:7157|MONDO:0850335)."
 }
