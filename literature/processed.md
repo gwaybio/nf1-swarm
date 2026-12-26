@@ -2524,3 +2524,4 @@
 | Tsirikos AI, Dhokia R, Wordie S (2018) | 30627004 | 4 | 2026-12-25 | pending_55084023, pending_59d83997, pending_01556a2f, pending_50affce3 |
 | Bowman et al. (2023) — Eye (Lond) | 35562551 | 6 | 2026-12-25 | a031651d, 54aad709, f904b3aa, 39ed0230, a7075930, fc9aac38 |
 | Lau et al. (2024) | 39225289 | 7 | 2026-12-25 | da662095, 2f5ed21b, a70af206, 1f6e5742, 482dfc31, d66e13a4, cdf97596 |
+| Lancaster et al. (2010) Muscle Nerve | 19918771 | 1 | 2026-12-25 | fccf2613 |
