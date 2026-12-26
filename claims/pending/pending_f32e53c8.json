@@ -14,22 +14,69 @@
   "source_date": "2025-07-13",
   "source_quote": "The analysis revealed a clear enrichment of DNA repair-related pathways in genes with higher pathogenicity scores in the case group. In particular, the DNA mismatch repair pathway reached statistical significance (FDR ≤ 0.05), while other pathways such as base excision repair, homologous recombination, and nucleotide excision repair showed positive enrichment scores (NES > 0), though with FDR values > 0.05 (Fig. 3).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5358508",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-73884",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5693538",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5696398",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "UK Biobank validation cohort (n=217 ACMG P/LP NF1 carriers: 71 cancer cases, 146 age-balanced controls, median age 60.7y; Methods 'Validation cohort selection', WebGestalt GSEA against Homo sapiens WikiPathways, statistical significance threshold FDR <= 0.05).",
+  "notes": "UK Biobank validation cohort (n=217 ACMG P/LP NF1 carriers: 71 cancer cases, 146 age-balanced controls, median age 60.7y; Methods 'Validation cohort selection', WebGestalt GSEA against Homo sapiens WikiPathways, statistical significance threshold FDR <= 0.05). Grounding (2026-12-26, SRI Name Resolver + Node Normalizer; NCBIGene, MONDO, HPO, Reactome, NCBITaxon): claim-only (semantic_triple: null) because edge_constraints.yaml has no Pathway->Disease enrichment predicate and the claim combines significant MMR enrichment with non-significant BER/HR/NER enrichment; REACT:R-HSA-5693538 normalizes to GO:0000724 in Node Normalizer. RTX-KG2 checked for NCBIGene:4763|MONDO:0004992 (0 direct matches returned).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "assay": "UK Biobank exome variant analysis and WebGestalt Gene Set Enrichment Analysis (WikiPathways Homo sapiens, cumulative eVAI ACMG pathogenicity score difference across 208 GENTURIS genes)",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
