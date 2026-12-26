@@ -2407,3 +2407,4 @@
 | Kouli et al. (2025) | 40691558 | 3 | 2026-12-25 | fb8507e0, 50616dc1, 280f7c3c |
 | Lam HY, Harun Nor Rashid SAB (2022) | 35308189 | 4 | 2026-12-25 | pending_5c0f29db, pending_54533cdd, pending_bc9eaa64, pending_8f667297 |
 | Vidal-Millan et al. (2023) — Front Oncol | 38260834 | 6 | 2026-12-25 | 25bd7975, b9d7bc10, affbd7e2, 20dd79bc, 7832137f, c30772cf |
+| Wang et al. (2018) | 30104415 | 16 | 2026-12-25 | 1f8c26ea, f95fd4f6, 3407bc0c, 75d23f2a, 13984777, ac9badc4, 9128ac18, d60a53ba, c0835978, 10afb96d, f8f6250d, 64356372, e045353c, 3a45b950, d1a221c1, f6aee894 |
