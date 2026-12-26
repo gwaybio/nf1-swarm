@@ -2628,3 +2628,4 @@
 | Wu X, Simpson J, Hong JH et al. (2011) J Clin Invest — Raf1(L613V) Noonan syndrome mouse model & MEK inhibition; out of scope, 0 NF1 claims | 21339642 | 0 | 2026-12-26 | 0 claims |
 | Vandenbroucke et al. (1997) Eur Spine J | 9294753 | 4 | 2026-12-26 | 5b92058f, de7f45c6, c09cbf50, 10e3e338 |
 | Zhou et al. (2016) Oncotarget | 26993773 | 14 | 2026-12-26 | 6df6e2d9, 3226a0c0, 94792ecf, 624e749d, b94f001a, 5091dfc6, 47dc8160, d5ce092f, 556520ac, cc7f1aa8, ad1d4c16, 3dfd60c6, 8c983cf5, 93fdf036 |
+| Nose et al. (2013) J Med Invest | 24190034 | 3 | 2026-12-26 | pending_551b6f86, pending_87c4ef75, pending_654b5f4b |
