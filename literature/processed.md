@@ -2894,3 +2894,4 @@
 | Haebich KM, Pride NA, Walsh KS et al. (2019) BMJ Open — cross-sectional multimodal NF1-ASD study protocol; no empirical results, 0 NF1 claims | 31558455 | 0 | 2026-12-26 | 0 claims |
 | Hung PY, Moerland JA, Leal AS et al. (2025) Cancers (Basel) | 40563570 | 19 | 2026-12-26 | 5a3ca51b, 6f3f1cd4, 050bcb5f, d8b4c573, 51db1b43, 6a6c5dc3, 10c4f88b, ae24afe0, 5f2fd3ac, 44397a29, 56ffa24b, 5c71e8e9, e9d015d9, 5e10527c, da0ea0f2, 8806bacb, 6c6f63c5, 26e4b362, 3fa90e74 |
 | Rodriguez et al. (2019) Acta Neuropathol Commun | 31462295 | 17 | 2026-12-26 | d4fd9094, b9b4bb6d, cc872637, b0f9b4d7, 7c6eb65e, 60c65526, 31e44b6d, bb26c1d0, e8f636a7, 61a5e4a0, fbb460f1, 7c1f0232, fc28b5ff, 6efdc05e, 7c2f4011, eb01393a, f1dd016a |
+| Alshayhan & Hamdy (2025) | 40591546 | 2 | 2026-12-26 | pending_45780838, pending_6f41b854 |
