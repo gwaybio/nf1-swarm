@@ -17,10 +17,33 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Numerical Rating Scale-11 (NRS-11) and Brief Pain Inventory (BPI)",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "malignant peripheral nerve sheath tumor",
+    "subject_id": "MONDO:0017827",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Pain",
+    "object_id": "HP:0012531"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02008877",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +52,12 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "SARC023 baseline PRO evaluation (Section 3.4). Mean (SD, range) baseline overall pain intensity was 4.8 (3.9; 0-10), tumor pain intensity 5.1 (3.8; 0-10), and pain interference 3.9 (3.0; 0-10). Cohort includes 3 phase 1 NF1-associated MPNST patients and 10 phase 2 MPNST patients (half NF1-associated)."
+  "notes": "SARC023 baseline PRO evaluation (Section 3.4). Mean (SD, range) baseline overall pain intensity was 4.8 (3.9; 0-10), tumor pain intensity 5.1 (3.8; 0-10), and pain interference 3.9 (3.0; 0-10). Cohort includes 3 phase 1 NF1-associated MPNST patients and 10 phase 2 MPNST patients (half NF1-associated). Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer): MPNST=MONDO:0017827, Pain=HP:0012531, SARC023=CLINICALTRIALS:NCT02008877, organism=NCBITaxon:9606. Predicate HAS_PHENOTYPE (biolink:has_phenotype; Disease -> Phenotype). RTX-KG2 check: MONDO:0017827|HP:0012531 (0 existing edges)."
 }

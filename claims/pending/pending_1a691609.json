@@ -17,10 +17,27 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "noncompartmental pharmacokinetic analysis of blood samples (Phoenix WinNonlin v6.2.1)",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:9168",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:177770",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02008877",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +46,12 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "SARC023 Phase 1 steady-state pharmacokinetics collected on cycle 1, day 15 (Section 2.5, 3.3). Mean (SD) ganetespib t1/2 was 6.4 (2.1) hours and 6.0 (0.9) hours; complete PK parameters (AUC, Cmax, Vss, clearance) could not be reliably determined due to sampling time inconsistencies and assay sensitivity."
+  "notes": "SARC023 Phase 1 steady-state pharmacokinetics collected on cycle 1, day 15 (Section 2.5, 3.3). Mean (SD) ganetespib t1/2 was 6.4 (2.1) hours and 6.0 (0.9) hours; complete PK parameters (AUC, Cmax, Vss, clearance) could not be reliably determined due to sampling time inconsistencies and assay sensitivity. Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer): sirolimus=CHEBI:9168, ganetespib=CHEBI:177770, SARC023=CLINICALTRIALS:NCT02008877, organism=NCBITaxon:9606. Claim-only (semantic_triple=null): pharmacokinetic trough level measurement (no Biolink predicate)."
 }
