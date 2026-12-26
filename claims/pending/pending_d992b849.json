@@ -16,7 +16,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0340613",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0010680",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033823",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +46,19 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "mediastinum",
+  "tissue_id": "UBERON:0003728",
   "assay": "MRI, CT angiogram, and intraoperative thoracotomy",
-  "notes": "Full text accessed via PMC3604250 HTML viewer (publisher XML download disabled). Case presentation describes 'A previously fit 39-year-old male smoker with a history of neurofibromatosis (NF) type 1' with right-sided Horner's syndrome and T1/T2 sensori-motor weakness. Investigations report preoperative MRI showing 'a 9x7 cm mass and a 2x3 cm thyrocervical aneurysm at the superior aspect of the mass' confirmed by CT angiogram; ultrasound-guided biopsy showed neurofibroma and blood-stained pleural fluid had no malignant cells. Treatment: coil embolisation of the aneurysm. Outcome and follow-up: thoracotomy confirmed 'a large mediastinal haematoma' (not evacuated). Single case report (n=1)."
+  "notes": "Full text accessed via PMC3604250 HTML viewer (publisher XML download disabled). Case presentation describes 'A previously fit 39-year-old male smoker with a history of neurofibromatosis (NF) type 1' with right-sided Horner's syndrome and T1/T2 sensori-motor weakness. Investigations report preoperative MRI showing 'a 9x7 cm mass and a 2x3 cm thyrocervical aneurysm at the superior aspect of the mass' confirmed by CT angiogram; ultrasound-guided biopsy showed neurofibroma and blood-stained pleural fluid had no malignant cells. Treatment: coil embolisation of the aneurysm. Outcome and follow-up: thoracotomy confirmed 'a large mediastinal haematoma' (not evacuated). Single case report (n=1). [Otto grounding 2026-12-26] Grounded via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (MONDO/HPO/UBERON/EFO/UMLS): neurofibromatosis type 1 -> MONDO:0018975 (Disease); arterial aneurysm (thyrocervical aneurysm lacks a specific MONDO/HPO term; UMLS fallback) -> UMLS:C0340613 (Disease); hematoma (absent from HPO; EFO fallback) -> EFO:0010680 (Phenotype); mediastinal mass -> HP:0033823 (Phenotype). Context IDs: organism_id=NCBITaxon:9606, tissue_id=UBERON:0003728 (mediastinum); assay ('MRI, CT angiogram, and intraoperative thoracotomy') left without assay_id (composite clinical procedures). Left claim-only (semantic_triple: null, DESIGN.md A7): single-patient clinical presentation chain (ruptured thyrocervical aneurysm causing haematoma presenting as right apical mediastinal mass mimicking malignancy in an NF1 smoker) does not map cleanly to a single Biolink predicate without overgeneralizing. RTX-KG2 check (2026-12-26): 0 existing edges for MONDO:0018975->HP:0033823 and MONDO:0018975->EFO:0010680."
 }
