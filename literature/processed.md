@@ -2919,3 +2919,4 @@
 | Lalancette et al. (2022) — J Neurodev Disord | 35869419 | 11 | 2026-12-26 | 1145feef, 924f5f74, 304a96cc, 090af569, e0009b39, 30683ac0, bb84b4cf, 578c24da, cb3b94d6, 4b548122, 36465b5f |
 | Trippett et al. (2022) Target Oncol | 35715627 | 5 | 2026-12-26 | 5acf5085, bf3b7442, dcd57b17, 66c8dc72, 4d6fb478 |
 | Moutal et al. (2018) Mol Neurobiol | 28660485 | 10 | 2026-12-26 | 0b91bdc5, b0473303, c1992eeb, b17f406a, 8700e427, 71b497b5, a9491e1c, a48b8394, ec23706c, 32c5b5f3 |
+| Nikrad et al. (2024) Mol Ther Oncol | 38595983 | 13 | 2026-12-26 | f8172406, bc1edb6b, 2eded316, 0adc5f9d, d1f4254f, eb064e05, 14ae6837, 628422b0, 934fcf1f, 3cacb267, 5ee55637, 8a972ac9, dc05f4bd |
