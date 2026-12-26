@@ -8,7 +8,38 @@
   "source_date": "2025-07-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "name": "selumetinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231695",
+      "name": "SNX-2112",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:71975",
+      "name": "retaspimycin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI69",
+      "name": "hTERT NF1 ipnNF95.11c",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,10 +65,13 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "ipnNF95.11c",
+  "cell_line_id": "CVCL_UI69",
   "cell_type": "Schwann cell",
+  "cell_type_id": "CL:0002573",
   "genotype": "NF1+/-",
   "assay": "CellTiter-Glo luminescent cell viability assay",
   "source_quote": "Meanwhile, the combinations exhibited mild inhibitory effects on non-tumor Schwann cell lines, ipnNF95.11c.",
-  "notes": "Results 3.1-3.2 and Methods 2.2 (Figure 2A-B): ipnNF95.11c is an NF1+/- non-tumor Schwann cell line immortalized from tumor-adjacent tissue of the same pNF patient as ipNF95.11bC; treated 48 h in triplicate (n=3)."
+  "notes": "Results 3.1-3.2 and Methods 2.2 (Figure 2A-B): ipnNF95.11c is an NF1+/- non-tumor Schwann cell line immortalized from tumor-adjacent tissue of the same pNF patient as ipNF95.11bC; treated 48 h in triplicate (n=3). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — mild viability inhibition of two-drug combinations in a non-tumor Schwann cell line; no Biolink predicate in edge_constraints.yaml v2.2 models multi-drug combination selectivity on non-tumor cells). Entities (HAS_OBJECT): Drug CHEBI:90227 (selumetinib), Drug CHEBI:231695 (SNX-2112), Drug CHEBI:71975 (retaspimycin), Gene NCBIGene:4763 (NF1), CellLine CVCL_UI69 (hTERT NF1 ipnNF95.11c). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_UI69, cell_type_id=CL:0002573, evidence_type=ECO:0000178 verified; assay_id left null. RTX-KG2c: 0 edges for CHEBI:90227, CHEBI:231695, or CHEBI:71975 against MONDO:0003304. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer, Cellosaurus REST API, EBI OLS4 (CL, ECO), NCBI Taxonomy, RTX-KG2c PloverDB (edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1)."
 }

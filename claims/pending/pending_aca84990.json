@@ -8,7 +8,26 @@
   "source_date": "2025-07-16",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "name": "selumetinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231695",
+      "name": "SNX-2112",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "name": "plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +53,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "statistical_association",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "sciatic nerve",
+  "tissue_id": "UBERON:0001322",
   "genotype": "DhhCre;Nf1f/f;Luciferase",
   "assay": "orthotopic sciatic nerve tumor transplantation; IVIS bioluminescence imaging and caliper tumor volume measurement",
   "source_quote": "The growth rate of tumors demonstrated a much stronger inhibitory effect of the combination compared to both selumetinib alone and vehicle control (Figure 4B) at different time points. The significantly different tumor sizes at the endpoint on Day 18 are shown in C based on caliper-measured sizes.",
-  "notes": "Methods 2.3, Results 3.4, and Figure 4B-D: 5x10^4 dissociated DhhCre;Nf1f/f;Luciferase DRG pNF cells injected into right sciatic nerve of 6-week-old female nude mice (n=5/group); daily dosing for 17 days starting 3 days post-transplant. Two-way ANOVA of IVIS bioluminescence showed significant cohort differences at Days 14 and 17 (p<0.001, p<0.0001); one-way ANOVA of Day 18 caliper tumor volume (1/2 x length x width^2) showed p<0.01 and p<0.0001; no significant toxicity reflected by body weight loss."
+  "notes": "Methods 2.3, Results 3.4, and Figure 4B-D: 5x10^4 dissociated DhhCre;Nf1f/f;Luciferase DRG pNF cells injected into right sciatic nerve of 6-week-old female nude mice (n=5/group); daily dosing for 17 days starting 3 days post-transplant. Two-way ANOVA of IVIS bioluminescence showed significant cohort differences at Days 14 and 17 (p<0.001, p<0.0001); one-way ANOVA of Day 18 caliper tumor volume (1/2 x length x width^2) showed p<0.01 and p<0.0001; no significant toxicity reflected by body weight loss. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — two-drug combination regimen [selumetinib + SNX-2112] compared against selumetinib monotherapy and vehicle in orthotopic mouse model; no single-drug subject represents a combination therapy). Entities (HAS_OBJECT): Drug CHEBI:90227 (selumetinib), Drug CHEBI:231695 (SNX-2112), Disease MONDO:0003304 (plexiform neurofibroma). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0001322, evidence_type=ECO:0000179 verified; genotype_id left null (compound DhhCre;Nf1f/f;Luciferase without single specified MGI allele ID) and assay_id left null. RTX-KG2c: 0 edges for CHEBI:90227|MONDO:0003304 and CHEBI:231695|MONDO:0003304. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer, EBI OLS4 (UBERON, ECO), NCBI Taxonomy, RTX-KG2c PloverDB (edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1)."
 }
