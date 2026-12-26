@@ -8,7 +8,33 @@
   "source_date": "2019-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:61390",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005575",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,11 +61,12 @@
   "knowledge_level": "observation",
   "source_quote": "In line with our previous results, NF1 knock out organoids show some resistance to EGFR-targeted therapy (afatinib) in comparison to wild type organoids, but not as evident as the resistance observed in KRAS mutant organoids (Figure 6B, Supplementary Figure 8A, 8B). Whereas the observed effects remain subtle for the monotherapies, combined inhibition of MEK (selumetinib) and EGFR/HER (afatinib) resulted in an improved cytotoxic response in NF1 knock out organoids (Figure 6B, Supplementary Figure 8A, 8B).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "P18T",
   "cell_type": "colorectal cancer organoid",
   "tissue": "colorectal tumor",
   "genotype": "APC-mutant, TP53-mutant, RAS-pathway wild-type",
   "construct": "CRISPR/Cas9 NF1 knockout (clones #6 and #12)",
   "assay": "confocal microscopy viability assay (Hoechst 33342 and DRAQ7) after 72 h treatment with 1 uM afatinib, 1 uM selumetinib, or combination",
-  "notes": "Results, Figure 6A-B and Supplementary Figure 8A-B."
+  "notes": "Results, Figure 6A-B and Supplementary Figure 8A-B. [Otto 2026-12-26] Grounded via SRI Name Resolver + SRI Node Normalizer (NCBIGene, ChEBI, MONDO, NCBITaxon); claim-only (semantic_triple: null) because this comparative combination-therapy (selumetinib + afatinib) vs monotherapy cytotoxicity claim in NF1-KO organoids cannot be reduced to a single Drug->Disease triple. RTX-KG2 check (CHEBI:90227|NCBIGene:4763): 0 existing edges. P18T lacks a Cellosaurus ID; tumor identity captured in MONDO:0005575."
 }

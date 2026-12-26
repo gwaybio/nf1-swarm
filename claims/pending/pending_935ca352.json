@@ -8,7 +8,28 @@
   "source_date": "2019-02-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:61390",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005575",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,11 +56,12 @@
   "knowledge_level": "observation",
   "source_quote": "Surprisingly, we found that only the loss of NF1 GAP activity, but not of the other RASGAPs, resulted in a significant organoid growth upon intermittent EGFR inhibition (Figure 2C).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "P18T",
   "cell_type": "colorectal cancer organoid",
   "tissue": "colorectal tumor",
   "genotype": "APC-mutant, TP53-mutant, RAS-pathway wild-type",
   "construct": "CRISPR/Cas9 GAP-domain knockout of NF1 (px458 SpCas9-2A-GFP)",
   "assay": "calcein green organoid size and count assay upon intermittent EGFR inhibition (EGF-depleted medium with 0.2-1.0 uM afatinib)",
-  "notes": "Results, Figure 2C and Supplementary Figure 1C. Nine expressed RASGAPs with active GAP domains (NF1, RASA1, RASA2, RASA3, RASA4, RASAL1, RASAL2, SYNGAP1, DAB2IP) were targeted individually in P18T organoids; RASAL3 was not expressed."
+  "notes": "Results, Figure 2C and Supplementary Figure 1C. Nine expressed RASGAPs with active GAP domains (NF1, RASA1, RASA2, RASA3, RASA4, RASAL1, RASAL2, SYNGAP1, DAB2IP) were targeted individually in P18T organoids; RASAL3 was not expressed. [Otto 2026-12-26] Grounded via SRI Name Resolver + SRI Node Normalizer (NCBIGene, ChEBI, MONDO, NCBITaxon); claim-only (semantic_triple: null) because no Biolink predicate in edge_constraints.yaml encodes gene-knockout-mediated drug resistance. RTX-KG2 check (NCBIGene:4763|NCBIGene:1956): 0 existing edges. P18T is a patient-derived organoid without a Cellosaurus ID; tumor identity captured in MONDO:0005575 rather than CL/UBERON."
 }
