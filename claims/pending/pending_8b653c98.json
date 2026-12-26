@@ -14,24 +14,59 @@
   "source_tier": "primary",
   "source_quote": "The mean size of the xenograft tumor treated with cDDP was significantly reduced in comparison with the untreated group (left panel of Figure 1A). Although treatment with high dose of cDDP demonstrated a high tumor reduction and proportion of survival, no significant difference was found between the two groups treated with 7 and 10.5 mg/kg cDDP, respectively (Figure 1A).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Section 2.4 & 3.1: Athymic nu/nu mice (6-8 weeks, n=5/group) injected subcutaneously with 3x10^6 S462-TY cells; single i.v. cDDP administered at ~100 mm3 tumor volume and monitored every 3 days (two-way ANOVA, p < 0.05). Authors note doses >7 mg/kg were associated with body weight loss, and PEGylated liposomal cDDP (PL-cDDP) at corresponding doses gave similar outcomes (Figure 1B).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27899",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Section 2.4 & 3.1: Athymic nu/nu mice (6-8 weeks, n=5/group) injected subcutaneously with 3x10^6 S462-TY cells; single i.v. cDDP administered at ~100 mm3 tumor volume and monitored every 3 days (two-way ANOVA, p < 0.05). Authors note doses >7 mg/kg were associated with body weight loss, and PEGylated liposomal cDDP (PL-cDDP) at corresponding doses gave similar outcomes (Figure 1B). | Grounded by Otto on 2026-12-26: CHEBI:27899 (Cisplatin) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (malignant peripheral nerve sheath tumor); additional nodes MONDO:0018975 (neurofibromatosis type 1), CVCL_JK02 (S462.TY). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_JK02 (S462.TY); genotype_id left null (nu/nu athymic nude stock without specific MGI allele stated); assay_id left null (no exact OBI term). RTX-KG2c check: 0 direct edges for CHEBI:27899 -> MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer, EBI OLS4, Cellosaurus, NCBI Taxonomy, RTX-KG2c PloverDB (accessed 2026-12-26).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "cisplatin",
+    "subject_id": "CHEBI:27899",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "S462-TY",
+  "cell_line_id": "CVCL_JK02",
   "assay": "subcutaneous xenograft tumor volume measurement",
   "genotype": "nu/nu"
 }
