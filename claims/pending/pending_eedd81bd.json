@@ -12,7 +12,33 @@
   "source_tier": "primary",
   "source_quote": "Since PLK1 is a target of AURKA, we co-treated cells with a PLK1 inhibitor and an AURKA inhibitor and used the Chou-Talalay method to determine if there were any synergistic effects between them [ 28 ]. The combination index was 1.05 indicating that the two drugs were additive in combination and not synergistic (data not shown).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231358",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:125628",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5347",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6790",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "curation_history": [
@@ -20,12 +46,18 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "Methods (\"In vitro cytotoxicity assay\") specifies BI6727 (volasertib) and MLN8237 (alisertib) in combination in triplicate for 4 days measured by MTS assay; underlying dose matrix is not shown (\"data not shown\"), so strength is capped at 2.",
+  "notes": "Methods (\"In vitro cytotoxicity assay\") specifies BI6727 (volasertib) and MLN8237 (alisertib) in combination in triplicate for 4 days measured by MTS assay; underlying dose matrix is not shown (\"data not shown\"), so strength is capped at 2. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — drug-combination Chou-Talalay interaction measurement CI=1.05 additive/non-synergistic has no faithful Biolink predicate). Entities: CHEBI:231358 (volasertib/BI6727), CHEBI:125628 (alisertib/MLN8237), NCBIGene:5347 (PLK1), NCBIGene:6790 (AURKA), MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:9606; cell_type_id left unset. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), NCBI Taxonomy (2026-12-26); RTX-KG2c PloverDB checked 2026-12-26 (n/a for claim-only).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "MPNST cell",
   "assay": "MTS proliferation assay (4 days) with Chou-Talalay combination index analysis"
 }

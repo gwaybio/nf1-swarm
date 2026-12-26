@@ -12,7 +12,23 @@
   "source_tier": "primary",
   "source_quote": "At lower doses BI6727 was not as effective and caused a temporary reduction in tumor volume at 35 mg/kg, and at 10 and 25 mg/kg it did not differ from the vehicle alone ( Figure 6B ).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231358",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "curation_history": [
@@ -20,13 +36,20 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "notes": "STS26T sporadic human MPNST xenografts in 6-week-old female athymic nude mice; vehicle was 0.1 N HCl in 0.9% saline via oral gavage 3x/week (Methods \"MPNST xenograft\", Figure 6B).",
+  "notes": "STS26T sporadic human MPNST xenografts in 6-week-old female athymic nude mice; vehicle was 0.1 N HCl in 0.9% saline via oral gavage 3x/week (Methods \"MPNST xenograft\", Figure 6B). | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — dose-dependent mixed temporary reduction at 35 mg/kg and null effect at 10/25 mg/kg cannot be collapsed into a single positive or negative triple). Entities: CHEBI:231358 (volasertib/BI6727), MONDO:0017827 (MPNST), CVCL_8917 (STS26T). Context: organism_id=NCBITaxon:10090, cell_line_id=CVCL_8917; cell_type_id left unset. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), Cellosaurus API, NCBI Taxonomy (2026-12-26); RTX-KG2c PloverDB checked 2026-12-26: 0 existing edges between CHEBI:231358 and MONDO:0017827.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "STS26T",
+  "cell_line_id": "CVCL_8917",
   "cell_type": "MPNST cell",
   "assay": "subcutaneous MPNST xenograft tumor volume measurement (digital calipers every 3 days)"
 }
