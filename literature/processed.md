@@ -3012,3 +3012,4 @@
 | Motta et al. (2017) Case Rep Ophthalmol | 28690538 | 1 | 2026-12-26 | pending_785ca73d |
 | Yasuda KI, Nobeyama Y, Ishiji T et al. (2020) — Clin Case Rep | 33235741 | 2 | 2026-12-26 | 00fee4fd, 8ce7fedf |
 | Aubrey RE, Psarianos P, Santiago AT et al. (2026) — Cancer | 41568612 | 13 | 2026-12-26 | cafb73f8, 018d6aff, 42609d51, f755aaa6, 344c2ce0, aff4dd3f, 71e27bf9, dffb5248, 22a4741b, e0328274, 4299448c, f2b563d7, 353e233a |
+| Torre et al. (2020) — Acta Neuropathol Commun | 32665022 | 1 | 2026-12-26 | pending_6dd1dcee |
