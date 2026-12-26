@@ -2487,3 +2487,4 @@
 | Younes B, Mielke D, Rohde V, Abboud T (2025) Acta Neurochir (Wien) — retroperitoneal and pelvic schwannoma/neurofibroma resection with intraoperative neuromonitoring (13 patients: 8 schwannomas, 3 neurofibromas, 1 ganglioneuroma, 1 chronic hematoma; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; out of scope, 0 NF1 claims) | 41359213 | 0 | 2026-12-25 | 0 claims |
 | Mallikarjuna et al. (2023) | 36923202 | 3 | 2026-12-25 | 08e8491e, a980368e, 3f1aee13 |
 | Dounas M, Mercier FJ, Lhuissier C et al. (1995) — Can J Anaesth | 7614652 | 1 | 2026-12-25 | pending_a05b361a |
+| Kamran et al. (2013) Radiol Oncol | 24133387 | 8 | 2026-12-25 | 893317b6, a9253769, 99a77fe1, 542b5251, 47a73fe9, 91808bc2, feab8cfc, 9d220a0c |
