@@ -8,7 +8,33 @@
   "source_date": "2023-02-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001920",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005098",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:15365",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6437",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,13 +45,25 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.6179T>G (p.Leu2060*)",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31336729T>G",
+    "mane_c_hgvs": "NM_001042492.3:c.6242T>G",
+    "mane_p_hgvs": "NP_001035957.1:p.(Leu2081Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "pending_id": "0f85f186",
   "claim_text": "In a pediatric NF1 patient with bilateral renal artery stenosis treated with angioplasty at age 5 and two episodes of stroke at ages 2 and 6, the second stroke occurred despite prophylactic oral aspirin (100 mg/day) combined with levetiracetam (500 mg twice daily).",
@@ -34,5 +72,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "His clinical history was also remarkable for bilateral renal artery stenosis at the age of 5 years treated with angioplasty and for two episodes of stroke at the age of 2 and 6 years. The second episode occurred despite the prophylactic aspirin therapy at the dose of 100 mg orally per day started in combination with levetiracetam at the dosage of 500 mg orally 2 times a day after the first stroke.",
-  "notes": "Case report (n=1, 8-year-old boy with NF1, de novo NF1 NM_000267.3:c.6179T>G, p.Leu2060*). Subsequent sentences in Case description report that brain MRI/MRA at age 8 showed 'a large chronic infarct in the right middle and posterior cerebral arteries territories' and 'marked stenosis of both supra-clinoid portions of the internal carotid arteries, with absent flow signal in the middle cerebral arteries and anterior cerebral arteries and extensive moyamoya collaterals', consistent with severe moyamoya syndrome."
+  "notes": "Case report (n=1, 8-year-old boy with NF1, de novo NF1 NM_000267.3:c.6179T>G, p.Leu2060*). Subsequent sentences in Case description report that brain MRI/MRA at age 8 showed 'a large chronic infarct in the right middle and posterior cerebral arteries territories' and 'marked stenosis of both supra-clinoid portions of the internal carotid arteries, with absent flow signal in the middle cerebral arteries and anterior cerebral arteries and extensive moyamoya collaterals', consistent with severe moyamoya syndrome. [Otto 2026-12-25] Grounded via SRI Name Resolver + Node Normalizer (2026-12-25), EBI OLS4 (NCBITaxon:9606), and VariantValidator 4.0.1.dev7+gbdab9c72f (normalized NM_000267.3:c.6179T>G to GRCh38/MANE Select). Entities: neurofibromatosis type 1 (MONDO:0018975), renal artery stenosis (HP:0001920), stroke disorder (MONDO:0005098, canonicalized from HP:0001297), acetylsalicylic acid/aspirin (CHEBI:15365), levetiracetam (CHEBI:6437). Left semantic_triple null (claim-only per DESIGN.md A7: composite clinical outcome / breakthrough stroke despite prophylactic aspirin + levetiracetam)."
 }
