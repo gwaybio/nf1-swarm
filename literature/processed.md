@@ -2201,3 +2201,4 @@
 | Adel Fahmideh et al. (2018) Clin Epidemiol | 29950902 | 4 | 2026-12-25 | b09bc309, a935810a, dfec1eed, f496752a |
 | Foji et al. (2021) Iran J Nurs Midwifery Res | 34422615 | 7 | 2026-12-25 | pending_067fa295, pending_3ded75fd, pending_9160c86b, pending_953c37a5, pending_cdf0f726, pending_f18407b9, pending_fc2e96d3 |
 | Carrió M, Mazuelas H, Richaud-Patin Y et al. (2019) Stem Cell Reports | 30713041 | 11 | 2026-12-25 | f824e892, 19da2ab0, 04e71c6a, 4c4cddd8, 6c5b2be1, 68b6f705, 326ac659, b79b73f6, 46c62e17, 45c7b677, 8a4e75ba |
+| Hakozaki et al. (2017) World J Surg Oncol | 28835241 | 5 | 2026-12-25 | 3f50d412, cc901f93, 93284cda, 00e3d73d, 0af863b5 |
