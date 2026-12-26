@@ -16,19 +16,36 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "EHR SNOMED CT code count comparison (Wilcoxon rank-sum test)",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Cohort context (Results, Diagnostic Overview and EHR Results): N=123 NF1 variant-positive participants (65 diagnosed, 58 undiagnosed) vs N=182,459 All of Us CDR v7 participants with short-read GS and >=1 EHR diagnosis. Authors note that EHR differences may contribute to apparent reduced penetrance for NF1.",
+  "notes": "Cohort context (Results, Diagnostic Overview and EHR Results): N=123 NF1 variant-positive participants (65 diagnosed, 58 undiagnosed) vs N=182,459 All of Us CDR v7 participants with short-read GS and >=1 EHR diagnosis. Authors note that EHR differences may contribute to apparent reduced penetrance for NF1. [Otto 2026-12-26] Grounded via SRI Node Normalizer + nf1_core_cache (NCBIGene:4763, MONDO:0018975, NCBITaxon:9606); ECO:0000180 verified against claim_contract.yaml v3.0; edge_constraints.yaml v2.2. Claim-only (semantic_triple: null, DESIGN.md A7): quantitative EHR SNOMED CT code count comparison across carrier/cohort subgroups. RTX-KG2 check (NCBIGene:4763|MONDO:0018975): 0 direct edges.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
