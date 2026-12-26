@@ -14,16 +14,39 @@
   "source_tier": "primary",
   "source_quote": "Moreover, increased activation of N-Ras results from significant down-regulation of neurofibromin (NF1), an important RasGAP.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
-  "bel_notation": null,
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01111",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "Neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "GTPase NRas",
+    "object_id": "UniProtKB:P01111",
+    "result_polarity": "positive"
+  },
+  "bel_notation": "p(HGNC:NF1) -| act(p(HGNC:NRAS))",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "I-type neuroblastoma cancer stem cell",
@@ -36,12 +59,17 @@
   "assay": null,
   "assay_id": null,
   "variant": null,
-  "notes": "Full text unavailable, extracted from abstract (PMC3379567 web page gated by reCAPTCHA and not in PMC Open Access XML subset). Evidence strength capped at 2 pending full-text verification of cell lines, assays, and statistics.",
+  "notes": "Full text unavailable, extracted from abstract (PMC3379567 web page gated by reCAPTCHA and not in PMC Open Access XML subset). Evidence strength capped at 2 pending full-text verification of cell lines, assays, and statistics. Grounded 2026-12-26 (Otto): Neurofibromin=UniProtKB:P21359 (NCBIGene:4763), GTPase NRas=UniProtKB:P01111 (NCBIGene:4893), neuroblastoma=MONDO:0005072, Homo sapiens=NCBITaxon:9606 via SRI Name Resolver/Node Normalizer & nf1_core_cache. cell_type_id left null (I-type neuroblastoma cancer stem cell has no exact CL term; tumor identity captured via MONDO:0005072). RTX-KG2 check: 0 matching edges for UniProtKB:P21359|UniProtKB:P01111 or NCBIGene:4763|NCBIGene:4893.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }

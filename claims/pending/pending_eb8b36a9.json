@@ -14,7 +14,23 @@
   "source_tier": "primary",
   "source_quote": "Moreover, increased activation of N-Ras results from significant down-regulation of neurofibromin (NF1), an important RasGAP. This specific down-regulation is mediated by an ubiquitin-proteasome-dependent pathway.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0043161",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,7 +39,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "knowledge_assertion",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "I-type neuroblastoma cancer stem cell",
@@ -36,12 +52,17 @@
   "assay": null,
   "assay_id": null,
   "variant": null,
-  "notes": "Full text unavailable, extracted from abstract (PMC3379567 web page gated by reCAPTCHA and not in PMC Open Access XML subset). Evidence strength capped at 2 pending full-text verification of proteasome inhibition assays and statistics.",
+  "notes": "Full text unavailable, extracted from abstract (PMC3379567 web page gated by reCAPTCHA and not in PMC Open Access XML subset). Evidence strength capped at 2 pending full-text verification of proteasome inhibition assays and statistics. Grounded 2026-12-26 (Otto): claim-only (semantic_triple: null) because no Biolink predicate in edge_constraints.yaml models a Pathway mediating proteasomal degradation of a Protein (INHIBITS requires Drug/Protein subject). Entities grounded via SRI Name Resolver/Node Normalizer & nf1_core_cache: Neurofibromin=UniProtKB:P21359 (NCBIGene:4763), ubiquitin-proteasome-dependent pathway=GO:0043161 (proteasome-mediated ubiquitin-dependent protein catabolic process), neuroblastoma=MONDO:0005072, Homo sapiens=NCBITaxon:9606. cell_type_id left null (I-type neuroblastoma cancer stem cell has no exact CL term; tumor identity captured via MONDO:0005072). RTX-KG2 check: 0 matching edges for NCBIGene:4763|MONDO:0005072.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
