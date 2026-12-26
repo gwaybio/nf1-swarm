@@ -2375,3 +2375,4 @@
 | Larsson AT, Bhatia H, Calizo A et al. (2023) — Neuro Oncol | 37246765 | 17 | 2026-12-25 | 84993206, c409d99a, 4e3c7040, fd1e00f4, 3eef82f9, 8433ce5d, 56f550ea, 70be43f3, c5d19f34, d5c91fcd, 042ac4b6, 380103fc, 6c2aba80, 427671d8, 2cfe86c7, 6224b9e1, 39238c5a |
 | Yan J, Chen Y, Patel AJ et al. (2022) — J Clin Invest | 35852856 | 19 | 2026-12-25 | 6df3923e, 9393c0cc, d4c0bd3b, 1421ec12, d21630c2, d46db42d, 8668590e, 5bbceed4, dbcf4bb0, 431a8ab5, 7b3d1fc5, faf049a1, b05f5503, 81e0e8f8, 8ba071c0, c644c820, b3e5343d, 13a5c444, 1ff183ac |
 | Noë et al. (2018) | 29849115 | 10 | 2026-12-25 | 24f70ae6, 86fc9258, 566f0989, 593ea419, d5b1707e, d37a07dd, b5e41aff, f4ed754c, 103db695, 357f4ba6 |
+| Ottenhoff et al. (2020) | 32015538 | 7 | 2026-12-25 | pending_3e7a587e, pending_28f9a931, pending_9036135f, pending_4f92ab57, pending_a3be282d, pending_3ddffe0e, pending_deb09a34 |
