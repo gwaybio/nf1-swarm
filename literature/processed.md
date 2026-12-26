@@ -3102,3 +3102,4 @@
 | Tritz et al. (2021) Sci Rep | 34934133 | 11 | 2026-12-26 | 49766be0, a16e7611, 61040d6e, 3c8b6e7c, 49508b4b, 0fb67916, fbcbc4d5, e8364e7a, a0526364, 7396dd89, ccf4f9ac |
 | Stevenson DA, Viskochil DH, Carey JC et al. (2011) — J Pediatr Endocrinol Metab | 21648285 | 8 | 2026-12-26 | pending_35054384, pending_50e4e569, pending_7be1142d, pending_8288dbee, pending_aa2c838f, pending_d2165a3e, pending_d87c194a, pending_dcc8a631 |
 | Curtis et al. (2024) JAAD Int | 38873172 | 10 | 2026-12-26 | fe1c773e, 02e1d9c2, 0e999217, 12230310, dab380e0, 32f25d95, 3e6208e1, 5ec5a71c, 33f42cae, ff875bda |
+| Demir Gündoğan et al. (2021) | 32702947 | 3 | 2026-12-26 | pending_e505f854, pending_aaddf9a7, pending_f635fa84 |
