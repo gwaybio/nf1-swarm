@@ -2549,3 +2549,4 @@
 | Simal-Antuña et al. (2024) | 39078031 | 3 | 2026-12-25 | 1ffa011b, b53dd2f4, 1644d195 |
 | Murata T et al. (1983) | 6200792 | 4 | 2026-12-25 | 15d802b5, 8eb938e5, 9b0338b8, cccdb948 |
 | Benndorf et al. (2000) | 20667184 | 5 | 2026-12-25 | ab3bf1e5, 7d7dccf5, ffed6bf5, 2ec1887b, 6351d503 |
+| Sato H, Okada F, Asayama Y (2025) — Jpn J Radiol | 39849241 | 3 | 2026-12-26 | aa245e03, 21be6c3c, 357cd5e5 |
