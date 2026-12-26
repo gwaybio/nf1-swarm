@@ -8,22 +8,65 @@
   "source_date": "2014-01-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "CHEBI:114785",
+      "name": "Erlotinib",
+      "label": "Drug",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "UniProtKB:P40763",
+      "name": "STAT3",
+      "label": "Protein",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "UniProtKB:P00533",
+      "name": "EGFR",
+      "label": "Protein",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CVCL_8916",
+      "name": "ST88-14",
+      "label": "CellLine",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Erlotinib",
+    "subject_id": "CHEBI:114785",
+    "predicate": "INHIBITS",
+    "object": "STAT3",
+    "object_id": "UniProtKB:P40763",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
   "cell_type_id": null,
   "tissue_id": null,
   "genotype_id": null,
@@ -43,5 +86,5 @@
   "genotype": null,
   "construct": null,
   "assay": "western blot",
-  "notes": "Results section 'EGFR/JAK2/STAT3 activation contributes to MPNST transformation' (Figure 6F) and Materials and methods 'Cell culture' ('ST8814 cells were treated with OSI-774 (3.3μM) for 48 hours and then collected for western blot analysis. DMSO (0.1%) was used as control.'). Note paper typo 'deceased' for 'decreased' preserved verbatim in source_quote."
+  "notes": "Results section 'EGFR/JAK2/STAT3 activation contributes to MPNST transformation' (Figure 6F) and Materials and methods 'Cell culture' ('ST8814 cells were treated with OSI-774 (3.3μM) for 48 hours and then collected for western blot analysis. DMSO (0.1%) was used as control.'). Note paper typo 'deceased' for 'decreased' preserved verbatim in source_quote. [Otto 2026-12-25] OSI-774 grounded as Erlotinib (CHEBI:114785). Grounded via SRI Name Resolver/Node Normalizer, Cellosaurus, & EBI OLS4 (CHEBI:114785, UniProtKB:P40763, UniProtKB:P00533, MONDO:0017827, CVCL_8916, NCBITaxon:9606); RTX-KG2 check CHEBI:114785|NCBIGene:6774 & CHEMBL.COMPOUND:CHEMBL553|UniProtKB:P40763: 0 matches."
 }
