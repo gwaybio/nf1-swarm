@@ -2670,3 +2670,4 @@
 | Sivadasan A et al. (2026) — Orphanet J Rare Dis | 41588513 | 11 | 2026-12-26 | 19768660, 3dea4545, 084fb7c3, 2aa75e18, 1c4945fe, 49172365, 938782f3, 6c2da5ca, feb824af, 5ab6e89b, 4842d95a |
 | Kim S, Do H, Heo SH et al. (2025) — MedComm (2020) | 41256734 | 16 | 2026-12-26 | 8449df66, 5cade712, 08e9b1ec, 7907c597, 98d92f97, cf7039a5, 2c6be9b2, 51926f89, e905ba11, d1334a32, b68af4ef, d5f99b7c, 0f6fd7f1, 21a3602a, 27dc2348, e009b1fc |
 | Liu et al. (2024) — Zhongguo Xiu Fu Chong Jian Wai Ke Za Zhi | 39433491 | 9 | 2026-12-26 | cca727d9, 7bc57d58, 3736e8ad, fdfb825d, c4771c24, 875a4851, f8d82c55, f5f36520, bb3ce44e |
+| Creus-Bachiller et al. (2024) Mol Oncol | 37798904 | 15 | 2026-12-26 | f459d991, a4497aea, f4fab770, 80e59a73, f15fc496, c2828ab9, 1796ffc7, 316d8068, 7a8623ec, cf9c0f2f, 6ffaaf7d, d9df6d60, c4c7a32f, d8dc27f5, 41479705 |
