@@ -2203,3 +2203,4 @@
 | Carrió M, Mazuelas H, Richaud-Patin Y et al. (2019) Stem Cell Reports | 30713041 | 11 | 2026-12-25 | f824e892, 19da2ab0, 04e71c6a, 4c4cddd8, 6c5b2be1, 68b6f705, 326ac659, b79b73f6, 46c62e17, 45c7b677, 8a4e75ba |
 | Hakozaki et al. (2017) World J Surg Oncol | 28835241 | 5 | 2026-12-25 | 3f50d412, cc901f93, 93284cda, 00e3d73d, 0af863b5 |
 | Brosseau et al. (2018) Nat Commun | 30479396 | 9 | 2026-12-25 | f8b1c9cb, 47f1fac1, 8c13d219, 0b60648c, c7e6630a, 85fc28ef, 5dd34b21, 43736b52, 55490ca2 |
+| Choi et al. (2017) Sci Rep | 28256556 | 13 | 2026-12-25 | b684fb5c, 0497297d, 5f8fbec5, a38e953f, 5165bb9f, bbac7ba3, bf11c819, 9e04858d, 4a4aa2a1, 7d52c3d7, 59fc77f7, c06f288a, 4e0136a7 |
