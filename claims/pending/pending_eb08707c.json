@@ -8,7 +8,32 @@
   "source_date": "2023-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0020476",
+      "label": "Disease",
+      "name": "mesial temporal lobe epilepsy with hippocampal sclerosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0033715",
+      "label": "Phenotype",
+      "name": "Hippocampal sclerosis",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +44,22 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "hippocampus",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002421",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -37,7 +67,13 @@
   "assay_id": null,
   "variant": {
     "text": "c.6852-6855del",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31338736_31338739del",
+    "mane_c_hgvs": "NM_001042492.3:c.6852_6855del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Tyr2285ThrfsTer5)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "claim_text": "In a neurofibromatosis type 1 patient with drug-resistant mesial temporal lobe epilepsy and mesial temporal sclerosis with low-grade epilepsy-associated tumor carrying germline NF1 c.6904C>T (p.Q2302*), a somatic NF1 frameshift variant (NM_001042492.3:c.6852-6855del, p.Y2285fs) was detected in hippocampus at 6.3% sequencing VAF (6.3% validated).",
   "claim_type": "genetic_association",
@@ -45,6 +81,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "5/Female/20s | MTS with LEAT | NF1 | NM_001042492.3: c.6852-6855del; germline NM_001042492.3: c.6904C>T | p.Y2285fs p.Q2302* | 6.3 (6.3) | NA",
-  "notes": "Patient 5 (Female, 20s) from Table ('Pathogenic Somatic Variants in Mesial Temporal Lobe Epilepsy'; temporal neocortex validation NA). Paper prints 'c.6852-6855del' with a hyphen rather than standard HGVS underscore ('c.6852_6855del'); preserved verbatim in variant.text per schema.",
+  "notes": "Patient 5 (Female, 20s) from Table ('Pathogenic Somatic Variants in Mesial Temporal Lobe Epilepsy'; temporal neocortex validation NA). Paper prints 'c.6852-6855del' with a hyphen rather than standard HGVS underscore ('c.6852_6855del'); preserved verbatim in variant.text per schema. [Otto 2026-12-25] Grounded via SRI Name Resolver + Node Normalizer (2026-12-25), nf1_core_cache, and VariantValidator 4.0.1.dev7+gbdab9c72f (normalized standard HGVS range NM_001042492.3:c.6852_6855del -> NP_001035957.1:p.(Tyr2285ThrfsTer5), matching reported p.Y2285fs, while preserving paper's verbatim hyphenated variant.text). Claim-only (semantic_triple: null): single-patient hippocampal somatic VAF observation with co-occurring germline variant. Context: NCBITaxon:9606, UBERON:0002421 (hippocampal formation); assay_id left null (composite multi-assay). RTX-KG2 check (2026-12-25): 0 edges for NCBIGene:4763 -> MONDO:0020476 and NCBIGene:4763 -> HP:0033715.",
   "pending_id": "eb08707c"
 }

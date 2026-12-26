@@ -8,7 +8,32 @@
   "source_date": "2023-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "label": "Gene",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0020476",
+      "label": "Disease",
+      "name": "mesial temporal lobe epilepsy with hippocampal sclerosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0033715",
+      "label": "Phenotype",
+      "name": "Hippocampal sclerosis",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +44,22 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "hippocampus",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002421",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -37,7 +67,13 @@
   "assay_id": null,
   "variant": {
     "text": "c.654+1G>A",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31181490G>A",
+    "mane_c_hgvs": "NM_001042492.3:c.654+1G>A",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "claim_text": "In a neurofibromatosis type 1 patient with drug-resistant mesial temporal lobe epilepsy and mesial temporal sclerosis-only pathology carrying germline NF1 c.499_502del (p.C167fs), a somatic NF1 splice-site variant (NM_001042492.3:c.654+1G>A) was detected in hippocampus at 2.2% sequencing VAF (2.0% validated) versus 0.9% in temporal neocortex.",
   "claim_type": "genetic_association",
@@ -45,6 +81,6 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "4/Male/20s | MTS | NF1 | NM_001042492.3: c.654 + 1G>A; germline NM_001042492.3: c.499_502del | Altered splicing p.C167fs | 2.2 (2.0) | 0.9",
-  "notes": "Patient 4 (Male, 20s) from Table ('Pathogenic Somatic Variants in Mesial Temporal Lobe Epilepsy'; columns: Patient No./sex/age at surgery, y | Clinical diagnosis | Gene | Variant coordinates | Protein change | VAF, %: Sequencing (validation) in the hippocampus | Validation in the temporal neocortex). Paper prints thin spaces around '+' in 'c.654 + 1G>A'.",
+  "notes": "Patient 4 (Male, 20s) from Table ('Pathogenic Somatic Variants in Mesial Temporal Lobe Epilepsy'; columns: Patient No./sex/age at surgery, y | Clinical diagnosis | Gene | Variant coordinates | Protein change | VAF, %: Sequencing (validation) in the hippocampus | Validation in the temporal neocortex). Paper prints thin spaces around '+' in 'c.654 + 1G>A'. [Otto 2026-12-25] Grounded via SRI Name Resolver + Node Normalizer (2026-12-25), nf1_core_cache, and VariantValidator 4.0.1.dev7+gbdab9c72f. Claim-only (semantic_triple: null): single-patient hippocampal vs neocortical somatic VAF observation with co-occurring germline variant. Context: NCBITaxon:9606, UBERON:0002421 (hippocampal formation); assay_id left null (composite multi-assay). RTX-KG2 check (2026-12-25): 0 edges for NCBIGene:4763 -> MONDO:0020476 and NCBIGene:4763 -> HP:0033715.",
   "pending_id": "f6fa4b95"
 }
