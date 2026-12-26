@@ -3194,3 +3194,4 @@
 | Niddam et al. (2017) — Plast Reconstr Surg Glob Open | 28831354 | 4 | 2026-12-26 | 02e02f48, a658437a, 32c78a17, 5bd4c26e |
 | Ibarrola et al. (2019) | 30949358 | 3 | 2026-12-26 | cfb35634, 85281ed4, b89c6e39 |
 | Hannah-Shmouni et al. (2022) | 35456261 | 9 | 2026-12-26 | efadb86d, 8f8fc6b9, 52de3b7c, dca9d366, 8b15233f, 59b54a89, e54b9727, 8ed8e5f8, 6e31ec9d |
+| Ahmed R, Uppuganti S, Derasari S et al. (2022) — J Bone Miner Res | 35690920 | 12 | 2026-12-26 | 85b0e2e6, fd966127, 4324e3b7, 629fef3f, 1b70b26d, aa0b15b2, f21c6d91, 2383bf36, e660b2ca, 3a7c3fc4, d2033299, d14d9b0c |
