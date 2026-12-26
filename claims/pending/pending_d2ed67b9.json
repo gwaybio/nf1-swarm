@@ -12,12 +12,39 @@
   "source_year": 2017,
   "source_date": "2017-05-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Table 1 context: Individual 3 (new study participant) carried germline NF1 c.3186delA, p.Lys1062Asnfs*15 (48% in blood, 42% in PA tissue) and somatic NF1 c.3595_3596dupAC, p.Val1200Glnfs*16 (23% in PA tissue), verified by Sanger sequencing; reference sequence NM_000267.3 from Table 1 footnote. Results notes Individual 3 \"showed no allelic imbalance for the pseudarthrosis tissue (data not shown)\"; Table 1 notes microarray LOH \"Not performed\".",
+  "related_nodes": [
+    {
+      "label": "Mutation",
+      "identifier": "NC_000017.11:g.31233101_31233102dup",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Table 1 context: Individual 3 (new study participant) carried germline NF1 c.3186delA, p.Lys1062Asnfs*15 (48% in blood, 42% in PA tissue) and somatic NF1 c.3595_3596dupAC, p.Val1200Glnfs*16 (23% in PA tissue), verified by Sanger sequencing; reference sequence NM_000267.3 from Table 1 footnote. Results notes Individual 3 \"showed no allelic imbalance for the pseudarthrosis tissue (data not shown)\"; Table 1 notes microarray LOH \"Not performed\". | Grounded by Otto (2026-12-26): NC_000017.11:g.31233101_31233102dup (Mutation; NF1 c.3595_3596dupAC, right-shifted MANE Select NM_001042492.3:c.3596_3597dup, NP_001035957.1:p.(Val1200GlnfsTer16)) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition) HP:0009736 (Tibial pseudarthrosis; Phenotype). Additional HAS_OBJECT entities: NCBIGene:4763 (NF1, human), MONDO:0018975 (neurofibromatosis type 1). Variant normalized via VariantValidator v4.0.1.dev7+gbdab9c72f (scripts/variant_normalizer.py on NM_000267.3:c.3595_3596dupAC; original Dirk text and reference_sequence preserved). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000979 (tibia), assay_id=null (multi-assay combination preserved in text), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (2026-12-26 via batch_ground_lookup.py): 0 edges returned for NCBIGene:4763|HP:0009736. Sources (accessed 2026-12-26): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), VariantValidator v4.0.1.dev7+gbdab9c72f, EBI OLS4 / NCBI Taxonomy (via scripts/identifier_lookups.py), edge_constraints.yaml v2.2, node_schemas.yaml v2.1.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1 c.3595_3596dupAC (NC_000017.11:g.31233101_31233102dup)",
+    "subject_id": "NC_000017.11:g.31233101_31233102dup",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Tibial pseudarthrosis",
+    "object_id": "HP:0009736"
+  },
   "source_tier": "primary",
   "source_quote": "Individual 3 had a somatic small duplication NF1 mutation (c.3595_3596dupAC, p.Val1200Glnfs*16) detected in the pseudarthrosis tissue. This mutation is a frameshift and results in a stop-gain 16 codons from the mutation (Table 1).",
   "bel_notation": null,
@@ -26,18 +53,23 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "tibial pseudarthrosis tissue",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000979",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -45,6 +77,12 @@
   "assay_id": null,
   "variant": {
     "text": "c.3595_3596dupAC, p.Val1200Glnfs*16",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31233101_31233102dup",
+    "mane_c_hgvs": "NM_001042492.3:c.3596_3597dup",
+    "mane_p_hgvs": "NP_001035957.1:p.(Val1200GlnfsTer16)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   }
 }
