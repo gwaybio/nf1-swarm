@@ -8,7 +8,20 @@
   "source_date": "2016-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:145371",
+      "name": "binimetinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "name": "neuroblastoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +33,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "neuroblastoma cell",
@@ -43,5 +61,5 @@
   "knowledge_level": "observation",
   "assay": "MTT cell viability assay",
   "source_quote": "Four cell lines were sensitive to binimetinib and reached <50 % viability after 24 to 120 h of treatment (Fig. 2a–d) while five cell lines were resistant to the drug (Fig. 2e). Resistant cell lines were largely unaffected by treatment with binimetinib for up to five days with doses up to 15 μM (Fig. 2e, Additional file 1), while IC50 values for the sensitive cell lines ranged from 8 nM to 1.16 μM after 120 h of drug treatment (Fig. 2f).",
-  "notes": "Sensitive cell lines (Fig. 2a-d): CHP-212, SK-N-BE(2), SK-N-AS, SJ-NB-10; resistant cell lines (Fig. 2e): CHP-134, Kelly, LAN-5, NGP, SK-N-DZ. Six replicate wells per concentration, duplicated on separate days (Methods, Cell viability assays)."
+  "notes": "Sensitive cell lines (Fig. 2a-d): CHP-212, SK-N-BE(2), SK-N-AS, SJ-NB-10; resistant cell lines (Fig. 2e): CHP-134, Kelly, LAN-5, NGP, SK-N-DZ. Six replicate wells per concentration, duplicated on separate days (Methods, Cell viability assays). Grounding (otto, 2026-12-26): SRI Name Resolver + Node Normalizer (CHEBI:145371 binimetinib, MONDO:0005072 neuroblastoma, NCBITaxon:9606 human); RTX-KG2 check (CHEBI:145371|MONDO:0005072): 0 existing edges. Claim-only (semantic_triple: null): mixed preclinical viability/IC50 panel (4/9 sensitive, 5/9 resistant) without an unconditional drug-disease efficacy predicate."
 }

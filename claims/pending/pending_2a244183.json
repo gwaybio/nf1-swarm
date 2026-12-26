@@ -8,7 +8,44 @@
   "source_date": "2016-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:145371",
+      "name": "binimetinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q02750",
+      "name": "MAP2K1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P36507",
+      "name": "MAP2K2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "name": "MAPK1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "name": "MAPK3",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "name": "neuroblastoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +57,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "neuroblastoma cell",
@@ -43,5 +85,5 @@
   "knowledge_level": "observation",
   "assay": "Western blot",
   "source_quote": "Treatment of sensitive cell lines with binimetinib led to increased MEK phosphorylation and inhibition of ERK phosphorylation without changes in total levels of MEK and ERK protein (Fig. 3a, b). Resistant cell lines demonstrated either less robust increases in phosphorylation of MEK or incomplete inhibition of phosphorylated ERK (Fig. 3b), suggesting multiple possible mechanisms of resistance.",
-  "notes": "Cells treated with 1 uM binimetinib or media alone (vehicle) for 1 h and analyzed by Western blot for total MEK, p-MEK, total ERK, and p-ERK with actin loading control (Fig. 3; Methods, RAS/MAPK assays)."
+  "notes": "Cells treated with 1 uM binimetinib or media alone (vehicle) for 1 h and analyzed by Western blot for total MEK, p-MEK, total ERK, and p-ERK with actin loading control (Fig. 3; Methods, RAS/MAPK assays). Grounding (otto, 2026-12-26): SRI Name Resolver + Node Normalizer (CHEBI:145371 binimetinib, UniProtKB:Q02750 MAP2K1/MEK1, UniProtKB:P36507 MAP2K2/MEK2, UniProtKB:P28482 MAPK1/ERK2, UniProtKB:P27361 MAPK3/ERK1, MONDO:0005072 neuroblastoma, NCBITaxon:9606 human; paper reports generic MEK/ERK blots); RTX-KG2 check (CHEBI:145371|NCBIGene:5604, NCBIGene:5605, NCBIGene:5594, NCBIGene:5595, MONDO:0005072): 0 existing edges. Claim-only (semantic_triple: null): multi-effect phosphorylation/total-protein comparison across sensitive vs resistant lines and MEK1/2-ERK1/2 paralogs."
 }

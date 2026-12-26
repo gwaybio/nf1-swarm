@@ -8,7 +8,26 @@
   "source_date": "2016-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:145371",
+      "name": "binimetinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P09874",
+      "name": "PARP1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "name": "neuroblastoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +39,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "neuroblastoma cell",
@@ -43,5 +67,5 @@
   "knowledge_level": "observation",
   "assay": "Western blot for PARP cleavage",
   "source_quote": "Treatment with binimetinib led to an increase in PARP cleavage in sensitive but not resistant cell lines (Fig. 2h), indicating that the reduction in viability from binimetinib treatment is at least partially due to induction of apoptosis in sensitive cell lines.",
-  "notes": "Western blot for total and cleaved PARP with vinculin loading control (Fig. 2h; Methods, Apoptosis assays): sensitive CHP-212 (1 uM binimetinib for 6 h or 8 h) and SJ-NB-10 (1 uM for 96 h or 120 h); resistant CHP-134 and NGP (1 uM or 10 uM for 120 h)."
+  "notes": "Western blot for total and cleaved PARP with vinculin loading control (Fig. 2h; Methods, Apoptosis assays): sensitive CHP-212 (1 uM binimetinib for 6 h or 8 h) and SJ-NB-10 (1 uM for 96 h or 120 h); resistant CHP-134 and NGP (1 uM or 10 uM for 120 h). Grounding (otto, 2026-12-26): SRI Name Resolver + Node Normalizer (CHEBI:145371 binimetinib, UniProtKB:P09874 PARP1 [normalizes to NCBIGene:142; paper reports generic PARP cleavage], MONDO:0005072 neuroblastoma, NCBITaxon:9606 human); RTX-KG2 check (CHEBI:145371|MONDO:0005072, CHEBI:145371|NCBIGene:142): 0 existing edges. Claim-only (semantic_triple: null): differential PARP cleavage/apoptosis induction between sensitive and resistant cell lines has no matching Biolink predicate."
 }

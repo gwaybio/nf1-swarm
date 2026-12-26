@@ -8,7 +8,26 @@
   "source_date": "2016-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:145371",
+      "name": "binimetinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "neurofibromin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005072",
+      "name": "neuroblastoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +39,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "neuroblastoma cell",
@@ -43,5 +67,5 @@
   "knowledge_level": "observation",
   "assay": "Western blot and MTT cell viability assay",
   "source_quote": "Cell lines sensitive to binimetinib treatment had the lowest NF1 protein levels, while resistant cell lines showed the highest levels of NF1 protein (Fig. 5), suggesting that NF1 levels may be useful as a biomarker to identify neuroblastoma patients that would be more likely to respond to MEK inhibitor therapy.",
-  "notes": "NF1 protein levels quantified by Western blot (sc-67 antibody, actin loading control) and ImageJ densitometry in a panel of binimetinib-sensitive and binimetinib-resistant human neuroblastoma cell lines (Fig. 5a, b; Methods, RAS/MAPK assays)."
+  "notes": "NF1 protein levels quantified by Western blot (sc-67 antibody, actin loading control) and ImageJ densitometry in a panel of binimetinib-sensitive and binimetinib-resistant human neuroblastoma cell lines (Fig. 5a, b; Methods, RAS/MAPK assays). Grounding (otto, 2026-12-26): SRI Name Resolver + Node Normalizer (CHEBI:145371 binimetinib, UniProtKB:P21359 neurofibromin [normalizes to NCBIGene:4763], MONDO:0005072 neuroblastoma, NCBITaxon:9606 human); RTX-KG2 check (CHEBI:145371|MONDO:0005072, CHEBI:145371|NCBIGene:4763): 0 existing edges. Claim-only (semantic_triple: null): biomarker correlation between NF1 protein level and binimetinib sensitivity/resistance has no matching Biolink predicate."
 }
