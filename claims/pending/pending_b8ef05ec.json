@@ -7,11 +7,28 @@
   "source_year": 2025,
   "source_date": "2025-12-18",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,11 +36,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "knowledge_level": "statistical_association",
   "assay": "PERADIGM phenotype embedding similarity gene mapping and SKAT-O rare variant association test",
   "source_quote": "As shown in Fig 7A, after p-value adjustment, PERADIGM identified only NF1 as a statistically significant gene associated with NF1-specific phenotypes, consistent with SKAT-O results (Fig 7B). Both methods converged on NF1 as the sole significant genetic factor in our dataset.",
-  "notes": "Table 3 (NF1 \u2014 Primary Analysis): NF1 had 105 rare LoF carriers, 19 overlapping with NF1 diagnosis (ICD-10 Q85.0, n = 62 cases in 121,330 cohort), PERADIGM riskscore 0.16, raw p = 2.22e-16, adjusted p = 3.53e-12 across 15,889 genes (>=5 rare LoF carriers, excluding CHIP genes ASXL1, TET2, DNMT3A). NF1 also remained the sole significant gene when restricting embeddings to NF1-related ICD-10 codes (Fig 7C)."
+  "notes": "Table 3 (NF1 \u2014 Primary Analysis): NF1 had 105 rare LoF carriers, 19 overlapping with NF1 diagnosis (ICD-10 Q85.0, n = 62 cases in 121,330 cohort), PERADIGM riskscore 0.16, raw p = 2.22e-16, adjusted p = 3.53e-12 across 15,889 genes (>=5 rare LoF carriers, excluding CHIP genes ASXL1, TET2, DNMT3A). NF1 also remained the sole significant gene when restricting embeddings to NF1-related ICD-10 codes (Fig 7C). Grounded 2026-12-26 via SRI Name Resolver / Node Normalizer (batch_ground_lookup.py): NF1 = NCBIGene:4763, neurofibromatosis type 1 = MONDO:0018975, Homo sapiens = NCBITaxon:9606. Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975. RTX-KG2 check (NCBIGene:4763|MONDO:0018975): 0 direct matches."
 }
