@@ -3154,3 +3154,4 @@
 | Carr & Warren 1993 (J Clin Pathol) | 8432898 | 2 | 2026-12-26 | f200d836, 03738a05 |
 | Seki et al. (2015) Nat Commun | 26138366 | 1 | 2026-12-26 | 48494d7d |
 | Bergqvist et al. (2021) | 34011343 | 5 | 2026-12-26 | ddbdc9ee, 1f350cff, 5ae9b2b1, b8a5e7e1, a97a5e2f |
+| Eisenhofer G, Pacak K, Huynh TT et al. (2011) Endocr Relat Cancer | 21051559 | 7 | 2026-12-26 | dad0e208, 416545f0, aa1abaa6, dcfb3f54, 43e732eb, 94cb0357, 0b0bb837 |
