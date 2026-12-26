@@ -3004,3 +3004,4 @@
 | Wilson A, Hensiek A, Jones M (2024) | 39640958 | 1 | 2026-12-26 | 414ad757 |
 | Soni N, Agarwal A, Ajmera P et al. (2024) — AJNR Am J Neuroradiol | 38485198 | 2 | 2026-12-26 | pending_80ea3914, pending_bc635965 |
 | Hones et al. (2022) BMJ Case Rep | 36192032 | 1 | 2026-12-26 | 43640232 |
+| Kallionpää RA et al. (2025) Br J Cancer | 40394150 | 18 | 2026-12-26 | e878eeab, 6b98fd78, db6944da, 8ab33606, 8631717c, a92cc3f3, 2857a7a7, 4d8e0980, eb54b0b2, e218a7dd, b224307f, e891ea65, 3d0c43fa, a3a159fe, 6918059c, 51d4f951, 70ed3f00, 23b67d53 |
