@@ -2911,3 +2911,4 @@
 | Farhan et al. (2010) J Cell Biol | 20548102 | 10 | 2026-12-26 | 958de460, cac75fb7, 04f86491, cbf8c961, 5d745be8, 133d7627, ff4c8e57, 59d869bb, 672f8100, e1738c58 |
 | Tang H et al. (2021) — Front Psychol | 34858280 | 4 | 2026-12-26 | bc7d3d8f, 5ef0d6be, 42ac51f4, 22e70f16 |
 | Cebi 2025 (Beyoglu Eye J — pulsating enophthalmos as initial symptom of NF1) | 40248182 | 3 | 2026-12-26 | pending_2fd2fc42, pending_455ac240, pending_2f9beb02 |
+| Coleman DM et al. (2022) Hum Mol Genet | 34476477 | 6 | 2026-12-26 | 37188d3b, 1c591177, b37bccb8, 69ce60a7, 5e3a1142, 128d34d9 |
