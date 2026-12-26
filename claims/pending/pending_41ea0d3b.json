@@ -8,11 +8,33 @@
   "source_date": "2022-06-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27375",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003235",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "vinblastine",
+    "subject_id": "CHEBI:27375",
+    "predicate": "TREATS",
+    "object": "optic nerve glioma",
+    "object_id": "MONDO:0003235"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "41ea0d3b",
@@ -30,7 +57,9 @@
   "knowledge_level": "observation",
   "source_quote": "Adequate therapy of ONGs using vinblastine (VBL) led to improvement in the patient's vision and reduction in optic nerves diameters, despite the premature discontinuation of the treatment.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic nerve",
+  "tissue_id": "UBERON:0000941",
   "assay": "cerebral magnetic resonance imaging; visual acuity and visual field assessment",
-  "notes": "Patient had bilateral non-contrast-enhancing optic nerve gliomas on cerebral MRI (left 6 mm, right 5 mm) in September 2018; treated with i.v. vinblastine 9 mg, reduced by 50% to 4.5 mg after 1 month due to lower-limb weakness and discontinued in March 2019 due to neurological deterioration (later attributed to coexisting MS). Follow-up cerebral MRI showed resolution of optic nerve dilatation and asymmetry, with visual acuity and visual field improvement and stabilization (Table 3, Discussion)."
+  "notes": "Patient had bilateral non-contrast-enhancing optic nerve gliomas on cerebral MRI (left 6 mm, right 5 mm) in September 2018; treated with i.v. vinblastine 9 mg, reduced by 50% to 4.5 mg after 1 month due to lower-limb weakness and discontinued in March 2019 due to neurological deterioration (later attributed to coexisting MS). Follow-up cerebral MRI showed resolution of optic nerve dilatation and asymmetry, with visual acuity and visual field improvement and stabilization (Table 3, Discussion). | Grounded by Otto on 2026-12-26: CHEBI:27375 (vinblastine / ChEBI vincaleukoblastine, Drug; SRI equivalent UNII:5V9KLZ54CY) TREATS [biolink:treats] MONDO:0003235 (optic nerve glioma, Disease); additional related node MONDO:0018975 (neurofibromatosis type 1, Disease, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000941 (cranial nerve II / optic nerve); assay_id omitted (multi-modality assessment). Evidence type ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-26): 0 existing edges for CHEBI:27375|MONDO:0003235, UNII:5V9KLZ54CY|MONDO:0003235, and UNII:5V9KLZ54CY|MONDO:0016167. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py), ChEBI, MONDO, UBERON, NCBITaxon, ECO."
 }

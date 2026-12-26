@@ -8,11 +8,33 @@
   "source_date": "2022-06-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:76004",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018784",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "dimethyl fumarate",
+    "subject_id": "CHEBI:76004",
+    "predicate": "TREATS",
+    "object": "pediatric multiple sclerosis",
+    "object_id": "MONDO:0018784"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "c9f65732",
@@ -30,6 +57,7 @@
   "knowledge_level": "observation",
   "source_quote": "The girl was finally diagnosed with MS and is currently undergoing therapy with dimethyl fumarate, which has resulted in an improvement in her neurological condition.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "neurological examination; spinal cord magnetic resonance imaging",
-  "notes": "At MS diagnosis in November 2019 (Table 3), the patient received acute i.v. methylprednisolone (500 mg/day for 5 days) alongside initiation of chronic oral dimethyl fumarate (2x240 mg/day), resulting in improved gait and micturition; sustained dimethyl fumarate (2x240 mg/day) through April 2020 stabilized her neurological condition with independent ambulation, resolved micturition disorders, and partial visual acuity and visual field recovery."
+  "notes": "At MS diagnosis in November 2019 (Table 3), the patient received acute i.v. methylprednisolone (500 mg/day for 5 days) alongside initiation of chronic oral dimethyl fumarate (2x240 mg/day), resulting in improved gait and micturition; sustained dimethyl fumarate (2x240 mg/day) through April 2020 stabilized her neurological condition with independent ambulation, resolved micturition disorders, and partial visual acuity and visual field recovery. | Grounded by Otto on 2026-12-26: CHEBI:76004 (dimethyl fumarate, Drug) TREATS [biolink:treats] MONDO:0018784 (pediatric multiple sclerosis, Disease); additional related node MONDO:0018975 (neurofibromatosis type 1, Disease, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (multi-modality workup). Evidence type ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2c PloverDB check (2026-12-26): 0 existing edges for CHEBI:76004|MONDO:0018784 and CHEBI:76004|MONDO:0005301. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer (via scripts/batch_ground_lookup.py), ChEBI, MONDO, NCBITaxon, ECO."
 }
