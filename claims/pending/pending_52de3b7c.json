@@ -10,7 +10,28 @@
   "source_date": "2022-04-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016686",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000845",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,19 +42,31 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "52de3b7c",
   "claim_text": "A 4-year-old male with NF1, bilateral low-grade optic pathway gliomas, and biochemically confirmed growth hormone excess harbored a novel germline heterozygous truncating NF1 variant (c.6406dupT, p.Ser2136Phefs*12, exon 42, NM_000267.3).",
   "claim_type": "genetic_association",
   "assay": "next-generation sequencing and Sanger sequencing of peripheral blood DNA",
   "variant": {
     "text": "c.6406dupT",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31337409dup",
+    "mane_c_hgvs": "NM_001042492.3:c.6469dup",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ser2157PhefsTer12)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
   "source_quote": "Three patients (#3, 4, and 10) had a truncating SNV. It is worth noting that the variant we report in patient 3 (c.6406dupT, p.Ser2136Phefs*12) is described here for the first time.",
-  "notes": "Patient 3 (Section 3.1.3, Section 3.3, Table 4): 4-year-old South Asian male with NF1, bilateral low-grade OPGs, unremarkable pituitary/hypothalamus, OGTT GH nadir 5.2 ng/mL, IGF-1 233 ng/mL (text) / 431 ng/mL (Table 1; minor internal discrepancy in paper). Reference sequence NM_000267.3 stated in Section 2.2; classified pathogenic in Table 4."
+  "notes": "Patient 3 (Section 3.1.3, Section 3.3, Table 4): 4-year-old South Asian male with NF1, bilateral low-grade OPGs, unremarkable pituitary/hypothalamus, OGTT GH nadir 5.2 ng/mL, IGF-1 233 ng/mL (text) / 431 ng/mL (Table 1; minor internal discrepancy in paper). Reference sequence NM_000267.3 stated in Section 2.2; classified pathogenic in Table 4. [Otto 2026-12-26] Grounded via SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (HPO/MONDO/NCBITaxon), and VariantValidator 4.0.1.dev7+gbdab9c72f. Claim-only (semantic_triple: null): single-patient variant report spanning multiple co-occurring conditions (NF1, OPG, GH excess) without a single specific variant-condition Biolink triple. RTX-KG2 TRAPI check (2026-12-26): 0 direct edges for NCBIGene:4763|MONDO:0018975 or MONDO:0018975|HP:0000845."
 }
