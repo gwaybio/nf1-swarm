@@ -2655,3 +2655,4 @@
 | Lyskjaer et al. (2020) J Pathol | 32666581 | 14 | 2026-12-26 | 423dfff6, 0c0c123f, e0a4cb78, 4343fa44, 90deacc8, 53e18838, 9cb0a51a, 1dee59b2, b81cb24d, c016d218, c380310e, f55eedc7, 57f44e8f, eff492ae |
 | Paschou & Doxakis (2012) | 23056445 | 12 | 2026-12-26 | b14fb405, 65a010cf, ecdc0f86, 2cf372d4, 01293f40, 3fc034ff, 75dbe470, 81b0daee, 579c610e, c74c0067, 5f3bea71, 31b7a58f |
 | Jia et al. (2019) Int J Oncol | 31059067 | 14 | 2026-12-26 | baf288cd, a406211d, d56ecedd, ef6ab484, 91371ee0, af3e205a, bc7b4c2c, 208aa489, 6951cf57, 81c32957, da2e0eae, 6c58858b, 2edf25eb, ec25a0d0 |
+| Gross AM, Achée C, Hart SE et al. (2024) Future Oncol — Plain Language Summary of Publication (PLSP) of SPRINT (PMID:32187457, 90 accepted claims); 0 independent NF1 claims | 38869947 | 0 | 2026-12-26 | 0 claims |
