@@ -11,7 +11,13 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +26,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +54,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "No associations were observed between advanced paternal age and risk of familial neurofibromatosis. Furthermore, there was no consistent association between advanced maternal age and neurofibromatosis in offspring.",
   "assay": "conditional logistic regression on Swedish Patient Register and Multigeneration Register nested case-control data",
-  "notes": "Negative/null finding in adjusted analyses (Results, Table 3; 2,089 neurofibromatosis cases and 20,890 matched controls; ICD-9/ICD-10 did not separate NF1, NF2, and schwannomatosis, ~90%–95% NF1). In crude analyses, an elevated risk estimate for nonfamilial neurofibromatosis was seen for mothers aged 35–39 years (crude OR 1.23, 95% CI 1.02–1.49), which did not persist after mutual adjustment for paternal age, parental education, and parental country of birth. In sensitivity analyses restricted to births since 1987 (Table S2), adjusted ORs for nonfamilial NF were 0.89 (95% CI 0.67–1.19) for maternal age 35–39, 1.04 (95% CI 0.65–1.66) for ≥40, and 0.99 (95% CI 0.97–1.01) continuous."
+  "notes": "Negative/null finding in adjusted analyses (Results, Table 3; 2,089 neurofibromatosis cases and 20,890 matched controls; ICD-9/ICD-10 did not separate NF1, NF2, and schwannomatosis, ~90%–95% NF1). In crude analyses, an elevated risk estimate for nonfamilial neurofibromatosis was seen for mothers aged 35–39 years (crude OR 1.23, 95% CI 1.02–1.49), which did not persist after mutual adjustment for paternal age, parental education, and parental country of birth. In sensitivity analyses restricted to births since 1987 (Table S2), adjusted ORs for nonfamilial NF were 0.89 (95% CI 0.67–1.19) for maternal age 35–39, 1.04 (95% CI 0.65–1.66) for ≥40, and 0.99 (95% CI 0.97–1.01) continuous. Grounding (otto, 2026-12-25): MONDO:0021061 (neurofibromatosis, biolink:Disease) resolved via SRI Name Resolver & SRI Node Normalizer (used rather than MONDO:0018975 NF1 because registry ICD-9/ICD-10 codes did not distinguish NF1/NF2/schwannomatosis); organism NCBITaxon:9606 (Homo sapiens) via SRI Node Normalizer; ECO:0000180 verified against claim_contract.yaml v3.0; assay_id left null (no exact OBI term for register-based conditional logistic regression). Claim-only (semantic_triple: null, DESIGN.md A7): null statistical finding for epidemiological exposure (advanced maternal age) with no fitting predicate in edge_constraints.yaml v2.2. RTX-KG2: N/A (claim-only)."
 }
