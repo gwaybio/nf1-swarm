@@ -2515,3 +2515,4 @@
 | Erdoğan F, Bayar E, Albayrak B et al. (2024) — Cureus | 39811202 | 2 | 2026-12-25 | pending_87eefb57, pending_17fe6483 |
 | Ortega-Bertran S et al. (2025) | 40682039 | 17 | 2026-12-25 | 88123cfa, fc51ef01, 2de913a9, 207365b5, db2df0d8, ae9ea216, d011f393, ede65b4b, fd1e0330, aabdb16b, b7ccd467, 54c2df61, 0a04b481, d81ede92, b0f29793, 0da7c432, 4ff688b6 |
 | Choi EM, Jung N, Shim YJ et al. (2016) — Ann Pediatr Endocrinol Metab | 28164079 | 1 | 2026-12-25 | 7a0912d2 |
+| Gnekow AK, Walker DA, Kandels D et al. (2017) Eur J Cancer — SIOP-LGG 2004 randomized trial of VC vs VCE in 497 non-NF1 childhood LGG patients (NF1 explicitly excluded from randomization; no primary NF1 patients, outcomes, or biology reported; out of scope, 0 NF1 claims) | 28649001 | 0 | 2026-12-25 | 0 claims |
