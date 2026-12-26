@@ -8,7 +8,28 @@
   "source_date": "2016-11-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406901",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001056",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_5334",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,19 +40,24 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Homo sapiens",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_5334",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
   "tissue_id": null,
   "genotype": null,
   "genotype_id": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "variant": null,
   "pending_id": "aa808171",
   "claim_text": "In human gastric cancer MGC803 cells treated with 10% goat serum, miR-107 knockdown (si-107) delays evident NF1 protein degradation from 5 minutes in negative control cells to 10 minutes as assessed by Western blotting.",
@@ -43,5 +69,5 @@
   "cell_line": "MGC803",
   "construct": null,
   "assay": "Western blotting",
-  "notes": "Methods (Western blotting): NF1 detected with sc-67 antibody (Santa Cruz). Authors note the delayed degradation at 10 min vs 5 min is 'possibly attributing to a rise in the expression of NF1 induced by miR-107 knockdown (Fig. 2C)'."
+  "notes": "Methods (Western blotting): NF1 detected with sc-67 antibody (Santa Cruz). Authors note the delayed degradation at 10 min vs 5 min is 'possibly attributing to a rise in the expression of NF1 induced by miR-107 knockdown (Fig. 2C)'. Grounding (otto, 2026-12-26; SRI Name Resolver/Node Normalizer, Cellosaurus API, NCBI Taxonomy, EBI OLS4 OBI/ECO, RTX-KG2): MIR107=NCBIGene:406901, Neurofibromin=UniProtKB:P21359, gastric cancer=MONDO:0001056, MGC-803=CVCL_5334, Homo sapiens=NCBITaxon:9606, Western blotting=OBI:0000854; ECO:0000178 verified. RTX-KG2: 0 edges for NCBIGene:406901|NCBIGene:4763. Claim-only (semantic_triple: null): miR-107 is a microRNA Gene (not Drug/Protein) and kinetic degradation timing has no matching predicate in edge_constraints.yaml v2.2."
 }
