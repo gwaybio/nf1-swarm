@@ -8,7 +8,20 @@
   "source_date": "2019-12-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0063",
+      "name": "HEK293T",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +32,22 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_0063",
   "cell_type": null,
   "cell_type_id": null,
   "tissue_id": null,
   "genotype": null,
   "genotype_id": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "pending_id": "4539b107",
   "claim_text": "In HEK293T cells, overexpression of wild-type NF1 significantly reduced Ras protein expression compared to control cells (p < 0.01), whereas cells overexpressing the NF1 p.(Gln181Profs*20) mutant had significantly higher Ras expression than wild-type NF1 (p < 0.05) while remaining lower than control cells (p < 0.01).",
   "claim_type": "molecular_function",
@@ -44,7 +62,13 @@
   "assay": "anti-Ras immunoblotting (Western blot, 24 h post-transfection)",
   "variant": {
     "text": "c.541dupC",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31169952dup",
+    "mane_c_hgvs": "NM_001042492.3:c.541dup",
+    "mane_p_hgvs": "NP_001035957.1:p.(Gln181ProfsTer20)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
-  "notes": "HEK293T cells (spelled 'HEK239T' in Section 2.5) were harvested 24 h after transfection with pcDNA3.1 control, NF1 WT, or NF1 c.541dupC (p.(Gln181Profs*20), 'NF1 MT') plasmids and analyzed by 12% SDS-PAGE immunoblotting with anti-Ras and anti-beta-actin antibodies across 3 independent experiments analyzed by ANOVA (Sections 2.5, 2.6, 3.4, Figure 4(b)). Caveat: although the abstract and discussion state that the variant 'enhanced Ras activity', Sections 2.5 and 3.4 measured total Ras protein levels by immunoblotting rather than a Ras-GTPase activity assay."
+  "notes": "HEK293T cells (spelled 'HEK239T' in Section 2.5) were harvested 24 h after transfection with pcDNA3.1 control, NF1 WT, or NF1 c.541dupC (p.(Gln181Profs*20), 'NF1 MT') plasmids and analyzed by 12% SDS-PAGE immunoblotting with anti-Ras and anti-beta-actin antibodies across 3 independent experiments analyzed by ANOVA (Sections 2.5, 2.6, 3.4, Figure 4(b)). Caveat: although the abstract and discussion state that the variant 'enhanced Ras activity', Sections 2.5 and 3.4 measured total Ras protein levels by immunoblotting rather than a Ras-GTPase activity assay. [Otto 2026-12-26] Grounded via SRI Name Resolver/Node Normalizer (UniProtKB:P21359), Cellosaurus (CVCL_0063), EBI OLS4 (NCBITaxon:9606, OBI:0000854, ECO:0000178), and VariantValidator 4.0.1.dev7+gbdab9c72f. Left claim-only (semantic_triple: null, DESIGN.md A7) because (1) this is a WT-vs-p.(Gln181Profs*20) mutant comparison, (2) anti-Ras immunoblotting measured total pan-Ras protein abundance rather than Ras-GTPase activity (INHIBITS requires activity qualifier), and (3) pan-Ras isoform identity (HRAS/KRAS/NRAS) is unresolved so no specific Ras CURIE was assigned."
 }
