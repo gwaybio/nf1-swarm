@@ -12,12 +12,31 @@
   "source_year": 2017,
   "source_date": "2017-12-24",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report of a 59-year-old female patient with known NF1 presenting with >6-month headache without focal neurological deficits or cranial nerve palsy; Case Report section ('A 59-year-old female patient with known NF1', 'using a 3.0 Tesla scanner', 'extending from the left cerebellopontine angle cistern', 'isointense to the CSF signals in all sequences').",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002435",
+      "name": "Meningocele",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report of a 59-year-old female patient with known NF1 presenting with >6-month headache without focal neurological deficits or cranial nerve palsy; Case Report section ('A 59-year-old female patient with known NF1', 'using a 3.0 Tesla scanner', 'extending from the left cerebellopontine angle cistern', 'isointense to the CSF signals in all sequences'). Grounding (Otto, 2026-12-25): NF1 -> MONDO:0018975 (nf1_core_cache / SRI Node Normalizer); Meningocele -> HP:0002435 (EBI OLS4 HPO; canonicalizes to MONDO:0001147 in SRI Node Normalizer; HPO lacks a jugular-foramen-specific meningocele term, so anatomical site is captured via tissue_id UBERON:0005456 'jugular foramen'); organism_id NCBITaxon:9606 (SRI Node Normalizer); assay_id OBI:0002985 'magnetic resonance imaging assay' (EBI OLS4 OBI). RTX-KG2 check (2026-12-25): 0 edges for MONDO:0018975|HP:0002435 and MONDO:0018975|MONDO:0001147.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Meningocele",
+    "object_id": "HP:0002435"
+  },
   "source_tier": "primary",
   "source_quote": "Enhancement and diffusion restriction were not found following the administration of a gadolinium-based contrast agent (Figure 4), nor obvious herniations of brain parenchyma. Thus, the imaging findings were suggestive of meningocele in the left jugular foramen, identified incidentally.",
   "bel_notation": null,
@@ -26,22 +45,27 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "left jugular foramen",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0005456",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "3.0 Tesla brain magnetic resonance imaging (MRI) with gadolinium-based contrast agent",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null
 }
