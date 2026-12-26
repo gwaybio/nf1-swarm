@@ -2281,3 +2281,4 @@
 | Leidger et al. (2022) Front Psychol | 35756263 | 9 | 2026-12-25 | f99b6b1a, 0585b6f3, cd49d171, 08ffe5b4, 5bbbb863, 4df6012a, 5da69003, e76a39f6, 4dea7fef |
 | Büki G, Zsigmond A, Czakó M et al. (2021) Front Genet | 34168676 | 11 | 2026-12-25 | 83aac87f, eb738117, d762c531, 95926fe4, f1cc0bb4, 423aacc9, 8785db76, 03f95911, 0a8fa5f6, 7dd78e64, bca8f62e |
 | Kowal K, Skrzypek M (2024) PLoS One | 39536012 | 9 | 2026-12-25 | pending_b42cffa1, pending_ee8e23d6, pending_3810f210, pending_b2aa3444, pending_743da459, pending_f6bbda71, pending_575da05e, pending_b1d628fa, pending_1257b74a |
+| Muñoz D, Jodar M, Valls L et al. (2025) | 40481533 | 12 | 2026-12-25 | d1215427, 9ec7b439, 21c65506, c1cdd100, 2d51299f, 5f6c2b6f, bf6b2a0c, 618b8c1c, ffd22d25, a9132b8b, cab50029, b354656c |
