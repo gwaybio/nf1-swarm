@@ -2429,3 +2429,4 @@
 | Stivaros et al. (2018) Mol Autism — SANTA RCT of simvastatin for autism in young children with NF1 | 29484149 | 9 | 2026-12-25 | 4bc74b46, f9662e0b, 7c232c81, b5881d57, ca376321, d634ff46, 6051f617, 3513269d, bdc6aa98 |
 | Yoo et al. (2023) BMC Neurol — UK NF1 PN HRQoL and caregiver productivity | 37996843 | 10 | 2026-12-25 | d2da26b8, b826cca0, 5d9afa64, ea2931b5, 30d0265b, 1f68d1be, bdb7ea46, 5bfe8ab2, 2b365432, 130c66c7 |
 | Allen R, Epelman M, Cruz-Diaz O et al. (2021) | 34307048 | 4 | 2026-12-25 | 9d031170, e50a46e6, caa3099d, a370df3a |
+| Hamoy-Jimenez G, Kim R, Suppiah S et al. (2020) — Neurooncol Adv | 32642740 | 11 | 2026-12-25 | 6467cb69, 4c22bdb4, 5627a844, 7e24369d, 7a037213, aa9688dc, a10d074c, d37ae1c6, b6daf51a, 89753974, 4aa64bb9 |
