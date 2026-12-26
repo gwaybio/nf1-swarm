@@ -8,22 +8,49 @@
   "source_date": "2025-07-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cafe-au-lait spot",
+    "object_id": "HP:0000957"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -37,7 +64,13 @@
   "assay_id": null,
   "variant": {
     "text": "c.4721dupC p.(Thr1574Thrfs*2)",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31261854dup",
+    "mane_c_hgvs": "NM_001042492.3:c.4721dup",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg1575Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "pending_id": "83cc1b7f",
   "claim_text": "The novel de novo NF1 frameshift variant c.4721dupC p.(Thr1574Thrfs*2) in the RAS-GTPase domain (classified likely pathogenic by ACMG PVS1+PM2) was associated with more than six café-au-lait macules at birth in a 4-year-old male proband.",
@@ -46,5 +79,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Among them, 75.0% were de novo mutations, and two novel variants, c.547_548delAT p.(Ile183Glnfs*17) and c.4721dupC p.(Thr1574Thrfs*2), were revealed. These two novel variants, located in the RAS-GTPase domain, manifested cutaneous café-au-lait macules at birth; the former even exhibited motor delays.",
-  "notes": "Single proband (Table 1 ID 10, 4y male, de novo) from Henan Provincial People's Hospital cohort (n=16). Methods ('Genetic testing and variant analysis'): 'Variants of NF1 (NM_001042492.3) were confirmed by Sanger sequencing.' Results ('Two novel variants were revealed in this study'): absent from gnomAD, ClinVar, and HGMD; classified likely pathogenic by ACMG PVS1 + PM2; no experimental functional validation performed."
+  "notes": "Single proband (Table 1 ID 10, 4y male, de novo) from Henan Provincial People's Hospital cohort (n=16). Methods ('Genetic testing and variant analysis'): 'Variants of NF1 (NM_001042492.3) were confirmed by Sanger sequencing.' Results ('Two novel variants were revealed in this study'): absent from gnomAD, ClinVar, and HGMD; classified likely pathogenic by ACMG PVS1 + PM2; no experimental functional validation performed. [Otto 2026-12-25] Grounded via SRI Name Resolver/Node Normalizer + nf1_core_cache (NCBIGene:4763, HP:0000957, MONDO:0018975, NCBITaxon:9606); VariantValidator 4.0.1.dev7+gbdab9c72f normalized c.4721dupC on NM_001042492.3 (canonical MANE protein HGVS is NP_001035957.1:p.(Arg1575Ter) vs paper's p.(Thr1574Thrfs*2)). RTX-KG2 check: NCBIGene:4763|HP:0000957 n_matches=0."
 }
