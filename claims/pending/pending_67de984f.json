@@ -13,7 +13,28 @@
   "source_date": "2025-10-14",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859591",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01089101",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -27,23 +48,28 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "central nervous system",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001017",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "CTCAE v4.0 adverse event grading",
   "assay_id": null,
   "variant": null,
-  "notes": "Aggregate tolerability across all 6 strata of PBTC-029B (n=141 eligible patients, data cut-off February 6, 2023; PMC12526141 full text). Pools NF1-associated pLGG (Stratum 3, n=25) with five non-NF1 or assay-failure pLGG strata (Strata 1, 2, 4, 5, 6); NF1-specific discontinuation count is not separately broken out in the text (Results, 'Toxicity': 0 patients in Strata 2 and 5 and 2 patients in Stratum 6 came off therapy due to adverse events; Supplementary Tables S1 and S2 not inline in HTML). Toxicity grading (Materials and Methods): 'Common Terminology Criteria for Adverse Events, version 4.0'. Dosing: 'selumetinib at 25 mg/m2/dose given twice daily ... up to 26 total courses'."
+  "notes": "Aggregate tolerability across all 6 strata of PBTC-029B (n=141 eligible patients, data cut-off February 6, 2023; PMC12526141 full text). Pools NF1-associated pLGG (Stratum 3, n=25) with five non-NF1 or assay-failure pLGG strata (Strata 1, 2, 4, 5, 6); NF1-specific discontinuation count is not separately broken out in the text (Results, 'Toxicity': 0 patients in Strata 2 and 5 and 2 patients in Stratum 6 came off therapy due to adverse events; Supplementary Tables S1 and S2 not inline in HTML). Toxicity grading (Materials and Methods): 'Common Terminology Criteria for Adverse Events, version 4.0'. Dosing: 'selumetinib at 25 mg/m2/dose given twice daily ... up to 26 total courses'. | Grounded by Otto on 2026-12-26: claim-only (semantic_triple=null per DESIGN.md A7 — aggregate tolerability / summary discontinuation profile across all 6 strata rather than an individual adverse event with incidence). Entities: CHEBI:90227 (selumetinib), MONDO:0859591 (childhood low-grade glioma; parent MONDO:0021637 low grade glioma), MONDO:0018975 (neurofibromatosis type 1), CLINICALTRIALS:NCT01089101 (PBTC-029B). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id=null (CTCAE v4.0 grading preserved in assay text), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 check (2026-12-26 via batch_ground_lookup.py): 0 existing edges for CHEBI:90227 with MONDO:0018975, MONDO:0859591, or MONDO:0021637. Grounding sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-26 via batch_ground_lookup.py), nf1_core_cache, EBI OLS4 / identifier_lookups.py (ECO, UBERON, NCBITaxon; accessed 2026-12-26)."
 }
