@@ -3146,3 +3146,4 @@
 | Reilly KM (2013) — Cancer Discov (Spotlight commentary on Watson et al. 2013) | 23749527 | 10 | 2026-12-26 | pending_873ee71d, pending_b5b61e6e, pending_aa7ddb5a, pending_eee48065, pending_4067af3a, pending_743bf5aa, pending_3a57300a, pending_90199fa6, pending_b205e748, pending_810e75c4 |
 | Uchiyama et al. (2018) | 29963437 | 4 | 2026-12-26 | ceb7259d, e2fe0e70, 59751a54, 408d1540 |
 | Hero et al. (2018) | 30271648 | 3 | 2026-12-26 | 8bbc240c, 5828d478, c3db8437 |
+| Yuan et al. (2022) — Cancers (Basel) | 35740680 | 24 | 2026-12-26 | pending_48ddc0a6, pending_4b4f3ad1, pending_b3523571, pending_241e581e, pending_62e16557, pending_851f58bd, pending_e46db866, pending_c10b4b2f, pending_59a60a4e, pending_ebfe23a9, pending_f662b8d6, pending_8e7b2cb3, pending_21e6ed37, pending_679ac80a, pending_d8260041, pending_da6092f4, pending_12e35e8f, pending_9cb8f47f, pending_56307fd9, pending_82bcc2bd, pending_1832392b, pending_8bc92bfe, pending_b815d77a, pending_ffed6a85 |
