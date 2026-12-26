@@ -8,7 +8,38 @@
   "source_date": "2022-02-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5925",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +50,20 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017",
   "assay": "targeted next generation sequencing",
+  "assay_id": null,
   "pending_id": "0f1f06dc",
   "claim_text": "In profiled human high-grade glioma with pleomorphic and pseudopapillary features (HPAP) tumors, BRAF V600E activating mutations (three cases, 12%) were mutually exclusive with inactivating mutations in NF1 (as well as TP53, RB1, and NF2).",
   "claim_type": "genetic_association",
@@ -32,5 +71,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Targeted next generation sequencing (NGS) (see Methods) identified inactivating alterations in TP53 (13/23 profiled samples, 57%), RB1 (6/23, 26%), NF1 (6/23, 26%), and NF2 (3/21, 14%) (Fig. 2a; Supplementary table, online resource). Three cases (12%) harbored a BRAF V600E activating mutation, which was mutually exclusive with inactivating mutations in the aforementioned tumor suppressor genes (TSG).",
-  "notes": "Abstract reports BRAF V600E denominator as 3/27 sequenced cases (12%); Results (HPAPs are enriched for TP53, RB1, and NF1 mutations...) reports NF1 inactivating alterations in 6/23 (26%) profiled samples. Observational mutual exclusivity without formal statistical test."
+  "notes": "Abstract reports BRAF V600E denominator as 3/27 sequenced cases (12%); Results (HPAPs are enriched for TP53, RB1, and NF1 mutations...) reports NF1 inactivating alterations in 6/23 (26%) profiled samples. Observational mutual exclusivity without formal statistical test. | Grounded by Otto (2026-12-26) via SRI Name Resolver + Node Normalizer (nodenormalization-sri.renci.org; batch_ground_lookup.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, and identifier_lookups.py. Claim-only (semantic_triple: null per DESIGN.md A7): observational mutual exclusivity between BRAF V600E and tumor suppressor mutations (NF1, TP53, RB1, NF2) has no fitting Biolink predicate. Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NCBIGene:673 (BRAF), NCBIGene:7157 (TP53), NCBIGene:5925 (RB1), NCBIGene:4771 (NF2), MONDO:0021042 (glioma; parent term for HPAP, which has no dedicated MONDO ID and is distinct from MONDO:0858958 HGAP). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id=null (no exact OBI term for targeted NGS); evidence_type=ECO:0000180 verified."
 }

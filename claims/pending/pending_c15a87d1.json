@@ -8,23 +8,48 @@
   "source_date": "2022-02-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioma",
+    "object_id": "MONDO:0021042"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017",
   "assay": "targeted next generation sequencing",
+  "assay_id": null,
   "pending_id": "c15a87d1",
   "claim_text": "Targeted next-generation sequencing identified inactivating NF1 alterations in 6 of 23 (26%) profiled human high-grade glioma with pleomorphic and pseudopapillary features (HPAP) tumor samples.",
   "claim_type": "genetic_association",
@@ -32,5 +57,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Targeted next generation sequencing (NGS) (see Methods) identified inactivating alterations in TP53 (13/23 profiled samples, 57%), RB1 (6/23, 26%), NF1 (6/23, 26%), and NF2 (3/21, 14%) (Fig. 2a; Supplementary table, online resource).",
-  "notes": "Multi-institutional cohort of 31 HPAP CNS tumors (median age 46.5 years, range 14-71); 23 samples were profiled for NF1 by targeted NGS (TSO500, PBTP, or outside-institution panels; Methods, Targeted next generation sequencing)."
+  "notes": "Multi-institutional cohort of 31 HPAP CNS tumors (median age 46.5 years, range 14-71); 23 samples were profiled for NF1 by targeted NGS (TSO500, PBTP, or outside-institution panels; Methods, Targeted next generation sequencing). | Grounded by Otto (2026-12-26) via SRI Name Resolver + Node Normalizer (nodenormalization-sri.renci.org; batch_ground_lookup.py), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, and identifier_lookups.py. Triple: NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0021042 (glioma). High-grade glioma with pleomorphic and pseudopapillary features (HPAP, proposed in 2022) has no dedicated MONDO term (distinct from MONDO:0858958 HGAP), so grounded to parent MONDO:0021042. RTX-KG2c check (NCBIGene:4763|MONDO:0021042): 0 existing edges. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id=null (no exact OBI term for targeted NGS); evidence_type=ECO:0000180 verified."
 }
