@@ -2750,3 +2750,4 @@
 | Blegen et al. (2022) — Pediatr Dermatol | 35739628 | 4 | 2026-12-26 | 0d44389a, 62a45df4, 44588dfb, bca5a4e9 |
 | Setrajcic Dragos et al. (2019) | 31507634 | 5 | 2026-12-26 | b4de5299, 47e2d808, 891b00c1, 55596082, b5ce722f |
 | Deng Y, Lin X, Wei J et al. (2025) Eur J Med Res — endothelial iron overload and ferroptosis via exosomal miR-32-5p/NF2 (Neurofibromin-2/Merlin) pathway in thromboangiitis obliterans (TAO/Buerger disease) patients and rat model (zero mentions of NF1 or neurofibromin 1; out of scope, 0 NF1 claims) | 40481609 | 0 | 2026-12-26 | 0 claims |
+| Warejko et al. (2018) | 29483232 | 5 | 2026-12-26 | fcd24eb7, 86323fd5, 25f39fd9, d4091eef, 5a9aa3f4 |
