@@ -2303,3 +2303,4 @@
 | Ren S, Wang Y, Tong X et al. (2025) Front Neurosci | 40703627 | 5 | 2026-12-25 | 9f5c7138, 524857b9, 2adbabba, 3bc77f4e, 761da127 |
 | Huang et al. (2025) Sci Rep | 40617948 | 10 | 2026-12-25 | e1adde2c, 83cc1b7f, 1f355e00, 7f84a16b, a41aa36b, 640a81e4, 12ec1e1b, aee97adf, ef8c3c67, f1672e81 |
 | Gulhane SR, Kotwal MN (2015) — Indian J Dermatol | 26538735 | 3 | 2026-12-25 | 8c49728a, f4c62f0d, 762a9ad4 |
+| Goddard MNV, Dunne MJ, Ghorbanian MS et al. (2022) — JPRAS Open | 34917731 | 5 | 2026-12-25 | 0644319b, 87ccc44a, 10e6f02c, c84082c6, efb5310b |
