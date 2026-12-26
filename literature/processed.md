@@ -2328,3 +2328,4 @@
 | de Brons et al. (2025) | 39796750 | 9 | 2026-12-25 | e2828eae, 712b31c5, 65c003b5, 3c2e3492, c7d2b134, fa70acff, 834fc989, e70c8c45, cc4612ac |
 | Barakat et al. (2024) Nat Commun | 39609412 | 19 | 2026-12-25 | ba16cb22, f2387883, 5fd45023, ccfdf81d, c1e2247b, 70ab2367, fe65ada0, 9ab11bfc, 6a86d467, bdb943aa, 4a9c1a97, 0b7ea42d, f7a671b6, 1184b592, d7b17179, 3f6c9962, ad978612, 2c527477, d9c07d80 |
 | Bhatia S, Chen Y, Wong FL et al. (2019) — J Clin Oncol | 31532722 | 5 | 2026-12-25 | f9c3ce9d, 7bb9266e, fb23b2b8, 50bef540, f88c4e61 |
+| Han et al. (2024) | 39242760 | 8 | 2026-12-25 | d4d88602, e764f3a0, 097ec18a, 123c26c4, 2a75ff9b, cb3a51b7, 84442ec3, 98d3d552 |
