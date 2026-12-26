@@ -2208,3 +2208,4 @@
 | Woycinck Kowalski et al. (2020) — Cancers (Basel) | 32858845 | 6 | 2026-12-25 | 7d2d51f8, db8bafa5, 9c7f256c, fcb80e3e, 43e2b0be, d27b903e |
 | Pacot L, Vidaud D, Sabbagh A et al. (2021) — Cancers (Basel) | 34199217 | 17 | 2026-12-25 | ae27e440, 5445333a, 73b56b5e, 3bff3d70, 714a5b6e, 9c2320e4, b88ae5f2, 6a3816be, 26161cd3, 12743815, 21478312, 59674bd0, 86e363c5, c0983650, 620905d5, 7aead162, 2a829e18 |
 | Pollard et al. (2020) Sci Data | 32561749 | 7 | 2026-12-25 | pending_49f45798, pending_3ad7782c, pending_43aeb80b, pending_8ce80340, pending_319cc684, pending_85ac8e13, pending_fe55c20b |
+| Johansson G, Peng PC, Huang PY et al. (2014) — PLoS One | 25551830 | 14 | 2026-12-25 | 8fd96fab, 020a475f, 2da64576, a43e3a16, 47f7461b, ce379941, 1b6b46f7, eea1e587, 4a37863c, 83210e75, 82ae9776, 4a25a3da, f91a8007, c57d9f49 |
