@@ -16,7 +16,28 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q7Z699",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -27,10 +48,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Discussion, Figures S7A and S7B.",
+  "notes": "Discussion, Figures S7A and S7B. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — isoform-specific (NF1 isoform I vs II) null binding affinity difference for SPRED1(EVH1); no protein-protein binding predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): UniProtKB:P21359 (Protein), NCBIGene:4763 (Gene), UniProtKB:Q7Z699 (Protein), NCBIGene:161742 (Gene). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (ITC), evidence_type=ECO:0000181 verified. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; Biolink v4.4.4, edge_constraints.yaml v2.2); NCBI Taxonomy (NCBITaxon:9606); Cellosaurus API (CVCL_0063, CVCL_0004); EBI OLS4 (OBI, ECO); RTX-KG2c (via batch_ground_lookup.py: 0 edges returned for checked gene-level pairs).",
   "organism": "Homo sapiens",
   "construct": "NF1 isoform I (GRD with exon 23a); NF1 isoform II (GRD); SPRED1(EVH1)",
-  "assay": "isothermal titration calorimetry (ITC)"
+  "assay": "isothermal titration calorimetry (ITC)",
+  "organism_id": "NCBITaxon:9606"
 }

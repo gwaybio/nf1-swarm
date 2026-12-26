@@ -16,7 +16,38 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q7Z699",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:161742",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01116",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -27,10 +58,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Results, Figure 1B, Table S1; Data and Code Availability reports PDB: 6V65 (wild-type KRAS, 2.75 Å) and PDB: 6V6F (KRAS-Q61L, 2.55 Å).",
+  "notes": "Results, Figure 1B, Table S1; Data and Code Availability reports PDB: 6V65 (wild-type KRAS, 2.75 Å) and PDB: 6V6F (KRAS-Q61L, 2.55 Å). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — ternary complex crystal structure scaffolding and absence of direct KRAS-SPRED1 interaction; no protein-protein binding predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): UniProtKB:P21359 (Protein), NCBIGene:4763 (Gene), UniProtKB:Q7Z699 (Protein), NCBIGene:161742 (Gene), UniProtKB:P01116 (Protein), NCBIGene:3845 (Gene). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no general OBI term for X-ray crystallography), evidence_type=ECO:0000181 verified. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; Biolink v4.4.4, edge_constraints.yaml v2.2); NCBI Taxonomy (NCBITaxon:9606); Cellosaurus API (CVCL_0063, CVCL_0004); EBI OLS4 (OBI, ECO); RTX-KG2c (via batch_ground_lookup.py: 0 edges returned for checked gene-level pairs).",
   "organism": "Homo sapiens",
   "construct": "NF1(1198-1530); SPRED1(1-125); KRAS(1-169)-GMPPNP",
-  "assay": "X-ray crystallography"
+  "assay": "X-ray crystallography",
+  "organism_id": "NCBITaxon:9606"
 }
