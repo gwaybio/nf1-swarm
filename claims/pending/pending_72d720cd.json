@@ -7,7 +7,23 @@
   "source_year": 2022,
   "source_date": "2022-02-28",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-212300",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +51,9 @@
   "knowledge_level": "observation",
   "source_quote": "Twenty-two tumors (22/32; 69%) demonstrated PRC2 complex inactivation, as evidenced immunohistochemically by complete loss of H3K27me3 in tumor cells (Figure 1).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "immunohistochemistry (anti-H3K27me3 clone C36B11)",
-  "notes": "Retrospective surgical pathology cohort of 32 high-grade MPNSTs (Results). Complete absence of nuclear anti-H3K27me3 immunoreactivity in all tumor nuclei was interpreted as H3K27me3 loss / PRC2 inactivation (Methods). Targeted NGS in 3 H3K27me3-loss cases confirmed pathogenic PRC2 subunit alterations in all 3 (EED p.E90*, SUZ12 c.917+2T>G, SUZ12 exons 1-3 deletion; Results)."
+  "assay_id": "OBI:0001986",
+  "notes": "Retrospective surgical pathology cohort of 32 high-grade MPNSTs (Results). Complete absence of nuclear anti-H3K27me3 immunoreactivity in all tumor nuclei was interpreted as H3K27me3 loss / PRC2 inactivation (Methods). Targeted NGS in 3 H3K27me3-loss cases confirmed pathogenic PRC2 subunit alterations in all 3 (EED p.E90*, SUZ12 c.917+2T>G, SUZ12 exons 1-3 deletion; Results). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — descriptive frequency of IHC H3K27me3 loss / PRC2 inactivation in MPNST has no clean Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): Pathway REACT:R-HSA-212300 (PRC2 methylates histones and DNA), Disease MONDO:0017827 (malignant peripheral nerve sheath tumor), Phenotype HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry); tissue_id omitted (tumor identity in MONDO); ECO:0000180 verified. RTX-KG2c PloverDB checked 2026-12-26 (no pathway-disease IHC loss frequency edge). Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, HPO, OBI, ECO), NCBI Taxonomy, RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

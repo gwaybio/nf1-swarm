@@ -7,7 +7,28 @@
   "source_year": 2022,
   "source_date": "2022-02-28",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q99626",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-212300",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +56,9 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Strikingly, CDX2 expression was seen in the majority of tumors with PRC2 inactivation (14/22, 64%), while no tumors with intact PRC2 were CDX2-positive (0/10, 0%; p < 0.001).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "immunohistochemistry (anti-CDX2 clone CDX2-88; anti-H3K27me3 clone C36B11)",
-  "notes": "Fisher's exact test comparing CDX2 IHC positivity (>1% nuclear staining) between H3K27me3-deficient (PRC2-inactivated, n=22) and H3K27me3-intact (PRC2-intact, n=10) high-grade MPNSTs (Methods and Results)."
+  "assay_id": "OBI:0001986",
+  "notes": "Fisher's exact test comparing CDX2 IHC positivity (>1% nuclear staining) between H3K27me3-deficient (PRC2-inactivated, n=22) and H3K27me3-intact (PRC2-intact, n=10) high-grade MPNSTs (Methods and Results). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — statistical association between CDX2 IHC expression and PRC2 inactivation/H3K27me3 loss in MPNST has no clean Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): Protein UniProtKB:Q99626 (CDX2, normalizes to NCBIGene:1045), Pathway REACT:R-HSA-212300 (PRC2 methylates histones and DNA), Disease MONDO:0017827 (malignant peripheral nerve sheath tumor), Phenotype HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry); tissue_id omitted (tumor identity in MONDO); ECO:0000180 verified. RTX-KG2c PloverDB checked 2026-12-26: 0 edges between NCBIGene:1045 and MONDO:0017827. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, HPO, OBI, ECO), NCBI Taxonomy, RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

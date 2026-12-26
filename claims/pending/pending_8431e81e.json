@@ -7,7 +7,28 @@
   "source_year": 2022,
   "source_date": "2022-02-28",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q99626",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +56,9 @@
   "knowledge_level": "observation",
   "source_quote": "There was CDX2 expression in three of twelve (3/12; 25%) neurofibromatosis-associated tumors and in three of four (3/4; 75%) radiation-associated tumors.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "neurofibromatosis-associated malignant peripheral nerve sheath tumor",
   "assay": "immunohistochemistry (anti-CDX2 clone CDX2-88)",
-  "notes": "Subgroup analysis of the 12 neurofibromatosis-associated tumors within the 32 high-grade MPNST cohort (Results: \"Twelve tumors (12/32; 38%) developed in the setting of neurofibromatosis\"). Split from the radiation-associated MPNST subgroup in the same sentence."
+  "assay_id": "OBI:0001986",
+  "notes": "Subgroup analysis of the 12 neurofibromatosis-associated tumors within the 32 high-grade MPNST cohort (Results: \"Twelve tumors (12/32; 38%) developed in the setting of neurofibromatosis\"). Split from the radiation-associated MPNST subgroup in the same sentence. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — descriptive subgroup IHC expression frequency has no clean Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): Protein UniProtKB:Q99626 (CDX2, normalizes to NCBIGene:1045), Disease MONDO:0017827 (malignant peripheral nerve sheath tumor), Disease MONDO:0021061 (neurofibromatosis; used rather than MONDO:0018975 NF1 because the source quote states 'neurofibromatosis-associated' without specifying type), Phenotype HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry); tissue_id omitted (tumor identity in MONDO); ECO:0000180 verified. RTX-KG2c PloverDB checked 2026-12-26: 0 edges between NCBIGene:1045 and MONDO:0017827. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, HPO, OBI, ECO), NCBI Taxonomy, RTX-KG2c PloverDB, edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
