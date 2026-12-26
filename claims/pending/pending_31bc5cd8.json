@@ -7,7 +7,18 @@
   "source_year": 2025,
   "source_date": "2025-02-12",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0009732",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +29,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -33,7 +49,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "MRI of the lumbar-sacral spine",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "claim_text": "In a 17-year-old male with neurofibromatosis type 1, pelvic and retroperitoneal plexiform neurofibromas (up to 30 mm) surrounding pelvic organs, spinal nerves, muscles, and subcutaneous tissue displayed a T2-weighted target sign, slight central gadolinium enhancement, and no obvious diffusion restriction on MRI.",
   "claim_type": "phenotype_association",
@@ -41,7 +57,7 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "In a 17-year-old boy with NF-1, MRI of the lumbar–sacral spine revealed numerous oval or spherical-shaped lesions forming plexuses in the following areas: (1) the retroperitoneal space and pelvis, surrounding and modeling the rectum, urinary bladder, prostate, and seminal vesicles; (2) the intervertebral foramina and paraspinal regions along the spinal nerves; (3) the iliopsoas muscles, abdominal wall muscles, and dorsal and gluteal muscles; and (4) the subcutaneous tissue within the field of view. All the lesions had the same morphology. On T2-weighted images they appeared as targets with a hyperintense periphery and a hypointense center. Their diameters ranged from a few to 30 mm. After the administration of gadolinium, the central part of the lesions showed slight enhancement (Figure 13). None of the lesions demonstrated obvious diffusion restriction.",
-  "notes": "Section 3.8.1 (Case 1). Single pediatric NF1 case report; lesions identified as pelvic and abdominal plexiform neurofibromas (pNF) managed with observation without surgery.",
+  "notes": "Section 3.8.1 (Case 1). Single pediatric NF1 case report; lesions identified as pelvic and abdominal plexiform neurofibromas (pNF) managed with observation without surgery. Grounding (otto, 2026-12-26): Claim-only (semantic_triple: null per DESIGN.md A7) because claim reports MRI imaging characteristics (T2-weighted target sign, slight central gadolinium enhancement, no diffusion restriction) and anatomical extent of pelvic/retroperitoneal pNF in an NF1 patient, which no Biolink predicate encodes cleanly. Entities grounded via SRI Name Resolver/Node Normalizer & nf1_core_cache (2026-12-26): MONDO:0018975 (neurofibromatosis type 1), HP:0009732 (Plexiform neurofibroma; normalizes to MONDO:0003304 in SRI Node Normalizer). Context verified via EBI OLS4/identifier_lookups.py (2026-12-26): organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence); tissue_id left null for multi-region tissue string. RTX-KG2 check (2026-12-26): 0 matches for MONDO:0018975|HP:0009732 and MONDO:0018975|MONDO:0003304.",
   "pending_id": "31bc5cd8",
   "source_tier": "primary"
 }
