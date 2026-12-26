@@ -3070,3 +3070,4 @@
 | Quinonez et al. (2021) Cureus | 34909339 | 3 | 2026-12-26 | e6cf6bcb, 583fd4ff, b0c302ab |
 | Han et al. (2011) Genes Cancer | 22737269 | 3 | 2026-12-26 | pending_095f41f3, pending_eb8b36a9, pending_0717d3c7 |
 | Togi et al. (2021) Curr Issues Mol Biol | 34449562 | 8 | 2026-12-26 | pending_8a8e98be, pending_2de190fb, pending_432aea09, pending_4d5ae95f, pending_3cc131fa, pending_2c5587a8, pending_e3eb2091, pending_3d247c4a |
+| Gahalaut P, Ali MM (2007) — Indian J Dermatol Venereol Leprol | 17675741 | 1 | 2026-12-26 | pending_4a78933a |
