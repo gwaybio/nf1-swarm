@@ -8,7 +8,23 @@
   "source_date": "2011-06-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:17933",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "d2165a3e",
   "claim_text": "In children with NF1, serum 25-hydroxyvitamin D concentrations were slightly higher in those with cutaneous neurofibromas (mean 34.72 ng/mL, 95% CI 31.48-37.96) than in those without cutaneous neurofibromas (mean 29.88 ng/mL, 95% CI 26.86-32.91) after controlling for age (p=0.0393), although both group means were within the optimal range.",
   "claim_type": "phenotype_association",
@@ -30,7 +52,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "tissue": "serum",
+  "tissue_id": "UBERON:0001977",
   "assay": "Liaison analyzer (DiaSorin) serum 25-hydroxyvitamin D immunoassay and standardized clinical examination",
   "source_quote": "Concentrations of 25OHD were slightly higher in NF1 children with cutaneous neurofibromas (mean 25OHD = 34.72ng/ml; 95% CI 31.48–37.96) compared to NF1 children without cutaneous neurofibromas (mean 25OHD = 29.88ng/ml; 95% CI 26.86-32.91) after controlling for age (p=0.0393). However, mean 25OHD concentrations were within the optimal range for both groups.",
-  "notes": "General linear model controlling for age in the pediatric NF1 cohort (n=109, ages 2-17 years); authors note in Discussion that both group means were essentially in the optimal range (>=30 ng/mL) and question clinical significance. Contrasts with adult NF1 inverse correlation in Lammert et al. 2006 (PMID:16571643)."
+  "notes": "General linear model controlling for age in the pediatric NF1 cohort (n=109, ages 2-17 years); authors note in Discussion that both group means were essentially in the optimal range (>=30 ng/mL) and question clinical significance. Contrasts with adult NF1 inverse correlation in Lammert et al. 2006 (PMID:16571643). | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7; continuous serum 25-hydroxyvitamin D comparison between NF1 subgroups with vs without cutaneous neurofibromas; no Biolink predicate fits). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma; used for cutaneous neurofibromas), CHEBI:17933 (Calcifediol / 25-hydroxyvitamin D). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001977 (blood serum), assay_id left null, ECO:0000180 (clinical study evidence) verified. RTX-KG2c check: N/A (claim-only subgroup biomarker comparison). Sources (accessed 2026-12-26): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py, nf1_core_cache, Biolink Model v4.4.4, edge_constraints.yaml v2.2, node_schemas.yaml v2.1); EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py)."
 }
