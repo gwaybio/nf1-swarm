@@ -2582,3 +2582,4 @@
 | Lee YJ, Park BS, Lee DA, Park KM (2023) Medicine (Baltimore) | 37933055 | 8 | 2026-12-26 | fc2bfba5, af1d89bf, cf85436f, 1e27295a, 719b8565, 64e76645, e753f338, 96f4d9f4 |
 | Jeyaretna DS, Oriolowo A, Smith ME, Watkins RM (2007) World J Surg Oncol — sporadic non-NF1 solitary male breast neurofibroma case report (48-year-old man explicitly without neurofibromatosis or café au lait spots; no NF1 genetic testing or primary NF1 biology reported; out of scope, 0 NF1 claims) | 17324294 | 0 | 2026-12-26 | 0 claims |
 | Mohebi 2015 (Neurol Int — relapsing remitting multiple sclerosis in an Iranian patient with NF1) | 26487929 | 2 | 2026-12-26 | pending_1535e3fd, pending_989ffffa |
+| Cook et al. (2017) | 28589254 | 5 | 2026-12-26 | 41ccae20, 88ad62c3, ab936b10, a7eccb68, d5f32fa3 |
