@@ -2413,3 +2413,4 @@
 | Tettamanti et al. (2026) — Breast | 41643480 | 9 | 2026-12-25 | f8880f69, 93f91f9d, 46a4bc4a, 5c5fe416, 7037a744, ed7d37ae, 867f303c, 9659fd58, 7a2b38f7 |
 | Khoshkhoo et al. (2023) JAMA Neurol | 37126322 | 6 | 2026-12-25 | adab1d51, 99e25ae6, f6fa4b95, eb08707c, c59f2cce, 185def15 |
 | Chaney KE, Perrino MR, Kershner LJ et al. (2020) — Cancer Res | 32816910 | 16 | 2026-12-25 | pending_53a86db9, pending_98416d9f, pending_b9d84157, pending_f85d362a, pending_d6c60637, pending_3e88b160, pending_89a6d512, pending_ab995db2, pending_4400982e, pending_4619989c, pending_3daa6fae, pending_39c5c3d3, pending_2c3bf455, pending_17b0b0cd, pending_35c11bd3, pending_dd1ce132 |
+| Kuhrt et al. (2023) Dis Model Mech | 37990867 | 17 | 2026-12-25 | d46b732c, 2a33e657, c80593ca, 79052e57, c102d4ac, 8e34be37, 538124ca, 22ee5b83, 00466fac, 82787286, 249df53c, 83ecb087, 76fb406b, 7be23f7b, ba4a16a3, 98608186, d9dd270b |
