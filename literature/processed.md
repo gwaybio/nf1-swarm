@@ -3155,3 +3155,4 @@
 | Seki et al. (2015) Nat Commun | 26138366 | 1 | 2026-12-26 | 48494d7d |
 | Bergqvist et al. (2021) | 34011343 | 5 | 2026-12-26 | ddbdc9ee, 1f350cff, 5ae9b2b1, b8a5e7e1, a97a5e2f |
 | Eisenhofer G, Pacak K, Huynh TT et al. (2011) Endocr Relat Cancer | 21051559 | 7 | 2026-12-26 | dad0e208, 416545f0, aa1abaa6, dcfb3f54, 43e732eb, 94cb0357, 0b0bb837 |
+| Merker VL, Knight P, Radtke HB et al. (2022) Orphanet J Rare Dis — cross-sectional online survey of 63 U.S.-based NF specialists evaluating clinician awareness (53.2%-79.4%) of 7 published NF clinical guidelines and Likert-scale agreement (17%-83% strongly agree) with 40 previously published NF1/NF2/schwannomatosis recommendations (no primary NF1 biology, clinical outcomes, or new consensus recommendations; out of scope, 0 NF1 claims) | 35144646 | 0 | 2026-12-26 | 0 claims |
