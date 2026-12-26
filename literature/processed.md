@@ -2912,3 +2912,4 @@
 | Tang H et al. (2021) — Front Psychol | 34858280 | 4 | 2026-12-26 | bc7d3d8f, 5ef0d6be, 42ac51f4, 22e70f16 |
 | Cebi 2025 (Beyoglu Eye J — pulsating enophthalmos as initial symptom of NF1) | 40248182 | 3 | 2026-12-26 | pending_2fd2fc42, pending_455ac240, pending_2f9beb02 |
 | Coleman DM et al. (2022) Hum Mol Genet | 34476477 | 6 | 2026-12-26 | 37188d3b, 1c591177, b37bccb8, 69ce60a7, 5e3a1142, 128d34d9 |
+| Rance G et al. (2022) Neurol Sci | 35723774 | 4 | 2026-12-26 | f1e1b258, dfb15fb8, 94132422, acdf5219 |
