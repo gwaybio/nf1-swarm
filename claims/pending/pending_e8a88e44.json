@@ -14,9 +14,36 @@
   "source_date": "2022-11-24",
   "source_quote": "Six cases (50%) harboured the BRAF V600E mutation, and NF1 mutation was detected in 2 eGBM cases (16.7%).",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Epithelioid glioblastoma",
+    "object_id": "UMLS:C4289580"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C4289580",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012174",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,23 +52,28 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "targeted next-generation sequencing (425-gene GeneseeqOne pan-cancer panel)",
-  "assay_id": null,
+  "assay_id": "OBI:0000626",
   "variant": null,
-  "notes": "Retrospective single-centre series of 12 IDH-wildtype epithelioid glioblastoma (eGBM) cases (9 female, 3 male, ages 28-70) from Jinling Hospital (2014-2022); case 13 was excluded due to IDH1 mutation (Methods: \"Data collection\"). FFPE tumour DNA was profiled with the 425-gene GeneseeqOne pan-cancer panel (Methods: \"Targeted next-generation sequencing\", \"Sequencing of a 425-gene panel was performed on the cases\"). Specific NF1 variants are in Supplementary Table S2 and Figure 4 (not included in PMC text)."
+  "notes": "Retrospective single-centre series of 12 IDH-wildtype epithelioid glioblastoma (eGBM) cases (9 female, 3 male, ages 28-70) from Jinling Hospital (2014-2022); case 13 was excluded due to IDH1 mutation (Methods: \"Data collection\"). FFPE tumour DNA was profiled with the 425-gene GeneseeqOne pan-cancer panel (Methods: \"Targeted next-generation sequencing\", \"Sequencing of a 425-gene panel was performed on the cases\"). Specific NF1 variants are in Supplementary Table S2 and Figure 4 (not included in PMC text). | Grounded by Otto (2026-12-26): semantic_triple NCBIGene:4763 (NF1; Gene) GENE_ASSOCIATED_WITH_CONDITION [biolink:gene_associated_with_condition] UMLS:C4289580 (Epithelioid glioblastoma; Disease — exact SRI Node Normalizer canonical UMLS fallback for NCIT:C129293 / SNOMEDCT:733837004, absent from MONDO). Additional HAS_OBJECT: MONDO:0018177 (glioblastoma, parent Disease), HP:0012174 (Glioblastoma multiforme, Phenotype). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0000626 (DNA sequencing assay), ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py. RTX-KG2 check (batch_ground_lookup.py, 2026-12-26): 0 matches for NCBIGene:4763|MONDO:0018177. Sources (accessed 2026-12-26): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (NCIT, HP, OBI, UBERON, ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1."
 }
