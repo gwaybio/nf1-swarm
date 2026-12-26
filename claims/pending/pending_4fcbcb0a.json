@@ -9,7 +9,32 @@
   "source_year": 2021,
   "source_date": "2021-09-06",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0001147",
+      "label": "Disease",
+      "name": "meningocele",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002091",
+      "label": "Phenotype",
+      "name": "Restrictive ventilatory defect",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0032341",
+      "label": "Phenotype",
+      "name": "Reduced forced vital capacity",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,17 +46,22 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002048",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +73,5 @@
   "source_quote": "The diagnosis was an intrathoracic meningocele. Lung function testing revealed a restrictive pattern, and the forced vital capacity was 41% of the age-adjusted normal.",
   "tissue": "lung",
   "assay": "lung function testing",
-  "notes": "Single case report (n=1). Patient context in Presentation and Diagnosis: \"A 46-year-old woman had known NF1 with café-au-lait macules, intertriginous freckling, and cutaneous neurofibromas. She presented in 2010 with progressive dyspnea.\" Plain CT showed an \"18.3 × 9.9 × 12.5 cm\" left hemithoracic radiopacity with mediastinal shift and tracheal deviation."
+  "notes": "Single case report (n=1). Patient context in Presentation and Diagnosis: \"A 46-year-old woman had known NF1 with café-au-lait macules, intertriginous freckling, and cutaneous neurofibromas. She presented in 2010 with progressive dyspnea.\" Plain CT showed an \"18.3 × 9.9 × 12.5 cm\" left hemithoracic radiopacity with mediastinal shift and tracheal deviation. [Otto 2026-12-25] Grounded via SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (HPO/UBERON), and identifier_lookups.py (2026-12-25). Intrathoracic meningocele has no dedicated MONDO/HPO term and is grounded to parent MONDO:0001147 (meningocele; HP:0002435 normalizes to MONDO:0001147). assay_id left null (no exact OBI assay term for general lung function testing). Left claim-only (semantic_triple: null) because this single-case clinical observation links NF1-associated intrathoracic meningocele to two measured pulmonary function findings (restrictive pattern and FVC 41% of normal) with no single Biolink predicate capturing the full contextual relation cleanly. RTX-KG2 check: 0 existing edges for MONDO:0018975|MONDO:0001147, MONDO:0018975|HP:0002091, MONDO:0018975|HP:0032341, MONDO:0001147|HP:0002091, and MONDO:0001147|HP:0032341."
 }
