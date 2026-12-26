@@ -3220,3 +3220,4 @@
 | Ton et al. (2010) Pediatr Radiol | 20680620 | 5 | 2026-12-26 | pending_fb49a17e, pending_06a24763, pending_6abe7323, pending_da9c370c, pending_6846b959 |
 | Hiemcke-Jiwa LS et al. (2023) Acta Neuropathol | 36331594 | 5 | 2026-12-26 | 5249bd35, 602fc23c, eda4cd43, feb5d635, afe16e43 |
 | Friedrich RE et al. (2018) | 30574278 | 2 | 2026-12-26 | pending_dbea002b, pending_483fe9d0 |
+| Mae et al. (2013) Case Rep Dermatol | 24474920 | 4 | 2026-12-26 | 86ff4f40, e0067fb0, fa890954, 68d60862 |
