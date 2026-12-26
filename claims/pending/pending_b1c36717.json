@@ -8,7 +8,28 @@
   "source_date": "2025-10-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:31355",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,14 +40,19 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000941",
   "genotype_id": null,
   "construct": null,
   "assay_id": null,
@@ -42,6 +68,6 @@
   "genotype": "Nf1flox/mut; GFAP-Cre (Nf1OPG)",
   "assay": "optic nerve volume analysis and Ki67 immunohistochemistry",
   "source_quote": "At 12 weeks of age, while CBP-treated Nf1OPG mouse nerve volumes were unchanged (0.99-fold change; Figure 1B), there was a reduction in optic nerve tumor proliferation to levels comparable to Nf1+/- mice, as measured by the percentage of Ki67+ cells, compared to untreated Nf1OPG mice (Figure 1C).",
-  "notes": "Figure 1A-C: C57BL/6 Nf1OPG mice treated 6-12 weeks of age with carboplatin 15 mg/kg IP once weekly. Volume: Nf1+/- n=4, Nf1OPG n=13, CBP n=13; Ki67+ IHC: Nf1+/- n=4, Nf1OPG n=5, CBP n=5; two-tailed Student's t-test.",
+  "notes": "Figure 1A-C: C57BL/6 Nf1OPG mice treated 6-12 weeks of age with carboplatin 15 mg/kg IP once weekly. Volume: Nf1+/- n=4, Nf1OPG n=13, CBP n=13; Ki67+ IHC: Nf1+/- n=4, Nf1OPG n=5, CBP n=5; two-tailed Student's t-test. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — mixed/partial preclinical endpoint: reduces %Ki67+ proliferation to Nf1+/- levels without reducing optic nerve volume [0.99-fold]; per DESIGN.md A7, histopathological proliferation-only/mixed outcomes stay claim-only). Entities: CHEBI:31355 (Carboplatin), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000941 (optic nerve / cranial nerve II), genotype_id=null (allele not specified), assay_id=null (compound assay). RTX-KG2c check: 0 direct edges for CHEBI:31355 -> MONDO:0016167. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-26, Biolink 4.4.3 / local bmt 4.4.4); EBI OLS4 (MONDO, HPO, UBERON, CL, OBI, ECO, accessed 2026-12-26); NCBI Taxonomy & Gene (accessed 2026-12-26); RTX-KG2c PloverDB checked 2026-12-26.",
   "pending_id": "b1c36717"
 }

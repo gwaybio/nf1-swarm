@@ -8,25 +8,57 @@
   "source_date": "2025-10-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6367",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "lamotrigine",
+    "subject_id": "CHEBI:6367",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "optic pathway glioma",
+    "object_id": "MONDO:0016167"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000941",
   "genotype_id": null,
   "construct": null,
   "assay_id": null,
@@ -42,6 +74,6 @@
   "genotype": "Nf1flox/mut; GFAP-Cre (Nf1OPG)",
   "assay": "optic nerve volume analysis and Ki67 immunohistochemistry",
   "source_quote": "At 12 weeks of age, only lamotrigine treatment reduced optic nerve volume (LTR, 0.84-fold change; HBS-101, 0.96-fold change; PEX, 1.15-fold change; Figure 3A). In contrast, optic nerves from all treated mice exhibited reduced proliferation (%Ki67+ cells; Figure 3B) and cellular distortion (Figure 3C) relative to untreated controls, which was comparable to that observed following carboplatin treatment.",
-  "notes": "Figure 3A-C: Nf1OPG mice treated 6-12 weeks with lamotrigine 2.5 mg/kg oral gavage twice daily 5 days/week. Volume: Nf1OPG n=13, LTR n=13; Ki67+ IHC: Nf1OPG n=5, LTR n=9; two-tailed Student's t-test.",
+  "notes": "Figure 3A-C: Nf1OPG mice treated 6-12 weeks with lamotrigine 2.5 mg/kg oral gavage twice daily 5 days/week. Volume: Nf1OPG n=13, LTR n=13; Ki67+ IHC: Nf1OPG n=5, LTR n=9; two-tailed Student's t-test. | Grounded by Otto on 2026-12-26: CHEBI:6367 (Lamotrigine) BENEFICIAL_IN_MODELS_OF MONDO:0016167 (optic pathway glioma) — preclinical GEMM efficacy reducing both optic nerve volume (0.84-fold) and %Ki67+ tumor proliferation (ECO:0000179, strength 3). Disease/gene context: MONDO:0018975 (neurofibromatosis type 1), NCBIGene:18015 (mouse Nf1). Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000941 (optic nerve), assay_id=null (compound assay). RTX-KG2c check: 0 direct edges for CHEBI:6367 -> MONDO:0016167. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-26, Biolink 4.4.3 / local bmt 4.4.4); EBI OLS4 (MONDO, HPO, UBERON, CL, OBI, ECO, accessed 2026-12-26); NCBI Taxonomy & Gene (accessed 2026-12-26); RTX-KG2c PloverDB checked 2026-12-26.",
   "pending_id": "87740811"
 }
