@@ -10,7 +10,23 @@
   "source_date": "2019-03-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011664",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031673",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,17 +37,22 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000948",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "source_quote": "During radiofrequency application, retrograde block was observed in the accessory pathway (absence of atrial activation: white arrow) with end of the event. After the pause, sinus beat is recorded with mild conduction delay in the right bundle branch.",
   "tissue": "heart",
   "assay": "electrophysiological study",
-  "notes": "Single case report (n=1) of a 21-year-old man with genetically confirmed mild NF1 and LVNC. Case report text states: 'Radiofrequency catheter ablation eliminated the accessory pathway conduction but terminated the tachycardia (Fig. 3).' ('but' is a paper typo for 'and', confirmed by Fig. 3 caption quoted here). Immediate procedural outcome only; no long-term follow-up reported."
+  "notes": "Single case report (n=1) of a 21-year-old man with genetically confirmed mild NF1 and LVNC. Case report text states: 'Radiofrequency catheter ablation eliminated the accessory pathway conduction but terminated the tachycardia (Fig. 3).' ('but' is a paper typo for 'and', confirmed by Fig. 3 caption quoted here). Immediate procedural outcome only; no long-term follow-up reported. Grounding (Otto, 2026-12-26; SRI Name Resolver + Node Normalizer + nf1_core_cache; edge_constraints.yaml v2.2): MONDO:0018975 (neurofibromatosis type 1), HP:0011664 (Left ventricular noncompaction cardiomyopathy), HP:0031673 (Orthodromic atrioventricular reentrant tachycardia), NCBITaxon:9606 (Homo sapiens), UBERON:0000948 (heart); assay_id left null (electrophysiological study has no OBI mapping). Left claim-only (semantic_triple: null) per DESIGN.md A7 because radiofrequency catheter ablation is a procedural intervention (not a Drug) and this records an immediate clinical/procedural outcome with no fitting Biolink predicate in edge_constraints.yaml. RTX-KG2 check: 0 existing edges for MONDO:0018975|HP:0031673 and MONDO:0018901|HP:0031673."
 }
