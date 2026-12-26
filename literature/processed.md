@@ -2996,3 +2996,4 @@
 | Underhill et al. (2024) | 38270917 | 5 | 2026-12-26 | 1ad901a7, 6e60778a, 423d0381, 35c951be, ee369ae3 |
 | Stevenson & Carey (2009) | 19621444 | 1 | 2026-12-26 | 4c0abc99 |
 | Anderson et al. (2020) Cold Spring Harb Mol Case Stud | 31896544 | 1 | 2026-12-26 | 2cb57a4f |
+| Tahiri et al. (2023) | 37009325 | 4 | 2026-12-26 | pending_8b23c374, pending_f84c0c4c, pending_9567f67d, pending_03533313 |
