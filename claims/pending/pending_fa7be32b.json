@@ -7,7 +7,33 @@
   "source_year": 2022,
   "source_date": "2022-03-13",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002354",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT00924196",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +45,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +74,5 @@
   "knowledge_level": "statistical_association",
   "assay": "California Verbal Learning Test (CVLT-C and CVLT-II) List A total T-score; chi-square test of independence",
   "source_quote": "Whereas no differences existed at baseline (χ2 (1, N = 89) = 1.26, ns), patients with moderate/severe disease severity were more likely to have below average scores (T ≤ 40) on overall recall at 36 months compared to those with mild severity (χ2 (1, N = 65) = 7.66, p < .05).",
-  "notes": "NCI NF1 Natural History protocol (NCT00924196); CVLT List A total age-normed T-score (M=50, SD=10), with T<=40 defined as below average. Quote from Results: Frequency analysis."
+  "notes": "NCI NF1 Natural History protocol (NCT00924196); CVLT List A total age-normed T-score (M=50, SD=10), with T<=40 defined as below average. Quote from Results: Frequency analysis. | Grounded by Otto on 2026-12-26: claim-only (semantic_triple=null; longitudinal severity-stratified clinical outcome comparison of below-average CVLT overall recall at 36 months vs null baseline difference, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma), HP:0002354 (Memory impairment; closest HPO term for verbal recall; SRI normalizes to MONDO:0001152), CLINICALTRIALS:NCT00924196 (NCI NF1 Natural History protocol). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no exact OBI term for CVLT). RTX-KG2c PloverDB checked 2026-12-26: 0 direct edges for MONDO:0018975->HP:0009732, HP:0002354. Sources: SRI Name Resolver + Node Normalizer, EBI OLS4 (HPO), RTX-KG2c PloverDB via batch_ground_lookup.py (2026-12-26)."
 }

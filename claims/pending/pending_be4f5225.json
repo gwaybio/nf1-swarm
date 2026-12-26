@@ -7,7 +7,38 @@
   "source_year": 2022,
   "source_date": "2022-03-13",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002354",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT00924196",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +50,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +79,5 @@
   "knowledge_level": "statistical_association",
   "assay": "100-mm visual analog scale (VAS) pain rating; California Verbal Learning Test (CVLT-C and CVLT-II)",
   "source_quote": "Pain during testing as measured by the VAS was not associated with outcome measures at either time point and therefore was not controlled for in subsequent analyses.",
-  "notes": "NCI NF1 Natural History protocol (NCT00924196); strength 2 because specific correlation coefficients and p-values for VAS pain were not reported. Quote from Materials and methods: Statistical analyses."
+  "notes": "NCI NF1 Natural History protocol (NCT00924196); strength 2 because specific correlation coefficients and p-values for VAS pain were not reported. Quote from Materials and methods: Statistical analyses. | Grounded by Otto on 2026-12-26: claim-only (semantic_triple=null; null statistical association between self-reported VAS pain severity and CVLT verbal learning/memory outcomes, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), HP:0009732 (Plexiform neurofibroma), HP:0012531 (Pain), HP:0002354 (Memory impairment; closest HPO term for verbal learning/memory; SRI normalizes to MONDO:0001152), CLINICALTRIALS:NCT00924196 (NCI NF1 Natural History protocol). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no exact OBI term for 100-mm VAS/CVLT). RTX-KG2c PloverDB checked 2026-12-26: 0 direct edges for MONDO:0018975->HP:0009732, HP:0012531, HP:0002354. Sources: SRI Name Resolver + Node Normalizer, EBI OLS4 (HPO), RTX-KG2c PloverDB via batch_ground_lookup.py (2026-12-26)."
 }
