@@ -7,7 +7,33 @@
   "source_year": 2021,
   "source_date": "2021-07-06",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:102004330",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013357",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,9 +61,11 @@
   "knowledge_level": "knowledge_assertion",
   "source_quote": "While IN-1 had no effect on NSC proliferation in control hCOs (Figure S3D) or neuronal differentiation and dendrite maturation in TGD and aTGD hCOs (Figures S3E–S3F), it reduced the NSC hyperproliferation in TGD and aTGD hCOs (Figure 2D), confirming that RAS hyperactivation is solely responsible for the increased NSC proliferation observed in NF1-mutant hCOs.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "neural stem cell",
+  "cell_type_id": "CL:0000047",
   "tissue": "forebrain cerebral organoid",
   "genotype": "1.4-Mb NF1-TGD and atypical 0.6-0.9 Mb NF1-TGD",
   "assay": "Ki67 immunohistochemistry following 10 uM Pan-RAS-IN-1 treatment for 48 hours",
-  "notes": "Results: 'NSC hyperproliferation in TGD hCOs is RAS-dependent'; Figure 2D, S3D-F. STAR Methods: '14DIV hCOs were incubated with 10 uM Pan-RAS-IN-1 (HY-101295, MedChemExpress) for 48 hours'."
+  "notes": "Results: 'NSC hyperproliferation in TGD hCOs is RAS-dependent'; Figure 2D, S3D-F. STAR Methods: '14DIV hCOs were incubated with 10 uM Pan-RAS-IN-1 (HY-101295, MedChemExpress) for 48 hours'. | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null per DESIGN.md A7 — selective cellular rescue reducing NSC hyperproliferation in TGD and aTGD organoids without affecting controls or rescuing neuronal differentiation/dendrite maturation; no single Biolink predicate captures this split positive/negative cellular response across two deletion genotypes). Entities: PUBCHEM.COMPOUND:102004330 (Pan-RAS-IN-1), MONDO:0013357 (chromosome 17q11.2 deletion syndrome, 1.4Mb), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:4763 (NF1), GO:0007265 (Ras protein signal transduction). Context: organism_id=NCBITaxon:9606, cell_type_id=CL:0000047 (neural stem cell); tissue_id/genotype_id/assay_id left null. Sources: SRI Name Resolver / Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, GO, CL, ECO), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB checked 2026-12-25."
 }
