@@ -3049,3 +3049,4 @@
 | Kallionpää et al. (2025) Genes Chromosomes Cancer | 39985314 | 9 | 2026-12-26 | pending_4bf23a70, pending_a034d9a2, pending_833b89f0, pending_c26b314b, pending_112ffef3, pending_bbfd3d92, pending_bdd05293, pending_cbd14bfc, pending_6fca130d |
 | Saadeh et al. (2020) PLoS One | 33237934 | 2 | 2026-12-26 | 6e56b36c, 5bbfacb2 |
 | Liu S, Ran L, Qi D et al. (2020) — BMC Ophthalmol | 32345252 | 5 | 2026-12-26 | 3e6527a1, 8d1a48d9, 9b6e4a1a, 76d98cfe, 02dabdf2 |
+| Marickar YMF, Abraham B (2020) — Int J Surg Case Rep | 33395859 | 4 | 2026-12-26 | 8786780b, 3ee49cff, df73811d, 9eddb478 |
