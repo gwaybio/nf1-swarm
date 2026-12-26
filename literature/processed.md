@@ -2817,3 +2817,4 @@
 | Purkayastha A, Singh S, Kapoor A et al. (2019) World J Nucl Med — sporadic non-NF1 left thigh MPNST with bone/sphenoid and brain metastases 18F-FDG PET/CT case report (48-year-old female explicitly without NF1, no café-au-lait spots or neurofibromas, negative family history; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 31516375 | 0 | 2026-12-26 | 0 claims |
 | Safari Z, Tirta M, Rahbek O et al. (2026) — J Orthop Case Rep | 41669024 | 6 | 2026-12-26 | 08bb48e3, 88461c6d, f0d1052d, 58f4dc4b, e9b71f2f, eb361d5a |
 | Cai S, Cui L, Qiu G et al. (2020) | 32652978 | 9 | 2026-12-26 | e6b5311f, 9f4293a7, d188eb93, 8d6fc39e, 5d0a9960, 83f3686f, e8dc1f0b, 21a2c949, e43ca291 |
+| Carter Leno V, Begum-Ali J, Goodwin A et al. (2022) | 36482366 | 2 | 2026-12-26 | 10f0617f, cbc99ba0 |
