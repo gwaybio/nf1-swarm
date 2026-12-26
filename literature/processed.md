@@ -3150,3 +3150,4 @@
 | Shern et al. (2014) Cancer Discov | 24436047 | 3 | 2026-12-26 | pending_593171b9, pending_c4a199d5, pending_7a701722 |
 | Shern JF et al. (2021) — J Clin Oncol | 34166060 | 4 | 2026-12-26 | 871cb9b1, 6bd297e0, 72e26d9f, 4dccbf58 |
 | Merter et al. (2018) | 29110923 | 4 | 2026-12-26 | 10ad2a4c, bf254b06, 57a84b6c, 512d1302 |
+| Agaram NP, Huang SC, Tap WD et al. (2022) — Genes Chromosomes Cancer | 34755412 | 1 | 2026-12-26 | f76c32f9 |
