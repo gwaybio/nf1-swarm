@@ -3124,3 +3124,4 @@
 | Scaravilli et al. (2015) | 25674553 | 2 | 2026-12-26 | pending_338b197b, pending_bdfc2b7c |
 | Anpalakhan S et al. (2013) BMJ Case Rep | 23299694 | 1 | 2026-12-26 | pending_d992b849 |
 | Alina B, Sebastian JA, Gerardo C et al. (2015) Case Rep Oncol Med | 26114002 | 4 | 2026-12-26 | 4fdf52b6, b4f21149, dcca2234, be740500 |
+| Baumhoer et al. (2019) J Pathol | 30549028 | 4 | 2026-12-26 | f62a82cc, 88ec0a2c, 0b9245de, 2e36c88f |
