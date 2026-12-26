@@ -3057,3 +3057,4 @@
 | Sachs Z, Been RA, DeCoursin KJ et al. (2016) — Haematologica | 27418650 | 8 | 2026-12-26 | 504816e6, e1e83c8c, 3a0001fa, ffcb16fe, 89709111, 644ccd1b, 1eca8278, 76fec74a |
 | Uhlenbusch N et al. (2019) BMJ Open | 31888936 | 9 | 2026-12-26 | 8e8c0155, dd73617c, 488ab26d, b8b07847, bb5ba6fc, eb4e6e06, 4e5bbce5, c6157953, e02a6f2f |
 | Kim IY, Cho MY, Kim YW (2014) Ann Surg Treat Res | 25247170 | 4 | 2026-12-26 | pending_2942dfb1, pending_6734a1d7, pending_c5a9049a, pending_622f83f6 |
+| Ji et al. (2024) | 39061138 | 10 | 2026-12-26 | fbc5c5c1, e63755e0, 5e938f52, 13edf0ae, 3c5fc342, a7b2518b, e637a11b, 5a50e8e5, d672eac0, 090a13df |
