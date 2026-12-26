@@ -2909,3 +2909,4 @@
 | Sa JK, Yoon Y, Kim M et al. (2015) Oncotarget — in vivo RNAi screen identifying NLK as a negative regulator of WNT/beta-catenin signaling and mesenchymal activity in glioblastoma (no NF1 patients, models, experiments, or primary NF1 biology; NF1 mentioned only in passing in abstract/introduction/discussion as a known GBM tumor suppressor citing TCGA 2008 PMID:18772890, Brennan 2013 PMID:24120142, and Verhaak 2010 PMID:20129251; out of scope, 0 NF1 claims) | 26023737 | 0 | 2026-12-26 | 0 claims |
 | Marini K, Skliris JP, Garefis K et al. (2023) Cureus | 37842475 | 3 | 2026-12-26 | c57c42be, 858976fc, 3c44f553 |
 | Farhan et al. (2010) J Cell Biol | 20548102 | 10 | 2026-12-26 | 958de460, cac75fb7, 04f86491, cbf8c961, 5d745be8, 133d7627, ff4c8e57, 59d869bb, 672f8100, e1738c58 |
+| Tang H et al. (2021) — Front Psychol | 34858280 | 4 | 2026-12-26 | bc7d3d8f, 5ef0d6be, 42ac51f4, 22e70f16 |
