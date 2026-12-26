@@ -12,12 +12,34 @@
   "source_year": 2020,
   "source_date": "2020-06-15",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "8-week-old male and female NSG mice injected with 5x10^5 sNF96.2 cells in left sciatic nerve; daily caliper measurement. CAUTION \u2014 internal paper dose discrepancy: Materials and Methods ('Mouse orthotopic xenografts and treatment studies') states 50 mg/kg palbociclib for monotherapy (and 25 mg/kg for combination, echoed by Results 'We lowered the dose of palbociclib relative to the monotherapy study in Figure 6'), whereas Results here states '25 mg/kg palbociclib'.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:85993",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "8-week-old male and female NSG mice injected with 5x10^5 sNF96.2 cells in left sciatic nerve; daily caliper measurement. CAUTION — internal paper dose discrepancy: Materials and Methods ('Mouse orthotopic xenografts and treatment studies') states 50 mg/kg palbociclib for monotherapy (and 25 mg/kg for combination, echoed by Results 'We lowered the dose of palbociclib relative to the monotherapy study in Figure 6'), whereas Results here states '25 mg/kg palbociclib'. | Grounded by Otto on 2026-12-25 (triple: CHEBI:85993 BENEFICIAL_IN_MODELS_OF MONDO:0017827 — in vivo preclinical efficacy of palbociclib monotherapy in orthotopic sNF96.2 MPNST sciatic nerve xenografts). Entities: CHEBI:85993 (Palbociclib), MONDO:0017827 (MPNST), CVCL_K281 (sNF96.2). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_K281 (sNF96.2), tissue_id=UBERON:0001322 (sciatic nerve). RTX-KG2c: 0 edges for CHEBI:85993-MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25), Cellosaurus REST API (2026-12-25), EBI OLS4 CL/UBERON/OBI (2026-12-25), RTX-KG2c PloverDB (2026-12-25).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "palbociclib",
+    "subject_id": "CHEBI:85993",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "source_tier": "primary",
   "source_quote": "Tumors were grown to approximately 200 mm3 in size and then treated by daily oral gavage with vehicle control (water) or 25 mg/kg palbociclib. Treatment with palbociclib significantly reduced tumor growth compared to vehicle control (Figure 6, A and B).",
   "bel_notation": null,
@@ -26,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +60,8 @@
   "organism": "mouse",
   "cell_line": "sNF96.2",
   "tissue": "sciatic nerve",
-  "assay": "orthotopic xenograft tumor volume measurement"
+  "assay": "orthotopic xenograft tumor volume measurement",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_K281",
+  "tissue_id": "UBERON:0001322"
 }

@@ -12,12 +12,39 @@
   "source_year": 2020,
   "source_date": "2020-06-15",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "NSG mice injected with 5x10^5 S462 cells in left sciatic nerve, randomized at ~200 mm3; palbociclib monotherapy well tolerated with no significant body weight loss (Supplemental Fig. 7A-B, E-F). See dose discrepancy note on monotherapy (50 mg/kg in Methods vs 25 mg/kg in Results text).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:85993",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y70",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "NSG mice injected with 5x10^5 S462 cells in left sciatic nerve, randomized at ~200 mm3; palbociclib monotherapy well tolerated with no significant body weight loss (Supplemental Fig. 7A-B, E-F). See dose discrepancy note on monotherapy (50 mg/kg in Methods vs 25 mg/kg in Results text). | Grounded by Otto on 2026-12-25 (triple: CHEBI:85993 BENEFICIAL_IN_MODELS_OF MONDO:0017827 — in vivo preclinical efficacy of palbociclib monotherapy in orthotopic S462 MPNST sciatic nerve xenografts, with late-treatment regrowth noted in S462 and sNF96.2 models). Entities: CHEBI:85993 (Palbociclib), MONDO:0017827 (MPNST), CVCL_1Y70 (S462), CVCL_K281 (sNF96.2). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_1Y70 (S462), tissue_id=UBERON:0001322 (sciatic nerve). RTX-KG2c: 0 edges for CHEBI:85993-MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-25), Cellosaurus REST API (2026-12-25), EBI OLS4 CL/UBERON/OBI (2026-12-25), RTX-KG2c PloverDB (2026-12-25).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "palbociclib",
+    "subject_id": "CHEBI:85993",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "source_tier": "primary",
   "source_quote": "Similarly, effective inhibition of tumor growth was observed in S462 orthotopic xenografts treated with palbociclib (Supplemental Figure 7, A and B). In both cases, however, some tumors began re-growing near the end of drug treatment, indicative of acquired tumor resistance.",
   "bel_notation": null,
@@ -26,6 +53,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +65,8 @@
   "organism": "mouse",
   "cell_line": "S462",
   "tissue": "sciatic nerve",
-  "assay": "orthotopic xenograft tumor volume measurement"
+  "assay": "orthotopic xenograft tumor volume measurement",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_1Y70",
+  "tissue_id": "UBERON:0001322"
 }
