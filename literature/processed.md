@@ -2317,3 +2317,4 @@
 | Jana et al. (2011) Indian J Urol | 22022073 | 5 | 2026-12-25 | 47242026, 2320602b, c8055d33, 29840f2b, 945ec5cf |
 | Ţarcă E, Cojocaru E, Trandafir LM et al. (2022) — Diagnostics (Basel) | 36553133 | 4 | 2026-12-25 | 80e3c5ae, 61aed886, 629e360c, 57178a41 |
 | Chan MCY, Fung KKF, Ng WF et al. (2024) Front Oncol | 39070150 | 7 | 2026-12-25 | bfcd895c, 7368dded, 0ac9a7c1, 6eaca58a, 344e3ac5, 7e4ea952, feeb84b9 |
+| Cafaro et al. (2025) | 40900834 | 3 | 2026-12-25 | c8ea8607, 334bcd8e, 0aa96a97 |
