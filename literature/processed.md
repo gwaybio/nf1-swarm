@@ -3043,3 +3043,4 @@
 | Gharekhanloo et al. (2022) — Gastroenterol Hepatol Bed Bench | 36311967 | 5 | 2026-12-26 | 5aceed57, 31d2f5d9, 2ed3f440, f77d1e94, cd294e77 |
 | Jonas RK et al. (2017) Biol Psychiatry Cogn Neurosci Neuroimaging | 28736755 | 10 | 2026-12-26 | 1d1c9650, 64a6c0ff, 94f15c08, 42c24668, d13cf79e, d71780e2, 2f8b6bb6, 151cffde, 8af00cb9, 284fe41f |
 | Chen X, Gao L, Zhang Y et al. (2026) — Ann Hematol | 42440143 | 7 | 2026-12-26 | 4527ba64, 5fc54097, 22916828, 1788883c, d313fe52, 7f216dcd, 48e8bac4 |
+| Ghahvehchian H, Latifi G, Aghsaei Fard M (2025) | 41315322 | 4 | 2026-12-26 | pending_d76ec7ac, pending_07a7ba91, pending_60700806, pending_f168ed0b |
