@@ -2645,3 +2645,4 @@
 | Inoue et al. (2021) — Postnatal Nf1;Trp53 MPNST mouse model | 34647023 | 12 | 2026-12-26 | e962abe8, 0c8b095e, 5972a7b6, 96e4b517, 5f263eb1, ff836860, ddf5be73, bc1a5e1a, ae6a73b4, 158a47d2, 201a02b9, d420c162 |
 | Li Y, Chung M, Aimaier R et al. (2022) — Cancers (Basel) | 36497280 | 15 | 2026-12-26 | d02a8b30, e36c43d5, 783335f8, b2bb0897, 975881a5, 3c87d560, c3be3400, cadf5de5, 4d7f7eac, 71bb4fea, 50f71b7b, 3ea27a1e, 34bafd7f, fbc84868, 280d52c3 |
 | Dohi et al. (2006) | 16434841 | 2 | 2026-12-26 | 1407ea13, a9766a47 |
+| Perreault S, Larouche V, Tabori U et al. (2019) BMC Cancer — TRAM-01 phase II trametinib trial protocol (0 primary, 9 secondary) | 31881853 | 9 | 2026-12-26 | d4f0a1ab, d11f48d9, c17de2b8, 51164731, cf5efaa5, b846413a, b2c1083f, 15d73612, 0e1a6ced |
