@@ -2262,3 +2262,4 @@
 | Oliveira AF, Yasuda R (2014) — J Neurosci | 24431436 | 4 | 2026-12-25 | pending_27969b3a, pending_e95ad2d2, pending_26a46f35, pending_a4104633 |
 | Anastasaki et al. (2017) Neurol Genet | 28955729 | 7 | 2026-12-25 | 027e23eb, 98a35330, c5090e07, 2f9887d1, dc9ff644, 22691d52, 07348c9d |
 | Anastasaki et al. (2019) Front Genet | 30881378 | 8 | 2026-12-25 | 370cacc7, 223375b2, 102a22a8, 70c126ca, 59a4aa53, 4e2b530b, eae4e6f4, 57fe7ff3 |
+| Micaglio et al. (2019) Front Genet | 30828344 | 5 | 2026-12-25 | 67a10961, b86ee34c, 21dd29d3, 7a328d18, 276d33c4 |
