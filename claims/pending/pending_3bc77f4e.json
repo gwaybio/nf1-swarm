@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:6437",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:7824",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001250",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +51,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -46,5 +82,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Zonisamide was then discontinued, and the treatment was changed to levetiracetam (125 mg, twice daily) plus oxcarbazepine (300 mg, twice daily), with good treatment effects. As of the time of this report, the patient had not experienced another seizure for 8 months.",
-  "notes": "Single-patient case report (Materials and methods: Clinical characteristics; Discussion, paragraph 6). Prior monotherapy with levetiracetam (250 mg twice daily) was ineffective (2-3 seizures/day); perampanel (6 mg nightly) stopped seizures but caused irritability/fear; oxcarbazepine (300 mg twice daily) caused frequent headaches; zonisamide (50 mg twice daily) caused diminished appetite and loss of speech."
+  "notes": "Single-patient case report (Materials and methods: Clinical characteristics; Discussion, paragraph 6). Prior monotherapy with levetiracetam (250 mg twice daily) was ineffective (2-3 seizures/day); perampanel (6 mg nightly) stopped seizures but caused irritability/fear; oxcarbazepine (300 mg twice daily) caused frequent headaches; zonisamide (50 mg twice daily) caused diminished appetite and loss of speech. [Otto 2026-12-25] Grounded via SRI Name Resolver/Node Normalizer (2026-12-25), nf1_core_cache, and identifier_lookups.py (NCBITaxon:9606): CHEBI:6437 (Levetiracetam), CHEBI:7824 (Oxcarbazepine), MONDO:0018975 (neurofibromatosis type 1), MONDO:0005027 (epilepsy), HP:0001250 (Seizure), NCBIGene:4763 (NF1). Claim-only (semantic_triple: null): two-drug combination regimen achieving 8 months of seizure freedom in a single patient cannot be collapsed into a single Drug TREATS Disease/Phenotype edge (monotherapy failed or caused adverse effects). RTX-KG2 edge checks (CHEBI:6437|MONDO:0005027, CHEBI:7824|MONDO:0005027): 0 matches returned. Variant c.6640dupA not normalized via variant_normalizer.py because reference_sequence is not stated."
 }
