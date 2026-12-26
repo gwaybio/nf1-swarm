@@ -8,9 +8,28 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +39,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "469de39f",
@@ -31,8 +55,15 @@
   "assay": "whole exome sequencing (WES)",
   "variant": {
     "text": "c.7744C>T",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31356965C>T",
+    "mane_c_hgvs": "NM_001042492.3:c.7744C>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Gln2582Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "source_quote": "Novel variants were: P7: c.7744C>T (p.Gln2582Ter), P21: c.430dup (p.Ser144fsTer12), P15: c.5059_5060del (p.Arg1687GlyfsTer7), P19: c.6290delT (p.Arg2098fsTer31), P17: c.4773-2A>G. Novel variants were submitted to ClinVar and accession ID are mentioned in Table 2.",
-  "notes": "Results (Molecular testing results, Table 2): transcript NM_001042492.3, Exon 53, ACMG Likely Pathogenic (9 points; PVS1, PM2), ClinVar SCV004015026. Discussion notes P7 had neurofibromas in the back and skin lesions."
+  "notes": "Results (Molecular testing results, Table 2): transcript NM_001042492.3, Exon 53, ACMG Likely Pathogenic (9 points; PVS1, PM2), ClinVar SCV004015026. Discussion notes P7 had neurofibromas in the back and skin lesions. Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (MONDO/HP/DOID/UMLS/NCBIGene/NCBITaxon). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f. RTX-KG2 check (NCBIGene:4763|MONDO:0018975): 0 direct matches.",
+  "organism_id": "NCBITaxon:9606"
 }

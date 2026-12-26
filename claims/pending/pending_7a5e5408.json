@@ -8,9 +8,52 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis-Noonan syndrome",
+    "object_id": "MONDO:0011035"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "name": "neurofibromatosis-Noonan syndrome",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004322",
+      "name": "Short stature",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008213",
+      "name": "pectus excavatum",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0006191",
+      "name": "Deep palmar crease",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +63,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "7a5e5408",
@@ -31,8 +79,15 @@
   "assay": "whole exome sequencing (WES)",
   "variant": {
     "text": "c.430dup",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31163327dup",
+    "mane_c_hgvs": "NM_001042492.3:c.430dup",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ser144PhefsTer12)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "source_quote": "Two patients had insertions, one of them was novel p.Ser144fs*12 (c.430dup), patient (P21) was suspected to have NFNS clinical phenotype i.e. short stature, pectus excavatum, excessive palmar creases.",
-  "notes": "Discussion and Table 2: transcript NM_001042492.3, Exon 4, p.Ser144PhefsTer12, ACMG Likely Pathogenic (9 points; PVS1, PM2), ClinVar SCV004015025."
+  "notes": "Discussion and Table 2: transcript NM_001042492.3, Exon 4, p.Ser144PhefsTer12, ACMG Likely Pathogenic (9 points; PVS1, PM2), ClinVar SCV004015025. Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (MONDO/HP/UMLS/NCBIGene/NCBITaxon). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f.",
+  "organism_id": "NCBITaxon:9606"
 }
