@@ -2444,3 +2444,4 @@
 | Ly et al. (2023) Neurology | 36332985 | 5 | 2026-12-25 | 4d70508a, 5d230389, ad1325ae, e65ceab3, fce69d7f |
 | Collins-Sawaragi et al. (2022) Am J Med Genet A | 35178860 | 14 | 2026-12-25 | ee936369, 9804c9c1, 7c6b1b7f, bfc3a510, 308408e7, c234a9a6, 3146e039, 31ef2921, 010e8c2f, c9ef9615, dcc7e940, 387ef88c, 84e702cc, 81633eca |
 | Passos et al. (2024) | 39605314 | 12 | 2026-12-25 | b854587c, 23e2d110, 5ae03347, 051264cc, de7fa5da, fe395a76, 73379d9d, 211e2d9a, 41b9f213, 6256f9a0, 96dea340, ce7eda23 |
+| Kjaer et al. (2020) Eur J Hum Genet | 32424325 | 5 | 2026-12-25 | e527bd75, 27fe2778, 0bc5fc90, c7f7dcf4, 905ee392 |
