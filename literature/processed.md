@@ -2724,3 +2724,4 @@
 | Akbar A, Creeden S (2024) — Cureus | 38170086 | 2 | 2026-12-26 | pending_b68fa478, pending_5fb950cf |
 | Brossier et al. (2015) J Neuropathol Exp Neurol | 25946318 | 24 | 2026-12-26 | pending_b0a3a264, pending_9555e67d, pending_7c5ca15b, pending_1fda1e17, pending_ca7ee8ad, pending_ba53a990, pending_9d4de28e, pending_d308d129, pending_593f57f0, pending_6ae1c109, pending_87c6e522, pending_d6ee31b2, pending_2e0ed347, pending_f7e2bb6d, pending_9294c913, pending_a92fd3ed, pending_098e6395, pending_15cfcc4a, pending_cbee7889, pending_91ab669d, pending_29d09fdf, pending_ef580859, pending_c999e04a, pending_3ddc8ac2 |
 | Gross AM, Reid OH, Baldwin LA et al. (2025) — JAMA Dermatol | 40009403 | 6 | 2026-12-26 | f758e410, 0ed3a091, 3931ccc5, e8ab86a3, 12bcdcbf, fe8e44e7 |
+| Kapusta et al. (2024) | 38739321 | 7 | 2026-12-26 | 3c26f42a, e5ae398e, 0ba15749, 8b8bb0fd, 5481557f, b925557d, f3ea4919 |
