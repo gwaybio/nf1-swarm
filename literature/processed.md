@@ -2366,3 +2366,4 @@
 | Brown et al. (2023) PLoS Genet | 38091360 | 17 | 2026-12-25 | 8a24bb5f, f793ca18, 48bcc0a6, 202505f6, b9c9ff44, 40b82369, 6284a510, b079fa06, 0fd04a9a, 7d28e12a, fa9f04e8, 8779eb33, a053d144, a9445eef, 1183a1f1, ed9facc1, 3a410f7d |
 | Santoro et al. (2018) PLoS One | 30001348 | 8 | 2026-12-25 | b6bb5d97, e7b3a46f, d3cba260, 39eef1cf, a6400884, 45e06d3c, a8a83dde, fb97cb12 |
 | Ognibene et al. (2023) | 36980803 | 5 | 2026-12-25 | 24f46a1d, c2b000ab, 230bb83e, 0efb3378, b79084fb |
+| Foji et al. (2022) — Health Expect | 35048480 | 6 | 2026-12-25 | d7aca317, c0aa4a3b, 61cc4504, b086a0b7, 31d4fa56, 5465a40b |
