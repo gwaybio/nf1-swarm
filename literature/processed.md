@@ -2831,3 +2831,4 @@
 | Schütze et al. (2018) | 30192842 | 3 | 2026-12-26 | f3ff878f, 8cc246e6, 4fe92020 |
 | Alsakran WA et al. (2024) — Cureus | 39759687 | 5 | 2026-12-26 | 0748edde, a677b392, 30a880cd, d5c5e1d1, a826812b |
 | Berrino et al. (2025) | 41243511 | 9 | 2026-12-26 | fa56f408, 570aaec6, 65ffc839, efc37f86, e029ef43, 271e9b7b, 90df2590, a0563d66, 7e364d1d |
+| Qin H, Cressy M, Li W et al. (2012) Curr Biol — Drosophila DopR (dumb1/dumb2) in mushroom body gamma neurons for aversive olfactory memory (no NF1 experiments; NF1 mentioned only in background/discussion citing Buchanan & Davis 2010 PMID:20668197 and Guo et al. 2000 PMID:10706287; out of scope, 0 NF1 claims) | 22425153 | 0 | 2026-12-26 | 0 claims |
