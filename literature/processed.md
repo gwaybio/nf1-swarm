@@ -2513,3 +2513,4 @@
 | Cherix et al. (2014) | 24965055 | 4 | 2026-12-25 | 6e0524e9, b58195bd, 59857288, 1ca59554 |
 | Sabry AO et al. (2024) | 38937801 | 4 | 2026-12-25 | pending_497273d8, pending_7eb6b263, pending_4d8fc597, pending_f5da9d27 |
 | Erdoğan F, Bayar E, Albayrak B et al. (2024) — Cureus | 39811202 | 2 | 2026-12-25 | pending_87eefb57, pending_17fe6483 |
+| Ortega-Bertran S et al. (2025) | 40682039 | 17 | 2026-12-25 | 88123cfa, fc51ef01, 2de913a9, 207365b5, db2df0d8, ae9ea216, d011f393, ede65b4b, fd1e0330, aabdb16b, b7ccd467, 54c2df61, 0a04b481, d81ede92, b0f29793, 0da7c432, 4ff688b6 |
