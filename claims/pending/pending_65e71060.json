@@ -8,9 +8,26 @@
   "source_date": "2021-07-26",
   "status": "pending",
   "source_tier": "primary",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib (PD0325901)",
+    "subject_id": "CHEBI:88249",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +54,8 @@
   "tissue": "hippocampus",
   "assay": "western blot",
   "source_quote": "No differences between groups were observed in weight across the experiment (Additional file 1: Supplementary Fig. 4C, F; Additional file 1: Supplementary Fig. 5 A–C), and we confirmed that in all cohort configurations, PD325901 treatment significantly attenuated hippocampal ERK activation compared to vehicle treatment, verifying the specificity of drug effect (Additional file 1: Supplementary Fig. 6A–D. WT + vehicle vs Spred1-/- + vehicle cohort—unpaired t-test, t = 0.1777, df = 8, p = 0.8634. WT + vehicle vs Spred1-/- + PD325901 cohort—unpaired t-test, t = 19.69, df = 6, p < 0.0001. Spred1-/- + vehicle vs Spred1-/- + PD325901 cohort—unpaired t-test, t = 3.846, df = 10, p = 0.0032. WT + vehicle vs WT + PD325901—unpaired t-test, t = 6.957, df = 6, p = 0.0004). In accordance with previous studies [32, 36], we do not observe significant differences in total hippocampal pERK levels in Spred1-/- mice compared to WT.",
-  "notes": "Methods 'Western blotting' & Supplementary Fig. 6D: hippocampal lysates collected 1 h after day 5 automated tube test; pERK/total ERK ratio by quantitative western blot."
+  "notes": "Methods 'Western blotting' & Supplementary Fig. 6D: hippocampal lysates collected 1 h after day 5 automated tube test; pERK/total ERK ratio by quantitative western blot. | Grounded by Otto (2026-12-26): CHEBI:88249 (Mirdametinib / PD325901 / PD0325901) INHIBITS GO:0070371 (ERK1 and ERK2 cascade; attenuates hippocampal pERK/total ERK in wildtype C57BL/6J mice). Context: NCBITaxon:10090 (Mus musculus), UBERON:0002421 (hippocampal formation), OBI:0000854 (western blot assay). RTX-KG2c: 0 edges for CHEBI:88249 -> GO:0070371. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-26; NCBIGene, ChEBI, MP, GO, UBERON, OBI, NCBITaxon); RTX-KG2c PloverDB checked 2026-12-26.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002421",
+  "assay_id": "OBI:0000854"
 }

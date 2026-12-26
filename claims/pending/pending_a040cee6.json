@@ -8,9 +8,31 @@
   "source_date": "2021-07-26",
   "status": "pending",
   "source_tier": "primary",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib (PD0325901)",
+    "subject_id": "CHEBI:88249",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "abnormal social/conspecific interaction behavior",
+    "object_id": "MP:0002557"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002557",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:114715",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +58,6 @@
   "genotype": "Spred1-/- (C57BL/6J)",
   "assay": "automated tube test",
   "source_quote": "Confirming that PD325901 normalizes social dominance behavior of Spred1-/- mice under different social conditions, we saw that Spred1-/- mice treated with PD325901 lost significantly more matches against Spred1-/- receiving vehicle, an effect that was stable across the first 3 days of tournaments (Fig. 3B; two tailed binomial test compared to chance (50%): day 1 p = 0.0011; day 2 p = 0.0011; day 3 p = 0.025).",
-  "notes": "Table 1, Methods 'MEK inhibitor treatment' & Fig. 3B: C57BL/6J adult males (10–18 weeks), n = 6/group, paired Spred1-/- + DMSO with Spred1-/- + PD325901 (5 mg/kg i.p. daily starting 3 days before training)."
+  "notes": "Table 1, Methods 'MEK inhibitor treatment' & Fig. 3B: C57BL/6J adult males (10–18 weeks), n = 6/group, paired Spred1-/- + DMSO with Spred1-/- + PD325901 (5 mg/kg i.p. daily starting 3 days before training). | Grounded by Otto (2026-12-26): CHEBI:88249 (Mirdametinib / PD325901 / PD0325901) BENEFICIAL_IN_MODELS_OF MP:0002557 (abnormal social/conspecific interaction behavior; reduces social dominance of male Spred1-/- mice vs vehicle-treated Spred1-/- controls; context gene NCBIGene:114715). Context: NCBITaxon:10090 (Mus musculus). RTX-KG2c: 0 edges for CHEBI:88249 -> MP:0002557. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-26; NCBIGene, ChEBI, MP, GO, UBERON, OBI, NCBITaxon); RTX-KG2c PloverDB checked 2026-12-26.",
+  "organism_id": "NCBITaxon:10090"
 }

@@ -8,9 +8,31 @@
   "source_date": "2021-07-26",
   "status": "pending",
   "source_tier": "primary",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib (PD0325901)",
+    "subject_id": "CHEBI:88249",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "abnormal nest building behavior",
+    "object_id": "MP:0001447"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0001447",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:114715",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +58,6 @@
   "genotype": "Spred1-/- (C57BL/6J)",
   "assay": "nest building assay",
   "source_quote": "Acute MEK inhibition also significantly improved nesting behavior in Spred1-/- mice, increasing nest building scores to levels similar to WT mice (Fig. 4A; 2-way ANOVA: effect of PD325901 treatment F(1,26) = 28.81, p < 0.0001; effect of genotype F(1,26) = 6.679, p = 0.0157; no interaction). After a 3-week washout the effect of PD325901 on Spred1-/- nesting behavior was largely abolished, further demonstrating the causality of the MEK inhibition on the behavioral rescue (Fig. 4B; 2-way ANOVA: no effect of treatment, effect of genotype F(1,26) = 15.99, p = 0.0005; no interaction).",
-  "notes": "Table 1, Methods 'MEK inhibitor treatment' & Fig. 4A–B: C57BL/6J adult females (40 weeks), WT+DMSO n = 8, WT+PD325901 n = 7, Spred1-/-+DMSO n = 7, Spred1-/-+PD325901 n = 8; 5 mg/kg PD325901 or DMSO i.p. for 3 days, nesting initiated 5–6 h after last injection, re-tested after 3-week washout."
+  "notes": "Table 1, Methods 'MEK inhibitor treatment' & Fig. 4A–B: C57BL/6J adult females (40 weeks), WT+DMSO n = 8, WT+PD325901 n = 7, Spred1-/-+DMSO n = 7, Spred1-/-+PD325901 n = 8; 5 mg/kg PD325901 or DMSO i.p. for 3 days, nesting initiated 5–6 h after last injection, re-tested after 3-week washout. | Grounded by Otto (2026-12-26): CHEBI:88249 (Mirdametinib / PD325901 / PD0325901) BENEFICIAL_IN_MODELS_OF MP:0001447 (abnormal nest building behavior; improves nest-building scores in adult female Spred1-/- mice, reversible after 3-week washout; context gene NCBIGene:114715). Context: NCBITaxon:10090 (Mus musculus). RTX-KG2c: 0 edges for CHEBI:88249 -> MP:0001447. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-26; NCBIGene, ChEBI, MP, GO, UBERON, OBI, NCBITaxon); RTX-KG2c PloverDB checked 2026-12-26.",
+  "organism_id": "NCBITaxon:10090"
 }

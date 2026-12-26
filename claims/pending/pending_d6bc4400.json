@@ -8,9 +8,31 @@
   "source_date": "2021-07-26",
   "status": "pending",
   "source_tier": "primary",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib (PD0325901)",
+    "subject_id": "CHEBI:88249",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "abnormal social/conspecific interaction behavior",
+    "object_id": "MP:0002557"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002557",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:114715",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,5 +58,6 @@
   "genotype": "Spred1-/- (C57BL/6J)",
   "assay": "automated tube test",
   "source_quote": "When Spred1-/- mice treated with PD325901 played matches against WT mice receiving vehicle, the dominant winning phenotype of Spred1-/- mice in the tube test was abolished, with winning at chance level (Fig. 3A).",
-  "notes": "Table 1, Methods 'MEK inhibitor treatment' & Fig. 3A: C57BL/6J adult females (10–12 weeks cohort 1, 23 weeks cohort 2; n = 8/group), 5 mg/kg PD325901 or DMSO i.p. daily starting 3 days before training, 5–6 h before testing; two-tailed binomial tests vs 50% chance showed no significant differences on days 1–5."
+  "notes": "Table 1, Methods 'MEK inhibitor treatment' & Fig. 3A: C57BL/6J adult females (10–12 weeks cohort 1, 23 weeks cohort 2; n = 8/group), 5 mg/kg PD325901 or DMSO i.p. daily starting 3 days before training, 5–6 h before testing; two-tailed binomial tests vs 50% chance showed no significant differences on days 1–5. | Grounded by Otto (2026-12-26): CHEBI:88249 (Mirdametinib / PD325901 / PD0325901) BENEFICIAL_IN_MODELS_OF MP:0002557 (abnormal social/conspecific interaction behavior; abolishes social dominance of female Spred1-/- mice vs WT in automated tube test; context gene NCBIGene:114715). Context: NCBITaxon:10090 (Mus musculus). RTX-KG2c: 0 edges for CHEBI:88249 -> MP:0002557. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-26; NCBIGene, ChEBI, MP, GO, UBERON, OBI, NCBITaxon); RTX-KG2c PloverDB checked 2026-12-26.",
+  "organism_id": "NCBITaxon:10090"
 }
