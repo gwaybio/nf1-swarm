@@ -2532,3 +2532,4 @@
 | Li W, Zhou H (2025) — Front Oncol | 41357572 | 4 | 2026-12-25 | ed3c1a8b, efb97c3c, af82b44f, e622f5ba |
 | Chen N, Li W, Min L et al. (2024) | 38816890 | 3 | 2026-12-25 | 98f1b30c, ce804f7a, 95f8beb0 |
 | Malla et al. (2016) J Korean Neurosurg Soc | 27847582 | 4 | 2026-12-25 | pending_2ebdbee1, pending_9f278b68, pending_405e7e5f, pending_6280aa70 |
+| Jeong et al. (2010), Korean J Intern Med | 20526399 | 2 | 2026-12-25 | a98649a8, 71521997 |
