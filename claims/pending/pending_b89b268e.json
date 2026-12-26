@@ -12,12 +12,30 @@
   "source_year": 2019,
   "source_date": "2019-06-14",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "NF1 amplicon read counts were normalized to control gene SPRED1 and compared to control samples; copy number ratio <0.7 defined deletion.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "NF1 amplicon read counts were normalized to control gene SPRED1 and compared to control samples; copy number ratio <0.7 defined deletion. Grounding (otto, 2026-12-26): SRI Name Resolver + Node Normalizer + nf1_core_cache (NCBIGene:4763 NF1, MONDO:0005061 lung adenocarcinoma, NCBITaxon:9606 Homo sapiens); tissue_id left null (tumor identity grounded to MONDO:0005061). RTX-KG2 check (NCBIGene:4763|MONDO:0005061): 0 direct edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "lung adenocarcinoma",
+    "object_id": "MONDO:0005061",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "In 11 of the 137 (8%) samples, NF1 deletion was suggested by unbalanced copy number ratios using sequencing depth analysis (Figure 2).",
   "bel_notation": null,
@@ -26,12 +44,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
