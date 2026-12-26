@@ -2211,3 +2211,4 @@
 | Johansson G, Peng PC, Huang PY et al. (2014) — PLoS One | 25551830 | 14 | 2026-12-25 | 8fd96fab, 020a475f, 2da64576, a43e3a16, 47f7461b, ce379941, 1b6b46f7, eea1e587, 4a37863c, 83210e75, 82ae9776, 4a25a3da, f91a8007, c57d9f49 |
 | Trevisson et al. (2019) | 30843352 | 5 | 2026-12-25 | pending_4046275f, pending_5210a517, pending_96284877, pending_d0c2e7d7, pending_fa940b06 |
 | Longo et al. (2019) Cell Commun Signal | 31291965 | 19 | 2026-12-25 | 67ac88d4, 3d41443e, 816f631f, 96fb4cbd, 30df5435, d307b7dc, 0efdbc57, 43e195a2, 506f4581, c69d237a, 45645176, 1f5888a1, 99ac4776, c515c395, 8a6788aa, 0b4d59da, 22e05b2b, e2d439dc, 9e69f661 |
+| Szymanski et al. (2021) PLoS Med | 34464388 | 10 | 2026-12-25 | 4b0cee84, 4c2a7328, 657f5165, 66c829b7, 9ac9f42b, bc61a401, c09acd5f, c211e437, d1289af3, e3ae0b23 |
