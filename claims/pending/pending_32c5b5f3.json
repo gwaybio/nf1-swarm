@@ -8,17 +8,39 @@
   "source_date": "2018-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:3F3M716PY8",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "(S)-lacosamide",
+    "subject_id": "UNII:3F3M716PY8",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,10 +52,12 @@
   "knowledge_level": "observation",
   "source_quote": "At day 7, (S)-lacosamide (30 mg/kg) or saline (vehicle) was administered daily by i.p. injections and the tumor growth was followed for 10 days (Fig. 7B). After 10 days of daily treatments with (S)-lacosamide, we observed a ~47% decrease in tumor size (0.79×107 ± 0.16×107) relative to vehicle treated animals (1.7×107 ± 0.5×107); although the group sizes were relatively small, these differences in tumor growth were statistically significant at day 17 (p<0.02, Sidak’s correction for multiple comparisons applied to a two-way repeat measure ANOVA, n=5 mice per group) (Fig. 7C).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "GL261-LucNeo",
   "cell_type": "glioma cell",
   "tissue": "right striatum",
+  "tissue_id": "UBERON:0002435",
   "genotype": "C57BL/6 albino",
   "assay": "in vivo bioluminescence imaging",
-  "notes": "Methods & Results, Fig. 7B-D: 75,000 GL261-LucNeo cells injected into right striatum of immunocompetent C57BL/6 albino mice; investigators blinded to treatment; day 10-17 AUC also decreased by ~54% (1.7x10^7 +/- 0.3x10^7 vs 3.8x10^7 +/- 0.8x10^7 vehicle, p<0.05, two-tailed Student's t test)."
+  "notes": "Methods & Results, Fig. 7B-D: 75,000 GL261-LucNeo cells injected into right striatum of immunocompetent C57BL/6 albino mice; investigators blinded to treatment; day 10-17 AUC also decreased by ~54% (1.7x10^7 +/- 0.3x10^7 vs 3.8x10^7 +/- 0.8x10^7 vehicle, p<0.05, two-tailed Student's t test). Grounding (otto, 2026-12-26; SRI Node Normalizer, PubChem, ChEMBL, EBI OLS4 MONDO/UBERON, Cellosaurus, RTX-KG2): (S)-lacosamide=UNII:3F3M716PY8 (equiv PUBCHEM.COMPOUND:10634426, CHEMBL58322; distinct from (R)-lacosamide CHEBI:135939), glioblastoma=MONDO:0018177, striatum=UBERON:0002435; cell_line_id left null (GL261-LucNeo absent from Cellosaurus; parental GL261 is CVCL_Y003), cell_type_id/genotype_id left null (tumor identity in MONDO; C57BL/6 albino is background strain); RTX-KG2 check: 0 edges between UNII:3F3M716PY8/PUBCHEM.COMPOUND:10634426/CHEMBL.COMPOUND:CHEMBL58322 and MONDO:0018177."
 }

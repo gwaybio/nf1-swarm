@@ -8,7 +8,33 @@
   "source_date": "2018-05-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q16555",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q00535",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006468",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +61,8 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Using a Pearson correlation analysis from our western blot data (Fig. 1A, B), we found that the more neurofibromin levels correlated inversely with phosphorylated CRMP2 (S522) levels in GBM cells (Fig. 1C) (r2=0.85, p<0.0094).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "glioblastoma cell",
   "assay": "Western blot; Pearson correlation analysis",
-  "notes": "Results, Fig. 1A-C: U87 had the highest neurofibromin (253% +/- 12.1 vs GL15, p<0.0001) and lowest pS522-CRMP2 (64% +/- 6.7 vs GL15, p<0.0333); A172 had the lowest neurofibromin (66% +/- 5.5 vs GL15, p<0.041) and highest pS522-CRMP2 (142% +/- 4.4 vs GL15, p<0.011); pS522 signal normalized to total CRMP2; minimum n=3 separate experiments."
+  "notes": "Results, Fig. 1A-C: U87 had the highest neurofibromin (253% +/- 12.1 vs GL15, p<0.0001) and lowest pS522-CRMP2 (64% +/- 6.7 vs GL15, p<0.0333); A172 had the lowest neurofibromin (66% +/- 5.5 vs GL15, p<0.041) and highest pS522-CRMP2 (142% +/- 4.4 vs GL15, p<0.011); pS522 signal normalized to total CRMP2; minimum n=3 separate experiments. Grounding (otto, 2026-12-26; SRI Name Resolver/Node Normalizer, UniProtKB, EBI OLS4 GO/MONDO, RTX-KG2): neurofibromin=UniProtKB:P21359, CRMP2/DPYSL2=UniProtKB:Q16555, CDK5=UniProtKB:Q00535, protein phosphorylation=GO:0006468, glioblastoma=MONDO:0018177; claim-only (semantic_triple: null) because statistical inverse correlation between protein levels and phosphosite abundance across cell lines has no clean Biolink predicate in edge_constraints.yaml; RTX-KG2 check: 0 edges between UniProtKB:P21359/NCBIGene:4763 and NCBIGene:1808."
 }
