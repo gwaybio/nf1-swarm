@@ -9,7 +9,18 @@
   "source_year": 2021,
   "source_date": "2021-07-13",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +32,23 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spine",
+  "tissue_id": "UBERON:0001130",
   "assay": "retrospective clinical record review, spine X-ray, and MRI",
   "pending_id": "39b2fc0b",
   "claim_text": "Among 11 children with non-dystrophic NF1 scoliosis treated conservatively with bracing, 3 (27%) subsequently required surgical correction, representing 3 of the 4 surgically treated non-dystrophic patients.",
   "claim_type": "clinical_outcome",
   "knowledge_level": "observation",
   "source_quote": "This result has fundamental impact on prognosis of these patients; to note, the three of four non-dystrophic patients who had undergone surgery were previously conservatively treated. Considering the total number of patients in non-dystrophic group receiving bracing (11), the percentage of patients subsequently surgically treated is exceptionally high (27%) compared to the general population (about 14%), as reported by Rigo et al. [30].",
-  "notes": "Section 4.3. Internal numerical discrepancy flagged for verification: Section 4.3 states 'three of four' surgically treated non-dystrophic patients were previously braced (3/11 = 27%), whereas Section 3.3 states 'two of the surgically treated patients in the non-dystrophic group were previously treated with a brace (two Lyonnaise, one Milwaukee)'."
+  "notes": "Section 4.3. Internal numerical discrepancy flagged for verification: Section 4.3 states 'three of four' surgically treated non-dystrophic patients were previously braced (3/11 = 27%), whereas Section 3.3 states 'two of the surgically treated patients in the non-dystrophic group were previously treated with a brace (two Lyonnaise, one Milwaukee)'. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — clinical bracing-to-surgery progression rate in non-dystrophic NF1 scoliosis has no Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0002650 (Scoliosis). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001130, evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB (2026-12-25): MONDO:0018975 -> HP:0002650 has 0 direct edges. Sources (2026-12-25): SRI Name Resolver, SRI Node Normalizer, nf1_core_cache (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2."
 }

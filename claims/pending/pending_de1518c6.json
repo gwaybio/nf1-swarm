@@ -9,7 +9,18 @@
   "source_year": 2021,
   "source_date": "2021-07-13",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +32,23 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spine",
+  "tissue_id": "UBERON:0001130",
   "assay": "retrospective clinical record review, spine X-ray, and MRI",
   "pending_id": "de1518c6",
   "claim_text": "In a retrospective cohort of 43 children with NF1 and scoliosis, 18 patients (11 non-dystrophic, 7 dystrophic) were conservatively treated with bracing and 9 required surgery, with surgery rates of 29% (5/17) in dystrophic versus 15% (4/26) in non-dystrophic scoliosis.",
   "claim_type": "clinical_outcome",
   "knowledge_level": "observation",
   "source_quote": "A total of 18 patients (11 non-dystrophic, 7 dystrophic) of the entire cohort were conservatively treated using a brace, whereas 9 required surgery (4 non-dystrophic, 5 dystrophic) (Table 2). The percentage of surgically treated patients was higher in the dystrophic group (15% non-dystrophic vs. 29% dystrophic).",
-  "notes": "Section 3.3. Abstract Results states 'Surgery was needed more often in D group, but the between-group difference was not significant' (p >= 0.05; Table 2 not in PMC text)."
+  "notes": "Section 3.3. Abstract Results states 'Surgery was needed more often in D group, but the between-group difference was not significant' (p >= 0.05; Table 2 not in PMC text). | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — clinical bracing and surgery outcome rates for non-drug orthopedic interventions in NF1 scoliosis have no Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0002650 (Scoliosis). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001130, evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB (2026-12-25): MONDO:0018975 -> HP:0002650 has 0 direct edges. Sources (2026-12-25): SRI Name Resolver, SRI Node Normalizer, nf1_core_cache (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2."
 }

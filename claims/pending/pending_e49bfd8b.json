@@ -9,11 +9,29 @@
   "source_year": 2021,
   "source_date": "2021-07-13",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Scoliosis",
+    "object_id": "HP:0002650",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,16 +39,23 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spine",
+  "tissue_id": "UBERON:0001130",
   "assay": "retrospective clinical record review, spine X-ray, and MRI",
   "pending_id": "e49bfd8b",
   "claim_text": "In a retrospective single-center cohort of 438 children with NF1 (NIH criteria), 43 fulfilled inclusion criteria for scoliosis (>10 degrees coronal curve with complete clinical and radiological records), comprising 17 with dystrophic scoliosis and 26 with non-dystrophic scoliosis.",
   "claim_type": "phenotype_association",
   "knowledge_level": "observation",
   "source_quote": "Of the 438 patients reviewed, 43 fulfilled inclusion criteria; 17 were classified in D group and 26 in ND.",
-  "notes": "Abstract Results. Section 2 defines scoliosis as coronal curve >10 degrees and dystrophic (D) as >=2 signs of vertebral dystrophy on X-ray/MRI (University of Campania 'Luigi Vanvitelli', 1992-2017). Section 3.1 reports 101/438 children (0-18 years) had a spinal deformity and 43/438 (9.8%; 24 males, 19 females) had complete records; 17/43 (39.5%) D and 26/43 (60.5%) ND."
+  "notes": "Abstract Results. Section 2 defines scoliosis as coronal curve >10 degrees and dystrophic (D) as >=2 signs of vertebral dystrophy on X-ray/MRI (University of Campania 'Luigi Vanvitelli', 1992-2017). Section 3.1 reports 101/438 children (0-18 years) had a spinal deformity and 43/438 (9.8%; 24 males, 19 females) had complete records; 17/43 (39.5%) D and 26/43 (60.5%) ND. | Grounded by Otto (2026-12-25): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0002650 (Scoliosis; normalizes to MONDO:0005392 in SRI Node Normalizer, kept as HP:0002650 Phenotype for HAS_PHENOTYPE range). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001130 (vertebral column; exact UBERON synonym 'spine'), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py; composite assay left unmapped. RTX-KG2c PloverDB (accessed 2026-12-25): MONDO:0018975 -> HP:0002650 has 0 direct edges. Sources (2026-12-25): SRI Name Resolver, SRI Node Normalizer, nf1_core_cache (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2."
 }
