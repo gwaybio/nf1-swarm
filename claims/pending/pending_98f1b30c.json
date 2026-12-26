@@ -7,22 +7,44 @@
   "source_year": 2024,
   "source_date": "2024-05-30",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002435",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Meningocele",
+    "object_id": "HP:0002435"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "source_quote": "The MRI revealed: 1) discontinuity between the T4-T8 vertebrae in both sagittal and horizontal axial views, 2) protrusion of the thoracic vertebrae towards the right, and 3) communication between the right pleural effusion and the spinal canal. Most importantly, the MRI revealed that the ‘pleural fluid’ had similar intensity to CSF, indicating the presence of an intrathoracic meningocele.",
   "tissue": "thoracic cavity; thoracic spine",
   "assay": "thoracic magnetic resonance imaging (MRI)",
-  "notes": "Case presentation (43-year-old female with pathologically diagnosed NF-1 and right hemithorax fluid initially misdiagnosed as massive pleural effusion; Fig. 1 chest CT also showed thoracic scoliosis, right T3-T5 vertebral defect, and enlargement of the spinal canal and intervertebral foramen)."
+  "notes": "Case presentation (43-year-old female with pathologically diagnosed NF-1 and right hemithorax fluid initially misdiagnosed as massive pleural effusion; Fig. 1 chest CT also showed thoracic scoliosis, right T3-T5 vertebral defect, and enlargement of the spinal canal and intervertebral foramen). Grounding (2026-12-25, SRI Name Resolver + Node Normalizer + EBI OLS4 HPO/UBERON/OBI): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0002435 (Meningocele; closest HPO term for intrathoracic meningocele, Node Normalizer canonicalizes to MONDO:0001147). RTX-KG2 edge check (MONDO:0018975 -> HP:0002435 and MONDO:0018975 -> MONDO:0001147): 0 existing edges. Context: NCBITaxon:9606 (Homo sapiens); compound tissue ('thoracic cavity; thoracic spine') corresponds to UBERON:0002224 and UBERON:0006073, so tissue_id left null; no OBI assay ID for thoracic MRI."
 }

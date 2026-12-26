@@ -7,7 +7,28 @@
   "source_year": 2024,
   "source_date": "2024-05-30",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002435",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031352",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002315",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,16 +39,21 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002224",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +69,5 @@
   "source_quote": "Following the insertion of the new tube, approximately 1000 ml of clear liquid was drained, leading to a significant relief in the patient’s chest tightness symptoms. However, she developed a severe headache the following day and found relief by lying flat on her back.",
   "tissue": "thoracic cavity",
   "assay": "ultrasound-guided chest drainage and pleural fluid analysis",
-  "notes": "Case presentation (paragraphs 3-4): drained hydrothorax had WBC 11x10^6/L, LDH 36 U/L, total protein 3.7 g/L, glucose 3.21 mmol/L, negative cytology, and was confirmed as cerebrospinal fluid (CSF) on subsequent analysis and thoracic MRI."
+  "notes": "Case presentation (paragraphs 3-4): drained hydrothorax had WBC 11x10^6/L, LDH 36 U/L, total protein 3.7 g/L, glucose 3.21 mmol/L, negative cytology, and was confirmed as cerebrospinal fluid (CSF) on subsequent analysis and thoracic MRI. Grounding (2026-12-25, SRI Name Resolver + Node Normalizer + EBI OLS4 HPO/UBERON): claim-only (semantic_triple: null per DESIGN.md A7 — procedural clinical outcome of ultrasound-guided chest drainage with no Biolink predicate). Related nodes: MONDO:0018975 (neurofibromatosis type 1), HP:0002435 (Meningocele; closest HPO term for intrathoracic meningocele, Node Normalizer maps to MONDO:0001147), HP:0031352 (Chest tightness), HP:0002315 (Headache; closest HPO term for postural/orthostatic headache, UMLS:C3853085/C0751186). Pleural effusion (HP:0002202) omitted as a misdiagnosis. RTX-KG2 edge check (MONDO:0018975 -> HP:0002435 / MONDO:0001147): 0 existing edges. Context: NCBITaxon:9606 (Homo sapiens), UBERON:0002224 (thoracic cavity); assay_id left null."
 }

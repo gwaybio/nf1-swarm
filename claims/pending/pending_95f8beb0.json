@@ -7,7 +7,18 @@
   "source_year": 2024,
   "source_date": "2024-05-30",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002435",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,16 +29,21 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002224",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +59,5 @@
   "source_quote": "After receiving conservative treatment, including anti-infection measures, the patient’s puncture site healed naturally, leading to a complication-free discharge without issues like pneumocephalus or meningitis.",
   "tissue": "thoracic cavity",
   "assay": "clinical follow-up",
-  "notes": "Case presentation (final paragraph): after recognizing the misdiagnosis in this 43-year-old female NF-1 patient, the drainage tube was promptly removed and conservative treatment was given; at 3-month telephone follow-up, the patient opted for continued observation and remained alive."
+  "notes": "Case presentation (final paragraph): after recognizing the misdiagnosis in this 43-year-old female NF-1 patient, the drainage tube was promptly removed and conservative treatment was given; at 3-month telephone follow-up, the patient opted for continued observation and remained alive. Grounding (2026-12-25, SRI Name Resolver + Node Normalizer + EBI OLS4 HPO/UBERON): claim-only (semantic_triple: null per DESIGN.md A7 — clinical management outcome after drainage tube removal and conservative treatment with no specific drug/Biolink predicate). Related nodes: MONDO:0018975 (neurofibromatosis type 1), HP:0002435 (Meningocele; closest HPO term for intrathoracic meningocele, Node Normalizer maps to MONDO:0001147). Absent complications pneumocephalus (UMLS:C0032268) and meningitis (MONDO:0021108) omitted from related_nodes. RTX-KG2 edge check (MONDO:0018975 -> HP:0002435 / MONDO:0001147): 0 existing edges. Context: NCBITaxon:9606 (Homo sapiens), UBERON:0002224 (thoracic cavity); assay_id left null."
 }
