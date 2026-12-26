@@ -2874,3 +2874,4 @@
 | Vargas WS, Heier LA, Rodriguez F et al. (2014) Neuroimage Clin — retrospective brain MRI study of 34 NF2 patients (and 1 NF2 autopsy) characterizing incidental parenchymal T2 hyperintensities and FCD-like lesions in NF2 (no NF1 patients or primary NF1 biology; NF1 mentioned only in background/discussion citing DiPaolo 1995 PMID:7754001, Kraut 2004 PMID:15316979, van Engelen 2008 PMID:18339726, Duong 2011 PMID:21540571; out of scope, 0 NF1 claims) | 24501699 | 0 | 2026-12-26 | 0 claims |
 | Demirci H, Demirci FY, Ciftci S et al. (2019) — JAMA Ophthalmol | 31647501 | 3 | 2026-12-26 | e47d1018, 1c9133f1, 3e07395f |
 | Hiep et al. (2024) | 39574127 | 4 | 2026-12-26 | 7d4a417e, 71e3b62d, 1bdaaef9, 0a0aa0d4 |
+| Brown et al. (2022) — Brain Sci | 35741605 | 8 | 2026-12-26 | pending_e342224e, pending_c69e11f4, pending_c0ffb4fe, pending_2dd6fbbc, pending_c76fd8d7, pending_24f0b081, pending_444007db, pending_3a336d3c |
