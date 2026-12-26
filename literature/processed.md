@@ -2463,3 +2463,4 @@
 | Høland M et al. (2023) EBioMedicine | 37837931 | 22 | 2026-12-25 | 4c64c8f0, 596bc506, bfa486ff, 14caaa6c, aa32a7e9, 0dc6854f, ced8d0d7, e152cd79, a946387c, c6805970, 221da96b, 2bb39570, 507daa18, 6811eff8, 4b3b3787, ac2b4845, b2ad0804, 81ffb862, 91d5e03c, e08a28c0, 153b2999, 449aede0 |
 | Moon et al. (2020) Genes (Basel) | 32369930 | 5 | 2026-12-25 | caa18e2e, 369abb43, 803dee5d, 98aa1170, cbf2f38c |
 | Mladenov KV, Spiro AS, Krajewski KL et al. (2020) — Childs Nerv Syst | 32613421 | 9 | 2026-12-25 | pending_508ce81b, pending_ea6850de, pending_4fa9a7d0, pending_e758d0b6, pending_62bb517a, pending_1ec8ef49, pending_1532ab27, pending_d0cbddfe, pending_b3ed29c8 |
+| Vranceanu et al. (2023) JAMA Netw Open | 37378983 | 9 | 2026-12-25 | 985d857f, ffa0ffd5, a827dd91, e9ebcbae, 16eb0b23, 79b32bfe, 848006a8, aaeba970, 19240e3b |
