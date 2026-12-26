@@ -2357,3 +2357,4 @@
 | Kumar V, Singh S (2018) | 29582830 | 5 | 2026-12-25 | 8eeba071, 52cadeca, fa4fbaba, 8c974a02, e019d5b0 |
 | Clemente-Tomas et al. (2020) Indian J Ophthalmol | 32587203 | 2 | 2026-12-25 | pending_a2ca33cd, pending_50c972b4 |
 | Târtea AE, Mocanu CL, Ștefănescu Dima AȘ et al. (2024) — Diagnostics (Basel) | 39001337 | 5 | 2026-12-25 | ce05a097, 00e3c9ba, 0c6ec0a8, 1b23cb7f, 0f7cb220 |
+| Hua et al. (2021) | 34381922 | 5 | 2026-12-25 | fa7c759d, f692196c, b1fe1b48, 1ef5dcf0, ccd676dc |
