@@ -11,7 +11,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0040194",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +31,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +59,5 @@
   "knowledge_level": "observation",
   "assay": "GAMLSS BCPE post-conceptional age head circumference growth chart modeling",
   "source_quote": "In contrast to LMSz charts, rate-of-growth is greater for community controls than NF1 patients for the first two months of life, before the curves intersect (Figure 5C). Following that intersection, there are two distinct time periods where NF1 head growth outpaces community control head growth for both males and females: from 2.5 to 9 months and from 12 to 30 months (Figure 5C).",
-  "notes": "Results, \"CHOP NF1 and non-NF1 Growth Charts\", Figure 5C. Rate-of-growth defined as the derivative of the 50th centile line from sex-specific GAMLSS BCPE natural-spline models (df=5 for mu, df=2 for sigma); longitudinal within-individual growth was not explicitly modeled. Authors note in Discussion (\"Rate-of-growth\") that further research in independent samples is needed to verify generalizability of these nonlinear periods."
+  "notes": "Results, \"CHOP NF1 and non-NF1 Growth Charts\", Figure 5C. Rate-of-growth defined as the derivative of the 50th centile line from sex-specific GAMLSS BCPE natural-spline models (df=5 for mu, df=2 for sigma); longitudinal within-individual growth was not explicitly modeled. Authors note in Discussion (\"Rate-of-growth\") that further research in independent samples is needed to verify generalizability of these nonlinear periods. Grounding (2026-12-25, SRI Name Resolver + Node Normalizer via batch_ground_lookup.py): claim-only (semantic_triple: null per DESIGN.md A7 — natural-history nonlinear growth-velocity trajectory across age windows with no clean Biolink predicate); related_nodes MONDO:0018975 (neurofibromatosis type 1), HP:0040194 (Increased head circumference); organism_id NCBITaxon:9606 (Homo sapiens); RTX-KG2 check: 0 direct edges for MONDO:0018975|HP:0000256; ECO:0000180 verified; assay_id left null."
 }
