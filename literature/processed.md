@@ -3138,3 +3138,4 @@
 | Kampitsi CE et al. (2023) JAMA Netw Open | 37490289 | 3 | 2026-12-26 | 1b8d21f4, 27e4a052, f421413e |
 | Rakotonjanahary et al. (2019) | 30849081 | 6 | 2026-12-26 | pending_595e46b4, pending_847c7614, pending_f8594f22, pending_1d719cbb, pending_01b555e7, pending_9ebe3d4b |
 | Friedrich RE, Hagel C (2018) | 30112270 | 4 | 2026-12-26 | 11ccbfb7, c9bd4861, cd199ba3, 7673765f |
+| Norris et al. (2018) | 29892687 | 3 | 2026-12-26 | c58fa28b, 7f452c8d, 907a1831 |
