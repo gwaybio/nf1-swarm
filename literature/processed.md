@@ -2555,3 +2555,4 @@
 | Odongo L, Goebeler M, Kneitz H et al. (2022) — Afr Health Sci | 36032459 | 3 | 2026-12-26 | pending_53a67809, pending_75ee092a, pending_9ea02d9f |
 | Abu-Abaa M et al. (2023) Cureus | 36843795 | 4 | 2026-12-26 | pending_e8cd4f12, pending_6ce794c3, pending_dfa4f432, pending_fee05a90 |
 | Lucas et al. (2022) Acta Neuropathol | 35945463 | 13 | 2026-12-26 | pending_f5cd1171, pending_a3f8e341, pending_baf8e406, pending_1f2fb599, pending_b1cfe5b7, pending_2a1bff8f, pending_9b81f0e7, pending_c1eeee53, pending_89254a52, pending_856b808e, pending_2959b753, pending_4cd00434, pending_f4e42ad0 |
+| Luna EB, Janini ME, Lima F et al. (2018) — Med Oral Patol Oral Cir Bucal | 29476678 | 12 | 2026-12-26 | 06ba14ae, 42b1a9cf, 4cf00a94, 4fa141b1, 9b75283c, c33b8cfe, c7f9431c, d9b8a264, e5ac3168, e74937e2, ed8aa2de, f0b0d834 |
