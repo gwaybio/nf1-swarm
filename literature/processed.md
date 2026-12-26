@@ -2994,3 +2994,4 @@
 | Wang et al. (2024) Endoscopy | 38917974 | 2 | 2026-12-26 | c45c1a97, 86e527df |
 | Gao et al. (2022) — J Pediatr Orthop | 34999632 | 7 | 2026-12-26 | pending_c8c28dfa, pending_1dd5425e, pending_e53c1e37, pending_84437c78, pending_935c6c26, pending_442af8ab, pending_61fdcf0f |
 | Underhill et al. (2024) | 38270917 | 5 | 2026-12-26 | 1ad901a7, 6e60778a, 423d0381, 35c951be, ee369ae3 |
+| Stevenson & Carey (2009) | 19621444 | 1 | 2026-12-26 | 4c0abc99 |
