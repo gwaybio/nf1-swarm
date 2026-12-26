@@ -2353,3 +2353,4 @@
 | Khan et al. (2025) Cancers | 40723243 | 8 | 2026-12-25 | 02626bcf, 219a8998, 3e55f89e, 55cdc6e8, 68b859fa, a88b5f5a, aca84990, b26d82cc |
 | Wang Z et al. (2026) — JAAD Int | 41399671 | 16 | 2026-12-25 | 4e544631, bfd2e6ec, 012be634, 6c8c28f8, cbec2289, a4a33e5e, 7e050508, 0413fe02, 1bfaaf67, 7eddf146, ade4f10c, dd0566b1, 9aebfb0f, 492ae0c2, 0d598154, b2c7b342 |
 | Mauda-Havakuk et al. (2017) AJNR Am J Neuroradiol | 28798215 | 6 | 2026-12-25 | c614d6a4, 2beb036d, cf71eea2, 299046a9, f77f2f64, 5c213328 |
+| Ferrara et al. (2022) Sci Rep | 35288591 | 15 | 2026-12-25 | pending_17ce6a66, pending_89fbcd18, pending_357ce2df, pending_3f67f3b4, pending_d58ea588, pending_968bf9bf, pending_f209cc8b, pending_d375c8ab, pending_a12e6187, pending_069dbbc4, pending_e22bca9d, pending_6f155b7e, pending_ed7be819, pending_88d5606b, pending_80fe83c1 |
