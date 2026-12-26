@@ -2558,3 +2558,4 @@
 | Luna EB, Janini ME, Lima F et al. (2018) — Med Oral Patol Oral Cir Bucal | 29476678 | 12 | 2026-12-26 | 06ba14ae, 42b1a9cf, 4cf00a94, 4fa141b1, 9b75283c, c33b8cfe, c7f9431c, d9b8a264, e5ac3168, e74937e2, ed8aa2de, f0b0d834 |
 | Kim KJ et al. (2023) | 36701730 | 5 | 2026-12-26 | a6bafc5f, 937e9cdf, 15acfbc7, fb53cf62, 41c38943 |
 | Zhan-Moodie et al. (2023) Cureus | 37168184 | 4 | 2026-12-26 | dc1f3a8a, fd0ca4d3, 5bf47a98, 52bec287 |
+| He Z, Khan S, Slaton A (2024) — Cureus | 39070511 | 3 | 2026-12-26 | 3b6eb325, 1827c7ae, a677bac0 |
