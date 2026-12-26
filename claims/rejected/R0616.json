@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "980e8558",
+  "claim_id": "R0616",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "A 49-year-old female patient meeting NIH diagnostic criteria for NF1 presented with café-au-lait spots and multiple neurofibromas on the trunk along with a similar family history.",
+  "claim_text": "A 49-year-old female patient meeting NIH diagnostic criteria for NF1 presented with caf\u00e9-au-lait spots and multiple neurofibromas on the trunk along with a similar family history.",
   "claim_type": "phenotype_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
@@ -13,7 +13,7 @@
   "source_year": 2022,
   "source_date": "2022-06-09",
   "source_quote": "We here report the case of a 49-year-old female patient referred for a consultation with an ophthalmologist for routine eye check-up after the onset of the following symptoms: coffee-with-milk colored spots and multiple neurofibromas (A). She reported similar family history.",
-  "status": "pending",
+  "status": "rejected",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
@@ -52,7 +52,7 @@
   "assay": "clinical dermatologic examination",
   "assay_id": null,
   "variant": null,
-  "notes": "Single-patient case report (PMC9392011). 'The patient met NIH diagnostic criteria for NF1' (Abstract). Trunk location of cutaneous lesions stated in Figure 1A caption (French body: 'photographie du tronc montrant de multiples taches café au lait et neurofibromes'). Grounding (Otto, 2026-12-26): Claim-only (semantic_triple: null) because this is an unsplit multi-object claim combining cafe-au-lait spots (HP:0000957) and multiple neurofibromas (HP:0001067; SRI Node Normalizer canonical MONDO:0016755) plus family history; flagged for Dirk/Rey if splitting into separate HAS_PHENOTYPE claims is desired. SRI Name Resolver + Node Normalizer + nf1_core_cache (MONDO:0018975 neurofibromatosis type 1; HP:0000957 Cafe-au-lait spot; HP:0001067 Neurofibroma); context IDs verified via identifier_lookups.py (NCBITaxon:9606 Homo sapiens; UBERON:0002097 skin of body). RTX-KG2 edge checks (MONDO:0018975|HP:0000957 and MONDO:0018975|HP:0001067): 0 direct matches each.",
+  "notes": "Single-patient case report (PMC9392011). 'The patient met NIH diagnostic criteria for NF1' (Abstract). Trunk location of cutaneous lesions stated in Figure 1A caption (French body: 'photographie du tronc montrant de multiples taches caf\u00e9 au lait et neurofibromes'). Grounding (Otto, 2026-12-26): Claim-only (semantic_triple: null) because this is an unsplit multi-object claim combining cafe-au-lait spots (HP:0000957) and multiple neurofibromas (HP:0001067; SRI Node Normalizer canonical MONDO:0016755) plus family history; flagged for Dirk/Rey if splitting into separate HAS_PHENOTYPE claims is desired. SRI Name Resolver + Node Normalizer + nf1_core_cache (MONDO:0018975 neurofibromatosis type 1; HP:0000957 Cafe-au-lait spot; HP:0001067 Neurofibroma); context IDs verified via identifier_lookups.py (NCBITaxon:9606 Homo sapiens; UBERON:0002097 skin of body). RTX-KG2 edge checks (MONDO:0018975|HP:0000957 and MONDO:0018975|HP:0001067): 0 direct matches each.",
   "curation_history": [
     {
       "event": "extracted",
@@ -63,6 +63,13 @@
       "event": "grounded",
       "date": "2026-12-26",
       "agent": "otto"
+    },
+    {
+      "event": "rejected",
+      "date": "2026-12-26",
+      "agent": "rey",
+      "rejection_class": "structural",
+      "reason": "Unsplit multi-object claim (DESIGN.md A5: combines cafe-au-lait spots, neurofibromas, and family history) and asserts trunk location outside source_quote; Dirk should split into separate HAS_PHENOTYPE claims."
     }
   ]
 }
