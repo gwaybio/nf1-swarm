@@ -2197,3 +2197,4 @@
 | Chamseddin et al. (2019) — JCI Insight | 31038470 | 5 | 2026-12-25 | 1272ae7f, 330aac1f, e1c6f67a, d2330a88, 83e8cd68 |
 | Ferner RE, Thomas M, Mercer G et al. (2017) | 28193237 | 6 | 2026-12-25 | b6b1f6b1, 6cb20140, 575537dd, b3cf0289, 0533ef11, 205b1801 |
 | Kenborg et al. (2020) — Genet Med | 32107470 | 5 | 2026-12-25 | pending_0b30f20f, pending_0df7f4d6, pending_7067c0f4, pending_f65b4711, pending_d1527752 |
+| Suenobu et al. (2023) | 37287695 | 10 | 2026-12-25 | pending_c8fc74d9, pending_ce98f834, pending_97998be2, pending_50346c5b, pending_f015a03d, pending_ff8cda32, pending_4368da89, pending_44fd23c6, pending_a6895574, pending_28d3fa2a |
