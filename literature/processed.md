@@ -2210,3 +2210,4 @@
 | Pollard et al. (2020) Sci Data | 32561749 | 7 | 2026-12-25 | pending_49f45798, pending_3ad7782c, pending_43aeb80b, pending_8ce80340, pending_319cc684, pending_85ac8e13, pending_fe55c20b |
 | Johansson G, Peng PC, Huang PY et al. (2014) — PLoS One | 25551830 | 14 | 2026-12-25 | 8fd96fab, 020a475f, 2da64576, a43e3a16, 47f7461b, ce379941, 1b6b46f7, eea1e587, 4a37863c, 83210e75, 82ae9776, 4a25a3da, f91a8007, c57d9f49 |
 | Trevisson et al. (2019) | 30843352 | 5 | 2026-12-25 | pending_4046275f, pending_5210a517, pending_96284877, pending_d0c2e7d7, pending_fa940b06 |
+| Longo et al. (2019) Cell Commun Signal | 31291965 | 19 | 2026-12-25 | 67ac88d4, 3d41443e, 816f631f, 96fb4cbd, 30df5435, d307b7dc, 0efdbc57, 43e195a2, 506f4581, c69d237a, 45645176, 1f5888a1, 99ac4776, c515c395, 8a6788aa, 0b4d59da, 22e05b2b, e2d439dc, 9e69f661 |
