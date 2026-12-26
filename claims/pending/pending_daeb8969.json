@@ -18,19 +18,48 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000006",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "whole exome sequencing and Sanger sequencing",
   "variant": {
     "text": "c.4836-10T>G",
     "reference_sequence": "NM_001042492"
   },
-  "notes": "3-generation Chinese NF1 pedigree (n=4 enrolled: affected proband III:1 [46d F], father II:1 [31y M], grandmother I:2 [53y F]; unaffected mother II:2 [29y F]; Figure 1, Table 1, Figure 3). Paper refers to the variant as \"in exon 37\" (intronic -10 position upstream of exon 37); reference sequence stated in Methods (\"Whole Exome Sequencing\") as \"NM_001042492\" without version. Frequency 0 in ExAC(EAS) and absent from dbSNP, OMIM, HGMD, and ClinVar; predicted likely pathogenic per ACMG and scSNV splicing score 0.9952 (\"Results: Whole Exome Sequencing\", \"Discussion\")."
+  "notes": "3-generation Chinese NF1 pedigree (n=4 enrolled: affected proband III:1 [46d F], father II:1 [31y M], grandmother I:2 [53y F]; unaffected mother II:2 [29y F]; Figure 1, Table 1, Figure 3). Paper refers to the variant as \"in exon 37\" (intronic -10 position upstream of exon 37); reference sequence stated in Methods (\"Whole Exome Sequencing\") as \"NM_001042492\" without version. Frequency 0 in ExAC(EAS) and absent from dbSNP, OMIM, HGMD, and ClinVar; predicted likely pathogenic per ACMG and scSNV splicing score 0.9952 (\"Results: Whole Exome Sequencing\", \"Discussion\"). Grounding (otto, 2026-12-26): NF1=NCBIGene:4763 (nf1_core_cache/SRI Node Normalizer), neurofibromatosis type 1=MONDO:0018975 (nf1_core_cache/SRI Node Normalizer), autosomal dominant=HP:0000006 (HPO/curie-registry); context organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood) verified via identifier_lookups.py (EBI OLS4); assay_id left unset (no single OBI term for combined WES + Sanger sequencing). Variant c.4836-10T>G could not be normalized by variant_normalizer.py because source cites unversioned NM_001042492 (left unedited per protocol); no dbSNP/ClinVar/CAID Mutation CURIE exists for this novel variant, so triple is grounded at gene level (NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975). RTX-KG2 local edge check for NCBIGene:4763|MONDO:0018975 returned 0 matches."
 }

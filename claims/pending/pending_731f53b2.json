@@ -18,19 +18,42 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "cDNA Sanger sequencing",
   "variant": {
     "text": "c.4836-10T>G",
     "reference_sequence": "NM_001042492"
   },
-  "notes": "RT-PCR and direct Sanger sequencing of NF1 coding region from peripheral blood cDNA of proband's father (II:1) compared with a negative control (\"Materials and Methods: cDNA Sequencing\"; \"Results: cDNA Sequencing\", Figure 4). Reference sequence stated as \"NM_001042492\" (2839 aa isoform). Authors note that functional effect on RasGAP activity was not experimentally tested (\"Discussion\")."
+  "notes": "RT-PCR and direct Sanger sequencing of NF1 coding region from peripheral blood cDNA of proband's father (II:1) compared with a negative control (\"Materials and Methods: cDNA Sequencing\"; \"Results: cDNA Sequencing\", Figure 4). Reference sequence stated as \"NM_001042492\" (2839 aa isoform). Authors note that functional effect on RasGAP activity was not experimentally tested (\"Discussion\"). Grounding (otto, 2026-12-26): claim-only (semantic_triple=null; no edge_constraints.yaml v2.2 Biolink predicate represents an intronic splice-site shift causing a 3-aa in-frame insertion in a protein domain). Entities: NF1=NCBIGene:4763, neurofibromin=UniProtKB:P21359 (nf1_core_cache; normalizes to NCBIGene:4763 in SRI Node Normalizer, retained at UniProtKB level for protein-length specificity), neurofibromatosis type 1=MONDO:0018975 (nf1_core_cache/SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood) verified via identifier_lookups.py (EBI OLS4); assay_id left unset (no exact OBI term for cDNA Sanger sequencing). Variant c.4836-10T>G could not be normalized by variant_normalizer.py because source cites unversioned NM_001042492 (left unedited per protocol)."
 }
