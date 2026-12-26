@@ -2812,3 +2812,4 @@
 | Vasiljevski et al. (2021) | 34155781 | 11 | 2026-12-26 | fe286bf3, b16a2362, 4e73dfcf, 71c8a8c3, a8bb9eba, b06dceff, 42ba7808, fa60e221, 33cb75c5, 195df67b, 6a134571 |
 | Wang J, Fu J, Zhou Y et al. (2024) Skin Res Technol — bibliometric analysis of 927 cutaneous neurofibroma (cNF) publications from Web of Science (2003-2022); no primary NF1 biological or clinical findings (out of scope, 0 NF1 claims) | 38279591 | 0 | 2026-12-26 | 0 claims |
 | Depping et al. (2021) JAMA Psychiatry | 33625502 | 6 | 2026-12-26 | ad2e3f5f, cab3af30, a118689b, f7e77c3d, a8bfcf87, 89bb7f92 |
+| Huson SM, Acosta MT, Belzberg AJ et al. (2011) Am J Med Genet A | 21271647 | 9 | 2026-12-26 | e53b0a84, 4fec0178, f34c6bc5, e6a1c6f8, 8f64298b, 30e26756, 8bc9cb8a, 64bb65d2, b7a47446 |
