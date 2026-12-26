@@ -3086,3 +3086,4 @@
 | Lacroix et al. (2022) Neurobiol Dis | 36202290 | 6 | 2026-12-26 | 71710ac9, a1125ce8, e8c2455e, 49b4cc91, ed3af6cb, 39f16325 |
 | Santos et al. (2016) | 27223488 | 3 | 2026-12-26 | 23527617, c52d0df9, 7b4e15ac |
 | Spyris et al. (2019) | 30573459 | 6 | 2026-12-26 | da0ef205, 6ef459b2, 046fe594, b3505e98, 0d92cb87, 9b5fc258 |
+| Wan W, Nguyen B, Graybill S et al. (2019) — BMJ Case Rep | 31243023 | 4 | 2026-12-26 | pending_b36d16a5, pending_7a096e5b, pending_f9ad22aa, pending_eeeea295 |
