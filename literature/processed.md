@@ -2278,3 +2278,4 @@
 | Hewa Bostanthirige et al. (2026) Commun Biol | 41680443 | 9 | 2026-12-25 | 890c50de, 69b91d4d, e9ea1ba4, 3bd1b7c0, 2de1448c, f86bcaaa, 4c325835, b03b50bb, 2f994336 |
 | Dance B, Dardare A, Fleming J et al. (2024) J Dermatol | 38923593 | 9 | 2026-12-25 | 03a38800, 9d46ec15, 77c2dfca, 41c58fc4, 8e99ea47, 332e26bf, 9d65f16f, 4fa16abc, e7c602da |
 | Cañada CF et al. (2026) Sci Rep | 41639248 | 9 | 2026-12-25 | 766bb872, e62bf037, 69c69482, 34c2fc68, 73767c66, 371517e8, 9ce88468, 1a771cf0, f18ded24 |
+| Leidger et al. (2022) Front Psychol | 35756263 | 9 | 2026-12-25 | f99b6b1a, 0585b6f3, cd49d171, 08ffe5b4, 5bbbb863, 4df6012a, 5da69003, e76a39f6, 4dea7fef |
