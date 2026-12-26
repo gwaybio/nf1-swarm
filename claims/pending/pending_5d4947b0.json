@@ -14,8 +14,19 @@
   "source_tier": "primary",
   "source_quote": "At the latest follow-up, no significant intergroup differences in curve correction were observed between the PSF and TGR groups (63.0% vs. 67.0%, p = 0.727).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "1:1 propensity score-matched cohort (n=26; median follow-up 4.1 years TGR vs. 4.0 years PSF, Table 2). Full cohort (n=39, Table 4) consistent: 58.0% PSF vs. 65.3% TGR, p=0.745. Non-significance in a small retrospective cohort does not establish clinical equivalence.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "1:1 propensity score-matched cohort (n=26; median follow-up 4.1 years TGR vs. 4.0 years PSF, Table 2). Full cohort (n=39, Table 4) consistent: 58.0% PSF vs. 65.3% TGR, p=0.745. Non-significance in a small retrospective cohort does not establish clinical equivalence. Grounded by Otto (2026-12-25): claim-only (semantic_triple=null; DESIGN.md A7 — null statistical comparison of surgical/radiographic clinical outcomes with no Biolink predicate in edge_constraints.yaml). related_nodes: MONDO:0018975 (neurofibromatosis type 1, Disease), HP:0002650 (Scoliosis, Phenotype; SRI Node Normalizer maps HP:0002650 to MONDO:0005392, retained as HP:0002650; no exact HPO/MONDO term for dystrophic scoliosis). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001130 (vertebral column); assay_id omitted (no exact OBI term). RTX-KG2c check (2026-12-25): 0 edges for MONDO:0018975->HP:0002650/MONDO:0005392. Sources: SRI Name Resolver & Node Normalizer (batch_ground_lookup.py, 2026-12-25), nf1_core_cache, ECO/NCBI Taxonomy/UBERON (identifier_lookups.py, 2026-12-25).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +37,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "spine",
+  "tissue_id": "UBERON:0001130",
   "assay": "standing anteroposterior and lateral spine radiography (main curve Cobb angle)"
 }
