@@ -7,7 +7,18 @@
   "source_date": "2026-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012638",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,7 +47,8 @@
   "knowledge_level": "statistical_association",
   "source_quote": "There was weak evidence to suggest that during working memory, NF1 participants have more inhibitory condition‐related self‐connections in left vlPFC (p post = 0.6, expected value of the parameter (Ep) = 0.6), and less inhibitory self‐connections in left dlPFC (p post = 0.56, Ep = −0.091), left SPG (p post = 0.51, Ep = −0.075) and right IPG (p post = 0.66, Ep = −0.120). The parameters of these connections were predictive of NF1 diagnosis; the correlation coefficient between true and predictive scores was 0.34 (p = 0.002).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "frontal and parietal lobes",
   "assay": "dynamic causal modelling with Bayesian model reduction and leave-one-out cross-validation",
-  "notes": "DCM B-matrix diagonal BMR/BMC/BMA and LOO-CV (Results: Hypothesis Testing). Winning model p_post = 0.0352; individual parameter posterior probabilities were weak (> 0.5 per Kass & Raftery 1995): left vlPFC p_post = 0.6, left dlPFC p_post = 0.56, left SPG p_post = 0.51, right IPG p_post = 0.66. Strength capped at 2 (preliminary) due to weak Bayesian evidence and modest predictive correlation (r = 0.34). Note 10/43 NF1 participants took medications and 22/43 had comorbidities (not included as PEB covariates). Partial cohort overlap with PMID:36316421."
+  "notes": "DCM B-matrix diagonal BMR/BMC/BMA and LOO-CV (Results: Hypothesis Testing). Winning model p_post = 0.0352; individual parameter posterior probabilities were weak (> 0.5 per Kass & Raftery 1995): left vlPFC p_post = 0.6, left dlPFC p_post = 0.56, left SPG p_post = 0.51, right IPG p_post = 0.66. Strength capped at 2 (preliminary) due to weak Bayesian evidence and modest predictive correlation (r = 0.34). Note 10/43 NF1 participants took medications and 22/43 had comorbidities (not included as PEB covariates). Partial cohort overlap with PMID:36316421. [Otto 2026-12-26] Grounded via SRI Name Resolver/Node Normalizer & EBI OLS4 (MONDO:0018975 neurofibromatosis type 1; HP:0012638 Abnormal nervous system physiology; NCBITaxon:9606 Homo sapiens; ECO:0000180 clinical study evidence). Claim-only (semantic_triple: null, DESIGN.md A7): DCM BMR self-connectivity parameters and LOO-CV diagnostic prediction have no clean Biolink predicate in edge_constraints.yaml. tissue_id left unset because tissue spans two lobes (UBERON:0016525 frontal lobe; UBERON:0001872 parietal lobe); no exact OBI assay_id for DCM BMR/LOO-CV. RTX-KG2 edge check (MONDO:0018975|HP:0012638): 0 matches."
 }
