@@ -14,8 +14,35 @@
   "source_tier": "primary",
   "source_quote": "A 48-year-old man with neurofibromatosis 1 presented with progressive shortness of breath over the course of 4 years. There was prominent kyphoscoliosis. Imaging revealed a large thoracic meningocele compressing the left lung (figure).",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002435",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002751",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002094",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Meningocele",
+    "object_id": "HP:0002435"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -25,12 +52,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +75,5 @@
   "assay": "T2-weighted MRI",
   "assay_id": null,
   "variant": null,
-  "notes": "Single-patient Neurology NeuroImages case report (n=1, 48-year-old man with NF1; PMC3115810 HTML full text). Figure legend locates the giant meningocele \"at the left T8 vertebral level\" on \"Axial and sagittal T2-weighted MRI\"; subsequent sentence notes he \"developed progressive lower extremity weakness and a decline in pulmonary function\"."
+  "notes": "Single-patient Neurology NeuroImages case report (n=1, 48-year-old man with NF1; PMC3115810 HTML full text). Figure legend locates the giant meningocele \"at the left T8 vertebral level\" on \"Axial and sagittal T2-weighted MRI\"; subsequent sentence notes he \"developed progressive lower extremity weakness and a decline in pulmonary function\". Grounded 2026-12-26 via SRI Name Resolver, SRI Node Normalizer, and RTX-KG2 (batch_ground_lookup.py) + identifier_lookups.py: MONDO:0018975 (neurofibromatosis type 1), HP:0002435 (Meningocele; nearest HPO term for thoracic meningocele, canonicalized to MONDO:0001147 by Node Normalizer; UMLS:C3640036 is Thoracic Meningocele), HP:0002751 (Kyphoscoliosis), HP:0002094 (Dyspnea), NCBITaxon:9606 (Homo sapiens), ECO:0000180 (clinical study evidence); assay_id left null (no exact OBI mapping for T2-weighted MRI). RTX-KG2 edge check: 0 matches for MONDO:0018975|HP:0002435, MONDO:0018975|MONDO:0001147, MONDO:0018975|HP:0002751, and MONDO:0018975|HP:0002094."
 }
