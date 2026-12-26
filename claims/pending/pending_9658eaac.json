@@ -12,8 +12,39 @@
   "source_year": 2025,
   "source_date": "2025-10-06",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results ('SPP1 secreted from SCP-like tumor cells', Fig. 2E-H): 20,301 integrated cells from 4 human MPNSTs; mesenchymal clusters include MES-SCP-like, MES-NC-like, and Malignant NC-like clusters.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6696",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:960",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2065",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Dataset",
+      "identifier": "GEO:GSE179043",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results ('SPP1 secreted from SCP-like tumor cells', Fig. 2E-H): 20,301 integrated cells from 4 human MPNSTs; mesenchymal clusters include MES-SCP-like, MES-NC-like, and Malignant NC-like clusters. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null, DESIGN.md A7) because cell-cluster scRNA-seq expression conservation observation has no fitting predicate in edge_constraints.yaml v2.2. Entities (HAS_OBJECT): NCBIGene:6696 (SPP1), NCBIGene:960 (CD44), NCBIGene:10763 (NES), NCBIGene:2065 (ERBB3), MONDO:0017827 (malignant peripheral nerve sheath tumor), GEO:GSE179043. Context: organism_id=NCBITaxon:9606, cell_type_id=null (SCP-like tumor cell state lacks exact CL term), tissue_id=null (tumor identity grounded via MONDO), assay_id=OBI:0002631 (single-cell RNA sequencing assay). RTX-KG2 check (batch_ground_lookup.py, 2026-12-26): 0 edges for NCBIGene:6696->MONDO:0017827 and NCBIGene:6696->NCBIGene:960. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-26), edge_constraints.yaml v2.2, EBI OLS4/OBI, RTX-KG2c.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -28,15 +59,24 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_type": "Schwann cell precursor-like tumor cell",
+  "cell_type_id": null,
   "tissue": "malignant peripheral nerve sheath tumor",
+  "tissue_id": null,
   "genotype": null,
   "construct": null,
-  "assay": "single-cell RNA sequencing"
+  "assay": "single-cell RNA sequencing",
+  "assay_id": "OBI:0002631"
 }

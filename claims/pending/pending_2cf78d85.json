@@ -12,8 +12,24 @@
   "source_year": 2025,
   "source_date": "2025-10-06",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results ('SPP1 secreted from macrophages in MPNST TME', Fig. 3E-H) and Methods ('scRNA-seq pseudotime analysis'): Monocle3 v1.3.7 on 4 human MPNSTs; preceding sentence identifies MAC-3 as an additional macrophage cluster present in MPNST myeloid cells.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6696",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Dataset",
+      "identifier": "GEO:GSE179043",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results ('SPP1 secreted from macrophages in MPNST TME', Fig. 3E-H) and Methods ('scRNA-seq pseudotime analysis'): Monocle3 v1.3.7 on 4 human MPNSTs; preceding sentence identifies MAC-3 as an additional macrophage cluster present in MPNST myeloid cells. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null, DESIGN.md A7) because pseudotime differentiation trajectory and cluster-specific SPP1 enrichment have no fitting predicate in edge_constraints.yaml v2.2. Entities (HAS_OBJECT): NCBIGene:6696 (SPP1), MONDO:0017827 (malignant peripheral nerve sheath tumor), GEO:GSE179043. Context: organism_id=NCBITaxon:9606, cell_type_id=CL:0000235 (macrophage), tissue_id=null (tumor identity grounded via MONDO), assay_id=null (scRNA-seq pseudotime trajectory analysis). RTX-KG2 check (batch_ground_lookup.py, 2026-12-26): 0 edges for NCBIGene:6696->MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-26), edge_constraints.yaml v2.2, identifier_lookups.py (ECO:0007672 verified), EBI OLS4/CL, RTX-KG2c.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -28,15 +44,24 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_type": "tumor-associated macrophage (MAC-3)",
+  "cell_type_id": "CL:0000235",
   "tissue": "malignant peripheral nerve sheath tumor",
+  "tissue_id": null,
   "genotype": null,
   "construct": null,
-  "assay": "single-cell RNA sequencing pseudotime analysis"
+  "assay": "single-cell RNA sequencing pseudotime analysis",
+  "assay_id": null
 }
