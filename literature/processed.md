@@ -2594,3 +2594,4 @@
 | van Lierop et al. (2018) | 30023349 | 5 | 2026-12-26 | 31480350, 91db51a5, 5e742d86, ae7834fd, 949c385e |
 | van Berkel et al. (2019) J Nucl Med | 30413658 | 3 | 2026-12-26 | 7b4ecbb0, cfaf9ea1, 7e33177a |
 | Ray AC, Karjyi N, Roy AN et al. (2012) Ann Indian Acad Neurol | 22412275 | 5 | 2026-12-26 | 8e2b01be, fde83854, 5ac77c49, f4f0509b, d7830609 |
+| Loponen et al. (2024) | 38131619 | 11 | 2026-12-26 | 093e0736, 7f4ec3e6, 36433577, 4fe657b8, 2dced2a1, fc3cd517, 4001d46b, d0e535f4, 4c20047d, 954459f4, b056be2b |
