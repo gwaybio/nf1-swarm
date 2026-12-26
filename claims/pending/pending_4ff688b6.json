@@ -8,7 +8,13 @@
   "source_date": "2025-07-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +25,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +44,7 @@
   "cell_line": "SP-10",
   "tissue": "sciatic nerve",
   "assay": "in vivo xenograft tumor volume growth assay",
-  "notes": "Results ('Phenotypic and functional diversity among MPNST cell lines'; Fig. 2F). Relative tumor volume measured over two weeks; note minor discrepancy in sample size between Methods ('In vivo tumorigenicity', N=4) and Fig. 2F caption (N=3)."
+  "notes": "Results ('Phenotypic and functional diversity among MPNST cell lines'; Fig. 2F). Relative tumor volume measured over two weeks; note minor discrepancy in sample size between Methods ('In vivo tumorigenicity', N=4) and Fig. 2F caption (N=3). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null per DESIGN.md A7 \u2014 model_validation orthotopic vs subcutaneous xenograft growth comparison has no faithful Biolink predicate). Entities: MONDO:0017827 (MPNST). Context: organism_id=NCBITaxon:10090, tissue_id=UBERON:0001322 (sciatic nerve), assay_id=null (no exact OBI xenograft tumor volume growth assay term), cell_line_id=null (SP-10 not in Cellosaurus), ECO:0000179 verified. Sources (2026-12-25): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py); EBI OLS4 (MONDO 2026-12-01, OBI 2026-11-03, UBERON/ECO loaded 2026-12-18); UniProtKB REST API; Cellosaurus API (NF1-18B and SP-10 absent, cell_line_id left null); NCBI Taxonomy; RTX-KG2c PloverDB (0 edges for NCBIGene:4763|MONDO:0017827).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001322"
 }
