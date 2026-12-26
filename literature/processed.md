@@ -2689,3 +2689,4 @@
 | Chan et al. (2024) — Neuro Oncol | 39023130 | 15 | 2026-12-26 | e191b738, 9ab86cc9, eb8ef522, 79df69a8, dc5faa4a, 20a037d3, 31b071a6, 541f0f60, 25c18548, 1365495a, f93046c5, def629ff, 16597dba, 10b38f78, b3148435 |
 | Gupta et al. (2024) — J Neurosurg Case Lessons | 39133944 | 5 | 2026-12-26 | pending_292cd888, pending_c7bf466f, pending_fb4f5672, pending_99f17941, pending_1030ceef |
 | Estrela T, Truong S, Garcia A et al. (2024) — J Neuroophthalmol | 38252486 | 4 | 2026-12-26 | 6d1e638b, 2d4aee9d, 857f214b, dd4f77e1 |
+| Jones RE et al. (2017) Oncotarget — Telomere erosion in NF1 tumorigenesis | 28454108 | 7 | 2026-12-26 | cb8a80ef, c68887f1, ac8ac8e8, a662cdfa, bf3b6199, 933eb48d, 660e833b |
