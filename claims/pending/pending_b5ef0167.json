@@ -8,24 +8,56 @@
   "source_date": "2021-11-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007256",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0336",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "hepatocellular carcinoma",
+    "object_id": "MONDO:0007256"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_0336",
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002107",
   "genotype": null,
   "genotype_id": null,
   "assay_id": null,
@@ -43,5 +75,5 @@
   "tissue": "liver",
   "construct": "NF1 sgRNA knockout",
   "assay": "subcutaneous xenograft tumor growth assay",
-  "notes": "Results (Fig. 5C) and Methods ('Animal experiments'): male 5-week-old BALB/cAnN-nu (nude) mice inoculated subcutaneously with 2x10^6 Huh7 or Huh7 NF1 sgRNA cells; oral trametinib 3 mg/kg/day for 21 days starting day 8. Fig. 5C caption confirms tumor weights/volumes showed no difference between NF1-intact and NF1-knockout groups under trametinib. Note minor Methods arithmetic discrepancy ('36 tumor-bearing nude mice were randomly divided into six groups with five in each group')."
+  "notes": "Results (Fig. 5C) and Methods ('Animal experiments'): male 5-week-old BALB/cAnN-nu (nude) mice inoculated subcutaneously with 2x10^6 Huh7 or Huh7 NF1 sgRNA cells; oral trametinib 3 mg/kg/day for 21 days starting day 8. Fig. 5C caption confirms tumor weights/volumes showed no difference between NF1-intact and NF1-knockout groups under trametinib. Note minor Methods arithmetic discrepancy ('36 tumor-bearing nude mice were randomly divided into six groups with five in each group'). | Grounded by Otto (2026-12-26) via SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB, NCBI Taxonomy, Cellosaurus, UBERON, and ECO (scripts/batch_ground_lookup.py, scripts/identifier_lookups.py). trametinib=CHEBI:75998 (CHEMBL.COMPOUND:CHEMBL2103875); hepatocellular carcinoma=MONDO:0007256; NF1=NCBIGene:4763; Huh7=CVCL_0336; liver=UBERON:0002107; mouse=NCBITaxon:10090. Triple: CHEBI:75998 BENEFICIAL_IN_MODELS_OF MONDO:0007256 (edge_constraints.yaml v2.2, preclinical xenograft evidence_strength=3). RTX-KG2: 0 edges for CHEBI:75998|MONDO:0007256."
 }

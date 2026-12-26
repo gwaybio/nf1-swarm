@@ -8,7 +8,28 @@
   "source_date": "2021-11-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:85994",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007256",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0336",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,13 +40,18 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_0336",
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002107",
   "genotype": null,
   "genotype_id": null,
   "assay_id": null,
@@ -43,5 +69,5 @@
   "tissue": "liver",
   "construct": "NF1 sgRNA knockout",
   "assay": "subcutaneous xenograft tumor growth assay",
-  "notes": "Results (Fig. 5C) and Methods ('Animal experiments'): male 5-week-old BALB/cAnN-nu (nude) mice inoculated subcutaneously with 2x10^6 Huh7 or Huh7 NF1 sgRNA cells; oral lenvatinib 10 mg/kg/day for 21 days starting day 8. Note minor paper arithmetic discrepancy in Methods: '36 tumor-bearing nude mice were randomly divided into six groups with five in each group for treatment'."
+  "notes": "Results (Fig. 5C) and Methods ('Animal experiments'): male 5-week-old BALB/cAnN-nu (nude) mice inoculated subcutaneously with 2x10^6 Huh7 or Huh7 NF1 sgRNA cells; oral lenvatinib 10 mg/kg/day for 21 days starting day 8. Note minor paper arithmetic discrepancy in Methods: '36 tumor-bearing nude mice were randomly divided into six groups with five in each group for treatment'. | Grounded by Otto (2026-12-26) via SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB, NCBI Taxonomy, Cellosaurus, UBERON, and ECO (scripts/batch_ground_lookup.py, scripts/identifier_lookups.py). NF1=NCBIGene:4763; lenvatinib=CHEBI:85994; hepatocellular carcinoma=MONDO:0007256; Huh7=CVCL_0336; liver=UBERON:0002107; mouse=NCBITaxon:10090. Claim-only (semantic_triple=null): genetic knockout conferring in vivo drug resistance has no clean Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2: 0 edges for CHEBI:85994|MONDO:0007256."
 }
