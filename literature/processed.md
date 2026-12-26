@@ -2878,3 +2878,4 @@
 | Aljindan F, Aljehani L, Alsharif B et al. (2021) Case Rep Surg | 34422429 | 2 | 2026-12-26 | 4f7f3fb1, 81eddd9c |
 | Führer S et al. (2017) Biomol NMR Assign | 28831766 | 2 | 2026-12-26 | 1517a9fa, 64ef2724 |
 | Ortiz WJ et al. (2022) Cureus | 36726883 | 3 | 2026-12-26 | pending_a9610708, pending_a360335a, pending_4cd4dbbd |
+| Furlong W, Barr RD, Feeny D et al. (2005) — Health Qual Life Outcomes | 15647118 | 7 | 2026-12-26 | 6076334a, 4f61d248, d940c7da, 7d40cd41, d43c4f72, 62a1f2bd, 8e33ca8a |
