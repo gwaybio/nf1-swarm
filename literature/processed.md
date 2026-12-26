@@ -2777,3 +2777,4 @@
 | Lee MJ et al. (2017) PLoS One | 28558025 | 16 | 2026-12-26 | 496e38a9, 488a2084, 1cd0fba8, 1fa5800c, 3baf6055, e5a6f771, 06f00fab, 0536014e, ee77a9c3, eca1e428, 107edc24, f054c5b3, 3b752846, e8461c28, f1ec84c2, d7bb6660 |
 | Muroyama et al. (2024) — Ossification of neurofibroma in neurofibromatosis type 1 | 39128214 | 2 | 2026-12-26 | a778bc59, a768830d |
 | Chen CT, Peng PC, Tsai T et al. (2020) — Pharmaceutics | 32252313 | 10 | 2026-12-26 | 8b653c98, c86f2b6e, de41314d, eb0f7ca6, 63235a9d, a9fe8e0b, 25e868a9, aeebd84b, ee45b8a7, c5f6ba43 |
+| Ali MM, Gilliam AE, Ruben BS et al. (2021) Am J Med Genet A — juvenile xanthogranuloma in a 10-month-old girl with Noonan syndrome (PTPN11 c.184T>G / SHP2 p.Y62D; commercial NS panel lacked NF1; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 34032360 | 0 | 2026-12-26 | 0 claims |
