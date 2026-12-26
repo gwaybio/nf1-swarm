@@ -2313,3 +2313,4 @@
 | Bhunia et al. (2024) — Neuro-oncology advances | 39620202 | 17 | 2026-12-25 | 41cd343f, 8f56e3a1, ed040405, 24aaa51a, 2ea0dde5, c5a27ca9, e4d31c82, 165fa4bb, db73c3c1, da21d172, c81a44a9, e3272c5c, 871281ff, dce87d52, ff78f589, 08249adf, 5a554a15 |
 | Fangusaro J, Onar-Thomas A, Poussaint TY et al. (2021) Neuro Oncol — PBTC-029B stratum 4 sporadic non-NF1 OPHG phase II selumetinib trial (post-hoc PFS comparison vs stratum 3 NF1-associated OPHG) | 33631016 | 1 | 2026-12-25 | eebb8812 |
 | Ushida & Ikari (2025) | 40546630 | 3 | 2026-12-25 | 1386d8bb, ba5a1d2e, 91910d71 |
+| Wojcik et al. (2019) | 30898839 | 24 | 2026-12-25 | b559db89, 77221a1c, 2d704715, 87f8117f, 8976ac60, 194379ad, 307f8450, 463e0052, 6aca941c, 0a0eca3e, 951ab990, b0f1bb39, 4f0d589c, 3ed9cfd2, 11f1a7e6, e5eb5522, 0cdd44b3, 0be406e2, 471a5b28, 956919cd, 06d70f34, e477f306, 5abb4d18, 9fb5dbdf |
