@@ -3151,3 +3151,4 @@
 | Shern JF et al. (2021) — J Clin Oncol | 34166060 | 4 | 2026-12-26 | 871cb9b1, 6bd297e0, 72e26d9f, 4dccbf58 |
 | Merter et al. (2018) | 29110923 | 4 | 2026-12-26 | 10ad2a4c, bf254b06, 57a84b6c, 512d1302 |
 | Agaram NP, Huang SC, Tap WD et al. (2022) — Genes Chromosomes Cancer | 34755412 | 1 | 2026-12-26 | f76c32f9 |
+| Carr & Warren 1993 (J Clin Pathol) | 8432898 | 2 | 2026-12-26 | f200d836, 03738a05 |
