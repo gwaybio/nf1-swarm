@@ -2545,3 +2545,4 @@
 | Guo L, He K, Xu X et al. (2014) — Oncol Lett | 25295078 | 4 | 2026-12-25 | pending_10b6448c, pending_7a22bdfd, pending_e2d10867, pending_a24fd216 |
 | Komo et al. (2018) Int J Surg Case Rep | 30481737 | 4 | 2026-12-25 | pending_49bc1f97, pending_f095deac, pending_54d39d94, pending_d1d29d1e |
 | Bahl et al. (2025) J Cerebrovasc Endovasc Neurosurg | 40040410 | 2 | 2026-12-25 | 9aa32d75, 745c02e5 |
+| Abbas et al. (2017) — AVM underlying plexiform neurofibroma | 28405554 | 2 | 2026-12-25 | pending_529c3ff7, pending_0b10cbf7 |
