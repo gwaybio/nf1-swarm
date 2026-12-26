@@ -6,7 +6,38 @@
   "source_year": 2022,
   "source_date": "2022-11-21",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001200",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0035085",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033261",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:2668",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:4784",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -16,7 +47,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -37,6 +68,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "31ca360a",
@@ -45,5 +81,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "A diagnosis of secondary hypertension related to partial renal infarction after coil-embolization was made and amlodipine was started; one week after starting therapy, a new ABPM revealed worsening of blood pressure: amlodipine was up-titrated and enalapril was added. Following the therapy adjustment, blood pressure was controlled and the girl was discharged.",
-  "notes": "Single pediatric case report (n=1, 9-year-old girl with NF1 c.4206delA). Case presentation: secondary stage II hypertension developed 2 weeks after coil embolization of a 15 mm right lower segmental renal artery dissecting aneurysm; exact doses of amlodipine and enalapril were not stated."
+  "notes": "Single pediatric case report (n=1, 9-year-old girl with NF1 c.4206delA). Case presentation: secondary stage II hypertension developed 2 weeks after coil embolization of a 15 mm right lower segmental renal artery dissecting aneurysm; exact doses of amlodipine and enalapril were not stated. Grounding (2026-12-26, Otto): Claim-only (semantic_triple: null; single-patient clinical course contrasting failed amlodipine monotherapy with successful amlodipine + enalapril combination therapy — no single Drug TREATS Disease edge fits cleanly). SRI Name Resolver + Node Normalizer (MONDO:0018975, MONDO:0001200, UMLS:C0035085, HP:0033261, CHEBI:2668 amlodipine, CHEBI:4784 enalapril, NCBITaxon:9606); RTX-KG2 edge checks CHEBI:2668|MONDO:0001200 and CHEBI:4784|MONDO:0001200: 0 matches. Variant c.4206delA not normalized (reference transcript not stated); assay_id left null (ABPM has no exact OBI term)."
 }
