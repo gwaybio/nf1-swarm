@@ -10,7 +10,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,15 +32,20 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0035652",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +59,5 @@
   "source_quote": "Subsequent magnetic resonance imaging (MRI) with contrast identified a 7cm well-encapsulated mass located within the peroneal nerve and demonstrated a core region with heterogeneous signal intensity, surrounded by peripheral edema (Figure 2).",
   "tissue": "peroneal nerve",
   "assay": "contrast-enhanced magnetic resonance imaging",
-  "notes": "Case report (n=1, 45-year-old male with NF1). Final pathological diagnosis anchored in Outcome and follow-up (\"high-grade malignant peripheral nerve sheath tumor originating from a neurofibroma\") and Treatment (\"common peroneal nerve\")."
+  "notes": "Case report (n=1, 45-year-old male with NF1). Final pathological diagnosis anchored in Outcome and follow-up (\"high-grade malignant peripheral nerve sheath tumor originating from a neurofibroma\") and Treatment (\"common peroneal nerve\"). Grounding (2026-12-26, SRI Node Normalizer + EBI OLS4 MONDO/UBERON/ECO; edge_constraints.yaml v2.2): claim-only (semantic_triple: null, DESIGN.md A7) because MRI radiological appearance (well-encapsulated mass, heterogeneous core signal intensity, surrounding peritumoral edema) has no fitting Biolink predicate. Peripheral edema on MRI refers to peritumoral edema around the nerve lesion, not systemic peripheral edema (HP:0012098), so not mapped to HPO. tissue_id UBERON:0035652 (fibular nerve = peroneal nerve; common peroneal nerve is UBERON:0001324); assay_id left null (no exact OBI class for contrast-enhanced MRI). RTX-KG2 check: MONDO:0018975|MONDO:0017827 (0 edges)."
 }

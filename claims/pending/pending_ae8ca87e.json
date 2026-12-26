@@ -10,7 +10,23 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,15 +37,20 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001324",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "source_quote": "The pathological diagnosis confirmed a high-grade malignant peripheral nerve sheath tumor originating from a neurofibroma (Figure 4). Microscopic examination revealed the tumor size to be 6.8 x 6.0 x 2.3 cm, with a high mitotic rate of 9/10 high-power fields (HPF) and necrosis.",
   "tissue": "common peroneal nerve",
   "assay": "histopathological examination",
-  "notes": "Case report (n=1, 45-year-old male with NF1). Patient history notes \"A biopsy of the mass was performed elsewhere 14 years ago with a diagnosis of neurofibroma\" and Treatment specifies \"common peroneal nerve\"."
+  "notes": "Case report (n=1, 45-year-old male with NF1). Patient history notes \"A biopsy of the mass was performed elsewhere 14 years ago with a diagnosis of neurofibroma\" and Treatment specifies \"common peroneal nerve\". Grounding (2026-12-26, SRI Node Normalizer + EBI OLS4 MONDO/UBERON/ECO; edge_constraints.yaml v2.2): claim-only (semantic_triple: null, DESIGN.md A7) because malignant transformation from neurofibroma to high-grade MPNST with quantitative histopathological findings (size, mitotic rate, necrosis) has no fitting Biolink predicate. tissue_id UBERON:0001324 (common fibular nerve = common peroneal nerve); assay_id left null (no exact OBI class for histopathological examination). RTX-KG2 check: MONDO:0018975|MONDO:0017827 (0 edges), MONDO:0018975|MONDO:0016755 (0 edges), MONDO:0016755|MONDO:0017827 (0 edges)."
 }
