@@ -9,7 +9,28 @@
   "source_year": 2025,
   "source_date": "2025-12-15",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000508",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +42,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -39,12 +65,18 @@
   "assay_id": null,
   "variant": {
     "text": "c.5425C>T",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31327718C>T",
+    "mane_c_hgvs": "NM_001042492.3:c.5488C>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg1830Cys)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "pending_id": "1246b029",
   "claim_text": "Among NF1 patients in the combined cohort who carry a neurofibromin pleckstrin homology-like (PH) domain variant and present with ptosis, 31 of 42 cases (73.8%) carry the NF1 c.5425C>T (NM_000267.3) missense variant, indicating that the PH domain association with Noonan-like ptosis is largely driven by this variant.",
   "claim_type": "genetic_association",
   "knowledge_level": "observation",
   "source_quote": "For cases with variants in the PH domain and ptosis, 31 out of 42 were impacted by the variant c.5425C > T. This suggests the association between the PH domain and Noonan features is mainly due to this variant.",
-  "notes": "Discussion ('Diversified association patterns between categories of clinical features and domains'). Earlier sentence in same paragraph specifies c.5425C>T p.(Arg1809Cys); Methods specifies reference transcript NM_000267.3."
+  "notes": "Discussion ('Diversified association patterns between categories of clinical features and domains'). Earlier sentence in same paragraph specifies c.5425C>T p.(Arg1809Cys); Methods specifies reference transcript NM_000267.3. Grounding (2026-12-25, otto): CURIEs verified via SRI Name Resolver + SRI Node Normalizer (nodenormalization-sri.renci.org, checked 2026-12-25); NCBITaxon:9606 for human; RTX-KG2 edge check via batch_ground_lookup.py: 0 direct edges for NCBIGene:4763 -> target condition/phenotype. Claim-only (DESIGN.md A7): cohort proportion observation (31/42 PH-domain ptosis cases carry NF1 c.5425C>T). Ptosis grounded to HP:0000508; variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f to NC_000017.11:g.31327718C>T / NM_001042492.3:c.5488C>T / NP_001035957.1:p.(Arg1830Cys)."
 }
