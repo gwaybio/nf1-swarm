@@ -3074,3 +3074,4 @@
 | Jin P et al. (2021) — Front Genet | 34868260 | 3 | 2026-12-26 | ae8d28f0, 2fc49992, c5b4a585 |
 | Wu et al. (2022) | 36339945 | 3 | 2026-12-26 | daeb8969, 731f53b2, 6ac29876 |
 | Prathibha et al. (2018) — Indian J Ophthalmol | 29283150 | 4 | 2026-12-26 | c780faf0, 2357ccd8, 77967ae7, e28b0229 |
+| Lewis SM, Chen S, Strathern JN, Rattray AJ (2005) | 16340004 | 6 | 2026-12-26 | pending_c806bab4, pending_391fb475, pending_1bca29ad, pending_53ed2255, pending_6c42f120, pending_35280fd7 |
