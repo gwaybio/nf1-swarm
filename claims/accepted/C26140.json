@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "e2fcb938",
+  "claim_id": "C26140",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "Transcriptomic microarray screening of patient-derived KRAS-mutant/NF1-mutant human lung adenocarcinoma cell lines (PDKN1 and PDKN2) identifies PSAT1 among the most strongly upregulated genes relative to patient-derived KRAS-mutant/NF1-WT (PDK) cells.",
+  "claim_text": "CRISPR-Cas9 knockdown of PSAT1 (sgPsat1) significantly impairs cumulative population doublings over 6 days in patient-derived KRAS;NF1-mutant human lung adenocarcinoma cell lines (PDKN1 and PDKN2), whereas it does not affect NF1-WT patient-derived PDK cells.",
   "claim_type": "pathway_interaction",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
@@ -12,8 +12,8 @@
   "source_year": 2019,
   "source_date": "2019-06-01",
   "source_tier": "primary",
-  "source_quote": "Transcriptomic screening of patient‐derived NF1‐mutant PDKN1 and PDKN2 cells passaged for 14 population doublings identified the glutamine‐metabolizing enzyme PSAT1 among the genes with the most profound changes in expression relative to patient‐derived NF1‐WT PDK cells (Fig 3E).",
-  "status": "pending",
+  "source_quote": "Targeted downregulation of Psat1 using sgPsat1 (Fig 3H) conferred a significant growth disadvantage (i.e., up to eightfold decrease in cumulative population doublings measured over 6 days) in murine KP\u0394NF1 cells (Fig 3I) as well as patient\u2010derived NF1\u2010mutant PDKN1 and PDKN2 cells (Fig 3J and K). However, downregulation of Psat1 did not affect patient\u2010derived NF1\u2010WT PDK cells (Fig 3L).",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
@@ -26,8 +26,8 @@
   "tissue_id": "UBERON:0002048",
   "genotype": "KRAS-mutant; NF1-mutant; TP53-WT vs KRAS-mutant; NF1-WT; TP53-WT",
   "genotype_id": null,
-  "construct": null,
-  "assay": "Affymetrix Human Genome U133A GeneChip transcriptomic microarray",
+  "construct": "sgPsat1 vs sgTom",
+  "assay": "cumulative population doublings over 6 days",
   "assay_id": null,
   "variant": null,
   "semantic_triple": null,
@@ -60,7 +60,7 @@
     },
     {
       "label": "Pathway",
-      "identifier": "GO:0006541",
+      "identifier": "GO:0006536",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -72,7 +72,7 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Fig 3E; qPCR validation showed no significant difference in expression of the six key altered genes between passaged PDKN1/PDKN2 cells and their original patient tumors (Fig 3F-G, n=4 biological replicates). Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): differential expression finding (PSAT1 upregulation in NF1-mutant vs NF1-WT LUAD cells). RTX-KG2 check (NCBIGene:29968|MONDO:0005061, NCBIGene:4763|NCBIGene:29968): 0 edges. Patient-derived PDKN1/PDKN2/PDK lack Cellosaurus IDs (cell_line_id=null).",
+  "notes": "Fig 3J-L: n=4 biological replicates; split from murine KP\u0394NF1 context per DESIGN.md A5. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): genotype-selective CRISPR PSAT1 knockdown growth impairment in vitro. RTX-KG2 check (NCBIGene:29968|MONDO:0005061): 0 edges. Patient-derived PDKN1/PDKN2/PDK lack Cellosaurus IDs (cell_line_id=null).",
   "curation_history": [
     {
       "event": "extracted",
@@ -83,6 +83,11 @@
       "event": "grounded",
       "date": "2026-12-25",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-25",
+      "agent": "rey"
     }
   ]
 }

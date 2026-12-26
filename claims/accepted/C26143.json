@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "cad8bec8",
+  "claim_id": "C26143",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "Human KRAS-mutant lung cancer cell lines harboring NF1 mutations (H2030 and H2347) show marked sensitivity to glutaminase inhibition (CB-839, 18 nM) and PSAT1/aminotransferase inhibition (AOA, 6 uM) compared to KRAS-mutant/NF1-WT cell lines (H23, H2009, and H1792) in vitro.",
+  "claim_text": "Treatment with the glutaminase inhibitor CB-839 or the aminotransferase/PSAT1 inhibitor AOA drastically compromises cell viability in patient-derived KRAS;NF1-mutant human lung adenocarcinoma cell lines (PDKN1 and PDKN2) but not in patient-derived NF1-WT PDK cells in vitro.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
@@ -12,22 +12,22 @@
   "source_year": 2019,
   "source_date": "2019-06-01",
   "source_tier": "primary",
-  "source_quote": "In addition, human KRAS‐mutant lung cancer cell lines harboring NF1 mutations (i.e., H2030 and H2347) showed marked sensitivity to glutaminase and PSAT1 inhibition, while those with WT NF1 (i.e., H23, H2009, and H1792) displayed less sensitivity (Fig 4E).",
-  "status": "pending",
+  "source_quote": "Cell viability was drastically compromised in PDKN1 and PDKN2 cells treated with CB\u2010839 or AOA but not in the similarly treated PDK cells (Appendix Fig S5A and B).",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
   "organism_id": "NCBITaxon:9606",
-  "cell_line": "H2030, H2347, H23, H2009, and H1792",
+  "cell_line": "PDKN1, PDKN2, and PDK",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lung",
   "tissue_id": "UBERON:0002048",
-  "genotype": "KRAS-mutant; NF1-mutant vs NF1-WT",
+  "genotype": "KRAS-mutant; NF1-mutant; TP53-WT vs KRAS-mutant; NF1-WT; TP53-WT",
   "genotype_id": null,
   "construct": null,
-  "assay": "trypan blue exclusion viability assay (72 h)",
+  "assay": "in vitro cell viability assay",
   "assay_id": null,
   "variant": null,
   "semantic_triple": null,
@@ -55,6 +55,11 @@
     },
     {
       "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
       "identifier": "NCBIGene:2744",
       "edge_type": "HAS_OBJECT"
     },
@@ -72,7 +77,7 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Fig 4E: n=4 biological replicates; 18 nM CB-839 or 6 uM AOA for 72 h, normalized to vehicle-treated controls. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): dual-drug comparative sensitivity across 5 human lung cancer cell lines (CB-839 CHEBI:231605 and AOA CHEBI:40823). RTX-KG2 checks (CHEBI:231605|MONDO:0005061, CHEBI:40823|MONDO:0005061): 0 edges. Multiple cell lines in cell_line field -> cell_line_id=null.",
+  "notes": "Appendix Fig S5A-B. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): dual-drug comparative in vitro viability claim (CB-839 CHEBI:231605 or AOA CHEBI:40823). RTX-KG2 checks (CHEBI:231605|MONDO:0005061, CHEBI:40823|MONDO:0005061): 0 edges. Patient-derived PDKN1/PDKN2/PDK lack Cellosaurus IDs (cell_line_id=null).",
   "curation_history": [
     {
       "event": "extracted",
@@ -83,6 +88,11 @@
       "event": "grounded",
       "date": "2026-12-25",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-25",
+      "agent": "rey"
     }
   ]
 }

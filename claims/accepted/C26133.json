@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "32e9ccfc",
+  "claim_id": "C26133",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "CRISPR-Cas9 silencing of Nf1 (sgNf1.3) in p53-wild-type autochthonous KrasG12D/+; p53+/+ (K-only) mice significantly increases lung adenocarcinoma tumor burden, grade 2 and 3 tumor representation, and nuclear Ki-67 proliferation index compared to sgTom controls.",
+  "claim_text": "Overexpression of wild-type NF1 decreases subcutaneous xenograft tumor volumes of doxorubicin-treated, patient-derived KRAS-mutant/NF1-mutant/TP53-WT human lung adenocarcinoma cell lines (PDKN1 and PDKN2) in mice.",
   "claim_type": "genetic_association",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
@@ -12,27 +12,27 @@
   "source_year": 2019,
   "source_date": "2019-06-01",
   "source_tier": "primary",
-  "source_quote": "Third, we examined the effects of Nf1 silencing in Kras G12D/+; p53 +/+ (K‐only) autochthonous tumors. sgNf1.3 mice displayed a significantly greater tumor burden (Fig 2M), an overrepresentation of grade 2 and 3 tumors (Fig 2N), and nuclear Ki‐67 enrichment in their K‐only autochthonous tumors (Fig 2O) relative to sgTom mice.",
-  "status": "pending",
+  "source_quote": "Moreover, overexpression of NF1 decreased subcutaneous tumor volumes for doxorubicin\u2010treated PDKN1 and PDKN2 cell lines (Fig 2H and I).",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
   "organism_id": "NCBITaxon:10090",
-  "cell_line": null,
+  "cell_line": "PDKN1 and PDKN2",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lung",
   "tissue_id": "UBERON:0002048",
-  "genotype": "KrasG12D/+; p53+/+ (K-only)",
+  "genotype": "KRAS-mutant; NF1-mutant; TP53-WT",
   "genotype_id": null,
-  "construct": "pSECC-sgNf1.3 vs pSECC-sgTom",
-  "assay": "H&E tumor burden and histopathological grading, Ki-67 immunohistochemistry",
+  "construct": "PGK-NF1 vs PGK-control",
+  "assay": "subcutaneous xenograft tumor volume measurement",
   "assay_id": null,
   "variant": null,
   "semantic_triple": {
-    "subject": "Nf1",
-    "subject_id": "NCBIGene:18015",
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
     "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
     "object": "lung adenocarcinoma",
     "object_id": "MONDO:0005061"
@@ -41,7 +41,7 @@
   "related_nodes": [
     {
       "label": "Gene",
-      "identifier": "NCBIGene:18015",
+      "identifier": "NCBIGene:4763",
       "edge_type": "HAS_SUBJECT"
     },
     {
@@ -56,19 +56,24 @@
     },
     {
       "label": "Gene",
-      "identifier": "NCBIGene:16653",
+      "identifier": "NCBIGene:3845",
       "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Gene",
-      "identifier": "NCBIGene:22059",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
       "edge_type": "HAS_OBJECT"
     }
   ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Fig 2M-O: pSECC-sgTom (n=18 mice) vs pSECC-sgNf1.3 (n=21 mice); demonstrates p53-independent acceleration of Kras-driven LUAD by Nf1 loss. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Triple: NCBIGene:18015 (mouse Nf1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0005061 (lung adenocarcinoma). RTX-KG2 check (NCBIGene:4763|MONDO:0005061): 0 edges.",
+  "notes": "Fig 2H-I: n=18 each; patient-derived human KRAS-mutant/NF1-mutant/TP53-WT LUAD cells transplanted subcutaneously into mice. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Triple: NCBIGene:4763 (human NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0005061 (lung adenocarcinoma). RTX-KG2 check (NCBIGene:4763|MONDO:0005061): 0 edges. Patient-derived PDKN1/PDKN2 lack Cellosaurus IDs (cell_line_id=null).",
   "curation_history": [
     {
       "event": "extracted",
@@ -79,6 +84,11 @@
       "event": "grounded",
       "date": "2026-12-25",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-25",
+      "agent": "rey"
     }
   ]
 }

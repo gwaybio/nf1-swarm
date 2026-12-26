@@ -1,9 +1,9 @@
 {
-  "claim_id": null,
-  "pending_id": "76bffda0",
+  "claim_id": "C26141",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "Preincubation of murine Nf1-silenced lung adenocarcinoma cells (KPΔNF1) with glutamate, pyruvate, or cell-permeable alpha-ketoglutarate rescues their sensitivity to both CB-839 and AOA in vitro.",
-  "claim_type": "pathway_interaction",
+  "claim_text": "Pharmacological inhibition of glutaminase with CB-839 (IC50 18 nM) or Psat1/aminotransferase with aminooxyacetic acid (AOA, IC50 6 uM) dose-dependently reduces cell viability and drastically compromises proliferation in murine Nf1-silenced Kras;p53-mutant lung adenocarcinoma cells (KP\u0394NF1) in vitro.",
+  "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "source_pmid": "PMID:31036704",
@@ -12,13 +12,13 @@
   "source_year": 2019,
   "source_date": "2019-06-01",
   "source_tier": "primary",
-  "source_quote": "Preincubation of KPΔNF1 cultures with glutamate, or the intermediates pyruvate or cell‐permeable α‐ketoglutarate, rescued the sensitivity to both CB‐839 (Appendix Fig S5C–E) and AOA (Appendix Fig S5F–H).",
-  "status": "pending",
+  "source_quote": "Cellular viability was dose\u2010dependently reduced in KP\u0394NF1 cells incubated with CB\u2010839 or AOA (Fig 4B and C). Moreover, cellular proliferation was drastically compromised in KP\u0394NF1 cells incubated with CB\u2010839 or AOA (Fig 4D).",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
   "organism_id": "NCBITaxon:10090",
-  "cell_line": "KPΔNF1",
+  "cell_line": "KP\u0394NF1",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
@@ -27,27 +27,12 @@
   "genotype": "KrasLSL-G12D/+; Trp53fl/fl; Nf1-silenced",
   "genotype_id": null,
   "construct": "sgNf1.3",
-  "assay": "in vitro metabolite rescue cell viability assay",
+  "assay": "CellTiter-Glo viability assay (72 h) and cumulative population doublings (6 days)",
   "assay_id": null,
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
   "related_nodes": [
-    {
-      "label": "Drug",
-      "identifier": "CHEBI:16015",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Drug",
-      "identifier": "CHEBI:15361",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Drug",
-      "identifier": "CHEBI:173796",
-      "edge_type": "HAS_OBJECT"
-    },
     {
       "label": "Drug",
       "identifier": "CHEBI:231605",
@@ -56,6 +41,16 @@
     {
       "label": "Drug",
       "identifier": "CHEBI:40823",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:14660",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:107272",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -74,11 +69,6 @@
       "edge_type": "HAS_OBJECT"
     },
     {
-      "label": "Pathway",
-      "identifier": "GO:0006536",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
       "label": "Disease",
       "identifier": "MONDO:0005061",
       "edge_type": "HAS_OBJECT"
@@ -87,7 +77,7 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Appendix Fig S5C-H; Methods specify 6 mM glutamate, 2 mM pyruvate, and 2 mM dimethyl-2-oxoglutarate (DMG). Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): multi-metabolite rescue (glutamate CHEBI:16015, pyruvate CHEBI:15361, dimethyl 2-oxoglutarate CHEBI:173796) of CB-839 and AOA cytotoxicity. Lab-derived KPdeltaNF1 lacks Cellosaurus ID (cell_line_id=null).",
+  "notes": "Fig 4B-D: n=4 biological replicates; Fig 4B-C legend specifies CB-839 IC50: 18 nM and AOA IC50: 6 uM at 72 h via CellTiter-Glo; Fig 4D measures cumulative population doublings after 6 days with 18 nM CB-839 or 6 uM AOA. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): dual-drug in vitro viability/proliferation claim (CB-839 CHEBI:231605 or AOA CHEBI:40823). RTX-KG2 checks (CHEBI:231605|MONDO:0005061, CHEBI:40823|MONDO:0005061): 0 edges. Lab-derived KPdeltaNF1 lacks Cellosaurus ID (cell_line_id=null).",
   "curation_history": [
     {
       "event": "extracted",
@@ -98,6 +88,11 @@
       "event": "grounded",
       "date": "2026-12-25",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-25",
+      "agent": "rey"
     }
   ]
 }

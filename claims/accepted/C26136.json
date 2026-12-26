@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "edaa77c6",
+  "claim_id": "C26136",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "Pharmacological inhibition of glutaminase with CB-839 (IC50 18 nM) or Psat1/aminotransferase with aminooxyacetic acid (AOA, IC50 6 uM) dose-dependently reduces cell viability and drastically compromises proliferation in murine Nf1-silenced Kras;p53-mutant lung adenocarcinoma cells (KPΔNF1) in vitro.",
+  "claim_text": "Pharmacological inhibition of the glutamine transporter SLC1A5 with GPNA or reduction of extracellular glutamine supplementation (0.5 mM vs 2.0 mM) significantly decreases viability and proliferation of murine Nf1-silenced Kras;p53-mutant lung adenocarcinoma cells (KP\u0394NF1) in vitro.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
@@ -12,13 +12,13 @@
   "source_year": 2019,
   "source_date": "2019-06-01",
   "source_tier": "primary",
-  "source_quote": "Cellular viability was dose‐dependently reduced in KPΔNF1 cells incubated with CB‐839 or AOA (Fig 4B and C). Moreover, cellular proliferation was drastically compromised in KPΔNF1 cells incubated with CB‐839 or AOA (Fig 4D).",
-  "status": "pending",
+  "source_quote": "Restriction of glutamine uptake by treatment with \u03b3\u2010l\u2010glutamyl\u2010p\u2010nitroanilide (GPNA, a small\u2010molecule inhibitor of the glutamine transporter SLC1A5 that is expressed in 74% of LUADs; Hassanein et al, 2013; Fig 3C) or decreased glutamine supplementation (Fig 3D) significantly decreased KP\u0394NF1 cell viability and proliferation, respectively.",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
   "organism_id": "NCBITaxon:10090",
-  "cell_line": "KPΔNF1",
+  "cell_line": "KP\u0394NF1",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
@@ -27,7 +27,7 @@
   "genotype": "KrasLSL-G12D/+; Trp53fl/fl; Nf1-silenced",
   "genotype_id": null,
   "construct": "sgNf1.3",
-  "assay": "CellTiter-Glo viability assay (72 h) and cumulative population doublings (6 days)",
+  "assay": "CellTiter-Glo viability assay (72 h) and cumulative population doublings",
   "assay_id": null,
   "variant": null,
   "semantic_triple": null,
@@ -35,22 +35,17 @@
   "related_nodes": [
     {
       "label": "Drug",
-      "identifier": "CHEBI:231605",
+      "identifier": "PUBCHEM.COMPOUND:558754",
       "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Drug",
-      "identifier": "CHEBI:40823",
+      "identifier": "CHEBI:18050",
       "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Gene",
-      "identifier": "NCBIGene:14660",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:107272",
+      "identifier": "NCBIGene:20514",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -77,7 +72,7 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Fig 4B-D: n=4 biological replicates; Fig 4B-C legend specifies CB-839 IC50: 18 nM and AOA IC50: 6 uM at 72 h via CellTiter-Glo; Fig 4D measures cumulative population doublings after 6 days with 18 nM CB-839 or 6 uM AOA. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): dual-drug in vitro viability/proliferation claim (CB-839 CHEBI:231605 or AOA CHEBI:40823). RTX-KG2 checks (CHEBI:231605|MONDO:0005061, CHEBI:40823|MONDO:0005061): 0 edges. Lab-derived KPdeltaNF1 lacks Cellosaurus ID (cell_line_id=null).",
+  "notes": "Fig 3C-D: n=4 biological replicates; 72 h GPNA treatment assayed by CellTiter-Glo; cumulative population doublings cultured with 2.0 or 0.5 mM glutamine. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): dual intervention (GPNA PUBCHEM.COMPOUND:558754 or reduced L-glutamine CHEBI:18050) affecting in vitro viability/proliferation. Lab-derived KPdeltaNF1 lacks Cellosaurus ID (cell_line_id=null).",
   "curation_history": [
     {
       "event": "extracted",
@@ -88,6 +83,11 @@
       "event": "grounded",
       "date": "2026-12-25",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-25",
+      "agent": "rey"
     }
   ]
 }

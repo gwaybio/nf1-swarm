@@ -1,9 +1,9 @@
 {
-  "claim_id": null,
-  "pending_id": "e499bf01",
+  "claim_id": "C26144",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "Pharmacological inhibition of the glutamine transporter SLC1A5 with GPNA or reduction of extracellular glutamine supplementation (0.5 mM vs 2.0 mM) significantly decreases viability and proliferation of murine Nf1-silenced Kras;p53-mutant lung adenocarcinoma cells (KPΔNF1) in vitro.",
-  "claim_type": "drug_response",
+  "claim_text": "Preincubation of murine Nf1-silenced lung adenocarcinoma cells (KP\u0394NF1) with glutamate, pyruvate, or cell-permeable alpha-ketoglutarate rescues their sensitivity to both CB-839 and AOA in vitro.",
+  "claim_type": "pathway_interaction",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
   "source_pmid": "PMID:31036704",
@@ -12,13 +12,13 @@
   "source_year": 2019,
   "source_date": "2019-06-01",
   "source_tier": "primary",
-  "source_quote": "Restriction of glutamine uptake by treatment with γ‐l‐glutamyl‐p‐nitroanilide (GPNA, a small‐molecule inhibitor of the glutamine transporter SLC1A5 that is expressed in 74% of LUADs; Hassanein et al, 2013; Fig 3C) or decreased glutamine supplementation (Fig 3D) significantly decreased KPΔNF1 cell viability and proliferation, respectively.",
-  "status": "pending",
+  "source_quote": "Preincubation of KP\u0394NF1 cultures with glutamate, or the intermediates pyruvate or cell\u2010permeable \u03b1\u2010ketoglutarate, rescued the sensitivity to both CB\u2010839 (Appendix Fig S5C\u2013E) and AOA (Appendix Fig S5F\u2013H).",
+  "status": "accepted",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
   "organism_id": "NCBITaxon:10090",
-  "cell_line": "KPΔNF1",
+  "cell_line": "KP\u0394NF1",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
@@ -27,7 +27,7 @@
   "genotype": "KrasLSL-G12D/+; Trp53fl/fl; Nf1-silenced",
   "genotype_id": null,
   "construct": "sgNf1.3",
-  "assay": "CellTiter-Glo viability assay (72 h) and cumulative population doublings",
+  "assay": "in vitro metabolite rescue cell viability assay",
   "assay_id": null,
   "variant": null,
   "semantic_triple": null,
@@ -35,17 +35,27 @@
   "related_nodes": [
     {
       "label": "Drug",
-      "identifier": "PUBCHEM.COMPOUND:558754",
+      "identifier": "CHEBI:16015",
       "edge_type": "HAS_OBJECT"
     },
     {
       "label": "Drug",
-      "identifier": "CHEBI:18050",
+      "identifier": "CHEBI:15361",
       "edge_type": "HAS_OBJECT"
     },
     {
-      "label": "Gene",
-      "identifier": "NCBIGene:20514",
+      "label": "Drug",
+      "identifier": "CHEBI:173796",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231605",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:40823",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -64,6 +74,11 @@
       "edge_type": "HAS_OBJECT"
     },
     {
+      "label": "Pathway",
+      "identifier": "GO:0006536",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
       "label": "Disease",
       "identifier": "MONDO:0005061",
       "edge_type": "HAS_OBJECT"
@@ -72,7 +87,7 @@
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Fig 3C-D: n=4 biological replicates; 72 h GPNA treatment assayed by CellTiter-Glo; cumulative population doublings cultured with 2.0 or 0.5 mM glutamine. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): dual intervention (GPNA PUBCHEM.COMPOUND:558754 or reduced L-glutamine CHEBI:18050) affecting in vitro viability/proliferation. Lab-derived KPdeltaNF1 lacks Cellosaurus ID (cell_line_id=null).",
+  "notes": "Appendix Fig S5C-H; Methods specify 6 mM glutamate, 2 mM pyruvate, and 2 mM dimethyl-2-oxoglutarate (DMG). Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): multi-metabolite rescue (glutamate CHEBI:16015, pyruvate CHEBI:15361, dimethyl 2-oxoglutarate CHEBI:173796) of CB-839 and AOA cytotoxicity. Lab-derived KPdeltaNF1 lacks Cellosaurus ID (cell_line_id=null).",
   "curation_history": [
     {
       "event": "extracted",
@@ -83,6 +98,11 @@
       "event": "grounded",
       "date": "2026-12-25",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-25",
+      "agent": "rey"
     }
   ]
 }
