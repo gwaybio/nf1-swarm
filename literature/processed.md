@@ -3078,3 +3078,4 @@
 | Xu et al. (2025) | 39840811 | 13 | 2026-12-26 | cf288fbf, b5a258d2, 68077b1d, 13c4107f, 463e225d, a4309cbe, 15aa53dd, 137b4c23, a5fdbac6, 46070b54, d4b61e2e, beac5266, ad440b1e |
 | Benazzouz MH, Hajjad T, Essatara Y et al. (2014) — Pan Afr Med J | 25328590 | 3 | 2026-12-26 | pending_36a7b34c, pending_818c3296, pending_bab4aa27 |
 | Odeyemi OO, Ozawa MG, Charville GW (2022) | 35122289 | 8 | 2026-12-26 | 5fead2cd, 8431e81e, 72d720cd, 696081e6, 466c097b, 8edbcb82, f73289c4, 210a4bc9 |
+| Moscoso et al. (2019) | 32089936 | 8 | 2026-12-26 | 8dc660fc, 0e21a544, 0720d371, 7381f423, 84cc8ba6, e4070987, 15ee6643, 3b68bba1 |
