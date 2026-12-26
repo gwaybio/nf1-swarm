@@ -11,23 +11,60 @@
   "source_date": "2021-03-09",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mosaic neurofibromatosis type 1",
+    "object_id": "MONDO:0859763"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -46,5 +83,5 @@
     "text": "c.495_498del:p.Thr165fs",
     "reference_sequence": "not stated"
   },
-  "notes": "Somatic mosaic heterozygous variant in a 62-year-old male proband (family 4, II-4, Table 1) with cutaneous neurofibromas on the left back, chest, and abdomen starting at age 58 and no other NF1 manifestations; histopathology showed wavy spindle cell changes, scattered S100 nuclear positivity, and strong diffuse CD34 cytoplasmic positivity. Undetected in peripheral blood by multigene panel testing; ultradeep sequencing showed 10.81% VAF in cutaneous neurofibromas and <0.01% in peripheral blood, oral mucosa, and hair follicles (Results, Supplementary Table 2); absent in peripheral blood of unaffected daughter and 100 healthy volunteers. Note: Discussion also refers to this 4-bp deletion as 'c.499_502delTGTT' (3'-shifted numbering)."
+  "notes": "Somatic mosaic heterozygous variant in a 62-year-old male proband (family 4, II-4, Table 1) with cutaneous neurofibromas on the left back, chest, and abdomen starting at age 58 and no other NF1 manifestations; histopathology showed wavy spindle cell changes, scattered S100 nuclear positivity, and strong diffuse CD34 cytoplasmic positivity. Undetected in peripheral blood by multigene panel testing; ultradeep sequencing showed 10.81% VAF in cutaneous neurofibromas and <0.01% in peripheral blood, oral mucosa, and hair follicles (Results, Supplementary Table 2); absent in peripheral blood of unaffected daughter and 100 healthy volunteers. Note: Discussion also refers to this 4-bp deletion as 'c.499_502delTGTT' (3'-shifted numbering). | Grounded by Otto (2026-12-25): semantic_triple NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0859763 (biolink:gene_associated_with_condition). Entities: NCBIGene:4763 (NF1), MONDO:0859763 (mosaic neurofibromatosis type 1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma), HP:0001067 (Neurofibroma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null (cutaneous neurofibroma is a tumor, represented in MONDO/HPO rather than UBERON), assay_id=null (combined multigene panel + Sanger + ultradeep sequencing), ECO:0000180 verified (clinical study evidence). Variant normalization: skipped by variant_normalizer.py because paper does not state a RefSeq transcript accession/version. RTX-KG2c check: 0 matches for NCBIGene:4763|MONDO:0859763 and NCBIGene:4763|HP:0001067. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, Biolink 4.4.4), identifier_lookups.py, RTX-KG2c checked 2026-12-25."
 }
