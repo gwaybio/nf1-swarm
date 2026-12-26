@@ -14,10 +14,32 @@
   "source_tier": "primary",
   "source_quote": "In the NF1-associated low-grade diffuse glioma, seven distinct NF1 mutations were present from bulk tumor and peritumoral edema. All seven mutations were present at a VAF <3% and three mutations were present at a VAF <0.3%.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "low grade glioma",
+    "object_id": "MONDO:0021637"
+  },
   "bel_notation": null,
-  "notes": "Single adult patient with NF1-associated low-grade neuroglioma (4 tissue samples; Materials and Methods, 'NGS comparisons to histology'; Results, 'Mutation burden in the tumor and peritumoral edema from adult diffuse gliomas'). Custom 114 kb 115-gene hotspot panel targeting NF1 hotspot exons; germline variants present in matched WBC DNA (VAF >20%) were excluded.",
+  "notes": "Single adult patient with NF1-associated low-grade neuroglioma (4 tissue samples; Materials and Methods, 'NGS comparisons to histology'; Results, 'Mutation burden in the tumor and peritumoral edema from adult diffuse gliomas'). Custom 114 kb 115-gene hotspot panel targeting NF1 hotspot exons; germline variants present in matched WBC DNA (VAF >20%) were excluded. Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer + nf1_core_cache: NF1=NCBIGene:4763 (NCBITaxon:9606), low grade glioma=MONDO:0021637, neurofibromatosis type 1=MONDO:0018975, organism_id=NCBITaxon:9606; tissue_id and assay_id left null (bulk tumor/edema; proprietary True2 duplex sequencing). RTX-KG2 edge checks (NCBIGene:4763|MONDO:0021637, NCBIGene:4763|MONDO:0018975): 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +48,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

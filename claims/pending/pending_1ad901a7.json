@@ -14,10 +14,27 @@
   "source_tier": "primary",
   "source_quote": "For example, in one patient with glioblastoma (G5), ten unique NF1 mutations with VAFs from 0.27% to 19.8% were detected, while no other genes harbored more than one mutation.",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177"
+  },
   "bel_notation": null,
-  "notes": "Study cohort: 22 adult patients with primary diffuse gliomas (8 WHO grade 4 IDH-wildtype glioblastoma; Materials and Methods, 'Participants and sample collection'; Results, 'Mutation burden in the tumor and peritumoral edema from adult diffuse gliomas'). Custom 114 kb 115-gene hotspot panel (NF1 targeted hotspot exons; Discussion). None of the gene-specific mutations from the same sample cooccurred on a sequencing read, supporting the presence of subclones (Results, 'The hidden mutational landscape of adult diffuse gliomas').",
+  "notes": "Study cohort: 22 adult patients with primary diffuse gliomas (8 WHO grade 4 IDH-wildtype glioblastoma; Materials and Methods, 'Participants and sample collection'; Results, 'Mutation burden in the tumor and peritumoral edema from adult diffuse gliomas'). Custom 114 kb 115-gene hotspot panel (NF1 targeted hotspot exons; Discussion). None of the gene-specific mutations from the same sample cooccurred on a sequencing read, supporting the presence of subclones (Results, 'The hidden mutational landscape of adult diffuse gliomas'). Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer + nf1_core_cache: NF1=NCBIGene:4763 (NCBITaxon:9606), glioblastoma=MONDO:0018177 (IDH-wildtype glioblastoma subtype MONDO:0850335), organism_id=NCBITaxon:9606; tissue_id and assay_id left null (tumor/edema tissue; proprietary True2 duplex sequencing). RTX-KG2 edge check (NCBIGene:4763|MONDO:0018177): 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
