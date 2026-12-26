@@ -2818,3 +2818,4 @@
 | Safari Z, Tirta M, Rahbek O et al. (2026) — J Orthop Case Rep | 41669024 | 6 | 2026-12-26 | 08bb48e3, 88461c6d, f0d1052d, 58f4dc4b, e9b71f2f, eb361d5a |
 | Cai S, Cui L, Qiu G et al. (2020) | 32652978 | 9 | 2026-12-26 | e6b5311f, 9f4293a7, d188eb93, 8d6fc39e, 5d0a9960, 83f3686f, e8dc1f0b, 21a2c949, e43ca291 |
 | Carter Leno V, Begum-Ali J, Goodwin A et al. (2022) | 36482366 | 2 | 2026-12-26 | 10f0617f, cbc99ba0 |
+| Rabara D, Tran TH, Dharmaiah S et al. (2019) — Proc Natl Acad Sci U S A | 31611389 | 4 | 2026-12-26 | 8fc0b8fd, 764c4f26, be1ab795, b51203bc |
