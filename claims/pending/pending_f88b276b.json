@@ -8,7 +8,18 @@
   "source_date": "2025-06-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025019",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,7 +45,9 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "artery",
+  "tissue_id": "UBERON:0001637",
   "source_quote": "Among the 64 NF1 patients who experienced arterial or aneurysm rupture between 1996 and 2023, 42 (65.6%) underwent endovascular procedures, most of whom had favorable prognoses.",
-  "notes": "Discussion (paragraph 7): Of the 42 patients treated endovascularly, '31 underwent the coil or harden agents (eg, polidocanol [Lauromacrogol] or gel) embolization, while the remaining patients underwent stent implantation with or without embolization, like Case1.'"
+  "notes": "Discussion (paragraph 7): Of the 42 patients treated endovascularly, '31 underwent the coil or harden agents (eg, polidocanol [Lauromacrogol] or gel) embolization, while the remaining patients underwent stent implantation with or without embolization, like Case1.' | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — summary of endovascular procedure utilization and qualitative prognosis in NF1-related arterial/aneurysm rupture; no Biolink predicate for procedural frequency/prognosis). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0025019 (Arterial rupture; generic unspecified aneurysm rupture not separately mapped as HP:0002617 normalizes to broad MONDO:0005385). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001637 (artery), evidence_type=ECO:0000180 verified. RTX-KG2c check (PloverDB, 2026-12-25): 0 edges for MONDO:0018975|HP:0025019. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, scripts/identifier_lookups.py."
 }

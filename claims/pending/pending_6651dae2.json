@@ -8,17 +8,49 @@
   "source_date": "2025-06-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025019",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005116",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031625",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Arterial rupture",
+    "object_id": "HP:0025019"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +61,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brachial artery",
+  "tissue_id": "UBERON:0001398",
   "assay": "arteriography and computed tomography arteriography",
+  "assay_id": null,
   "source_quote": "Arteriography under general anesthesia revealed a rupture of a tortuous right brachial artery with a pseudoaneurysm (Fig 6, B), which was consistent with the CTA.",
-  "notes": "Case 2 patient context (Case report, Case 2, paragraph 1): 'A 39-year-old woman was diagnosed with a brachial artery rupture at a local hospital... The patient was diagnosed with NF1 at 4 years old... denied having a history of unexplainable fever, surgery, or trauma.' Discussion (paragraph 4) notes both patients had a history of carrying loads or lifting heavy objects with the limb near the rupture site before symptom onset."
+  "notes": "Case 2 patient context (Case report, Case 2, paragraph 1): 'A 39-year-old woman was diagnosed with a brachial artery rupture at a local hospital... The patient was diagnosed with NF1 at 4 years old... denied having a history of unexplainable fever, surgery, or trauma.' Discussion (paragraph 4) notes both patients had a history of carrying loads or lifting heavy objects with the limb near the rupture site before symptom onset. | Grounded by Otto (2026-12-25): semantic_triple MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE (biolink:has_phenotype) HP:0025019 (Arterial rupture); accompanying phenotypes HP:0005116 (Arterial tortuosity) and HP:0031625 (Pseudoaneurysm) linked as HAS_OBJECT. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001398 (brachial artery), assay_id=null (no OBI term for arteriography/CTA), evidence_type=ECO:0000180 verified. RTX-KG2c check (PloverDB, 2026-12-25): 0 edges for MONDO:0018975|HP:0025019, MONDO:0018975|HP:0005116, and MONDO:0018975|HP:0031625. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, scripts/identifier_lookups.py."
 }

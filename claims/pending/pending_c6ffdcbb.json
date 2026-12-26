@@ -8,7 +8,23 @@
   "source_date": "2025-06-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025019",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0005116",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,7 +50,9 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brachial artery",
+  "tissue_id": "UBERON:0001398",
   "source_quote": "Attempts at an end-to-end artery anastomosis failed because of the fragility and thinness of the arterial wall. Ultimately, we endovascularly embolized the proximal brachial artery with three interlocks (Boston Scientific Co., Natick, MA) and sutured the distal end of the brachial artery with the surrounding tissues.",
-  "notes": "Case 2 (paragraph 2): Initial endovascular repair failed because 'the tortuous artery could not be navigated'; proximal brachial artery was occluded with a 7/40-mm balloon during open incision. Perioperative blood loss was ~1500 mL (transfused ~900 mL RBCs, 800 mL plasma, 2 U prothrombin complex). Discharged 7 days postoperatively; 'Telephone follow-up at 6 months and 1 year indicated that there were no abnormalities in her hand function.'"
+  "notes": "Case 2 (paragraph 2): Initial endovascular repair failed because 'the tortuous artery could not be navigated'; proximal brachial artery was occluded with a 7/40-mm balloon during open incision. Perioperative blood loss was ~1500 mL (transfused ~900 mL RBCs, 800 mL plasma, 2 U prothrombin complex). Discharged 7 days postoperatively; 'Telephone follow-up at 6 months and 1 year indicated that there were no abnormalities in her hand function.' | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — surgical/endovascular procedural outcome reporting failed end-to-end anastomosis due to arterial wall fragility and salvage coil embolization/suturing). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0025019 (Arterial rupture), HP:0005116 (Arterial tortuosity). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001398 (brachial artery), evidence_type=ECO:0000180 verified. RTX-KG2c check (PloverDB, 2026-12-25): 0 edges for MONDO:0018975|HP:0025019 and MONDO:0018975|HP:0005116. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, scripts/identifier_lookups.py."
 }
