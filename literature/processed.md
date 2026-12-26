@@ -2474,3 +2474,4 @@
 | Morris SM, Gupta A, Kim S et al. (2021) Neurol Clin Pract | 34987881 | 18 | 2026-12-25 | 087dd2fe, f93d97ac, 307ed69d, 026b611d, 4afe84e5, b3adf560, b115dc4a, beb8916f, 3baa9805, 21607d99, 304165db, 7d65c0d9, f611decc, dad9cf07, 76dfcb0e, 9d489bff, 88056f87, f5a00b08 |
 | Cunha et al. (2015) Orphanet J Rare Dis — High prevalence of hyposalivation in NF1 | 25759173 | 5 | 2026-12-25 | pending_28f415d2, pending_f6eebf3a, pending_9483adf7, pending_b352272b, pending_6930ee44 |
 | Kaster et al. (2025) JAMIA | 40966762 | 6 | 2026-12-25 | f44e1620, ad115cdf, 66144577, 8774e381, 45c7bfd1, bb90ef6b |
+| Friedrich RE, Reul A (2018) — J Clin Exp Dent | 29670726 | 8 | 2026-12-25 | 3f480585, 7fc7bd97, f918b769, dd1c05da, b88f0940, ab3872ea, cf9e9340, be8e2eea |
