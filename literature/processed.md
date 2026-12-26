@@ -2713,3 +2713,4 @@
 | Eligator et al. (2025) | 41497446 | 17 | 2026-12-26 | b1c36717, 3d79f0d6, 7e735e5d, 67742dd3, 87740811, c54a4d0b, c2f52b6b, 4cf5225b, cc5acdbf, 1b2eca64, d5f9e3b1, 5e032c79, aec92661, 451f2b25, 39cca864, 0caec4d3, 71132406 |
 | Mo Y, Wu C, Ning B et al. (2024) | 39433495 | 5 | 2026-12-26 | pending_43c0674b, pending_fe98f905, pending_93f0d6db, pending_86ed6093, pending_9d920b09 |
 | Yuen et al. (2025) | 40732327 | 4 | 2026-12-26 | c418a986, 457ccdca, 3be64349, 9df574fa |
+| Fukuda M et al. (2024) JCO Precis Oncol | 39116355 | 4 | 2026-12-26 | aa65c76f, 49459bac, e9ee0950, 415d9f1a |
