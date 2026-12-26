@@ -2819,3 +2819,4 @@
 | Cai S, Cui L, Qiu G et al. (2020) | 32652978 | 9 | 2026-12-26 | e6b5311f, 9f4293a7, d188eb93, 8d6fc39e, 5d0a9960, 83f3686f, e8dc1f0b, 21a2c949, e43ca291 |
 | Carter Leno V, Begum-Ali J, Goodwin A et al. (2022) | 36482366 | 2 | 2026-12-26 | 10f0617f, cbc99ba0 |
 | Rabara D, Tran TH, Dharmaiah S et al. (2019) — Proc Natl Acad Sci U S A | 31611389 | 4 | 2026-12-26 | 8fc0b8fd, 764c4f26, be1ab795, b51203bc |
+| Chen Z et al. (2023) J Clin Invest | 37733448 | 12 | 2026-12-26 | 31d22b34, fd50e2ed, 58edeebf, c53e26a5, f664722d, 79e2dea7, ca5b027d, c498405c, a380d002, 80bb15aa, 89d50e0e, dfa30caa |
