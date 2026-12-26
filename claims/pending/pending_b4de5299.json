@@ -8,7 +8,13 @@
   "source_date": "2019-08-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +25,22 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -44,7 +55,13 @@
   "assay": "RT-PCR, direct Sanger sequencing of cDNA, and capillary electrophoresis of FAM-labeled amplicons",
   "variant": {
     "text": "c.122A>T",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31156044A>T",
+    "mane_c_hgvs": "NM_001042492.3:c.122A>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Glu41Val)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
-  "notes": "Results (Functional mRNA Analysis) states: 'Variant c.122A > T produced a new canonical splice site AG/GT, which lead to the deletion of last 84 bp of exon 2' and 'All control samples lacked the mutated transcripts' (n=1 carrier; n=6 controls for RT-PCR/Sanger, n=7 controls for capillary electrophoresis). Table 2 reports hg19 Chr17:g.29483062A>T, r.121_204del, predicted protein p.(Glu41_Met68del). MLPA (SALSA MLPA P082) excluded NF1 CNVs. Submitted to ClinVar (SCV000839530/SCV000840452) as likely pathogenic."
+  "notes": "Results (Functional mRNA Analysis) states: 'Variant c.122A > T produced a new canonical splice site AG/GT, which lead to the deletion of last 84 bp of exon 2' and 'All control samples lacked the mutated transcripts' (n=1 carrier; n=6 controls for RT-PCR/Sanger, n=7 controls for capillary electrophoresis). Table 2 reports hg19 Chr17:g.29483062A>T, r.121_204del, predicted protein p.(Glu41_Met68del). MLPA (SALSA MLPA P082) excluded NF1 CNVs. Submitted to ClinVar (SCV000839530/SCV000840452) as likely pathogenic. Grounding (2026-12-26): SRI Node Normalizer + NF1 core cache (NCBIGene:4763), NCBITaxon:9606, UBERON:0000178, ECO:0000181; VariantValidator 4.0.1.dev7+gbdab9c72f (note: DNA-level MANE prediction p.(Glu41Val) differs from experimentally observed splicing consequence r.121_204del / p.(Glu41_Met68del)). Left claim-only (semantic_triple: null) because no Biolink predicate in edge_constraints.yaml v2.2 models variant-induced aberrant mRNA splicing deletion/isoform quantification."
 }
