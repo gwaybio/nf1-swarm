@@ -3062,3 +3062,4 @@
 | Oppel et al. (2020) — Dis Model Mech | 32651197 | 11 | 2026-12-26 | 23844727, cfce226a, 6509e1f5, a22975e2, ae413021, 88979a89, 1294d6d3, 14384cf9, a02e3f8e, 01b4199e, 06302711 |
 | Merker VL et al. (2025) Orphanet J Rare Dis | 40241092 | 11 | 2026-12-26 | 6202774e, a55f759b, 50ea8a86, 43087cba, e124ea98, 2c26c534, df566b00, 4ef6b522, b31c2586, 494d6aa2, c9c8ba7e |
 | Raad et al. (2018) World J Nucl Med | 30505221 | 4 | 2026-12-26 | pending_e100abcf, pending_7647c568, pending_1c624b70, pending_45a226aa |
+| Louvrier C, Pasmant E, Briand-Suleau A et al. (2018) Neuro Oncol — targeted NGS of NF2, SMARCB1, LZTR1, SMARCE1, and SUFU for differential diagnosis of NF2, schwannomatosis, and meningiomatosis (196 patients + 74 negative-cohort patients; no NF1 patients, gene testing, or primary NF1 biology; NF1 appears only in Reference 24 citing Pasmant et al. 2015 PMID:25074460; out of scope, 0 NF1 claims) | 29409008 | 0 | 2026-12-26 | 0 claims |
