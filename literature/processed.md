@@ -3094,3 +3094,4 @@
 | Arnljots U, Nilsson M, Sandvik U et al. (2022) — Cancers (Basel) | 35053482 | 8 | 2026-12-26 | f3321071, 456f8c90, cd7d6cd0, 2500405c, d4629bbb, 30dfe08a, eed2c9e2, 130ba141 |
 | Kecer et al. (2024) — Cesk Slov Oftalmol | 38413225 | 6 | 2026-12-26 | pending_3c2cce18, pending_27f1a7cd, pending_2dbea7ce, pending_8a5e169c, pending_cb166166, pending_784cf778 |
 | Seth A, Ghosh B, Gupta A, Goel N (2016) Saudi J Ophthalmol | 26949362 | 3 | 2026-12-26 | 07ccb743, e83d9057, 24e9d7cf |
+| Mukhtar et al. (2005) — Can J Surg | 16248144 | 3 | 2026-12-26 | e368b871, ed2374ad, 604badee |
