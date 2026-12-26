@@ -17,13 +17,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "PDKN1, PDKN2, and PDK",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lung",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002048",
   "genotype": "KRAS-mutant; NF1-mutant; TP53-WT vs KRAS-mutant; NF1-WT; TP53-WT",
   "genotype_id": null,
   "construct": null,
@@ -32,16 +32,52 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:231605",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:40823",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Fig 6I-L and Appendix Fig S7G-L: subcutaneous PDX in nude mice (n=6 tumors per cell line per treatment, days 12-30); orthotopic PDX in NSG mice (n=12 mice per cell line per treatment, days 12-27). Note: AOA is a broad-spectrum aminotransferase inhibitor.",
+  "notes": "Fig 6I-L and Appendix Fig S7G-L: subcutaneous PDX in nude mice (n=6 tumors per cell line per treatment, days 12-30); orthotopic PDX in NSG mice (n=12 mice per cell line per treatment, days 12-27). Note: AOA is a broad-spectrum aminotransferase inhibitor. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Claim-only (semantic_triple=null): dual-drug comparative in vivo PDX efficacy claim (CB-839 CHEBI:231605 or AOA CHEBI:40823). RTX-KG2 checks (CHEBI:231605|MONDO:0005061, CHEBI:40823|MONDO:0005061): 0 edges. Patient-derived PDKN1/PDKN2/PDK lack Cellosaurus IDs (cell_line_id=null).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }

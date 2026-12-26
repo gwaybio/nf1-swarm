@@ -17,31 +17,73 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "KPΔNF1 and KP",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lung",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002048",
   "genotype": "KrasLSL-G12D/+; Trp53fl/fl; Nf1-silenced vs Nf1-WT",
   "genotype_id": null,
   "construct": "sgNf1.3",
   "assay": "in vitro cell viability / cytotoxicity assay",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "2-deoxy-D-glucose",
+    "subject_id": "CHEBI:15866",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "lung adenocarcinoma",
+    "object_id": "MONDO:0005061"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:15866",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16653",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006096",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Appendix Fig S4A; discussed in Discussion as consistent with overactive RAS/PI3K/Akt-driven glycolytic dependence upon NF1 loss.",
+  "notes": "Appendix Fig S4A; discussed in Discussion as consistent with overactive RAS/PI3K/Akt-driven glycolytic dependence upon NF1 loss. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Triple: CHEBI:15866 (2-deoxy-D-glucose) BENEFICIAL_IN_MODELS_OF MONDO:0005061 (lung adenocarcinoma). RTX-KG2 check (CHEBI:15866|MONDO:0005061): 0 edges. Lab-derived KP/KPdeltaNF1 lack Cellosaurus IDs (cell_line_id=null).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }

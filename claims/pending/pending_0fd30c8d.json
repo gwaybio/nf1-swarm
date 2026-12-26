@@ -17,31 +17,73 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "PDKN1 and PDKN2",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lung",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002048",
   "genotype": "KRAS-mutant; NF1-mutant; TP53-WT",
   "genotype_id": null,
   "construct": "PGK-NF1 vs PGK-control",
   "assay": "subcutaneous xenograft tumor volume measurement",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "lung adenocarcinoma",
+    "object_id": "MONDO:0005061"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Fig 2H-I: n=18 each; patient-derived human KRAS-mutant/NF1-mutant/TP53-WT LUAD cells transplanted subcutaneously into mice.",
+  "notes": "Fig 2H-I: n=18 each; patient-derived human KRAS-mutant/NF1-mutant/TP53-WT LUAD cells transplanted subcutaneously into mice. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Triple: NCBIGene:4763 (human NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0005061 (lung adenocarcinoma). RTX-KG2 check (NCBIGene:4763|MONDO:0005061): 0 edges. Patient-derived PDKN1/PDKN2 lack Cellosaurus IDs (cell_line_id=null).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }

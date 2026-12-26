@@ -17,31 +17,68 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lung",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002048",
   "genotype": "KrasLSL-G12D/+; Trp53fl/fl (KP)",
   "genotype_id": null,
   "construct": "pSECC lentiviral CRISPR-Cas9 sgNf1.1, sgNf1.2, sgNf1.3 vs sgTom",
   "assay": "micro-CT tumor volume quantification and H&E post-mortem tumor burden quantification",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "lung adenocarcinoma",
+    "object_id": "MONDO:0005061"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005061",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:16653",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Fig 1B-D: n=18 (sgTom), 21 (sgNf1.1), 21 (sgNf1.2), 20 (sgNf1.3) mice; mean tumor volumes from 50 randomly selected tumors per group; P-values reported in Appendix Table S3. Histological grading (Fig 1E) and pHH3 mitotic index (Fig 1F) also increased in sgNf1-infected KP mice.",
+  "notes": "Fig 1B-D: n=18 (sgTom), 21 (sgNf1.1), 21 (sgNf1.2), 20 (sgNf1.3) mice; mean tumor volumes from 50 randomly selected tumors per group; P-values reported in Appendix Table S3. Histological grading (Fig 1E) and pHH3 mitotic index (Fig 1F) also increased in sgNf1-infected KP mice. Grounded 2026-12-25 via SRI Name Resolver + SRI Node Normalizer + RTX-KG2 (scripts/batch_ground_lookup.py; NCBIGene/UniProtKB/MONDO/HPO/CHEBI/PubChem/GO/UBERON/NCBITaxon). Triple: NCBIGene:18015 (mouse Nf1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0005061 (lung adenocarcinoma). RTX-KG2 check (NCBIGene:4763|MONDO:0005061): 0 edges. Multi-allele genotype left genotype_id=null.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
