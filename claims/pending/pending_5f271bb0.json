@@ -7,7 +7,20 @@
   "source_year": 2024,
   "source_date": "2024-04-11",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +32,18 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "pending_id": "5f271bb0",
   "claim_text": "Ex vivo Shifted-Excitation Raman Difference Spectroscopy (SERDS) with U-Net spectral purification and PCA-LDA differentiates human cutaneous neurofibroma from pooled physiological tissues with 100% sensitivity, 97.3% specificity, 97.6% overall accuracy, and a 2.4% classification error (two physiological tissue spectra misclassified as neurofibroma).",
   "claim_type": "clinical_outcome",
@@ -32,5 +52,5 @@
   "knowledge_level": "statistical_association",
   "assay": "Shifted-Excitation Raman Difference Spectroscopy (SERDS) with U-Net spectral purification and PCA-LDA classification",
   "source_quote": "These reveal that neurofibroma can be differentiated from physiological tissues with a sensitivity of 100%, specificity of 97.3% and an overall accuracy of 97.6% with the proposed method. Two Raman spectra of physiological tissue were misclassified as Raman spectra of neurofibroma tissue, resulting in a 2.4% classification error.",
-  "notes": "Results (paragraph 4) and Table 2: ex vivo surgical specimens validated by H&E histology; cutaneous neurofibroma n=9 specimens (9 loci, all from 1 43-year-old male patient) vs. physiological controls (n=25 specimens, 73 loci from 19 patients: skin 12, nerve 6, fat 13, bone 15, mucosa 27); 5-fold cross-validation; ROC-AUC 97.9% (reported in following sentence). Strength 2 due to small single-patient tumor sample size."
+  "notes": "Results (paragraph 4) and Table 2: ex vivo surgical specimens validated by H&E histology; cutaneous neurofibroma n=9 specimens (9 loci, all from 1 43-year-old male patient) vs. physiological controls (n=25 specimens, 73 loci from 19 patients: skin 12, nerve 6, fat 13, bone 15, mucosa 27); 5-fold cross-validation; ROC-AUC 97.9% (reported in following sentence). Strength 2 due to small single-patient tumor sample size. Grounding (2026-12-26, SRI Name Resolver + Node Normalizer + EBI OLS4): cutaneous neurofibroma grounded to MONDO:0016755 (neurofibroma; no separate cutaneous neurofibroma MONDO term) and HP:0001067 (Neurofibroma; HP:0100698 is subcutaneous only); organism NCBITaxon:9606, tissue UBERON:0002097, assay_id left null (no OBI term for SERDS/Raman spectroscopy). Claim-only (semantic_triple: null): diagnostic classification performance metric with no fitting Biolink predicate in edge_constraints.yaml; RTX-KG2 edge check N/A."
 }

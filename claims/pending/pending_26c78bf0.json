@@ -7,7 +7,20 @@
   "source_year": 2024,
   "source_date": "2024-04-11",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +32,18 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "pending_id": "26c78bf0",
   "claim_text": "Ex vivo Shifted-Excitation Raman Difference Spectroscopy (SERDS) with U-Net spectral purification and PCA-LDA differentiates human cutaneous neurofibroma from physiological fat, bone, and nerve tissues with 100% sensitivity, 100% specificity, and 100% overall accuracy.",
   "claim_type": "clinical_outcome",
@@ -32,5 +52,5 @@
   "knowledge_level": "statistical_association",
   "assay": "Shifted-Excitation Raman Difference Spectroscopy (SERDS) with U-Net spectral purification and PCA-LDA classification",
   "source_quote": "The purified Raman spectra of neurofibroma were perfectly classified against the Raman spectra of physiological fat, bone, and nerve tissues (sensitivity, specificity, and overall accuracy of 100%).",
-  "notes": "Results (paragraph 4) and Table 2: cutaneous neurofibroma n=9 specimens (9 loci, 1 patient) vs. fat (5 specimens, 13 loci), bone (5 specimens, 15 loci), and nerve (2 specimens, 6 loci); 5-fold cross-validation; 0% classification error and 100% AUC for each pairwise comparison; validated by H&E histology. Strength 2 due to small single-patient tumor sample size."
+  "notes": "Results (paragraph 4) and Table 2: cutaneous neurofibroma n=9 specimens (9 loci, 1 patient) vs. fat (5 specimens, 13 loci), bone (5 specimens, 15 loci), and nerve (2 specimens, 6 loci); 5-fold cross-validation; 0% classification error and 100% AUC for each pairwise comparison; validated by H&E histology. Strength 2 due to small single-patient tumor sample size. Grounding (2026-12-26, SRI Name Resolver + Node Normalizer + EBI OLS4): cutaneous neurofibroma grounded to MONDO:0016755 (neurofibroma) and HP:0001067 (Neurofibroma); organism NCBITaxon:9606, tissue UBERON:0002097, assay_id left null (no OBI term for SERDS/Raman spectroscopy). Claim-only (semantic_triple: null): diagnostic classification performance metric with no fitting Biolink predicate in edge_constraints.yaml; RTX-KG2 edge check N/A."
 }

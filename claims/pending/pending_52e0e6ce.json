@@ -7,7 +7,20 @@
   "source_year": 2024,
   "source_date": "2024-04-11",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "name": "neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +32,18 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "pending_id": "52e0e6ce",
   "claim_text": "Purified ex vivo Raman spectra of human cutaneous neurofibroma exhibit distinct protein signatures\u2014including tryptophan, phenylalanine, and broader Amide I and Amide III peaks\u2014along with a clear nucleic acid signature.",
   "claim_type": "phenotype_association",
@@ -32,5 +52,5 @@
   "knowledge_level": "observation",
   "assay": "Shifted-Excitation Raman Difference Spectroscopy (SERDS) with U-Net spectral purification",
   "source_quote": "However, the mean Raman spectrum of cutaneous neurofibroma reflects distinct protein signatures such as tryptophan, phenylalanine as well as peaks derived from broader Amide I and Amide III. It also shows a clear nucleic acid signature.",
-  "notes": "Results (paragraph 2), Fig 3A, and Table 1: contrasts with lipid-dominated spectra of physiological fat and nerve tissue (preceding sentence); Table 1 assigns phenylalanine (1004, 1038 cm-1), Amide III (1200-1320 cm-1), Amide I (1600-1670 cm-1), and DNA/nucleic acid peaks (1095, 1338/1340, 1378 cm-1); n=9 cutaneous neurofibroma specimens (9 loci, 1 patient) validated by H&E histology."
+  "notes": "Results (paragraph 2), Fig 3A, and Table 1: contrasts with lipid-dominated spectra of physiological fat and nerve tissue (preceding sentence); Table 1 assigns phenylalanine (1004, 1038 cm-1), Amide III (1200-1320 cm-1), Amide I (1600-1670 cm-1), and DNA/nucleic acid peaks (1095, 1338/1340, 1378 cm-1); n=9 cutaneous neurofibroma specimens (9 loci, 1 patient) validated by H&E histology. Grounding (2026-12-26, SRI Name Resolver + Node Normalizer + EBI OLS4): cutaneous neurofibroma grounded to MONDO:0016755 (neurofibroma) and HP:0001067 (Neurofibroma); spectral biochemical moieties resolved to CHEBI:16828 (tryptophan), CHEBI:17295 (phenylalanine), and CHEBI:33696 (nucleic acid) but omitted from related_nodes because they are endogenous spectral peaks rather than Drug entities; organism NCBITaxon:9606, tissue UBERON:0002097, assay_id left null (no OBI term for SERDS/Raman spectroscopy). Claim-only (semantic_triple: null): spectral biochemical composition observation with no fitting Biolink predicate in edge_constraints.yaml; RTX-KG2 edge check N/A."
 }
