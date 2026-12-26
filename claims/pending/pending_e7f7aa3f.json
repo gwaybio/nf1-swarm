@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -28,20 +28,52 @@
   "genotype_id": null,
   "construct": null,
   "assay": "bulk RNA sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0001271",
   "variant": null,
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5885",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "RAD21",
+    "subject_id": "NCBIGene:5885",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Results Figure 4D and Supplemental Figure 6. RAD21 was also among the significantly upregulated differentially expressed genes in Chr8q-gain versus non-gain cells by scRNA-seq inferCNV (Figure 4C, Supplemental Table 4).",
+  "notes": "Results Figure 4D and Supplemental Figure 6. RAD21 was also among the significantly upregulated differentially expressed genes in Chr8q-gain versus non-gain cells by scRNA-seq inferCNV (Figure 4C, Supplemental Table 4). | Grounded by Otto (2026-12-25) via SRI Name Resolver/Node Normalizer & EBI OLS4 (NCBIGene, MONDO, OBI, NCBITaxon): triple NCBIGene:5885 (RAD21) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (malignant peripheral nerve sheath tumor); context MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma), NCBITaxon:9606 (Homo sapiens), OBI:0001271 (transcription profiling by RNA sequencing assay); tissue_id left null (tumor identity in MONDO). RTX-KG2 (NCBIGene:5885|MONDO:0017827): 0 matches.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }

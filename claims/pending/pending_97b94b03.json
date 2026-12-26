@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -30,18 +30,45 @@
   "assay": "whole exome sequencing and H3K27me3 immunohistochemistry",
   "assay_id": null,
   "variant": null,
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "SUZ12",
+    "subject_id": "NCBIGene:23512",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Cohort of 8 biopsy-proven high-grade NF1-MPNST tumor-PDX pairs (Results 'Global characterization of PDX lines', Figure 1A, Supplemental Figure 1B). Average somatic mutation burden was 0.08 mutations/Mb (range 0.045-0.16).",
+  "notes": "Cohort of 8 biopsy-proven high-grade NF1-MPNST tumor-PDX pairs (Results 'Global characterization of PDX lines', Figure 1A, Supplemental Figure 1B). Average somatic mutation burden was 0.08 mutations/Mb (range 0.045-0.16). | Grounded by Otto (2026-12-25) via SRI Name Resolver/Node Normalizer & EBI OLS4 (NCBIGene, MONDO, NCBITaxon): triple NCBIGene:23512 (SUZ12) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (malignant peripheral nerve sheath tumor); context MONDO:0018975 (neurofibromatosis type 1), NCBITaxon:9606 (Homo sapiens); tissue_id left null (tumor identity in MONDO) and assay_id left null (composite WES + IHC). RTX-KG2 (NCBIGene:23512|MONDO:0017827): 0 matches.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
