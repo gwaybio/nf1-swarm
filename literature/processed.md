@@ -3201,3 +3201,4 @@
 | Chen et al. (2020) Glia | 32639068 | 11 | 2026-12-26 | 9634cd10, 25c83590, b25acfc8, 06f63c86, c0788d93, 4be28483, f3f0e4c8, f1fcabd2, cda4b030, 0b5d0a5f, e0837757 |
 | Langer et al. (2018) Radiol Bras — Calvarial dysplasia in NF1 | 29743742 | 2 | 2026-12-26 | db0496de, 12ca9df8 |
 | Abbas et al. (2024) Diseases | 39727655 | 4 | 2026-12-26 | 07297d8f, c240fae9, 9cea0263, dcab3960 |
+| Vanderstappen et al. (2015) — J Child Orthop | 26266468 | 7 | 2026-12-26 | 3474c513, ffc98c14, fd8b35ed, 867a9ca6, 970af483, 3325cad5, 6aee5fa8 |
