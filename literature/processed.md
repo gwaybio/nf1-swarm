@@ -2810,3 +2810,4 @@
 | McIlvain et al. (2024) Neuroradiology | 39432071 | 6 | 2026-12-26 | 451b03f3, e3c1e73e, 6410c90c, f830b6d5, bbe43b83, a79d7d7d |
 | D'Amico et al. (2021) | 32651859 | 5 | 2026-12-26 | pending_316bf0b2, pending_8000ab06, pending_e13b2829, pending_ed09ed93, pending_4280a637 |
 | Vasiljevski et al. (2021) | 34155781 | 11 | 2026-12-26 | fe286bf3, b16a2362, 4e73dfcf, 71c8a8c3, a8bb9eba, b06dceff, 42ba7808, fa60e221, 33cb75c5, 195df67b, 6a134571 |
+| Wang J, Fu J, Zhou Y et al. (2024) Skin Res Technol — bibliometric analysis of 927 cutaneous neurofibroma (cNF) publications from Web of Science (2003-2022); no primary NF1 biological or clinical findings (out of scope, 0 NF1 claims) | 38279591 | 0 | 2026-12-26 | 0 claims |
