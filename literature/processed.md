@@ -2251,3 +2251,4 @@
 | Alcantara Llaguno SR et al. (2015) Cancer Cell | 26461091 | 13 | 2026-12-25 | 20884c39, 6a4a078c, 2d73d434, 594cd25b, f910cd27, a74fa17e, be83179f, a530867e, 27565780, c49fe8ad, 378ca376, 74e8803e, ddef63e7 |
 | Rhodes SD, Wu X, He Y et al. (2013) | 23703870 | 19 | 2026-12-25 | 8f32b2e8, 5c2cb300, a85156c1, 51457848, b3afc355, 6252177b, 17366671, c38a4d7e, de1134d3, 10928fc1, e9c845aa, 9d3c8410, 2de66110, 0c142f1c, e4a4504a, 24a0a0f9, b2932622, 92d887d7, 00cb55c3 |
 | Hirata et al. (2016) J Biol Chem | 26635368 | 14 | 2026-12-25 | ba6ba9a6, 09927766, 0a20f96e, bc51e42e, e7af4519, 1d1d6087, 8de34992, a48d2059, e4228114, 1bb13bc5, ac65f1f8, d6b603e6, 8fcceb72, 5f9173da |
+| Patmore DM et al. (2012) Cancer Res | 22918885 | 22 | 2026-12-25 | 931ea76e, 08e9affc, dac095b4, 5d81aff3, 73378a18, fa8e73b4, 190afdcf, 5d905fba, ab4d7d1c, 2b063ade, 053f86ed, 9c1bbf4c, 3bb22133, 5475904e, ead41225, edf35fc2, 03ef005e, b7afd0da, d0961385, efe34118, c96ddb0b, 6e21ae6d |
