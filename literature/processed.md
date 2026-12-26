@@ -2640,3 +2640,4 @@
 | Rakotonjanahary J, De Carli E, Delion M et al. (2015) — PLoS One | 26098902 | 10 | 2026-12-26 | 14eebfd6, 50d457f2, 051fc8ca, eb2d3855, 24b93711, 12c45b47, 0ea2e3ab, 7006d538, e1dc992a, bd581808 |
 | Rao & Choudhry (2014) Ophthalmic Surg Lasers Imaging Retina | 25153660 | 4 | 2026-12-26 | e78a7cde, 022f810b, b45ea9b6, 3768c26f |
 | Qiao G, Jia X, Zhang Y et al. (2019) | 31933988 | 4 | 2026-12-26 | 79655d12, 61061d40, 0a6ebaf7, 46835e69 |
+| Ueda-Consolvo et al. (2012) Clin Ophthalmol | 22888215 | 7 | 2026-12-26 | 8ab2e863, f083d6ea, 0e2787e1, c0b8e60c, 97af93f1, d2882cb9, e259630e |
