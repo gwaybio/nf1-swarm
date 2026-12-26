@@ -2213,3 +2213,4 @@
 | Longo et al. (2019) Cell Commun Signal | 31291965 | 19 | 2026-12-25 | 67ac88d4, 3d41443e, 816f631f, 96fb4cbd, 30df5435, d307b7dc, 0efdbc57, 43e195a2, 506f4581, c69d237a, 45645176, 1f5888a1, 99ac4776, c515c395, 8a6788aa, 0b4d59da, 22e05b2b, e2d439dc, 9e69f661 |
 | Szymanski et al. (2021) PLoS Med | 34464388 | 10 | 2026-12-25 | 4b0cee84, 4c2a7328, 657f5165, 66c829b7, 9ac9f42b, bc61a401, c09acd5f, c211e437, d1289af3, e3ae0b23 |
 | Evans DGR et al. (2020) Genet Med | 31495828 | 10 | 2026-12-25 | aacf6456, 115f0949, abdf1eab, 9bedf9f3, 281e5c86, cc7b201c, bff09629, b6b6cf98, 476b15a4, dfc67097 |
+| Stricker TP et al. (2013) | 23370767 | 6 | 2026-12-25 | ebbd2485, 9c8b60cf, b64e41ad, 3b9ee55a, f5c7f66c, df7ac0b1 |
