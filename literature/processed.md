@@ -3159,3 +3159,4 @@
 | Kendall JJ et al. (2016) Oncotarget | 27448963 | 19 | 2026-12-26 | 1d523885, fb1cadc4, a9439f52, 8e0e65d4, 2dc25cdd, 3cd8d717, bcdf732a, 56c41f30, f2c99481, 996e36f2, 25eeb354, 187e1763, 790bd9f0, 5220837c, f2b88c76, cabed6d5, 5cfaab10, 6402cfe6, 12364666 |
 | Kim BK, Choi YS, Gwoo S et al. (2012) — J Med Case Rep | 22747746 | 3 | 2026-12-26 | pending_c6d6f02b, pending_b53ac5e0, pending_a7f650d0 |
 | Deo, Huang & Van Raamsdonk (2013) PLoS One | 23555837 | 4 | 2026-12-26 | 315bfd89, a5cd2fa3, cc48034d, e830014d |
+| Johansson et al. (2022) — NF1 as a source of hereditary economic inequality | 34955382 | 7 | 2026-12-26 | pending_cd31084b, pending_a8b16ced, pending_efe686b4, pending_e53894f0, pending_75363266, pending_f457052d, pending_71a79edb |
