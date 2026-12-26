@@ -2393,3 +2393,4 @@
 | Mandal AS et al. (2026) — Neurology | 41468561 | 7 | 2026-12-25 | 443c5734, 0d67ef5a, be1ce3fa, 9b0e4a0c, cde6063b, b2ecbba4, 196a2aba |
 | Lou et al. (2020) — J Int Med Res | 32814491 | 4 | 2026-12-25 | e96ec6ca, 7d212628, db3c3ba2, a9a302b8 |
 | Deshpande et al. (2024) J Immunother Precis Oncol | 38721407 | 4 | 2026-12-25 | pending_72bfd369, pending_3cce3337, pending_c5208fa3, pending_604682ae |
+| Getachew et al. (2025) | 40043409 | 3 | 2026-12-25 | pending_615e44b4, pending_862c4dc0, pending_ec0a249e |
