@@ -2728,3 +2728,4 @@
 | Ronsley et al. (2021) Cancer Med | 33939292 | 7 | 2026-12-26 | 321b9405, 960142cd, c7c118a3, 7ac00a56, b8e94dc7, 3fbbbc1d, 8085294d |
 | Wei et al. (2025) NPJ Digit Med | 39863790 | 6 | 2026-12-26 | d0d27e9b, 59be3c8c, 38f945ac, dea6baf7, 8c6123d5, 4d59e1fe |
 | Sa JK, Chang N, Lee HW et al. (2020) — Genome Biol | 32847614 | 1 | 2026-12-26 | d0e30780 |
+| Sargen MR, Kim J, Potjer TP et al. (2023) — JAMA Dermatol | 37585199 | 4 | 2026-12-26 | 1836acc6, 8bc18ac9, c658228a, e4e2a4a7 |
