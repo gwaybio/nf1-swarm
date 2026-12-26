@@ -2339,3 +2339,4 @@
 | Zhao et al. (2016) Medicine (Baltimore) | 27057895 | 10 | 2026-12-25 | c8df838b, cb4d2a9c, 032b26ed, 92261229, 3fa43dd0, 137821c1, 7ad9b09d, c242e1fe, eab40b8a, f4302b6b |
 | Al-Danakh et al. (2022) | 36090331 | 3 | 2026-12-25 | pending_7d37d945, pending_586d97ac, pending_c8c2a200 |
 | Kaplan G, Garg S, Smith DM et al. (2025) | 40009967 | 8 | 2026-12-25 | pending_cb8c952f, pending_b5112952, pending_66bb97eb, pending_cf00900b, pending_0fcbdd8f, pending_88d2e8cb, pending_bad17bfd, pending_29d454f1 |
+| Toro et al. (2021) | 34356257 | 10 | 2026-12-25 | pending_e49bfd8b, pending_fdd6cfe2, pending_a31b9809, pending_8d1195b7, pending_47e4d55a, pending_6ac50b1d, pending_7620c77e, pending_de1518c6, pending_5936e75e, pending_39b2fc0b |
