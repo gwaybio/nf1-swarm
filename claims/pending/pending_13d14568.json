@@ -16,11 +16,40 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "celiac artery",
+  "tissue_id": "UBERON:0001640",
   "assay": "computed tomography",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Dilatation of celiac artery",
+    "object_id": "HP:0100858"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100858",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410019",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0032546",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -29,7 +58,12 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "Single case report (n=1). Presentation of case specifies \"Male in his 60s, a known patient with neurofibromatosis type 1 presented with sudden onset of epigastric pain for 6 h\"; Investigations specifies \"Contrast-enhanced CT abdomen revealed a celiac artery aneurysm without any active contrast leakage, but there was a retroperitoneal hematoma\" at \"T12 LEVEL\" (Fig. 1). Initial presentation mimicked acute pancreatitis with normal inflammatory markers, cardiac enzymes, and ECG, followed by resuscitated cardiac arrest while awaiting CT."
+  "notes": "Single case report (n=1). Presentation of case specifies \"Male in his 60s, a known patient with neurofibromatosis type 1 presented with sudden onset of epigastric pain for 6 h\"; Investigations specifies \"Contrast-enhanced CT abdomen revealed a celiac artery aneurysm without any active contrast leakage, but there was a retroperitoneal hematoma\" at \"T12 LEVEL\" (Fig. 1). Initial presentation mimicked acute pancreatitis with normal inflammatory markers, cardiac enzymes, and ECG, followed by resuscitated cardiac arrest while awaiting CT. Grounding (2026-12-26, SRI Name Resolver + Node Normalizer + NF1 core cache): MONDO:0018975 (neurofibromatosis type 1), HP:0100858 (Dilatation of celiac artery; HPO synonym for celiac artery aneurysm), HP:0410019 (Epigastric pain), HP:0032546 (Abdominal guarding); context NCBITaxon:9606 (human), UBERON:0001640 (celiac artery); retroperitoneal hematoma lacks an HPO/MONDO CURIE (UMLS:C0341512 only) and CT assay_id left unmapped. ECO:0000180 verified via identifier_lookups.py. RTX-KG2 edge check (2026-12-26): MONDO:0018975|HP:0100858 (0 edges), MONDO:0018975|HP:0410019 (0 edges)."
 }
