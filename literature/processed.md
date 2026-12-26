@@ -3073,3 +3073,4 @@
 | Gahalaut P, Ali MM (2007) — Indian J Dermatol Venereol Leprol | 17675741 | 1 | 2026-12-26 | pending_4a78933a |
 | Jin P et al. (2021) — Front Genet | 34868260 | 3 | 2026-12-26 | ae8d28f0, 2fc49992, c5b4a585 |
 | Wu et al. (2022) | 36339945 | 3 | 2026-12-26 | daeb8969, 731f53b2, 6ac29876 |
+| Prathibha et al. (2018) — Indian J Ophthalmol | 29283150 | 4 | 2026-12-26 | c780faf0, 2357ccd8, 77967ae7, e28b0229 |
