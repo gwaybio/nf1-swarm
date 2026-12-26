@@ -8,7 +8,38 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:29014",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:134492522",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-2028269",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7003",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:25937",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "c213d6ed",
@@ -28,5 +64,5 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "Moreover, the expression levels of TEAD1 and its co-activator TAZ, the candidate proteins in hippo signaling pathway, were suppressed after combined treatment.",
-  "notes": "Full text unavailable, extracted from abstract."
+  "notes": "Full text unavailable, extracted from abstract. [Otto 2026-12-26] Grounded via SRI Name Resolver/Node Normalizer (2026-12-26), PubChem (FT895 = PUBCHEM.COMPOUND:134492522; ChEMBL CHEMBL4126661), Reactome (Signaling by Hippo = REACT:R-HSA-2028269), and EBI OLS4 MONDO (MPNST = MONDO:0017827; cordycepin = CHEBI:29014; TEAD1 = NCBIGene:7003; TAZ disambiguated as Hippo co-activator WWTR1 = NCBIGene:25937, not tafazzin; NCBITaxon:9606). Claim-only (semantic_triple: null): two-drug combination suppressing expression of two targets does not map cleanly to a single binary Biolink predicate. RTX-KG2 (2026-12-26): 0 existing edges for CHEBI:29014 or FT895 -> MONDO:0017827."
 }

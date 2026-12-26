@@ -8,7 +8,28 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:29014",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:134492522",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:79885",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "6d8e29d2",
@@ -28,7 +54,8 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "assay": "xenograft mouse model",
   "source_quote": "Treatment with the combination of cordycepin and FT895 reduced the size of MPNST in the xenograft mouse model.",
-  "notes": "Full text unavailable, extracted from abstract. Strength capped at 3 for abstract-only extraction; sample size, dosing schedule, and p-values are not reported in the abstract."
+  "notes": "Full text unavailable, extracted from abstract. Strength capped at 3 for abstract-only extraction; sample size, dosing schedule, and p-values are not reported in the abstract. [Otto 2026-12-26] Grounded via SRI Name Resolver/Node Normalizer (2026-12-26), PubChem (FT895 = PUBCHEM.COMPOUND:134492522; ChEMBL CHEMBL4126661), and EBI OLS4 MONDO (MPNST = MONDO:0017827; cordycepin = CHEBI:29014; HDAC11 = NCBIGene:79885, NCBITaxon:9606; organism_id = NCBITaxon:10090). Claim-only (semantic_triple: null): two-drug combination efficacy in xenograft model cannot be attributed to a single drug subject in BENEFICIAL_IN_MODELS_OF. RTX-KG2 (2026-12-26): 0 existing edges for CHEBI:29014 or FT895 -> MONDO:0017827."
 }
