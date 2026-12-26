@@ -8,7 +8,23 @@
   "source_date": "2021-07-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:5118",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1557",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +35,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "evidence_type": "ECO:0007672",
   "source_quote": "The model predicted the multiple doses of moderate CYP2C19 inhibitor, fluoxetine, could potentially increase selumetinib AUC by 33%.",
   "assay": "physiologically based pharmacokinetic (PBPK) drug-drug interaction simulation (Simcyp v17)",
-  "notes": "Full text read from PMC9290801 (J Clin Pharmacol 2021 Nov;61(11):1493-1504; epub 2021-07-22; DOI:10.1002/jcph.1935). PubMed XML erratum check on PMID:34196005: 0 CommentsCorrections / no ErratumIn. Funding/COI: funded by AstraZeneca; authors employed by AstraZeneca or Merck Sharp & Dohme Corp. Results > Model Application (Figure 4, Table S4); Methods > Model Application > Drug-Drug Interactions: 10 virtual trials x 10 healthy volunteers aged 20-50 years (50% women), single oral 25 mg selumetinib on day 8 of 10-day fluoxetine dosing. Strength 2: prospective untested clinical DDI computational prediction."
+  "notes": "Full text read from PMC9290801 (J Clin Pharmacol 2021 Nov;61(11):1493-1504; epub 2021-07-22; DOI:10.1002/jcph.1935). PubMed XML erratum check on PMID:34196005: 0 CommentsCorrections / no ErratumIn. Funding/COI: funded by AstraZeneca; authors employed by AstraZeneca or Merck Sharp & Dohme Corp. Results > Model Application (Figure 4, Table S4); Methods > Model Application > Drug-Drug Interactions: 10 virtual trials x 10 healthy volunteers aged 20-50 years (50% women), single oral 25 mg selumetinib on day 8 of 10-day fluoxetine dosing. Strength 2: prospective untested clinical DDI computational prediction. [Otto 2026-12-26] Grounded via SRI Name Resolver + SRI Node Normalizer + nf1_core_cache (2026-12-26): fluoxetine=CHEBI:5118, selumetinib=CHEBI:90227, CYP2C19=NCBIGene:1557, organism=NCBITaxon:9606; ECO:0007672 verified via identifier_lookups.py. Claim-only (semantic_triple=null): no Biolink predicate in edge_constraints.yaml v2.2 captures DDI pharmacokinetic AUC increase predictions. RTX-KG2 (2026-12-26): 0 edges for CHEBI:90227|CHEBI:5118 and CHEBI:90227|NCBIGene:1557."
 }
