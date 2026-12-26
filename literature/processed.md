@@ -2494,3 +2494,4 @@
 | Doorley et al. (2021) — J Neurooncol — Depression explains pain interference in NF | 34409538 | 8 | 2026-12-25 | e2f8e839, 6defd001, f24d94fd, d3f4a638, 1e8a1727, 53d69a63, c32fc643, ade2e2dc |
 | Xue et al. (2021) — Brain Sci | 34942892 | 3 | 2026-12-25 | ac8afa3d, 5ce7503c, d121590d |
 | Haebich KM et al. (2026) — Dev Med Child Neurol | 40908560 | 11 | 2026-12-25 | 9bf97b3d, 07c04b36, 1c6d8e5b, c8958d68, cf6e4368, 0e23d67c, 18e66059, 535b36a2, bf3fd610, 311abd16, a5e47a9d |
+| Remaud J, Besnard J, Barbarot S et al. (2024) — J Int Neuropsychol Soc | 39422150 | 10 | 2026-12-25 | pending_5dc727a7, pending_08ea4396, pending_e8ec0498, pending_9a51f69f, pending_df2550f4, pending_6d1c2130, pending_c15d82b4, pending_d177c857, pending_1fc53da1, pending_453258ba |
