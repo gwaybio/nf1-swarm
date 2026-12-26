@@ -3174,3 +3174,4 @@
 | Gremer et al. (2011) Hum Mutat | 20949621 | 10 | 2026-12-26 | ba7e01bd, d9259bf8, e08bec70, d3be39a2, 8a1ebc8f, 8895bf68, 16f6d660, 7e9c9e97, 94958c89, 111baac4 |
 | Georgiou A, Stewart A, Cunningham D et al. (2020) — Mol Cancer Res | 32098826 | 18 | 2026-12-26 | 0eb79180, 71525f6f, e4626b55, a77176e6, 3e8c15bc, c25d6721, 03d9a9a1, 141d2a63, a3e1f7e8, 91ad5364, 77c18c0c, 977843fc, 4e5c3a64, 859aed30, 05c689e3, 9f1a4f50, 1515c114, 4b955666 |
 | Beauchamp et al. (2014) Mol Cancer Ther | 24296828 | 8 | 2026-12-26 | f05a84e5, 512d172e, 4a818a68, b1c1c5fc, db04d203, d20dc29d, 59e55515, ab70f27e |
+| Singh et al. (2016) Oncotarget | 27078850 | 2 | 2026-12-26 | pending_0282aeb4, pending_bfb938a0 |
