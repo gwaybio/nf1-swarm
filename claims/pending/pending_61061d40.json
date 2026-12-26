@@ -13,10 +13,26 @@
   "source_tier": "primary",
   "source_quote": "NF1 is negatively regulated in EOC patients and low expression of NF1 is associated with lymph node metastasis.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005140",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005438",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Full text unavailable, extracted from abstract. Methods context from abstract: \"examined 124 samples of benign ovarian tissues, borderline ovarian tissues, and epithelial ovarian cancer tissues for NF1 expression by immunohistochemistry\" and \"analyzed the follow-up information with pathological features using Kaplan-Meier univariate survival analysis and Cox regression multivariate analysis.\" Exact sample sizes and p-values are not reported in the abstract.",
+  "notes": "Full text unavailable, extracted from abstract. Methods context from abstract: \"examined 124 samples of benign ovarian tissues, borderline ovarian tissues, and epithelial ovarian cancer tissues for NF1 expression by immunohistochemistry\" and \"analyzed the follow-up information with pathological features using Kaplan-Meier univariate survival analysis and Cox regression multivariate analysis.\" Exact sample sizes and p-values are not reported in the abstract. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — clinical/pathological outcome associating low NF1 expression with lymph node metastasis within epithelial ovarian cancer patients; no Biolink predicate in edge_constraints.yaml captures disease-stratified expression-to-metastasis association). Entities: NCBIGene:4763 (NF1), MONDO:0005140 (ovarian carcinoma; exact MONDO synonym 'epithelial ovarian cancer'), MONDO:0005438 (metastatic malignant neoplasm in the lymph nodes; synonym 'metastasis to lymph node'). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000992 (ovary), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2 check (2026-12-26 via batch_ground_lookup.py): 0 direct edges for NCBIGene:4763 -> MONDO:0005140 and NCBIGene:4763 -> MONDO:0005438. Sources: nf1_core_cache, SRI Name Resolver & Node Normalizer, EBI OLS4 (MONDO, UBERON, OBI), identifier_lookups.py (checked 2026-12-26).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,11 +41,19 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ovarian tissue",
-  "assay": "immunohistochemistry"
+  "tissue_id": "UBERON:0000992",
+  "assay": "immunohistochemistry",
+  "assay_id": "OBI:0001986"
 }
