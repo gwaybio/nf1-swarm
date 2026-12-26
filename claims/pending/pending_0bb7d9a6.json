@@ -14,7 +14,28 @@
   "source_tier": "primary",
   "source_quote": "BRCA1 fusion mutations containing preferred partners, including NF1, FAM134C, BECN1, and LSM12, were more frequently detected in male carriers, while mutations affecting the E111 (E111*, E111Gfs*3) or R1443 (R1443*, R1443Q) sites were more commonly found in BRCA1 in female patients.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:672",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002664",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,11 +46,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "clinical tumor sequencing (MSK-IMPACT / TCGA cBioPortal and SYSUCC cancer genetics database)",
-  "notes": "Retrospective pan-tumor survey of 346 male BRCAm patients (TCGA/MSK-IMPACT n=294, SYSUCC n=52; 127 BRCA1 mutations total) vs. 349 female BRCAm patients (TCGA; 193 BRCA1 mutations total). Results Table 3 reports combined BRCA1 \"fusion/amplification\" counts of 5/127 (3.9%) in males vs. 3/193 (1.6%) in females (overall BRCA1 mutational types chi-square p=0.013); exact case counts and tumor types for BRCA1-NF1 fusions are in Supplementary Tables S1 and S2, which were not available in the PMC full text. No separate statistical test was reported for BRCA1-NF1 fusions alone."
+  "notes": "Retrospective pan-tumor survey of 346 male BRCAm patients (TCGA/MSK-IMPACT n=294, SYSUCC n=52; 127 BRCA1 mutations total) vs. 349 female BRCAm patients (TCGA; 193 BRCA1 mutations total). Results Table 3 reports combined BRCA1 \"fusion/amplification\" counts of 5/127 (3.9%) in males vs. 3/193 (1.6%) in females (overall BRCA1 mutational types chi-square p=0.013); exact case counts and tumor types for BRCA1-NF1 fusions are in Supplementary Tables S1 and S2, which were not available in the PMC full text. No separate statistical test was reported for BRCA1-NF1 fusions alone. Grounding (Otto, 2026-12-26, SRI Name Resolver + Node Normalizer + nf1_core_cache + identifier_lookups/OLS4): BRCA1 -> NCBIGene:672 (Gene, NCBITaxon:9606); NF1 -> NCBIGene:4763 (Gene, NCBITaxon:9606); Neoplasm -> HP:0002664 (Phenotype; normalizes to MONDO:0005070); cancer -> MONDO:0004992 (Disease); organism_id -> NCBITaxon:9606; evidence_type ECO:0000180 (clinical study evidence) verified. Claim-only (semantic_triple: null per DESIGN.md A7): no Biolink predicate in edge_constraints.yaml v2.2 represents gene-gene fusion partner observations or sex-differential mutation frequency across pan-tumor BRCA-associated cancers. RTX-KG2 check (2026-12-26): 0 direct edges for NCBIGene:672|NCBIGene:4763, NCBIGene:4763|MONDO:0004992, NCBIGene:672|MONDO:0004992, NCBIGene:4763|HP:0002664, and NCBIGene:672|HP:0002664."
 }
