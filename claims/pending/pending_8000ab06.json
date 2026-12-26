@@ -10,7 +10,23 @@
   "source_date": "2021-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016820",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011834",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +37,23 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "pending_id": "8000ab06",
   "claim_text": "In 9 NF1 patients with moyamoya syndrome undergoing 1.5 T DSC-PWI, mean transit time (MTT) maps corresponded to the affected cerebrovascular territory in 6/9 (66.7%) patients and time-to-peak (TTP) maps showed concordance with the affected side in 8/9 (88.9%) patients.",
   "claim_type": "clinical_outcome",
   "source_quote": "Finally, MTT maps overlapped with the side of the affected cerebrovascular territory in 6/9 subjects (66.7%), while TTP maps were even more correlated with the affected side, showing a concordance in 8/9 of the cases (88.9%).",
   "assay": "1.5 T dynamic susceptibility contrast perfusion weighted imaging (DSC-PWI) processed with Olea Sphere v.3.0",
-  "notes": "Retrospective observational study of 9 MMS-NF1 patients (Results, Table 1; Abstract notes 5/6 symptomatic for MTT and 6/8 symptomatic for TTP). DSC-PWI processed with Olea Sphere v.3.0 Bayesian probabilistic method with automated multiple AIF selection. Strength 2 due to small sample size (n=9) without statistical testing."
+  "notes": "Retrospective observational study of 9 MMS-NF1 patients (Results, Table 1; Abstract notes 5/6 symptomatic for MTT and 6/8 symptomatic for TTP). DSC-PWI processed with Olea Sphere v.3.0 Bayesian probabilistic method with automated multiple AIF selection. Strength 2 due to small sample size (n=9) without statistical testing. | Grounded by Otto on 2026-12-26: claim-only (semantic_triple=null; measured clinical/imaging diagnostic concordance outcomes for DSC-PWI MTT and TTP maps in MMS-NF1, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016820 (Moyamoya disease; covers secondary moyamoya syndrome), HP:0011834 (Moyamoya phenomenon). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain); DSC-PWI assay text preserved without assay_id. Evidence type ECO:0000180 (clinical study evidence) confirmed. RTX-KG2c check (2026-12-26): 0 direct edges for MONDO:0018975 -> MONDO:0016820 or HP:0011834. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py 2026-12-26; MONDO/HPO/NCBITaxon/UBERON/ECO); RTX-KG2c PloverDB checked 2026-12-26."
 }

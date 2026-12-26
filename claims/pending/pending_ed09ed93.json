@@ -10,7 +10,23 @@
   "source_date": "2021-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016820",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011834",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +37,23 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "pending_id": "ed09ed93",
   "claim_text": "In 5 NF1 patients with moyamoya syndrome evaluated by both 1.5 T DSC-PWI and 99mTc-HMPAO SPECT, DSC-PWI MTT maps showed 100.0% (5/5) concordance with SPECT-CBF findings, compared with 60.0% (3/5) concordance for both DSC-PWI CBV and TTP maps.",
   "claim_type": "clinical_outcome",
   "source_quote": "When SPECT imaging was performed, concordance of both CBV and TTP measured with MRI was found in 3/5 cases (60.0%). Interestingly, among all the DSC-PWI variables, the one providing the highest concordance with SPECT findings was the MTT, showing concordance in all cases (5/5 patients, 100.0%).",
   "assay": "1.5 T dynamic susceptibility contrast perfusion weighted imaging (DSC-PWI) and 99mTc-HMPAO SPECT",
-  "notes": "Subgroup of 5/9 MMS-NF1 patients (patients #1-#5, Table 1) with SPECT-CBF within 3 months of MRI; MRI-SPECT correlation evaluated in consensus by the most experienced neuroradiologist and nuclear medicine physician. MTT was abnormal in #1, #2, #4 and normal in #3, #5, matching SPECT-CBF in 5/5 cases. Strength 2 due to very small subgroup (n=5) without formal statistical analysis."
+  "notes": "Subgroup of 5/9 MMS-NF1 patients (patients #1-#5, Table 1) with SPECT-CBF within 3 months of MRI; MRI-SPECT correlation evaluated in consensus by the most experienced neuroradiologist and nuclear medicine physician. MTT was abnormal in #1, #2, #4 and normal in #3, #5, matching SPECT-CBF in 5/5 cases. Strength 2 due to very small subgroup (n=5) without formal statistical analysis. | Grounded by Otto on 2026-12-26: claim-only (semantic_triple=null; measured diagnostic concordance comparison between DSC-PWI MTT, CBV, TTP maps and 99mTc-HMPAO SPECT-CBF in MMS-NF1, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016820 (Moyamoya disease; covers secondary moyamoya syndrome), HP:0011834 (Moyamoya phenomenon). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain); composite DSC-PWI and 99mTc-HMPAO SPECT assay text preserved without assay_id. Evidence type ECO:0000180 (clinical study evidence) confirmed. RTX-KG2c check (2026-12-26): 0 direct edges for MONDO:0018975 -> MONDO:0016820 or HP:0011834. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py 2026-12-26; MONDO/HPO/NCBITaxon/UBERON/ECO); RTX-KG2c PloverDB checked 2026-12-26."
 }
