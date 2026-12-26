@@ -16,7 +16,38 @@
   "source_quote": "Renovascular hypertension (I15.0) was reported in five individuals with NF1. Pheochromocytoma (C74), neoplasm of the adrenal gland (D44.1) and/or adrenomedullary hyperfunction (E27.5) were recorded for two individuals with NF1.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001200",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100817",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001473",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +56,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +79,5 @@
   "assay": "Retrospective population-based register cohort study (Finnish Care Register for Health Care, ICD-10 I15.0, C74, D44.1, E27.5)",
   "assay_id": null,
   "variant": null,
-  "notes": "In Results, the cause of secondary hypertension was not specified in the remaining 2 of 9 NF1 patients, and none had primary hyperaldosteronism (E26.0) or primary hyperparathyroidism (E21.0). Mean age at first secondary hypertension record was 35 years (SD 30) in NF1 vs 56 years (SD 19) in controls."
+  "notes": "In Results, the cause of secondary hypertension was not specified in the remaining 2 of 9 NF1 patients, and none had primary hyperaldosteronism (E26.0) or primary hyperparathyroidism (E21.0). Mean age at first secondary hypertension record was 35 years (SD 30) in NF1 vs 56 years (SD 19) in controls. | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7 — multi-object etiology breakdown within the secondary hypertension NF1 subgroup). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0001200 (secondary hypertension), HP:0100817 (Renovascular hypertension; SRI canonical MONDO:0006947), MONDO:0008233 (pheochromocytoma; SRI canonical for HP:0002666), MONDO:0021227 (adrenal gland neoplasm), MONDO:0001473 (medulloadrenal hyperfunction). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (register cohort study, no exact OBI term); evidence_type=ECO:0000180. RTX-KG2c check (2026-12-26 via batch_ground_lookup.py): 0 direct edges for MONDO:0018975|MONDO:0001200 and MONDO:0018975|HP:0002666. Sources (accessed 2026-12-26): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (HPO/MONDO), NCBI Taxonomy, edge_constraints.yaml v2.2, claim_contract.yaml v3.0, RTX-KG2c PloverDB."
 }
