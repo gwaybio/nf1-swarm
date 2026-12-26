@@ -2245,3 +2245,4 @@
 | Wood et al. (2011) Mol Cancer Ther | 21697395 | 14 | 2026-12-25 | a770367d, 7bf76c10, 3a138bdb, a73b9bf8, c38beb92, 2e043ced, ea020ba1, c9f73851, 78c69716, 83c01ed2, 64b33c44, 4d63ea3b, 81d35c43, 5a9929b0 |
 | Ehara et al. (2018) | 28891076 | 9 | 2026-12-25 | 2d4ab247, a7ea6a23, a89e91c2, b602f211, 97a27300, 2d1cf5a4, 99240430, 518f149f, dcccfb52 |
 | Kohlmeyer JL et al. (2020) — Clin Cancer Res | 32086342 | 24 | 2026-12-25 | 179a2757, a15ea0d2, ab4f80dc, 32f77e97, 2dd437c4, 798974b6, fd2708c3, 66d36f8b, de99b9dd, c49d6d86, 3ce3a128, fd04d67b, 54001160, 3803fe26, 292d821a, 7915dca5, c982350c, a0d60212, 53b19018, eeb46f3b, cdbd5db3, 639de557, efa6ec3b, 34f95a87 |
+| Zöller M, Rembeck B, Akesson HO et al. (1995) — Acta Derm Venereol | 7604643 | 9 | 2026-12-25 | 88e244b9, 0533bd7e, 71251b2c, 6e224f9c, 40a3bc7f, edd5a386, ff1b6d17, d7fc3503, 41dda38c |
