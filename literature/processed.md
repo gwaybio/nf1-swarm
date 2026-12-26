@@ -2241,3 +2241,4 @@
 | Yantiss et al. (2005) — Mod Pathol | 15540118 | 5 | 2026-12-25 | 51aa3ea4, e3a7df48, 904431d5, c44ea8ef, 88bc5ffd |
 | Huang et al. (2017) Nat Commun — CRISPR-Cas9 mouse models of sarcoma | 28691711 | 5 | 2026-12-25 | ce3ed742, 7a48451b, ca58e1ed, 71305e79, 536b425e |
 | Kim A et al. (2020) — Sarcoma — SARC023 sirolimus + ganetespib in MPNST | 32089640 | 11 | 2026-12-25 | 5ce362d5, d5f2e979, 5c7ffb6b, 1a691609, d7de605e, 695a4088, 1a7c733c, 5497a863, 3f4876ea, 00ef65dd, 5e50ca50 |
+| Wang J, Pollard K, Calizo A et al. (2021) | 33203698 | 17 | 2026-12-25 | 80705b81, 691928a7, c437f675, ce7f54c7, c1e1ef20, 8dc14cee, 31a37caf, e7e3ec85, efad56dd, 056501df, ad601667, 6ec5d0a4, a4e4e1fd, bd07708c, ef1fc307, 0d18becc, 5a751e30 |
