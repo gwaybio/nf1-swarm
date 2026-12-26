@@ -2651,3 +2651,4 @@
 | Zhang ML, Suarez MJ, Bosley TM et al. (2017) | 28235631 | 8 | 2026-12-26 | ccbb899d, 6e8392c2, 64bc021d, 925c13a7, 8b2a4448, b1c3a770, b0906619, a9dc2e39 |
 | Gampala et al. (2021) Br J Cancer | 33658640 | 20 | 2026-12-26 | 4c9fdcf6, b2170c36, c1d9e62a, 8b5536a0, ab9ba978, 7f6eb2c1, ddf8dcfa, b739f9f4, 655e9bde, ade826d9, 82578b01, be20076a, c9151ac5, c5dc6345, 6295ff6d, ea3bc917, cd46f131, 444b4a22, a92795c0, dc38cee6 |
 | Shih TC, Fan Y, Kiss S et al. (2019) — Neuro Oncol | 31127849 | 8 | 2026-12-26 | 05ff3516, f98e40dd, 647a8a4e, 6522ef05, ebec7d87, e0d41a1d, 4c3ab6ad, 1f54abaa |
+| Chai P, Luo Y, Zhou C et al. (2019) BMC Med Genet | 31533651 | 7 | 2026-12-26 | 1365bde4, 5251d423, 9a7bf06d, ab0c2e80, 51540dce, 97d74f81, e16c33c0 |
