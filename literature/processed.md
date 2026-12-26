@@ -3240,3 +3240,4 @@
 | McFall et al. (2019) | 31551296 | 15 | 2026-12-26 | 147cd971, 4aec99fb, 16874cef, 823384cc, cd65e6fe, 777c40ed, b51dc982, 1bb8b995, eaaf1476, 4eddb170, d798e247, 02699330, db27edb3, 50993759, f533922e |
 | Chaudhry et al. (2019) | 31494456 | 6 | 2026-12-26 | 11f2f557, 23d00ee1, c8ae3b8f, 176f9690, eed59a7f, f1111c39 |
 | Sievert AJ, Jackson EM, Gai X et al. (2009) — Brain Pathol | 19016743 | 7 | 2026-12-26 | 4d53038e, 6cfb5566, 64d02770, a413e47d, 0ba01d21, 2366fb5b, 71c0deb7 |
+| Tripolszki K, Farkas K, Sulák A et al. (2017) — Clin Exp Dermatol | 28598037 | 3 | 2026-12-26 | 02e28375, fefc4b7e, 600540e5 |
