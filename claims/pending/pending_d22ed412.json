@@ -8,17 +8,45 @@
   "source_date": "2025-05-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-70171",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "Glycolysis",
+    "object_id": "REACT:R-HSA-70171",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +61,7 @@
   "cell_type": "bone marrow-derived macrophage",
   "genotype": "Nf1flox/flox;LysMCre+ (Nf1ΔMΦ) vs Nf1flox/flox;LysMCre− (Nf1fl/fl)",
   "assay": "Seahorse XF glycolysis stress test (ECAR)",
-  "notes": "STAR Methods (Seahorse XF glycolysis stress test): n = 4 mice/genotype, 3-4 technical replicates/mouse; BMDMs polarized with IFNγ (20 ng/ml) + LPS (100 ng/ml) or IL-4 (20 ng/ml) for 16 h."
+  "notes": "STAR Methods (Seahorse XF glycolysis stress test): n = 4 mice/genotype, 3-4 technical replicates/mouse; BMDMs polarized with IFNγ (20 ng/ml) + LPS (100 ng/ml) or IL-4 (20 ng/ml) for 16 h. Otto grounding (2026-12-26): SRI Name Resolver & Node Normalizer, EBI OLS4 (CL/UBERON/OBI/HPO/MONDO/MP); RTX-KG2 TRAPI check UniProtKB:P21359|REACT:R-HSA-70171 = 0 edges. Murine Nf1 grounded to canonical human orthologs NCBIGene:4763 / UniProtKB:P21359 for cross-species graph coalescing; genotype_id omitted (MGI allele accession not specified in text).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000235"
 }
