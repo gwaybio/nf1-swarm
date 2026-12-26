@@ -2570,3 +2570,4 @@
 | Zhang et al. (2022) Front Oncol — NF1 GIST and SBA with novel germline NF1 frameshift mutation | 36620543 | 3 | 2026-12-26 | fe205efe, e2dc62c1, 6814b039 |
 | Njoya et al. (2025) | 41053414 | 9 | 2026-12-26 | ab9c7079, 2c7384a8, 08671359, 289820c8, 9658eaac, 2cf78d85, 42badbcd, 9ed032c3, 8a9067fb |
 | Fung JW, Lam KS (1995) — Postgrad Med J | 7567757 | 2 | 2026-12-26 | a18b12e9, 0ea6f543 |
+| Banerjee et al. (2020) | 32098059 | 13 | 2026-12-26 | a9d2ec8e, 194c181e, eac36dc5, d4dfe5cc, 065b66b9, d1d2d480, 11ecc4d7, cfe51bcf, 8110d77a, 1c76aaa9, 334a945e, e55603ca, a5b980e0 |
