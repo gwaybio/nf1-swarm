@@ -8,17 +8,44 @@
   "source_date": "2008-07-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0045",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
-  "bel_notation": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "Ras protein signal transduction",
+    "object_id": "GO:0007265"
+  },
+  "bel_notation": "p(HGNC:NF1) -| bp(GO:\"Ras protein signal transduction\")",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,11 +53,13 @@
   "evidence_strength": 2,
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "HEK 293",
+  "cell_line_id": "CVCL_0045",
   "pending_id": "d77265e7",
   "claim_text": "Alphavirus-resistant, NF1-deficient HEK 293 cells exhibit hyperactive RAS signalling.",
   "claim_type": "pathway_interaction",
   "source_quote": "Additionally, we observed hyperactive RAS signalling in the resistant HEK 293 cells, which was anticipated because NF1 is a negative regulator of RAS.",
   "assay": "RAS signalling analysis in alphavirus-resistant HEK 293 cells",
-  "notes": "Full text unavailable, extracted from abstract (PMC3280685 full-text XML is restricted by publisher and PMC HTML is behind reCAPTCHA). Evidence strength capped at 2 (single cell-line study from abstract). Resistant HEK 293 cells carry retrovirally disrupted NF1 with significantly reduced NF1 expression as reported earlier in the abstract."
+  "notes": "Full text unavailable, extracted from abstract (PMC3280685 full-text XML is restricted by publisher and PMC HTML is behind reCAPTCHA). Evidence strength capped at 2 (single cell-line study from abstract). Resistant HEK 293 cells carry retrovirally disrupted NF1 with significantly reduced NF1 expression as reported earlier in the abstract. Grounded 2026-12-26 (Otto) via SRI Name Resolver/Node Normalizer (batch_ground_lookup.py), NCBI Taxonomy, and Cellosaurus (identifier_lookups.py): Neurofibromin=UniProtKB:P21359 (Protein; SRI normalizes to NCBIGene:4763), Ras protein signal transduction=GO:0007265 (Pathway), human=NCBITaxon:9606, HEK 293=CVCL_0045. Triple UniProtKB:P21359 INHIBITS GO:0007265 captures NF1 negative regulation of RAS signaling demonstrated by hyperactive RAS signaling in NF1-deficient cells. RTX-KG2 check (2026-12-26): 0 matches for UniProtKB:P21359|GO:0007265 and NCBIGene:4763|GO:0007265."
 }
