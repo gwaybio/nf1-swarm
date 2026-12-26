@@ -9,9 +9,42 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "mirdametinib",
+    "subject_id": "CHEBI:88249",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "myeloproliferative neoplasm",
+    "object_id": "MONDO:0020076",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020076",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001744",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +53,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "MEK inhibitor treatment does not reduce spleen size or increase median survival in K-RasV14I-mutant mice with MPD, suggesting that pathways other than the canonical Raf/Mek/Erk cascade contribute to MPD development.",
@@ -31,5 +69,7 @@
   "organism": "mouse",
   "tissue": "spleen",
   "genotype": "K-Ras+/V14I",
-  "notes": "Results: Inhibition of the Mek Kinase in Young and Adult K-RasV14I Mice (adult 4-mo-old K-Ras+/V14I mice with MPD, n = 11, treated with PD0325901 5 mg/kg i.p. daily for 4 wk; Fig. 6C)."
+  "notes": "Results: Inhibition of the Mek Kinase in Young and Adult K-RasV14I Mice (adult 4-mo-old K-Ras+/V14I mice with MPD, n = 11, treated with PD0325901 5 mg/kg i.p. daily for 4 wk; Fig. 6C). Grounded 2026-12-26 via SRI Name Resolver / Node Normalizer (NCBITaxon:9606), EBI OLS4 (UBERON/CL/OBI/HP), and RTX-KG2 (0 existing edges for checked KRAS/mirdametinib pairs). PD0325901 grounded to mirdametinib (CHEBI:88249); negative polarity for adult MPD efficacy.",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002106"
 }

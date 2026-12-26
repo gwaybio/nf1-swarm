@@ -9,9 +9,26 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "KRAS",
+    "subject_id": "NCBIGene:3845",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "myeloproliferative neoplasm",
+    "object_id": "MONDO:0020076"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020076",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "Bone marrow cells from K-Ras+/V14I mice reconstitute hematopoiesis in recipient mice and induce myeloproliferative disorder between 30 and 34 weeks after transplantation, whereas wild-type bone marrow cells do not.",
@@ -32,5 +54,7 @@
   "tissue": "bone marrow",
   "genotype": "K-Ras+/V14I",
   "assay": "bone marrow transplantation",
-  "notes": "Results: Stem Cell Origin of K-RasV14I-Driven MPD (K-Ras+/+ n = 20 and K-Ras+/V14I n = 14 B6-backcrossed donors into lethally irradiated B6 recipients)."
+  "notes": "Results: Stem Cell Origin of K-RasV14I-Driven MPD (K-Ras+/+ n = 20 and K-Ras+/V14I n = 14 B6-backcrossed donors into lethally irradiated B6 recipients). Grounded 2026-12-26 via SRI Name Resolver / Node Normalizer (NCBITaxon:9606), EBI OLS4 (UBERON/CL/OBI/HP), and RTX-KG2 (0 existing edges for checked KRAS/mirdametinib pairs).",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0002371"
 }
