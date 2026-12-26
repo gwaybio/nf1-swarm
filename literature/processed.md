@@ -3172,3 +3172,4 @@
 | Saville et al. (1955) Br Med J | 14363873 | 5 | 2026-12-26 | 40f14175, a0c627ef, f2f0a4c9, 6a543b15, d9f3e6cc |
 | Chono et al. (1985) Neurol Med Chir (Tokyo) | 2409466 | 2 | 2026-12-26 | ebac3aef, f54f843e |
 | Gremer et al. (2011) Hum Mutat | 20949621 | 10 | 2026-12-26 | ba7e01bd, d9259bf8, e08bec70, d3be39a2, 8a1ebc8f, 8895bf68, 16f6d660, 7e9c9e97, 94958c89, 111baac4 |
+| Georgiou A, Stewart A, Cunningham D et al. (2020) — Mol Cancer Res | 32098826 | 18 | 2026-12-26 | 0eb79180, 71525f6f, e4626b55, a77176e6, 3e8c15bc, c25d6721, 03d9a9a1, 141d2a63, a3e1f7e8, 91ad5364, 77c18c0c, 977843fc, 4e5c3a64, 859aed30, 05c689e3, 9f1a4f50, 1515c114, 4b955666 |
