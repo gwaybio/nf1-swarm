@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -32,16 +32,57 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6598",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8216",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Case presentation (39-year-old Chinese male with bilateral orbital neurofibromas, lumbosacral plexiform neurofibromas, and subcutaneous neck neurofibromas). No cafe-au-lait spots, axillary or inguinal freckling, or Lisch nodules were found, and family history was negative. Variant field left null because schema variant normalization is NF1-specific; PTPN11 reference sequence not stated.",
+  "notes": "Case presentation (39-year-old Chinese male with bilateral orbital neurofibromas, lumbosacral plexiform neurofibromas, and subcutaneous neck neurofibromas). No cafe-au-lait spots, axillary or inguinal freckling, or Lisch nodules were found, and family history was negative. Variant field left null because schema variant normalization is NF1-specific; PTPN11 reference sequence not stated. Grounding (otto, 2026-12-26): Claim-only (semantic_triple: null) because this is a composite negative multi-gene panel (NF1, NF2, SMARCB1, LZTR1) plus positive germline PTPN11 finding in a neurofibroma patient not meeting NF1 diagnostic criteria. SRI Name Resolver + Node Normalizer (queried 2026-12-26) and NF1 core cache: PTPN11 -> NCBIGene:5781, NF1 -> NCBIGene:4763, NF2 -> NCBIGene:4771, SMARCB1 -> NCBIGene:6598, LZTR1 -> NCBIGene:8216 (all NCBITaxon:9606); neurofibroma -> MONDO:0016755, neurofibromatosis type 1 -> MONDO:0018975; organism -> NCBITaxon:9606. RTX-KG2 edge check (2026-12-26): 0 matches for NCBIGene:5781|MONDO:0016755.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }

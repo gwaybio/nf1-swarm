@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -30,18 +30,46 @@
   "assay": "targeted next-generation sequencing",
   "assay_id": null,
   "variant": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PTPN11",
+    "subject_id": "NCBIGene:5781",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5781",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single case report (39-year-old Chinese male; Introduction and Case presentation). CT-guided biopsy of lumbosacral plexus tumors and biopsy of palpable neck subcutaneous nodules confirmed WHO grade I neurofibromas; MRI showed bilateral intra-orbital masses involving the ophthalmic division of cranial nerve V and bilateral symmetric multiloculated lumbosacral plexus tumors extending to the pelvis; electrophysiology showed severe axonal and demyelinating sensorimotor polyneuropathy with CSF protein 1488.9 mg/L (reference 150-450 mg/L) and sural nerve loss of myelinated fibers. Variant field left null because schema variant normalization is NF1-specific; PTPN11 reference sequence not stated. MutationTaster predicted potentially disease-causing and SIFT assessed protein-function disruption. Note: Discussion paragraph 4 contains an internal typo referring to p.Thr468Met as the patient mutation; Abstract, Introduction, Case presentation, and Figure 2 all specify c.836A>G (p.Y279C).",
+  "notes": "Single case report (39-year-old Chinese male; Introduction and Case presentation). CT-guided biopsy of lumbosacral plexus tumors and biopsy of palpable neck subcutaneous nodules confirmed WHO grade I neurofibromas; MRI showed bilateral intra-orbital masses involving the ophthalmic division of cranial nerve V and bilateral symmetric multiloculated lumbosacral plexus tumors extending to the pelvis; electrophysiology showed severe axonal and demyelinating sensorimotor polyneuropathy with CSF protein 1488.9 mg/L (reference 150-450 mg/L) and sural nerve loss of myelinated fibers. Variant field left null because schema variant normalization is NF1-specific; PTPN11 reference sequence not stated. MutationTaster predicted potentially disease-causing and SIFT assessed protein-function disruption. Note: Discussion paragraph 4 contains an internal typo referring to p.Thr468Met as the patient mutation; Abstract, Introduction, Case presentation, and Figure 2 all specify c.836A>G (p.Y279C). Grounding (otto, 2026-12-26): SRI Name Resolver + Node Normalizer (queried 2026-12-26) and NF1 core cache; PTPN11 -> NCBIGene:5781 (NCBITaxon:9606), plexiform neurofibroma -> MONDO:0003304 (HP:0009732 normalizes to MONDO:0003304), neurofibroma -> MONDO:0016755 (HP:0001067 normalizes to MONDO:0016755); organism -> NCBITaxon:9606. RTX-KG2 edge check (2026-12-26): 0 matches for NCBIGene:5781|MONDO:0003304, NCBIGene:5781|MONDO:0016755, NCBIGene:5781|HP:0009732, NCBIGene:5781|HP:0001067.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
