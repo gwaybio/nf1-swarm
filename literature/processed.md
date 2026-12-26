@@ -2385,3 +2385,4 @@
 | Hiramatsu et al. (2007) Interv Neuroradiol | 20566083 | 4 | 2026-12-25 | pending_646b081d, pending_4fccb80e, pending_473eaaa3, pending_85fda995 |
 | Chieng GH, Bhatnagar A, Mirza M et al. (2010) — BMJ Case Rep | 22778282 | 1 | 2026-12-25 | pending_f947c1fb |
 | Hiramatsu et al. (2012) | 22729080 | 2 | 2026-12-25 | 40bb4059, 5d88495c |
+| Gosein et al. (2013) Case Rep Radiol | 23691413 | 3 | 2026-12-25 | 7ccc26d4, eae14212, 12b55047 |
