@@ -8,9 +8,11 @@
   "knowledge_level": "observation",
   "source_quote": "She was initially treated with two rounds of intravenous antibiotics and VPS removal without improvement. She ultimately underwent an appendectomy, which revealed pathologic evidence of NF.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "appendix",
+  "tissue_id": "UBERON:0001154",
   "assay": "diagnostic laparoscopy, appendectomy, and histopathology",
-  "notes": "Single case report (Abstract and Case Report). Repeat CTAP after IV antibiotics and VPS explantation showed resolution of the right lower quadrant fluid collection but persistent abnormal right lower quadrant anatomy and appendiceal thickening; diagnostic laparoscopy and appendectomy established the diagnosis of appendiceal neurofibroma.",
+  "notes": "Single case report (Abstract and Case Report). Repeat CTAP after IV antibiotics and VPS explantation showed resolution of the right lower quadrant fluid collection but persistent abnormal right lower quadrant anatomy and appendiceal thickening; diagnostic laparoscopy and appendectomy established the diagnosis of appendiceal neurofibroma. Grounding (2026-12-25, SRI Name Resolver + Node Normalizer + EBI OLS4): MONDO:0018975 (neurofibromatosis type 1), HP:0001067 (Neurofibroma; no specific appendiceal neurofibroma term in MONDO/HPO, anatomical site captured via tissue_id UBERON:0001154 vermiform appendix), HP:0002027 (Abdominal pain); generic 'intravenous antibiotics' left ungrounded per drug-class rule. RTX-KG2 edge check (MONDO:0018975|HP:0001067, MONDO:0018975|HP:0002027): 0 matches. Claim-only (semantic_triple: null): clinical outcome and diagnostic workup narrative with generic drug class and surgical procedures.",
   "source_pmid": "PMID:33898000",
   "source_doi": "DOI:10.1093/jscr/rjab115",
   "source_title": "Appendiceal neurofibroma in a patient with neurofibromatosis 1 and recurrent abdominal infections from ventriculoperitoneal shunt: a case report",
@@ -19,7 +21,26 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0001067",
+      "label": "Phenotype",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002027",
+      "label": "Phenotype",
+      "name": "Abdominal pain",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,6 +52,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }

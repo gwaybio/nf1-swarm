@@ -8,9 +8,10 @@
   "knowledge_level": "observation",
   "source_quote": "A 52-year-old woman presented to the emergency department (ED) with altered mental status. She had a history of NF1 complicated by aqueductal stenosis and resultant hydrocephalus for which a ventriculoperitoneal shunt (VPS) was placed 13 years prior.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": null,
   "assay": null,
-  "notes": "Single case report (Case Report section); ventriculoperitoneal shunt was placed 13 years prior to the reported presentation and underwent multiple revisions for recurrent infections.",
+  "notes": "Single case report (Case Report section); ventriculoperitoneal shunt was placed 13 years prior to the reported presentation and underwent multiple revisions for recurrent infections. Grounding (2026-12-25, SRI Name Resolver + Node Normalizer + EBI OLS4): MONDO:0018975 (neurofibromatosis type 1), HP:0002410 (Aqueductal stenosis; kept as HPO Phenotype rather than SRI-normalized MONDO:0009361 autosomal recessive congenital stenosis), HP:0000238 (Hydrocephalus). RTX-KG2 edge check (MONDO:0018975|HP:0002410, MONDO:0018975|HP:0000238, MONDO:0018975|MONDO:0001150): 0 matches. Claim-only (semantic_triple: null): multi-phenotype clinical history (aqueductal stenosis + resultant hydrocephalus + VP shunt) cannot be reduced to a single Biolink triple without dropping part of the claim.",
   "source_pmid": "PMID:33898000",
   "source_doi": "DOI:10.1093/jscr/rjab115",
   "source_title": "Appendiceal neurofibroma in a patient with neurofibromatosis 1 and recurrent abdominal infections from ventriculoperitoneal shunt: a case report",
@@ -19,7 +20,26 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0002410",
+      "label": "Phenotype",
+      "name": "Aqueductal stenosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0000238",
+      "label": "Phenotype",
+      "name": "Hydrocephalus",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -31,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
