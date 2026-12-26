@@ -14,8 +14,29 @@
   "source_tier": "primary",
   "source_quote": "Our clinical cohort included five LGGs from patients with previously known cancer predisposition syndromes, including four patients with NF1 and one patient with NS. There were no alterations in BRAF by SNP array analysis or sequencing of the commonly mutated exon 15.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "From Discussion (confirming Results, 'SNP array findings in LGGs in the setting of cancer predisposition syndromes': 'We did not identify any additional BRAF alterations in the tumors from these patients'). The 4 NF1 cases were 10-286, 10-302, 12-229, and 12-379. Negative finding (no BRAF fusions or exon 15 mutations detected in n=4 NF1 LGGs).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018997",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "From Discussion (confirming Results, 'SNP array findings in LGGs in the setting of cancer predisposition syndromes': 'We did not identify any additional BRAF alterations in the tumors from these patients'). The 4 NF1 cases were 10-286, 10-302, 12-229, and 12-379. Negative finding (no BRAF fusions or exon 15 mutations detected in n=4 NF1 LGGs). Grounding (2026-12-26, Otto): SRI Name Resolver & Node Normalizer (taxon NCBITaxon:9606) + NF1 core cache; NCBIGene:673 (BRAF), MONDO:0021637 (low grade glioma), MONDO:0018975 (neurofibromatosis type 1), MONDO:0018997 (Noonan syndrome), NCBITaxon:9606 (Homo sapiens), UBERON:0000955 (brain). Claim-only (semantic_triple: null): negative finding is specific to NF1/Noonan-associated LGGs (n=4+1), so a negative BRAF -> MONDO:0021637 triple would have over-broad object granularity. RTX-KG2 check: NCBIGene:673 -> MONDO:0021637 has 0 existing edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +47,18 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "Illumina Human610-Quad and HumanOmni1-Quad genotyping bead SNP array and Sanger sequencing of BRAF exon 15"
 }
