@@ -7,7 +7,18 @@
   "source_year": 2025,
   "source_date": "2025-05-09",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,18 +30,23 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -38,7 +54,13 @@
   "assay_id": null,
   "variant": {
     "text": "c.987A>G (p.K329K)",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31200520A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.987A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.(Lys329=)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
   "pending_id": "e6b33645",
   "claim_text": "In peripheral blood mRNA from the NF1 proband carrying heterozygous NF1 NM_001042492.3:c.987A>G (p.K329K), RNA sequencing and RT-PCR demonstrated aberrant NF1 mRNA splicing with partial deletion of exon 9 downstream of the variant site.",
@@ -46,5 +68,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "RNA-seq revealed that in the proband’s NF1 gene, there was a partial deletion of bases to the right of the variation site in exon 9 and on the left side of some reads of exon 10 (Figures 3A,B). Gel electrophoresis revealed two bands with sizes corresponding to the expected lengths for both the wild-type and the mutated allele.",
-  "notes": "Section 3.3 (Figure 3A-D) and Section 3.4 (LR-PCR RNA-seq, Figure 4A-C) on patient peripheral blood cDNA. Arithmetic discrepancy noted in Section 3.3: Primer pair 1 products are reported as 221 nt and 155 nt (difference 66 nt) and Primer pair 2 products as 186 nt and 111 nt (difference 75 nt), yet the text states ‘a consistent 75 nucleotide deletion between the bands for both primer pairs’."
+  "notes": "Section 3.3 (Figure 3A-D) and Section 3.4 (LR-PCR RNA-seq, Figure 4A-C) on patient peripheral blood cDNA. Arithmetic discrepancy noted in Section 3.3: Primer pair 1 products are reported as 221 nt and 155 nt (difference 66 nt) and Primer pair 2 products as 186 nt and 111 nt (difference 75 nt), yet the text states ‘a consistent 75 nucleotide deletion between the bands for both primer pairs’. Grounding (2026-12-25, Otto): claim-only (semantic_triple: null per DESIGN.md A7; no Biolink predicate in edge_constraints.yaml for variant-induced aberrant mRNA splicing of NF1); NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1) via SRI Name Resolver / Node Normalizer (nf1_core_cache); context NCBITaxon:9606 (Homo sapiens), UBERON:0000178 (blood) via identifier_lookups.py; variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (NC_000017.11:g.31200520A>G, NM_001042492.3:c.987A>G, NP_001035957.1:p.(Lys329=))."
 }
