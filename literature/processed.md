@@ -2822,3 +2822,4 @@
 | Chen Z et al. (2023) J Clin Invest | 37733448 | 12 | 2026-12-26 | 31d22b34, fd50e2ed, 58edeebf, c53e26a5, f664722d, 79e2dea7, ca5b027d, c498405c, a380d002, 80bb15aa, 89d50e0e, dfa30caa |
 | Borovika A, Deksnis R, Zariņš J, Isajevs S (2023) Int J Surg Case Rep — sporadic non-NF1 right vagus nerve MPNST case report (62-year-old female explicitly without physical or anamnestic data of NF1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 36857802 | 0 | 2026-12-26 | 0 claims |
 | Ota et al. (2024) — JMA J | 38721077 | 12 | 2026-12-26 | f755c993, 01447413, f452b1fb, 30fafa90, 8c3eaae5, 47b8c110, 04b129c5, 3cb07d2c, 3862748a, 925a385e, 8bcee538, d1b49aca |
+| Blakeley et al. (2018) Neurology | 29987129 | 8 | 2026-12-26 | 698b382a, 87e5cf65, 11f448d5, 0ddbe138, ca3b07a0, 99e72033, 179eda98, 7ec4627c |
