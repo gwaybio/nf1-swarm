@@ -2537,3 +2537,4 @@
 | Kang et al. (2022) — Sensory neuronopathy in a patient with NF1 | 36397418 | 5 | 2026-12-25 | 46bb9cc7, cc388d3b, a41ce38e, cf608636, e19b8ab6 |
 | Sum et al. (2021) J Neurosurg Case Lessons | 35855190 | 4 | 2026-12-25 | 4fcbcb0a, 1f622693, cb29125e, c80e1cad |
 | Schmalhofer et al. (2024) Orphanet J Rare Dis | 39497113 | 5 | 2026-12-25 | pending_2ab369fa, pending_e264d592, pending_d4dc7ee8, pending_36ea8632, pending_22be68f3 |
+| Ristow et al. (2024) EJNMMI Res | 39729173 | 8 | 2026-12-25 | 9fd858b3, 6cd9c3ab, 57058493, e1e5b590, 9dac19a5, 447e9c98, adb54b78, 6f3301b4 |
