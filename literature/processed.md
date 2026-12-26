@@ -2283,3 +2283,4 @@
 | Kowal K, Skrzypek M (2024) PLoS One | 39536012 | 9 | 2026-12-25 | pending_b42cffa1, pending_ee8e23d6, pending_3810f210, pending_b2aa3444, pending_743da459, pending_f6bbda71, pending_575da05e, pending_b1d628fa, pending_1257b74a |
 | Muñoz D, Jodar M, Valls L et al. (2025) | 40481533 | 12 | 2026-12-25 | d1215427, 9ec7b439, 21c65506, c1cdd100, 2d51299f, 5f6c2b6f, bf6b2a0c, 618b8c1c, ffd22d25, a9132b8b, cab50029, b354656c |
 | Ou M, Ho SK, Luk HM et al. (2025) Sci Rep | 41398366 | 26 | 2026-12-25 | c13d63d4, 3649da78, 408ec5be, 3c472ddd, 94d7f3dc, 41ba6b81, 06fdb539, a618c1b2, 12c30274, 7a92c0ae, 40c98a45, a4513954, 5ceede75, 0eff48a3, 401bf3e7, 351a7084, 110559a9, 2d8a9b8a, 75c0c328, 5a5a9948, 29f020de, 83499d75, 0d4ff3e7, 8afe346b, d9386272, 1246b029 |
+| Salamon J, Widemann BC, Gross AM et al. (2025) | 41473742 | 4 | 2026-12-25 | 62a59072, 6cfb0fdd, 9b23f2cc, 637ce288 |
