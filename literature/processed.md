@@ -3193,3 +3193,4 @@
 | Li K, Won CH, Moon SE (2005) Acta Derm Venereol | 16396811 | 4 | 2026-12-26 | f4e7e195, 3ed1538e, 3059c22e, 42e0a1ed |
 | Niddam et al. (2017) — Plast Reconstr Surg Glob Open | 28831354 | 4 | 2026-12-26 | 02e02f48, a658437a, 32c78a17, 5bd4c26e |
 | Ibarrola et al. (2019) | 30949358 | 3 | 2026-12-26 | cfb35634, 85281ed4, b89c6e39 |
+| Hannah-Shmouni et al. (2022) | 35456261 | 9 | 2026-12-26 | efadb86d, 8f8fc6b9, 52de3b7c, dca9d366, 8b15233f, 59b54a89, e54b9727, 8ed8e5f8, 6e31ec9d |
