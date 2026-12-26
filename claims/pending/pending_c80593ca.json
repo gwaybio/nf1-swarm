@@ -10,7 +10,18 @@
   "source_date": "2023-12-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_VU02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,20 +32,25 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "BJFF.6",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_VU02",
   "cell_type": "microglia-like cell (hiMGL)",
-  "cell_type_id": null,
+  "cell_type_id": "CL:0000129",
   "tissue": null,
   "tissue_id": null,
   "genotype": null,
   "genotype_id": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001271",
   "variant": null,
   "pending_id": "c80593ca",
   "claim_text": "Bulk RNA sequencing of heterozygous NF1-mutant (M1 and M3) male BJFF.6 hiMGL cells reveals no differentially represented KEGG pathways or GSEA biological functions relative to isogenic control hiMGL cells (FDR < 0.25 at fold-change cutoffs of 2, 3, and 5).",
@@ -43,5 +59,5 @@
   "construct": "heterozygous NF1-mutant male BJFF.6 hiPSC lines (M1: c.1149C>A;p.Cys383X, M3: c.3431-32_dupGT;p.Thr1145Val_FS)",
   "assay": "bulk RNA sequencing (DESeq2, KEGG, GSEA)",
   "source_quote": "Gene Ontology (KEGG) analysis and gene set enrichment analysis (GSEA) revealed no differentially represented pathways or biological functions between NF1-mutant hiMGL cells relative to those of their CTL counterparts (false discovery rate or FDR<0.25). Moreover, no significant differences in pathway or biological function enrichment were observed using fold change cutoffs of either 2 or 3 (Fig. S3).",
-  "notes": "Results (Fig. 3, Fig. S3) & Methods ('RNA sequencing and analysis'): n=4 independently generated hiMGL cultures per genotype (CTL, M1, M3; M2 excluded because RNA failed quality control checks); hg38 Ensembl release 105, STAR v2.7.8a, DESeq2; GEO accession GSE203647. Only 0.044% of expressed genes differed between NF1-mutant and CTL at |FC|>5, FDR<0.05."
+  "notes": "Results (Fig. 3, Fig. S3) & Methods ('RNA sequencing and analysis'): n=4 independently generated hiMGL cultures per genotype (CTL, M1, M3; M2 excluded because RNA failed quality control checks); hg38 Ensembl release 105, STAR v2.7.8a, DESeq2; GEO accession GSE203647. Only 0.044% of expressed genes differed between NF1-mutant and CTL at |FC|>5, FDR<0.05. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical pathway/GSEA enrichment finding in bulk RNA-seq). Entities: NCBIGene:4763 (NF1), CVCL_VU02 (BJFF.6). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_VU02, cell_type_id=CL:0000129, assay_id=OBI:0001271 (transcription profiling by RNA sequencing assay), ECO:0000178 verified. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), Cellosaurus API (CVCL_VU02 BJFF.6), EBI OLS4 (GO, CL, OBI, ECO), scripts/identifier_lookups.py, scripts/variant_normalizer.py, RTX-KG2c PloverDB."
 }
