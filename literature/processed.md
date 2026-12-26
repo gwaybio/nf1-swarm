@@ -2663,3 +2663,4 @@
 | Arnold et al. (2020) Acta Neuropathol Commun | 32366326 | 8 | 2026-12-26 | pending_33c45926, pending_15c039d4, pending_d7e2e320, pending_8fb06522, pending_8007ff8b, pending_b73015db, pending_b2988d7e, pending_574ec536 |
 | Tao et al. (2025) | 41261655 | 2 | 2026-12-26 | f0a5f9c8, d0509530 |
 | Hongo H et al. (2026) — Pediatr Blood Cancer | 41454800 | 7 | 2026-12-26 | c4f073f9, ba8ca357, 3ca4e757, 4f34e02c, 57b55ef9, 22211b74, c5502e4c |
+| Matthies et al. (2024) | 38603731 | 5 | 2026-12-26 | 5f271bb0, 26c78bf0, 6944265b, 0783c9ba, 52e0e6ce |
