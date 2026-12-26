@@ -2199,3 +2199,4 @@
 | Kenborg et al. (2020) — Genet Med | 32107470 | 5 | 2026-12-25 | pending_0b30f20f, pending_0df7f4d6, pending_7067c0f4, pending_f65b4711, pending_d1527752 |
 | Suenobu et al. (2023) | 37287695 | 10 | 2026-12-25 | pending_c8fc74d9, pending_ce98f834, pending_97998be2, pending_50346c5b, pending_f015a03d, pending_ff8cda32, pending_4368da89, pending_44fd23c6, pending_a6895574, pending_28d3fa2a |
 | Adel Fahmideh et al. (2018) Clin Epidemiol | 29950902 | 4 | 2026-12-25 | b09bc309, a935810a, dfec1eed, f496752a |
+| Foji et al. (2021) Iran J Nurs Midwifery Res | 34422615 | 7 | 2026-12-25 | pending_067fa295, pending_3ded75fd, pending_9160c86b, pending_953c37a5, pending_cdf0f726, pending_f18407b9, pending_fc2e96d3 |
