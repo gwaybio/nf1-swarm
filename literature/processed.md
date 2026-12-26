@@ -2270,3 +2270,4 @@
 | Merker VL et al. (2024) Clin Trials | 38140900 | 5 | 2026-12-25 | c47b7020, 3958f799, 486ce47e, 9d672d6e, eb4a766a |
 | Gao Y, Mo W, Zhu H et al. (2025) | 41675517 | 3 | 2026-12-25 | f13cba65, bea89e18, 230f6367 |
 | Liu et al. (2026) — Cancers (Basel) | 41682000 | 7 | 2026-12-25 | 1b55bf88, d6372a82, be3b0f3c, e01bf645, 107f10fe, f00d8d15, b47fe314 |
+| Cieza Rivera et al. (2024) Orphanet J Rare Dis | 38402381 | 6 | 2026-12-25 | 3ccbdf59, fa125583, 1758e441, 77d366ad, 3fb40041, 6fdbcb56 |
