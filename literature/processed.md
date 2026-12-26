@@ -2214,3 +2214,4 @@
 | Szymanski et al. (2021) PLoS Med | 34464388 | 10 | 2026-12-25 | 4b0cee84, 4c2a7328, 657f5165, 66c829b7, 9ac9f42b, bc61a401, c09acd5f, c211e437, d1289af3, e3ae0b23 |
 | Evans DGR et al. (2020) Genet Med | 31495828 | 10 | 2026-12-25 | aacf6456, 115f0949, abdf1eab, 9bedf9f3, 281e5c86, cc7b201c, bff09629, b6b6cf98, 476b15a4, dfc67097 |
 | Stricker TP et al. (2013) | 23370767 | 6 | 2026-12-25 | ebbd2485, 9c8b60cf, b64e41ad, 3b9ee55a, f5c7f66c, df7ac0b1 |
+| Radomska et al. (2019) — Cancer Discov | 30348676 | 15 | 2026-12-25 | 3d9bee18, c78b955b, ed5088b2, dc486024, 4185254f, 35a90619, 366ca2cb, 46b8fc01, 7aba2006, 3559ea93, 36496f39, 0f8029a4, 2cb6de21, cf7f6f13, 1b733669 |
