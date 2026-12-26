@@ -2340,3 +2340,4 @@
 | Al-Danakh et al. (2022) | 36090331 | 3 | 2026-12-25 | pending_7d37d945, pending_586d97ac, pending_c8c2a200 |
 | Kaplan G, Garg S, Smith DM et al. (2025) | 40009967 | 8 | 2026-12-25 | pending_cb8c952f, pending_b5112952, pending_66bb97eb, pending_cf00900b, pending_0fcbdd8f, pending_88d2e8cb, pending_bad17bfd, pending_29d454f1 |
 | Toro et al. (2021) | 34356257 | 10 | 2026-12-25 | pending_e49bfd8b, pending_fdd6cfe2, pending_a31b9809, pending_8d1195b7, pending_47e4d55a, pending_6ac50b1d, pending_7620c77e, pending_de1518c6, pending_5936e75e, pending_39b2fc0b |
+| Cuvelier et al. (2025) | 40043354 | 8 | 2026-12-25 | 174cf30f, b0121c3f, cf9fa70d, 30ba9c2b, d810c641, 10489547, b9cfb977, 1954d351 |
