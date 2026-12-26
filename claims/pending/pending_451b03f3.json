@@ -19,29 +19,45 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain white matter",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0003544",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "magnetic resonance elastography (MRE)",
   "assay_id": null,
   "variant": null,
-  "notes": "Single-center 3T MRE study (50 Hz, 2.5 mm isotropic resolution, nonlinear inversion). Results (Patient Population): '17 FASI areas from 7 patients with NF1 (6 Female, 1 Male) ages 4-17 years (mean age: 9.9 years)'. Methods: 'Reference tissue for each patient was chosen as the average of all normal appearing white matter in both the cerebrum and cerebellum that was further than 12 mm away from the tumor or FASI boundary' and 'Paired t-tests were used to calculate differences between tumor or FASI and reference tissue.'"
+  "notes": "Single-center 3T MRE study (50 Hz, 2.5 mm isotropic resolution, nonlinear inversion). Results (Patient Population): '17 FASI areas from 7 patients with NF1 (6 Female, 1 Male) ages 4-17 years (mean age: 9.9 years)'. Methods: 'Reference tissue for each patient was chosen as the average of all normal appearing white matter in both the cerebrum and cerebellum that was further than 12 mm away from the tumor or FASI boundary' and 'Paired t-tests were used to calculate differences between tumor or FASI and reference tissue.' | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 -- quantitative MRE damping ratio comparison of NF1-associated FASIs vs. normal-appearing white matter; no Biolink predicate in edge_constraints.yaml v2.2 captures lesion-vs-reference mechanical property differences, and HPO lacks a general FASI/UBO term so broad parent HP:0410263 is recorded in related_nodes, matching C11182/C16375). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0003544 (brain white matter), assay_id=null (OBI has no magnetic resonance elastography term; method text preserved), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 (checked 2026-12-26 via batch_ground_lookup.py): MONDO:0018975 -> HP:0410263 has 0 direct edges. Sources: SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (UBERON, OBI, HP), scripts/identifier_lookups.py, edge_constraints.yaml v2.2, claim_contract.yaml v3.0 (2026-12-26)."
 }

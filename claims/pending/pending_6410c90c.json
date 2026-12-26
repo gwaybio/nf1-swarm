@@ -19,29 +19,50 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain white matter",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0003544",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "magnetic resonance elastography (MRE)",
   "assay_id": null,
   "variant": null,
-  "notes": "Single-center 3T MRE study comparing relative mechanical properties (normalized to each patient's normal-appearing white matter >12 mm from lesion boundary). Results (Patient Population) and Table 1: 20 LGGs from 17 patients (ages 5-16 years, 4 with NF1: Patients 6, 13, 16, 17) and 17 FASI areas from 7 NF1 patients (ages 4-17 years; Patient 6 had both LGG and FASIs)."
+  "notes": "Single-center 3T MRE study comparing relative mechanical properties (normalized to each patient's normal-appearing white matter >12 mm from lesion boundary). Results (Patient Population) and Table 1: 20 LGGs from 17 patients (ages 5-16 years, 4 with NF1: Patients 6, 13, 16, 17) and 17 FASI areas from 7 NF1 patients (ages 4-17 years; Patient 6 had both LGG and FASIs). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 -- quantitative MRE relative shear stiffness comparison between NF1-associated FASIs and pediatric low-grade gliomas; no Biolink predicate in edge_constraints.yaml v2.2 captures inter-lesion mechanical property comparisons, and HPO lacks a general FASI/UBO term so broad parent HP:0410263 is recorded in related_nodes, matching C11182/C16375). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality), MONDO:0021637 (low grade glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0003544 (brain white matter), assay_id=null (OBI has no magnetic resonance elastography term; method text preserved), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 (checked 2026-12-26 via batch_ground_lookup.py): MONDO:0018975 -> MONDO:0021637 and MONDO:0018975 -> HP:0410263 each have 0 direct edges. Sources: SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (UBERON, OBI, HP), scripts/identifier_lookups.py, edge_constraints.yaml v2.2, claim_contract.yaml v3.0 (2026-12-26)."
 }
