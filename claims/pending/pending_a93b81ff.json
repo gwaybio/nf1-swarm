@@ -10,7 +10,18 @@
   "source_year": 2020,
   "source_date": "2020-02-19",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:100526136",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:103158530",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,19 +33,24 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Sus scrofa (miniswine)",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9823",
   "cell_line": null,
   "cell_line_id": null,
-  "cell_type_id": null,
-  "tissue_id": null,
+  "cell_type_id": "CL:0000129",
+  "tissue_id": "UBERON:0000955",
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "a93b81ff",
   "claim_text": "Abcam anti-CD68 antibody (#ab125212 at 1:400) detects reactive microglia in the cortex, cerebellum, hippocampus, and thalamus of NF1 mutant and wild-type miniswine brain tissue.",
@@ -43,5 +59,5 @@
   "tissue": "cortex, cerebellum, hippocampus, and thalamus",
   "genotype": "NF1 mutant and wild-type",
   "assay": "immunohistochemistry on formalin-fixed paraffin-embedded tissue microarray",
-  "notes": "Full text read from PMC7029865 (no ErratumIn). Quote preserves source typo 'indentified'. Methods ('Tissue microarray'): n=1 15-month-old male NF1 miniswine and n=1 15-month-old female wild-type miniswine, with 3-week-old C57Bl/6J wild-type mouse cerebral cortex positive control (Fig 2E). Immunogen BLAST showed 69% identity to Sus scrofa (Methods). Results para 5 notes no CD68 staining in cortical/hippocampal/thalamic neurons or cerebellar granular cells; note that Results text states 'cytoplasm' while Table 1 and Fig 2 caption state 'membrane'."
+  "notes": "Full text read from PMC7029865 (no ErratumIn). Quote preserves source typo 'indentified'. Methods ('Tissue microarray'): n=1 15-month-old male NF1 miniswine and n=1 15-month-old female wild-type miniswine, with 3-week-old C57Bl/6J wild-type mouse cerebral cortex positive control (Fig 2E). Immunogen BLAST showed 69% identity to Sus scrofa (Methods). Results para 5 notes no CD68 staining in cortical/hippocampal/thalamic neurons or cerebellar granular cells; note that Results text states 'cytoplasm' while Table 1 and Fig 2 caption state 'membrane'. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7 — antibody/IHC reagent validation in NF1 miniswine; no Biolink predicate in edge_constraints.yaml v2.2 fits). Entities (HAS_OBJECT): NCBIGene:100526136 (Sus scrofa NF1), NCBIGene:103158530 (Sus scrofa CD68). Context: organism_id=NCBITaxon:9823 (Sus scrofa), cell_type_id=CL:0000129 (microglial cell; reactive state preserved in cell_type), tissue_id=UBERON:0000955 (brain; composite of cortex, cerebellum, hippocampus, thalamus), genotype_id=null (porcine allele), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000179 verified. Sources (accessed 2026-12-26): NCBI Gene & Taxonomy E-utilities (NCBITaxon:9823 Sus scrofa); SRI Name Resolver & SRI Node Normalizer (nodenormalization-sri.renci.org, Biolink v4.4.3 / local edge_constraints.yaml v2.2); EBI OLS4 (CL, UBERON, OBI, ECO) verified via scripts/identifier_lookups.py; RTX-KG2c check: not applicable (claim-only antibody/IHC reagent validation claims with semantic_triple: null)."
 }
