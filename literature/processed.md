@@ -2869,3 +2869,4 @@
 | Selt et al. (2020) J Neurooncol | 33026636 | 7 | 2026-12-26 | pending_762b7c55, pending_53ddacf4, pending_0c0bf9ff, pending_9f6f5dd4, pending_702a3630, pending_0abd0620, pending_58fab312 |
 | Chen JJ et al. (2024) | 38832183 | 4 | 2026-12-26 | pending_735ce6bd, pending_ae8ca87e, pending_a881118c, pending_f7870e77 |
 | Schindehütte M, Meller E, Kampf T et al. (2025) — Eur Radiol Exp | 40437318 | 8 | 2026-12-26 | 7ee69069, 561821a0, 833bf2f1, 68ebb01e, b0092bef, c130da4d, 2e0a6584, 32a2ae0a |
+| Roth et al. (2014) Cancer Genet | 24767714 | 5 | 2026-12-26 | c00e7e08, bf7ea571, 7aa96b73, 3059161d, 54eebdd6 |
