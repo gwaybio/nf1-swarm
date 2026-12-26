@@ -12,8 +12,21 @@
   "source_year": 2016,
   "source_date": "2016-01-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case report (N=1, 26-year-old female with NF-1). Treatment context from Case report: 'The patient underwent sectoral pan-retinal photocoagulation in the right eye'; baseline right eye BCVA was 20/20.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001538",
+      "name": "retinal ischemia",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case report (N=1, 26-year-old female with NF-1). Treatment context from Case report: 'The patient underwent sectoral pan-retinal photocoagulation in the right eye'; baseline right eye BCVA was 20/20. Grounding (Otto, 2026-12-26): SRI Name Resolver + NodeNormalizer + EBI OLS4 (MONDO/UBERON/OBI, queried 2026-12-26): neurofibromatosis type 1 -> MONDO:0018975 (Disease), retinal ischemia -> MONDO:0001538 (Disease), human -> NCBITaxon:9606, retina -> UBERON:0000966; no exact OBI term for fundus examination. Claim-only (semantic_triple: null, DESIGN.md A7): measured clinical follow-up outcome (maintained BCVA, absence of fibrovascular proliferation at 1 year) after a laser procedure (sectoral pan-retinal photocoagulation), not a drug-disease triple. RTX-KG2 (local DB, queried 2026-12-26): 0 existing edges for MONDO:0018975|MONDO:0001538.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +39,18 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "retina",
+  "tissue_id": "UBERON:0000966",
   "assay": "fundus examination"
 }

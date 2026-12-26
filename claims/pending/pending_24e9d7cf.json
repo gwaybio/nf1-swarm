@@ -12,8 +12,27 @@
   "source_year": 2016,
   "source_date": "2016-01-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case report (N=1, 26-year-old female with childhood-diagnosed NF-1). Imaging diagnosis only ('suggestive of a Nerve-Sheath tumor/neurofibroma'); no histopathology reported.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002027",
+      "name": "Abdominal pain",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case report (N=1, 26-year-old female with childhood-diagnosed NF-1). Imaging diagnosis only ('suggestive of a Nerve-Sheath tumor/neurofibroma'); no histopathology reported. Grounding (Otto, 2026-12-26): SRI Name Resolver + NodeNormalizer + EBI OLS4 (MONDO/HPO/UBERON/OBI, queried 2026-12-26): neurofibromatosis type 1 -> MONDO:0018975 (Disease), abdominal pain -> HP:0002027 (Phenotype), neurofibroma -> HP:0001067 (Phenotype; NodeNormalizer canonical MONDO:0016755), human -> NCBITaxon:9606, paraspinal region -> UBERON:8480060, magnetic resonance imaging -> OBI:0002985. Claim-only (semantic_triple: null, DESIGN.md A7): imaging-only N=1 observation ('suggestive of a nerve-sheath tumor/neurofibroma', no histopathology) linking presenting abdominal pain and a D10 paravertebral mass; no Biolink predicate fits cleanly without overstating unconfirmed tumor histology. RTX-KG2 (local DB, queried 2026-12-26): 0 existing edges for MONDO:0018975|HP:0001067, MONDO:0018975|MONDO:0016755, or MONDO:0018975|HP:0002027.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +45,19 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "paraspinal region",
-  "assay": "magnetic resonance imaging"
+  "tissue_id": "UBERON:8480060",
+  "assay": "magnetic resonance imaging",
+  "assay_id": "OBI:0002985"
 }
