@@ -13,8 +13,24 @@
   "source_date": "2025-01-02",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "notes": "Section 3.2 and Table 4 (n=83 with complete mutation data, N=32 with PN morbidity; 7 excluded for missing mutation type). Table 4 Model 2 (adjusted for sex, variant type, PN location) reports age at last evaluation OR 1.05 (95% CI 0.98-1.13), p = 0.05; model AUC 0.64 (95% CI 0.52-0.76), sensitivity 31.3%, specificity 92.2%. Note: 95% CI spans 1.0 at p = 0.05 despite prose calling it 'significantly related'.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Section 3.2 and Table 4 (n=83 with complete mutation data, N=32 with PN morbidity; 7 excluded for missing mutation type). Table 4 Model 2 (adjusted for sex, variant type, PN location) reports age at last evaluation OR 1.05 (95% CI 0.98-1.13), p = 0.05; model AUC 0.64 (95% CI 0.52-0.76), sensitivity 31.3%, specificity 92.2%. Note: 95% CI spans 1.0 at p = 0.05 despite prose calling it 'significantly related'. Grounding (2026-12-25, SRI Name Resolver + Node Normalizer): MONDO:0018975 (neurofibromatosis type 1), HP:0009732 (Plexiform neurofibroma; normalizes to MONDO:0003304), NCBIGene:4763 (NF1), NCBITaxon:9606 (Homo sapiens). RTX-KG2 check (MONDO:0018975|HP:0009732, NCBIGene:4763|HP:0009732): 0 matches. Claim-only (semantic_triple: null, DESIGN.md A7): multivariate logistic regression of patient age on clinical PN morbidity.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
