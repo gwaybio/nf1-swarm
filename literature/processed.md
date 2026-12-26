@@ -2399,3 +2399,4 @@
 | Wortsman et al. (2015) Indian J Dermatol | 26288436 | 4 | 2026-12-25 | pending_658cdbed, pending_2148c126, pending_4628ac6d, pending_5cc912f3 |
 | Che et al. (2025) | 40697342 | 7 | 2026-12-25 | 83536557, 49dd570c, 6651dae2, c6ffdcbb, 03dd3c87, 9362fb08, f88b276b |
 | Oh et al. (2012) J Korean Soc Coloproctol | 22816062 | 2 | 2026-12-25 | f7d7167f, bc4a67a3 |
+| Lee J, Kim Y (2025) | 40300560 | 2 | 2026-12-25 | 56da9411, 517e88b0 |
