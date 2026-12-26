@@ -2661,3 +2661,4 @@
 | Fischer-Huchzermeyer et al. (2018) | 30055648 | 11 | 2026-12-26 | pending_3174d70b, pending_180a4359, pending_dd53c218, pending_b772316a, pending_92462e7c, pending_47ea5bca, pending_d9184cc3, pending_2685f419, pending_c1399434, pending_96d7177f, pending_70633d62 |
 | Vasudevan et al. (2025) | 40587782 | 15 | 2026-12-26 | c14bf368, 602afd06, d99553c4, ce794233, 4ed9dff7, 03ac45e6, bcf34051, adce7000, 3b4a5cfc, 34aa59b3, 72a47b96, db648e2c, 5996e9fd, b6fcd46f, 9ab377d1 |
 | Arnold et al. (2020) Acta Neuropathol Commun | 32366326 | 8 | 2026-12-26 | pending_33c45926, pending_15c039d4, pending_d7e2e320, pending_8fb06522, pending_8007ff8b, pending_b73015db, pending_b2988d7e, pending_574ec536 |
+| Tao et al. (2025) | 41261655 | 2 | 2026-12-26 | f0a5f9c8, d0509530 |
