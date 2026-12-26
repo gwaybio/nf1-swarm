@@ -8,27 +8,49 @@
   "source_date": "2019-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100512",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Decreased circulating vitamin D concentration",
+    "object_id": "HP:0100512"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001977",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +65,5 @@
   "source_quote": "As expected, hypovitaminosis D was common (98.6%), as well as BMD reduction in hip and spine sites: In NF1 patients, bone texture evaluated by TBS was low in both sexes without any correlation with clinical or metabolic parameters, suggesting a direct role of the fibromin mutation.",
   "tissue": "serum",
   "assay": "25-hydroxy vitamin D3 (25OHD) measurement",
-  "notes": "Full text unavailable, extracted from abstract (Springer OA PDF returned HTTP 503 bot wall; OpenAccessRepository.it returned 404; no PMCID). Cohort details from abstract: 74 NF1 patients (48 females, 26 males, age 41 ± 12); diagnostic cutoff for hypovitaminosis D not stated in abstract."
+  "notes": "Full text unavailable, extracted from abstract (Springer OA PDF returned HTTP 503 bot wall; OpenAccessRepository.it returned 404; no PMCID). Cohort details from abstract: 74 NF1 patients (48 females, 26 males, age 41 ± 12); diagnostic cutoff for hypovitaminosis D not stated in abstract. | Grounded by Otto (2026-12-25; SRI Name Resolver, SRI Node Normalizer, nf1_core_cache, RTX-KG2c via scripts/batch_ground_lookup.py; ECO/context verified via scripts/identifier_lookups.py; edge_constraints.yaml v2.2): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100512 (Decreased circulating vitamin D concentration; SRI NN normalizes HP:0100512 to MONDO:0100471 'vitamin D deficiency', retained as HP:0100512 Phenotype to satisfy HAS_PHENOTYPE Disease -> Phenotype). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001977 (blood serum), assay_id=null (analytical platform not specified in abstract). RTX-KG2c check: MONDO:0018975 -> HP:0100512 and MONDO:0018975 -> MONDO:0100471 returned 0 edges."
 }

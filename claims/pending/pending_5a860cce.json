@@ -8,27 +8,49 @@
   "source_date": "2019-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100671",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormal trabecular bone morphology",
+    "object_id": "HP:0100671"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001474",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +65,5 @@
   "source_quote": "A homogenous cohort of 61 healthy subjects was used as control group. TBS was lower in NF1 patients (1.266 ± 0.113 vs. 1.346 ± 0.105) without differences between sexes.",
   "tissue": "bone",
   "assay": "trabecular bone score (TBS)",
-  "notes": "Full text unavailable, extracted from abstract (Springer OA PDF returned HTTP 503 bot wall; OpenAccessRepository.it returned 404; no PMCID). Cohort details from abstract: 74 NF1 patients (48 females, 26 males, age 41 ± 12) vs 61 healthy controls; p-values not reported in abstract."
+  "notes": "Full text unavailable, extracted from abstract (Springer OA PDF returned HTTP 503 bot wall; OpenAccessRepository.it returned 404; no PMCID). Cohort details from abstract: 74 NF1 patients (48 females, 26 males, age 41 ± 12) vs 61 healthy controls; p-values not reported in abstract. | Grounded by Otto (2026-12-25; SRI Name Resolver, SRI Node Normalizer, nf1_core_cache, RTX-KG2c via scripts/batch_ground_lookup.py; ECO/context verified via scripts/identifier_lookups.py; edge_constraints.yaml v2.2): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100671 (Abnormal trabecular bone morphology; TBS measures trabecular bone microarchitecture/texture; EFO:0600018 'trabecular bone score' is the measurement trait). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001474 (bone element), assay_id=null (no OBI term for TBS). RTX-KG2c check: MONDO:0018975 -> HP:0100671 returned 0 edges."
 }
