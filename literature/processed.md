@@ -3223,3 +3223,4 @@
 | Mae et al. (2013) Case Rep Dermatol | 24474920 | 4 | 2026-12-26 | 86ff4f40, e0067fb0, fa890954, 68d60862 |
 | Joshi et al. (2015) Clin Med Res | 25380612 | 3 | 2026-12-26 | cab02aaa, 54f94c71, 231ca72c |
 | Galbraith et al. (2011) | 21410948 | 3 | 2026-12-26 | pending_e58f8aaa, pending_9b904bd7, pending_c653defe |
+| Waheed et al. (2016) — BMJ Case Rep | 27932436 | 3 | 2026-12-26 | 082b71f8, 1fa40564, 12471927 |
