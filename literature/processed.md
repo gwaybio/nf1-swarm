@@ -2553,3 +2553,4 @@
 | Derdabi et al. (2018) Pan Afr Med J | 31447984 | 2 | 2026-12-26 | pending_2b97f153, pending_b62b0914 |
 | Pourtsidis et al. (2014) Case Rep Oncol Med | 25317349 | 5 | 2026-12-26 | 57d6f057, f650218d, 020692d2, 6588fed8, 1c3fedcd |
 | Odongo L, Goebeler M, Kneitz H et al. (2022) — Afr Health Sci | 36032459 | 3 | 2026-12-26 | pending_53a67809, pending_75ee092a, pending_9ea02d9f |
+| Abu-Abaa M et al. (2023) Cureus | 36843795 | 4 | 2026-12-26 | pending_e8cd4f12, pending_6ce794c3, pending_dfa4f432, pending_fee05a90 |
