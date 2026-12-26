@@ -2706,3 +2706,4 @@
 | Wang J, Sarkar A, Garcia N et al. (2025) Mol Med | 41023593 | 17 | 2026-12-26 | 0cf5f732, 3d5df2c1, c0cace8c, 3ce57aaa, a7e422e8, 2c20f3ce, 71ed17c3, e822f950, 96a5223b, 8edd1638, a0e3191d, d8130893, 16b58c8e, 69b19130, 1deca6d8, 6e0d8a10, deb1ac05 |
 | Zhang H, Liu J (2024) Transl Cancer Res — pan-cancer bioinformatics analysis of NF2 (Merlin) expression, prognosis, TIME, TMB, MSI, and RNA modification across TCGA/GTEx/CCLE/HPA/cBioPortal (zero mentions of NF1 or neurofibromin 1; out of scope, 0 NF1 claims) | 38482423 | 0 | 2026-12-26 | 0 claims |
 | Liao et al. (2025) — J Korean Neurosurg Soc | 40393479 | 17 | 2026-12-26 | cd6203b8, 5ed9350d, e697ce75, ee598205, 82fb77d3, d6ff871b, 468af074, 5a62350c, d62f49c8, 366766d3, 674c9e27, 889b600d, 02618796, 8f4bbd16, cc3d31a5, 28b9a232, e22ed0d2 |
+| Hagizawa et al. (2020) | 31929887 | 5 | 2026-12-26 | pending_8b54c1c9, pending_879e6087, pending_46e26850, pending_99b8bcb1, pending_d0595bec |
