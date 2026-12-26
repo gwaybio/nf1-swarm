@@ -2773,3 +2773,4 @@
 | Abualjubain et al. (2021) — Cureus | 35141069 | 2 | 2026-12-26 | 58187dbd, 544dedee |
 | Plaisier et al. (2016) Cell Syst | 27426982 | 3 | 2026-12-26 | 9330d6e9, f8b157d7, 1083abdb |
 | Dionysiou M, Makri SC, Ahlawat S et al. (2024) Front Neurol — pediatric case report of selumetinib for multi-lineage mosaic KRAS c.35G>A (p.G12D)-associated epidermal nevus syndrome with spinal nerve root hypertrophy (NF1 excluded on tissue gene panel; NF1 mentioned only in background rationale for selumetinib; out of scope, 0 NF1 claims) | 39385823 | 0 | 2026-12-26 | 0 claims |
+| Swier et al. (2020) PLoS One | 32074109 | 13 | 2026-12-26 | d92461bd, b4fbecc0, 97a7e9ec, a93b81ff, 7a6bcd4b, 67ed9e3a, 8a6cd185, 910fe15b, 18d35218, 95122f41, 6700cb57, fed394c1, e15169ec |
