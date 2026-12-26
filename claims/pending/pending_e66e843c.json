@@ -13,7 +13,28 @@
   "source_date": "2022-02-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025358",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001744",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011488",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -22,8 +43,11 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "corneal endothelial cell",
+  "cell_type_id": "CL:0000132",
   "tissue": "cornea",
+  "tissue_id": "UBERON:0000964",
   "assay": "specular microscopy",
   "source_quote": "Specular microscopy obtained soon after tube shunt surgery demonstrated decreased endothelial density, increased polymegathism and polymorphism in the right eye (Fig. 2).",
   "curation_history": [
@@ -31,7 +55,12 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Single-patient case report (n=1, 11-year-old Hispanic male with NF1). Fig. 2 caption specifies: 'Specular microscopy of the superior corneal endothelium demonstrates decreased endothelial density, increased polymegathism and polymorphism in the right eye. Imaging was performed 50 days after tube shunt surgery.' Discussion notes confounders: specular microscopy was performed 'just under 2 months after implantation of an aqueous drainage device' (though the tube was placed inferiorly while the superior cornea was imaged), and 'the abnormal findings could be secondary to high IOP and chronic use of glaucoma medications, although the fact that these changes are mainly limited to the superior cornea makes these alternative explanations less likely.'"
+  "notes": "Single-patient case report (n=1, 11-year-old Hispanic male with NF1). Fig. 2 caption specifies: 'Specular microscopy of the superior corneal endothelium demonstrates decreased endothelial density, increased polymegathism and polymorphism in the right eye. Imaging was performed 50 days after tube shunt surgery.' Discussion notes confounders: specular microscopy was performed 'just under 2 months after implantation of an aqueous drainage device' (though the tube was placed inferiorly while the superior cornea was imaged), and 'the abnormal findings could be secondary to high IOP and chronic use of glaucoma medications, although the fact that these changes are mainly limited to the superior cornea makes these alternative explanations less likely.' Grounding (2026-12-25, SRI Name Resolver + SRI Node Normalizer, MONDO/HPO/NCBITaxon/CL/UBERON via batch_ground_lookup.py): claim-only (semantic_triple: null per DESIGN.md A7) because this is a composite, confounded post-surgical observational specular microscopy finding (decreased density, polymegathism, polymorphism) rather than a clean direct NF1-to-phenotype edge. Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0025358 (Uveal ectropion), MONDO:0001744 (angle-closure glaucoma), HP:0011488 (Abnormal corneal endothelium morphology), NCBITaxon:9606 (Homo sapiens), CL:0000132 (corneal endothelial cell), UBERON:0000964 (cornea); assay 'specular microscopy' retained as free text (no OBI term). RTX-KG2 check: 0 existing edges for MONDO:0018975|HP:0011488, MONDO:0018975|MONDO:0001744, and MONDO:0018975|HP:0025358."
 }
