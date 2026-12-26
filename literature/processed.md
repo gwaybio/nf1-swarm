@@ -2195,3 +2195,4 @@
 | Giugliano et al. (2019) | 31370276 | 16 | 2026-12-25 | pending_fb0c5577, pending_a48b9175, pending_1feb90f6, pending_c127c30c, pending_23789ef8, pending_b7b7fba2, pending_c0764c9e, pending_adb6181c, pending_04f08d5b, pending_c5456f40, pending_4c233657, pending_dd93ab14, pending_26339222, pending_b28b7d93, pending_6c461ce6, pending_fab9e9c1 |
 | Pacot et al. (2019), Genes (Basel) | 31443423 | 12 | 2026-12-25 | 608271ab, ce4abfb3, 330aa0f8, e459f5a1, 62f6fb00, 344a10b0, b77d94a6, b78e0ad3, 256af9ca, 559adf4b, 85cd28c3, 75965215 |
 | Chamseddin et al. (2019) — JCI Insight | 31038470 | 5 | 2026-12-25 | 1272ae7f, 330aac1f, e1c6f67a, d2330a88, 83e8cd68 |
+| Ferner RE, Thomas M, Mercer G et al. (2017) | 28193237 | 6 | 2026-12-25 | b6b1f6b1, 6cb20140, 575537dd, b3cf0289, 0533ef11, 205b1801 |
