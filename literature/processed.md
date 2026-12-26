@@ -3051,3 +3051,4 @@
 | Liu S, Ran L, Qi D et al. (2020) — BMC Ophthalmol | 32345252 | 5 | 2026-12-26 | 3e6527a1, 8d1a48d9, 9b6e4a1a, 76d98cfe, 02dabdf2 |
 | Marickar YMF, Abraham B (2020) — Int J Surg Case Rep | 33395859 | 4 | 2026-12-26 | 8786780b, 3ee49cff, df73811d, 9eddb478 |
 | Tosun HB et al. (2015) Int Med Case Rep J | 26604833 | 3 | 2026-12-26 | pending_ed9ec3a6, pending_63113a54, pending_f41844c0 |
+| Li Y et al. (2024) | 39187975 | 5 | 2026-12-26 | b34e6b0f, e0b3ae49, 072aea54, bf2cd5b7, 6d95a43d |
