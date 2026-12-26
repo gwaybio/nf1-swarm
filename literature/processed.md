@@ -2917,3 +2917,4 @@
 | Untch et al. (2018) Cancer Res | 29760048 | 6 | 2026-12-26 | pending_0f245fd9, pending_89097584, pending_8676ba94, pending_3c399afa, pending_f6f5db50, pending_cbaaa8f1 |
 | Ni et al. (2024) Transl Cancer Res | 39816564 | 5 | 2026-12-26 | 475f2157, 4b4d302b, 194c3868, 5a8e440e, f2c2b73e |
 | Lalancette et al. (2022) — J Neurodev Disord | 35869419 | 11 | 2026-12-26 | 1145feef, 924f5f74, 304a96cc, 090af569, e0009b39, 30683ac0, bb84b4cf, 578c24da, cb3b94d6, 4b548122, 36465b5f |
+| Trippett et al. (2022) Target Oncol | 35715627 | 5 | 2026-12-26 | 5acf5085, bf3b7442, dcd57b17, 66c8dc72, 4d6fb478 |
