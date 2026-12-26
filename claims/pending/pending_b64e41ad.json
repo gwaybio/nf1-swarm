@@ -8,7 +8,23 @@
   "source_date": "2013-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007088",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +36,15 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "b64e41ad",
   "claim_text": "Kinases differentially expressed between malignant peripheral nerve sheath tumors and matched preexisting plexiform neurofibromas are enriched by pathway analysis for direct regulators of mitosis, several of which show increased mRNA expression in MPNST.",
   "claim_type": "genetic_association",
@@ -32,5 +54,5 @@
   "source_quote": "Pathway analysis demonstrates that differentially expressed kinases are enriched for kinases involved in the direct regulation of mitosis, and several of these show increased expression in malignant peripheral nerve sheath tumors.",
   "tissue": "malignant peripheral nerve sheath tumor and matched preexisting plexiform neurofibroma",
   "assay": "NanoString nCounter expression profiling and pathway enrichment analysis",
-  "notes": "Full text unavailable, extracted from abstract (nature.com OA PDF returned HTTP 503). Cohort: 12 matched surgical pairs of MPNST arising in preexisting plexiform neurofibroma (abstract). Specific enrichment p-values and the full list of upregulated mitotic kinases are in the unavailable full text."
+  "notes": "Full text unavailable, extracted from abstract (nature.com OA PDF returned HTTP 503). Cohort: 12 matched surgical pairs of MPNST arising in preexisting plexiform neurofibroma (abstract). Specific enrichment p-values and the full list of upregulated mitotic kinases are in the unavailable full text. Grounding (otto, 2026-12-25): MONDO:0017827 (malignant peripheral nerve sheath tumor, biolink:Disease) verified via SRI Node Normalizer and curie-registry; HP:0009732 (Plexiform neurofibroma, biolink:PhenotypicFeature; normalizes to MONDO:0003304 in SRI Node Normalizer) resolved via nf1_core_cache; GO:0007088 (regulation of mitotic nuclear division, biolink:BiologicalProcess) resolved via SRI Name Resolver & SRI Node Normalizer; organism NCBITaxon:9606 (Homo sapiens); ECO:0000180 verified against claim_contract.yaml v3.0; tissue_id left null (tumor identity in MONDO/HP, not UBERON); assay_id left null (no exact OBI term for NanoString nCounter expression profiling and pathway enrichment). Claim-only (semantic_triple: null, DESIGN.md A7): pathway enrichment of differentially expressed kinases across two tumor types has no fitting predicate in edge_constraints.yaml v2.2. RTX-KG2: N/A (claim-only)."
 }
