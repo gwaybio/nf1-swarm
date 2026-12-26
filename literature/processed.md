@@ -3132,3 +3132,4 @@
 | Melloh et al. (2013) — Evid Based Spine Care J | 24436700 | 3 | 2026-12-26 | pending_5b8e4d59, pending_f4808ced, pending_f2ac5e1e |
 | Kim et al. (2011) Korean J Thorac Cardiovasc Surg | 22263195 | 3 | 2026-12-26 | c9985079, 538d345a, 77a46b78 |
 | Chen et al. (2014) J Cardiothorac Surg | 24886418 | 3 | 2026-12-26 | eb23c266, 0ea33ecb, 33e56a81 |
+| Nakazawa et al. (2024) JA Clin Rep | 38369643 | 4 | 2026-12-26 | d2d535b8, 50245a3a, 86638888, 0b9706ce |
