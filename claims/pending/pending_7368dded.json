@@ -8,7 +8,28 @@
   "source_date": "2024-07-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003005",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6855",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8929",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,23 +40,28 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "urinary bladder",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001255",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "immunostaining",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": {
     "text": "c.499_502del p.(Cys167Glnfs*10)",
     "reference_sequence": "not stated"
@@ -46,5 +72,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "Immunostaining confirms Schwannian stroma with a strong and diffuse reaction for S100, while the ganglionic and maturing neuroblastic cells are positive for synaptophysin and the neuroblastic marker PhoxB2 ( Figure 2C ). The pathological diagnosis was ganglioneuroma, a maturing subtype.",
-  "notes": "Ultrasound-guided core biopsy (nine cores) of posterior urinary bladder wall mass in a 4-year-old girl with NF1 (Case presentation; note paper text writes 'PhoxB2' while Figure 2C legend writes 'PHOX2B')."
+  "notes": "Ultrasound-guided core biopsy (nine cores) of posterior urinary bladder wall mass in a 4-year-old girl with NF1 (Case presentation; note paper text writes 'PhoxB2' while Figure 2C legend writes 'PHOX2B'). Grounding (2026-12-25, Otto): claim-only (semantic_triple: null; multi-marker biopsy immunostaining profile has no clean Biolink predicate); SRI Name Resolver + Node Normalizer (MONDO:0018975, NCBIGene:6855 SYP/synaptophysin, NCBIGene:8929 PHOX2B) & EBI OLS4 (HP:0003005 Ganglioneuroma, NCBITaxon:9606, UBERON:0001255, OBI:0001986). S100 immunostaining reflects the polyclonal S100 protein family and was not grounded to a single gene. Variant not normalized because reference_sequence is 'not stated'."
 }

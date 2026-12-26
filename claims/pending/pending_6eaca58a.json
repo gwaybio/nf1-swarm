@@ -8,29 +8,57 @@
   "source_date": "2024-07-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005033",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "TREATS",
+    "object": "ganglioneuroma",
+    "object_id": "MONDO:0005033",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "urinary bladder",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001255",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -46,5 +74,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "Her latest MRI was performed 10 months after initiation of trametinib, showing an interval decrease in tumor extent with less involvement over the left side ( Figures 3B, D , dimension: 48.0 mm × 31.0 mm × 11.9 mm). The extension toward the trigone also shrank to 22.5 mm.",
-  "notes": "Trametinib dose was '0.5 mg daily (0.03 mg/kg/day)' started after 6 months of sirolimus; pre-trametinib MRI measured 50.3 mm × 42.6 mm × 18.8 mm with 24.0 mm trigone extension (Case presentation; Figure 3)."
+  "notes": "Trametinib dose was '0.5 mg daily (0.03 mg/kg/day)' started after 6 months of sirolimus; pre-trametinib MRI measured 50.3 mm × 42.6 mm × 18.8 mm with 24.0 mm trigone extension (Case presentation; Figure 3). Grounding (2026-12-25, Otto): SRI Name Resolver + Node Normalizer (CHEBI:75998 trametinib, MONDO:0005033 ganglioneuroma, MONDO:0018975 NF1) & EBI OLS4 (NCBITaxon:9606, UBERON:0001255); assay_id left null (no exact OBI term for pelvic MRI). RTX-KG2 check (CHEBI:75998|MONDO:0005033): 0 direct edges. Variant not normalized because reference_sequence is 'not stated'."
 }

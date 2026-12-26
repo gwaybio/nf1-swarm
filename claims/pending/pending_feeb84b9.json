@@ -8,23 +8,51 @@
   "source_date": "2024-07-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100698",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "trametinib",
+    "subject_id": "CHEBI:75998",
+    "predicate": "TREATS",
+    "object": "Subcutaneous neurofibroma",
+    "object_id": "HP:0100698",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -46,5 +74,5 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "Multiple subcutaneous neurofibromata along the left lateral thigh (white arrow) also showed an interval reduction in size and extent in the follow-up MRI.",
-  "notes": "From Figure 3 legend comparing pre-trametinib coronal T2-weighted STIR MRI with 10-month follow-up MRI on trametinib '0.5 mg daily (0.03 mg/kg/day)' (Case presentation)."
+  "notes": "From Figure 3 legend comparing pre-trametinib coronal T2-weighted STIR MRI with 10-month follow-up MRI on trametinib '0.5 mg daily (0.03 mg/kg/day)' (Case presentation). Grounding (2026-12-25, Otto): SRI Name Resolver + Node Normalizer (CHEBI:75998 trametinib, HP:0100698 Subcutaneous neurofibroma, MONDO:0018975 NF1) & EBI OLS4 (NCBITaxon:9606); tissue_id (subcutaneous tissue of thigh) and assay_id (MRI) left null (no exact UBERON/OBI terms). RTX-KG2 check (CHEBI:75998|HP:0100698): 0 direct edges. Variant not normalized because reference_sequence is 'not stated'."
 }
