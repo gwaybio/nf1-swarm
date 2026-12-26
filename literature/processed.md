@@ -2495,3 +2495,4 @@
 | Xue et al. (2021) — Brain Sci | 34942892 | 3 | 2026-12-25 | ac8afa3d, 5ce7503c, d121590d |
 | Haebich KM et al. (2026) — Dev Med Child Neurol | 40908560 | 11 | 2026-12-25 | 9bf97b3d, 07c04b36, 1c6d8e5b, c8958d68, cf6e4368, 0e23d67c, 18e66059, 535b36a2, bf3fd610, 311abd16, a5e47a9d |
 | Remaud J, Besnard J, Barbarot S et al. (2024) — J Int Neuropsychol Soc | 39422150 | 10 | 2026-12-25 | pending_5dc727a7, pending_08ea4396, pending_e8ec0498, pending_9a51f69f, pending_df2550f4, pending_6d1c2130, pending_c15d82b4, pending_d177c857, pending_1fc53da1, pending_453258ba |
+| Bos-Roubos A et al. (2024) Front Neurol | 39677862 | 15 | 2026-12-25 | 2992c411, c1b85a26, a07cbe90, 36728c32, 35a51bc7, ca19a7cd, 7180611d, 4e4031d0, 691b3366, 7dcaa97f, ff6c88f3, b95bc5d8, 2aaedcd6, ffdf504f, 2bef3710 |
