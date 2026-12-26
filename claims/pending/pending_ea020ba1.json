@@ -8,7 +8,28 @@
   "source_date": "2011-06-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:2902074",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:855911",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:854073",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:855003",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,6 +58,7 @@
   "genotype": "erg6Δ ira2Δ",
   "construct": "YEp13-NAB3",
   "assay": "high-copy suppressor screen and yeast agar drop assay",
-  "notes": "Results section 'Increasing levels of Nab3 suppresses UC1 sensitivity', Figure 3A; YEp13-NAB3 plasmid subcloned from chromosome XVI genomic fragment containing NAB3 and YPL191C (Materials and Methods 'Yeast strain generation and high-copy suppressor screening').",
-  "source_quote": "Subcloning revealed that NAB3 was responsible for UC1 sensitivity suppression. The resistance conferred by NAB3 overexpression was easily appreciated on agar (Figure 3A)."
+  "notes": "Results section 'Increasing levels of Nab3 suppresses UC1 sensitivity', Figure 3A; YEp13-NAB3 plasmid subcloned from chromosome XVI genomic fragment containing NAB3 and YPL191C (Materials and Methods 'Yeast strain generation and high-copy suppressor screening'). | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null per DESIGN.md A7 — high-copy genetic suppression of UC1 sensitivity by NAB3 overexpression in yeast; no Biolink predicate in edge_constraints.yaml models gene-overexpression drug resistance). Entities: PUBCHEM.COMPOUND:2902074 (UC1), NCBIGene:855911 (yeast NAB3), NCBIGene:854073 (yeast IRA2), NCBIGene:855003 (yeast ERG6). Context: organism_id=NCBITaxon:4932 (Saccharomyces cerevisiae), evidence_type=ECO:0000178 (in vivo assay evidence). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), PubChem PUG REST (UC1 CID:2902074 / HCl CID:2902073; des-bromo CID:20111631), NCBI Gene (S. cerevisiae NCBIGene IDs), Cellosaurus API (CVCL_S805, CVCL_8917, CVCL_AU20), EBI OLS4 / identifier_lookups.py (ECO, MONDO, GO), RTX-KG2c PloverDB; checked 2026-12-25.",
+  "source_quote": "Subcloning revealed that NAB3 was responsible for UC1 sensitivity suppression. The resistance conferred by NAB3 overexpression was easily appreciated on agar (Figure 3A).",
+  "organism_id": "NCBITaxon:4932"
 }

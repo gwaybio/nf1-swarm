@@ -8,7 +8,23 @@
   "source_date": "2011-06-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:853718",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:854073",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007265",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -31,6 +52,7 @@
   "organism": "Saccharomyces cerevisiae",
   "genotype": "ctk1Δ ira2Δ",
   "assay": "yeast tetrad analysis",
-  "notes": "Results section 'ctk1Δconfers UC1 sensitivity and interacts genetically with ira2Δ', Figure 6A. Note: source text contains typo 'analpysis' (retained verbatim in source_quote) and missing period after 'ira2Δ'.",
-  "source_quote": "In generating strains to test this model, we observed synthetic lethality between ctk1Δ and ira2Δ In tetrad analpysis, ctk1Δ spores were viable, while the double mutant ctk1Δ ira2Δ spores formed minute colonies (Figure 6A)."
+  "notes": "Results section 'ctk1Δconfers UC1 sensitivity and interacts genetically with ira2Δ', Figure 6A. Note: source text contains typo 'analpysis' (retained verbatim in source_quote) and missing period after 'ira2Δ'. | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null per DESIGN.md A7 — synthetic lethality/sickness between yeast CTK1 and IRA2 deletions in tetrad analysis; no GENETICALLY_INTERACTS_WITH predicate in edge_constraints.yaml). Entities: NCBIGene:853718 (yeast CTK1), NCBIGene:854073 (yeast IRA2), GO:0007265 (Ras protein signal transduction; Pathway). Context: organism_id=NCBITaxon:4932 (Saccharomyces cerevisiae), evidence_type=ECO:0000178 (in vivo assay evidence). Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), PubChem PUG REST (UC1 CID:2902074 / HCl CID:2902073; des-bromo CID:20111631), NCBI Gene (S. cerevisiae NCBIGene IDs), Cellosaurus API (CVCL_S805, CVCL_8917, CVCL_AU20), EBI OLS4 / identifier_lookups.py (ECO, MONDO, GO), RTX-KG2c PloverDB; checked 2026-12-25.",
+  "source_quote": "In generating strains to test this model, we observed synthetic lethality between ctk1Δ and ira2Δ In tetrad analpysis, ctk1Δ spores were viable, while the double mutant ctk1Δ ira2Δ spores formed minute colonies (Figure 6A).",
+  "organism_id": "NCBITaxon:4932"
 }

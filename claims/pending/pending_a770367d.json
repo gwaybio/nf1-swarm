@@ -8,17 +8,54 @@
   "source_date": "2011-06-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:2902074",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8917",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "UC1",
+    "subject_id": "PUBCHEM.COMPOUND:2902074",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0018177"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,6 +69,8 @@
   "cell_line": "T265",
   "genotype": "NF1-/-",
   "assay": "10-point dose-response chemical screen",
-  "notes": "Comparator cell line: STS26T (NF1+/+ MPNST). UC1 chemical name: [3-(3-bromophenyl)-1-phenylpyrazol-4-yl]methyl carbamimidothioate hydrochloride. Results section 'Identification of UC1 in chemical screens', Figure 1B.",
-  "source_quote": "In the cell line screen, UC1 had a greater activity against NF1−/ − T265 cells than the NF1+/+ STS26T cells (Figure 1B). T265 cells were inhibited with an AC50 of 5.8 μM while STS26T cells were inhibited with an AC50 of 28.5 μM."
+  "notes": "Comparator cell line: STS26T (NF1+/+ MPNST). UC1 chemical name: [3-(3-bromophenyl)-1-phenylpyrazol-4-yl]methyl carbamimidothioate hydrochloride. Results section 'Identification of UC1 in chemical screens', Figure 1B. | Grounded by Otto on 2026-12-25. Triple: PUBCHEM.COMPOUND:2902074 (UC1 freebase; HCl salt PUBCHEM.COMPOUND:2902073, MESH:C569422) BENEFICIAL_IN_MODELS_OF MONDO:0018177 (MPNST; preclinical NF1-/- cell-line model, evidence_strength=3). Related entities: NCBIGene:4763 (NF1), CVCL_S805 (T265), CVCL_8917 (STS26T). Context: organism_id=NCBITaxon:9606, cell_line_id=CVCL_S805, evidence_type=ECO:0000178 (in vivo assay evidence). RTX-KG2c check: 0 edges for PUBCHEM.COMPOUND:2902074 -> MONDO:0018177 or NCBIGene:4763 -> MONDO:0018177. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), PubChem PUG REST (UC1 CID:2902074 / HCl CID:2902073; des-bromo CID:20111631), NCBI Gene (S. cerevisiae NCBIGene IDs), Cellosaurus API (CVCL_S805, CVCL_8917, CVCL_AU20), EBI OLS4 / identifier_lookups.py (ECO, MONDO, GO), RTX-KG2c PloverDB; checked 2026-12-25.",
+  "source_quote": "In the cell line screen, UC1 had a greater activity against NF1−/ − T265 cells than the NF1+/+ STS26T cells (Figure 1B). T265 cells were inhibited with an AC50 of 5.8 μM while STS26T cells were inhibited with an AC50 of 28.5 μM.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_S805"
 }
