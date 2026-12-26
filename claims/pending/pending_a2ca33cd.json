@@ -13,23 +13,55 @@
   "source_tier": "primary",
   "status": "pending",
   "source_quote": "A 13-year-old child diagnosed with neurofibromatosis type 1 who on a routine control presented with rhegmatogenous retinal detachment associated to dialysis of the ora serrata in the left eye (OS). There were no clinical signs or history of contuse ocular trauma.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Rhegmatogenous retinal detachment",
+    "object_id": "HP:0012230"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012230",
+      "name": "Rhegmatogenous retinal detachment",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0020364",
+      "name": "Retinal tear",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "retina",
+  "tissue_id": "UBERON:0000966",
   "assay": "ocular funduscopy following pupil mydriasis",
-  "notes": "Single case report (13-year-old child with NF1, asymptomatic, BCVA 20/20 OU, bilateral iris Lisch nodules). Case Report: 'Ocular funduscopy following pupil mydriasis proved normal in OD, but OS showed nasal retinal detachment with dialysis of the ora serrata from the 7 to 12 o'clock position'; treated with 23-G pars plana vitrectomy, scleral buckling, peripheral cryotherapy, and endophotocoagulation (postoperative outcome not reported). Discussion: 'retinal degeneration or tumor disease capable of accounting for dialysis of the ora serrata was discarded'.",
+  "notes": "Single case report (13-year-old child with NF1, asymptomatic, BCVA 20/20 OU, bilateral iris Lisch nodules). Case Report: 'Ocular funduscopy following pupil mydriasis proved normal in OD, but OS showed nasal retinal detachment with dialysis of the ora serrata from the 7 to 12 o'clock position'; treated with 23-G pars plana vitrectomy, scleral buckling, peripheral cryotherapy, and endophotocoagulation (postoperative outcome not reported). Discussion: 'retinal degeneration or tumor disease capable of accounting for dialysis of the ora serrata was discarded'. Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer + EBI OLS4 HPO/UBERON): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0012230 (Rhegmatogenous retinal detachment; normalized equivalent MONDO:0005464). Dialysis of the ora serrata has no dedicated HPO term and is linked via closest HPO parent HP:0020364 (Retinal tear, whose HPO definition explicitly includes dialyses). Context grounded: NCBITaxon:9606 (human), UBERON:0000966 (retina); no OBI term for ocular funduscopy. RTX-KG2 check: 0 existing edges between MONDO:0018975 and HP:0012230, MONDO:0005464, HP:0000541, or MONDO:0008375.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
