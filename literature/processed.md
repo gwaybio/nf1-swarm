@@ -2708,3 +2708,4 @@
 | Liao et al. (2025) — J Korean Neurosurg Soc | 40393479 | 17 | 2026-12-26 | cd6203b8, 5ed9350d, e697ce75, ee598205, 82fb77d3, d6ff871b, 468af074, 5a62350c, d62f49c8, 366766d3, 674c9e27, 889b600d, 02618796, 8f4bbd16, cc3d31a5, 28b9a232, e22ed0d2 |
 | Hagizawa et al. (2020) | 31929887 | 5 | 2026-12-26 | pending_8b54c1c9, pending_879e6087, pending_46e26850, pending_99b8bcb1, pending_d0595bec |
 | Barkan B, Cox AD, Kloog Y (2013) — Oncotarget | 23530091 | 20 | 2026-12-26 | 5c6d7262, 4305a374, fc59b88a, bbf1c59e, 703f9795, 82f3f3bd, 804024b6, 6fe56e0e, 027a022c, 83cdf4af, dc6431f4, 79b374ac, b9eda9b3, e61795b9, cd23255e, 65d85e50, e04a6576, 28e2a008, 45b8b983, 8a7a5bb7 |
+| Cho WH et al. (2025) bioRxiv | 41292708 | 11 | 2026-12-26 | pending_d074493b, pending_ab22c951, pending_9eeb61f0, pending_30728fcb, pending_c68d4759, pending_64ca724f, pending_f6f7d13e, pending_17e428f3, pending_b69552b1, pending_22630ba6, pending_5ae86aca |
