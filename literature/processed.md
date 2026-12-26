@@ -2959,3 +2959,4 @@
 | Siano MA, Pivonello R, Salerno M et al. (2022) — Front Endocrinol (Lausanne) | 36483002 | 1 | 2026-12-26 | 0ad72edc |
 | Watanabe SN et al. (2025) Surg Case Rep | 40861330 | 6 | 2026-12-26 | pending_cc31030c, pending_86af6d4c, pending_bb58ab81, pending_c806224d, pending_c7c3d2a2, pending_cd1802b9 |
 | Ferreira H, Santos S, Martins J et al. (2025) — J Neurodev Disord | 40713507 | 12 | 2026-12-26 | pending_8d3996f3, pending_f390ccb3, pending_630c5029, pending_7cded2ec, pending_522e7009, pending_7d1f3a6d, pending_d53125a8, pending_2ddf5a5c, pending_f3e558b7, pending_c9b03485, pending_e31043aa, pending_1a02f934 |
+| Amani et al. (2023) Acta Neuropathol Commun | 37770931 | 10 | 2026-12-26 | 09f9be88, eddf3324, 6201b90b, b2f38450, 4dc1b296, 08be84df, 2359704c, e5170114, e0e0d4f2, 9eb5fcdf |
