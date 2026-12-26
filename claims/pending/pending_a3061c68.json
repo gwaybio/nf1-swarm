@@ -10,29 +10,56 @@
   "source_date": "2015-09-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastrointestinal stroma tumor",
+    "object_id": "HP:0100723"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "gastrointestinal tract",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0005409",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +70,5 @@
   "claim_type": "phenotype_association",
   "claim_text": "Multiple gastrointestinal stromal tumors (GISTs) can occur in association with neurofibromatosis type 1 (NF1), as observed in a 60-year-old female patient.",
   "source_quote": "We report a 60-year-old female patient manifesting hypercalcemia due to hyperparathyroidism, a solitary fibrous tumor (SFT) of the pleura, multiple gastrointestinal stromal tumors (GISTs), and moyamoya disease associated with NF1.",
-  "notes": "Case report (n=1, 60-year-old Japanese female with clinically diagnosed NF1: café-au-lait spots, multiple skin nodules, Lisch nodules, and two daughters with similar skin findings). Section 2 (Case) reports 9 extramural GISTs resected from the stomach, 2nd portion of the duodenum, distal to the ligament of Treitz (main tumor 35 mm), and upper jejunum (others <10 mm); IHC was \"strongly stained positive for c-Kit (Figure 4(e)) and CD34 (Figure 4(f)), whereas S-100 and SMA were negative\" with Ki-67 labeling index <2-3%."
+  "notes": "Case report (n=1, 60-year-old Japanese female with clinically diagnosed NF1: café-au-lait spots, multiple skin nodules, Lisch nodules, and two daughters with similar skin findings). Section 2 (Case) reports 9 extramural GISTs resected from the stomach, 2nd portion of the duodenum, distal to the ligament of Treitz (main tumor 35 mm), and upper jejunum (others <10 mm); IHC was \"strongly stained positive for c-Kit (Figure 4(e)) and CD34 (Figure 4(f)), whereas S-100 and SMA were negative\" with Ki-67 labeling index <2-3%. | Grounded by Otto on 2026-12-26: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100723 (Gastrointestinal stroma tumor; active HPO term — SRI Node Normalizer maps HP:0100723 to Disease-level MONDO:0011719 gastrointestinal stromal tumor, also included in related_nodes). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0005409 (alimentary part of gastrointestinal system; exact synonym gastrointestinal tract); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-26): 0 direct edges for MONDO:0018975 -> HP:0100723 or MONDO:0011719. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-26), EBI OLS4 (MONDO, HPO, UBERON, queried 2026-12-26), NCBI Taxonomy & ECO (via identifier_lookups.py, 2026-12-26), RTX-KG2c PloverDB (checked 2026-12-26)."
 }

@@ -10,23 +10,50 @@
   "source_date": "2015-09-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011834",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016820",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Moyamoya phenomenon",
+    "object_id": "HP:0011834"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +70,5 @@
   "claim_type": "phenotype_association",
   "claim_text": "Moyamoya disease can co-occur with neurofibromatosis type 1 (NF1), as observed in a 60-year-old female patient.",
   "source_quote": "We report a 60-year-old female patient manifesting hypercalcemia due to hyperparathyroidism, a solitary fibrous tumor (SFT) of the pleura, multiple gastrointestinal stromal tumors (GISTs), and moyamoya disease associated with NF1.",
-  "notes": "Case report (n=1, 60-year-old Japanese female with clinically diagnosed NF1). Section 2 (Case) reports brain MRI revealed no brain tumor while \"MR angiography showed occlusion of the bilateral internal carotid artery (ICA) and the absence of the anterior and middle cerebral arteries with multiple tiny basal collateral arteries (Figure 3).\" Section 3 (Discussion) notes the patient was asymptomatic."
+  "notes": "Case report (n=1, 60-year-old Japanese female with clinically diagnosed NF1). Section 2 (Case) reports brain MRI revealed no brain tumor while \"MR angiography showed occlusion of the bilateral internal carotid artery (ICA) and the absence of the anterior and middle cerebral arteries with multiple tiny basal collateral arteries (Figure 3).\" Section 3 (Discussion) notes the patient was asymptomatic. | Grounded by Otto on 2026-12-26: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0011834 (Moyamoya phenomenon; canonical PhenotypicFeature in SRI Node Normalizer & HPO); MONDO:0016820 (Moyamoya disease) also included in related_nodes to preserve the paper's disease terminology. Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no exact OBI term for MR angiography; assay text preserved); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-26): 0 direct edges for MONDO:0018975 -> HP:0011834 or MONDO:0016820. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-26), EBI OLS4 (MONDO, HPO, OBI, queried 2026-12-26), NCBI Taxonomy & ECO (via identifier_lookups.py, 2026-12-26), RTX-KG2c PloverDB (checked 2026-12-26)."
 }
