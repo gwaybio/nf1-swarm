@@ -8,7 +8,26 @@
   "source_date": "1955-05-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002749",
+      "name": "Osteomalacia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000939",
+      "name": "Osteoporosis",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,20 +38,25 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001474",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0600020",
   "variant": null,
   "claim_text": "Bone biopsy in a patient with von Recklinghausen's neurofibromatosis and osteomalacia revealed concomitant osteoporosis, with the cystic appearance of bone caused by combined osteoporosis and deep indentation of bone by mucoid fibrous tissue originating from the periosteum.",
   "claim_type": "phenotype_association",
@@ -42,6 +66,6 @@
   "tissue": "bone",
   "assay": "bone biopsy histology",
   "source_quote": "Bone biopsy showed that there is osteoporosis as well as osteomalacia. The cystic appearance of bone is due to combined osteoporosis with deep indentation of bone by mucoid fibrous tissue originating from the periosteum.",
-  "notes": "Biopsy specimens taken from left femur, left fibula (including pseudarthrosis), and tibial pseudo-fracture region three months after starting vitamin D treatment (Pathological Report, p. 1312; Summary, p. 1313).",
+  "notes": "Biopsy specimens taken from left femur, left fibula (including pseudarthrosis), and tibial pseudo-fracture region three months after starting vitamin D treatment (Pathological Report, p. 1312; Summary, p. 1313). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7; compound histological observation combining concomitant osteoporosis, osteomalacia, and cystic bone appearance from osteoporosis plus periosteal mucoid fibrous tissue indentation; no single Biolink predicate in edge_constraints.yaml v2.2 captures this multi-feature pathology). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0002749 (Osteomalacia; SRI NN canonical MONDO:0001068), HP:0000939 (Osteoporosis; SRI NN canonical MONDO:0005298). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001474 (bone element), assay_id=OBI:0600020 (histological assay), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-26): 0 direct edges for MONDO:0018975 -> HP:0000939, MONDO:0005298, HP:0002749, or MONDO:0001068. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-26), identifier_lookups.py, RTX-KG2c PloverDB.",
   "pending_id": "6a543b15"
 }

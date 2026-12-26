@@ -8,7 +8,26 @@
   "source_date": "1955-05-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27300",
+      "name": "vitamin D",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002749",
+      "name": "Osteomalacia",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,20 +38,25 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001474",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0600020",
   "variant": null,
   "claim_text": "In a patient with von Recklinghausen's neurofibromatosis and osteomalacia, bone biopsy after three months of high-dose vitamin D therapy showed no excessive osteoid on compact or trabecular bone surfaces, indicating remineralization of osteoid.",
   "claim_type": "drug_response",
@@ -42,6 +66,6 @@
   "tissue": "bone",
   "assay": "bone biopsy histology",
   "source_quote": "The histological criterion of active osteomalacia is the presence of excessive osteoid disposed as wide bands of palely staining tissue on the surface of both compact and trabecular bone. In the present case, although evidence of osteomalacia had been clear, the absence of this histological feature at the time of biopsy after three months of high dosage with vitamin D indicates that remineralization of osteoid had been effected.",
-  "notes": "Biopsy of resected left fibula and left tibial pseudo-fracture (Looser Umbauzone) performed 3 months after initiating high-dose calciferol treatment (Pathological Report, p. 1312; Discussion, p. 1313).",
+  "notes": "Biopsy of resected left fibula and left tibial pseudo-fracture (Looser Umbauzone) performed 3 months after initiating high-dose calciferol treatment (Pathological Report, p. 1312; Discussion, p. 1313). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7; histological bone-biopsy outcome showing absence of excessive osteoid / osteoid remineralization after 3 months of high-dose vitamin D therapy; generic vitamin D drug class and measured histological endpoint). Entities: CHEBI:27300 (vitamin D; SRI NN canonical label Ergocalciferol), MONDO:0018975 (neurofibromatosis type 1), HP:0002749 (Osteomalacia; SRI NN canonical MONDO:0001068). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001474 (bone element), assay_id=OBI:0600020 (histological assay), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-26): 0 direct edges for CHEBI:27300 -> HP:0002749 or MONDO:0001068. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-26), identifier_lookups.py, RTX-KG2c PloverDB.",
   "pending_id": "d9f3e6cc"
 }
