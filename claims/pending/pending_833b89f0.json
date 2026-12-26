@@ -9,7 +9,18 @@
   "source_date": "2025-02-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,9 +32,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "retrospective population-based register cohort study (Finnish Medical Birth Register and Finnish Cancer Registry linkage, Poisson regression SIR)",
   "pending_id": "833b89f0",
   "claim_text": "In the Finnish NF1 cohort, cancer incidence in women with NF1 during pregnancy and within 1 year postpartum (SIR 6.44, 95% CI 1.07-19.89) did not differ significantly from baseline cancer incidence in presumably nulliparous women with NF1 aged 20-49 years (SIR 8.63, 95% CI 6.08-11.81; p = 0.690).",
@@ -31,5 +48,5 @@
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "source_quote": "Compared with the general population of similar age, individuals with NF1 had a significantly increased incidence of cancer with a SIR of 6.44 (95% CI 1.07–19.89). However, a SIR of 8.63 (95% CI 6.08–11.81) was observed in the 401 women with NF1 and without known history of pregnancies who contributed follow‐up time during the ages of 20–49 years (p = 0.690 for the comparison of pregnancy‐associated SIR vs. SIR among nulliparous women aged 20–49 years).",
-  "notes": "Nulliparous NF1 comparator group (n=401, 2,986 person-years, 35 observed vs. 4.06 expected first cancers; Table 1) excludes deliveries recorded in the Finnish Medical Birth Register since 1987 and may include pre-1987 births. Authors note wide 95% CI cannot exclude an interaction between NF1 and pregnancy."
+  "notes": "Nulliparous NF1 comparator group (n=401, 2,986 person-years, 35 observed vs. 4.06 expected first cancers; Table 1) excludes deliveries recorded in the Finnish Medical Birth Register since 1987 and may include pre-1987 births. Authors note wide 95% CI cannot exclude an interaction between NF1 and pregnancy. | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — null statistical comparison of pregnancy/postpartum vs. nulliparous NF1 cancer SIR has no faithful Biolink predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004992 (cancer); organism_id=NCBITaxon:9606; assay_id left null (no single OBI term for register cohort linkage/Poisson SIR). Sources: SRI Name Resolver + SRI Node Normalizer (MONDO, NCBITaxon) and RTX-KG2c PloverDB checked 2026-12-26 via scripts/batch_ground_lookup.py (0 direct RTX-KG2 edges for MONDO:0018975–MONDO:0004992)."
 }

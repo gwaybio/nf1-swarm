@@ -9,7 +9,18 @@
   "source_date": "2025-02-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,9 +32,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "retrospective population-based register cohort study (Finnish Medical Birth Register and Finnish Cancer Registry linkage, Poisson regression SIR)",
   "pending_id": "a034d9a2",
   "claim_text": "Cancer incidence during pregnancy and within 1 year postpartum is significantly higher in women with NF1 than in matched non-NF1 control women (p = 0.008; control cohort SIR 0.25, 95% CI 0.01-1.08).",
@@ -31,5 +48,5 @@
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "source_quote": "The cancer incidence during and shortly after pregnancy was significantly higher in the NF1 than in the control group (p = 0.008). The SIR was 0.25 (95% CI 0.01–1.08) in the control cohort during pregnancy and 1 year postpartum.",
-  "notes": "Comparison of 136 women with NF1 (263 pregnancies, 2 cancers, SIR 6.44, 95% CI 1.07-19.89) vs. 1,720 matched control women (3,176 pregnancies, 1 cancer, SIR 0.25, 95% CI 0.01-1.08) via Poisson regression likelihood ratio test (Results, Table 1)."
+  "notes": "Comparison of 136 women with NF1 (263 pregnancies, 2 cancers, SIR 6.44, 95% CI 1.07-19.89) vs. 1,720 matched control women (3,176 pregnancies, 1 cancer, SIR 0.25, 95% CI 0.01-1.08) via Poisson regression likelihood ratio test (Results, Table 1). | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — cohort comparison of pregnancy/postpartum cancer incidence SIR has no faithful Biolink predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004992 (cancer); organism_id=NCBITaxon:9606; assay_id left null (no single OBI term for register cohort linkage/Poisson SIR). Sources: SRI Name Resolver + SRI Node Normalizer (MONDO, NCBITaxon) and RTX-KG2c PloverDB checked 2026-12-26 via scripts/batch_ground_lookup.py (0 direct RTX-KG2 edges for MONDO:0018975–MONDO:0004992)."
 }

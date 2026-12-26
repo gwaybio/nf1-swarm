@@ -9,7 +9,18 @@
   "source_date": "2025-02-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,9 +32,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "retrospective population-based register cohort study (Finnish Medical Birth Register and Finnish Cancer Registry linkage, Poisson regression SIR)",
   "pending_id": "c26b314b",
   "claim_text": "Women with NF1 have an elevated cancer incidence 1-10 years postpartum compared with the general population (combined SIR 7.54, 95% CI 4.15-12.41; 1-5 years postpartum SIR 6.80, 95% CI 2.44-14.61; 5-10 years postpartum SIR 7.88, 95% CI 3.60-14.67).",
@@ -31,5 +48,5 @@
   "evidence_strength": 3,
   "knowledge_level": "statistical_association",
   "source_quote": "As expected given the overall high cancer incidence associated with NF1, the cancer incidence of women with NF1 was above the general population level 1–5 years and 5–10 years postpartum with SIRs of 6.80 (95% CI 2.44–14.61) and 7.88 (95% CI 3.60–14.67), respectively (Table 1). The combined SIR for 1–10 years after delivery was 7.54 (95% CI 4.15–12.41) in women with NF1.",
-  "notes": "First cancers in the Finnish NF1 cohort: 1-5 years postpartum (n=149 women, 251 pregnancies, 5 observed vs. 0.74 expected, 653 person-years) and 5-10 years postpartum (n=127 women, 137 pregnancies, 8 observed vs. 1.02 expected, 525 person-years; Table 1)."
+  "notes": "First cancers in the Finnish NF1 cohort: 1-5 years postpartum (n=149 women, 251 pregnancies, 5 observed vs. 0.74 expected, 653 person-years) and 5-10 years postpartum (n=127 women, 137 pregnancies, 8 observed vs. 1.02 expected, 525 person-years; Table 1). | Grounded by Otto on 2026-12-26 (claim-only: semantic_triple=null — measured 1-10 year postpartum cancer incidence SIRs in NF1 have no faithful Biolink predicate in edge_constraints.yaml). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0004992 (cancer); organism_id=NCBITaxon:9606; assay_id left null (no single OBI term for register cohort linkage/Poisson SIR). Sources: SRI Name Resolver + SRI Node Normalizer (MONDO, NCBITaxon) and RTX-KG2c PloverDB checked 2026-12-26 via scripts/batch_ground_lookup.py (0 direct RTX-KG2 edges for MONDO:0018975–MONDO:0004992)."
 }
