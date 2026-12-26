@@ -2517,3 +2517,4 @@
 | Choi EM, Jung N, Shim YJ et al. (2016) — Ann Pediatr Endocrinol Metab | 28164079 | 1 | 2026-12-25 | 7a0912d2 |
 | Gnekow AK, Walker DA, Kandels D et al. (2017) Eur J Cancer — SIOP-LGG 2004 randomized trial of VC vs VCE in 497 non-NF1 childhood LGG patients (NF1 explicitly excluded from randomization; no primary NF1 patients, outcomes, or biology reported; out of scope, 0 NF1 claims) | 28649001 | 0 | 2026-12-25 | 0 claims |
 | Henning et al. (2021) | 34809690 | 9 | 2026-12-25 | a8bc4395, 74a8e5c0, c7c8c1b8, 435915b2, e38254a4, bca73d0c, 052f1363, e066e4fd, 89c2d559 |
+| Kivlin et al. (2016) Cancer Biol Ther | 26650448 | 15 | 2026-12-25 | pending_75efce07, pending_053c6b89, pending_7cb396fb, pending_52af4ae5, pending_def467b3, pending_5dbabf36, pending_64f9ca70, pending_d2343d93, pending_3409b2bd, pending_abdcfc6f, pending_d142fc41, pending_474ecca6, pending_ce942ecc, pending_1f520b66, pending_f98d3c88 |
