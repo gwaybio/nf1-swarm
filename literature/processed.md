@@ -3123,3 +3123,4 @@
 | Kreahling et al. (2013) | 23520471 | 3 | 2026-12-26 | a8d967a2, 0fffb1cb, 3f7a0715 |
 | Scaravilli et al. (2015) | 25674553 | 2 | 2026-12-26 | pending_338b197b, pending_bdfc2b7c |
 | Anpalakhan S et al. (2013) BMJ Case Rep | 23299694 | 1 | 2026-12-26 | pending_d992b849 |
+| Alina B, Sebastian JA, Gerardo C et al. (2015) Case Rep Oncol Med | 26114002 | 4 | 2026-12-26 | 4fdf52b6, b4f21149, dcca2234, be740500 |
