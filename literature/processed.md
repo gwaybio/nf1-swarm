@@ -3003,3 +3003,4 @@
 | Liu YL, Yan Y, Webster C et al. (2016) | 26764354 | 4 | 2026-12-26 | 073df40d, fb8c1d8a, ae1c189f, 7f50dfcb |
 | Wilson A, Hensiek A, Jones M (2024) | 39640958 | 1 | 2026-12-26 | 414ad757 |
 | Soni N, Agarwal A, Ajmera P et al. (2024) — AJNR Am J Neuroradiol | 38485198 | 2 | 2026-12-26 | pending_80ea3914, pending_bc635965 |
+| Hones et al. (2022) BMJ Case Rep | 36192032 | 1 | 2026-12-26 | 43640232 |
