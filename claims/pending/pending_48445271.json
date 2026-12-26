@@ -8,11 +8,24 @@
   "source_date": "2020-11-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {"label": "Drug", "identifier": "CHEBI:125628", "edge_type": "HAS_SUBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0005089", "edge_type": "HAS_OBJECT"},
+    {"label": "Drug", "identifier": "CHEBI:167636", "edge_type": "HAS_OBJECT"},
+    {"label": "Drug", "identifier": "CHEBI:91336", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:6790", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:4763", "edge_type": "HAS_OBJECT"}
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Alisertib",
+    "subject_id": "CHEBI:125628",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "sarcoma",
+    "object_id": "MONDO:0005089"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,10 +33,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
@@ -43,5 +61,5 @@
   "genotype": "Nf1-null",
   "assay": "MTS cell viability assay and Western blot",
   "source_quote": "AURK inhibition reduced growth of both the 989 and 881 cell lines, although AURKA inhibition with MLN827 produced the greatest negative effect on cell viability, validating the identification of AURKA as a functionally relevant kinase that supports growth by both 989 and 881 Nf1 mutant cell lines.",
-  "notes": "Results ('Transcriptome and functional kinome heterogeneity in parental Nf1 null tumors', Fig. S3C-D). Note paper typo in Results text: 'MLN827' refers to MLN8237 (alisertib), as stated in Materials and Methods and Discussion."
+  "notes": "Results ('Transcriptome and functional kinome heterogeneity in parental Nf1 null tumors', Fig. S3C-D). Note paper typo in Results text: 'MLN827' refers to MLN8237 (alisertib), as stated in Materials and Methods and Discussion. Grounding (2026-12-26): SRI Name Resolver + Node Normalizer (accessed 2026-12-26); RTX-KG2 check for CHEBI:125628|MONDO:0005089 returned 0 existing edges (accessed 2026-12-26)."
 }

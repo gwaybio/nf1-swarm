@@ -8,11 +8,22 @@
   "source_date": "2020-11-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {"label": "Drug", "identifier": "CHEBI:71952", "edge_type": "HAS_SUBJECT"},
+    {"label": "Disease", "identifier": "MONDO:0005089", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:4763", "edge_type": "HAS_OBJECT"},
+    {"label": "Gene", "identifier": "NCBIGene:2475", "edge_type": "HAS_OBJECT"}
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Dactolisib",
+    "subject_id": "CHEBI:71952",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "sarcoma",
+    "object_id": "MONDO:0005089"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,10 +31,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
@@ -43,5 +59,5 @@
   "genotype": "Nf1-null",
   "assay": "MTS cell viability assay (72-hour treatment)",
   "source_quote": "BEZ235, a dual PI3K and mTOR inhibitor markedly suppressed the growth of all drug resistant cell lines (Fig. S7) (21), indicating that Nf1 mutant tumor cells acquiring resistance to either MEKi or mTORi continue to be functionally dependent on PI3K.",
-  "notes": "Results ('Acquired drug resistance confers resistance to other shared pathway inhibitors', Fig. S7)."
+  "notes": "Results ('Acquired drug resistance confers resistance to other shared pathway inhibitors', Fig. S7). Grounding (2026-12-26): SRI Name Resolver + Node Normalizer (accessed 2026-12-26); RTX-KG2 check for CHEBI:71952|MONDO:0005089 returned 0 existing edges (accessed 2026-12-26)."
 }
