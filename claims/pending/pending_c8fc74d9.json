@@ -14,24 +14,51 @@
   "source_tier": "primary",
   "source_quote": "As of cycle 13 day 1, the ORR assessed by ICR as per REiNS criteria was 33.3% (Table 3). Four patients (33.3%) had a confirmed PR as their best response, two (16.7%) had an unconfirmed PR, four (33.3%) had stable disease, and two (16.7%) had PD.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Open-label, single-arm phase I study at four centers in Japan (N = 12; median age 13.3 years, range 7.5-18.2; median follow-up 11.5 months). Context: 'All patients received oral selumetinib 25 mg/m2 twice daily... continuously in 28-day cycles in a fasted state' (Materials and Methods, Study Design and Patients). One PD patient had >20% target PN reduction (-43.4%) but non-target PN progression at cycles 5 and 9; median duration of response was not reached (Results, Efficacy).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Open-label, single-arm phase I study at four centers in Japan (N = 12; median age 13.3 years, range 7.5-18.2; median follow-up 11.5 months). Context: 'All patients received oral selumetinib 25 mg/m2 twice daily... continuously in 28-day cycles in a fasted state' (Materials and Methods, Study Design and Patients). One PD patient had >20% target PN reduction (-43.4%) but non-target PN progression at cycles 5 and 9; median duration of response was not reached (Results, Efficacy). | Grounded by Otto (2026-12-25): CHEBI:90227 (selumetinib) TREATS MONDO:0003304 (plexiform neurofibroma); related Disease MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no exact OBI match for volumetric MRI REiNS criteria). RTX-KG2c check (2026-12-25): 0 matches for CHEBI:90227|MONDO:0003304 and CHEBI:90227|MONDO:0018975. Sources: SRI Name Resolver + SRI Node Normalizer + nf1_core_cache via scripts/batch_ground_lookup.py, Biolink/edge_constraints.yaml v2.2, NCBI Taxonomy, accessed 2026-12-25.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

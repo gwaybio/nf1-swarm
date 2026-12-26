@@ -14,24 +14,51 @@
   "source_tier": "primary",
   "source_quote": "As of cycle 13 day 1, most patients (10 of 12; 83.3%) experienced a reduction in target PN volume compared with baseline; of these, seven patients (58%) had a >20% reduction in target PN volume up to cycle 13 day 1 (Figure 1). The mean best percentage change from baseline in target PN volume was −26.55% (range −91.2% to + 28.3%) (Supplementary Figure S2).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Open-label, single-arm phase I study (N = 12; oral selumetinib 25 mg/m2 twice daily; median baseline target PN volume 207.7 mL, range 17.6-3089.9 mL; Table 1). Of the two patients without target PN volume reduction, one had PD and one had stable disease (Results, Efficacy).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Open-label, single-arm phase I study (N = 12; oral selumetinib 25 mg/m2 twice daily; median baseline target PN volume 207.7 mL, range 17.6-3089.9 mL; Table 1). Of the two patients without target PN volume reduction, one had PD and one had stable disease (Results, Efficacy). | Grounded by Otto (2026-12-25): CHEBI:90227 (selumetinib) TREATS MONDO:0003304 (plexiform neurofibroma); related Disease MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no exact OBI match for volumetric MRI REiNS criteria). RTX-KG2c check (2026-12-25): 0 matches for CHEBI:90227|MONDO:0003304 and CHEBI:90227|MONDO:0018975. Sources: SRI Name Resolver + SRI Node Normalizer + nf1_core_cache via scripts/batch_ground_lookup.py, Biolink/edge_constraints.yaml v2.2, NCBI Taxonomy, accessed 2026-12-25.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

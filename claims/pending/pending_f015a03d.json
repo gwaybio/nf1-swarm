@@ -14,8 +14,34 @@
   "source_tier": "primary",
   "source_quote": "When all data, including those collected beyond cycle 13 day 1, were considered, one additional patient had an AE leading to dose interruption. The additional patient experienced grade 3 alanine aminotransferase (ALT) and aspartate aminotransferase (AST) increase (deemed as possibly related to selumetinib).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Context: 'ALT and AST levels for this patient had not normalized at the data cutoff date' (Results, Safety). Overall, 6 of 12 patients (50.0%) had dose interruptions as of cycle 13 day 1 (Results, Safety).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031964",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Context: 'ALT and AST levels for this patient had not normalized at the data cutoff date' (Results, Safety). Overall, 6 of 12 patients (50.0%) had dose interruptions as of cycle 13 day 1 (Results, Safety). | Grounded by Otto (2026-12-25): claim-only (semantic_triple=null per DESIGN.md A7 — bundles two distinct lab AEs [grade 3 ALT and AST elevation] in a single patient beyond cycle 13 day 1, so left claim-only to preserve both specific enzyme phenotypes without multi-object conflation). Entities: CHEBI:90227 (selumetinib), HP:0031964 (Elevated circulating alanine aminotransferase concentration), HP:0031956 (Elevated circulating aspartate aminotransferase concentration), MONDO:0003304 (plexiform neurofibroma), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (CTCAE v5.0). RTX-KG2c check (2026-12-25): 0 matches for CHEBI:90227|MONDO:0003304 and CHEBI:90227|MONDO:0018975. Sources: SRI Name Resolver + SRI Node Normalizer + nf1_core_cache via scripts/batch_ground_lookup.py, Biolink/edge_constraints.yaml v2.2, NCBI Taxonomy, accessed 2026-12-25.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,12 +52,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,

@@ -14,24 +14,56 @@
   "source_tier": "primary",
   "source_quote": "Two patients (16.7%) had their dose interrupted and then decreased because of AEs (grade 2 ejection fraction decrease); both patients were able to continue selumetinib treatment at a lower dose after ejection fraction normalization (one patient) or improvement (one patient).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Context: Table 2 footnote b specifies 'Patients with asymptomatic grade 2 ejection fraction decrease leading to dose interruption and subsequent dose reduction' (Results, Safety).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012664",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Context: Table 2 footnote b specifies 'Patients with asymptomatic grade 2 ejection fraction decrease leading to dose interruption and subsequent dose reduction' (Results, Safety). | Grounded by Otto (2026-12-25): CHEBI:90227 (selumetinib) HAS_ADVERSE_EVENT HP:0012664 (Reduced left ventricular ejection fraction; individual AE with incidence 2/12 = 16.7%); related Diseases MONDO:0003304 (plexiform neurofibroma) and MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (CTCAE v5.0). RTX-KG2c check (2026-12-25): 0 matches for CHEBI:90227|HP:0012664, CHEBI:90227|MONDO:0003304, and CHEBI:90227|MONDO:0018975. Sources: SRI Name Resolver + SRI Node Normalizer + nf1_core_cache via scripts/batch_ground_lookup.py, Biolink/edge_constraints.yaml v2.2, NCBI Taxonomy, accessed 2026-12-25.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "HAS_ADVERSE_EVENT",
+    "object": "reduced left ventricular ejection fraction",
+    "object_id": "HP:0012664"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
