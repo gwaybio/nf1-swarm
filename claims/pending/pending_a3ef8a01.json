@@ -7,11 +7,28 @@
   "source_year": 2022,
   "source_date": "2022-01-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Autistic behavior",
+    "object_id": "HP:0000729"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,11 +36,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "knowledge_level": "observation",
   "assay": "Autism Diagnostic Interview-Revised (ADI-R) and Autism Diagnostic Observation Schedule-Second Edition (ADOS-2)",
   "source_quote": "Approximately half the sample met ADI-R lifetime algorithm cut-offs for the Social, Communication, and RRB domains, and 34% met criteria across all three domains. The ADOS-2 ‘autism spectrum’ cut-off was met by 63% of participants, and 48% were rated as having ‘moderate’ or ‘high’ evidence of autistic behaviours, as indicated by the Overall-CSS.",
-  "notes": "Multi-centre cross-sectional cohort of N=68 children with clinically diagnosed NF1 (3-15 years) scoring SRS-2 T-score >= 60 (51% of larger cohort of N=152); N=65 completed ADI-R (22/65, 33.8% met all three cut-offs) and N=65 completed ADOS-2 (41/65, 63.1% met autism spectrum cut-off) per Table 2 ('Core features of autism'). Meeting instrument cut-offs does not equate to a clinical autism diagnosis."
+  "notes": "Multi-centre cross-sectional cohort of N=68 children with clinically diagnosed NF1 (3-15 years) scoring SRS-2 T-score >= 60 (51% of larger cohort of N=152); N=65 completed ADI-R (22/65, 33.8% met all three cut-offs) and N=65 completed ADOS-2 (41/65, 63.1% met autism spectrum cut-off) per Table 2 ('Core features of autism'). Meeting instrument cut-offs does not equate to a clinical autism diagnosis. | Grounded by Otto (2026-12-25): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000729 (Autistic behavior; SRI NN normalizes HP:0000729 to Disease MONDO:0005258, retained HPO Phenotype CURIE since instrument cut-offs do not equate to clinical ASD diagnosis and HAS_PHENOTYPE requires Phenotype range). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no OBI term for ADI-R/ADOS-2), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-25): 0 direct edges for MONDO:0018975|HP:0000729. Sources: SRI Name Resolver + SRI Node Normalizer (via batch_ground_lookup.py, Biolink 4.4.4), RTX-KG2c PloverDB checked 2026-12-25."
 }

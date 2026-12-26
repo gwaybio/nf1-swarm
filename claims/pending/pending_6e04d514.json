@@ -7,7 +7,28 @@
   "source_year": 2022,
   "source_date": "2022-01-04",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000750",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000729",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012433",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +40,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "knowledge_level": "statistical_association",
   "assay": "Autism Diagnostic Interview-Revised (ADI-R) lifetime ratings and parent-reported language milestones",
   "source_quote": "First examining relationships via the autism-specific diagnostic tools, the presence of Word Delay (r = 0.40, p < 0.001) and Phrase Delay (r = 0.43, p < 0.001) was significantly but weakly associated with higher levels of parent-reported lifetime communication impairments on the ADI-R. Univariate linear regression revealed that a positive history of Phrase Delay significantly predicted higher lifetime scores on Communication-ADI (R2 = 0.16, p = 0.001; 16% of variance explained).",
-  "notes": "Word Delay (>24 months, 24.6% of cohort) and Phrase Delay (>33 months, 39.1% of cohort) elicited via ADI-R (Methods, Table 1, Table 3, 'Associations between autistic behaviours and child characteristics'). Note: Table 3 marks Word Delay r=0.40 with * (p<.01) whereas Results text reports p<0.001. RRB domains on ADI-R and ADOS-2 were not significantly associated with early language delay (all p>0.05)."
+  "notes": "Word Delay (>24 months, 24.6% of cohort) and Phrase Delay (>33 months, 39.1% of cohort) elicited via ADI-R (Methods, Table 1, Table 3, 'Associations between autistic behaviours and child characteristics'). Note: Table 3 marks Word Delay r=0.40 with * (p<.01) whereas Results text reports p<0.001. RRB domains on ADI-R and ADOS-2 were not significantly associated with early language delay (all p>0.05). | Grounded by Otto (2026-12-25): semantic_triple left null (claim-only per DESIGN.md A7: within-cohort phenotype-to-phenotype statistical correlation/regression between early language delay and ADI-R lifetime communication impairments; no Biolink predicate in edge_constraints.yaml links Phenotype to Phenotype). related_nodes: MONDO:0018975 (neurofibromatosis type 1), HP:0000750 (Delayed speech and language development), HP:0000729 (Autistic behavior), HP:0012433 (Abnormal social behavior). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null, evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-25): 0 direct edges for MONDO:0018975|HP:0000750 and MONDO:0018975|HP:0000729. Sources: SRI Name Resolver + SRI Node Normalizer (via batch_ground_lookup.py, Biolink 4.4.4), RTX-KG2c PloverDB checked 2026-12-25."
 }
