@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "f3d2ef2f",
+  "claim_id": "C30603",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "MEK inhibitor U0126 induces adaptive MEK phosphorylation in NF1-null human ipNF95.11bC plexiform neurofibroma cells beginning at 5 min and persisting through 30 min and 48 h despite continued ERK suppression.",
+  "claim_text": "MEK inhibitor CI-1040 (PD184352) suppresses ERK phosphorylation in NF1-null human ipNF95.11bC plexiform neurofibroma cells at 5 min, 30 min, and 48 h of treatment.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
@@ -12,13 +12,13 @@
   "source_year": 2026,
   "source_date": "2026-02-28",
   "source_tier": "primary",
-  "source_quote": "In contrast, treatment with CI-1040 or U0126 induced phosphorylation of MEK and AKT at 5 min and persisted through 30 min and 48 h (Figure 4A,B, and Supplementary Figure S2A). These changes occurred despite continued suppression of ERK phosphorylation.",
-  "status": "pending",
+  "source_quote": "In ipNF95.11bC cells, treatment with CI-1040 or U0126 suppressed ERK phosphorylation at all examined time points (5 min, 30 min, and 48 h), demonstrating sustained inhibition of ERK signaling.",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Drug",
-      "identifier": "CHEBI:91463",
-      "edge_type": "HAS_OBJECT"
+      "identifier": "CHEBI:91353",
+      "edge_type": "HAS_SUBJECT"
     },
     {
       "label": "Pathway",
@@ -41,11 +41,17 @@
       "edge_type": "HAS_OBJECT"
     }
   ],
-  "notes": "Section 3.2 and Figure 3A,B, Figure 4A,B: ipNF95.11bC (NF1-/-) cells treated with U0126 vs DMSO vehicle control; densitometry normalized to GAPDH across n = 3 independent experiments. [Otto] Grounded 2026-12-26 via SRI Name Resolver/Node Normalizer (ChEBI, MONDO, NCBIGene, Reactome), Cellosaurus API, and EBI OLS4 (OBI); RTX-KG2 check: 0 existing edges for drug-pathway/drug-disease pairs. Claim-only (semantic_triple: null): edge_constraints.yaml has no Drug->ACTIVATES/increases-phosphorylation predicate (ACTIVATES domain is Protein only), and pMEK does not distinguish MAP2K1 vs MAP2K2. cell_type_id left null.",
+  "notes": "Section 3.2 and Figure 4A,B: ipNF95.11bC (NF1-/-) cells treated with CI-1040 vs DMSO vehicle control; densitometry normalized to GAPDH across n = 3 independent experiments. [Otto] Grounded 2026-12-26 via SRI Name Resolver/Node Normalizer (ChEBI, MONDO, NCBIGene, Reactome), Cellosaurus API, and EBI OLS4 (OBI); RTX-KG2 check: 0 existing edges for drug-pathway/drug-disease pairs. Grounded ERK phosphorylation suppression to pathway-level MAPK1/MAPK3 signaling (REACT:R-HSA-5684996) because immunoblot pERK does not distinguish MAPK1 vs MAPK3. cell_type_id left null.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "CI-1040",
+    "subject_id": "CHEBI:91353",
+    "predicate": "INHIBITS",
+    "object": "MAPK1/MAPK3 signaling",
+    "object_id": "REACT:R-HSA-5684996"
+  },
   "bel_notation": null,
   "curation_history": [
     {
@@ -57,6 +63,11 @@
       "event": "grounded",
       "date": "2026-12-26",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-26",
+      "agent": "rey"
     }
   ],
   "literature_history": [],

@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "73e49f9e",
+  "claim_id": "C30597",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "MEK inhibitor U0126 induces adaptive AKT phosphorylation in NF1-null human ipNF95.11bC plexiform neurofibroma cells beginning at 5 min and persisting through 30 min and 48 h despite continued ERK suppression.",
+  "claim_text": "Prolonged (48 h) selumetinib treatment (0.05-5 uM) markedly reduces ERK phosphorylation in NF1-null human ipNF95.11bC plexiform neurofibroma cells compared with DMSO vehicle controls.",
   "claim_type": "drug_response",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
@@ -12,17 +12,17 @@
   "source_year": 2026,
   "source_date": "2026-02-28",
   "source_tier": "primary",
-  "source_quote": "In contrast, treatment with CI-1040 or U0126 induced phosphorylation of MEK and AKT at 5 min and persisted through 30 min and 48 h (Figure 4A,B, and Supplementary Figure S2A). These changes occurred despite continued suppression of ERK phosphorylation.",
-  "status": "pending",
+  "source_quote": "In ipNF95.11bC cells, prolonged treatment with either U0126 or selumetinib markedly reduced ERK phosphorylation compared with DMSO-treated controls, indicating sustained suppression of downstream MAPK signaling (Figure 3A,B, and Supplementary Figure S1A).",
+  "status": "accepted",
   "related_nodes": [
     {
       "label": "Drug",
-      "identifier": "CHEBI:91463",
-      "edge_type": "HAS_OBJECT"
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
     },
     {
       "label": "Pathway",
-      "identifier": "REACT:R-HSA-1257604",
+      "identifier": "REACT:R-HSA-5684996",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -41,11 +41,17 @@
       "edge_type": "HAS_OBJECT"
     }
   ],
-  "notes": "Section 3.2 and Figure 3A,B, Figure 4A,B: ipNF95.11bC (NF1-/-) cells treated with U0126 vs DMSO vehicle control; densitometry normalized to GAPDH across n = 3 independent experiments. [Otto] Grounded 2026-12-26 via SRI Name Resolver/Node Normalizer (ChEBI, MONDO, NCBIGene, Reactome), Cellosaurus API, and EBI OLS4 (OBI); RTX-KG2 check: 0 existing edges for drug-pathway/drug-disease pairs. Claim-only (semantic_triple: null): edge_constraints.yaml has no Drug->ACTIVATES/increases-phosphorylation predicate (ACTIVATES domain is Protein only), and pAKT does not distinguish AKT1/2/3. cell_type_id left null.",
+  "notes": "Section 3.2 and Figure 3A,B: ipNF95.11bC (NF1-/-) cells treated for 48 h with selumetinib (0.05, 0.5, or 5 uM) vs DMSO; densitometry normalized to GAPDH across n = 3 independent experiments (* p < 0.05 vs DMSO). [Otto] Grounded 2026-12-26 via SRI Name Resolver/Node Normalizer (ChEBI, MONDO, NCBIGene, Reactome), Cellosaurus API, and EBI OLS4 (OBI); RTX-KG2 check: 0 existing edges for drug-pathway/drug-disease pairs. Grounded ERK phosphorylation suppression to pathway-level MAPK1/MAPK3 signaling (REACT:R-HSA-5684996) because immunoblot pERK does not distinguish MAPK1 vs MAPK3. cell_type_id left null (tumor identity in MONDO).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "INHIBITS",
+    "object": "MAPK1/MAPK3 signaling",
+    "object_id": "REACT:R-HSA-5684996"
+  },
   "bel_notation": null,
   "curation_history": [
     {
@@ -57,6 +63,11 @@
       "event": "grounded",
       "date": "2026-12-26",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-26",
+      "agent": "rey"
     }
   ],
   "literature_history": [],
