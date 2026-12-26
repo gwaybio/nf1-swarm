@@ -2438,3 +2438,4 @@
 | Kongkriangkai et al. (2019) | 30737893 | 12 | 2026-12-25 | 5e544ed1, 96b94195, 60b79a2d, 2a572c01, d6302030, 2d33653d, f9823a9d, b14ed7a4, d0d36c13, ff761e73, fd7e8257, 6566933d |
 | Dagalakis et al. (2014) J Pediatr | 24321536 | 6 | 2026-12-25 | pending_d27c0269, pending_627b4215, pending_ac2a7c30, pending_8526815a, pending_691e725b, pending_87e6c5e2 |
 | Kotch et al. (2023) | 37244583 | 7 | 2026-12-25 | c5a6c88c, 6c88dc94, e461034f, edb548b4, 1514f892, 01b1050a, bef8eff5 |
+| Liang et al. (2024) Front Public Health | 39234078 | 13 | 2026-12-25 | 09207af5, 83c27a7c, 67705112, fe8e9d22, 41a13a72, a87a62df, 8b31a39a, 823a875b, 34ebed50, 62eabc23, 4a7d0b89, 37ed1033, 04f33e57 |
