@@ -17,22 +17,51 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "extracranial vertebral artery",
+  "tissue_id": "UBERON:0001535",
   "assay": "digital subtraction angiography",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Arteriovenous fistula",
+    "object_id": "HP:0004947"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004947",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030833",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Same patient case previously published without authors consent in Neuroradiology 40:245-248, 1998"
   ],
-  "notes": "Single-patient case report (n=1, 59-year-old male with known NF1, arterial hypertension, coronary heart disease, polycystic kidney disease, chronic kidney insufficiency, multiple hepatic cysts, neurofibromas, and cafe-au-lait spots; no history of trauma). Case history (Figure 1) specifies two connected venous pouches (ca. 20 x 25 mm fed by proximal right VA and ca. 60 x 100 mm fed retrogradely by distal right VA via steal phenomenon). Note Added in Proof states this case was previously published without authors consent as \"Giant aneurysm\" in Neuroradiology 40:245-248, 1998.",
+  "notes": "Single-patient case report (n=1, 59-year-old male with known NF1, arterial hypertension, coronary heart disease, polycystic kidney disease, chronic kidney insufficiency, multiple hepatic cysts, neurofibromas, and cafe-au-lait spots; no history of trauma). Case history (Figure 1) specifies two connected venous pouches (ca. 20 x 25 mm fed by proximal right VA and ca. 60 x 100 mm fed retrogradely by distal right VA via steal phenomenon). Note Added in Proof states this case was previously published without authors consent as \"Giant aneurysm\" in Neuroradiology 40:245-248, 1998. Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer + EBI OLS4 HPO/UBERON/OBI, Biolink/edge_constraints v2.2): MONDO:0018975 (neurofibromatosis type 1), HP:0004947 (Arteriovenous fistula; NodeNorm maps to MONDO:0020296 congenital arteriovenous fistula, retained HP:0004947 as Phenotype since congenital vs acquired origin is not established), HP:0030833 (Neck pain; vascular bruit has no exact HP term, UMLS:C0006318 is Phenomenon), NCBITaxon:9606 (human), UBERON:0001535 (vertebral artery; no separate extracranial VA term), assay digital subtraction angiography has no OBI term. RTX-KG2 check: 0 edges for MONDO:0018975|HP:0004947, MONDO:0018975|MONDO:0020296, and MONDO:0018975|HP:0030833.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }

@@ -17,22 +17,40 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "middle cerebral artery",
+  "tissue_id": "UBERON:0001627",
   "assay": "digital subtraction angiography",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0020316",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Same patient case previously published without authors consent in Neuroradiology 40:245-248, 1998"
   ],
-  "notes": "Single-patient case report (n=1, 59-year-old man with known NF1; Summary notes \"First, the MCA aneurysm was surgically clipped\"). Note Added in Proof states this case was previously published without authors consent in Neuroradiology 40:245-248, 1998.",
+  "notes": "Single-patient case report (n=1, 59-year-old man with known NF1; Summary notes \"First, the MCA aneurysm was surgically clipped\"). Note Added in Proof states this case was previously published without authors consent in Neuroradiology 40:245-248, 1998. Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer + EBI OLS4 HPO/UBERON/OBI, Biolink/edge_constraints v2.2): claim-only (semantic_triple: null per DESIGN.md A7) because surgical clipping is a procedural intervention (not a Drug) and complete recovery is a clinical outcome with no matching Biolink predicate in edge_constraints.yaml. Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0020316 (Middle cerebral artery berry aneurysm), NCBITaxon:9606 (human), UBERON:0001627 (middle cerebral artery), assay digital subtraction angiography has no OBI term. RTX-KG2 check: 0 edges for MONDO:0018975|HP:0020316.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
