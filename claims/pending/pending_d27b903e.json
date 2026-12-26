@@ -8,7 +8,38 @@
   "source_date": "2020-08-26",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:207",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021042",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +50,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Homo sapiens",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +79,5 @@
   "knowledge_level": "observation",
   "source_quote": "When excluding AKT1-mutated patients and considering only NF1 mutations with more deleterious effects (nonsense, frameshift, and splicing variants), the most frequent cancer types are non-small cell lung cancer (12%), glioma (10%), and melanoma (9%). However, when grouping samples with both AKT1-E17K and NF1 mutations, breast cancer becomes the most prevalent, corresponding to 73% of all tumors.",
   "assay": "AACR Project GENIE v7.0 somatic tumor mutational and clinical cohort analysis via cBioPortal",
-  "notes": "Section 3 (Discussion) and Section 4.6 (Variant Datasets): Consulted 79,720 somatic tumor samples in AACR Project GENIE v7.0 via cBioPortal; exact sample counts for the AKT1-E17K + NF1 subgroup and NF1-only subgroup are not reported in the text, and no formal statistical significance test is reported. AKT1-E17K is a non-NF1 variant so schema variant field is left null."
+  "notes": "Section 3 (Discussion) and Section 4.6 (Variant Datasets): Consulted 79,720 somatic tumor samples in AACR Project GENIE v7.0 via cBioPortal; exact sample counts for the AKT1-E17K + NF1 subgroup and NF1-only subgroup are not reported in the text, and no formal statistical significance test is reported. AKT1-E17K is a non-NF1 variant so schema variant field is left null. Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (NCBIGene:207 [AKT1], NCBIGene:4763 [NF1], MONDO:0007254 [breast cancer], MONDO:0005233 [non-small cell lung carcinoma], MONDO:0021042 [glioma], MONDO:0005105 [melanoma], NCBITaxon:9606). Claim-only (semantic_triple: null): comparative multi-cancer somatic co-mutation frequency distribution has no single Biolink predicate. RTX-KG2 check: NCBIGene:207|MONDO:0018975 (0 edges)."
 }
