@@ -2362,3 +2362,4 @@
 | de Rivas et al. (2023) Diagnostics (Basel) | 37046566 | 5 | 2026-12-25 | 522db377, a1e27f89, 02788490, d70e67a1, ae5fa597 |
 | Pickel L et al. (2026) J Vitreoretin Dis | 41112495 | 6 | 2026-12-25 | pending_ebd71334, pending_021911d1, pending_ad6e516c, pending_709bdeaa, pending_29b9a9e5, pending_302a180a |
 | Botero V, Stanhope BA, Brown EB et al. (2021) — Nat Commun | 34257279 | 19 | 2026-12-25 | d186d25c, 150ba762, 23a7ee9f, e8a78995, 97416cac, ebf2ed22, 364f820e, 9bc377f9, eb937692, 48e19b8b, f0087832, 2baa170e, 55935c73, 44a1bb80, bd23e59f, b098e268, 34e84a75, 8d5c5417, af6287b9 |
+| Zheng Y, Chen M, Zhang S et al. (2025) — Hum Mol Genet | 40719757 | 10 | 2026-12-25 | 32e30b3c, 30f0c113, 5d1ea3ab, f23ef7aa, 2051062d, bd79b6bf, d7ca439d, 9b3bf70e, f2a6daa5, 148fb2df |
