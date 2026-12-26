@@ -3085,3 +3085,4 @@
 | Sun J, Zhang J, Wang Y et al. (2019) | 30745814 | 8 | 2026-12-26 | pending_a4a406fd, pending_e8add77a, pending_1c1a6484, pending_22e29e97, pending_a0695611, pending_c5e28ca5, pending_1e9bcd92, pending_5884c3fa |
 | Lacroix et al. (2022) Neurobiol Dis | 36202290 | 6 | 2026-12-26 | 71710ac9, a1125ce8, e8c2455e, 49b4cc91, ed3af6cb, 39f16325 |
 | Santos et al. (2016) | 27223488 | 3 | 2026-12-26 | 23527617, c52d0df9, 7b4e15ac |
+| Spyris et al. (2019) | 30573459 | 6 | 2026-12-26 | da0ef205, 6ef459b2, 046fe594, b3505e98, 0d92cb87, 9b5fc258 |
