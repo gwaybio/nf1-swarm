@@ -2868,3 +2868,4 @@
 | Semenova et al. (2017) Oncogene | 28534510 | 16 | 2026-12-26 | pending_c5020dfb, pending_f783b659, pending_1e0e8158, pending_aa4fe5e2, pending_4eb0503d, pending_31fae723, pending_5ae3ab0c, pending_d0f86183, pending_94395427, pending_c6123688, pending_4d8326fb, pending_d3b2ba5e, pending_cd843de5, pending_7df9c7b5, pending_45b95040, pending_e1a72ddf |
 | Selt et al. (2020) J Neurooncol | 33026636 | 7 | 2026-12-26 | pending_762b7c55, pending_53ddacf4, pending_0c0bf9ff, pending_9f6f5dd4, pending_702a3630, pending_0abd0620, pending_58fab312 |
 | Chen JJ et al. (2024) | 38832183 | 4 | 2026-12-26 | pending_735ce6bd, pending_ae8ca87e, pending_a881118c, pending_f7870e77 |
+| Schindehütte M, Meller E, Kampf T et al. (2025) — Eur Radiol Exp | 40437318 | 8 | 2026-12-26 | 7ee69069, 561821a0, 833bf2f1, 68ebb01e, b0092bef, c130da4d, 2e0a6584, 32a2ae0a |
