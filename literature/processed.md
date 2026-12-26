@@ -3104,3 +3104,4 @@
 | Curtis et al. (2024) JAAD Int | 38873172 | 10 | 2026-12-26 | fe1c773e, 02e1d9c2, 0e999217, 12230310, dab380e0, 32f25d95, 3e6208e1, 5ec5a71c, 33f42cae, ff875bda |
 | Demir Gündoğan et al. (2021) | 32702947 | 3 | 2026-12-26 | pending_e505f854, pending_aaddf9a7, pending_f635fa84 |
 | Shen et al. (2016) World J Surg Oncol | 27122017 | 3 | 2026-12-26 | 9d359730, 830a83ca, 07309de0 |
+| Oyama et al. (2020) Cancer Cell Int | 32099531 | 15 | 2026-12-26 | 1469773f, ff128a6d, 91bb3b0e, 9260c2fd, 81b48fa8, 93698cd4, 4699299f, 3049f60c, 69113459, aed0fc58, 77a6793f, 9c5f10e4, f0f77da1, 4011c397, fb5c737a |
