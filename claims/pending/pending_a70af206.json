@@ -8,7 +8,23 @@
   "source_date": "2024-09-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +36,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
+  "tissue_id": "UBERON:0002097",
   "pending_id": "a70af206",
   "claim_text": "In 58 cutaneous neurofibromas from 13 adult NF1 patients, height measurements obtained with the LifeViz Micro 3D imaging system (median 1.43 mm, IQR 0.77-2.37 mm) were significantly higher than those obtained with Cherry Imaging (median 1.33 mm, IQR 0.77-1.66 mm; Wilcoxon signed-rank Z = -5.579, p < 0.001).",
   "claim_type": "clinical_outcome",
@@ -32,5 +55,5 @@
   "knowledge_level": "statistical_association",
   "assay": "3D imaging (LifeViz Micro, Cherry Imaging)",
   "source_quote": "For the 58 cNFs measured by the LifeViz Micro and Cherry Imaging systems, a Wilcoxon signed‐rank test showed that cNF height measurements were significantly higher by LifeViz Micro than Cherry Imaging (Z = −5.579, p < 0.001) (Figure 3E). The median (IQR) height was 1.43 (0.77–2.37) mm measured by LifeViz Micro and 1.33 (0.77–1.66) mm measured by Cherry Imaging.",
-  "notes": "Vectra H1 software was unable to provide tumour height measurements (Materials and Methods - Image analysis). All 58 imaged cNFs from 13 adult NF1 participants were included in this two-device comparison (Results - Accuracy, Figure 3E), analyzed by a single rater (J.L.)."
+  "notes": "Vectra H1 software was unable to provide tumour height measurements (Materials and Methods - Image analysis). All 58 imaged cNFs from 13 adult NF1 participants were included in this two-device comparison (Results - Accuracy, Figure 3E), analyzed by a single rater (J.L.). | Grounded by Otto on 2026-12-25 (claim-only: semantic_triple=null — 3D imaging device comparison of cutaneous neurofibroma height measurements; no Biolink predicate in edge_constraints.yaml v2.2 models imaging device measurement comparisons). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma; no cutaneous-specific MONDO term), HP:0001067 (Neurofibroma; closest active HPO term for cutaneous neurofibroma; SRI Node Normalizer maps HP:0001067 to MONDO:0016755). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay_id=null (no OBI term specific to LifeViz Micro/Cherry Imaging 3D imaging systems; assay text preserved). Evidence type ECO:0000180 (clinical study evidence) verified via identifier_lookups.py. RTX-KG2c check (2026-12-25): 0 direct edges for MONDO:0018975 -> HP:0001067 and MONDO:0018975 -> MONDO:0016755. Sources: SRI Node Normalizer (nodenormalization-sri.renci.org, checked 2026-12-25 via batch_ground_lookup.py), nf1_core_cache, identifier_lookups.py, RTX-KG2c PloverDB."
 }
