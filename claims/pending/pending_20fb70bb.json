@@ -11,12 +11,39 @@
   "source_year": 2025,
   "source_date": "2025-01-06",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Open-label single-arm phase 2 trial (NCT02407405, n=33 enrolled, 31/33 had >=1 restaging MRI; Results: Overall Response Rate). Starting dose amended from 75 mg BID (first 2 participants) to 50 mg BID. Note: the manuscript reports 95% exact binomial CI as 54.5%-86.7% for 21/33.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02407405",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Open-label single-arm phase 2 trial (NCT02407405, n=33 enrolled, 31/33 had >=1 restaging MRI; Results: Overall Response Rate). Starting dose amended from 75 mg BID (first 2 participants) to 50 mg BID. Note: the manuscript reports 95% exact binomial CI as 54.5%-86.7% for 21/33. [Otto 2026-12-25] Grounded via SRI Name Resolver + Node Normalizer (CHEBI:90227 selumetinib, MONDO:0003304 plexiform neurofibroma, MONDO:0018975 NF1, CLINICALTRIALS:NCT02407405, NCBITaxon:9606); tissue_id left null (tumor identity in MONDO). RTX-KG2 check: 0 matching edges for CHEBI:90227|MONDO:0003304 or CHEBI:90227|HP:0009732.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "plexiform neurofibroma",
+    "object_id": "MONDO:0003304"
+  },
   "source_tier": "primary",
   "source_quote": "The confirmed ORR was 63.6% (21/33 participants; 95% exact binomial CI 54.5%-86.7%; Figure 2A). Of the 21 participants who achieved confirmed partial responses, 17 achieved sustained PR (sPR, PR measured on 3 consecutive scans); three additional participants achieved unconfirmed PRs (uPR) and are not included as responders in the overall response rate determination.",
   "bel_notation": null,
@@ -25,11 +52,17 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "plexiform neurofibroma",
   "assay": "volumetric MRI (REiNS criteria)"
 }
