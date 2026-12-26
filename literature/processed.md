@@ -3204,3 +3204,4 @@
 | Vanderstappen et al. (2015) — J Child Orthop | 26266468 | 7 | 2026-12-26 | 3474c513, ffc98c14, fd8b35ed, 867a9ca6, 970af483, 3325cad5, 6aee5fa8 |
 | Way GP et al. (2018) Cell Rep | 29617658 | 8 | 2026-12-26 | 9231fd2c, cba9b198, dd5eae3e, 5a31d250, 719c7c4d, 31ca6bb0, 103e7f66, 72894c2c |
 | Werner et al. (2014) World J Gastroenterol | 24976735 | 3 | 2026-12-26 | d2b97f03, 8825241c, e3b2190d |
+| Hamdoon Z, Jerjes W, Al-Delayme R et al. (2012) Head Neck Oncol — sporadic non-NF1 solitary giant neck neurofibroma treated with PDT (case study; out of scope, 0 NF1 claims) | 22673101 | 0 | 2026-12-26 | 0 claims |
