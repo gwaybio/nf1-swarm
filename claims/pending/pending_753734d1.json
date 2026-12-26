@@ -10,17 +10,45 @@
   "source_date": "2023-07-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,10 +58,17 @@
   "claim_text": "A pathogenic germline NF1 splice-site variant (c.2326-2A>G, HGMD CS030307) was identified by NGS gene panel and Sanger sequencing in both plexiform neurofibroma biopsy DNA and peripheral blood DNA of a 12-year-old female with NF1 and an extensive segmental plexiform neurofibroma, with no disease-causing mutations detected in NF2, RAF1, KIT, SPRED1, SMARCB1, or PTPN11.",
   "source_quote": "A pathogenic splice site mutation (c.2326-2A>G, HGMD Accession Number:CS030307) in the NF1 gene [NM_001042492.3] was identified in both DNA isolated from both the biopsy sample and peripheral blood (Figure 7). The NGS based gene panel sequencing did not detect any disease-causing mutation in genes NF2, RAF1, KIT, SPRED1, SMARCB1, and PTPN11.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "next generation sequencing gene panel and Sanger sequencing",
   "variant": {
     "text": "c.2326-2A>G",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31227521A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.2326-2A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
-  "notes": "Single-patient case report (12-year-old female with classic NF1 cutaneous lesions and extensive segmental plexiform neurofibroma of right arm, chest wall, and mediastinum). Section 2.4.1 notes variant was verified by Sanger sequencing; Abstract and Section 3 also note presence in clinically unaffected skin."
+  "notes": "Single-patient case report (12-year-old female with classic NF1 cutaneous lesions and extensive segmental plexiform neurofibroma of right arm, chest wall, and mediastinum). Section 2.4.1 notes variant was verified by Sanger sequencing; Abstract and Section 3 also note presence in clinically unaffected skin. Grounded 2026-12-25 via SRI Name Resolver & Node Normalizer (NCBIGene:4763, MONDO:0018975, HP:0009732; NCBITaxon:9606) and VariantValidator 4.0.1.dev7+gbdab9c72f; negative panel genes (NF2/NCBIGene:4771, RAF1/NCBIGene:5894, KIT/NCBIGene:3815, SPRED1/NCBIGene:161742, SMARCB1/NCBIGene:6598, PTPN11/NCBIGene:5781) omitted from related_nodes. RTX-KG2 check (2026-12-25): 0 edges returned for NCBIGene:4763|MONDO:0018975 and NCBIGene:4763|HP:0009732."
 }

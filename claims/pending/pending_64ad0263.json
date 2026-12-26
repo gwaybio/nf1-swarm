@@ -10,17 +10,45 @@
   "source_date": "2023-07-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Plexiform neurofibroma",
+    "object_id": "HP:0009732",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,11 +58,18 @@
   "claim_text": "Whole exome sequencing identified a novel likely pathogenic (ACMG PVS1, PM2) somatic NF1 frameshift variant, c.4933dupC (p.Leu1645Profs*7), exclusively in plexiform neurofibroma tissue at 16% variant allele frequency in an NF1 patient with an extensive segmental plexiform neurofibroma.",
   "source_quote": "A novel frameshift variant, c.4933dupC (p.Leu1645Profs*7)[NM_001042492.3], has been identified exclusively in the plexiform neurofibroma with a 16% variant allele frequency (VAF) (Figure 8). According to the ACMG classification (PVS1, PM2), this novel mutation can be regarded as likely pathogenic.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "plexiform neurofibroma",
   "assay": "whole exome sequencing",
   "variant": {
     "text": "c.4933dupC",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31325917dup",
+    "mane_c_hgvs": "NM_001042492.3:c.4933dup",
+    "mane_p_hgvs": "NP_001035957.1:p.(Leu1645ProfsTer7)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-25"
   },
-  "notes": "Single-patient case report; second-hit somatic NF1 variant consistent with superimposed mosaicism (germline variant NF1 c.2326-2A>G). Section 2.4.3 states WES was performed on unaffected skin, peripheral blood, and a second plexiform neurofibroma sample (GRCh37:hg19, mean depth 100.4X-123.5X in Section 4.3), and the variant was also detected in plexiform neurofibroma NGS panel data with a modified bioinformatic pipeline. Section 2.4.2 notes MLPA detected no NF1 copy number variations (sensitivity limit 20% mosaicism)."
+  "notes": "Single-patient case report; second-hit somatic NF1 variant consistent with superimposed mosaicism (germline variant NF1 c.2326-2A>G). Section 2.4.3 states WES was performed on unaffected skin, peripheral blood, and a second plexiform neurofibroma sample (GRCh37:hg19, mean depth 100.4X-123.5X in Section 4.3), and the variant was also detected in plexiform neurofibroma NGS panel data with a modified bioinformatic pipeline. Section 2.4.2 notes MLPA detected no NF1 copy number variations (sensitivity limit 20% mosaicism). Grounded 2026-12-25 via SRI Name Resolver & Node Normalizer (NCBIGene:4763, HP:0009732, MONDO:0018975; NCBITaxon:9606) and VariantValidator 4.0.1.dev7+gbdab9c72f; tissue_id omitted (tumor identity captured by HP:0009732). RTX-KG2 check (2026-12-25): 0 edges returned for NCBIGene:4763|HP:0009732 and NCBIGene:4763|MONDO:0003304."
 }
