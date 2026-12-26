@@ -2940,3 +2940,4 @@
 | Ji K, Shi C, Zhang J et al. (2026) — Cells | 42193887 | 7 | 2026-12-26 | pending_470c44e5, pending_c97c7b21, pending_6ce5378f, pending_40aad4a8, pending_8088a258, pending_ba710f9e, pending_154f3b5c |
 | Panzer S, Wittig H, Zesch S et al. (2017) — PLoS One | 28403237 | 6 | 2026-12-26 | 61628a61, 5c69be8e, 8b21698e, fffbb8fc, 94269bec, 17efbc6f |
 | Aguilar-Soto et al. (2025) | 39968302 | 6 | 2026-12-26 | pending_093b06da, pending_287d1d63, pending_32a0d556, pending_b94a6565, pending_bdea5176, pending_f7dbc3e3 |
+| L'heureux-Lebeau & Saliba 2013 (Onco Targets Ther) | 23667313 | 12 | 2026-12-26 | dfe5606f, a42fda2a, d77708d1, 507df04e, 93792b00, 2b75b663, fef3c960, be17090d, d4149f5b, a658a185, 24a67b47, 20bb148f |
