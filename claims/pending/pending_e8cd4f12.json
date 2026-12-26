@@ -13,12 +13,34 @@
   "source_date": "2023-01-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case report (n=1). Patient's NF1 diagnosis is stated in Case presentation ('His past medical history is remarkable for neurofibromatosis type 1 (NF1)') and tumor location in Case presentation ('revealed a large polypoid and ulcerated mass with stigmata of recent bleeding in the jejunum about 60 distal to the pylorus'; unit omitted in paper).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q5XXA6",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case report (n=1). Patient's NF1 diagnosis is stated in Case presentation ('His past medical history is remarkable for neurofibromatosis type 1 (NF1)') and tumor location in Case presentation ('revealed a large polypoid and ulcerated mass with stigmata of recent bleeding in the jejunum about 60 distal to the pylorus'; unit omitted in paper). Otto grounding (2026-12-26; SRI Name Resolver / Node Normalizer, NF1 core cache, RTX-KG2): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100723 (Gastrointestinal stroma tumor; SRI normalizes to MONDO:0011719); DOG1 grounded as Protein UniProtKB:Q5XXA6 (ANO1, NCBIGene:55107, NCBITaxon:9606). Context: organism_id NCBITaxon:9606, tissue_id UBERON:0002115 (jejunum), assay_id null (composite histological/IHC assay preserved in text). RTX-KG2 edge check for MONDO:0018975|HP:0100723 and MONDO:0018975|MONDO:0011719: 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastrointestinal stroma tumor",
+    "object_id": "HP:0100723"
+  },
   "source_quote": "Pathological examination showed a 2-cm gastrointestinal stromal tumor (GIST) of spindle cell type and low grade, involving the submucosa, muscularis propria subserosa, and serosa, with benign lymph nodes. Tumor cells were positive for discovered on GIST-1 (DOG1).",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +48,19 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "jejunum",
-  "assay": "histological and immunohistochemical staining for DOG1"
+  "tissue_id": "UBERON:0002115",
+  "assay": "histological and immunohistochemical staining for DOG1",
+  "assay_id": null
 }
