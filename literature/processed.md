@@ -2465,3 +2465,4 @@
 | Mladenov KV, Spiro AS, Krajewski KL et al. (2020) — Childs Nerv Syst | 32613421 | 9 | 2026-12-25 | pending_508ce81b, pending_ea6850de, pending_4fa9a7d0, pending_e758d0b6, pending_62bb517a, pending_1ec8ef49, pending_1532ab27, pending_d0cbddfe, pending_b3ed29c8 |
 | Vranceanu et al. (2023) JAMA Netw Open | 37378983 | 9 | 2026-12-25 | 985d857f, ffa0ffd5, a827dd91, e9ebcbae, 16eb0b23, 79b32bfe, 848006a8, aaeba970, 19240e3b |
 | Sundby et al. (2024) | 39093127 | 13 | 2026-12-25 | 7e1ebaa0, 0b6d883a, 11c6074e, 52dc3b23, 24b7084c, 476007ad, 4a4b780f, c816a22c, d5cf028e, e8d3ed16, 6629d4d9, 8e510fd7, 5aa3a768 |
+| Wolters et al. (2024) | 37962219 | 12 | 2026-12-25 | 96f865ca, f361a2e3, 567d8650, d9953779, 8ebe1bdf, 42d661b2, 25c1edd3, b91a10ed, 6ca36adc, f96b8f43, 6df66201, 837ea599 |
