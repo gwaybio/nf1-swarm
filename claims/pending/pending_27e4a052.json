@@ -11,7 +11,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006130",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "In a nationwide Swedish cohort of children and adolescents up to age 20 years, neurofibromatosis type 1 (NF1) is associated with an increased risk of childhood central nervous system (CNS) tumors compared with children without NF1 (112 vs 2784 cases; adjusted HR, 93.8; 95% CI, 77.6-113.3).",
@@ -28,8 +44,10 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017",
   "assay": "nationwide population-based cohort study; Cox proportional hazards regression",
   "source_quote": "Cancer type | NS | NF1 | TSC | VHLb | AT\n\nNo. of cases, NS/no NS | HR (95% CI) | No. of cases, NF1/no NF1 | HR (95% CI) | No. of cases, TSC/no TSC | HR (95% CI) | No. of cases, VHL/no VHL | HR (95% CI) | No. of cases, AT/no AT | HR (95% CI)\n\nAll cancers | 247/10 512 | 34.9 (30.8-39.6) | 142/10 617 | 31.3 (26.5-36.9) | 36/10 723 | 31.0 (22.4-43.0) | 4/10 575 | 22.4 (8.4-59.7) | 3/10 756 | 27.4 (8.8-84.9)\n\nCNS | 203/2693 | 111.7 (96.8-128.8)c | 112/2784 | 93.8 (77.6-113.3)b | 31/2865 | 99.4 (69.8-141.7)b | <3/2837 | 41.0 (10.3-164.2)c | NA | NA",
-  "notes": "Table 2 (Risk of Cancer Among Children Born 1973 to 2014 With Neurocutaneous Syndromes in Sweden) in a cohort of 4,173,108 Swedish children (1,783 probable NF1; Results paragraph 1). Adjusted for sex, birth decade, maternal/paternal age, maternal/paternal education, and region of residence at birth (Table 2 footnote). CNS tumors include benign CNS tumors; benign non-CNS tumors were excluded (Methods paragraph 3). Results paragraph 2 notes similarly increased risk for malignant CNS tumors (eTable 3 in Supplement 1, inaccessible) and a somewhat attenuated association between NF1 and CNS tumors in familial neurocutaneous syndromes (eTable 5 in Supplement 1, inaccessible)."
+  "notes": "Table 2 (Risk of Cancer Among Children Born 1973 to 2014 With Neurocutaneous Syndromes in Sweden) in a cohort of 4,173,108 Swedish children (1,783 probable NF1; Results paragraph 1). Adjusted for sex, birth decade, maternal/paternal age, maternal/paternal education, and region of residence at birth (Table 2 footnote). CNS tumors include benign CNS tumors; benign non-CNS tumors were excluded (Methods paragraph 3). Results paragraph 2 notes similarly increased risk for malignant CNS tumors (eTable 3 in Supplement 1, inaccessible) and a somewhat attenuated association between NF1 and CNS tumors in familial neurocutaneous syndromes (eTable 5 in Supplement 1, inaccessible). [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (2026-12-26): NF1 = MONDO:0018975 (neurofibromatosis type 1), CNS tumor = MONDO:0006130 (central nervous system neoplasm), organism_id = NCBITaxon:9606 (Homo sapiens), tissue_id = UBERON:0001017 (central nervous system). Left semantic_triple: null (claim-only per DESIGN.md A7) because edge_constraints.yaml v2.2 has no Disease->Disease risk/association predicate and this is a quantitative epidemiological hazard-ratio association. RTX-KG2 check (2026-12-26): 0 matching edges for MONDO:0018975|MONDO:0006130 and MONDO:0018975|HP:0004375."
 }

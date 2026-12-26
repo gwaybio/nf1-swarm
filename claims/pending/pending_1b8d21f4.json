@@ -11,7 +11,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006517",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "In a nationwide Swedish cohort of children and adolescents up to age 20 years, neurofibromatosis type 1 (NF1) is associated with an increased risk of all childhood cancers compared with children without NF1 (adjusted HR, 31.3; 95% CI, 26.5-36.9).",
@@ -28,7 +44,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "nationwide population-based cohort study; Cox proportional hazards regression",
   "source_quote": "The overall adjusted HR for all cancers in children with any neurocutaneous syndrome, compared with the general population, was 34.9 (95% CI, 30.8-39.6) (Table 2 and eTable 2 in Supplement 1). The adjusted HR varied from 22.4 (95% CI, 8.4-59.7) among individuals with von Hippel-Lindau disease to 31.3 (95% CI, 26.5-36.9) in NF1.",
-  "notes": "Swedish nationwide cohort born 1973-2014 (n=4,173,108; median follow-up 20 years, IQR 9.7-20; Results paragraph 1), including 1,783 probable NF1 cases (defined from ICD-8/9/10 neurofibromatosis codes excluding benign meningioma or acoustic neuroma to separate from NF2; Methods paragraph 3). Table 2 reports 142 all-cancer cases among children with NF1 vs 10,617 among children without NF1 (adjusted for sex, birth decade, maternal/paternal age, maternal/paternal education, and region of residence at birth). Benign tumors other than CNS tumors were excluded (Methods paragraph 3). Supplement 1 tables (eTables 2, 4-7, 9-10) were not included in the fetched PMC text."
+  "notes": "Swedish nationwide cohort born 1973-2014 (n=4,173,108; median follow-up 20 years, IQR 9.7-20; Results paragraph 1), including 1,783 probable NF1 cases (defined from ICD-8/9/10 neurofibromatosis codes excluding benign meningioma or acoustic neuroma to separate from NF2; Methods paragraph 3). Table 2 reports 142 all-cancer cases among children with NF1 vs 10,617 among children without NF1 (adjusted for sex, birth decade, maternal/paternal age, maternal/paternal education, and region of residence at birth). Benign tumors other than CNS tumors were excluded (Methods paragraph 3). Supplement 1 tables (eTables 2, 4-7, 9-10) were not included in the fetched PMC text. [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (2026-12-26): NF1 = MONDO:0018975 (neurofibromatosis type 1), childhood cancer = MONDO:0006517 (childhood malignant neoplasm; closest MONDO term, noting study's all-cancers endpoint also included benign CNS tumors), organism_id = NCBITaxon:9606 (Homo sapiens). Left semantic_triple: null (claim-only per DESIGN.md A7) because edge_constraints.yaml v2.2 has no Disease->Disease risk/association predicate and this is a quantitative epidemiological hazard-ratio association. RTX-KG2 check (2026-12-26): 0 matching edges for MONDO:0018975|MONDO:0006517, MONDO:0018975|MONDO:0004992, and MONDO:0018975|HP:0002664."
 }

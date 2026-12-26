@@ -11,7 +11,18 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004355",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "claim_text": "In a nationwide Swedish cohort of children and adolescents up to age 20 years, neurofibromatosis type 1 (NF1) is associated with an increased risk of childhood leukemia compared with children without NF1 (adjusted HR, 4.1; 95% CI, 1.7-9.8).",
@@ -28,7 +44,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "nationwide population-based cohort study; Cox proportional hazards regression",
   "source_quote": "There was also an increased risk of childhood leukemias among individuals with NF1 (aHR, 4.1; 95% CI, 1.7-9.8).",
-  "notes": "Results paragraph 2 and Table 2 (5 leukemia cases among 1,783 children with probable NF1 vs 2,844 cases among children without NF1; cohort n=4,173,108 born 1973-2014 in Sweden, followed to age 20). Adjusted for sex, birth decade, maternal/paternal age, maternal/paternal education, and region of residence at birth (Table 2 footnote). Abstract/Results note leukemia risk was increased only among children with NF1. Evidence strength set to 3 (Moderate) rather than 4 due to small NF1 leukemia case count (n=5) and wider 95% CI."
+  "notes": "Results paragraph 2 and Table 2 (5 leukemia cases among 1,783 children with probable NF1 vs 2,844 cases among children without NF1; cohort n=4,173,108 born 1973-2014 in Sweden, followed to age 20). Adjusted for sex, birth decade, maternal/paternal age, maternal/paternal education, and region of residence at birth (Table 2 footnote). Abstract/Results note leukemia risk was increased only among children with NF1. Evidence strength set to 3 (Moderate) rather than 4 due to small NF1 leukemia case count (n=5) and wider 95% CI. [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (2026-12-26): NF1 = MONDO:0018975 (neurofibromatosis type 1), childhood leukemia = MONDO:0004355 (childhood leukemia), organism_id = NCBITaxon:9606 (Homo sapiens). Left semantic_triple: null (claim-only per DESIGN.md A7) because edge_constraints.yaml v2.2 has no Disease->Disease risk/association predicate and this is a quantitative epidemiological hazard-ratio association. RTX-KG2 check (2026-12-26): 0 matching edges for MONDO:0018975|MONDO:0004355, MONDO:0018975|MONDO:0005059, and MONDO:0018975|HP:0001909."
 }
