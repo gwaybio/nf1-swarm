@@ -2648,3 +2648,4 @@
 | Perreault S, Larouche V, Tabori U et al. (2019) BMC Cancer — TRAM-01 phase II trametinib trial protocol (0 primary, 9 secondary) | 31881853 | 9 | 2026-12-26 | d4f0a1ab, d11f48d9, c17de2b8, 51164731, cf5efaa5, b846413a, b2c1083f, 15d73612, 0e1a6ced |
 | Uthoff J, Larson J, Sato TS et al. (2020) — Sci Rep | 32193437 | 11 | 2026-12-26 | 2ad72251, a6159eca, 8c4acff8, c01795c8, 6e58728b, b5a870f7, 440db1f3, 59b890bf, a18f0f7c, 61a8fdbc, d4f4dca6 |
 | Silva G, Duarte IC, Bernardino I et al. (2018) | 29566645 | 6 | 2026-12-26 | 2c635bee, 3b46423b, 6d966b81, f4dc7c15, 644cbbce, f88b3e9e |
+| Zhang ML, Suarez MJ, Bosley TM et al. (2017) | 28235631 | 8 | 2026-12-26 | ccbb899d, 6e8392c2, 64bc021d, 925c13a7, 8b2a4448, b1c3a770, b0906619, a9dc2e39 |
