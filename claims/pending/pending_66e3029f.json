@@ -8,7 +8,18 @@
   "source_date": "2023-12-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:54394",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:134126",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +30,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,9 +46,12 @@
   "knowledge_level": "observation",
   "source_quote": "Crlf3+/m hippocampal neurons demonstrated a 17% (calcium imaging; Fig. 5A–B) and 49% (multi-electrode array [MEA] recording; Fig. S5) reduction in their firing/spiking frequency relative to WT littermate controls. Firing was insensitive to picrotoxin in both genotypes (Fig. S5), suggesting that GABAA receptor-mediated inhibition is not an important driver of the phenotypic difference in firing.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_type": "hippocampal neuron",
+  "cell_type_id": "CL:0002608",
   "tissue": "hippocampus",
+  "tissue_id": "UBERON:0002421",
   "genotype": "Crlf3+/m (heterozygous Crlf3 L389P on C57Bl/6J background)",
   "construct": "CRISPR/Cas9-engineered Crlf3 c.1166T>C; p.Leu389Pro knock-in",
   "assay": "calcium imaging (Fluo-8/AM); multi-electrode array (MEA) recording",
@@ -40,5 +59,5 @@
     "text": "c.1166T>C; p.Leu389Pro",
     "reference_sequence": "not stated"
   },
-  "notes": "Methods: calcium imaging at 7 DIV (minimum 18 neurons/animal, unpaired two-tailed t-test with Welch correction, Fig. 5A-B); MEA at 14 DIV (minimum 7 mice/genotype from >=2 litters, 40 uM picrotoxin, Fig. S5)."
+  "notes": "Methods: calcium imaging at 7 DIV (minimum 18 neurons/animal, unpaired two-tailed t-test with Welch correction, Fig. 5A-B); MEA at 14 DIV (minimum 7 mice/genotype from >=2 litters, 40 uM picrotoxin, Fig. S5). Grounding (2026-12-26, SRI Name Resolver + Node Normalizer + CL + UBERON): mouse Crlf3=NCBIGene:54394, picrotoxin=CHEBI:134126, mouse=NCBITaxon:10090, hippocampal neuron=CL:0002608, hippocampal formation=UBERON:0002421; ECO:0000178 verified. Variant not normalized (mouse reference sequence not stated). Claim-only (semantic_triple=null, DESIGN.md A7): neuronal firing/spiking frequency readout has no matching Biolink predicate in edge_constraints.yaml v2.2; RTX-KG2 edge check N/A."
 }
