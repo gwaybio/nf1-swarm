@@ -3106,3 +3106,4 @@
 | Shen et al. (2016) World J Surg Oncol | 27122017 | 3 | 2026-12-26 | 9d359730, 830a83ca, 07309de0 |
 | Oyama et al. (2020) Cancer Cell Int | 32099531 | 15 | 2026-12-26 | 1469773f, ff128a6d, 91bb3b0e, 9260c2fd, 81b48fa8, 93698cd4, 4699299f, 3049f60c, 69113459, aed0fc58, 77a6793f, 9c5f10e4, f0f77da1, 4011c397, fb5c737a |
 | Garty et al. (1994) — J Med Genet — NF1 in Israel survey of young adults | 7853369 | 7 | 2026-12-26 | a380c302, 0426fc95, e96a94d2, e90c591f, d2cf9387, 5dd52222, 4c88cb47 |
+| Manji et al. (2021) — Clin Cancer Res | 34321280 | 6 | 2026-12-26 | 20bf92ad, fc21e653, 9c15050d, bd4be6e6, 8fa84166, 984db6e7 |
