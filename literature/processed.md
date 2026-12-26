@@ -3213,3 +3213,4 @@
 | Athanasiou et al. (2014) Hippokratia | 26052212 | 3 | 2026-12-26 | pending_e2261600, pending_4bfdbab0, pending_07f0821e |
 | Dua SG, Kulkarni AV, Kulkarni SS et al. (2012) — Dentomaxillofac Radiol | 22116123 | 3 | 2026-12-26 | 5f238a62, 6569a721, ec1d890f |
 | Tam et al. (2018) | 29787982 | 3 | 2026-12-26 | 557c7af7, b53a6117, 79859faf |
+| Nirhale DS, Parasnis A, Bora C et al. (2013) Indian J Surg — sporadic non-NF1 retroperitoneal malignant Triton tumour (MPNST with rhabdomyosarcomatous differentiation) case report (explicitly not associated with NF1; PMC3693317 XML full text publisher-restricted, assessed from PubMed abstract and reference list; NF1 mentioned only in background; out of scope, 0 NF1 claims) | 24426497 | 0 | 2026-12-26 | 0 claims |
