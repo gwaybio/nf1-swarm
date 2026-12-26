@@ -2923,3 +2923,4 @@
 | Walz et al. (2023) Dermatologie (Heidelb) | 37728798 | 7 | 2026-12-26 | pending_918be9c4, pending_4bac7f15, pending_4e2f1906, pending_858da90e, pending_8d263534, pending_f851d252, pending_2fc97b49 |
 | Crook et al. (2022) Fam Cancer | 33963463 | 10 | 2026-12-26 | c6dfc089, e5163d4c, 46169b14, e3645d76, bd9191ee, 63e76d1c, 9078b417, 73f67891, 4379de38, 88927db9 |
 | Ayasa et al. (2024) | 39211378 | 4 | 2026-12-26 | aaa93a94, bd5ad981, c64609e2, b309d580 |
+| Xu et al. (2019) | 31886188 | 3 | 2026-12-26 | c86b4004, d6512622, 4539b107 |
