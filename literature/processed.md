@@ -2892,3 +2892,4 @@
 | McFall et al. (2020) Cell Commun Signal | 33153459 | 7 | 2026-12-26 | 243c0b62, bf5471e8, 5ab1cc94, ecff3637, a85795da, 971cd01a, cd4e26a5 |
 | Georgescu MM (2021) Cancers (Basel) | 34572759 | 8 | 2026-12-26 | pending_22af052e, pending_102bfdcd, pending_4e882950, pending_ade86092, pending_77a65287, pending_55fccab8, pending_9fe9f91c, pending_8a3fa898 |
 | Haebich KM, Pride NA, Walsh KS et al. (2019) BMJ Open — cross-sectional multimodal NF1-ASD study protocol; no empirical results, 0 NF1 claims | 31558455 | 0 | 2026-12-26 | 0 claims |
+| Hung PY, Moerland JA, Leal AS et al. (2025) Cancers (Basel) | 40563570 | 19 | 2026-12-26 | 5a3ca51b, 6f3f1cd4, 050bcb5f, d8b4c573, 51db1b43, 6a6c5dc3, 10c4f88b, ae24afe0, 5f2fd3ac, 44397a29, 56ffa24b, 5c71e8e9, e9d015d9, 5e10527c, da0ea0f2, 8806bacb, 6c6f63c5, 26e4b362, 3fa90e74 |
