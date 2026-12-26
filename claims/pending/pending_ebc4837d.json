@@ -9,7 +9,18 @@
   "status": "pending",
   "source_tier": "primary",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "ebc4837d",
@@ -30,9 +46,12 @@
   "knowledge_level": "statistical_association",
   "source_quote": "For NF1 CRISPR-transfected brains 22±0.2% (132/564, n=3 brains) were NF1 negative, whereas in three brains transfected with pX330, 1.78±0.06% (10/514) of transfected neurons were negative for NF1 (Fig. S1D,E) (one-way ANOVA: F=71.40, P=1.22×10−6).",
   "organism": "Wistar rat",
+  "organism_id": "NCBITaxon:10116",
   "cell_type": "postmitotic neuron",
+  "cell_type_id": "CL:0000540",
   "tissue": "neocortex",
+  "tissue_id": "UBERON:0001950",
   "construct": "pX330-NF1 E1 (CRISPR/Cas9 sgRNA targeting rat NF1 exon 1)",
   "assay": "in utero electroporation and NF1 immunofluorescence immunohistochemistry",
-  "notes": "Results, 'NF1 and P53 CRISPR': IUE at E14 without piggyBac lineage label, analyzed at P19 in Wistar rats (Materials and Methods, 'Animals')."
+  "notes": "Results, 'NF1 and P53 CRISPR': IUE at E14 without piggyBac lineage label, analyzed at P19 in Wistar rats (Materials and Methods, 'Animals'). Grounding (otto, 2026-12-25): SRI Name Resolver/Node Normalizer (NCBIGene:4763 [NF1], UniProtKB:P21359 [neurofibromin]); EBI OLS4 (NCBITaxon:10116, CL:0000540, UBERON:0001950). Claim-only (semantic_triple: null): quantitative CRISPR knockdown assay measuring % NF1-immunonegative neurons; no Biolink predicate in edge_constraints.yaml fits."
 }

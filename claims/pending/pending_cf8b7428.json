@@ -9,7 +9,28 @@
   "status": "pending",
   "source_tier": "primary",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021211",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "cf8b7428",
@@ -30,9 +56,12 @@
   "knowledge_level": "observation",
   "source_quote": "In contrast, when we transfected a combination of three tumor suppressor CRISPR constructs, large tumors were found in every brain examined (n=11). The induced tumors were aggressive and fatal in all animals transfected with combinations and allowed to survive past P60 (n=8) with all animals dying by P75.",
   "organism": "Wistar rat",
+  "organism_id": "NCBITaxon:10116",
   "cell_type": "neocortical neural progenitor",
+  "cell_type_id": "CL:0011020",
   "tissue": "cerebrum",
+  "tissue_id": "UBERON:0001893",
   "construct": "multiplex CRISPR/Cas9 targeting PTEN (pX330-PTEN E8), NF1 (pX330-NF1 E1), and P53 (pX330-P53 E6)",
   "assay": "in utero electroporation and survival/postmortem tumor analysis",
-  "notes": "Results, 'Multiplex CRISPR/Cas9 of PTEN, NF1 and P53 in neocortical progenitors leads to formation of glioblastoma multiforme tumors': induced tumors expressed vimentin, GFAP, and MAP2 (Fig. S5D-F), invaded the contralateral cerebral hemisphere in 6/6 brains examined, and carried somatic indels at PTEN exon 8 (47%), P53 exon 6 (81%), and NF1 exon 1 (24%) by SURVEYOR assay (Fig. S7A). Authors note consistency with Zuckermann et al. (2015, PMID:26067104) in mice."
+  "notes": "Results, 'Multiplex CRISPR/Cas9 of PTEN, NF1 and P53 in neocortical progenitors leads to formation of glioblastoma multiforme tumors': induced tumors expressed vimentin, GFAP, and MAP2 (Fig. S5D-F), invaded the contralateral cerebral hemisphere in 6/6 brains examined, and carried somatic indels at PTEN exon 8 (47%), P53 exon 6 (81%), and NF1 exon 1 (24%) by SURVEYOR assay (Fig. S7A). Authors note consistency with Zuckermann et al. (2015, PMID:26067104) in mice. Grounding (otto, 2026-12-25): SRI Name Resolver/Node Normalizer (NCBIGene:4763 [NF1], NCBIGene:5728 [PTEN], NCBIGene:7157 [TP53], MONDO:0021211 [brain neoplasm]); EBI OLS4 (NCBITaxon:10116, CL:0011020, UBERON:0001893); RTX-KG2 check: 0 matches for NF1/PTEN/TP53 -> MONDO:0018177. Claim-only (semantic_triple: null): combinatorial 3-gene somatic knockout (Nf1+Pten+Tp53) required for tumor induction and lethality; cannot be reduced to a binary Gene->Disease triple."
 }

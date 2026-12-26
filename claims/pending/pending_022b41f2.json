@@ -9,7 +9,28 @@
   "status": "pending",
   "source_tier": "primary",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "022b41f2",
@@ -30,9 +56,11 @@
   "knowledge_level": "observation",
   "source_quote": "A clinical histopathological analysis of paraffin-sectioned tumor tissue revealed that tumors displayed histopathological features characteristic of human GBM that included cells diffusely infiltrating into neighboring tissue (Fig. S5A,B) and glomeruloid vascular proliferation (Fig. S5B).",
   "organism": "Wistar rat",
+  "organism_id": "NCBITaxon:10116",
   "cell_type": "glioblastoma cell",
   "tissue": "cerebrum",
+  "tissue_id": "UBERON:0001893",
   "construct": "multiplex CRISPR/Cas9 targeting PTEN (pX330-PTEN E8), NF1 (pX330-NF1 E1), and P53 (pX330-P53 E6)",
   "assay": "H&E and immunohistochemical clinical histopathological analysis of paraffin-embedded sections",
-  "notes": "Results, 'Multiplex CRISPR/Cas9 of PTEN, NF1 and P53 in neocortical progenitors leads to formation of glioblastoma multiforme tumors' and Fig. S5A-F: tumors also showed strong positivity for vimentin, GFAP, and MAP2 and were classified as most similar to human GBM (WHO grade IV)."
+  "notes": "Results, 'Multiplex CRISPR/Cas9 of PTEN, NF1 and P53 in neocortical progenitors leads to formation of glioblastoma multiforme tumors' and Fig. S5A-F: tumors also showed strong positivity for vimentin, GFAP, and MAP2 and were classified as most similar to human GBM (WHO grade IV). Grounding (otto, 2026-12-25): SRI Name Resolver/Node Normalizer (NCBIGene:4763 [NF1], NCBIGene:5728 [PTEN], NCBIGene:7157 [TP53], MONDO:0018177 [glioblastoma]); EBI OLS4 (NCBITaxon:10116, UBERON:0001893; cell_type_id omitted as tumor identity belongs in MONDO); RTX-KG2 check: 0 matches for NF1/PTEN/TP53 -> MONDO:0018177. Claim-only (semantic_triple: null): combinatorial 3-gene somatic model histopathological characterization; no binary Biolink predicate fits."
 }
