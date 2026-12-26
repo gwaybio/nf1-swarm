@@ -15,21 +15,40 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "T2-weighted magnetic resonance imaging",
+  "assay_id": "OBI:0002985",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text unavailable, extracted from abstract. Abstract states 'all T2Hs were classified using newly established criteria and categorized into 3 distinct groups: low-risk tumor lesions, medium-risk tumor lesions, and high-risk tumor lesions' and 'Low-risk and medium-risk tumor lesions can both be classified as unidentified bright objects .' Follow-up duration and subgroup lesion counts are not reported in the abstract."
+  "notes": "Full text unavailable, extracted from abstract. Abstract states 'all T2Hs were classified using newly established criteria and categorized into 3 distinct groups: low-risk tumor lesions, medium-risk tumor lesions, and high-risk tumor lesions' and 'Low-risk and medium-risk tumor lesions can both be classified as unidentified bright objects .' Follow-up duration and subgroup lesion counts are not reported in the abstract. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 -- longitudinal clinical follow-up outcome reporting zero progression of low-risk or medium-risk T2Hs/UBOs to high-risk tumor lesions; no Biolink predicate in edge_constraints.yaml v2.2 models non-progression across radiological risk strata). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py (2026-12-25). RTX-KG2c PloverDB (checked 2026-12-25): MONDO:0018975 -> HP:0410263 has 0 direct edges. Sources: SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py (2026-12-25; edge_constraints.yaml v2.2); EBI OLS4 (HP, OBI, UBERON, ECO, MONDO checked 2026-12-25)."
 }

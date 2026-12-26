@@ -15,21 +15,40 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "T2-weighted magnetic resonance imaging",
+  "assay_id": "OBI:0002985",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
-  "notes": "Full text unavailable, extracted from abstract. Unpaywall OA PDF is an earlier 2023 Research Square preprint (doi:10.21203/rs.3.rs-3237365/v1, n=49 NF1) rather than the published 2024 World Neurosurgery cohort (n=98 NF1) and was not used. Abstract context: 'single-center retrospective review of all available brain MRIs from 98 children with NF1 and 50 healthy pediatric controls.' The abstract's sensitivity/specificity sentence appears to invert the 100% and 62.2% labels and was not extracted."
+  "notes": "Full text unavailable, extracted from abstract. Unpaywall OA PDF is an earlier 2023 Research Square preprint (doi:10.21203/rs.3.rs-3237365/v1, n=49 NF1) rather than the published 2024 World Neurosurgery cohort (n=98 NF1) and was not used. Abstract context: 'single-center retrospective review of all available brain MRIs from 98 children with NF1 and 50 healthy pediatric controls.' The abstract's sensitivity/specificity sentence appears to invert the 100% and 62.2% labels and was not extracted. | Grounded by Otto (2026-12-25): claim-only (semantic_triple: null per DESIGN.md A7 -- cohort prevalence [61/98, 62.2%] of brain MRI T2 hyperintensities [T2Hs] in children with NF1; HPO has no general brain UBO/T2-hyperintensity term, so broad parent HP:0410263 is recorded in related_nodes without asserting a coarse direct HAS_PHENOTYPE edge that drops T2H specificity and prevalence, matching C11182). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py (2026-12-25). RTX-KG2c PloverDB (checked 2026-12-25): MONDO:0018975 -> HP:0410263 has 0 direct edges. Sources: SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py (2026-12-25; edge_constraints.yaml v2.2); EBI OLS4 (HP, OBI, UBERON, ECO, MONDO checked 2026-12-25)."
 }
