@@ -2404,3 +2404,4 @@
 | Koike et al. (2024) — Cureus | 39411370 | 3 | 2026-12-25 | 01b28ab0, 723c5162, 886cfb8c |
 | Rühlmann M, Gawlitza M, Dinc N et al. (2025) — Crit Care Explor | 41359294 | 4 | 2026-12-25 | pending_4719bcd8, pending_f4a85b73, pending_ce4493cf, pending_c82602b2 |
 | Feng Y, Yang ZG, Chen T et al. (2010) — Eur J Med Res | 20452890 | 5 | 2026-12-25 | a08fc05c, cbf003b8, 5e411a4b, 4005da5e, 3c0eaf2c |
+| Kouli et al. (2025) | 40691558 | 3 | 2026-12-25 | fb8507e0, 50616dc1, 280f7c3c |
