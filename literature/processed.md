@@ -3237,3 +3237,4 @@
 | Swaminathan SS, Field MG, Sant D et al. (2017) JAMA Ophthalmol | 29121185 | 1 | 2026-12-26 | pending_669374b2 |
 | Khalil et al. (2015) J Med Case Rep | 25889501 | 5 | 2026-12-26 | 64de38f3, bd5de53d, a9d4bb6d, 4973b684, 604fd1af |
 | Leonard et al. (2007) | 17635968 | 2 | 2026-12-26 | 3236799d, 9adbe65a |
+| McFall et al. (2019) | 31551296 | 15 | 2026-12-26 | 147cd971, 4aec99fb, 16874cef, 823384cc, cd65e6fe, 777c40ed, b51dc982, 1bb8b995, eaaf1476, 4eddb170, d798e247, 02699330, db27edb3, 50993759, f533922e |
