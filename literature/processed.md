@@ -2568,3 +2568,4 @@
 | Hashimoto et al. (2025) | 40322210 | 5 | 2026-12-26 | 53d3cbab, e3dc3e89, 2a9de811, a50b9771, bc00a889 |
 | Thomas LE et al. (2015) Hum Genomics | 25884485 | 19 | 2026-12-26 | 9f33bbf9, 82fd04b0, 93138f25, 4262ac43, 9a4a2ae2, 728ba2ba, 28ecd65c, 1239d698, e016e533, da58af6b, 9bbd84f7, 1a0abc75, e0db66d6, 87278903, 3ba9b688, 6f9e482d, 46a70795, 3dd9ca29, 6ea4ea86 |
 | Zhang et al. (2022) Front Oncol — NF1 GIST and SBA with novel germline NF1 frameshift mutation | 36620543 | 3 | 2026-12-26 | fe205efe, e2dc62c1, 6814b039 |
+| Njoya et al. (2025) | 41053414 | 9 | 2026-12-26 | ab9c7079, 2c7384a8, 08671359, 289820c8, 9658eaac, 2cf78d85, 42badbcd, 9ed032c3, 8a9067fb |
