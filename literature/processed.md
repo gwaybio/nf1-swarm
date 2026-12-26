@@ -2747,3 +2747,4 @@
 | Chillura et al. (2022) | 36411470 | 4 | 2026-12-26 | pending_3bff05bc, pending_b672327f, pending_2055238b, pending_31ca360a |
 | Zheng W, Xie Y, Gu J et al. (2025) — PLoS Genet | 41411243 | 6 | 2026-12-26 | 359d9919, e09d3f81, 4d74dcf5, b8ef05ec, f2c46b4e, f663bb80 |
 | Asif S, Fatima R, Krc R et al. (2019) | 31290679 | 1 | 2026-12-26 | a2fa3fd3 |
+| Blegen et al. (2022) — Pediatr Dermatol | 35739628 | 4 | 2026-12-26 | 0d44389a, 62a45df4, 44588dfb, bca5a4e9 |
