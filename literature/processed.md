@@ -2854,3 +2854,4 @@
 | Jha VC, Alam MS, Sinha VS (2023) — Asian J Neurosurg | 37056889 | 5 | 2026-12-26 | pending_66dfabd2, pending_609412cc, pending_3044557d, pending_9622be36, pending_197310b6 |
 | Sun et al. (2020) — BMC Cancer | 33054725 | 1 | 2026-12-26 | 0bb7d9a6 |
 | Yesodharan et al. (2017) | 29142769 | 3 | 2026-12-26 | pending_6dcb22bf, pending_1184e441, pending_b7774365 |
+| Li L (2024) Front Pharmacol | 39840093 | 9 | 2026-12-26 | c045d93a, a4c1a525, 91a023be, 54f40a1b, da4ae77e, ef3e31d5, 4830c1b5, e7ed7cce, b5f28508 |
