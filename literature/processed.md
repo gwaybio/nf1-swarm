@@ -2565,3 +2565,4 @@
 | de Pinho Montovani et al. (2026) J Oral Pathol Med | 40958590 | 12 | 2026-12-26 | bbd3e2dc, 4294c4f0, 4c1194e4, 84a3b38b, f38fa5dd, e0a9e548, 003ce5da, 06e1d5e2, 65c371c6, 6445fcaf, 0b302a81, 69ae57e6 |
 | Farschtschi S, Kluwe L, Park SJ et al. (2020) Cancer Immunol Immunother | 32193699 | 8 | 2026-12-26 | fada1ab1, bb0b731b, 1220be85, 9c5b0c83, ddc1d96f, 311ce2d3, f0799093, d827c765 |
 | Zhao CM, Zhang WJ, Huang AB et al. (2015) | 26770321 | 4 | 2026-12-26 | dc5fa6b8, a2a76924, e67bc381, db9dc89c |
+| Hashimoto et al. (2025) | 40322210 | 5 | 2026-12-26 | 53d3cbab, e3dc3e89, 2a9de811, a50b9771, bc00a889 |
