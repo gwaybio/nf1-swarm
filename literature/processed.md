@@ -2827,3 +2827,4 @@
 | Hamano et al. (2019) eNeurologicalSci | 31799455 | 4 | 2026-12-26 | 5630caf7, 2fd0ec7c, 51f8cd78, 2ddbe093 |
 | Mrowczynski OD, Vasekar M, Fox E et al. (2021) — Cureus | 34395108 | 5 | 2026-12-26 | d0f33c90, d7f9cd35, 1b5f9a39, b4447ca6, 877d7570 |
 | Schulte JD et al. (2020) Neurooncol Adv | 33354667 | 1 | 2026-12-26 | pending_680eb416 |
+| Hadad S, Gupta R, Oberheim Bush NA et al. (2023) — Acta Neuropathol | 38079020 | 2 | 2026-12-26 | 2c41e147, 4a0dd860 |
