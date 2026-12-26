@@ -2662,3 +2662,4 @@
 | Vasudevan et al. (2025) | 40587782 | 15 | 2026-12-26 | c14bf368, 602afd06, d99553c4, ce794233, 4ed9dff7, 03ac45e6, bcf34051, adce7000, 3b4a5cfc, 34aa59b3, 72a47b96, db648e2c, 5996e9fd, b6fcd46f, 9ab377d1 |
 | Arnold et al. (2020) Acta Neuropathol Commun | 32366326 | 8 | 2026-12-26 | pending_33c45926, pending_15c039d4, pending_d7e2e320, pending_8fb06522, pending_8007ff8b, pending_b73015db, pending_b2988d7e, pending_574ec536 |
 | Tao et al. (2025) | 41261655 | 2 | 2026-12-26 | f0a5f9c8, d0509530 |
+| Hongo H et al. (2026) — Pediatr Blood Cancer | 41454800 | 7 | 2026-12-26 | c4f073f9, ba8ca357, 3ca4e757, 4f34e02c, 57b55ef9, 22211b74, c5502e4c |
