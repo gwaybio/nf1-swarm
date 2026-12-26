@@ -7,7 +7,23 @@
   "source_date": "2021-12-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007743",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007018",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "organism": "human",
@@ -30,5 +51,6 @@
   "knowledge_level": "prediction",
   "assay": "gradient boosting classification with 4-fold cross-validation",
   "source_quote": "The Gradient Boosting classification model predicted the clinical diagnosis of ADHD with an AUROC of 0.74 and predicted the diagnosis of OPG with an AUROC of 0.82.",
-  "notes": "Methods ('Machine Learning Analyses'): gradient boosting model in scikit-learn evaluated by 4-fold cross-validation across 3 feature sets (5 demographic features, 27 NF1 Clinical Registry clinical features, 50 EHR-derived Phecodes) in pediatric NF1 patients (n = 578). Split from OPG prediction in the same sentence. Table 4 is unavailable as text in PMC XML."
+  "notes": "Methods ('Machine Learning Analyses'): gradient boosting model in scikit-learn evaluated by 4-fold cross-validation across 3 feature sets (5 demographic features, 27 NF1 Clinical Registry clinical features, 50 EHR-derived Phecodes) in pediatric NF1 patients (n = 578). Split from OPG prediction in the same sentence. Table 4 is unavailable as text in PMC XML. Grounding (2026-12-25, SRI Node Normalizer + EBI OLS4 (MONDO 2026-12-01, HPO 2026-12-09, ECO 2026-12-15); RTX-KG2 checked 2026-12-25 via batch_ground_lookup.py (0 edges)): MONDO:0018975 (neurofibromatosis type 1), MONDO:0007743 (attention deficit-hyperactivity disorder), HP:0007018 (Attention deficit hyperactivity disorder). No OBI assay_id assigned for 4-fold CV gradient boosting classification. Claim-only (semantic_triple: null) per DESIGN.md A7 as a predictive model performance metric.",
+  "organism_id": "NCBITaxon:9606"
 }
