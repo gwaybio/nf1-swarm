@@ -2802,3 +2802,4 @@
 | Arnold et al. (2020) Neuro Oncol | 31841591 | 12 | 2026-12-26 | a7ab2578, caecd4ae, 202db32a, 9129315e, 7e2503c3, 206c2066, b8c4932c, 18996b36, c86a63e5, 8121282f, 523bd6b1, 8fae29c2 |
 | Chen et al. (2017) J Radiol Case Rep | 29299101 | 4 | 2026-12-26 | 88edb36f, 7f39e5c9, 4559ef49, 14f1c0a0 |
 | Cai et al. (2020) BMC Pediatr | 32041574 | 10 | 2026-12-26 | 5de4c052, c83bb2e8, a6b1fa42, 851de621, 680f8674, b14f53df, 824963bc, 8bc5d110, ccff7134, d7c0244e |
+| Sobieraj & Bekiesińska-Figatowska (2025) Cancers (Basel) | 40002214 | 7 | 2026-12-26 | 31bc5cd8, 7a1b2eda, 8dd57ce7, cdf4817a, ddc84c33, 23903267, 1602fc9c |
