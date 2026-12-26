@@ -10,28 +10,51 @@
   "source_date": "2025-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000818",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Same Weill Cornell Medicine 644-patient NF1 cohort dataset (1979-2022) as Curtis et al. 2024 (PMID:38873172)"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Abnormality of the endocrine system",
+    "object_id": "HP:0000818"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000180",
   "claim_type": "phenotype_association",
   "knowledge_level": "observation",
   "assay": "retrospective medical record review",
   "source_quote": "Cardiovascular and endocrine abnormalities were present in 25.0% and 9.2%, respectively.",
-  "notes": "Weill Cornell Medicine cohort (1979-2022, n=644). Table I lists individual endocrine diagnoses including precocious puberty (3.4%, 22/644) and hypothyroidism (2.5%, 16/644)."
+  "notes": "Weill Cornell Medicine cohort (1979-2022, n=644). Table I lists individual endocrine diagnoses including precocious puberty (3.4%, 22/644) and hypothyroidism (2.5%, 16/644). | Grounded by Otto on 2026-12-25: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0000818 (Abnormality of the endocrine system; SRI NN clique leader MONDO:0005151, HP:0000818 retained as Phenotype for HAS_PHENOTYPE range). Context: organism_id=NCBITaxon:9606; assay_id left null. RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0000818. Sources: SRI Name Resolver / Node Normalizer + nf1_core_cache, EBI OLS4 (HPO/MONDO), NCBI Taxonomy, RTX-KG2c checked 2026-12-25."
 }
