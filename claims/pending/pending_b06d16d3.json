@@ -10,7 +10,23 @@
   "source_date": "2003-09-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018905",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +37,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -37,11 +58,11 @@
   "genotype_id": null,
   "construct": null,
   "assay": "immunohistochemical staining",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "b06d16d3",
   "claim_type": "phenotype_association",
   "claim_text": "In a 77-year-old woman with neurofibromatosis type 1 and diffuse large B-cell non-Hodgkin's lymphoma, immunohistochemical staining of lymphoma tissue showed p53 expression up-regulated by more than 80%.",
   "source_quote": "In the presented case, immunohistochemical staining of lymphoma tissue showed that p53 expression was up-regulated by more than 80%, suggesting the presence of a p53 mutation (Figure 5).",
-  "notes": "Single case report (n=1, 77-year-old woman with NF1 and CD79a-positive, CD3-negative diffuse large B-cell lymphoma; Case Report). TP53 sequencing was not performed; authors interpreted >80% p53 immunoreactivity as suggesting a p53 mutation (Discussion, Figure 5)."
+  "notes": "Single case report (n=1, 77-year-old woman with NF1 and CD79a-positive, CD3-negative diffuse large B-cell lymphoma; Case Report). TP53 sequencing was not performed; authors interpreted >80% p53 immunoreactivity as suggesting a p53 mutation (Discussion, Figure 5). [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer + EBI OLS4 OBI (MONDO/UniProtKB/NCBITaxon/OBI, 2026-12-26): NF1=MONDO:0018975, diffuse large B-cell lymphoma=MONDO:0018905, p53 protein=UniProtKB:P04637 (normalizes to NCBIGene:7157), human=NCBITaxon:9606, immunohistochemical staining=OBI:0001986. Tumor tissue ('lymphoma tissue') left tissue_id=null (tumor identity captured by MONDO:0018905). Claim-only (semantic_triple=null): single-case IHC protein overexpression observation (>80% p53) without sequencing confirmation; no Biolink predicate in edge_constraints.yaml v2.2 fits tissue-level IHC expression. RTX-KG2 check: NCBIGene:7157|MONDO:0018905 (0 edges), MONDO:0018975|MONDO:0018905 (0 edges)."
 }
