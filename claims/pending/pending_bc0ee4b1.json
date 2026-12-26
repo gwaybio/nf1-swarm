@@ -19,19 +19,37 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "source_quote": "We developed an automated, model-free method to rapidly and exhaustively examine the correlation among somatic mutation and gene expression and interrogated 149 GBM tumor samples from the TCGA. The method identified 41 genes whose mutation status is highly correlated with drastic changes in the expression (z-score ±2.0), across tumor samples, of other genes. Some of the 41 genes have been previously implicated in GBM pathogenesis (e.g., NF1, TP53, RB1 and IDH1) and others, while implicated in cancer, had not previously been highlighted in studies using TCGA data (e.g., SYNE1, KLF6, FGFR4, and EPHB4).",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "integrated somatic mutation sequencing and three-platform gene expression microarray correlation analysis (SAM and Fisher exact test)",
   "independence_flags": [
     "cohort_overlap: 149-sample TCGA glioblastoma cohort overlaps with TCGA Research Network 2008 (PMID:18772890) and Verhaak et al. 2010 (PMID:20129251)"
   ],
-  "notes": "Full text read from PMC3129415 (Cancer Res 2011 Jul 1;71(13):4550-4561; epub 2011-05-09; PubMed PubDate 2011-07-01). PubMed XML erratum check on PMID:21555372 (2026-12-26): no ErratumIn or RetractionIn. Materials and Methods (Data, Algorithm, Multiple testing correction): 149 TCGA GBM tumor samples with matched 3-platform factored microarray expression (11,828 genes) and Phase I/II validated nonsilent somatic or LOH sequence data (583 genes; 307 mutated in >=2 samples); significance required SAM FDR < 0.05, binary |z-score| > 2.0, Fisher exact p < 0.01, and 1,000-permutation FDR < 0.05. Table 1 (PMC3129415 XML) reports for NF1: Mutations = 19 (19/149 samples), Diff. expr. genes = 10, Pubmed hits for cancer = 1916, Pubmed hits for glioblastoma = 41, Previously highlighted in study using TCGA GBM data = Yes. NF1 does not appear in Table 3 (under-expressed tumor suppressors / over-expressed oncogenes). Table 2 (GBM survival genes) is an image-only table (nihms294817f4.jpg in PMC3129415) and was not readable as text; main text discusses only IDH1 and SYNE1 in relation to Table 2."
+  "notes": "Full text read from PMC3129415 (Cancer Res 2011 Jul 1;71(13):4550-4561; epub 2011-05-09; PubMed PubDate 2011-07-01). PubMed XML erratum check on PMID:21555372 (2026-12-26): no ErratumIn or RetractionIn. Materials and Methods (Data, Algorithm, Multiple testing correction): 149 TCGA GBM tumor samples with matched 3-platform factored microarray expression (11,828 genes) and Phase I/II validated nonsilent somatic or LOH sequence data (583 genes; 307 mutated in >=2 samples); significance required SAM FDR < 0.05, binary |z-score| > 2.0, Fisher exact p < 0.01, and 1,000-permutation FDR < 0.05. Table 1 (PMC3129415 XML) reports for NF1: Mutations = 19 (19/149 samples), Diff. expr. genes = 10, Pubmed hits for cancer = 1916, Pubmed hits for glioblastoma = 41, Previously highlighted in study using TCGA GBM data = Yes. NF1 does not appear in Table 3 (under-expressed tumor suppressors / over-expressed oncogenes). Table 2 (GBM survival genes) is an image-only table (nihms294817f4.jpg in PMC3129415) and was not readable as text; main text discusses only IDH1 and SYNE1 in relation to Table 2. [Otto 2026-12-26] Grounded via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (batch_ground_lookup.py) + identifier_lookups.py (queried 2026-12-26): NF1 -> NCBIGene:4763 (Gene); glioblastoma multiforme -> MONDO:0018177 (Disease, glioblastoma; HP:0012174 normalizes to MONDO:0018177); context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain), evidence_type=ECO:0000180 (clinical study evidence); assay_id left unset for composite sequencing/microarray/statistical pipeline. Left semantic_triple=null (claim-only per DESIGN.md A7) because the claim reports a statistical correlation between somatic NF1 mutation status and drastic expression changes (z-score +/-2.0) of 10 other genes in TCGA GBM samples, for which no Biolink predicate in edge_constraints.yaml fits cleanly. RTX-KG2 edge check (queried 2026-12-26): NCBIGene:4763|MONDO:0018177 -> 0 matches; NCBIGene:4763|HP:0012174 -> 0 matches."
 }
