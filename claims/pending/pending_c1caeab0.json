@@ -12,12 +12,50 @@
   "source_year": 2024,
   "source_date": "2024-01-26",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Discussion (p. 7) summarizing Results Fig. 3f (MGMT promoter methylation probability lower in PTN than PTCC), Supplementary Fig. 6d (high MGMT protein in PTN), and Fig. 6j (TMZ 100 uM every other day for 6 days, N=3).",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:72564",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4255",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Discussion (p. 7) summarizing Results Fig. 3f (MGMT promoter methylation probability lower in PTN than PTCC), Supplementary Fig. 6d (high MGMT protein in PTN), and Fig. 6j (TMZ 100 uM every other day for 6 days, N=3). | Otto grounding (2026-12-26; SRI Name Resolver / Node Normalizer, Cellosaurus 2025-04-10, RTX-KG2 via batch_ground_lookup.py): Triple temozolomide (CHEBI:72564) BENEFICIAL_IN_MODELS_OF glioblastoma (MONDO:0018177) with result_polarity='negative' (PTN organoids lack MGMT promoter methylation, express elevated MGMT, and are insensitive to TMZ). Also grounded MGMT (NCBIGene:4255), PTEN, TP53, NF1; RTX-KG2 CHEBI:72564|MONDO:0018177: 0 matches; context NCBITaxon:9606, CVCL_JM19.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "temozolomide",
+    "subject_id": "CHEBI:72564",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177",
+    "result_polarity": "negative"
+  },
   "source_tier": "primary",
   "source_quote": "Moreover, PTNs are not sensitive to TMZ treatment because of lacking MGMT methylation and increased expression of MGMT protein.",
   "bel_notation": null,
@@ -26,6 +64,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -35,5 +78,7 @@
   "tissue": "cerebral organoid",
   "genotype": "PTEN-/-; TP53-/-; NF1-/-",
   "construct": "CRISPR/Cas9 PTEN-/-; TP53-/-; NF1-/- (PTN) Luc2+ human iPSC-derived glioblastoma-like organoid",
-  "assay": "bioluminescence imaging (BLI) organoid drug screen, EPIC methylation array, and proteomics"
+  "assay": "bioluminescence imaging (BLI) organoid drug screen, EPIC methylation array, and proteomics",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_JM19"
 }
