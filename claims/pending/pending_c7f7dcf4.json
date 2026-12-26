@@ -9,7 +9,13 @@
   "source_date": "2020-05-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +26,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "c7f7dcf4",
   "claim_text": "Among Danish adults who formed a marital or cohabiting relationship during follow-up (342 with NF1 vs. 4,102 matched population comparisons), NF1 was not significantly associated with a higher hazard of ending the relationship (HR = 1.00, 95% CI: 0.86-1.16, adjusted for gender and birth year; HR = 0.93, 95% CI: 0.80-1.09, additionally adjusted for somatic and psychiatric morbidity).",
   "claim_type": "clinical_outcome",
@@ -31,5 +43,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "After adjustment for gender and birth year, no significant difference in couples with a NF1 individual was seen for ending a relationship (HR 1.00, 95% CI: 0.86–1.16). The results did not change after additional adjustment for somatic and psychiatric morbidity (HR 0.93, 95% CI: 0.80–1.09).",
   "assay": "discrete-time survival analysis of nationwide Danish registry data",
-  "notes": "Full text read from PMC7382505 (Results para 4; ErratumIn check: 0 corrections in PubMed XML). Subset of 4,444 individuals (342 NF1, 4,102 matched population comparisons) who formed a relationship during follow-up. None of the interactions with age, gender, or birth year were statistically significant (data not shown). Note paper internal typo in Results para 4 sensitivity analysis for relationships lasting >=2 years: printed as \"HR 0.91, 95% CI: 0.76-0.90\" (point estimate outside CI)."
+  "notes": "Full text read from PMC7382505 (Results para 4; ErratumIn check: 0 corrections in PubMed XML). Subset of 4,444 individuals (342 NF1, 4,102 matched population comparisons) who formed a relationship during follow-up. None of the interactions with age, gender, or birth year were statistically significant (data not shown). Note paper internal typo in Results para 4 sensitivity analysis for relationships lasting >=2 years: printed as \"HR 0.91, 95% CI: 0.76-0.90\" (point estimate outside CI). | Otto (2026-12-25): Grounded NF1 disease -> MONDO:0018975 (neurofibromatosis type 1) and organism human -> NCBITaxon:9606 via SRI Node Normalizer + NF1 core cache (batch_ground_lookup.py, 2026-12-25); verified ECO:0000180 (clinical study evidence). Claim-only (semantic_triple: null, DESIGN.md A7): null statistical finding (no significant difference in hazard of ending a marital or cohabiting relationship); RTX-KG2 edge check N/A (claim-only)."
 }
