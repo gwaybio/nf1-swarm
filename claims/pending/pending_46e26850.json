@@ -10,7 +10,18 @@
   "source_date": "2020-02-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,21 +32,26 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002072",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "46e26850",
   "claim_text": "The malignant peripheral nerve-sheath tumor from an adolescent patient with mosaic localized NF1 exhibited partial loss of H3K27me3 expression by immunohistochemistry.",
@@ -43,5 +59,5 @@
   "source_quote": "The tumor partially lost the expression of H3K27me3 (Fig. 4H), whereas only a few neoplastic cells were positive for NF1 (Sigma-Aldrich; Merck KGaA) (Fig. 4I).",
   "tissue": "subcutaneous tissue",
   "assay": "immunohistochemistry",
-  "notes": "Single-patient case report (16-year-old male with mosaic localized NF1 and subcutaneous right knee MPNST); primary tumor immunohistochemical staining (Case report, Fig. 4H)."
+  "notes": "Single-patient case report (16-year-old male with mosaic localized NF1 and subcutaneous right knee MPNST); primary tumor immunohistochemical staining (Case report, Fig. 4H). | Grounded by Otto on 2026-12-26: claim-only (semantic_triple=null; partial loss of histone PTM H3K27me3 [PR:000037457 / CHEBI:85045] in MPNST by IHC has no matching Biolink predicate in edge_constraints.yaml v2.2, DESIGN.md A7). Entities: MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0859763 (mosaic neurofibromatosis type 1; subtype of MONDO:0018975). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002072 (hypodermis / subcutaneous tissue), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2 check: 0 edges for MONDO:0859763|MONDO:0017827. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (MONDO, UBERON, OBI, ECO), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2 checked 2026-12-26."
 }
