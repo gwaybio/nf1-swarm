@@ -14,7 +14,43 @@
   "source_tier": "primary",
   "source_quote": "AEs occurred in all of the patients (59 AEs; mean per patient, 5.4; range: 3–9). Dermatitis excluding acneiform dermatitis and photosensitivity occurred in 10 patients (91%), diarrhea in 7 (64%), pruritus in 4 (36%), and paronychia in 4 (36%).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002406",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000989",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005898",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,7 +59,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,12 +72,17 @@
   "assay": "Common Terminology Criteria for Adverse Events version 5.0",
   "assay_id": null,
   "variant": null,
-  "notes": "Methods state: 'All AE were classified using the Common Terminology Criteria for Adverse Events version 5.0 [15].' Prospective single-center Japanese real-world case series (Nagoya University Hospital; n=11 pediatric NF1 patients aged 8-18 years; median follow-up 19 months). Table 2 lists the complete breakdown of all 59 adverse events.",
+  "notes": "Methods state: 'All AE were classified using the Common Terminology Criteria for Adverse Events version 5.0 [15].' Prospective single-center Japanese real-world case series (Nagoya University Hospital; n=11 pediatric NF1 patients aged 8-18 years; median follow-up 19 months). Table 2 lists the complete breakdown of all 59 adverse events. Grounding (2026-12-25, Otto): SRI Name Resolver + SRI Node Normalizer (live API / nf1_core_cache) -> selumetinib=CHEBI:90227, plexiform neurofibroma=MONDO:0003304, NF1=MONDO:0018975, dermatitis=MONDO:0002406, diarrhea=MONDO:0001673 (canonical for HP:0002014), pruritus=HP:0000989, paronychia=MONDO:0005898 (canonical for HP:0001818), human=NCBITaxon:9606, ECO:0000180 verified. RTX-KG2 edge check: 0 matches for CHEBI:90227 -> MONDO:0003304 and CHEBI:90227 -> MONDO:0018975. Claim-only (semantic_triple: null, DESIGN.md A7 / edge_constraints.yaml): summary safety profile across multiple adverse events.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }

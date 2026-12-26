@@ -14,7 +14,28 @@
   "source_tier": "primary",
   "source_quote": "Seven of eleven patients (64%) experienced pain before selumetinib administration, which reduced the degree of pain in all seven patients.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -23,7 +44,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,12 +57,17 @@
   "assay": "clinical assessment",
   "assay_id": null,
   "variant": null,
-  "notes": "Prospective single-center real-world case series at Nagoya University Hospital (n=11 pediatric NF1 patients aged 8-18 years, median 14 years; median follow-up 19 months, range 15-21 months; initial selumetinib dose 50 mg/m2/day; descriptive analysis without statistical testing or formal patient-reported outcome scales). Pain was the primary indication for selumetinib in 3 patients (Results, para 1) and present at baseline in 7/11 patients (Table 1).",
+  "notes": "Prospective single-center real-world case series at Nagoya University Hospital (n=11 pediatric NF1 patients aged 8-18 years, median 14 years; median follow-up 19 months, range 15-21 months; initial selumetinib dose 50 mg/m2/day; descriptive analysis without statistical testing or formal patient-reported outcome scales). Pain was the primary indication for selumetinib in 3 patients (Results, para 1) and present at baseline in 7/11 patients (Table 1). Grounding (2026-12-25, Otto): SRI Name Resolver + SRI Node Normalizer (live API / nf1_core_cache) -> selumetinib=CHEBI:90227, plexiform neurofibroma=MONDO:0003304, NF1=MONDO:0018975, pain=HP:0012531, human=NCBITaxon:9606, ECO:0000180 verified. RTX-KG2 edge check: 0 matches for CHEBI:90227 -> MONDO:0003304 and CHEBI:90227 -> MONDO:0018975. Claim-only (semantic_triple: null, DESIGN.md A7): measured clinical outcome (pain reduction in case series).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
