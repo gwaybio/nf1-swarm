@@ -2896,3 +2896,4 @@
 | Rodriguez et al. (2019) Acta Neuropathol Commun | 31462295 | 17 | 2026-12-26 | d4fd9094, b9b4bb6d, cc872637, b0f9b4d7, 7c6eb65e, 60c65526, 31e44b6d, bb26c1d0, e8f636a7, 61a5e4a0, fbb460f1, 7c1f0232, fc28b5ff, 6efdc05e, 7c2f4011, eb01393a, f1dd016a |
 | Alshayhan & Hamdy (2025) | 40591546 | 2 | 2026-12-26 | pending_45780838, pending_6f41b854 |
 | Nainani A, Buzacott H, Goh N (2025) Respirol Case Rep | 40027205 | 4 | 2026-12-26 | b9dccc93, 19f021d1, 7749ed58, 231ba717 |
+| Segawa et al. (2024) | 38966763 | 4 | 2026-12-26 | 0788a3f2, 37fdf428, 7e547421, 28fece96 |
