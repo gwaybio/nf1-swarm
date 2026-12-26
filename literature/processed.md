@@ -2483,3 +2483,4 @@
 | Filopanti M, Verga U, Ulivieri FM et al. (2019) — Calcif Tissue Int | 30421324 | 4 | 2026-12-25 | 5a860cce, 24329f93, 0470215c, 000837a7 |
 | Poswal P, Bhutani N, Arora S, Kumar R (2020) — Ann Med Surg (Lond) | 32913647 | 3 | 2026-12-25 | 74579638, abcc1fb1, e6c0e896 |
 | Grover DSB et al. (2021) Radiol Case Rep | 34386146 | 7 | 2026-12-25 | 7137fb4f, cd451228, 36ccac4e, 0173fd46, 90030b80, 1d0893de, 8493605b |
+| Harindhanavudhi et al. (2020) — AACE Clin Case Rep | 33244490 | 5 | 2026-12-25 | 67e5cff3, 3f4e488d, 2f8dfa0f, 709c886b, dd3f6128 |
