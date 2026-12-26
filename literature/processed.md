@@ -2356,3 +2356,4 @@
 | Ferrara et al. (2022) Sci Rep | 35288591 | 15 | 2026-12-25 | pending_17ce6a66, pending_89fbcd18, pending_357ce2df, pending_3f67f3b4, pending_d58ea588, pending_968bf9bf, pending_f209cc8b, pending_d375c8ab, pending_a12e6187, pending_069dbbc4, pending_e22bca9d, pending_6f155b7e, pending_ed7be819, pending_88d5606b, pending_80fe83c1 |
 | Kumar V, Singh S (2018) | 29582830 | 5 | 2026-12-25 | 8eeba071, 52cadeca, fa4fbaba, 8c974a02, e019d5b0 |
 | Clemente-Tomas et al. (2020) Indian J Ophthalmol | 32587203 | 2 | 2026-12-25 | pending_a2ca33cd, pending_50c972b4 |
+| Târtea AE, Mocanu CL, Ștefănescu Dima AȘ et al. (2024) — Diagnostics (Basel) | 39001337 | 5 | 2026-12-25 | ce05a097, 00e3c9ba, 0c6ec0a8, 1b23cb7f, 0f7cb220 |
