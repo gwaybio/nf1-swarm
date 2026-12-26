@@ -2964,3 +2964,4 @@
 | Cariello V, Smaldone MC, Durante A et al. (2024) Radiol Case Rep — idiopathic non-NF1 congenital tibial pseudarthrosis (CPT) newborn case report (no café-au-lait spots or phenotypic anomalies on genetic counseling; negative NGS panel for RASopathies, fibrous dysplasia, and osteogenesis imperfecta; NF1 mentioned only in background/discussion citing prior literature; out of scope, 0 NF1 claims) | 38585392 | 0 | 2026-12-26 | 0 claims |
 | Choi E, Lee J, Kim H et al. (2024) | 39488637 | 12 | 2026-12-26 | 6a3b9b1d, b58d54fe, 65989a62, 15ccf4b7, 396978c2, 86dc86b2, 332ff60d, 9199009f, 426c2ae7, 565f3656, f462ded3, cf735b7d |
 | Iwamuro M et al. (2026) Clin J Gastroenterol | 42176217 | 6 | 2026-12-26 | 4f370cee, 15af21c4, 0bb309cb, 768bdb99, 3a0bc230, 2e2fd07e |
+| Cheng F, Wan X, Wang B et al. (2022) — Int J Oncol | 36169178 | 1 | 2026-12-26 | pending_00e10ec5 |
