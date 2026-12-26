@@ -7,7 +7,28 @@
   "source_year": 2022,
   "source_date": "2022-06-17",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90851",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT02639546",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,10 +39,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "bf3b7442",
   "claim_text": "In the Phase I/II iMATRIX-cobi trial (NCT02639546), one pediatric or young adult patient with relapsed or refractory low-grade glioma whose tumor harbored a confirmed NF1 truncating mutation achieved a partial response to cobimetinib.",
   "claim_type": "drug_response",
@@ -30,5 +57,5 @@
   "knowledge_level": "observation",
   "source_quote": "Confirmation of a MAPK pathway alteration was received for one patient with a PR whose tumor harbored an NF1 truncating mutation.",
   "assay": "RECIST v1.1 or RANO local investigator tumor response assessment and local molecular testing",
-  "notes": "From Table 3 footnote a ('Best overall response across key tumor types', Results - Anti-Tumor Activity). Internal discrepancy noted in paper for the other two LGG PR responders: Results prose states 'Tumors from two responding patients were reported to have MAPK pathway alterations, including an NF1 mutation and an unspecified mutation (ESM, Table S3)' and Discussion states ORR was 13% (3/23) in LGG with site-reported pathway aberrations, whereas Table 3 footnote a states that for the other two PR patients, one had no MAPK pathway alteration and one had unknown/no site-provided mutation status. All passages agree on the single PR patient with an NF1 truncating mutation. No central molecular confirmation or central imaging review was performed."
+  "notes": "From Table 3 footnote a ('Best overall response across key tumor types', Results - Anti-Tumor Activity). Internal discrepancy noted in paper for the other two LGG PR responders: Results prose states 'Tumors from two responding patients were reported to have MAPK pathway alterations, including an NF1 mutation and an unspecified mutation (ESM, Table S3)' and Discussion states ORR was 13% (3/23) in LGG with site-reported pathway aberrations, whereas Table 3 footnote a states that for the other two PR patients, one had no MAPK pathway alteration and one had unknown/no site-provided mutation status. All passages agree on the single PR patient with an NF1 truncating mutation. No central molecular confirmation or central imaging review was performed. Grounded 2026-12-26 (SRI Name Resolver + SRI Node Normalizer via batch_ground_lookup.py; NF1 CURIE registry): Cobimetinib=CHEBI:90851, low-grade glioma=MONDO:0021637, NF1=NCBIGene:4763, iMATRIX-cobi=CLINICALTRIALS:NCT02639546, human=NCBITaxon:9606 (no specific HGVS variant reported). Claim-only (semantic_triple: null per DESIGN.md A7): single-patient partial response observation in NF1-mutated LGG; TREATS would overstate n=1 evidence and drop the NF1-mutation context. RTX-KG2 check: 0 existing edges for CHEBI:90851->MONDO:0021637 or NCBIGene:4763->MONDO:0021637."
 }
