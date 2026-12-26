@@ -10,27 +10,56 @@
   "source_date": "2012-07-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005075",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "BRAF",
+    "subject_id": "NCBIGene:673",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "thyroid gland papillary carcinoma",
+    "object_id": "MONDO:0005075"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "The BRAF V600E mutation was identified by multiplex real-time PCR in formalin-fixed paraffin-embedded surgical resection tissue of papillary thyroid carcinoma from a 63-year-old man with neurofibromatosis type 1.",
   "claim_type": "genetic_association",
   "tissue": "thyroid",
+  "tissue_id": "UBERON:0002046",
   "assay": "multiplex real-time polymerase chain reaction (PCR)",
   "source_quote": "B isoform of the Raf (BRAF)V600E mutation was identified by multiplex real-time polymerase chain reaction (PCR) assay by using Anyplex™ BRAF V600E Real-time Detection (version 2.0; Seegene, Seoul, South Korea), which allows simultaneous amplification of total nucleic acid of V600E mutation of BRAF and internal control (human beta globin gene) (Figure 3). Genomic deoxyribonucleic acid (DNA) was isolated from the formalin-fixed paraffin-embedded (FFPE) surgical tissue resections by using a QIAamp® DNA FFPE tissue kit (Qiagen, Hilden, Germany), and real-time PCR was performed with the CFX96™ Real-Time PCR system (Bio-Rad Laboratories, Inc., Hercules, CA, USA).",
-  "notes": "Single case report (n=1). Patient and tumor context anchored in Case presentation: \"A 63-year-old South Korean man with NF1 presented at our endocrine center because of thyroid nodules that were found incidentally by US at a general health checkup.\" and \"The left thyroid tumor was diagnosed as PTC.\" Germline NF1 mutational analysis was not reported.",
+  "notes": "Single case report (n=1). Patient and tumor context anchored in Case presentation: \"A 63-year-old South Korean man with NF1 presented at our endocrine center because of thyroid nodules that were found incidentally by US at a general health checkup.\" and \"The left thyroid tumor was diagnosed as PTC.\" Germline NF1 mutational analysis was not reported. | Grounded by Otto on 2026-12-26 (semantic_triple: NCBIGene:673 GENE_ASSOCIATED_WITH_CONDITION MONDO:0005075 — somatic BRAF V600E mutation identified in papillary thyroid carcinoma in a patient with NF1; BRAF grounded at gene level NCBIGene:673 [HGNC:1097] as SRI Node Normalizer does not normalize DBSNP:rs113488022/CLINVAR:13961, and non-NF1 somatic variant is not placed in the NF1-specific variant field). Entities: NCBIGene:673 (BRAF, Gene, HAS_SUBJECT), MONDO:0005075 (thyroid gland papillary carcinoma, Disease, HAS_OBJECT), MONDO:0018975 (neurofibromatosis type 1, Disease, HAS_OBJECT). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002046 (thyroid gland), assay_id left null (multiplex real-time PCR; no exact OBI term matched); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-26): 0 existing edges for NCBIGene:673|MONDO:0005075. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, 2026-12-26), identifier_lookups.py (ECO/NCBITaxon/UBERON, 2026-12-26), RTX-KG2c PloverDB (2026-12-26).",
   "pending_id": "b53ac5e0"
 }
