@@ -2676,3 +2676,4 @@
 | Cannon A, Sarin KY, Petersen AK et al. (2024) — Clin Trials | 37269078 | 8 | 2026-12-26 | 0b87c702, 3bccbf3e, 9089e615, 9cf917d0, 17ebca66, 1996fe25, a7de0045, f9472acf |
 | Senanayake et al. (2024) PLoS One | 39110684 | 7 | 2026-12-26 | 8ceacf99, 5ccfb78b, 75173a4f, 7f376aff, f475f6be, 6a8be11f, ff97a513 |
 | Tomkinson et al. (2025) | 40291747 | 5 | 2026-12-26 | e4dc3807, f505f9d4, 3d87c9d8, 14223737, 1fdd2206 |
+| Morin A, Allodji R, Kariyawasam D et al. (2024) | 38465768 | 7 | 2026-12-26 | 25e2842a, f3de42b0, f5d89233, 67160efe, 3b5469bc, 1590606f, c9ddfe1d |
