@@ -2334,3 +2334,4 @@
 | Tabata et al. (2020) — JCI Insight | 32814709 | 21 | 2026-12-25 | 553c0bee, 79f7b73e, b6587460, 0bf00b64, 45213dc6, 8d05080b, 9ea066c3, a6408e1a, 6570a753, a2670a09, 0d69953a, 8fb8dc03, 9e112597, de7dc450, 2dc17d30, 6b9ef504, 3826e871, 16488a8d, 616997c9, dee93bf1, d80bba77 |
 | Doherty AC, Huddleston DA, Horn PS et al. (2023) — Pediatr Neurol | 36996759 | 11 | 2026-12-25 | f10f95b4, 96559c7f, 5a2e8176, 454b8c34, 1f534fd4, de758ad3, 5cbcfd2b, 5cb89747, 609055d0, 760fab9b, d1a1f6c1 |
 | Rietman et al. (2017) J Neurodev Disord | 28529667 | 9 | 2026-12-25 | pending_6e4b0a7c, pending_09c92cca, pending_1b74ad15, pending_e32ddcec, pending_11c833c2, pending_4254841d, pending_cb256a2b, pending_c81deb6d, pending_063a5c77 |
+| Slevin H et al. (2024) | 39407332 | 7 | 2026-12-25 | f0839902, 508bd15e, de7e049d, 3d461917, 866c36c9, fbd8739a, 5bd1f7fa |
