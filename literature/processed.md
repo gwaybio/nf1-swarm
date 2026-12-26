@@ -2884,3 +2884,4 @@
 | Masica & Karchin (2011) Cancer Res | 21555372 | 1 | 2026-12-26 | pending_bc0ee4b1 |
 | Ahmadova et al. (2024) Turk J Ophthalmol | 38940356 | 6 | 2026-12-26 | 0af02391, 3c2ce6da, 02dd21df, fed26567, 9e573fdd, ad215bf0 |
 | Muskens et al. (2020) — Neuro Oncol | 31970404 | 1 | 2026-12-26 | 1353392a |
+| Bianchetti E et al. (2018) Sci Rep | 30478285 | 29 | 2026-12-26 | 27d9e226, 363f9b66, b7ef5f55, a95b8237, 8e8f4d10, 545e3924, 1d6d22ec, 82f75e73, 03ae5ee3, 5a8e38dd, d2f42c5a, 5b1de043, 6fd1eed3, dccf743d, 6fe3a280, 8470969e, 6862c548, 6f79a414, 47a4ac34, f87befd4, 89a08c3d, 71230279, 8950e65c, 26ee7c95, f1b913ef, a55b83bf, 1861473a, 864d88d8, 23d61d32 |
