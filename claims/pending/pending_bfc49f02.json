@@ -8,7 +8,23 @@
   "source_date": "2015-12-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013280",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S813",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "bfc49f02",
@@ -30,8 +51,10 @@
   "knowledge_level": "observation",
   "source_quote": "NF1 silencing using shRNA (Figure 4A) significantly increased cell proliferation (Figure 4B) and colony formation (Figure 4C) in LPS141 and MLS402 cells.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MLS402",
+  "cell_line_id": "CVCL_S813",
   "construct": "NF1 shRNA1 and NF1 shRNA2 lentiviral knockdown",
   "assay": "MTT proliferation assay; soft agar clonogenic assay",
-  "notes": "Full text from PMC4767443 (Oncotarget 2015 Dec 15; DOI:10.18632/oncotarget.6464). Split by cell line context (MLS402 vs LPS141) from Results ('Landscape of LPS mutations') and Figure 4A-C. Methods ('Patients' samples and cell lines'): MLS-402 (written MLS402 in Results/Figure 4) is a human myxoid liposarcoma (MLPS) cell line. Figure 4 caption: stable lentiviral infection with NF1 shRNA1, NF1 shRNA2, or non-target (Nt)-shRNA control; MTT proliferation assay at 24, 48, and 72 hours; soft agar clonogenic growth assay; representative of three independent experiments (mean +/- S.E.; *P < 0.05, unpaired 2-tailed Student's t test)."
+  "notes": "Full text from PMC4767443 (Oncotarget 2015 Dec 15; DOI:10.18632/oncotarget.6464). Split by cell line context (MLS402 vs LPS141) from Results ('Landscape of LPS mutations') and Figure 4A-C. Methods ('Patients' samples and cell lines'): MLS-402 (written MLS402 in Results/Figure 4) is a human myxoid liposarcoma (MLPS) cell line. Figure 4 caption: stable lentiviral infection with NF1 shRNA1, NF1 shRNA2, or non-target (Nt)-shRNA control; MTT proliferation assay at 24, 48, and 72 hours; soft agar clonogenic growth assay; representative of three independent experiments (mean +/- S.E.; *P < 0.05, unpaired 2-tailed Student's t test). Otto grounding (2026-12-25): claim-only (semantic_triple: null, DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml cleanly represents shRNA gene silencing increasing in vitro cell proliferation and colony formation. Entities: NF1 -> NCBIGene:4763 (SRI Node Normalizer / NF1 core cache); myxoid liposarcoma -> MONDO:0013280 (SRI Name Resolver + Node Normalizer); MLS402 (402-91) -> CVCL_S813 (Cellosaurus API + identifier_lookups.py); organism human -> NCBITaxon:9606 (identifier_lookups.py). RTX-KG2 (kg2cploverdb.transltr.io TRAPI, queried 2026-12-25): 0 existing edges for NCBIGene:4763 -> MONDO:0013280."
 }

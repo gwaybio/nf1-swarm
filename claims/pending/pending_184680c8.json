@@ -8,11 +8,33 @@
   "source_date": "2015-12-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005060",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012034",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "liposarcoma",
+    "object_id": "MONDO:0005060"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "pending_id": "184680c8",
@@ -30,7 +57,8 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Significantly and recurrently mutated genes (false discovery rate < 0.05) included PLEC (27%), MXRA5 (21%), FAT3 (24%), NF1 (20%), MDC1 (10%), TP53 (7%) and CHEK2 (6%).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "liposarcoma",
   "assay": "targeted exome sequencing; MuSiC SMG-test",
-  "notes": "Full text from PMC4767443 (Oncotarget 2015 Dec 15; DOI:10.18632/oncotarget.6464). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:26643872. Prevalence Set denominator: 86 human liposarcoma (LPS) patient samples analyzed by targeted exome sequencing (TES) of 248 genes (Results, 'Landscape of LPS mutations': 'Prevalence Set of an additional 86 LPS patient samples (Supplementary Table S1) and 13 cell lines were examined by TES') and MuSiC Significantly Mutated Genes (SMG) test (q value < 0.05, Supplementary Table S8); variants were validated by Sanger sequencing. Discussion notes NF1 mutations occurred irrespective of LPS subtype, extending Barretina et al. (PMID:20601955) which reported NF1 mutations only in PLPS."
+  "notes": "Full text from PMC4767443 (Oncotarget 2015 Dec 15; DOI:10.18632/oncotarget.6464). PubMed XML erratum check: 0 CommentsCorrections, no ErratumIn on PMID:26643872. Prevalence Set denominator: 86 human liposarcoma (LPS) patient samples analyzed by targeted exome sequencing (TES) of 248 genes (Results, 'Landscape of LPS mutations': 'Prevalence Set of an additional 86 LPS patient samples (Supplementary Table S1) and 13 cell lines were examined by TES') and MuSiC Significantly Mutated Genes (SMG) test (q value < 0.05, Supplementary Table S8); variants were validated by Sanger sequencing. Discussion notes NF1 mutations occurred irrespective of LPS subtype, extending Barretina et al. (PMID:20601955) which reported NF1 mutations only in PLPS. Otto grounding (2026-12-25): NF1 -> NCBIGene:4763 (SRI Node Normalizer / NF1 core cache); liposarcoma -> MONDO:0005060 (SRI Name Resolver + Node Normalizer) and HP:0012034 (EBI OLS4 HPO 'Liposarcoma', canonical MONDO:0005060, included for genetic_association Phenotype requirement); organism human -> NCBITaxon:9606 (identifier_lookups.py); tissue 'liposarcoma' left without tissue_id per DESIGN.md A5 (tumor identity belongs in MONDO, not UBERON). RTX-KG2 (kg2cploverdb.transltr.io TRAPI, queried 2026-12-25): 0 existing edges for NCBIGene:4763 -> MONDO:0005060 and 0 for NCBIGene:4763 -> HP:0012034."
 }
