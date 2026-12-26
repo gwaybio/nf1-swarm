@@ -2332,3 +2332,4 @@
 | Romo et al. (2023) Neuro Oncol | 36840626 | 6 | 2026-12-25 | pending_6e9eb90a, pending_7dad97ca, pending_553daaf7, pending_71698873, pending_b8d6b8ff, pending_3a20b8cc |
 | Arnljots et al. (2024) | 38990917 | 12 | 2026-12-25 | 0b4096d6, 12fb35ef, 22f5ba72, 33208836, 34ca25cf, 3e8e22dd, 41a0eb06, 6f2c62e1, 86c552c3, b0113b33, c0a7fceb, c340d3e1 |
 | Tabata et al. (2020) — JCI Insight | 32814709 | 21 | 2026-12-25 | 553c0bee, 79f7b73e, b6587460, 0bf00b64, 45213dc6, 8d05080b, 9ea066c3, a6408e1a, 6570a753, a2670a09, 0d69953a, 8fb8dc03, 9e112597, de7dc450, 2dc17d30, 6b9ef504, 3826e871, 16488a8d, 616997c9, dee93bf1, d80bba77 |
+| Doherty AC, Huddleston DA, Horn PS et al. (2023) — Pediatr Neurol | 36996759 | 11 | 2026-12-25 | f10f95b4, 96559c7f, 5a2e8176, 454b8c34, 1f534fd4, de758ad3, 5cbcfd2b, 5cb89747, 609055d0, 760fab9b, d1a1f6c1 |
