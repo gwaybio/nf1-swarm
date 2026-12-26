@@ -2979,3 +2979,4 @@
 | Patterson et al. 2019 (JAAD Case Rep) | 31388536 | 3 | 2026-12-26 | 05b4daa5, d19bfe24, fef37786 |
 | Tanaka S et al. (2019) Case Rep Cardiol | 31428480 | 2 | 2026-12-26 | abf7d82d, e22c08e6 |
 | Ordaya-Gonzales et al. (2023) Cureus | 37711936 | 2 | 2026-12-26 | dfbb1afb, e8db85c7 |
+| Chu YC, Yoon YH, Han HS et al. (2003) J Korean Med Sci — sporadic non-NF1 intrathoracic ancient neurilemmoma with malignant transformation case report (39-year-old man explicitly without stigmata of von Recklinghausen's disease/NF1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in discussion citing prior MPNST literature; out of scope, 0 NF1 claims) | 12692434 | 0 | 2026-12-26 | 0 claims |
