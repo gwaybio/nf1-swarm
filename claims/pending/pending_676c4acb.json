@@ -8,7 +8,43 @@
   "source_date": "2019-04-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:323299",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:30590",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:326708",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:564518",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0035098",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +55,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +70,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "statistical_association",
   "organism": "Danio rerio",
+  "organism_id": "NCBITaxon:7955",
   "genotype": "p53-/-;nf1b-/-;nf1a+/-;atrx+/-",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "RNA-seq and GSEA",
+  "assay_id": "OBI:0001271",
   "source_quote": "In this survey, we found the enrichment of notch1-targets (one gene set) and jak-stat-signaling (one gene set), epithelial differentiation (three gene sets) and PRC2-function (11 gene sets) in p53/nf1/atrx-deficient tumors compared to the atrx wildtype controls (Figs 7F and S5, S7 and S8 Tables). Interestingly, 10 of 11 PRC2-related gene sets showed a significant up-regulation of PRC2-targets, SUZ12-targets or H3K27me3 marked genes from various stem and progenitor cell types.",
-  "notes": "GSEA on DESeq2 variance-stabilizing transformed RNA-seq data (n = 3 per group, Fig 7F, S7-S8 Tables). Note: the 11th PRC2-related gene set (an EZH2-target gene set) was significantly downregulated in p53/nf1/atrx-depleted tumors."
+  "notes": "GSEA on DESeq2 variance-stabilizing transformed RNA-seq data (n = 3 per group, Fig 7F, S7-S8 Tables). Note: the 11th PRC2-related gene set (an EZH2-target gene set) was significantly downregulated in p53/nf1/atrx-depleted tumors. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null, DESIGN.md A7 — GSEA gene-set enrichment pattern across 11 PRC2-related MSigDB gene sets in compound p53/nf1/atrx-deficient zebrafish MPNSTs). Entities: NCBIGene:323299 (atrx, D. rerio), NCBIGene:30590 (tp53, D. rerio), NCBIGene:326708 (nf1a, D. rerio), NCBIGene:564518 (nf1b, D. rerio), NCBIGene:23512 (SUZ12, human MSigDB target gene set), MONDO:0017827 (malignant peripheral nerve sheath tumor), GO:0035098 (ESC/E(Z) complex / PRC2). Context: organism_id=NCBITaxon:7955 (Danio rerio), assay_id=OBI:0001271 (transcription profiling by RNA sequencing assay); tissue_id omitted (tumor identity in MONDO); genotype_id omitted (zebrafish, MGI only). Sources: SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (checked 2026-12-26)."
 }

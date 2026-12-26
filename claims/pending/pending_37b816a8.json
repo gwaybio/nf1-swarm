@@ -8,17 +8,39 @@
   "source_date": "2019-04-10",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:546",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "ATRX",
+    "subject_id": "NCBIGene:546",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,8 +51,9 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "AACR Project GENIE database analysis",
   "source_quote": "In the AACR Genie database ATRX mutations are annotated for 1 of 31 analyzed MPNSTs (3.23%), while 2 of 29 samples that were profiled for copy number alterations (CNAs) show a deletion of atrx (6.9%).",
-  "notes": "Extracted from AACR GENIE database version 3.0 public release via cBioPortal (Materials and methods)."
+  "notes": "Extracted from AACR GENIE database version 3.0 public release via cBioPortal (Materials and methods). | Grounded by Otto (2026-12-26): triple NCBIGene:546 (ATRX) GENE_ASSOCIATED_WITH_CONDITION MONDO:0017827 (malignant peripheral nerve sheath tumor), mapping to biolink:gene_associated_with_condition (edge_constraints.yaml v2.2). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id omitted (tumor identity in MONDO); assay_id omitted. RTX-KG2 check: 0 edges for NCBIGene:546|MONDO:0017827 in RTX-KG2c PloverDB (checked 2026-12-26). Sources: SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB (checked 2026-12-26)."
 }
