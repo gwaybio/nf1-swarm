@@ -8,7 +8,28 @@
   "source_date": "2018-08-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2064",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P04626",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006256",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -32,5 +58,7 @@
   "knowledge_level": "statistical_association",
   "assay": "next-generation sequencing, RNA-seq, and reverse-phase protein array (RPPA)",
   "source_quote": "Among tumors without ERBB2 gain or amplification, ERBB2 mRNA and protein expression were significantly lower in NF1-mutated/deleted tumors, P < 0.001 and P < 0.001, respectively (Supplementary Tables S1 and S2).",
-  "notes": "960 TCGA samples with NGS ERBB2 CN data (Mann-Whitney U test). Concordant with FISH-nonamplified subset (n=375, mRNA P < 0.001 and protein P < 0.001). Authors note that NF1 deletions on 17q often span nearby ERBB2, likely explaining lower HER2 expression when ERBB2 is not gained/amplified."
+  "notes": "960 TCGA samples with NGS ERBB2 CN data (Mann-Whitney U test). Concordant with FISH-nonamplified subset (n=375, mRNA P < 0.001 and protein P < 0.001). Authors note that NF1 deletions on 17q often span nearby ERBB2, likely explaining lower HER2 expression when ERBB2 is not gained/amplified. Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (NCBITaxon:9606, UBERON:0000310, ECO:0000180 verified via identifier_lookups.py). Claim-only (semantic_triple: null): conditional cohort-level differential ERBB2/HER2 expression in non-ERBB2-gained/amplified invasive breast carcinomas by NF1 status (no Biolink predicate in edge_constraints.yaml). RTX-KG2 check: 0 edges for NCBIGene:4763|MONDO:0006256 and NCBIGene:4763|NCBIGene:2064.",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000310"
 }
