@@ -2238,3 +2238,4 @@
 | Kanojia D, Nagata Y, Garg M et al. (2015) Oncotarget | 26643872 | 5 | 2026-12-25 | 184680c8, 6b425f4e, 7ee737b9, bfc49f02, 3982abcd |
 | Stark et al. (2015) Oncotarget | 25980496 | 15 | 2026-12-25 | 81d0d901, a6cea7c5, 1edd324a, ef8644b2, 65cee3b4, 508a469b, c7491665, 85b4569c, adb0e5f1, 6ff0a6fb, f128ddf5, 92fada69, a9c9c501, 12ce1e2e, 1a2d4550 |
 | Kurahara Y (2013) Intern Med | 23774566 | 1 | 2026-12-25 | 160fcba3 |
+| Yantiss et al. (2005) — Mod Pathol | 15540118 | 5 | 2026-12-25 | 51aa3ea4, e3a7df48, 904431d5, c44ea8ef, 88bc5ffd |
