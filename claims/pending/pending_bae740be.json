@@ -14,22 +14,44 @@
   "source_date": "2019-02-27",
   "status": "pending",
   "source_quote": "The frequency of NF1 somatic indels in this study was 30% (3/10), and no single nucleotide mutation was found.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "gliosarcoma",
+    "object_id": "MONDO:0016681"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016681",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009733",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -41,7 +63,12 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
-  "notes": "Cohort: 10 fresh-frozen human gliosarcoma tumors (9/10 primary; absCNseq tumor purity 0.35-0.72) with matched blood DNA (Results 2.1-2.3, Discussion, Materials and Methods 4.1-4.5). All three NF1 somatic coding indels were positively validated by Sanger sequencing (Table 2; Results 2.3: 'All somatic alterations in NF1 and PTEN genes were validated by Sanger sequencing; a majority, except one, were positively validated', with the single unvalidated variant being a PTEN SNV in GSM1 in Table 1): GSM3 chr17:31325895 G/-C (VAF 55.04%, p=6.9e-15; described as a novel frameshift indel in Results 2.3), GSM4 chr17:31235638 C/-TGTT (VAF 14%, ~300x coverage, p=8.4e-3), and GSM9 chr17:31159044 A/-TCTC (VAF 18.01%, p=1.6e-3) on GRCh38/hg38. Focal deletions at the NF1 locus were also evaluated by VarScan2 CNV analysis and none were reported (Results 2.2: 'a possibility of focal deletions in the PTEN and NF1 foci was evaluated, and the PTEN focal deletion was detected in two samples')."
+  "notes": "Cohort: 10 fresh-frozen human gliosarcoma tumors (9/10 primary; absCNseq tumor purity 0.35-0.72) with matched blood DNA (Results 2.1-2.3, Discussion, Materials and Methods 4.1-4.5). All three NF1 somatic coding indels were positively validated by Sanger sequencing (Table 2; Results 2.3: 'All somatic alterations in NF1 and PTEN genes were validated by Sanger sequencing; a majority, except one, were positively validated', with the single unvalidated variant being a PTEN SNV in GSM1 in Table 1): GSM3 chr17:31325895 G/-C (VAF 55.04%, p=6.9e-15; described as a novel frameshift indel in Results 2.3), GSM4 chr17:31235638 C/-TGTT (VAF 14%, ~300x coverage, p=8.4e-3), and GSM9 chr17:31159044 A/-TCTC (VAF 18.01%, p=1.6e-3) on GRCh38/hg38. Focal deletions at the NF1 locus were also evaluated by VarScan2 CNV analysis and none were reported (Results 2.2: 'a possibility of focal deletions in the PTEN and NF1 foci was evaluated, and the PTEN focal deletion was detected in two samples'). | Grounded by Otto on 2026-12-26: semantic_triple NCBIGene:4763 (NF1) GENE_ASSOCIATED_WITH_CONDITION MONDO:0016681 (gliosarcoma; biolink:gene_associated_with_condition). Entities: NCBIGene:4763 (Gene, HAS_SUBJECT), MONDO:0016681 (Disease, HAS_OBJECT), HP:0009733 (Glioma, Phenotype, HAS_OBJECT; no exact HPO term for gliosarcoma, included to satisfy genetic_association Phenotype label in claim_contract.yaml v3.0). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000955 (brain); assay_id left null (composite targeted 664-gene NGS + Sanger validation assay). RTX-KG2 check (2026-12-26): 0 existing edges for NCBIGene:4763 -> MONDO:0016681. Sources: SRI Name Resolver + SRI Node Normalizer (live endpoints via batch_ground_lookup.py, 2026-12-26), JAX HPO API (2026-12-26), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
