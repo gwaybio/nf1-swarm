@@ -3185,3 +3185,4 @@
 | Ren JY et al. (2020) Front Cell Dev Biol | 33163494 | 21 | 2026-12-26 | 970139f8, a83ffe59, e3f3da8b, 5bea95b4, 1f8aea0d, 0ae97366, e7be1f8d, b5bc4bd2, bc5200c8, 9c09350e, 86314664, 6fc919ea, c0f7d2d8, 1cc0fdd6, 2839a191, c3b91ba6, 4175931a, f60a058e, 912cef29, 4138aadc, 68ab0d92 |
 | Post et al. (2019) | 30858928 | 12 | 2026-12-26 | 935ca352, f2edfe6d, ddbcc276, 521e77c5, 72072374, 260f075e, 42914c6e, eaf511e4, fac0a87f, 4c526297, 64878e37, b03e609b |
 | Evans et al. (2005) — J Med Genet — Multiple meningiomas: differential involvement of the NF2 gene in children and adults | 15635074 | 3 | 2026-12-26 | dad2ae8c, 35ea8907, 8078dfd9 |
+| Yamamoto et al. (2015) | 26442164 | 4 | 2026-12-26 | a89600b6, a3061c68, fd916fad, 12c55958 |
