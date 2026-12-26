@@ -13,12 +13,34 @@
   "source_date": "2019-08-08",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Cohort context (Results): \"401 bulk samples from the TCGA glioblastoma dataset\" scored for the four scRNA-seq-derived malignant cellular state meta-modules (NPC-like, OPC-like, AC-like, MES-like). Statistical test context (STAR Methods, \"Association of bulk scores with CNAs\"): authors examined \"the fraction of tumors with each of those events (as well as with downregulation of NF1) in the subset of tumors with highest bulk scores for each meta-module (excluding tumors in which all scores are below 1) and found a significant enrichment (P<0.001, hypergeometric test) for each of the positive associations (Figure S5F)\". Note minor wording difference: Results refers to \"point mutations ... such as NF1 alterations in MES-high tumors (Figure S5F)\", whereas STAR Methods and Figure S5F legend describe \"downregulation of NF1\" (Figure S5F legend marks significant enrichment at P<0.01, hypergeometric test, compared to all TCGA glioblastomas). Functional overexpression experiments in Figure 6 tested EGFR and CDK4 in mouse neural progenitor cells, not NF1. No ErratumIn found in PubMed XML.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000459",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Cohort context (Results): \"401 bulk samples from the TCGA glioblastoma dataset\" scored for the four scRNA-seq-derived malignant cellular state meta-modules (NPC-like, OPC-like, AC-like, MES-like). Statistical test context (STAR Methods, \"Association of bulk scores with CNAs\"): authors examined \"the fraction of tumors with each of those events (as well as with downregulation of NF1) in the subset of tumors with highest bulk scores for each meta-module (excluding tumors in which all scores are below 1) and found a significant enrichment (P<0.001, hypergeometric test) for each of the positive associations (Figure S5F)\". Note minor wording difference: Results refers to \"point mutations ... such as NF1 alterations in MES-high tumors (Figure S5F)\", whereas STAR Methods and Figure S5F legend describe \"downregulation of NF1\" (Figure S5F legend marks significant enrichment at P<0.01, hypergeometric test, compared to all TCGA glioblastomas). Functional overexpression experiments in Figure 6 tested EGFR and CDK4 in mouse neural progenitor cells, not NF1. No ErratumIn found in PubMed XML. | Grounded by Otto on 2026-12-26: semantic_triple NCBIGene:4763 (NF1, Gene) -[GENE_ASSOCIATED_WITH_CONDITION / biolink:gene_associated_with_condition]-> MONDO:0000459 (mesenchymal glioblastoma, Disease; MES-high TCGA glioblastoma tumors mapped to mesenchymal glioblastoma per MONDO, with parent Disease MONDO:0018177 glioblastoma in related_nodes; note comparative CNA vs point mutation effect clause is retained in claim_text). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (composite bulk expression profiling and genetic alteration enrichment analysis across TCGA, no single exact OBI term); evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check via scripts/batch_ground_lookup.py (2026-12-26): NCBIGene:4763|MONDO:0000459 = 0 matches; NCBIGene:4763|MONDO:0018177 = 0 matches. Sources: nf1_core_cache + SRI Name Resolver + SRI Node Normalizer + RTX-KG2c via scripts/batch_ground_lookup.py and ECO via scripts/identifier_lookups.py (accessed 2026-12-26); specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "mesenchymal glioblastoma",
+    "object_id": "MONDO:0000459"
+  },
   "source_quote": "Several point mutations were also correlated with particular cellular states, such as NF1 alterations in MES-high tumors (Figure S5F), but CNAs had stronger effects (Figure 5B), with each cellular state significantly associated with specific CNAs. We also observed that deletion of chromosome arm 5q and the MES-like state were negatively related across the TCGA dataset (Figure S5G), suggesting that deletion of genes on this chromosome arm could limit the number of MES-like cells.",
   "bel_notation": null,
   "curation_history": [
@@ -26,10 +48,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "assay": "bulk expression profiling and genetic alteration enrichment analysis (TCGA)"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "bulk expression profiling and genetic alteration enrichment analysis (TCGA)",
+  "assay_id": null
 }
