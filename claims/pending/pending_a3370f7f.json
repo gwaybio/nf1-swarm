@@ -8,17 +8,59 @@
   "source_date": "2025-03-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:131987029",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K280",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "LLS30",
+    "subject_id": "PUBCHEM.COMPOUND:131987029",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +75,7 @@
   "cell_line": "NF02.2",
   "cell_type": "MPNST cell",
   "assay": "immunoblotting for phospho-Erk (Thr202/Tyr204) and total Erk",
-  "notes": "Section 3.3, Figure 3C. Cell line is named 'NF02.2' in Methods Section 2.1 and written 'NF2.2' in Section 3.3. Split by cell line per DESIGN.md A5; companion claim covers NF96.2."
+  "notes": "Section 3.3, Figure 3C. Cell line is named 'NF02.2' in Methods Section 2.1 and written 'NF2.2' in Section 3.3. Split by cell line per DESIGN.md A5; companion claim covers NF96.2. Grounded 2026-12-26 via SRI Name Resolver / Node Normalizer, EBI OLS4 (GO/UBERON), and Cellosaurus. RTX-KG2 check: 0 existing edges for queried entity pairs. Phospho-ERK (Thr202/Tyr204) suppression grounded to ERK1/2 cascade (GO:0070371), with MAPK3 (UniProtKB:P27361) and MAPK1 (UniProtKB:P28482) in related_nodes. NF02.2 mapped to CVCL_K280 (sNF02.2).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_K280"
 }
