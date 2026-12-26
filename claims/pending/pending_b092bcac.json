@@ -10,28 +10,55 @@
   "source_date": "2019-10-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002797",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0040071",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Osteolysis",
+    "object_id": "HP:0002797"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001424",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +70,5 @@
   "source_quote": "The X-ray showed obvious bone resorption at the right ulna distal, proximal stubble, and distal part of the epiphyseal residue, which was 4.3 mm shorter after 14 months. The patient was finally diagnosed with NF-1 according to the pathologic examination.",
   "tissue": "right ulna",
   "assay": "X-ray",
-  "notes": "Single case report of a 4.5-year-old boy (n=1). NF-1 diagnosis was established from cafe-au-lait spots (largest ~1.5 cm) and histopathological confirmation of neurofibroma (H&E staining, Case presentation). Serial X-rays were taken on 2015-06-23 and 2016-08-29 (Fig. 1A-B)."
+  "notes": "Single case report of a 4.5-year-old boy (n=1). NF-1 diagnosis was established from cafe-au-lait spots (largest ~1.5 cm) and histopathological confirmation of neurofibroma (H&E staining, Case presentation). Serial X-rays were taken on 2015-06-23 and 2016-08-29 (Fig. 1A-B). Grounding (Otto, 2026-12-26; SRI Node Normalizer + EBI OLS4 HPO/UBERON): MONDO:0018975 (neurofibromatosis type 1), HP:0002797 (Osteolysis; retained as HPO Phenotype because SRI Node Normalizer over-merges HP:0002797 into MONDO:0043731 lytic metastatic bone lesion), HP:0040071 (Abnormal morphology of ulna), NCBITaxon:9606 (Homo sapiens), UBERON:0001424 (ulna; laterality preserved in tissue text). assay_id left null (no clinical radiography assay term in OBI). RTX-KG2 edge check: MONDO:0018975|HP:0002797 (0 edges), MONDO:0018975|HP:0040071 (0 edges)."
 }
