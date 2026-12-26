@@ -2406,3 +2406,4 @@
 | Feng Y, Yang ZG, Chen T et al. (2010) — Eur J Med Res | 20452890 | 5 | 2026-12-25 | a08fc05c, cbf003b8, 5e411a4b, 4005da5e, 3c0eaf2c |
 | Kouli et al. (2025) | 40691558 | 3 | 2026-12-25 | fb8507e0, 50616dc1, 280f7c3c |
 | Lam HY, Harun Nor Rashid SAB (2022) | 35308189 | 4 | 2026-12-25 | pending_5c0f29db, pending_54533cdd, pending_bc9eaa64, pending_8f667297 |
+| Vidal-Millan et al. (2023) — Front Oncol | 38260834 | 6 | 2026-12-25 | 25bd7975, b9d7bc10, affbd7e2, 20dd79bc, 7832137f, c30772cf |
