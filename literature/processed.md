@@ -2512,3 +2512,4 @@
 | Jiang & Liu (2024) | 38660072 | 1 | 2026-12-25 | dcb38770 |
 | Cherix et al. (2014) | 24965055 | 4 | 2026-12-25 | 6e0524e9, b58195bd, 59857288, 1ca59554 |
 | Sabry AO et al. (2024) | 38937801 | 4 | 2026-12-25 | pending_497273d8, pending_7eb6b263, pending_4d8fc597, pending_f5da9d27 |
+| Erdoğan F, Bayar E, Albayrak B et al. (2024) — Cureus | 39811202 | 2 | 2026-12-25 | pending_87eefb57, pending_17fe6483 |
