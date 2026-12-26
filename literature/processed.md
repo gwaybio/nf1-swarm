@@ -3128,3 +3128,4 @@
 | Fernández-Rodríguez et al. (2020) | 32670419 | 15 | 2026-12-26 | fc1fa6bc, ab4ef07b, c5448abd, 67c17389, 02c951b1, a14cff08, bee5598e, 996c1d58, 1cf594ed, 8e032e1f, 9f2c7587, a71f7e6c, d4538e32, 4301288f, e5df9ce8 |
 | Meneses-Quintero et al. (2015) | 25972714 | 3 | 2026-12-26 | 07f27e8f, f22585ee, 91128f04 |
 | Harigai et al. (2022) Cancers (Basel) | 35625983 | 13 | 2026-12-26 | 541470d9, 0d66253f, 80e890bd, 106c5df8, daefe043, 9ed75161, 2df97b2e, 09fef42d, 3ce53dac, 2f3a4986, 4090d0dd, d7ef20a6, c9927842 |
+| Wang D, Ge L, Guo Z et al. (2022) — Pharmaceuticals (Basel) | 36015104 | 9 | 2026-12-26 | 30f1a1db, 78a42024, 24b84885, 08e2ee1e, 9301f7e1, 155e2291, 27317f54, 8c699f77, eea44026 |
