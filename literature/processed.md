@@ -2842,3 +2842,4 @@
 | Stavrinides V, Nasra S (2012) — Case Rep Med | 22312371 | 4 | 2026-12-26 | 1e17c69e, 91246014, 701dd62f, 1cbf362c |
 | Wang et al. (2019) Front Oncol | 30886832 | 3 | 2026-12-26 | 0661a31b, 4a10bef4, beebcc57 |
 | Chukwuanukwu et al. (2022) | 36110436 | 4 | 2026-12-26 | pending_807b4f8b, pending_74fbf02b, pending_98f70a23, pending_d985f41f |
+| Fujiwara et al. (2024) | 39726461 | 3 | 2026-12-26 | 358674ef, 9930207e, a2648ffd |
