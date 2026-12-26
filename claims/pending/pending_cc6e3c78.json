@@ -9,11 +9,34 @@
   "source_year": 2025,
   "source_date": "2025-03-24",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009737",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "Lisch nodules",
+    "object_id": "HP:0009737",
+    "result_polarity": "negative"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,18 +44,23 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "iris",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001769",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +71,5 @@
   "claim_text": "In a 9-year-old female NF1 patient treated with nine cycles of selumetinib (25 mg twice daily), bilateral Lisch nodules were not affected by treatment and remained stable throughout therapy.",
   "claim_type": "drug_response",
   "source_quote": "The tumor’s response to selumetinib did not affect other NF1-related features, such as CALMs, FASI, or Lisch nodules, all of which remained stable throughout treatment.",
-  "notes": "Negative drug-response observation in a single case report (n=1). Case presentation: 'Ophthalmologic examination identified bilateral Lisch nodules.'"
+  "notes": "Negative drug-response observation in a single case report (n=1). Case presentation: 'Ophthalmologic examination identified bilateral Lisch nodules.' | Grounded by Otto (2026-12-26): CHEBI:90227 (Selumetinib, Drug) TREATS HP:0009737 (Lisch nodules, Phenotype), result_polarity=negative; MONDO:0018975 (neurofibromatosis type 1, Disease) in related_nodes. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0001769 (iris), assay_id=null (ophthalmologic examination), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB checked 2026-12-26: 0 direct edges for CHEBI:90227 -> HP:0009737. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-26), EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py, accessed 2026-12-26)."
 }

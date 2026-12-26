@@ -9,7 +9,28 @@
   "source_year": 2025,
   "source_date": "2025-03-24",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "claim_text": "Discontinuation of selumetinib after nine cycles in a 9-year-old female NF1 patient with an inoperable cervical-thoracic plexiform neurofibroma led to gradual, progressive exacerbation of pain and recurrence of cervical asymmetry starting two months after stopping therapy, worsening to significant pain and discomfort by six months.",
   "claim_type": "clinical_outcome",
   "source_quote": "Two months after the discontinuation of therapy, the patient experienced a gradual but progressive exacerbation of pain, with a notable recurrence of cervical asymmetry. Over the following months, the symptoms progressively worsened, leading to significant pain and discomfort by the six-month mark.",
-  "notes": "Single case report (n=1). Selumetinib (25 mg twice daily) was discontinued after 9 cycles due to loss of compassionate-use funding; clinical worsening paralleled MRI-confirmed tumor regrowth to 272.97 cm³ at 6 months."
+  "notes": "Single case report (n=1). Selumetinib (25 mg twice daily) was discontinued after 9 cycles due to loss of compassionate-use funding; clinical worsening paralleled MRI-confirmed tumor regrowth to 272.97 cm³ at 6 months. | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7 — post-discontinuation clinical outcome: progressive pain exacerbation and recurrence of cervical asymmetry). Entities (HAS_OBJECT): CHEBI:90227 (Selumetinib, Drug), MONDO:0003304 (plexiform neurofibroma, Disease), MONDO:0018975 (neurofibromatosis type 1, Disease), HP:0012531 (Pain, Phenotype). Context: organism_id=NCBITaxon:9606, tissue_id=null (composite cervical-thoracic peripheral nerve sheath), assay_id=null (clinical assessment), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB checked 2026-12-26: 0 direct edges for CHEBI:90227 -> MONDO:0003304 or MONDO:0018975. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-26), EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py, accessed 2026-12-26)."
 }

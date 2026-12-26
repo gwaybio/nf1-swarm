@@ -9,7 +9,23 @@
   "source_year": 2025,
   "source_date": "2025-03-24",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +37,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "claim_text": "Nine 28-day cycles of oral selumetinib (25 mg/m²; 25 mg twice daily without premedication) were well-tolerated with no reported clinical side effects or complications in a 9-year-old female NF1 patient with an inoperable plexiform neurofibroma.",
   "claim_type": "drug_response",
   "source_quote": "The patient completed nine cycles of selumetinib, with biomarkers evaluations every three cycles. The treatment was well-tolerated, with no reported side effects or complications.",
-  "notes": "Single case report (n=1). Case presentation states cardiac echocardiography, ophthalmologic exams, and periodic CBC, LFT, CPK, and urinalysis were within reference range (Table 1); note minor Table 1 values slightly above listed reference bounds: S. Creatinine 0.8 mg/dL at 3 and 9 months (ref 0.3-0.7 mg/dL) and CPK-MM 151 U/L at 9 months (ref 30-150 U/L)."
+  "notes": "Single case report (n=1). Case presentation states cardiac echocardiography, ophthalmologic exams, and periodic CBC, LFT, CPK, and urinalysis were within reference range (Table 1); note minor Table 1 values slightly above listed reference bounds: S. Creatinine 0.8 mg/dL at 3 and 9 months (ref 0.3-0.7 mg/dL) and CPK-MM 151 U/L at 9 months (ref 30-150 U/L). | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7 & edge_constraints.yaml — summary tolerability/safety profile with no reported clinical side effects). Entities (HAS_OBJECT): CHEBI:90227 (Selumetinib, Drug), MONDO:0003304 (plexiform neurofibroma, Disease), MONDO:0018975 (neurofibromatosis type 1, Disease). Context: organism_id=NCBITaxon:9606, tissue_id=null, assay_id=null (multi-modality clinical and laboratory monitoring), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2c PloverDB checked 2026-12-26: 0 direct edges for CHEBI:90227 -> MONDO:0003304 or MONDO:0018975. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py, accessed 2026-12-26), EBI OLS4 / NCBI Taxonomy (via identifier_lookups.py, accessed 2026-12-26)."
 }
