@@ -2561,3 +2561,4 @@
 | He Z, Khan S, Slaton A (2024) — Cureus | 39070511 | 3 | 2026-12-26 | 3b6eb325, 1827c7ae, a677bac0 |
 | Visnapuu V, Peltonen S, Alivuotila L et al. (2018) | 30092804 | 14 | 2026-12-26 | c7998f7a, 602ac315, 888cbaed, 898dc942, 9a8f5b2d, a6fe6417, de2cd14c, 13863804, 5c30f036, 069ff3f3, de77c91b, f7c5f0ad, 1a4f272b, 8bc403c2 |
 | Sharma S, Shah JS, Bali H (2020) J Oral Maxillofac Pathol — sporadic de novo non-NF1 oral cavity MPNST case report (40-year-old female explicitly without NF Type I, noncontributory family history, denied prior neurofibroma/NF; no NF1 genetic testing or primary NF1 biology reported; out of scope, 0 NF1 claims) | 32189912 | 0 | 2026-12-26 | 0 claims |
+| de Traux de Wardin et al. (2024) | 38603649 | 16 | 2026-12-26 | 0e1e9097, c45f9c07, 3dc40bb9, b61062cb, 9ece2e21, c97fd423, 9cad7969, 19a3dc8e, c1d2cc79, 8b6cd79b, c604b088, 081aee1a, acbb628e, 5e1d85d0, cc076062, 18fa5a47 |
