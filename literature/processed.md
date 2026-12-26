@@ -2841,3 +2841,4 @@
 | Brosseau et al. (2018) Neurology | 29987131 | 23 | 2026-12-26 | ac51c0ae, 0455fca3, 293b4733, a79f5814, 620c0f6d, d8b97b52, e82e127f, 220847d9, 34c4bfdf, c061c76d, ccff135c, a9ac6ad0, 629ec8a4, ad077a75, 84e245c0, 0ed72d7c, 0702800f, b7015ea0, 36de96a2, 05a4ff25, 30d2d532, 491a5334, dd66b899 |
 | Stavrinides V, Nasra S (2012) — Case Rep Med | 22312371 | 4 | 2026-12-26 | 1e17c69e, 91246014, 701dd62f, 1cbf362c |
 | Wang et al. (2019) Front Oncol | 30886832 | 3 | 2026-12-26 | 0661a31b, 4a10bef4, beebcc57 |
+| Chukwuanukwu et al. (2022) | 36110436 | 4 | 2026-12-26 | pending_807b4f8b, pending_74fbf02b, pending_98f70a23, pending_d985f41f |
