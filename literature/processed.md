@@ -2796,3 +2796,4 @@
 | Lai et al. (2022) — Brain | 35441233 | 2 | 2026-12-26 | pending_056cdb69, pending_0ba83cd5 |
 | Wang et al. (2024) NPJ Precis Oncol | 38273014 | 17 | 2026-12-26 | 5d4d855e, cda976a1, ae836453, c77f3076, 2b48d2c2, 21274e25, c2e3d5ff, 2f5a0095, 5506cfed, 6412f6be, 8bb2be26, 160a87a2, fc83ea2a, b8be425c, c1caeab0, 2b717562, 76d70e5e |
 | Pratt et al. (2022) Acta Neuropathol | 35103816 | 3 | 2026-12-26 | c15a87d1, 0f1f06dc, 202d23bd |
+| Yang et al., 2018 (Onco Targets Ther) | 29503567 | 7 | 2026-12-26 | e4230223, 08fe9bd8, cae384db, 0a9b87eb, ba555b2d, fb7439d0, d307840d |
