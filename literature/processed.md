@@ -2279,3 +2279,4 @@
 | Dance B, Dardare A, Fleming J et al. (2024) J Dermatol | 38923593 | 9 | 2026-12-25 | 03a38800, 9d46ec15, 77c2dfca, 41c58fc4, 8e99ea47, 332e26bf, 9d65f16f, 4fa16abc, e7c602da |
 | Cañada CF et al. (2026) Sci Rep | 41639248 | 9 | 2026-12-25 | 766bb872, e62bf037, 69c69482, 34c2fc68, 73767c66, 371517e8, 9ce88468, 1a771cf0, f18ded24 |
 | Leidger et al. (2022) Front Psychol | 35756263 | 9 | 2026-12-25 | f99b6b1a, 0585b6f3, cd49d171, 08ffe5b4, 5bbbb863, 4df6012a, 5da69003, e76a39f6, 4dea7fef |
+| Büki G, Zsigmond A, Czakó M et al. (2021) Front Genet | 34168676 | 11 | 2026-12-25 | 83aac87f, eb738117, d762c531, 95926fe4, f1cc0bb4, 423aacc9, 8785db76, 03f95911, 0a8fa5f6, 7dd78e64, bca8f62e |
