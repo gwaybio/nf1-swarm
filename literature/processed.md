@@ -2589,3 +2589,4 @@
 | Virgilio et al. (2021) — Eur J Case Rep Intern Med | 34123937 | 4 | 2026-12-26 | 9c3cdbe4, 4a9661e9, e9e02571, abef3bde |
 | Bhandari et al. (2024) | 39359830 | 2 | 2026-12-26 | 2518ee23, 4585b424 |
 | Nasri S, Benmoussa Y, Abbou W et al. (2021) Pan Afr Med J — sporadic non-NF1 isolated diffuse neurofibroma of the nipple-areolar complex case report (29-year-old woman explicitly without history/family history of neurofibromatosis, no café-au-lait spots, negative brain/orbital MRI for neurofibromatosis; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; out of scope, 0 NF1 claims) | 34584604 | 0 | 2026-12-26 | 0 claims |
+| Rotili et al. (2018) Solitary breast neurofibroma: imaging aspects | 29456617 | 5 | 2026-12-26 | pending_9afe7345, pending_7d8ae69d, pending_fbd1c0a9, pending_4f657b84, pending_78c02095 |
