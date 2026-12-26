@@ -2775,3 +2775,4 @@
 | Dionysiou M, Makri SC, Ahlawat S et al. (2024) Front Neurol — pediatric case report of selumetinib for multi-lineage mosaic KRAS c.35G>A (p.G12D)-associated epidermal nevus syndrome with spinal nerve root hypertrophy (NF1 excluded on tissue gene panel; NF1 mentioned only in background rationale for selumetinib; out of scope, 0 NF1 claims) | 39385823 | 0 | 2026-12-26 | 0 claims |
 | Swier et al. (2020) PLoS One | 32074109 | 13 | 2026-12-26 | d92461bd, b4fbecc0, 97a7e9ec, a93b81ff, 7a6bcd4b, 67ed9e3a, 8a6cd185, 910fe15b, 18d35218, 95122f41, 6700cb57, fed394c1, e15169ec |
 | Lee MJ et al. (2017) PLoS One | 28558025 | 16 | 2026-12-26 | 496e38a9, 488a2084, 1cd0fba8, 1fa5800c, 3baf6055, e5a6f771, 06f00fab, 0536014e, ee77a9c3, eca1e428, 107edc24, f054c5b3, 3b752846, e8461c28, f1ec84c2, d7bb6660 |
+| Muroyama et al. (2024) — Ossification of neurofibroma in neurofibromatosis type 1 | 39128214 | 2 | 2026-12-26 | a778bc59, a768830d |
