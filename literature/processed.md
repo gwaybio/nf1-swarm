@@ -3140,3 +3140,4 @@
 | Friedrich RE, Hagel C (2018) | 30112270 | 4 | 2026-12-26 | 11ccbfb7, c9bd4861, cd199ba3, 7673765f |
 | Norris et al. (2018) | 29892687 | 3 | 2026-12-26 | c58fa28b, 7f452c8d, 907a1831 |
 | Rajasekharan et al. (2013) BMJ Case Rep | 23907965 | 3 | 2026-12-26 | pending_af8b50f8, pending_40bc2845, pending_ad45ddd7 |
+| Hwang HS et al. (2022) — Korean J Gastroenterol | 35746841 | 3 | 2026-12-26 | pending_e91713ee, pending_e7d2afc3, pending_fa522fc8 |
