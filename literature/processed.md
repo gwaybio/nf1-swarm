@@ -3253,3 +3253,4 @@
 | Kankane et al. (2016) J Pediatr Neurosci | 28217149 | 3 | 2026-12-26 | pending_56a55e3b, pending_fdc3be50, pending_4b8a4e34 |
 | Iwamuro M, Omote R, Tanaka T et al. (2017) Intern Med | 29021449 | 5 | 2026-12-26 | 4fb96f7f, 487d7dc3, ce1a86d3, 590b8d6c, 5d1be939 |
 | Walcott BP et al. (2011) Neurology | 21624995 | 3 | 2026-12-26 | 323d0ac5, b8d27ad8, e20d0ece |
+| Rassi et al. (2019) | 31243619 | 8 | 2026-12-26 | f3ceb732, 209a6a53, c333023f, f2053048, 59afa8cc, 6f983a35, 46766c89, 3fb80dbd |
