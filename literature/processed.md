@@ -2311,3 +2311,4 @@
 | Ryall S et al. (2020) Cancer Cell | 32289278 | 7 | 2026-12-25 | 84eaf980, afbc6c28, 9e4dbac2, 4d72eb57, 7f93703f, c1640553, fa95425d |
 | Garibotto et al. (2020) Front Oncol | 32582540 | 5 | 2026-12-25 | 2c0b5a2f, 1cf9fa6e, 9738a69a, d663d12d, 285ebaf8 |
 | Bhunia et al. (2024) — Neuro-oncology advances | 39620202 | 17 | 2026-12-25 | 41cd343f, 8f56e3a1, ed040405, 24aaa51a, 2ea0dde5, c5a27ca9, e4d31c82, 165fa4bb, db73c3c1, da21d172, c81a44a9, e3272c5c, 871281ff, dce87d52, ff78f589, 08249adf, 5a554a15 |
+| Fangusaro J, Onar-Thomas A, Poussaint TY et al. (2021) Neuro Oncol — PBTC-029B stratum 4 sporadic non-NF1 OPHG phase II selumetinib trial (post-hoc PFS comparison vs stratum 3 NF1-associated OPHG) | 33631016 | 1 | 2026-12-25 | eebb8812 |
