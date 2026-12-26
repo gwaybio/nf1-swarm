@@ -2683,3 +2683,4 @@
 | Li et al. (2024) | 38344572 | 3 | 2026-12-26 | pending_c3855b71, pending_1c66c4d0, pending_b67b98ac |
 | Zimmermann CM et al. (2024) — Neuroophthalmology | 38357619 | 8 | 2026-12-26 | c6c3aeaf, 04fb4787, 400e5411, 814eadfe, d2df0554, c277ff9c, f372496c, 9702eeaa |
 | Di Giosaffatte et al. (2025) — Breast | 41218342 | 13 | 2026-12-26 | 529ba4e7, 895ff96c, 961bef0e, 780ff563, 04cfe337, 82b6b7ad, 1571fa9f, e950f70d, 7ef75ba2, faa829c1, 6c6ceca3, 86c9c351, 1b71d8fa |
+| Stoddard-Bennett et al. (2024) | 37505911 | 9 | 2026-12-26 | pending_0113a862, pending_8f44be56, pending_94deb70d, pending_b627e562, pending_ca1854be, pending_26d95e6f, pending_74330452, pending_16028782, pending_22c567ff |
