@@ -13,12 +13,29 @@
   "source_date": "2026-07-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Retrospective single-center cohort (Children's Hospital of Soochow University, CCCG-ALL-2015 protocol, ages 1-18 years, median follow-up 2.43 years). WTS (Illumina NovaSeq 6000, UCSC hg19, STAR, MuTect2); only Grade 1-2 pathogenic/likely pathogenic variants included; Sanger validation performed only for VAF >= 10% (5 of 11 NF1 variants in Table 1 had VAF < 10%). Note minor internal discrepancy: Introduction mentions 562 patients and Discussion states 1.9% NF1 frequency, whereas Methods/Results/Table 1 report 11/488 (2.25%).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000872",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Retrospective single-center cohort (Children's Hospital of Soochow University, CCCG-ALL-2015 protocol, ages 1-18 years, median follow-up 2.43 years). WTS (Illumina NovaSeq 6000, UCSC hg19, STAR, MuTect2); only Grade 1-2 pathogenic/likely pathogenic variants included; Sanger validation performed only for VAF >= 10% (5 of 11 NF1 variants in Table 1 had VAF < 10%). Note minor internal discrepancy: Introduction mentions 562 patients and Discussion states 1.9% NF1 frequency, whereas Methods/Results/Table 1 report 11/488 (2.25%). [Otto 2026-12-26] Grounded via SRI Name Resolver + SRI Node Normalizer + EBI OLS4 (identifier_lookups.py): NF1=NCBIGene:4763, B-cell childhood acute lymphoblastic leukemia=MONDO:0000872, organism=NCBITaxon:9606 (Homo sapiens), assay=OBI:0001271 (transcription profiling by RNA sequencing assay). RTX-KG2 check: NCBIGene:4763|MONDO:0000872 (and MONDO:0004947) -> 0 existing edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "B-cell childhood acute lymphoblastic leukemia",
+    "object_id": "MONDO:0000872"
+  },
   "source_quote": "A total of 488 pediatric B-ALL patients who underwent WTS at diagnosis under the CCCG-ALL-2015 protocol were enrolled in this study. The study population had a median age of 5.08 years (range: 3.2–8.2 years) with a male predominance (60.9% vs. 39.1%; Supplemental Table S1). We identified RAS pathway mutations in 192 patients (39.3%), including NRAS (n = 98), KRAS (n = 96), PTPN11 (n = 51), and NF1 (n = 11) variants.",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +43,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +64,6 @@
   "genotype_id": null,
   "construct": null,
   "assay": "whole transcriptome sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0001271",
   "variant": null
 }
