@@ -2275,3 +2275,4 @@
 | Liu Y, Zhang X, Jiang C et al. (2026) — Ann Med Surg (Lond) | 41675747 | 4 | 2026-12-25 | 814d503c, 92a101d9, 68ffa558, 349250fb |
 | Dhaenens et al. (2024) | 38811427 | 9 | 2026-12-25 | pending_08b6e5cc, pending_2a9cca6f, pending_14445973, pending_d7de23cf, pending_4ecd1298, pending_28ddccae, pending_c404ab34, pending_34957189, pending_c2792189 |
 | Kowal K, Domaradzki J (2025) — Front Genet | 41568336 | 8 | 2026-12-25 | 49ec604f, 3da5b615, df1f056d, f0ac55e3, ba04affc, c4535bc0, 54018c54, 43042c4e |
+| Hewa Bostanthirige et al. (2026) Commun Biol | 41680443 | 9 | 2026-12-25 | 890c50de, 69b91d4d, e9ea1ba4, 3bd1b7c0, 2de1448c, f86bcaaa, 4c325835, b03b50bb, 2f994336 |
