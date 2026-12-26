@@ -2937,3 +2937,4 @@
 | Joergenson & Weibel (1951) Calif Med | 14886743 | 1 | 2026-12-26 | f3f39ac2 |
 | Pandey M, Xiu J, Mittal S et al. (2022) Neurooncol Adv | 35821680 | 4 | 2026-12-26 | pending_3e834b2b, pending_abd399f2, pending_edfeb189, pending_f26036d8 |
 | Hofsli M, Gampenrieder N, Heegaard S (2017) Case Rep Ophthalmol | 28203199 | 6 | 2026-12-26 | pending_aa53ff06, pending_721cac72, pending_6b69738c, pending_f14dedb3, pending_6ce84496, pending_48f7b9e3 |
+| Ji K, Shi C, Zhang J et al. (2026) — Cells | 42193887 | 7 | 2026-12-26 | pending_470c44e5, pending_c97c7b21, pending_6ce5378f, pending_40aad4a8, pending_8088a258, pending_ba710f9e, pending_154f3b5c |
