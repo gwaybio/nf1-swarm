@@ -2586,3 +2586,4 @@
 | Thompson S, Kaplan SS, Poppiti RJ Jr et al. (2012) Radiol Case Rep — sporadic non-NF1 solitary breast neurofibroma case report (61-year-old asymptomatic woman explicitly without personal or family history of neurofibromatosis; no NF1 diagnosis, genetic testing, or primary NF1 biology reported; out of scope, 0 NF1 claims) | 27330588 | 0 | 2026-12-26 | 0 claims |
 | Geitenbeek et al. (2022) — J Neurooncol | 35025020 | 11 | 2026-12-26 | 2e001378, d0405e43, 4e2fbfc0, 32758de7, ba1e9aff, 1b6e0a7e, 64ac74b3, c955c2ab, ebc2352f, 8678d214, ed17e75a |
 | Bongiorno et al. 2010 | 20205809 | 5 | 2026-12-26 | 29045f52, 70b24feb, 5ccae0d3, bbbb6dd9, d101a949 |
+| Virgilio et al. (2021) — Eur J Case Rep Intern Med | 34123937 | 4 | 2026-12-26 | 9c3cdbe4, 4a9661e9, e9e02571, abef3bde |
