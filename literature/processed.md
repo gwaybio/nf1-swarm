@@ -2701,3 +2701,4 @@
 | John L, Singh G, Dombi E et al. (2024) Clin Trials | 37877369 | 8 | 2026-12-26 | 01313497, f649102b, 1be7dbc8, f5b57395, 48767779, 4e5d5a52, cd5d61d6, 43b5e648 |
 | Pulh P, Coulpier F, Onfroy A et al. (2025) Acta Neuropathol Commun | 40684195 | 15 | 2026-12-26 | 38e4d5ba, 83ad12a3, 0b785029, ea440e07, 990fa453, a1a629df, 800f10db, 448d536f, a3cb1594, f7ecdc76, 9ecebfbc, 1f5d5dcf, c5d705f1, 77079d51, f65bab0e |
 | Chong S (2025) — J Korean Neurosurg Soc | 40235035 | 22 | 2026-12-26 | c15ffb2a, 1b746ae8, efec17b3, 29c64101, 109ee82d, d4776efd, 7f8d3ec4, e6521176, 7d855b63, 7e3dc7b7, 9aafb05e, d59dcfff, 6de4ac39, f4f7a670, d57939d5, 9f02f465, 27db8e79, 45523a90, 6cfdabfd, fc9144e9, 4441561c, e294eaa4 |
+| Bernardino et al. (2022) Sci Rep | 35970940 | 6 | 2026-12-26 | 5b0c613a, 167cdfb5, 0d90b35a, de252416, e618f79b, d58a0c63 |
