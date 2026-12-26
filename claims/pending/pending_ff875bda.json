@@ -13,8 +13,19 @@
   "source_date": "2024-04-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Weill Cornell Medicine medical records 1979-2022 (n=644, mean age 29 years, range 3-86). Table II reports 1 confirmed glomus tumor (0.2%) diagnosed at age 52.0 years. Authors note that lower glomus tumor prevalence in this cohort may be due to glomus tumor underdiagnosis.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018327",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Weill Cornell Medicine medical records 1979-2022 (n=644, mean age 29 years, range 3-86). Table II reports 1 confirmed glomus tumor (0.2%) diagnosed at age 52.0 years. Authors note that lower glomus tumor prevalence in this cohort may be due to glomus tumor underdiagnosis. | Grounded by Otto on 2026-12-26: claim-only (semantic_triple=null; HPO lacks a general cutaneous/digital glomus tumor Phenotype term—HP:0003001 is Glomus jugular tumor—and edge_constraints.yaml has no Disease-to-Disease predicate for MONDO:0018975 -> MONDO:0018327; claim also combines confirmed and suspected cohort counts). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0018327 (glomus tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for retrospective medical record review). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> MONDO:0018327. Sources: SRI Name Resolver / Node Normalizer, EBI OLS4 (HPO/MONDO), NCBI Taxonomy, RTX-KG2c checked 2026-12-26.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -28,10 +39,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "retrospective medical record review"
 }

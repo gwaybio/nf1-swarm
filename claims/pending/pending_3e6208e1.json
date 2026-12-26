@@ -13,14 +13,36 @@
   "source_date": "2024-04-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Weill Cornell Medicine medical records 1979-2022 (n=644, mean age 29 years, range 3-86). Table II reports 3 pheochromocytoma cases (0.5%), mean age at diagnosis 40.0 years (range 36-41).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002666",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Weill Cornell Medicine medical records 1979-2022 (n=644, mean age 29 years, range 3-86). Table II reports 3 pheochromocytoma cases (0.5%), mean age at diagnosis 40.0 years (range 36-41). | Grounded by Otto on 2026-12-26: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0002666 (Pheochromocytoma); also linked MONDO:0008233 (pheochromocytoma, verified via SRI Node Normalizer). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id left null (no OBI term for retrospective medical record review). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0002666 or MONDO:0008233. Sources: SRI Name Resolver / Node Normalizer, EBI OLS4 (HPO/MONDO), NCBI Taxonomy, RTX-KG2c checked 2026-12-26.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Same Weill Cornell Medicine 644-patient NF1 cohort dataset (1979-2022) as Curtis et al. 2025 (PMID:39618916)"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Pheochromocytoma",
+    "object_id": "HP:0002666"
+  },
   "bel_notation": null,
   "source_quote": "Most frequent nonneurologic neoplasms included breast (1.9%), basal cell carcinoma (0.6%), gastrointestinal stromal tumor (0.6%), and pheochromocytoma (0.5%), with mean age at diagnosis 42, 40, 46, and 40 years, respectively.",
   "curation_history": [
@@ -28,10 +50,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "retrospective medical record review"
 }
