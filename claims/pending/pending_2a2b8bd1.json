@@ -8,17 +8,55 @@
   "source_date": "2023-05-10",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13635",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5358351",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6608",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2735",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PTCH1",
+    "subject_id": "UniProtKB:Q13635",
+    "predicate": "INHIBITS",
+    "object": "Signaling by Hedgehog",
+    "object_id": "REACT:R-HSA-5358351",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +72,7 @@
   "cell_type": "Schwann cell",
   "construct": "CRISPR/Cas9 PTCH1 knockout (HSC1λ-gPTCH1)",
   "assay": "Trypan blue cell counting; soft agar colony formation assay; Transwell migration assay; capillary immunoassay (WES)",
-  "notes": "n=3 biologically independent experiments for Trypan blue counts and SHH gene expression; n=8 for migration and colony formation (Fig. 5b, c, g, h legend)."
+  "notes": "n=3 biologically independent experiments for Trypan blue counts and SHH gene expression; n=8 for migration and colony formation (Fig. 5b, c, g, h legend). Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (MONDO, NCBIGene, CHEBI, REACT, GO, CL, NCBITaxon), Cellosaurus REST API, and UniProt; RTX-KG2 checked via batch_ground_lookup.py (0 matching edges). Triple UniProtKB:Q13635 (PTCH1) INHIBITS REACT:R-HSA-5358351 (Signaling by Hedgehog); HSC1λ has no Cellosaurus accession (cell_line_id left null).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573"
 }

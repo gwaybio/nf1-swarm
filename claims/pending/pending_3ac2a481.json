@@ -8,17 +8,50 @@
   "source_date": "2023-05-10",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90863",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6608",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_JK02",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "sonidegib",
+    "subject_id": "CHEBI:90863",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -33,5 +66,7 @@
   "cell_line": "S462TY",
   "genotype": "NOD-SCID-Prkdcscid",
   "assay": "subcutaneous flank xenograft survival assay (sonidegib 20 mg/kg/day from day 14; endpoint tumor size >1.5 cm)",
-  "notes": "10 male NOD-SCID-Prkdcscid mice injected with 5x10^6 S462TY cells in 1:1 media/Matrigel and randomized to sonidegib (20 mg/kg/day) or vehicle starting day 14 (Methods, 'Xenograft models')."
+  "notes": "10 male NOD-SCID-Prkdcscid mice injected with 5x10^6 S462TY cells in 1:1 media/Matrigel and randomized to sonidegib (20 mg/kg/day) or vehicle starting day 14 (Methods, 'Xenograft models'). Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (MONDO, NCBIGene, CHEBI, REACT, GO, CL, NCBITaxon), Cellosaurus REST API, and UniProt; RTX-KG2 checked via batch_ground_lookup.py (0 matching edges). Triple CHEBI:90863 (sonidegib) BENEFICIAL_IN_MODELS_OF MONDO:0017827 (positive); S462TY=CVCL_JK02; host strain NOD-SCID-Prkdcscid kept in genotype text.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_JK02"
 }

@@ -8,17 +8,55 @@
   "source_date": "2023-05-10",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13635",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5358351",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_UI74",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PTCH1",
+    "subject_id": "UniProtKB:Q13635",
+    "predicate": "INHIBITS",
+    "object": "Signaling by Hedgehog",
+    "object_id": "REACT:R-HSA-5358351",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +72,8 @@
   "cell_type": "Schwann cell",
   "construct": "CRISPR/Cas9 PTCH1 knockout (ipNF06.2A-gPTCH1)",
   "assay": "Trypan blue cell counting; colony formation assay; Western blot",
-  "notes": "n=3 biologically independent experiments (Fig. 5d-f, i legend; upregulated GLI1, GLI2, and SMO)."
+  "notes": "n=3 biologically independent experiments (Fig. 5d-f, i legend; upregulated GLI1, GLI2, and SMO). Grounded 2026-12-25 via SRI Name Resolver + Node Normalizer (MONDO, NCBIGene, CHEBI, REACT, GO, CL, NCBITaxon), Cellosaurus REST API, and UniProt; RTX-KG2 checked via batch_ground_lookup.py (0 matching edges). Triple UniProtKB:Q13635 (PTCH1) INHIBITS REACT:R-HSA-5358351 (Signaling by Hedgehog); ipNF06.2A grounded to CVCL_UI74.",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0002573",
+  "cell_line_id": "CVCL_UI74"
 }
