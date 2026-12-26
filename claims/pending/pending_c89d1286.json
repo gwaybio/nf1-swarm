@@ -10,7 +10,28 @@
   "source_date": "2023-02-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000739",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000716",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031469",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -23,11 +44,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +71,5 @@
   "knowledge_level": "observation",
   "assay": "Revised Children's Manifest Anxiety Scale-2 (RCMAS-2), Children's Depression Inventory-2 (CDI-2), and Rosenberg Self-Esteem Scale (RSES)",
   "source_quote": "In addition, anxiety symptoms, assessed by the RCMAS-2 total score, ranged from moderate to severe in seven participants (18.4%); depressive symptomatology, evaluated by CDI-2 total score, was clinically significant in two participants (5.3%); self-esteem, evaluated by RSES, was significantly low in five participants (12.8%) within our sample.",
-  "notes": "Section 3 (Results): n=38 NF1 outpatients (17 females, 21 males; aged 7-16 years; no intellectual disability). Arithmetic note: 5/38 equals 13.2%, though the paper reports 12.8%. Mean PedsQoL psychosocial subscale score in the cohort was 74.2 (SD = 14.86)."
+  "notes": "Section 3 (Results): n=38 NF1 outpatients (17 females, 21 males; aged 7-16 years; no intellectual disability). Arithmetic note: 5/38 equals 13.2%, though the paper reports 12.8%. Mean PedsQoL psychosocial subscale score in the cohort was 74.2 (SD = 14.86). | Grounded by Otto on 2026-12-25: claim-only (semantic_triple=null; bundles three distinct neuropsychiatric phenotype prevalences — anxiety, depressive symptoms, and low self-esteem — in a single cohort observation, so no single HAS_PHENOTYPE triple represents all three without dropping two, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000739 (Anxiety; SRI NN clique leader MONDO:0011918), HP:0000716 (Depression; SRI NN clique leader MONDO:0002050), HP:0031469 (Low self-esteem). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no OBI terms for RCMAS-2, CDI-2, RSES). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0000739 or HP:0000716. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, 2026-12-25); RTX-KG2c PloverDB checked 2026-12-25."
 }

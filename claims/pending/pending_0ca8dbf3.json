@@ -10,7 +10,18 @@
   "source_date": "2023-02-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000708",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -23,11 +34,16 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +61,5 @@
   "knowledge_level": "observation",
   "assay": "Students' Needs Assessment Survey",
   "source_quote": "Regarding cyberbullying/cybervictimization we found 12 (31.6%) participants had experienced cybervictimization behavior and 6 (15.8%) cyberbullying behavior.",
-  "notes": "Section 3 (Results): n=38 NF1 outpatients (17 females, 21 males; aged 7-16 years; no intellectual disability) evaluated using the Students' Needs Assessment Survey (Section 2.2). No healthy control group."
+  "notes": "Section 3 (Results): n=38 NF1 outpatients (17 females, 21 males; aged 7-16 years; no intellectual disability) evaluated using the Students' Needs Assessment Survey (Section 2.2). No healthy control group. | Grounded by Otto on 2026-12-25: claim-only (semantic_triple=null; multi-outcome observational prevalence of cybervictimization and cyberbullying with no healthy control group and no exact Biolink/HPO phenotype for cyberbullying/cybervictimization, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0000708 (Atypical behavior; closest HPO Phenotype — HPO lacks exact cyberbullying/cybervictimization terms; UMLS:C5392791 Cyber-Victimization). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id=null (no OBI term for Students' Needs Assessment Survey). RTX-KG2c check: 0 direct edges for MONDO:0018975 -> HP:0000708. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, 2026-12-25); RTX-KG2c PloverDB checked 2026-12-25."
 }
