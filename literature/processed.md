@@ -2380,3 +2380,4 @@
 | Perez-Valencia JA, Gallon R, Chen Y et al. (2020) Genet Med | 32773772 | 6 | 2026-12-25 | 5a9bf9bc, 08fdd015, 5f56bc5c, efee26eb, 5f4e581f, 3909ff79 |
 | Evans DG, Ingham SL (2013) Appl Clin Genet | 23935382 | 14 | 2026-12-25 | 0301e8f2, 0d50122d, 1ac0b745, 25736411, 4d97d04a, 657e1e93, 67ed33bb, 6b235404, 82551c52, b57d9171, d5afc051, e8843dc6, fd52e05d, ffa6975a |
 | Friedrich & Tuzcu (2021) | 33622881 | 6 | 2026-12-25 | pending_773989ad, pending_624e06ee, pending_95ad4ccb, pending_a9e4272b, pending_f1bcb975, pending_9af1edcc |
+| Esposito et al. (2017) Nutrients | 28754004 | 7 | 2026-12-25 | 143ba8dc, 697b8b8a, ee7db381, 967b6b5c, 9f04ec3d, c15299a5, c1b26bc9 |
