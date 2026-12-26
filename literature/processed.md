@@ -3055,3 +3055,4 @@
 | Zheng T, Zhu B, Wang Z, Li Q (2024) Zhongguo Xiu Fu Chong Jian Wai Ke Za Zhi — Chinese-language narrative review of NF1 gene therapy strategies (PMC10796236; publisher restricts XML full text, Europe PMC fullTextXML HTTP 500; English abstract only with no original primary data and no inline citations; 0 claims extracted; 29 cited primary NF1 PMIDs extracted from PubMed XML) | 38225833 | 0 | 2026-12-26 | 0 claims |
 | Armand ML et al. (2019) — Orphanet J Rare Dis | 31053133 | 8 | 2026-12-26 | 0fbdb90b, 98d5ca5a, e3db5510, 594bfe47, 35966dbb, 11f43591, 95c7d4a8, 20f2cfa7 |
 | Sachs Z, Been RA, DeCoursin KJ et al. (2016) — Haematologica | 27418650 | 8 | 2026-12-26 | 504816e6, e1e83c8c, 3a0001fa, ffcb16fe, 89709111, 644ccd1b, 1eca8278, 76fec74a |
+| Uhlenbusch N et al. (2019) BMJ Open | 31888936 | 9 | 2026-12-26 | 8e8c0155, dd73617c, 488ab26d, b8b07847, bb5ba6fc, eb4e6e06, 4e5bbce5, c6157953, e02a6f2f |
