@@ -15,7 +15,33 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000924",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100698",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +51,18 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin, subcutaneous tissue, and bone",
   "assay": "whole-body magnetic resonance imaging (WB-MRI) at 1.5T or 3T with coronal and axial T2-weighted fat-suppressed sequences",
-  "notes": "Subset of 15/17 pediatric NF1 patients who did not develop distinct internal PN over >=6 years of WB-MRI follow-up (Results, Table 1). Note minor internal discrepancy: Results text reports '87%' of the 15 children, whereas Table 1 lists small NF (<1 to <3 cm), dural ectasia, scoliosis, or intraosseous NOF under Stigmata for all 15 non-PN patients (Cases 1-13, 16, 17). Authors also note (Discussion) that spinal abnormalities could only be assessed to a limited extent because no sagittal sequences were acquired."
+  "notes": "Subset of 15/17 pediatric NF1 patients who did not develop distinct internal PN over >=6 years of WB-MRI follow-up (Results, Table 1). Note minor internal discrepancy: Results text reports '87%' of the 15 children, whereas Table 1 lists small NF (<1 to <3 cm), dural ectasia, scoliosis, or intraosseous NOF under Stigmata for all 15 non-PN patients (Cases 1-13, 16, 17). Authors also note (Discussion) that spinal abnormalities could only be assessed to a limited extent because no sagittal sequences were acquired. Grounding (Otto, 2026-12-25): Claim-only (semantic_triple: null; composite 87% natural-history rate across multiple distinct NF1 morphological stigmata that cannot be represented as a single Biolink triple). Grounded via SRI Name Resolver/Node Normalizer & nf1_core_cache (2026-12-25): MONDO:0018975 (neurofibromatosis type 1), HP:0000924 (Abnormality of the skeletal system), HP:0002650 (Scoliosis; normalizes to MONDO:0005392), HP:0001067 (Neurofibroma; normalizes to MONDO:0016755; covers cutaneous neurofibroma), HP:0100698 (Subcutaneous neurofibroma); 'non-ossifying neurofibroma-like bone lesions' has no exact HPO/MONDO CURIE (left ungrounded rather than substituting UMLS:C0334067 Non-Ossifying Fibroma). Context IDs verified via identifier_lookups.py: NCBITaxon:9606 (Homo sapiens); tissue_id left null (composite multi-tissue); assay_id left null (no OBI assay term for WB-MRI). RTX-KG2 check: 0 direct edges for MONDO:0018975|HP:0002650, MONDO:0018975|MONDO:0005392, MONDO:0018975|HP:0001067, and MONDO:0018975|MONDO:0016755."
 }

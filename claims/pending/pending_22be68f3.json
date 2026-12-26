@@ -15,7 +15,13 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,12 +31,19 @@
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "right upper arm peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "assay": "coronal T2-weighted fat-saturated MRI at 1.5T and 3T",
-  "notes": "Single-patient longitudinal observation (n=1; Patient example 1 / Case 14 in Table 1, male NF1 patient carrying an NF1 stop-gain variant with >99% predicted function loss, 7 follow-up WB-MRI scans over 16 years). Initial scan at 1.5T vs follow-up scans at 3T (Fig. 2 caption). Minor internal discrepancy: Results text and Table 1 describe the right upper arm lesion as 4.5 cm whereas Fig. 2C reports 46 mm x 21 mm in 2021."
+  "notes": "Single-patient longitudinal observation (n=1; Patient example 1 / Case 14 in Table 1, male NF1 patient carrying an NF1 stop-gain variant with >99% predicted function loss, 7 follow-up WB-MRI scans over 16 years). Initial scan at 1.5T vs follow-up scans at 3T (Fig. 2 caption). Minor internal discrepancy: Results text and Table 1 describe the right upper arm lesion as 4.5 cm whereas Fig. 2C reports 46 mm x 21 mm in 2021. Grounding (Otto, 2026-12-25): Claim-only (semantic_triple: null; single-patient longitudinal tumor growth rate measurement). Grounded via SRI Name Resolver/Node Normalizer & nf1_core_cache (2026-12-25): MONDO:0018975 (neurofibromatosis type 1); 'distinct nodular lesion' has no dedicated HPO/MONDO CURIE. Context IDs verified via identifier_lookups.py/OLS4: NCBITaxon:9606 (Homo sapiens), UBERON:0001021 (nerve; anatomical site/laterality preserved in tissue text); assay_id left null (no OBI assay term for MRI). RTX-KG2 check: N/A (single-entity claim-only observation)."
 }
