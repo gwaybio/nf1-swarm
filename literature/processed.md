@@ -2248,3 +2248,4 @@
 | Zöller M, Rembeck B, Akesson HO et al. (1995) — Acta Derm Venereol | 7604643 | 9 | 2026-12-25 | 88e244b9, 0533bd7e, 71251b2c, 6e224f9c, 40a3bc7f, edd5a386, ff1b6d17, d7fc3503, 41dda38c |
 | Jiang C, Kumar A, Yu Z et al. (2023) — J Clin Invest | 37140985 | 15 | 2026-12-25 | 91ffd3dc, 34cf51c6, 7d080b75, 7711ca5f, 004120ee, 9fd9978f, c31fde1e, 0b641aaa, 49c6bed6, 60411fb6, 6e0be60e, b502a1f7, ca5492cf, fca8ac0a, 7b329b93 |
 | Stevens et al. (2025) | 39129390 | 28 | 2026-12-25 | 05a65c8b, 1a81af4f, 7676c0a3, 222e4aa1, 5919fa70, 906c13f2, 110ce889, 93768e3b, 885c5504, b3ba6735, 0919f13b, be6e9194, 8802a9e7, a6943e6f, cbcc5539, 6e8bcb02, e82d2b30, 23907fef, e5b394ef, 4afb9401, 1f955496, 67da7a31, 35d197c4, 3e31aa92, bb7462b1, 380c0dcf, ada52364, a97f7406 |
+| Alcantara Llaguno SR et al. (2015) Cancer Cell | 26461091 | 13 | 2026-12-25 | 20884c39, 6a4a078c, 2d73d434, 594cd25b, f910cd27, a74fa17e, be83179f, a530867e, 27565780, c49fe8ad, 378ca376, 74e8803e, ddef63e7 |
