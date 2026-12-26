@@ -9,7 +9,43 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62070",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13464",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:O14974",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5627117",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,11 +56,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_8916",
   "cell_type": "MPNST cell",
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +84,5 @@
   "construct": "RRAS2-targeting lentiviral shRNAs (RRas2A, RRas2B)",
   "assay": "immunoblotting",
   "source_quote": "We found that neither RRAS or RRAS2 knockdowns altered the levels of total ROCK1 and MYPT1 (Fig. 7d). In contrast, knockdown of both RRAS and RRAS2 decreased the levels of phosphorylated ROCK1 and MYPT1 in these cells, with the exception of one RRAS2 shRNA which showed no decrease in pROCK but did show a decrease in pMYPT1 (Fig. 7d), suggesting that both of these R-Ras subfamily members promote the activation of the RhoA/ROCK1/MYPT1 signaling cascade.",
-  "notes": "Results section 'R-Ras protein(s) mediate migration and cytoskeletal changes via ROCK1 activation', Fig. 7d. One RRAS2 shRNA showed decreased pMYPT1 without decreased pROCK1, whereas the other reduced both pROCK1 and pMYPT1."
+  "notes": "Results section 'R-Ras protein(s) mediate migration and cytoskeletal changes via ROCK1 activation', Fig. 7d. One RRAS2 shRNA showed decreased pMYPT1 without decreased pROCK1, whereas the other reduced both pROCK1 and pMYPT1. Grounded 2026-12-26 via SRI Name Resolver & Node Normalizer (NCBIGene/UniProtKB/CHEBI/MONDO/REACT), Cellosaurus, and NCBITaxon:9606. Claim-only (discordant pROCK1 result across the two RRAS2 shRNAs; phosphorylation inhibits MYPT1, so ACTIVATES does not fit cleanly). RTX-KG2 edge check (NCBIGene:22800|NCBIGene:6093): 0 existing edges."
 }
