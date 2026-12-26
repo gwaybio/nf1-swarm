@@ -2877,3 +2877,4 @@
 | Brown et al. (2022) — Brain Sci | 35741605 | 8 | 2026-12-26 | pending_e342224e, pending_c69e11f4, pending_c0ffb4fe, pending_2dd6fbbc, pending_c76fd8d7, pending_24f0b081, pending_444007db, pending_3a336d3c |
 | Aljindan F, Aljehani L, Alsharif B et al. (2021) Case Rep Surg | 34422429 | 2 | 2026-12-26 | 4f7f3fb1, 81eddd9c |
 | Führer S et al. (2017) Biomol NMR Assign | 28831766 | 2 | 2026-12-26 | 1517a9fa, 64ef2724 |
+| Ortiz WJ et al. (2022) Cureus | 36726883 | 3 | 2026-12-26 | pending_a9610708, pending_a360335a, pending_4cd4dbbd |
