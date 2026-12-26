@@ -2231,3 +2231,4 @@
 | Gross AM et al. (2018) Neuro Oncol | 29718344 | 3 | 2026-12-25 | pending_671f28b5, pending_22305659, pending_85511d13 |
 | Chen et al. (2025) Lancet — KOMET phase 3 selumetinib in adult NF1-PN | 40473450 | 11 | 2026-12-25 | 925dbed4, ab2ce310, 9a5493aa, ef34d6b5, 2c3417b5, d3a9fb39, 802cb5dd, 4e115bef, 78b9b9c7, 9d03d611, 6c35eebf |
 | Miele G et al. (2025) Genes (Basel) | 40565537 | 6 | 2026-12-25 | 34e005e0, 77efa7da, 69ee9ed4, defdeeb1, 0e9dab79, bf2f2db3 |
+| Gross et al. (2023) Neuro Oncol | 37115514 | 14 | 2026-12-25 | b4df0692, 95d25ec7, efa5a679, a6dafe11, 0e4a613b, cb2ed669, bb5dc83c, fcab456a, e4f34037, f086ddd9, 687edc4e, cb6e4fab, 14ad6b7d, 4ebf370c |
