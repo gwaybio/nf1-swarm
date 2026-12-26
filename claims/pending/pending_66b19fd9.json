@@ -16,21 +16,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91414",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "MPNST-SP-01",
   "assay": "Annexin V / SYTOX Green flow cytometry apoptosis assay",
-  "notes": "Methods (Apoptosis analysis; Statistical analyses): MPNST-SP-01 cells treated for 24h at a 1:1 ratio of 3 x IC50 (n=3 independent experiments), stained with Annexin V APC Dead cell kit and SYTOX Green. Results note that annexin staining and sub-G1 phase analyses correlated well in both cell lines except for MPNST-SP-01 treated with MK-1775 plus doxorubicin (Figure 4A-4B).",
+  "notes": "Methods (Apoptosis analysis; Statistical analyses): MPNST-SP-01 cells treated for 24h at a 1:1 ratio of 3 x IC50 (n=3 independent experiments), stained with Annexin V APC Dead cell kit and SYTOX Green. Results note that annexin staining and sub-G1 phase analyses correlated well in both cell lines except for MPNST-SP-01 treated with MK-1775 plus doxorubicin (Figure 4A-4B). | Grounding (Otto, 2026-12-25; SRI Name Resolver + Node Normalizer, Cellosaurus API, RTX-KG2): MK-1775/adavosertib=CHEBI:91414, doxorubicin=CHEBI:28748, MPNST=MONDO:0017827, organism_id=NCBITaxon:9606; cell_line_id left null (MPNST-SP-01 has no Cellosaurus ID). Claim-only (semantic_triple: null, DESIGN.md A7) because this is a two-drug combination apoptosis assay finding. RTX-KG2 check: 0 existing edges for CHEBI:91414 or CHEBI:28748 to MONDO:0017827.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ]
 }
