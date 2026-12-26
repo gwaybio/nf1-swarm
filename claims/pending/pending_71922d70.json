@@ -16,20 +16,50 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "right distal renal artery",
+  "tissue_id": "UBERON:0001184",
   "assay": "abdominal computed tomography",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "assay_id": "OBI:0002986",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033261",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002617",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Renal artery aneurysm",
+    "object_id": "HP:0033261"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Case report of a 43-year-old man with neurofibromatosis type 1 (diagnosed 25 years prior, Case Report p. 165) who underwent abdominal computed tomography prior to emergency mesenteric angiography for recurrent duodenal ulcer hemorrhage (p. 166).",
+  "notes": "Case report of a 43-year-old man with neurofibromatosis type 1 (diagnosed 25 years prior, Case Report p. 165) who underwent abdominal computed tomography prior to emergency mesenteric angiography for recurrent duodenal ulcer hemorrhage (p. 166). | Grounded by Otto on 2026-12-26: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE (biolink:has_phenotype) HP:0033261 (Renal artery aneurysm); also linked HP:0002617 (Vascular dilatation; HPO synonym Aneurysmal disease) for concurrent visceral arterial aneurysmal disease. Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id=UBERON:0001184 (renal artery; laterality/segment preserved in tissue text); assay_id=OBI:0002986 (computed tomography imaging assay). RTX-KG2c check (2026-12-26): 0 edges for MONDO:0018975 -> HP:0033261 or HP:0002617. Sources: SRI Name Resolver / Node Normalizer (batch_ground_lookup.py, 2026-12-26), EBI OLS4 (HPO, UBERON, OBI, 2026-12-26), identifier_lookups.py (ECO:0000180 verified), RTX-KG2c PloverDB (2026-12-26).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
