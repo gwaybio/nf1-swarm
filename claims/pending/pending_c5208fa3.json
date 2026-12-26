@@ -14,22 +14,45 @@
   "source_date": "2024-05-02",
   "source_quote": "The second malignancy was synchronous GISTs at different locations involving the duodenum, small intestine, appendix, and large intestine. The largest GIST measured 2.1 cm and was found in the jejunum.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1). Patient context from Patient Information (sentence 1): 'A 58-year-old woman with a medical history of scoliosis, emphysema, benign uterine fibroids, hypertension, and NF1'. Identified at autopsy alongside synchronous shoulder MPNST and right adrenal pheochromocytoma.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1). Patient context from Patient Information (sentence 1): 'A 58-year-old woman with a medical history of scoliosis, emphysema, benign uterine fibroids, hypertension, and NF1'. Identified at autopsy alongside synchronous shoulder MPNST and right adrenal pheochromocytoma. Grounding (Otto, 2026-12-25; SRI Name Resolver + SRI Node Normalizer + EBI OLS4 HPO + NCBITaxon via identifier_lookups.py): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100723 (Gastrointestinal stroma tumor; normalizes to MONDO:0011719 in SRI Node Normalizer, retained as HP:0100723 Phenotype to satisfy HAS_PHENOTYPE Disease->Phenotype range); organism_id=NCBITaxon:9606; assay 'autopsy' has no OBI mapping. RTX-KG2 (checked via literature.rtx_kg2 / batch_ground_lookup.py, 2026-12-25): 0 existing edges for MONDO:0018975–HP:0100723 and MONDO:0018975–MONDO:0011719.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastrointestinal stroma tumor",
+    "object_id": "HP:0100723"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "autopsy"
 }
