@@ -8,28 +8,61 @@
   "source_date": "2019-09-18",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017462",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "congenital pseudoarthrosis of the tibia",
+    "object_id": "MONDO:0017462",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-25",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-25",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peripheral blood",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +76,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Out of the 44 pathogenic variants, 43 (97.7%) had damaging functional effects (loss-of-function), which were interpreted as pathogenic variants based on ACMG criteria [22]. The proportion of loss-of-function associated variants (MAF < 0.005) was dramatically higher in NF1 CPT patients than in all populations and the East Asian population in gnomAD database (74.5% vs. 1.4%) (Fig. 1f, Additional file 5: Table S2).",
-  "notes": "Hunan Children's Hospital cohort (55 NF1 CPT cases). ACMG variant interpretation via InterVar and ClinVar. gnomAD comparison uses coding-region nonsynonymous LoF variants (stop-gain, splicing changes, startlost, stoplost, InDels) with MAF < 0.005 (Fig. 1f, Additional file 5: Table S2)."
+  "notes": "Hunan Children's Hospital cohort (55 NF1 CPT cases). ACMG variant interpretation via InterVar and ClinVar. gnomAD comparison uses coding-region nonsynonymous LoF variants (stop-gain, splicing changes, startlost, stoplost, InDels) with MAF < 0.005 (Fig. 1f, Additional file 5: Table S2). | Grounded by Otto (2026-12-25): semantic_triple NCBIGene:4763 (NF1, Gene) GENE_ASSOCIATED_WITH_CONDITION (biolink:gene_associated_with_condition, positive) MONDO:0017462 (congenital pseudoarthrosis of the tibia, Disease); additional HAS_OBJECT nodes MONDO:0018975 (neurofibromatosis type 1, Disease), HP:0009736 (Tibial pseudarthrosis, Phenotype). Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000178 (blood), assay_id=null (composite WES+MLPA), evidence_type=ECO:0000180 (clinical study evidence) verified. RTX-KG2c check (PloverDB, 2026-12-25): 0 edges for NCBIGene:4763|MONDO:0017462 and NCBIGene:4763|HP:0009736. Sources (accessed 2026-12-25): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), edge_constraints.yaml v2.2, scripts/identifier_lookups.py."
 }
