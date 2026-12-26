@@ -2848,3 +2848,4 @@
 | Koppisetty S, Alessio RC, Rajpurkar A (2016) Urol Ann — sporadic non-NF1 primary renal MPNST with breast metastases case report (80-year-old female explicitly with negative personal and family history for NF-1; no NF1 genetic testing or primary NF1 biology reported; NF1 mentioned only in background citing prior literature; out of scope, 0 NF1 claims) | 27453670 | 0 | 2026-12-26 | 0 claims |
 | Cho HJ, Zhao J, Jung SW et al. (2019) Neuro Oncol | 30085274 | 2 | 2026-12-26 | 2d965482, 1d1bd1bf |
 | Magits W, Steklov M, Jang H et al. (2024) | 38858602 | 10 | 2026-12-26 | f4456414, 3bcf0681, 28e31536, 05d60425, afb01f6f, 10421914, 0df2d9d4, 962b8f1e, dffd64e5, 6f78abb4 |
+| Tritto et al. (2024) | 38874808 | 13 | 2026-12-26 | bf93bd40, 7610f7b4, 0e7a0903, 62c841f9, cad10185, ebe79617, d2ab231d, 96f7ffb8, aadeb705, 19c73fb3, f452c31c, e2fb12ef, 77a1d7b8 |
