@@ -2551,3 +2551,4 @@
 | Benndorf et al. (2000) | 20667184 | 5 | 2026-12-25 | ab3bf1e5, 7d7dccf5, ffed6bf5, 2ec1887b, 6351d503 |
 | Sato H, Okada F, Asayama Y (2025) — Jpn J Radiol | 39849241 | 3 | 2026-12-26 | aa245e03, 21be6c3c, 357cd5e5 |
 | Derdabi et al. (2018) Pan Afr Med J | 31447984 | 2 | 2026-12-26 | pending_2b97f153, pending_b62b0914 |
+| Pourtsidis et al. (2014) Case Rep Oncol Med | 25317349 | 5 | 2026-12-26 | 57d6f057, f650218d, 020692d2, 6588fed8, 1c3fedcd |
