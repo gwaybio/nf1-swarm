@@ -8,7 +8,23 @@
   "source_date": "2025-01-26",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +35,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "d0d27e9b",
   "claim_text": "In a multicenter retrospective cohort of 1,066 uniform 512x512 T2-weighted MRI images (384 PNF, 682 MPNST) from NF1 patients across seven Chinese centers, a U-Net deep-learning segmentation model improved intersection over union (IoU) from 0.22 at epoch 0 to 0.79 at epoch 100 during training for automated PNF/MPNST segmentation.",
   "claim_type": "clinical_outcome",
@@ -31,5 +53,5 @@
   "knowledge_level": "observation",
   "assay": "axial T2-weighted fat-suppression MRI with U-Net convolutional neural network segmentation",
   "source_quote": "During the training process, the IoU increased from 0.22 (epoch = 0) to 0.79 (epoch = 100), while the Dice scores exhibited a similar trend. These results demonstrated the capability of our fully automated algorithm to accurately segment PNF/MPNST on T2-weighted MRI images using a deep learning approach.",
-  "notes": "Dataset 2 comprised 1,066 uniform-size (512*512 pixels) T2-weighted MRI images (384 PNFs, 682 MPNSTs) from 347 image sets of 211 pathologically confirmed patients across 7 Chinese centers (Results, 'Patient characteristics' and 'The classic two-step deep-learning model based on U-Net and ResNet18 successfully distinguished MPNST from PNF'). Segmentation performance after 33,000 training iterations was approved by two radiologists."
+  "notes": "Dataset 2 comprised 1,066 uniform-size (512*512 pixels) T2-weighted MRI images (384 PNFs, 682 MPNSTs) from 347 image sets of 211 pathologically confirmed patients across 7 Chinese centers (Results, 'Patient characteristics' and 'The classic two-step deep-learning model based on U-Net and ResNet18 successfully distinguished MPNST from PNF'). Segmentation performance after 33,000 training iterations was approved by two radiologists. [Otto 2026-12-26] Grounded via SRI Node Normalizer (nodenormalization-sri.renci.org) + identifier_lookups.py (MONDO, NCBITaxon, ECO): MONDO:0018975 (neurofibromatosis type 1), MONDO:0003304 (plexiform neurofibroma; canonical for HP:0009732), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBITaxon:9606 (Homo sapiens), ECO:0000180 (clinical study evidence). Claim-only (semantic_triple: null, DESIGN.md A7): measured deep-learning MRI segmentation performance (IoU); no Biolink predicate fits cleanly; RTX-KG2 edge check N/A."
 }
