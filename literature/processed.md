@@ -3047,3 +3047,4 @@
 | Sun et al. (2013) | 24473510 | 5 | 2026-12-26 | 34068824, 28370da1, 6eb6a19d, dc6a59f2, a4ae77ab |
 | Williams S (2018) Cureus | 30116681 | 2 | 2026-12-26 | pending_43941367, pending_c9362f39 |
 | Kallionpää et al. (2025) Genes Chromosomes Cancer | 39985314 | 9 | 2026-12-26 | pending_4bf23a70, pending_a034d9a2, pending_833b89f0, pending_c26b314b, pending_112ffef3, pending_bbfd3d92, pending_bdd05293, pending_cbd14bfc, pending_6fca130d |
+| Saadeh et al. (2020) PLoS One | 33237934 | 2 | 2026-12-26 | 6e56b36c, 5bbfacb2 |
