@@ -2306,3 +2306,4 @@
 | Goddard MNV, Dunne MJ, Ghorbanian MS et al. (2022) — JPRAS Open | 34917731 | 5 | 2026-12-25 | 0644319b, 87ccc44a, 10e6f02c, c84082c6, efb5310b |
 | Olayemi EE, Benneh AA, Acquah ME et al. (2011) — Indian J Dermatol | 21965854 | 4 | 2026-12-25 | 8c2d06d9, b354a635, 4e3f9013, 72bba650 |
 | Hsiao et al. (2015) Am J Hum Genet | 26189818 | 15 | 2026-12-25 | 55db020c, de774c51, abd0a444, d1525c4b, 13846f54, a9e483c2, 3072abdc, 56eb66be, 68bed006, 9a624bd5, 40a1ce90, 5d71a11d, 450c5eb1, 7e9d20c4, fd098011 |
+| Uchida et al. (2021) — J Med Case Rep | 34325735 | 3 | 2026-12-25 | 12f818e6, 473e4030, 5e11d769 |
