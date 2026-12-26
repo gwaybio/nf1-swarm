@@ -2600,3 +2600,4 @@
 | Droubi et al. (2023) Cureus | 37323322 | 3 | 2026-12-26 | e3fd2903, 52ada724, af2c43c7 |
 | Doherty MA et al. (2026) Br J Cancer | 41419641 | 3 | 2026-12-26 | 3c45711e, 650ac2e5, b2455fdb |
 | Mellid et al. (2022) | 36760809 | 12 | 2026-12-26 | 587cd146, 472b0e58, 27f6a1e6, ea481649, 53e17597, 02bc4cb1, 8a2f0048, 2ee5c6d9, 9aa08c27, 588c0f26, 233c0cbd, 132c2dfc |
+| Longakit et al. (2025) — Cancer Res Commun | 39804140 | 13 | 2026-12-26 | 9727f2d2, 419fff96, ed115720, a08b1cdc, aca12409, 71bdb1a3, c5805cd0, e2924dba, 0cfd2fc1, 40e76faf, 0a498ac0, 5f5ee2e3, efbfb665 |
