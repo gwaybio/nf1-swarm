@@ -2837,3 +2837,4 @@
 | Kaza et al. (2014) PLoS One | 24824755 | 26 | 2026-12-26 | d12163d6, a438dd07, f2014e75, ec2f4a13, b14f6446, b7fee5c7, ffcd4f78, b420308d, 42bc8a00, 026949cd, 889d7a8e, b1d43a8b, a20c1a8b, a4e6344f, 733b639e, e9dbf83c, 8dacbabf, f686c68e, 1a2b186b, 904a6ac5, 433888a4, f70f694c, 0018c884, 8ab29640, 9225c014, 5a35890a |
 | Li XX et al. (2019) G3 (Bethesda) | 30478082 | 10 | 2026-12-26 | 308ccc54, 8d71da72, 375401c5, 69ac9d57, 51bfeeec, bae35978, 8633e6f3, 5c183afa, 39d2ce94, 7331309f |
 | Sunder-Plassmann et al. (2025) Wien Klin Wochenschr | 39264447 | 16 | 2026-12-26 | 77414fc1, 07d92d5d, a256dff9, 6abc2839, 9c56daf6, 7fcdbea8, b9c84969, 2b04ceb4, 30c95a7b, 4372ead2, b243b73f, ae674bda, 658d9fc1, acb02316, aa2fa4fe, 2441cd5c |
+| Ghanem et al. (2023) Front Med (Lausanne) | 38143440 | 5 | 2026-12-26 | 4324eda8, 48531c94, dc1baae4, 75751d39, 9561a66e |
