@@ -2398,3 +2398,4 @@
 | Perrin et al. (2024) | 38924432 | 16 | 2026-12-25 | a3c4b2d9, cf301c92, 880c2552, daf34326, df53f19e, 2e0b44b3, 29fa5612, 778044c7, 07a975ec, 0d23ad35, d719aab6, 85ca4b77, 3861098a, 58ae641c, 17fa724d, 1c5e44f9 |
 | Wortsman et al. (2015) Indian J Dermatol | 26288436 | 4 | 2026-12-25 | pending_658cdbed, pending_2148c126, pending_4628ac6d, pending_5cc912f3 |
 | Che et al. (2025) | 40697342 | 7 | 2026-12-25 | 83536557, 49dd570c, 6651dae2, c6ffdcbb, 03dd3c87, 9362fb08, f88b276b |
+| Oh et al. (2012) J Korean Soc Coloproctol | 22816062 | 2 | 2026-12-25 | f7d7167f, bc4a67a3 |
