@@ -10,7 +10,48 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23492",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:9934",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7148",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10974",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5730",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +61,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +89,5 @@
   "knowledge_level": "statistical_association",
   "assay": "microarray meta-analysis and SOTA hierarchical clustering",
   "source_quote": "Finally, cluster 34 contained five of the 20 most-downregulated genes in the MPNST vs. NF signature, CBX7, P2RY14, TNXB, ADIRF and PTGDS.",
-  "notes": "Full text read from PMC5443557 (no ErratumIn). Results ('Panels of biomarkers with similar expression profiles in the context of NF1 disease', Fig 4) and Table 2: PTGDS (score -3.47, logFC -4.89; lowest score overall), ADIRF (-2.66, -3.81), TNXB (-2.07, -3.13), P2RY14 (-2.01, -3.39), CBX7 (-1.79, -2.33). Strength 2 because the five additional NF1 expression signatures used for SOTA clustering were built from 1-2 studies each (including human and mouse tumor tissues plus human Schwann/NF/MPNST cell cultures)."
+  "notes": "Full text read from PMC5443557 (no ErratumIn). Results ('Panels of biomarkers with similar expression profiles in the context of NF1 disease', Fig 4) and Table 2: PTGDS (score -3.47, logFC -4.89; lowest score overall), ADIRF (-2.66, -3.81), TNXB (-2.07, -3.13), P2RY14 (-2.01, -3.39), CBX7 (-1.79, -2.33). Strength 2 because the five additional NF1 expression signatures used for SOTA clustering were built from 1-2 studies each (including human and mouse tumor tissues plus human Schwann/NF/MPNST cell cultures). Grounding (otto, 2026-12-26): SRI Name Resolver + Node Normalizer (NCBIGene, MONDO, NCBITaxon:9606). Claim-only (semantic_triple: null, DESIGN.md A7) because multi-gene co-expression clustering (SOTA cluster 34) does not map cleanly to a single-subject Biolink predicate. tissue_id left null (tumor identity captured in MONDO)."
 }

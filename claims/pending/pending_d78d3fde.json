@@ -10,7 +10,38 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6663",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7148",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:28513",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6285",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +51,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +79,5 @@
   "knowledge_level": "statistical_association",
   "assay": "microarray gene score-based meta-analysis",
   "source_quote": "Among the 20 most-downregulated genes are 4 NF- and/or MPNST-associated genes (S12 Table), the transcriptional regulator SOX10, needed for neural crest multipotent cell and peripheral nervous system development, the extracellular matrix glycoprotein TNXB, the cell-cell adhesion Ca2+-dependent cadherin CDH19, specific to myelin-forming cells, and the Ca2+-binding S100B, whose inhibition is associated to MPNST transformation [33].",
-  "notes": "Full text read from PMC5443557 (no ErratumIn). Discussion ('MPNST vs. NF gene expression signature') and Table 2: SOX10 (score -1.74, median logFC -2.81, 5 studies), TNXB (score -2.07, logFC -3.13, 5 studies), CDH19 (score -2.15, logFC -4.21, 5 studies), S100B (score -3.22, logFC -4.31, 5 studies). Integrates 4 human and 1 mouse (GSE41747) nerve tumor microarray datasets."
+  "notes": "Full text read from PMC5443557 (no ErratumIn). Discussion ('MPNST vs. NF gene expression signature') and Table 2: SOX10 (score -1.74, median logFC -2.81, 5 studies), TNXB (score -2.07, logFC -3.13, 5 studies), CDH19 (score -2.15, logFC -4.21, 5 studies), S100B (score -3.22, logFC -4.31, 5 studies). Integrates 4 human and 1 mouse (GSE41747) nerve tumor microarray datasets. Grounding (otto, 2026-12-26): SRI Name Resolver + Node Normalizer (NCBIGene, MONDO, NCBITaxon:9606). Claim-only (semantic_triple: null, DESIGN.md A7) because multi-gene differential expression signature comparison (MPNST vs. benign neurofibroma) does not map cleanly to a single-subject Biolink predicate. tissue_id left null (tumor identity captured in MONDO)."
 }
