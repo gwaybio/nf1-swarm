@@ -3205,3 +3205,4 @@
 | Way GP et al. (2018) Cell Rep | 29617658 | 8 | 2026-12-26 | 9231fd2c, cba9b198, dd5eae3e, 5a31d250, 719c7c4d, 31ca6bb0, 103e7f66, 72894c2c |
 | Werner et al. (2014) World J Gastroenterol | 24976735 | 3 | 2026-12-26 | d2b97f03, 8825241c, e3b2190d |
 | Hamdoon Z, Jerjes W, Al-Delayme R et al. (2012) Head Neck Oncol — sporadic non-NF1 solitary giant neck neurofibroma treated with PDT (case study; out of scope, 0 NF1 claims) | 22673101 | 0 | 2026-12-26 | 0 claims |
+| Lim JY, Choi YH, Lee SH et al. (2016) Clin Exp Emerg Med — case report of left hepatic artery aneurysm and isolated spontaneous right gastric artery dissection in a 51-year-old woman with an unworked-up 10-year history of unspecified neurofibromatosis (never specifies NF1 vs NF2/schwannomatosis; no NF1 clinical stigmata, genetic testing, or NF1 biology reported; neurofibromatosis not discussed in Discussion or References; out of scope, 0 NF1 claims) | 27752628 | 0 | 2026-12-26 | 0 claims |
