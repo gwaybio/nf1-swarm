@@ -2387,3 +2387,4 @@
 | Hiramatsu et al. (2012) | 22729080 | 2 | 2026-12-25 | 40bb4059, 5d88495c |
 | Gosein et al. (2013) Case Rep Radiol | 23691413 | 3 | 2026-12-25 | 7ccc26d4, eae14212, 12b55047 |
 | Zhu G et al. (2019) | 31533797 | 10 | 2026-12-25 | pending_6ea129c5, pending_44ba24e3, pending_5de8af15, pending_b0915381, pending_379e8786, pending_689db27d, pending_23d49802, pending_4d324587, pending_9ae23c3b, pending_d9a1e9d2 |
+| Abdulrazeq HF, Goldstein IM, Elsamna ST et al. (2019) | 31406942 | 5 | 2026-12-25 | da78122e, a97a7690, 391233a8, 7b5facb2, 22ce984c |
