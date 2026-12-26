@@ -2737,3 +2737,4 @@
 | John AM, Ruggieri M, Ferner R, Upadhyaya M (2000) J Med Genet | 10633134 | 3 | 2026-12-26 | 5f9a96df, bd4446c0, b953311d |
 | Brinkman et al. (2007) | 17997819 | 5 | 2026-12-26 | pending_b1cc10c4, pending_ba21ca70, pending_dd37b161, pending_c3c0212e, pending_a393f17e |
 | Köllő et al. (2026) CPT Pharmacometrics Syst Pharmacol | 41321074 | 6 | 2026-12-26 | e3563b95, dabf8036, 0c547ca0, 6f5aee6e, a266d361, 23ef80ac |
+| Georgescu MM, Li Y, Islam MZ et al. (2019) — Oncotarget | 31258848 | 5 | 2026-12-26 | 47422bdd, 57dc65d6, 1485ee13, 9fa71746, 7c6a6b66 |
