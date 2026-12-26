@@ -2972,3 +2972,4 @@
 | Ruiz-DeDiego et al. (2018) | 30337665 | 7 | 2026-12-26 | 59a7cca0, 1b5f7c89, cc3a2fba, acae9e72, e8278d9b, 0bb4896a, 0491d98c |
 | Ji et al. (2026) — Cells | 41827868 | 17 | 2026-12-26 | 11865345, 67cf5ee5, 8220e498, e3073839, 0cf35e95, 2383d011, 0c43063b, f3d2ef2f, 73e49f9e, 31f51c57, b32d3453, 00615f8b, 36e5838d, a73f5f17, fef44d5b, fe0ad459, 0498e78c |
 | Zhang A, Boyarsky B, Hyman TS et al. (2025) | 40757388 | 6 | 2026-12-26 | pending_6a488d1b, pending_46f60f57, pending_f1ac3661, pending_35ad156f, pending_5f089466, pending_9a526222 |
+| Dalili et al. (2023) — Hum Genomics | 36803953 | 6 | 2026-12-26 | pending_6f483638, pending_43ae0bf6, pending_63491a74, pending_7846f252, pending_d53e2a30, pending_bd4996ef |
