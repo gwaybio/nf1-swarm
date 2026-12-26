@@ -3117,3 +3117,4 @@
 | Lester EG, Popok PJ, Grunberg VA et al. (2021) — J Patient Exp | 34869834 | 5 | 2026-12-26 | 53b6e9ed, 20ced9f0, ffed68a5, 37c01e3c, 13aebdf3 |
 | Sakamoto et al. (2008) | 18325091 | 6 | 2026-12-26 | pending_35b6ea5e, pending_5d1afa72, pending_cf1ec2b4, pending_4faa97a2, pending_46539764, pending_df61aa09 |
 | Abadin et al. (2015) J Pediatr | 26028287 | 8 | 2026-12-26 | a179af92, b23639f3, 473e8d83, edee6552, f4410324, 80d0056a, 8441a705, 242db5e9 |
+| Johnson KJ et al. (2012) Fam Cancer | 22829012 | 3 | 2026-12-26 | 90b22644, ca5c566f, 93d63489 |
