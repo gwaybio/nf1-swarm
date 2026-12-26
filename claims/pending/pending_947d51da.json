@@ -8,7 +8,18 @@
   "source_date": "2017-02-06",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +30,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -42,6 +58,6 @@
   "knowledge_level": "statistical_association",
   "assay": "RNAseq elastic net logistic regression classifier (5-fold cross-validation)",
   "source_quote": "To assess model performance, we performed 100 random initializations of five-fold cross-validation. These models had mean test area under the receiver operating characteristic curve (AUROC) of 0.77 (95% Quantiles: 0.53 – 0.95) and a mean train AUROC of 0.997 (95% Quantile: 0.98 – 1.00) (Additional file 3: Figure S2).",
-  "notes": "Methods ('The Cancer Genome Atlas Data used for building the classifier'): '149 have both RNAseq and mutation calls. Of these 149 samples, 15 have inactivating NF1 mutations (10.1%)' using top 8,000 most variably expressed genes. Results ('Classifier performance'): optimal hyperparameters 'alpha = 0.15 and L1 mixing = 0.1'. Note: Abstract states '50 random initializations', whereas Methods and Results specify 100 random initializations of 5-fold cross-validation (500 classifiers).",
+  "notes": "Methods ('The Cancer Genome Atlas Data used for building the classifier'): '149 have both RNAseq and mutation calls. Of these 149 samples, 15 have inactivating NF1 mutations (10.1%)' using top 8,000 most variably expressed genes. Results ('Classifier performance'): optimal hyperparameters 'alpha = 0.15 and L1 mixing = 0.1'. Note: Abstract states '50 random initializations', whereas Methods and Results specify 100 random initializations of 5-fold cross-validation (500 classifiers). Grounding (Otto, 2026-12-26, SRI Name Resolver + Node Normalizer + nf1_core_cache, Biolink/edge_constraints v2.2): NF1=NCBIGene:4763 (Gene), glioblastoma=MONDO:0018177 (Disease), Homo sapiens=NCBITaxon:9606. Claim-only (semantic_triple=null): reports ML classifier AUROC performance metric rather than a direct Biolink biological edge. RTX-KG2 check: 0 direct edges for NCBIGene:4763|MONDO:0018177.",
   "pending_id": "947d51da"
 }
