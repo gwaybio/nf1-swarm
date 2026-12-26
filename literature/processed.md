@@ -3015,3 +3015,4 @@
 | Torre et al. (2020) — Acta Neuropathol Commun | 32665022 | 1 | 2026-12-26 | pending_6dd1dcee |
 | Wang et al. (2015) Front Cell Neurosci | 26190969 | 6 | 2026-12-26 | 3d032b77, efb8bac2, e07c9960, 0e4f6604, 8791139e, 0048ae2f |
 | Saleh et al. (2022) | 36340543 | 3 | 2026-12-26 | eaf1957b, 9599e86d, cd0b2e0d |
+| Ak EB, Lubis IAM, Hayati RAN (2026) — Radiol Case Rep | 41625572 | 4 | 2026-12-26 | pending_b2fc36a2, pending_24235d16, pending_77edd1f3, pending_4b36cf7a |
