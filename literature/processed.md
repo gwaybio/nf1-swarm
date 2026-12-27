@@ -3616,3 +3616,4 @@
 | Işık İA, Akbulut UE (2018) — Turk J Gastroenterol | 30249573 | 2 | 2026-12-27 | 8b2ed988, 7f8c84dd |
 | Takasaki S, Matsunaga A, Joh K et al. (2018) — CEN Case Rep | 29356944 | 2 | 2026-12-27 | pending_31055341, pending_094e5a0a |
 | Mei et al. (2018) BMC Cancer | 29703253 | 4 | 2026-12-27 | 14ab06da, 35a5b8f5, ad049f03, af7cd584 |
+| Accardi et al. (2018) Hematol Rep | 29721253 | 7 | 2026-12-27 | pending_7fcee0f0, pending_9b2db921, pending_fc6ea31d, pending_a6fb95c7, pending_0090824b, pending_9899fbaf, pending_4dbc3d07 |
