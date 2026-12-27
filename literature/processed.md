@@ -3389,3 +3389,4 @@
 | Embring et al. (2026) — Acta Oncol | 41693214 | 7 | 2026-12-27 | a2e06db1, a09afcfd, 31389732, 996daa76, 71527a41, 3d3e4de3, d99b23a7 |
 | Qajia et al. (2026) | 41323161 | 3 | 2026-12-27 | pending_0a3d088a, pending_f34549cb, pending_e3c0cd12 |
 | Chen et al. (2026) | 42180108 | 3 | 2026-12-27 | 8d8670e0, 62630da2, 8720dece |
+| Ohmae et al. (2026) NMC Case Rep J | 42186528 | 3 | 2026-12-27 | 0711ca8e, 65b7223b, 12ebb41e |
