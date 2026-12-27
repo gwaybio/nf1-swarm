@@ -8,7 +8,28 @@
   "source_date": "2025-09-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16796",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1Y69",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,18 +41,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_1Y69",
   "cell_type_id": null,
   "tissue": null,
   "tissue_id": null,
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0003583",
   "variant": null,
   "pending_id": "5c30e1b8",
   "claim_text": "NF1-associated MPNST cell line NSF1 exhibits a statistically significant viability response to melatonin treatment compared to control BRGN fibroblasts (p <= 0.05).",
@@ -43,5 +69,5 @@
   "cell_type": "malignant peripheral nerve sheath tumor cell",
   "assay": "CellTiter-Blue viability assay after 24 h melatonin treatment (0 to 10 uM)",
   "source_quote": "Only NSF1 cells demonstrated a significant response to Melatonin treatment (p ≤ .05). For other MPNST cells, there was no statistically significant difference compared to control BRGN cells.",
-  "notes": "Results ('Melatonin reduces proliferation in NSF1 MPNST cells') and Figure 4 (2 biological replicates with 3 technical replicates each; melatonin concentrations 0, 0.0025, 0.005, 0.01, 0.1, 1.0, and 10 uM for 24 h). Results text also notes a viability increase between 0.01 and 0.1 uM across all three MPNST lines, while Discussion notes 'a decrease of growth was detected at physiological doses among 100 nM'."
+  "notes": "Results ('Melatonin reduces proliferation in NSF1 MPNST cells') and Figure 4 (2 biological replicates with 3 technical replicates each; melatonin concentrations 0, 0.0025, 0.005, 0.01, 0.1, 1.0, and 10 uM for 24 h). Results text also notes a viability increase between 0.01 and 0.1 uM across all three MPNST lines, while Discussion notes 'a decrease of growth was detected at physiological doses among 100 nM'. Grounding (Otto, 2026-12-27, SRI Name Resolver + Node Normalizer + EBI OLS4 MONDO/OBI + Cellosaurus): melatonin=CHEBI:16796, MPNST=MONDO:0017827, NF1=MONDO:0018975, NFS-1/NSF1=CVCL_1Y69, organism=NCBITaxon:9606, cell_type_id=null (tumor identity grounded in MONDO:0017827), assay=OBI:0003583 (cell viability assay). BRGN control fibroblasts have no Cellosaurus accession. RTX-KG2 check (2026-12-27): 0 edges for CHEBI:16796 -> MONDO:0017827 or MONDO:0018975. Claim-only (semantic_triple: null): statistically significant viability response with biphasic dose direction across 0-10 uM; no unidirectional Biolink predicate fits cleanly."
 }
