@@ -8,7 +8,23 @@
   "source_date": "2019-02-08",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C1275259",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P15941",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +35,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -33,7 +54,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "c35070ac",
   "claim_text": "In an NF1-associated digital Vater-Pacini neuroma, adjacent nerve fibers are immunoreactive for S100 and neurofilament, with particularly strong S100 immunoreactivity in the corpuscle center, while the nerve fascicle perineurium and corpuscle lamellae express epithelial membrane antigen (EMA).",
@@ -43,5 +64,5 @@
   "source_quote": "The nerve fibers were positive for S100 and neurofilament. S100 immunoreactivity was especially strong in the center of the corpuscle. The perineurium of the nerve fascicles and the lamellae of the corpuscles expressed epithelial membrane antigen (EMA).",
   "tissue": "subcutaneous tissue of distal phalanx of left small finger",
   "assay": "immunohistology",
-  "notes": "Single-patient case report (n=1). Tissue is the left small finger subcutaneous biopsy diagnosed as Vater-Pacini neuroma in a 54-year-old female with NF1 (Case description - Physical investigation and Histology: \"Diagnosis of VP neuroma was made\")."
+  "notes": "Single-patient case report (n=1). Tissue is the left small finger subcutaneous biopsy diagnosed as Vater-Pacini neuroma in a 54-year-old female with NF1 (Case description - Physical investigation and Histology: \"Diagnosis of VP neuroma was made\"). Grounded 2026-12-27 via SRI Name Resolver / Node Normalizer and EBI OLS4: MONDO:0018975 (neurofibromatosis type 1), UMLS:C1275259 (Digital pacinian neuroma; UMLS fallback because absent from MONDO), UniProtKB:P15941 (MUC1 / epithelial membrane antigen, EMA), NCBITaxon:9606 (human), OBI:0001986 (immunohistochemistry). S100 (S100 protein family) and neurofilament (NEFL/NEFM/NEFH intermediate filament complex; GO:0005883 is CellularComponent, not a single Protein) are left ungrounded as ambiguous IHC antibody targets. Claim-only (semantic_triple: null, DESIGN.md A7): multi-marker immunohistochemical localization pattern across tumor sub-compartments with no fitting Biolink predicate in edge_constraints.yaml. tissue_id left null (composite subcutaneous tissue of distal phalanx of digit 5). RTX-KG2 check (2026-12-27): not applicable (claim-only IHC profile)."
 }
