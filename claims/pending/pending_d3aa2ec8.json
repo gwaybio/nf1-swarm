@@ -15,18 +15,37 @@
   "source_quote": "Pathology from a CT-guided biopsy of a retroperitoneal lymph node was consistent with diffuse large B cell lymphoma (DLBCL) (Figures 3 and 4). Bone marrow aspirates did not show atypical cells.",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018905",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "retroperitoneal lymph node",
+  "tissue_id": "UBERON:0035371",
   "assay": "CT-guided biopsy",
-  "notes": "Single-patient case report (n=1). Patient context from Section 2 (Case Presentation): 'A 75-year-old male with NF-1' (Section 1 Introduction also notes 'in a patient with NF-1 since childhood'). Note: Abstract states 'bone biopsy' whereas Section 2 (Case Presentation) specifies 'CT-guided biopsy of a retroperitoneal lymph node' and 'Bone marrow aspirates did not show atypical cells'; extracted from Section 2."
+  "assay_id": "OBI:0002652",
+  "notes": "Single-patient case report (n=1). Patient context from Section 2 (Case Presentation): 'A 75-year-old male with NF-1' (Section 1 Introduction also notes 'in a patient with NF-1 since childhood'). Note: Abstract states 'bone biopsy' whereas Section 2 (Case Presentation) specifies 'CT-guided biopsy of a retroperitoneal lymph node' and 'Bone marrow aspirates did not show atypical cells'; extracted from Section 2. [Otto 2026-12-27] Grounded via SRI Name Resolver + SRI Node Normalizer + EBI OLS4 (accessed 2026-12-27): neurofibromatosis type 1 -> MONDO:0018975 (Disease), diffuse large B-cell lymphoma -> MONDO:0018905 (Disease); context IDs: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0035371 (retroperitoneal lymph node), assay_id=OBI:0002652 (computed tomography assisted biopsy). Left semantic_triple: null (claim-only, DESIGN.md A7) because both NF1 and DLBCL are Disease terms (no exact HPO Phenotype term for DLBCL) and edge_constraints.yaml has no Disease->Disease co-occurrence predicate for a single-patient case observation. RTX-KG2 check (2026-12-27): MONDO:0018975|MONDO:0018905 -> 0 existing edges."
 }
