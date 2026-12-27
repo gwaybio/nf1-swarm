@@ -3772,3 +3772,4 @@
 | Tanioka et al. (2022) — J Neurosurg Case Lessons | 36273862 | 5 | 2026-12-27 | ae098c0a, 55f8adbe, 9625bf08, f88b6c70, e46374d3 |
 | Alen et al. (2022) Cancers | 35884384 | 3 | 2026-12-27 | 69ba6cc1, 235db4d4, 44ed8c27 |
 | Del Bello B, Gamberucci A, Marcolongo P et al. (2022) Cancer Cell Int | 35864494 | 11 | 2026-12-27 | 66dda885, 643238c6, 06cdbf77, dd92d7de, 4aada34d, 749031b4, 11709bc0, 51e22996, 8f0363aa, badc5d15, ab91daf2 |
+| Santoro et al. (2023) — Eur J Hum Genet | 36404348 | 1 | 2026-12-27 | pending_9c4198c8 |
