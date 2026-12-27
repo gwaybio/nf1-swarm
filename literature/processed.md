@@ -3822,3 +3822,4 @@
 | Kitano et al. (2018) | 31020095 | 7 | 2026-12-27 | 704d70af, 14ed4cbc, 073f78c4, 1eb937d7, c4eef9f5, e5da8894, f306c1a2 |
 | Suarez-Kelly LP, Yu L, Kline D et al. (2019) | 30962859 | 11 | 2026-12-27 | ccdbb0a7, d7e7a584, 453a3a40, 06272d46, 54498161, c0e28921, 413aeb97, 8ada2afb, 790af781, 8d7acc5a, e3e17ddd |
 | Chinthalapudi K, Mandati V, Zheng J et al. (2018) Nat Commun — structural, HDX-MS, MST, and functional study of PIP2 lipid binding promoting the open conformation and tumor-suppressive activity of neurofibromin 2 (NF2/Merlin) (PMC5889391 full text read; no ErratumIn; zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, figures, methods, or references; out of scope, 0 NF1 claims) | 29626191 | 0 | 2026-12-27 | 0 claims |
+| Mennigen et al. (2019) | 30710873 | 6 | 2026-12-27 | 9299457b, 0e31eae7, 8d330286, f7c2b947, 3cd6a42f, 7993122a |
