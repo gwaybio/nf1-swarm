@@ -3984,3 +3984,4 @@
 | Bizanti A et al. (2021) — Case Rep Oncol Med | 33936825 | 2 | 2026-12-27 | d3aa2ec8, ac2b1852 |
 | Maqsood et al. (2021) Cureus | 33868861 | 3 | 2026-12-27 | c3a4b04c, 00aa6f51, d882a9d0 |
 | Veettil SM, Younus J, Yu E (2021) Cureus | 33842116 | 3 | 2026-12-27 | eaa94ff5, 44db68c9, 6ddb3ee8 |
+| Shinozaki H et al. (2021) Case Rep Gastroenterol | 33708057 | 4 | 2026-12-27 | 720ca57a, 52563a66, 0b993636, 63dd3ebd |
