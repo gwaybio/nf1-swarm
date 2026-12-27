@@ -8,17 +8,65 @@
   "source_date": "2023-01-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:91348",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P43405",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:121416213",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:65326",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "R406",
+    "subject_id": "CHEBI:91348",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +84,6 @@
   "genotype": "NF1 loss-of-function",
   "construct": null,
   "assay": "7-day normalized growth rate assay (Hoechst 33342 fluorescence microscopy)",
-  "notes": "Tested at 3.16 uM R406 with or without MTX-211, trametinib, or pictilisib in MeWo, YUHEF, and WM3918 (n = 2 replicates; two-sided t test and two-way ANOVA; Fig. 4C, Supplementary Fig. S4C). R406 also reduced p-S6 and Ki-67 and enhanced cosuppression with trametinib in MeWo and YUHEF (Supplementary Fig. S4D)."
+  "notes": "Tested at 3.16 uM R406 with or without MTX-211, trametinib, or pictilisib in MeWo, YUHEF, and WM3918 (n = 2 replicates; two-sided t test and two-way ANOVA; Fig. 4C, Supplementary Fig. S4C). R406 also reduced p-S6 and Ki-67 and enhanced cosuppression with trametinib in MeWo and YUHEF (Supplementary Fig. S4D). Grounded 2026-12-27 (Otto) via SRI Name Resolver + Node Normalizer (2026-12-27), PubChem PUG REST (MTX-216=PUBCHEM.COMPOUND:121416263, MTX-211=PUBCHEM.COMPOUND:121416213), and Cellosaurus API. RTX-KG2 check (CHEBI:91348 -> MONDO:0005105; CHEBI:91348 -> NCBIGene:6850): 0 matches. R406 (tamatinib)=CHEBI:91348; single-agent preclinical growth-rate reduction in NF1-LoF melanoma lines encoded as BENEFICIAL_IN_MODELS_OF (combination sensitizations captured in related_nodes).",
+  "organism_id": "NCBITaxon:9606"
 }

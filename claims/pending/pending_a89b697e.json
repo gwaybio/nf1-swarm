@@ -8,17 +8,50 @@
   "source_date": "2023-01-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:121416263",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_1134",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "MTX-216",
+    "subject_id": "PUBCHEM.COMPOUND:121416263",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +69,7 @@
   "genotype": "NF1 loss-of-function",
   "construct": null,
   "assay": "in vivo subcutaneous cell line-derived xenograft tumor volume assay",
-  "notes": "Female NCR nude mice bearing COLO792 xenografts (n = 4 mice/group; average starting volume ~125 mm3) treated i.p. with 50 mg/kg MTX-216 or vehicle over 20 days; significance by two-way ANOVA (Methods 'In vivo xenograft assays'; Results Fig. 1E)."
+  "notes": "Female NCR nude mice bearing COLO792 xenografts (n = 4 mice/group; average starting volume ~125 mm3) treated i.p. with 50 mg/kg MTX-216 or vehicle over 20 days; significance by two-way ANOVA (Methods 'In vivo xenograft assays'; Results Fig. 1E). Grounded 2026-12-27 (Otto) via SRI Name Resolver + Node Normalizer (2026-12-27), PubChem PUG REST (MTX-216=PUBCHEM.COMPOUND:121416263, MTX-211=PUBCHEM.COMPOUND:121416213), and Cellosaurus API. RTX-KG2 check (PUBCHEM.COMPOUND:121416263 -> MONDO:0005105): 0 matches. COLO792=CVCL_1134; in vivo xenograft tumor suppression encoded as BENEFICIAL_IN_MODELS_OF.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_1134"
 }

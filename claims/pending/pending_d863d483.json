@@ -8,7 +8,23 @@
   "source_date": "2023-01-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0022904",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +57,6 @@
   "genotype": "NF1 loss-of-function vs NF1Other",
   "construct": null,
   "assay": "TCGA-SKCM RNA-seq survival analysis (two-sided log-rank Mantel-Cox test)",
-  "notes": "469 TCGA-SKCM tumors stratified into NF1LoF (n = 39 truncating), NF1Mutant (n = 9 splice/missense), and NF1Other (n = 421); ETCHigh vs ETCLow defined by top vs bottom quartile of mean z-score across GO:0022904 genes. No significant difference in AJCC diagnosis stage between ETCHigh and ETCLow NF1LoF/NF1Mutant patients (Fig. 6A, Supplementary Fig. S6D)."
+  "notes": "469 TCGA-SKCM tumors stratified into NF1LoF (n = 39 truncating), NF1Mutant (n = 9 splice/missense), and NF1Other (n = 421); ETCHigh vs ETCLow defined by top vs bottom quartile of mean z-score across GO:0022904 genes. No significant difference in AJCC diagnosis stage between ETCHigh and ETCLow NF1LoF/NF1Mutant patients (Fig. 6A, Supplementary Fig. S6D). Grounded 2026-12-27 (Otto) via SRI Name Resolver + Node Normalizer (2026-12-27), PubChem PUG REST (MTX-216=PUBCHEM.COMPOUND:121416263, MTX-211=PUBCHEM.COMPOUND:121416213), and Cellosaurus API. RTX-KG2 check (NCBIGene:4763 -> MONDO:0005105): 0 matches. Claim-only (DESIGN.md A7): TCGA-SKCM clinical overall-survival prognosis stratified by GO:0022904 ETC gene-set expression and NF1 genotype.",
+  "organism_id": "NCBITaxon:9606"
 }

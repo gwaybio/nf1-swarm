@@ -8,17 +8,50 @@
   "source_date": "2023-01-18",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:42W52V11DJ",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0022904",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "IACS-010759",
+    "subject_id": "UNII:42W52V11DJ",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -36,5 +69,6 @@
   "genotype": "NF1 loss-of-function",
   "construct": null,
   "assay": "growth rate inhibition assay (Hoechst 33342 fluorescence microscopy)",
-  "notes": "Live cell counts measured over 13 days (MeWo) and 7 days (WM3918) (n = 2 replicates; Fig. 6B), with AOC comparisons across NF1LoF lines in Supplementary Fig. S6E-S6F."
+  "notes": "Live cell counts measured over 13 days (MeWo) and 7 days (WM3918) (n = 2 replicates; Fig. 6B), with AOC comparisons across NF1LoF lines in Supplementary Fig. S6E-S6F. Grounded 2026-12-27 (Otto) via SRI Name Resolver + Node Normalizer (2026-12-27), PubChem PUG REST (MTX-216=PUBCHEM.COMPOUND:121416263, MTX-211=PUBCHEM.COMPOUND:121416213), and Cellosaurus API. RTX-KG2 check (UNII:42W52V11DJ -> MONDO:0005105): 0 matches. IACS-010759=UNII:42W52V11DJ (PubChem CID 86711931, CHEMBL4650499); dose-dependent in vitro growth inhibition in NF1-LoF melanoma lines encoded as BENEFICIAL_IN_MODELS_OF.",
+  "organism_id": "NCBITaxon:9606"
 }
