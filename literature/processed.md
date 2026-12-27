@@ -3995,3 +3995,4 @@
 | Khan S, Fayyaz B, Patel J et al. (2020) — J Community Hosp Intern Med Perspect | 32864052 | 3 | 2026-12-27 | pending_f747fa48, pending_dcb54ea0, pending_3e2fa21d |
 | Narayana Kurup JK, Shah HH (2020) — J Orthop | 33029048 | 4 | 2026-12-27 | c071d7da, a0b44ce9, ac15fca0, 4354ed19 |
 | Hanna JA et al. (2020) — Ochsner J | 32612482 | 4 | 2026-12-27 | 00befd0c, a6e84545, e9b0228e, ba908eb8 |
+| Jeong et al. (2020) Chonnam Med J | 32509566 | 2 | 2026-12-27 | 27d8855c, de5e2b31 |
