@@ -3362,3 +3362,4 @@
 | Mineji K, Petrosky K, Otsuji R et al. (2026) bioRxiv — YAP-TEAD-driven CPA4 in NF2-deficient meningioma (full text read via bioRxiv HTML; PMC13484691 XML abstract-only; zero mention of NF1, neurofibromatosis type 1, or neurofibromin 1 anywhere in text, figures, or references; out of scope, 0 NF1 claims) | 42620117 | 0 | 2026-12-27 | 0 claims |
 | Daniel SJ, Ganesh B, Desingh K (2026) — Indian J Dermatol | 42707837 | 3 | 2026-12-27 | 14e2d0f9, ffd9f791, 2509de8f |
 | Zhang H, Li Q, Yao X et al. (2026) — Transl Cancer Res | 42999379 | 6 | 2026-12-27 | pending_1793b4bd, pending_f1444dc5, pending_db7190a9, pending_9dd140d7, pending_83a01564, pending_0476a022 |
+| Shen PY, Ho CJ, Wu WT et al. (2026) — Diagnostics (Basel) | 42196922 | 5 | 2026-12-27 | pending_5f24d8c6, pending_5f2ebb5c, pending_d51b6f43, pending_fe31cb94, pending_feae1b84 |
