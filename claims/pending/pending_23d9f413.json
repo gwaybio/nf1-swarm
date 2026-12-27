@@ -10,7 +10,23 @@
   "source_date": "2021-03-29",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015063",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,17 +37,22 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002115",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +64,5 @@
   "source_quote": "Incidental gastrointestinal stromal tumor (GIST) turmorlets less than 1 cm in size were identified in the proximal jejunum (Fig. 5).",
   "tissue": "proximal jejunum",
   "assay": "histopathology and DOG1 immunohistochemistry",
-  "notes": "Case report of a 50-year-old woman with NF1 undergoing pancreaticoduodenectomy (Whipple procedure) for a 1.1-cm G1 ampullary NET. Source text contains the typo 'turmorlets' (preserved verbatim in source_quote). Fig. 5 caption reports 'GIST discovered incidentally intraoperatively (a); DOG1 staining in immunohistochemistry (b)'. Intraoperatively, 'During resection of the proximal jejunum, a 10-mm polypoid mass was appreciated on the surface.'"
+  "notes": "Case report of a 50-year-old woman with NF1 undergoing pancreaticoduodenectomy (Whipple procedure) for a 1.1-cm G1 ampullary NET. Source text contains the typo 'turmorlets' (preserved verbatim in source_quote). Fig. 5 caption reports 'GIST discovered incidentally intraoperatively (a); DOG1 staining in immunohistochemistry (b)'. Intraoperatively, 'During resection of the proximal jejunum, a 10-mm polypoid mass was appreciated on the surface.' [Otto grounding 2026-12-27] Claim-only (semantic_triple: null, DESIGN.md A7): describes synchronous co-occurrence of two Disease entities (incidental jejunal GIST tumorlets and periampullary/duodenal NET) in an NF1 patient; no Disease-to-Disease predicate exists in edge_constraints.yaml v2.2 (Node Normalizer maps HP:0100723 to canonical MONDO:0011719 biolink:Disease). Grounded via SRI Name Resolver + SRI Node Normalizer + EBI OLS4 (2026-12-27): MONDO:0018975 (neurofibromatosis type 1), MONDO:0011719 (gastrointestinal stromal tumor), MONDO:0015063 (duodenal neuroendocrine tumor, well differentiated, low or intermediate grade), NCBITaxon:9606 (Homo sapiens), UBERON:0002115 (jejunum; proximal jejunum preserved in tissue text); assay_id left null for composite histopathology+DOG1 IHC. RTX-KG2 check (2026-12-27): 0 edges for MONDO:0018975|MONDO:0011719, MONDO:0018975|HP:0100723, and MONDO:0018975|MONDO:0015063."
 }
