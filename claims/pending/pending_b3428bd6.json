@@ -7,27 +7,58 @@
   "source_date": "2019-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Drosophila melanogaster)",
+    "subject_id": "NCBIGene:43149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "abnormal learning",
+    "object_id": "FBcv:0000397"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0000397",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0046959",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "evidence_type": "ECO:0000179",
   "evidence_strength": 3,
   "organism": "Drosophila melanogaster",
+  "organism_id": "NCBITaxon:7227",
   "assay": "light-off jump habituation assay",
+  "assay_id": "OBI:0003712",
   "pending_id": "b3428bd6",
   "claim_text": "Panneuronal RNAi knockdown of Drosophila Nf1 (elav-Gal4 driver) causes strong light-off jump habituation deficits compared to genetic background controls.",
   "claim_type": "genetic_association",
   "knowledge_level": "observation",
   "cell_type": "neuron",
+  "cell_type_id": "CL:0000540",
   "genotype": "2xGMR-wIR/+; Nf1-RNAivdrc35877/elav-Gal4, UAS-Dicer-2",
+  "genotype_id": null,
   "source_quote": "In our screen, we tested habituation of two negative regulators of Ras: NF1 (Drosophila Nf1) (55) and SPRED1 (Drosophila Spred) (56, 57). Panneuronal knockdown of either regulator caused strong habituation deficits (Figure 5D, in red).",
-  "notes": "Figure 5D legend (PMC7053436): Nf1-RNAivdrc35877 driven by elav-Gal4, UAS-Dicer-2 (N=72) vs genetic background control 2xGMR-wIR/+; elav-Gal4, UAS-Dicer-2/+ (N=55), padj<0.001 (lm analysis with FDR correction). Light-off jump habituation quantified as Trials To Criterion (TTC) over 100 light-off pulses (15 ms, 1 s interval)."
+  "notes": "Figure 5D legend (PMC7053436): Nf1-RNAivdrc35877 driven by elav-Gal4, UAS-Dicer-2 (N=72) vs genetic background control 2xGMR-wIR/+; elav-Gal4, UAS-Dicer-2/+ (N=55), padj<0.001 (lm analysis with FDR correction). Light-off jump habituation quantified as Trials To Criterion (TTC) over 100 light-off pulses (15 ms, 1 s interval). | Grounded by Otto (2026-12-26): triple NCBIGene:43149 GENE_ASSOCIATED_WITH_CONDITION FBcv:0000397 (edge_constraints.yaml v2.2; Gene->Phenotype; panneuronal Nf1 RNAi causes habituation learning deficit; FBcv lacks a narrower habituation-deficit term, so GO:0046959 habituation is also linked). Context: organism_id=NCBITaxon:7227, cell_type_id=CL:0000540, genotype_id=null (Drosophila genotype; schema restricts genotype_id to MGI), assay_id=OBI:0003712 (assay of organismal behavior), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149|FBcv:0000397 and NCBIGene:43149|GO:0046959. Sources (accessed 2026-12-26): SRI Name Resolver (taxon NCBITaxon:7227), SRI Node Normalizer, EBI OLS4 (FBcv, GO, CL, OBI, ECO), RTX-KG2c PloverDB."
 }

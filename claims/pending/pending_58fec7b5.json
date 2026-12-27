@@ -7,27 +7,58 @@
   "source_date": "2019-08-15",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1 (Drosophila melanogaster)",
+    "subject_id": "NCBIGene:43149",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "abnormal learning",
+    "object_id": "FBcv:0000397"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:43149",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "FBcv:0000397",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0046959",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "evidence_type": "ECO:0000179",
   "evidence_strength": 3,
   "organism": "Drosophila melanogaster",
+  "organism_id": "NCBITaxon:7227",
   "assay": "light-off jump habituation assay",
+  "assay_id": "OBI:0003712",
   "pending_id": "58fec7b5",
   "claim_text": "GABAergic neuron-specific RNAi knockdown of Drosophila Nf1 (Gad1-Gal4 driver) causes light-off jump habituation deficits compared to genetic background controls.",
   "claim_type": "genetic_association",
   "knowledge_level": "observation",
   "cell_type": "GABAergic neuron",
+  "cell_type_id": "CL:0000617",
   "genotype": "Gad1-Gal4/+; Nf1-RNAi",
+  "genotype_id": null,
   "source_quote": "Defective habituation of Ras1R68Q (N=52, in green), RafGOF (N=57, in green), Nf1-RNAi (N=55, in red), and Spred-RNAi (N=37, in red) on habituation upon expression in GABAergic neurons compared to their respective genetic background controls (Gad1-Gal4/+; 2xGMR-wIR/+, N: 50, 50, 39, 58 in gray).",
-  "notes": "Source quote is verbatim from Figure 6B legend (PMC7053436). Results section (Habituation-inhibiting function of increased Ras-MAPK signaling maps to inhibitory/GABAergic neurons) states that targeting GABA neurons with Gad1-Gal4 consistently induced habituation deficits in all tested conditions. Nf1-RNAi (N=55) vs Gad1-Gal4/+; 2xGMR-wIR/+ control (N=39), lm analysis of Mean TTC +/- SEM."
+  "notes": "Source quote is verbatim from Figure 6B legend (PMC7053436). Results section (Habituation-inhibiting function of increased Ras-MAPK signaling maps to inhibitory/GABAergic neurons) states that targeting GABA neurons with Gad1-Gal4 consistently induced habituation deficits in all tested conditions. Nf1-RNAi (N=55) vs Gad1-Gal4/+; 2xGMR-wIR/+ control (N=39), lm analysis of Mean TTC +/- SEM. | Grounded by Otto (2026-12-26): triple NCBIGene:43149 GENE_ASSOCIATED_WITH_CONDITION FBcv:0000397 (edge_constraints.yaml v2.2; Gene->Phenotype; GABAergic neuron-specific Nf1 RNAi causes habituation learning deficit; FBcv lacks a narrower habituation-deficit term, so GO:0046959 habituation is also linked). Context: organism_id=NCBITaxon:7227, cell_type_id=CL:0000617, genotype_id=null (Drosophila genotype; schema restricts genotype_id to MGI), assay_id=OBI:0003712 (assay of organismal behavior), evidence_type=ECO:0000179 verified. RTX-KG2c: 0 edges for NCBIGene:43149|FBcv:0000397 and NCBIGene:43149|GO:0046959. Sources (accessed 2026-12-26): SRI Name Resolver (taxon NCBITaxon:7227), SRI Node Normalizer, EBI OLS4 (FBcv, GO, CL, OBI, ECO), RTX-KG2c PloverDB."
 }
