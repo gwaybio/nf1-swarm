@@ -3852,3 +3852,4 @@
 | de Blank P et al. (2014) Curr Oncol | 24764718 | 6 | 2026-12-27 | 4bc4a30d, 9bfa25f8, 1eed0cd5, a853861e, 15684a93, 77e9cc34 |
 | Soucy et al. (2015) | 24789516 | 7 | 2026-12-27 | 7e8271df, 3efcf2d5, 9af18ec3, db2b8bc9, 478004de, f6b261c4, b2fc33d1 |
 | Yalagachin G, Mahantshetti P (2013) | 24426533 | 1 | 2026-12-27 | pending_1a2b9663 |
+| Treglia G, Muoio B, Del Ciello A et al. (2013) — Nucl Med Mol Imaging | 24900111 | 2 | 2026-12-27 | pending_96152efa, pending_7a5e6162 |
