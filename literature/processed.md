@@ -3574,3 +3574,4 @@
 | Bharath BG, Rastogi S, Ahmed S et al. (2022) — J Med Case Rep | 35490251 | 7 | 2026-12-27 | pending_5455a7f0, pending_51c94ed0, pending_cc02c800, pending_816b6d9c, pending_2d550e30, pending_4bf0d46c, pending_0c5e8fd1 |
 | Bagci et al. (2022) Cureus | 35449679 | 3 | 2026-12-27 | 6b5396fe, 4b432357, 7a4fff3d |
 | Armstrong N, Storey CM, Noll SE et al. (2022) — Cell Rep | 35235785 | 13 | 2026-12-27 | 3f36cc01, 95d98ea5, 8ff432f0, e81104ef, 108d440e, e8ad8ea4, 84de9f39, ca03a772, bb51ee95, 32cec49a, 93f619df, 3506bdd8, df9a867c |
+| Yamamoto et al. (2021) J Toxicol Pathol | 34629735 | 4 | 2026-12-27 | pending_1d3f4f3d, pending_80654cf6, pending_25f5ccdf, pending_e12b610b |
