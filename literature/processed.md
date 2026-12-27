@@ -3390,3 +3390,4 @@
 | Qajia et al. (2026) | 41323161 | 3 | 2026-12-27 | pending_0a3d088a, pending_f34549cb, pending_e3c0cd12 |
 | Chen et al. (2026) | 42180108 | 3 | 2026-12-27 | 8d8670e0, 62630da2, 8720dece |
 | Ohmae et al. (2026) NMC Case Rep J | 42186528 | 3 | 2026-12-27 | 0711ca8e, 65b7223b, 12ebb41e |
+| Sinha et al. (2026) Blood Adv — Humanized NF1-KO mouse model of JMML | 41201956 | 11 | 2026-12-27 | f14bca9b, b2db4961, 4f520be9, 6b26710e, 536588d8, 3aab0c09, 3ba02e43, a2ee02f9, 3c8b9894, 15283fdc, bde78538 |
