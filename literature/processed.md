@@ -3544,3 +3544,4 @@
 | Li BB, Zheng H, Lou YD et al. (2023) — Hered Cancer Clin Pract | 37773168 | 4 | 2026-12-27 | e32813f4, dea632b5, 119e88f8, aa1a30f4 |
 | Alesi V, Genovese S, Lepri FR et al. (2023) — Biomolecules | 37238595 | 4 | 2026-12-27 | pending_22ba4e61, pending_aa6fd2e4, pending_53bea75a, pending_9922d191 |
 | Castroneves LA, Mangone FRR, Lerario AM et al. (2024) — J Endocr Soc | 38655100 | 5 | 2026-12-27 | b4e307c5, 85562752, a2616e64, 33ef914a, 9c036065 |
+| Chelleri C, Scala M, De Marco P et al. (2023) — Hum Mutat | 40225171 | 4 | 2026-12-27 | e3885141, b30aa473, 0858bf5e, 3008e497 |
