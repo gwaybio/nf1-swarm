@@ -3564,3 +3564,4 @@
 | Chen G, Li X, Zhu H et al. (2022) — Exp Mol Med | 36241865 | 13 | 2026-12-27 | 36185baa, 6036523c, 707b84b9, c3e7602c, 76e6edc3, b3a25f70, 3fd0e0a7, 4be8c07f, ea2c5fc1, 3248a73e, 2d030fdb, 9c8039d9, 63f24881 |
 | Dong MJ, Yang ZK, Yang J et al. (2022) — Medicine (Baltimore) | 35801779 | 3 | 2026-12-27 | pending_72922958, pending_881d5f7b, pending_90319b5c |
 | Abecunas et al. (2023) Cancer Res | 36409827 | 15 | 2026-12-27 | 97bd0e2a, 8911ebe6, a89b697e, 3be8d484, 00e3c3e8, 893f7e3b, 7278b59d, 01e0a403, 629ab05d, c7e42b9c, 99beb70b, b29d105a, d863d483, 02202644, bf4afaaa |
+| Kosako H, Yamashita Y, Tanaka K et al. (2022) — Medicina (Kaunas) | 36557032 | 4 | 2026-12-27 | 0835d6bd, 95ac1f81, 17c69f31, 8c02ab08 |
