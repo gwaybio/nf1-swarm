@@ -3650,3 +3650,4 @@
 | Nishi et al. (2012) — World J Surg Oncol | 22824559 | 5 | 2026-12-27 | pending_824f0e9a, pending_2d1889b2, pending_38eb9b3f, pending_43a7e8ca, pending_9a55d4c4 |
 | Yilmaz et al. (2013) Case Rep Neurol Med | 23533858 | 2 | 2026-12-27 | f3497e4b, 9897dd85 |
 | Lee et al. (2013) Mol Ecol | 23506114 | 8 | 2026-12-27 | pending_c432ab48, pending_a81627b7, pending_c107ac02, pending_5f77bdca, pending_110aa769, pending_be74fd5a, pending_9f233d1c, pending_2d9f9e33 |
+| Gregersen et al. (2012) — Goblet cell carcinoid in a patient with NF1 | 23304574 | 3 | 2026-12-27 | 4b081b7d, 5e2d10d0, 9a07c12e |
