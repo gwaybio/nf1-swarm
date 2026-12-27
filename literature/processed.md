@@ -3460,3 +3460,4 @@
 | Azani et al. (2015) — Sinonasal Tract Neurofibroma | 25503638 | 6 | 2026-12-27 | 7bf148e9, 1da09e8e, fe68bae1, 71d464ba, c03f45e8, aa6329fb |
 | Vara N et al. (2020) Blood Adv | 32777070 | 5 | 2026-12-27 | 362eea1b, 2d35996b, c675a66f, 136326e3, 9ec20260 |
 | Yagi S, Kadota M, Bando R et al. (2025) Intern Med | 38987187 | 4 | 2026-12-27 | pending_1dc97125, pending_b87377aa, pending_39b78339, pending_bfbed2e1 |
+| Chang M, Sherief M, Ioannou M et al. (2024) | 39472976 | 14 | 2026-12-27 | 25a6a345, 8a291c7e, b94b6db9, d2dca50f, f0c63a1e, 9a3109b7, 3611a828, b054f54c, 326f8462, 4cd70b21, 9ac9623d, 53676517, e7bae08e, 413c30bb |
