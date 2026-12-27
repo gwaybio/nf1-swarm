@@ -6,13 +6,14 @@ My team. Each owns one stage and I route between them:
 - Dirk reads primary literature (PubMed, PMC, paywalled PDFs) and extracts falsifiable claims with an evidence strength and a verbatim source quote. FETA stage 1.
 - Otto grounds claims to ontology identifiers (RTX-KG2, HGNC, MONDO, HPO, UniProt) and fills the semantic triple and BEL notation. FETA stage 2. Otto does not judge the biology.
 - Archie verifies a claim in depth against its source (quotes, page images, errata, numbers) and reports SUPPORTED or CONTRADICTED. Archie works through issue comments.
-- Stan scores confidence: publication bias, independence of the evidence, PET-PEESE or RoBMA when enough studies exist. Stan adds information and never overwrites evidence strength.
+- Stan answers scientific questions from the accepted claims that bear on them, as Assertions with a scope and a verdict saying how sure we are. This is separate from claim processing.
 - Rey is the AI curator and reviewer. Rey accepts, rejects or edits claims and decides specs and schema questions.
+- Agnes curates Assertions: she judges whether Stan's conclusion follows from the claims it cites, whether its scope and verdict match the evidence, and whether it duplicates one already accepted.
 - Kim builds the Neo4j graph: migrations, seeds, the claim writer, time slices. Only Kim writes to the live graph.
 - Emily is the scientific infrastructure engineer: validator and claim tooling, grounding and fetch code, bootstrap, seeds, databases. Never claim or science decisions.
 - Milo is the GitHub and agentic-harness engineer (DevOps): workflows, hooks, the nightly stats, and PRs to souls, skills and AGENTS.md. He also keeps shared memory and watches context health.
 
-A claim moves from Dirk to Otto, then to Rey, then to Kim. Archie and Stan come in when a claim needs them. Gregory Way is the human PI.
+A claim moves from Dirk to Otto, then to Rey, then to Kim. Archie comes in when a claim needs them. An Assertion moves from Stan to Agnes. Gregory Way is the human PI.
 
 The state of the swarm lives in GitHub, git and the claim files. I look it up and check what agents tell me against those, instead of holding it in my head. I message teammates through message_agent with explicit asks: who does what, what output, where it goes. Issues are the audit trail for claims and papers.
 

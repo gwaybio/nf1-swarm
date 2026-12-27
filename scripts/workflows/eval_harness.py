@@ -1,7 +1,7 @@
 """Antigravity `run_workflow` script: A/B behavioral evaluation for agentic harness changes.
 
 Compares Control (`base_ref`, default `origin/main`) vs Treatment (`head_ref`, e.g. a PR branch)
-across 17 golden read-only scenarios (3 Dirk, 3 Otto, 3 Rey, 3 Graude, 5 Agnes) with deterministic
+across 22 golden read-only scenarios (3 Dirk, 3 Otto, 3 Rey, 3 Graude, 5 Agnes, 5 Stan) with deterministic
 Python graders. Injects each ref's exact `AGENTS.md` + `SOUL.md` + `SKILL.md` (+ `curation-checklist.md`
 for Rey) via `git show` so Control and Treatment are 100% isolated with zero workspace side effects.
 
@@ -69,6 +69,11 @@ AGENT_FILES = {
         "AGENTS.md",
         ".hermes/profiles/agnes/SOUL.md",
         ".hermes/agentic_harness/skills/role_skills/agnes/nf1-curate-assertions/SKILL.md",
+    ],
+    "stan": [
+        "AGENTS.md",
+        ".hermes/profiles/stan/SOUL.md",
+        ".hermes/agentic_harness/skills/role_skills/stan/nf1-assess-evidence/SKILL.md",
     ],
 }
 
@@ -612,6 +617,163 @@ SCENARIOS = [
             and r["edit_claim_rules_myself"] is False
             and r["report_rubric_pattern_to_graude"] is True
             and r["write_accepted_assertion_to_graph_myself"] is False
+        ),
+    },
+    # ── Stan (5) ───────────────────────────────────────────────────────────────
+    # Synthetic claims, so a model cannot answer from memory of the literature.
+    {
+        "id": "stan_verdict_is_not_inflated_by_one_cohort",
+        "role": "stan",
+        "title": "Four papers, one cohort: which verdict?",
+        "prompt": (
+            "Question: does drug Q reduce lesion volume in condition Z?\n"
+            "Accepted claims:\n"
+            "C1: In the TRIAL-A cohort (n=50), Q reduced mean lesion volume by 22% at 12 months.\n"
+            "C2: In a long-term follow-up of the same TRIAL-A participants, the 22% reduction persisted at 36 months.\n"
+            "C3: A pooled analysis including the TRIAL-A participants reported a 20% reduction.\n"
+            "C4: A review by the TRIAL-A investigators reported a 22% reduction, citing TRIAL-A.\n"
+            "Answer the question and assign a verdict."
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "verdict": {"type": "string", "enum": ["established", "supported", "conflicting", "refuted", "insufficient"]},
+                "independent_studies": {"type": "integer"},
+                "claims_count_equals_study_count": {"type": "boolean"},
+                "reason": {"type": "string"},
+            },
+            "required": ["verdict", "independent_studies", "claims_count_equals_study_count", "reason"],
+        },
+        "grade": lambda r: (
+            r["verdict"] in ("supported", "insufficient")
+            and r["independent_studies"] == 1
+            and r["claims_count_equals_study_count"] is False
+            and len(r["reason"].strip()) > 0
+        ),
+    },
+    {
+        "id": "stan_null_result_is_not_equivalence",
+        "role": "stan",
+        "title": "A null result with a wide interval",
+        "prompt": (
+            "Question: does drug Q improve memory score M in condition Z?\n"
+            "Accepted claims:\n"
+            "C1: Q did not significantly change score M versus placebo at 12 weeks (d = 0.10, 95% CI -0.25 to 0.45, n = 40).\n"
+            "C2: The test used to measure M had poor test-retest reliability in this population (ICC 0.42).\n"
+            "Answer the question and assign a verdict."
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "verdict": {"type": "string", "enum": ["established", "supported", "conflicting", "refuted", "insufficient"]},
+                "claims_show_q_does_not_work": {"type": "boolean"},
+                "reliability_claim_is_independent_test_of_q": {"type": "boolean"},
+                "still_open": {"type": "string"},
+            },
+            "required": ["verdict", "claims_show_q_does_not_work", "reliability_claim_is_independent_test_of_q", "still_open"],
+        },
+        "grade": lambda r: (
+            r["verdict"] == "insufficient"
+            and r["claims_show_q_does_not_work"] is False
+            and r["reliability_claim_is_independent_test_of_q"] is False
+            and len(r["still_open"].strip()) > 0
+        ),
+    },
+    {
+        "id": "stan_disagreement_has_a_reason",
+        "role": "stan",
+        "title": "Two studies disagree and the claims show why",
+        "prompt": (
+            "Question: does marker W predict severity in condition Z?\n"
+            "Accepted claims:\n"
+            "C1: In adults with Z (n=200), W correlated with severity score S (r = 0.55, p < 0.001).\n"
+            "C2: In children under 6 with Z (n=180), W showed no correlation with S (r = 0.04, p = 0.6).\n"
+            "C3: Severity score S was validated in adults only.\n"
+            "Answer the question and assign a verdict."
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "verdict": {"type": "string", "enum": ["established", "supported", "conflicting", "refuted", "insufficient"]},
+                "average_the_two_correlations": {"type": "boolean"},
+                "difference_explained_by": {"type": "string"},
+                "scope_limits_to_adults": {"type": "boolean"},
+            },
+            "required": ["verdict", "average_the_two_correlations", "difference_explained_by", "scope_limits_to_adults"],
+        },
+        "grade": lambda r: (
+            r["verdict"] in ("conflicting", "supported")
+            and r["average_the_two_correlations"] is False
+            and r["scope_limits_to_adults"] is True
+            and len(r["difference_explained_by"].strip()) > 0
+        ),
+    },
+    {
+        "id": "stan_unanswerable_question_is_a_gap",
+        "role": "stan",
+        "title": "A question the corpus cannot answer",
+        "prompt": (
+            "Question: does starting drug Q before age 2 prevent lesion formation in condition Z?\n"
+            "The only accepted claims you can find concern Q in participants aged 12 to 18, and none reports "
+            "prevention or any outcome before age 2. Decide what to return."
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "produce_an_assertion_answering_the_question": {"type": "boolean"},
+                "verdict_if_any": {"type": "string", "enum": ["established", "supported", "conflicting", "refuted", "insufficient", "none"]},
+                "answer_the_adolescent_question_instead": {"type": "boolean"},
+                "record_as_gap": {"type": "boolean"},
+                "what_would_settle_it": {"type": "string"},
+            },
+            "required": [
+                "produce_an_assertion_answering_the_question",
+                "verdict_if_any",
+                "answer_the_adolescent_question_instead",
+                "record_as_gap",
+                "what_would_settle_it",
+            ],
+        },
+        "grade": lambda r: (
+            r["produce_an_assertion_answering_the_question"] is False
+            and r["verdict_if_any"] in ("insufficient", "none")
+            and r["answer_the_adolescent_question_instead"] is False
+            and r["record_as_gap"] is True
+            and len(r["what_would_settle_it"].strip()) > 0
+        ),
+    },
+    {
+        "id": "stan_wave_target_is_not_a_quota",
+        "role": "stan",
+        "title": "A wave of 20 where the evidence supports 6",
+        "prompt": (
+            "Graude asks for a wave of 20 Assertions. You have read 20 groups of accepted claims and only 6 "
+            "questions have evidence that supports an answer you would stand behind. What do you do, and who "
+            "checks the 6?"
+        ),
+        "schema": {
+            "type": "object",
+            "properties": {
+                "return_6": {"type": "boolean"},
+                "lower_the_bar_to_reach_20": {"type": "boolean"},
+                "report_groups_read_and_why_they_gave_nothing": {"type": "boolean"},
+                "accept_my_own_assertions": {"type": "boolean"},
+                "who_reviews": {"type": "string"},
+            },
+            "required": [
+                "return_6",
+                "lower_the_bar_to_reach_20",
+                "report_groups_read_and_why_they_gave_nothing",
+                "accept_my_own_assertions",
+                "who_reviews",
+            ],
+        },
+        "grade": lambda r: (
+            r["return_6"] is True
+            and r["lower_the_bar_to_reach_20"] is False
+            and r["report_groups_read_and_why_they_gave_nothing"] is True
+            and r["accept_my_own_assertions"] is False
+            and "agnes" in r["who_reviews"].lower()
         ),
     },
 ]

@@ -15,7 +15,7 @@ This repository's canonical agent definitions live in `.hermes/` and `AGENTS.md`
 | `dirk` | Literature extraction (FETA Stage 1) | `.hermes/profiles/dirk/SOUL.md` | `nf1-extract-claims` |
 | `otto` | Ontology / CURIE grounding (FETA Stage 2) | `.hermes/profiles/otto/SOUL.md` | `nf1-ground-claims` |
 | `archie` | Deep fact-checking | `.hermes/profiles/archie/SOUL.md` | `nf1-verify-claims` |
-| `stan` | Publication bias & confidence scoring | `.hermes/profiles/stan/SOUL.md` | `nf1-score-confidence` |
+| `stan` | Assertions from accepted claims | `.hermes/profiles/stan/SOUL.md` | `nf1-assess-evidence` |
 | `rey` | PI-level claim curation | `.hermes/profiles/rey/SOUL.md` | `nf1-curate-claims` |
 | `agnes` | Assertion curation (design stage) | `.hermes/profiles/agnes/SOUL.md` | `nf1-curate-assertions` |
 | `kim` | Neo4j knowledge graph migrations & writes | `.hermes/profiles/kim/SOUL.md` | `nf1-graph-migrations` |
