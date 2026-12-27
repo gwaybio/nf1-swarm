@@ -3843,3 +3843,4 @@
 | Chen B, Xu M, Song H et al. (2017) — Int Wound J | 27072853 | 5 | 2026-12-27 | d94573cd, 910b610b, 6ddcb898, 3382b094, c11439b7 |
 | Millichap 2015 (Pediatr Neurol Briefs — commentary on MRI screening for OPG in NF1) | 26933608 | 6 | 2026-12-27 | pending_85ccef9b, pending_1be5b5c2, pending_f5ab3c32, pending_e26db2b0, pending_e9714718, pending_ac8b926a |
 | Mavani et al. (2014) Clin Kidney J | 25852916 | 3 | 2026-12-27 | pending_0a345ff4, pending_98d0921e, pending_b5b8133e |
+| Fernandes et al. (2014) Case Rep Oncol Med | 25580325 | 2 | 2026-12-27 | 4033b63f, 97ae1d99 |
