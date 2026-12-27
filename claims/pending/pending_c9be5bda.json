@@ -10,12 +10,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000544",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "c9be5bda",
@@ -25,8 +46,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "mucosal tissue",
+  "tissue_id": "UBERON:0000344",
   "assay": "whole-exome sequencing",
+  "assay_id": "OBI:0002118",
   "source_quote": "NF1 was found mutated in seven patient samples; six of these patient samples (32% of all samples) also had a co-occurring KIT mutation.",
-  "notes": "Cohort size N=19 mucosal melanoma patients (5 anorectal, 5 nasopharyngeal, 9 vulvovaginal; Results, 'Mucosal melanoma patient information': 'we performed WES on 19 patients with paired tumor and normal samples'). Variants called via IMPACT WES pipeline keeping 'only nonsynonymous somatic variants that are predicted to be deleterious by SIFT 10 and PolyPhen2 11 or were present in the COSMIC database 12' (Methods, 'Whole-exome sequencing pipeline and bioinformatics analysis'). Table 1 (per-patient mutations) is an image-only table in PMC5470740 and was not text-extractable."
+  "notes": "Cohort size N=19 mucosal melanoma patients (5 anorectal, 5 nasopharyngeal, 9 vulvovaginal; Results, 'Mucosal melanoma patient information': 'we performed WES on 19 patients with paired tumor and normal samples'). Variants called via IMPACT WES pipeline keeping 'only nonsynonymous somatic variants that are predicted to be deleterious by SIFT 10 and PolyPhen2 11 or were present in the COSMIC database 12' (Methods, 'Whole-exome sequencing pipeline and bioinformatics analysis'). Table 1 (per-patient mutations) is an image-only table in PMC5470740 and was not text-extractable. [Otto 2026-12-27] Grounded via SRI Name Resolver / Node Normalizer (NCBIGene:4763 NF1, NCBIGene:3815 KIT, MONDO:0000544 mucosal melanoma), EBI OLS4 (UBERON:0000344 mucosa, OBI:0002118 exome sequencing assay), and NCBITaxon:9606 (human); ECO:0000180 verified via identifier_lookups.py. Left semantic_triple: null (claim-only, DESIGN.md A7) because this is a descriptive two-gene somatic co-mutation prevalence observation (NF1 + KIT in mucosal melanoma) with no single Biolink predicate. RTX-KG2 edge check (2026-12-27): 0 edges returned for NCBIGene:4763|MONDO:0000544 and NCBIGene:3815|MONDO:0000544."
 }

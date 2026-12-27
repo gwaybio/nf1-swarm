@@ -10,12 +10,48 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3815",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000544",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005012",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "2c789833",
@@ -25,8 +61,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "nasopharynx",
+  "tissue_id": "UBERON:0001728",
   "assay": "whole-exome sequencing",
+  "assay_id": "OBI:0002118",
   "source_quote": "We also noted that a large percentage (80%) of the nasopharyngeal group was pan negative, meaning they lacked the common driver mutation classifications of BRAF, NRAS, NF1, or KIT. The frequency of the pan-negative genotype in nasopharyngeal melanomas was also higher than that seen in our cutaneous melanoma database (19%) (Fig. 2).",
-  "notes": "Subgroup size n=5 nasopharyngeal mucosal melanoma patients (4/5 = 80% pan-negative) vs n=135 sun-exposed cutaneous melanoma patients (Results, 'Mucosal melanoma patient information': 'five patients each with anorectal and nasopharyngeal melanoma and nine patients with vulvovaginal melanomas'; Results, 'Mutated genes enriched in mucosal melanomas': 'common mutations of BRAF (V600), NRAS (G12, G13, Q61), NF1, and KIT mutations'). No p-value is reported in text for the pan-negative comparison."
+  "notes": "Subgroup size n=5 nasopharyngeal mucosal melanoma patients (4/5 = 80% pan-negative) vs n=135 sun-exposed cutaneous melanoma patients (Results, 'Mucosal melanoma patient information': 'five patients each with anorectal and nasopharyngeal melanoma and nine patients with vulvovaginal melanomas'; Results, 'Mutated genes enriched in mucosal melanomas': 'common mutations of BRAF (V600), NRAS (G12, G13, Q61), NF1, and KIT mutations'). No p-value is reported in text for the pan-negative comparison. [Otto 2026-12-27] Grounded via SRI Name Resolver / Node Normalizer (NCBIGene:673 BRAF, NCBIGene:4893 NRAS, NCBIGene:4763 NF1, NCBIGene:3815 KIT, MONDO:0000544 mucosal melanoma, MONDO:0005012 cutaneous melanoma), EBI OLS4 (UBERON:0001728 nasopharynx, OBI:0002118 exome sequencing assay), and NCBITaxon:9606 (human); ECO:0000180 verified via identifier_lookups.py. Nasopharyngeal mucosal melanoma has no specific MONDO term (only UMLS:C5555105), so grounded as MONDO:0000544 with tissue_id UBERON:0001728. Left semantic_triple: null (claim-only, DESIGN.md A7) because this is a comparative multi-gene pan-negative driver mutation frequency observation across two melanoma types with no single Biolink predicate. RTX-KG2 edge check (2026-12-27): 0 edges returned for NCBIGene:4763|MONDO:0000544, NCBIGene:3815|MONDO:0000544, NCBIGene:4763|MONDO:0005012, and NCBIGene:3815|MONDO:0005012."
 }
