@@ -3356,3 +3356,4 @@
 | Barber PV (1976) | 824634 | 1 | 2026-12-26 | 07dcfe6d |
 | Shimizu Y, Tsuchiya S, Watanabe S et al. (1994) | 8061396 | 2 | 2026-12-26 | 78c9f7c7, 35cb0ae2 |
 | Liao J, He Y, Zhang C et al. (2026) Proc Natl Acad Sci U S A — Nf2 (Merlin / neurofibromin 2) conditional knockout in chondrocytes and beta-arrestin2-biased PTH1R signaling in bone mass and skeletal integrity (PMC13273255 full text read; no ErratumIn; zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, tables, or references; out of scope, 0 NF1 claims) | 42268882 | 0 | 2026-12-27 | 0 claims |
+| Abreu et al. (2026) Cureus | 42890971 | 3 | 2026-12-27 | pending_d491096a, pending_4e76c8b0, pending_995d7609 |
