@@ -3996,3 +3996,4 @@
 | Narayana Kurup JK, Shah HH (2020) — J Orthop | 33029048 | 4 | 2026-12-27 | c071d7da, a0b44ce9, ac15fca0, 4354ed19 |
 | Hanna JA et al. (2020) — Ochsner J | 32612482 | 4 | 2026-12-27 | 00befd0c, a6e84545, e9b0228e, ba908eb8 |
 | Jeong et al. (2020) Chonnam Med J | 32509566 | 2 | 2026-12-27 | 27d8855c, de5e2b31 |
+| Martin et al. (2020) Diagnostics (Basel) | 32825782 | 6 | 2026-12-27 | b36319f5, 1cf45ae9, 646cbd31, 4b3c076b, b0d9b533, 8649d472 |
