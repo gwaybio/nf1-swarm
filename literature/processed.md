@@ -3640,3 +3640,4 @@
 | Sun GJ, Zhou Y, Ito S et al. (2015) — Nat Neurosci | 26523645 | 8 | 2026-12-27 | 2fac1fb7, c0af1711, 602d73c3, fe51c33b, 7846282a, 91673976, 2cdc2531, b4a640f1 |
 | Souza Mario Bueno L, Rosset C, Aguiar E et al. (2015) Int J Endocrinol | 26161090 | 6 | 2026-12-27 | 67b508da, 1f897dbc, 0d990688, 97831370, b293c821, 22175c9a |
 | El Moussaoui & Ismaili (2014) Pan Afr Med J | 25419318 | 3 | 2026-12-27 | e9d15fac, 9b0bba3c, a2e7fdc3 |
+| Conzo et al. (2014) World J Surg Oncol | 24708790 | 1 | 2026-12-27 | pending_c104d5ee |
