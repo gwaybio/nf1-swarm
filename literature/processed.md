@@ -4015,3 +4015,4 @@
 | Friedrich & Hagel (2019) | 30984511 | 4 | 2026-12-27 | 34d6401b, c35070ac, 0b6c9267, 42ad6cc2 |
 | Rojas M, Mubarik A, Henderson EA et al. (2019) Respir Med Case Rep | 30997327 | 3 | 2026-12-27 | pending_415fb9fc, pending_279cb798, pending_4627f7be |
 | Nakayama et al. (2019) | 30719296 | 3 | 2026-12-27 | bc6b8d78, 4ad03aac, 1425a2e1 |
+| Boulier K, Erwin DJ, Nagamani S et al. (2019) | 30656042 | 2 | 2026-12-27 | pending_d5134b10, pending_a27898f4 |
