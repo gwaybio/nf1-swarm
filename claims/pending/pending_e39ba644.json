@@ -8,11 +8,39 @@
   "source_date": "2023-02-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28445",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0009993",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:12578",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "vincristine",
+    "subject_id": "CHEBI:28445",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "embryonal rhabdomyosarcoma",
+    "object_id": "MONDO:0009993",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +48,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "e39ba644",
@@ -30,8 +63,10 @@
   "knowledge_level": "observation",
   "source_quote": "Dose-response studies determined that IC50 values for P7KP cells and P7NI cells were both in the midnanomolar range, including an average of 82.6 nM for KRIMS cells (KRIMS-3: 100.5 nM and KRIMS-4: 71.2 nM) and 58.9 nM for NIMS cells (NIMS-1: 81.6 nM and NIMS-2: 42.9 nM) (Figure 2D\u2013G).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "NIMS-1",
   "genotype": "Pax7CreER/+; Nf1fl/fl; Ink4a/Arffl/fl",
   "assay": "resazurin viability assay",
-  "notes": "Methods 2.3 & 2.5: NIMS-1 derived from an untreated female P7NI primary ERMS tumor (Figure 3A); 8 x 10^3 cells/well in 96-well plate treated with vincristine for 24 h and assayed by resazurin; 3-4 independent experiments (Figure 2C-G caption)."
+  "assay_id": "OBI:0003583",
+  "notes": "Methods 2.3 & 2.5: NIMS-1 derived from an untreated female P7NI primary ERMS tumor (Figure 3A); 8 x 10^3 cells/well in 96-well plate treated with vincristine for 24 h and assayed by resazurin; 3-4 independent experiments (Figure 2C-G caption). Grounded 2026-12-27 via SRI Name Resolver/Node Normalizer and EBI OLS4 (CHEBI:28445 vincristine, MONDO:0009993 embryonal rhabdomyosarcoma, NCBIGene:18015 Nf1, NCBIGene:12578 Cdkn2a, NCBITaxon:10090, OBI:0003583; NIMS-1 absent from Cellosaurus and composite genotype_id left null). RTX-KG2 check (2026-12-27): 0 edges for CHEBI:28445|MONDO:0009993 and CHEBI:28445|MONDO:0005212."
 }
