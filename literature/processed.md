@@ -3353,3 +3353,4 @@
 | Oikonomou A, Mikroulis D, Mintzopoulou P et al. (2013) | 23533906 | 3 | 2026-12-26 | pending_2a26a231, pending_c49246c8, pending_21664ea3 |
 | Hsu A, Han S (2015) Clin Case Rep | 26734134 | 3 | 2026-12-26 | pending_b15e0b57, pending_693c21d1, pending_c47cea8a |
 | Gupta KB, Kumar V, Tandon S et al. (2009) — Lung India | 20531996 | 1 | 2026-12-26 | pending_8ce126dc |
+| Barber PV (1976) | 824634 | 1 | 2026-12-26 | 07dcfe6d |
