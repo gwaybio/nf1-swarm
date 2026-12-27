@@ -3580,3 +3580,4 @@
 | He S, Zimmerman MW, Layden HM et al. (2021) Oncogene | 34331013 | 16 | 2026-12-27 | 4c771f13, 3ec4776a, 8f3872b6, bb0a4aee, 8496b48f, eb80533d, 72461fe9, 3df0990d, 5bec2c6c, 12424b1c, fd19bb5e, a98a3797, 965e9ef8, 820bd921, 401b8f16, 1906ea24 |
 | Ramirez et al. (2021) Neurol Genet | 33884301 | 4 | 2026-12-27 | pending_765f3d7f, pending_a7eee0f5, pending_f42b851d, pending_a6da07b6 |
 | Bai Z, Qu Y, Shi L et al. (2021) Cell Death Dis | 34344877 | 9 | 2026-12-27 | 49c3dfcb, 0fb6a328, 5a63e443, b8abb915, 652ff350, 32045946, 89941796, 42e4a424, bd354f00 |
+| Laurent et al. (2021) Neurooncol Adv | 34131650 | 8 | 2026-12-27 | 3ea663e4, 939f815f, 473aafa5, dead94da, 798f129e, 5e422b1c, 8fc621b4, 61f29fe1 |
