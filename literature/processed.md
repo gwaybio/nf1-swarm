@@ -3308,3 +3308,4 @@
 | Kotecha et al. (2008) | 18835035 | 10 | 2026-12-26 | pending_09987fc3, pending_8d706a8a, pending_6b2dd47f, pending_cdcc7f97, pending_645857df, pending_27169373, pending_e0996f7f, pending_8e619dbf, pending_1137a982, pending_9f03896d |
 | Kudur MH, Hulmani M (2013) — Indian J Dermatol | 23723515 | 1 | 2026-12-26 | 372eac65 |
 | Hari Kumar et al. (2011) Indian J Endocrinol Metab | 22145148 | 2 | 2026-12-26 | pending_1d2f45fd, pending_7ee82d78 |
+| Miettinen et al. (2015) Am J Surg Pathol | 25724000 | 6 | 2026-12-26 | b19306db, ec5e6633, 7713093d, d24fbdbe, 9c8ab118, 929d5244 |
