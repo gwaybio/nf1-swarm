@@ -3762,3 +3762,4 @@
 | Kotch et al. (2023) Cancers (Basel) | 37174087 | 7 | 2026-12-27 | pending_160528be, pending_cdbb9eac, pending_66172418, pending_c81d0119, pending_74b9e064, pending_112c076a, pending_b4d40c4d |
 | Tan Y et al. (2023) Front Pharmacol | 36755948 | 5 | 2026-12-27 | f0500705, 9d7fa1c1, e860aa6e, aa92f118, 3ef014c8 |
 | Kaur et al. (2023) | 37063611 | 3 | 2026-12-27 | b729cb10, 5156a99f, 8c608325 |
+| Wiener et al. (2023) Children (Basel) | 36980006 | 8 | 2026-12-27 | 150e1e38, 0f65f2a2, b3300838, e7cf478c, 5649bc5c, 7be7fa28, 3c8167dd, 9f82a861 |
