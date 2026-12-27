@@ -3658,3 +3658,4 @@
 | Mulholland et al. (2011) | 22140640 | 4 | 2026-12-27 | 05d6f2be, 7d43dedc, 58b13ca3, 2f07f579 |
 | Carbe & Zhang (2011) Hum Mol Genet | 21233129 | 5 | 2026-12-27 | feda76bf, 4a04225a, 7cbe85d2, c0a9b7e6, c26c5acd |
 | Wiesner et al. (2011) Am J Hematol | 21681782 | 6 | 2026-12-27 | 83f11966, b4c85d5b, eff9d319, 1c707917, e6b32fb6, 02177697 |
+| Baek ST, Tallquist MD (2012) — Development | 22535408 | 11 | 2026-12-27 | 88879d74, 39f5cdbf, 6ad85ebf, 1141bb53, b2ffa358, 21aa85eb, 29e74dcb, 70842045, c6d390ce, 2655ac15, f2e6df3c |
