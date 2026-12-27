@@ -13,7 +13,28 @@
   "source_tier": "primary",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P08207",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -24,10 +45,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,12 +62,12 @@
   "genotype": "Nf1flox/mut;GFAP-Cre (OPG) vs Nf1flox/flox (WT) on C57BL/6 background",
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "8d278769",
   "claim_text": "In independently generated 3-month-old Nf1flox/mut;GFAP-Cre optic pathway glioma mice, S100-A10 protein expression is increased within the optic nerve and chiasm relative to wild-type Nf1flox/flox mice as demonstrated by immunohistochemistry.",
   "source_quote": "Immunohistochemical staining of representative sections from independently-generated samples demonstrated increased S100-A10 protein expression within the optic nerve and chiasm of optic glioma-bearing (a) relative to WT mice (b).",
   "tissue": "optic nerve and chiasm",
   "assay": "immunohistochemistry (polyclonal anti-S100A10 antibody, 1:1000)",
-  "notes": "Immunohistochemistry performed on optic nerve and chiasm sections from representative 3-month-old Nf1flox/mut;GFAP-Cre (OPG) and Nf1flox/flox (WT) C57BL/6 mice (Materials and Methods, 'Mice' and 'Immunohistochemistry'; Figure 5a-b). Exact biological replicate count and quantitative scoring not reported."
+  "notes": "Immunohistochemistry performed on optic nerve and chiasm sections from representative 3-month-old Nf1flox/mut;GFAP-Cre (OPG) and Nf1flox/flox (WT) C57BL/6 mice (Materials and Methods, 'Mice' and 'Immunohistochemistry'; Figure 5a-b). Exact biological replicate count and quantitative scoring not reported. | Grounded by Otto (2026-12-27, claim-only: semantic_triple=null — tumor-tissue immunohistochemistry observation comparing S100a10 expression in OPG vs WT mouse optic nerve and chiasm; no predicate in edge_constraints.yaml v2.2 encodes differential protein expression in tumor tissue). Entities: UniProtKB:P08207 (mouse S100a10; normalizes to NCBIGene:20194), MONDO:0016167 (optic pathway glioma), MONDO:0018975 (neurofibromatosis type 1), NCBIGene:18015 (mouse Nf1). Context: NCBITaxon:10090 (Mus musculus), OBI:0001986 (immunohistochemistry), ECO:0000179 (animal model system study evidence); tissue_id left null (multi-structure: optic nerve UBERON:0000941 + optic chiasma UBERON:0000959); genotype_id left null (compound heterozygote Nf1flox/mut;GFAP-Cre). RTX-KG2c check (2026-12-27): 0 matches for NCBIGene:20194|MONDO:0016167, NCBIGene:6281|MONDO:0016167, and NCBIGene:18015|MONDO:0016167. Sources: SRI Name Resolver & Node Normalizer via scripts/batch_ground_lookup.py, EBI OLS4 & NCBI Taxonomy via scripts/identifier_lookups.py, edge_constraints.yaml v2.2 (checked 2026-12-27)."
 }
