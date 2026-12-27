@@ -3936,3 +3936,4 @@
 | Brentlinger et al. (2022) — Cureus | 36654587 | 5 | 2026-12-27 | pending_a80c0535, pending_944791f5, pending_8ac290be, pending_b0a805de, pending_2211aa53 |
 | Yoshida et al. (2022) | 36425254 | 4 | 2026-12-27 | pending_31c87ee0, pending_d3efb9e9, pending_55e09c8c, pending_b67fb570 |
 | Wei CJ, Peng LL, Chuang MH et al. (2022) — Front Oncol | 36505768 | 3 | 2026-12-27 | 39b677fe, ae4861b1, 05cb3687 |
+| Almousa M, Albeiruti A, Aljomaa M et al. (2022) — SAGE Open Med Case Rep | 36507059 | 2 | 2026-12-27 | pending_d3ba4266, pending_c117196b |
