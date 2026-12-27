@@ -3813,3 +3813,4 @@
 | Wu HE, Li TN, Jin CL et al. (2020) — Indian J Dermatol | 32029954 | 2 | 2026-12-27 | pending_a327dfd4, pending_aec21c91 |
 | Li S et al. (2020) Am J Transl Res | 32913547 | 12 | 2026-12-27 | 5d61ba08, d2626c63, 52ffac3f, cf135489, 369da234, 759dd55b, b5cd8b4e, f26668fc, 002f4f70, 4418e599, cf88d580, 85c2bcc4 |
 | Meydan et al. (2019) | 32008535 | 7 | 2026-12-27 | cf9485cf, 4a704d65, 9e92ca3f, 4e16d242, f9e7fc0b, cae4ac49, 186a19fd |
+| Kunc et al. (2019) Indian J Plast Surg | 31602150 | 3 | 2026-12-27 | 1f09778e, 107c627c, a95fa3eb |
