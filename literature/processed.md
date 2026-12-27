@@ -3932,3 +3932,4 @@
 | Hakobyan N et al. (2023) — Cureus | 36843810 | 2 | 2026-12-27 | b196dccd, 71332b38 |
 | Sandrasecra et al. (2023) Oman Med J | 36825248 | 2 | 2026-12-27 | fbb7648a, 5a24f860 |
 | Gkikas et al. (2023) Cureus | 37095824 | 2 | 2026-12-27 | pending_98df6731, pending_9f51b963 |
+| Liu et al. (2023) Transl Cancer Res | 37033353 | 4 | 2026-12-27 | 0318ee1e, 83d8b17b, 34b99865, da67b42a |
