@@ -8,7 +8,28 @@
   "source_date": "2023-03-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5781",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016733",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -21,17 +42,22 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -45,5 +71,5 @@
   "knowledge_level": "observation",
   "assay": "histopathology and immunohistochemistry",
   "source_quote": "Tumor growth was mostly diffuse into the grey and white matter (Fig. 4b), but partially also nodular. Interestingly, seven tumors with PTPN11/KRAS/NF1 alterations (Table 1) revealed growth into the subarachnoidal space (supplemental Fig. 1, online resource).",
-  "notes": "Results (Histopathology, Fig. 4): Assessed in the 8 PTPN11/KRAS/NF1-altered GG cases from Table 1; tumors also showed glio-neuronal histology with GFAP+ astroglia, MAP2+/synaptophysin+ dysplastic multinucleated neurons, and consistent CD34 and p16 immunoreactivity (IDH1 R132H and H3K27M negative, Ki67 <= 5%)."
+  "notes": "Results (Histopathology, Fig. 4): Assessed in the 8 PTPN11/KRAS/NF1-altered GG cases from Table 1; tumors also showed glio-neuronal histology with GFAP+ astroglia, MAP2+/synaptophysin+ dysplastic multinucleated neurons, and consistent CD34 and p16 immunoreactivity (IDH1 R132H and H3K27M negative, Ki67 <= 5%). [Otto grounding 2026-12-27: SRI Name Resolver & Node Normalizer + nf1_core_cache (NCBIGene:4763 NF1, NCBIGene:5781 PTPN11, NCBIGene:3845 KRAS, MONDO:0016733 ganglioglioma, NCBITaxon:9606 Homo sapiens, UBERON:0000955 brain; composite histopathology/IHC assay_id left null); RTX-KG2 edge check returned 0 matches for NF1/PTPN11/KRAS -> MONDO:0016733; left semantic_triple null (claim-only per DESIGN.md A7) because descriptive histopathological growth into subarachnoidal space and grey/white matter has no Biolink predicate or HPO CURIE.]"
 }
