@@ -8,7 +8,23 @@
   "source_date": "2016-07-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1312",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100543",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +64,5 @@
   "knowledge_level": "statistical_association",
   "assay": "Brazilian Wechsler Intelligence Scales (WAIS-III/WISC-III); TaqMan real-time PCR allelic discrimination",
   "source_quote": "Non-parametric univariate comparisons performed by the Kruskal–Wallis tests did not show differences between age (χ2 = 3.21, p = 0.201), years of formal education (χ2 = 0.65, p = 0.721), SES (χ2 = 1.03, p = 0.596), or intelligence (χ2 = 1.83, p = 0.400) between the genotype groups.",
-  "notes": "Cross-sectional Brazilian NF1 cohort (N = 50; Methods: Statistical Procedures). Table 1 reports Full-Scale IQ medians (IQR): Val/Val 95 (89-103), Val/Met 94 (77-106), Met/Met 98 (89-106), with a minor discrepancy in the reported Kruskal-Wallis statistic (Table 1 lists chi2 = 1.73, p = 0.400 vs chi2 = 1.83, p = 0.400 in text). Non-significance does not establish equivalence."
+  "notes": "Cross-sectional Brazilian NF1 cohort (N = 50; Methods: Statistical Procedures). Table 1 reports Full-Scale IQ medians (IQR): Val/Val 95 (89-103), Val/Met 94 (77-106), Met/Met 98 (89-106), with a minor discrepancy in the reported Kruskal-Wallis statistic (Table 1 lists chi2 = 1.73, p = 0.400 vs chi2 = 1.83, p = 0.400 in text). Non-significance does not establish equivalence. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical comparison of Full-Scale IQ across COMT Val158Met [rs4680] genotype groups within NF1). Entities (HAS_OBJECT): Gene NCBIGene:1312 (COMT, NCBITaxon:9606), Disease MONDO:0018975 (neurofibromatosis type 1), Phenotype HP:0100543 (Cognitive impairment; nearest HPO term for general intellectual functioning). Context: organism_id=NCBITaxon:9606, assay_id left null (composite WAIS-III/WISC-III + TaqMan PCR), ECO:0000180 verified. RTX-KG2c check: 0 direct edges for NCBIGene:1312->MONDO:0018975 and NCBIGene:1312->HP:0100543. Sources (accessed 2026-12-27): batch_ground_lookup.py (SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1."
 }

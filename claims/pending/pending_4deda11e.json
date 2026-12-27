@@ -8,22 +8,44 @@
   "source_date": "2016-07-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002442",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Dyscalculia",
+    "object_id": "HP:0002442"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +65,5 @@
   "knowledge_level": "observation",
   "assay": "arithmetic subtest of the Brazilian School Achievement Test (Stein, 1994)",
   "source_quote": "The school performance analysis showed that 40% of our sample had difficulties in basic arithmetic skills according to the cut-offs of the School Achievement Test (i.e., performance below the 25 percentile).",
-  "notes": "Single-center Brazilian NF1 cohort (N = 50: 19 aged 6-18 years, 31 aged 19-50 years; Methods: School Performance Assessment). Scores categorized as low-achievement vs normal-high-achievement using Oliveira-Ferreira et al. (2012) guidelines and years of formal education."
+  "notes": "Single-center Brazilian NF1 cohort (N = 50: 19 aged 6-18 years, 31 aged 19-50 years; Methods: School Performance Assessment). Scores categorized as low-achievement vs normal-high-achievement using Oliveira-Ferreira et al. (2012) guidelines and years of formal education. | Grounded by Otto (2026-12-27): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE [biolink:has_phenotype] HP:0002442 (Dyscalculia; HPO synonym 'Difficulty making arithmetical calculations'; SRI Node Normalizer maps HP:0002442 to Disease MONDO:0001552, retained as Phenotype HP:0002442 for HAS_PHENOTYPE range). Context: organism_id=NCBITaxon:9606, assay_id left null (no OBI term for Brazilian School Achievement Test arithmetic subtest), ECO:0000180 verified. RTX-KG2c check: 0 direct edges for MONDO:0018975->HP:0002442. Sources (accessed 2026-12-27): batch_ground_lookup.py (SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB), edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1."
 }
