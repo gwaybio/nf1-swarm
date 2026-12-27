@@ -3812,3 +3812,4 @@
 | La Rosa S, Browder V, Bakker AC et al. (2020) EMBO Mol Med — retrospective funding portfolio analysis of 98 NF1-MEK research grants (02.33M, 2006-2017) across NIH, CDMRP, CTF, NTAP, and other funders plus ClinicalTrials.gov listing of 23 MEK inhibitor trials (PMC6949486 full text read; no ErratumIn; science policy/funding commentary with no primary NF1 biological or clinical outcome findings; out of scope, 0 NF1 claims) | 31793149 | 0 | 2026-12-27 | 0 claims |
 | Wu HE, Li TN, Jin CL et al. (2020) — Indian J Dermatol | 32029954 | 2 | 2026-12-27 | pending_a327dfd4, pending_aec21c91 |
 | Li S et al. (2020) Am J Transl Res | 32913547 | 12 | 2026-12-27 | 5d61ba08, d2626c63, 52ffac3f, cf135489, 369da234, 759dd55b, b5cd8b4e, f26668fc, 002f4f70, 4418e599, cf88d580, 85c2bcc4 |
+| Meydan et al. (2019) | 32008535 | 7 | 2026-12-27 | cf9485cf, 4a704d65, 9e92ca3f, 4e16d242, f9e7fc0b, cae4ac49, 186a19fd |
