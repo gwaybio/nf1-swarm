@@ -10,7 +10,28 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005140",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_IU14",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +41,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "ID8",
+  "cell_line_id": "CVCL_IU14",
   "genotype": "Trp53-/-;Nf1-/-",
   "pending_id": "339b1879",
   "source_quote": "Results here showed that there was no difference in survival for mice bearing Trp53 −/−;Brca1 −/− tumours compared to Trp53 −/− (median time to reach humane endpoint 46 and 47 days respectively, p = NS), but deletion of either Pten or Nf1 expression significantly accelerated growth compared to p53 loss alone (Trp53 −/−;Pten −/− 34 days, p < 0.0001; Trp53 −/−;Nf1 −/− 36.5 days, p < 0.0001).",
@@ -34,5 +62,5 @@
   "knowledge_level": "statistical_association",
   "construct": "CRISPR/Cas9 gRNA targeting Nf1 exon 2 in PX330",
   "assay": "syngeneic intraperitoneal tumourigenesis survival assay (log-rank test)",
-  "notes": "5 x 10^6 cells injected intraperitoneally into 6-8 week old female C57Bl/6 mice in groups of 6; two independent clones used for Trp53-/-;Nf1-/- and single clone F3 for Trp53-/-; humane endpoints assessed independently of main study investigators (Fig. 4A; Materials and Methods, 'In vivo experiments and immunohistochemistry')."
+  "notes": "5 x 10^6 cells injected intraperitoneally into 6-8 week old female C57Bl/6 mice in groups of 6; two independent clones used for Trp53-/-;Nf1-/- and single clone F3 for Trp53-/-; humane endpoints assessed independently of main study investigators (Fig. 4A; Materials and Methods, 'In vivo experiments and immunohistochemistry'). | Grounded by Otto on 2026-12-27: claim-only (semantic_triple=null; quantitative syngeneic mouse survival / tumour growth kinetics comparison between Trp53-/-;Nf1-/- and Trp53-/- ID8 cells, no fitting Biolink predicate, DESIGN.md A7). Entities: NCBIGene:4763 (NF1), NCBIGene:7157 (TP53), MONDO:0005140 (ovarian carcinoma), CVCL_IU14 (ID8). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_IU14 (ID8); genotype_id left null (CRISPR/Cas9 cell-line knockout, no MGI allele). RTX-KG2c check (2026-12-27): 0 direct matches for NCBIGene:4763|MONDO:0005140. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-27), Cellosaurus API (CVCL_IU14, 2026-12-27), ECO via identifier_lookups.py (2026-12-27), RTX-KG2c PloverDB (2026-12-27)."
 }
