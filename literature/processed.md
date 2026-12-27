@@ -3436,3 +3436,4 @@
 | Seki et al. (2025) | 41001300 | 5 | 2026-12-27 | ccc33d89, 3b2463f4, f9584493, 87ef1cfc, 639c470e |
 | Samuels et al. (1999) Thorax | 10456977 | 1 | 2026-12-27 | pending_af82ba44 |
 | Teschendorff AE, Journée M, Absil PA et al. (2007) PLoS Comput Biol — ICA of breast cancer microarray expression using MSigDB/Xie et al. (2005) transcription factor motif gene sets (PMC1950343 full text read; no ErratumIn; authors erroneously expanded the Nuclear Factor I [NFI/NF1] CCAAT-binding transcription factor motif gene set as 'neurofibromin-1 (NF1)' and cited both Nuclear Factor I ref [52] PMID:10634504 and neurofibromatosis 1 breast cancer risk ref [56] PMID:17369502; no actual NF1/neurofibromin-1 gene expression, mutation, or Ras-GAP biology analyzed; entity-conflation false positive, out of scope, 0 NF1 claims) | 17708679 | 0 | 2026-12-27 | 0 claims |
+| Shen et al. (2012) PLoS One | 22539962 | 1 | 2026-12-27 | pending_446f3cc3 |
