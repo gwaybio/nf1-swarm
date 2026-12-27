@@ -8,7 +8,23 @@
   "source_date": "2014-06-09",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070528",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,12 +36,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": null,
   "organism_id": null,
   "cell_line": "ST8814",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_8916",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": null,
@@ -42,6 +63,6 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "statistical_association",
   "source_quote": "In addition, HMG injection significantly attenuated the growth of the xenografted ST8814 tumors.",
-  "notes": "Full text unavailable, extracted from abstract. PMC4128879 full-text XML is restricted by publisher. Host animal species/strain, dosing schedule, sample size, and p-values unavailable without full text; strength capped at 3 for abstract-only in vivo xenograft finding.",
+  "notes": "Full text unavailable, extracted from abstract. PMC4128879 full-text XML is restricted by publisher. Host animal species/strain, dosing schedule, sample size, and p-values unavailable without full text; strength capped at 3 for abstract-only in vivo xenograft finding. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — preclinical xenograft growth attenuation by HMG, but HMG chemical identity is unresolved from the abstract alone ['3-hydroxy-3-methylgutaryl' does not resolve to a canonical Drug CURIE in SRI Name Resolver/OLS4], so BENEFICIAL_IN_MODELS_OF cannot be populated without guessing the compound). Entities: NCBIGene:4763 (NF1), GO:0070528 (protein kinase C signaling), CVCL_8916 (ST88-14). Context: cell_line_id=CVCL_8916; organism_id, genotype_id, and assay_id left null (host animal species not stated in abstract; 'xenograft tumor growth' text preserved). ECO:0000179 confirmed (animal model system study evidence). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py), EBI OLS4, Cellosaurus + ECO (via identifier_lookups.py), RTX-KG2c checked 2026-12-27 (no drug CURIE for edge check).",
   "pending_id": "64c71ab9"
 }
