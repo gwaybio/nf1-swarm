@@ -12,9 +12,26 @@
   "evidence_strength": 2,
   "knowledge_level": "observation",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Arachnoid cyst",
+    "object_id": "HP:0100702"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100702",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -23,14 +40,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "89abed8e",
   "claim_text": "Brain MRI detected a 30 x 14 mm arachnoid cyst in the right anterior temporal lobe in a patient with neurofibromatosis type 1.",
   "claim_type": "phenotype_association",
   "source_quote": "Because of the prior diagnosis of NF1, brain magnetic resonance imaging (MRI) had been taken. Neurofibromas on the scalp (Figure 2(a)) and 30 × 14 mm in size arachnoid cyst in the right anterior temporal lobe (Figure 2(b)) had been detected on MRI.",
   "tissue": "right anterior temporal lobe",
+  "tissue_id": "UBERON:0001871",
   "assay": "brain magnetic resonance imaging (MRI)",
-  "notes": "Single case report (n=1, 43-year-old male with NF1 and coexisting ankylosing spondylitis). Split from scalp neurofibromas reported in the same MRI sentence."
+  "notes": "Single case report (n=1, 43-year-old male with NF1 and coexisting ankylosing spondylitis). Split from scalp neurofibromas reported in the same MRI sentence. Grounded (2026-12-27, SRI Name Resolver + Node Normalizer + EBI OLS4): neurofibromatosis type 1 (MONDO:0018975), Arachnoid cyst (HP:0100702; SRI Node Normalizer maps to MONDO:0008813, kept HPO Phenotype CURIE for HAS_PHENOTYPE range), Homo sapiens (NCBITaxon:9606), temporal lobe (UBERON:0001871; right anterior specificity preserved in tissue text); no exact OBI assay term for brain MRI (assay text preserved). RTX-KG2 check (MONDO:0018975|HP:0100702): 0 edges."
 }
