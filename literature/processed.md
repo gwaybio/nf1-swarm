@@ -3443,3 +3443,4 @@
 | Akcakanat et al. (2021) — Clin Cancer Res | 33782032 | 7 | 2026-12-27 | 5c9ed01e, c5ccff7b, 3459814a, c919c23a, 3e637993, 494d36b6, bf53e89c |
 | Goethe et al. (2025) Acta Neuropathol Commun | 40270074 | 2 | 2026-12-27 | 153f13b5, 07405292 |
 | Berhili S et al. (2022) Cureus | 35761911 | 3 | 2026-12-27 | pending_2b4ac03f, pending_ba9c898c, pending_95394b08 |
+| Niemeyer CM, Kang MW, Shin DH et al. (2010) Nat Genet — germline CBL mutations causing developmental abnormalities and JMML predisposition (21 children with CBL-mutant JMML; functional assays of Cbl p.Y371H/p.C384R in murine fetal liver, Ba/F3-EpoR, and HEK293 cells; no NF1 patients, NF1 testing, or primary NF1 biology; NF1 mentioned only in background/discussion; out of scope, 0 NF1 claims) | 20694012 | 0 | 2026-12-27 | 0 claims |
