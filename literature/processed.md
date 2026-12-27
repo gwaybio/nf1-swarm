@@ -3672,3 +3672,4 @@
 | Yin et al. (2009) Blood | 18948576 | 10 | 2026-12-27 | 80624226, c4e092cb, 492dbea5, 5cfdcdcc, c634b4e1, 278c2a54, d6c90aaa, 6fe2dbea, 3bbbbde5, 698213b0 |
 | Cserpán I et al. (2002) Nucleic Acids Res | 12087175 | 2 | 2026-12-27 | 5ebc3abd, 88262a01 |
 | Buratti et al. (2004) Nucleic Acids Res | 15299088 | 7 | 2026-12-27 | pending_dcf35ae0, pending_651f1602, pending_30113916, pending_b15c5fb8, pending_32652cd5, pending_75a38a9d, pending_b293e420 |
+| Chen SL, Lin YK, Li LY et al. (1996) J Virol — HPV-11/HPV-16 E5 transactivation of the human c-fos promoter via the Nuclear Factor I (NFI/NF1) binding element (PubMed XML & MeSH 'NFI Transcription Factors' verified; no ErratumIn; PMC190948 scanned 1996 article with no XML body; 'NF1' refers exclusively to Nuclear Factor 1 transcription factor, not neurofibromin/NF1; homonym false positive, out of scope, 0 NF1 claims) | 8970980 | 0 | 2026-12-27 | 0 claims |
