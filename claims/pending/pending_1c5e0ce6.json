@@ -12,14 +12,32 @@
   "source_year": 2016,
   "source_date": "2016-02-16",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "NF1 n=16 vs controls n=24 (aged 9-19 years). Posterior electrode cluster (bilateral posterior + midline CPz/Pz/POz/Oz) evaluated by 2-way ANOVA with Bonferroni correction (Methods, EEG acquisition and analysis and Statistical analysis; Results, Beta band activity).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002353",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "NF1 n=16 vs controls n=24 (aged 9-19 years). Posterior electrode cluster (bilateral posterior + midline CPz/Pz/POz/Oz) evaluated by 2-way ANOVA with Bonferroni correction (Methods, EEG acquisition and analysis and Statistical analysis; Results, Beta band activity). | Grounded by Otto (2026-12-27): MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0002353 (EEG abnormality, result_polarity: positive; stronger event-related posterior beta-band 17-23 Hz desynchronization). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no exact OBI term for 64-channel scalp EEG Morlet wavelet ERSP), evidence_type=ECO:0000180 verified. RTX-KG2 check (2026-12-27): 0 existing edges for MONDO:0018975|HP:0002353. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-27), NCBI Taxonomy & ECO (via identifier_lookups.py 2026-12-27), specs edge_constraints.yaml v2.2 & claim_contract.yaml v3.0.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "same_lab: Castelo-Branco lab (University of Coimbra / Pediatric Hospital of Coimbra, Portugal), same group as Ribeiro et al. 2014 (PMID:24559228)"
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "EEG abnormality",
+    "object_id": "HP:0002353",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "The time-frequency plots revealed a specific separable beta sub-band (17–23 Hz) showing a stable and sustained deactivation particularly in NF1 (Fig 3). This beta deactivation was more pronounced at the contralateral hemisphere (Fig 5), but was not so evident in controls. Differences between control and NF1 were only found for posterior beta power 250 to 750ms after stimulus onset (F (1, 38) = 4.483, p < 0.05, Bonferroni-corrected).",
   "bel_notation": null,
@@ -28,12 +46,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
