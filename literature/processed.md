@@ -3890,3 +3890,4 @@
 | Alnahas et al. (2025) | 40376359 | 2 | 2026-12-27 | 917fd7dc, c5f60b00 |
 | Wala et al. (2025) J Med Case Rep | 40301971 | 4 | 2026-12-27 | pending_36cb4344, pending_6d436324, pending_a8415f31, pending_dd01088c |
 | Syed Afandi et al. (2025) | 40230769 | 4 | 2026-12-27 | 7b2bc895, 29ff622a, a761ac79, 64ab8736 |
+| Mandam et al. (2025) J Surg Case Rep | 40040764 | 2 | 2026-12-27 | pending_d31f2a9a, pending_1b1f25b4 |
