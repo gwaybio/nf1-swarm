@@ -3953,3 +3953,4 @@
 | Sethi NK, Chadha C, Goyal S et al. (2022) — J Family Med Prim Care | 35800488 | 6 | 2026-12-27 | pending_8f507a45, pending_611c3be5, pending_a81250f5, pending_301bf64d, pending_192a018c, pending_07ec3cea |
 | Edmonds NL et al. (2022) JAAD Case Rep | 35789570 | 3 | 2026-12-27 | 51bd899c, 05c8267e, b36714ce |
 | Qutub LM, Al-Agha AE (2022) — Ann Afr Med | 35848651 | 2 | 2026-12-27 | a46961da, e39852aa |
+| Mousavi et al. (2022) | 35873198 | 2 | 2026-12-27 | 15cb106e, 0adeb2e7 |
