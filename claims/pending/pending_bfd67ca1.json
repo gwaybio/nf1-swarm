@@ -16,8 +16,19 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
-  "notes": "Results 'Clinical Outcome' and Figure 3 (Kaplan-Meier estimation, log-rank test, 5 deaths total across mean follow-up of 8.14 +/- 5.46 years). Lack of statistical significance (p=0.455) does not establish equivalence. Note paper typo in the preceding sentence: observation-group mean OS is reported as 24.49 years (+/-1.07) with a 95% CI of 18.4-22.57 (which does not contain the reported mean).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results 'Clinical Outcome' and Figure 3 (Kaplan-Meier estimation, log-rank test, 5 deaths total across mean follow-up of 8.14 +/- 5.46 years). Lack of statistical significance (p=0.455) does not establish equivalence. Note paper typo in the preceding sentence: observation-group mean OS is reported as 24.49 years (+/-1.07) with a 95% CI of 18.4-22.57 (which does not contain the reported mean). | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — measured 10-year overall survival rates and null statistical comparison between treated and non-treated groups). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0016167 (optic pathway glioma). organism_id=NCBITaxon:9606; tissue_id left null (no single UBERON term spans the full optic pathway). Sources: SRI Name Resolver + SRI Node Normalizer (batch_ground_lookup.py), identifier_lookups.py (ECO:0000180 verified = clinical study evidence), RTX-KG2c PloverDB checked 2026-12-27 (0 edges returned for MONDO:0018975|MONDO:0016167).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,12 +37,18 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic pathway",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }

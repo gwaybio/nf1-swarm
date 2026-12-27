@@ -14,10 +14,32 @@
   "source_date": "2022-05-03",
   "source_quote": "Between 1990 and 2021, 1,337 children with NF1 have been followed in the NF clinic and registered in the related database. Of those, 195 (14.6%) patients were radiographically diagnosed with OPG and met the inclusion criteria, including 94 (48.21%) females and 101 (51.79%) males.",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Optic glioma",
+    "object_id": "HP:0009734"
+  },
   "bel_notation": null,
-  "related_nodes": [],
-  "notes": "Single-center retrospective cohort at Hospital for Sick Children (Toronto, 1990-2021); Results 'General Demographics'. Mean (SD) age at diagnosis in the 150 analyzed patients was 5.31 (4.08) years (range 0.8-17.04 years); 45 of 195 were excluded due to incomplete records (n=33), external treatment (n=9), or loss to follow-up (n=3).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-center retrospective cohort at Hospital for Sick Children (Toronto, 1990-2021); Results 'General Demographics'. Mean (SD) age at diagnosis in the 150 analyzed patients was 5.31 (4.08) years (range 0.8-17.04 years); 45 of 195 were excluded due to incomplete records (n=33), external treatment (n=9), or loss to follow-up (n=3). | Grounded by Otto on 2026-12-27: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0009734 (Optic glioma; MONDO:0016167 optic pathway glioma also linked in related_nodes). organism_id=NCBITaxon:9606; tissue_id left null (no single UBERON term spans the full optic pathway). Sources: SRI Name Resolver + SRI Node Normalizer (batch_ground_lookup.py), identifier_lookups.py (ECO:0000180 verified = clinical study evidence), RTX-KG2c PloverDB checked 2026-12-27 (0 edges returned for MONDO:0018975|HP:0009734 and MONDO:0018975|MONDO:0016167).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -26,12 +48,18 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic pathway",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
