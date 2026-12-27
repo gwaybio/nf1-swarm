@@ -3534,3 +3534,4 @@
 | Ullah et al. (2023) | 37378254 | 2 | 2026-12-27 | 156ab648, f916083d |
 | Sassi et al. (2024) — Giant gluteal and vesical plexiform neurofibromas in NF1 | 38216958 | 3 | 2026-12-27 | 295a6f7e, a1fc8a83, 5f3cd11f |
 | Kim & Lee (2023) Diagnostics (Basel) — NF1 variant in B-cell lineage ALL without NF1 symptoms | 37189588 | 1 | 2026-12-27 | pending_8bc4cb94 |
+| Liu B, Wang W, Bi J et al. (2023) — Int Med Case Rep J | 38116463 | 4 | 2026-12-27 | pending_18f1c399, pending_8c5a3748, pending_2df66035, pending_5c4f67b3 |
