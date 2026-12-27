@@ -8,7 +8,48 @@
   "source_date": "2024-05-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C5783451",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-71240",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P48776",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P30561",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:52615",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +61,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -32,7 +78,7 @@
   "genotype": "Trp53, Nf1, and Suz12 triple mutant",
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "b6c634b3",
   "claim_text": "NF1 tumors from Trp53, Nf1, and Suz12 triple mutant mice exhibit high protein expression of tryptophan-kynurenine pathway enzymes IDO and TDO2 and regulator AHR by immunohistochemistry, coinciding with high L-[18F]FETrp tumor uptake on microPET imaging.",
@@ -43,5 +89,5 @@
   "tissue": "NF1 tumor",
   "assay": "immunohistochemistry (IHC) for IDO, TDO2, and AHR",
   "source_quote": "The IHC results showed that the NF1 tumors had high IDO, TDO2, and AHR expressions, which is associated with a high tumor uptake of L-[18F]FETrp in PET imaging.",
-  "notes": "Section 2.4 (Immunohistochemical Analysis, Figure 5) & Section 4.6: qualitative IHC biomarker analysis on 5 um FFPE sections from post-PET dissected tumors using anti-IDO (1:100, Abcam), anti-TDO2 (1:100, Proteintech), and anti-AHR (1:50, Santa Cruz) with DAB detection. Authors note in Section 5 that quantitative biomarker correlation is planned for future work."
+  "notes": "Section 2.4 (Immunohistochemical Analysis, Figure 5) & Section 4.6: qualitative IHC biomarker analysis on 5 um FFPE sections from post-PET dissected tumors using anti-IDO (1:100, Abcam), anti-TDO2 (1:100, Proteintech), and anti-AHR (1:50, Santa Cruz) with DAB detection. Authors note in Section 5 that quantitative biomarker correlation is planned for future work. | Grounded by Otto on 2026-12-27: claim-only (semantic_triple=null; qualitative multi-protein IHC expression observation in mouse NF1 tumors coinciding with L-[18F]FETrp PET uptake has no faithful Biolink predicate, DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), UMLS:C5783451 (L-[18F]FETrp / Fluorine F 18-FETrp; OLS4 NCIT:C190018), REACT:R-HSA-71240 (Tryptophan catabolism / kynurenine pathway), UniProtKB:P48776 (mouse Tdo2), UniProtKB:P30561 (mouse Ahr), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), NCBIGene:52615 (mouse Suz12). Unresolved identity flagged: 'IDO' (anti-IDO, Abcam) is not disambiguated in text between IDO1 (UniProtKB:P28776 / NCBIGene:15930) and IDO2 (UniProtKB:Q8R0V5 / NCBIGene:209176), so omitted from related_nodes rather than guessed. Context: organism_id=NCBITaxon:10090 (Mus musculus), assay_id=OBI:0001986 (immunohistochemistry), tissue_id=null ('NF1 tumor'; tumor identity belongs in MONDO), genotype_id=null (compound triple mutant, specific MGI alleles not stated). RTX-KG2c check (human orthologs): NCBIGene:3620 (IDO1) | MONDO:0018975 (0 edges), NCBIGene:6999 (TDO2) | MONDO:0018975 (0 edges), NCBIGene:196 (AHR) | MONDO:0018975 (0 edges). Sources: SRI Name Resolver & Node Normalizer (batch_ground_lookup.py, 2026-12-27), EBI OLS4 (UBERON, OBI, ECO, NCIT via identifier_lookups.py, 2026-12-27), NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-27."
 }
