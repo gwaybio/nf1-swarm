@@ -7,7 +7,28 @@
   "source_year": 2025,
   "source_date": "2025-05-20",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:88249",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT03962543",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,10 +39,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "plexiform neurofibroma",
   "pending_id": "fa2af950",
   "claim_text": "In the phase IIb ReNeu trial (NCT03962543) of mirdametinib for NF1-associated plexiform neurofibromas, patients achieving a deep response (>50% target PN volume reduction) had a median time to best target PN volume reduction of 25 months (range 8-40) in adults and 22 months (range 11-33) in children.",
@@ -30,7 +57,8 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "assay": "volumetric MRI assessment by 2 + 1 blinded independent central review (BICR) using REiNS criteria",
+  "assay_id": "OBI:0002985",
   "source_quote": "Median time to best target PN volume reduction among patients with deep response in ReNeu (25 [8-40] and 22 [11-33] months for adults and children, respectively) was well beyond the median treatment duration in NF106.",
-  "notes": "Reported in J Clin Oncol reply letter to Dombi et al. (PMID:40106744) by the ReNeu investigators (NCT03962543, N=114 across 37 US sites). Deep response is defined in paragraph 1 as best plexiform neurofibroma (PN) volume reduction of >50% from baseline among patients with a confirmed response. Cites conference abstract ref 5 (Gershon et al., no PMID); evidence_strength capped at 2 accordingly.",
+  "notes": "Reported in J Clin Oncol reply letter to Dombi et al. (PMID:40106744) by the ReNeu investigators (NCT03962543, N=114 across 37 US sites). Deep response is defined in paragraph 1 as best plexiform neurofibroma (PN) volume reduction of >50% from baseline among patients with a confirmed response. Cites conference abstract ref 5 (Gershon et al., no PMID); evidence_strength capped at 2 accordingly. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — measured clinical response kinetics, median time to best target PN volume reduction among deep responders, has no faithful Biolink predicate per DESIGN.md A7). Entities: CHEBI:88249 (Mirdametinib; verified via SRI Node Normalizer, avoiding nf1_core_cache CHEBI:190020 which normalizes to 6-sulfo-beta-D-rhamnose), MONDO:0003304 (plexiform neurofibroma; normalized from HP:0009732), MONDO:0018975 (neurofibromatosis type 1), CLINICALTRIALS:NCT03962543 (ReNeu phase IIb trial). Context IDs: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0002985 (magnetic resonance imaging assay), tissue_id omitted (plexiform neurofibroma is a tumor identity grounded in MONDO:0003304 rather than UBERON); evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 check (2026-12-27): 0 existing edges for CHEBI:88249 -> MONDO:0003304 and CHEBI:88249 -> MONDO:0018975. Sources: SRI Node Normalizer & RTX-KG2c PloverDB (via batch_ground_lookup.py, checked 2026-12-27), identifier_lookups.py (ECO/OBI/NCBITaxon, checked 2026-12-27), ClinicalTrials.gov.",
   "source_tier": "primary"
 }
