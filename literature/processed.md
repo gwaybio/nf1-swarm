@@ -3325,3 +3325,4 @@
 | Hwangbo S, Kim J, Kim H et al. (2007) — Yonsei Med J | 18159599 | 4 | 2026-12-26 | pending_7b178474, pending_e5e10f55, pending_edcd5d44, pending_de9a1fc2 |
 | Kurimoto et al. (2008) Neurol Med Chir (Tokyo) | 18574335 | 3 | 2026-12-26 | 89b86c29, 964620f0, d792eb0c |
 | Kamperis et al. (2013) Hippokratia | 24470743 | 3 | 2026-12-26 | bdc086b2, 11d83564, 2b649d2b |
+| Karabouta et al. (2015) Clin Case Rep | 26401284 | 4 | 2026-12-26 | d649b13b, c7e8cc21, bd215c52, 47a13f1d |
