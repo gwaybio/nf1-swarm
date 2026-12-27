@@ -9,11 +9,29 @@
   "source_year": 2026,
   "source_date": "2026-05-25",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006192",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "endometrial endometrioid adenocarcinoma",
+    "object_id": "MONDO:0006192",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,18 +39,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "endometrium",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001295",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -46,5 +69,5 @@
     "text": "c.7759G>C",
     "reference_sequence": "not stated"
   },
-  "notes": "Single-patient case report (n=1). Patient was a 64-year-old woman originally diagnosed with FIGO 2009 stage IA grade 1 endometrioid adenocarcinoma (ER-, PR-, p53+, MSS, POLE-wildtype; Case description) who developed hepatic (segments VII and VIII) and peritoneal recurrence in June 2023 after prior carboplatin/paclitaxel and doxorubicin."
+  "notes": "Single-patient case report (n=1). Patient was a 64-year-old woman originally diagnosed with FIGO 2009 stage IA grade 1 endometrioid adenocarcinoma (ER-, PR-, p53+, MSS, POLE-wildtype; Case description) who developed hepatic (segments VII and VIII) and peritoneal recurrence in June 2023 after prior carboplatin/paclitaxel and doxorubicin. [Otto 2026-12-27] Grounded via SRI Name Resolver & Node Normalizer (2026-12-27) and EBI OLS4 (UBERON:0001295 endometrium; NCBITaxon:9606 human; assay_id left null as no exact OBI term for generic NGS). RTX-KG2 check (2026-12-27): 0 existing edges for NCBIGene:4763 -> MONDO:0006192 (or MONDO:0005026). Variant c.7759G>C not normalized because reference_sequence is not stated (ambiguous between NM_000267 and MANE Select NM_001042492.3 after c.4110)."
 }

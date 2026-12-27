@@ -9,11 +9,34 @@
   "source_year": 2026,
   "source_date": "2026-05-25",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68478",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006192",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "everolimus",
+    "subject_id": "CHEBI:68478",
+    "predicate": "TREATS",
+    "object": "endometrial endometrioid adenocarcinoma",
+    "object_id": "MONDO:0006192",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,18 +44,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "endometrium",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001295",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -46,5 +74,5 @@
     "text": "c.7759G>C",
     "reference_sequence": "not stated"
   },
-  "notes": "Single-patient case report (n=1; Case description). Everolimus 10 mg per os daily was initiated after June 2023 hepatic/peritoneal recurrence following prior carboplatin/paclitaxel (SD after 3 cycles, PD after 6 cycles) and doxorubicin (CR after 6 cycles). Tumor was ER-, PR-, p53+, MSS, POLE-wildtype."
+  "notes": "Single-patient case report (n=1; Case description). Everolimus 10 mg per os daily was initiated after June 2023 hepatic/peritoneal recurrence following prior carboplatin/paclitaxel (SD after 3 cycles, PD after 6 cycles) and doxorubicin (CR after 6 cycles). Tumor was ER-, PR-, p53+, MSS, POLE-wildtype. [Otto 2026-12-27] Grounded via SRI Name Resolver & Node Normalizer (2026-12-27) and EBI OLS4 (UBERON:0001295 endometrium; NCBITaxon:9606 human; assay_id left null as no exact OBI term for abdominal/pelvic MRI RECIST 1.1). RTX-KG2 check (2026-12-27): 0 existing edges for CHEBI:68478 -> MONDO:0006192 (or MONDO:0005026). Variant c.7759G>C not normalized because reference_sequence is not stated (ambiguous between NM_000267 and MANE Select NM_001042492.3 after c.4110)."
 }
