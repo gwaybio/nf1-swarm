@@ -17,7 +17,7 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -32,16 +32,40 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005265",
+      "name": "inflammatory bowel disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0013433",
+      "name": "primary sclerosing cholangitis",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single pediatric NF1 case (15-year-old boy); Case Report states \"A diagnosis of IBD favoring ulcerative colitis (UC) (Paris classification E4S0) with PSC was made\" based on pancolitis (Mayo type 2) on colonoscopy, chronic proctocolitis without granulomas on biopsy, and mild beading of the proximal common bile duct and proximal right and left hepatic ducts on MRCP. First reported case of PSC comorbid with NF1 and IBD.",
+  "notes": "Single pediatric NF1 case (15-year-old boy); Case Report states \"A diagnosis of IBD favoring ulcerative colitis (UC) (Paris classification E4S0) with PSC was made\" based on pancolitis (Mayo type 2) on colonoscopy, chronic proctocolitis without granulomas on biopsy, and mild beading of the proximal common bile duct and proximal right and left hepatic ducts on MRCP. First reported case of PSC comorbid with NF1 and IBD. Grounding (Otto, 2026-12-27; SRI Name Resolver + Node Normalizer via batch_ground_lookup.py, MONDO/NCBITaxon): claim-only (semantic_triple: null per DESIGN.md A7) because Disease-to-Disease comorbidity has no matching Biolink predicate in edge_constraints.yaml v2.2. RTX-KG2 edge checks (2026-12-27) for MONDO:0018975|MONDO:0005265 and MONDO:0018975|MONDO:0013433 returned 0 edges.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
