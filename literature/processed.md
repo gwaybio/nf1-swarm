@@ -3682,3 +3682,4 @@
 | Johnson et al. (2017) Oncologist | 28912153 | 10 | 2026-12-27 | 17d0d4e1, db9b8305, 9213c48e, 1424636d, f04f8191, c20720e3, 1bdc3dc9, 026c4078, eae01a1f, c2928055 |
 | Razis et al. (2020) Transl Oncol | 31891871 | 8 | 2026-12-27 | 01e2eb25, 2c0e791b, 4c45ed2e, 74641db9, 291492a4, 42cb95b1, ab8dcaa8, 989102b2 |
 | İsikay S, Yilmaz K (2013) BMJ Case Rep | 23355572 | 3 | 2026-12-27 | 3a7b33de, 2f1357fd, f3baaea6 |
+| Jovanović A, Tošić N, Marjanović I et al. (2023) — Int J Mol Sci | 38139220 | 1 | 2026-12-27 | 37e9890e |
