@@ -14,34 +14,70 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Neurofibromin 1 gene (NF1) mutations were identified in 3 BRAF/RAS WT ATCs.",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "thyroid gland undifferentiated (anaplastic) carcinoma",
+    "object_id": "MONDO:0006468"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "label": "Gene",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "identifier": "MONDO:0006468",
+      "name": "thyroid gland undifferentiated (anaplastic) carcinoma",
+      "label": "Disease",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0011779",
+      "name": "Anaplastic thyroid carcinoma",
+      "label": "Phenotype",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "NCBIGene:673",
+      "name": "BRAF",
+      "label": "Gene",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "thyroid",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002046",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "MSK-IMPACT targeted next-generation sequencing of 341 cancer genes",
   "assay_id": null,
   "variant": null,
-  "notes": "Results ('Samples, clinical data, and overall approach'): 'One-hundred and seventeen advanced thyroid tumors, including 84 PDTCs and 33 ATCs, met the sequencing quality standards and are reported in this study' (3/33 ATCs, 9.1%; 0/84 PDTCs; average depth 739x for ATCs; 106/117 with paired normals). Discussion: 'NF1 mutations were only found in ATCs in our series.' Supplemental Table 4 (xlsx) with individual variant coordinates was not parsed.",
+  "notes": "Results ('Samples, clinical data, and overall approach'): 'One-hundred and seventeen advanced thyroid tumors, including 84 PDTCs and 33 ATCs, met the sequencing quality standards and are reported in this study' (3/33 ATCs, 9.1%; 0/84 PDTCs; average depth 739x for ATCs; 106/117 with paired normals). Discussion: 'NF1 mutations were only found in ATCs in our series.' Supplemental Table 4 (xlsx) with individual variant coordinates was not parsed. Grounding (otto, 2026-12-26): SRI Name Resolver & Node Normalizer (NCBIGene:4763 NF1, NCBIGene:673 BRAF, MONDO:0006468 thyroid gland undifferentiated (anaplastic) carcinoma); EBI OLS4 HPO HP:0011779 (Anaplastic thyroid carcinoma); EBI OLS4 UBERON:0002046 (thyroid gland); NCBITaxon:9606 (Homo sapiens). RTX-KG2 edge check: NCBIGene:4763|MONDO:0006468 has 0 existing edges. RAS is a gene family (KRAS/NRAS/HRAS) and not grounded to a single gene CURIE; assay_id left null (MSK-IMPACT targeted NGS panel).",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ]
 }
