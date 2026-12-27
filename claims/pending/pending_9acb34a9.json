@@ -8,24 +8,47 @@
   "source_date": "2020-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
     "Overlapping Ambry Genetics clinical MGPT cohort (March 2012-December 2016) with earlier smaller Ambry Genetics analyses such as Couch et al. 2017 (PMID:28418444)."
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "breast cancer",
+    "object_id": "MONDO:0007254",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +68,5 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Gene-specific cancer risks were estimated by comparing PV frequencies among Caucasian cancer cases to non-Finnish European reference controls from gnomAD (Fig. 1, Table S6). Genes with PVs demonstrating statistically significant associations with breast cancer included BRCA1/2, ATM, CHEK2, PALB2, BARD1, BRIP1, RAD51C, RAD51D, NBN, CDH1, NF1, TP53, CDKN2A, and MSH6.",
   "assay": "germline multigene panel testing (Sanger or next-generation sequencing) and case-control Fisher exact test against gnomAD v2.0.2 exome controls",
-  "notes": "Extracted from PMC7000322 Results (Associated cancer risks). Methods (Data analysis): case-control analysis pooled PASS-only PVs at the gene level in Caucasian MGPT cases with a personal history limited to breast cancer versus non-Finnish European gnomAD v2.0.2 exome controls (n = 55,860), excluding copy-number variants and large structural rearrangements (\"Copy-number variants and large structural rearrangements identified in the cases were excluded from the frequency calculation to be consistent with gnomAD frequencies\"); two-sided Fisher exact test, p < 0.05. Discussion notes NF1 was not significant in their earlier smaller cohort (Couch et al. 2017, PMID:28418444). Strength set to 3 (Moderate) because external unmatched gnomAD controls were used without family-history adjustment and Supplementary Table S6 (exact NF1 OR, 95% CI, p-value, and case/control counts) was inaccessible via programmatic fetch (HTTP 503 on Springer / HTML redirect on PMC)."
+  "notes": "Extracted from PMC7000322 Results (Associated cancer risks). Methods (Data analysis): case-control analysis pooled PASS-only PVs at the gene level in Caucasian MGPT cases with a personal history limited to breast cancer versus non-Finnish European gnomAD v2.0.2 exome controls (n = 55,860), excluding copy-number variants and large structural rearrangements (\"Copy-number variants and large structural rearrangements identified in the cases were excluded from the frequency calculation to be consistent with gnomAD frequencies\"); two-sided Fisher exact test, p < 0.05. Discussion notes NF1 was not significant in their earlier smaller cohort (Couch et al. 2017, PMID:28418444). Strength set to 3 (Moderate) because external unmatched gnomAD controls were used without family-history adjustment and Supplementary Table S6 (exact NF1 OR, 95% CI, p-value, and case/control counts) was inaccessible via programmatic fetch (HTTP 503 on Springer / HTML redirect on PMC). Grounding (Otto, 2026-12-27; SRI Name Resolver + SRI Node Normalizer + nf1_core_cache): NF1 -> NCBIGene:4763 (Gene), breast cancer -> MONDO:0007254 (Disease), human -> NCBITaxon:9606, ECO:0000180 (clinical study evidence). RTX-KG2 edge check (NCBIGene:4763 | MONDO:0007254): 0 matches returned."
 }
