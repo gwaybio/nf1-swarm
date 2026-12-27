@@ -12,8 +12,34 @@
   "source_year": 2023,
   "source_date": "2023-05-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case series Patient 1 (n=1). Preceding context (Patient 1, paragraphs 1-2): 'A 2-year-old girl with known familial NF1 presented with unexplained weight loss of 2 kg over the past 6 months with crossing of percentiles from normal to a body mass index (BMI) z score of −2.8... Brain magnetic resonance imaging (MRI) showed a large tumor in the chiasmatic-hypothalamic region, consistent with an OPHG... combination therapy with weekly vinblastine and biweekly bevacizumab was started. As supportive therapy, a nasogastric tube was inserted for supplementary feeding.' Subsequent follow-up in same paragraph: bevacizumab was discontinued after 6 months, vinblastine continued for 70 weeks total, with end-of-treatment tumor volume 2.9 mL and BMI z score 1.5. Supplemental Table (http://links.lww.com/JPHO/A572) was not included in the PMC text.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27375",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:2S9ZZM9Q9V",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0015663",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case series Patient 1 (n=1). Preceding context (Patient 1, paragraphs 1-2): 'A 2-year-old girl with known familial NF1 presented with unexplained weight loss of 2 kg over the past 6 months with crossing of percentiles from normal to a body mass index (BMI) z score of −2.8... Brain magnetic resonance imaging (MRI) showed a large tumor in the chiasmatic-hypothalamic region, consistent with an OPHG... combination therapy with weekly vinblastine and biweekly bevacizumab was started. As supportive therapy, a nasogastric tube was inserted for supplementary feeding.' Subsequent follow-up in same paragraph: bevacizumab was discontinued after 6 months, vinblastine continued for 70 weeks total, with end-of-treatment tumor volume 2.9 mL and BMI z score 1.5. Supplemental Table (http://links.lww.com/JPHO/A572) was not included in the PMC text. | Grounded by Otto (2026-12-27): semantic_triple=null (claim-only: combination regimen of weekly vinblastine + biweekly bevacizumab + nasogastric nutrition; single-drug TREATS triple would misattribute combination efficacy). Entities (HAS_OBJECT): CHEBI:27375 (vinblastine / vincaleukoblastine, Drug), UNII:2S9ZZM9Q9V (bevacizumab, Drug), MONDO:0016167 (optic pathway glioma, Disease), MONDO:0015663 (diencephalic syndrome, Disease), MONDO:0018975 (neurofibromatosis type 1, Disease). Context: organism_id=NCBITaxon:9606; tissue_id omitted (composite chiasmatic-hypothalamic region); assay_id omitted (composite MRI + BMI z score); ECO:0000180 verified. RTX-KG2 check: 0 edges for UNII:5V9KLZ54CY/CHEBI:27375 -> MONDO:0016167 and 0 edges for UNII:2S9ZZM9Q9V -> MONDO:0016167. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer via scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2; RTX-KG2c PloverDB.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +52,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "chiasmatic-hypothalamic region",
   "assay": "brain magnetic resonance imaging (MRI); BMI z score"
 }
