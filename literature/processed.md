@@ -3862,3 +3862,4 @@
 | Kimura M, Kakizaki S, Kawano K et al. (2013) Case Rep Pediatr | 23533898 | 4 | 2026-12-27 | pending_910303a5, pending_4d5c4071, pending_4a66be11, pending_f0b2b725 |
 | Devkota et al. (2013) J Nat Prod | 23268719 | 5 | 2026-12-27 | a21dbe3f, 5e098f7f, 2764ed5a, 411437e6, 1f16ccd4 |
 | Unknown authors (2012) — Med J Armed Forces India | 24532895 | 3 | 2026-12-27 | pending_bb41f52d, pending_2e2fb2c7, pending_5e2f0dfb |
+| Treglia et al. (2012) — Radiol Res Pract | 22991664 | 15 | 2026-12-27 | ce4cefe9, 3266126b, a6c13c57, 8488309b, ae4d9104, c710ba41, 956b8d5d, cb915e93, 187e3a34, ec026362, c2b2adca, 2547d572, 2d2b4eac, 35d60244, 55914383 |
