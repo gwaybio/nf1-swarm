@@ -9,17 +9,39 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "7c178ee1",
@@ -29,5 +51,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "Additionally, our findings do not suggest the existence of genotype–phenotype correlations between specific variants in the NF1 gene and the presence or number of CALMs.",
-  "notes": "Section 4 Discussion; strength set to 2 (preliminary) because per Section 2.2 not all clinically diagnosed NF1 patients underwent genetic confirmation and no quantitative variant-level table or test statistics were reported."
+  "notes": "Section 4 Discussion; strength set to 2 (preliminary) because per Section 2.2 not all clinically diagnosed NF1 patients underwent genetic confirmation and no quantitative variant-level table or test statistics were reported. Grounding (otto, 2026-12-27): SRI Name Resolver & Node Normalizer (NCBIGene:4763 NF1; MONDO:0018975 neurofibromatosis type 1; HP:0000957 Cafe-au-lait spot; NCBITaxon:9606 Homo sapiens). Claim-only (semantic_triple: null, DESIGN.md A7): null genotype-phenotype correlation observation regarding specific NF1 variants and CALM presence/count; must not use negative GENE_ASSOCIATED_WITH_CONDITION because NF1 itself is associated with CALMs. RTX-KG2 check (NCBIGene:4763|HP:0000957): 0 edges returned."
 }
