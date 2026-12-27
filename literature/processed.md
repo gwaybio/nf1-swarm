@@ -3345,3 +3345,4 @@
 | Cancer Genome Atlas Research Network (2014) Cell | 25417114 | 2 | 2026-12-26 | c9405e8c, 8a5e1404 |
 | Chaudhry et al. (2015) J Clin Imaging Sci | 25883857 | 4 | 2026-12-26 | b11ef164, 260a14fe, ff2202a6, 4dd1a72d |
 | Lakshmaiah KC, Kumar AN, Purohit S et al. (2014) — Hered Cancer Clin Pract | 24565603 | 1 | 2026-12-26 | pending_0c57d626 |
+| Landa et al. (2016) J Clin Invest | 26878173 | 2 | 2026-12-26 | 240011c0, d3ec153d |
