@@ -3700,3 +3700,4 @@
 | Whittaker SR, Cowley GS, Wagner S et al. (2015) — Mol Cancer Ther — PMID:26351322 | 26351322 | 5 | 2026-12-27 | pending_de400b9c, pending_7930f894, pending_3066c32c, pending_d6c2d3bc, pending_ba55afe9 |
 | Hong A et al. (2021) Cancer Discov | 33318037 | 2 | 2026-12-27 | e3570b08, ec2e7bd1 |
 | In GK, Poorman K, Saul M et al. (2020) — Oncotarget | 32913556 | 5 | 2026-12-27 | 7227ddeb, dbd10d69, ddff191a, 185c7097, 93f63954 |
+| Park & Jang 2023 | 36544348 | 4 | 2026-12-27 | pending_09295628, pending_232dec82, pending_dd1872aa, pending_48713b89 |
