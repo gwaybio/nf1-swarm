@@ -3262,3 +3262,4 @@
 | Vurallı D, Gönç N, Vidaud D et al. (2016) | 26758488 | 5 | 2026-12-26 | pending_eb73d449, pending_14ed452b, pending_a7fe9110, pending_302858c5, pending_f4dabc1b |
 | Işık et al. (2020) J Clin Res Pediatr Endocrinol | 31088041 | 2 | 2026-12-26 | c0d6d0b5, 81821907 |
 | Sawyer et al. (2022) | 35673329 | 9 | 2026-12-26 | 004d6ab9, fb2bf404, 1559802e, 22ff7cdd, d27f5589, 803c7e75, 494da8ce, 67256aad, a2c2a6b5 |
+| Bulteel et al. (2018) | 29693080 | 2 | 2026-12-26 | fa9be604, f2fe36b7 |
