@@ -14,24 +14,62 @@
   "source_tier": "primary",
   "source_quote": "Similarly, although inhibition of AKT was reported to lead to inhibition of growth of these cell lines5 and deguelin has been reported to be an AKT inhibitor,33,34 the deguelins were ineffective in inhibiting AKT activation as monitored by AKT phosphorylation (Figure S9, Supporting Information).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Negative result (ineffective in inhibiting AKT phosphorylation). Supporting data are in Supporting Information Figure S9 (not included in PMC full text); strength conservatively set to 2.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:186773",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-MMU-1257604",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016684",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Negative result (ineffective in inhibiting AKT phosphorylation). Supporting data are in Supporting Information Figure S9 (not included in PMC full text); strength conservatively set to 2. [Otto grounding 2026-12-27: SRI Name Resolver & Node Normalizer -> CHEBI:186773 (Dehydrodeguelin), REACT:R-MMU-1257604 (PIP3 activates AKT signaling (Mus musculus); pathway-level grounding used because paper assays pan-AKT phosphorylation without specifying Akt1/Akt2/Akt3 isoform), MONDO:0016684 (anaplastic astrocytoma / grade III astrocytoma), NCBIGene:18015 (Mus musculus Nf1), NCBIGene:22059 (Mus musculus Trp53), NCBITaxon:10090 (Mus musculus). Negative polarity on INHIBITS reflects failure to inhibit AKT activation. Cellosaurus API (2026-12-27): K5001, KR158, murine K1492 not registered (cell_line_id left null); tumor cell_type_id left null per DESIGN.md A5. RTX-KG2 check (2026-12-27): 0 existing edges for CHEBI:186773|REACT:R-HSA-1257604 or CHEBI:186773|NCBIGene:207.]",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Dehydrodeguelin",
+    "subject_id": "CHEBI:186773",
+    "predicate": "INHIBITS",
+    "object": "PIP3 activates AKT signaling (Mus musculus)",
+    "object_id": "REACT:R-MMU-1257604",
+    "result_polarity": "negative"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Mus musculus",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "K5001, KR158, K1492",
   "cell_line_id": null,
   "cell_type": "grade III astrocytoma cell",
