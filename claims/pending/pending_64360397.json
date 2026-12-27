@@ -10,7 +10,38 @@
   "source_date": "2017-05-09",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007743",
+      "name": "attention deficit-hyperactivity disorder",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005027",
+      "name": "epilepsy",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "name": "Optic glioma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "name": "low grade glioma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +52,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "pending_id": "64360397",
   "claim_text": "A 15-year-old male with neurofibromatosis type 1, attention deficit hyperactivity disorder, and epilepsy presented with both an optic nerve glioma and a biopsy-proven low-grade midbrain glioma.",
   "claim_type": "phenotype_association",
   "source_quote": "A 15-year-old Caucasian male with a medical history of attention deficit hyperactivity disorder (ADHD), neurofibromatosis type 1, and epilepsy presented to our institution. Additionally, this patient also had a known optic nerve glioma as well as a biopsy-proven low-grade glioma of the midbrain, likely secondary to neurofibromatosis type 1.",
   "assay": "biopsy and magnetic resonance imaging",
-  "notes": "Single case report (n=1, 15-year-old Caucasian male, Case presentation para 1). Brain MRI demonstrated interval stability of both the optic nerve glioma and midbrain glioma ('MRI demonstrated interval stability of optic nerve glioma (not shown) and a midbrain glioma', Case presentation para 2)."
+  "notes": "Single case report (n=1, 15-year-old Caucasian male, Case presentation para 1). Brain MRI demonstrated interval stability of both the optic nerve glioma and midbrain glioma ('MRI demonstrated interval stability of optic nerve glioma (not shown) and a midbrain glioma', Case presentation para 2). Grounding (Otto, 2026-12-27): resolved via SRI Name Resolver, SRI Node Normalizer, and nf1_core_cache (MONDO, HPO, NCBITaxon, UBERON; ECO:0000180 verified via identifier_lookups.py). No specific MONDO term exists for midbrain glioma; low-grade midbrain glioma grounded to MONDO:0021637 (low grade glioma; midbrain anatomy corresponds to UBERON:0001891). Kept semantic_triple null (claim-only, DESIGN.md A7) because this is a multi-condition co-occurrence case presentation. Composite biopsy/MRI assay left without assay_id. RTX-KG2 edge check (2026-12-27): MONDO:0018975 vs MONDO:0007743, MONDO:0005027, HP:0009734, MONDO:0003235, MONDO:0021637 returned 0 matches."
 }
