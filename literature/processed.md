@@ -3516,3 +3516,4 @@
 | Thewjitcharoen et al. (2025) Am J Case Rep | 40186343 | 3 | 2026-12-27 | b941124f, 69d20ce4, 29fa3f88 |
 | Nawa S, Ohka F, Motomura K et al. (2024) | 38779293 | 8 | 2026-12-27 | 22499f03, 41853b8e, bb9aef3f, e3d7bda2, 87eb9401, b79fc0ff, 61246bd8, 9fb3879a |
 | Jokelainen O, Myllykangas H, Rajala K et al. (2024) — Diagn Pathol | 38862977 | 6 | 2026-12-27 | pending_96302361, pending_1d816bed, pending_89621c07, pending_2ffc1532, pending_5ecd4dd8, pending_75c1d0ab |
+| Leite et al. (2025) Endocrinol Diabetes Metab Case Rep | 39932063 | 5 | 2026-12-27 | bbfb879b, 34a15350, 374ee2e0, f6134755, e4c85a6b |
