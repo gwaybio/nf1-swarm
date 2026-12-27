@@ -3833,3 +3833,4 @@
 | Anderson DM, Van de Plas R, Rose KL et al. (2016) — J Proteomics | 26883872 | 6 | 2026-12-27 | 17822a7d, 1ba74963, b7cc3b61, 6c19821b, 5e49f766, 8d278769 |
 | Neri I, Liberati G, Piraccini BM et al. (2017) | 29177153 | 2 | 2026-12-27 | pending_72de558e, pending_d1630df6 |
 | Lovat E, Siddique M, Goh V et al. (2017) — EJNMMI Res | 28429332 | 8 | 2026-12-27 | pending_5d39e59c, pending_6d0c87d1, pending_1985efa1, pending_4c3ec37e, pending_59b372cd, pending_bf1b1551, pending_c6a41942, pending_7f9fbfe2 |
+| Gundogdu et al. (2016) Case Rep Rheumatol | 27597922 | 5 | 2026-12-27 | c0e1ceb0, 7c25e613, af7665f2, 89abed8e, ddf28868 |
