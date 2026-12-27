@@ -14,8 +14,27 @@
   "source_tier": "primary",
   "source_quote": "Despite gross-total resection, the patient developed recurrent abdominal disease within 5 months, with biopsy confirming multifocal MPNST transformation.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Initial en bloc resection did not take oncological margins ('Margins were not taken due to the assumption that the entities were not malignant', Illustrative Case). At 5-month recurrence, CT showed an approximately 11 x 11 x 13-cm right flank/intra-abdominal mass with destruction of the lateral 11th rib costal cartilage, and ultrasound-guided biopsy of the recurrent retroperitoneal lesion showed grade 2 of 3 MPNST with extensive intralesional necrosis.",
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0017827",
+      "label": "Disease",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "MONDO:0002547",
+      "label": "Disease",
+      "name": "nerve sheath neoplasm",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Initial en bloc resection did not take oncological margins ('Margins were not taken due to the assumption that the entities were not malignant', Illustrative Case). At 5-month recurrence, CT showed an approximately 11 x 11 x 13-cm right flank/intra-abdominal mass with destruction of the lateral 11th rib costal cartilage, and ultrasound-guided biopsy of the recurrent retroperitoneal lesion showed grade 2 of 3 MPNST with extensive intralesional necrosis. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer + EBI OLS4 (2026-12-27): NF1=MONDO:0018975, MPNST=MONDO:0017827, peripheral nerve sheath tumor=MONDO:0002547. RTX-KG2 check: 0 direct edges for MONDO:0018975|MONDO:0017827. Left claim-only (semantic_triple: null, DESIGN.md A7) because this is a clinical recurrence timeline and malignant transformation observation following resection. Context: organism_id=NCBITaxon:9606, tissue_id=UBERON:0000916 (abdomen); assay_id left null (composite ultrasound-guided biopsy and CT imaging).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +45,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "abdomen",
+  "tissue_id": "UBERON:0000916",
   "assay": "ultrasound-guided biopsy and CT imaging"
 }
