@@ -3281,3 +3281,4 @@
 | Babovic-Vuksanovic et al. (2012) Eur J Hum Genet | 22258529 | 4 | 2026-12-26 | pending_5bcfb712, pending_0e3cd058, pending_63f00c8a, pending_606dae16 |
 | Jain M, Kekunnaya R (2020) — BMJ Case Rep | 33334746 | 2 | 2026-12-26 | pending_a05dd0a2, pending_7ebf5abc |
 | De Andrade Costa et al. (2022) — Neuro Oncol | 34043012 | 5 | 2026-12-26 | 6d66dadb, 3f266453, 891eafb5, e393541e, 7b0a522d |
+| Hozumi et al. (2019) | 31189769 | 8 | 2026-12-26 | pending_5f3bf016, pending_8a725aae, pending_dd2679aa, pending_5235231a, pending_d6ee11b3, pending_32139283, pending_129a22d9, pending_7a85381c |
