@@ -3565,3 +3565,4 @@
 | Dong MJ, Yang ZK, Yang J et al. (2022) — Medicine (Baltimore) | 35801779 | 3 | 2026-12-27 | pending_72922958, pending_881d5f7b, pending_90319b5c |
 | Abecunas et al. (2023) Cancer Res | 36409827 | 15 | 2026-12-27 | 97bd0e2a, 8911ebe6, a89b697e, 3be8d484, 00e3c3e8, 893f7e3b, 7278b59d, 01e0a403, 629ab05d, c7e42b9c, 99beb70b, b29d105a, d863d483, 02202644, bf4afaaa |
 | Kosako H, Yamashita Y, Tanaka K et al. (2022) — Medicina (Kaunas) | 36557032 | 4 | 2026-12-27 | 0835d6bd, 95ac1f81, 17c69f31, 8c02ab08 |
+| Bewley et al. (2022) — Neurol Genet | 37435433 | 5 | 2026-12-27 | a267bd6d, bf9727fb, 26698e8b, fb07fbf1, 93a1bb6d |
