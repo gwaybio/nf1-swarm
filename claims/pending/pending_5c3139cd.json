@@ -8,7 +8,32 @@
   "source_date": "2023-05-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006761",
+      "name": "fibromuscular dysplasia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002140",
+      "name": "Ischemic stroke",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004450",
+      "name": "carotid artery occlusion",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +44,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "5c3139cd",
   "claim_text": "Neurofibromatosis type 1 can co-occur with carotid fibromuscular dysplasia causing ischemic stroke, as observed in a 36-year-old woman with NF1 who developed right frontoparietal brain infarction with bilateral internal carotid artery occlusion.",
   "claim_type": "phenotype_association",
@@ -31,5 +62,5 @@
   "evidence_type": "ECO:0000180",
   "assay": "angiography and brain magnetic resonance imaging",
   "source_quote": "We report a case of a young patient with NF1 in whom IS was caused by fibromuscular dysplasia. An angiographic study demonstrated occlusion in the right internal carotid artery (ICA), just after its origin, and the left ICA, just before the intracranial portion, and brain magnetic resonance imaging showed the limits of an area of brain infarction in the right frontoparietal region.",
-  "notes": "Single-patient case report (36-year-old woman with NF1: multiple cafe-au-lait spots, plexiform neurofibromas, axillary freckling; childhood brain tumor surgery and carbamazepine for symptomatic epilepsy, no other comorbidities). Case Description states 'diagnosed with probable FMD, based on the arteriography findings' without renal artery involvement (Discussion). Two negative laboratory panels for SLE, rheumatoid arthritis, APS, and thrombophilia were collected 30 days apart; Discussion notes that because consensus requires a 12-week interval to confirm APS, 'technically, APS cannot be ruled out'."
+  "notes": "Single-patient case report (36-year-old woman with NF1: multiple cafe-au-lait spots, plexiform neurofibromas, axillary freckling; childhood brain tumor surgery and carbamazepine for symptomatic epilepsy, no other comorbidities). Case Description states 'diagnosed with probable FMD, based on the arteriography findings' without renal artery involvement (Discussion). Two negative laboratory panels for SLE, rheumatoid arthritis, APS, and thrombophilia were collected 30 days apart; Discussion notes that because consensus requires a 12-week interval to confirm APS, 'technically, APS cannot be ruled out'. [Otto 2026-12-27] Grounded via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (MONDO/HP/NCBITaxon, queried 2026-12-27). Claim-only (semantic_triple: null, DESIGN.md A7): describes disease-disease co-occurrence (NF1 + carotid FMD) causing ischemic stroke and bilateral ICA occlusion in a single patient; no Biolink predicate in edge_constraints.yaml v2.2 cleanly captures this multi-entity relationship. HP:0002140 (Ischemic stroke) retained as Phenotype (normalizes to MONDO:1060198 in Node Normalizer). RTX-KG2 (queried 2026-12-27): 0 edges for MONDO:0018975|MONDO:0006761, MONDO:0018975|MONDO:1060198, MONDO:0018975|HP:0002140, and MONDO:0006761|MONDO:1060198."
 }
