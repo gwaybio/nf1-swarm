@@ -3690,3 +3690,4 @@
 | LaDuca H et al. (2020) Genet Med | 31406321 | 2 | 2026-12-27 | 9acb34a9, 629104e1 |
 | Dorling et al. (2021) — N Engl J Med | 33471991 | 1 | 2026-12-27 | pending_8eb63a21 |
 | DeSisto J, Lucas JT Jr, Xu K et al. (2021) — Nat Commun | 34545084 | 4 | 2026-12-27 | pending_5495bd9c, pending_32529d3c, pending_61b6ec75, pending_51c4ba2b |
+| Holderfield et al. (2024) | 38589574 | 7 | 2026-12-27 | dd230590, 769e7a8a, 1c1de66b, 78ece908, 9edecb2b, 31325ca9, 46195818 |
