@@ -3406,3 +3406,4 @@
 | Friedrich RE et al. (2026) | 41487931 | 7 | 2026-12-27 | 47a17e35, 9558ec9d, e9cbf0f6, 672d20ad, 3879bd4d, 88c50a48, f4ad7228 |
 | Gebreselassie KZ et al. (2025) | 41487805 | 2 | 2026-12-27 | 54f561c3, 3f8f49f5 |
 | Noordhoek et al. (2025) | 41464147 | 10 | 2026-12-27 | 0aefe3d0, 514bbaef, 2da72308, 7bc447d5, 67e253e4, c86cc701, 8e2413f1, a8e8745e, f7dca908, d8cdcce6 |
+| Yahia et al. (2026) Eur J Pediatr | 41540280 | 5 | 2026-12-27 | 35f0b454, 07e55228, 48be6b0c, afc51378, 3424428f |
