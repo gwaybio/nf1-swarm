@@ -3858,3 +3858,4 @@
 | Incecık F, Ozlem HM, Altunbasak S (2013) J Neurosci Rural Pract | 24174788 | 6 | 2026-12-27 | ed26baea, 33e2efd2, dddd9d9c, 2bab5cd6, 52c1997b, cf0533b9 |
 | Doleman et al. (2013) Case Rep Radiol | 23984157 | 7 | 2026-12-27 | d1788bc1, 5ff559d4, 2be63c0c, f5ead4bd, 45e79c58, 3c135758, 98f6bfe6 |
 | Cacopardo et al. (2013) Case Rep Infect Dis | 23819079 | 3 | 2026-12-27 | pending_bef8bdab, pending_15f27ccb, pending_db717867 |
+| Makino et al. (2013) Case Rep Ophthalmol Med | 23781366 | 3 | 2026-12-27 | 8e62b605, 4968adf0, 89f56175 |
