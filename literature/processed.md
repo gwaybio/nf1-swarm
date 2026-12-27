@@ -3641,3 +3641,4 @@
 | Souza Mario Bueno L, Rosset C, Aguiar E et al. (2015) Int J Endocrinol | 26161090 | 6 | 2026-12-27 | 67b508da, 1f897dbc, 0d990688, 97831370, b293c821, 22175c9a |
 | El Moussaoui & Ismaili (2014) Pan Afr Med J | 25419318 | 3 | 2026-12-27 | e9d15fac, 9b0bba3c, a2e7fdc3 |
 | Conzo et al. (2014) World J Surg Oncol | 24708790 | 1 | 2026-12-27 | pending_c104d5ee |
+| Ishida M, Okabe H (2013) Oncol Lett | 24137429 | 2 | 2026-12-27 | pending_c6c94eae, pending_d93198ca |
