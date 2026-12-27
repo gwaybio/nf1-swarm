@@ -8,7 +8,38 @@
   "source_date": "2026-02-12",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:85993",
+      "name": "palbociclib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "name": "trametinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1060257",
+      "name": "low-grade serous ovarian carcinoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:3845",
+      "name": "KRAS",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +51,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "ovary",
+  "tissue_id": "UBERON:0000992",
   "pending_id": "304abedd",
   "claim_text": "In human KRAS/NF1-mutant low-grade serous ovarian carcinoma (LGSOC) cell lines (n = 3), low-dose combination treatment with palbociclib (125 nM) and trametinib (5.5 nM) for 90 h produces antagonistic drug effects (combination index CI > 1) and inferior cell growth inhibition compared with high-dose trametinib monotherapy (50 nM).",
   "claim_type": "drug_response",
@@ -32,5 +70,5 @@
   "knowledge_level": "observation",
   "assay": "cell counting, growth rate (GR) calculation, and CompuSyn combination index (CI) synergy analysis after 90 h drug treatment",
   "source_quote": "Thus, low-dose TRA and PLB combination (5.5 nM TRA + 125 nM PLB) achieved similar cell inhibitory effects as high-dose TRA treatment (50 nM) in the KRAS/NF1-wild-type cell lines only. On the contrary, low-dose combination elicited antagonistic drug effects (CI > 1) and inferior cell inhibitory effects compared to high-dose TRA treatment (50 nM) in the KRAS/NF1-mutant lines (Figure 3A,B; Table S6).",
-  "notes": "Method anchor: Section 2.3 ('we selected three KRAS/NF1-mutant cell lines ... and three KRAS/NF1-wild-type cell lines') and Methods 4.7-4.8 (90 h treatment, 3 technical and 3 biological replicates; CompuSyn CI > 1 indicates antagonism). Result is reported for the KRAS/NF1-mutant group (n = 3) as a whole; supplementary Tables S5 and S6 listing individual cell line genotypes and per-line CI/GR values were not accessible in the PMC full-text XML."
+  "notes": "Method anchor: Section 2.3 ('we selected three KRAS/NF1-mutant cell lines ... and three KRAS/NF1-wild-type cell lines') and Methods 4.7-4.8 (90 h treatment, 3 technical and 3 biological replicates; CompuSyn CI > 1 indicates antagonism). Result is reported for the KRAS/NF1-mutant group (n = 3) as a whole; supplementary Tables S5 and S6 listing individual cell line genotypes and per-line CI/GR values were not accessible in the PMC full-text XML. [Otto 2026-12-27] Claim-only (semantic_triple: null per DESIGN.md A7): two-drug combination antagonism (palbociclib + trametinib vs trametinib monotherapy) has no clean binary Biolink predicate. Grounded via SRI Name Resolver/Node Normalizer (2026-12-27), nf1_core_cache, and EBI OLS4 MONDO (2026-12-27): CHEBI:85993 (palbociclib), CHEBI:75998 (trametinib), MONDO:1060257 (low-grade serous ovarian carcinoma), NCBIGene:4763 (NF1), NCBIGene:3845 (KRAS), NCBITaxon:9606 (human), UBERON:0000992 (ovary). RTX-KG2 check (2026-12-27): 0 edges for CHEBI:75998|MONDO:1060257, CHEBI:85993|MONDO:1060257, CHEBI:75998|MONDO:0005211, CHEBI:85993|MONDO:0005211."
 }
