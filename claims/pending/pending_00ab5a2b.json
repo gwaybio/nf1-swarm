@@ -7,11 +7,28 @@
   "source_year": 2018,
   "source_date": "2018-09-18",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,11 +52,13 @@
   "knowledge_level": "observation",
   "source_quote": "The c.703_704delTA NF1 mutation was cosegregated with the disease within this family. And no other mutation of NF1 was revealed.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "PCR amplification and Sanger sequencing (ABI 377XL)",
   "variant": {
     "text": "c.703_704delTA",
     "reference_sequence": "not stated"
   },
-  "notes": "Three-generation Chinese pedigree of 8 individuals; 7 tested from peripheral blood genomic DNA: 3 NF1 patients (III:1, III:2, II:4; diagnosed by NIH criteria, with III:2 also confirmed by excisional biopsy) and 4 asymptomatic members (I:2, II:2, II:3, II:5) (Subjects and Methods: 'including three patients with NF1 (III:1, III:2, II:4) and four asymptomic members (I:2, II:2, II:3, II:5)'). Variant also absent from public databases (Results and Discussion). No RefSeq transcript accession stated."
+  "notes": "Three-generation Chinese pedigree of 8 individuals; 7 tested from peripheral blood genomic DNA: 3 NF1 patients (III:1, III:2, II:4; diagnosed by NIH criteria, with III:2 also confirmed by excisional biopsy) and 4 asymptomatic members (I:2, II:2, II:3, II:5) (Subjects and Methods: 'including three patients with NF1 (III:1, III:2, II:4) and four asymptomic members (I:2, II:2, II:3, II:5)'). Variant also absent from public databases (Results and Discussion). No RefSeq transcript accession stated. [Otto 2026-12-27] Grounded via SRI Name Resolver/Node Normalizer (nf1_core_cache) and EBI OLS4 (2026-12-27): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), NCBITaxon:9606 (Homo sapiens), UBERON:0000178 (blood); ECO:0000180 verified via identifier_lookups.py; assay_id omitted (no exact single OBI term for PCR + ABI 377XL Sanger sequencing). variant_normalizer.py could not normalize c.703_704delTA because no RefSeq transcript accession was stated in the paper. RTX-KG2 lookup via batch_ground_lookup.py returned 0 matches for NCBIGene:4763|MONDO:0018975 (empty response; may reflect query/endpoint limitation rather than absence)."
 }
