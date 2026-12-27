@@ -3298,3 +3298,4 @@
 | Georgescu MM (2024) Cancers (Basel) | 38254850 | 8 | 2026-12-26 | pending_02fe25fc, pending_390ee767, pending_523f086d, pending_a2a6af48, pending_aa893380, pending_c65d0dfe, pending_d5b1e2b8, pending_f041589a |
 | Mroue et al. (2015) PLoS Genet | 26000738 | 12 | 2026-12-26 | b383c120, 537b54e4, 69050b0c, a5f0ce35, 1e54531a, eb0e56cb, 123186e5, 1440813a, fdc2a425, 980be7bc, b0853235, 39b57099 |
 | Picariello et al. (2022) Cancers (Basel) | 35159015 | 10 | 2026-12-26 | 143043f7, 1521eb43, 16dcd034, b8d74db4, be5aa196, d59b194f, e9a32df1, eb317f18, f5f368b7, ff59b605 |
+| Virk et al. (2015) | 25950952 | 1 | 2026-12-26 | 682eae18 |
