@@ -10,7 +10,28 @@
   "source_date": "2012-12-04",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018017",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10645",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P08247",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +42,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "appendix",
+  "tissue_id": "UBERON:0001154",
   "pending_id": "5e2d10d0",
   "claim_text": "In a 60-year-old woman with NF1 and appendiceal goblet cell carcinoid subtype B, the tumor stained positive for the neuroendocrine markers chromogranin A (CgA) and synaptophysin by immunohistochemistry and positive for mucin on Alcian blue staining.",
   "claim_type": "phenotype_association",
   "assay": "immunohistochemistry and Alcian blue staining",
   "source_quote": "The diagnosis of a goblet cell carcinoid was confirmed by positive immunostaining for the neuroendocrine markers chromogranin A (CgA) (Figure 1(B)) and synaptophysin (Figure 1(C)). Further, mucin was seen in Alcian blue-stained slides (Figure 1(D)).",
-  "notes": "Patient context from Section 2 ('Patient'): 'A 60-year-old woman with known NF1 displaying the classical features including multiple neurofibromas' with 'goblet cell carcinoid subtype B (Figure 1(A))' in the appendix. The immediately following sentence in Section 2 also reports 'Proliferation index showed a Ki67 index of 30–40%'."
+  "notes": "Patient context from Section 2 ('Patient'): 'A 60-year-old woman with known NF1 displaying the classical features including multiple neurofibromas' with 'goblet cell carcinoid subtype B (Figure 1(A))' in the appendix. The immediately following sentence in Section 2 also reports 'Proliferation index showed a Ki67 index of 30–40%'. Grounding (2026-12-27, Otto; SRI Name Resolver + Node Normalizer): neurofibromatosis type 1 -> MONDO:0018975 (Disease), goblet cell carcinoid -> MONDO:0018017 (Disease, 'goblet cell carcinoma'), chromogranin A (CgA) -> UniProtKB:P10645 (Protein; Node Normalizer canonical NCBIGene:1113 CHGA), synaptophysin -> UniProtKB:P08247 (Protein; Node Normalizer canonical NCBIGene:6855 SYP), organism human -> NCBITaxon:9606, tissue appendix -> UBERON:0001154 ('vermiform appendix'). Mucin is a generic glycoprotein family (no single gene/protein CURIE) and is omitted from related_nodes; composite assay ('immunohistochemistry and Alcian blue staining') left without a single OBI assay_id. Claim-only (semantic_triple: null): tumor IHC/histochemical marker staining observation has no matching Biolink predicate in edge_constraints.yaml. RTX-KG2 check: 0 edges for MONDO:0018975|MONDO:0018017."
 }
