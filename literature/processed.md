@@ -3498,3 +3498,4 @@
 | Su L, Lu AY, Narasimhamurthy M et al. (2026) — Cureus | 41694968 | 1 | 2026-12-27 | 17731bc0 |
 | Saito R, Hanihara M, Okamoto T et al. (2025) — Neurosurg Pract | 41163739 | 5 | 2026-12-27 | pending_0cd68f95, pending_358ecee2, pending_18a7c0a4, pending_e88bd892, pending_fa5b7a78 |
 | Harahsheh et al. (2026) — Ann Intern Med Clin Cases | 41696550 | 6 | 2026-12-27 | pending_41216767, pending_ceef46e8, pending_9fa4c844, pending_92e0a729, pending_b8fa5e7a, pending_cdcfcae3 |
+| Chang Y, Chen Y, Zhao W et al. (2025) — Front Oncol — PMID:40761243 | 40761243 | 3 | 2026-12-27 | 25ef0481, 4abee31c, 58bab85c |
