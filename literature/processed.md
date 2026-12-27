@@ -3829,3 +3829,4 @@
 | Nemmi et al. (2019) | 31077476 | 11 | 2026-12-27 | e034af40, 424ba881, 4ad80ae3, 0c90ddb6, 6e55d8c2, a6121eb4, f61ea385, 43a634cd, 083404b7, ec176b27, fd0f6937 |
 | Ho CY, Deardorff R, Kralik SF et al. (2019) Neuroradiology | 30684113 | 4 | 2026-12-27 | pending_ece53db8, pending_d7e0a4ce, pending_6d83c267, pending_c1f76758 |
 | Giuffrida R, Uranitsch M, Schmid K et al. (2017) — Dermatol Pract Concept | 29214112 | 2 | 2026-12-27 | pending_faad3548, pending_38b9f693 |
+| Kase S, Shinohara T, Noda M et al. (2017) | 28503443 | 3 | 2026-12-27 | 5eb533d1, 463c85cc, adb901c0 |
