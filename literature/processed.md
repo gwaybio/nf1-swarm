@@ -3683,3 +3683,4 @@
 | Razis et al. (2020) Transl Oncol | 31891871 | 8 | 2026-12-27 | 01e2eb25, 2c0e791b, 4c45ed2e, 74641db9, 291492a4, 42cb95b1, ab8dcaa8, 989102b2 |
 | İsikay S, Yilmaz K (2013) BMJ Case Rep | 23355572 | 3 | 2026-12-27 | 3a7b33de, 2f1357fd, f3baaea6 |
 | Jovanović A, Tošić N, Marjanović I et al. (2023) — Int J Mol Sci | 38139220 | 1 | 2026-12-27 | 37e9890e |
+| Goetz et al. (2024) Clin Cancer Res | 37889120 | 4 | 2026-12-27 | pending_9ca247c1, pending_e3108e56, pending_86ba7f51, pending_1c861054 |
