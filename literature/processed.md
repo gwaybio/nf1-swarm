@@ -3695,3 +3695,4 @@
 | Wakamatsu I et al. (2021) — Radiol Case Rep | 34422150 | 3 | 2026-12-27 | pending_691bdd86, pending_9f5f1c54, pending_906ee98d |
 | Mantelli F, Abdolrahimzadeh S, Mannino G et al. (2014) — Case Rep Ophthalmol | 25762928 | 4 | 2026-12-27 | 8c663f1b, 2d29bd63, 3d976419, 717d5cef |
 | Triggiani et al. (2019) | 30198445 | 5 | 2026-12-27 | 37c4ffe5, 898cae89, 6a0d5bd7, 35baefe9, ccaa24c5 |
+| Sukhanova et al. (2022) | 35655404 | 3 | 2026-12-27 | pending_60c588d4, pending_2c09ffd1, pending_557678d0 |
