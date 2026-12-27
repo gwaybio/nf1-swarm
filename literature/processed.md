@@ -3597,3 +3597,4 @@
 | Wang Y, Lu XF, Chen LL et al. (2020) — World J Clin Cases | 32337207 | 2 | 2026-12-27 | c432f49e, 3df04f5a |
 | Rahou FZ et al. (2020) — Int J Surg Case Rep | 33049646 | 4 | 2026-12-27 | c8f7b228, 8603cd67, f83e27ca, 12827596 |
 | Kou YW et al. (2019) — World J Clin Cases | 31911924 | 4 | 2026-12-27 | 923eec13, f6a8c560, e244bce0, 1b6a8513 |
+| Fernandez KS, Turski ML, Shah AT et al. (2019) | 31645347 | 5 | 2026-12-27 | pending_82c4f2aa, pending_e7ee0939, pending_9ad0f5dc, pending_1ec4f1ff, pending_453f62e3 |
