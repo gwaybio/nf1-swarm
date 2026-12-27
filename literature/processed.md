@@ -3868,3 +3868,4 @@
 | Sanjeev R, Kumaravelu S (2012) — Med J Armed Forces India | 24669042 | 2 | 2026-12-27 | pending_3b871136, pending_d90fa053 |
 | Xiao H, Lis JT, Xiao H et al. (1994) Nucleic Acids Res — CTF/NF1 (Nuclear Factor 1 / CCAAT-box-binding transcription factor) and RNA Pol II CTD transcriptional activation; out of scope (NF1 homonym), 0 NF1 claims | 8029001 | 0 | 2026-12-27 | 0 claims |
 | Rihani FB (2009) BMJ Case Rep | 21686819 | 2 | 2026-12-27 | pending_e2a06c5a, pending_f1ed661a |
+| Bishop et al. (2009) Eukaryot Cell | 19717739 | 5 | 2026-12-27 | pending_9344c723, pending_6f09a8df, pending_ddc99751, pending_b8d450b6, pending_115c61c6 |
