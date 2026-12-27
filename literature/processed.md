@@ -3809,3 +3809,4 @@
 | de Blank et al. (2020) Neurooncol Adv | 32642741 | 5 | 2026-12-27 | f91892f9, ed567b0b, 7e78821c, d8b6acd3, 85ab7d71 |
 | Freedman I, Koo A, Yeagle E et al. (2020) — Surg Neurol Int | 32363055 | 6 | 2026-12-27 | 4615be66, 8354fe13, 92b55344, 59be5f35, 765eef21, 89ef9a10 |
 | Zhu H, Yang J, Yang S (2020) — Exp Ther Med | 32104235 | 5 | 2026-12-27 | 32b87812, 58aabddc, 60ae7ba7, 443b915e, 0dc65b6e |
+| La Rosa S, Browder V, Bakker AC et al. (2020) EMBO Mol Med — retrospective funding portfolio analysis of 98 NF1-MEK research grants (02.33M, 2006-2017) across NIH, CDMRP, CTF, NTAP, and other funders plus ClinicalTrials.gov listing of 23 MEK inhibitor trials (PMC6949486 full text read; no ErratumIn; science policy/funding commentary with no primary NF1 biological or clinical outcome findings; out of scope, 0 NF1 claims) | 31793149 | 0 | 2026-12-27 | 0 claims |
