@@ -10,7 +10,33 @@
   "source_date": "2022-07-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009735",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28906",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +47,22 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "2d43a387",
   "claim_text": "Histopathology and immunohistochemistry of the resected C1-C2 spinal neurofibroma in an NF1 patient showed a benign neurofibroma with strong multifocal S100 and CD34 positivity, scattered entrapped neurofilament-positive axons, low Ki-67 staining, and no high cellularity, high mitotic activity, or signs of transformation to a malignant nerve sheath tumor.",
   "claim_type": "phenotype_association",
   "source_quote": "Histopathology studies were completed and showed a neurofibroma with associated peripheral nerve and dorsal root ganglion neurons without evidence of high cellularity, or high mitotic activity. By immunohistochemistry, tumor cells show multifocal, strong positivity for S100 and CD34 as expected (Figure 3A-3C). Neurofilaments were present in almost all sections which highlight scattered entrapped axons. Ki-67 stained few cells and pointed to a benign nature of the lesion without signs of potential transformation to a malignant nerve sheath tumor.",
   "tissue": "spinal neurofibroma",
   "assay": "histopathology and immunohistochemistry",
-  "notes": "Single-patient NF1 case report (51-year-old man; Case presentation, paragraph 5, Figure 3A-3C). Histopathology showed associated peripheral nerve and dorsal root ganglion neurons."
+  "notes": "Single-patient NF1 case report (51-year-old man; Case presentation, paragraph 5, Figure 3A-3C). Histopathology showed associated peripheral nerve and dorsal root ganglion neurons. Grounding (Otto, 2026-12-27; SRI Name Resolver + SRI Node Normalizer + RTX-KG2 live API; edge_constraints v2.2): claim-only (semantic_triple: null) because histopathology and IHC biomarker profile (S100+, CD34+, neurofilament+ axons, low Ki-67, absence of MPNST transformation) has no matching Biolink predicate in edge_constraints. CD34 (UniProtKB:P28906, normalizes to NCBIGene:947) and Ki-67/MKI67 (UniProtKB:P46013, normalizes to NCBIGene:4288) grounded as Protein for IHC antigens; S100 and neurofilaments are protein families without an unambiguous single-protein CURIE and were not guessed. Context: NCBITaxon:9606; tissue_id omitted (tumor identity belongs in HP/MONDO, not UBERON); assay_id omitted (composite assay). RTX-KG2 edge check: MONDO:0018975|HP:0009735 (0 matches)."
 }
