@@ -8,7 +8,23 @@
   "source_date": "2021-08-12",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003811",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +35,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -46,5 +67,5 @@
     "text": "c.7127-1=/G>T P",
     "reference_sequence": "NM_000267.3"
   },
-  "notes": "Single-patient case report of a preterm male neonate born at 27 weeks 4 days gestation (1180 g; Case presentation). Clinical course prior to death included respiratory distress syndrome, three surfactant doses, high-frequency oscillatory ventilation, \"a large patent ductus arteriosus with severe PAH and mild dilation of the right ventricle in addition to mild globally impaired ventricular functions\" on echocardiography, inhaled nitric oxide, inotropic support, and left-sided tension pneumothorax requiring chest tube insertion. The paper reports the WES finding verbatim as \"homozygous NF1 (NM_000267.3) variant (c.7127-1=/G>T P)\"; non-standard HGVS notation (\"=/G>T P\") is preserved verbatim per DESIGN.md A5."
+  "notes": "Single-patient case report of a preterm male neonate born at 27 weeks 4 days gestation (1180 g; Case presentation). Clinical course prior to death included respiratory distress syndrome, three surfactant doses, high-frequency oscillatory ventilation, \"a large patent ductus arteriosus with severe PAH and mild dilation of the right ventricle in addition to mild globally impaired ventricular functions\" on echocardiography, inhaled nitric oxide, inotropic support, and left-sided tension pneumothorax requiring chest tube insertion. The paper reports the WES finding verbatim as \"homozygous NF1 (NM_000267.3) variant (c.7127-1=/G>T P)\"; non-standard HGVS notation (\"=/G>T P\") is preserved verbatim per DESIGN.md A5. [Otto 2026-12-27] Claim-only (semantic_triple: null per DESIGN.md A7; clinical outcome / neonatal death despite maximal support). Grounded MONDO:0018975 (neurofibromatosis type 1, Disease; SRI NodeNormalizer/NF1 core cache), NCBIGene:4763 (NF1, Gene; SRI NodeNormalizer/NF1 core cache), HP:0003811 (Neonatal death, Phenotype; EBI OLS4 HPO), NCBITaxon:9606 (human). assay_id left null (no exact OBI match for whole-exome sequencing in OLS4). Variant normalization via variant_normalizer.py returned HTTP 404 on non-standard HGVS \"c.7127-1=/G>T P\"; original text and NM_000267.3 preserved verbatim. RTX-KG2 check: 0 existing edges for NCBIGene:4763 -> HP:0003811."
 }
