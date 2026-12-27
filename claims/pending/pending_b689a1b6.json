@@ -6,8 +6,30 @@
   "source_year": 2026,
   "source_date": "2026-12-10",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011908",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "juvenile myelomonocytic leukemia",
+    "object_id": "MONDO:0011908"
+  },
   "bel_notation": null,
   "source_tier": "primary",
   "curation_history": [
@@ -15,22 +37,29 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "In a 7-year-old male with neurofibromatosis and a germline NF1 c.1392+1G>C splice-site mutation who developed juvenile myelomonocytic leukemia (JMML) with normal cytogenetics and FISH, NGS detected NF1 c.1392+1G>C at 94% variant allele frequency (VAF), indicating a second somatic NF1 hit.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "source_quote": "Case 210 involved a 7-year-old male with a germline NF1 c.1392+1G>C mutation who presented with splenomegaly, leukocytosis, monocytosis, and 3% circulating abnormal myeloblasts expressing CD7. The marrow was hypercellular with 7% myeloblasts, and cytogenetic and FISH analyses were normal. NGS showed the NF1 mutation at 94% VAF, suggesting a second, somatic NF1 mutation in addition to the known germline mutation. The diagnosis was JMML in the setting of neurofibromatosis with germline NF1 mutation.",
   "tissue": "bone marrow",
+  "tissue_id": "UBERON:0002371",
   "assay": "next-generation sequencing (NGS), cytogenetics, and FISH",
   "variant": {
     "text": "c.1392+1G>C",
     "reference_sequence": "not stated"
   },
-  "notes": "SH/EAHP 2025 Workshop Case 210 (submitted by Melissa Delio, Yale; Table 1). Table 1 lists Molecular/NGS variants: 'NF1 c.1392+1G>C', Cytogenetics: 'Normal', Germline testing: 'NF1 c.1392+1G>C', Proposed Dx: 'Myelomonocytic proliferation with 8% blasts; most compatible with JMML', Panel Dx: 'JMML with germline NF1 mutation'. Fig. 2E-F show left-shifted myelopoiesis and CD34-positive increased blasts on bone marrow biopsy.",
+  "notes": "SH/EAHP 2025 Workshop Case 210 (submitted by Melissa Delio, Yale; Table 1). Table 1 lists Molecular/NGS variants: 'NF1 c.1392+1G>C', Cytogenetics: 'Normal', Germline testing: 'NF1 c.1392+1G>C', Proposed Dx: 'Myelomonocytic proliferation with 8% blasts; most compatible with JMML', Panel Dx: 'JMML with germline NF1 mutation'. Fig. 2E-F show left-shifted myelopoiesis and CD34-positive increased blasts on bone marrow biopsy. Grounding (Otto, 2026-12-27; SRI Name Resolver + Node Normalizer + nf1_core_cache, Biolink edge_constraints v2.2): NF1=NCBIGene:4763, juvenile myelomonocytic leukemia=MONDO:0011908, neurofibromatosis type 1=MONDO:0018975, human=NCBITaxon:9606, bone marrow=UBERON:0002371; ECO:0000180 (clinical study evidence) verified via identifier_lookups.py. RTX-KG2 edge check (NCBIGene:4763|MONDO:0011908): 0 matches. variant_normalizer.py could not normalize c.1392+1G>C because no reference transcript was stated in the paper.",
   "pending_id": "b689a1b6"
 }
