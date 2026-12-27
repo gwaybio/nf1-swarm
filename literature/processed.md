@@ -3938,3 +3938,4 @@
 | Wei CJ, Peng LL, Chuang MH et al. (2022) — Front Oncol | 36505768 | 3 | 2026-12-27 | 39b677fe, ae4861b1, 05cb3687 |
 | Almousa M, Albeiruti A, Aljomaa M et al. (2022) — SAGE Open Med Case Rep | 36507059 | 2 | 2026-12-27 | pending_d3ba4266, pending_c117196b |
 | Pamuk Ç, Moralar Ü (2023) — Cureus | 36814736 | 3 | 2026-12-27 | c3ce393d, dd8a93ec, 865901df |
+| Hamdani O, Al-Yahyai B, Stephen E et al. (2022) — Sultan Qaboos Univ Med J | 36407713 | 1 | 2026-12-27 | pending_3145198d |
