@@ -4026,3 +4026,4 @@
 | Motoyama et al. (2018) | 29511546 | 5 | 2026-12-27 | 29e4d0f5, af5f14ed, 452b9c05, 721b37ba, 907876a0 |
 | Editorial Office (2017) World J Oncol — Retraction Notice to 'Repeated Multiple Neurofibromatosis Type 1 in the Right Lower Limb: A Case Report' (PMID:29147436, DOI:10.14740/wjon1011w, retracted due to author conflicts of interest; PMC5755629 full text & PubMed XML verified; PublicationType=Retraction Notice; retracted article PMID:29147436 not present in claims/ or processed.md; no extractable NF1 findings, 0 claims) | 29319059 | 0 | 2026-12-27 | 0 claims |
 | Dogan GM, Siğirci A, Karaca L (2018) | 29493184 | 4 | 2026-12-27 | ae54bdf8, 2d50a5c5, 18bcb0d0, e89d73a7 |
+| Tchernev G, Chokoeva AA, Wollina U et al. (2018) | 29483987 | 2 | 2026-12-27 | 80473491, 311c1cb7 |
