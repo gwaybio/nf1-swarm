@@ -3320,3 +3320,4 @@
 | Jeong SC, Kim JJ, Choi SY et al. (2018) — J Thorac Dis | 29707374 | 4 | 2026-12-26 | b1925c39, f5cabc1a, 86d0add5, 5605594b |
 | Tomaszewski D, Beta S, Rogowski JA (2017) Kardiochir Torakochirurgia Pol — case report of a 33-year-old man with primary pulmonary malignant triton tumor infiltrating the left atrium/ventricle and metastasizing to the small intestine (PMC5404130 full text read; no NF1 diagnosis, stigmata, family history, or genetic testing reported; NF1 mentioned only once in background discussion citing McConnell & Giacomantonio 2012 PMID:22253011; out of scope, 0 NF1 claims) | 28515751 | 0 | 2026-12-26 | 0 claims |
 | Aihara K, Mukasa A, Gotoh K et al. (2014) Neuro Oncol | 24285547 | 1 | 2026-12-26 | pending_16965f07 |
+| Trinh P, Li S, Sarin KY (2022) — JAMA Dermatol | 36001333 | 4 | 2026-12-26 | c76996dd, 374d486d, b6e06d23, 2895b877 |
