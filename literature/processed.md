@@ -4012,3 +4012,4 @@
 | Kim JY et al. (2019) | 31374061 | 5 | 2026-12-27 | 863e494e, e53a21ce, 0c7c3b06, bc8ce59b, fafab221 |
 | Furukawa M et al. (2019) Respirol Case Rep | 31346470 | 5 | 2026-12-27 | pending_7f08158c, pending_7e157ab0, pending_bf389368, pending_714fc21d, pending_a6d4a18c |
 | Herath et al. (2019) | 31057798 | 3 | 2026-12-27 | 1b2504ee, 6893e024, ff4f6dab |
+| Friedrich & Hagel (2019) | 30984511 | 4 | 2026-12-27 | 34d6401b, c35070ac, 0b6c9267, 42ad6cc2 |
