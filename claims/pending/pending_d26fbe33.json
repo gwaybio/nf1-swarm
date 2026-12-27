@@ -17,12 +17,28 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:29072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "spindle cell",
@@ -35,12 +51,17 @@
   "assay": "G-banding karyotyping, paired-end RNA sequencing, RT-PCR, and Sanger sequencing",
   "assay_id": null,
   "variant": null,
-  "notes": "Single case report of a 16-year-old male with a 4.2 cm well-demarcated spindle cell tumor of uncertain malignancy in the left deltoid region (Case history; karyotype 46,XY,t(3;17)(p21;q12),del(10)(q24)[11] in Results/G-banding; RT-PCR with SETD2-7227F1 and NF1-020-452R1 primers amplified a 268 bp cDNA fragment in Results). Tumor was focally CD34/CD99-positive, negative for STAT6, NAB2-STAT6, and FUS rearrangement; no local recurrence at 3 years post-resection.",
+  "notes": "Single case report of a 16-year-old male with a 4.2 cm well-demarcated spindle cell tumor of uncertain malignancy in the left deltoid region (Case history; karyotype 46,XY,t(3;17)(p21;q12),del(10)(q24)[11] in Results/G-banding; RT-PCR with SETD2-7227F1 and NF1-020-452R1 primers amplified a 268 bp cDNA fragment in Results). Tumor was focally CD34/CD99-positive, negative for STAT6, NAB2-STAT6, and FUS rearrangement; no local recurrence at 3 years post-resection. Grounding (otto, 2026-12-27): SRI Name Resolver + Node Normalizer (queried 2026-12-27) resolved SETD2 -> NCBIGene:29072 (Gene), NF1 -> NCBIGene:4763 (Gene), spindle cell neoplasm -> MONDO:0020664 (Disease), human -> NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py. Left claim-only (semantic_triple: null, DESIGN.md A7) because the finding is a somatic two-gene SETD2-NF1 fusion from t(3;17)(p21;q12) without a canonical Mutation CURIE, and no Biolink predicate captures a two-gene fusion without distorting the subject. Context IDs cell_type_id/tissue_id/assay_id left null (spindle cell is tumor morphology captured in MONDO; no exact UBERON term for deltoid region; multi-assay string). RTX-KG2 (queried 2026-12-27): 0 edges for NCBIGene:4763-MONDO:0020664, NCBIGene:29072-MONDO:0020664, and NCBIGene:4763-NCBIGene:29072.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }

@@ -17,12 +17,28 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:29072",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020664",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": "spindle cell",
@@ -35,12 +51,17 @@
   "assay": "paired-end RNA sequencing, RT-PCR, and Sanger sequencing",
   "assay_id": null,
   "variant": null,
-  "notes": "Fusion breakpoint was identical between FusionCatcher RNA-seq analysis and Sanger sequencing of the 268 bp RT-PCR amplicon (Results). Chimeric protein coding consequence is predicted from the sequenced fusion transcript; functional impact on H3K36 methylation was not tested experimentally.",
+  "notes": "Fusion breakpoint was identical between FusionCatcher RNA-seq analysis and Sanger sequencing of the 268 bp RT-PCR amplicon (Results). Chimeric protein coding consequence is predicted from the sequenced fusion transcript; functional impact on H3K36 methylation was not tested experimentally. Grounding (otto, 2026-12-27): SRI Name Resolver + Node Normalizer (queried 2026-12-27) resolved SETD2 -> NCBIGene:29072 (Gene), NF1 -> NCBIGene:4763 (Gene), spindle cell neoplasm -> MONDO:0020664 (Disease), human -> NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py. Left claim-only (semantic_triple: null, DESIGN.md A7) because the claim specifies fusion transcript exon structure (SETD2 exons 1-18 to NF1-020 exon 3) and predicted chimeric protein domain replacement (SRI domain replaced by 30 NF1-encoded aa), which has no fitting Biolink predicate. Context IDs cell_type_id/tissue_id/assay_id left null (spindle cell is tumor morphology captured in MONDO; no exact UBERON term for deltoid region; multi-assay string). RTX-KG2 (queried 2026-12-27): 0 edges for NCBIGene:4763-MONDO:0020664, NCBIGene:29072-MONDO:0020664, and NCBIGene:4763-NCBIGene:29072.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
