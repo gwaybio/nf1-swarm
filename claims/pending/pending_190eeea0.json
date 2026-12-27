@@ -9,13 +9,44 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P13693",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q05639",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1917",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006414",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "190eeea0",
@@ -26,5 +57,5 @@
   "knowledge_level": "observation",
   "source_quote": "Inhibiting the TCTP-EF1A2 interaction with EF1A2 siRNAs or a TCTP inhibitor, artesunate, significantly down-regulated the factors related to protein translation and caused dramatic suppression of growth/translation in NF1-associated tumors.",
   "assay": "EF1A2 siRNA knockdown",
-  "notes": "Full text unavailable, extracted from abstract (PMC6356078 publisher blocks programmatic XML download). Split from artesunate intervention in the same sentence."
+  "notes": "Full text unavailable, extracted from abstract (PMC6356078 publisher blocks programmatic XML download). Split from artesunate intervention in the same sentence. Grounded by Otto on 2026-12-27 via SRI Name Resolver & Node Normalizer (taxon NCBITaxon:9606) and edge_constraints.yaml v2.2: TCTP=UniProtKB:P13693, EF1A2=UniProtKB:Q05639 (gene EEF1A2=NCBIGene:1917), translational elongation=GO:0006414, neurofibromatosis type 1=MONDO:0018975. Left claim-only (semantic_triple: null) per DESIGN.md A7: siRNA knockdown intervention suppressing tumor growth and translation; no Biolink predicate in edge_constraints.yaml v2.2 models RNAi perturbation to tumor growth suppression. RTX-KG2 check (2026-12-27): 0 edges for UniProtKB:P13693|UniProtKB:Q05639 and NCBIGene:7178|NCBIGene:1917."
 }

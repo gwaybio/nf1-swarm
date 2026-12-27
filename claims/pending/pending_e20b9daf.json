@@ -7,15 +7,53 @@
   "source_date": "2019-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "artesunate",
+    "subject_id": "CHEBI:63918",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:63918",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P13693",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q05639",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006414",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "e20b9daf",
@@ -26,5 +64,5 @@
   "knowledge_level": "observation",
   "source_quote": "Inhibiting the TCTP-EF1A2 interaction with EF1A2 siRNAs or a TCTP inhibitor, artesunate, significantly down-regulated the factors related to protein translation and caused dramatic suppression of growth/translation in NF1-associated tumors.",
   "assay": "artesunate treatment",
-  "notes": "Full text unavailable, extracted from abstract (PMC6356078 publisher blocks programmatic XML download). Split from EF1A2 siRNA intervention in the same sentence."
+  "notes": "Full text unavailable, extracted from abstract (PMC6356078 publisher blocks programmatic XML download). Split from EF1A2 siRNA intervention in the same sentence. Grounded by Otto on 2026-12-27 via SRI Name Resolver & Node Normalizer (taxon NCBITaxon:9606) and edge_constraints.yaml v2.2: artesunate=CHEBI:63918 (canonical for CHEMBL.COMPOUND:CHEMBL361497), neurofibromatosis type 1=MONDO:0018975, TCTP=UniProtKB:P13693, EF1A2=UniProtKB:Q05639, translational elongation=GO:0006414. Triple CHEBI:63918 BENEFICIAL_IN_MODELS_OF MONDO:0018975 (biolink:beneficial_in_models_for; preclinical evidence_strength 2). RTX-KG2 check (2026-12-27): 0 edges for CHEBI:63918|MONDO:0018975, CHEBI:63918|UniProtKB:P13693, and CHEBI:63918|NCBIGene:7178."
 }
