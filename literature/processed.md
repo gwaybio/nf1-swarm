@@ -3797,3 +3797,4 @@
 | Zhang et al. 2022 | 34106871 | 6 | 2026-12-27 | pending_3e50ac26, pending_24fb52c3, pending_62c6e317, pending_b993620c, pending_d900ce93, pending_525a3f64 |
 | Tezol O, Balcı Y, Alakaya M et al. (2022) | 34005845 | 13 | 2026-12-27 | 6ca310ae, abb6f02b, 20fa01f7, bbf2195f, 9d99e3e0, 0497220a, b706db54, 2ba8ce58, bea89e38, 2caa1c38, a1a94ece, b33db598, 44c81cfe |
 | Larribère L, Utikal J (2021) J Clin Med | 34362135 | 8 | 2026-12-27 | 054dce68, 31b2c007, fc465a04, c2022df0, 0af0c9ff, bdea2c49, 889f548d, adfb1f36 |
+| Vagge et al. (2021) PLoS One | 33956880 | 10 | 2026-12-27 | pending_1953addd, pending_db221f36, pending_61fb5cde, pending_f63138b3, pending_a6f86120, pending_a962dd44, pending_20f1b9e5, pending_abef4771, pending_aa0271d7, pending_7e36fa36 |
