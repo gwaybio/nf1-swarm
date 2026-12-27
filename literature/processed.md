@@ -3693,3 +3693,4 @@
 | Holderfield et al. (2024) | 38589574 | 7 | 2026-12-27 | dd230590, 769e7a8a, 1c1de66b, 78ece908, 9edecb2b, 31325ca9, 46195818 |
 | Wander SA, Cohen O, Gong X et al. (2020) — Cancer Discov | 32404308 | 1 | 2026-12-27 | 9c5dc8f3 |
 | Wakamatsu I et al. (2021) — Radiol Case Rep | 34422150 | 3 | 2026-12-27 | pending_691bdd86, pending_9f5f1c54, pending_906ee98d |
+| Mantelli F, Abdolrahimzadeh S, Mannino G et al. (2014) — Case Rep Ophthalmol | 25762928 | 4 | 2026-12-27 | 8c663f1b, 2d29bd63, 3d976419, 717d5cef |
