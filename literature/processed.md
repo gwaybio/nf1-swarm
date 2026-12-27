@@ -3536,3 +3536,4 @@
 | Kim & Lee (2023) Diagnostics (Basel) — NF1 variant in B-cell lineage ALL without NF1 symptoms | 37189588 | 1 | 2026-12-27 | pending_8bc4cb94 |
 | Liu B, Wang W, Bi J et al. (2023) — Int Med Case Rep J | 38116463 | 4 | 2026-12-27 | pending_18f1c399, pending_8c5a3748, pending_2df66035, pending_5c4f67b3 |
 | Nagano et al. (2023) Diagn Pathol | 37789344 | 4 | 2026-12-27 | 2a5fb5ae, ab96d0f8, 6e70782b, a5601567 |
+| Pacot L et al. (2024) | 38448973 | 6 | 2026-12-27 | pending_e0b5fb13, pending_e19332bf, pending_6e37c3de, pending_baca56c1, pending_6877f1e8, pending_ef8c5ee5 |
