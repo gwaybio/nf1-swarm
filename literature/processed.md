@@ -3627,3 +3627,4 @@
 | Hintzsche et al. (2017) | 28296713 | 3 | 2026-12-27 | pending_c9be5bda, pending_c02f2c9f, pending_2c789833 |
 | Walton et al. (2017) | 29203787 | 6 | 2026-12-27 | 0b2b7049, 06309297, 339b1879, adc26dca, 084a7ad8, 93f99adf |
 | Bruzek et al. (2017) | 27862886 | 2 | 2026-12-27 | 0cc65490, 50b3f473 |
+| Dong YY et al. (2017) — Chin Med J (Engl) | 28230002 | 4 | 2026-12-27 | pending_ae73532e, pending_1d0682cf, pending_a09ccbc1, pending_50b97dc4 |
