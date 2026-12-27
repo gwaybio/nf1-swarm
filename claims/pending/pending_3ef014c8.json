@@ -11,8 +11,19 @@
   "source_year": 2023,
   "source_date": "2023-01-23",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Model-based extrapolation from adult PopPK model (n=45: 33 melanoma, 12 NF1) to virtual pediatric NF1 patients aged 2-17 years (uniform BSA 0.55-2.15 m2, n=500 per dosing band; Section 2.6, Section 3.5). Fixed integer tablet doses of 2-8 mg QD across BSA brackets were simulated to match adult NF1 steady-state AUC24h,ss at 8 mg QD (Figure 5). Assigned evidence_strength 2 and knowledge_level prediction because pediatric PK was projected from adult data without pediatric clinical PK measurements yet.",
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UMLS:C5417912",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Model-based extrapolation from adult PopPK model (n=45: 33 melanoma, 12 NF1) to virtual pediatric NF1 patients aged 2-17 years (uniform BSA 0.55-2.15 m2, n=500 per dosing band; Section 2.6, Section 3.5). Fixed integer tablet doses of 2-8 mg QD across BSA brackets were simulated to match adult NF1 steady-state AUC24h,ss at 8 mg QD (Figure 5). Assigned evidence_strength 2 and knowledge_level prediction because pediatric PK was projected from adult data without pediatric clinical PK measurements yet. | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null, DESIGN.md A7 — allometric PopPK simulation projecting pediatric BSA-binned dosing exposure has no clean Biolink predicate). Entities: UMLS:C5417912 (MEK 1/2 Inhibitor FCN-159; later INN tunlametinib = UNII:IF25NR1PV3 / CHEMBL.COMPOUND:CHEMBL5095241), MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (no specific OBI term for NONMEM allometric PopPK modeling and stochastic simulation). RTX-KG2c PloverDB check (2026-12-27): 0 edges for UMLS:C5417912 or UNII:IF25NR1PV3 to MONDO:0018975. Sources (accessed 2026-12-27): SRI Name Resolver, SRI Node Normalizer, nf1_core_cache (MONDO, NCBITaxon), RTX-KG2c PloverDB; edge_constraints.yaml v2.2.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -25,10 +36,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "organism": "human",
-  "assay": "NONMEM allometric population pharmacokinetic modeling and stochastic simulation"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "NONMEM allometric population pharmacokinetic modeling and stochastic simulation",
+  "assay_id": null
 }
