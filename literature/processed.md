@@ -3856,3 +3856,4 @@
 | Devkota et al. (2014) Phytochem Lett | 24443661 | 4 | 2026-12-27 | b642aa5b, 6478a11f, fb367543, 12d93fb6 |
 | Ertan et al. (2014) Neuroradiol J | 25260209 | 8 | 2026-12-27 | 53cecc63, 732349a5, 13c31d48, 4be8d937, a49cc1c6, 3d3b9528, d989b011, 9e5b3953 |
 | Incecık F, Ozlem HM, Altunbasak S (2013) J Neurosci Rural Pract | 24174788 | 6 | 2026-12-27 | ed26baea, 33e2efd2, dddd9d9c, 2bab5cd6, 52c1997b, cf0533b9 |
+| Doleman et al. (2013) Case Rep Radiol | 23984157 | 7 | 2026-12-27 | d1788bc1, 5ff559d4, 2be63c0c, f5ead4bd, 45e79c58, 3c135758, 98f6bfe6 |
