@@ -3532,3 +3532,4 @@
 | Khan et al. (2025) | 39868924 | 5 | 2026-12-27 | 84385fc2, 9edc6bb9, b772a197, 87a57203, 4146b18b |
 | Samlowski W (2024) | 38339344 | 4 | 2026-12-27 | pending_ad18c7cc, pending_381cef24, pending_349e1f4d, pending_73a1d5d3 |
 | Ullah et al. (2023) | 37378254 | 2 | 2026-12-27 | 156ab648, f916083d |
+| Sassi et al. (2024) — Giant gluteal and vesical plexiform neurofibromas in NF1 | 38216958 | 3 | 2026-12-27 | 295a6f7e, a1fc8a83, 5f3cd11f |
