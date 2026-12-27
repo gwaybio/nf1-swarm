@@ -164,11 +164,13 @@ def close_graphed_issues(
     delay: float = 1.2,
     max_workers: int = 1,
     limit: int = 1000,
+    max_close: int | None = None,
 ) -> dict:
     """Find and optionally close open [DIRK] issues whose claims are all accepted and graphed."""
     accepted_counts, pending_pmids = scan_claim_pmids(root)
     open_issues = fetch_open_issues(root, limit=limit)
     closable = select_closable_issues(open_issues, accepted_counts, pending_pmids, built_pmids=built_pmids)
+    to_close = closable[:max_close] if (max_close is not None and max_close > 0) else closable
     sha = commit_sha or _git_short_sha(root)
 
     closed: list[int] = []
@@ -177,9 +179,9 @@ def close_graphed_issues(
     workers = max(1, int(max_workers))
     sleep_delay = max(0.0, float(delay))
 
-    if apply and closable:
+    if apply and to_close:
         if workers == 1:
-            for idx, item in enumerate(closable):
+            for idx, item in enumerate(to_close):
                 if idx > 0 and sleep_delay > 0:
                     time.sleep(sleep_delay)
                 try:
@@ -206,8 +208,8 @@ def close_graphed_issues(
                         stop_event.set()
                     return item["number"], {"number": item["number"], "pmid": item["pmid"], "error": err_msg}, False
 
-            with ThreadPoolExecutor(max_workers=min(workers, len(closable))) as pool:
-                for number, err, skipped in pool.map(_close_one, closable):
+            with ThreadPoolExecutor(max_workers=min(workers, len(to_close))) as pool:
+                for number, err, skipped in pool.map(_close_one, to_close):
                     if skipped:
                         continue
                     if err is None:
@@ -222,6 +224,7 @@ def close_graphed_issues(
         "commit_sha": sha,
         "eligible": len(closable),
         "closed_count": len(closed),
+        "remaining_eligible": max(0, len(closable) - len(closed)),
         "closed_issues": closed,
         "errors": errors,
         "rate_limited": rate_limited,
@@ -252,6 +255,12 @@ def main(argv: list[str] | None = None) -> int:
         default=1000,
         help="Max open issues to fetch via gh issue list (default: 1000)",
     )
+    ap.add_argument(
+        "--max-close",
+        type=int,
+        default=None,
+        help="Maximum number of eligible issues to close in this run (default: unlimited)",
+    )
     args = ap.parse_args(argv)
 
     res = close_graphed_issues(
@@ -260,6 +269,7 @@ def main(argv: list[str] | None = None) -> int:
         delay=args.delay,
         max_workers=args.max_workers,
         limit=args.limit,
+        max_close=args.max_close,
     )
     if args.as_json:
         print(json.dumps(res, indent=2))
@@ -267,7 +277,8 @@ def main(argv: list[str] | None = None) -> int:
         rl_note = ", rate_limited=True (aborted remaining)" if res["rate_limited"] else ""
         print(
             f"close_graphed_issues ({res['mode']}): eligible={res['eligible']}, "
-            f"closed={res['closed_count']}, errors={len(res['errors'])}{rl_note}"
+            f"closed={res['closed_count']}, remaining={res['remaining_eligible']}, "
+            f"errors={len(res['errors'])}{rl_note}"
         )
         for err in res["errors"]:
             print(f"  ERROR #{err['number']} (PMID:{err['pmid']}): {err['error']}", file=sys.stderr)

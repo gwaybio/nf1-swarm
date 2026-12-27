@@ -32,8 +32,9 @@ file-locked counter under <git-common-dir>); each is raised to the highest id fo
 --check builds in a rolled-back transaction and exits 1 if the running graph differs from a fresh build.
 --schema-only runs the schema files alone (committed, no build) and prints what it dropped, created and kept.
 --apply and --schema-only on the live bolt port (7687) also need NF1_BUILD_LIVE=1 in the environment: the rehearsal runs on a scratch instance.
-After a live --apply commits cleanly, scripts/close_graphed_issues.py runs automatically to close open [DIRK] paper
-issues whose PMIDs were built and have 0 claims in claims/pending/ (pass --no-close-issues to skip).
+Closing open [DIRK] paper issues is handled nightly by .github/workflows/daily-health.yml via
+scripts/close_graphed_issues.py. Pass --close-issues with live --apply for a manual one-off close
+(--no-close-issues is kept as a backward-compatible no-op).
 NEO4J_URI and NEO4J_PASSWORD must both be in the environment, neither has a default: a plain run with nothing set touches no
 database, not even in a rolled-back dry run. The live graph is bolt://localhost:7687.
 """
@@ -414,7 +415,8 @@ def main(argv=None):
     ap.add_argument("--schema", action="store_true", help="with --apply: run knowledge-graph/schema/*.cypher first")
     ap.add_argument("--check", action="store_true", help="exit 1 if the running graph differs from a fresh build (rolled back)")
     ap.add_argument("--schema-only", action="store_true", help="run knowledge-graph/schema/*.cypher and nothing else (committed, no build), and list what it dropped and created")
-    ap.add_argument("--no-close-issues", action="store_true", help="with live --apply: skip automatically closing graphed [DIRK] GitHub issues")
+    ap.add_argument("--close-issues", action="store_true", help="with live --apply: opt in to closing graphed [DIRK] GitHub issues")
+    ap.add_argument("--no-close-issues", action="store_true", help="(deprecated no-op; kept for backward compatibility)")
     a = ap.parse_args(argv)
     if a.schema_only and (a.apply or a.schema or a.check):
         ap.error("--schema-only runs alone: do not combine it with --apply, --schema or --check")
@@ -471,7 +473,7 @@ def main(argv=None):
                 tx.commit()
                 print("COMMITTED")
                 is_live = uri.rstrip("/").endswith(":7687") and os.environ.get("NF1_BUILD_LIVE") == "1"
-                if is_live and not a.no_close_issues:
+                if is_live and a.close_issues and not a.no_close_issues:
                     _autoclose_graphed_issues(set(plan["publications"]))
                 return 0
             tx.rollback()

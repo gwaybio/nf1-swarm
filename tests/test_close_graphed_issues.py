@@ -68,6 +68,7 @@ def test_close_graphed_issues_dry_run_does_not_call_gh_close(tmp_path: Path, mon
     res = C.close_graphed_issues(root=tmp_path, built_pmids={"12345678"}, apply=False, commit_sha="abc1234")
     assert res["eligible"] == 1
     assert res["closed_count"] == 0
+    assert res["remaining_eligible"] == 1
     assert closed_calls == []
 
 
@@ -117,11 +118,11 @@ def test_build_graph_only_autocloses_on_live_apply(monkeypatch):
     class _Driver:
         def session(self): return _Session()
 
-    # 1. Scratch port --apply -> no autoclose
+    # 1. Scratch port --apply --close-issues -> no autoclose
     monkeypatch.setenv("NEO4J_URI", "bolt://localhost:7688")
     monkeypatch.delenv("NF1_BUILD_LIVE", raising=False)
     monkeypatch.setattr(B, "connect", lambda: (_Driver(), "bolt://localhost:7688"))
-    assert B.main(["--apply"]) == 0
+    assert B.main(["--apply", "--close-issues"]) == 0
     assert autoclose_calls == []
 
     # 2. Live port dry run -> no autoclose
@@ -131,12 +132,16 @@ def test_build_graph_only_autocloses_on_live_apply(monkeypatch):
     assert B.main([]) == 0
     assert autoclose_calls == []
 
-    # 3. Live port --apply --no-close-issues -> no autoclose
+    # 3. Live port --apply (default) -> no autoclose (decoupled to daily-health CI)
+    assert B.main(["--apply"]) == 0
+    assert autoclose_calls == []
+
+    # 4. Live port --apply --no-close-issues (backward-compatible no-op) -> no autoclose
     assert B.main(["--apply", "--no-close-issues"]) == 0
     assert autoclose_calls == []
 
-    # 4. Live port --apply -> autocloses built_pmids
-    assert B.main(["--apply"]) == 0
+    # 5. Live port --apply --close-issues -> opt-in autoclose of built_pmids
+    assert B.main(["--apply", "--close-issues"]) == 0
     assert autoclose_calls == [{"11111111"}]
 
 
@@ -293,6 +298,7 @@ def test_rate_limit_detection_and_cli_flags(monkeypatch, capsys):
             "commit_sha": "abc1234",
             "eligible": 0,
             "closed_count": 0,
+            "remaining_eligible": 0,
             "closed_issues": [],
             "errors": [],
             "rate_limited": False,
@@ -300,10 +306,54 @@ def test_rate_limit_detection_and_cli_flags(monkeypatch, capsys):
         }
 
     monkeypatch.setattr(C, "close_graphed_issues", fake_close_graphed_issues)
-    rc = C.main(["--delay", "0.5", "--max-workers", "2", "--limit", "250", "--json"])
+    rc = C.main(["--delay", "0.5", "--max-workers", "2", "--limit", "250", "--max-close", "50", "--json"])
     assert rc == 0
     assert seen["delay"] == 0.5
     assert seen["max_workers"] == 2
     assert seen["limit"] == 250
+    assert seen["max_close"] == 50
     out = json.loads(capsys.readouterr().out)
     assert out["rate_limited"] is False
+    assert out["remaining_eligible"] == 0
+
+
+def test_close_graphed_issues_max_close_caps_and_reports_remaining(tmp_path: Path, monkeypatch):
+    (tmp_path / "claims" / "accepted").mkdir(parents=True)
+    (tmp_path / "claims" / "pending").mkdir(parents=True)
+    open_issues = []
+    built = set()
+    # Provide unsorted issue numbers to confirm lowest-numbered eligible issues are closed first
+    for num, pmid in [
+        (505, "50000005"),
+        (501, "50000001"),
+        (504, "50000004"),
+        (502, "50000002"),
+        (503, "50000003"),
+    ]:
+        built.add(pmid)
+        (tmp_path / "claims" / "accepted" / f"C{num}.json").write_text(
+            json.dumps({"source_pmid": f"PMID:{pmid}"})
+        )
+        open_issues.append({"number": num, "title": f"[DIRK] Paper {num} — PMID:{pmid}"})
+
+    monkeypatch.setattr(C, "fetch_open_issues", lambda root=tmp_path, limit=1000: open_issues)
+
+    closed_order: list[int] = []
+    monkeypatch.setattr(C, "close_issue", lambda number, pmid, cnt, sha, root=tmp_path: closed_order.append(number))
+    monkeypatch.setattr(C.time, "sleep", lambda secs: None)
+
+    res = C.close_graphed_issues(
+        root=tmp_path,
+        built_pmids=built,
+        apply=True,
+        commit_sha="abc1234",
+        delay=0,
+        max_close=2,
+    )
+    assert closed_order == [501, 502]
+    assert res["eligible"] == 5
+    assert res["closed_count"] == 2
+    assert res["remaining_eligible"] == 3
+    assert res["closed_issues"] == [501, 502]
+    assert res["errors"] == []
+    assert res["rate_limited"] is False

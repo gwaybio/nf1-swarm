@@ -10,6 +10,8 @@ jobs:
     name: Knowledge graph health
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     env:
       NEO4J_URI: bolt://localhost:7687
       NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
@@ -44,7 +46,7 @@ jobs:
         env:
           NF1_BUILD_LIVE: "1"   # the builder refuses port 7687 without it; this container is a throwaway
         run: |
-          uv run python scripts/build_graph.py --apply --schema --no-close-issues
+          uv run python scripts/build_graph.py --apply --schema
 
       - name: Full health check
         id: health
@@ -81,3 +83,94 @@ jobs:
           echo "| Pending claim validation | ${{ steps.health.outputs.pending_validation }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Accepted claim validation | ${{ steps.health.outputs.accepted_validation }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Run | [${{ github.run_number }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) |" >> $GITHUB_STEP_SUMMARY
+
+  close-graphed-issues:
+    name: Close graphed [DIRK] issues
+    needs: health
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Close graphed [DIRK] issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Drains up to 250 eligible graphed [DIRK] issues per nightly run with polite pacing.
+          # If GitHub's secondary rate limit triggers (rate_limited=True), log the summary and
+          # exit 0 so daily health does not page spuriously; remaining issues drain next night.
+          set +e
+          uv run python scripts/close_graphed_issues.py \
+            --apply --limit 5000 --max-close 250 --delay 1.5 --max-workers 1 --json \
+            > /tmp/close_graphed_issues.json
+          rc=$?
+          set -e
+
+          uv run python - "$rc" <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          rc = int(sys.argv[1])
+          out_path = Path("/tmp/close_graphed_issues.json")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+
+          try:
+              data = json.loads(out_path.read_text(encoding="utf-8"))
+          except Exception as exc:
+              print(f"ERROR: failed to parse close_graphed_issues JSON output (rc={rc}): {exc}", file=sys.stderr)
+              if out_path.exists():
+                  print(out_path.read_text(encoding="utf-8", errors="replace"), file=sys.stderr)
+              sys.exit(rc or 1)
+
+          eligible = data.get("eligible", 0)
+          closed = data.get("closed_count", 0)
+          remaining = data.get("remaining_eligible", max(0, eligible - closed))
+          errors = data.get("errors", [])
+          rate_limited = bool(data.get("rate_limited", False))
+
+          print(
+              f"close_graphed_issues ({data.get('mode', 'apply')}): "
+              f"eligible={eligible}, closed={closed}, remaining={remaining}, "
+              f"errors={len(errors)}, rate_limited={rate_limited}"
+          )
+          for err in errors:
+              print(f"  ERROR #{err.get('number')} (PMID:{err.get('pmid')}): {err.get('error')}", file=sys.stderr)
+
+          if summary_path:
+              lines = [
+                  "## Close Graphed [DIRK] Issues",
+                  "",
+                  "| Metric | Value |",
+                  "|--------|-------|",
+                  f"| Eligible | {eligible} |",
+                  f"| Closed | {closed} |",
+                  f"| Remaining eligible | {remaining} |",
+                  f"| Errors | {len(errors)} |",
+                  f"| Rate limited | {rate_limited} |",
+                  "",
+              ]
+              with open(summary_path, "a", encoding="utf-8") as fh:
+                  fh.write("\n".join(lines))
+
+          if rc != 0:
+              if rate_limited:
+                  print(
+                      "::notice::GitHub secondary rate limit reached while closing graphed issues; "
+                      f"closed={closed}, remaining_eligible={remaining} will drain on the next nightly run."
+                  )
+                  sys.exit(0)
+              sys.exit(rc)
+          PY
