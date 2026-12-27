@@ -3933,3 +3933,4 @@
 | Sandrasecra et al. (2023) Oman Med J | 36825248 | 2 | 2026-12-27 | fbb7648a, 5a24f860 |
 | Gkikas et al. (2023) Cureus | 37095824 | 2 | 2026-12-27 | pending_98df6731, pending_9f51b963 |
 | Liu et al. (2023) Transl Cancer Res | 37033353 | 4 | 2026-12-27 | 0318ee1e, 83d8b17b, 34b99865, da67b42a |
+| Brentlinger et al. (2022) — Cureus | 36654587 | 5 | 2026-12-27 | pending_a80c0535, pending_944791f5, pending_8ac290be, pending_b0a805de, pending_2211aa53 |
