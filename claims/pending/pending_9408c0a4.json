@@ -13,12 +13,45 @@
   "source_date": "2026-06-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "name": "TP53",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006639",
+      "name": "adrenal cortex carcinoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0006744",
+      "name": "Adrenocortical carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "adrenal cortex carcinoma",
+    "object_id": "MONDO:0006639"
+  },
   "bel_notation": null,
   "source_quote": "In addition, NGS in the tumor (Oncomine Comprehensive Assay Plus) established a somatic characterization and identified a pathogenic variant in exon 48 of NF1 gene [c.7159_7164del p.(N2387_F2388del)] and a pathogenic variant in exon 6 of TP53 gene [c.596delG p.(G199Efs*48)].",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "adrenal cortex",
+  "tissue_id": "UBERON:0001235",
   "assay": "Oncomine Comprehensive Assay Plus",
   "variant": {
     "text": "c.7159_7164del p.(N2387_F2388del)",
@@ -31,7 +64,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Single-patient case report (n=1, 20-year-old female; ENSAT stage II, Ki67 20%, Lin-Weiss-Bisceglia score 2 major criteria, Helsinki score 48, MSS with MSI score 7.61). Tumor diagnosis anchored in Case Presentation: 'These findings were consistent with the diagnosis of an adrenocortical carcinoma of oncocytic variant'. Peripheral blood germline NGS (Illumina MiSeq, TruSight One Sequencing Panel, 4813 genes) identified a heterozygous likely pathogenic CEL splice acceptor variant (c.539-2A>G, NM_001807.6) and no germline NF1 variant. NF1 reference transcript was not stated in the paper."
+  "notes": "Single-patient case report (n=1, 20-year-old female; ENSAT stage II, Ki67 20%, Lin-Weiss-Bisceglia score 2 major criteria, Helsinki score 48, MSS with MSI score 7.61). Tumor diagnosis anchored in Case Presentation: 'These findings were consistent with the diagnosis of an adrenocortical carcinoma of oncocytic variant'. Peripheral blood germline NGS (Illumina MiSeq, TruSight One Sequencing Panel, 4813 genes) identified a heterozygous likely pathogenic CEL splice acceptor variant (c.539-2A>G, NM_001807.6) and no germline NF1 variant. NF1 reference transcript was not stated in the paper. Grounded 2026-12-27 (Otto) via SRI Name Resolver/Node Normalizer (NCBIGene:4763 NF1, NCBIGene:7157 TP53, MONDO:0006639 adrenal cortex carcinoma, NCBITaxon:9606 Homo sapiens) and EBI OLS4 (HP:0006744 Adrenocortical carcinoma, UBERON:0001235 adrenal cortex). MONDO has no specific subtype term for oncocytic adrenocortical carcinoma; MONDO:0006639 (general/sporadic adrenal cortex carcinoma, distinct from MONDO:0008734 hereditary ACC) is used. RTX-KG2 check (2026-12-27): 0 existing edges for NCBIGene:4763|MONDO:0006639 and NCBIGene:7157|MONDO:0006639. Variant not normalized (variant_normalizer.py): reference_sequence not stated in paper and c.7159_7164del is downstream of c.4110 where NM_000267 and MANE Select NM_001042492.3 diverge. No OBI ID for Oncomine Comprehensive Assay Plus (assay_id left unset)."
 }
