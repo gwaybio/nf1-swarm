@@ -3555,3 +3555,4 @@
 | Carvalho DR et al. (2022) — J Hand Surg Glob Online | 36157301 | 3 | 2026-12-27 | 0f805ede, 4a45aff5, c5ac705f |
 | Zhao B, Chen L, Zhang P et al. (2023) BMC Ophthalmol | 37041514 | 2 | 2026-12-27 | d2c1270b, 4328c796 |
 | Lu YT et al. (2023) Kidney Blood Press Res | 37562365 | 3 | 2026-12-27 | b86fde2e, c5d170f1, d2e6c63a |
+| Gupta H, Kandalkar B (2022) — Indian J Ophthalmol | 35791167 | 4 | 2026-12-27 | 3aaadada, a97ddf70, 4ed0a98e, 73b2089f |
