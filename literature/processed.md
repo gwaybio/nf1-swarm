@@ -3572,3 +3572,4 @@
 | Yan M et al. (2023) — In Vivo — NF1 dental pulp stem cells | 36881087 | 6 | 2026-12-27 | c4fa3d10, ab274957, 1fab4cff, 46a3bca3, 9465beee, c7925645 |
 | Logiacco et al. (2023) Acta Neuropathol Commun | 36890585 | 14 | 2026-12-27 | 8e20c5bf, 3c1429b9, d561f3c6, e8676acb, e6daa8e4, a9c6009c, 5b07a29a, 5eea69e4, a2416fd0, 4cb9b943, aa4d1240, f0456b9c, 2954cdf3, dbce6033 |
 | Bharath BG, Rastogi S, Ahmed S et al. (2022) — J Med Case Rep | 35490251 | 7 | 2026-12-27 | pending_5455a7f0, pending_51c94ed0, pending_cc02c800, pending_816b6d9c, pending_2d550e30, pending_4bf0d46c, pending_0c5e8fd1 |
+| Bagci et al. (2022) Cureus | 35449679 | 3 | 2026-12-27 | 6b5396fe, 4b432357, 7a4fff3d |
