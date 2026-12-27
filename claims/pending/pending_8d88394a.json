@@ -9,9 +9,26 @@
   "source_tier": "primary",
   "status": "pending",
   "agent_type": "text_mining_agent",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "breast cancer",
+    "object_id": "MONDO:0007254"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +37,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "8d88394a",
@@ -32,5 +54,7 @@
   "tissue": "breast",
   "assay": "cBioPortal genomic meta-analysis",
   "source_quote": "To assess the frequency of NF1 mutations in human breast cancer samples, we analyzed several published datasets6,25,26,27,28,29,30,31,32,33,34,35,36 and found NF1 to be mutated in 6.7% of the 6,654 analyzed samples. Strikingly, mutations in NF1 were more frequent in metastatic samples (10.7% mutated samples of 2,043 metastatic samples) than in primary tumor samples (5.8% mutated samples of 4,611 primary tumor samples, odds ratio of 0.53) (Figure 1F; Table S4).",
-  "notes": "Results (Figure 1F, Table S4): cBioPortal pooled analysis of 13 breast cancer datasets excluding duplicate TCGA/MSKCC samples; Fisher's exact test p = 1.143 x 10^-9 (Figure 1F legend)."
+  "notes": "Results (Figure 1F, Table S4): cBioPortal pooled analysis of 13 breast cancer datasets excluding duplicate TCGA/MSKCC samples; Fisher's exact test p = 1.143 x 10^-9 (Figure 1F legend). Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (NCBI Gene, ChEBI, MeSH, MONDO, GO, UniProtKB, Cellosaurus, UBERON, NCBITaxon). RTX-KG2: NCBIGene:4763|MONDO:0007254 (0 direct matches).",
+  "organism_id": "NCBITaxon:9606",
+  "tissue_id": "UBERON:0000310"
 }

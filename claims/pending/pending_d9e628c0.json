@@ -11,7 +11,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:93752",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0553",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "d9e628c0",
@@ -35,5 +61,8 @@
   "construct": "CRISPR-Cas9 NF1 knockout",
   "assay": "orthotopic xenograft tumor volume and survival assay",
   "source_quote": "Although CTRL and NF1 KO tumors showed some initial response to PI3Kα inhibition, we observed significantly faster growth of NF1 KO tumors under PI3Kα inhibition. This observation was confirmed by the results of a survival analysis (Figure 2D) showing that loss of NF1 reduces sensitivity to PI3Kα inhibition in vitro and in vivo resulting in disease progression.",
-  "notes": "Results (Figure 2C-D): female NSG mice orthotopically injected with 2 x 10^6 T47D CTRL or NF1 KO cells, supplemented with 17beta-estradiol, treated daily with 30 mg/kg alpelisib from 150 mm3; two-way ANOVA with Benjamini-Hochberg correction (tumor volume) and log-rank test (survival); n = 6 per group (1 censored in NF1 KO vehicle group due to estradiol pellet loss)."
+  "notes": "Results (Figure 2C-D): female NSG mice orthotopically injected with 2 x 10^6 T47D CTRL or NF1 KO cells, supplemented with 17beta-estradiol, treated daily with 30 mg/kg alpelisib from 150 mm3; two-way ANOVA with Benjamini-Hochberg correction (tumor volume) and log-rank test (survival); n = 6 per group (1 censored in NF1 KO vehicle group due to estradiol pellet loss). Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (NCBI Gene, ChEBI, MeSH, MONDO, GO, UniProtKB, Cellosaurus, UBERON, NCBITaxon). Claim-only (in vivo orthotopic xenograft drug resistance upon NF1 KO; no Biolink predicate fits cleanly). RTX-KG2: CHEBI:93752|MONDO:0007254 (0 matches). NSG background strain left without single MGI allele ID.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_0553",
+  "tissue_id": "UBERON:0012282"
 }

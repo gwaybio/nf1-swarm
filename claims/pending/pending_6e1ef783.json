@@ -11,7 +11,33 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28939",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:93752",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0553",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +46,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "6e1ef783",
@@ -35,5 +66,8 @@
   "construct": "CRISPR-Cas9 NF1 knockout",
   "assay": "orthotopic xenograft tumor volume assay",
   "source_quote": "In vivo, T47D CTRL tumors responded to alpelisib, but co-treatment with NAC had no additive effect. Contrastingly, in T47D NF1 KO tumor-bearing mice, the inhibition of tumor growth was enhanced when PI3Kα inhibition was combined with NAC (Figure 4B).",
-  "notes": "Results (Figure 4B): NSG mice treated 6 days/week by oral gavage with vehicle or 30 mg/kg alpelisib starting at 150 mm3, with 17beta-estradiol (8 ug/mL) and NAC (3.125 mg/mL, ~500 mg/kg/day) in drinking water; two-way ANOVA with Benjamini-Hochberg correction, n = 5 per group."
+  "notes": "Results (Figure 4B): NSG mice treated 6 days/week by oral gavage with vehicle or 30 mg/kg alpelisib starting at 150 mm3, with 17beta-estradiol (8 ug/mL) and NAC (3.125 mg/mL, ~500 mg/kg/day) in drinking water; two-way ANOVA with Benjamini-Hochberg correction, n = 5 per group. Grounded 2026-12-26 via SRI Name Resolver + Node Normalizer (NCBI Gene, ChEBI, MeSH, MONDO, GO, UniProtKB, Cellosaurus, UBERON, NCBITaxon). Claim-only (genotype-specific in vivo combination tumor growth inhibition; no Biolink predicate fits cleanly). RTX-KG2: CHEBI:28939|MONDO:0007254 (0 matches), CHEBI:93752|MONDO:0007254 (0 matches). NSG background strain left without single MGI allele ID.",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_0553",
+  "tissue_id": "UBERON:0012282"
 }
