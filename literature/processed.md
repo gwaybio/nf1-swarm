@@ -3330,3 +3330,4 @@
 | Martini AE et al. (2018) Obstet Gynecol | 29215515 | 4 | 2026-12-26 | pending_22b03849, pending_0a5c0662, pending_f0fab5f9, pending_76fde6b1 |
 | Kumar et al. (2016) Indian J Radiol Imaging | 27857458 | 3 | 2026-12-26 | 7b9dfd28, ffa8e357, 337eb859 |
 | Tangsataporn et al. (2012) Case Rep Orthop | 23259112 | 2 | 2026-12-26 | pending_c77eb25d, pending_737542ef |
+| Odent et al. (2004) Can J Surg | 15264390 | 4 | 2026-12-26 | 434a46bf, cd635b54, d0f43911, 190a97e7 |
