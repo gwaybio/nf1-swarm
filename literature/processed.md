@@ -3967,3 +3967,4 @@
 | Shimoyama et al. (2021) — Medicine (Baltimore) | 34941051 | 2 | 2026-12-27 | pending_2e3145f6, pending_74f51fee |
 | Aggarwal K, Fine K, Wong D (2021) — Cureus | 34745780 | 2 | 2026-12-27 | 9e001e3f, 02fc3415 |
 | Saccocci M, Ferraro F, Blasi S et al. (2021) — Heart Views | 34760055 | 2 | 2026-12-27 | pending_f3fcf845, pending_0cd9c7f7 |
+| George et al. (2022) BMJ Case Rep | 34992063 | 1 | 2026-12-27 | pending_1aba5009 |
