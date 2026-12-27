@@ -3718,3 +3718,4 @@
 | Huang PY et al. (2025) Br J Cancer | 40890298 | 18 | 2026-12-27 | 10974c12, 76232f94, 4681c148, 266514aa, e7f1ac4e, 2da7194c, 6aa9e4c5, dad76b5d, 8952e888, e10e890a, 07e5b7c0, e7aef60e, 5374e62b, dab40b2f, d645fc79, 5608838a, f8ed867c, f55dfeb7 |
 | Forwood C, Hartley E, Fleming J et al. (2025) — Womens Health (Lond) | 40581956 | 5 | 2026-12-27 | f3b0d8a1, ddfef520, d6565ae7, e75b687a, a92bf36e |
 | Chamseddin et al. (2025) JID Innov | 40529476 | 4 | 2026-12-27 | pending_7ded3dde, pending_51084528, pending_be548519, pending_2ee31c95 |
+| Gunay M, Kurt IM, Yilmaz U et al. (2025) Eye (Lond) | 40369288 | 6 | 2026-12-27 | pending_fa9d3234, pending_795babc2, pending_f756a59e, pending_20642635, pending_df048abe, pending_8cb0b5af |
