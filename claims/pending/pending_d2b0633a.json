@@ -16,7 +16,32 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4233",
+      "name": "MET",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "name": "EGFR",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "name": "non-small cell lung carcinoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,10 +52,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "blood (cell-free circulating tumor DNA)",
+  "tissue_id": "UBERON:0000178",
   "assay": "Guardant360 cfDNA targeted NGS panel",
-  "notes": "Results (Figure 2A; Methods: Statistical Analysis): pairwise group comparisons used two-tailed Fisher's exact test with Benjamini-Hochberg correction (FDR < 0.2)."
+  "notes": "Results (Figure 2A; Methods: Statistical Analysis): pairwise group comparisons used two-tailed Fisher's exact test with Benjamini-Hochberg correction (FDR < 0.2). Grounding (2026-12-27): claim-only (semantic_triple: null) because this is a comparative enrichment between molecular NSCLC subtypes (METex14-mutated vs EGFR-mutated) that cannot be represented cleanly by a single Biolink predicate without losing subtype specificity. SRI Name Resolver + Node Normalizer (NCBIGene:4763 NF1, NCBIGene:4233 MET, NCBIGene:1956 EGFR, MONDO:0005233 non-small cell lung carcinoma); context IDs verified via identifier_lookups.py (NCBITaxon:9606, UBERON:0000178). RTX-KG2 check (NCBIGene:4763|MONDO:0005233): 0 existing edges."
 }

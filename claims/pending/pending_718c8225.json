@@ -16,7 +16,56 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4233",
+      "name": "MET",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:64310",
+      "name": "crizotinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:75998",
+      "name": "trametinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P27361",
+      "name": "MAPK3 (ERK1)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28482",
+      "name": "MAPK1 (ERK2)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "name": "ERK1 and ERK2 cascade",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0161",
+      "name": "Ba/F3",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,11 +76,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "Ba/F3",
+  "cell_line_id": "CVCL_0161",
   "construct": "human METex14 (pBABE-puro) + NF1 shRNA (pLKO.1-hygro)",
   "assay": "immunoblotting (p-ERK1/2 T202/Y204)",
-  "notes": "Results (Figure 4F; Methods: Immunoblotting): detected with Cell Signaling Technology p-ERK1/2 T202/Y204 (#9106) and total ERK1/2 (#3493) antibodies."
+  "notes": "Results (Figure 4F; Methods: Immunoblotting): detected with Cell Signaling Technology p-ERK1/2 T202/Y204 (#9106) and total ERK1/2 (#3493) antibodies. Grounding (2026-12-27): claim-only (semantic_triple: null) because this is a compound conditional signaling observation (NF1 downregulation sustains p-ERK1/2 under crizotinib and trametinib abrogates it) with no single clean Biolink triple. SRI Name Resolver + Node Normalizer (NCBIGene:4763 NF1, NCBIGene:4233 MET, CHEBI:64310 crizotinib, CHEBI:75998 trametinib, UniProtKB:P27361 MAPK3/ERK1 [normalizes to NCBIGene:5595], UniProtKB:P28482 MAPK1/ERK2 [normalizes to NCBIGene:5594], GO:0070371 ERK1 and ERK2 cascade); context IDs verified via identifier_lookups.py (NCBITaxon:10090 Mus musculus, CVCL_0161 Ba/F3)."
 }
