@@ -3483,3 +3483,4 @@
 | Banthia R et al. (2020) BMJ Case Rep | 33203782 | 4 | 2026-12-27 | e6df96f0, eb38dee0, 45f97e37, 1e171e88 |
 | Nik-Zainal S, Davies H, Staaf J et al. (2016) Nature — whole-genome sequencing of 560 breast cancers (BASIS cohort) identifying 93 protein-coding driver genes, non-coding hotspots, 12 base substitution signatures, and 6 rearrangement signatures (PMC4910866 full text and XML read; ErratumIn PMID:30659290 corrects Methods 'greater than' to 'less than' for clustered rearrangements; zero mention of NF1, neurofibromin, or neurofibromatosis type 1 anywhere in title, abstract, body, methods, extended data captions, or references; out of scope, 0 NF1 claims) | 27135926 | 0 | 2026-12-27 | 0 claims |
 | Kumar BS, Gopal M, Talwar A et al. (2010) | 21188030 | 3 | 2026-12-27 | db8db57b, 357d7b75, 0712d23e |
+| Pereira et al. (2016) Nat Commun | 27161491 | 1 | 2026-12-27 | pending_ae0e3fe1 |
