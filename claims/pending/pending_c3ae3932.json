@@ -8,7 +8,18 @@
   "source_date": "2024-11-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,9 +31,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.4333-2dup",
     "reference_sequence": "not stated"
@@ -35,5 +52,5 @@
   "knowledge_level": "prediction",
   "source_quote": "Using in silico splice prediction tools (ASSP and NNSPLICE), it is suggested that NF1 c.4333-2dup variant might affect splicing by causing the loss of a constitutive splice site and the introduction of a new splice site. This alteration could lead to a frameshift and consequent premature termination of the protein, resulting in loss-of-function.",
   "assay": "in silico splice prediction (ASSP and NNSPLICE)",
-  "notes": "Unvalidated in silico prediction reported in Discussion; functional splicing impact was not experimentally tested in this case report."
+  "notes": "Unvalidated in silico prediction reported in Discussion; functional splicing impact was not experimentally tested in this case report. Grounding (otto, 2026-12-27): SRI Name Resolver/Node Normalizer + nf1_core_cache; NCBIGene:4763 (NF1), UniProtKB:P21359 (Neurofibromin), NCBITaxon:9606 (Homo sapiens). ECO:0007672 verified via identifier_lookups.py. Claim-only (semantic_triple: null): no Biolink predicate in edge_constraints.yaml fits an unvalidated in silico variant splice/loss-of-function prediction. Variant c.4333-2dup not normalized because reference transcript is not stated in the paper (ambiguous after c.4110 between NM_000267 and NM_001042492.3); assay_id left unset (no OBI CURIE)."
 }

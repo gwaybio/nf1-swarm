@@ -8,11 +8,28 @@
   "source_date": "2024-11-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C1275959",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cellular neurothekeoma",
+    "object_id": "UMLS:C1275959"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,9 +37,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.4333-2dup",
     "reference_sequence": "not stated"
@@ -35,6 +58,7 @@
   "knowledge_level": "observation",
   "source_quote": "To further characterize this lesion, whole exome sequencing (WES) of tumour tissue was performed. Clinical WES analysis identified that the tumour was heterozygous for the duplication variant, c.4333-2dup, which lies in the essential splice acceptor site, in intron 32 of NF1 (data available at the NCBI-SRA accession number SRR31203095).",
   "tissue": "dermis",
+  "tissue_id": "UBERON:0002067",
   "assay": "whole exome sequencing (WES)",
-  "notes": "Single case report of a 2.5 cm atypical cellular neurothekeoma in the upper third of the left arm of a 49-year-old female without personal or family history of NF1 or NIH diagnostic criteria for NF1 (Case presentation; Discussion). Variant c.4333-2dup was absent from gnomAD and previously unreported in NF1; raw WES data deposited under NCBI-SRA SRR31203095."
+  "notes": "Single case report of a 2.5 cm atypical cellular neurothekeoma in the upper third of the left arm of a 49-year-old female without personal or family history of NF1 or NIH diagnostic criteria for NF1 (Case presentation; Discussion). Variant c.4333-2dup was absent from gnomAD and previously unreported in NF1; raw WES data deposited under NCBI-SRA SRR31203095. Grounding (otto, 2026-12-27): SRI Name Resolver/Node Normalizer + nf1_core_cache; NCBIGene:4763 (NF1), UMLS:C1275959 (Cellular neurothekeoma, absent from MONDO; broader parent MONDO:0006317 neurothekeoma), NCBITaxon:9606 (Homo sapiens), UBERON:0002067 (dermis). ECO:0000180 verified via identifier_lookups.py. RTX-KG2: 0 edges for NCBIGene:4763|UMLS:C1275959 and NCBIGene:4763|MONDO:0006317. Variant c.4333-2dup not normalized via variant_normalizer.py because reference transcript is not stated in the paper (ambiguous after c.4110 between NM_000267 and NM_001042492.3); assay_id left unset (no confirmed OBI CURIE)."
 }
