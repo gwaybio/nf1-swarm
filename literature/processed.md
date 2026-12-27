@@ -3474,3 +3474,4 @@
 | Park EK et al. (2019) | 31650799 | 4 | 2026-12-27 | ead3cec4, 7f44bfa2, acb15f0d, 0fb1028f |
 | Yao et al. (2023) — World J Clin Cases | 37122520 | 4 | 2026-12-27 | fccc4d5e, 37906934, 1cdacc8c, ca7a6f4c |
 | Angus et al. (2019) Nat Genet | 31570896 | 4 | 2026-12-27 | 43fd534b, 987f2d30, 9f35e5cd, d1cb5e9a |
+| Gupta et al. (2025) — Int J Surg Case Rep | 40054407 | 3 | 2026-12-27 | pending_e4b84d62, pending_d9b033a4, pending_47e5f7ba |
