@@ -3951,3 +3951,4 @@
 | Vaidya 2022 (Oman J Ophthalmol — circumscribed choroidal hemangioma in a case of neurofibromatosis type 1) | 35937723 | 3 | 2026-12-27 | pending_20505487, pending_88fea380, pending_264854f3 |
 | Sadeh M, Farhat H (2022) — Cureus | 36035059 | 3 | 2026-12-27 | 3cd89da6, 92c6d3c6, 2d43a387 |
 | Sethi NK, Chadha C, Goyal S et al. (2022) — J Family Med Prim Care | 35800488 | 6 | 2026-12-27 | pending_8f507a45, pending_611c3be5, pending_a81250f5, pending_301bf64d, pending_192a018c, pending_07ec3cea |
+| Edmonds NL et al. (2022) JAAD Case Rep | 35789570 | 3 | 2026-12-27 | 51bd899c, 05c8267e, b36714ce |
