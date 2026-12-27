@@ -11,7 +11,53 @@
   "source_date": "2014-02-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:66699",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:66041",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "PUBCHEM.COMPOUND:44576110",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:190929",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:22059",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021636",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0100342",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0008283",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,12 +68,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "mouse",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": "KR158",
   "cell_line_id": null,
   "cell_type": "astrocytoma cell",
@@ -43,5 +94,5 @@
   "pending_id": "12d93fb6",
   "claim_text": "At 2 μg/mL for 2 days, the majority of canthine alkaloids isolated from Simarouba berteroana (compounds 1–8) moderately inhibit proliferation of Nf1-/-;Trp53-/- mouse KR158 malignant glioma/astrocytoma cells with accompanying cytotoxicity.",
   "source_quote": "The neo-lignin compound 11 showed activity weaker than the quassinoids but stronger than the canthine alkaloids 1–8. The majority of the canthine alkaloids exhibited moderate inhibition of cell growth with some toxicity.",
-  "notes": "Section 2 paragraphs 1–2 identify compounds 1–8 as canthin-6-one-9-methoxy-5-O-β-D-glucopyranoside (1, newly isolated), 9-methoxycanthin-6-one (2), 8-hydroxy-9-methoxycanthin-6-one (3), 9-hydroxycanthin-6-one (4), canthin-6-one-3-N-oxide (5), 9-hydroxycanthin-6-one-N-oxide (6), 11-hydroxycanthin-6-one-N-oxide (7), and β-carboline-1-propionic acid (8). Table 2 reports 48–76% proliferation inhibition and 41–59% cell viability (untreated controls = 100) across compounds 1–8 at 2.0 μg/mL (compound 1: 71% inhibition, 51% viability). Section 3.4 Bioassay specifies \"Nf1−/−;Trp53−/− KR158 astrocytoma cells\" treated for 2 d with Promega ChromoGlo."
+  "notes": "Section 2 paragraphs 1–2 identify compounds 1–8 as canthin-6-one-9-methoxy-5-O-β-D-glucopyranoside (1, newly isolated), 9-methoxycanthin-6-one (2), 8-hydroxy-9-methoxycanthin-6-one (3), 9-hydroxycanthin-6-one (4), canthin-6-one-3-N-oxide (5), 9-hydroxycanthin-6-one-N-oxide (6), 11-hydroxycanthin-6-one-N-oxide (7), and β-carboline-1-propionic acid (8). Table 2 reports 48–76% proliferation inhibition and 41–59% cell viability (untreated controls = 100) across compounds 1–8 at 2.0 μg/mL (compound 1: 71% inhibition, 51% viability). Section 3.4 Bioassay specifies \"Nf1−/−;Trp53−/− KR158 astrocytoma cells\" treated for 2 d with Promega ChromoGlo. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-compound drug-class summary across 8 isolated canthine alkaloids with accompanying cytotoxicity; no single-compound Biolink triple fits). Entities (HAS_OBJECT): CHEBI:66699 (9-methoxycanthin-6-one, compound 2), CHEBI:66041 (9-hydroxycanthin-6-one, compound 4), PUBCHEM.COMPOUND:44576110 (9-hydroxycanthin-6-one-N-oxide, compound 6), CHEBI:190929 (beta-carboline-1-propionic acid, compound 8), NCBIGene:18015 (mouse Nf1), NCBIGene:22059 (mouse Trp53), MONDO:0021636 (astrocytic tumor), MONDO:0100342 (malignant glioma), GO:0008283 (cell population proliferation). Unresolved compounds: compound 1 (newly isolated glucopyranoside), compound 3, compound 5, and compound 7 lacked exact ChEBI/PubChem matches in SRI Name Resolver/OLS4 and were omitted rather than substituted. Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=null (KR158 absent from Cellosaurus), cell_type_id=null (no CL term for 'astrocytoma cell'; tumor identity in MONDO), genotype_id=null (compound Nf1-/-;Trp53-/- without named MGI allele), assay_id=null (composite Promega ChromoGlo dual-reporter luminescence assay), evidence_type=ECO:0000178 (verified via scripts/identifier_lookups.py). RTX-KG2c PloverDB: no single-compound triple checked (class-level summary claim). Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; Biolink 4.4; edge_constraints.yaml v2.2; claim_contract.yaml v3.0), Cellosaurus API, EBI OLS4."
 }
