@@ -14,9 +14,31 @@
   "source_tier": "primary",
   "source_quote": "The patient was genetically tested for NF1 and BHD, and was found to have a pathogenic variant only in the gene encoding NF1 (c.6709C>T; p.Arg2237).",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0800444",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,10 +49,15 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -46,5 +73,5 @@
     "text": "NF1 c.6709C>T (p.Arg2237)",
     "reference_sequence": "not stated"
   },
-  "notes": "Case presentation (n=1): 56-year-old male with NF1 (meeting 5 clinical diagnostic criteria; mother and sister affected) referred for suspicion of Birt-Hogg-Dubé syndrome (BHD) due to \"a history of recurrent spontaneous pneumothorax\" (at least four episodes) and bilateral lung bullae/cysts; tested negative for \"a mutation of the FLCN gene\" (Discussion). Note: the paper prints \"p.Arg2237\" without a stop-gain symbol (* or Ter) and does not state a reference transcript sequence; Discussion notes the variant is \"well described among patients with NF1\" citing Fahsold et al. (PMID:10712197)."
+  "notes": "Case presentation (n=1): 56-year-old male with NF1 (meeting 5 clinical diagnostic criteria; mother and sister affected) referred for suspicion of Birt-Hogg-Dubé syndrome (BHD) due to \"a history of recurrent spontaneous pneumothorax\" (at least four episodes) and bilateral lung bullae/cysts; tested negative for \"a mutation of the FLCN gene\" (Discussion). Note: the paper prints \"p.Arg2237\" without a stop-gain symbol (* or Ter) and does not state a reference transcript sequence; Discussion notes the variant is \"well described among patients with NF1\" citing Fahsold et al. (PMID:10712197). [Otto 2026-12-26] Grounded via nf1_core_cache, SRI Name Resolver, and SRI Node Normalizer (2026-12-26): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1), MONDO:0800444 (Birt-Hogg-Dube syndrome); context: NCBITaxon:9606; assay_id left null (generic genetic testing). Triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975 (edge_constraints.yaml v2.2, biolink:gene_associated_with_condition). Variant normalization (variant_normalizer.py, 2026-12-26): cannot normalize without a stated reference transcript (bare c.6709C>T is ambiguous between NM_000267 and MANE Select NM_001042492.3 after c.4110); Dirk's variant text/reference_sequence preserved unchanged. RTX-KG2 check (NCBIGene:4763|MONDO:0018975): 0 matching edges."
 }
