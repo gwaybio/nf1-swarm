@@ -3503,3 +3503,4 @@
 | Du Y, Bai T, Song J et al. (2025) Front Neurol | 41170329 | 8 | 2026-12-27 | 1a4a631a, 75dc270e, a2089666, 783f1d7c, 5283e936, ca1955fe, 9d6cfaef, 195c10d2 |
 | Abraham et al. (2025) | 40505135 | 7 | 2026-12-27 | 3a6ffc58, c407f154, b85062a9, b66dc72b, 4fea46da, 7db5a59b, b7119eb7 |
 | Chen Z, Luo S, Gu Y et al. (2025) Front Pharmacol | 41268440 | 1 | 2026-12-27 | pending_3d436885 |
+| Lloyd et al. (2025) | 40578027 | 24 | 2026-12-27 | pending_844cceb5, pending_ce21cfb0, pending_c5d5a392, pending_1a4142f1, pending_077650a0, pending_12377c85, pending_b1cd61e7, pending_48a9390a, pending_e31ae2ef, pending_1136b944, pending_6b539ed9, pending_9a2d88c5, pending_9f6f4db6, pending_cf065b2c, pending_5d8b1eaf, pending_92574ce4, pending_7a912702, pending_0a2edf9d, pending_19b6a290, pending_afaf3f42, pending_64dd4356, pending_3e14ee74, pending_b9fe2ef7, pending_547ee5c4 |
