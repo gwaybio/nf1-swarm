@@ -3368,3 +3368,4 @@
 | Bhat et al. (2026) — Transl Oncol | 42520478 | 6 | 2026-12-27 | pending_39ee2676, pending_89384078, pending_4048d788, pending_6017a10a, pending_572e1d8d, pending_7794fdcc |
 | Machulak et al. (2026) | 42266657 | 4 | 2026-12-27 | pending_7ef97dd0, pending_711c0a86, pending_5e448d27, pending_46ad1140 |
 | Hu et al. (2026) Cancer Res | 42691240 | 16 | 2026-12-27 | pending_9cd6a142, pending_63348b67, pending_6e8ace45, pending_e396f99b, pending_c6f052bb, pending_5a0657cc, pending_0ff44d7d, pending_498f3367, pending_4d758dfd, pending_2e8038a8, pending_bacee1eb, pending_81d06538, pending_cf8559a9, pending_f6793dcf, pending_c5d1db7b, pending_074c33d6 |
+| Lolam V, Roy A (2026) Brain Struct Funct | 42608490 | 19 | 2026-12-27 | 0e4c47d1, 57c3e337, 8f1ce6d3, c1b6e5cc, d2a7a024, 50d6e3b2, 19bce931, 7abd1ca6, 13a3254f, 19a63174, e7316789, e3fb2848, d2e4d339, c4aefe14, 52d9bc71, 383dde1f, 42dd8d49, 29927fe4, ba98d025 |
