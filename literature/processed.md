@@ -4051,3 +4051,4 @@
 | Zafar et al. (2016) Radiol Case Rep | 26973730 | 4 | 2026-12-27 | pending_2c0abfcb, pending_fabfd916, pending_0e5299d9, pending_5b4355b2 |
 | Kim SW, Kim D (2016) — J Thorac Dis | 26904244 | 3 | 2026-12-27 | pending_cb04665f, pending_c18d6097, pending_9c3642dc |
 | Mallick et al. (2016) J Clin Diagn Res | 27504321 | 3 | 2026-12-27 | bcb96382, fe130dc6, 75ad3e28 |
+| Friedrich RE, Hagel C, Mautner VF (2015) GMS Interdiscip Plast Reconstr Surg DGPW | 26668786 | 6 | 2026-12-27 | 3baa96c5, 8d9fc9fb, ebcb1312, c5d987b8, 32247bcb, 3c98fb92 |
