@@ -3522,3 +3522,4 @@
 | Tang N, Cheng L, Hao J et al. (2025) — Acta Neuropathol Commun | 40025578 | 11 | 2026-12-27 | b43849dc, c06bba23, 51b59364, dc480b3a, e5b58dc1, 15da1b9f, 2102ad8d, a88fe2fd, 80dfc75b, 3c9a888c, 287b90a1 |
 | Jancic et al. (2024) Front Neurol | 39105060 | 9 | 2026-12-27 | pending_2b94165f, pending_e4ccd1e4, pending_df4a394e, pending_41abc464, pending_b610285b, pending_f6ed7c0b, pending_8612a871, pending_c46447c4, pending_0d41bdfe |
 | Bernstock JD, Karandikar PV, Chen JA et al. (2024) — Front Surg | 38840975 | 3 | 2026-12-27 | 5e930d76, f345a1ed, dc92f29e |
+| Zhu B, Wang W, Gu Y et al. (2024) — Chin Med J (Engl) | 38915235 | 23 | 2026-12-27 | 8399bd20, 83c10b2d, 623a94b4, 70eaf366, 35d7760c, a52ff3df, 4b4c11b9, d0f369b7, a2264a7b, 55bc6746, aab75f0f, 6c3feeee, 2373005e, 8b4696cc, 4e6a4de4, 3ddaf18f, 848f7003, e242a18c, a7644bc8, 49eb1105, 7a519a4c, a4b736bf, 3cf29905 |
