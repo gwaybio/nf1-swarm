@@ -17,9 +17,32 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "semantic_triple": null,
+  "organism_id": "NCBITaxon:9606",
+  "semantic_triple": {
+    "subject": "rituximab",
+    "subject_id": "UNII:4F4X42SYQ6",
+    "predicate": "TREATS",
+    "object": "B-cell chronic lymphocytic leukemia",
+    "object_id": "MONDO:0004948"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:4F4X42SYQ6",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004948",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -28,7 +51,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "From Discussion (paragraph 12), Case presentation (paragraph 2), and Table 1 (Case 2, footnotes e-f): 67-year-old Filipino woman with NF1 and BRCA2 mutation (C3362C>G), diagnosed with B-cell CLL at age 60 and treated at age 65 (41 months after CLL diagnosis) with four weekly infusions of rituximab. Author notes the diagnosis of NF1 did not influence CLL management."
+  "notes": "From Discussion (paragraph 12), Case presentation (paragraph 2), and Table 1 (Case 2, footnotes e-f): 67-year-old Filipino woman with NF1 and BRCA2 mutation (C3362C>G), diagnosed with B-cell CLL at age 60 and treated at age 65 (41 months after CLL diagnosis) with four weekly infusions of rituximab. Author notes the diagnosis of NF1 did not influence CLL management. Grounding (Otto, 2026-12-27; SRI Name Resolver + Node Normalizer via batch_ground_lookup.py): UNII:4F4X42SYQ6 (Rituximab), MONDO:0004948 (B-cell chronic lymphocytic leukemia), MONDO:0018975 (neurofibromatosis type 1), NCBITaxon:9606 (Homo sapiens). Semantic triple: UNII:4F4X42SYQ6 TREATS MONDO:0004948 (biolink:treats) for clinical treatment response of CLL in an NF1 patient; MONDO:0018975 included in related_nodes as patient background condition. RTX-KG2 check (2026-12-27): 0 matches for UNII:4F4X42SYQ6|MONDO:0004948."
 }
