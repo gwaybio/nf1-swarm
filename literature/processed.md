@@ -4056,3 +4056,4 @@
 | Ramos-Zúñiga & Saldaña-Koppel (2015) Surg Neurol Int | 26605110 | 4 | 2026-12-27 | 9296c42a, 92d0efcf, 5314b4ce, b70407bf |
 | Mishal et al. (2015) | 26579319 | 2 | 2026-12-27 | c1da8d15, 944aed8c |
 | Sharma et al. (2015) J Pediatr Neurosci | 26167228 | 1 | 2026-12-27 | 6b934f65 |
+| Waheed W, Nathan MH, Allen GB et al. (2015) — BMJ Case Rep | 26531733 | 2 | 2026-12-27 | 2177ac78, 4dde0ef4 |
