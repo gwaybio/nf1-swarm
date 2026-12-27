@@ -3493,3 +3493,4 @@
 | Miano DI et al. (2022) Neuroophthalmology | 35859630 | 1 | 2026-12-27 | bbeb5e36 |
 | Carsote M, Dima A, Sima OC et al. (2026) Diagnostics (Basel) | 42351594 | 1 | 2026-12-27 | pending_9408c0a4 |
 | Gundala D, Joung RH, Wells A et al. (2025) | 41281792 | 4 | 2026-12-27 | pending_e3040c4d, pending_c98e0676, pending_da970de7, pending_2e917468 |
+| Bittner et al. (2026) Int J Mol Sci | 41751910 | 4 | 2026-12-27 | c253ff1b, 304abedd, e1620295, aaa292a8 |
