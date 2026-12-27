@@ -10,7 +10,53 @@
   "source_date": "2025-03-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10721",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q5XXA6",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28906",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21912",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,20 +67,34 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.479+5G>A",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31163381G>A",
+    "mane_c_hgvs": "NM_001042492.3:c.479+5G>A",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
   "pending_id": "3f26e378",
   "claim_type": "phenotype_association",
   "claim_text": "Resected gastric fundus GIST tissue from a 51-year-old woman with NF1 (NM_001042492.3:c.479+5G>A) showed immunohistochemical positivity for CD117, DOG1 (reported as delay of germination 1), CD34, intact SDHB, Ki-67 (5%), and phosphorylated histone H3 (<1%).",
   "source_quote": "Immunohistochemistry results revealed positivity for CD117, delay of germination 1, CD34, succinate dehydrogenase complex iron sulfur subunit B, Ki-67 (5%), and phosphorylated histone H3 (< 1%) (Figure 4).",
   "tissue": "stomach fundus",
+  "tissue_id": "UBERON:0001160",
   "assay": "immunohistochemistry",
-  "notes": "Single-patient clinical case report (TREATMENT section; Figure 4). Note: paper expands DOG1 as \"delay of germination 1\" and SDHB as \"succinate dehydrogenase complex iron sulfur subunit B\" (described as intact expression in CASE SUMMARY)."
+  "assay_id": "OBI:0001986",
+  "notes": "Single-patient clinical case report (TREATMENT section; Figure 4). Note: paper expands DOG1 as \"delay of germination 1\" and SDHB as \"succinate dehydrogenase complex iron sulfur subunit B\" (described as intact expression in CASE SUMMARY). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — multi-marker immunohistochemical staining profile in resected gastric fundus GIST tissue; no Biolink predicate in edge_constraints.yaml v2.2 fits cleanly). Entities (HAS_OBJECT): MONDO:0018975 (neurofibromatosis type 1), MONDO:0011719 (gastrointestinal stromal tumor), HP:0100723 (Gastrointestinal stroma tumor), NCBIGene:4763 (NF1), UniProtKB:P10721 (CD117/KIT; normalizes to NCBIGene:3815), UniProtKB:Q5XXA6 (DOG1/ANO1; normalizes to NCBIGene:55107 — paper mis-expands DOG1 as plant gene 'delay of germination 1', but human GIST IHC DOG1 is Anoctamin-1/ANO1), UniProtKB:P28906 (CD34; NCBIGene:947), UniProtKB:P21912 (SDHB; NCBIGene:6390), UniProtKB:P46013 (Ki-67/MKI67; NCBIGene:4288). Phosphorylated histone H3 (PHH3) left ungrounded (multi-gene histone H3 family + phosphorylation PTM, no single canonical UniProtKB CURIE). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-27): NC_000017.11:g.31163381G>A, NM_001042492.3:c.479+5G>A, NP_001035957.1:p.?. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001160 (fundus of stomach), assay_id=OBI:0001986 (immunohistochemistry), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 edges for MONDO:0018975->MONDO:0011719. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2), EBI OLS4 (UBERON/ECO/HPO/OBI), VariantValidator 4.0.1.dev7+gbdab9c72f, RTX-KG2c PloverDB."
 }

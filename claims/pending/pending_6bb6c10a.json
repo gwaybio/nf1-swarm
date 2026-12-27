@@ -10,31 +10,71 @@
   "source_date": "2025-03-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastrointestinal stroma tumor",
+    "object_id": "HP:0100723"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.479+5G>A",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31163381G>A",
+    "mane_c_hgvs": "NM_001042492.3:c.479+5G>A",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
   "pending_id": "6bb6c10a",
   "claim_type": "phenotype_association",
   "claim_text": "A 51-year-old woman with NF1 (NM_001042492.3:c.479+5G>A) developed a high-risk necrotic gastric fundus gastrointestinal stromal tumor measuring 18 cm x 14 cm x 11 cm with approximately 5 mitoses per 10 high-power fields.",
   "source_quote": "After multidisciplinary consultation, the patient underwent laparoscopic exploratory surgery, which confirmed that the tumor originated from the stomach fundus, leading to resection of a large GIST. Pathological results showed a GIST with necrosis, measuring 18 cm × 14 cm × 11 cm, categorized as high risk, with approximately 5 mitoses per 10 high-power fields.",
   "tissue": "stomach fundus",
+  "tissue_id": "UBERON:0001160",
   "assay": "laparoscopic exploratory surgery and histopathological examination",
-  "notes": "Single-patient clinical case report (TREATMENT section). Patient had multiple CALMs, biopsy-confirmed neurofibroma, maternal family history of neurofibromatosis, and NGS-confirmed NF1 c.479+5G>A (CASE PRESENTATION; FINAL DIAGNOSIS: spindle cell type GIST). Presented with gastric ulceration and severe anemia (RBC 1.99 x 10^12/L, Hb 43 g/L; Laboratory examinations). Surgical margins were tumor-free."
+  "notes": "Single-patient clinical case report (TREATMENT section). Patient had multiple CALMs, biopsy-confirmed neurofibroma, maternal family history of neurofibromatosis, and NGS-confirmed NF1 c.479+5G>A (CASE PRESENTATION; FINAL DIAGNOSIS: spindle cell type GIST). Presented with gastric ulceration and severe anemia (RBC 1.99 x 10^12/L, Hb 43 g/L; Laboratory examinations). Surgical margins were tumor-free. | Grounded by Otto (2026-12-27): triple MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE [biolink:has_phenotype] HP:0100723 (Gastrointestinal stroma tumor). Additional related_nodes (HAS_OBJECT): MONDO:0011719 (gastrointestinal stromal tumor), NCBIGene:4763 (NF1). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-27): NC_000017.11:g.31163381G>A, NM_001042492.3:c.479+5G>A, NP_001035957.1:p.?. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001160 (fundus of stomach), assay_id left null (compound laparoscopic surgery + histopathology), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 edges for MONDO:0018975->HP:0100723 and 0 edges for MONDO:0018975->MONDO:0011719. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2), EBI OLS4 (UBERON/ECO/HPO/OBI), VariantValidator 4.0.1.dev7+gbdab9c72f, RTX-KG2c PloverDB."
 }

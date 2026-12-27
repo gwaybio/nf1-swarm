@@ -10,7 +10,18 @@
   "source_date": "2025-03-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,20 +32,33 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.479+5G>A",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31163381G>A",
+    "mane_c_hgvs": "NM_001042492.3:c.479+5G>A",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
   "pending_id": "2b5cb0e4",
   "claim_type": "genetic_association",
   "claim_text": "In a 51-year-old woman with NF1, the NF1 splice-region variant NM_001042492.3:c.479+5G>A was absent from 1000G, ExAC, gnomAD, and iJGVD and caused an exon 4 frameshift producing a premature stop codon (p.Gln97Valfs*13) in blood RNA analysis.",
   "source_quote": "Subsequently, next-generation sequencing genetic testing detected an NM_001042492.3 NF1: c.479+5G>A: p.? variant, not found in the 1000G, ExAC, gnomAD, and iJGVD databases, but documented as pathogenic in the ClinVar database (ID = 565507, with a rating of two stars) (Figure 5). Blood RNA analysis indicated that this variant caused a frameshift in exon 4, resulting in a premature stop codon (p.Gln97Valfs*13), supporting its pathogenic nature.",
   "tissue": "blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "next-generation sequencing and blood RNA analysis",
-  "notes": "Single-patient clinical case report (TREATMENT section). Discussion notes this intron 4 variant causes exon 4 skipping leading to p.Gln97Valfs*13 and NF1 protein inactivation; ClinVar ID 565507 (two stars, pathogenic)."
+  "notes": "Single-patient clinical case report (TREATMENT section). Discussion notes this intron 4 variant causes exon 4 skipping leading to p.Gln97Valfs*13 and NF1 protein inactivation; ClinVar ID 565507 (two stars, pathogenic). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — reports population database absence and RNA splicing frameshift consequence p.Gln97Valfs*13 of splice-region variant c.479+5G>A in a single NF1 patient; no Biolink predicate in edge_constraints.yaml v2.2 captures variant splicing/frameshift molecular consequence cleanly). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), MONDO:0018975 (neurofibromatosis type 1). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-27): NC_000017.11:g.31163381G>A, NM_001042492.3:c.479+5G>A, NP_001035957.1:p.?. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0000178 (blood), assay_id left null (compound NGS + blood RNA analysis), evidence_type=ECO:0000180 verified. RTX-KG2c: 0 edges for NCBIGene:4763->MONDO:0018975. Sources (accessed 2026-12-27): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2), EBI OLS4 (UBERON/ECO/HPO/OBI), VariantValidator 4.0.1.dev7+gbdab9c72f, RTX-KG2c PloverDB."
 }
