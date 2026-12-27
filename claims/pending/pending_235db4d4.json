@@ -8,9 +8,31 @@
   "status": "pending",
   "claim_id": null,
   "resurrected_from": null,
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "non-small cell lung carcinoma",
+    "object_id": "MONDO:0005233"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "235db4d4",
@@ -30,11 +57,13 @@
   "knowledge_level": "observation",
   "source_quote": "The rest of the relevant variants that were detected were likely pathogenic alterations in the BRAF and KMT2D genes and other NF1 alterations. One of these variants (c.2374C > T; p.L792F) was also found in all patients but the significance of these mutations in the NF1 tumor suppressor gene in non-small cell lung cancer has not been demonstrated [33].",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "blood plasma",
+  "tissue_id": "UBERON:0001969",
   "assay": "QIAseq Human Lung Cancer Panel targeted NGS of plasma cfDNA (Illumina MiSeq, >=500X molecular tag coverage, >=1% allelic fraction)",
   "variant": {
     "text": "c.2374C>T (p.L792F)",
     "reference_sequence": "not stated"
   },
-  "notes": "Cohort context (Section 3.5, para 1): \"eight plasma samples belonging to eight patients with conflicting clinical evolution who did not respond to treatment and/or in which T790M TKI resistance mutation was not detected\" (patients no. 1, 22, 33, 35, 37, 39, 52, 54). Section 2.7: \"Reads were aligned to reference genome hg19\"; classified as likely pathogenic by QCI (v8.1.20210827). Per-sample allelic frequencies are in Supplementary Tables S3-S10 (not included in PMC full text). 100% (8/8) recurrence on a targeted amplicon panel without matched normal or orthogonal confirmation warrants verification for potential NF1 pseudogene misalignment."
+  "notes": "Cohort context (Section 3.5, para 1): \"eight plasma samples belonging to eight patients with conflicting clinical evolution who did not respond to treatment and/or in which T790M TKI resistance mutation was not detected\" (patients no. 1, 22, 33, 35, 37, 39, 52, 54). Section 2.7: \"Reads were aligned to reference genome hg19\"; classified as likely pathogenic by QCI (v8.1.20210827). Per-sample allelic frequencies are in Supplementary Tables S3-S10 (not included in PMC full text). 100% (8/8) recurrence on a targeted amplicon panel without matched normal or orthogonal confirmation warrants verification for potential NF1 pseudogene misalignment. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (2026-12-27) + nf1_core_cache: NF1=NCBIGene:4763, EGFR=NCBIGene:1956, non-small cell lung carcinoma=MONDO:0005233, Homo sapiens=NCBITaxon:9606, blood plasma=UBERON:0001969; ECO:0000180 verified via identifier_lookups.py (clinical study evidence). RTX-KG2 (2026-12-27): 0 edges for NCBIGene:4763|MONDO:0005233 and NCBIGene:1956|MONDO:0005233. Variant normalization via variant_normalizer.py skipped because reference_sequence is 'not stated' in the paper; gene-level NCBIGene:4763 used in semantic_triple."
 }

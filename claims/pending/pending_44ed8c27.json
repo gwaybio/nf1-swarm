@@ -10,7 +10,38 @@
   "resurrected_from": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5290",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "44ed8c27",
@@ -30,11 +66,13 @@
   "knowledge_level": "observation",
   "source_quote": "Only in patient no. 1 was more than one pathologically significant alteration found in NF1 (c.1400C > T; p.T467I and c.1642-3C > G), PIK3CA (c.1634A > C; p.E545A), PTEN (c.407G > A; p.C136Y) and TP53 (c.817C > A; p.R273S) genes.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "blood plasma",
+  "tissue_id": "UBERON:0001969",
   "assay": "QIAseq Human Lung Cancer Panel targeted NGS of plasma cfDNA (Illumina MiSeq, >=500X molecular tag coverage, >=1% allelic fraction)",
   "variant": {
     "text": "c.1642-3C>G",
     "reference_sequence": "not stated"
   },
-  "notes": "Treatment and cohort context (Section 3.5, para 3): \"Plasma sample analysis by NGS was carried out in the case of no. 1 after treatment with gefitinib + olaparib when disease progressed\"; 1 of 8 EGFR-mutated NSCLC patients with discordant progression sequenced by NGS (Section 3.5, para 1). Section 2.7: \"Reads were aligned to reference genome hg19\"; QCI (v8.1.20210827). Supplementary Table S3 not included in PMC full text."
+  "notes": "Treatment and cohort context (Section 3.5, para 3): \"Plasma sample analysis by NGS was carried out in the case of no. 1 after treatment with gefitinib + olaparib when disease progressed\"; 1 of 8 EGFR-mutated NSCLC patients with discordant progression sequenced by NGS (Section 3.5, para 1). Section 2.7: \"Reads were aligned to reference genome hg19\"; QCI (v8.1.20210827). Supplementary Table S3 not included in PMC full text. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (2026-12-27) + nf1_core_cache: NF1=NCBIGene:4763, PIK3CA=NCBIGene:5290, PTEN=NCBIGene:5728, TP53=NCBIGene:7157, EGFR=NCBIGene:1956, non-small cell lung carcinoma=MONDO:0005233, Homo sapiens=NCBITaxon:9606, blood plasma=UBERON:0001969; ECO:0000180 verified via identifier_lookups.py (clinical study evidence). RTX-KG2 (2026-12-27): 0 edges for NCBIGene:4763|MONDO:0005233 and NCBIGene:1956|MONDO:0005233. Claim-only (semantic_triple: null): multi-gene somatic variant co-occurrence observation in 1 patient (no Biolink predicate in edge_constraints.yaml captures multi-variant co-occurrence). Variant normalization via variant_normalizer.py skipped because reference_sequence is 'not stated' in the paper."
 }
