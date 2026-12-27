@@ -9,7 +9,28 @@
   "source_date": "2025-03-28",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020311",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012311",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0020062",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,10 +41,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "ef111232",
   "claim_text": "Adult patients with NF1-mutated chronic myelomonocytic leukemia (CMML) present with significantly higher median absolute monocyte counts (6.4 vs 2.4 K/uL, p = 0.03) and lower hemoglobin (9.9 vs 11.4 g/dL, p = 0.03) than NF1 wild-type CMML.",
   "claim_type": "phenotype_association",
@@ -31,6 +58,7 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Comparison of the CBC at the time of the diagnosis showed a significantly higher median absolute monocyte count (median 6.4 K/uL vs. 2.4 K/uL; p = 0.03), lower hemoglobin (median 9.9 g/dL vs. 11.4 g/dL; p = 0.03), and a higher incidence of anemia (64.2% vs. 31.0%; p = 0.0001) in NF1‐mutated CMML versus NF1‐WT CMML.",
   "tissue": "peripheral blood",
+  "tissue_id": "UBERON:0000178",
   "assay": "complete blood count at diagnosis; Student's t-test and Fisher's exact test; Ion Torrent DNA Myeloid targeted NGS",
-  "notes": "Results, 'NF1-Mutated CMML Versus NF1-WT CMML' and Table 1 (N=13 NF1-mutated CMML vs N=29 NF1-WT CMML). Note: the quote also reports higher anemia incidence (64.2% vs 31.0%, p = 0.0001), but Table 1 lists count 08 (64.2%) for N=13, which is internally inconsistent and flagged for Archie."
+  "notes": "Results, 'NF1-Mutated CMML Versus NF1-WT CMML' and Table 1 (N=13 NF1-mutated CMML vs N=29 NF1-WT CMML). Note: the quote also reports higher anemia incidence (64.2% vs 31.0%, p = 0.0001), but Table 1 lists count 08 (64.2%) for N=13, which is internally inconsistent and flagged for Archie. Grounding (Otto, 2026-12-26; SRI Name Resolver + Node Normalizer): claim-only (semantic_triple: null; multi-phenotype disease-stratified CBC comparison within CMML); NF1=NCBIGene:4763, CMML=MONDO:0020311, Increased total monocyte count=HP:0012311, Decreased hemoglobin concentration=HP:0020062; context: NCBITaxon:9606, UBERON:0000178 (blood). RTX-KG2 check (2026-12-26): 0 existing edges for NCBIGene:4763 with MONDO:0020311 or HP:0012311."
 }
