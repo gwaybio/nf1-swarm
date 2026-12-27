@@ -3433,3 +3433,4 @@
 | Hernández-Ramírez et al. (2025) | 39908201 | 2 | 2026-12-27 | pending_763a7988, pending_35775b53 |
 | Friedrich et al. (2025) Cancer Diagn Progn | 40900887 | 6 | 2026-12-27 | 41a0cc81, d47d8fa7, 39c4f727, b31565e1, 6956cf5e, b60d5dd7 |
 | Rudin CM, Durinck S, Stawiski EW et al. (2012) Nat Genet — comprehensive genomic analysis of small-cell lung cancer (SCLC) identifying SOX2 amplification and RLF-MYCL1 fusion (PMC3557461 full text and PMC XML read; no ErratumIn; zero mention of NF1, neurofibromin, or neurofibromatosis type 1 anywhere in title, abstract, body, tables, figures, or references; out of scope, 0 NF1 claims) | 22941189 | 0 | 2026-12-27 | 0 claims |
+| Seki et al. (2025) | 41001300 | 5 | 2026-12-27 | ccc33d89, 3b2463f4, f9584493, 87ef1cfc, 639c470e |
