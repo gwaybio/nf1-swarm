@@ -3791,3 +3791,4 @@
 | Devarakonda et al. (2021) — J Thorac Dis | 34422335 | 3 | 2026-12-27 | 070b6e33, 4b21f511, 5636decf |
 | Bui et al. (2021) — JID Innov (review) | 34604833 | 32 | 2026-12-27 | f626b000, 8dff9a40, 4cd31651, 51edd614, 437ca548, eacfd60f, e013dc4a, 7f7441d0, c77562bf, 32007e01, 2fc58dcb, 5fe0f0bb, feb94aec, 97cf128c, bd507558, bff03083, bd806813, 7778d5a3, fecda77c, 85c70112, 6b8dedf1, 59efc6ef, 92219c7e, db851777, 512f31b5, d2f61646, a6928a73, e6ba4efe, bcb538e1, d640f266, 293161a3, 9f34ae41 |
 | Lin G, Wei H, Lai AHM et al. (2023) J Pediatr Genet 12(2):135-140 | 37090834 | 11 | 2026-12-27 | 174829cc, 88802337, 71d11b1c, ac8298ac, 0fddf910, 934edba9, e17175a5, b3edb8e3, aa20fc69, f3be8bde, b294bda3 |
+| Mignelli et al. (2021) — J Can Chiropr Assoc | 34035546 | 1 | 2026-12-27 | a49dac33 |
