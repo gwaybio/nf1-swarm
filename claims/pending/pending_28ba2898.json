@@ -8,7 +8,13 @@
   "source_date": "2020-11-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +25,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,9 +37,10 @@
   "evidence_strength": 2,
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "28ba2898",
   "claim_text": "In a retrospective cohort of 39 patients with NF1, 17 patients (43.5%) had a positive family history with NF1 present in a first-degree relative.",
-  "claim_type": "genetic_association",
+  "claim_type": "clinical_outcome",
   "source_quote": "In 17 (43.5%) patients the family history was positive; NF-1 was present in a first-degree relative.",
-  "notes": "Cohort denominator anchored in Material and methods (n=39 NF1 patients; 17/39 = 43.6%, reported by authors as 43.5%)."
+  "notes": "Cohort denominator anchored in Material and methods (n=39 NF1 patients; 17/39 = 43.6%, reported by authors as 43.5%). | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — cohort family-history proportion [17/39, 43.5%] is a clinical/epidemiological observation with no applicable Biolink predicate; claim_type updated from genetic_association to clinical_outcome because no gene/variant or separate HPO phenotype is tested, matching claim_contract.yaml Disease-only clinical observation pattern as in C0300). Entities: MONDO:0018975 (neurofibromatosis type 1). Context: organism_id=NCBITaxon:9606 (Homo sapiens). RTX-KG2 check (2026-12-27): no applicable edge. Sources: batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver & Node Normalizer, RTX-KG2 PloverDB) and identifier_lookups.py (ECO:0000180 verified), checked 2026-12-27."
 }

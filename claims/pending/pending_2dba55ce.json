@@ -8,17 +8,39 @@
   "source_date": "2020-11-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,10 +48,12 @@
   "evidence_strength": 2,
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "2dba55ce",
   "claim_text": "In a retrospective single-center cohort of 39 patients with NF1, all patients had cutaneous neurofibromas, with the abdomen, back, and face being the three most frequent anatomical localizations.",
   "claim_type": "phenotype_association",
   "source_quote": "All patients had cutaneous neurofibromas localized in different parts of the body. The three most frequent localizations were the abdomen, back, and face (Figure 1).",
   "tissue": "skin",
-  "notes": "Retrospective single-center cohort (Medical University of Lodz, 1992-2017): n=39 NF1 patients (14 men, 25 women; age at first consultation 11 months to 61 years, mean 30 years 2 months). Other affected sites included scalp, neck, buttocks, upper and lower limbs, hands, and feet."
+  "tissue_id": "UBERON:0002097",
+  "notes": "Retrospective single-center cohort (Medical University of Lodz, 1992-2017): n=39 NF1 patients (14 men, 25 women; age at first consultation 11 months to 61 years, mean 30 years 2 months). Other affected sites included scalp, neck, buttocks, upper and lower limbs, hands, and feet. | Grounded by Otto on 2026-12-27: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0001067 (Neurofibroma; no separate cutaneous-specific HPO term; SRI Node Normalizer clique leader MONDO:0016755). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body). RTX-KG2 check (2026-12-27): 0 direct edges for MONDO:0018975|HP:0001067. Sources: batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver & Node Normalizer, RTX-KG2 PloverDB) and identifier_lookups.py (ECO:0000180 verified), checked 2026-12-27."
 }
