@@ -8,7 +8,26 @@
   "source_date": "2023-11-22",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "name": "neurofibromatosis-Noonan syndrome",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012639",
+      "name": "Abnormal nervous system morphology",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +38,16 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,7 +60,13 @@
   "assay_id": null,
   "variant": {
     "text": "c.6189 C > G (p.(Tyr2063*))",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31336739C>G",
+    "mane_c_hgvs": "NM_001042492.3:c.6252C>G",
+    "mane_p_hgvs": "NP_001035957.1:p.(Tyr2084Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
   "claim_text": "A patient with neurofibromatosis-Noonan syndrome carrying the novel heterozygous NF1 c.6189 C > G (p.(Tyr2063*)) variant exhibited abnormal nodular lesions on cranial and spinal magnetic resonance imaging.",
   "claim_type": "phenotype_association",
@@ -45,6 +75,6 @@
   "knowledge_level": "observation",
   "source_quote": "Cranial and spinal magnetic resonance imaging showed abnormal nodular lesions. Molecular analysis revealed a novel heterozygous c.6189 C > G (p.(Tyr2063*)) variant in the NF1 gene.",
   "assay": "cranial and spinal magnetic resonance imaging (MRI)",
-  "notes": "Case Report specifies: \"Cranial magnetic resonance imaging (MRI) showed abnormal nodular signals bilaterally in the basal ganglia-thalamus region\" and \"Spinal cord MRI revealed slight localized thickening and nodular appearance of the C8 nerve originating from the left brachial plexus nerve; thoracic spinal cord showed no obvious abnormality, while the anterior branch of the fifth lumbar nerve on the left was slightly thicker than the contralateral at the L5/S1 level.\"",
+  "notes": "Case Report specifies: \"Cranial magnetic resonance imaging (MRI) showed abnormal nodular signals bilaterally in the basal ganglia-thalamus region\" and \"Spinal cord MRI revealed slight localized thickening and nodular appearance of the C8 nerve originating from the left brachial plexus nerve; thoracic spinal cord showed no obvious abnormality, while the anterior branch of the fifth lumbar nerve on the left was slightly thicker than the contralateral at the L5/S1 level.\" Grounding (2026-12-26, SRI Name Resolver + Node Normalizer + EBI OLS4 HPO/MONDO; VariantValidator 4.0.1.dev7+gbdab9c72f): MONDO:0011035 (neurofibromatosis-Noonan syndrome), HP:0012639 (Abnormal nervous system morphology), NCBIGene:4763 (NF1), NCBITaxon:9606 (Homo sapiens). Claim-only (semantic_triple: null per DESIGN.md A7) because composite cranial basal ganglia-thalamus nodular MRI signals and spinal C8/L5 nerve root thickening lack a single specific HPO term for a clean HAS_PHENOTYPE triple. RTX-KG2 check: 0 existing edges for MONDO:0011035|HP:0012639.",
   "pending_id": "d0163d10"
 }
