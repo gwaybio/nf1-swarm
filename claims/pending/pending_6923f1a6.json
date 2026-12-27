@@ -8,22 +8,53 @@
   "source_date": "2026-01-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2191",
+      "name": "FAP",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "name": "plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "FAP",
+    "subject_id": "NCBIGene:2191",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "malignant peripheral nerve sheath tumor",
+    "object_id": "MONDO:0017827",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -34,7 +65,7 @@
   "genotype_id": null,
   "construct": null,
   "assay": "immunohistochemistry (anti-FAP clone ab207178, H-score 0-300, Wilcoxon rank-sum test)",
-  "assay_id": null,
+  "assay_id": "OBI:0001986",
   "variant": null,
   "pending_id": "6923f1a6",
   "claim_text": "By immunohistochemistry (H-score, Wilcoxon rank-sum test), human MPNSTs (n = 12) exhibit significantly higher FAP protein expression in tumor cells than plexiform neurofibromas (n = 6; p = 0.015).",
@@ -43,5 +74,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "source_quote": "Nevertheless, MPNSTs displayed higher FAP expression in tumor cells than plexiform neurofibromas (p = 0.015).",
-  "notes": "Archival FFPE cohort (MPNST n = 12 vs plexiform neurofibroma n = 6). Unadjusted p and adjusted q values in Supplementary Table S2."
+  "notes": "Archival FFPE cohort (MPNST n = 12 vs plexiform neurofibroma n = 6). Unadjusted p and adjusted q values in Supplementary Table S2. Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (NCBIGene:2191 [UniProtKB:Q12884 normalizes to NCBIGene:2191], MONDO:0017827, MONDO:0003304, NCBITaxon:9606) and EBI OLS4 OBI (OBI:0001986); tissue_id left null (tumor identity in MONDO). RTX-KG2 edge check (NCBIGene:2191|MONDO:0017827): 0 existing edges."
 }
