@@ -3340,3 +3340,4 @@
 | Takayama et al. (2001) Nihon Hinyokika Gakkai Zasshi | 11398324 | 3 | 2026-12-26 | pending_689dc891, pending_203d4507, pending_02b34d59 |
 | Auf der Maur et al. (2023) | 37044095 | 21 | 2026-12-26 | 074f1646, f69d4c84, 8d88394a, 8d898163, afc5e26a, 932e964b, f2e790d4, d9e628c0, 372ff518, 25c06f87, c3566ea4, 6202dff8, 6e1ef783, 03d35ab9, 767bb7e8, a416d36d, cc3667f1, f0f47be4, 3938c941, a4afbfcd, fe1ed21d |
 | Damnernsawad et al. (2022) Haematologica | 33375770 | 6 | 2026-12-26 | pending_88e02e3f, pending_054a8638, pending_6c58c04c, pending_25614ff2, pending_34ee0edd, pending_b87aab70 |
+| Jones TJ, Marshall TL (1987) — Gut | 3119436 | 1 | 2026-12-26 | d16dcf58 |
