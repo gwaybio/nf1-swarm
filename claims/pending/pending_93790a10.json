@@ -7,7 +7,43 @@
   "source_date": "2026-04-07",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5290",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:54858",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1289",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4240",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2956",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -18,11 +54,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "93790a10",
   "claim_text": "A 6-gene mRNA expression prognostic signature comprising PIK3CA, NF1, PGPEP1, COL5A1, MFGE8, and MSH6 stratified TCGA-GBM patients (n = 142 IDH-wildtype) into high-risk and low-risk groups with significantly different overall survival (log-rank P = 0.037; C-index = 0.71) and validated in GEO cohorts GSE16011 (C-index = 0.66) and GSE13041 (C-index = 0.64).",
   "claim_type": "clinical_outcome",
@@ -30,6 +72,7 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "Kaplan–Meier survival analysis revealed significant survival differences between risk groups (P = 0.037, Fig. 4B). The signature was validated in independent datasets with consistent prognostic performance: GSE16011 (C-index = 0.66, 1-year AUC = 0.72) and GSE13041 (C-index = 0.64, 1-year AUC = 0.69).",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "multivariate Cox proportional hazards regression and Kaplan-Meier survival analysis",
-  "notes": "Risk score formula from Results (Construction and validation of 6-gene prognostic signature): 0.43 * COL5A1 + 0.31 * MFGE8 + 0.28 * MSH6 + 0.22 * PGPEP1 - 0.18 * PIK3CA - 0.15 * NF1, stratified by median in TCGA-GBM (n = 142 IDH-wildtype, C-index = 0.71); GEO cohorts GSE16011 (n = 159) and GSE13041 (n = 191). Internal inconsistency flagged: the same Results paragraph reports TCGA 1-year AUC as 0.622 in time-dependent ROC and 0.78 later when comparing against GEO validation sets."
+  "notes": "Risk score formula from Results (Construction and validation of 6-gene prognostic signature): 0.43 * COL5A1 + 0.31 * MFGE8 + 0.28 * MSH6 + 0.22 * PGPEP1 - 0.18 * PIK3CA - 0.15 * NF1, stratified by median in TCGA-GBM (n = 142 IDH-wildtype, C-index = 0.71); GEO cohorts GSE16011 (n = 159) and GSE13041 (n = 191). Internal inconsistency flagged: the same Results paragraph reports TCGA 1-year AUC as 0.622 in time-dependent ROC and 0.78 later when comparing against GEO validation sets. Grounding (2026-12-27, otto): SRI Name Resolver + Node Normalizer (NF1 -> NCBIGene:4763, PIK3CA -> NCBIGene:5290, PGPEP1 -> NCBIGene:54858, COL5A1 -> NCBIGene:1289, MFGE8 -> NCBIGene:4240, MSH6 -> NCBIGene:2956, glioblastoma -> MONDO:0018177, human -> NCBITaxon:9606, brain -> UBERON:0000955); ECO:0000180 (clinical study evidence). Claim-only (semantic_triple: null, DESIGN.md A7) for multi-gene prognostic signature and measured overall survival outcome. RTX-KG2 check (NCBIGene:4763|MONDO:0018177): 0 matching edges."
 }
