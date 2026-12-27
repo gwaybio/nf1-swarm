@@ -3756,3 +3756,4 @@
 | Singh SK, Wang Y, Habib A et al. (2023) Front Oncol | 37881491 | 10 | 2026-12-27 | 8f970a45, eebddd9c, a74b1f54, 1e89a87a, 49589b19, 7925f700, 8de7a00c, e0414997, f01ae50a, c6460fe8 |
 | McLean et al. (2023) | 37817770 | 12 | 2026-12-27 | a28f2d07, 76275166, 2f9faed5, bb19531b, e7656ed4, 2ff10da0, 5e014060, dc836154, 32e84663, 9ade6298, d278fdff, 317a45d0 |
 | Panning A, Samlowski W, Allred G (2023) — Cancers | 37444637 | 6 | 2026-12-27 | a391b063, f880f0e9, c90eb695, 42222032, 6a2576fe, f2ce7b27 |
+| Jahanshahi R, Yasaghi Z, Mirzaei F et al. (2023) | 37353850 | 6 | 2026-12-27 | acafd3d6, dab6fc39, 108202d5, e6bf7886, a2bc5f1c, 26433f78 |
