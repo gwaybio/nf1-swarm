@@ -9,11 +9,49 @@
   "source_year": 2022,
   "source_date": "2022-06-02",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50730",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000989",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "NCIT:C3137",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:38940",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Montelukast",
+    "subject_id": "CHEBI:50730",
+    "predicate": "TREATS",
+    "object": "Pruritus",
+    "object_id": "HP:0000989",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -21,18 +59,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "skin",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +86,5 @@
   "claim_type": "drug_response",
   "claim_text": "In a 59-year-old woman with NF1 and sunitinib-associated inflammation and pruritus of cutaneous neurofibromas, montelukast 10 mg daily produced marked improvement in neurofibroma inflammation and pruritus within 1 month without additional side effects, sustained through 9 months of therapy.",
   "source_quote": "After 1 month on 10 mg montelukast daily, the patient reported drastic improvement of the inflammation and pruritus of her neurofibromas (Fig 1, B) without any additional side effects. The patient has remained on montelukast for 9 months with sustained improvement.",
-  "notes": "Single-patient case report (n=1; 59-year-old woman with NF1 on sunitinib for metastatic malignant pheochromocytoma, Case report). Clinical photography (Fig 1B) also showed significant reduction in neurofibroma inflammation after montelukast monotherapy."
+  "notes": "Single-patient case report (n=1; 59-year-old woman with NF1 on sunitinib for metastatic malignant pheochromocytoma, Case report). Clinical photography (Fig 1B) also showed significant reduction in neurofibroma inflammation after montelukast monotherapy. Grounding (otto, 2026-12-27; SRI Name Resolver + SRI Node Normalizer + RTX-KG2 live APIs): CHEBI:50730 (Montelukast), HP:0000989 (Pruritus), NCIT:C3137 (Inflammation), MONDO:0016755 (neurofibroma; covers cutaneous neurofibromas), MONDO:0018975 (neurofibromatosis type 1), CHEBI:38940 (Sunitinib), NCBITaxon:9606 (Homo sapiens), UBERON:0002097 (skin of body). RTX-KG2 check: 0 edges for CHEBI:50730|HP:0000989, CHEBI:50730|MONDO:0018975, and CHEBI:50730|MONDO:0016755. semantic_triple captures the primary therapeutic relationship (CHEBI:50730 TREATS HP:0000989); concurrent improvement of neurofibroma inflammation (NCIT:C3137) and absence of additional side effects over 9 months are retained in claim_text and related_nodes."
 }
