@@ -7,11 +7,34 @@
   "source_year": 2026,
   "source_date": "2026-09-17",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:61390",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005105",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "afatinib",
+    "subject_id": "CHEBI:61390",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "melanoma",
+    "object_id": "MONDO:0005105",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,6 +42,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +62,6 @@
   "construct": "shNf1",
   "assay": "syngeneic mouse tumor growth assay",
   "source_quote": "The anti-PD-1 antibody did not significantly inhibit tumor growth on its own, suggesting that shNf1-expressing RIM-3 cells are ICI-resistant (Fig. 7D). However, afatinib significantly inhibited tumor growth compared with vehicle control, consistent with results from recently reported PDX models [10].",
-  "notes": "Syngeneic C57BL/6J mice (n = 12 per arm) treated for up to 4 weeks with afatinib (20 mg/kg oral gavage 5 days/week) or anti-PD-1 (10 mg/kg i.p. twice weekly) starting at 100-200 mm^3; unpaired two-sided t-tests on tumor growth curve AUC (Materials and methods, Mouse models; Fig. 7D)."
+  "notes": "Syngeneic C57BL/6J mice (n = 12 per arm) treated for up to 4 weeks with afatinib (20 mg/kg oral gavage 5 days/week) or anti-PD-1 (10 mg/kg i.p. twice weekly) starting at 100-200 mm^3; unpaired two-sided t-tests on tumor growth curve AUC (Materials and methods, Mouse models; Fig. 7D). Grounding (2026-12-27): SRI Name Resolver, SRI Node Normalizer, EBI OLS4 (CL/OBI/ECO), NCBI Taxonomy, Cellosaurus, and RTX-KG2 (0 existing edges for checked pairs). Triple encodes afatinib monotherapy preclinical tumor growth inhibition (BENEFICIAL_IN_MODELS_OF); anti-PD-1 monotherapy resistance is a generic drug-class comparator not encoded as a separate Drug CURIE. RTX-KG2 CHEBI:61390|MONDO:0005105: 0 matches. RIM-3 has no Cellosaurus ID.",
+  "organism_id": "NCBITaxon:10090"
 }
