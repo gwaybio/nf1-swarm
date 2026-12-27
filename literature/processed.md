@@ -3279,3 +3279,4 @@
 | van Lier et al. (2020) J Neurosci | 32527982 | 12 | 2026-12-26 | 66aee52a, 68eb89f8, 1a4059d3, dd3f0e09, 7fbe5bb7, e0d99f8f, 1127e410, 8ad002bb, 19496abd, 7e648a10, 758ded64, f63a4910 |
 | Nicoli TK, Saat R, Tarkkanen J et al. (2022) — J Craniofac Surg | 34855632 | 8 | 2026-12-26 | 0fe9c789, 1bf9753f, 4b2e64b9, 835758d6, a0b4b83b, 35b3f32b, 390fecb0, 4d097eae |
 | Babovic-Vuksanovic et al. (2012) Eur J Hum Genet | 22258529 | 4 | 2026-12-26 | pending_5bcfb712, pending_0e3cd058, pending_63f00c8a, pending_606dae16 |
+| Jain M, Kekunnaya R (2020) — BMJ Case Rep | 33334746 | 2 | 2026-12-26 | pending_a05dd0a2, pending_7ebf5abc |
