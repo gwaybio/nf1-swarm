@@ -14,23 +14,47 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "A heterozygous NF1 intron 37 splice-donor variant (c.5268+1G>A; also known as c.5205+1G>A or IVS28+1G>A) was identified in a patient with neurofibromatosis type 1 and classified as pathogenic, with in silico analysis predicting abnormal splicing due to loss of the intron 37 donor site.",
   "claim_type": "genetic_association",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "assay": "whole-exome sequencing",
+  "assay_id": "OBI:0002118",
   "variant": {
     "text": "c.5268+1G>A",
     "reference_sequence": "ENST00000358273.9"
   },
   "source_quote": "A heterozygous variants c.5268+1G>A (also known as c.5205+1G>A or IVS28+1G>A) of NF1 gene was found and classified as a pathogenic variant from a previous report [6] and in silico analysis to predict abnormal splicing due to loss of donor site of intron 37.",
-  "notes": "Single-patient case report (37-year-old Thai woman with clinically diagnosed NF1: multiple caf\u00e9-au-lait spots >=5 mm, axillary freckling, 1-2 cm cutaneous nodules, small right flank plexiform neurofibroma, no Lisch nodules). Confirmed by Sanger sequencing (\"The Sanger sequencing confirmed both variants\", Case Report); CADD score 33 (\"ENST00000358273.9: c.5268+1G>A: 33\", Case Report). Note: source text contains minor grammatical typo \"A heterozygous variants\".",
+  "notes": "Single-patient case report (37-year-old Thai woman with clinically diagnosed NF1: multiple café-au-lait spots >=5 mm, axillary freckling, 1-2 cm cutaneous nodules, small right flank plexiform neurofibroma, no Lisch nodules). Confirmed by Sanger sequencing (\"The Sanger sequencing confirmed both variants\", Case Report); CADD score 33 (\"ENST00000358273.9: c.5268+1G>A: 33\", Case Report). Note: source text contains minor grammatical typo \"A heterozygous variants\". Grounding (2026-12-27, Otto): NF1 -> NCBIGene:4763 (nf1_core_cache / SRI NodeNormalizer); neurofibromatosis type 1 -> MONDO:0018975 (nf1_core_cache / SRI NodeNormalizer); organism -> NCBITaxon:9606; assay -> OBI:0002118 (exome sequencing assay, EBI OLS4 OBI). variant_normalizer.py could not normalize ENST00000358273.9:c.5268+1G>A (Ensembl transcript, not a versioned RefSeq accession); Dirk's variant text and reference_sequence preserved unchanged. RTX-KG2 lookup for (NCBIGene:4763, MONDO:0018975) returned 0 matches (empty response; may reflect endpoint availability rather than absence).",
   "pending_id": "b941124f"
 }

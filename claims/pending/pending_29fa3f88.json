@@ -14,18 +14,51 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "azilsartan",
+    "subject_id": "CHEBI:68850",
+    "predicate": "TREATS",
+    "object": "hypertensive disorder",
+    "object_id": "MONDO:0005044"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:68850",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005044",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5314",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "claim_text": "In a 37-year-old woman with neurofibromatosis type 1, hypertension, and a co-occurring heterozygous PKHD1 variant, treatment with the angiotensin II receptor blocker azilsartan (40 mg/day) lowered blood pressure to below 130/80 mmHg within 1 week and maintained blood pressure control over 1-year follow-up.",
   "claim_type": "drug_response",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The patient was treated with angiotensin II receptor blocker (azilsartan 40 mg per day) and her blood pressure improved with less than 130/80 mmHg after 1 week. Blood pressure was well-controlled during 1-year follow-up.",
-  "notes": "Single-patient case report (n=1, 37-year-old Thai woman with NF1 c.5268+1G>A and heterozygous PKHD1 c.7594_7597del). Baseline home blood pressure prior to treatment was 150/90 to 180/110 mmHg (\"worsening of persistent high blood pressure from 150/90 to 180/110 mmHg\", Case Report).",
+  "notes": "Single-patient case report (n=1, 37-year-old Thai woman with NF1 c.5268+1G>A and heterozygous PKHD1 c.7594_7597del). Baseline home blood pressure prior to treatment was 150/90 to 180/110 mmHg (\"worsening of persistent high blood pressure from 150/90 to 180/110 mmHg\", Case Report). Grounding (2026-12-27, Otto): azilsartan -> CHEBI:68850 (azilsartan free acid, EBI OLS4 ChEBI + SRI NodeNormalizer; preferred over CHEBI:68845 azilsartan medoxomil because source text specifies \"azilsartan 40 mg per day\" without stating medoxomil prodrug); hypertension -> MONDO:0005044 (hypertensive disorder, SRI NodeNormalizer canonical for HP:0000822); neurofibromatosis type 1 -> MONDO:0018975 (nf1_core_cache / SRI NodeNormalizer); PKHD1 -> NCBIGene:5314 (SRI NameResolver + NodeNormalizer, NCBITaxon:9606); organism -> NCBITaxon:9606. RTX-KG2 lookup for azilsartan/hypertension returned 0 matches (empty response; may reflect endpoint availability).",
   "pending_id": "29fa3f88"
 }
