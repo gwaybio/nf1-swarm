@@ -3412,3 +3412,4 @@
 | Amanpour S, Malekpour Afshar R, Parastar A et al. (2025) — J Dent (Shiraz) | 41268580 | 3 | 2026-12-27 | b3a178ee, e92590ad, 17ded515 |
 | Hegazy et al. (2025) | 41487738 | 2 | 2026-12-27 | pending_95e946b9, pending_751b5484 |
 | Corliss et al. (2025) | 41343818 | 6 | 2026-12-27 | bfd2c5b5, e827eaf8, 90ace756, f03d6636, 931be189, 72cdc8f0 |
+| Darrigo Junior et al. (2025) Curr Oncol | 41440192 | 24 | 2026-12-27 | 0d11cf80, 63215345, 14e5481c, ffad1bfb, d22b9211, e8d5d299, 52ecc85f, 17340a84, a2d716ae, f5450d4e, b424c155, 8815444d, a75accb1, 65a02478, e35656a3, 6b945a69, e52564ce, 0cf1a26b, b522853b, 3c3bb74d, 4d960dda, 804433ef, 4cdd3f95, 428a4d0b |
