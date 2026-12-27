@@ -3430,3 +3430,4 @@
 | Ahn et al. (2025) | 40935631 | 3 | 2026-12-27 | db2d210b, 483da0fa, 50f29077 |
 | Huang Y, Liao J, Shen P et al. (2025) JCI Insight — Nf2 (Merlin / neurofibromin 2) conditional knockout in cranial neural crest cells (Wnt1-Cre) and Nf2/FGFR1/AKT axis in skull morphogenesis and type I collagen synthesis/trafficking (PMC12487865 full text read; no ErratumIn; zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, or references; out of scope, 0 NF1 claims) | 40985890 | 0 | 2026-12-27 | 0 claims |
 | Tanaka et al. (2025) Int J Surg Case Rep | 40690820 | 1 | 2026-12-27 | pending_8b2ff0dd |
+| Hernández-Ramírez et al. (2025) | 39908201 | 2 | 2026-12-27 | pending_763a7988, pending_35775b53 |
