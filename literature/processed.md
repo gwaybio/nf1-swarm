@@ -3289,3 +3289,4 @@
 | Petrovska J, Kitanovska BG, Bogdanovska S et al. (2015) | 27275314 | 2 | 2026-12-26 | e145131f, a0d4b511 |
 | Lu J, Liu H, Zhang L et al. (2018) Medicine (Baltimore) | 30045273 | 3 | 2026-12-26 | 7bc37507, fa742ee0, 3d310c73 |
 | Alrumaih et al. (2014) — Am J Case Rep | 24587854 | 3 | 2026-12-26 | pending_6e409e15, pending_ee6b8a74, pending_95ea376a |
+| Bodhey NK, Gupta AK (2006) — Neurol India | 16679660 | 2 | 2026-12-26 | 8bd067a6, 0b0b34a2 |
