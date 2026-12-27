@@ -3617,3 +3617,4 @@
 | Takasaki S, Matsunaga A, Joh K et al. (2018) — CEN Case Rep | 29356944 | 2 | 2026-12-27 | pending_31055341, pending_094e5a0a |
 | Mei et al. (2018) BMC Cancer | 29703253 | 4 | 2026-12-27 | 14ab06da, 35a5b8f5, ad049f03, af7cd584 |
 | Accardi et al. (2018) Hematol Rep | 29721253 | 7 | 2026-12-27 | pending_7fcee0f0, pending_9b2db921, pending_fc6ea31d, pending_a6fb95c7, pending_0090824b, pending_9899fbaf, pending_4dbc3d07 |
+| Fisher MJ, Belzberg AJ, de Blank P et al. (2018) Am J Med Genet A | 29681099 | 31 | 2026-12-27 | e0be172b, 2bf4f473, ccfb5795, e99a08c1, f4581910, a674ced8, cd02498a, 7383f357, e58600b6, 65867486, 546443d1, e34f49f9, d34dea79, c06fe07a, da9158b7, 1036fb65, 09ef4159, 05da37b7, ac641225, 5586d8d7, 87bc90be, 2b253584, 6011033c, d140e7fa, 4c2842f9, 3594fbd4, b5339740, 7025d636, 1ce6a84e, 0c35f93c, 2f6d19f4 |
