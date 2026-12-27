@@ -8,7 +8,18 @@
   "source_date": "2023-04-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +30,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -44,7 +60,13 @@
   "assay": "NCBI Conserved Domain Database protein domain architecture analysis",
   "variant": {
     "text": "c.4963delA (p.Thr1656Glnfs*42)",
-    "reference_sequence": "NM_001042492.3"
+    "reference_sequence": "NM_001042492.3",
+    "genomic_hgvs": "NC_000017.11:g.31325950del",
+    "mane_c_hgvs": "NM_001042492.3:c.4966del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Thr1656GlnfsTer42)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
-  "notes": "Domain architecture prediction based on human neurofibromin NP_001035957.1 (Methods, \"Bioinformatics\"; Results, Fig. 3A-B)."
+  "notes": "Domain architecture prediction based on human neurofibromin NP_001035957.1 (Methods, \"Bioinformatics\"; Results, Fig. 3A-B). [Otto 2026-12-27] Grounded via SRI Name Resolver/Node Normalizer (nf1_core_cache), EBI OLS4 (NCBITaxon:9606, ECO:0007672), and VariantValidator 4.0.1.dev7+gbdab9c72f (c.4963delA 3'-shifted to NM_001042492.3:c.4966del, NP_001035957.1:p.(Thr1656GlnfsTer42)). Left claim-only (semantic_triple: null) per DESIGN.md A7: computational domain truncation and protein-level reduction prediction for a specific frameshift variant has no clean Biolink predicate."
 }
