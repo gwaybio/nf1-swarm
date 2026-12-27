@@ -10,7 +10,38 @@
   "source_date": "2016-12-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:135949",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:71940",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005149",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002875",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0031972",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +52,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +79,5 @@
   "claim_text": "Double oral pulmonary hypertension combination therapy with ambrisentan (10 mg once daily) and tadalafil (40 mg once daily) did not prevent hospitalization for worsening exertional dyspnea and a presyncopal episode in a 57-year-old female patient with NF1 and pulmonary hypertension.",
   "claim_type": "drug_response",
   "source_quote": "A 57-year-old female patient with a history of NF1 and PH initially diagnosed 3 years ago, already on conventional treatment with supplemental oxygen and anticoagulation, as well as disease-specific double oral combination therapy (ambrisentan 10 mg od and tadalafil 40 mg od) was admitted to the hospital because of worsening dyspnea on mild exertion and a presyncopal episode.",
-  "notes": "Single clinical case report. Patient was also on supplemental oxygen and anticoagulation. Discussion explicitly notes \"while double oral therapy had initially failed.\" Table 1 PreBAS (Mar 2014) measurements at deterioration: RAP 11 mmHg, PAP 130/57 (mean 84) mmHg, PVR 27.1 WU, CI 1.9 L/min/m2, 6MWT 230 m (2 weeks pre-BAS), NT-proBNP 3402 pg/mL (2 weeks pre-BAS)."
+  "notes": "Single clinical case report. Patient was also on supplemental oxygen and anticoagulation. Discussion explicitly notes \"while double oral therapy had initially failed.\" Table 1 PreBAS (Mar 2014) measurements at deterioration: RAP 11 mmHg, PAP 130/57 (mean 84) mmHg, PVR 27.1 WU, CI 1.9 L/min/m2, 6MWT 230 m (2 weeks pre-BAS), NT-proBNP 3402 pg/mL (2 weeks pre-BAS). Grounding (2026-12-27, Otto): Claim-only (semantic_triple: null, DESIGN.md A7) because this reports failure of dual-drug combination therapy (ambrisentan + tadalafil, alongside oxygen and anticoagulation) to prevent hospitalization for clinical deterioration rather than a single-drug treatment effect. SRI Name Resolver + Node Normalizer (accessed 2026-12-27): ambrisentan -> CHEBI:135949 (Drug), tadalafil -> CHEBI:71940 (Drug), neurofibromatosis type 1 -> MONDO:0018975 (Disease), pulmonary hypertension -> MONDO:0005149 (Disease), exertional dyspnea -> HP:0002875 (Phenotype), presyncope -> HP:0031972 (Phenotype), human -> NCBITaxon:9606. RTX-KG2 edge check (CHEBI:135949 -> MONDO:0005149; CHEBI:71940 -> MONDO:0005149): 0 matching edges."
 }
