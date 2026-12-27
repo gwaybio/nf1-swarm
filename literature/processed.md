@@ -3398,3 +3398,4 @@
 | Fareed A, Barrett J, Al-Mashat A, Karunaratne S et al. (2026) — J Surg Case Rep | 41626251 | 4 | 2026-12-27 | pending_800c86e2, pending_d863b0e2, pending_9c3da58b, pending_fa577b88 |
 | Kojima et al. (2026) Cancers (Basel) | 41595138 | 2 | 2026-12-27 | bf1833f5, e91b60bc |
 | Al Harrak et al. (2026) — Oxf Med Case Reports | 41589090 | 2 | 2026-12-27 | d0dcf20f, bc619164 |
+| Reitsam et al. (2026) — Acta Neuropathol | 41591566 | 12 | 2026-12-27 | fee65c38, f00b1d84, 5bc08c1e, ba99c063, fa001d37, bbe88118, 7c82a158, 6d8fc50e, 24dfdafb, a9c6bc7d, 6923f1a6, b2fd727f |
