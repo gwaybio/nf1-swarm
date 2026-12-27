@@ -3760,3 +3760,4 @@
 | Franchi M, Radtke HB, Lewis AM et al. (2023) — J Genet Couns | 37183616 | 6 | 2026-12-27 | 713c1cfb, 14a679f0, 55e69009, f541234d, f0afecf5, 2d1bc4c0 |
 | Xu AL et al. (2023) J Pediatr Orthop | 37253707 | 16 | 2026-12-27 | 01ac66d8, dcce86f8, 226dc6d9, dfd3b346, 556ac44a, a01898e5, 652c477c, 85dd5092, 1e2bbaf3, fa2d4aaa, 437b49c1, 51783e33, 6912afc7, c86f575e, fbc17761, 730e585e |
 | Kotch et al. (2023) Cancers (Basel) | 37174087 | 7 | 2026-12-27 | pending_160528be, pending_cdbb9eac, pending_66172418, pending_c81d0119, pending_74b9e064, pending_112c076a, pending_b4d40c4d |
+| Tan Y et al. (2023) Front Pharmacol | 36755948 | 5 | 2026-12-27 | f0500705, 9d7fa1c1, e860aa6e, aa92f118, 3ef014c8 |
