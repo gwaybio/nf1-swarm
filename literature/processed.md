@@ -3589,3 +3589,4 @@
 | Kim YS, Shin S, Jung SH et al. (2020) — BMC Med Genet | 33046013 | 3 | 2026-12-27 | 7d0e7486, ca665f8e, aec4d0a4 |
 | Bok et al. (2020) Nat Commun | 33177525 | 23 | 2026-12-27 | 4148e055, d70ed1ba, 453eabf3, 0664e9b6, 97355c16, 00541cd7, 032887fb, 39c5bf3c, 7ad31caf, a1c894a9, f92db7c9, 0b25f855, 6ee34546, f5890918, 31c93ba0, 231068a7, 608dbdcb, 3bdd0fb1, 864da696, d3482296, 622dafb7, 822c25f7, 249b9eda |
 | Santoro C, Giugliano T, Bernardo P et al. (2020) BMC Neurol | 32873259 | 3 | 2026-12-27 | pending_bc854485, pending_4b213746, pending_3b5ed91d |
+| Chandran EA, Kennedy I (2020) — J Immunother Precis Oncol | 35663259 | 1 | 2026-12-27 | 0b35dc91 |
