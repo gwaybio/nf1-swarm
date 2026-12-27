@@ -3981,3 +3981,4 @@
 | Lehan et al. (2021) — ACG Case Rep J | 34007861 | 3 | 2026-12-27 | 2512af21, 6fee883a, 16c1ac44 |
 | Yavuz et al. (2021) — Cureus | 34408961 | 2 | 2026-12-27 | ae21a78f, 12a90447 |
 | Pajavand et al. (2021) Front Hum Neurosci | 33994974 | 7 | 2026-12-27 | e9a45646, edcf4cc4, 4d3463fe, e7a07a22, 6a2d3a89, 6f03f635, 653d3aef |
+| Bizanti A et al. (2021) — Case Rep Oncol Med | 33936825 | 2 | 2026-12-27 | d3aa2ec8, ac2b1852 |
