@@ -3888,3 +3888,4 @@
 | Nakano T, Ito T (2025) | 40390741 | 4 | 2026-12-27 | pending_cab733b4, pending_803528b6, pending_7823583e, pending_e5c789f0 |
 | Leng et al. (2025) | 40390097 | 4 | 2026-12-27 | pending_c7a147ad, pending_4f7ca22c, pending_bc0bddd8, pending_4e41a504 |
 | Alnahas et al. (2025) | 40376359 | 2 | 2026-12-27 | 917fd7dc, c5f60b00 |
+| Wala et al. (2025) J Med Case Rep | 40301971 | 4 | 2026-12-27 | pending_36cb4344, pending_6d436324, pending_a8415f31, pending_dd01088c |
