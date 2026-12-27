@@ -8,9 +8,32 @@
   "source_date": "2021-11-18",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "HER2 positive breast carcinoma",
+    "object_id": "MONDO:0006244",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006244",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2064",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +43,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "95f11adc",
@@ -29,13 +57,15 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_type": null,
   "tissue": "breast tumor",
+  "tissue_id": null,
   "genotype": null,
   "construct": null,
   "assay": "MSK-IMPACT next-generation sequencing",
   "variant": null,
   "source_quote": "We also found a significant enrichment of mutations known to activate RAS-MAPK signaling (Figs. 1a, S1b–d) in metastatic samples as compared to primary tumors (p = 0.020) (Fig. 1b). These alterations included genetic loss of the RAS-GAP NF1 (8% of metastatic tumors) and activating mutations in ERBB2 (7% of metastatic tumors).",
-  "notes": "Results (Fig. 1a-b, Methods): 733 ERBB2-amplified breast tumor specimens from 664 patients profiled by MSK-IMPACT (663X average coverage) with OncoKB pathogenic annotation and FACETS allele-specific copy number analysis. RAS-MAPK mutations as a class were enriched in metastatic vs primary tumors (p=0.020, two-sided Fisher exact test)."
+  "notes": "Results (Fig. 1a-b, Methods): 733 ERBB2-amplified breast tumor specimens from 664 patients profiled by MSK-IMPACT (663X average coverage) with OncoKB pathogenic annotation and FACETS allele-specific copy number analysis. RAS-MAPK mutations as a class were enriched in metastatic vs primary tumors (p=0.020, two-sided Fisher exact test). Grounding (Otto, 2026-12-26; SRI Name Resolver + Node Normalizer, NCBI Taxonomy, MONDO): NF1=NCBIGene:4763, ERBB2=NCBIGene:2064, HER2+ breast cancer=MONDO:0006244; tissue_id left null (tumor identity grounded to MONDO). RTX-KG2 check: 0 matches for NCBIGene:4763|MONDO:0006244 and NCBIGene:4763|MONDO:0007254."
 }
