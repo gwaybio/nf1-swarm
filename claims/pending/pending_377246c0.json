@@ -7,11 +7,28 @@
   "source_year": 2001,
   "source_date": "2001-10-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -19,10 +36,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Mus musculus",
+  "organism_id": "NCBITaxon:10090",
   "pending_id": "377246c0",
   "claim_text": "Heterozygosity for the Nf1Fcr null allele on the viremic BXH-2 mouse genetic background (N3 generation) significantly accelerates acute myeloid leukemia (AML) onset compared with wild-type littermate controls, with 50% of Nf1Fcr/+ mice requiring sacrifice at 5.5 months versus 8.5 months for controls (P = 0.003, rank sum test).",
   "claim_type": "model_validation",
@@ -31,6 +54,7 @@
   "knowledge_level": "statistical_association",
   "source_quote": "In an initial pilot study, in which we aged both Nf1Fcr heterozygous N3 mice and their wild-type control littermates, we found that the Nf1Fcr heterozygous mice developed AML at a significantly higher rate than controls: 50% of heterozygous mice required sacrifice at 5.5 months versus 8.5 months for controls (P = 0.003 using the rank sum test).",
   "genotype": "N3 BXH-2 Nf1Fcr/+ vs wild-type N3 BXH-2 littermates",
+  "genotype_id": "MGI:1857444",
   "assay": "aging survival pilot study; necropsy and histopathology; rank sum test",
-  "notes": "Results (Development and characterization of the tumor panel): C57BL/6J Nf1Fcr/+ backcrossed three generations (N3) onto viremic BXH-2; pilot study sample sizes not stated."
+  "notes": "Results (Development and characterization of the tumor panel): C57BL/6J Nf1Fcr/+ backcrossed three generations (N3) onto viremic BXH-2; pilot study sample sizes not stated. | Grounded by Otto (2026-12-27): NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763) GENE_ASSOCIATED_WITH_CONDITION MONDO:0018874 (acute myeloid leukemia). Context: organism_id=NCBITaxon:10090, genotype_id=MGI:1857444 (Nf1<tm1Fcr>), assay_id=null (composite survival/histopathology assay), evidence_type=ECO:0000179 verified. RTX-KG2c (checked 2026-12-27): 0 edges for NCBIGene:18015|MONDO:0018874 and NCBIGene:4763|MONDO:0018874. Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2), Alliance of Genome Resources / MGI (MGI:1857444), scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }

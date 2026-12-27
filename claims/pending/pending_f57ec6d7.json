@@ -7,7 +7,18 @@
   "source_year": 2001,
   "source_date": "2001-10-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +30,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Mus musculus",
+  "organism_id": "NCBITaxon:10090",
   "pending_id": "f57ec6d7",
   "claim_text": "Among the 29 Epi1-rearranged acute myeloid leukemia tumors from N3 BXH-2 Nf1Fcr/+ mice, 26 tumors (90%) also exhibited biallelic loss of Nf1 function (16 via LOH and 10 via Evi2 viral integration), demonstrating cooperation between Epi1 proviral integration and Nf1 loss in AML progression.",
   "claim_type": "genetic_association",
@@ -31,7 +48,10 @@
   "knowledge_level": "observation",
   "source_quote": "Furthermore, we can conclude that at least in these tumors, the cooperating mutation is the loss of the Nf1 gene since 26 out of these 29 tumors (90%) with viral integrations at Epi1 also exhibit loss of Nf1 function.",
   "genotype": "N3 BXH-2 Nf1Fcr/+",
+  "genotype_id": "MGI:1857444",
   "tissue": "lymph node; myeloid leukemia tumor",
+  "tissue_id": "UBERON:0000029",
   "assay": "Southern blot analysis",
-  "notes": "Discussion and Table 1: of 29 Epi1-rearranged tumors, 16 had Nf1 LOH, 10 had Evi2 proviral integration in Nf1, and 3 retained Nf1Fcr/+ status (tumors 11, 603, 675)."
+  "assay_id": "OBI:0000892",
+  "notes": "Discussion and Table 1: of 29 Epi1-rearranged tumors, 16 had Nf1 LOH, 10 had Evi2 proviral integration in Nf1, and 3 retained Nf1Fcr/+ status (tumors 11, 603, 675). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — two-locus genetic cooperation/co-occurrence between Epi1 proviral integration and biallelic Nf1 loss in AML; Epi1 has no Gene CURIE and no Biolink predicate in edge_constraints.yaml encodes multi-locus cooperation). Entities: NCBIGene:18015 (mouse Nf1), MONDO:0018874 (acute myeloid leukemia). Context: organism_id=NCBITaxon:10090, genotype_id=MGI:1857444 (Nf1<tm1Fcr>), tissue_id=UBERON:0000029 (lymph node), assay_id=OBI:0000892 (Southern blot assay), evidence_type=ECO:0000179 verified. RTX-KG2c (checked 2026-12-27): 0 edges for NCBIGene:18015|MONDO:0018874. Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py; edge_constraints.yaml v2.2), EBI OLS4 (OBI), Alliance of Genome Resources / MGI (MGI:1857444), scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }
