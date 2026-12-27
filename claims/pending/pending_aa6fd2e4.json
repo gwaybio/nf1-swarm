@@ -7,7 +7,18 @@
   "source_year": 2023,
   "source_date": "2023-04-23",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,20 +30,25 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0002117",
   "variant": null,
   "pending_id": "aa6fd2e4",
   "claim_text": "Whole-genome sequencing in two siblings with familial neurofibromatosis type 1 identified a 5′-truncated and inverted LINE-1 retrotransposon inserted within NF1 intron 15, with leading-strand cleavage 34 bp downstream of exon 15 at a 5′-TTTT/AA-3′ consensus cleavage site.",
@@ -43,5 +59,5 @@
   "tissue": "peripheral blood",
   "assay": "whole-genome sequencing (WGS, 35X mean coverage, GRCh38/hg38)",
   "source_quote": "The insertion of a highly repeated sequence, corresponding to a 5′truncated and inverted LINE-1 element (Long INterspersed Nuclear Elements), was identified within intron 15. The leading DNA strand cleavage occurred 34 bp downstream exon 15, where the consensus cleavage site 5′-TTTT/AA-3′ is present.",
-  "notes": "Results, para 1 also reports a \"14 bp target sequence\" duplication flanking the insertion and sequencing of the last 372 nucleotides of the 3′ portion of the inserted element. Minor text/figure discrepancy: Results text states \"34 bp downstream exon 15\" whereas Figure 3 caption states \"32 bases downstream of exon 15\". WGS was performed on Illumina NovaSeq6000 (PCR-free, 35X mean coverage, aligned to hg38, Materials and Methods 2.4)."
+  "notes": "Results, para 1 also reports a \"14 bp target sequence\" duplication flanking the insertion and sequencing of the last 372 nucleotides of the 3′ portion of the inserted element. Minor text/figure discrepancy: Results text states \"34 bp downstream exon 15\" whereas Figure 3 caption states \"32 bases downstream of exon 15\". WGS was performed on Illumina NovaSeq6000 (PCR-free, 35X mean coverage, aligned to hg38, Materials and Methods 2.4). Grounded 2026-12-27 (Otto): NF1=NCBIGene:4763, neurofibromatosis type 1=MONDO:0018975 (SRI Name Resolver / Node Normalizer via batch_ground_lookup.py, nf1_core_cache); organism_id=NCBITaxon:9606, tissue_id=UBERON:0000178, assay_id=OBI:0002117, evidence_type=ECO:0000180 (verified via identifier_lookups.py). Claim-only (semantic_triple: null, DESIGN.md A7): molecular breakpoint and retrotransposon structure characterization (5'-truncated inverted LINE-1 insertion and leading-strand cleavage site in NF1 intron 15) has no matching Biolink predicate in edge_constraints.yaml. RTX-KG2 check (NCBIGene:4763|MONDO:0018975): 0 matches returned."
 }

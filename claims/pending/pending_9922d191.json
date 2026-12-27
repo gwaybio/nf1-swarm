@@ -7,7 +7,18 @@
   "source_year": 2023,
   "source_date": "2023-04-23",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,20 +30,25 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000178",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000893",
   "variant": null,
   "pending_id": "9922d191",
   "claim_text": "In two siblings with familial neurofibromatosis type 1 carrying the NF1 intron 15 LINE-1 insertion, quantitative real-time PCR of whole-blood cDNA detected no difference in total NF1 transcript abundance between affected patients and unaffected controls.",
@@ -43,5 +59,5 @@
   "tissue": "whole blood",
   "assay": "quantitative Real-Time PCR (TaqMan Gene Expression Assay, NF1 exon 1-2 junction, ACTB endogenous control)",
   "source_quote": "The NF1 transcript amount was evaluated by Real-Time PCR, which disclosed no difference between patients and unaffected controls (data not shown).",
-  "notes": "Materials and Methods 2.6 specifies \"TaqMan Gene Expression Assay (Applied Biosystems, Waltham, MA, USA)\" using \"a primer for the exon 1-2 junction\" with \"Human ACTB (Beta Actin)\" as endogenous control on whole-blood RNA/cDNA (Methods 2.2). Primary qRT-PCR values, statistics, and control sample size are not reported (\"data not shown\", Results, para 2)."
+  "notes": "Materials and Methods 2.6 specifies \"TaqMan Gene Expression Assay (Applied Biosystems, Waltham, MA, USA)\" using \"a primer for the exon 1-2 junction\" with \"Human ACTB (Beta Actin)\" as endogenous control on whole-blood RNA/cDNA (Methods 2.2). Primary qRT-PCR values, statistics, and control sample size are not reported (\"data not shown\", Results, para 2). Grounded 2026-12-27 (Otto): NF1=NCBIGene:4763, neurofibromatosis type 1=MONDO:0018975 (SRI Name Resolver / Node Normalizer via batch_ground_lookup.py, nf1_core_cache); organism_id=NCBITaxon:9606, tissue_id=UBERON:0000178, assay_id=OBI:0000893, evidence_type=ECO:0000180 (verified via identifier_lookups.py). Claim-only (semantic_triple: null, DESIGN.md A7): null quantitative finding of unchanged total NF1 transcript abundance between affected carriers and unaffected controls has no matching Biolink predicate in edge_constraints.yaml. RTX-KG2 check (NCBIGene:4763|MONDO:0018975): 0 matches returned."
 }
