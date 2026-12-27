@@ -3343,3 +3343,4 @@
 | Jones TJ, Marshall TL (1987) — Gut | 3119436 | 1 | 2026-12-26 | d16dcf58 |
 | Melo et al. (2019) | 31166374 | 3 | 2026-12-26 | ecbe56e7, 26b210e8, 507e8b47 |
 | Cancer Genome Atlas Research Network (2014) Cell | 25417114 | 2 | 2026-12-26 | c9405e8c, 8a5e1404 |
+| Chaudhry et al. (2015) J Clin Imaging Sci | 25883857 | 4 | 2026-12-26 | b11ef164, 260a14fe, ff2202a6, 4dd1a72d |
