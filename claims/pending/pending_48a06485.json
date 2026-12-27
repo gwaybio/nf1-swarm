@@ -13,8 +13,24 @@
   "source_date": "2021-07-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Null finding (nonsignificance does not establish equivalence). Spearman rho correlation across 4 FASI count groups: group 1 (1-5 FASI, n=6), group 2 (6-10, n=9), group 3 (11-15, n=3), group 4 (>15, n=1); significance threshold P<.05.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030890",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012443",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Null finding (nonsignificance does not establish equivalence). Spearman rho correlation across 4 FASI count groups: group 1 (1-5 FASI, n=6), group 2 (6-10, n=9), group 3 (11-15, n=3), group 4 (>15, n=1); significance threshold P<.05. Grounding (Otto, 2026-12-27; SRI Name Resolver + Node Normalizer + nf1_core_cache + EBI OLS4): NF1=MONDO:0018975, Hyperintensity of cerebral white matter on MRI=HP:0030890 (closest general HPO indexing term for FASI; HPO lacks a single pan-regional FASI term), Abnormal brain morphology=HP:0012443, organism=NCBITaxon:9606, tissue=UBERON:0000955 (brain), assay=OBI:0002985 (magnetic resonance imaging assay). Claim-only (semantic_triple: null) per DESIGN.md A7: null statistical correlation finding between FASI count and whole-brain MRI volumetric/myelin metrics. RTX-KG2 check (MONDO:0018975|HP:0030890, MONDO:0018975|HP:0012443): 0 edges returned.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
-  "assay": "synthetic MRI (SyMRI v11.2, 1.5T QRAPMASTER)"
+  "tissue_id": "UBERON:0000955",
+  "assay": "synthetic MRI (SyMRI v11.2, 1.5T QRAPMASTER)",
+  "assay_id": "OBI:0002985"
 }
