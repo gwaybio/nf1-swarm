@@ -3678,3 +3678,4 @@
 | Mukhopadhyay et al. (2002) Am J Hum Genet | 11727199 | 8 | 2026-12-27 | dfe583c3, 6fbcca68, 48aeaf6d, fffccd44, 7f4a826b, 740bdab5, 0be17741, e854288c |
 | Rotow JK, Gui P, Wu W et al. (2020) | 31548343 | 8 | 2026-12-27 | e37798e1, d2b0633a, 05740c04, 7a1d383e, ce19b2e7, 9c3b7af8, 718c8225, e54f1f68 |
 | Colman SD, Abernathy CR, Ho VT et al. (1997) J Med Genet | 9222967 | 2 | 2026-12-27 | de5f98fb, 716beb3b |
+| Blaydes et al. (2001) J Virol | 11533205 | 9 | 2026-12-27 | 377246c0, 714251d4, 8c51f93d, 4ebd0cd2, f57ec6d7, b78c37d3, 1e963ce7, c4b8e735, d20eb542 |
