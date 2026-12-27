@@ -10,7 +10,50 @@
   "source_date": "2021-07-20",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "identifier": "MONDO:0018975",
+      "label": "Disease",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0001067",
+      "label": "Phenotype",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0200042",
+      "label": "Phenotype",
+      "name": "Skin ulcer",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "HP:0012531",
+      "label": "Phenotype",
+      "name": "Pain",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CHEBI:5779",
+      "label": "Drug",
+      "name": "Hydrocodone",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CHEBI:46195",
+      "label": "Drug",
+      "name": "Acetaminophen",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "identifier": "CHEBI:42797",
+      "label": "Drug",
+      "name": "Gabapentin",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,18 +64,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "right elbow",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001461",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -43,5 +91,5 @@
   "claim_type": "drug_response",
   "claim_text": "In a 65-year-old NF1 patient with an ulcerated right-elbow neurofibroma, over-the-counter analgesics, oral hydrocodone/acetaminophen (5/325 mg as needed), and oral gabapentin (300 mg twice daily) did not provide significant pain relief.",
   "source_quote": "She acknowledged using multiple over-the-counter analgesics, prescription hydrocodone/acetaminophen 5/325 mg as needed, and gabapentin 300 mg orally twice daily but denied significant symptom alleviation.",
-  "notes": "Single-patient case report (n=1, Case presentation). Patient-reported lack of significant symptom alleviation for severe neurofibroma-associated right-elbow pain (9/10 on movement, Discussion)."
+  "notes": "Single-patient case report (n=1, Case presentation). Patient-reported lack of significant symptom alleviation for severe neurofibroma-associated right-elbow pain (9/10 on movement, Discussion). Grounded 2026-12-27 via nf1_core_cache, SRI Name Resolver/Node Normalizer (CHEBI:5779, CHEBI:46195, CHEBI:42797), and EBI OLS4 (UBERON:0001461 elbow, NCBITaxon:9606); generic 'over-the-counter analgesics' left ungrounded as a drug class. RTX-KG2 checks (MONDO:0018975|HP:0001067, MONDO:0018975|HP:0012531, MONDO:0018975|HP:0200042): 0 matches. Claim-only (semantic_triple: null per DESIGN.md A7) because this is a multi-drug regimen including a generic drug class with a negative pain-relief outcome."
 }
