@@ -3276,3 +3276,4 @@
 | Finsterer et al. (2013) Int J Gen Med | 24043952 | 3 | 2026-12-26 | 568b3ab0, fbd2052b, d2139b5d |
 | Lorentzen et al. (2021) — BMJ Case Rep | 33737277 | 3 | 2026-12-26 | pending_7154223a, pending_4192bf57, pending_e1ee774d |
 | Saibaba et al. (2016) | 26955185 | 4 | 2026-12-26 | d38732a7, cd9b32f4, 71314591, 5c9faa13 |
+| van Lier et al. (2020) J Neurosci | 32527982 | 12 | 2026-12-26 | 66aee52a, 68eb89f8, 1a4059d3, dd3f0e09, 7fbe5bb7, e0d99f8f, 1127e410, 8ad002bb, 19496abd, 7e648a10, 758ded64, f63a4910 |
