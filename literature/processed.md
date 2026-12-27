@@ -3260,3 +3260,4 @@
 | Yasuda S, Inoue I, Shimada A et al. (2021) | 34334593 | 4 | 2026-12-26 | 865db4c6, 180284e9, 957d2cf0, 081e02b0 |
 | Cachia et al. (2015) J Neurooncol | 26354773 | 2 | 2026-12-26 | 422ca070, 58c35b56 |
 | Vurallı D, Gönç N, Vidaud D et al. (2016) | 26758488 | 5 | 2026-12-26 | pending_eb73d449, pending_14ed452b, pending_a7fe9110, pending_302858c5, pending_f4dabc1b |
+| Işık et al. (2020) J Clin Res Pediatr Endocrinol | 31088041 | 2 | 2026-12-26 | c0d6d0b5, 81821907 |
