@@ -3402,3 +3402,4 @@
 | Zhao M et al. (2026) J Poult Sci | 41551863 | 1 | 2026-12-27 | d1837dab |
 | Grau et al. (2025) Cureus | 41602242 | 5 | 2026-12-27 | pending_6fbfb626, pending_684ac788, pending_0e7222ee, pending_3c66de3f, pending_51b00fb5 |
 | Sharma et al. (2025) Cureus | 41523545 | 3 | 2026-12-27 | 64dd5c37, 9fd8312a, b7aaffcd |
+| Moliard et al. (2025) Biomolecules | 41594582 | 5 | 2026-12-27 | 0d61da75, 3919a55c, b34a3576, 43b1f072, 91de88a8 |
