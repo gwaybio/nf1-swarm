@@ -8,7 +8,28 @@
   "status": "pending",
   "claim_id": null,
   "resurrected_from": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "UNII:2S9ZZM9Q9V",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0859591",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +41,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "f75124b6",
@@ -29,8 +55,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "central nervous system",
+  "tissue_id": "UBERON:0001017",
   "assay": "MRI (RANO-LGG criteria)",
+  "assay_id": "OBI:0002985",
   "source_quote": "No identified variables, such as indication to start BBT (radiological versus clinical progression), age at diagnosis (<1 year, 1-5, > 5), NF1-status, BRAF-status or timing of BBT (3rd line or further versus 1st/2nd line) influenced the likelihood of radiological outcomes.",
-  "notes": "UK nationwide retrospective cohort (n=78 evaluable for RANO-LGG radiological response out of 88 total PLGG patients; 21 [24%] NF1). Results section 'Radiological Response and Outcomes'. Null finding for on-treatment radiological response (PR/SD/PD), distinct from post-BBT radiological-PFS."
+  "notes": "UK nationwide retrospective cohort (n=78 evaluable for RANO-LGG radiological response out of 88 total PLGG patients; 21 [24%] NF1). Results section 'Radiological Response and Outcomes'. Null finding for on-treatment radiological response (PR/SD/PD), distinct from post-BBT radiological-PFS. | Grounded by Otto (2026-12-26): claim-only (semantic_triple=null per DESIGN.md A7 — null statistical association between NF1 status and on-treatment radiological response to bevacizumab-based therapy). Entities (HAS_OBJECT): UNII:2S9ZZM9Q9V (Bevacizumab), MONDO:0018975 (neurofibromatosis type 1), MONDO:0859591 (childhood low-grade glioma), MONDO:0016167 (optic pathway glioma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001017 (central nervous system), assay_id=OBI:0002985 (magnetic resonance imaging assay); ECO:0000180 verified. RTX-KG2c check: 0 edges for UNII:2S9ZZM9Q9V -> MONDO:0859591/MONDO:0016167/MONDO:0021637. Sources (accessed 2026-12-26): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py; edge_constraints.yaml v2.2); EBI OLS4 / ECO (via scripts/identifier_lookups.py); RTX-KG2c PloverDB."
 }
