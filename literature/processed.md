@@ -3795,3 +3795,4 @@
 | Florou et al. (2021) — Indian J Ophthalmol | 34011734 | 6 | 2026-12-27 | fd676493, edc21ed8, 1421662d, fea90cfa, b15b3fb5, feed3a11 |
 | Coban et al. (2021) AJNR Am J Neuroradiol | 34266869 | 8 | 2026-12-27 | 31193579, f475aca7, fdd122f5, 1c87ed9e, b419a6e2, 62067dc9, 48a06485, ebfe564f |
 | Zhang et al. 2022 | 34106871 | 6 | 2026-12-27 | pending_3e50ac26, pending_24fb52c3, pending_62c6e317, pending_b993620c, pending_d900ce93, pending_525a3f64 |
+| Tezol O, Balcı Y, Alakaya M et al. (2022) | 34005845 | 13 | 2026-12-27 | 6ca310ae, abb6f02b, 20fa01f7, bbf2195f, 9d99e3e0, 0497220a, b706db54, 2ba8ce58, bea89e38, 2caa1c38, a1a94ece, b33db598, 44c81cfe |
