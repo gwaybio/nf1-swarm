@@ -3687,3 +3687,4 @@
 | Whitehouse JP, Howlett M, Hii H et al. (2020) — Cancers (Basel) | 33053751 | 7 | 2026-12-27 | b68e6342, f00169e9, 1d4b2c4c, 5c1aae48, 11031628, e841f664, 28f978ea |
 | Jiang J, Jiang L, Maldonato BJ et al. (2024) | 38593348 | 3 | 2026-12-27 | 7d27a250, 21e79c10, d852dfbb |
 | Luijten et al. (2001) J Med Genet | 11476066 | 6 | 2026-12-27 | 09b07d19, 380677c4, f9735806, b1591561, 54987577, 12049fd1 |
+| LaDuca H et al. (2020) Genet Med | 31406321 | 2 | 2026-12-27 | 9acb34a9, 629104e1 |
