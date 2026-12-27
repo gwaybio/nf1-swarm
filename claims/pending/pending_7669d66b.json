@@ -13,26 +13,55 @@
   "source_tier": "primary",
   "source_quote": "Germline multigene panel testing revealed a novel heterozygous germline deletion in exon 8 of the NF1 gene, c.838del, p.(Ile280∗) (NF1 chr17:29509630, NM_000267.3) which was reported as pathogenic since it predicts a premature stop codon, resulting in the absence of translation of all NF1 protein functional domains.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1, 62-year-old Caucasian female with clinical NF1 since age 14). Identified by 29-gene saliva MGPT (Invitae, Illumina, GRCh37, min 50x / avg >=350x depth; Materials and Methods) and confirmed in peripheral blood leukocyte DNA by Sanger sequencing (Results: \"Sanger sequencing of peripheral blood DNA confirmed the germline deletion in NF1 exon 8 c.838del, p.(Ile280∗)\", reference LRG_214). Not previously reported in ClinVar, LOVD, ExAC, Abraom, or 1000 Genomes.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1, 62-year-old Caucasian female with clinical NF1 since age 14). Identified by 29-gene saliva MGPT (Invitae, Illumina, GRCh37, min 50x / avg >=350x depth; Materials and Methods) and confirmed in peripheral blood leukocyte DNA by Sanger sequencing (Results: \"Sanger sequencing of peripheral blood DNA confirmed the germline deletion in NF1 exon 8 c.838del, p.(Ile280∗)\", reference LRG_214). Not previously reported in ClinVar, LOVD, ExAC, Abraom, or 1000 Genomes. Grounding (2026-12-27, Otto): SRI Name Resolver + Node Normalizer (NCBIGene:4763 = NF1, MONDO:0018975 = neurofibromatosis type 1, NCBITaxon:9606 = Homo sapiens); ECO:0000180 verified via identifier_lookups.py; variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (NC_000017.11:g.31182615del, NM_001042492.3:c.838del, NP_001035957.1:p.(Ile280Ter)); no ClinVar/dbSNP/CAID Mutation CURIE exists for this novel variant so triple is grounded at Gene level (NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975); RTX-KG2 check NCBIGene:4763|MONDO:0018975 returned 0 matches (may reflect API/lookup limitation).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "germline multigene panel testing and Sanger sequencing",
   "variant": {
     "text": "c.838del",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31182615del",
+    "mane_c_hgvs": "NM_001042492.3:c.838del",
+    "mane_p_hgvs": "NP_001035957.1:p.(Ile280Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   }
 }
