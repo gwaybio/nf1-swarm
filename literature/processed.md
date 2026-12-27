@@ -3757,3 +3757,4 @@
 | McLean et al. (2023) | 37817770 | 12 | 2026-12-27 | a28f2d07, 76275166, 2f9faed5, bb19531b, e7656ed4, 2ff10da0, 5e014060, dc836154, 32e84663, 9ade6298, d278fdff, 317a45d0 |
 | Panning A, Samlowski W, Allred G (2023) — Cancers | 37444637 | 6 | 2026-12-27 | a391b063, f880f0e9, c90eb695, 42222032, 6a2576fe, f2ce7b27 |
 | Jahanshahi R, Yasaghi Z, Mirzaei F et al. (2023) | 37353850 | 6 | 2026-12-27 | acafd3d6, dab6fc39, 108202d5, e6bf7886, a2bc5f1c, 26433f78 |
+| Franchi M, Radtke HB, Lewis AM et al. (2023) — J Genet Couns | 37183616 | 6 | 2026-12-27 | 713c1cfb, 14a679f0, 55e69009, f541234d, f0afecf5, 2d1bc4c0 |
