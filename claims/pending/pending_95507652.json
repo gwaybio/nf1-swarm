@@ -13,12 +13,30 @@
   "source_date": "2026-02-02",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "notes": "Case 1 (n=1 patient, 2 separate histologically confirmed fresh neurofibromas: Tumor TA harbored somatic NF1 c.5206-1G>C and Tumor TB harbored somatic NF1 c.3097C>T, per Summary Table and Figure 1C-D; transcript reference sequence not separately stated for the somatic hits). Both tumors also carried the germline NF1(NM_000267.3): c.8050 + 93A>T variant, with no other variants detected on the PNST panel.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case 1 (n=1 patient, 2 separate histologically confirmed fresh neurofibromas: Tumor TA harbored somatic NF1 c.5206-1G>C and Tumor TB harbored somatic NF1 c.3097C>T, per Summary Table and Figure 1C-D; transcript reference sequence not separately stated for the somatic hits). Both tumors also carried the germline NF1(NM_000267.3): c.8050 + 93A>T variant, with no other variants detected on the PNST panel. [Otto 2026-12-27] Grounded via SRI Name Resolver/Node Normalizer (nf1_core_cache + nodenormalization-sri.renci.org, 2026-12-27); ECO:0000180 (clinical study evidence) verified. Grounded triple NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0016755 (positive) for somatic NF1 second-hit variants and chr17 LOH in neurofibromas. tissue_id left null (neurofibroma is a tumor, represented by MONDO:0016755 rather than UBERON). RTX-KG2 check (NCBIGene:4763|MONDO:0016755): 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibroma",
+    "object_id": "MONDO:0016755",
+    "result_polarity": "positive"
+  },
   "source_quote": "In addition, each tumor had a different pathogenic variant in NF1: c.5206-1G>C and c.3097C>T, neither of which were in saliva. Both tumors showed loss of heterozygosity (LOH) of chromosome 17.",
   "bel_notation": null,
   "curation_history": [
@@ -26,12 +44,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
