@@ -3758,3 +3758,4 @@
 | Panning A, Samlowski W, Allred G (2023) — Cancers | 37444637 | 6 | 2026-12-27 | a391b063, f880f0e9, c90eb695, 42222032, 6a2576fe, f2ce7b27 |
 | Jahanshahi R, Yasaghi Z, Mirzaei F et al. (2023) | 37353850 | 6 | 2026-12-27 | acafd3d6, dab6fc39, 108202d5, e6bf7886, a2bc5f1c, 26433f78 |
 | Franchi M, Radtke HB, Lewis AM et al. (2023) — J Genet Couns | 37183616 | 6 | 2026-12-27 | 713c1cfb, 14a679f0, 55e69009, f541234d, f0afecf5, 2d1bc4c0 |
+| Xu AL et al. (2023) J Pediatr Orthop | 37253707 | 16 | 2026-12-27 | 01ac66d8, dcce86f8, 226dc6d9, dfd3b346, 556ac44a, a01898e5, 652c477c, 85dd5092, 1e2bbaf3, fa2d4aaa, 437b49c1, 51783e33, 6912afc7, c86f575e, fbc17761, 730e585e |
