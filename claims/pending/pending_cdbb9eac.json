@@ -16,14 +16,40 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:27375",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:44185",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT00030264",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,12 +62,17 @@
   "assay": "Kaplan-Meier survival analysis of 2D MRI and/or functional progression",
   "assay_id": null,
   "variant": null,
-  "notes": "Phase 2 trial NCT00030264 (n=23 evaluable; Section 3.3). TTP defined as time from start of protocol therapy to first 2D radiologic progression (>=25% increase) or functional decline attributed to target PN (Section 2.5). Authors note in Discussion that post hoc 3D volumetric MRI revealed 47% (7/15) progressed on therapy, indicating 2D imaging underestimated progression.",
+  "notes": "Phase 2 trial NCT00030264 (n=23 evaluable; Section 3.3). TTP defined as time from start of protocol therapy to first 2D radiologic progression (>=25% increase) or functional decline attributed to target PN (Section 2.5). Authors note in Discussion that post hoc 3D volumetric MRI revealed 47% (7/15) progressed on therapy, indicating 2D imaging underestimated progression. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- measured clinical time-to-progression outcome [median 41.5 months] for combination VBL+MTX regimen). Entities (HAS_OBJECT): CHEBI:27375 (vinblastine / ChEBI vincaleukoblastine; SRI also lists UNII:5V9KLZ54CY), CHEBI:44185 (methotrexate), MONDO:0003304 (plexiform neurofibroma; HP:0009732 normalizes here), MONDO:0018975 (neurofibromatosis type 1), CLINICALTRIALS:NCT00030264. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (composite Kaplan-Meier analysis of 2D MRI and functional progression; no single OBI term), ECO:0000180 verified (clinical study evidence). RTX-KG2c check (2026-12-27): 0 direct edges for CHEBI:27375, UNII:5V9KLZ54CY, or CHEBI:44185 <-> MONDO:0018975 / MONDO:0003304 / HP:0009732. Sources (2026-12-27): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), scripts/identifier_lookups.py, edge_constraints.yaml v2.2, node_schemas.yaml v2.1, RTX-KG2c PloverDB.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }

@@ -16,14 +16,30 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT00030264",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -36,12 +52,17 @@
   "assay": "two-dimensional linear MRI versus three-dimensional volumetric MRI",
   "assay_id": null,
   "variant": null,
-  "notes": "Comparison of 2D linear product criteria (>=25% change) versus 3D volumetric MRI criteria (>=20% volume change) in n=15 participants with volumetric-amenable imaging in Phase 2 trial NCT00030264 (Section 3.3, Supplementary Table S1). Authors note 5/15 (33%) of volumetrically evaluable participants with 3D PD were misclassified as SD on 2D assessment (Discussion).",
+  "notes": "Comparison of 2D linear product criteria (>=25% change) versus 3D volumetric MRI criteria (>=20% volume change) in n=15 participants with volumetric-amenable imaging in Phase 2 trial NCT00030264 (Section 3.3, Supplementary Table S1). Authors note 5/15 (33%) of volumetrically evaluable participants with 3D PD were misclassified as SD on 2D assessment (Discussion). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- diagnostic imaging modality concordance comparison [2D linear vs 3D volumetric MRI] has no Biolink predicate). Entities (HAS_OBJECT): MONDO:0003304 (plexiform neurofibroma; HP:0009732 normalizes here), MONDO:0018975 (neurofibromatosis type 1), CLINICALTRIALS:NCT00030264. Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=null (comparative 2D vs 3D MRI assessment; no single OBI term), ECO:0000180 verified (clinical study evidence). RTX-KG2c check (2026-12-27): N/A (imaging modality comparison; no drug-disease triple). Sources (2026-12-27): SRI Name Resolver & SRI Node Normalizer (via scripts/batch_ground_lookup.py), scripts/identifier_lookups.py, edge_constraints.yaml v2.2, node_schemas.yaml v2.1.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
