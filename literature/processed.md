@@ -3332,3 +3332,4 @@
 | Tangsataporn et al. (2012) Case Rep Orthop | 23259112 | 2 | 2026-12-26 | pending_c77eb25d, pending_737542ef |
 | Odent et al. (2004) Can J Surg | 15264390 | 4 | 2026-12-26 | 434a46bf, cd635b54, d0f43911, 190a97e7 |
 | Dehal et al. (2020) Cureus | 32742882 | 6 | 2026-12-26 | 1e78299e, 0ea56003, 04da8461, b23a70bd, b5e77e60, 4d3d66fb |
+| Hannah-Shmouni F, Demidowich AP, Rowell J et al. (2017) — BMJ Case Rep | 29070623 | 2 | 2026-12-26 | pending_f6812575, pending_faa823e5 |
