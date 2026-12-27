@@ -19,14 +19,42 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "immunohistochemistry on tissue microarray (anti-cleaved caspase-3 clone Asp175)",
-  "related_nodes": [],
+  "assay_id": "OBI:0001986",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42574",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -34,5 +62,5 @@
   "independence_flags": [
     "same_cohort_as_PMID:22948467"
   ],
-  "notes": "Evaluated in 28 MPNSTs (15 NF1-associated, 13 non-NF1; Table I). Cytoplasmic CC3 staining was observed in 50% of MPNSTs (always together with nuclear staining; Results, Fig. 2) and was more common in MPNSTs from NF1 patients (Discussion)."
+  "notes": "Evaluated in 28 MPNSTs (15 NF1-associated, 13 non-NF1; Table I). Cytoplasmic CC3 staining was observed in 50% of MPNSTs (always together with nuclear staining; Results, Fig. 2) and was more common in MPNSTs from NF1 patients (Discussion). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — clinicopathological correlation between NF1 status and cytoplasmic localization of cleaved caspase-3 in MPNST; no matching predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): UniProtKB:P42574 (Caspase-3; CASP3 NCBIGene:836; cleaved/active form recognized by Asp175 antibody), MONDO:0018975 (neurofibromatosis type 1), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry), tissue_id omitted (tumor identity in MONDO), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: 0 direct edges for NCBIGene:836/UniProtKB:P42574 <-> MONDO:0017827 and NCBIGene:836 <-> MONDO:0018975. Sources (2026-12-27): SRI Name Resolver & SRI Node Normalizer via batch_ground_lookup.py (specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1), OBI/ECO via identifier_lookups.py, RTX-KG2c PloverDB."
 }

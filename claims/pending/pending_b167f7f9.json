@@ -19,14 +19,36 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "malignant peripheral nerve sheath tumor",
   "assay": "immunohistochemistry on tissue microarray with computerized digital image analysis and Kaplan-Meier/Cox regression survival analysis",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P42574",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100697",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -34,5 +56,5 @@
   "independence_flags": [
     "same_cohort_as_PMID:22948467"
   ],
-  "notes": "Evaluated in 28 MPNST patients (15 NF1-associated, 13 non-NF1; cohort shared with Cunha et al. 2012, PMID:22948467). Table IV reports mean disease-free survival of 6.9 months for high CC3 PI (top third) vs 56.8 months for low CC3 PI (bottom two-thirds); Table V reports Cox regression Step 2 Exp(B)=7.707 (95% CI 2.183-27.210, p=0.002). Note: '(Table II)' in the source quote is a paper typo referring to Table IV."
+  "notes": "Evaluated in 28 MPNST patients (15 NF1-associated, 13 non-NF1; cohort shared with Cunha et al. 2012, PMID:22948467). Table IV reports mean disease-free survival of 6.9 months for high CC3 PI (top third) vs 56.8 months for low CC3 PI (bottom two-thirds); Table V reports Cox regression Step 2 Exp(B)=7.707 (95% CI 2.183-27.210, p=0.002). Note: '(Table II)' in the source quote is a paper typo referring to Table IV. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — measured clinical survival outcome / prognostic association for disease-free survival in MPNST). Entities (HAS_OBJECT): UniProtKB:P42574 (Caspase-3; CASP3 NCBIGene:836; cleaved/active form recognized by Asp175 antibody), MONDO:0017827 (malignant peripheral nerve sheath tumor), HP:0100697 (Malignant peripheral nerve sheath tumor). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id omitted (compound IHC OBI:0001986 + Kaplan-Meier/Cox regression survival analysis), tissue_id omitted (tumor identity in MONDO), evidence_type=ECO:0000180 verified. RTX-KG2c PloverDB: 0 direct edges for NCBIGene:836/UniProtKB:P42574 <-> MONDO:0017827. Sources (2026-12-27): SRI Name Resolver & SRI Node Normalizer via batch_ground_lookup.py (specs edge_constraints.yaml v2.2, claim_contract.yaml v3.0, node_schemas.yaml v2.1), ECO via identifier_lookups.py, RTX-KG2c PloverDB."
 }
