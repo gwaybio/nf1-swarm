@@ -3998,3 +3998,4 @@
 | Jeong et al. (2020) Chonnam Med J | 32509566 | 2 | 2026-12-27 | 27d8855c, de5e2b31 |
 | Martin et al. (2020) Diagnostics (Basel) | 32825782 | 6 | 2026-12-27 | b36319f5, 1cf45ae9, 646cbd31, 4b3c076b, b0d9b533, 8649d472 |
 | Imagami T et al. (2020) — Int J Surg Case Rep | 32428827 | 4 | 2026-12-27 | cc271ef9, b6fa68dd, 8613c74b, 3e7dac0c |
+| Findakly et al. (2020) Cureus | 32399324 | 5 | 2026-12-27 | a7e7ee1f, 21a8dc0e, 76e9c71a, 1c694938, 0d19833c |
