@@ -3587,3 +3587,4 @@
 | Kwong HL, Tay YK, Tan EC (2021) — F1000Res | 34164111 | 3 | 2026-12-27 | 14d224be, 1b995a31, bb7c9eec |
 | Williams et al. (2020) Mod Pathol | 32483240 | 5 | 2026-12-27 | pending_2e6d3ab9, pending_631bdcb8, pending_931344fa, pending_b7b93e61, pending_8a4178ed |
 | Kim YS, Shin S, Jung SH et al. (2020) — BMC Med Genet | 33046013 | 3 | 2026-12-27 | 7d0e7486, ca665f8e, aec4d0a4 |
+| Bok et al. (2020) Nat Commun | 33177525 | 23 | 2026-12-27 | 4148e055, d70ed1ba, 453eabf3, 0664e9b6, 97355c16, 00541cd7, 032887fb, 39c5bf3c, 7ad31caf, a1c894a9, f92db7c9, 0b25f855, 6ee34546, f5890918, 31c93ba0, 231068a7, 608dbdcb, 3bdd0fb1, 864da696, d3482296, 622dafb7, 822c25f7, 249b9eda |
