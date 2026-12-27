@@ -3961,3 +3961,4 @@
 | Kaur A, Sen MS, Ganesh R et al. (2022) — Indian J Psychol Med | 35656414 | 5 | 2026-12-27 | 72cbe048, 3c71295b, f7e4dadf, 6a9b70e1, e32568a3 |
 | El Qadiry et al. (2022) Case Rep Endocrinol | 35463623 | 5 | 2026-12-27 | 5107264e, dc0890b0, 7547ce3b, 9126ab42, 7987a3c8 |
 | Shongwe & Mpe (2021) — Afr J Thorac Crit Care Med | 35359697 | 2 | 2026-12-27 | pending_351a0da9, pending_c6084221 |
+| Shahait et al. (2022) Cureus — Adrenal MPNST in NF1 | 35251852 | 3 | 2026-12-27 | 5c8500b9, 648e9758, 9f2356d3 |
