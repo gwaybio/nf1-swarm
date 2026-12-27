@@ -3586,3 +3586,4 @@
 | Cohen PR (2021) — Cureus | 33954070 | 2 | 2026-12-27 | 04eea3ae, cb5cbbbe |
 | Kwong HL, Tay YK, Tan EC (2021) — F1000Res | 34164111 | 3 | 2026-12-27 | 14d224be, 1b995a31, bb7c9eec |
 | Williams et al. (2020) Mod Pathol | 32483240 | 5 | 2026-12-27 | pending_2e6d3ab9, pending_631bdcb8, pending_931344fa, pending_b7b93e61, pending_8a4178ed |
+| Kim YS, Shin S, Jung SH et al. (2020) — BMC Med Genet | 33046013 | 3 | 2026-12-27 | 7d0e7486, ca665f8e, aec4d0a4 |
