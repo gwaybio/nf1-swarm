@@ -14,23 +14,67 @@
   "source_tier": "primary",
   "source_quote": "Here we report a patient with NF1 with scoliosis, CALMs, and freckling in the axillary and inguinal regions, hypospadias, and unilateral cryptorchidism. The variants c.6789_6792delTTAC, p.(Tyr2264Thrfs*5) in the NF1 gene and c.140A>G, p.(Tyr47Cys) in the NR5A1 gene were found.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1, 10-year-old Colombian 46, XY male). Case Report specifies: \"Whole exome sequencing (WES) in trio was performed... with subsequent validation by Sanger sequencing identifying the heterozygous pathogenic (College of Medical Genetics and Genomics, ACMG criteria: pathogenic very strong, PVS1; pathogenic moderate, PM2; pathogenic supporting, PP5) variant c.6789_6792delTTAC, p.(Tyr2264Thrfs*5) in the NF1 gene (OMIM: 613113)\" and that it was absent in both parents (\"probably de novo\"). Case Report also documents >100 CALMs (0.5-1.5 cm), a right L1-L2 neuroforaminal mass on spine MRI compatible with neurofibroma, two benign brain lesions without mass effect on brain MRI, and progressive non-dystrophic thoracolumbar scoliosis requiring Shilla surgery. The patient's co-occurring hypospadias and unilateral left cryptorchidism are attributed to a separate de novo heterozygous probably pathogenic NR5A1 variant c.140A>G, p.(Tyr47Cys), not NF1.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000997",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030052",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1, 10-year-old Colombian 46, XY male). Case Report specifies: \"Whole exome sequencing (WES) in trio was performed... with subsequent validation by Sanger sequencing identifying the heterozygous pathogenic (College of Medical Genetics and Genomics, ACMG criteria: pathogenic very strong, PVS1; pathogenic moderate, PM2; pathogenic supporting, PP5) variant c.6789_6792delTTAC, p.(Tyr2264Thrfs*5) in the NF1 gene (OMIM: 613113)\" and that it was absent in both parents (\"probably de novo\"). Case Report also documents >100 CALMs (0.5-1.5 cm), a right L1-L2 neuroforaminal mass on spine MRI compatible with neurofibroma, two benign brain lesions without mass effect on brain MRI, and progressive non-dystrophic thoracolumbar scoliosis requiring Shilla surgery. The patient's co-occurring hypospadias and unilateral left cryptorchidism are attributed to a separate de novo heterozygous probably pathogenic NR5A1 variant c.140A>G, p.(Tyr47Cys), not NF1. Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (nf1_core_cache + live SRI API, 2026-12-27); NF1=NCBIGene:4763 (Gene), neurofibromatosis type 1=MONDO:0018975 (Disease), scoliosis=HP:0002650 (Phenotype), cafe-au-lait macules=HP:0000957 (Phenotype), axillary freckling=HP:0000997 (Phenotype), inguinal freckling=HP:0030052 (Phenotype), organism_id=NCBITaxon:9606; ECO:0000180 verified. RTX-KG2 check (NCBIGene:4763|MONDO:0018975): 0 matches returned (empty response may reflect API/lookup issue). Variant normalization via variant_normalizer.py skipped because reference_sequence is not stated in the paper and c.6789_6792delTTAC is after c.4110 (ambiguous between NM_000267 and MANE Select NM_001042492.3); Dirk's variant text/reference_sequence preserved unchanged.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "whole exome sequencing in trio with Sanger sequencing validation",
   "variant": {
     "text": "c.6789_6792delTTAC, p.(Tyr2264Thrfs*5)",

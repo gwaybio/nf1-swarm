@@ -14,8 +14,24 @@
   "source_tier": "primary",
   "source_quote": "Protein interaction network performed in the STRING software (version 11.5) with NF1 and genes associated with hypospadias mentioned above, revealed that NF1 protein does not interact with any of the proteins coded by the other genes and is unlikely that is causing the hypospadias. Furthermore, the protein coded by NR5A1 interacts with the products of the other genes used in the analysis such as WT1, CYP11A1, and HSD3B2 (Figure 1).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Negative interaction result (result_polarity: negative for Otto). Figure 1 caption specifies: \"Interaction score was set at high confidence (0.7).\" Introduction lists the hypospadias-associated genes referenced as \"mentioned above\": NR5A1, BMP4, BMP7, WT1, HOXA4, MAP3K1, MAMLD1, CYP11A1, AKR1C3, SRD5A2 (with HSD3B2 also shown in Figure 1).",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q13285",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000047",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Negative interaction result (result_polarity: negative for Otto). Figure 1 caption specifies: \"Interaction score was set at high confidence (0.7).\" Introduction lists the hypospadias-associated genes referenced as \"mentioned above\": NR5A1, BMP4, BMP7, WT1, HOXA4, MAP3K1, MAMLD1, CYP11A1, AKR1C3, SRD5A2 (with HSD3B2 also shown in Figure 1). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (live SRI API, 2026-12-27); neurofibromin=UniProtKB:P21359 (Protein; conflates to NCBIGene:4763), NR5A1/SF-1=UniProtKB:Q13285 (Protein; conflates to NCBIGene:2516), hypospadias=HP:0000047 (Phenotype; Node Normalizer canonical MONDO:0005345), organism_id=NCBITaxon:9606; ECO:0007672 verified. Left claim-only (semantic_triple: null, DESIGN.md A7) because edge_constraints.yaml has no Protein-Protein interaction predicate and this is a negative/null multi-gene STRING network finding. RTX-KG2 check (UniProtKB:P21359|UniProtKB:Q13285; NCBIGene:4763|HP:0000047): 0 matches returned (empty response may reflect API/lookup issue).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +42,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "STRING (version 11.5) protein interaction network analysis"
 }
