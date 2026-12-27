@@ -3670,3 +3670,4 @@
 | Wang Z, Bai L, Hsieh YJ, Roeder RG (2000) EMBO J — Nuclear factor 1 (NF1/NFI) transcription factor family and human RNA polymerase III termination/reinitiation on adenovirus VA1 gene; out of scope, not neurofibromin/Neurofibromatosis type 1 (0 NF1 claims) | 11118217 | 0 | 2026-12-27 | 0 claims |
 | Huang et al. (2006) Mol Cell Biol | 16914719 | 12 | 2026-12-27 | pending_fb3c009a, pending_c594d3b7, pending_98a4d428, pending_cdaedb6c, pending_5b22d8fb, pending_d68729eb, pending_fd583690, pending_ef1f7123, pending_607b11ba, pending_d91d849b, pending_def1b9d7, pending_3eca75bb |
 | Yin et al. (2009) Blood | 18948576 | 10 | 2026-12-27 | 80624226, c4e092cb, 492dbea5, 5cfdcdcc, c634b4e1, 278c2a54, d6c90aaa, 6fe2dbea, 3bbbbde5, 698213b0 |
+| Cserpán I et al. (2002) Nucleic Acids Res | 12087175 | 2 | 2026-12-27 | 5ebc3abd, 88262a01 |
