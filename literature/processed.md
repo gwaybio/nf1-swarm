@@ -3334,3 +3334,4 @@
 | Dehal et al. (2020) Cureus | 32742882 | 6 | 2026-12-26 | 1e78299e, 0ea56003, 04da8461, b23a70bd, b5e77e60, 4d3d66fb |
 | Hannah-Shmouni F, Demidowich AP, Rowell J et al. (2017) — BMJ Case Rep | 29070623 | 2 | 2026-12-26 | pending_f6812575, pending_faa823e5 |
 | Ning et al. (2020) Mol Genet Genomic Med | 31713330 | 5 | 2026-12-26 | 692f5a0e, 0e516ed3, c8bbea0c, 25872ca6, 2f4be78b |
+| Suarez-Kelly et al. (2018) Cold Spring Harb Mol Case Stud | 29449315 | 6 | 2026-12-26 | pending_08349dd5, pending_45f11c6f, pending_8766d35e, pending_4e477ffe, pending_8027fb6b, pending_a6b26a53 |
