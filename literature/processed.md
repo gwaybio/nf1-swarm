@@ -3944,3 +3944,4 @@
 | Orciulo et al. (2022) Acta Biomed — Twig-like middle cerebral artery in a case of NF1 | 36239750 | 5 | 2026-12-27 | d8d67efa, c59a2c04, 32787615, ce27876c, ab7ba330 |
 | Seo & Rho (2021) Taehan Yongsang Uihakhoe Chi | 36238412 | 5 | 2026-12-27 | 9d87afb0, 3c3c8c0b, fda1b6f2, 170fc6d0, 0896134a |
 | Gomes et al. (2022) — GE Port J Gastroenterol | 36159194 | 4 | 2026-12-27 | pending_c6c9fb69, pending_15d95f26, pending_c85e1f48, pending_8be511f8 |
+| Kuwahara et al. (2022) — Asian J Neurosurg | 36120616 | 3 | 2026-12-27 | pending_b273574d, pending_daa298e7, pending_bff9dd63 |
