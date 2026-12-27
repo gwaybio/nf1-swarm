@@ -3530,3 +3530,4 @@
 | Faidi & Reid (2024) | 38685949 | 8 | 2026-12-27 | 61ad9869, 817f161d, a72e77ac, a9faf586, 6ce7dad3, e3a34630, 22feb9df, ac7be584 |
 | O'Donohue AK, Li XC, Lee LR et al. (2024) PLoS One | 38913608 | 10 | 2026-12-27 | dcac426e, 3b73bddb, 0728f182, 15c6ed25, 8b8a0e43, bf2137cc, 3f0bf50a, dc48d309, cb861bb2, e011b380 |
 | Khan et al. (2025) | 39868924 | 5 | 2026-12-27 | 84385fc2, 9edc6bb9, b772a197, 87a57203, 4146b18b |
+| Samlowski W (2024) | 38339344 | 4 | 2026-12-27 | pending_ad18c7cc, pending_381cef24, pending_349e1f4d, pending_73a1d5d3 |
