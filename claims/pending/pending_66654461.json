@@ -13,12 +13,35 @@
   "source_date": "2020-08-31",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "CALM2 cohort (N=59 European-American NF1 patients, predominantly children, mean age 14.5 +/- 6.5 years, all with >=1 plexiform neurofibroma; Table 1). Table 2 reports EMMAX beta=0.125, p=1.19x10^-7 for rs11742602 (not analyzed in CALM1) and beta=0.124, p=4.27x10^-7 for rs1025291 (not replicated in CALM1: beta=-0.033, p=6.91x10^-2; heterogeneity I^2=96.2%).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:108",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "CALM2 cohort (N=59 European-American NF1 patients, predominantly children, mean age 14.5 +/- 6.5 years, all with >=1 plexiform neurofibroma; Table 1). Table 2 reports EMMAX beta=0.125, p=1.19x10^-7 for rs11742602 (not analyzed in CALM1) and beta=0.124, p=4.27x10^-7 for rs1025291 (not replicated in CALM1: beta=-0.033, p=6.91x10^-2; heterogeneity I^2=96.2%). Grounding (Otto, 2026-12-27): SRI Name Resolver + Node Normalizer (ADCY2=NCBIGene:108 [NCBITaxon:9606], Cafe-au-lait spot=HP:0000957, NF1=MONDO:0018975, human=NCBITaxon:9606). RTX-KG2 check for NCBIGene:108|HP:0000957 returned 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "ADCY2",
+    "subject_id": "NCBIGene:108",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cafe-au-lait spot",
+    "object_id": "HP:0000957",
+    "result_polarity": "positive"
+  },
   "source_quote": "Similarly, the two most significant SNPs identified by EMMAX in ADCY2 on chromosome 5 in the CALM2 cohort (rs11742602 and rs1025291) also had the highest ComPaSS‐GWAS corroboration scores of 0.75 and 0.67.",
   "bel_notation": null,
   "curation_history": [
@@ -26,11 +49,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": null,
   "assay": "genome-wide association study (EMMAX) and ComPaSS-GWAS stability selection"
 }
