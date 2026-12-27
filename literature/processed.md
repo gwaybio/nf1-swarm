@@ -3453,3 +3453,4 @@
 | Chander V et al. (2015) Indian J Dermatol | 26677270 | 4 | 2026-12-27 | pending_7ca990e3, pending_bcbc4c4d, pending_a7fc539c, pending_a5735f22 |
 | Milburn et al. (2016) Ochsner J | 27999497 | 4 | 2026-12-27 | a92934e1, 1ce583e9, 157599d6, 14585c43 |
 | Giraud et al. (2024) | 38341500 | 11 | 2026-12-27 | fe245cab, 46758dc8, cb56cda1, 8b6a1a36, 37b31939, e5d11631, 1463d26d, fba737a1, c5ac5cb1, b3296ebd, 2dc703ad |
+| Engler JR, Robinson AE, Smirnov I et al. (2012) PLoS One — immune/microglia-macrophage gene expression and Iba1 immunostaining in adult and pediatric astrocytomas (PMC3425586 full text and XML read; no ErratumIn; zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, tables, or figure legends; NF1 appears only in reference titles of Verhaak et al. 2010 PMID:20129251 and Simmons et al. 2011 PMID:21157378; out of scope, 0 NF1 claims) | 22937035 | 0 | 2026-12-27 | 0 claims |
