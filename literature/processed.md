@@ -3767,3 +3767,4 @@
 | Weiser et al. (2023) — J Pediatr Hematol Oncol | 36730977 | 6 | 2026-12-27 | 3cc9b871, f795c67b, a45c5576, 53ae87e0, 69bcf405, dff7981f |
 | Banerjee J, Friedman JM, Klesse LJ et al. (2023) — Genet Med | 36565307 | 6 | 2026-12-27 | f37eb13d, d0454a8e, 1bde7c08, ceca45e8, b758b37e, bebb7b5d |
 | Idowu et al. (2023) | 36583617 | 15 | 2026-12-27 | e95c8e5d, ff0cf59a, 1b5f3db1, 34775b9d, 2c218cc6, 4d4449e8, 63cd5698, 272bfc1d, 79cbcd2a, 3b35f21d, 47cb1574, 1743c9af, a620d6f9, 4f6a334a, e107e9f6 |
+| Vieira et al. (2022) | 36001006 | 5 | 2026-12-27 | bfd3d693, 3dff975b, 8399a640, 5f1f28e6, 4e1f957b |
