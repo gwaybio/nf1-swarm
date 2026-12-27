@@ -8,9 +8,28 @@
   "source_date": "2020-11-11",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "MEKK2",
+    "object_id": "UniProtKB:Q9Y2U5"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9Y2U5",
+      "name": "MEKK2",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,10 +53,13 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Immunohistochemistry for p-MEKK2 levels in cortical bone was performed, finding that Nf1fl/fl;Dmp1-Cre mice showed greater positivity for p-MEKK2-within bone adjacent mesenchymal cells (Fig. 1h).",
-  "notes": "Fig. 1h; immunohistochemistry for phospho-MEKK2 (Ser520) in femurs from 16-week-old Nf1fl/fl and Nf1fl/fl;Dmp1-Cre mice (n = 3 mice per group, three independent fields per mouse).",
+  "notes": "Fig. 1h; immunohistochemistry for phospho-MEKK2 (Ser520) in femurs from 16-week-old Nf1fl/fl and Nf1fl/fl;Dmp1-Cre mice (n = 3 mice per group, three independent fields per mouse). | Grounded by Otto on 2026-12-27: UniProtKB:P21359 (Neurofibromin; normalizes to NCBIGene:4763) INHIBITS UniProtKB:Q9Y2U5 (MEKK2/MAP3K2; normalizes to NCBIGene:10746) — conditional Nf1 deletion increases p-MEKK2 immunoreactivity in cortical bone-adjacent mesenchymal cells. Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=null (bone adjacent mesenchymal cell is histological description without exact CL term), tissue_id=UBERON:0001439 (compact bone tissue), genotype_id=null (MGI alleles not reported), assay_id=OBI:0001986 (immunohistochemistry). RTX-KG2 check: 0 edges returned for UniProtKB:P21359|UniProtKB:Q9Y2U5 and NCBIGene:4763|NCBIGene:10746 (checked 2026-12-27). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, 2026-12-27); NCBI Taxonomy, Cellosaurus, CL, UBERON, OBI, ECO (via identifier_lookups.py, 2026-12-27); RTX-KG2 PloverDB (2026-12-27).",
   "organism": "mouse",
   "cell_type": "bone adjacent mesenchymal cell",
   "tissue": "cortical bone",
   "genotype": "Nf1fl/fl;Dmp1-Cre",
-  "assay": "immunohistochemistry"
+  "assay": "immunohistochemistry",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001439",
+  "assay_id": "OBI:0001986"
 }

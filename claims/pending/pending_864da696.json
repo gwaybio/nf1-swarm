@@ -8,9 +8,52 @@
   "source_date": "2020-11-11",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Ponatinib",
+    "subject_id": "CHEBI:78543",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:78543",
+      "name": "Ponatinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003103",
+      "name": "Abnormal cortical bone morphology",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000938",
+      "name": "Osteopenia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004349",
+      "name": "Reduced bone mineral density",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +62,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +77,10 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Similar to the effect of additional MEKK2 deficiency on the Nf1fl/fl;Dmp1-Cre phenotype, ponatinib-treated Nf1fl/fl;Dmp1-Cre mice displayed a clear rescue of defects in cortical bone architecture (Fig. 4a, b), trabecular osteopenia (Fig. 4c, d), and calvarial hypomineralization (Fig. 4e and Supplementary Fig. 2) as compared to the vehicle group.",
-  "notes": "Fig. 4a-e and Supplementary Fig. 2; 11-week-old male and female mice treated with ponatinib 25 mg/kg i.p. daily for 5 weeks, evaluated at 16 weeks by micro-CT (cortical n = 4-7/group, trabecular n = 7-8/group; Methods: 'In vivo ponatinib treatment').",
+  "notes": "Fig. 4a-e and Supplementary Fig. 2; 11-week-old male and female mice treated with ponatinib 25 mg/kg i.p. daily for 5 weeks, evaluated at 16 weeks by micro-CT (cortical n = 4-7/group, trabecular n = 7-8/group; Methods: 'In vivo ponatinib treatment'). | Grounded by Otto on 2026-12-27: CHEBI:78543 (Ponatinib) BENEFICIAL_IN_MODELS_OF MONDO:0018975 (neurofibromatosis type 1) — rescues cortical bone defects (HP:0003103), trabecular osteopenia (HP:0000938), and calvarial hypomineralization (HP:0004349) in Nf1fl/fl;Dmp1-Cre mice. Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=null (composite femur and skull), genotype_id=null (MGI alleles not reported), assay_id=null (micro-computed tomography). RTX-KG2 check: 0 edges returned for CHEBI:78543|MONDO:0018975 (checked 2026-12-27). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, 2026-12-27); NCBI Taxonomy, Cellosaurus, CL, UBERON, OBI, ECO (via identifier_lookups.py, 2026-12-27); RTX-KG2 PloverDB (2026-12-27).",
   "organism": "mouse",
   "tissue": "femur and skull",
   "genotype": "Nf1fl/fl;Dmp1-Cre",
-  "assay": "micro-computed tomography"
+  "assay": "micro-computed tomography",
+  "organism_id": "NCBITaxon:10090"
 }

@@ -10,7 +10,32 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10746",
+      "name": "MAP3K2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "name": "ERK1 and ERK2 cascade",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6197",
+      "name": "RPS6KA3",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2932",
+      "name": "GSK3B",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +59,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "Immunoblotting showed that ERK1/2 activation was markedly reduced in primary Mekk2−/− calvarial osteoblasts (COBs), and, accordingly, that phosphorylation of the well-characterized ERK substrates RSK2 and GSK3β was also reduced (Fig. 1a).",
-  "notes": "Fig. 1a; primary calvarial osteoblasts (COBs) isolated from Mekk2+/+ and Mekk2-/- 5-day-old neonatal mice (Methods: 'Primary COBs were isolated from 5-day-old neonates').",
+  "notes": "Fig. 1a; primary calvarial osteoblasts (COBs) isolated from Mekk2+/+ and Mekk2-/- 5-day-old neonatal mice (Methods: 'Primary COBs were isolated from 5-day-old neonates'). | Grounded by Otto on 2026-12-27: claim-only (semantic_triple=null; multi-object readout covering ERK1/2 activation and phosphorylation of RSK2 and GSK3beta in Mekk2-/- mouse COBs, DESIGN.md A7). Entities: NCBIGene:10746 (MAP3K2/MEKK2), GO:0070371 (ERK1 and ERK2 cascade), NCBIGene:6197 (RPS6KA3/RSK2), NCBIGene:2932 (GSK3B). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000062 (osteoblast), genotype_id=null (MGI allele not reported), assay_id=null (immunoblotting). RTX-KG2 check: 0 edges returned for UniProtKB:Q9Y2U5|GO:0070371 and NCBIGene:10746|GO:0070371 (checked 2026-12-27). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, 2026-12-27); NCBI Taxonomy, Cellosaurus, CL, UBERON, OBI, ECO (via identifier_lookups.py, 2026-12-27); RTX-KG2 PloverDB (2026-12-27).",
   "organism": "mouse",
   "cell_type": "calvarial osteoblast",
   "genotype": "Mekk2-/-",
-  "assay": "immunoblotting"
+  "assay": "immunoblotting",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000062"
 }

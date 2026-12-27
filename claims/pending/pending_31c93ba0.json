@@ -10,7 +10,44 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:78543",
+      "name": "Ponatinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:XAV9KYN9WL",
+      "name": "AT9283",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10746",
+      "name": "MAP3K2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2247",
+      "name": "FGF2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "name": "ERK1 and ERK2 cascade",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +56,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +71,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "By immunoblotting, we observed that ponatinib strongly reduced MEKK2 phosphorylation (Fig. 3a–c) and further observed that ERK activation was completely inhibited by AT9283 and ponatinib in response to FGF2 (Fig. 3d, e).",
-  "notes": "Fig. 3a, b, d; SV40-immortalized mouse COBs and primary Nf1fl/fl osteoblasts infected with vec or Cre lentivirus, pre-treated with 1 uM inhibitors (30 min) and stimulated with FGF2 (25 ng/ml, 20 min).",
+  "notes": "Fig. 3a, b, d; SV40-immortalized mouse COBs and primary Nf1fl/fl osteoblasts infected with vec or Cre lentivirus, pre-treated with 1 uM inhibitors (30 min) and stimulated with FGF2 (25 ng/ml, 20 min). | Grounded by Otto on 2026-12-27: claim-only (semantic_triple=null; multi-drug, multi-target claim covering ponatinib on p-MEKK2 and both ponatinib and AT9283 on FGF2-stimulated ERK activation, DESIGN.md A7). Entities: CHEBI:78543 (Ponatinib), UNII:XAV9KYN9WL (AT9283), NCBIGene:10746 (MAP3K2/MEKK2), NCBIGene:4763 (NF1), NCBIGene:2247 (FGF2), GO:0070371 (ERK1 and ERK2 cascade). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_type_id=CL:0000062 (osteoblast), genotype_id=null (MGI allele not reported), assay_id=null (composite phos-tag electrophoresis and immunoblotting). RTX-KG2 check: 0 edges returned for CHEBI:78543|UniProtKB:Q9Y2U5 and CHEBI:78543|NCBIGene:10746 (checked 2026-12-27). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, 2026-12-27); NCBI Taxonomy, Cellosaurus, CL, UBERON, OBI, ECO (via identifier_lookups.py, 2026-12-27); RTX-KG2 PloverDB (2026-12-27).",
   "organism": "mouse",
   "cell_type": "calvarial osteoblast",
   "genotype": "Nf1fl/fl",
-  "assay": "phos-tag electrophoresis and immunoblotting"
+  "assay": "phos-tag electrophoresis and immunoblotting",
+  "organism_id": "NCBITaxon:10090",
+  "cell_type_id": "CL:0000062"
 }

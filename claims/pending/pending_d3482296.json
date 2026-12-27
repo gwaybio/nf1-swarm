@@ -10,7 +10,26 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:78543",
+      "name": "Ponatinib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1277",
+      "name": "COL1A1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +53,12 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Similarly, ponatinib treatment elevated P1NP, 25(OH) vitamin D, and phosphate levels relative to the levels in vehicle-treated Nf1fl/fl;Dmp1-Cre mice (Fig. 4f).",
-  "notes": "Fig. 4f; serum ELISA assays in 16-week-old Nf1fl/fl;Dmp1-Cre mice after 5 weeks of daily i.p. ponatinib (25 mg/kg) vs vehicle.",
+  "notes": "Fig. 4f; serum ELISA assays in 16-week-old Nf1fl/fl;Dmp1-Cre mice after 5 weeks of daily i.p. ponatinib (25 mg/kg) vs vehicle. | Grounded by Otto on 2026-12-27: claim-only (semantic_triple=null; multi-analyte serum biomarker readout following ponatinib treatment in Nf1fl/fl;Dmp1-Cre mice, DESIGN.md A7). Entities: CHEBI:78543 (Ponatinib), NCBIGene:4763 (NF1), NCBIGene:1277 (COL1A1, source of P1NP); endogenous serum analytes 25(OH) vitamin D (CHEBI:17933, Calcifediol) and phosphate (CHEBI:18367, Phosphate ion) noted here rather than typed as Drug. Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0001977 (blood serum), genotype_id=null (MGI alleles not reported), assay_id=OBI:0000661 (enzyme-linked immunosorbent assay). RTX-KG2 check: 0 edges returned for CHEBI:78543|MONDO:0018975 (checked 2026-12-27). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, 2026-12-27); NCBI Taxonomy, Cellosaurus, CL, UBERON, OBI, ECO (via identifier_lookups.py, 2026-12-27); RTX-KG2 PloverDB (2026-12-27).",
   "organism": "mouse",
   "tissue": "serum",
   "genotype": "Nf1fl/fl;Dmp1-Cre",
-  "assay": "ELISA"
+  "assay": "ELISA",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0001977",
+  "assay_id": "OBI:0000661"
 }

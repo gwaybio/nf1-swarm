@@ -8,9 +8,34 @@
   "source_date": "2020-11-11",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "MEKK2",
+    "object_id": "UniProtKB:Q9Y2U5"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "name": "Neurofibromin",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9Y2U5",
+      "name": "MEKK2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2247",
+      "name": "FGF2",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +59,11 @@
   "evidence_type": "ECO:0000178",
   "knowledge_level": "observation",
   "source_quote": "Indeed, knockdown of NF1 in human mesenchymal stromal cell-derived osteoblasts resulted in enhanced MEKK2 phosphorylation in response to FGF2, showing that loss of NF1 can enhance MEKK2 activation (Fig. 1f).",
-  "notes": "Fig. 1f; human MSCs infected with shCtrl or shNF1 lentiviruses and stimulated with FGF2 (25 ng/ml), analyzed by phos-tag electrophoresis.",
+  "notes": "Fig. 1f; human MSCs infected with shCtrl or shNF1 lentiviruses and stimulated with FGF2 (25 ng/ml), analyzed by phos-tag electrophoresis. | Grounded by Otto on 2026-12-27: UniProtKB:P21359 (Neurofibromin; normalizes to NCBIGene:4763) INHIBITS UniProtKB:Q9Y2U5 (MEKK2/MAP3K2; normalizes to NCBIGene:10746) — NF1 knockdown enhances FGF2-stimulated MEKK2 phosphorylation in human MSC-derived osteoblasts; FGF2 (NCBIGene:2247) included as HAS_OBJECT. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000062 (osteoblast), assay_id=null (phos-tag electrophoresis). RTX-KG2 check: 0 edges returned for UniProtKB:P21359|UniProtKB:Q9Y2U5 and NCBIGene:4763|NCBIGene:10746 (checked 2026-12-27). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, 2026-12-27); NCBI Taxonomy, Cellosaurus, CL, UBERON, OBI, ECO (via identifier_lookups.py, 2026-12-27); RTX-KG2 PloverDB (2026-12-27).",
   "organism": "human",
   "cell_type": "mesenchymal stromal cell-derived osteoblast",
   "construct": "shNF1 lentivirus",
-  "assay": "phos-tag electrophoresis"
+  "assay": "phos-tag electrophoresis",
+  "organism_id": "NCBITaxon:9606",
+  "cell_type_id": "CL:0000062"
 }

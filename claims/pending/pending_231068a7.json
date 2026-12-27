@@ -8,9 +8,34 @@
   "source_date": "2020-11-11",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Ponatinib",
+    "subject_id": "CHEBI:78543",
+    "predicate": "INHIBITS",
+    "object": "MEKK2",
+    "object_id": "UniProtKB:Q9Y2U5"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:78543",
+      "name": "Ponatinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9Y2U5",
+      "name": "MEKK2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q02750",
+      "name": "MAP2K1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +44,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,6 +59,6 @@
   "evidence_type": "ECO:0000181",
   "knowledge_level": "observation",
   "source_quote": "An in vitro kinase assay using purified recombinant proteins confirmed that ponatinib inhibited both MEKK2 autophosphorylation and MEKK2-mediated MEK1 phosphorylation in a dose-dependent manner with an IC50 of ~100 nM (Fig. 3f).",
-  "notes": "Fig. 3f; purified unactivated GST-MEK1 incubated with purified GST-MEKK2 and serially diluted ponatinib for 20 min (Methods: 'In vitro kinase assay').",
+  "notes": "Fig. 3f; purified unactivated GST-MEK1 incubated with purified GST-MEKK2 and serially diluted ponatinib for 20 min (Methods: 'In vitro kinase assay'). | Grounded by Otto on 2026-12-27: CHEBI:78543 (Ponatinib) INHIBITS UniProtKB:Q9Y2U5 (MEKK2/MAP3K2; normalizes to NCBIGene:10746) — dose-dependent inhibition of MEKK2 autophosphorylation and MEKK2-mediated MEK1 phosphorylation (IC50 ~100 nM); MEK1 (UniProtKB:Q02750; normalizes to NCBIGene:5604) included as HAS_OBJECT. Context: cell-free in vitro kinase assay (assay_id=null). RTX-KG2 check: 0 edges returned for CHEBI:78543|UniProtKB:Q9Y2U5 and CHEBI:78543|NCBIGene:10746 (checked 2026-12-27). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, 2026-12-27); NCBI Taxonomy, Cellosaurus, CL, UBERON, OBI, ECO (via identifier_lookups.py, 2026-12-27); RTX-KG2 PloverDB (2026-12-27).",
   "assay": "in vitro kinase assay"
 }

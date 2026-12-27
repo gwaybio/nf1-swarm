@@ -8,9 +8,40 @@
   "source_date": "2020-11-11",
   "source_tier": "primary",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Ponatinib",
+    "subject_id": "CHEBI:78543",
+    "predicate": "BENEFICIAL_IN_MODELS_OF",
+    "object": "Abnormal cortical bone morphology",
+    "object_id": "HP:0003103"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:78543",
+      "name": "Ponatinib",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003103",
+      "name": "Abnormal cortical bone morphology",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +50,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +65,11 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "source_quote": "Ponatinib treatment was initiated at 4 weeks of age, continued for 5 weeks, and then a phenotypes were assessed 7 weeks after drug withdrawal. Ponatinib treatment had durable effects that persist after treatment withdrawal under these conditions, including effects to ameliorate cortical defects, though, as expected, the magnitude of these effects was weaker than that seen with ponatinib treatment continuing until the experimental endpoint (Supplementary Fig. 4a–c).",
-  "notes": "Supplementary Fig. 4a-c; mice treated with ponatinib (25 mg/kg i.p. daily) from 4 to 9 weeks of age and assessed 7 weeks after withdrawal at 16 weeks of age (Methods: 'In vivo ponatinib treatment').",
+  "notes": "Supplementary Fig. 4a-c; mice treated with ponatinib (25 mg/kg i.p. daily) from 4 to 9 weeks of age and assessed 7 weeks after withdrawal at 16 weeks of age (Methods: 'In vivo ponatinib treatment'). | Grounded by Otto on 2026-12-27: CHEBI:78543 (Ponatinib) BENEFICIAL_IN_MODELS_OF HP:0003103 (Abnormal cortical bone morphology) — early ponatinib treatment in Nf1fl/fl;Dmp1-Cre mice produces durable amelioration of cortical bone defects persisting 7 weeks after withdrawal; MONDO:0018975 and NCBIGene:4763 included as HAS_OBJECT. Context: organism_id=NCBITaxon:10090 (Mus musculus), tissue_id=UBERON:0000981 (femur), genotype_id=null (MGI alleles not reported), assay_id=null (micro-computed tomography). RTX-KG2 check: 0 edges returned for CHEBI:78543|MONDO:0018975 (checked 2026-12-27). Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py, 2026-12-27); NCBI Taxonomy, Cellosaurus, CL, UBERON, OBI, ECO (via identifier_lookups.py, 2026-12-27); RTX-KG2 PloverDB (2026-12-27).",
   "organism": "mouse",
   "tissue": "femur",
   "genotype": "Nf1fl/fl;Dmp1-Cre",
-  "assay": "micro-computed tomography"
+  "assay": "micro-computed tomography",
+  "organism_id": "NCBITaxon:10090",
+  "tissue_id": "UBERON:0000981"
 }
