@@ -13,15 +13,37 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8626898",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:W6K4Y2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0006887",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "independence_flags": [],
   "confidence_score": null,
   "organism": "Dictyostelium discoideum",
+  "organism_id": "NCBITaxon:44689",
   "cell_line": "DdB",
   "pending_id": "a6e16b83",
   "claim_text": "In the NF1-proficient (NF1+) Dictyostelium discoideum DdB strain, deletion of iqgC does not alter the kinetics of fluid-phase exocytosis compared to parental wild-type cells.",
@@ -32,5 +54,5 @@
   "source_quote": "As in the AX2 background [30], there was no difference in exocytosis between wild-type and iqgC null cells in the DdB background.",
   "genotype": "NF1+ (axeB+), iqgC null vs parental wild-type DdB",
   "assay": "flow cytometry fluid-phase exocytosis assay (Dextran Alexa Fluor 647 over 240 min)",
-  "notes": "Negative/null result ruling out exocytosis defects as the cause of increased fluid-phase accumulation in iqgC null DdB (NF1+) cells. Cells loaded 120 min with Dextran Alexa Fluor 647 and chased 240 min (>=5 independent experiments, normalized to wt 0 min; Figure 1e & Methods)."
+  "notes": "Negative/null result ruling out exocytosis defects as the cause of increased fluid-phase accumulation in iqgC null DdB (NF1+) cells. Cells loaded 120 min with Dextran Alexa Fluor 647 and chased 240 min (>=5 independent experiments, normalized to wt 0 min; Figure 1e & Methods). | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null per DESIGN.md A7 — null finding showing no difference in fluid-phase exocytosis kinetics between wild-type and iqgC null cells). Entities (HAS_OBJECT): NCBIGene:8626898 (Dictyostelium discoideum iqgC / DDB_G0288977), UniProtKB:W6K4Y2 (Dictyostelium discoideum neurofibromin / axeB, strain DdB; inactive in UniProtKB and lacks NCBIGene ID because axeB is deleted in AX4 reference genome), GO:0006887 (exocytosis). Context: organism_id=NCBITaxon:44689 (Dictyostelium discoideum); cell_line_id/genotype_id/assay_id left null (DdB is a wild-type strain not in Cellosaurus; non-MGI genotype); evidence_type=ECO:0000178 verified. RTX-KG2c PloverDB check (2026-12-27): 0 edges for UniProtKB:Q54I64|GO:0006887 and UniProtKB:Q54I64|UniProtKB:W6K4Y2. Sources: SRI Name Resolver & Node Normalizer (2026-12-27), UniProtKB REST API (2026-12-27), edge_constraints.yaml v2.2."
 }
