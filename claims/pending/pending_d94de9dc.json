@@ -19,18 +19,36 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "Homo sapiens",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lung",
+  "tissue_id": "UBERON:0002048",
   "assay": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005454",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Case report (n=1). Additional patient context from Case presentation: \"lifetime non-smoker with congenital kyphoscoliosis\" and \"no other personal or familial history\"; bronchoscopy showed \"a bud in the right bronchial tree completely obstructing the lower lobe\" biopsied to confirm neuroendocrine tumor. Thoracic surgery decided against operative treatment and the patient was referred to oncology."
+  "notes": "Case report (n=1). Additional patient context from Case presentation: \"lifetime non-smoker with congenital kyphoscoliosis\" and \"no other personal or familial history\"; bronchoscopy showed \"a bud in the right bronchial tree completely obstructing the lower lobe\" biopsied to confirm neuroendocrine tumor. Thoracic surgery decided against operative treatment and the patient was referred to oncology. [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (queried 2026-12-27) and nf1_core_cache: neurofibromatosis type 1 -> MONDO:0018975 (Disease), lung neuroendocrine neoplasm -> MONDO:0005454 (Disease), Homo sapiens -> NCBITaxon:9606, lung -> UBERON:0002048. Left semantic_triple: null (claim-only, DESIGN.md A7) because both entities are Disease terms in an n=1 case-report co-occurrence and edge_constraints.yaml v2.2 has no Disease->Disease predicate (HAS_PHENOTYPE requires Disease->Phenotype). RTX-KG2 check (2026-12-27): MONDO:0018975|MONDO:0005454 returned 0 matches."
 }
