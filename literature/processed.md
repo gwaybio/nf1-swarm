@@ -3411,3 +3411,4 @@
 | Satala CB et al. (2025) | 41441535 | 2 | 2026-12-27 | a899aea2, 534eeb54 |
 | Amanpour S, Malekpour Afshar R, Parastar A et al. (2025) — J Dent (Shiraz) | 41268580 | 3 | 2026-12-27 | b3a178ee, e92590ad, 17ded515 |
 | Hegazy et al. (2025) | 41487738 | 2 | 2026-12-27 | pending_95e946b9, pending_751b5484 |
+| Corliss et al. (2025) | 41343818 | 6 | 2026-12-27 | bfd2c5b5, e827eaf8, 90ace756, f03d6636, 931be189, 72cdc8f0 |
