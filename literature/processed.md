@@ -3781,3 +3781,4 @@
 | Yarahmadi et al. (2022) | 35586752 | 3 | 2026-12-27 | pending_cee6873e, pending_8aa70992, pending_f24862c7 |
 | Ahmed TM, Siddiqui MAR (2022) Oman J Ophthalmol | 35388252 | 2 | 2026-12-27 | 61373e5b, 023a65d2 |
 | Zhu Y et al. (2021) Mol Cell Oncol | 35419473 | 8 | 2026-12-27 | 19868828, 4b7ce27b, 3c64b1a3, 9bf755a4, 788476c0, fca2fa6a, 2bee2283, 7339879f |
+| Choi J, An S, Lim SY (2022) — Arch Craniofac Surg | 35255591 | 22 | 2026-12-27 | c7811fe6, a9f62bfe, 4a53d0d8, 5219cf35, 16ab9cd8, bbb1831e, 9e4c62ca, 1ae1721a, c8565a68, aa12224a, cbe66f1c, 0489938d, d8c93265, 838d4f88, 808444f7, 7396ddf5, 4c40ebd8, e670a81c, 99db9360, 771bbc15, 55effe1a, cb9ce6b1 |
