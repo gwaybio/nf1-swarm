@@ -3607,3 +3607,4 @@
 | Yang et al. (2018) Balkan J Med Genet | 30984524 | 2 | 2026-12-27 | pending_e5613f2b, pending_3807fdd5 |
 | Lee JC et al. (2019) | 30649606 | 6 | 2026-12-27 | aa518934, 060dc742, da5bae26, 7dbb6e1c, 29dc82a2, cd939878 |
 | Li et al. (2018) | 30203805 | 4 | 2026-12-27 | 50ed7014, 0bb73994, 683c2397, 5ab41045 |
+| Al-Araimi et al. 2018 (Clin Case Rep) | 30564341 | 4 | 2026-12-27 | 5b1ecd2d, 6317f2ba, 2de55e59, df5b1b0c |
