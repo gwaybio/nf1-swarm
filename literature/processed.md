@@ -3918,3 +3918,4 @@
 | Papasavvas & Herbort (2023) | 38074305 | 1 | 2026-12-27 | pending_da0beff1 |
 | Wozniak et al. (2023) | 37899948 | 6 | 2026-12-27 | caae9683, effcb006, 52d1e2a1, 9d0b23d5, 6c93eebe, 14dd2527 |
 | Mpody et al. (2023) J Med Cases | 37868328 | 4 | 2026-12-27 | 507d3f94, e10dfb79, af5813ab, 845a109f |
+| Mukit FA, Cape HT, Huq SS et al. (2023) | 37809258 | 4 | 2026-12-27 | 4172118e, 5b600e6e, 56c14f38, 54bbf372 |
