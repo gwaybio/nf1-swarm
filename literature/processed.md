@@ -3470,3 +3470,4 @@
 | Scheer M, Leisz S, Sorge E et al. (2021) — Int J Mol Sci | 35008787 | 24 | 2026-12-27 | c82b14d5, 0ce410b5, 2c6326f0, 62a51ab9, bc4df03f, 914f8447, d22b65aa, 10c6695d, f8d81259, 1fd7c0dd, 13a6454a, 40f35aa9, 0477cb7f, c6d8771c, 9b93cf44, 3d06094c, c5eaded9, b5cbbc7e, 5251f32b, ddedb050, 7de19e04, 0f0936b8, e90e97e9, ad3d0da4 |
 | Cheng H, Shan M, Feng C et al. (2014) — J Korean Neurosurg Soc | 24570818 | 3 | 2026-12-27 | 8299bde2, 8d7a5c95, 5695f940 |
 | Jacobsen et al. (2025) — Cureus | 41141169 | 1 | 2026-12-27 | pending_7c976ae5 |
+| Honda et al. (2025) | 40247846 | 8 | 2026-12-27 | 826fc501, 44366aaa, 553f1789, d327aa8f, 132c2175, abfb74b4, 686df44b, 56bb2b98 |
