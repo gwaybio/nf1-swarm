@@ -3906,3 +3906,4 @@
 | Shang F, Xi B, Qiu D et al. (2024) | 39011455 | 3 | 2026-12-27 | b3c788e6, c6024092, 28ff0028 |
 | Oda R, Endo D, Udagawa T et al. (2024) — Surg Case Rep | 39210188 | 3 | 2026-12-27 | cb3c03cf, 90e6fd1f, 61c77d9c |
 | Zargarbashi et al. (2024) Int J Surg Case Rep | 38878726 | 4 | 2026-12-27 | 3bd671c4, bbef46bf, b93caad4, 3c65891c |
+| Yunasan et al. (2024) AACE Clin Case Rep | 38799052 | 4 | 2026-12-27 | pending_b6fe8781, pending_3135bf29, pending_095df3b3, pending_206d583a |
