@@ -8,22 +8,64 @@
   "source_date": "2022-07-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:136538",
+      "name": "ethylisopropylamiloride",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0044351",
+      "name": "macropinocytosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:140775",
+      "name": "Trehalose",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "name": "glioblastoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "ethylisopropylamiloride",
+    "subject_id": "CHEBI:136538",
+    "predicate": "INHIBITS",
+    "object": "macropinocytosis",
+    "object_id": "GO:0044351"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type": "glioblastoma cell",
   "cell_type_id": null,
@@ -32,7 +74,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000916",
   "variant": null,
   "pending_id": "643238c6",
   "claim_text": "Co-treatment with the Na+/H+ exchanger inhibitor EIPA (25 uM) significantly inhibits 90 mM trehalose-induced macropinocytosis in NF1-deficient U373-MG human glioblastoma cells at 48 h, reducing 70 kDa FITC-dextran mean fluorescence to control levels and decreasing the percentage of fluorescent cells.",
@@ -43,5 +85,5 @@
   "cell_line": "U373-MG",
   "assay": "flow cytometry (70 kDa FITC-dextran uptake)",
   "source_quote": "In these experiments, control cells and cells treated with 90 mM trehalose for 48 h were co-treated with 25 µM EIPA (the same experimental condition as for autophagy assessment), and FITC-Dex was added for the final 3 h. In trehalose-EIPA co-treated cells, mean fluorescence fell to control level, and the percentage of fluorescent cells also decreased significantly (Fig. 7A).",
-  "notes": "Fig. 7A legend: '3 independent experiments performed in replicates. ***p < 0.001, significantly different from trehalose-treated cells.' Note: Fig. 7 legend prints '25 mM EIPA', a unit typo; Methods and Results text specify '25 µM EIPA'."
+  "notes": "Fig. 7A legend: '3 independent experiments performed in replicates. ***p < 0.001, significantly different from trehalose-treated cells.' Note: Fig. 7 legend prints '25 mM EIPA', a unit typo; Methods and Results text specify '25 µM EIPA'. | Grounded by Otto (2026-12-27): CHEBI:136538 (ethylisopropylamiloride, EIPA) INHIBITS GO:0044351 (macropinocytosis) [biolink:affects; edge_constraints.yaml v2.2]. Additional HAS_OBJECT entities: CHEBI:140775 (Trehalose), NCBIGene:4763 (NF1), MONDO:0018177 (glioblastoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000916 (flow cytometry assay), cell_type_id=null (tumor identity in MONDO), cell_line_id=null (U373-MG ambiguous between CVCL_2219 ATCC and CVCL_2818 Uppsala; PMID:35864494 not indexed in Cellosaurus), ECO:0000178 (in vivo assay evidence — living cells in culture per claim_contract.yaml v3.0). RTX-KG2c check (2026-12-27): CHEBI:136538|GO:0044351 returned 0 matches. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27), EBI OLS4 (GO, MONDO, OBI, ECO), Cellosaurus API, RTX-KG2c PloverDB."
 }

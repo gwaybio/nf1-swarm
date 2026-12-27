@@ -8,7 +8,38 @@
   "source_date": "2022-07-21",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:140775",
+      "name": "Trehalose",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P23443",
+      "name": "Ribosomal protein S6 kinase beta-1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0038202",
+      "name": "TORC1 signaling",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "name": "glioblastoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +50,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line_id": null,
   "cell_type": "glioblastoma cell",
   "cell_type_id": null,
@@ -32,7 +68,7 @@
   "genotype": null,
   "genotype_id": null,
   "construct": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "variant": null,
   "pending_id": "11709bc0",
   "claim_text": "Trehalose treatment (90 mM) significantly increases the ratio of phosphorylated p70 S6K1 (Thr389) to total p70 S6K1 (mTORC1 activity) at 24 and 48 h, but not at shorter time points, compared to untreated control in NF1-deficient U373-MG human glioblastoma cells.",
@@ -43,5 +79,5 @@
   "cell_line": "U373-MG",
   "assay": "Western blot (phospho-p70 S6K1 Thr389 to total p70 S6K1 ratio)",
   "source_quote": "As shown in Fig. 8A, at short experimental times, no significant change in the P-p70/p70 ratio was observed in trehalose-treated U373-MG cells, whereas at longer times (24 and 48 h) the ratio was much higher in trehalose-treated cells.",
-  "notes": "Fig. 8A legend: '90 mM trehalose (TRE)', '3 to 5 independent experiments. *p < 0.05, and **p < 0.01, significantly different from control cells at the corresponding time.' Authors note the control P-p70/p70 ratio tended to fall over time, so trehalose spared/delayed mTORC1 inhibition."
+  "notes": "Fig. 8A legend: '90 mM trehalose (TRE)', '3 to 5 independent experiments. *p < 0.05, and **p < 0.01, significantly different from control cells at the corresponding time.' Authors note the control P-p70/p70 ratio tended to fall over time, so trehalose spared/delayed mTORC1 inhibition. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — ACTIVATES in edge_constraints.yaml v2.2 permits only Protein as subject, not Drug, and effect is time-dependent). Entities (HAS_OBJECT): CHEBI:140775 (Trehalose), UniProtKB:P23443 (RPS6KB1/p70 S6K1; normalizes to NCBIGene:6198), GO:0038202 (TORC1 signaling), NCBIGene:4763 (NF1), MONDO:0018177 (glioblastoma). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0000854 (western blot assay), cell_type_id=null (tumor identity in MONDO), cell_line_id=null (U373-MG ambiguous between CVCL_2219 ATCC and CVCL_2818 Uppsala; PMID:35864494 not indexed in Cellosaurus), ECO:0000178 (in vivo assay evidence — living cells in culture per claim_contract.yaml v3.0). RTX-KG2c check (2026-12-27): CHEBI:16551|UniProtKB:P23443 returned 0 matches. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27), EBI OLS4 (GO, MONDO, OBI, ECO), Cellosaurus API, RTX-KG2c PloverDB."
 }
