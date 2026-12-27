@@ -8,17 +8,49 @@
   "source_date": "2021-05-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000997",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,10 +62,17 @@
   "knowledge_level": "observation",
   "source_quote": "Proband 1 was identified a c.4925T > A (p.V1642E, NM_001042492.2) mutation in NF1 gene that was de novo.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "next-generation sequencing custom gene panel and Sanger sequencing with parental testing",
   "variant": {
     "text": "c.4925T > A (p.V1642E)",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31325909T>A",
+    "mane_c_hgvs": "NM_001042492.3:c.4925T>A",
+    "mane_p_hgvs": "NP_001035957.1:p.(Val1642Glu)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
-  "notes": "Classified as VOUS under ACMG/AMP guidelines (Results, Identification of NF1 Mutation). Clinical Characteristics: 'Collectively, patient 1 presented CALMs, axillary freckles, short stature (growth hormone deficiency), bone lesion with non-ossifying fibroma' (right tibia fracture at age 4, height 108.7 cm [-2 SD], arginine GH peak 9.057 ng/ml, delayed bone age 5 y at age 5.83 y)."
+  "notes": "Classified as VOUS under ACMG/AMP guidelines (Results, Identification of NF1 Mutation). Clinical Characteristics: 'Collectively, patient 1 presented CALMs, axillary freckles, short stature (growth hormone deficiency), bone lesion with non-ossifying fibroma' (right tibia fracture at age 4, height 108.7 cm [-2 SD], arginine GH peak 9.057 ng/ml, delayed bone age 5 y at age 5.83 y). | Grounded by Otto (2026-12-27): NCBIGene:4763 (NF1, HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION MONDO:0018975 (neurofibromatosis type 1); HP:0000957 (Cafe-au-lait spot) and HP:0000997 (Axillary freckling) included from Proband 1 documented phenotypes. Context: organism_id=NCBITaxon:9606 (Homo sapiens). Variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-27): NC_000017.11:g.31325909T>A, NM_001042492.3:c.4925T>A, NP_001035957.1:p.(Val1642Glu). RTX-KG2c check (2026-12-27 via batch_ground_lookup.py): 0 edges returned for NCBIGene:4763|MONDO:0018975 (empty response may reflect API/lookup miss). Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27), nf1_core_cache, NCBI Taxonomy & ECO (via identifier_lookups.py 2026-12-27), VariantValidator 4.0.1.dev7+gbdab9c72f."
 }

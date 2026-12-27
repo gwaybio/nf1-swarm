@@ -8,7 +8,23 @@
   "source_date": "2021-05-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0019",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,12 +51,14 @@
   "knowledge_level": "observation",
   "source_quote": "The cell viability of wild type SHSY5Y cells was significantly higher than that of NF1–/– cells, and re-introduced the wild type NF1 but not mutant NF1 in NF1–/– cells could restore the inhibition on cell proliferation (Figure 5C).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "SHSY5Y",
+  "cell_line_id": "CVCL_0019",
   "construct": "CRISPR-Cas9 NF1-/- (4-bp deletion); pCDNA3.0 N-terminal Flag-tagged NF1 (L1628*)",
   "assay": "CCK-8 cell proliferation assay",
   "variant": {
     "text": "c.4883T > A (p.L1628*)",
     "reference_sequence": "NM_001042492"
   },
-  "notes": "CCK-8 assay at 0, 24, 48, and 72 h, 6 replicates, 3 independent experiments, one-way ANOVA with Tukey's post hoc test (Materials and Methods; Figure 5C). ARCHIE CHECK: The first clause of the quoted Results sentence states 'The cell viability of wild type SHSY5Y cells was significantly higher than that of NF1–/– cells', which appears to be an author typo contradicting the immediately following rescue statement ('re-introduced the wild type NF1 but not mutant NF1 in NF1–/– cells could restore the inhibition on cell proliferation') and the Discussion. Figure 5C image was not accessible in text-only PMC; verify WT vs NF1-/- curve direction in Figure 5C."
+  "notes": "CCK-8 assay at 0, 24, 48, and 72 h, 6 replicates, 3 independent experiments, one-way ANOVA with Tukey's post hoc test (Materials and Methods; Figure 5C). ARCHIE CHECK: The first clause of the quoted Results sentence states 'The cell viability of wild type SHSY5Y cells was significantly higher than that of NF1–/– cells', which appears to be an author typo contradicting the immediately following rescue statement ('re-introduced the wild type NF1 but not mutant NF1 in NF1–/– cells could restore the inhibition on cell proliferation') and the Discussion. Figure 5C image was not accessible in text-only PMC; verify WT vs NF1-/- curve direction in Figure 5C. | Grounded by Otto (2026-12-27): Claim-only (semantic_triple: null per DESIGN.md A7; mutant-specific functional rescue negation of cell proliferation inhibition, no Biolink predicate fits cleanly). Entities: UniProtKB:P21359 (Neurofibromin), NCBIGene:4763 (NF1, HGNC:7765), CVCL_0019 (SH-SY5Y). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0019 (SH-SY5Y). Variant not normalized via variant_normalizer.py because paper reported unversioned reference sequence NM_001042492. Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27), nf1_core_cache, Cellosaurus/NCBI Taxonomy/ECO (via identifier_lookups.py 2026-12-27)."
 }

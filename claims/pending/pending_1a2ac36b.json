@@ -8,17 +8,54 @@
   "source_date": "2021-05-11",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "REACT:R-HSA-5673001",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0019",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromin",
+    "subject_id": "UniProtKB:P21359",
+    "predicate": "INHIBITS",
+    "object": "ERK1 and ERK2 cascade",
+    "object_id": "GO:0070371"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,8 +67,10 @@
   "knowledge_level": "observation",
   "source_quote": "NF1 knockout significantly activates the Ras-GTP and phospho-Erk1/2 signaling in SHSY5Y cells, while re-introduced the wild type but not mutant NF1 (V1642E and L1628∗) could reverse this phenomenon (Figure 5B).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "SHSY5Y",
+  "cell_line_id": "CVCL_0019",
   "construct": "CRISPR-Cas9 NF1-/- (4-bp deletion); pCDNA3.0 N-terminal Flag-tagged wild-type NF1",
   "assay": "Ras-GTP pulldown assay and immunoblotting",
-  "notes": "Figure 5A-B: CRISPR-Cas9 sgRNA generated a monoclonal NF1-/- SHSY5Y line with a 4-bp deletion confirmed by immunoblotting and Sanger sequencing; Ras-GTP measured via Raf-1 RBD agarose pulldown and pan-Ras immunoblot, alongside Erk1/2 and phospho-Erk1/2 immunoblotting."
+  "notes": "Figure 5A-B: CRISPR-Cas9 sgRNA generated a monoclonal NF1-/- SHSY5Y line with a 4-bp deletion confirmed by immunoblotting and Sanger sequencing; Ras-GTP measured via Raf-1 RBD agarose pulldown and pan-Ras immunoblot, alongside Erk1/2 and phospho-Erk1/2 immunoblotting. | Grounded by Otto (2026-12-27): UniProtKB:P21359 (Neurofibromin) INHIBITS GO:0070371 (ERK1 and ERK2 cascade); REACT:R-HSA-5673001 (RAF/MAP kinase cascade), NCBIGene:4763 (NF1, HGNC:7765), and CVCL_0019 (SH-SY5Y) also linked in related_nodes. Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0019 (SH-SY5Y). RTX-KG2c check (2026-12-27 via batch_ground_lookup.py): 0 edges returned for UniProtKB:P21359|REACT:R-HSA-5673001 and UniProtKB:P21359|REACT:R-HSA-5683057 (empty response may reflect API/lookup miss). Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27), nf1_core_cache, Cellosaurus/NCBI Taxonomy/ECO (via identifier_lookups.py 2026-12-27)."
 }
