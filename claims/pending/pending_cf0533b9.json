@@ -10,11 +10,53 @@
   "source_year": 2013,
   "source_date": "2013-08-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0004322",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009734",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0007099",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003396",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Short stature",
+    "object_id": "HP:0004322"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -22,12 +64,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +90,5 @@
   "source_quote": "Here, we reported a patient who had a combination of optic-pathway glioma, scoliosis, Chiari type 1 malformation, and syringomyelia with skin lesions as a variant form of NF1. A 16 years-old-girl presented with skin pigmentation, short stature, and increasing numbness on the upper left arm for past one year.",
   "tissue": null,
   "assay": "physical examination",
-  "notes": "Single case report (n=1, 16-year-old girl) diagnosed with NF1; height was 135 cm ('Her height was short (135 cm) for her age')."
+  "notes": "Single case report (n=1, 16-year-old girl) diagnosed with NF1; height was 135 cm ('Her height was short (135 cm) for her age'). | Grounded by Otto on 2026-12-27: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0004322 (Short stature); co-occurring conditions named in claim_text (MONDO:0016167/HP:0009734, HP:0002650, HP:0007099, HP:0003396) linked as HAS_OBJECT. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=null, assay_id left null (no specific OBI term for general physical examination), evidence_type=ECO:0000180 (clinical study evidence). RTX-KG2 check (2026-12-27): 0 direct edges for MONDO:0018975 -> HP:0004322. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-27), EBI OLS4 (HPO/MONDO/ECO), NCBI Taxonomy (via identifier_lookups.py 2026-12-27)."
 }
