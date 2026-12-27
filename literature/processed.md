@@ -3379,3 +3379,4 @@
 | Gobel E, Saglimbeni GS, Perez II et al. (2026) Biomol Biomed — retrospective AACR Project GENIE genomic landscape of histologically defined anaplastic ependymoma (136 samples, 118 patients) reporting TERT, TP53, KMT2D/A/C, EP300, NOTCH1/2, CDKN2A/B, and NF2 (neurofibromin 2 / Merlin) alterations (PMC13667958 full text read; no ErratumIn; zero mention of NF1, neurofibromin 1, or neurofibromatosis type 1 anywhere in title, abstract, body, tables, or references; out of scope, 0 NF1 claims) | 42011997 | 0 | 2026-12-27 | 0 claims |
 | Ikehata et al. (2026) Intern Med | 41034007 | 2 | 2026-12-27 | 40a4288e, 2a225f13 |
 | Alkhaja et al. (2026) Radiol Case Rep | 41660385 | 6 | 2026-12-27 | 384c463d, fc59c96e, 4e95024c, 166b18f4, 902e18b8, 569e891c |
+| Zhang et al. (2026) — Hepatobiliary Surg Nutr | 41983221 | 4 | 2026-12-27 | pending_b537bd23, pending_f9a1eaee, pending_7f7020fd, pending_e1ffbe05 |
