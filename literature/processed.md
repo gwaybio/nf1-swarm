@@ -3894,3 +3894,4 @@
 | Kobayashi T, Iinuma S, Hashiguchi H (2025) Cureus | 39906425 | 3 | 2026-12-27 | 0ebabe84, 71a08980, 78a1385a |
 | Canice Nwagbara et al. (2025) | 39991119 | 1 | 2026-12-27 | 0bb71648 |
 | Garland et al. (2024) Cureus | 39835036 | 4 | 2026-12-27 | pending_f8ffa689, pending_8c9024e1, pending_55b2bd7e, pending_14ebf26d |
+| Slaymaker CP, Channagiri Srinivas B, Reddy P et al. (2025) ACG Case Rep J | 39839256 | 2 | 2026-12-27 | 4376d93e, 8b96bdeb |
