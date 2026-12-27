@@ -7,7 +7,20 @@
   "source_year": 2022,
   "source_date": "2022-05-25",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0000544",
+      "name": "mucosal melanoma",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -30,7 +48,9 @@
   "source_quote": "Many series have identified cutaneous melanoma as a rare tumor among cancers occurring in individuals with NF1 disease, but the mucosal location has to date never been reported. In this paper, we report an oral melanoma occurring in a patient with NF1 disorder, diagnosed at a locally advanced stage, successfully managed by definitive external beam radiotherapy, along with a comprehensive literature review on the melanoma-NF1 association.",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "hard palate",
+  "tissue_id": "UBERON:0003216",
   "assay": "histopathology, immunohistochemistry (HMB-45, PS-100), and computed tomography",
-  "notes": "Single case report (Case presentation): 64-year-old white-skinned female with NF1 diagnosed ~40 years prior (multiple diffuse cutaneous neurofibromas, bilateral axillary freckling, cafe-au-lait skin spots, radiological bone lesions) and no family history of melanoma. Hard palate tumor measured 50 mm x 25 mm on CT, extending to soft palate, gingival/upper labial soft tissue, and upper jawbone; IHC showed diffuse HMB-45 and focal PS-100 positivity (negative for CK7, CK5/6, P40, AE1/AE3, CD34)."
+  "notes": "Single case report (Case presentation): 64-year-old white-skinned female with NF1 diagnosed ~40 years prior (multiple diffuse cutaneous neurofibromas, bilateral axillary freckling, cafe-au-lait skin spots, radiological bone lesions) and no family history of melanoma. Hard palate tumor measured 50 mm x 25 mm on CT, extending to soft palate, gingival/upper labial soft tissue, and upper jawbone; IHC showed diffuse HMB-45 and focal PS-100 positivity (negative for CK7, CK5/6, P40, AE1/AE3, CD34). [Otto grounding 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer and EBI OLS4 (MONDO, UBERON, ECO; queried 2026-12-27): NF1 -> MONDO:0018975, oral mucosal melanoma -> MONDO:0000544 (mucosal melanoma; no human-specific oral mucosal melanoma MONDO term exists, MONDO:0700168 is canine-only; oral/hard palate site captured by tissue_id UBERON:0003216), human -> NCBITaxon:9606, assay_id left null (compound histopathology/IHC/CT). Claim-only (semantic_triple: null): Disease-to-Disease co-occurrence has no valid Biolink predicate in edge_constraints.yaml (HAS_PHENOTYPE requires Phenotype object, and collapsing mucosal melanoma to generic HP:0002861 would lose site specificity). RTX-KG2 check (2026-12-27): 0 edges for MONDO:0018975 -> MONDO:0000544 and MONDO:0018975 -> MONDO:0005105."
 }
