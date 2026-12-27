@@ -12,7 +12,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -23,16 +34,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "peripheral nerve",
+  "tissue_id": "UBERON:0001021",
   "pending_id": "3e50ac26",
   "claim_text": "In cross-validation on 125 NF1 whole-body MRI studies (1,156 neurofibromas), Deep Interactive Networks using Exponential Distance Transform (ExpDT, sigma = [1, 5, 5]) outperform Euclidean Distance Transform by 12% in Dice Similarity Coefficient (DSC), reduce average user interactions from 15.3 to 10.2, and outperform Geodesic Distance Transform across all metrics without using image intensity.",
   "source_quote": "When using settings of σ = (1, 5, 5), ExpDT outperforms EDT by 12% DSC and reduces the average number of interactions from 15.3 to 10.2. Compared with GDT, ExpDT does not involve image intensity but achieves better results in all metrics.",
   "evidence_strength": 3,
   "knowledge_level": "observation",
   "assay": "1.5 T whole-body MRI (WBMRI) with Deep Interactive Networks (DINs) interactive segmentation",
-  "notes": "Full text prose read from PMC8855964 (IEEE J Biomed Health Inform 2022 Feb; Epub 2022-02-04; PubMed XML erratum check 2026-12-27: 0 ErratumIn entries). Note: Tables I-VI were not included in the prefetched PMC prose text (NCBI/Europe PMC XML fetch returned HTTP 429/500), so no table-only numbers were guessed. Datasets: 1.5-T Siemens MAGNETOM Avanto fit WBMRI training set (125 NF1 studies, 1,156 manually contoured neurofibromas, Syngo MR 2004 V), WBMRI testing set (33 NF1 studies, 224 tumors, Syngo MR E11), and LRMRI testing set (45 NF1 studies from Cai et al. 2018, PMID:29097016). Caveat from Conclusion: DINs still require editing tools for acceptable clinical volume measurement and may fail on neurofibromas near the orbits due to similar signal intensity. Specific context (Results: Comparison of ExpDT with EDT and GDT, Table II): DIM output 2 was removed in this cross-validation comparison; interactive evaluation stopped at 20 clicks or 0.8 DSC threshold; ExpDT with sigma = (1.5, 6, 6) achieved the best cross-validation results across all four primary metrics (DSC, clicks, VOE, ARVD)."
+  "notes": "Full text prose read from PMC8855964 (IEEE J Biomed Health Inform 2022 Feb; Epub 2022-02-04; PubMed XML erratum check 2026-12-27: 0 ErratumIn entries). Note: Tables I-VI were not included in the prefetched PMC prose text (NCBI/Europe PMC XML fetch returned HTTP 429/500), so no table-only numbers were guessed. Datasets: 1.5-T Siemens MAGNETOM Avanto fit WBMRI training set (125 NF1 studies, 1,156 manually contoured neurofibromas, Syngo MR 2004 V), WBMRI testing set (33 NF1 studies, 224 tumors, Syngo MR E11), and LRMRI testing set (45 NF1 studies from Cai et al. 2018, PMID:29097016). Caveat from Conclusion: DINs still require editing tools for acceptable clinical volume measurement and may fail on neurofibromas near the orbits due to similar signal intensity. Specific context (Results: Comparison of ExpDT with EDT and GDT, Table II): DIM output 2 was removed in this cross-validation comparison; interactive evaluation stopped at 20 clicks or 0.8 DSC threshold; ExpDT with sigma = (1.5, 6, 6) achieved the best cross-validation results across all four primary metrics (DSC, clicks, VOE, ARVD). [Otto grounding 2026-12-27] Sources: SRI Name Resolver & Node Normalizer (2026-12-27, nf1_core_cache), EBI OLS4 (ECO/UBERON/OBI, 2026-12-27), edge_constraints.yaml v2.2. Entities: MONDO:0018975 (neurofibromatosis type 1, Disease), MONDO:0016755 (neurofibroma, Disease; SRI Node Normalizer canonical for HP:0001067). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001021 (nerve), evidence_type=ECO:0000180 (clinical study evidence); assay_id omitted (no exact OBI match for MRI interactive segmentation). Claim-only (semantic_triple: null, DESIGN.md A7): computational MRI segmentation method performance comparison, no fitting Biolink predicate. RTX-KG2 check (2026-12-27): 0 edges for MONDO:0018975|MONDO:0016755 and MONDO:0018975|HP:0001067."
 }
