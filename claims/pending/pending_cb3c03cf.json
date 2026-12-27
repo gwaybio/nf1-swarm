@@ -12,12 +12,29 @@
   "source_year": 2024,
   "source_date": "2024-08-30",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (32-year-old man). Initial presentation included 3-day left back and upper arm pain, left-sided Horner syndrome (ptosis and miosis), bloody left pleural effusion (hemoglobin 9.0 mg/dL), and a 38 x 53 mm left upper mediastinal mass with FDG-PET-CT SUV max 7.7 mimicking a tumor (Case presentation).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002617",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (32-year-old man). Initial presentation included 3-day left back and upper arm pain, left-sided Horner syndrome (ptosis and miosis), bloody left pleural effusion (hemoglobin 9.0 mg/dL), and a 38 x 53 mm left upper mediastinal mass with FDG-PET-CT SUV max 7.7 mimicking a tumor (Case presentation). Grounded 2026-12-27 via SRI Name Resolver / Node Normalizer and EBI OLS4 (MONDO, HPO, UBERON, OBI): MONDO:0018975 (neurofibromatosis type 1), HP:0002617 (Vascular dilatation; HPO exact synonym 'aneurysm', as no specific HPO/MONDO term exists for internal thoracic artery aneurysm; anatomical specificity captured via tissue_id UBERON:0002456), OBI:0002986 (computed tomography imaging assay). RTX-KG2 check MONDO:0018975 -> HP:0002617 returned 0 edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Vascular dilatation",
+    "object_id": "HP:0002617"
+  },
   "source_tier": "primary",
   "source_quote": "The patient met three of the National Institutes of Health diagnostic criteria for NF-1, including café-au-lait spots, spinal curvature, and family history. A 1-mm slice CE-CT scan was performed for surgical planning, and the presence of a hematoma around the aneurysm and the clinical course led to a diagnosis of a left ITAA with contained rupture (Fig. 3).",
   "bel_notation": null,
@@ -26,11 +43,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "left internal thoracic artery",
-  "assay": "1-mm slice contrast-enhanced computed tomography"
+  "tissue_id": "UBERON:0002456",
+  "assay": "1-mm slice contrast-enhanced computed tomography",
+  "assay_id": "OBI:0002986"
 }
