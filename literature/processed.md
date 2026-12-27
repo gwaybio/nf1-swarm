@@ -3508,3 +3508,4 @@
 | Sherief M, Fatteh M, Wehr J et al. (2026) — Neurooncol Adv | 41853813 | 4 | 2026-12-27 | f645faf7, e0061bc8, 2df07ea4, f1a6ff9c |
 | Latifi A, Yousefian S, Daneshmand MA et al. (2026) — Clin Genet | 42493427 | 1 | 2026-12-27 | 2813b029 |
 | Heo et al. (2026) — Front Neurol — Prognostic impact of NF1 mutation in Korean cohort with glioblastoma | 42256555 | 8 | 2026-12-27 | d4b7ccb0, eefb1063, 56d9bc48, 96123592, fdce0d67, 754b3a01, c509faba, 16884df3 |
+| Leier et al. (2025) Cancers (Basel) | 40940846 | 5 | 2026-12-27 | 60ed3717, eae04dd3, c7236b6c, 88765a8c, 33b9c640 |
