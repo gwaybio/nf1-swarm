@@ -3969,3 +3969,4 @@
 | Saccocci M, Ferraro F, Blasi S et al. (2021) — Heart Views | 34760055 | 2 | 2026-12-27 | pending_f3fcf845, pending_0cd9c7f7 |
 | George et al. (2022) BMJ Case Rep | 34992063 | 1 | 2026-12-27 | pending_1aba5009 |
 | Ferreira Barros et al. (2021) touchREV Endocrinol | 35118451 | 5 | 2026-12-27 | dd18c83c, c9216197, b18b9481, 4d0f21ef, c675c65a |
+| Mu X, Zhang HY, Shen YH et al. (2021) — World J Clin Cases | 34734064 | 4 | 2026-12-27 | pending_b7a088b9, pending_c2441519, pending_e1f78c08, pending_f97ef836 |
