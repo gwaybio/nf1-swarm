@@ -3854,3 +3854,4 @@
 | Yalagachin G, Mahantshetti P (2013) | 24426533 | 1 | 2026-12-27 | pending_1a2b9663 |
 | Treglia G, Muoio B, Del Ciello A et al. (2013) — Nucl Med Mol Imaging | 24900111 | 2 | 2026-12-27 | pending_96152efa, pending_7a5e6162 |
 | Devkota et al. (2014) Phytochem Lett | 24443661 | 4 | 2026-12-27 | b642aa5b, 6478a11f, fb367543, 12d93fb6 |
+| Ertan et al. (2014) Neuroradiol J | 25260209 | 8 | 2026-12-27 | 53cecc63, 732349a5, 13c31d48, 4be8d937, a49cc1c6, 3d3b9528, d989b011, 9e5b3953 |
