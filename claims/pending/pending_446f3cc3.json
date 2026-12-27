@@ -14,8 +14,30 @@
   "status": "pending",
   "source_tier": "primary",
   "source_quote": "Subtype 3 is characterized by NF1 and PTEN alterations and exhibits mesenchymal-like expression.",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177"
+  },
   "bel_notation": null,
   "supporting_dois": [],
   "confidence_score": null,
@@ -27,12 +49,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +72,5 @@
   "assay": "iCluster integrative clustering of Agilent 244K CGH copy number, Illumina Infinium 27K DNA methylation, and unified microarray mRNA expression",
   "assay_id": null,
   "variant": null,
-  "notes": "Full text read from PMC3335101 (PLoS One 2012;7(4):e35236; source_date 2012-04-23 from PubMed ArticleDate; 0 CommentsCorrections / no ErratumIn). Results ('iCluster Identifies Three Distinct Molecular Subtypes of Glioblastoma', Figure 5) and Materials and Methods ('Data set'): iCluster was applied to a 'triplet' dataset of n=55 TCGA glioblastoma samples with all three data types (1,599 RAE gene-centric copy number features from Agilent 244K CGH arrays, 1,515 most variable Illumina Infinium 27K DNA methylation probes, and 1,740 most variable unified mRNA expression genes), yielding K=3 integrated subtypes with resampling reproducibility index RI=0.93. Internal leave-one-out k-NN cross-validation reproduced integrated subtype assignments with 77% (copy number), 87% (expression), and 93% (methylation) accuracy; copy number and expression patterns were validated in an independent set of n=136 TCGA GBM samples (Discussion, Supplementary Figures S2-S3). Exact per-subtype NF1 alteration counts/frequencies and p-values are not reported in the text (shown in Figure 5 heatmap)."
+  "notes": "Full text read from PMC3335101 (PLoS One 2012;7(4):e35236; source_date 2012-04-23 from PubMed ArticleDate; 0 CommentsCorrections / no ErratumIn). Results ('iCluster Identifies Three Distinct Molecular Subtypes of Glioblastoma', Figure 5) and Materials and Methods ('Data set'): iCluster was applied to a 'triplet' dataset of n=55 TCGA glioblastoma samples with all three data types (1,599 RAE gene-centric copy number features from Agilent 244K CGH arrays, 1,515 most variable Illumina Infinium 27K DNA methylation probes, and 1,740 most variable unified mRNA expression genes), yielding K=3 integrated subtypes with resampling reproducibility index RI=0.93. Internal leave-one-out k-NN cross-validation reproduced integrated subtype assignments with 77% (copy number), 87% (expression), and 93% (methylation) accuracy; copy number and expression patterns were validated in an independent set of n=136 TCGA GBM samples (Discussion, Supplementary Figures S2-S3). Exact per-subtype NF1 alteration counts/frequencies and p-values are not reported in the text (shown in Figure 5 heatmap). Grounding (2026-12-27, Otto): NF1 -> NCBIGene:4763 (nf1_core_cache / SRI Node Normalizer), PTEN -> NCBIGene:5728 (SRI Name Resolver taxon NCBITaxon:9606 + SRI Node Normalizer), glioblastoma -> MONDO:0018177 (SRI Name Resolver + SRI Node Normalizer), human -> NCBITaxon:9606 (nf1_core_cache / SRI Node Normalizer); evidence_type ECO:0000180 (clinical study evidence) verified via scripts/identifier_lookups.py; composite multi-platform iCluster assay left with assay_id=null. Semantic triple NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION MONDO:0018177 (biolink:gene_associated_with_condition, edge_constraints.yaml v2.2); PTEN (NCBIGene:5728) retained in related_nodes as co-characterizing alteration of integrated glioblastoma Subtype 3. RTX-KG2 edge check via scripts/batch_ground_lookup.py: 0 direct edges for NCBIGene:4763|MONDO:0018177 and NCBIGene:5728|MONDO:0018177."
 }
