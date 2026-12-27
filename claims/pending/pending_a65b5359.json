@@ -13,23 +13,67 @@
   "source_tier": "primary",
   "source_quote": "We present a case of a young male with a history of neurofibromatosis type 1 who presented with symptomatic anemia and melena and was ultimately found to have a gastrointestinal stromal tumor.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Case presentation, paragraphs 1-2: 21-year-old male with NF1 and caf\u00e9-au-lait spots on the right arm; initial colonoscopy and EGD at an outside hospital were non-revealing; abdominal CT revealed 'a 2.45 x 2.04 x 3.51 cm well-circumscribed ovoid mass at the jejunum' which was 'resected, biopsied, and confirmed as a low-grade GIST'. Note: paper reports hemoglobin at transfer as '8.5 mg/dL' (likely unit typo for g/dL, given prior '6 g/dL').",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100723",
+      "name": "Gastrointestinal stroma tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "name": "gastrointestinal stromal tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001903",
+      "name": "Anemia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002249",
+      "name": "Melena",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Case presentation, paragraphs 1-2: 21-year-old male with NF1 and caf\u00e9-au-lait spots on the right arm; initial colonoscopy and EGD at an outside hospital were non-revealing; abdominal CT revealed 'a 2.45 x 2.04 x 3.51 cm well-circumscribed ovoid mass at the jejunum' which was 'resected, biopsied, and confirmed as a low-grade GIST'. Note: paper reports hemoglobin at transfer as '8.5 mg/dL' (likely unit typo for g/dL, given prior '6 g/dL'). | Grounded by Otto on 2026-12-27: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0100723 (Gastrointestinal stroma tumor; active HPO term, SRI Node Normalizer maps HP:0100723 to MONDO:0011719 gastrointestinal stromal tumor, also included in related_nodes as Disease). Presenting symptoms grounded as Phenotype related_nodes: HP:0001903 (Anemia; SRI normalizes to MONDO:0002280) and HP:0002249 (Melena). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002115 (jejunum); assay_id omitted (composite CT scan and biopsy). RTX-KG2c PloverDB check (2026-12-27): 0 direct edges for MONDO:0018975 -> HP:0100723, MONDO:0011719, HP:0001903, or HP:0002249. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py 2026-12-27); EBI OLS4 (HPO, UBERON, ECO checked 2026-12-27); NCBI Taxonomy.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Gastrointestinal stroma tumor",
+    "object_id": "HP:0100723"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "jejunum",
+  "tissue_id": "UBERON:0002115",
   "assay": "abdominal computed tomography (CT) scan and biopsy"
 }
