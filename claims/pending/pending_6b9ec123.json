@@ -12,28 +12,68 @@
   "source_tier": "primary",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006069",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:546",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "targeted DNA panel sequencing (Qiagen CDHS-21330Z-424 on Illumina MiniSeq, average coverage 500x)",
+  "assay_id": "OBI:0000626",
   "variant": {
     "text": "c.1318C>T, p.R440*",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31206297C>T",
+    "mane_c_hgvs": "NM_001042492.3:c.1318C>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg440Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "6b9ec123",
   "claim_text": "Targeted DNA panel sequencing of the hepatic metastasis from an ACTH-secreting pituitary carcinoma in a 53-year-old male patient identified the same NF1 nonsense variant NM_001042492.2:c.1318C>T (p.R440*) present in the primary sellar tumor, alongside TP53 p.R248Q and metastasis-only PTEN (p.R130*, c.210-1G>A) and ATRX (p.N682D) variants.",
   "source_quote": "DNA panel sequencing of the sellar and hepatic tumors revealed the same mutations of TP53 (NM_0005465:c.743G > A, p.R248Q) and NF1 (NM_001042492.2:c.1318C > T, p.R440*) in both tumors. Additionally, we found two PTEN mutations (NM_000314.6:c.388C > T (p.R130*) and c.210-1G > A (splice site) as well as an ATRX mutation(NM_000489.4:c.2044A > G, p.N682D) in the liver tumor only.",
   "tissue": "liver metastasis",
-  "notes": "Case report of a 53-year-old male with ACTH-secreting pituitary carcinoma and hepatic metastasis (Methods, Next-generation-sequencing: 'self-customized targeted panel, manufactured by Qiagen (CDHS-21330Z-424)... Illumina MiniSeq... average coverage 500x', variant filter 'allele frequency >= 5% and a total target coverage of >=40x'). Same patient as the primary sellar tumor claim from PMID:35171439; germline DNA was not sequenced. Shared NF1 and TP53 mutations with liver-only PTEN and ATRX mutations confirmed clonal metastatic origin from the pituitary tumor."
+  "tissue_id": null,
+  "notes": "Case report of a 53-year-old male with ACTH-secreting pituitary carcinoma and hepatic metastasis (Methods, Next-generation-sequencing: 'self-customized targeted panel, manufactured by Qiagen (CDHS-21330Z-424)... Illumina MiniSeq... average coverage 500x', variant filter 'allele frequency >= 5% and a total target coverage of >=40x'). Same patient as the primary sellar tumor claim from PMID:35171439; germline DNA was not sequenced. Shared NF1 and TP53 mutations with liver-only PTEN and ATRX mutations confirmed clonal metastatic origin from the pituitary tumor. [Otto 2026-12-26] Claim-only (semantic_triple: null) because this claim reports a metastasis-specific multi-gene clonal divergence profile (shared NF1/TP53 plus liver-metastasis-only PTEN and ATRX) in the same patient as pending_e0a75a1c; no Biolink predicate captures metastatic clonal comparison cleanly. Grounded via SRI Name Resolver + Node Normalizer + NF1 core cache + EBI OLS4 (NCBITaxon:9606, OBI:0000626, ECO:0000180) + VariantValidator 4.0.1.dev7+gbdab9c72f (normalized NM_001042492.2:c.1318C>T to NC_000017.11:g.31206297C>T / NM_001042492.3:c.1318C>T / NP_001035957.1:p.(Arg440Ter)). tissue_id left null (metastatic tumor identity belongs in MONDO:0006069, not UBERON). RTX-KG2 check: NCBIGene:4763|MONDO:0006069 (0 edges), NCBIGene:7157|MONDO:0006069 (0 edges), NCBIGene:5728|MONDO:0006069 (0 edges), NCBIGene:546|MONDO:0006069 (0 edges)."
 }

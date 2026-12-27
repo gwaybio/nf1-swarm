@@ -10,30 +10,66 @@
   "source_date": "2022-02-16",
   "status": "pending",
   "source_tier": "primary",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "ACTH-producing pituitary gland carcinoma",
+    "object_id": "MONDO:0006069"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006069",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "targeted DNA panel sequencing (Qiagen CDHS-21330Z-424 on Illumina MiniSeq, average coverage 500x)",
+  "assay_id": "OBI:0000626",
   "variant": {
     "text": "c.1318C>T, p.R440*",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31206297C>T",
+    "mane_c_hgvs": "NM_001042492.3:c.1318C>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Arg440Ter)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "e0a75a1c",
   "claim_text": "Targeted DNA panel sequencing of the primary sellar ACTH-secreting pituitary carcinoma from a 53-year-old male patient identified the NF1 nonsense variant NM_001042492.2:c.1318C>T (p.R440*) co-occurring with TP53 c.743G>A (p.R248Q).",
   "source_quote": "DNA panel sequencing of the sellar and hepatic tumors revealed the same mutations of TP53 (NM_0005465:c.743G > A, p.R248Q) and NF1 (NM_001042492.2:c.1318C > T, p.R440*) in both tumors.",
   "tissue": "pituitary tumor",
-  "notes": "Case report of a 53-year-old male with ACTH-secreting pituitary carcinoma (Methods, Next-generation-sequencing: 'self-customized targeted panel, manufactured by Qiagen (CDHS-21330Z-424)... Illumina MiniSeq... average coverage 500x', variant filter 'allele frequency >= 5% and a total target coverage of >=40x'). Germline DNA was not sequenced. Sanger sequencing of USP8 exon 14 and USP48 hotspot showed no mutations. Authors note in Discussion that NF1 p.R440* is a protein-truncating nonsense variant lacking the CSRD and GRD domains."
+  "tissue_id": null,
+  "notes": "Case report of a 53-year-old male with ACTH-secreting pituitary carcinoma (Methods, Next-generation-sequencing: 'self-customized targeted panel, manufactured by Qiagen (CDHS-21330Z-424)... Illumina MiniSeq... average coverage 500x', variant filter 'allele frequency >= 5% and a total target coverage of >=40x'). Germline DNA was not sequenced. Sanger sequencing of USP8 exon 14 and USP48 hotspot showed no mutations. Authors note in Discussion that NF1 p.R440* is a protein-truncating nonsense variant lacking the CSRD and GRD domains. [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer + NF1 core cache + EBI OLS4 (NCBITaxon:9606, OBI:0000626, ECO:0000180) + VariantValidator 4.0.1.dev7+gbdab9c72f (normalized NM_001042492.2:c.1318C>T to NC_000017.11:g.31206297C>T / NM_001042492.3:c.1318C>T / NP_001035957.1:p.(Arg440Ter)). tissue_id left null (tumor identity belongs in MONDO:0006069, not UBERON). RTX-KG2 check: NCBIGene:4763|MONDO:0006069 (0 edges), NCBIGene:7157|MONDO:0006069 (0 edges)."
 }
