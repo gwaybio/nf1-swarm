@@ -3819,3 +3819,4 @@
 | Shin KH, Jeon JY, Jang K et al. (2018) Drug Des Devel Ther — dose-proportional pharmacokinetics of GLA5PR GLARS-NF1 controlled-release pregabalin tablets (150-600 mg) in 40 healthy Korean male volunteers (PMC6187918 full text read; no ErratumIn; 'GLARS-NF1' is a proprietary drug formulation code from GL Pharm Tech Corporation, not Neurofibromatosis type 1 or neurofibromin; homonym false positive, out of scope, 0 NF1 claims) | 30349198 | 0 | 2026-12-27 | 0 claims |
 | de Miguel et al. (2019) | 31125973 | 4 | 2026-12-27 | 74654ad8, 6b521e59, c275cffa, e052906e |
 | Yamauchi et al. (2019) Orphanet J Rare Dis | 31277677 | 8 | 2026-12-27 | 6d958978, c2bd210b, 12a11515, 39d7cde5, e32c6d4f, f8ab4786, 713a6e41, a4ec4ae3 |
+| Kitano et al. (2018) | 31020095 | 7 | 2026-12-27 | 704d70af, 14ed4cbc, 073f78c4, 1eb937d7, c4eef9f5, e5da8894, f306c1a2 |
