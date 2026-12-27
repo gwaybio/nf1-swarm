@@ -3561,3 +3561,4 @@
 | Liu C, Yan B, Wang Y et al. (2022) | 36247331 | 3 | 2026-12-27 | pending_5353a4e9, pending_299839b8, pending_31a1e4ff |
 | Gao M et al. (2022) — Front Neurol — NF1 headache case report (c.1541_1542del) | 35979058 | 5 | 2026-12-27 | 09af939f, 52baa2f0, 8eb17ad3, 9369f915, 546d07e8 |
 | Li X, Yan H, Wu J et al. (2022) — Biomark Res | 36352461 | 4 | 2026-12-27 | ccb27749, c6ce54e4, 8ff9a358, 1d7c90c5 |
+| Chen G, Li X, Zhu H et al. (2022) — Exp Mol Med | 36241865 | 13 | 2026-12-27 | 36185baa, 6036523c, 707b84b9, c3e7602c, 76e6edc3, b3a25f70, 3fd0e0a7, 4be8c07f, ea2c5fc1, 3248a73e, 2d030fdb, 9c8039d9, 63f24881 |
