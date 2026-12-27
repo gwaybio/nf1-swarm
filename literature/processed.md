@@ -3753,3 +3753,4 @@
 | Putar et al. (2024) | 38263885 | 7 | 2026-12-27 | a32e021f, 0a2bcbe0, e9f3a3dc, a6e16b83, ce67a5c7, ded6b4c4, c76b081c |
 | Kenborg et al. (2023) — Orphanet J Rare Dis | 37932779 | 8 | 2026-12-27 | 05d8248f, e6f1be5f, 51e09dc7, 54892e6d, 43e44760, 6da1b35e, 4950b609, 2d2be062 |
 | Ioannou et al. (2023) | 37841697 | 7 | 2026-12-27 | pending_fc75f3cd, pending_c30bda5c, pending_8bb9e6b4, pending_124f6a03, pending_768fa0bf, pending_c25f3f5c, pending_273ab17e |
+| Singh SK, Wang Y, Habib A et al. (2023) Front Oncol | 37881491 | 10 | 2026-12-27 | 8f970a45, eebddd9c, a74b1f54, 1e89a87a, 49589b19, 7925f700, 8de7a00c, e0414997, f01ae50a, c6460fe8 |
