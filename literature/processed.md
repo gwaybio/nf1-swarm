@@ -3515,3 +3515,4 @@
 | Bai GY, Shan KS, Li CS et al. (2025) | 40092932 | 4 | 2026-12-27 | 2b5cb0e4, 6bb6c10a, 3f26e378, 1c523bc9 |
 | Thewjitcharoen et al. (2025) Am J Case Rep | 40186343 | 3 | 2026-12-27 | b941124f, 69d20ce4, 29fa3f88 |
 | Nawa S, Ohka F, Motomura K et al. (2024) | 38779293 | 8 | 2026-12-27 | 22499f03, 41853b8e, bb9aef3f, e3d7bda2, 87eb9401, b79fc0ff, 61246bd8, 9fb3879a |
+| Jokelainen O, Myllykangas H, Rajala K et al. (2024) — Diagn Pathol | 38862977 | 6 | 2026-12-27 | pending_96302361, pending_1d816bed, pending_89621c07, pending_2ffc1532, pending_5ecd4dd8, pending_75c1d0ab |
