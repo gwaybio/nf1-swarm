@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: Bridge Antigravity (agy, IDE, /swarm, subagents, workflows) to nf1-swarm's 9 Hermes personas, souls, and role skills for both single-agent runs and Graude-style multi-agent orchestration.
+description: Bridge Antigravity (agy, IDE, /swarm, subagents, workflows) to nf1-swarm's 10 Hermes personas, souls, and role skills for both single-agent runs and Graude-style multi-agent orchestration.
 ---
 
 # Hermes Personas & Swarm Bridge for Antigravity
@@ -17,6 +17,7 @@ This repository's canonical agent definitions live in `.hermes/` and `AGENTS.md`
 | `archie` | Deep fact-checking | `.hermes/profiles/archie/SOUL.md` | `nf1-verify-claims` |
 | `stan` | Publication bias & confidence scoring | `.hermes/profiles/stan/SOUL.md` | `nf1-score-confidence` |
 | `rey` | PI-level claim curation | `.hermes/profiles/rey/SOUL.md` | `nf1-curate-claims` |
+| `agnes` | Assertion curation (design stage) | `.hermes/profiles/agnes/SOUL.md` | `nf1-curate-assertions` |
 | `kim` | Neo4j knowledge graph migrations & writes | `.hermes/profiles/kim/SOUL.md` | `nf1-graph-migrations` |
 | `emily` | Scientific infra, validators, seeds | `.hermes/profiles/emily/SOUL.md` | `git-commit-and-ci-editing` |
 | `milo` | GitHub / DevOps / agentic harness | `.hermes/profiles/milo/SOUL.md` | `nf1-swarm-operations` |

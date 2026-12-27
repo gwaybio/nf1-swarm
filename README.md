@@ -152,6 +152,7 @@ flowchart TD
 | **Stan** | Statistician — publication bias analysis and confidence scoring (PET-PEESE / RoBMA-PSMA) |
 | **Kim** | Deterministically builds and verifies the Neo4j & LadybugDB knowledge graphs (`scripts/build_graph.py`, `scripts/build_ladybug.py`) |
 | **Rey** | PI/senior curator — final accept/reject curation (`C####+` / `R####+`) and schema rulings |
+| **Agnes** | Curator of Assertions — judges whether a derived conclusion follows from the accepted claims it cites, and its scope, verdict and novelty (design stage) |
 | **Emily** | Scientific infrastructure engineer — validator, claim tooling, grounding/fetch code, seeds, databases |
 | **Milo** | GitHub and agentic-harness engineer (DevOps) — workflows, hooks, README stats automation, harness PRs, git-first retrieval |
 
