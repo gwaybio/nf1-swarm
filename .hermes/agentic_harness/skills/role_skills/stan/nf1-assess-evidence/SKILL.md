@@ -52,6 +52,7 @@ You choose and run the tools. `uv run python scripts/group_claims.py <method> --
 | `paths --claim` | one or two relationships away in the graph | mechanisms that span papers |
 | `similar --claim` | closest wording and entities | neighbours of one claim |
 | `cluster` | the whole corpus split into similar groups | covering ground without choosing a starting claim |
+| `search --query` | fused lexical + semantic (TF-IDF/SVD) + graph (PPR) ranking | when your question uses different words than the claims; prefer over `text` when a synonym gap is likely |
 
 Most claims have no triple, so `paths` alone misses most of the evidence. A group is only a lead: being grouped does not make claims related, comparable or independent. Read the full records with `uv run python scripts/evidence_packet.py --rev <commit> <IDs...>`, which also returns other claims from the same papers.
 
