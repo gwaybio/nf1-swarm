@@ -15,12 +15,56 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P48681",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_9771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_9773",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "H1 & H9 hESC",
+  "cell_line_id": null,
   "cell_type": "neural stem cell",
+  "cell_type_id": "CL:0000047",
   "tissue": null,
   "genotype": null,
   "construct": "Nestin-driven Tet-On-3G doxycycline-inducible multiplex shRNA targeting TP53, PTEN, and NF1 (ish-TPN)",
@@ -31,7 +75,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Results (Niche-specific targeting and transgene expression): hESCs (H1 & H9, Methods: Cell lines) were differentiated into NSCs and treated with doxycycline; knockdown of TP53, PTEN, and NF1 was confirmed by qRT-PCR (n=3 per condition, Fig 2D) and Western blot (Fig 2E) only in Dox+ NSCs."
+  "notes": "Results (Niche-specific targeting and transgene expression): hESCs (H1 & H9, Methods: Cell lines) were differentiated into NSCs and treated with doxycycline; knockdown of TP53, PTEN, and NF1 was confirmed by qRT-PCR (n=3 per condition, Fig 2D) and Western blot (Fig 2E) only in Dox+ NSCs. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — multiplex 3-gene shRNA model validation readout measuring Ki-67 proliferation and Nestin expression in hESC-derived NSCs; no Biolink predicate in edge_constraints.yaml fits combined 3-gene knockdown cellular marker outcomes). Entities: NCBIGene:7157 (TP53), NCBIGene:5728 (PTEN), NCBIGene:4763 (NF1), UniProtKB:P46013 (Ki-67/MKI67), UniProtKB:P48681 (Nestin/NES), CHEBI:50845 (Doxycycline, Tet-On-3G inducer), CVCL_9771 (WA01/H1 hESC), CVCL_9773 (WA09/H9 hESC). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000047 (neural stem cell); cell_line_id=null (two lines H1 & H9); assay_id omitted (staining). RTX-KG2 check: 0 direct edges for NCBIGene:4763|MONDO:0018177, NCBIGene:7157|MONDO:0018177, NCBIGene:5728|MONDO:0018177. Sources: SRI Name Resolver / Node Normalizer & RTX-KG2 via scripts/batch_ground_lookup.py, NCBI Taxonomy / Cellosaurus / CL / ECO via scripts/identifier_lookups.py (2026-12-27)."
 }

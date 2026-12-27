@@ -15,13 +15,53 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5728",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:10763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50845",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_9771",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_9773",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "H1 & H9 hESC",
+  "cell_line_id": null,
   "cell_type": "Nestin-positive neural stem cell",
+  "cell_type_id": "CL:0000047",
   "tissue": "cerebral organoid",
+  "tissue_id": null,
   "genotype": null,
   "construct": "Nestin-driven Tet-On-3G doxycycline-inducible multiplex shRNA targeting TP53, PTEN, and NF1 (ish-TPN)",
   "assay": "immunofluorescence ROI grid segmentation",
@@ -31,7 +71,12 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Results (Lineage-specific ish-TPN activation in human GBM-like organoids and pathway effects) and Methods (Immunofluorescence): 60 organoids total (TP53 n=15, PTEN n=16, NF1 n=20, Ki-67 n=3, Nestin n=3, GFAP n=3; 384-480 200x200 um ROIs per group); decrease occurred specifically in Nestin-positive areas. Note internal paper discrepancy: Results states NF1 showed the least knockdown (PTEN > TP53 > NF1), whereas Discussion states ~40% TP53 and ~50% PTEN and NF1 knockdown."
+  "notes": "Results (Lineage-specific ish-TPN activation in human GBM-like organoids and pathway effects) and Methods (Immunofluorescence): 60 organoids total (TP53 n=15, PTEN n=16, NF1 n=20, Ki-67 n=3, Nestin n=3, GFAP n=3; 384-480 200x200 um ROIs per group); decrease occurred specifically in Nestin-positive areas. Note internal paper discrepancy: Results states NF1 showed the least knockdown (PTEN > TP53 > NF1), whereas Discussion states ~40% TP53 and ~50% PTEN and NF1 knockdown. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — model validation knockdown confirmation of 3 shRNA targets [TP53, PTEN, NF1] via Nestin-driven Tet-On-3G construct in human cerebral organoids; no Biolink predicate fits construct-driven multiplex knockdown validation). Entities: NCBIGene:7157 (TP53), NCBIGene:5728 (PTEN), NCBIGene:4763 (NF1), NCBIGene:10763 (NES/Nestin promoter driver), CHEBI:50845 (Doxycycline, Tet-On-3G inducer), CVCL_9771 (WA01/H1 hESC), CVCL_9773 (WA09/H9 hESC). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_type_id=CL:0000047 (neural stem cell); cell_line_id=null (two lines H1 & H9); tissue_id=null (cerebral organoid is an in vitro model, not an UBERON anatomical tissue); assay_id omitted (IF ROI grid segmentation). RTX-KG2 check: 0 direct edges for NCBIGene:4763|MONDO:0018177, NCBIGene:7157|MONDO:0018177, NCBIGene:5728|MONDO:0018177. Sources: SRI Name Resolver / Node Normalizer & RTX-KG2 via scripts/batch_ground_lookup.py, NCBI Taxonomy / Cellosaurus / CL / ECO via scripts/identifier_lookups.py (2026-12-27)."
 }
