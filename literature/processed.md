@@ -3271,3 +3271,4 @@
 | Tati et al. (2011) Indian J Surg | 22654338 | 3 | 2026-12-26 | 46610ebc, 2f4be18b, 78a170d8 |
 | Foley et al. (2015) Case Rep Surg | 25893129 | 4 | 2026-12-26 | da0e1c59, 3a0a7200, 5c5d798d, 82ab1e06 |
 | Chen et al. (2024) — J Mol Neurosci | 39373898 | 11 | 2026-12-26 | c923abf9, 84a4dde3, 33bbe84c, 52f98c15, b1208a8f, 830532ff, ef912ae8, 17b8de77, d4982384, 42958f51, b70fb6ef |
+| Shekar TY, Gole G, Prabhala S et al. (2010) — J Surg Tech Case Rep | 22091342 | 2 | 2026-12-26 | pending_fb35c20d, pending_131697e4 |
