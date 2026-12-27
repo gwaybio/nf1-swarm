@@ -3491,3 +3491,4 @@
 | Patel et al. (2024) | 39222090 | 4 | 2026-12-27 | 3a460fb0, e78f591b, e4e145a5, b3c72eee |
 | Qayyum MU et al. (2022) J Ayub Med Coll Abbottabad | 36550665 | 4 | 2026-12-27 | 3108a2d2, f285b267, 14b0cdcd, 15ce59b1 |
 | Miano DI et al. (2022) Neuroophthalmology | 35859630 | 1 | 2026-12-27 | bbeb5e36 |
+| Carsote M, Dima A, Sima OC et al. (2026) Diagnostics (Basel) | 42351594 | 1 | 2026-12-27 | pending_9408c0a4 |
