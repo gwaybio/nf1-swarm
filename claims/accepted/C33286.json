@@ -1,7 +1,7 @@
 {
-  "claim_id": null,
-  "pending_id": "362eea1b",
-  "claim_text": "In a dual-age-specific mouse model, the age specificity of juvenile myelomonocytic leukemia depends on the copy number of Pten and Nf1.",
+  "claim_id": "C33286",
+  "pending_id": null,
+  "claim_text": "In juvenile mice with Pten haploinsufficiency, Nf1 loss of heterozygosity causes monocytosis without causing lethality until adulthood.",
   "claim_type": "genetic_association",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000179",
@@ -12,27 +12,34 @@
   "source_date": "2020-08-11",
   "source_tier": "primary",
   "source_quote": "By studying a dual-age-specific mouse model, we demonstrate that (1) loss of Pten during the fetal-to-adult hematopoiesis switch (hematopoiesis switch) causes sustained fetal hematopoiesis, resulting in death in juvenile leukemia; (2) myeloid-biased hematopoiesis in juvenile mice is associated with the sustained fetal properties of hematopoietic stem cells (HSCs); (3) the age specificity of juvenile myelomonocytic leukemia depends on the copy number of Pten and Nf1; (4) single-allelic Pten deletion during the hematopoiesis switch causes constitutive activation of MAPK in juvenile mice with Nf1 loss of heterozygosity (LOH); and (5) Nf1 LOH causes monocytosis in juvenile mice with Pten haploinsufficiency but does not cause lethality until adulthood.",
-  "status": "pending",
+  "status": "accepted",
   "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012311",
+      "edge_type": "HAS_OBJECT"
+    },
     {
       "label": "Gene",
       "identifier": "NCBIGene:5728",
       "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:4763",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Disease",
-      "identifier": "MONDO:0011908",
-      "edge_type": "HAS_OBJECT"
     }
   ],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Increased total monocyte count",
+    "object_id": "HP:0012311",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
-  "notes": "Full text unavailable, extracted from abstract. Publisher restricts PMC XML download (PMC7422126) and PMC HTML is gated by CAPTCHA. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — multi-gene copy-number dosage and age-specificity dependency of JMML on both Pten and Nf1; no binary Biolink predicate in edge_constraints.yaml v2.2 captures a two-gene dosage/age-specificity dependency). Entities: NCBIGene:5728 (PTEN), NCBIGene:4763 (NF1), MONDO:0011908 (juvenile myelomonocytic leukemia). Context: organism_id=NCBITaxon:10090 (Mus musculus). RTX-KG2 check (2026-12-27 via batch_ground_lookup.py): 0 edges returned for NCBIGene:4763|MONDO:0011908 and NCBIGene:5728|MONDO:0011908. Sources: SRI Name Resolver & Node Normalizer (queried 2026-12-27 via scripts/batch_ground_lookup.py), NCBI Taxonomy, ECO:0000179 verified via scripts/identifier_lookups.py (2026-12-27).",
+  "notes": "Full text unavailable, extracted from abstract. Publisher restricts PMC XML download (PMC7422126) and PMC HTML is gated by CAPTCHA. | Grounded by Otto on 2026-12-27 (semantic_triple: NCBIGene:4763 GENE_ASSOCIATED_WITH_CONDITION HP:0012311 [positive], biolink:gene_associated_with_condition per edge_constraints.yaml v2.2; Pten haploinsufficiency context linked via NCBIGene:5728 HAS_OBJECT and preserved in genotype/claim_text alongside delayed adult lethality). Entities: NCBIGene:4763 (NF1), HP:0012311 (Increased total monocyte count / monocytosis), NCBIGene:5728 (PTEN). Context: organism_id=NCBITaxon:10090 (Mus musculus); genotype_id left null (exact MGI allele/Cre driver not stated in abstract). RTX-KG2 check (2026-12-27 via batch_ground_lookup.py): 0 edges returned for NCBIGene:4763|HP:0012311 and NCBIGene:5728|HP:0012311. Sources: SRI Name Resolver & Node Normalizer (queried 2026-12-27 via scripts/batch_ground_lookup.py), NCBI Taxonomy, ECO:0000179 verified via scripts/identifier_lookups.py (2026-12-27).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -46,6 +53,11 @@
       "event": "grounded",
       "date": "2026-12-27",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-27",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -58,7 +70,7 @@
   "cell_type_id": null,
   "tissue": null,
   "tissue_id": null,
-  "genotype": null,
+  "genotype": "Pten+/\u0394Nf1LOH",
   "genotype_id": null,
   "construct": null,
   "assay": null,
