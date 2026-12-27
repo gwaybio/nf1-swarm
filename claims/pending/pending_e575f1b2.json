@@ -9,7 +9,23 @@
   "source_year": 2016,
   "source_date": "2016-03-25",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021211",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "EFO:0004344",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [
@@ -23,12 +39,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +66,5 @@
   "claim_text": "In children with NF1 (<18 years old, n = 606; 184 PBT cases), birth weight in the third quartile compared to the first quartile (≤3020 g) was associated with an increased hazard of reported pediatric brain tumor (PBT) diagnosis (HR = 1.85, 95% CI 1.15–2.95).",
   "claim_type": "phenotype_association",
   "source_quote": "When birth weight was modeled using quartile categories that were created based on the study population's birth weight distribution, we observed positive associations between reported PBTs and birth weight for individuals in quartiles above the first compared to the first quartile with a significant association for the third vs. first quartile (HR = 1.85; 95% CI 1.15–2.95).",
-  "notes": "NPRI study (n = 606 children <18 years old with NF1; 184 reported PBT cases; Results, section 3). Quartile cutoffs for Q2 and Q3 are in Table 2 (not included in PMC text extraction); Q1 is ≤3020 g and Q4 is 3915.5–5816.5 g."
+  "notes": "NPRI study (n = 606 children <18 years old with NF1; 184 reported PBT cases; Results, section 3). Quartile cutoffs for Q2 and Q3 are in Table 2 (not included in PMC text extraction); Q1 is ≤3020 g and Q4 is 3915.5–5816.5 g. Grounding (2026-12-27, SRI Name Resolver/Node Normalizer; MONDO, EFO, NCBITaxon, ECO): MONDO:0018975 (neurofibromatosis type 1), MONDO:0021211 (brain neoplasm; canonical MONDO term for pediatric brain tumor), EFO:0004344 (birth weight), NCBITaxon:9606 (Homo sapiens), ECO:0000180 (clinical study evidence). Claim-only (semantic_triple: null; DESIGN.md A7) because no Biolink predicate in edge_constraints.yaml models a quartile trait-to-disease hazard association. RTX-KG2 check (2026-12-27): 0 edges for EFO:0004344|MONDO:0021211 and MONDO:0018975|MONDO:0021211."
 }
