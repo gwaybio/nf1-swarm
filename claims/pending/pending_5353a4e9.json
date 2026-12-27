@@ -19,18 +19,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "peritoneum",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002358",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -38,13 +43,41 @@
   "assay_id": null,
   "variant": {
     "text": "c. 2850+2T>C",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31229467T>C",
+    "mane_c_hgvs": "NM_001042492.3:c.2850+2T>C",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Peritoneal gliomatosis",
+    "object_id": "UMLS:C2938915"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C2938915",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003820",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single-patient case report (17-year-old girl with a 3-year history of aggressive gliomatosis peritonei arising from ovarian mature teratoma; WES performed on excised pelvic tumor biopsy and blood sample). Table 1 ('Germline Variation Found in the Patient: NF1 Gene Mutation'): Splice site mutation, c. 2850+2T>C, Frequency 48.2%, Chromosome 17, Exon 21/58, Transcript printed with internal space as 'NM_0010 42492.2', Heterozygous, Likely pathogenic. Co-occurring somatic alterations in tumor (Tables 2-3): MYC amplification (7.9-fold), TERT C228T, MGMT promoter methylation, complete 1p and 19q LOH, IDH1/2 wild-type, BRAF V600E wild-type, TMB 0.69 muts/Mb, MSS."
+  "notes": "Single-patient case report (17-year-old girl with a 3-year history of aggressive gliomatosis peritonei arising from ovarian mature teratoma; WES performed on excised pelvic tumor biopsy and blood sample). Table 1 ('Germline Variation Found in the Patient: NF1 Gene Mutation'): Splice site mutation, c. 2850+2T>C, Frequency 48.2%, Chromosome 17, Exon 21/58, Transcript printed with internal space as 'NM_0010 42492.2', Heterozygous, Likely pathogenic. Co-occurring somatic alterations in tumor (Tables 2-3): MYC amplification (7.9-fold), TERT C228T, MGMT promoter methylation, complete 1p and 19q LOH, IDH1/2 wild-type, BRAF V600E wild-type, TMB 0.69 muts/Mb, MSS. [Otto grounding 2026-12-27: SRI Name Resolver + Node Normalizer (nf1_core_cache + live API) + EBI OLS4; NCBIGene:4763 (NF1), UMLS:C2938915 (Peritoneal gliomatosis; equiv NCIT:C126360, MEDDRA:10070561), MONDO:0003820 (mature ovarian teratoma), NCBITaxon:9606 (human), UBERON:0002358 (peritoneum); assay_id left null (no exact OBI term for WES); variant normalized via VariantValidator 4.0.1.dev7+gbdab9c72f; RTX-KG2 returned 0 matches for NCBIGene:4763|UMLS:C2938915 and NCBIGene:4763|MONDO:0003820 (note: RTX-KG2 returned 0 matches across all queried pairs including known NF1 edges, possibly reflecting endpoint unavailability).]"
 }
