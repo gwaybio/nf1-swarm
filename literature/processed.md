@@ -3853,3 +3853,4 @@
 | Soucy et al. (2015) | 24789516 | 7 | 2026-12-27 | 7e8271df, 3efcf2d5, 9af18ec3, db2b8bc9, 478004de, f6b261c4, b2fc33d1 |
 | Yalagachin G, Mahantshetti P (2013) | 24426533 | 1 | 2026-12-27 | pending_1a2b9663 |
 | Treglia G, Muoio B, Del Ciello A et al. (2013) — Nucl Med Mol Imaging | 24900111 | 2 | 2026-12-27 | pending_96152efa, pending_7a5e6162 |
+| Devkota et al. (2014) Phytochem Lett | 24443661 | 4 | 2026-12-27 | b642aa5b, 6478a11f, fb367543, 12d93fb6 |
