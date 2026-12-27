@@ -3495,3 +3495,4 @@
 | Gundala D, Joung RH, Wells A et al. (2025) | 41281792 | 4 | 2026-12-27 | pending_e3040c4d, pending_c98e0676, pending_da970de7, pending_2e917468 |
 | Bittner et al. (2026) Int J Mol Sci | 41751910 | 4 | 2026-12-27 | c253ff1b, 304abedd, e1620295, aaa292a8 |
 | Acuña JA, Miller J, Bhutda S et al. (2026) PLoS Pathog | 42490662 | 6 | 2026-12-27 | 707fb32c, 8a7ba300, e6a308f6, cdc123d3, 369e6cdf, 45eb021e |
+| Su L, Lu AY, Narasimhamurthy M et al. (2026) — Cureus | 41694968 | 1 | 2026-12-27 | 17731bc0 |
