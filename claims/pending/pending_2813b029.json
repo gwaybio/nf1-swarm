@@ -13,12 +13,35 @@
   "source_date": "2026-07-23",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (Letter to the Editor, PMC13533860). Main text specifies 'A radiologic diagnosis of OPG was favored' without biopsy ('Because tumor tissue was unavailable, somatic MAPK-pathway alterations, structural variants, copy-number changes, and gene fusions could not be assessed'), 'No clinical features of NF1 were identified', and 'Germline WES identified no pathogenic or likely pathogenic variants in NF1, BRAF, FGFR1, KRAS, or PTPN11.' Main text specifies ACMG/AMP criteria as 'PVS1, PM2_Supporting' (abstract writes 'PVS1, PM2') and confirms 'the mother tested negative (Figure 1).' Authors state 'biallelic ELP1 inactivation, cooperating somatic alterations, or alternative oncogenic drivers could not be assessed; therefore, the association remains hypothesis-generating, and a chance association cannot be excluded.'",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8518",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016167",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (Letter to the Editor, PMC13533860). Main text specifies 'A radiologic diagnosis of OPG was favored' without biopsy ('Because tumor tissue was unavailable, somatic MAPK-pathway alterations, structural variants, copy-number changes, and gene fusions could not be assessed'), 'No clinical features of NF1 were identified', and 'Germline WES identified no pathogenic or likely pathogenic variants in NF1, BRAF, FGFR1, KRAS, or PTPN11.' Main text specifies ACMG/AMP criteria as 'PVS1, PM2_Supporting' (abstract writes 'PVS1, PM2') and confirms 'the mother tested negative (Figure 1).' Authors state 'biallelic ELP1 inactivation, cooperating somatic alterations, or alternative oncogenic drivers could not be assessed; therefore, the association remains hypothesis-generating, and a chance association cannot be excluded.' [Otto 2026-12-27] Grounded via SRI Name Resolver, SRI Node Normalizer, and EBI OLS4 (MONDO/OBI/NCBITaxon/ECO, queried 2026-12-27): ELP1 -> NCBIGene:8518 (NCBITaxon:9606), optic pathway glioma -> MONDO:0016167, neurofibromatosis type 1 (explicitly excluded / NF1-negative context) -> MONDO:0018975, organism_id -> NCBITaxon:9606 (Homo sapiens), assay_id -> OBI:0002118 (exome sequencing assay; Sanger confirmation preserved in assay text), evidence_type ECO:0000180 (clinical study evidence) verified. tissue_id left null (no single UBERON term for composite 'optic pathway'; tumor identity captured in MONDO:0016167). variant_normalizer.py is NF1-only and cannot normalize ELP1 NM_003640.5:c.2205-2A>G; variant preserved as extracted. RTX-KG2 check (2026-12-27): 0 existing edges for NCBIGene:8518|MONDO:0016167 (and 0 for NCBIGene:8518|MONDO:0003235).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "ELP1",
+    "subject_id": "NCBIGene:8518",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "optic pathway glioma",
+    "object_id": "MONDO:0016167",
+    "result_polarity": "positive"
+  },
   "source_quote": "We report a 7-year-old boy with NF1-negative optic pathway glioma harboring a novel germline ELP1 splice-acceptor variant (NM_003640.5:c.2205-2A>G) identified by whole-exome sequencing. The variant was likely pathogenic (ACMG/AMP: PVS1, PM2) and inherited from an asymptomatic father, consistent with incomplete penetrance, expanding the limited evidence linking germline ELP1 variation to gliomas.",
   "bel_notation": null,
   "curation_history": [
@@ -26,16 +49,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "tissue": "optic pathway",
   "tissue_id": null,
   "assay": "germline whole-exome sequencing (peripheral blood); Sanger sequencing",
-  "assay_id": null,
+  "assay_id": "OBI:0002118",
   "variant": {
     "text": "c.2205-2A>G",
     "reference_sequence": "NM_003640.5"
