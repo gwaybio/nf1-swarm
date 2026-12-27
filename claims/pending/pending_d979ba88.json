@@ -14,24 +14,46 @@
   "source_tier": "primary",
   "source_quote": "NF1 CNL was detected in 62% (=121/195) of ER+ patients in this cohort (Table S1).",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Metastatic Breast Cancer (MBC) project cohort on cBioPortal (229 patients with definitive ER status; 195 ER+ patients). Note: PubMed lists a Corrigendum (PMID:42604825, DOI:10.1016/j.canlet.2026.218776) whose text is not in PubMed/PMC.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0006512",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Metastatic Breast Cancer (MBC) project cohort on cBioPortal (229 patients with definitive ER status; 195 ER+ patients). Note: PubMed lists a Corrigendum (PMID:42604825, DOI:10.1016/j.canlet.2026.218776) whose text is not in PubMed/PMC. [Otto 2026-12-27] Grounded via SRI Name Resolver / Node Normalizer, NCBI Taxonomy, and EBI OLS4 (ECO). NF1 = NCBIGene:4763; ER-positive breast cancer = MONDO:0006512. RTX-KG2 check (NCBIGene:4763|MONDO:0006512): 0 edges (novel). tissue_id left null (tumor identity belongs in MONDO, not UBERON); assay_id left null (no exact OBI term for GISTIC CNL analysis).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "estrogen-receptor positive breast cancer",
+    "object_id": "MONDO:0006512"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
