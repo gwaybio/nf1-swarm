@@ -3393,3 +3393,4 @@
 | Sinha et al. (2026) Blood Adv — Humanized NF1-KO mouse model of JMML | 41201956 | 11 | 2026-12-27 | f14bca9b, b2db4961, 4f520be9, 6b26710e, 536588d8, 3aab0c09, 3ba02e43, a2ee02f9, 3c8b9894, 15283fdc, bde78538 |
 | Ali H et al. (2026) — Unilateral Yasunari Nodule-Like Appearance Without NF1 | 41668837 | 1 | 2026-12-27 | f807ec50 |
 | Sarpong et al. (2026) | 41658678 | 4 | 2026-12-27 | 5907b91a, 422fc10d, 11f81074, eb72af3b |
+| Karimi et al. (2026) — Palatal MPNST case report and review | 42170205 | 7 | 2026-12-27 | pending_09f86b20, pending_4229cf72, pending_5d47fa70, pending_0e1da574, pending_45e5eb2a, pending_d6bfe28c, pending_37c33213 |
