@@ -10,7 +10,28 @@
   "source_date": "2022-02-25",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002573",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003235",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "claim_text": "A 54-year-old male patient with neurofibromatosis type 1 (NF1) presented with four episodes of painless rectal bleeding and had a clinical history of phaeochromocytoma (post right adrenalectomy) and left optic nerve glioma.",
   "claim_type": "phenotype_association",
   "source_quote": "A 54 year old man with neurofibromatosis type 1 (NF‐1) presented to the emergency department following four episodes of painless rectal bleeding with altered blood passed. Past history includes right adrenalectomy for phaeochromocytoma, a left optic nerve glioma and sciatica, for which he takes diclofenac regularly.",
-  "notes": "Single-patient clinical case report (n=1, 54-year-old male with NF1). Patient also had sciatica treated regularly with diclofenac and was subsequently diagnosed with multiple small bowel GISTs."
+  "notes": "Single-patient clinical case report (n=1, 54-year-old male with NF1). Patient also had sciatica treated regularly with diclofenac and was subsequently diagnosed with multiple small bowel GISTs. Grounding (otto, 2026-12-27; SRI Name Resolver + SRI Node Normalizer + EBI OLS4 via identifier_lookups.py): NF1 -> MONDO:0018975, rectal bleeding/hematochezia -> HP:0002573, pheochromocytoma -> MONDO:0008233 (HP:0002666 normalizes here), optic nerve glioma -> MONDO:0003235 (HP:0009734 normalizes here), human -> NCBITaxon:9606. Claim-only (semantic_triple: null, DESIGN.md A7): single-patient presentation bundling multiple clinical manifestations/history items. RTX-KG2 checks (MONDO:0018975|HP:0002573, MONDO:0018975|HP:0002666, MONDO:0018975|HP:0009734): 0 edges returned."
 }
