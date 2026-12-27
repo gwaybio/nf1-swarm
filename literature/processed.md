@@ -3860,3 +3860,4 @@
 | Cacopardo et al. (2013) Case Rep Infect Dis | 23819079 | 3 | 2026-12-27 | pending_bef8bdab, pending_15f27ccb, pending_db717867 |
 | Makino et al. (2013) Case Rep Ophthalmol Med | 23781366 | 3 | 2026-12-27 | 8e62b605, 4968adf0, 89f56175 |
 | Kimura M, Kakizaki S, Kawano K et al. (2013) Case Rep Pediatr | 23533898 | 4 | 2026-12-27 | pending_910303a5, pending_4d5c4071, pending_4a66be11, pending_f0b2b725 |
+| Devkota et al. (2013) J Nat Prod | 23268719 | 5 | 2026-12-27 | a21dbe3f, 5e098f7f, 2764ed5a, 411437e6, 1f16ccd4 |
