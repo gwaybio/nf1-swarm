@@ -146,7 +146,7 @@ def test_readme_tables_lists_blockquotes_and_no_unrendered_markdown():
     assert "<strong>Always use <code>uv run python</code></strong>" in doc.body_html
 
     # Bare snake_case outside backticks is NOT italicized
-    assert "higher confidence_score than" in doc.body_html
+    assert "numerical confidence_score or" in doc.body_html
     assert "<em>score</em>" not in doc.body_html
 
     # Adjacent italics like *IRA1*/*IRA2* render cleanly

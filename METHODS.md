@@ -47,16 +47,13 @@ agents (Dirk, Otto, Archie, Rey) for each stage rather than a single model.
 ### Pipeline design
 
 The pipeline couples FETA extraction (Dirk/Otto) with claim verification
-(Archie), PI-level curation (Rey), deterministic full-graph rebuild from
-accepted claims via `scripts/build_graph.py` (Kim), and statistical confidence
-assessment (Stan). Each step is logged to Git and tracked via GitHub issues.
-
+(Archie), PI-level curation (Rey), and deterministic full-graph rebuild from
+accepted claims via `scripts/build_graph.py` (Kim). Stan is outside that pipeline.
+Gregory or Graude can ask Stan to derive Assertions from accepted claims.
 
 ---
 
-## Knowledge graph backbone: RTX-KG2
-
-We use RTX-KG2 [3] as our external knowledge oracle:
+## RTX-KG2 as a reference
 
 > Chamberlain MT et al. "RTX-KG2: a system for building a semantically standardized
 > knowledge graph for translational biomedicine."
@@ -66,11 +63,11 @@ RTX-KG2 integrates 73+ sources (SemMedDB, UniProt, DrugBank, ChEMBL, DisGeNET,
 OMIM, Orphanet, HPO, Reactome, GO, GTEx, STRING, and more) into a single
 Biolink-compliant graph queryable via TRAPI at `https://kg2cploverdb.transltr.io/query`.
 
-**We use external knowledge oracles for three distinct purposes:**
-1. **Otto:** Entity grounding (name → canonical Biolink/Monarch CURIE via SRI Name Resolver + SRI Node Normalizer, enforced by `node_schemas.yaml` v2.1 prefix allowlists)
-2. **Otto / Kim:** Edge existence check — querying RTX-KG2 TRAPI to check whether RTX-KG2 already has a claimed relationship and how many sources support it
-3. **Stan:** Corroborating source enumeration for publication bias analysis —
-   how many independent sources in RTX-KG2 support a claimed relationship?
+Otto uses SRI Name Resolver and SRI Node Normalizer for entity grounding,
+subject to the allowed prefixes in `node_schemas.yaml`. RTX-KG2 [3] can suggest matching relationships and source publications.
+Record those leads separately from evidence of independent replication. Resource
+entries may refer to the same study. An empty client result can reflect a failed
+lookup; it does not establish that a relationship is absent or novel.
 
 **Periodic validation:** Because RTX-KG2 represents the aggregate literature up to
 its last build, we periodically re-run Otto's grounding on accepted claims to catch
@@ -78,31 +75,38 @@ any CURIE deprecations or ontology term merges.
 
 ---
 
-## Publication bias and confidence scoring
+## Deriving Assertions
 
-Evidence_strength (1–5) is a human judgment about a **single paper**. It does not
-account for the possibility that multiple confirmatory papers reflect publication bias,
-same-lab replication, or correlated datasets.
+An Assertion is the best current answer to one scientific question, drawn from the accepted claims that bear on it.
+It carries a conclusion, the scope it holds in, a verdict saying how sure we are, the argument, and the claims behind it.
+The verdict is one of `established`, `supported`, `conflicting`, `refuted` or `insufficient`, and Stan chooses the weakest one the evidence allows.
+This follows the practice of curated resources that bound a question first and then grade the evidence against it, rather than searching for conclusions that happen to span papers: ClinGen scores a gene-disease relationship, and CIViC scopes an Assertion around a molecular profile, disease and clinical significance.
 
-We draw on the meta-analysis literature for a separate `confidence_score` [7,8,9]:
+Questions come from three places: Gregory or Graude asks one, a paper's discussion names what remains unknown, or the corpus itself shows two studies of the same thing disagreeing.
+A question the evidence cannot answer is recorded as a gap rather than answered weakly.
+Stan builds a baseline set in waves across the accepted claims, and adds to it in response to questions or new claims.
+He finds claims with `scripts/group_claims.py`, by text search, shared entities, study, graph paths, similarity or clustering, and records the method, arguments and commit with each Assertion.
+The retrieval is repeatable; Stan's reasoning can vary between runs.
 
-> Bartoš F et al. "Footprint of publication selection bias on meta-analyses in
-> medicine, environmental sciences, psychology, and economics."
-> *Research Synthesis Methods* 2024. DOI: 10.1002/jrsm.1703
+Stan selects observations that change the answer or its limits, including claim-only, null and opposing results.
+The question determines relevance; an incomplete set can still support a bounded answer.
+Pin the accepted records and preserve each measurement’s source passage, experimental context and uncertainty.
+Publication siblings provide context, not automatic additions to the evidence set.
 
-> Langan D et al. "Rethinking publication bias analysis methods in clinical
-> meta-analyses." *[PMC13244164]* 2026.
+Comparability and independence are separate judgments.
+Two assessors can measure the same cohort, and independent studies can address different endpoints.
+Check corrections, reanalyses, reused samples and shared controls; report unresolved overlap as unknown.
+Explain how observations change one another’s interpretation and distinguish source reports from deductions, citing the specific claims for both.
+When studies disagree, give the reason the claims show, in population, dose, endpoint or assay, and say plainly when they show none.
+State plausible alternatives and what remains unresolved, without assessing literature coverage.
+Stan returns proposed Assertions; Agnes, who did not write them, judges whether the conclusion follows, whether the scope and verdict match the evidence, and whether it duplicates one already accepted.
+Two Assertions are the same when their conclusion and scope match, whatever claims or wording they use.
+How accepted ones are stored is open (#5650).
+Reconsider an Assertion when the question or its claims change.
 
-**Stan's approach:**
-- N=1,2: confidence scoring premature; flag as "insufficient replication"
-- N≥3: apply RoBMA-PSMA (Bayesian model averaging) if study precision estimates
-  available; otherwise report descriptive heterogeneity
-- N≥10: full PET-PEESE; Egger's test for small-study effects
-- Always report both unadjusted and bias-adjusted estimates
-- Flag `independence_flags` when correlated evidence is detected
-
-**Key principle:** `confidence_score` is Stan's output, not a replacement for
-`evidence_strength`. Rey uses both when making curation decisions.
+Publication bias remains a concern [7,8,9], but neither a DOI threshold nor a
+shared triple selects a statistical model. This review does not pool estimates,
+write claims, change `evidence_strength` or populate `confidence_score`.
 
 ---
 

@@ -29,7 +29,7 @@ An Assertion is the best current answer to a scientific question, derived by Sta
    | `insufficient` | Too little or too dependent evidence to answer the question |
 
 5. **Look for what is missing.** Search the accepted claims for the contrary result, the larger study and the failed replication before accepting. An Assertion whose cited claims all agree, in a corpus that holds a credible disagreement, is returned. Say which claim IDs you checked beyond those cited; an accept with no such search is incomplete.
-6. **Check for duplicates.** Code may nominate candidate pairs by wording and shared claims, but it never merges: the decision is yours, and it needs reading. Same conclusion and same scope is the same Assertion however differently it is worded. The same claims assembled toward different conclusions are different Assertions. Merge, keep separate, or flag a conflict.
+6. **Check for duplicates.** `scripts/find_similar_assertions.py` nominates candidate pairs by wording and shared claims, but it never merges: the decision is yours, and it needs reading. Same conclusion and same scope is the same Assertion however differently it is worded. The same claims assembled toward different conclusions are different Assertions. Merge, keep separate, or flag a conflict.
 7. **Decide and record.** Accept, reject, return for revision, or merge. Record the verdict, the reason, the claim IDs you checked and any premise you routed to Archie. Comment on the originating issue, then message Graude.
 
 ## Boundaries

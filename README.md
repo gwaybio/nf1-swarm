@@ -104,10 +104,11 @@ Claims pass sequentially through a four-stage derivation and verification pipeli
 - **Ontology grounding via [RTX-KG2 (Chamberlain et al., *BMC Bioinformatics* 2023)](https://doi.org/10.1186/s12859-023-05311-2) and standardized vocabularies:** Otto resolves every entity and Biolink predicate against RTX-KG2 (which integrates 73+ biomedical knowledge sources — including [SemMedDB (Kilicoglu & Shin, 2012)](https://doi.org/10.1093/bioinformatics/bts591), [SemRep (Kilicoglu, 2020)](https://doi.org/10.1186/s12859-020-3517-7), UniProt, DrugBank, ChEMBL, OMIM, Reactome, and [HPO (Gargano et al., 2024)](https://doi.org/10.1093/nar/gkad1005)) alongside the SRI Node Normalizer, HGNC, and EBI OLS4. *Why this is essential:* without canonical CURIEs (e.g., `NCBIGene:4763`, `MONDO:0018975`, `HP:0000957`), findings from 1989 and 2023 use incompatible synonyms and cannot join in a single graph or interoperate with external translational graphs. Whenever no Biolink predicate fits cleanly, Otto leaves `semantic_triple: null` rather than forcing an inaccurate edge.
 - **Forensic verification and PI curation:** **Archie** independently audits flagged claims against raw tables, figures, supplementary spreadsheets, scanned pages, and PubMed errata — surfacing internal paper contradictions and expressions of concern directly to the human PI while letting verified `SUPPORTED` claims proceed per-claim to Rey. **Rey** performs final curation (`C####+` accepted or `R####+` rejected) only after `claim_validator.py`, `check_cited_pmids.py`, and `check_claim_folders.py` pass with zero failures (CI runs the full `pytest` suite on `main`).
 
-### 3. Harnessing graph construction and confidence scoring
+### 3. Graph construction and Assertions
 
 - **Deterministic property graphs ([Neo4j](https://neo4j.com/) + [LadybugDB](https://github.com/LadybugDB/ladybug)):** Accepted claims are compiled into **13 node types** (`Gene`, `Protein`, `Pathway`, `Mutation`, `Phenotype`, `Disease`, `Drug`, `ClinicalTrial`, `Publication`, `Claim`, `CellLine`, `AnimalModel`, `Dataset`) and **19 typed relationship types** governed by `scientific-governance/scientific-claim-rules/`. *Why this is essential:* unlike flat tables or embedding-only vector stores, a native property graph supports exact multi-hop mechanistic traversal (e.g., *Drug* → *Pathway* → *Gene* → *CellType* → *Phenotype*) with full claim-level provenance on every edge. **Kim** rebuilds the live Neo4j graph (`bolt://localhost:7687`) deterministically from `claims/accepted/` and seeds via `scripts/build_graph.py` (always running a rolled-back dry run before any PI-approved live `--apply`, which then auto-closes completed `[DIRK]` issues via `scripts/close_graphed_issues.py`). Alongside Neo4j, `scripts/build_ladybug.py` builds a portable single-file embedded `.lbug` graph (with optional BM25 full-text search) from the exact same build plan and runs all 14 verification checks with zero Docker in CI.
-- **Publication-bias-aware confidence grading:** Because publication selection bias and correlated cohorts routinely inflate apparent effect strength in biomedicine ([Ioannidis, *PLOS Medicine* 2005](https://doi.org/10.1371/journal.pmed.0020124); [Bartoš et al., *Research Synthesis Methods* 2024](https://doi.org/10.1002/jrsm.1703); [Langan et al., 2026](https://pmc.ncbi.nlm.nih.gov/articles/PMC13244164/)), **Stan** scores aggregate `confidence_score` across independent supporting DOIs (`N_effective`) using PET-PEESE and RoBMA-PSMA without overwriting single-paper `evidence_strength`. *Why this is essential:* a graph that treats one unreplicated case series identically to five independent replications cannot support trustworthy clinical or therapeutic inference.
+- **Assertions:** Stan answers a scientific question from the accepted claims that bear on it, giving the conclusion, its scope, what remains uncertain, and a verdict (`established`, `supported`, `conflicting`, `refuted`, `insufficient`) saying how sure we are. **Agnes** judges whether the conclusion follows from those claims and accepts or returns it.
+  See [how Assertions are derived](METHODS.md#deriving-assertions).
 
 ### 4. How an agent uses the harness
 
@@ -149,7 +150,7 @@ flowchart TD
 | **Dirk** | Reads primary literature, extracts falsifiable claims with verbatim quotes (FETA Stage 1) |
 | **Otto** | Grounds extracted entities and triples to canonical CURIEs via RTX-KG2 and ontologies (FETA Stage 2) |
 | **Archie** | Independently fact-checks flagged claims against raw tables, figures, scans, and errata (SUPPORTED / CONTRADICTED / BLOCKED) |
-| **Stan** | Statistician — publication bias analysis and confidence scoring (PET-PEESE / RoBMA-PSMA) |
+| **Stan** | Answers scientific questions from accepted claims as Assertions, with a scope and a verdict |
 | **Kim** | Deterministically builds and verifies the Neo4j & LadybugDB knowledge graphs (`scripts/build_graph.py`, `scripts/build_ladybug.py`) |
 | **Rey** | PI/senior curator — final accept/reject curation (`C####+` / `R####+`) and schema rulings |
 | **Agnes** | Curator of Assertions — judges whether a derived conclusion follows from the accepted claims it cites, and its scope, verdict and novelty (design stage) |
@@ -186,9 +187,7 @@ These are assigned by Dirk at extraction and may be revised by Rey at curation.
 `ECO:0000033` goes on a secondary claim only, and a secondary claim cannot be accepted.
 The rubric is guidance (`evidence_rubric.yaml`, version 2.0): a strength and type pairing that breaks it is reported as a WARN.
 
-**On convergent evidence:** `evidence_strength` reflects a single paper.
-As more supporting papers accumulate in `supporting_dois`, Stan computes a `confidence_score` (0–1) adjusted for publication bias, correlated evidence, and independence.
-A claim at strength 3 with five independent replications may carry a higher confidence_score than a strength 4 claim with a single study.
+**On convergent evidence:** A shared relationship is a lead, not a replication count. Stan explains how observations fit together, and does not assign a numerical confidence_score or change `evidence_strength`.
 
 ## Biological context fields
 
