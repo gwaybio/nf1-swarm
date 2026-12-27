@@ -14,10 +14,26 @@
   "source_tier": "primary",
   "source_quote": "The trend for FA being lower was significant in GM NBOs when compared to controls (p<0.001), but the decrease was not significant when compared to NAS (p=0.184).",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0410263",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0032615",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Kruskal-Wallis test with Bonferroni-corrected multiple comparisons (Results, Quantitative DTI Analysis). Table 3 total GM FA: NBO 0.18+/-0.06 vs contralateral NAS 0.23+/-0.11 and healthy controls 0.30+/-0.14.",
+  "notes": "Kruskal-Wallis test with Bonferroni-corrected multiple comparisons (Results, Quantitative DTI Analysis). Table 3 total GM FA: NBO 0.18+/-0.06 vs contralateral NAS 0.23+/-0.11 and healthy controls 0.30+/-0.14. | Grounded by Otto (2026-12-27): claim-only (semantic_triple=null per DESIGN.md A7 — quantitative DTI fractional anisotropy comparison with mixed significant vs controls and non-significant vs NAS results). Entities: MONDO:0018975 (neurofibromatosis type 1), HP:0410263 (Brain imaging abnormality; GM NBOs), HP:0032615 (Abnormal diffusion weighted cerebral MRI morphology; DTI FA reduction). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0003528 (brain gray matter), assay_id=OBI:0002985 (magnetic resonance imaging assay; OBI lacks a dedicated DTI subclass), ECO:0000180 verified. RTX-KG2 check (2026-12-27 via batch_ground_lookup.py): 0 edges for MONDO:0018975 -> HP:0410263, HP:0032615. Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer, EBI OLS4 (HPO, UBERON, OBI, ECO), scripts/identifier_lookups.py, edge_constraints.yaml v2.2.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain gray matter",
-  "assay": "1.5 T diffusion tensor imaging (DTI) with ROI analysis"
+  "tissue_id": "UBERON:0003528",
+  "assay": "1.5 T diffusion tensor imaging (DTI) with ROI analysis",
+  "assay_id": "OBI:0002985"
 }
