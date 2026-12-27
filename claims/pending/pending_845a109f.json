@@ -12,12 +12,29 @@
   "source_year": 2023,
   "source_date": "2023-10-13",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1). Case Report — Patient history: 'The past medical history was significant for neurofibromatosis type 1' and 'progressive scoliosis and persistent back pain despite a previous spinal fusion 22 months prior'; Diagnosis: 'Additionally, kyphosis of 140° was noted with the apex at T5. Preoperative imaging identified narrowing of the spinal canal at the T5 level, with the anteroposterior dimension measuring 6 mm.'",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002751",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1). Case Report — Patient history: 'The past medical history was significant for neurofibromatosis type 1' and 'progressive scoliosis and persistent back pain despite a previous spinal fusion 22 months prior'; Diagnosis: 'Additionally, kyphosis of 140° was noted with the apex at T5. Preoperative imaging identified narrowing of the spinal canal at the T5 level, with the anteroposterior dimension measuring 6 mm.' [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (2026-12-27): neurofibromatosis type 1=MONDO:0018975, Kyphoscoliosis=HP:0002751, organism=NCBITaxon:9606, tissue=UBERON:0006073 (thoracic region of vertebral column). Triple: MONDO:0018975 HAS_PHENOTYPE (biolink:has_phenotype) HP:0002751. RTX-KG2 check (2026-12-27): MONDO:0018975|HP:0002751 returned 0 matches.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Kyphoscoliosis",
+    "object_id": "HP:0002751"
+  },
   "source_tier": "primary",
   "source_quote": "There was severe kyphoscoliosis, and a protruding rod was observed on the right side of the patient’s back without any surrounding skin breakdown. Preoperative imaging revealed a spinal curvature measured at 120° with the apex on the right side at the T5 level.",
   "bel_notation": null,
@@ -26,10 +43,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "tissue": "thoracic spine"
+  "organism_id": "NCBITaxon:9606",
+  "tissue": "thoracic spine",
+  "tissue_id": "UBERON:0006073"
 }
