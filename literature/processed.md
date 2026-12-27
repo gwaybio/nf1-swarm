@@ -3754,3 +3754,4 @@
 | Kenborg et al. (2023) — Orphanet J Rare Dis | 37932779 | 8 | 2026-12-27 | 05d8248f, e6f1be5f, 51e09dc7, 54892e6d, 43e44760, 6da1b35e, 4950b609, 2d2be062 |
 | Ioannou et al. (2023) | 37841697 | 7 | 2026-12-27 | pending_fc75f3cd, pending_c30bda5c, pending_8bb9e6b4, pending_124f6a03, pending_768fa0bf, pending_c25f3f5c, pending_273ab17e |
 | Singh SK, Wang Y, Habib A et al. (2023) Front Oncol | 37881491 | 10 | 2026-12-27 | 8f970a45, eebddd9c, a74b1f54, 1e89a87a, 49589b19, 7925f700, 8de7a00c, e0414997, f01ae50a, c6460fe8 |
+| McLean et al. (2023) | 37817770 | 12 | 2026-12-27 | a28f2d07, 76275166, 2f9faed5, bb19531b, e7656ed4, 2ff10da0, 5e014060, dc836154, 32e84663, 9ade6298, d278fdff, 317a45d0 |
