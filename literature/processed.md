@@ -3749,3 +3749,4 @@
 | Koga & Imafuku (2024) | 38197700 | 5 | 2026-12-27 | 780c6b4b, 5ae378bd, 3e8192ef, 1d24469c, 7c0f062b |
 | Reiners et al. (2023) | 38201517 | 13 | 2026-12-27 | 1096836e, 326e2328, 40873e53, 47d1bc6f, 55d2b20a, 70064685, 7de3ee55, 7f3105fb, 9e972a63, 9fabb595, b503f031, d1d60d8b, f484a1d8 |
 | Shin A, Fracol M, Roubaud MS et al. (2023) — Plast Reconstr Surg Glob Open | 38025622 | 3 | 2026-12-27 | 111420f8, 54bb434a, d86c8097 |
+| Guerra et al. (2023) — Eur J Case Rep Intern Med | 37920227 | 3 | 2026-12-27 | pending_30267424, pending_76848abf, pending_f7f3cb36 |
