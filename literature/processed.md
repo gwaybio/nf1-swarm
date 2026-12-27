@@ -3842,3 +3842,4 @@
 | Han LT, Fang Y, Cao Y et al. (2016) — Onco Targets Ther | 27103823 | 20 | 2026-12-27 | 8d99799b, a68dad91, ec3aa035, 934ce41b, f2cd6226, 30c37481, 5b93ca19, 2d25c1ef, bcc80d0e, e171e3bd, 2e865478, a46371fe, fdedbbe7, 264041f4, 538ca6a2, 7601c2b9, 97c19a5f, 13c4d079, 522f2982, c565f754 |
 | Chen B, Xu M, Song H et al. (2017) — Int Wound J | 27072853 | 5 | 2026-12-27 | d94573cd, 910b610b, 6ddcb898, 3382b094, c11439b7 |
 | Millichap 2015 (Pediatr Neurol Briefs — commentary on MRI screening for OPG in NF1) | 26933608 | 6 | 2026-12-27 | pending_85ccef9b, pending_1be5b5c2, pending_f5ab3c32, pending_e26db2b0, pending_e9714718, pending_ac8b926a |
+| Mavani et al. (2014) Clin Kidney J | 25852916 | 3 | 2026-12-27 | pending_0a345ff4, pending_98d0921e, pending_b5b8133e |
