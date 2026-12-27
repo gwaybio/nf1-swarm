@@ -7,7 +7,23 @@
   "source_year": 2023,
   "source_date": "2023-05-01",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:23512",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001548",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0001071",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,10 +34,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "source_tier": "primary",
   "claim_text": "A de novo 1.4-Mb deletion at 17q11.2 encompassing SUZ12 is associated with overgrowth and intellectual disability in a pediatric patient.",
   "claim_type": "genetic_association",
@@ -30,6 +52,6 @@
   "knowledge_level": "observation",
   "assay": "chromosomal microarray (CMA); diagnostic exome sequencing",
   "source_quote": "We report a novel de novo 1.4-Mb deletion at 17q11.2, which includes SUZ12, in a child who presented with overgrowth and intellectual disability.",
-  "notes": "Single pediatric case report (12-year-old boy; n=1). Paragraph 3 specifies 'a 1.4-Mb deletion at 17q11.2 defined as base positions between 29,935,893 and 31,361,994 (GRCh37/hg19)' resulting in 'the loss of 14 protein-coding genes' with SUZ12 identified as the only plausible gene relevant to the phenotype, and 'Diagnostic exome sequencing, performed simultaneously with CMA, revealed no significant sequence variants related to the patient’s symptoms.' Note: this 17q11.2 deletion (29.94–31.36 Mb GRCh37) encompasses SUZ12 adjacent to, rather than deleting, NF1; Paragraph 2 and Table 1 document macrocephaly, facial dysmorphisms, large hands and feet, joint hypermobility, cavovarus foot deformity, developmental delay, and postnatal overgrowth (height 165 cm [83rd percentile] to 173 cm [92nd percentile] over 6 months).",
+  "notes": "Single pediatric case report (12-year-old boy; n=1). Paragraph 3 specifies 'a 1.4-Mb deletion at 17q11.2 defined as base positions between 29,935,893 and 31,361,994 (GRCh37/hg19)' resulting in 'the loss of 14 protein-coding genes' with SUZ12 identified as the only plausible gene relevant to the phenotype, and 'Diagnostic exome sequencing, performed simultaneously with CMA, revealed no significant sequence variants related to the patient’s symptoms.' Note: this 17q11.2 deletion (29.94–31.36 Mb GRCh37) encompasses SUZ12 adjacent to, rather than deleting, NF1; Paragraph 2 and Table 1 document macrocephaly, facial dysmorphisms, large hands and feet, joint hypermobility, cavovarus foot deformity, developmental delay, and postnatal overgrowth (height 165 cm [83rd percentile] to 173 cm [92nd percentile] over 6 months). Grounding (Otto, 2026-12-27): SUZ12 -> NCBIGene:23512 (nf1_core_cache / SRI Node Normalizer), Overgrowth -> HP:0001548 (SRI Name Resolver + Node Normalizer, taxon NCBITaxon:9606), intellectual disability -> MONDO:0001071 (HP:0001249 normalized via SRI Node Normalizer), organism -> NCBITaxon:9606; ECO:0000180 verified via identifier_lookups.py (clinical study evidence). RTX-KG2 check (2026-12-27): 0 edges for NCBIGene:23512|HP:0001548, NCBIGene:23512|HP:0001249, and NCBIGene:23512|MONDO:0001071. Left semantic_triple: null (claim-only, DESIGN.md A7) because the claim reports a multi-object phenotype association (overgrowth and intellectual disability) linked to a 1.4-Mb 17q11.2 contiguous deletion encompassing SUZ12 (14 protein-coding genes) in a single case.",
   "pending_id": "09295628"
 }
