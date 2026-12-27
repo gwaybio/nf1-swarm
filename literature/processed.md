@@ -3513,3 +3513,4 @@
 | Chen Q, Luo M, Lin W et al. (2026) — Discov Oncol | 41944918 | 5 | 2026-12-27 | ae04e72f, 03fe6de7, fcc9422f, 93790a10, 79e12a42 |
 | García-Díaz et al. (2025) | 39225241 | 2 | 2026-12-27 | 4e6f9d94, 538245dd |
 | Bai GY, Shan KS, Li CS et al. (2025) | 40092932 | 4 | 2026-12-27 | 2b5cb0e4, 6bb6c10a, 3f26e378, 1c523bc9 |
+| Thewjitcharoen et al. (2025) Am J Case Rep | 40186343 | 3 | 2026-12-27 | b941124f, 69d20ce4, 29fa3f88 |
