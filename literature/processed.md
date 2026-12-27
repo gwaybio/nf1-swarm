@@ -3835,3 +3835,4 @@
 | Lovat E, Siddique M, Goh V et al. (2017) — EJNMMI Res | 28429332 | 8 | 2026-12-27 | pending_5d39e59c, pending_6d0c87d1, pending_1985efa1, pending_4c3ec37e, pending_59b372cd, pending_bf1b1551, pending_c6a41942, pending_7f9fbfe2 |
 | Gundogdu et al. (2016) Case Rep Rheumatol | 27597922 | 5 | 2026-12-27 | c0e1ceb0, 7c25e613, af7665f2, 89abed8e, ddf28868 |
 | Mahmud SA, Shah N, Chattaraj M et al. (2016) Case Rep Dent | 27525129 | 6 | 2026-12-27 | e3444238, 6d005e43, fb14b1bf, e76879fc, 6bfc76ad, eb2eea78 |
+| Costa et al. (2016) — Front Hum Neurosci | 27458360 | 7 | 2026-12-27 | 213858d4, 63eb51bb, b25af969, 4deda11e, 06b39722, 97587fdf, 78b5fcdb |
