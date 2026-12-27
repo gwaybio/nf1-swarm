@@ -3600,3 +3600,4 @@
 | Fernandez KS, Turski ML, Shah AT et al. (2019) | 31645347 | 5 | 2026-12-27 | pending_82c4f2aa, pending_e7ee0939, pending_9ad0f5dc, pending_1ec4f1ff, pending_453f62e3 |
 | Brussa Reis et al. (2019) | 31652930 | 5 | 2026-12-27 | bda45dea, caa8ba53, e4789ed0, 6dda8f51, 828af623 |
 | Temelkova & Tchernev (2019) | 31110582 | 4 | 2026-12-27 | pending_2aa13317, pending_230d076f, pending_f17c56b3, pending_a2c5e180 |
+| Liu B et al. (2019) | 31901038 | 2 | 2026-12-27 | pending_9d83f464, pending_c2d2477f |
