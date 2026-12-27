@@ -3709,3 +3709,4 @@
 | Shi X, Sun Y, Shen C et al. (2022) — Cell Discov | 36344509 | 3 | 2026-12-27 | pending_a32ecfcc, pending_341a1a03, pending_cd4c5aee |
 | Pardej et al. (2026) — Cerebellum | 41667872 | 7 | 2026-12-27 | pending_5dc81bfa, pending_87cb340a, pending_0acff573, pending_fa34967f, pending_813ec6d8, pending_07ee631b, pending_91c546ef |
 | Cohen et al. (2025) Front Psychiatry | 41210128 | 2 | 2026-12-27 | 2775da5e, fe2fcf7a |
+| Kaczorowski JA et al. (2026) J Pediatr Health Care | 41186553 | 11 | 2026-12-27 | pending_d2ae1fcd, pending_5acdae18, pending_7b5a072f, pending_ca11d5e8, pending_feb53fa6, pending_c8659320, pending_1aca4a55, pending_8bbb16d2, pending_5e24b0fd, pending_ed242194, pending_91cc5f8f |
