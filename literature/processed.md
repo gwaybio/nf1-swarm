@@ -3855,3 +3855,4 @@
 | Treglia G, Muoio B, Del Ciello A et al. (2013) — Nucl Med Mol Imaging | 24900111 | 2 | 2026-12-27 | pending_96152efa, pending_7a5e6162 |
 | Devkota et al. (2014) Phytochem Lett | 24443661 | 4 | 2026-12-27 | b642aa5b, 6478a11f, fb367543, 12d93fb6 |
 | Ertan et al. (2014) Neuroradiol J | 25260209 | 8 | 2026-12-27 | 53cecc63, 732349a5, 13c31d48, 4be8d937, a49cc1c6, 3d3b9528, d989b011, 9e5b3953 |
+| Incecık F, Ozlem HM, Altunbasak S (2013) J Neurosci Rural Pract | 24174788 | 6 | 2026-12-27 | ed26baea, 33e2efd2, dddd9d9c, 2bab5cd6, 52c1997b, cf0533b9 |
