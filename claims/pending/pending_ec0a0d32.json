@@ -8,7 +8,33 @@
   "source_date": "2025-10-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:1060198",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001250",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,17 +45,22 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -46,5 +77,5 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "The brain MR showed ischemic lesion in the right frontal region of unknown etiology (Figure 2). A metabolic and thrombophilia workup were unremarkable. Whole exome sequencing revealed a pathogenic variant (c.6854dupA (p.Tyr228Ter)) in the NF1 gene.",
-  "notes": "Results, paragraph 6 (Patient 1 in Tables 1-2). Patient had neonatal seizure onset on day 5 of life, resistant to phenobarbital and controlled with levetiracetam and clobazam. Possible paper typo in protein HGVS: c.6854dupA corresponds to codon ~2285 (likely p.Tyr2285Ter), recorded verbatim as written without stated reference sequence."
+  "notes": "Results, paragraph 6 (Patient 1 in Tables 1-2). Patient had neonatal seizure onset on day 5 of life, resistant to phenobarbital and controlled with levetiracetam and clobazam. Possible paper typo in protein HGVS: c.6854dupA corresponds to codon ~2285 (likely p.Tyr2285Ter), recorded verbatim as written without stated reference sequence. Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (NCBIGene/MONDO/HPO/NCBITaxon/UBERON, edge_constraints v2.2): claim-only (semantic_triple: null) because variant_normalizer.py could not normalize c.6854dupA (p.Tyr228Ter) without a stated reference sequence (ambiguous between NM_000267 and NM_001042492.3 after c.4110), so no Mutation CURIE can be minted; assay_id left null. RTX-KG2 check: 0 matches for NCBIGene:4763|MONDO:0018975 and NCBIGene:4763|MONDO:0005027."
 }

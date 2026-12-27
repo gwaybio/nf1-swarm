@@ -8,7 +8,33 @@
   "source_date": "2025-10-24",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005027",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005384",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0011097",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001250",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +45,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -38,10 +69,10 @@
   "variant": null,
   "pending_id": "bea8f57f",
   "claim_text": "In 14 children with NF1 and epilepsy followed for a mean of 62 months (range 4-150), good seizure control (>=12 months seizure-free) was achieved in 13 of 14 patients (all except one girl with initial epileptic spasms), while 50.0% (7/14) required more than one antiseizure medication.",
-  "claim_type": "drug_response",
+  "claim_type": "clinical_outcome",
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "source_quote": "At the end of follow-up, with a mean duration of 62 months (range 4–150), good seizure control was achieved in all patients except one girl with initial epileptic spasms followed by focal epilepsy, resistant to ASMs. Although the course of epilepsy is favorable, seven (50.0%) out of fourteen patients required more than one ASM to achieve seizure control (Table 1).",
-  "notes": "Results, paragraph 3 and Table 1; mean 2 ASMs (range 1-10), including valproate (7), carbamazepine (5), levetiracetam (4), clobazam (3); 5 patients had pharmacoresistant epilepsy with tendency to improve; good seizure control defined as >=12 months seizure-free."
+  "notes": "Results, paragraph 3 and Table 1; mean 2 ASMs (range 1-10), including valproate (7), carbamazepine (5), levetiracetam (4), clobazam (3); 5 patients had pharmacoresistant epilepsy with tendency to improve; good seizure control defined as >=12 months seizure-free. Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (MONDO/HPO/NCBITaxon, edge_constraints v2.2): claim-only (semantic_triple: null) per DESIGN.md A7 (measured seizure-control outcome with generic drug class 'antiseizure medication'; no single compound substituted). Mechanical fix: claim_type adjusted from drug_response to clinical_outcome because claim_text cites only generic antiseizure medications (no specific Drug node). RTX-KG2 check: 0 matches for MONDO:0018975|MONDO:0005027."
 }
