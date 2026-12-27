@@ -3423,3 +3423,4 @@
 | Ozono et al. (2025) | 41216086 | 4 | 2026-12-27 | 55a532f1, 1d3813dd, 49673086, 0cb5dcc7 |
 | Kravljanac et al. (2025) | 41225983 | 10 | 2026-12-27 | pending_78f1ac81, pending_eebbcbb9, pending_bea8f57f, pending_a91c57e7, pending_52c8c3ed, pending_6edb8142, pending_01a1c44a, pending_b4995ba9, pending_c704495c, pending_ec0a0d32 |
 | Bouayad EM, Aaboudech TY, Derqaoui S et al. (2025) J Surg Case Rep — sporadic non-NF1 primary bladder malignant triton tumor case report in a 75-year-old male without NF1 history or NF1 molecular testing (PMC12459258 full text read; no ErratumIn; NF1 mentioned only in background/discussion and Table 1 citing Daimaru et al. 1984 PMID:6235165; out of scope, 0 NF1 claims) | 41000553 | 0 | 2026-12-27 | 0 claims |
+| Sutrisno et al. (2025) | 41133725 | 2 | 2026-12-27 | pending_c52c4c8c, pending_30d854f8 |
