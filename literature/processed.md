@@ -3734,3 +3734,4 @@
 | Moertel CL et al. (2025) J Clin Oncol | 40106741 | 5 | 2026-12-27 | fa2af950, 760e346f, d5620334, e0e91eb7, 4b7e7b4e |
 | Tarnawsky et al. (2025) J Pediatr — Early young adult death and AYA transition in NF1 | 39557385 | 8 | 2026-12-27 | 76cc5b6d, e5a21d2e, 036e7206, e0a3b5ed, bfb72b7f, 15653e08, 05bab4d7, f821136e |
 | Bäzner U, Stauss L, Kapapa T et al. (2024) — Front Neurol | 39539654 | 8 | 2026-12-27 | pending_d3488966, pending_ac05c238, pending_9fabe8f7, pending_e04fb64d, pending_7489a5b2, pending_df6b2e59, pending_4ae86ae3, pending_3721f182 |
+| Taka H, Kusama N, Sakamoto M et al. (2024) — JA Clin Rep | 39352569 | 3 | 2026-12-27 | e3be0d02, abb185f2, 4dfae236 |
