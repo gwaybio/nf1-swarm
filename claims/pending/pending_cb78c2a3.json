@@ -9,7 +9,28 @@
   "source_year": 2022,
   "source_date": "2022-10-30",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020635",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P06401",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,12 +42,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "source_quote": "The patient underwent a second surgical debulking of the tumor. The pathological analysis confirmed a WHO grade 3 anaplastic meningioma (Figure 2) with a high Ki-67 proliferative index of up to 30% and negative progesterone receptors.",
   "tissue": "left cerebral convexity",
   "assay": "histopathological analysis and Ki-67 immunohistochemistry",
-  "notes": "Single case report (n=1) of a 25-year-old female with clinically diagnosed NF1 (no molecular NF1 testing performed). Figure 2 legend specifies approximately 25 mitoses per 10 HPF, pleomorphic sarcomatoid cells (H&E), and Ki-67 >30% using rabbit polyclonal anti-Ki-67 antibody (abcam ab15580, 1:500) assessed by hot-spot and eye-balling estimation."
+  "notes": "Single case report (n=1) of a 25-year-old female with clinically diagnosed NF1 (no molecular NF1 testing performed). Figure 2 legend specifies approximately 25 mitoses per 10 HPF, pleomorphic sarcomatoid cells (H&E), and Ki-67 >30% using rabbit polyclonal anti-Ki-67 antibody (abcam ab15580, 1:500) assessed by hot-spot and eye-balling estimation. | Grounding (Otto, 2026-12-27; SRI Name Resolver + SRI Node Normalizer + NF1 core cache): MONDO:0018975 (neurofibromatosis type 1), MONDO:0020635 (anaplastic meningioma), UniProtKB:P46013 (Ki-67 / MKI67 protein; normalizes to NCBIGene:4288), UniProtKB:P06401 (progesterone receptor / PGR protein; normalizes to NCBIGene:5241), NCBITaxon:9606 (Homo sapiens). tissue_id and assay_id left null (no exact UBERON term for 'left cerebral convexity'; compound assay text). Claim-only (semantic_triple: null): descriptive tumor IHC biomarker observation (high Ki-67 proliferative index, negative progesterone receptor); no Biolink predicate in edge_constraints.yaml fits cleanly. RTX-KG2 check: MONDO:0018975|MONDO:0020635 (0 matches)."
 }
