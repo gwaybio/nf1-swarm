@@ -3265,3 +3265,4 @@
 | Bulteel et al. (2018) | 29693080 | 2 | 2026-12-26 | fa9be604, f2fe36b7 |
 | Litwińczuk et al. (2025) Neuroimage Rep | 40567456 | 5 | 2026-12-26 | e3597b4c, 32c5e7ac, 776aa99a, a7095a7d, 7ddd919a |
 | Qin S et al. (2023) — J Clin Res Pediatr Endocrinol | 35633639 | 4 | 2026-12-26 | pending_6b413928, pending_da6a4737, pending_d0163d10, pending_5f1742b4 |
+| Sumislawski et al. (2022) — Endocrine | 35171439 | 2 | 2026-12-26 | pending_e0a75a1c, pending_6b9ec123 |
