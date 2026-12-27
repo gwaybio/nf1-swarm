@@ -3552,3 +3552,4 @@
 | Hitchen N, Cross M, Laking G et al. (2023) — Case Rep Oncol | 36743881 | 5 | 2026-12-27 | 9b2b21bd, 0abbea46, 79baf6c1, 7bedbae4, d4738434 |
 | Trasolini A, Erker C, Cheng S et al. (2022) AJNR Am J Neuroradiol — MRI differentiation of BRAF V600E, BRAF fusion, and wild-type pediatric low-grade gliomas explicitly in patients without Neurofibromatosis-1 (70 non-NF1 patients; PMC9575425 publisher restricts XML download and PMC HTML is reCAPTCHA-gated, verified via PubMed abstract and Europe PMC metadata; no ErratumIn; NF1 patients explicitly excluded from cohort; out of scope, 0 NF1 claims) | 35863783 | 0 | 2026-12-27 | 0 claims |
 | Canson et al. (2023) HGG Adv | 36908940 | 5 | 2026-12-27 | 1ff058e7, 8bd227a1, e589fcf3, c78ed7e6, 053d59c2 |
+| Carvalho DR et al. (2022) — J Hand Surg Glob Online | 36157301 | 3 | 2026-12-27 | 0f805ede, 4a45aff5, c5ac705f |
