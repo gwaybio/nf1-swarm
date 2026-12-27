@@ -11,7 +11,28 @@
   "source_date": "2021-03-17",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:47381",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT03090971",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,16 +43,21 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002097",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -42,6 +68,6 @@
   "tissue": "skin",
   "assay": "two-axis horizontal and vertical caliper and tape measurement",
   "source_quote": "Although there was some size reduction in the X- or Y-axis relative to pre-treatment of the T neurofibromas (50% of neurofibromas showing reduction on X-axis and 58.3% presenting reduction on Y-axis) and C neurofibromas (66.7% of neurofibromas with reductions on X-axis and 50% with reduction on the Y-axis), there were few treated neurofibromas with statistically significant changes in the size.",
-  "notes": "Secondary efficacy endpoint of NCT03090971 (Discussion; Results > Neurofibroma size, Table 3). In Table 3 (Visit 6 vs Pretreatment), statistically significant size change occurred in only 1/12 diclofenac-treated cNFs (T2 subject 004, p = 0.0047) and 3/12 saline-control cNFs (C1 subjects 001 and 006, p = 0.038; C2 subject 001, p = 0.038). Continuous measurements analyzed by repeated measures ANOVA or Student t-test (alpha = 0.05).",
+  "notes": "Secondary efficacy endpoint of NCT03090971 (Discussion; Results > Neurofibroma size, Table 3). In Table 3 (Visit 6 vs Pretreatment), statistically significant size change occurred in only 1/12 diclofenac-treated cNFs (T2 subject 004, p = 0.0047) and 3/12 saline-control cNFs (C1 subjects 001 and 006, p = 0.038; C2 subject 001, p = 0.038). Continuous measurements analyzed by repeated measures ANOVA or Student t-test (alpha = 0.05). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — null statistical finding on measured two-axis tumor size reduction for combination Er:YAG laser microporation + topical diclofenac). Entities (HAS_OBJECT): CHEBI:47381 (diclofenac; equiv. CHEMBL.COMPOUND:CHEMBL139), MONDO:0018975 (neurofibromatosis type 1), MONDO:0016755 (neurofibroma; SRI canonical ID for HP:0001067, covering cutaneous neurofibroma), CLINICALTRIALS:NCT03090971. Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0002097 (skin of body), assay_id=null (two-axis caliper and tape measurement; no exact OBI mapping), evidence_type=ECO:0000180 verified. RTX-KG2c check: 0 edges for CHEBI:47381 -> MONDO:0018975, CHEBI:47381 -> MONDO:0016755, or CHEBI:47381 -> HP:0001067. Sources (accessed 2026-12-27): SRI Name Resolver, SRI Node Normalizer, RTX-KG2c PloverDB (via scripts/batch_ground_lookup.py), scripts/identifier_lookups.py (ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0.",
   "pending_id": "558e7e0b"
 }
