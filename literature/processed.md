@@ -3442,3 +3442,4 @@
 | Kakuta et al. (2022) — J Orthop Case Rep | 36659881 | 3 | 2026-12-27 | de07793b, eeb15382, db476995 |
 | Akcakanat et al. (2021) — Clin Cancer Res | 33782032 | 7 | 2026-12-27 | 5c9ed01e, c5ccff7b, 3459814a, c919c23a, 3e637993, 494d36b6, bf53e89c |
 | Goethe et al. (2025) Acta Neuropathol Commun | 40270074 | 2 | 2026-12-27 | 153f13b5, 07405292 |
+| Berhili S et al. (2022) Cureus | 35761911 | 3 | 2026-12-27 | pending_2b4ac03f, pending_ba9c898c, pending_95394b08 |
