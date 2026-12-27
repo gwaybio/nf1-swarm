@@ -3785,3 +3785,4 @@
 | Gunawardene A, Fischer J (2022) — ANZ J Surg | 35212097 | 3 | 2026-12-27 | 8a6948f0, bddeb2fb, d88cfc89 |
 | Baudou E, Nemmi F, Peran P et al. (2022) — J Neurodev Disord | 35232382 | 6 | 2026-12-27 | 311970ec, 3223fffd, da8f742c, fde11cf1, ecd55c86, 3b2bbfe0 |
 | Castiglioni et al. (2022) — J Vet Diagn Invest | 35291897 | 2 | 2026-12-27 | pending_fb82eaab, pending_7e8934c4 |
+| Mançano AD (2022) Radiol Bras | 35210668 | 8 | 2026-12-27 | 88fec6a9, 0e86d06d, 11ebb35d, a18a5bea, 83cf535d, 925554f4, d3d6553b, 990788db |
