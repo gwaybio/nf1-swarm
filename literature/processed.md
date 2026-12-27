@@ -3708,3 +3708,4 @@
 | Song CQ, Li Y, Mou H et al. (2017) — Gastroenterology | 27956228 | 11 | 2026-12-27 | 0f050ad5, 9501a0e5, 71a44941, 29a893ef, 69ee8344, 638e7472, bdb5f66b, 8a81064e, 92e84d3d, 480b7cdf, b9d4c51b |
 | Shi X, Sun Y, Shen C et al. (2022) — Cell Discov | 36344509 | 3 | 2026-12-27 | pending_a32ecfcc, pending_341a1a03, pending_cd4c5aee |
 | Pardej et al. (2026) — Cerebellum | 41667872 | 7 | 2026-12-27 | pending_5dc81bfa, pending_87cb340a, pending_0acff573, pending_fa34967f, pending_813ec6d8, pending_07ee631b, pending_91c546ef |
+| Cohen et al. (2025) Front Psychiatry | 41210128 | 2 | 2026-12-27 | 2775da5e, fe2fcf7a |
