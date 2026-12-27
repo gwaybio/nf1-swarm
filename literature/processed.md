@@ -3624,3 +3624,4 @@
 | Dursun D, Aktaş S, Altun Z et al. (2017) | 29082380 | 7 | 2026-12-27 | ab21cc3b, 3aa0513c, f02ac63a, b94f2433, e3984b4b, 7177a3dc, febbd3d8 |
 | Panagopoulos et al. (2017) Oncol Rep | 28498454 | 3 | 2026-12-27 | d26fbe33, 67780972, 9a4ccf14 |
 | Seo et al. (2018) | 29172408 | 2 | 2026-12-27 | bff72779, 55a4b830 |
+| Hintzsche et al. (2017) | 28296713 | 3 | 2026-12-27 | pending_c9be5bda, pending_c02f2c9f, pending_2c789833 |
