@@ -485,14 +485,50 @@ except Exception as exc:
     log(f"WARNING: Could not pre-cache GitHub issues ({exc}); falling back to live gh calls.")
 
 attempted_issues: set[int] = set()
+seen_pmids: set[str] = set()
 pending_queue: list[dict] = []
 all_results: list[dict] = []
 total_queued_issues: list[dict] = []
 dispatched_count = 0
 
 
+def _normalize_pmid(raw: str | None) -> str:
+    s = str(raw or "").strip()
+    if s.upper().startswith("PMID:"):
+        s = s[5:].strip()
+    return s
+
+
+def filter_fresh_candidates(
+    raw: list[dict],
+    *,
+    attempted_issues: set[int],
+    seen_pmids: set[str],
+    pending_queue: list[dict],
+    limit: int,
+) -> list[dict]:
+    """Return up to `limit` candidates not already attempted/queued by issue number or normalized PMID."""
+    queued_nums = {c["issue_number"] for c in pending_queue}
+    queued_pmids = {p for c in pending_queue if (p := _normalize_pmid(c.get("pmid")))}
+    fresh: list[dict] = []
+    for c in raw:
+        if len(fresh) >= limit:
+            break
+        num = c["issue_number"]
+        pmid = _normalize_pmid(c.get("pmid"))
+        if num in attempted_issues or num in queued_nums:
+            continue
+        if pmid and (pmid in seen_pmids or pmid in queued_pmids):
+            continue
+        queued_nums.add(num)
+        if pmid:
+            queued_pmids.add(pmid)
+        fresh.append(c)
+    return fresh
+
+
 def refill_queue() -> None:
-    """Fetch additional ready [DIRK] issues into pending_queue without duplicating attempted ones."""
+    """Fetch additional ready [DIRK] issues into pending_queue without duplicating attempted issues or PMIDs."""
     remaining = MAX_PAPERS - dispatched_count
     if remaining <= 0:
         return
@@ -517,27 +553,34 @@ def refill_queue() -> None:
     if not raw:
         return
 
-    queued_nums = {c["issue_number"] for c in pending_queue}
-    fresh = [
-        c for c in raw
-        if c["issue_number"] not in attempted_issues and c["issue_number"] not in queued_nums
-    ][:remaining]
+    fresh = filter_fresh_candidates(
+        raw,
+        attempted_issues=attempted_issues,
+        seen_pmids=seen_pmids,
+        pending_queue=pending_queue,
+        limit=remaining,
+    )
     pending_queue.extend(fresh)
 
 
 def pop_next_candidate() -> dict | None:
     """Return the next unattempted paper up to MAX_PAPERS, refilling from list-ready when empty."""
     global dispatched_count
-    if dispatched_count >= MAX_PAPERS:
-        return None
-    if not pending_queue:
-        refill_queue()
-    if not pending_queue:
-        return None
-    item = pending_queue.pop(0)
-    attempted_issues.add(item["issue_number"])
-    dispatched_count += 1
-    return item
+    while dispatched_count < MAX_PAPERS:
+        if not pending_queue:
+            refill_queue()
+        if not pending_queue:
+            return None
+        item = pending_queue.pop(0)
+        pmid = _normalize_pmid(item.get("pmid"))
+        if item["issue_number"] in attempted_issues or (pmid and pmid in seen_pmids):
+            continue
+        attempted_issues.add(item["issue_number"])
+        if pmid:
+            seen_pmids.add(pmid)
+        dispatched_count += 1
+        return item
+    return None
 
 
 def maybe_auto_queue(r: dict) -> None:
@@ -589,22 +632,27 @@ else:
         """Thread-safe async pop: refills queue off the event loop under _queue_lock."""
         global dispatched_count
         async with _queue_lock:
-            if dispatched_count >= MAX_PAPERS:
-                return None, dispatched_count
-            if not pending_queue:
-                await asyncio.to_thread(refill_queue)
-            while not pending_queue:
-                in_flight_aq = [t for t in _auto_queue_tasks if not t.done()]
-                if not in_flight_aq:
-                    break
-                await asyncio.wait(in_flight_aq, return_when=asyncio.FIRST_COMPLETED)
-                await asyncio.to_thread(refill_queue)
-            if not pending_queue:
-                return None, dispatched_count
-            item = pending_queue.pop(0)
-            attempted_issues.add(item["issue_number"])
-            dispatched_count += 1
-            return item, dispatched_count
+            while dispatched_count < MAX_PAPERS:
+                if not pending_queue:
+                    await asyncio.to_thread(refill_queue)
+                while not pending_queue:
+                    in_flight_aq = [t for t in _auto_queue_tasks if not t.done()]
+                    if not in_flight_aq:
+                        break
+                    await asyncio.wait(in_flight_aq, return_when=asyncio.FIRST_COMPLETED)
+                    await asyncio.to_thread(refill_queue)
+                if not pending_queue:
+                    return None, dispatched_count
+                item = pending_queue.pop(0)
+                pmid = _normalize_pmid(item.get("pmid"))
+                if item["issue_number"] in attempted_issues or (pmid and pmid in seen_pmids):
+                    continue
+                attempted_issues.add(item["issue_number"])
+                if pmid:
+                    seen_pmids.add(pmid)
+                dispatched_count += 1
+                return item, dispatched_count
+            return None, dispatched_count
 
     async def worker_slot(slot_idx: int) -> int:
         processed = 0

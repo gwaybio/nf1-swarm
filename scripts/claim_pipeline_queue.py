@@ -482,6 +482,7 @@ def list_ready_issues(
     local_pdfs = collect_local_pdfs(repo_root)
 
     ready: list[dict[str, Any]] = []
+    seen_pmids: set[str] = set()
     for iss in sorted(issues, key=lambda x: int(x["number"])):
         if (iss.get("state") or "OPEN").upper() != "OPEN":
             continue
@@ -494,19 +495,21 @@ def list_ready_issues(
         pmid = extract_pmid_from_issue(iss)
         if not pmid:
             continue
-        if pmid in claim_map or pmid in processed_set:
+        norm_pmid = normalize_pmid(pmid)
+        if norm_pmid in claim_map or norm_pmid in processed_set or norm_pmid in seen_pmids:
             continue
         paper_type = _issue_paper_type(iss)
         if not include_reviews and paper_type == "review":
             continue
-        local_pdf = local_pdfs.get(pmid)
+        local_pdf = local_pdfs.get(norm_pmid)
         oa_ready = _issue_is_oa_ready(iss) or (local_pdf is not None)
         if oa_only and not oa_ready:
             continue
+        seen_pmids.add(norm_pmid)
         ready.append(
             {
                 "issue_number": num,
-                "pmid": pmid,
+                "pmid": norm_pmid,
                 "title": title,
                 "paper_type": paper_type,
                 "oa_ready": oa_ready,

@@ -639,3 +639,81 @@ def test_queue_cited_updates_issues_list_in_place_for_cache(tmp_path: Path, monk
     )
     assert res2["created"] == []
     assert len(res2["duplicates"]) == 1
+
+
+def test_list_ready_deduplicates_duplicate_pmid_issues_keeping_lowest_number(tmp_path: Path) -> None:
+    root = _make_fake_repo(tmp_path)
+    issues = [
+        # Unsorted duplicate pair: #7564 listed before #7546 -> must keep #7546
+        {"number": 7564, "state": "OPEN", "title": "[DIRK] Read: Dup newer — PMID:42999379 — OA", "body": "PMC111", "labels": [{"name": "dirk"}]},
+        {"number": 7546, "state": "OPEN", "title": "[DIRK] Read: Orig older — PMID:42999379 — OA", "body": "PMC111", "labels": [{"name": "dirk"}]},
+        # Paywalled lower-numbered issue + OA higher-numbered sibling -> under oa_only=True, keeps #7551 (and skips #7552)
+        {"number": 7550, "state": "OPEN", "title": "[DIRK] Read: Paywalled older — PMID:42999380 — PAYWALLED", "body": "**Full text status:** NOT READY", "labels": [{"name": "dirk"}]},
+        {"number": 7551, "state": "OPEN", "title": "[DIRK] Read: OA sibling — PMID:42999380 — OA", "body": "PMC222", "labels": [{"name": "dirk"}]},
+        {"number": 7552, "state": "OPEN", "title": "[DIRK] Read: OA second dup — PMID:42999380 — OA", "body": "PMC222", "labels": [{"name": "dirk"}]},
+        # Distinct third PMID to verify duplicates do not consume limit slots
+        {"number": 7570, "state": "OPEN", "title": "[DIRK] Read: Distinct — PMID:42999381 — OA", "body": "PMC333", "labels": [{"name": "dirk"}]},
+    ]
+
+    ready_oa = cpq.list_ready_issues(root, issues, limit=3, oa_only=True, fetch=False)
+    assert [(r["issue_number"], r["pmid"]) for r in ready_oa] == [
+        (7546, "42999379"),
+        (7551, "42999380"),
+        (7570, "42999381"),
+    ]
+
+    ready_all = cpq.list_ready_issues(root, issues, limit=10, oa_only=False, fetch=False)
+    assert [(r["issue_number"], r["pmid"]) for r in ready_all] == [
+        (7546, "42999379"),
+        (7550, "42999380"),
+        (7570, "42999381"),
+    ]
+
+
+def test_claim_pipeline_deduplicates_by_seen_pmids_across_refreshes() -> None:
+    """Verify claim_pipeline.py's queue refill and pop logic never dispatches the same PMID twice."""
+    source = (REPO / "scripts" / "workflows" / "claim_pipeline.py").read_text(encoding="utf-8")
+    body = source[source.index("attempted_issues: set[int]"):source.index("def maybe_auto_queue")]
+
+    batches = [
+        # First refresh includes two issues for the same PMID (with and without PMID: prefix)
+        [
+            {"issue_number": 7546, "pmid": "42999379"},
+            {"issue_number": 7564, "pmid": "PMID:42999379"},
+        ],
+        # Second refresh returns a new duplicate-PMID sibling alongside a fresh PMID
+        [
+            {"issue_number": 7580, "pmid": "42999379"},
+            {"issue_number": 7581, "pmid": "42999380"},
+        ],
+        [],
+    ]
+    call_idx = {"n": 0}
+
+    def fake_run_queue_cli(*_args):
+        idx = call_idx["n"]
+        call_idx["n"] += 1
+        return batches[idx] if idx < len(batches) else []
+
+    env = {
+        "MAX_PAPERS": 10,
+        "CONCURRENCY": 2,
+        "OA_ONLY": True,
+        "PRIMARY_ONLY": False,
+        "EXPLICIT_ISSUES": [],
+        "_ISSUES_CACHE_PATH": None,
+        "run_queue_cli": fake_run_queue_cli,
+        "log": lambda *_: None,
+    }
+    exec(body, env)  # noqa: S102 - workflow script cannot be imported directly
+
+    dispatched = []
+    while True:
+        item = env["pop_next_candidate"]()
+        if item is None:
+            break
+        dispatched.append((item["issue_number"], item["pmid"]))
+
+    assert dispatched == [(7546, "42999379"), (7581, "42999380")]
+    assert env["attempted_issues"] == {7546, 7581}
+    assert env["seen_pmids"] == {"42999379", "42999380"}
