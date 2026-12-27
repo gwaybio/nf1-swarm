@@ -3766,3 +3766,4 @@
 | Gutierrez WR, Rytlewski JD, Scherer A et al. (2023) — Curr Issues Mol Biol | 36826025 | 9 | 2026-12-27 | pending_738d8c50, pending_26f9a828, pending_ec75b7e0, pending_459ab7d3, pending_e39ba644, pending_c4f7d9d4, pending_fa694adf, pending_fafa2105, pending_aae86986 |
 | Weiser et al. (2023) — J Pediatr Hematol Oncol | 36730977 | 6 | 2026-12-27 | 3cc9b871, f795c67b, a45c5576, 53ae87e0, 69bcf405, dff7981f |
 | Banerjee J, Friedman JM, Klesse LJ et al. (2023) — Genet Med | 36565307 | 6 | 2026-12-27 | f37eb13d, d0454a8e, 1bde7c08, ceca45e8, b758b37e, bebb7b5d |
+| Idowu et al. (2023) | 36583617 | 15 | 2026-12-27 | e95c8e5d, ff0cf59a, 1b5f3db1, 34775b9d, 2c218cc6, 4d4449e8, 63cd5698, 272bfc1d, 79cbcd2a, 3b35f21d, 47cb1574, 1743c9af, a620d6f9, 4f6a334a, e107e9f6 |
