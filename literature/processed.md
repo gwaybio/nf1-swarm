@@ -3909,3 +3909,4 @@
 | Yunasan et al. (2024) AACE Clin Case Rep | 38799052 | 4 | 2026-12-27 | pending_b6fe8781, pending_3135bf29, pending_095df3b3, pending_206d583a |
 | Serhane Z et al. (2024) | 38864044 | 3 | 2026-12-27 | 0a66b485, 283386b6, a01c2170 |
 | Yamamoto et al. (2024) | 38343409 | 2 | 2026-12-27 | 73840ca8, 65c35d80 |
+| Balasubramanian SG, Misra R, Matas MD et al. (2024) — J Orthop Case Rep | 38784888 | 5 | 2026-12-27 | pending_ff3e9e56, pending_0e4d4a04, pending_822a970a, pending_580ce263, pending_1e30d36d |
