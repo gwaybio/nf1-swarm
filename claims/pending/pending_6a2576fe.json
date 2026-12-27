@@ -9,7 +9,28 @@
   "source_year": 2023,
   "source_date": "2023-07-07",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4893",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005191",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,11 +42,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +69,5 @@
   "knowledge_level": "statistical_association",
   "assay": "12-month best objective response assessment by RECIST 1.1 criteria with chi-square comparison across driver mutation subsets",
   "source_quote": "The percentage of patients who achieved CR as the BORR after initial ICI treatment was 45.5% for the BRAF V600 mutation subset, 38.5% for NRAS mutant patients, 37.5% for NF1 mutant patients, and 55.6% for triple negative patients (p > 0.05 via chi-square test).",
-  "notes": "Retrospective cohort of 73 metastatic melanoma patients treated with initial anti-PD-1 or anti-PD-1 plus anti-CTLA-4 therapy (Section 3.1). Exact NF1-mutant count (9 of 24, 37.5%) reported in Section 4 ('In patients with NF1 mutations, 9 of 24 (37.5%) achieved a complete remission with initial immunotherapy.'). BORR assessed at 12 months per RECIST 1.1 (Section 2.4)."
+  "notes": "Retrospective cohort of 73 metastatic melanoma patients treated with initial anti-PD-1 or anti-PD-1 plus anti-CTLA-4 therapy (Section 3.1). Exact NF1-mutant count (9 of 24, 37.5%) reported in Section 4 ('In patients with NF1 mutations, 9 of 24 (37.5%) achieved a complete remission with initial immunotherapy.'). BORR assessed at 12 months per RECIST 1.1 (Section 2.4). Grounding (2026-12-27, Otto): SRI Name Resolver + Node Normalizer (nf1_core_cache + live SRI API) + RTX-KG2 (2026-12-27); NF1=NCBIGene:4763, BRAF=NCBIGene:673, NRAS=NCBIGene:4893, metastatic melanoma=MONDO:0005191, human=NCBITaxon:9606. Claim-only (semantic_triple: null per DESIGN.md A7): measured clinical outcome (12-month CR/BORR) and null statistical comparison across somatic mutation subsets under generic ICI drug class. RTX-KG2 check: 0 existing edges for NCBIGene:4763|MONDO:0005191."
 }
