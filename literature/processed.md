@@ -3500,3 +3500,4 @@
 | Harahsheh et al. (2026) — Ann Intern Med Clin Cases | 41696550 | 6 | 2026-12-27 | pending_41216767, pending_ceef46e8, pending_9fa4c844, pending_92e0a729, pending_b8fa5e7a, pending_cdcfcae3 |
 | Chang Y, Chen Y, Zhao W et al. (2025) — Front Oncol — PMID:40761243 | 40761243 | 3 | 2026-12-27 | 25ef0481, 4abee31c, 58bab85c |
 | Duso B, Messuti E, Castiglioni A et al. (2026) — Nat Cancer | 43149700 | 20 | 2026-12-27 | pending_07f251c6, pending_0760bb28, pending_d74a3c2f, pending_e5122ef3, pending_1e459aa3, pending_ddb69c12, pending_6b3a20b6, pending_affab6ca, pending_e0acd4f4, pending_408f3be8, pending_d966fc3f, pending_681eab81, pending_95241bfd, pending_a27b4787, pending_f594243f, pending_4066d19b, pending_a10ed9a8, pending_44e6af08, pending_4d5150ef, pending_f9138036 |
+| Du Y, Bai T, Song J et al. (2025) Front Neurol | 41170329 | 8 | 2026-12-27 | 1a4a631a, 75dc270e, a2089666, 783f1d7c, 5283e936, ca1955fe, 9d6cfaef, 195c10d2 |
