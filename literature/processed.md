@@ -3873,3 +3873,4 @@
 | Sartin et al. (1994) Am J Pathol | 7977647 | 3 | 2026-12-27 | 75666247, 64a9f7ef, de851a32 |
 | Hennighausen L, Furth PA, Pittius CW (1989) Nucleic Acids Res — kappa B and Nuclear Factor I (NF1/NFI) transcription factor elements in non-lymphoid cells; homonym false positive, out of scope, 0 NF1 claims | 2510129 | 0 | 2026-12-27 | 0 claims |
 | Gounari F, De Francesco R, Schmitt J et al. (1990) EMBO J — amino-terminal domain of Nuclear Factor I (NFI/NF1) binding DNA as a dimer and activating adenovirus DNA replication (PubMed XML abstract & MeSH 'NFI Transcription Factors' verified; no ErratumIn; PMC551701 scanned 1990 article with no XML body; 'NF1' refers exclusively to Nuclear Factor I transcription/replication factor, not neurofibromin/Neurofibromatosis type 1; homonym false positive, out of scope, 0 NF1 claims) | 2303041 | 0 | 2026-12-27 | 0 claims |
+| Cho et al. (1995) J Virol | 7474134 | 2 | 2026-12-27 | a9d50271, 84765250 |
