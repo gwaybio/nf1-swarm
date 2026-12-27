@@ -13,7 +13,18 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -22,11 +33,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "prediction",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "ef912ae8",
   "claim_text": "In AlphaFold3-predicted human neurofibromin structures, the mutant C1000 residue in the R1000C variant forms predicted chemical bonds exclusively with V996, and PyMOL structural alignment against wild-type neurofibromin yields an RMSD of 3.626.",
   "source_quote": "In contrast, within the R1000C mutant structure (Fig. 4C), the introduced cysteine 1000 (C1000) forms chemical bonds exclusively with V996. Protein structure alignment was conducted using PyMOL (Fig. 4B), resulting in a root mean square deviation (RMSD) of 3.626, highlighting the impact of the R1000C mutation on the protein’s conformation.",
@@ -35,5 +52,5 @@
     "text": "R1000C",
     "reference_sequence": "UniProtKB P21359 (NM_000267.3)"
   },
-  "notes": "Full text read from PMC11458684 XML (J Mol Neurosci 2024 Oct 7;74(4):94; PMID:39373898; DOI:10.1007/s12031-024-02271-x). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Purely computational study without experimental validation (evidence_strength=2). Supplementary Tables S1-S3 are in an external DOCX file not embedded in PMC XML. Results > R1000C Variant (SNP rs367684252; Fig. 4A-C). Preceding sentence states wild-type R1000 forms chemical bonds with D1047, D1736, and V996. RMSD unit is not explicitly printed in the paper (reported as 3.626)."
+  "notes": "Full text read from PMC11458684 XML (J Mol Neurosci 2024 Oct 7;74(4):94; PMID:39373898; DOI:10.1007/s12031-024-02271-x). PubMed XML erratum check: 0 CommentsCorrections / no ErratumIn. Purely computational study without experimental validation (evidence_strength=2). Supplementary Tables S1-S3 are in an external DOCX file not embedded in PMC XML. Results > R1000C Variant (SNP rs367684252; Fig. 4A-C). Preceding sentence states wild-type R1000 forms chemical bonds with D1047, D1736, and V996. RMSD unit is not explicitly printed in the paper (reported as 3.626). [Otto 2026-12-26] Grounded via SRI Node Normalizer + nf1_core_cache (UniProtKB:P21359 Neurofibromin, NCBIGene:4763 NF1, NCBITaxon:9606 Homo sapiens) and identifier_lookups.py (ECO:0007672 computational evidence). Claim-only (semantic_triple=null per DESIGN.md A7): AlphaFold3 structural modeling and PyMOL RMSD alignment have no fitting predicate in edge_constraints.yaml v2.2; RTX-KG2 edge check N/A. Variant R1000C not normalized via variant_normalizer.py (protein-level substitution on non-RefSeq reference_sequence 'UniProtKB P21359 (NM_000267.3)' without c./g. HGVS)."
 }
