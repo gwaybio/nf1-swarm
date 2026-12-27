@@ -3806,3 +3806,4 @@
 | Santos et al. (2020) — Clin Pathol | 35156025 | 7 | 2026-12-27 | b8ed7396, 3c43ccc2, 44f28718, 252a3211, 0400f053, d983ae93, 717d8ca0 |
 | Sagata et al. (2020) Neuropsychopharmacol Rep | 33037790 | 2 | 2026-12-27 | b191a191, 9009f302 |
 | Sechi A, Neri I, Patrizi A et al. (2020) — Int J Trichology | 32684676 | 3 | 2026-12-27 | pending_4ced3dfe, pending_e3968b54, pending_1e9297a3 |
+| de Blank et al. (2020) Neurooncol Adv | 32642741 | 5 | 2026-12-27 | f91892f9, ed567b0b, 7e78821c, d8b6acd3, 85ab7d71 |
