@@ -3517,3 +3517,4 @@
 | Nawa S, Ohka F, Motomura K et al. (2024) | 38779293 | 8 | 2026-12-27 | 22499f03, 41853b8e, bb9aef3f, e3d7bda2, 87eb9401, b79fc0ff, 61246bd8, 9fb3879a |
 | Jokelainen O, Myllykangas H, Rajala K et al. (2024) — Diagn Pathol | 38862977 | 6 | 2026-12-27 | pending_96302361, pending_1d816bed, pending_89621c07, pending_2ffc1532, pending_5ecd4dd8, pending_75c1d0ab |
 | Leite et al. (2025) Endocrinol Diabetes Metab Case Rep | 39932063 | 5 | 2026-12-27 | bbfb879b, 34a15350, 374ee2e0, f6134755, e4c85a6b |
+| de la Guardia V et al. (2024) — Atypical cellular neurothekeoma with novel NF1 mutation | 39578817 | 4 | 2026-12-27 | 5225033c, c3ae3932, 92c5df45, 5d5c9c59 |
