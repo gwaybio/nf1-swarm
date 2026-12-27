@@ -3655,3 +3655,4 @@
 | Fox CJ, Tomajian S, Kaye AJ et al. (2012) — Ochsner J | 22778675 | 20 | 2026-12-27 | d7739226, 7c5a0756, 3ba3af56, 45cb3ba6, f60670c5, d615503c, ec842a71, 2bee12d4, 86d071cb, f1804122, 7c1605a8, 7fbc919d, 4db7ac33, e24c67ff, 3425cec6, 9001f4a5, e7ecef7e, 13fccdcf, a63c70f8, 6a41c805 |
 | He et al. (2012) PLoS One | 23144792 | 16 | 2026-12-27 | d8d5c9c0, 2d076ec6, ed9a5dce, 4f988f6d, faf17c87, 0cab5e5a, 99303a30, fb7abb62, cb03fcf9, 443f6ec2, f4841462, 4f3d3c12, 11a6ae36, 39cf1201, 5a480cef, 99d020cf |
 | Thammaiah et al. (2011) | 21977094 | 3 | 2026-12-27 | 62cc730e, 62a57b98, 4d56dbb7 |
+| Mulholland et al. (2011) | 22140640 | 4 | 2026-12-27 | 05d6f2be, 7d43dedc, 58b13ca3, 2f07f579 |
