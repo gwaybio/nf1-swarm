@@ -3845,3 +3845,4 @@
 | Mavani et al. (2014) Clin Kidney J | 25852916 | 3 | 2026-12-27 | pending_0a345ff4, pending_98d0921e, pending_b5b8133e |
 | Fernandes et al. (2014) Case Rep Oncol Med | 25580325 | 2 | 2026-12-27 | 4033b63f, 97ae1d99 |
 | Henrich et al. (2015) J Nat Prod | 26467198 | 14 | 2026-12-27 | 7c2bb7b8, a877315f, 1be4d571, 808a911b, f923db32, 8a105c49, ed531c35, b8abe548, 711aed0d, b3c33e12, 1d7d03ab, 81ba9936, 259e725b, 57dec0ea |
+| Seo YN, Park YM (2015) Case Rep Med | 26604930 | 4 | 2026-12-27 | 7efcf1dd, 2908a9d2, e8c9e1f4, 0b8b920b |
