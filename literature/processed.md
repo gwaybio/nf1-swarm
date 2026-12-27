@@ -4009,3 +4009,4 @@
 | Calvão J et al. (2019) BMJ Case Rep | 31712230 | 1 | 2026-12-27 | 0d41c8d7 |
 | Jung et al. (2019) | 31620615 | 4 | 2026-12-27 | pending_e0743fbd, pending_1318e3ce, pending_50539b35, pending_255710c5 |
 | Kalayanamitra R et al. (2019) Cureus | 31417813 | 2 | 2026-12-27 | a65b5359, c39ef794 |
+| Kim JY et al. (2019) | 31374061 | 5 | 2026-12-27 | 863e494e, e53a21ce, 0c7c3b06, bc8ce59b, fafab221 |
