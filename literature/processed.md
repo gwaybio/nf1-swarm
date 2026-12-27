@@ -3323,3 +3323,4 @@
 | Trinh P, Li S, Sarin KY (2022) — JAMA Dermatol | 36001333 | 4 | 2026-12-26 | c76996dd, 374d486d, b6e06d23, 2895b877 |
 | Otoukesh S et al. (2014) Am J Case Rep | 24711885 | 3 | 2026-12-26 | 378d7dce, 19287a13, d40c5533 |
 | Hwangbo S, Kim J, Kim H et al. (2007) — Yonsei Med J | 18159599 | 4 | 2026-12-26 | pending_7b178474, pending_e5e10f55, pending_edcd5d44, pending_de9a1fc2 |
+| Kurimoto et al. (2008) Neurol Med Chir (Tokyo) | 18574335 | 3 | 2026-12-26 | 89b86c29, 964620f0, d792eb0c |
