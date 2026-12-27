@@ -3648,3 +3648,4 @@
 | Sugiyama N, Tsutsumi S, Akiba C et al. (2014) — Neurol Med Chir (Tokyo) | 24140765 | 3 | 2026-12-27 | c93dd33c, 56b73272, c1fea347 |
 | Sartor C, Papayannidis C, Chiara Abbenante M et al. (2013) — Hematol Rep | 23888244 | 5 | 2026-12-27 | pending_611aa832, pending_a29cddad, pending_f875ba85, pending_16fcd9e5, pending_62500391 |
 | Nishi et al. (2012) — World J Surg Oncol | 22824559 | 5 | 2026-12-27 | pending_824f0e9a, pending_2d1889b2, pending_38eb9b3f, pending_43a7e8ca, pending_9a55d4c4 |
+| Yilmaz et al. (2013) Case Rep Neurol Med | 23533858 | 2 | 2026-12-27 | f3497e4b, 9897dd85 |
