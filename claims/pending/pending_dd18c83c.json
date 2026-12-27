@@ -12,21 +12,54 @@
   "source_year": 2021,
   "source_date": "2021-04-28",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:672",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:675",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "source_quote": "Meanwhile, the genetic study from July 2018 was negative for BRCA1 and BRCA2 mutations. Nevertheless, testing did identify a mutation in exon 18 of the NF1 gene (c.2033dup [p.lle679Aspfs*21]), further confirming the clinical diagnosis and now allowing predictive testing in her family, including her son.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "notes": "Case report (n=1, 31-year-old female with NF1, left adrenal pheochromocytoma, and left ovarian dysgerminoma). Paper text writes 'p.lle679Aspfs*21' with a lowercase 'l' typo for 'Ile' ('p.Ile679Aspfs*21'); recorded verbatim per DESIGN.md A5. Full text obtained from PMC8320010 HTML.",
+  "organism_id": "NCBITaxon:9606",
+  "notes": "Case report (n=1, 31-year-old female with NF1, left adrenal pheochromocytoma, and left ovarian dysgerminoma). Paper text writes 'p.lle679Aspfs*21' with a lowercase 'l' typo for 'Ile' ('p.Ile679Aspfs*21'); recorded verbatim per DESIGN.md A5. Full text obtained from PMC8320010 HTML. Grounding (2026-12-27, Otto): SRI Name Resolver + Node Normalizer (2026-12-27) -> NF1=NCBIGene:4763, BRCA1=NCBIGene:672, BRCA2=NCBIGene:675, neurofibromatosis type 1=MONDO:0018975; organism=NCBITaxon:9606. Variant normalization via scripts/variant_normalizer.py skipped because reference_sequence is not stated in the paper (ambiguous between NM_000267 and NM_001042492.3). RTX-KG2 check (NCBIGene:4763|MONDO:0018975): 0 matches returned (may reflect API/lookup limitation rather than absence).",
   "assay": "genetic testing",
   "variant": {
     "text": "c.2033dup (p.lle679Aspfs*21)",
