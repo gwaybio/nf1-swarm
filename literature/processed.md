@@ -3744,3 +3744,4 @@
 | Keen et al. (2024) — JPRAS Open | 38689635 | 3 | 2026-12-27 | cd7865f6, f79d654e, 12201488 |
 | Gharbi MA et al. (2024) | 38584901 | 3 | 2026-12-27 | 08d7bb06, 44acb989, f64be640 |
 | Yue et al. (2024) — Pharmaceuticals (Basel) | 38931352 | 6 | 2026-12-27 | 5b6eaefa, 58725bd9, edf81b67, a9e84214, b6c634b3, f4eb4148 |
+| Bansal S, Singh S (2023) — Indian J Dermatol | 38371560 | 1 | 2026-12-27 | e7e4cbea |
