@@ -4001,3 +4001,4 @@
 | Findakly et al. (2020) Cureus | 32399324 | 5 | 2026-12-27 | a7e7ee1f, 21a8dc0e, 76e9c71a, 1c694938, 0d19833c |
 | Neto et al. (2020) Int J Surg Case Rep | 32113169 | 3 | 2026-12-27 | pending_112c1317, pending_2b022383, pending_b147860f |
 | Uchi T, Inaoka T, Kitamura N et al. (2020) — Radiol Case Rep | 32322332 | 3 | 2026-12-27 | a272dc2e, df637c6f, fdfc8ae0 |
+| Miyasaka et al. (2020) — Mol Clin Oncol | 31814976 | 4 | 2026-12-27 | 190f19f6, 01a20286, 7f9f9694, 640abd94 |
