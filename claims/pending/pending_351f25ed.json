@@ -8,7 +8,23 @@
   "source_date": "2023-01-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:59",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4288",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +36,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "351f25ed",
@@ -30,12 +51,14 @@
   "knowledge_level": "observation",
   "source_quote": "As shown in Fig. 2D, the α-SMA expression in the pEGFP-NF1-180mut group was significantly weakened compared with that in the pEGFP group, and the difference in Ki-67 expression of the pEGFP-NF1-180mut group was enhanced, which further demonstrated that the proliferation of HBMECs is indirectly affected by HBVSMCs.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "human brain microvascular endothelial cell",
+  "cell_type_id": "CL:2000044",
   "construct": "pEGFP-NF1-180mut",
   "assay": "α-SMA and Ki-67 immunofluorescence colocalization",
   "variant": {
     "text": "Q181X (c.541C-T)",
     "reference_sequence": "not stated"
   },
-  "notes": "Method context (paragraph 5-6): groups C and D are HBMECs treated with supernatant from HBVSMCs transfected with pEGFP (supernatant 3) or pEGFP-NF1-180mut (supernatant 4)."
+  "notes": "Method context (paragraph 5-6): groups C and D are HBMECs treated with supernatant from HBVSMCs transfected with pEGFP (supernatant 3) or pEGFP-NF1-180mut (supernatant 4). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7) because this is an indirect conditioned-supernatant effect of truncated mutant construct pEGFP-NF1-180mut altering expression of two markers (weakening ACTA2/alpha-SMA and enhancing MKI67/Ki-67), with no clean Biolink predicate in edge_constraints.yaml. Related nodes: NCBIGene:4763 (NF1), NCBIGene:59 (ACTA2), NCBIGene:4288 (MKI67). Context: NCBITaxon:9606 (Homo sapiens), CL:2000044 (brain microvascular endothelial cell); assay_id left null (no exact standard immunofluorescence OBI term). Variant not normalized by variant_normalizer.py because reference_sequence is not stated. Sources: SRI Name Resolver + SRI Node Normalizer (via batch_ground_lookup.py, 2026-12-26), EBI OLS4 (CL/ECO/OBI, 2026-12-26), NCBI Taxonomy."
 }

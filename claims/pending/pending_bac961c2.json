@@ -8,11 +8,29 @@
   "source_date": "2023-01-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0100545",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Arterial stenosis",
+    "object_id": "HP:0100545",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "agent_type": "text_mining_agent",
   "curation_history": [
@@ -20,6 +38,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "bac961c2",
@@ -30,12 +53,14 @@
   "knowledge_level": "statistical_association",
   "source_quote": "Furthermore, Nf1-Q181X mice had a 60-fold increase in percent lumen stenosis in response to injury compared with control mice (Fig. 1H). Therefore, these data clearly demonstrate that the Nf1 gene Q181X mutation greatly accelerates neointima and media formation and vessel lumen occlusion after arterial injury.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "genotype": "Nf1-Q181X",
   "tissue": "common carotid artery",
+  "tissue_id": "UBERON:0010197",
   "assay": "hematoxylin-eosin histology and morphometric analysis after beaded wire arterial injury",
   "variant": {
     "text": "Q181X (c.541C-T)",
     "reference_sequence": "not stated"
   },
-  "notes": "Internal timepoint discrepancy in source paper: main text (paragraph 3) states 3-month-old mice 'were allowed to recover for 28 days postoperatively', whereas Fig. 1H legend states 'Percentage of carotid artery stenosis 21 days following injury in control and Nf1+/− mice (unpaired t-test, n = 5, **P < 0.01, *P < 0.05)'."
+  "notes": "Internal timepoint discrepancy in source paper: main text (paragraph 3) states 3-month-old mice 'were allowed to recover for 28 days postoperatively', whereas Fig. 1H legend states 'Percentage of carotid artery stenosis 21 days following injury in control and Nf1+/− mice (unpaired t-test, n = 5, **P < 0.01, *P < 0.05)'. | Grounded by Otto (2026-12-26): NCBIGene:18015 (mouse Nf1; human ortholog NCBIGene:4763 HGNC:7765) GENE_ASSOCIATED_WITH_CONDITION HP:0100545 (Arterial stenosis). Context: NCBITaxon:10090 (Mus musculus), UBERON:0010197 (trunk of common carotid artery); genotype_id and assay_id left null (no MGI allele accession for Nf1-Q181X; composite histology/morphometry assay). Variant not normalized by variant_normalizer.py because reference_sequence is not stated. RTX-KG2c PloverDB: 0 matches for NCBIGene:18015 -> HP:0100545 and 0 matches for NCBIGene:4763 -> HP:0100545. Sources: SRI Name Resolver + SRI Node Normalizer (via batch_ground_lookup.py, 2026-12-26), EBI OLS4 (UBERON/ECO/HP, 2026-12-26), NCBI Taxonomy, RTX-KG2c PloverDB (checked 2026-12-26)."
 }

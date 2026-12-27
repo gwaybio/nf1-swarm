@@ -8,7 +8,18 @@
   "source_date": "2023-01-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4288",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "88662310",
@@ -30,12 +46,14 @@
   "knowledge_level": "statistical_association",
   "source_quote": "However, the expression of Ki-67 did not differ significantly between the two groups, further supporting the conclusion that HBMECs have little to no indirect effect on the proliferation of HBVSMCs. The cell count value between the two groups (Fig. 2B), cell proliferation data (Fig. 2C), and analysis of the cell cycle by flow cytometry (Fig. 2G) revealed that transfection of HBMECs with NF1-180mut does not indirectly affect HBVSMCs.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "human brain vascular smooth muscle cell",
+  "cell_type_id": "CL:0002590",
   "construct": "pEGFP-NF1-180mut",
   "assay": "Ki-67 immunofluorescence, cell counting, proliferation assay, and flow cytometry cell cycle analysis",
   "variant": {
     "text": "Q181X (c.541C-T)",
     "reference_sequence": "not stated"
   },
-  "notes": "Negative result for indirect proliferation/cell-cycle effect of NF1-180mut-transfected HBMEC supernatant on HBVSMCs (paragraph 5; Fig. 2A-C, G; proliferation assay unpaired t-test, n = 5)."
+  "notes": "Negative result for indirect proliferation/cell-cycle effect of NF1-180mut-transfected HBMEC supernatant on HBVSMCs (paragraph 5; Fig. 2A-C, G; proliferation assay unpaired t-test, n = 5). | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7) for null statistical finding of indirect conditioned-supernatant effect from truncated mutant construct pEGFP-NF1-180mut on Ki-67 expression, cell count, proliferation, and cell cycle. Related nodes: NCBIGene:4763 (NF1), NCBIGene:4288 (MKI67; UniProtKB:P46013 normalizes to NCBIGene:4288). Context: NCBITaxon:9606 (Homo sapiens), CL:0002590 (smooth muscle cell of the brain vasculature); assay_id left null (composite multi-assay). Variant not normalized by variant_normalizer.py because reference_sequence is not stated. Sources: SRI Name Resolver + SRI Node Normalizer (via batch_ground_lookup.py, 2026-12-26), EBI OLS4 (CL/ECO, 2026-12-26), NCBI Taxonomy."
 }

@@ -8,7 +8,18 @@
   "source_date": "2023-01-02",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:59",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +31,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "pending_id": "05c616c9",
@@ -30,12 +46,14 @@
   "knowledge_level": "observation",
   "source_quote": "As shown in Fig. 2A, under the same excitation light intensity, the alpha-smooth muscle actin (α-SMA) expression in the pEGFP-NF1-180mut group was significantly weakened compared with that in the pEGFP group, although the specific causes and effects still need to be further studied.",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_type": "human brain vascular smooth muscle cell",
+  "cell_type_id": "CL:0002590",
   "construct": "pEGFP-NF1-180mut",
   "assay": "immunofluorescence microscopy of alpha-smooth muscle actin (α-SMA)",
   "variant": {
     "text": "Q181X (c.541C-T)",
     "reference_sequence": "not stated"
   },
-  "notes": "Method context (paragraph 5): groups A and B are HBVSMCs treated with supernatant from HBMECs transfected with pEGFP (supernatant 1) or pEGFP-NF1-180mut (supernatant 2), encoding the 180-amino-acid truncated product of NF1 Q181X."
+  "notes": "Method context (paragraph 5): groups A and B are HBVSMCs treated with supernatant from HBMECs transfected with pEGFP (supernatant 1) or pEGFP-NF1-180mut (supernatant 2), encoding the 180-amino-acid truncated product of NF1 Q181X. | Grounded by Otto (2026-12-26): claim-only (semantic_triple: null per DESIGN.md A7) because this is an indirect conditioned-supernatant effect of a truncated mutant NF1 construct (pEGFP-NF1-180mut) on ACTA2/alpha-SMA expression (INHIBITS requires Protein activity qualifier, not mutant-construct paracrine expression change). Related nodes: NCBIGene:4763 (NF1), NCBIGene:59 (ACTA2; UniProtKB:P62736 normalizes to NCBIGene:59). Context: NCBITaxon:9606 (Homo sapiens), CL:0002590 (smooth muscle cell of the brain vasculature); assay_id left null (no exact standard immunofluorescence OBI term). Variant not normalized by variant_normalizer.py because reference_sequence is not stated. Sources: SRI Name Resolver + SRI Node Normalizer (via batch_ground_lookup.py, 2026-12-26), EBI OLS4 (CL/ECO/OBI, 2026-12-26), NCBI Taxonomy."
 }
