@@ -3990,3 +3990,4 @@
 | Beck et al. (2020) — J Surg Case Rep | 33391646 | 3 | 2026-12-27 | 96892c02, 9d4dbb97, 826fe725 |
 | Patel M, Patel D, Nehme C et al. (2020) — Cureus | 33269172 | 2 | 2026-12-27 | fc0fc637, 89bcb3dc |
 | Abdulrauf BMI (2020) Plast Reconstr Surg Glob Open | 33173680 | 6 | 2026-12-27 | pending_618f2553, pending_4914b14c, pending_ccb60f66, pending_20d371ed, pending_0ce4d132, pending_f962cae0 |
+| Murakami et al. (2021) — BMJ Case Rep | 33495177 | 2 | 2026-12-27 | pending_fd494df5, pending_43dee54d |
