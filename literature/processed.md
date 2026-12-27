@@ -3299,3 +3299,4 @@
 | Mroue et al. (2015) PLoS Genet | 26000738 | 12 | 2026-12-26 | b383c120, 537b54e4, 69050b0c, a5f0ce35, 1e54531a, eb0e56cb, 123186e5, 1440813a, fdc2a425, 980be7bc, b0853235, 39b57099 |
 | Picariello et al. (2022) Cancers (Basel) | 35159015 | 10 | 2026-12-26 | 143043f7, 1521eb43, 16dcd034, b8d74db4, be5aa196, d59b194f, e9a32df1, eb317f18, f5f368b7, ff59b605 |
 | Virk et al. (2015) | 25950952 | 1 | 2026-12-26 | 682eae18 |
+| Sekelska et al. (2017) Gen Physiol Biophys | 28150585 | 4 | 2026-12-26 | 760f05f2, be1cb14e, c414c791, f70f1073 |
