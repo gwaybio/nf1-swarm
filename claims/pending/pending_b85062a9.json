@@ -16,9 +16,31 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "neurofibromatosis type 1",
+    "object_id": "MONDO:0018975"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,12 +49,20 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
-  "notes": "Single case report (n=1). Table 1 reports the HGVS notation on NF1: LRG214t1 (NM_000267.3) as NF1:c.(1614_1642-235)_(4111-658_4772+30133) detected by MLPA in cultured melanocytes from right abdomen and right thigh CALM biopsies (no NF1 variants found in right elbow CALM biopsy); the Genetic Finding prose omits hyphens and underscores in the variant string.",
+  "tissue_id": "UBERON:0002097",
+  "notes": "Single case report (n=1). Table 1 reports the HGVS notation on NF1: LRG214t1 (NM_000267.3) as NF1:c.(1614_1642-235)_(4111-658_4772+30133) detected by MLPA in cultured melanocytes from right abdomen and right thigh CALM biopsies (no NF1 variants found in right elbow CALM biopsy); the Genetic Finding prose omits hyphens and underscores in the variant string. Grounding (2026-12-27, SRI Name Resolver/Node Normalizer & EBI OLS4 UBERON/CL): NF1 (NCBIGene:4763) GENE_ASSOCIATED_WITH_CONDITION neurofibromatosis type 1 (MONDO:0018975); CALM grounded to HP:0000957. RTX-KG2 check (2026-12-27): 0 edges returned for NCBIGene:4763|MONDO:0018975 (possible lookup miss/empty response). VariantValidator 4.0.1.dev7+gbdab9c72f could not normalize uncertain-breakpoint multi-exon deletion c.(1614_1642-235)_(4111-658_4772+30133); Dirk's variant text/reference_sequence preserved. No exact OBI term for MLPA (assay_id left null).",
   "cell_type": "melanocyte",
+  "cell_type_id": "CL:0000148",
   "assay": "MLPA",
   "variant": {
     "text": "c.(1614_1642-235)_(4111-658_4772+30133)",

@@ -16,9 +16,31 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "Cafe-au-lait spot",
+    "object_id": "HP:0000957"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000957",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,15 +49,29 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "skin",
-  "notes": "Single case report (n=1). Extracted from Table 1 (Genetic Testing of Skin Melanocyte Biopsies); footnote a states that bold variants are the second-hit variants identified in each of the cultured melanocytes. Protein change reported as p.Asp1623Tyr.",
+  "tissue_id": "UBERON:0002097",
+  "notes": "Single case report (n=1). Extracted from Table 1 (Genetic Testing of Skin Melanocyte Biopsies); footnote a states that bold variants are the second-hit variants identified in each of the cultured melanocytes. Protein change reported as p.Asp1623Tyr. Grounding (2026-12-27, SRI Name Resolver/Node Normalizer & EBI OLS4 UBERON/CL): NF1 (NCBIGene:4763) GENE_ASSOCIATED_WITH_CONDITION Cafe-au-lait spot (HP:0000957) in NF1 (MONDO:0018975). RTX-KG2 check (2026-12-27): 0 edges returned for NCBIGene:4763|HP:0000957. Variant normalized to GRCh38/MANE Select via VariantValidator 4.0.1.dev7+gbdab9c72f. Compound assay_id left null.",
   "cell_type": "melanocyte",
+  "cell_type_id": "CL:0000148",
   "assay": "PCR, RT-PCR, Sanger sequencing, and MLPA",
   "variant": {
     "text": "c.4867G>T",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31325914G>T",
+    "mane_c_hgvs": "NM_001042492.3:c.4930G>T",
+    "mane_p_hgvs": "NP_001035957.1:p.(Asp1644Tyr)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   }
 }
