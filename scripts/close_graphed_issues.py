@@ -28,6 +28,8 @@ import json
 import re
 import subprocess
 import sys
+import threading
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -35,6 +37,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 _PMID_RE = re.compile(r"PMID[:\s]*(\d{7,9})", re.IGNORECASE)
 _BARE_PMID_RE = re.compile(r"(\d{7,9})")
+_RATE_LIMIT_PATTERNS = (
+    "was submitted too quickly",
+    "secondary rate limit",
+    "abuse detection",
+    "rate limit",
+)
+
+
+def _format_error(exc: Exception) -> str:
+    if isinstance(exc, subprocess.CalledProcessError):
+        detail = (exc.stderr or "").strip() or (exc.stdout or "").strip()
+        if detail:
+            return f"{exc}: {detail}"
+    return str(exc)
+
+
+def _is_rate_limit_error(message: str) -> bool:
+    low = message.lower()
+    return any(pat in low for pat in _RATE_LIMIT_PATTERNS)
 
 
 def _norm_pmid(val: object) -> str | None:
@@ -140,29 +161,61 @@ def close_graphed_issues(
     built_pmids: set[str] | None = None,
     apply: bool = False,
     commit_sha: str | None = None,
+    delay: float = 1.2,
+    max_workers: int = 1,
+    limit: int = 1000,
 ) -> dict:
     """Find and optionally close open [DIRK] issues whose claims are all accepted and graphed."""
     accepted_counts, pending_pmids = scan_claim_pmids(root)
-    open_issues = fetch_open_issues(root)
+    open_issues = fetch_open_issues(root, limit=limit)
     closable = select_closable_issues(open_issues, accepted_counts, pending_pmids, built_pmids=built_pmids)
     sha = commit_sha or _git_short_sha(root)
 
     closed: list[int] = []
     errors: list[dict] = []
-    if apply and closable:
-        def _close_one(item: dict) -> tuple[int, dict | None]:
-            try:
-                close_issue(item["number"], item["pmid"], item["accepted_count"], sha, root=root)
-                return item["number"], None
-            except Exception as exc:
-                return item["number"], {"number": item["number"], "pmid": item["pmid"], "error": str(exc)}
+    rate_limited = False
+    workers = max(1, int(max_workers))
+    sleep_delay = max(0.0, float(delay))
 
-        with ThreadPoolExecutor(max_workers=min(8, len(closable))) as pool:
-            for number, err in pool.map(_close_one, closable):
-                if err is None:
-                    closed.append(number)
-                else:
-                    errors.append(err)
+    if apply and closable:
+        if workers == 1:
+            for idx, item in enumerate(closable):
+                if idx > 0 and sleep_delay > 0:
+                    time.sleep(sleep_delay)
+                try:
+                    close_issue(item["number"], item["pmid"], item["accepted_count"], sha, root=root)
+                    closed.append(item["number"])
+                except Exception as exc:
+                    err_msg = _format_error(exc)
+                    errors.append({"number": item["number"], "pmid": item["pmid"], "error": err_msg})
+                    if _is_rate_limit_error(err_msg):
+                        rate_limited = True
+                        break
+        else:
+            stop_event = threading.Event()
+
+            def _close_one(item: dict) -> tuple[int, dict | None, bool]:
+                if stop_event.is_set():
+                    return item["number"], None, True
+                try:
+                    close_issue(item["number"], item["pmid"], item["accepted_count"], sha, root=root)
+                    return item["number"], None, False
+                except Exception as exc:
+                    err_msg = _format_error(exc)
+                    if _is_rate_limit_error(err_msg):
+                        stop_event.set()
+                    return item["number"], {"number": item["number"], "pmid": item["pmid"], "error": err_msg}, False
+
+            with ThreadPoolExecutor(max_workers=min(workers, len(closable))) as pool:
+                for number, err, skipped in pool.map(_close_one, closable):
+                    if skipped:
+                        continue
+                    if err is None:
+                        closed.append(number)
+                    else:
+                        errors.append(err)
+                        if _is_rate_limit_error(err["error"]):
+                            rate_limited = True
 
     return {
         "mode": "apply" if apply else "dry_run",
@@ -171,6 +224,7 @@ def close_graphed_issues(
         "closed_count": len(closed),
         "closed_issues": closed,
         "errors": errors,
+        "rate_limited": rate_limited,
         "candidates": closable,
     }
 
@@ -180,15 +234,40 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--apply", action="store_true", help="Actually close matching issues (default: dry run)")
     ap.add_argument("--root", type=Path, default=ROOT, help="Repository root containing claims/")
     ap.add_argument("--json", action="store_true", dest="as_json", help="Print JSON summary")
+    ap.add_argument(
+        "--delay",
+        type=float,
+        default=1.2,
+        help="Seconds to sleep between sequential issue closes (default: 1.2)",
+    )
+    ap.add_argument(
+        "--max-workers",
+        type=int,
+        default=1,
+        help="Concurrent close workers (default: 1 for polite sequential pacing)",
+    )
+    ap.add_argument(
+        "--limit",
+        type=int,
+        default=1000,
+        help="Max open issues to fetch via gh issue list (default: 1000)",
+    )
     args = ap.parse_args(argv)
 
-    res = close_graphed_issues(root=args.root, apply=args.apply)
+    res = close_graphed_issues(
+        root=args.root,
+        apply=args.apply,
+        delay=args.delay,
+        max_workers=args.max_workers,
+        limit=args.limit,
+    )
     if args.as_json:
         print(json.dumps(res, indent=2))
     else:
+        rl_note = ", rate_limited=True (aborted remaining)" if res["rate_limited"] else ""
         print(
             f"close_graphed_issues ({res['mode']}): eligible={res['eligible']}, "
-            f"closed={res['closed_count']}, errors={len(res['errors'])}"
+            f"closed={res['closed_count']}, errors={len(res['errors'])}{rl_note}"
         )
         for err in res["errors"]:
             print(f"  ERROR #{err['number']} (PMID:{err['pmid']}): {err['error']}", file=sys.stderr)

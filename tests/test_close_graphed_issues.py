@@ -176,10 +176,134 @@ def test_close_graphed_issues_parallel_deterministic_order_and_error_handling(tm
             raise RuntimeError(f"gh failed for {number}")
 
     monkeypatch.setattr(C, "close_issue", fake_close)
-    res = C.close_graphed_issues(root=tmp_path, built_pmids=built, apply=True, commit_sha="abc1234")
+    res = C.close_graphed_issues(
+        root=tmp_path,
+        built_pmids=built,
+        apply=True,
+        commit_sha="abc1234",
+        delay=0,
+        max_workers=8,
+    )
     assert peak >= 2
     assert res["eligible"] == 10
     assert res["closed_count"] == 8
     assert res["closed_issues"] == [101, 102, 104, 105, 106, 108, 109, 110]
     assert [e["number"] for e in res["errors"]] == [103, 107]
     assert all("gh failed" in e["error"] for e in res["errors"])
+    assert res["rate_limited"] is False
+
+
+def test_close_graphed_issues_sequential_pacing_sleeps_between_closes(tmp_path: Path, monkeypatch):
+    (tmp_path / "claims" / "accepted").mkdir(parents=True)
+    (tmp_path / "claims" / "pending").mkdir(parents=True)
+    open_issues = []
+    built = set()
+    for i in range(3):
+        num = 201 + i
+        pmid = str(30000000 + i)
+        built.add(pmid)
+        (tmp_path / "claims" / "accepted" / f"C{i + 1:04d}.json").write_text(
+            json.dumps({"source_pmid": f"PMID:{pmid}"})
+        )
+        open_issues.append({"number": num, "title": f"[DIRK] Paper {i} — PMID:{pmid}"})
+
+    monkeypatch.setattr(C, "fetch_open_issues", lambda root=tmp_path, limit=1000: open_issues)
+
+    closed_order: list[int] = []
+    sleeps: list[float] = []
+    monkeypatch.setattr(C, "close_issue", lambda number, pmid, cnt, sha, root=tmp_path: closed_order.append(number))
+    monkeypatch.setattr(C.time, "sleep", lambda secs: sleeps.append(secs))
+
+    res = C.close_graphed_issues(root=tmp_path, built_pmids=built, apply=True, commit_sha="abc1234", delay=1.2)
+    assert closed_order == [201, 202, 203]
+    assert sleeps == [1.2, 1.2]
+    assert res["closed_issues"] == [201, 202, 203]
+    assert res["errors"] == []
+    assert res["rate_limited"] is False
+
+    # delay=0 executes without sleeping
+    closed_order.clear()
+    sleeps.clear()
+    res_fast = C.close_graphed_issues(root=tmp_path, built_pmids=built, apply=True, commit_sha="abc1234", delay=0)
+    assert closed_order == [201, 202, 203]
+    assert sleeps == []
+    assert res_fast["rate_limited"] is False
+
+
+def test_close_graphed_issues_rate_limit_stops_immediately(tmp_path: Path, monkeypatch):
+    import subprocess
+
+    (tmp_path / "claims" / "accepted").mkdir(parents=True)
+    (tmp_path / "claims" / "pending").mkdir(parents=True)
+    open_issues = []
+    built = set()
+    for i in range(4):
+        num = 301 + i
+        pmid = str(40000000 + i)
+        built.add(pmid)
+        (tmp_path / "claims" / "accepted" / f"C{i + 1:04d}.json").write_text(
+            json.dumps({"source_pmid": f"PMID:{pmid}"})
+        )
+        open_issues.append({"number": num, "title": f"[DIRK] Paper {i} — PMID:{pmid}"})
+
+    monkeypatch.setattr(C, "fetch_open_issues", lambda root=tmp_path, limit=1000: open_issues)
+
+    attempted: list[int] = []
+    sleeps: list[float] = []
+    monkeypatch.setattr(C.time, "sleep", lambda secs: sleeps.append(secs))
+
+    def fake_close(number, pmid, accepted_count, commit_sha, root=tmp_path):
+        attempted.append(number)
+        if number == 302:
+            raise subprocess.CalledProcessError(
+                1,
+                ["gh", "issue", "close", str(number)],
+                stderr="GraphQL: was submitted too quickly (secondary rate limit)",
+            )
+
+    monkeypatch.setattr(C, "close_issue", fake_close)
+    res = C.close_graphed_issues(root=tmp_path, built_pmids=built, apply=True, commit_sha="abc1234", delay=1.2)
+    assert attempted == [301, 302]
+    assert sleeps == [1.2]
+    assert res["eligible"] == 4
+    assert res["closed_count"] == 1
+    assert res["closed_issues"] == [301]
+    assert len(res["errors"]) == 1
+    assert res["errors"][0]["number"] == 302
+    assert "was submitted too quickly" in res["errors"][0]["error"]
+    assert res["rate_limited"] is True
+
+
+def test_rate_limit_detection_and_cli_flags(monkeypatch, capsys):
+    for msg in (
+        "GraphQL: was submitted too quickly",
+        "HTTP 403: You have exceeded a secondary rate limit",
+        "triggered an abuse detection mechanism",
+        "API rate limit exceeded for user",
+    ):
+        assert C._is_rate_limit_error(msg) is True
+    assert C._is_rate_limit_error("connection reset by peer") is False
+
+    seen: dict = {}
+
+    def fake_close_graphed_issues(**kwargs):
+        seen.update(kwargs)
+        return {
+            "mode": "dry_run",
+            "commit_sha": "abc1234",
+            "eligible": 0,
+            "closed_count": 0,
+            "closed_issues": [],
+            "errors": [],
+            "rate_limited": False,
+            "candidates": [],
+        }
+
+    monkeypatch.setattr(C, "close_graphed_issues", fake_close_graphed_issues)
+    rc = C.main(["--delay", "0.5", "--max-workers", "2", "--limit", "250", "--json"])
+    assert rc == 0
+    assert seen["delay"] == 0.5
+    assert seen["max_workers"] == 2
+    assert seen["limit"] == 250
+    out = json.loads(capsys.readouterr().out)
+    assert out["rate_limited"] is False
