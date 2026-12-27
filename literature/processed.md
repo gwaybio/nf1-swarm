@@ -3524,3 +3524,4 @@
 | Bernstock JD, Karandikar PV, Chen JA et al. (2024) — Front Surg | 38840975 | 3 | 2026-12-27 | 5e930d76, f345a1ed, dc92f29e |
 | Zhu B, Wang W, Gu Y et al. (2024) — Chin Med J (Engl) | 38915235 | 23 | 2026-12-27 | 8399bd20, 83c10b2d, 623a94b4, 70eaf366, 35d7760c, a52ff3df, 4b4c11b9, d0f369b7, a2264a7b, 55bc6746, aab75f0f, 6c3feeee, 2373005e, 8b4696cc, 4e6a4de4, 3ddaf18f, 848f7003, e242a18c, a7644bc8, 49eb1105, 7a519a4c, a4b736bf, 3cf29905 |
 | Paoloni-Giacobino A, Blouin JL, Nouspikel T et al. (2024) BMJ Case Rep | 38697680 | 2 | 2026-12-27 | 1d9212b6, 5e60e8ba |
+| Pourirahim et al. (2024) | 38654147 | 3 | 2026-12-27 | 3d71c9c4, 27514662, 74759512 |
