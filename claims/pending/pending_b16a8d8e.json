@@ -13,12 +13,35 @@
   "source_year": 2017,
   "source_date": "2017-04-10",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (n=1, 33-year-old female 13 years post heart-lung transplant; no clinical diagnosis of neurofibromatosis type 1 reported). Table 1 entry: NF1, protein change p.Q2147*, cDNA change c.6439_6441delinsTAG, Categorization: Pathogenic, Allele frequency: 35.66%. Methods (Section 2.4): FFPE small bowel tumor DNA sequenced on a 68-gene hematologic malignancy-associated TruSeq Custom Amplicon panel (Illumina) aligned to UCSC build hg19 (NCBI build 37.1); transcript RefSeq accession not stated. Co-occurring pathogenic mutations in ASXL1, BCOR, CDKN2A, and TP53 (x2), plus an NF1 VOUS (c.C1391T, p.P464L, 38.12% AF). FISH with TP53/NF1 probe (Section 4, Figure 3) showed monosomy 17 in 20/100 cells, noted as within the 20-30% FFPE cutoff.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0019088",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018905",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (n=1, 33-year-old female 13 years post heart-lung transplant; no clinical diagnosis of neurofibromatosis type 1 reported). Table 1 entry: NF1, protein change p.Q2147*, cDNA change c.6439_6441delinsTAG, Categorization: Pathogenic, Allele frequency: 35.66%. Methods (Section 2.4): FFPE small bowel tumor DNA sequenced on a 68-gene hematologic malignancy-associated TruSeq Custom Amplicon panel (Illumina) aligned to UCSC build hg19 (NCBI build 37.1); transcript RefSeq accession not stated. Co-occurring pathogenic mutations in ASXL1, BCOR, CDKN2A, and TP53 (x2), plus an NF1 VOUS (c.C1391T, p.P464L, 38.12% AF). FISH with TP53/NF1 probe (Section 4, Figure 3) showed monosomy 17 in 20/100 cells, noted as within the 20-30% FFPE cutoff. Grounding (otto, 2026-12-27, SRI Name Resolver + Node Normalizer + EBI OLS4 via batch_ground_lookup.py/identifier_lookups.py): NF1 -> NCBIGene:4763; post-transplant lymphoproliferative disorder -> MONDO:0019088 (post-transplant lymphoproliferative disease; monomorphic B-cell PTLD exists only as UMLS:C1334797/C1334798, so canonical MONDO:0019088 is used); DLBCL -> MONDO:0018905 (diffuse large B-cell lymphoma); organism_id -> NCBITaxon:9606 (Homo sapiens); tissue_id -> UBERON:0002108 (small intestine); assay_id -> OBI:0002767 (amplicon sequencing assay). RTX-KG2 check (2026-12-27): 0 existing edges for NCBIGene:4763|MONDO:0019088 and NCBIGene:4763|MONDO:0018905. Variant c.6439_6441delinsTAG (p.Q2147*) not normalized by variant_normalizer.py because transcript RefSeq accession is not stated in the paper (ambiguous between NM_000267 and NM_001042492.3 after c.4110).",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "post-transplant lymphoproliferative disease",
+    "object_id": "MONDO:0019088",
+    "result_polarity": "positive"
+  },
   "source_quote": "Next-generation sequencing (NGS) studies revealed numerous genetic alterations including 6 pathogenic mutations in ASXL1, BCOR, CDKN2A, NF1, and TP53(x2) genes and 30 variants of unknown significance (VOUSs) in ABL1, ASXL1, ATM, BCOR, BCORL1, BRNIP3, CDH2, CDKN2A, DNMT3A, ETV6, EZH2, FBXW7, KIT, NF1, RUNX1, SETPB1, SF1, SMC1A, STAG2, TET2, TP53, and U2AF2 (Table 1).",
   "bel_notation": null,
   "curation_history": [
@@ -26,23 +49,28 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "small bowel",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002108",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "targeted next-generation sequencing amplicon panel (68 hematologic malignancy-associated genes, TruSeq Custom Amplicon)",
-  "assay_id": null,
+  "assay_id": "OBI:0002767",
   "variant": {
     "text": "c.6439_6441delinsTAG (p.Q2147*)",
     "reference_sequence": "not stated"
