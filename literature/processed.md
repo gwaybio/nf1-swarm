@@ -3591,3 +3591,4 @@
 | Santoro C, Giugliano T, Bernardo P et al. (2020) BMC Neurol | 32873259 | 3 | 2026-12-27 | pending_bc854485, pending_4b213746, pending_3b5ed91d |
 | Chandran EA, Kennedy I (2020) — J Immunother Precis Oncol | 35663259 | 1 | 2026-12-27 | 0b35dc91 |
 | Sung H et al. (2020) — Mol Genet Genomic Med | 32869517 | 10 | 2026-12-27 | f6022674, 8f2ec88f, 66654461, 75985b5a, 20ec7a30, f84ee439, 5160d899, 1c0dd978, 8d4480e7, 726be02a |
+| Bradley et al. (2020) — Leuk Res Rep | 32477862 | 2 | 2026-12-27 | pending_0de68ca2, pending_1a6d3f74 |
