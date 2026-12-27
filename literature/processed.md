@@ -3633,3 +3633,4 @@
 | Hewitson H, Wood V, Kadeva N et al. (2016) — Stem Cell Res | 27345975 | 2 | 2026-12-27 | e7ca9915, 6b8c61f6 |
 | Hewitson et al. (2016) Stem Cell Res | 27345978 | 2 | 2026-12-27 | 11f3e21d, 1b3cd826 |
 | Johnson KJ, Zoellner NL, Gutmann DH (2016) Cancer Epidemiol | 27018750 | 7 | 2026-12-27 | pending_ab66ee87, pending_42e9a699, pending_5919ffc5, pending_e575f1b2, pending_bb5fdd8e, pending_d6869655, pending_4fd82106 |
+| Dunn-Pirio et al. (2016) — Case Rep Oncol | 27920686 | 3 | 2026-12-27 | 0073ba38, cfc31405, f11e6b1e |
