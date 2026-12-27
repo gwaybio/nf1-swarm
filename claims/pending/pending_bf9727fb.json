@@ -8,7 +8,28 @@
   "source_date": "2022-06-27",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004992",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "semantic_triple": null,
@@ -18,11 +39,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -45,5 +71,5 @@
   "independence_flags": [
     "Reuses published germline NF1 variants from Anastasaki et al. 2017 (PMID:28955729), Tsipi et al. 2018 (PMID:30308447), and gnomAD (PMID:32461654); somatic variants from cBioPortal (PMID:22588877)"
   ],
-  "notes": "Methods: Neurofibromin isoform P21359-2 (NP_000258.1) divided into tertiles (aa 1-939, 940-1878, 1879-2818); two-sample t tests used to compare percentage of germline (n=1,161: 298 NF1 patients + 863 gnomAD) and sporadic (n=2,176 across 38 cancers) variants per tertile (p < 0.05). Synonymous variants used as a negative control showed no significant distribution difference between germline and sporadic variants (Figure 2A-B). Note: main text cites '(Figure 2B)' for sporadic distribution, though Figure 2A caption describes missense/LoF tertiles and Figure 2B describes synonymous variants."
+  "notes": "Methods: Neurofibromin isoform P21359-2 (NP_000258.1) divided into tertiles (aa 1-939, 940-1878, 1879-2818); two-sample t tests used to compare percentage of germline (n=1,161: 298 NF1 patients + 863 gnomAD) and sporadic (n=2,176 across 38 cancers) variants per tertile (p < 0.05). Synonymous variants used as a negative control showed no significant distribution difference between germline and sporadic variants (Figure 2A-B). Note: main text cites '(Figure 2B)' for sporadic distribution, though Figure 2A caption describes missense/LoF tertiles and Figure 2B describes synonymous variants. Grounding (2026-12-27, Otto): Resolved via SRI Name Resolver / Node Normalizer / nf1_core_cache: NF1 (NCBIGene:4763), Neurofibromin (UniProtKB:P21359), neurofibromatosis type 1 (MONDO:0018975), cancer (MONDO:0004992), Homo sapiens (NCBITaxon:9606). Claim-only (semantic_triple: null per DESIGN.md A7): positional tertile distribution comparison of germline vs somatic NF1 variants with no clean Biolink predicate. RTX-KG2 check (2026-12-27) for NCBIGene:4763 vs MONDO:0018975/0004992 returned 0 matches."
 }
