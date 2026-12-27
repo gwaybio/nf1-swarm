@@ -3622,3 +3622,4 @@
 | Chen J, Cui JD, Guo XT et al. (2018) Cancer Med | 29493886 | 6 | 2026-12-27 | 91c34176, 35fadf8b, 55a0edee, 8542451b, 8db532c4, 02a7467f |
 | Akamine et al. (2018) Epilepsia Open | 29588991 | 5 | 2026-12-27 | 20fbde22, 3094c9e8, 75e26d01, f8def84d, 1a115f26 |
 | Dursun D, Aktaş S, Altun Z et al. (2017) | 29082380 | 7 | 2026-12-27 | ab21cc3b, 3aa0513c, f02ac63a, b94f2433, e3984b4b, 7177a3dc, febbd3d8 |
+| Panagopoulos et al. (2017) Oncol Rep | 28498454 | 3 | 2026-12-27 | d26fbe33, 67780972, 9a4ccf14 |
