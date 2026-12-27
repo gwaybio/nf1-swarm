@@ -14,34 +14,56 @@
   "source_tier": "primary",
   "source_quote": "Magnetic resonance imaging (MRI) was performed after a clinical diagnosis of neurofibromatosis type 1 (NF-1). This revealed a classical appearance of neurofibroma known as the target sign [Figure 2].",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis type 1",
+    "subject_id": "MONDO:0018975",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "left lateral arm",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001460",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "magnetic resonance imaging (MRI)",
-  "assay_id": null,
+  "assay_id": "OBI:0002985",
   "variant": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Single clinical image case report (n=1, 27-year-old male in Muscat, Oman, 2021). Clinical presentation context: 'referred as a case of lymphangioma, after an ultrasound was done elsewhere'; 'progressively enlarging left lateral arm swelling... measuring approximately 12 × 7 cm'; 'hyper-pigmented spots, cafe-au-lait macules, distributed over his body [Figure 1]' and 'similar smaller swellings over his chest, back and other limbs'. No genetic testing, histopathology, or treatment outcome reported."
+  "notes": "Single clinical image case report (n=1, 27-year-old male in Muscat, Oman, 2021). Clinical presentation context: 'referred as a case of lymphangioma, after an ultrasound was done elsewhere'; 'progressively enlarging left lateral arm swelling... measuring approximately 12 × 7 cm'; 'hyper-pigmented spots, cafe-au-lait macules, distributed over his body [Figure 1]' and 'similar smaller swellings over his chest, back and other limbs'. No genetic testing, histopathology, or treatment outcome reported. | Grounded by Otto on 2026-12-27: MONDO:0018975 (neurofibromatosis type 1) HAS_PHENOTYPE HP:0001067 (Neurofibroma; normalizes to MONDO:0016755 in SRI Node Normalizer, kept as HP:0001067 Phenotype for HAS_PHENOTYPE range). No HPO/MONDO CURIE exists for the MRI 'target sign' radiologic feature (preserved in claim_text). Context IDs: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0001460 (arm), assay_id=OBI:0002985 (magnetic resonance imaging assay), evidence_type=ECO:0000180 (clinical study evidence). Grounding sources: batch_ground_lookup.py (nf1_core_cache, SRI Name Resolver, SRI Node Normalizer) and identifier_lookups.py (EBI OLS4 UBERON/OBI/ECO, NCBI Taxonomy), checked 2026-12-27. RTX-KG2 check (2026-12-27): 0 direct matches returned for MONDO:0018975|HP:0001067 and MONDO:0018975|MONDO:0016755 (note: 0 results may reflect lookup/canonicalization coverage rather than absence)."
 }
