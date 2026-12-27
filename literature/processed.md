@@ -3394,3 +3394,4 @@
 | Ali H et al. (2026) — Unilateral Yasunari Nodule-Like Appearance Without NF1 | 41668837 | 1 | 2026-12-27 | f807ec50 |
 | Sarpong et al. (2026) | 41658678 | 4 | 2026-12-27 | 5907b91a, 422fc10d, 11f81074, eb72af3b |
 | Karimi et al. (2026) — Palatal MPNST case report and review | 42170205 | 7 | 2026-12-27 | pending_09f86b20, pending_4229cf72, pending_5d47fa70, pending_0e1da574, pending_45e5eb2a, pending_d6bfe28c, pending_37c33213 |
+| He et al. (2026) Hum Mutat | 42158468 | 13 | 2026-12-27 | pending_f13d8cf5, pending_0a424b98, pending_b427c023, pending_0bba2a5a, pending_5ea07c96, pending_2a4172ba, pending_4e213b79, pending_cbc7fb81, pending_424c8498, pending_577baa88, pending_676a2903, pending_19069fbd, pending_e36adb37 |
