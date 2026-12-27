@@ -8,22 +8,47 @@
   "source_date": "2021-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0278488",
+      "name": "metastatic breast cancer",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "metastatic breast cancer",
+    "object_id": "UMLS:C0278488",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +68,5 @@
   "knowledge_level": "observation",
   "assay": "targeted exome sequencing (T200.1)",
   "source_quote": "Six tumors (15%) had NF1 alterations, three mutations and three deletions. One mutation was inactivating.",
-  "notes": "Denominator context (Results, Genomic alterations in patients with metastatic breast cancer): 'We focused on the 41 most recent samples for each patient and 32 of these samples were metastatic.' Deletion threshold (Materials and methods, Statistical and bioinformatics analysis): 'A deletion was defined as a loss of copy number less than or equal to 0.6.' Discussion notes NF1 mutations and deletions were detected in both HR+ breast cancer and TNBC (Fig. 1A)."
+  "notes": "Denominator context (Results, Genomic alterations in patients with metastatic breast cancer): 'We focused on the 41 most recent samples for each patient and 32 of these samples were metastatic.' Deletion threshold (Materials and methods, Statistical and bioinformatics analysis): 'A deletion was defined as a loss of copy number less than or equal to 0.6.' Discussion notes NF1 mutations and deletions were detected in both HR+ breast cancer and TNBC (Fig. 1A). Grounding (Otto, 2026-12-27; SRI Name Resolver + SRI Node Normalizer + nf1_core_cache, RTX-KG2 check): NF1 -> NCBIGene:4763 (Gene); metastatic breast cancer -> UMLS:C0278488 (Carcinoma breast stage IV; UMLS fallback as metastatic breast cancer has no specific MONDO term, parent breast cancer MONDO:0007254); organism -> NCBITaxon:9606. RTX-KG2: 0 edges for NCBIGene:4763|UMLS:C0278488 and NCBIGene:4763|MONDO:0007254."
 }

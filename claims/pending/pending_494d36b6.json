@@ -8,7 +8,20 @@
   "source_date": "2021-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0278488",
+      "name": "metastatic breast cancer",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,11 +32,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +61,5 @@
   "knowledge_level": "statistical_association",
   "assay": "reverse phase protein array (RPPA)",
   "source_quote": "Genomic analysis revealed six NF1 altered (mutated or deleted) samples. The comparison of NF1 altered versus normal did not identify any DEPs (FDR 0.2).",
-  "notes": "Denominator context (Results, Effect of gene mutations on pathway activation): 'Thirty three patients had matching gene mutation (T200.1) data and functional proteomic analysis with RPPA.' Panel context (Materials and methods, Proteomic profiling): 'The panel had 295 antibodies (Supplementary Table S4).' Nonsignificance at FDR 0.2 does not establish equivalence; authors note tumor heterogeneity and cellularity as potential confounders (Discussion)."
+  "notes": "Denominator context (Results, Effect of gene mutations on pathway activation): 'Thirty three patients had matching gene mutation (T200.1) data and functional proteomic analysis with RPPA.' Panel context (Materials and methods, Proteomic profiling): 'The panel had 295 antibodies (Supplementary Table S4).' Nonsignificance at FDR 0.2 does not establish equivalence; authors note tumor heterogeneity and cellularity as potential confounders (Discussion). Grounding (Otto, 2026-12-27; SRI Name Resolver + SRI Node Normalizer + nf1_core_cache, RTX-KG2 check): NF1 -> NCBIGene:4763 (Gene); metastatic breast cancer -> UMLS:C0278488 (Carcinoma breast stage IV; UMLS fallback); organism -> NCBITaxon:9606. Claim-only (semantic_triple: null; DESIGN.md A7): null statistical finding across a 295-antibody RPPA panel. RTX-KG2: 0 edges for NCBIGene:4763|UMLS:C0278488."
 }

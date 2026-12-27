@@ -8,22 +8,53 @@
   "source_date": "2021-06-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0700079",
+      "name": "hormone receptor-positive breast cancer",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0278488",
+      "name": "metastatic breast cancer",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "hormone receptor-positive breast cancer",
+    "object_id": "MONDO:0700079",
+    "result_polarity": "positive"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -43,5 +74,5 @@
   "knowledge_level": "observation",
   "assay": "targeted exome sequencing (T200.1)",
   "source_quote": "Looking at HR+ tumors only, in the 27 HR+ tumors there was meaningful alteration frequency of several potential clinically relevant targets/biomarkers including FGFR1 amplification (5 patients; 19%), PTEN mutation (4; 15%), ESR1 mutation (4; 15%), MDM2 amplification (3; 11%), ATM mutation/deletion (2; 7%), and NF1 mutation/deletion (2; 7%).",
-  "notes": "Subgroup of the 41-patient most-recent-tumor targeted exome sequencing cohort (Results, Genomic alterations in patients with metastatic breast cancer); deletion defined as copy number <= 0.6 (Materials and methods)."
+  "notes": "Subgroup of the 41-patient most-recent-tumor targeted exome sequencing cohort (Results, Genomic alterations in patients with metastatic breast cancer); deletion defined as copy number <= 0.6 (Materials and methods). Grounding (Otto, 2026-12-27; SRI Name Resolver + SRI Node Normalizer + nf1_core_cache, RTX-KG2 check): NF1 -> NCBIGene:4763 (Gene); hormone receptor-positive breast cancer -> MONDO:0700079 (Disease); metastatic breast cancer -> UMLS:C0278488 (Carcinoma breast stage IV; UMLS fallback as no specific MONDO term); organism -> NCBITaxon:9606. RTX-KG2: 0 edges for NCBIGene:4763|MONDO:0700079 and NCBIGene:4763|UMLS:C0278488."
 }
