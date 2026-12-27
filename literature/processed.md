@@ -3752,3 +3752,4 @@
 | Guerra et al. (2023) — Eur J Case Rep Intern Med | 37920227 | 3 | 2026-12-27 | pending_30267424, pending_76848abf, pending_f7f3cb36 |
 | Putar et al. (2024) | 38263885 | 7 | 2026-12-27 | a32e021f, 0a2bcbe0, e9f3a3dc, a6e16b83, ce67a5c7, ded6b4c4, c76b081c |
 | Kenborg et al. (2023) — Orphanet J Rare Dis | 37932779 | 8 | 2026-12-27 | 05d8248f, e6f1be5f, 51e09dc7, 54892e6d, 43e44760, 6da1b35e, 4950b609, 2d2be062 |
+| Ioannou et al. (2023) | 37841697 | 7 | 2026-12-27 | pending_fc75f3cd, pending_c30bda5c, pending_8bb9e6b4, pending_124f6a03, pending_768fa0bf, pending_c25f3f5c, pending_273ab17e |
