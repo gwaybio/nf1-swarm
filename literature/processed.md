@@ -3974,3 +3974,4 @@
 | Koffi GM, Mahassadi A, Koui S et al. (2021) Case Rep Gastroenterol | 34720831 | 3 | 2026-12-27 | e34bd63d, ed6b40f6, 674d96a2 |
 | Eubanks et al. 2021 | 34650853 | 2 | 2026-12-27 | 436e63a8, 195c3d90 |
 | Lessing et al. (2021) Case Rep Oncol | 34720939 | 2 | 2026-12-27 | 2b1cbaed, 76a17f6e |
+| Shimizu T et al. (2021) | 34581917 | 3 | 2026-12-27 | 25e77132, 07a46c72, 362637c1 |
