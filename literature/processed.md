@@ -4040,3 +4040,4 @@
 | Thara K, Sharma R, Thiagarajan G et al. (2017) — J Clin Diagn Res | 28571159 | 1 | 2026-12-27 | 9ae2c174 |
 | Bogusz AM (2017) Case Rep Hematol | 28487787 | 2 | 2026-12-27 | b16a8d8e, 562c5f1a |
 | de Castro et al. (2017) Case Rep Oncol | 28413392 | 2 | 2026-12-27 | pending_4b5af60a, pending_da105c70 |
+| Mikirova et al. (2016) | 27773919 | 4 | 2026-12-27 | 37ed08bf, 836ae787, 80c22fc7, 1dd61cc2 |
