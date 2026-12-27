@@ -3931,3 +3931,4 @@
 | Saito S, Omori T, Murasugi S et al. (2023) Case Rep Gastroenterol | 36910880 | 4 | 2026-12-27 | 341b0f79, 0999232d, de440b18, 64e5c728 |
 | Hakobyan N et al. (2023) — Cureus | 36843810 | 2 | 2026-12-27 | b196dccd, 71332b38 |
 | Sandrasecra et al. (2023) Oman Med J | 36825248 | 2 | 2026-12-27 | fbb7648a, 5a24f860 |
+| Gkikas et al. (2023) Cureus | 37095824 | 2 | 2026-12-27 | pending_98df6731, pending_9f51b963 |
