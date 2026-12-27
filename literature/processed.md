@@ -3685,3 +3685,4 @@
 | Jovanović A, Tošić N, Marjanović I et al. (2023) — Int J Mol Sci | 38139220 | 1 | 2026-12-27 | 37e9890e |
 | Goetz et al. (2024) Clin Cancer Res | 37889120 | 4 | 2026-12-27 | pending_9ca247c1, pending_e3108e56, pending_86ba7f51, pending_1c861054 |
 | Whitehouse JP, Howlett M, Hii H et al. (2020) — Cancers (Basel) | 33053751 | 7 | 2026-12-27 | b68e6342, f00169e9, 1d4b2c4c, 5c1aae48, 11031628, e841f664, 28f978ea |
+| Jiang J, Jiang L, Maldonato BJ et al. (2024) | 38593348 | 3 | 2026-12-27 | 7d27a250, 21e79c10, d852dfbb |
