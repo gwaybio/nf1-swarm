@@ -3570,3 +3570,4 @@
 | Tian et al. (2023) Cancer Med | 35702826 | 19 | 2026-12-27 | 74d09366, 94d23a6c, ad80801a, abaf1236, d7ed1e72, a5c5e502, d53758d4, 2c1c52fe, 70873b43, 9b494180, 23c8268b, bd1c9179, 1fbf42f6, 4fc4febc, f4530fad, 8e900c46, 0d559c6f, 3d8390bb, 15116f68 |
 | Hellebrekers et al. (2022) — PLoS One | 36215287 | 12 | 2026-12-27 | pending_27fd6257, pending_36749354, pending_fee1abe7, pending_cafd05f4, pending_6c62b84e, pending_546c4266, pending_6290b9c8, pending_c5278a01, pending_6da04905, pending_0209adcc, pending_687ecdad, pending_824950c8 |
 | Yan M et al. (2023) — In Vivo — NF1 dental pulp stem cells | 36881087 | 6 | 2026-12-27 | c4fa3d10, ab274957, 1fab4cff, 46a3bca3, 9465beee, c7925645 |
+| Logiacco et al. (2023) Acta Neuropathol Commun | 36890585 | 14 | 2026-12-27 | 8e20c5bf, 3c1429b9, d561f3c6, e8676acb, e6daa8e4, a9c6009c, 5b07a29a, 5eea69e4, a2416fd0, 4cb9b943, aa4d1240, f0456b9c, 2954cdf3, dbce6033 |
