@@ -3628,3 +3628,4 @@
 | Walton et al. (2017) | 29203787 | 6 | 2026-12-27 | 0b2b7049, 06309297, 339b1879, adc26dca, 084a7ad8, 93f99adf |
 | Bruzek et al. (2017) | 27862886 | 2 | 2026-12-27 | 0cc65490, 50b3f473 |
 | Dong YY et al. (2017) — Chin Med J (Engl) | 28230002 | 4 | 2026-12-27 | pending_ae73532e, pending_1d0682cf, pending_a09ccbc1, pending_50b97dc4 |
+| Trousil S, Chen S, Mu C et al. (2017) J Invest Dermatol | 28143781 | 17 | 2026-12-27 | 92467a89, 2325448f, 707d3e72, 28c377a9, 99eb4110, 415d47bb, 4ff35b09, fe6ccb05, 001caf8d, b332cf21, 60d41997, dcb2739d, 7bc48370, 9cb9b121, bbc818df, 3730195d, c6464ade |
