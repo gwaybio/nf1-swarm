@@ -3801,3 +3801,4 @@
 | Oliveira LB, Geller M, Cunha KS et al. (2021) — Heliyon — Topical diclofenac after laser microporation of cNFs | 33817379 | 7 | 2026-12-27 | 0d39a7b2, 558e7e0b, 98cfa74c, 5776621e, d1d87406, fddb107a, 531ded3b |
 | Janusz JA, Klein-Tasman BP, Payne JM et al. (2021) — Neurology | 34230205 | 4 | 2026-12-27 | pending_770f5a85, pending_499819fd, pending_f7923793, pending_821e7921 |
 | Fijałkowska M, Antoszewski B (2020) | 33240020 | 7 | 2026-12-27 | 2dba55ce, e48be37d, b5fdd20b, b34215cb, fb85a02a, bf419e93, 28ba2898 |
+| Hainc et al. (2021) AJNR Am J Neuroradiol | 33541905 | 7 | 2026-12-27 | 464533f7, 69b824e4, 838a6432, f3a45db8, 3207dd5f, ee61f5a4, c6158a7e |
