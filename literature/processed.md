@@ -3338,3 +3338,4 @@
 | Jung SH et al. (2016) Oncotarget | 27626165 | 1 | 2026-12-26 | pending_9c650261 |
 | Kelly & Weiss (2013) Neuro Oncol | 24101736 | 5 | 2026-12-26 | pending_b726f475, pending_03161925, pending_7daebc81, pending_c42fad72, pending_8da94376 |
 | Takayama et al. (2001) Nihon Hinyokika Gakkai Zasshi | 11398324 | 3 | 2026-12-26 | pending_689dc891, pending_203d4507, pending_02b34d59 |
+| Auf der Maur et al. (2023) | 37044095 | 21 | 2026-12-26 | 074f1646, f69d4c84, 8d88394a, 8d898163, afc5e26a, 932e964b, f2e790d4, d9e628c0, 372ff518, 25c06f87, c3566ea4, 6202dff8, 6e1ef783, 03d35ab9, 767bb7e8, a416d36d, cc3667f1, f0f47be4, 3938c941, a4afbfcd, fe1ed21d |
