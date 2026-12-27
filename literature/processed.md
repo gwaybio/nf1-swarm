@@ -3511,3 +3511,4 @@
 | Leier et al. (2025) Cancers (Basel) | 40940846 | 5 | 2026-12-27 | 60ed3717, eae04dd3, c7236b6c, 88765a8c, 33b9c640 |
 | Lim et al. (2026) — Signal Transduct Target Ther | 41781386 | 10 | 2026-12-27 | pending_a54dc6fd, pending_b6a4a30a, pending_a5e34490, pending_d6ebcd1e, pending_16d1242a, pending_cc057a03, pending_b010c131, pending_b7107d74, pending_01c37d2a, pending_7149d753 |
 | Chen Q, Luo M, Lin W et al. (2026) — Discov Oncol | 41944918 | 5 | 2026-12-27 | ae04e72f, 03fe6de7, fcc9422f, 93790a10, 79e12a42 |
+| García-Díaz et al. (2025) | 39225241 | 2 | 2026-12-27 | 4e6f9d94, 538245dd |
