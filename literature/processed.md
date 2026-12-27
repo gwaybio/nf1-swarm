@@ -3354,3 +3354,4 @@
 | Hsu A, Han S (2015) Clin Case Rep | 26734134 | 3 | 2026-12-26 | pending_b15e0b57, pending_693c21d1, pending_c47cea8a |
 | Gupta KB, Kumar V, Tandon S et al. (2009) — Lung India | 20531996 | 1 | 2026-12-26 | pending_8ce126dc |
 | Barber PV (1976) | 824634 | 1 | 2026-12-26 | 07dcfe6d |
+| Shimizu Y, Tsuchiya S, Watanabe S et al. (1994) | 8061396 | 2 | 2026-12-26 | 78c9f7c7, 35cb0ae2 |
