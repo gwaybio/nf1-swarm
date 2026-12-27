@@ -12,25 +12,59 @@
   "source_year": 2002,
   "source_date": "2002-11-01",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Full text unavailable, extracted from abstract. Unpaywall OA PDF (Tsukuba repository A3178.pdf) is a Japanese doctoral dissertation summary with OCR artifacts rather than the published English journal article; claims and quotes are grounded strictly in the English PubMed abstract. Phosphorylation assay details are not stated in the English abstract.",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01127",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0000165",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0016755",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Full text unavailable, extracted from abstract. Unpaywall OA PDF (Tsukuba repository A3178.pdf) is a Japanese doctoral dissertation summary with OCR artifacts rather than the published English journal article; claims and quotes are grounded strictly in the English PubMed abstract. Phosphorylation assay details are not stated in the English abstract. Grounding (2026-12-26, SRI Name Resolver + Node Normalizer, RTX-KG2): PDGF-BB grounded to human PDGFB homodimer subunit UniProtKB:P01127 (normalizes to NCBIGene:5155); unspecified mitogen-activated protein kinase phosphorylation grounded to pathway GO:0000165 (MAPK cascade) because the abstract does not name a specific MAPK isoform; diseases MONDO:0016755 (neurofibroma) and MONDO:0018975 (neurofibromatosis type 1); organism_id NCBITaxon:9606; tissue_id and cell_type_id left unset because neurofibroma is a tumor (MONDO) and cultured cells are heterogeneous primary cultures. Semantic triple: UniProtKB:P01127 ACTIVATES GO:0000165 (positive). RTX-KG2 check: 0 edges for UniProtKB:P01127|GO:0000165 and NCBIGene:5155|GO:0000165.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "PDGF-BB",
+    "subject_id": "UniProtKB:P01127",
+    "predicate": "ACTIVATES",
+    "object": "MAPK cascade",
+    "object_id": "GO:0000165",
+    "result_polarity": "positive"
+  },
   "source_tier": "primary",
   "source_quote": "PDGF-BB furthermore induced the mitogen-activated protein kinase phosphorylation in NF-derived cells from patients with NF1.",
-  "bel_notation": null,
+  "bel_notation": "p(HGNC:PDGFB) -> bp(GO:\"MAPK cascade\")",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_type": "neurofibroma-derived cultured cells",
   "tissue": "neurofibroma",
