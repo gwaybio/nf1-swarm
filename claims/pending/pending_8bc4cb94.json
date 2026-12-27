@@ -13,8 +13,27 @@
   "source_date": "2023-04-20",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
-  "semantic_triple": null,
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0004947",
+      "name": "B-cell acute lymphoblastic leukemia",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "B-cell acute lymphoblastic leukemia",
+    "object_id": "MONDO:0004947"
+  },
   "bel_notation": null,
   "source_quote": "The NF1 gene variant NM_001042492.2(NF1):c.4691_4698delinsGGCCCTCCC was discovered in the patient with B-cell lineage ALL without clinical neurofibromatosis symptoms, and this indel variant was reported neither in COSMIC [10] nor ClinVar [11]. As the found NF1 gene variant is a frame-shift mutation, which causes a truncated Nf1 protein, it is a likely oncogenic variant and classified into Tier 2 variants [8].",
   "curation_history": [
@@ -22,12 +41,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
@@ -41,10 +65,16 @@
   "assay_id": null,
   "variant": {
     "text": "c.4691_4698delinsGGCCCTCCC",
-    "reference_sequence": "NM_001042492.2"
+    "reference_sequence": "NM_001042492.2",
+    "genomic_hgvs": "NC_000017.11:g.31261824_31261831delinsGGCCCTCCC",
+    "mane_c_hgvs": "NM_001042492.3:c.4691_4698delinsGGCCCTCCC",
+    "mane_p_hgvs": "NP_001035957.1:p.(Leu1564ArgfsTer7)",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-27"
   },
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "notes": "Single-patient case report (30-year-old female with B-cell lineage ALL: bone marrow smear 98% blasts; immunophenotyping 99.36% CD10, 99.97% CD19, 94.08% CD20, 98.57% CD22, 88.25% cCD79a; karyotype 46,XX,add(16)(q12) [7]; RT-PCR negative for major/minor BCR/ABL1, ETV6/RUNX1, and TCF3/PBX1). In the Case Presentation, NGS on an Illumina MiSeq Dx 47-gene ALL panel detected only this single variant at '80% variant allele frequency (VAF)' (note: first text mention has a typographical space 'c.4691_ 4698delinsGGCCCTCCC'), which was 'confirmed via Sanger sequencing' and concluded to be 'heterozygous with VAF 80%'. Figure 3 caption annotates the variant as 'c.4691_4698delins(p.Leu1564Argfs*7)' (8-bp deletion followed by 9-bp insertion introducing a stop codon after 7 codons) and notes absence of 'café-au-lait spots, freckling, or multiple cutaneous neurofibromas'. Caveats: 'no attempt was made to identify the germline variant in the patient' (assumed somatic from absence of NF1 symptoms and 80% VAF); neither WES/WGS nor CNV/SV testing was performed; patient was transferred to another hospital without treatment, so treatment response and recurrence are unknown."
+  "notes": "Single-patient case report (30-year-old female with B-cell lineage ALL: bone marrow smear 98% blasts; immunophenotyping 99.36% CD10, 99.97% CD19, 94.08% CD20, 98.57% CD22, 88.25% cCD79a; karyotype 46,XX,add(16)(q12) [7]; RT-PCR negative for major/minor BCR/ABL1, ETV6/RUNX1, and TCF3/PBX1). In the Case Presentation, NGS on an Illumina MiSeq Dx 47-gene ALL panel detected only this single variant at '80% variant allele frequency (VAF)' (note: first text mention has a typographical space 'c.4691_ 4698delinsGGCCCTCCC'), which was 'confirmed via Sanger sequencing' and concluded to be 'heterozygous with VAF 80%'. Figure 3 caption annotates the variant as 'c.4691_4698delins(p.Leu1564Argfs*7)' (8-bp deletion followed by 9-bp insertion introducing a stop codon after 7 codons) and notes absence of 'café-au-lait spots, freckling, or multiple cutaneous neurofibromas'. Caveats: 'no attempt was made to identify the germline variant in the patient' (assumed somatic from absence of NF1 symptoms and 80% VAF); neither WES/WGS nor CNV/SV testing was performed; patient was transferred to another hospital without treatment, so treatment response and recurrence are unknown. [Otto 2026-12-27] Grounded NF1 -> NCBIGene:4763 (nf1_core_cache / SRI NodeNormalizer) and B-cell acute lymphoblastic leukemia -> MONDO:0004947 (SRI Name Resolver + NodeNormalizer, 2026-12-27); organism human -> NCBITaxon:9606. Variant normalized with VariantValidator 4.0.1.dev7+gbdab9c72f (2026-12-27): NC_000017.11:g.31261824_31261831delinsGGCCCTCCC / NM_001042492.3:c.4691_4698delinsGGCCCTCCC / NP_001035957.1:p.(Leu1564ArgfsTer7); novel variant absent from COSMIC/ClinVar so grounded at gene level (NCBIGene:4763) with GENE_ASSOCIATED_WITH_CONDITION -> MONDO:0004947. Composite assay (47-gene ALL targeted NGS panel + Sanger sequencing) left unmapped (assay_id: null). RTX-KG2 check (2026-12-27): 0 existing edges for NCBIGene:4763|MONDO:0004947, NCBIGene:4763|MONDO:0004967, and NCBIGene:4763|HP:0006721."
 }
