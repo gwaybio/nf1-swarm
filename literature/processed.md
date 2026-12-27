@@ -3418,3 +3418,4 @@
 | Dang et al. (2025) Brain | 40577228 | 5 | 2026-12-27 | 83b1f1d9, 57e0cd98, fa02a860, fc805086, 360340b9 |
 | Hayama et al. (2025) | 41328093 | 2 | 2026-12-27 | 4bf3efff, 4d92c733 |
 | Li J et al. (2025) Gland Surg | 41215857 | 1 | 2026-12-27 | f4cd4f68 |
+| Falcinelli F et al. (2025) Dermatol Pract Concept | 41236259 | 3 | 2026-12-27 | fd11fde8, 13de2153, c0c25a15 |
