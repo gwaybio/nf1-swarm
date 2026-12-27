@@ -3976,3 +3976,4 @@
 | Lessing et al. (2021) Case Rep Oncol | 34720939 | 2 | 2026-12-27 | 2b1cbaed, 76a17f6e |
 | Shimizu T et al. (2021) | 34581917 | 3 | 2026-12-27 | 25e77132, 07a46c72, 362637c1 |
 | Nnomadim OP, Bustamante Helfrich B (2021) | 34430126 | 5 | 2026-12-27 | f6afd13c, 20756920, f700aadf, b99f7b63, 94e4240d |
+| Berriche et al. (2021) — Pan Afr Med J | 34539959 | 1 | 2026-12-27 | b3115dda |
