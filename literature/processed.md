@@ -3373,3 +3373,4 @@
 | Ibrahim et al. (2026) — Mol Cancer | 42791538 | 19 | 2026-12-27 | f665c401, b62e444d, 96984222, d1efcbd1, 19cc5a8d, edc0a8a3, c46d1c41, acfc8a69, b7072bed, 654e543e, 2be9b21d, fc0ed952, 8630e44a, 4c793169, 881131dd, 46babf02, 17fd4f3e, 98e0bd6d, 1d06661e |
 | Zhao Z, Zheng ZY, Lei JT et al. (2026) — Cancer Lett | 42217562 | 16 | 2026-12-27 | d979ba88, 17080183, a67c81b9, fa6948f0, 6d04bfa7, 5e918098, 48503497, a138d645, bd3c22a1, 54303251, 9074a6ce, 94b496c7, 70fa7808, 1d0d3514, dca8b4f1, 10869a75 |
 | Vijayanathan Y, Yeo JY, Tan JH et al. (2026) | 42627929 | 23 | 2026-12-27 | 0365829b, 09a6151c, 0ad78574, 18a9673b, 1a6981eb, 27ce8e93, 2bd38f0c, 32f62c61, 37703ac7, 45dba56e, 47bce6e8, 6311874f, 697f9736, 6e4f1b86, 754d2f68, 870e1aab, 95945385, 9a2e4105, a501e106, b5672fcc, bd8435ab, dda03be6, e059da8d |
+| Calvo KR, Niemeyer CM, Simonitsch-Klupp I et al. (2026) — J Hematop | 43165061 | 3 | 2026-12-27 | pending_b689a1b6, pending_4d874070, pending_4ae52eb7 |
