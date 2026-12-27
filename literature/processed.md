@@ -3327,3 +3327,4 @@
 | Kamperis et al. (2013) Hippokratia | 24470743 | 3 | 2026-12-26 | bdc086b2, 11d83564, 2b649d2b |
 | Karabouta et al. (2015) Clin Case Rep | 26401284 | 4 | 2026-12-26 | d649b13b, c7e8cc21, bd215c52, 47a13f1d |
 | Kim TJ, Lim H, Kang HS et al. (2015) Korean J Gastroenterol — case report of two adult men (70-year-old and 35-year-old) with sporadic colonic diffuse transmural ganglioneuromatosis explicitly diagnosed without systemic disease (negative biochemical/imaging workup; no NF1 diagnosis, genetic testing, or primary NF1 biology; von Recklinghausen disease mentioned only in background/discussion citing Shekitka & Sobin 1994 PMID:7906923 and Hochberg et al. 1974 PMID:4374669; out of scope, 0 NF1 claims) | 26289245 | 0 | 2026-12-26 | 0 claims |
+| Martini AE et al. (2018) Obstet Gynecol | 29215515 | 4 | 2026-12-26 | pending_22b03849, pending_0a5c0662, pending_f0fab5f9, pending_76fde6b1 |
