@@ -3541,3 +3541,4 @@
 | Zhang X, Shi L, Sun HD et al. (2023) — Clin Transl Med | 37743642 | 13 | 2026-12-27 | pending_3950b4cd, pending_3b641bf3, pending_04beb156, pending_1f383e14, pending_905dadbb, pending_0758ae0e, pending_4ddd3e61, pending_144de77c, pending_391345b9, pending_db91f320, pending_ed6afe3d, pending_cfd3d087, pending_78c344b6 |
 | Williams KB, Marley AR, Tibbitts J et al. (2023) — BMC Res Notes | 37848948 | 6 | 2026-12-27 | ef362baf, 94a8118c, 506a815d, dd672401, 8c2d7eca, cdd5c654 |
 | Reinhold et al. (2023) Orthop Res Rev | 37791039 | 5 | 2026-12-27 | 321a3e66, 51e38580, 7dfd93fe, d4533bec, 745ba518 |
+| Li BB, Zheng H, Lou YD et al. (2023) — Hered Cancer Clin Pract | 37773168 | 4 | 2026-12-27 | e32813f4, dea632b5, 119e88f8, aa1a30f4 |
