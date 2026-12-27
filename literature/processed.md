@@ -3294,3 +3294,4 @@
 | Alewine et al. (2022) — J Pers Med | 35887576 | 11 | 2026-12-26 | 75bbbc92, 72fd5d29, cc4719ac, 67793704, 5299b8ae, 88cf14ff, 21114615, e82a26b3, 129a73ef, 11cf4843, 300c82bf |
 | Fenckova et al. (2019) — Biol Psychiatry | 31272685 | 6 | 2026-12-26 | pending_b3428bd6, pending_58fec7b5, pending_99688130, pending_cd15142e, pending_b64ec2a8, pending_eb8bc178 |
 | Lim Z, Gu TY, Tai BC et al. (2024) | 38191386 | 6 | 2026-12-26 | 36275b8a, 4e74a9f2, e7e33fa8, aa32d41b, eef178ec, 3b4f21b3 |
+| Samat et al. (2020) Int J Surg Case Rep | 33207410 | 9 | 2026-12-26 | pending_9e3af61f, pending_8e955809, pending_7808bbed, pending_df936a68, pending_3e33ebc4, pending_445a9f45, pending_71bfce96, pending_61a410cb, pending_cc4d0b94 |
