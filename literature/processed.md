@@ -3777,3 +3777,4 @@
 | Atallah et al. (2022) | 35702135 | 6 | 2026-12-27 | 05c94114, f0984283, 1b15e9d7, cab78de9, a89f601d, 23e81979 |
 | Rizza et al. (2022) Int J Mol Sci | 35628517 | 8 | 2026-12-27 | pending_b5a5122b, pending_35578248, pending_b1ad739d, pending_5045b502, pending_0a8d3383, pending_fb8fa30c, pending_b78e6798, pending_137bccb7 |
 | Lausdahl et al. (2022) | 35597953 | 11 | 2026-12-27 | d0d3f1e0, 848b362e, 89adca7c, 931040e7, d29be380, 93e0e6ce, ad6e8e8e, 17a09113, 98fd9913, a8dc63b2, d1709e75 |
+| Lohkamp et al. (2022) Front Surg — Pediatric NF1 OPG Multidisciplinary Management | 35592129 | 13 | 2026-12-27 | 31eaecbf, 82fca0af, e4db3b98, 47f8d856, 390fc410, 9ebcb982, bfd67ca1, 70ee9697, c1db05b1, c9694031, f20638a5, a1b2dc7e, e9366efd |
