@@ -12,8 +12,21 @@
   "source_year": 2026,
   "source_date": "2026-07-24",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Results (Temporal trends in mortality and hospitalizations, Table 2, Fig. 5). Full Table 2 hospitalization APCs: NF 0-9 years +2.98% (95% CI 0.13 to 5.91, p = 0.0416); NF 10-19 years +1.94% (95% CI 0.18 to 3.72, p = 0.0327); MPNST 0-9 years -1.11% (95% CI -3.08 to 0.91, p = 0.257); MPNST 10-19 years -1.89% (95% CI -5.58 to 1.95, p = 0.305). SIH/SUS captures inpatient admissions only.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021061",
+      "name": "neurofibromatosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Results (Temporal trends in mortality and hospitalizations, Table 2, Fig. 5). Full Table 2 hospitalization APCs: NF 0-9 years +2.98% (95% CI 0.13 to 5.91, p = 0.0416); NF 10-19 years +1.94% (95% CI 0.18 to 3.72, p = 0.0327); MPNST 0-9 years -1.11% (95% CI -3.08 to 0.91, p = 0.257); MPNST 10-19 years -1.89% (95% CI -5.58 to 1.95, p = 0.305). SIH/SUS captures inpatient admissions only. Grounding (Otto, 2026-12-27; SRI Name Resolver + Node Normalizer + EBI OLS4): MONDO:0021061 (neurofibromatosis, unstratified per ICD-10 Q85.0), MONDO:0017827 (malignant peripheral nerve sheath tumor), NCBITaxon:9606 (Homo sapiens). Claim-only (semantic_triple: null per DESIGN.md A7; epidemiological temporal trend in hospitalization rates). RTX-KG2 checked for MONDO:0021061-MONDO:0017827: 0 edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,10 +39,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "Prais-Winsten temporal trend regression of DATASUS SIH/SUS hospitalization rates (ICD-10 Q85.0 and C47.0-C47.9)"
 }
