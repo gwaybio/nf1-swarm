@@ -3466,3 +3466,4 @@
 | Giannakoulas G, Savvoulidis P, Grosomanidis V et al. (2016) — BMC Pulm Med | 27927206 | 4 | 2026-12-27 | pending_94be5607, pending_3597525e, pending_2a685a52, pending_213733c4 |
 | Bremer et al. (2025) | 39847441 | 4 | 2026-12-27 | pending_eca555cc, pending_70903c0e, pending_e7b7561a, pending_797e5f33 |
 | Ranalli M, Boni A, Caroleo AM et al. (2021) — Diagnostics (Basel) | 33918520 | 6 | 2026-12-27 | 5555ac57, 4769636d, 8b238429, e3b55947, 1dc80694, 7e142246 |
+| Abdolrahimzadeh et al. (2020) Case Rep Ophthalmol | 32508623 | 2 | 2026-12-27 | pending_3013647e, pending_c5ca5bf1 |
