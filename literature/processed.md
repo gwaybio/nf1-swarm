@@ -3837,3 +3837,4 @@
 | Mahmud SA, Shah N, Chattaraj M et al. (2016) Case Rep Dent | 27525129 | 6 | 2026-12-27 | e3444238, 6d005e43, fb14b1bf, e76879fc, 6bfc76ad, eb2eea78 |
 | Costa et al. (2016) — Front Hum Neurosci | 27458360 | 7 | 2026-12-27 | 213858d4, 63eb51bb, b25af969, 4deda11e, 06b39722, 97587fdf, 78b5fcdb |
 | Rubin JB (2016) Mol Cell Oncol | 27314079 | 1 | 2026-12-27 | pending_180926de |
+| Kang et al. (2016) J Pathol Transl Med | 27237132 | 4 | 2026-12-27 | pending_acd29720, pending_8f800de8, pending_80a32e7c, pending_55645a40 |
