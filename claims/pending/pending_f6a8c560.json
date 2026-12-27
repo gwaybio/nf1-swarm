@@ -10,7 +10,26 @@
   "source_date": "2019-12-26",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:673",
+      "name": "BRAF",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011719",
+      "name": "gastrointestinal stromal tumor",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -21,16 +40,22 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "duodenum and jejunum",
   "pending_id": "f6a8c560",
   "claim_text": "None of six NF1-associated gastrointestinal stromal tumors from two patients harbored a BRAF V600E mutation.",
   "claim_type": "genetic_association",
   "source_quote": "None of the six tumors from the two patients had a BRAFV600E mutation.",
   "assay": "real-time polymerase chain reaction",
-  "notes": "Two NF1 patients (60-year-old man and 59-year-old woman) with 6 total duodenal/jejunal GISTs (Case Summary and Discussion). Method context: Figure 5B states \"Detection of BRAFV600E mutation by real-time polymerase chain reaction.\""
+  "notes": "Two NF1 patients (60-year-old man and 59-year-old woman) with 6 total duodenal/jejunal GISTs (Case Summary and Discussion). Method context: Figure 5B states \"Detection of BRAFV600E mutation by real-time polymerase chain reaction.\" [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (taxon NCBITaxon:9606) and identifier_lookups.py (NCBITaxon:9606, ECO:0000180). Claim-only (semantic_triple: null): negative somatic BRAF V600E mutation screen in 6 NF1-associated GISTs from 2 patients; a gene-level negative triple to MONDO:0011719 would overgeneralize beyond NF1-associated GIST and the specific V600E allele. tissue_id left null (composite tissue: duodenum and jejunum). RTX-KG2 edge checks (NCBIGene:673|MONDO:0011719, MONDO:0018975|MONDO:0011719): 0 matches returned."
 }
