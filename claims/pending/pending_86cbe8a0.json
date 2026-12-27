@@ -13,8 +13,24 @@
   "source_date": "2022-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (35-year-old Japanese male with NF1). Preoperative pure-tone audiometry showed bilateral conductive hearing loss whose level fluctuated during mouth opening and closing; maximum Japanese monosyllable discrimination scores were 80% (right) and 90% (left) at 100 dB (Case Presentation).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000405",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010754",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (35-year-old Japanese male with NF1). Preoperative pure-tone audiometry showed bilateral conductive hearing loss whose level fluctuated during mouth opening and closing; maximum Japanese monosyllable discrimination scores were 80% (right) and 90% (left) at 100 dB (Case Presentation). [Otto 2026-12-27] Grounded via SRI Name Resolver/Node Normalizer and EBI OLS4 (MONDO, HPO, UBERON; 2026-12-27). Claim-only (semantic_triple: null): multi-step anatomical mechanism (bilateral EAC anterior wall bony defects -> TMJ herniation obstructing EAC -> bilateral conductive hearing loss) in a single NF1 patient; no Biolink predicate in edge_constraints.yaml v2.2 captures this phenotype-to-phenotype causal chain. HP:0000405 (Conductive hearing impairment; Node Normalizer equivalent MONDO:0020679) retained as Phenotype; HP:0010754 (Abnormality of the temporomandibular joint) is the closest HPO parent for TMJ herniation; no specific HPO term for EAC anterior wall bony defect (UBERON:0001352 captured in tissue_id); no OBI term for pure-tone audiometry (assay text preserved). RTX-KG2 check (2026-12-27): MONDO:0018975|HP:0000405 returned 0 edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "external auditory canal",
-  "assay": "pure-tone audiometry"
+  "tissue_id": "UBERON:0001352",
+  "assay": "pure-tone audiometry",
+  "assay_id": null
 }

@@ -13,8 +13,24 @@
   "source_date": "2022-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single-patient case report (35-year-old Japanese male diagnosed with NF1 in early childhood). High-resolution CT showed 'multiple defects and an uneven skull surface' and 'a bony defect in the anterior wall of the EAC' bilaterally (Case Presentation; Abstract).",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001362",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0010754",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single-patient case report (35-year-old Japanese male diagnosed with NF1 in early childhood). High-resolution CT showed 'multiple defects and an uneven skull surface' and 'a bony defect in the anterior wall of the EAC' bilaterally (Case Presentation; Abstract). [Otto 2026-12-27] Grounded via SRI Name Resolver/Node Normalizer and EBI OLS4 (MONDO, HPO, UBERON, OBI; 2026-12-27). Claim-only (semantic_triple: null): anatomical defect-to-herniation clinical observation in a single NF1 patient; no Biolink predicate in edge_constraints.yaml v2.2 cleanly models Phenotype/anatomical defect leading to TMJ herniation. HP:0010754 (Abnormality of the temporomandibular joint) is the closest HPO parent for TMJ herniation; no specific HPO term exists for anterior bony defect of the external auditory canal (UBERON:0001352 captured in tissue_id). RTX-KG2 check (2026-12-27): MONDO:0018975|HP:0001362 returned 0 edges.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +42,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "external auditory canal",
-  "assay": "high-resolution computed tomography"
+  "tissue_id": "UBERON:0001352",
+  "assay": "high-resolution computed tomography",
+  "assay_id": "OBI:0002986"
 }
