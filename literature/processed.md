@@ -4033,3 +4033,4 @@
 | Vellaisamy G, Mohanty S, Rout P et al. (2017) Indian J Med Paediatr Oncol | 29200695 | 2 | 2026-12-27 | b0de05b1, 31ce928f |
 | Mann et al. (2017) | 28852451 | 2 | 2026-12-27 | pending_08741498, pending_8d3699e7 |
 | Lee Y, Tan LYR, Ho YH et al. (2017) BMJ Case Rep | 29102976 | 2 | 2026-12-27 | pending_45e7ef20, pending_9b74e6b9 |
+| Mayl et al. (2017) Cureus | 28620564 | 3 | 2026-12-27 | pending_6bba98c1, pending_64360397, pending_7a7bdd64 |
