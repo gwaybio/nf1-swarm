@@ -8,7 +8,33 @@
   "source_date": "2020-01-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406895",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406896",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0023",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,18 +45,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "A549",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_0023",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lung",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002048",
   "genotype": null,
   "genotype_id": null,
   "assay_id": null,
@@ -43,5 +74,5 @@
   "source_quote": "The luciferase assay results revealed that the signal was significantly decreased following transfection with the third site of the NF1 3′-UTR (Fig. 4D). These results indicate that miR-103a-3p directly interacts with the third site of the NF1 3′-UTR.",
   "construct": "pMIR-REPORT luciferase reporter with wild-type or 3-nucleotide mutant NF1 3′-UTR",
   "assay": "dual-luciferase reporter assay",
-  "notes": "Results (Fig. 4E): confirmed seed-sequence dependence via a 3-nucleotide mutation in the third binding site (\"wild-type 3′-UTR significantly repressed the luciferase activity following miR-103a-3p overexpression in A549 cells. Inhibition of miR-103a-3p significantly enhanced the luciferase activity associated with the wild-type 3′-UTR\", whereas the mutant 3′-UTR showed no effect). Luciferase measured 24 h post-transfection normalized to Renilla (pRL-TK) in triplicate."
+  "notes": "Results (Fig. 4E): confirmed seed-sequence dependence via a 3-nucleotide mutation in the third binding site (\"wild-type 3′-UTR significantly repressed the luciferase activity following miR-103a-3p overexpression in A549 cells. Inhibition of miR-103a-3p significantly enhanced the luciferase activity associated with the wild-type 3′-UTR\", whereas the mutant 3′-UTR showed no effect). Luciferase measured 24 h post-transfection normalized to Renilla (pRL-TK) in triplicate. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — direct microRNA binding to the NF1 3'-UTR mRNA target site; TARGETS requires from: [Drug] and INHIBITS requires from: [Drug, Protein] in edge_constraints.yaml v2.2, so no Biolink predicate fits cleanly). Note on miR-103a-3p locus ambiguity: mature human hsa-miR-103a-3p is encoded by both MIR103A1 (NCBIGene:406895) and MIR103A2 (NCBIGene:406896), so both Gene nodes are listed. Entities (HAS_OBJECT): NCBIGene:406895 (MIR103A1), NCBIGene:406896 (MIR103A2), NCBIGene:4763 (NF1), MONDO:0005233 (non-small cell lung carcinoma), CVCL_0023 (A-549). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0023 (A-549), tissue_id=UBERON:0002048 (lung), assay_id=null (dual-luciferase reporter assay; no verified OBI term selected), evidence_type=ECO:0000178 (in vivo assay evidence — living cells in culture) verified. RTX-KG2c check (2026-12-27): NCBIGene:4763 -> MONDO:0005233 (0 edges). Sources (accessed 2026-12-27): scripts/batch_ground_lookup.py (SRI Name Resolver, SRI Node Normalizer, RTX-KG2c), scripts/identifier_lookups.py (NCBI Taxonomy, Cellosaurus, EBI OLS4 UBERON/ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }

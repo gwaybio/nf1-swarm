@@ -8,7 +8,48 @@
   "source_date": "2020-01-03",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406895",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:406896",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5594",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5595",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0070371",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_0023",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,21 +60,26 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "A549",
-  "cell_line_id": null,
+  "cell_line_id": "CVCL_0023",
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "lung",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0002048",
   "genotype": null,
   "genotype_id": null,
-  "assay_id": null,
+  "assay_id": "OBI:0000854",
   "variant": null,
   "pending_id": "443b915e",
   "claim_text": "siRNA-mediated silencing of NF1 reverses the suppression of ERK phosphorylation (p-ERK Thr202/Tyr204) caused by miR-103a-3p inhibition in human A549 non-small cell lung cancer cells.",
@@ -43,5 +89,5 @@
   "source_quote": "In contrast, silencing NF1 reverses the inhibition of miR-103a-3p on ERK phosphorylation (Fig. 5B).",
   "construct": "NF1 siRNA (50 nM) and miR-103a-3p inhibitor (100 nM)",
   "assay": "western blot",
-  "notes": "Materials and methods (Cell transfection; Protein extraction and western blotting): NF1 silenced with 50 nM siRNA and miR-103a-3p inhibited with 100 nM inhibitor in A549 cells; p-ERK (Thr202/Tyr204) measured by western blot 72 h post-transfection in triplicate. Quantitative values are shown only in Fig. 5B."
+  "notes": "Materials and methods (Cell transfection; Protein extraction and western blotting): NF1 silenced with 50 nM siRNA and miR-103a-3p inhibited with 100 nM inhibitor in A549 cells; p-ERK (Thr202/Tyr204) measured by western blot 72 h post-transfection in triplicate. Quantitative values are shown only in Fig. 5B. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — epistasis/rescue experiment showing NF1 siRNA silencing reverses miR-103a-3p-inhibitor-mediated suppression of p-ERK1/2 Thr202/Tyr204; no single Biolink predicate in edge_constraints.yaml v2.2 captures conditional miRNA-NF1-ERK rescue). Note on miR-103a-3p locus ambiguity: mature human hsa-miR-103a-3p is encoded by both MIR103A1 (NCBIGene:406895) and MIR103A2 (NCBIGene:406896), so both Gene nodes are listed. Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NCBIGene:406895 (MIR103A1), NCBIGene:406896 (MIR103A2), NCBIGene:5594 (MAPK1 / ERK2), NCBIGene:5595 (MAPK3 / ERK1), GO:0070371 (ERK1 and ERK2 cascade), MONDO:0005233 (non-small cell lung carcinoma), CVCL_0023 (A-549). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_0023 (A-549), tissue_id=UBERON:0002048 (lung), assay_id=OBI:0000854 (western blot assay), evidence_type=ECO:0000178 (in vivo assay evidence — living cells in culture) verified. RTX-KG2c check (2026-12-27): UniProtKB:P21359 -> NCBIGene:5594 (0 edges), UniProtKB:P21359 -> NCBIGene:5595 (0 edges), NCBIGene:4763 -> MONDO:0005233 (0 edges). Sources (accessed 2026-12-27): scripts/batch_ground_lookup.py (SRI Name Resolver, SRI Node Normalizer, RTX-KG2c), scripts/identifier_lookups.py (NCBI Taxonomy, Cellosaurus, EBI OLS4 UBERON/OBI/ECO), edge_constraints.yaml v2.2, claim_contract.yaml v3.0."
 }
