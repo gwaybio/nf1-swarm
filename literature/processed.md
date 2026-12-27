@@ -3922,3 +3922,4 @@
 | Xi et al. (2023) BMJ Case Rep | 37669821 | 2 | 2026-12-27 | 1b1e80cf, d327161d |
 | Yanai et al. (2023) | 37609106 | 4 | 2026-12-27 | 31bccace, 4fa7871c, 97f2a1e8, 7cffa808 |
 | Anand N et al. (2023) — Indian J Anaesth | 37601929 | 3 | 2026-12-27 | ef2e3399, 1352c6e1, 64068752 |
+| Traore WM, Merbouh S, Diallo ID et al. (2023) — Radiol Case Rep | 37448607 | 3 | 2026-12-27 | 0a94a0b9, caad4a96, ba6a758b |
