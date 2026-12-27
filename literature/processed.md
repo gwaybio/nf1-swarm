@@ -3577,3 +3577,4 @@
 | Yamamoto et al. (2021) J Toxicol Pathol | 34629735 | 4 | 2026-12-27 | pending_1d3f4f3d, pending_80654cf6, pending_25f5ccdf, pending_e12b610b |
 | Rubinstein et al. (2021) — Front Genet | 34630515 | 8 | 2026-12-27 | b03bc071, 39de8ac9, 79bc161c, 73b6507e, 78e05a75, 997939a0, 8657887c, 612a6028 |
 | Morales CE, Stieglitz E, Kogan SC et al. (2021) Blood Adv | 34464969 | 4 | 2026-12-27 | 5832fce6, 0812e1e3, 5a5a1d4f, f45f56dd |
+| He S, Zimmerman MW, Layden HM et al. (2021) Oncogene | 34331013 | 16 | 2026-12-27 | 4c771f13, 3ec4776a, 8f3872b6, bb0a4aee, 8496b48f, eb80533d, 72461fe9, 3df0990d, 5bec2c6c, 12424b1c, fd19bb5e, a98a3797, 965e9ef8, 820bd921, 401b8f16, 1906ea24 |
