@@ -3921,3 +3921,4 @@
 | Mukit FA, Cape HT, Huq SS et al. (2023) | 37809258 | 4 | 2026-12-27 | 4172118e, 5b600e6e, 56c14f38, 54bbf372 |
 | Xi et al. (2023) BMJ Case Rep | 37669821 | 2 | 2026-12-27 | 1b1e80cf, d327161d |
 | Yanai et al. (2023) | 37609106 | 4 | 2026-12-27 | 31bccace, 4fa7871c, 97f2a1e8, 7cffa808 |
+| Anand N et al. (2023) — Indian J Anaesth | 37601929 | 3 | 2026-12-27 | ef2e3399, 1352c6e1, 64068752 |
