@@ -8,7 +8,28 @@
   "source_year": 2018,
   "source_date": "2018-04-27",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4089",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "UNII:PQX0D8J21J",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005575",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,10 +40,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_type": null,
   "tissue": null,
@@ -37,5 +64,5 @@
   "knowledge_level": "observation",
   "assay": "targeted next-generation sequencing (416 cancer-relevant genes)",
   "source_quote": "Of note, two patients carrying both SMAD4 and NF1 mutations had the shortest PFS in our data set (12 and 37 days, respectively, Fig. 1).",
-  "notes": "Cohort of 33 Chinese mCRC patients with overall PFS ranging from 12 to 959 days and median PFS of 211 days (Results, Fig. 1, Table 2). Descriptive observation of n=2 double-mutant patients without a separate statistical test vs single-mutant subsets."
+  "notes": "Cohort of 33 Chinese mCRC patients with overall PFS ranging from 12 to 959 days and median PFS of 211 days (Results, Fig. 1, Table 2). Descriptive observation of n=2 double-mutant patients without a separate statistical test vs single-mutant subsets. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — descriptive clinical PFS outcome for n=2 co-occurring somatic SMAD4/NF1 double-mutant mCRC patients on cetuximab-based therapy; no fitting Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): NCBIGene:4763 (NF1), NCBIGene:4089 (SMAD4), UNII:PQX0D8J21J (Cetuximab; biologic canonical ID per node_schemas.yaml v2.1), MONDO:0005575 (colorectal cancer; metastatic CRC has no distinct MONDO term). Context: organism_id=NCBITaxon:9606 (Homo sapiens); assay_id omitted (no exact OBI term for 416-gene targeted NGS panel); ECO:0000180 (clinical study evidence) verified against claim_contract.yaml v3.0. RTX-KG2 edge check (2026-12-27): 0 direct edges for NCBIGene:4763|MONDO:0005575, NCBIGene:4089|MONDO:0005575, UNII:PQX0D8J21J|MONDO:0005575, NCBIGene:4763|UNII:PQX0D8J21J, and NCBIGene:4089|UNII:PQX0D8J21J. Sources: SRI Name Resolver & Node Normalizer via scripts/batch_ground_lookup.py, nf1_core_cache, edge_constraints.yaml v2.2, node_schemas.yaml v2.1, claim_contract.yaml v3.0, RTX-KG2c PloverDB (accessed 2026-12-27)."
 }
