@@ -3800,3 +3800,4 @@
 | Vagge et al. (2021) PLoS One | 33956880 | 10 | 2026-12-27 | pending_1953addd, pending_db221f36, pending_61fb5cde, pending_f63138b3, pending_a6f86120, pending_a962dd44, pending_20f1b9e5, pending_abef4771, pending_aa0271d7, pending_7e36fa36 |
 | Oliveira LB, Geller M, Cunha KS et al. (2021) — Heliyon — Topical diclofenac after laser microporation of cNFs | 33817379 | 7 | 2026-12-27 | 0d39a7b2, 558e7e0b, 98cfa74c, 5776621e, d1d87406, fddb107a, 531ded3b |
 | Janusz JA, Klein-Tasman BP, Payne JM et al. (2021) — Neurology | 34230205 | 4 | 2026-12-27 | pending_770f5a85, pending_499819fd, pending_f7923793, pending_821e7921 |
+| Fijałkowska M, Antoszewski B (2020) | 33240020 | 7 | 2026-12-27 | 2dba55ce, e48be37d, b5fdd20b, b34215cb, fb85a02a, bf419e93, 28ba2898 |
