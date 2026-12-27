@@ -32,7 +32,7 @@ RETURN s.id, type(r) AS predicate, o.id,
 ORDER BY c.evidence_strength DESC
 ```
 
-Use case: prioritizes Dirk's literature search for corroborating or contradicting evidence. Highest-value targets for Stan's bias assessment.
+Use case: prioritizes Dirk's literature search for corroborating or contradicting evidence.
 
 ## Pattern 3: Disputed territory
 

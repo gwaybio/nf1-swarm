@@ -5,7 +5,7 @@
 Generic `ABOUT` edges between Claim nodes and entity nodes make the graph a tagged document store, not a traversable knowledge graph. The semantic predicate (TREATS, INHIBITS, etc.) is entombed in `semantic_triple.predicate` as a string property, not graph topology. This prevents:
 - Metapath queries (Drug→Gene→Disease inference paths)
 - Link prediction and gap discovery
-- Stan's evidence aggregation across corroborating claims
+- Candidate retrieval for evidence review
 - Typed traversal: "what do we know about NF1 → selumetinib mechanistically?"
 
 ## Consensus pattern: dual encoding
@@ -48,7 +48,7 @@ ORDER BY target.degree DESC
 
 This query is impossible with ABOUT edges. Typed edges are what make inference possible.
 
-## Stan's aggregation query (typed edge layer)
+## Finding positive candidates (typed edge layer)
 
 ```cypher
 MATCH (s {id: $drug})-[e:TREATS {result_polarity: 'positive'}]->(o {id: $disease})
@@ -57,7 +57,7 @@ MATCH (c:Claim {claim_id: cid})-[:EXTRACTED_FROM]->(p:Publication)
 RETURN c.claim_id, p.pmid, c.evidence_strength
 ```
 
-Filter on polarity before counting support: positive and negative claims coalesce onto separate edges, so negative claims sit on `{result_polarity: 'negative'}` and are never counted as positive support (on pre-rebuild edges where `result_polarity` may be unset, filter with `WHERE coalesce(e.result_polarity, 'positive') = 'positive'`). This is a real graph query, not text parsing across claim node properties. Count independent studies (distinct source trials), not claims: several claims from one trial are one study.
+This query finds candidates, not independent studies. Check negative edges and claim-only results separately; verify contrast and shared units from the sources before counting contributions.
 
 ## Negative results and coalescing
 
