@@ -8,7 +8,44 @@
   "source_date": "2025-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:5133",
+      "name": "PDCD1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7048",
+      "name": "TGFBR2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "name": "EGFR (HER1)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "name": "sNF96.2",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +57,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "80dfc75b",
@@ -30,8 +72,10 @@
   "knowledge_level": "observation",
   "source_quote": "Similarly, PDCD1-edited 806 (referred to as 806-PKO) also exhibited enhanced anti-tumor efficacy compared to 806-EP, although the improvement was less pronounced than that observed with 806-TKO. However, the double knockout of TGFBR2 and PDCD1 (referred to as 806-DKO) did not result in a synergistic enhancement of anti-tumor efficacy compared to 806-TKO (Fig. 4A).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "sNF96.2-luci",
+  "cell_line_id": "CVCL_K281",
   "construct": "806-PKO (PDCD1-knockout) and 806-DKO (TGFBR2/PDCD1 double-knockout) anti-HER1 CAR-T",
   "assay": "luciferase-based cytolysis assay",
-  "notes": "From Fig. 4A: PDCD1 indel frequency was ~60% by TIDE (Figure S3A); 3 technical replicates, repeated 2 times; 2-way ANOVA and Dunnett's multiple comparisons test."
+  "notes": "From Fig. 4A: PDCD1 indel frequency was ~60% by TIDE (Figure S3A); 3 technical replicates, repeated 2 times; 2-way ANOVA and Dunnett's multiple comparisons test. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — comparative and non-synergistic in vitro cytolysis of PDCD1-KO and TGFBR2/PDCD1 double-KO 806 anti-HER1 CAR-T constructs has no clean Biolink predicate in edge_constraints.yaml v2.2 and CAR-T constructs lack canonical Drug CURIEs). Entities (HAS_OBJECT): Gene NCBIGene:5133 (PDCD1), Gene NCBIGene:7048 (TGFBR2), Protein UniProtKB:P00533 (EGFR/HER1), Disease MONDO:0018975 (neurofibromatosis type 1), Disease MONDO:0017827 (malignant peripheral nerve sheath tumor), CellLine CVCL_K281 (sNF96.2, parental line of sNF96.2-luci). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_K281 (parental sNF96.2), assay_id left null, evidence_type=ECO:0000178 verified. RTX-KG2c check (2026-12-27): 0 direct edges for NCBIGene:5133 -> MONDO:0017827 and NCBIGene:7048 -> MONDO:0017827. Sources (2026-12-27): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), Cellosaurus & NCBI Taxonomy & ECO (via identifier_lookups.py), RTX-KG2c PloverDB."
 }

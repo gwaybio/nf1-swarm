@@ -8,7 +8,38 @@
   "source_date": "2025-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "name": "Plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P01137",
+      "name": "TGFB1 (TGF-beta-1)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7040",
+      "name": "TGFB1",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "51b59364",
@@ -30,7 +66,9 @@
   "knowledge_level": "observation",
   "source_quote": "As shown in Fig. 3A and Table 4, all but three NF1 samples exhibited moderate to high-level expression of TGFβ1 and PDL1, with significant intensity for both factors (Fig. 3A, B).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "intraspinal neurofibroma and plexiform neurofibroma",
   "assay": "immunohistochemistry",
-  "notes": "From Table 1 and Table 4 (NF1 cohort, n=25): TGFβ1 IHC staining intensity was ++++ in 0/25, +++ in 18/25, ++ in 4/25, + in 3/25, and - in 0/25 (Abcam ab215715)."
+  "assay_id": "OBI:0001986",
+  "notes": "From Table 1 and Table 4 (NF1 cohort, n=25): TGFβ1 IHC staining intensity was ++++ in 0/25, +++ in 18/25, ++ in 4/25, + in 3/25, and - in 0/25 (Abcam ab215715). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative IHC protein expression prevalence in an archival tumor cohort has no clean Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): Disease MONDO:0018975 (neurofibromatosis type 1), Phenotype HP:0009732 (Plexiform neurofibroma), Phenotype HP:0001067 (Neurofibroma), Protein UniProtKB:P01137 (TGFB1), Gene NCBIGene:7040 (TGFB1). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry), tissue_id left null (tumor identity grounded in MONDO/HPO), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-27): 0 direct edges for NCBIGene:7040 -> MONDO:0018975. Sources (2026-12-27): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (OBI/ECO), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB."
 }

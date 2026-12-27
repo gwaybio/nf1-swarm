@@ -8,7 +8,38 @@
   "source_date": "2025-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "name": "Plexiform neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "name": "Neurofibroma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "name": "EGFR (HER1)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:1956",
+      "name": "EGFR",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "b43849dc",
@@ -30,7 +66,9 @@
   "knowledge_level": "observation",
   "source_quote": "Notably, all samples, including the 25 NF1 and 60 SWN-NOS cases, exhibited moderate to high expression of HER1 (Fig. 1B).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "intraspinal neurofibroma and plexiform neurofibroma",
   "assay": "immunohistochemistry",
-  "notes": "From Table 1 (25 NF1 patients, median age 51.8 years, intraspinal neurofibromas + plexiform neurofibromas) and Table 3: HER1 IHC staining in NF1 tumors was ++++ in 1/25, +++ in 16/25, ++ in 8/25, + in 0/25, and - in 0/25 (rabbit anti-human HER1, Abcam ab52894)."
+  "assay_id": "OBI:0001986",
+  "notes": "From Table 1 (25 NF1 patients, median age 51.8 years, intraspinal neurofibromas + plexiform neurofibromas) and Table 3: HER1 IHC staining in NF1 tumors was ++++ in 1/25, +++ in 16/25, ++ in 8/25, + in 0/25, and - in 0/25 (rabbit anti-human HER1, Abcam ab52894). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — quantitative IHC protein expression prevalence in an archival tumor cohort has no clean Biolink predicate in edge_constraints.yaml v2.2). Entities (HAS_OBJECT): Disease MONDO:0018975 (neurofibromatosis type 1), Phenotype HP:0009732 (Plexiform neurofibroma), Phenotype HP:0001067 (Neurofibroma), Protein UniProtKB:P00533 (EGFR/HER1), Gene NCBIGene:1956 (EGFR). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id=OBI:0001986 (immunohistochemistry), tissue_id left null (tumor identity grounded in MONDO/HPO), evidence_type=ECO:0000180 verified. RTX-KG2c check (2026-12-27): 0 direct edges for NCBIGene:1956 -> MONDO:0018975. Sources (2026-12-27): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (OBI/ECO), NCBI Taxonomy (via identifier_lookups.py), RTX-KG2c PloverDB."
 }

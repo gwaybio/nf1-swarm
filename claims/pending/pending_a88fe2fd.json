@@ -8,7 +8,38 @@
   "source_date": "2025-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7048",
+      "name": "TGFBR2",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P00533",
+      "name": "EGFR (HER1)",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "name": "malignant peripheral nerve sheath tumor",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_K281",
+      "name": "sNF96.2",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,6 +51,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "a88fe2fd",
@@ -30,8 +66,10 @@
   "knowledge_level": "statistical_association",
   "source_quote": "When co-cultured with sNF96.2-luci cells, TGFBR2-edited 806 (referred to as 806-TKO) demonstrated a significant advantage at an E:T ratio of 0.25:1 compared to control 806 electroporated without ribonucleoproteins (referred to as 806-EP), showing 94% versus 60% efficacy, respectively. This advantage became more pronounced at lower E:T ratios of 0.125:1 (806-TKO vs. 806-EP: 76% vs.45%) and 0.0625:1 (806-TKO vs. 806-EP: 24.5% vs. 2.7%).",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "sNF96.2-luci",
+  "cell_line_id": "CVCL_K281",
   "construct": "806-TKO (TGFBR2-knockout anti-HER1 CAR-T)",
   "assay": "luciferase-based cytolysis assay",
-  "notes": "From Fig. 4A: 2-way ANOVA and Dunnett's multiple comparisons test (3 technical replicates, repeated 2 times); TGFBR2 indel frequency was ~70% by TIDE (Figure S3A). Corroborated by Caspase-3 apoptosis assay (Fig. 4B, C)."
+  "notes": "From Fig. 4A: 2-way ANOVA and Dunnett's multiple comparisons test (3 technical replicates, repeated 2 times); TGFBR2 indel frequency was ~70% by TIDE (Figure S3A). Corroborated by Caspase-3 apoptosis assay (Fig. 4B, C). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — CRISPR/Cas9 TGFBR2 knockout in custom 806 anti-HER1 CAR-T cells enhancing in vitro cytolysis has no clean Biolink predicate in edge_constraints.yaml v2.2 and CAR-T constructs lack canonical Drug CURIEs). Entities (HAS_OBJECT): Gene NCBIGene:7048 (TGFBR2), Protein UniProtKB:P00533 (EGFR/HER1), Disease MONDO:0018975 (neurofibromatosis type 1), Disease MONDO:0017827 (malignant peripheral nerve sheath tumor), CellLine CVCL_K281 (sNF96.2, parental line of sNF96.2-luci). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_K281 (parental sNF96.2), assay_id left null, evidence_type=ECO:0000178 verified. RTX-KG2c check (2026-12-27): 0 direct edges for NCBIGene:7048 -> MONDO:0017827. Sources (2026-12-27): SRI Name Resolver & SRI Node Normalizer (via batch_ground_lookup.py), Cellosaurus & NCBI Taxonomy & ECO (via identifier_lookups.py), RTX-KG2c PloverDB."
 }
