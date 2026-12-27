@@ -3963,3 +3963,4 @@
 | Shongwe & Mpe (2021) — Afr J Thorac Crit Care Med | 35359697 | 2 | 2026-12-27 | pending_351a0da9, pending_c6084221 |
 | Shahait et al. (2022) Cureus — Adrenal MPNST in NF1 | 35251852 | 3 | 2026-12-27 | 5c8500b9, 648e9758, 9f2356d3 |
 | Grosek et al. (2022) — J Minim Access Surg | 35046164 | 4 | 2026-12-27 | pending_44829e75, pending_4e74b71b, pending_64763399, pending_aa95e460 |
+| Kim Y, Malicki D, Levy M et al. (2022) BMJ Case Rep | 35228248 | 6 | 2026-12-27 | 123e80bc, 2a0987d8, c09599f8, 03291dd8, 6e4b4d42, 6fa99be5 |
