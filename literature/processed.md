@@ -3878,3 +3878,4 @@
 | Nakamura T, Nemoto T, Arai M et al. (1994) — Am J Pathol | 8129040 | 8 | 2026-12-27 | pending_5b687cad, pending_ba645ff3, pending_c0ce8c12, pending_15e4a80c, pending_25e2487a, pending_36f08f61, pending_d97f4c68, pending_5010a493 |
 | Xu W, Liu L, Black DM et al. (1991) Nucleic Acids Res | 1679929 | 2 | 2026-12-27 | 94a1be38, 3b77fd6e |
 | Kinami et al. (2025) | 41625120 | 3 | 2026-12-27 | 44061882, 637cdf47, bc17a046 |
+| Clissa PB et al. (2025) | 40625468 | 3 | 2026-12-27 | 5a562b24, 6caea4fa, 12333784 |
