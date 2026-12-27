@@ -7,7 +7,13 @@
   "source_date": "2023-04-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,9 +25,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "c78ed7e6",
   "claim_text": "The protective allele (T) of rs35888506 in intron 36 of the canonical NF1 transcript is computationally predicted to convert a GC 5' splice site into a stronger GT 5' splice site, activating an alternative 97 bp exon that generates an out-of-frame transcript anticipated to undergo nonsense-mediated decay.",
   "claim_type": "molecular_function",
@@ -34,5 +46,5 @@
     "reference_sequence": "ENST00000358273.9"
   },
   "source_quote": "The protective allele of rs35888506 (T), located in intron 36 of the NF1 canonical transcript, is predicted to activate an alternative 97 bp exon (Figure 1A) by conversion of the pre-existing GC 5′ splice site into a stronger GT 5′ splice site (Table 2; Figure S2A). We anticipate that the resultant out-of-frame transcript, which is not present in the Ensembl database, would be subject to nonsense-mediated decay (NMD) (Figure 1A).",
-  "notes": "Table 1 reports SpliceAI max delta score 0.11, effect allele frequency 0.45, HGVS ENST00000358273.9(NF1):c.4836–1609C>T, predicted consequence p.(Phe1613fs); Table 2 reports alternative exon ENSE00003938169 (chr17:31,324,113–31,324,209, GRCh38), SNP at +2 relative to 5' ss, H-bond = 17.5. Not supported by GTEx sQTL data. Text also notes this exon is exon 2 of an Ensembl-annotated alternative transcript encoding an N-terminal truncated 1,027-aa NF1 protein."
+  "notes": "Table 1 reports SpliceAI max delta score 0.11, effect allele frequency 0.45, HGVS ENST00000358273.9(NF1):c.4836–1609C>T, predicted consequence p.(Phe1613fs); Table 2 reports alternative exon ENSE00003938169 (chr17:31,324,113–31,324,209, GRCh38), SNP at +2 relative to 5' ss, H-bond = 17.5. Not supported by GTEx sQTL data. Text also notes this exon is exon 2 of an Ensembl-annotated alternative transcript encoding an N-terminal truncated 1,027-aa NF1 protein. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — in silico splicing prediction of 5' splice-site conversion, alternative 97 bp exon activation, and nonsense-mediated decay of NF1 transcript; no Biolink predicate in edge_constraints.yaml v2.2 encodes splicing/NMD predictions). Entities (HAS_OBJECT): Gene NCBIGene:4763 (NF1, HGNC:7765). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no exact OBI term for SpliceAI/HEXplorer), evidence_type=ECO:0007672 verified. Variant left unnormalized (variant_normalizer.py cannot normalize Ensembl transcript ENST00000358273.9 without a RefSeq accession; preserved verbatim per protocol). Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer via batch_ground_lookup.py (edge_constraints.yaml v2.2, node_schemas.yaml v2.1), identifier_lookups.py, RTX-KG2c PloverDB."
 }

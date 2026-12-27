@@ -7,7 +7,18 @@
   "source_date": "2023-04-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,9 +30,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "e589fcf3",
   "claim_text": "The protective allele (A) of rs7502834 in intron 57 of the canonical NF1 transcript is computationally predicted to strengthen an intronic splicing enhancer motif (ΔHZEI = −1.66) and promote inclusion of a 77 bp alternative exon (exon 58) containing a termination codon predicted to truncate 32 amino acids from the NF1 C terminus.",
   "claim_type": "molecular_function",
@@ -34,5 +51,5 @@
     "reference_sequence": "ENST00000358273.9"
   },
   "source_quote": "The protective allele of rs7502834 (A), located in intron 57 of the NF1 canonical transcript, is predicted to lead to the inclusion of a 77 bp alternative exon (exon 58; Figure 2A) through strengthening of an intronic spicing enhancer motif (ΔHZEI = −1.66; Table 2) downstream of the exon 5′ splice site (Figure S2C). Inclusion of this alternative exon generates an Ensembl-annotated alternative transcript (Figure 2A), and a termination codon near the 3′ end of this alternative exon is predicted to truncate 32 amino acids from the C terminus of NF1.",
-  "notes": "Table 1 reports SpliceAI max delta score 0.02 and predicted protein consequence p.(Gly2793fs) on MANE Select transcript ENST00000358273.9; Table 2 reports alternative exon ENSE00003966146 (chr17:31,362,288–31,362,364, GRCh38), SNP at +48 relative to 5' ss. Paper typo 'spicing' preserved verbatim in source_quote."
+  "notes": "Table 1 reports SpliceAI max delta score 0.02 and predicted protein consequence p.(Gly2793fs) on MANE Select transcript ENST00000358273.9; Table 2 reports alternative exon ENSE00003966146 (chr17:31,362,288–31,362,364, GRCh38), SNP at +48 relative to 5' ss. Paper typo 'spicing' preserved verbatim in source_quote. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — in silico splicing prediction of intronic splicing enhancer strengthening, alternative exon 58 inclusion, and C-terminal 32-aa truncation of NF1; no Biolink predicate in edge_constraints.yaml v2.2 encodes splicing/truncation predictions). Entities (HAS_OBJECT): Gene NCBIGene:4763 (NF1, HGNC:7765), Protein UniProtKB:P21359 (Neurofibromin). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no exact OBI term for SpliceAI/HEXplorer), evidence_type=ECO:0007672 verified. Variant left unnormalized (variant_normalizer.py cannot normalize Ensembl transcript ENST00000358273.9 without a RefSeq accession; preserved verbatim per protocol). Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer via batch_ground_lookup.py (edge_constraints.yaml v2.2, node_schemas.yaml v2.1), identifier_lookups.py, RTX-KG2c PloverDB."
 }

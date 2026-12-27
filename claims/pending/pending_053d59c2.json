@@ -7,7 +7,18 @@
   "source_date": "2023-04-13",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P21359",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,9 +30,15 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "053d59c2",
   "claim_text": "The protective allele (A) of rs2854320 in intron 57 of the canonical NF1 transcript is computationally predicted to create a branchpoint motif leading to inclusion of a downstream alternative exon that inserts 18 amino acids in frame at the C terminus of canonical NF1.",
   "claim_type": "molecular_function",
@@ -34,5 +51,5 @@
     "reference_sequence": "ENST00000358273.9"
   },
   "source_quote": "The protective allele of rs2854320 (A), located in intron 57 of the NF1 canonical transcript, is predicted to create a branchpoint motif (Table 2) that would be expected to result in inclusion of an alternative exon downstream in an alternative transcript (Figures 1B and S2B), which is not present in the Ensembl database. We project that translation of this transcript would insert 18 amino acids (in frame) at the C terminus of the canonical NF1 protein.",
-  "notes": "Table 1 reports SpliceAI max delta score 0.01, effect allele frequency 0.50, 54 bp alternative exon, predicted consequence p.(Pro2792_Gly2793ins18) on ENST00000358273.9; Table 2 reports alternative exon ENSE00001657839 (chr17:31,367,225–31,367,278, GRCh38), SNP at −180 relative to 3' ss, ΔHZEI = 6.41 (ISE loss; branchpoint gain TCTCT → TCTAT). Not supported by GTEx sQTL data. Text also notes this exon is the penultimate exon of three Ensembl-annotated NF1 isoforms, including ENST00000456735.6 (2,502 aa, PDB:H0Y465)."
+  "notes": "Table 1 reports SpliceAI max delta score 0.01, effect allele frequency 0.50, 54 bp alternative exon, predicted consequence p.(Pro2792_Gly2793ins18) on ENST00000358273.9; Table 2 reports alternative exon ENSE00001657839 (chr17:31,367,225–31,367,278, GRCh38), SNP at −180 relative to 3' ss, ΔHZEI = 6.41 (ISE loss; branchpoint gain TCTCT → TCTAT). Not supported by GTEx sQTL data. Text also notes this exon is the penultimate exon of three Ensembl-annotated NF1 isoforms, including ENST00000456735.6 (2,502 aa, PDB:H0Y465). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 — in silico splicing prediction of branchpoint motif creation, alternative exon inclusion, and 18-aa in-frame C-terminal insertion in NF1; no Biolink predicate in edge_constraints.yaml v2.2 encodes splicing/insertion predictions). Entities (HAS_OBJECT): Gene NCBIGene:4763 (NF1, HGNC:7765), Protein UniProtKB:P21359 (Neurofibromin). Context: organism_id=NCBITaxon:9606 (Homo sapiens), assay_id left null (no exact OBI term for SpliceAI/HEXplorer), evidence_type=ECO:0007672 verified. Variant left unnormalized (variant_normalizer.py cannot normalize Ensembl transcript ENST00000358273.9 without a RefSeq accession; preserved verbatim per protocol). Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer via batch_ground_lookup.py (edge_constraints.yaml v2.2, node_schemas.yaml v2.1), identifier_lookups.py, RTX-KG2c PloverDB."
 }
