@@ -3653,3 +3653,4 @@
 | Gregersen et al. (2012) — Goblet cell carcinoid in a patient with NF1 | 23304574 | 3 | 2026-12-27 | 4b081b7d, 5e2d10d0, 9a07c12e |
 | Mellert K, Uhl M, Högel J et al. (2011) — Genes (Basel) | 24710210 | 8 | 2026-12-27 | de267eaf, 0d4d2a1c, 5bd85893, ec5b9fae, 2a02a3dc, 9711c55f, 44540d5f, 15707058 |
 | Fox CJ, Tomajian S, Kaye AJ et al. (2012) — Ochsner J | 22778675 | 20 | 2026-12-27 | d7739226, 7c5a0756, 3ba3af56, 45cb3ba6, f60670c5, d615503c, ec842a71, 2bee12d4, 86d071cb, f1804122, 7c1605a8, 7fbc919d, 4db7ac33, e24c67ff, 3425cec6, 9001f4a5, e7ecef7e, 13fccdcf, a63c70f8, 6a41c805 |
+| He et al. (2012) PLoS One | 23144792 | 16 | 2026-12-27 | d8d5c9c0, 2d076ec6, ed9a5dce, 4f988f6d, faf17c87, 0cab5e5a, 99303a30, fb7abb62, cb03fcf9, 443f6ec2, f4841462, 4f3d3c12, 11a6ae36, 39cf1201, 5a480cef, 99d020cf |
