@@ -3663,3 +3663,4 @@
 | Sun T, Gianino SM, Jackson E et al. (2010) — J Neuroimmunol | 20554030 | 3 | 2026-12-27 | a9985c20, 9b6ae6c6, c66558ab |
 | Jeong et al. (2010) J Korean Med Sci | 20436723 | 4 | 2026-12-27 | pending_0e5cfbad, pending_010ac9d4, pending_9d79df52, pending_d6a48ef7 |
 | Praxedes et al. (2010) | 21031083 | 1 | 2026-12-27 | pending_c3186fda |
+| Pros et al. (2010) Eur J Hum Genet | 19935827 | 4 | 2026-12-27 | f186fe4b, e54f7a17, 0f9b3ac6, 88e4f18a |
