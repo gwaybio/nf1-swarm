@@ -8,7 +8,28 @@
   "source_date": "2018-03-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:693226",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005233",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_B260",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +40,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "cell_line": "PC-9",
+  "cell_line_id": "CVCL_B260",
   "pending_id": "35fadf8b",
   "claim_text": "Transfection of miR-641 mimic significantly decreases luciferase reporter activity driven by the third predicted binding site of the NF1 3'-UTR in human NSCLC PC-9 cells, indicating direct targeting of NF1.",
   "claim_type": "molecular_function",
@@ -33,5 +61,5 @@
   "source_quote": "Our luciferase assay results show that transfection of miR‐641 mimic significantly decreased the luciferase activity in the group that transfected with third site of NF1 3`‐UTR (Fig. 4C), suggesting that miR‐641 directly interacts with the third site of NF1 3`‐URT.",
   "construct": "NF1 3'-UTR third binding site firefly luciferase reporter and miR-641 mimic",
   "assay": "dual-luciferase reporter assay",
-  "notes": "Results ('miR-641 activates ERK signaling by direct targeting of NF1 in NSCLC cells') and Fig. 4C-D legends: 48 h dual-luciferase assay in PC-9 cells normalized to Renilla luciferase; a 3-nucleotide mutation in the third NF1 3'-UTR binding site abrogated miR-641-mediated repression (Fig. 4D). Source quote preserves the paper's verbatim spelling '3`-URT'."
+  "notes": "Results ('miR-641 activates ERK signaling by direct targeting of NF1 in NSCLC cells') and Fig. 4C-D legends: 48 h dual-luciferase assay in PC-9 cells normalized to Renilla luciferase; a 3-nucleotide mutation in the third NF1 3'-UTR binding site abrogated miR-641-mediated repression (Fig. 4D). Source quote preserves the paper's verbatim spelling '3`-URT'. Grounding (Otto, 2026-12-27): SRI Name Resolver & Node Normalizer (2026-12-27), Cellosaurus (CVCL_B260 = PC-9), NCBI Taxonomy (NCBITaxon:9606 = Homo sapiens), ECO (ECO:0000178 = in vivo assay evidence, living cells in culture). Claim-only (semantic_triple: null): microRNA 3'-UTR binding/repression (MIR641 NCBIGene:693226 -> NF1 NCBIGene:4763) has no fitting Biolink predicate in edge_constraints.yaml (INHIBITS/TARGETS require Drug or Protein subject). RTX-KG2 check (2026-12-27): 0 matches for NCBIGene:693226|NCBIGene:4763."
 }
