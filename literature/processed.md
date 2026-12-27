@@ -3668,3 +3668,4 @@
 | Rafty LA, Santiago FS, Khachigian LM (2002) EMBO J — NF1/X (NFIX, Nuclear Factor I/X) repression of PDGF-A; out of scope, 0 NF1 claims | 11823426 | 0 | 2026-12-27 | 0 claims |
 | Schmegner C, Hoegel J, Vogel W et al. (2007) — Genetics | 17057231 | 2 | 2026-12-27 | e818a1aa, c843a968 |
 | Wang Z, Bai L, Hsieh YJ, Roeder RG (2000) EMBO J — Nuclear factor 1 (NF1/NFI) transcription factor family and human RNA polymerase III termination/reinitiation on adenovirus VA1 gene; out of scope, not neurofibromin/Neurofibromatosis type 1 (0 NF1 claims) | 11118217 | 0 | 2026-12-27 | 0 claims |
+| Huang et al. (2006) Mol Cell Biol | 16914719 | 12 | 2026-12-27 | pending_fb3c009a, pending_c594d3b7, pending_98a4d428, pending_cdaedb6c, pending_5b22d8fb, pending_d68729eb, pending_fd583690, pending_ef1f7123, pending_607b11ba, pending_d91d849b, pending_def1b9d7, pending_3eca75bb |
