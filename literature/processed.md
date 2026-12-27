@@ -3876,3 +3876,4 @@
 | Cho et al. (1995) J Virol | 7474134 | 2 | 2026-12-27 | a9d50271, 84765250 |
 | Nur-E-Kamal MS, Maruta H (1992) Mol Biol Cell | 1362901 | 5 | 2026-12-27 | pending_8e549677, pending_344f5886, pending_ed23c6b2, pending_e8890bc3, pending_46646b1c |
 | Nakamura T, Nemoto T, Arai M et al. (1994) — Am J Pathol | 8129040 | 8 | 2026-12-27 | pending_5b687cad, pending_ba645ff3, pending_c0ce8c12, pending_15e4a80c, pending_25e2487a, pending_36f08f61, pending_d97f4c68, pending_5010a493 |
+| Xu W, Liu L, Black DM et al. (1991) Nucleic Acids Res | 1679929 | 2 | 2026-12-27 | 94a1be38, 3b77fd6e |
