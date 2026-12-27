@@ -3765,3 +3765,4 @@
 | Wiener et al. (2023) Children (Basel) | 36980006 | 8 | 2026-12-27 | 150e1e38, 0f65f2a2, b3300838, e7cf478c, 5649bc5c, 7be7fa28, 3c8167dd, 9f82a861 |
 | Gutierrez WR, Rytlewski JD, Scherer A et al. (2023) — Curr Issues Mol Biol | 36826025 | 9 | 2026-12-27 | pending_738d8c50, pending_26f9a828, pending_ec75b7e0, pending_459ab7d3, pending_e39ba644, pending_c4f7d9d4, pending_fa694adf, pending_fafa2105, pending_aae86986 |
 | Weiser et al. (2023) — J Pediatr Hematol Oncol | 36730977 | 6 | 2026-12-27 | 3cc9b871, f795c67b, a45c5576, 53ae87e0, 69bcf405, dff7981f |
+| Banerjee J, Friedman JM, Klesse LJ et al. (2023) — Genet Med | 36565307 | 6 | 2026-12-27 | f37eb13d, d0454a8e, 1bde7c08, ceca45e8, b758b37e, bebb7b5d |
