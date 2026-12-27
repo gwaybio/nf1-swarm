@@ -26,7 +26,7 @@ An agentic AI swarm compiling the known history of NF1 (Neurofibromatosis type 1
 
 > **What are nodes?** Every vertex in the compiled knowledge graph: all accepted `Claim` nodes, their source `Publication` nodes, and all biological entities.
 >
-> **What are entities?** Standardized, CURIE-keyed biological concepts across ontology labels (`Gene`, `Protein`, `Disease`, `Phenotype`, `Drug`, `Pathway`, `CellLine`, `AnimalModel`, `Mutation`, and `ClinicalTrial`).
+> **What are entities?** Standardized, CURIE-keyed biological concepts across ontology labels (`Gene`, `Protein`, `Disease`, `Phenotype`, `Drug`, `Pathway`, `CellLine`, `AnimalModel`, `Mutation`, `ClinicalTrial`, and `Dataset`).
 >
 > **What are edges?** Every directed relationship in the graph: typed biological edges between entities, entity links from claims to entities, and `EXTRACTED_FROM` provenance edges connecting each `Claim` to its source `Publication`.
 >
@@ -91,8 +91,8 @@ Scientific trust comes from the harness around the agents, not from trusting any
 GitHub is not just storage — it is the swarm's execution ledger, concurrency boundary, and governance plane:
 
 - **Durable audit trail:** Every paper moves through a GitHub `[DIRK]` issue where each specialist logs factual `[AgentName] STATUS:` updates. Every commit is attributed to its specialist identity (`.hermes/profiles/<agent>/gitconfig`) and co-authored by the PI, making git history itself an inspectable, portable episodic store ([Git as RAG, 2026](https://arxiv.org/abs/2607.14390)).
-- **Collision-free parallel execution:** Agents never edit the shared checkout directly; each task runs in an isolated git worktree (`scripts/new_worktree.sh`) and pushes through a file-locked rebase-and-push helper (`scripts/claim_pipeline_queue.py push-worktree`) paired with atomic file-locked claim-ID counters (`scripts/reserve_claim_id.py`).
-- **Path-scoped governance and automation:** Pre-push hooks (`scripts/refuse_main_push.sh`) block direct pushes to `main` on human-owned rules, schemas, or agent-harness files, enforcing PR review where policy lives while letting validated claims flow directly to `main`. GitHub Actions runs continuous validation, daily stats, scope-drift checks, and Pages deployment.
+- **Collision-free parallel execution:** Agents never edit the shared checkout directly; each task runs in an isolated git worktree (`scripts/new_worktree.sh`) and pushes through a file-locked rebase-and-push helper (`scripts/claim_pipeline_queue.py push-worktree`) paired with atomic file-locked claim-ID counters (`scripts/reserve_claim_id.py`) and PMID-level worker deduplication (`seen_pmids`).
+- **Path-scoped governance and automation:** Pre-push hooks (`scripts/refuse_main_push.sh`) block direct pushes to `main` on human-owned rules, schemas, or agent-harness files, enforcing PR review where policy lives while letting validated claims flow directly to `main`. GitHub Actions runs continuous validation, daily stats, scope-drift checks, nightly graphed-issue closing, weekly MCP oracle benchmarks, and Pages deployment.
 
 ### 2. Harnessing claim derivation
 
@@ -106,7 +106,7 @@ Claims pass sequentially through a four-stage derivation and verification pipeli
 
 ### 3. Graph construction and Assertions
 
-- **Deterministic property graphs ([Neo4j](https://neo4j.com/) + [LadybugDB](https://github.com/LadybugDB/ladybug)):** Accepted claims are compiled into **13 node types** (`Gene`, `Protein`, `Pathway`, `Mutation`, `Phenotype`, `Disease`, `Drug`, `ClinicalTrial`, `Publication`, `Claim`, `CellLine`, `AnimalModel`, `Dataset`) and **19 typed relationship types** governed by `scientific-governance/scientific-claim-rules/`. *Why this is essential:* unlike flat tables or embedding-only vector stores, a native property graph supports exact multi-hop mechanistic traversal (e.g., *Drug* → *Pathway* → *Gene* → *CellType* → *Phenotype*) with full claim-level provenance on every edge. **Kim** rebuilds the live Neo4j graph (`bolt://localhost:7687`) deterministically from `claims/accepted/` and seeds via `scripts/build_graph.py` (always running a rolled-back dry run before any PI-approved live `--apply`, which then auto-closes completed `[DIRK]` issues via `scripts/close_graphed_issues.py`). Alongside Neo4j, `scripts/build_ladybug.py` builds a portable single-file embedded `.lbug` graph (with optional BM25 full-text search) from the exact same build plan and runs all 14 verification checks with zero Docker in CI.
+- **Deterministic property graphs ([LadybugDB](https://github.com/LadybugDB/ladybug) primary + [Neo4j](https://neo4j.com/) secondary mirror):** Accepted claims are compiled into **13 node types** (`Gene`, `Protein`, `Pathway`, `Mutation`, `Phenotype`, `Disease`, `Drug`, `ClinicalTrial`, `Publication`, `Claim`, `CellLine`, `AnimalModel`, `Dataset`) and **19 typed relationship types** governed by `scientific-governance/scientific-claim-rules/`. *Why this is essential:* unlike flat tables or embedding-only vector stores, a native property graph supports exact multi-hop mechanistic traversal (e.g., *Drug* → *Pathway* → *Gene* → *CellType* → *Phenotype*) with full claim-level provenance on every edge. **Kim** builds the primary single-file embedded LadybugDB graph (`knowledge-graph/nf1_kg.lbug`, with BM25 full-text search and all 14 verification checks in ~35–40s, zero Docker) via `scripts/build_ladybug.py`, and mirrors the exact same deterministic build plan into the secondary live Neo4j instance (`bolt://localhost:7687`) via `scripts/build_graph.py` (running transactional `--apply` directly on PI-approved routine syncs and reserving rolled-back dry runs for schema changes or unapproved previews). Closing completed `[DIRK]` issues is decoupled from `--apply` and runs nightly at 1:00 AM MST (`08:00 UTC`) in `.github/workflows/daily-health.yml` via `scripts/close_graphed_issues.py` (politely paced at up to 250 issues/night with automatic secondary rate-limit abort).
 - **Assertions:** Stan answers a scientific question from the accepted claims that bear on it, giving the conclusion, its scope, what remains uncertain, and a verdict (`established`, `supported`, `conflicting`, `refuted`, `insufficient`) saying how sure we are. **Agnes** judges whether the conclusion follows from those claims and accepts or returns it.
   See [how Assertions are derived](METHODS.md#deriving-assertions).
 
@@ -140,7 +140,7 @@ flowchart TD
 
 - **In the prompt of every session:** the soul (identity and the agent's own rules), `AGENTS.md` (shared rules, found through the working directory set in `config.yaml`), a one-line index of the agent's skills, and the agent's local memory.
 - **Loaded when needed:** the agent loads a skill's full procedure only when its soul or index points to it; role skills are locked and changed only by PR, while agent skills capture learned lessons.
-- **Outside the prompt:** gitconfig, commit/push hooks, and the governance validator enforce identity, provenance, and schema rules regardless of what an agent remembers (`scripts/check_profiles.py` and `tests/test_harness_integrity.py` verify profile alignment, skill frontmatter, and reference links across Hermes and Antigravity, while `scripts/workflows/eval_harness.py` runs A/B behavioral evals on harness PRs). On every push to `main`, `.github/workflows/ci.yml` independently runs claim validation, harness & unit tests, a zero-Docker full-corpus LadybugDB build+check (`scripts/build_ladybug.py --check`), and Neo4j graph assertions, while live `--apply` builds auto-close graphed `[DIRK]` issues (`scripts/close_graphed_issues.py`).
+- **Outside the prompt:** gitconfig, commit/push hooks, and the governance validator enforce identity, provenance, and schema rules regardless of what an agent remembers (`scripts/check_profiles.py` and `tests/test_harness_integrity.py` verify profile alignment, skill frontmatter, and reference links across Hermes and Antigravity, while `scripts/workflows/eval_harness.py` runs A/B behavioral evals on harness PRs). On every push to `main`, `.github/workflows/ci.yml` independently runs claim validation, harness & unit tests, a zero-Docker full-corpus LadybugDB build+check (`scripts/build_ladybug.py --check`), and Neo4j graph assertions, while `.github/workflows/daily-health.yml` validates graph health nightly and politely closes graphed `[DIRK]` issues (`scripts/close_graphed_issues.py`).
 
 ## The team
 
@@ -151,7 +151,7 @@ flowchart TD
 | **Otto** | Grounds extracted entities and triples to canonical CURIEs via RTX-KG2 and ontologies (FETA Stage 2) |
 | **Archie** | Independently fact-checks flagged claims against raw tables, figures, scans, and errata (SUPPORTED / CONTRADICTED / BLOCKED) |
 | **Stan** | Answers scientific questions from accepted claims as Assertions, with a scope and a verdict |
-| **Kim** | Deterministically builds and verifies the Neo4j & LadybugDB knowledge graphs (`scripts/build_graph.py`, `scripts/build_ladybug.py`) |
+| **Kim** | Deterministically builds and verifies the LadybugDB (primary) & Neo4j (secondary) knowledge graphs (`scripts/build_ladybug.py`, `scripts/build_graph.py`) |
 | **Rey** | PI/senior curator — final accept/reject curation (`C####+` / `R####+`) and schema rulings |
 | **Agnes** | Curator of Assertions — judges whether a derived conclusion follows from the accepted claims it cites, and its scope, verdict and novelty (design stage) |
 | **Emily** | Scientific infrastructure engineer — validator, claim tooling, grounding/fetch code, seeds, databases |
@@ -250,7 +250,7 @@ cd nf1-swarm
 ### 1. Build the local `.lbug` graph (prerequisite)
 
 ```bash
-# Build knowledge-graph/nf1_kg.lbug with BM25 full-text search (~6s, zero Docker)
+# Build knowledge-graph/nf1_kg.lbug with BM25 full-text search (~35–40s at 33k+ claims, zero Docker)
 # (Or download a prebuilt nf1_kg.lbug release artifact once published)
 uv run --extra ladybug python scripts/build_ladybug.py --fts
 
@@ -295,15 +295,18 @@ uv sync
 # 2. Install git hooks (enforces co-author trailer on bot commits)
 uv run pre-commit install
 
-# 3. Start Neo4j (bolt://localhost:7687, credentials: neo4j/<see secrets>)
-sudo systemctl start neo4j
+# 3. Build and verify the primary embedded LadybugDB graph (~35–40s, zero Docker)
+uv run --extra ladybug python scripts/build_ladybug.py --fts
+uv run --extra ladybug python scripts/build_ladybug.py --check
 
-# 4. Bootstrap a scratch graph: the schema files, then scripts/build_graph.py --apply (not on the live port 7687).
-#    NEO4J_URI and NEO4J_PASSWORD come from the environment and have no default.
-NEO4J_URI=bolt://localhost:7688 uv run python scripts/build_graph.py --apply --schema --no-close-issues
-
-# 5. Run the test harness
+# 4. Run claim validation and unit tests
 uv run python scientific-governance/claim-validation-harness/claim_validator.py
+uv run pytest
+
+# 5. (Optional) Bootstrap a secondary Neo4j scratch mirror (not on live port 7687).
+#    NEO4J_URI and NEO4J_PASSWORD come from the environment and have no default.
+sudo systemctl start neo4j
+NEO4J_URI=bolt://localhost:7688 uv run python scripts/build_graph.py --apply --schema
 NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python scientific-governance/claim-validation-harness/approval_checker.py
 ```
 
@@ -317,7 +320,7 @@ NEO4J_URI=bolt://localhost:7688 NEO4J_PASSWORD=... uv run python scientific-gove
 nf1-swarm/
 ├── AGENTS.md                    # Shared rules across all agents (worktrees, identity, PR categories, Neo4j)
 ├── DESIGN.md                    # Architecture, node/edge schema, design decisions
-├── METHODS.md                   # FETA extraction, RTX-KG2, publication bias methodology
+├── METHODS.md                   # FETA extraction, RTX-KG2 grounding, and Assertion derivation methodology
 ├── CITATION.cff                 # Full reference list for all methods used
 │
 ├── claims/
@@ -350,12 +353,12 @@ nf1-swarm/
 │   └── claim_pipeline_runs_log.jsonl # Append-only JSONL log of batch pipeline runs
 │
 ├── scripts/
-│   ├── build_graph.py           # Deterministic full-graph rebuild from accepted claims + seeds (Neo4j)
-│   ├── build_ladybug.py         # Zero-Docker embedded LadybugDB graph builder + verification checks
+│   ├── build_ladybug.py         # Primary zero-Docker embedded LadybugDB graph builder + verification checks
+│   ├── build_graph.py           # Secondary deterministic full-graph rebuild for Neo4j from accepted claims + seeds
 │   ├── build_pages.py           # Static GitHub Pages builder driven by README.md
 │   ├── claim_pipeline_queue.py  # GitHub issue queue selection, union dedup, and file-locked push helper
-│   ├── close_graphed_issues.py  # Auto-close [DIRK] issues whose claims are accepted and built into Neo4j
-│   ├── mcp_oracle.py            # Read-only MCP oracle server over LadybugDB or Neo4j
+│   ├── close_graphed_issues.py  # Politely close graphed [DIRK] issues (run nightly by daily-health.yml)
+│   ├── mcp_oracle.py            # Read-only MCP oracle server over LadybugDB (default) or Neo4j
 │   ├── plot_graph_overview.py   # Knowledge graph hairball & composition figure generator
 │   ├── reserve_claim_id.py      # Atomic file-locked C#### / R#### claim ID allocator and lifecycle helper
 │   ├── update_stats.py          # README live KPI stats & provenance.csv generator
@@ -365,6 +368,10 @@ nf1-swarm/
 │   ├── new_worktree.sh          # Per-agent isolated worktree & git-identity setup
 │   ├── enforce_coauthor.sh      # commit-msg hook — blocks bot commits missing co-author trailer
 │   └── refuse_main_push.sh      # pre-push hook — enforces PRs on agent-harness & governance paths
+│
+├── benchmarks/                  # Weekly MCP oracle retrieval & parity benchmark suite (benchmarks/mcp_oracle/)
+├── experiments/                 # Controlled agentic evaluation experiments (e.g. model_tier_stability/)
+├── tests/                       # Pytest unit & integration suite (validators, pipeline, graph builders, oracle, harness)
 │
 ├── scientific-governance/
 │   ├── scientific-claim-rules/  # TRUSTED: human-written scientific contract (PR)
