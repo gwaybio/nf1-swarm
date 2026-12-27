@@ -15,18 +15,46 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "statistical_association",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "BCL11A",
+    "subject_id": "NCBIGene:53335",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:53335",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Table 1 and Results ('Identification of CISs of BXH-2 MuLV' and 'Analysis of candidate leukemia genes'): 5/55 Nf1-deficient BXH-2 AMLs (3 Evi2-disrupted, 2 engineered Nf1-null) had Evi9/Bcl11a proviral insertions vs 0/25 initial + 0/40 additional (0/65 total) Nf1-intact AMLs (P < .02, Fisher exact test).",
+  "notes": "Table 1 and Results ('Identification of CISs of BXH-2 MuLV' and 'Analysis of candidate leukemia genes'): 5/55 Nf1-deficient BXH-2 AMLs (3 Evi2-disrupted, 2 engineered Nf1-null) had Evi9/Bcl11a proviral insertions vs 0/25 initial + 0/40 additional (0/65 total) Nf1-intact AMLs (P < .02, Fisher exact test). Grounding (2026-12-27): SRI Name Resolver + SRI Node Normalizer + EBI OLS4 (NCBITaxon); canonical human gene CURIEs used for graph interoperability (NCBIGene:53335 BCL11A, NCBIGene:4763 NF1, MONDO:0018874 AML). RTX-KG2 checked: 0 existing edges for NCBIGene:53335|MONDO:0018874 and NCBIGene:4763|MONDO:0018874.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "genotype": "BXH-2 Nf1-deficient (Evi2 insertion or engineered Nf1-null) vs Nf1-intact",
   "assay": "STA-PCR, SplinkBlunt-PCR, and Southern blot analysis"
 }

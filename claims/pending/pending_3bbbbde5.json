@@ -17,15 +17,38 @@
   "knowledge_level": "observation",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:53335",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011908",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0020311",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Results ('Expression of BCL11A in human leukemia'): text cites 'Figure 6A' (authors' typo; corresponds to Figure 5A). Figure 5A caption notes the 8 JMML samples carry KRAS (no. 1) or PTPN11 (nos. 2-7) mutations, or are wild type for both (no. 8); NF1 mutation status not specified.",
+  "notes": "Results ('Expression of BCL11A in human leukemia'): text cites 'Figure 6A' (authors' typo; corresponds to Figure 5A). Figure 5A caption notes the 8 JMML samples carry KRAS (no. 1) or PTPN11 (nos. 2-7) mutations, or are wild type for both (no. 8); NF1 mutation status not specified. Grounding (2026-12-27): SRI Name Resolver + SRI Node Normalizer + EBI OLS4 (NCBITaxon, OBI); claim-only (DESIGN.md A7) because the finding is qualitative mRNA detection across two diseases (JMML MONDO:0011908 and CMML MONDO:0020311). RTX-KG2 checked: 0 existing edges for NCBIGene:53335|MONDO:0011908 and NCBIGene:53335|MONDO:0020311.",
   "organism": "human",
-  "assay": "RT-PCR"
+  "organism_id": "NCBITaxon:9606",
+  "assay": "RT-PCR",
+  "assay_id": "OBI:0001361"
 }

@@ -4,7 +4,7 @@
   "claim_text": "In Nf1-/- Myb-immortalized mouse myeloblast cells challenged with 250 ng/mL doxorubicin for 16 hours, retroviral Bcl11a overexpression markedly suppresses the DNA damage-induced elevation of p21Cip1 protein levels.",
   "claim_type": "molecular_function",
   "evidence_strength": 3,
-  "evidence_type": "ECO:0000178",
+  "evidence_type": "ECO:0000181",
   "source_tier": "primary",
   "source_pmid": "PMID:18948576",
   "source_doi": "DOI:10.1182/blood-2008-03-144436",
@@ -15,20 +15,55 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
-  "bel_notation": null,
-  "related_nodes": [],
+  "semantic_triple": {
+    "subject": "BCL11A",
+    "subject_id": "UniProtKB:Q9H165",
+    "predicate": "INHIBITS",
+    "object": "CDKN1A",
+    "object_id": "UniProtKB:P38936"
+  },
+  "bel_notation": "p(HGNC:BCL11A) -| p(HGNC:CDKN1A)",
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:Q9H165",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P38936",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:28748",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Results ('Bcl11a down-regulates p21Cip1 and promotes Nf1-deficient cell growth'): text cites 'Figure 5E' (authors' figure-numbering typo; corresponds to Figure 4E, representative of 3 independent experiments). Basal levels of p21Cip1 and 10 other cell-cycle proteins were unchanged.",
+  "notes": "Results ('Bcl11a down-regulates p21Cip1 and promotes Nf1-deficient cell growth'): text cites 'Figure 5E' (authors' figure-numbering typo; corresponds to Figure 4E, representative of 3 independent experiments). Basal levels of p21Cip1 and 10 other cell-cycle proteins were unchanged. Grounding (2026-12-27): SRI Name Resolver + SRI Node Normalizer + EBI OLS4 (NCBITaxon, CL, OBI); corrected evidence_type from ECO:0000178 to ECO:0000181 (in vitro cultured cell Western blot); UniProtKB:Q9H165 (BCL11A, normalizes to NCBIGene:53335) INHIBITS UniProtKB:P38936 (CDKN1A/p21Cip1, normalizes to NCBIGene:1026). RTX-KG2 checked: 0 existing edges for UniProtKB:Q9H165|UniProtKB:P38936 and NCBIGene:53335|NCBIGene:1026.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "myeloblast",
+  "cell_type_id": "CL:0000835",
   "genotype": "Nf1-/-",
   "construct": "pMIGR-Bcl11a",
-  "assay": "Western blot"
+  "assay": "Western blot",
+  "assay_id": "OBI:0000854"
 }

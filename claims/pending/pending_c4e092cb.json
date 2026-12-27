@@ -15,18 +15,46 @@
   "status": "pending",
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "SPRED2",
+    "subject_id": "NCBIGene:200734",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "acute myeloid leukemia",
+    "object_id": "MONDO:0018874"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:200734",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Table 1 ('Candidate leukemia genes identified in this MuLV screen'): Spred2 insertions occurred in 0/25 Nf1-intact, 1/19 Evi2-disrupted, and 4/36 engineered Nf1-null BXH-2 AMLs.",
+  "notes": "Table 1 ('Candidate leukemia genes identified in this MuLV screen'): Spred2 insertions occurred in 0/25 Nf1-intact, 1/19 Evi2-disrupted, and 4/36 engineered Nf1-null BXH-2 AMLs. Grounding (2026-12-27): SRI Name Resolver + SRI Node Normalizer + EBI OLS4 (NCBITaxon); canonical human gene CURIEs used for graph interoperability (NCBIGene:200734 SPRED2, NCBIGene:4763 NF1, MONDO:0018874 AML). RTX-KG2 checked: 0 existing edges for NCBIGene:200734|MONDO:0018874 and NCBIGene:4763|MONDO:0018874.",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "genotype": "BXH-2 Nf1-deficient (Evi2 insertion or engineered Nf1-null) vs Nf1-intact",
   "assay": "STA-PCR and SplinkBlunt-PCR"
 }
