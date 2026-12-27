@@ -3642,3 +3642,4 @@
 | El Moussaoui & Ismaili (2014) Pan Afr Med J | 25419318 | 3 | 2026-12-27 | e9d15fac, 9b0bba3c, a2e7fdc3 |
 | Conzo et al. (2014) World J Surg Oncol | 24708790 | 1 | 2026-12-27 | pending_c104d5ee |
 | Ishida M, Okabe H (2013) Oncol Lett | 24137429 | 2 | 2026-12-27 | pending_c6c94eae, pending_d93198ca |
+| Zhou X, Kim SH, Shen L et al. (2014) — Cell Cycle | 25483185 | 5 | 2026-12-27 | pending_510ecaf9, pending_cbd5262e, pending_64c71ab9, pending_0405998f, pending_85eb1bfb |
