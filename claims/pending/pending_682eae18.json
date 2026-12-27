@@ -13,12 +13,37 @@
   "source_date": "2015-05-07",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Pilot study (Ohio Brain Tumor Study) of triplet samples (pre-treatment blood, primary, and recurrent snap-frozen brain tumors) from 3 adult GBM patients (Materials and Methods, Study Patients and Sample Processing; Table 1). The somatic NF1 variant was identified in the recurrent tumor of patient UH3 (36yo male, tumor purity 80% primary / 75% recurrent; absent in primary tumor). Table 2 (\"Variants identified in Ion AmpliSeq Comprehensive Cancer Panel Genes\") lists the variant at chr17:29585518 (hg19/GRCh37) as Reference A -> Variant G (NS SNV), detected by both AmpliSeq CCP and ExomeSeq; however, Fig 3B legend states \"variant is G to A mutation located at base 29,585,518 in recurrent tumor of patient UH3\". Due to this internal discrepancy and absence of HGVS notation, variant is left null. Discussion notes PTCH1 and NF1 were the only two variants covered by MuTect in AmpliSeq CCP data.",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "name": "glioblastoma",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012174",
+      "name": "Glioblastoma multiforme",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Pilot study (Ohio Brain Tumor Study) of triplet samples (pre-treatment blood, primary, and recurrent snap-frozen brain tumors) from 3 adult GBM patients (Materials and Methods, Study Patients and Sample Processing; Table 1). The somatic NF1 variant was identified in the recurrent tumor of patient UH3 (36yo male, tumor purity 80% primary / 75% recurrent; absent in primary tumor). Table 2 (\"Variants identified in Ion AmpliSeq Comprehensive Cancer Panel Genes\") lists the variant at chr17:29585518 (hg19/GRCh37) as Reference A -> Variant G (NS SNV), detected by both AmpliSeq CCP and ExomeSeq; however, Fig 3B legend states \"variant is G to A mutation located at base 29,585,518 in recurrent tumor of patient UH3\". Due to this internal discrepancy and absence of HGVS notation, variant is left null. Discussion notes PTCH1 and NF1 were the only two variants covered by MuTect in AmpliSeq CCP data. [Otto grounding 2026-12-26: grounded via SRI Name Resolver / Node Normalizer & nf1_core_cache (batch_ground_lookup.py) to NCBIGene:4763 (NF1), MONDO:0018177 (glioblastoma), HP:0012174 (Glioblastoma multiforme; satisfies genetic_association Phenotype requirement), NCBITaxon:9606 (Homo sapiens), UBERON:0000955 (brain). assay_id left null (dual-platform ExomeSeq + AmpliSeq CCP); variant left null due to internal source discrepancy and no HGVS. RTX-KG2 edge check (NCBIGene:4763|MONDO:0018177 and NCBIGene:4763|HP:0012174): 0 matches.]",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "glioblastoma",
+    "object_id": "MONDO:0018177"
+  },
   "source_quote": "In the ExomeSeq data, there were 38 reads covering the variant base and 18 (47%) contained the variant; whereas 360 reads in the AmpliSeq data covered the base and 20% (71 reads) contained the variant. NF1 was also one of the four variants identified in a recurrent tumor sample.",
   "bel_notation": null,
   "curation_history": [
@@ -26,18 +51,23 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "brain",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000955",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
