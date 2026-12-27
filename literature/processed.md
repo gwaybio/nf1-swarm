@@ -4046,3 +4046,4 @@
 | Sequeira T et al. (2016) BMJ Case Rep | 27797864 | 3 | 2026-12-27 | pending_64fce60b, pending_5a6cafea, pending_945c1cb2 |
 | Shimada Y, Horiguchi M (2016) Case Rep Ophthalmol | 27721788 | 3 | 2026-12-27 | 3e052474, 724deb8e, e82ae1d8 |
 | Nourinia et al. (2016) — GMS Ophthalmol Cases | 27703870 | 3 | 2026-12-27 | 336e5535, 3e3dfbd0, 925979e8 |
+| Haitz et al. (2015) — JAAD Case Rep | 27051783 | 2 | 2026-12-27 | a7fd694a, 0fd58b6c |
