@@ -3870,3 +3870,4 @@
 | Rihani FB (2009) BMJ Case Rep | 21686819 | 2 | 2026-12-27 | pending_e2a06c5a, pending_f1ed661a |
 | Bishop et al. (2009) Eukaryot Cell | 19717739 | 5 | 2026-12-27 | pending_9344c723, pending_6f09a8df, pending_ddc99751, pending_b8d450b6, pending_115c61c6 |
 | Chong T, Apt D, Gloss B et al. (1991) J Virol — HPV-16 enhancer epithelial cell-specific transcription via ubiquitous transcription factors oct-1, NFA, TEF-2, Nuclear Factor 1 (NF1/NFI), and AP-1 (PubMed XML verified; no ErratumIn; PMC250257 scanned 1991 article with no XML body; 'NF1' refers exclusively to Nuclear Factor 1 transcription factor, not neurofibromin/Neurofibromatosis type 1; homonym false positive, out of scope, 0 NF1 claims) | 1656080 | 0 | 2026-12-27 | 0 claims |
+| Sartin et al. (1994) Am J Pathol | 7977647 | 3 | 2026-12-27 | 75666247, 64a9f7ef, de851a32 |
