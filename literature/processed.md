@@ -3576,3 +3576,4 @@
 | Armstrong N, Storey CM, Noll SE et al. (2022) — Cell Rep | 35235785 | 13 | 2026-12-27 | 3f36cc01, 95d98ea5, 8ff432f0, e81104ef, 108d440e, e8ad8ea4, 84de9f39, ca03a772, bb51ee95, 32cec49a, 93f619df, 3506bdd8, df9a867c |
 | Yamamoto et al. (2021) J Toxicol Pathol | 34629735 | 4 | 2026-12-27 | pending_1d3f4f3d, pending_80654cf6, pending_25f5ccdf, pending_e12b610b |
 | Rubinstein et al. (2021) — Front Genet | 34630515 | 8 | 2026-12-27 | b03bc071, 39de8ac9, 79bc161c, 73b6507e, 78e05a75, 997939a0, 8657887c, 612a6028 |
+| Morales CE, Stieglitz E, Kogan SC et al. (2021) Blood Adv | 34464969 | 4 | 2026-12-27 | 5832fce6, 0812e1e3, 5a5a1d4f, f45f56dd |
