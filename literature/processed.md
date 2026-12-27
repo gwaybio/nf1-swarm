@@ -3927,3 +3927,4 @@
 | da Fonseca et al. (2023) J Vasc Bras | 37312835 | 3 | 2026-12-27 | 5c3139cd, 996ade9b, f8986c52 |
 | Nguyen H et al. (2023) Clin Case Rep | 37143466 | 2 | 2026-12-27 | 62177f4a, f74fb9ed |
 | MacLeod et al. (2023) Eur Heart J Case Rep | 37090757 | 4 | 2026-12-27 | ca5594ff, e841bb30, a5aef9b8, d8167996 |
+| Ando et al. (2023) Radiol Case Rep | 37123039 | 5 | 2026-12-27 | b4606d27, d77444e5, 042efe3a, c90667b3, 09520fc7 |
