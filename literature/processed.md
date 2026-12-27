@@ -3613,3 +3613,4 @@
 | Chen et al. (2018) | 30225235 | 4 | 2026-12-27 | pending_00ab5a2b, pending_49620fe8, pending_caf0ca1f, pending_6855468c |
 | Almeida PN, Barboza DDN, Luna EB et al. (2018) | 29941005 | 6 | 2026-12-27 | 1f340710, 27d6d30a, 8a97894a, 6de05bb1, d3c3b735, e939c4f2 |
 | Li Q, Zhao F, Ju Y (2018) | 29879026 | 2 | 2026-12-27 | pending_359bce0d, pending_128c17ab |
+| Işık İA, Akbulut UE (2018) — Turk J Gastroenterol | 30249573 | 2 | 2026-12-27 | 8b2ed988, 7f8c84dd |
