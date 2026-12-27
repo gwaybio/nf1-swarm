@@ -3303,3 +3303,4 @@
 | Liang et al. (2023) Neurosci Bull | 36592273 | 8 | 2026-12-26 | pending_72fb87cd, pending_674e4bb7, pending_ee3e7ac1, pending_bac961c2, pending_05c616c9, pending_88662310, pending_046d33cd, pending_351f25ed |
 | Tariq H et al. (2025) Eur J Haematol | 40151938 | 11 | 2026-12-26 | 5dfee736, c78a07fc, 3e5c1010, 4ddfa0d0, d76574eb, 052263de, 0b99bf5b, ef111232, c8915655, b54f4e12, d77c52d8 |
 | Liang JT, Huo LR, Bao YH et al. (2013) Neurosci Bull | 24218100 | 1 | 2026-12-26 | pending_22451f5a |
+| Green et al. (2023) | 36239316 | 10 | 2026-12-26 | 898890f1, 30e34bea, f75124b6, 6ea62acb, fbb34b40, 84d119d3, 753a71f2, a2ebc0dd, 9102b42f, 71f6402d |
