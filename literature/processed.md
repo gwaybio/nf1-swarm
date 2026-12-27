@@ -3680,3 +3680,4 @@
 | Colman SD, Abernathy CR, Ho VT et al. (1997) J Med Genet | 9222967 | 2 | 2026-12-27 | de5f98fb, 716beb3b |
 | Blaydes et al. (2001) J Virol | 11533205 | 9 | 2026-12-27 | 377246c0, 714251d4, 8c51f93d, 4ebd0cd2, f57ec6d7, b78c37d3, 1e963ce7, c4b8e735, d20eb542 |
 | Johnson et al. (2017) Oncologist | 28912153 | 10 | 2026-12-27 | 17d0d4e1, db9b8305, 9213c48e, 1424636d, f04f8191, c20720e3, 1bdc3dc9, 026c4078, eae01a1f, c2928055 |
+| Razis et al. (2020) Transl Oncol | 31891871 | 8 | 2026-12-27 | 01e2eb25, 2c0e791b, 4c45ed2e, 74641db9, 291492a4, 42cb95b1, ab8dcaa8, 989102b2 |
