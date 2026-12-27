@@ -14,7 +14,23 @@
   "source_tier": "primary",
   "source_quote": "MRI was suggestive of occipital encephalocele with plexiform neurofibroma of the scalp and neck [Figures 2 and 3]. Subsequent biopsy of the scalp lesion revealed neurofibrosarcoma on histopathologically.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003304",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002675",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
   "supporting_dois": [],
@@ -25,23 +41,28 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "scalp",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0000403",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
   "assay": "cranial MRI and histopathological biopsy",
   "assay_id": null,
   "variant": null,
-  "notes": "Single case report (letter); paragraph 1 describes 'A 28-year-old male patient with classical cutaneous stigmata of NF - I (neurofibromas and cafe-au-lait spots) with plexiform neurofibroma of the scalp presented with history of gradual increase in the size of his scalp swelling over the last three months.' Paper typo 'on histopathologically' preserved verbatim in source_quote."
+  "notes": "Single case report (letter); paragraph 1 describes 'A 28-year-old male patient with classical cutaneous stigmata of NF - I (neurofibromas and cafe-au-lait spots) with plexiform neurofibroma of the scalp presented with history of gradual increase in the size of his scalp swelling over the last three months.' Paper typo 'on histopathologically' preserved verbatim in source_quote. Grounding (Otto, 2026-12-26; SRI Name Resolver + SRI Node Normalizer + MONDO/UBERON/NCBITaxon/ECO via batch_ground_lookup.py and identifier_lookups.py): MONDO:0018975 (NF1), MONDO:0003304 (plexiform neurofibroma; HP:0009732 normalizes here), MONDO:0002675 (neurofibrosarcoma; HP:0100697 normalizes here; subtype/synonym of MPNST MONDO:0017827), NCBITaxon:9606 (human), UBERON:0000403 (scalp), ECO:0000180 verified. Left semantic_triple=null (claim-only, DESIGN.md A7) because all clinical entities normalize to Disease (MONDO) with no Disease->Disease predicate in edge_constraints.yaml v2.2 and the claim describes a single-patient diagnostic biopsy finding of malignant transformation in a scalp plexiform neurofibroma. RTX-KG2 check: 0 matching edges for MONDO:0018975 paired with MONDO:0002675/HP:0100697, MONDO:0017827, or MONDO:0003304/HP:0009732."
 }
