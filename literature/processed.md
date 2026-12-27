@@ -4003,3 +4003,4 @@
 | Uchi T, Inaoka T, Kitamura N et al. (2020) — Radiol Case Rep | 32322332 | 3 | 2026-12-27 | a272dc2e, df637c6f, fdfc8ae0 |
 | Miyasaka et al. (2020) — Mol Clin Oncol | 31814976 | 4 | 2026-12-27 | 190f19f6, 01a20286, 7f9f9694, 640abd94 |
 | Ferrer et al. (2020) — BMJ Case Rep | 31924705 | 3 | 2026-12-27 | pending_705636cc, pending_94ec5abd, pending_5f582a22 |
+| Chung YH, Jang JW, Cho JY et al. (2020) Arch Plast Surg | 31964130 | 4 | 2026-12-27 | 511e8956, 30ba19da, 9e4a5f51, 68f28cf9 |
