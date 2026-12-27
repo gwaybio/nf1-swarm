@@ -6,11 +6,39 @@
   "source_year": 2025,
   "source_date": "2025-10-13",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:90227",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0001067",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0021637",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "selumetinib",
+    "subject_id": "CHEBI:90227",
+    "predicate": "TREATS",
+    "object": "Neurofibroma",
+    "object_id": "HP:0001067",
+    "result_polarity": "negative"
+  },
   "source_tier": "primary",
   "bel_notation": null,
   "curation_history": [
@@ -18,11 +46,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "358ecee2",
   "claim_text": "In an adult man with NF1 treated with oral selumetinib (25 mg/m2 twice daily), cutaneous neurofibromas did not shrink despite concurrent radiological regression of his midbrain low-grade glioma.",
   "claim_type": "drug_response",
@@ -30,5 +64,6 @@
   "evidence_type": "ECO:0000180",
   "source_quote": "The patient experienced only dry skin without major adverse events and was able to continue the treatment. The cutaneous neurofibroma did not shrink.",
   "tissue": "skin",
-  "notes": "Single-patient case report (n=1); negative response for cutaneous neurofibroma. Treatment regimen anchored in Clinical Presentation: \"selumetinib 25 mg/m2 orally twice a day (off-label use)\"."
+  "tissue_id": "UBERON:0002097",
+  "notes": "Single-patient case report (n=1); negative response for cutaneous neurofibroma. Treatment regimen anchored in Clinical Presentation: \"selumetinib 25 mg/m2 orally twice a day (off-label use)\". Grounded 2026-12-27 via SRI Name Resolver/Node Normalizer & nf1_core_cache (CHEBI:90227 selumetinib, HP:0001067 Neurofibroma [cutaneous neurofibroma], MONDO:0018975 NF1, MONDO:0021637 low grade glioma, UBERON:0002097 skin of body, NCBITaxon:9606 human). Negative polarity TREATS triple for non-shrinkage of cutaneous neurofibroma. RTX-KG2 edge check: 0 matches for CHEBI:90227|HP:0001067."
 }
