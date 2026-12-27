@@ -3732,3 +3732,4 @@
 | Jalilova A, Cocca A (2025) | 40098424 | 20 | 2026-12-27 | f361e496, 4f1467f6, 04359ad8, cc07c71c, f3c07472, 67d221b4, 32875d35, 113a8885, 1bea28c8, 3e697b73, 64a63b3e, 27d03732, 1809464f, 87b93f05, fa544fe4, 2cb94e5d, 20f1714b, 83859de4, 1a8ee291, 5a7f51e1 |
 | Tsukamoto et al. (2025) BMC Musculoskelet Disord | 39905398 | 6 | 2026-12-27 | pending_75beb06a, pending_ae39f4e6, pending_08047c29, pending_ec37480d, pending_17dbb82d, pending_599347bd |
 | Moertel CL et al. (2025) J Clin Oncol | 40106741 | 5 | 2026-12-27 | fa2af950, 760e346f, d5620334, e0e91eb7, 4b7e7b4e |
+| Tarnawsky et al. (2025) J Pediatr — Early young adult death and AYA transition in NF1 | 39557385 | 8 | 2026-12-27 | 76cc5b6d, e5a21d2e, 036e7206, e0a3b5ed, bfb72b7f, 15653e08, 05bab4d7, f821136e |
