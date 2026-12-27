@@ -7,7 +7,23 @@
   "source_year": 2015,
   "source_date": "2015-05-22",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:14783",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0005070",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -29,9 +50,10 @@
   "evidence_type": "ECO:0000179",
   "knowledge_level": "observation",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "non-CNS primary tumors",
   "genotype": "C57Bl/6/129Sv Nf1+/-",
   "assay": "microsatellite-based loss of heterozygosity (LOH) analysis",
   "source_quote": "17 of these 19 (89%) demonstrated LOH of the maternal Grb10 allele, and 2/19 (11%) had LOH of the paternal allele. Among the 17 tumors demonstrating LOH of the maternal Grb10 allele, in 12/17 (71%) loss occurred in cis with the wildtype Nf1 gene.",
-  "notes": "Preceding sentence in Results ('The imprinted Grb10 allele is lost in cis...'): 'Analysis of primary tumor samples identified 19 tumors from Nf1 +/- mice in which Nf1 and Grb10 status could be co-determined.' Fixed breeding schema had maternally derived wildtype Nf1 on C57Bl/6/129Sv F1 background (Fig 2B-D). Erratum PMID:26075392 only corrected missing corresponding author/editor affiliation."
+  "notes": "Preceding sentence in Results ('The imprinted Grb10 allele is lost in cis...'): 'Analysis of primary tumor samples identified 19 tumors from Nf1 +/- mice in which Nf1 and Grb10 status could be co-determined.' Fixed breeding schema had maternally derived wildtype Nf1 on C57Bl/6/129Sv F1 background (Fig 2B-D). Erratum PMID:26075392 only corrected missing corresponding author/editor affiliation. [Otto 2026-12-26] Grounded via SRI Name Resolver + Node Normalizer (2026-12-26): mouse Grb10=NCBIGene:14783, mouse Nf1=NCBIGene:18015, neoplasm=MONDO:0005070, mouse=NCBITaxon:10090; tissue_id left null (tumor identity belongs in MONDO, not UBERON); genotype_id left null (specific MGI Nf1 allele not stated). Claim-only (semantic_triple: null): quantitative imprinted allele-specific cis-LOH observation with no clean Biolink predicate. RTX-KG2 check: NCBIGene:2887 (human GRB10 ortholog) -> MONDO:0005070 n_matches=0."
 }
