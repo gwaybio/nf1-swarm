@@ -1,11 +1,12 @@
 # claims/
 
-One JSON file per claim, in one of three folders.
+One JSON file per claim, in one of four folders.
 The folder says where the claim is in its life.
 
 | Folder | File name | `status` | `claim_id` | `pending_id` |
 |--------|-----------|----------|------------|--------------|
 | `pending/` | `pending_<8 hex>.json` | `pending` | `null` | set, equal to the hex in the file name |
+| `secondary/` | `pending_<8 hex>.json` | `pending` (`source_tier: secondary`) | `null` | set, equal to the hex in the file name (review-sourced leads; excluded from graph & README stats) |
 | `accepted/` | `C####+.json` (`C0001`–`C9999`, `C10000+`) | `accepted` | the same `C####+` as the file name (`^[CR][0-9]{4,}$`) | `null` |
 | `rejected/` | `R####+.json` (`R0001`–`R9999`, `R10000+`) | `rejected` | the same `R####+` as the file name (`^[CR][0-9]{4,}$`) | `null` |
 

@@ -4,9 +4,9 @@ Hands-off multi-paper NF1 claim extraction orchestrated in Python via Antigravit
 
 ## What It Does
 
-Runs a continuous sliding worker pool of **`Dirk -> Otto -> [Archie] -> Rey`** (`concurrency` parallel slots, immediately pulling the next paper as soon as any slot finishes) up to `max_papers` without bloating any coordinator LLM context window and **without writing to the live Neo4j graph** (Kim is never called; live graph writes remain held per issue #180):
+Runs a continuous sliding worker pool of **`Dirk -> Otto -> [Archie] -> Rey`** (`concurrency` parallel slots, immediately pulling the next paper as soon as any slot finishes) up to `max_papers` without bloating any coordinator LLM context window and **without writing to the derived knowledge graphs** (Kim is never called; LadybugDB and Neo4j rebuilds remain separate PI-approved steps):
 
-1. **Continuous queue selection:** `scripts/claim_pipeline_queue.py list-ready` refills a shared queue of open, unprocessed `[DIRK]` GitHub issues (OA/PMC-ready by default, or an explicit `issues` list) so fast slots never sit idle waiting on slower papers.
+1. **Continuous queue selection:** `scripts/claim_pipeline_queue.py list-ready` refills a shared queue of open, unprocessed `[DIRK]` GitHub issues (OA/PMC-ready by default, or an explicit `issues` list) with PMID-level deduplication (`seen_pmids`) across both `list-ready` and live queue refreshes so duplicate open issues for the same PMID are never dispatched concurrently.
 2. **Per-paper isolated pipeline** (wrapped in `try/except` so one failure never stops the wave):
    - **Dirk:** Creates a fresh worktree (`scripts/new_worktree.sh`), checks PubMed for `ErratumIn`, extracts Stage-1 claims (primary claims, or `source_tier: secondary` leads + adopted `ECO:0000034` guidelines for reviews), validates, pushes via `push-worktree` (which updates `literature/processed.md` atomically after rebase), removes the worktree, posts `[Dirk] STATUS:`, and returns cited primary PMIDs.
    - **Otto:** Creates a fresh worktree, grounds primary claims to canonical CURIEs (skipping `source_tier: secondary` leads), validates, pushes + cleans up worktree, and posts `[Otto] STATUS:`.
@@ -20,7 +20,7 @@ Runs a continuous sliding worker pool of **`Dirk -> Otto -> [Archie] -> Rey`** (
 ## Prerequisites
 
 1. **Antigravity permissions:** Enable **Global Turbo** in Antigravity Settings before unattended runs. Under sandboxed `Request Review`, background subagents time out after 60s when creating sibling worktrees (`~/repos/nf1-swarm-*`), pushing over SSH, or hitting NCBI/OLS4/GitHub APIs. Repo-level hooks (`scripts/refuse_main_push.sh`, `scripts/enforce_coauthor.sh`) and claim validators remain active in Turbo.
-2. **Environment:** `NEO4J_PASSWORD` must be set in the environment so Rey's `accept_claim()` can reserve atomic `C####` IDs from the Neo4j counter (no Claim/Entity nodes or edges are written).
+2. **Environment:** No Neo4j connection is required during extraction/curation — `scripts/reserve_claim_id.py` allocates atomic `C####+` / `R####+` IDs via a shared `flock`-guarded local counter under `<git-common-dir>` floored to `origin/main`. Set `NCBI_API_KEY` if available to raise PubMed E-utilities throughput from 3 req/s to 10 req/s.
 3. **Shared checkout:** Confirm `/home/gway/repos/nf1-swarm` is on `main` and synced with `origin/main`.
 4. **Model choice:** Use your strongest reasoning model (e.g. Gemini 4 Neon High / Pro tier) and let `run_workflow` inherit it—fresh per-stage conversations keep context clean without dropping down to Flash for scientific extraction/grounding/curation.
 5. **Recommended local CLI tools:** Alongside `git`, `uv`, and `gh`, installing `ripgrep` (`rg`), `jq`, `poppler-utils` (`pdftotext`/`pdftoppm`), and `tesseract-ocr` (`tesseract`) avoids wasted shell fallback turns and enables local PDF extraction/OCR for scanned paywalled papers:
@@ -69,7 +69,8 @@ Ask Graude in a fresh chat (use `/goal` for long overnight runs):
 |---|---:|---|
 | `max_papers` | `100` | Maximum papers to attempt across all waves |
 | `concurrency` | `3` | Papers processed in parallel per wave |
-| `oa_only` | `True` | Only select PMC/ready OA `[DIRK]` issues (and only auto-queue OA papers when `auto_queue_cited=True`) |
+| `oa_only` | `True` | Only select PMC/ready OA `[DIRK]` issues |
+| `queue_oa_only` | `True` | When `auto_queue_cited=True`, only open issues for OA cited PMIDs (`False` queues paywalled leads too) |
 | `primary_only` | `False` | Skip review/guideline `[DIRK]` issues if `True` |
 | `auto_queue_cited` | `True` | Deduplicate, verify, and open `[DIRK]` issues for newly cited primary PMIDs |
 | `max_new_issues_per_paper` | `20` | Cap on new `[DIRK]` issues opened per completed paper |
@@ -82,7 +83,14 @@ Ask Graude in a fresh chat (use `/goal` for long overnight runs):
 
 ## Learnings & Benchmarks
 
-### Production 100-paper runs (`concurrency=4`)
+### High-concurrency sliding pool (`concurrency=25`, Dec 2026)
+
+Observed across full production waves after switching to local file-locked claim-ID counters and `seen_pmids` pool deduplication (runs `20261227T043323Z_11f292` and `20261227T105936Z_1ad78a`):
+
+- **Wall-clock throughput:** **~99–140 papers/hr** and **~390–700 accepted claims/hr** end-to-end through `Dirk -> Otto -> [Archie] -> Rey` with 0 unexpected workflow errors.
+- **GitHub rate limits:** High-volume bursts (100+ papers + 100+ new cited issues in 1 hour) can approach GitHub's ~500/hr content-creation secondary limit; `close_graphed_issues.py` now runs separately in nightly CI (`daily-health.yml`) with polite pacing so extraction waves don't compete for mutation quota.
+
+### Earlier 100-paper runs (`concurrency=4`)
 
 Observed across full production 100-paper batches:
 

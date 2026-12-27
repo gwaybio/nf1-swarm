@@ -4,11 +4,13 @@ title: "nf1-swarm"
 abstract: >
   An agentic AI swarm that compiles the known history of NF1
   (Neurofibromatosis type 1) biology and clinical outcomes into a
-  structured, traversable Neo4j knowledge graph. The pipeline uses
-  a multi-agent team (Graude, Dirk, Otto, Archie, Stan, Kim, Rey, Agnes, Emily, Milo)
-  to read primary literature, extract structured claims, ground
-  entities to canonical ontology identifiers, assess publication bias,
-  curate claims through PI-level review, and deposit them into the graph.
+  structured, traversable knowledge graph (LadybugDB primary, Neo4j
+  secondary mirror). The pipeline uses a multi-agent team (Graude, Dirk,
+  Otto, Archie, Stan, Kim, Rey, Agnes, Emily, Milo) to read primary
+  literature, extract structured claims with verbatim quotes, ground
+  entities to canonical ontology identifiers, curate claims through
+  PI-level review, rebuild the derived graphs deterministically, and
+  derive evidence-graded Assertions.
 authors:
   - family-names: Way
     given-names: Gregory
@@ -25,7 +27,9 @@ keywords:
   - agentic AI
   - biomedical NLP
   - literature mining
+  - LadybugDB
   - Neo4j
+  - Model Context Protocol
 
 references:
   # ── Claim extraction ──────────────────────────────────────────────────────
@@ -145,8 +149,7 @@ references:
       Integrates 73+ biomedical knowledge sources (SemMedDB, UniProt, DrugBank,
       ChEMBL, OMIM, Orphanet, HPO, Reactome, GO, DisGeNET, GTEx, STRING, and more)
       into a single Biolink-compliant graph queryable via TRAPI.
-      Used by Otto for entity grounding and edge-existence checking, and by Stan
-      for corroborating source enumeration.
+      Used by Otto for entity grounding and edge-existence checking.
       API: https://kg2cploverdb.transltr.io/query
 
   - type: article
@@ -170,7 +173,7 @@ references:
       Deprecated by NLM December 2024 (final update May 2024). Now incorporated
       into RTX-KG2. Historical baseline; we query RTX-KG2 rather than SemMedDB directly.
 
-  # ── Publication bias and confidence scoring ───────────────────────────────
+  # ── Evidence synthesis, Assertions, and publication bias ──────────────────
 
   - type: article
     title: "Why Most Published Research Findings Are False"
@@ -189,8 +192,8 @@ references:
     notes: >
       Foundational argument that most published research findings are false due to
       publication bias, low prior probability, and underpowered studies.
-      Motivates our separation of evidence_strength (single paper) from
-      confidence_score (aggregate, bias-adjusted).
+      Motivates our separation of per-claim evidence_strength from Stan's
+      qualitative Assertion verdicts across studies.
 
   - type: article
     title: "Footprint of publication selection bias on meta-analyses in medicine, environmental sciences, psychology, and economics"
@@ -206,7 +209,8 @@ references:
     notes: >
       Empirical demonstration that adjusting for publication bias using RoBMA-PSMA
       reduces the fraction of meta-analyses with strong evidence from 20% to 5% in
-      medicine. Directly motivates Stan's confidence scoring approach.
+      medicine. Motivates caution against uncalibrated pooling and supports Stan's
+      conservative Assertion verdict rubric.
 
   - type: article
     title: "Rethinking publication bias analysis methods in clinical meta-analyses"
@@ -244,6 +248,42 @@ references:
     notes: >
       HPO codes used for phenotype nodes (e.g. HP:0000957 café-au-lait spot,
       HP:0009732 plexiform neurofibroma). Grounded by Otto via RTX-KG2.
+
+  - type: article
+    title: "The NIH Open Citation Collection: A public access, broad coverage resource"
+    abbreviation: "iCite2019"
+    authors:
+      - family-names: Hutchins
+        given-names: B. Ian
+      - family-names: Baker
+        given-names: Kirk L.
+      - family-names: Davis
+        given-names: Matthew T.
+      - family-names: Diwersy
+        given-names: Mario A.
+      - family-names: Haque
+        given-names: Ehsanul
+      - family-names: Harriman
+        given-names: Robert M.
+      - family-names: Hoppe
+        given-names: Travis A.
+      - family-names: Leicht
+        given-names: Stephen A.
+      - family-names: Meyer
+        given-names: Payton
+      - family-names: Santangelo
+        given-names: George M.
+    year: 2019
+    journal: "PLOS Biology"
+    volume: "17"
+    issue: "10"
+    start: "e3000385"
+    identifiers:
+      - type: doi
+        value: "10.1371/journal.pbio.3000385"
+    notes: >
+      NIH iCite API used by literature/plots.py to classify processed NF1 papers
+      into translational research domains (Human, Animal, Molecular/Cellular).
 
   # ── Agent memory architecture (Milo) ─────────────────────────────────────
 
