@@ -3632,3 +3632,4 @@
 | Ganapathy S, Fagman JB, Shen L et al. (2016) — Oncotarget | 27741517 | 18 | 2026-12-27 | pending_073394c3, pending_81d2b9bc, pending_99f66edc, pending_d57f8df6, pending_45c1f506, pending_7c3088fa, pending_4f4cda6a, pending_6ab49d1d, pending_f2dc9254, pending_ff9f9df7, pending_69c4a407, pending_353ff59e, pending_ede6ab50, pending_c0fe2a01, pending_3543704c, pending_2b44bce3, pending_453725c4, pending_f2d6b070 |
 | Hewitson H, Wood V, Kadeva N et al. (2016) — Stem Cell Res | 27345975 | 2 | 2026-12-27 | e7ca9915, 6b8c61f6 |
 | Hewitson et al. (2016) Stem Cell Res | 27345978 | 2 | 2026-12-27 | 11f3e21d, 1b3cd826 |
+| Johnson KJ, Zoellner NL, Gutmann DH (2016) Cancer Epidemiol | 27018750 | 7 | 2026-12-27 | pending_ab66ee87, pending_42e9a699, pending_5919ffc5, pending_e575f1b2, pending_bb5fdd8e, pending_d6869655, pending_4fd82106 |
