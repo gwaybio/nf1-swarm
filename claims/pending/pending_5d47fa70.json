@@ -9,12 +9,28 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0025289",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "5d47fa70",
@@ -25,8 +41,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "hard palate",
+  "tissue_id": "UBERON:0003216",
   "assay": "contrast-enhanced spiral neck computed tomography",
+  "assay_id": "OBI:0002986",
   "source_quote": "A spiral neck computed tomography (CT) scan (with contrast) (Figure 3) showed a homogeneous mass approximately 30*13 mm in size in the right hard palate with mild bony remodeling and erosion in the underlying areas, with no obvious extension of the mass into the pharyngeal lumen or nasal cavity. The muscular structures had regular shapes and configurations. The vascular structures were intact with smooth walls. No significant cervical peripheral lymphadenopathy (LAP) is depicted; both thyroid lobules were normal in size and shape.",
-  "notes": "Single case report (Karimi et al., 2026; Table 1 row 22 lists NF1: NO). Note internal age discrepancy (80 in text, mid-80s in Fig 1, 86 in Table 1)."
+  "notes": "Single case report (Karimi et al., 2026; Table 1 row 22 lists NF1: NO). Note internal age discrepancy (80 in text, mid-80s in Fig 1, 86 in Table 1). [Otto 2026-12-27] Claim-only (semantic_triple: null, DESIGN.md A7): multi-feature single-case CT imaging presentation (dimensions, localized palatal bony remodeling/erosion, absence of pharyngeal/nasal extension and cervical lymphadenopathy); no Biolink predicate in edge_constraints.yaml fits cleanly. Grounded MONDO:0018177 (MPNST; nf1_core_cache/SRI), HP:0025289 (Cervical lymphadenopathy, reported absent on CT; SRI Name Resolver/Node Normalizer), NCBITaxon:9606, UBERON:0003216 (hard palate; EBI OLS4), OBI:0002986 (computed tomography imaging assay; EBI OLS4). Localized palatal bony remodeling/erosion has no exact HPO term. RTX-KG2 edge check: N/A (claim-only)."
 }

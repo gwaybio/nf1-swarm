@@ -9,12 +9,53 @@
   "agent_type": "text_mining_agent",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018177",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P08670",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P28906",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P46013",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P40967",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P17661",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P62736",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "pending_id": "09f86b20",
@@ -25,8 +66,11 @@
   "evidence_type": "ECO:0000180",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "hard palate",
+  "tissue_id": "UBERON:0003216",
   "assay": "immunohistochemical analysis",
+  "assay_id": "OBI:0001986",
   "source_quote": "Immunohistochemical (IHC) analysis demonstrated negativity for pan-cytokeratin (PanCK), HMB45, and desmin, thereby excluding poorly differentiated carcinoma, malignant melanoma, and leiomyosarcoma, respectively. α-SMA positivity was confined to stromal vessels. Strong tumoral expression of vimentin (diffuse) and S-100 (scattered) supported the diagnosis of malignant peripheral nerve sheath tumor. Tumor cells demonstrated scattered CD34 positivity, and the Ki-67 labeling index was approximately 70%, indicating a high proliferative activity.",
-  "notes": "Single case report (Karimi et al., 2026; Table 1 row 22 lists NF1: NO, 'No particular illness'). Note internal age discrepancy in the paper: Case report text states 'An 80-year-old female', Figure 1 caption states 'a female aged in her mid-80s', and Table 1 row 22 lists age '86'."
+  "notes": "Single case report (Karimi et al., 2026; Table 1 row 22 lists NF1: NO, 'No particular illness'). Note internal age discrepancy in the paper: Case report text states 'An 80-year-old female', Figure 1 caption states 'a female aged in her mid-80s', and Table 1 row 22 lists age '86'. [Otto 2026-12-27] Claim-only (semantic_triple: null, DESIGN.md A7): multi-marker IHC staining profile in a single tumor case; no Biolink predicate in edge_constraints.yaml fits Disease->IHC protein marker panel. Grounded MONDO:0018177 (MPNST; nf1_core_cache/SRI), UniProtKB human reviewed canonical proteins P08670 (VIM/vimentin), P28906 (CD34), P46013 (MKI67/Ki-67), P40967 (PMEL/HMB45 antigen), P17661 (DES/desmin), P62736 (ACTA2/alpha-SMA) via UniProtKB REST + SRI Name Resolver/Node Normalizer; NCBITaxon:9606, UBERON:0003216 (hard palate), OBI:0001986 (immunohistochemistry) via EBI OLS4. S-100 and pan-cytokeratin (PanCK) are multi-protein IHC marker families and left unmapped rather than guessing a single isoform. RTX-KG2 edge check: N/A (claim-only)."
 }
