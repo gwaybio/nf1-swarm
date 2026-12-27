@@ -7,7 +7,18 @@
   "source_year": 2026,
   "source_date": "2026-09-23",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +29,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "d6287cfa",
   "claim_text": "The Italian NF1 Expert Panel recommends considering whole-body MRI (or at least brain and spine MRI) at the transition to adulthood to screen for plexiform neurofibromas in individuals with NF1 without clinical suspicion.",
   "claim_type": "phenotype_association",
@@ -33,5 +49,5 @@
   "assay": "whole-body MRI",
   "assay_id": null,
   "source_quote": "In the absence of clinical suspicion of PNs, screening strategies should be considered, including WB-MRI (or at least brain and spine MRI) at the time of transition to adulthood (100% agreement).",
-  "notes": "Results and discussion, Statements 3-11 (Table 1); Italian NF1 Expert Panel (I-NF1-EP) Delphi consensus recommendation."
+  "notes": "Results and discussion, Statements 3-11 (Table 1); Italian NF1 Expert Panel (I-NF1-EP) Delphi consensus recommendation. Grounding (Otto, 2026-12-27): Claim-only (semantic_triple: null; clinical screening recommendation, no Biolink predicate in edge_constraints.yaml v2.2). Entities grounded via batch_ground_lookup.py / SRI Node Normalizer (2026-12-27): neurofibromatosis type 1 (MONDO:0018975), Plexiform neurofibroma (HP:0009732). Context: Homo sapiens (NCBITaxon:9606); assay_id left null (no exact OBI assay term for whole-body MRI via EBI OLS4, 2026-12-27). ECO:0000034 verified via identifier_lookups.py. RTX-KG2 checked (2026-12-27): 0 direct edges for MONDO:0018975|HP:0009732 (claim-only)."
 }

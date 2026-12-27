@@ -7,7 +7,23 @@
   "source_year": 2026,
   "source_date": "2026-09-23",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009732",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012531",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,11 +34,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "6a615654",
   "claim_text": "The Italian NF1 Expert Panel recommends prompt clinical and radiological assessment for NF1-associated plexiform neurofibromas with pain, new symptoms, or unexpected growth, MRI every 3-6 months for newly diagnosed, symptomatic, or growing lesions, and annual MRI for known, asymptomatic, stable lesions.",
   "claim_type": "phenotype_association",
@@ -33,5 +54,5 @@
   "assay": "MRI",
   "assay_id": null,
   "source_quote": "Lesions associated with pain, new symptoms, or unexpected growth should undergo prompt clinical and radiological assessment (94% agreement rate). MRI surveillance every 3–6 months is recommended for newly diagnosed, symptomatic or growing PNs (82% agreement rate), whereas an annual MRI evaluation may be appropriate for known, asymptomatic, and radiologically stable PNs (Table A).",
-  "notes": "Results and discussion, Statements 37-41 (Table 4 and unnumbered surveillance interval table labeled 'Table A' in text); Italian NF1 Expert Panel Delphi consensus recommendation."
+  "notes": "Results and discussion, Statements 37-41 (Table 4 and unnumbered surveillance interval table labeled 'Table A' in text); Italian NF1 Expert Panel Delphi consensus recommendation. Grounding (Otto, 2026-12-27): Claim-only (semantic_triple: null; clinical surveillance schedule recommendation, no Biolink predicate in edge_constraints.yaml v2.2). Entities grounded via batch_ground_lookup.py / SRI Name Resolver & Node Normalizer (2026-12-27): neurofibromatosis type 1 (MONDO:0018975), Plexiform neurofibroma (HP:0009732), Pain (HP:0012531). Context: Homo sapiens (NCBITaxon:9606); assay_id left null (no exact OBI assay term for MRI via EBI OLS4, 2026-12-27). ECO:0000034 verified via identifier_lookups.py. RTX-KG2 checked (2026-12-27): 0 direct edges for MONDO:0018975|HP:0009732 (claim-only)."
 }
