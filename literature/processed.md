@@ -3850,3 +3850,4 @@
 | Alurkar et al. (2014) J Vasc Interv Neurol | 24920981 | 3 | 2026-12-27 | d35824b1, f1c9538e, 271610f3 |
 | Chudy-Onwugaje et al. (2014) — Case Rep Gastrointest Med | 25093126 | 6 | 2026-12-27 | pending_f130e2b8, pending_7dbb2502, pending_9d6d2e45, pending_de02420b, pending_ffc97fa5, pending_442aea8f |
 | de Blank P et al. (2014) Curr Oncol | 24764718 | 6 | 2026-12-27 | 4bc4a30d, 9bfa25f8, 1eed0cd5, a853861e, 15684a93, 77e9cc34 |
+| Soucy et al. (2015) | 24789516 | 7 | 2026-12-27 | 7e8271df, 3efcf2d5, 9af18ec3, db2b8bc9, 478004de, f6b261c4, b2fc33d1 |
