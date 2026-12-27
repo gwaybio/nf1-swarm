@@ -3480,3 +3480,4 @@
 | Meric-Bernstam et al. (2018) JCO Precis Oncol | 30035249 | 2 | 2026-12-27 | ef4c62c6, 5cac0402 |
 | Cunha KS, Caruso AC, Faria PA et al. (2013) — An Acad Bras Cienc | 24346802 | 11 | 2026-12-27 | b7b1cc24, ad56776b, 5e075c90, 216330f3, 9c9348f0, e2749587, d105619e, b167f7f9, 53504a80, ae1d0419, 54a286df |
 | Chu et al. (2025) BMC Urol | 40691787 | 6 | 2026-12-27 | 09b44fb4, ff6a93f8, fa7fce40, 37690289, 6174e502, 58fb9630 |
+| Banthia R et al. (2020) BMJ Case Rep | 33203782 | 4 | 2026-12-27 | e6df96f0, eb38dee0, 45f97e37, 1e171e88 |
