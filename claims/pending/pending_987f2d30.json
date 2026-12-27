@@ -14,22 +14,50 @@
   "source_tier": "primary",
   "source_quote": "Copy number analyses identified 51 narrow regions with somatic copy number alterations, including amplification peaks containing known driver genes such as ERBB2, MYC, and CCND1 and deletion peaks containing known tumour suppressor genes such as PTEN, CKDN2A, RB1, and NF1.",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "CPCT consortium mBC cohort (NCT01855477, n=442). Recurrent focal CN alterations called with GISTIC2.0 (v2.0.23, conf 0.95; Online Methods, Ploidy and copy number analysis). Note: \"CKDN2A\" in the verbatim source_quote is a typo for CDKN2A in the source paper. Exact deletion peak coordinates and ER-status association are in Supplementary Table 6 (not included in PMC full text).",
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0007254",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "ClinicalTrial",
+      "identifier": "CLINICALTRIALS:NCT01855477",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "CPCT consortium mBC cohort (NCT01855477, n=442). Recurrent focal CN alterations called with GISTIC2.0 (v2.0.23, conf 0.95; Online Methods, Ploidy and copy number analysis). Note: \"CKDN2A\" in the verbatim source_quote is a typo for CDKN2A in the source paper. Exact deletion peak coordinates and ER-status association are in Supplementary Table 6 (not included in PMC full text). [Otto 2026-12-27] Grounded via SRI Name Resolver + Node Normalizer (2026-12-27; NF1 core cache, NCBIGene, MONDO, NCBITaxon:9606, ECO:0000180 verified). Triple uses MONDO:0007254 (breast cancer) for metastatic breast cancer cohort; CLINICALTRIALS:NCT01855477 (CPCT-02 cohort) linked in related_nodes. RTX-KG2 edge check: 0 existing edges for NCBIGene:4763|MONDO:0007254.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "breast cancer",
+    "object_id": "MONDO:0007254"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "assay": "whole-genome sequencing (GISTIC2.0 copy number analysis)"
 }
