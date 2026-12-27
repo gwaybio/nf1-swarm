@@ -1,8 +1,8 @@
 {
-  "claim_id": null,
-  "pending_id": "001caf8d",
+  "claim_id": "C34225",
+  "pending_id": null,
   "resurrected_from": null,
-  "claim_text": "In tested NF1-deficient human melanoma cell lines, 24-hour treatment with SCH772984 potently suppresses phosphorylation of the ERK downstream target p90-RSK (Thr573) without altering ERK1/2 phosphorylation.",
+  "claim_text": "In tested NF1-deficient human melanoma cell lines, 24-hour phenformin treatment increases AMPK phosphorylation (Thr172), and combined treatment with phenformin and SCH772984 further increases phosphorylation of the AMPK substrate acetyl-CoA carboxylase (ACC, Ser79).",
   "claim_type": "pathway_interaction",
   "evidence_strength": 3,
   "evidence_type": "ECO:0000178",
@@ -12,9 +12,14 @@
   "source_year": 2017,
   "source_date": "2017-01-28",
   "source_tier": "primary",
-  "source_quote": "As shown in Figure 3, 24-hour treatment with SCH772984 did not alter ERK1/2 phosphorylation in the tested NF1-deficient cell lines, but potently suppressed activation of the ERK downstream target p90-RSK.",
-  "status": "pending",
+  "source_quote": "Phenformin, as expected, activated AMPK, as seen by increases in AMPK phosphorylation. Notably, phosphorylation of acetyl-CoA carboxylase (ACC), an AMPK substrate, was further increased by the drug combination.",
+  "status": "accepted",
   "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:8064",
+      "edge_type": "HAS_OBJECT"
+    },
     {
       "label": "Drug",
       "identifier": "CHEBI:167670",
@@ -22,17 +27,7 @@
     },
     {
       "label": "Pathway",
-      "identifier": "REACT:R-HSA-5673001",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:5594",
-      "edge_type": "HAS_OBJECT"
-    },
-    {
-      "label": "Gene",
-      "identifier": "NCBIGene:5595",
+      "identifier": "REACT:R-HSA-380972",
       "edge_type": "HAS_OBJECT"
     },
     {
@@ -61,6 +56,11 @@
       "event": "grounded",
       "date": "2026-12-27",
       "agent": "otto"
+    },
+    {
+      "event": "accepted",
+      "date": "2026-12-27",
+      "agent": "rey"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -79,5 +79,5 @@
   "assay": "Western blotting",
   "assay_id": "OBI:0000854",
   "variant": null,
-  "notes": "Results (Figure 3) and Materials & Methods ('Western blotting': antibodies pERK T202/Y204 #9101 and p-p90RSK Thr573 #9346). Grounded 2026-12-27 (SRI Name Resolver + Node Normalizer v2.5.1, Cellosaurus, EBI OLS4/UBERON/OBI, RTX-KG2). Claim-only (semantic_triple: null): contrastive phosphorylation finding (suppresses p-p90RSK Thr573 without altering p-ERK1/2); p90-RSK antibody #9346 detects the RSK paralog family (RPS6KA1/2/3/6) without single-protein disambiguation. Pathway REACT:R-HSA-5673001 (RAF/MAP kinase cascade); MAPK1=NCBIGene:5594, MAPK3=NCBIGene:5595; cell_type_id left null."
+  "notes": "Results (Figure 3, 24-hour treatment) and Materials & Methods ('Western blotting': antibodies pAMPK T172 #2535 and pACC S79 #3661). Grounded 2026-12-27 (SRI Name Resolver + Node Normalizer v2.5.1, Cellosaurus, EBI OLS4/UBERON/OBI, RTX-KG2). Claim-only (semantic_triple: null): drug-induced AMPK activation (ACTIVATES requires Protein subject) combined with two-drug effect on ACC phosphorylation; AMPK (PRKAA1/2) and ACC (ACACA/B) paralogs not narrowed to a single isoform by antibody. Pathway REACT:R-HSA-380972 (Energy dependent regulation of mTOR by LKB1-AMPK); cell_type_id left null."
 }
