@@ -3363,3 +3363,4 @@
 | Daniel SJ, Ganesh B, Desingh K (2026) — Indian J Dermatol | 42707837 | 3 | 2026-12-27 | 14e2d0f9, ffd9f791, 2509de8f |
 | Zhang H, Li Q, Yao X et al. (2026) — Transl Cancer Res | 42999379 | 6 | 2026-12-27 | pending_1793b4bd, pending_f1444dc5, pending_db7190a9, pending_9dd140d7, pending_83a01564, pending_0476a022 |
 | Shen PY, Ho CJ, Wu WT et al. (2026) — Diagnostics (Basel) | 42196922 | 5 | 2026-12-27 | pending_5f24d8c6, pending_5f2ebb5c, pending_d51b6f43, pending_fe31cb94, pending_feae1b84 |
+| Raut et al. (2026) Sci Signal | 42189937 | 11 | 2026-12-27 | 508f246e, 9b257904, ffd520ee, fc6243d4, 652417cd, f1cd61a9, 82bfde51, 86fd0bac, 33e44156, f967ae15, 6f516361 |
