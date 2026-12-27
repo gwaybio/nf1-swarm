@@ -12,8 +12,33 @@
   "source_year": 2017,
   "source_date": "2017-01-31",
   "status": "pending",
-  "related_nodes": [],
-  "notes": "Single case report (n=1, 34-year-old female with NF1 and scoliosis; negative neurological examination). Abstract describes persistent low back pain; Introduction describes the lesion as a recurrent spontaneous lumbar giant pseudomeningocele.",
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "name": "neurofibromatosis type 1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "UMLS:C0270687",
+      "name": "Pseudomeningocele",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002650",
+      "name": "Scoliosis",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0003419",
+      "name": "Low back pain",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
+  "notes": "Single case report (n=1, 34-year-old female with NF1 and scoliosis; negative neurological examination). Abstract describes persistent low back pain; Introduction describes the lesion as a recurrent spontaneous lumbar giant pseudomeningocele. | Grounded by Otto on 2026-12-27: claim-only (semantic_triple=null; DESIGN.md A7 — single-patient multi-feature clinical presentation of lumbar L3 pseudomeningocele with paravertebral extension and low back pain in NF1 with scoliosis has no single faithful Biolink predicate, and pseudomeningocele resolves to Disease UMLS:C0270687 rather than a Phenotype term). Entities: MONDO:0018975 (neurofibromatosis type 1), UMLS:C0270687 (Pseudomeningocele; SRI canonical Disease CURIE as MONDO/HPO lack a pseudomeningocele term), HP:0002650 (Scoliosis; SRI Node Normalizer maps to MONDO:0005392, kept HP:0002650 as Phenotype), HP:0003419 (Low back pain). Context: organism_id=NCBITaxon:9606 (Homo sapiens), tissue_id=UBERON:0006074 (lumbar region of vertebral column; exact synonym 'lumbar spine'), assay_id=OBI:0002985 (magnetic resonance imaging assay). Evidence type verified: ECO:0000180 (clinical study evidence). RTX-KG2c check (2026-12-27): 0 direct edges for MONDO:0018975->UMLS:C0270687, MONDO:0018975->HP:0002650, MONDO:0018975->MONDO:0005392, and MONDO:0018975->HP:0003419. Sources: SRI Name Resolver & Node Normalizer (via batch_ground_lookup.py), EBI OLS4 (UBERON, OBI, ECO via identifier_lookups.py), NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-27.",
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -26,11 +51,19 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "lumbar spine",
-  "assay": "MRI"
+  "tissue_id": "UBERON:0006074",
+  "assay": "MRI",
+  "assay_id": "OBI:0002985"
 }
