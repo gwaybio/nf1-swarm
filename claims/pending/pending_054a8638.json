@@ -8,7 +8,32 @@
   "source_date": "2022-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "name": "Sorafenib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "name": "acute myeloid leukemia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2322",
+      "name": "FLT3",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +44,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_2119",
   "cell_type": "acute myeloid leukemia cell",
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +73,5 @@
   "construct": "plentiCRISPRV2 with NF1 sgRNA (5'-CATATCAGTCTGTGGGATC-3')",
   "assay": "72 h MTS cell viability drug sensitivity assay (CellTiter96 AQueous One)",
   "source_quote": "Sensitivity to sorafenib was assessed in 72 h cell viability MTS assays. Cells in which LZTR1, NF1, TSC1, TSC2, or NPRL2 were inactivated showed reduced sensitivity to sorafenib (Figure 1E).",
-  "notes": "Individual gene knockout in MOLM13 cells using plentiCRISPRV2 (Methods, 'The CRISPR/Cas9 library screen and CRISPR/Cas9 gene inactivation by individual sgRNA'); NF1 protein depletion confirmed by immunoblot (Online Supplementary Figure S3A) and ICE editing analysis (Online Supplementary Figure S3B). Exact IC50 for sgNF1 is not reported in the main text (parental IC50 = 5.03 nM, non-targeting control IC50 = 6.31 nM; Figure 1E)."
+  "notes": "Individual gene knockout in MOLM13 cells using plentiCRISPRV2 (Methods, 'The CRISPR/Cas9 library screen and CRISPR/Cas9 gene inactivation by individual sgRNA'); NF1 protein depletion confirmed by immunoblot (Online Supplementary Figure S3A) and ICE editing analysis (Online Supplementary Figure S3B). Exact IC50 for sgNF1 is not reported in the main text (parental IC50 = 5.03 nM, non-targeting control IC50 = 6.31 nM; Figure 1E). [Otto grounding 2026-12-26] Entities grounded via SRI Name Resolver / Node Normalizer (2026-12-26; NCBIGene, CHEBI, MONDO) and Cellosaurus/NCBITaxon (CVCL_2119, NCBITaxon:9606). Claim-only (semantic_triple: null): no Biolink predicate in edge_constraints.yaml v2.2 represents gene-knockout-mediated reduction in drug sensitivity. RTX-KG2 check (2026-12-26): 0 edges for NCBIGene:4763|CHEBI:50924, NCBIGene:4763|MONDO:0018874, CHEBI:50924|MONDO:0018874."
 }

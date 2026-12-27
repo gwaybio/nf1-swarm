@@ -8,7 +8,32 @@
   "source_date": "2022-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "name": "NF1",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "name": "Sorafenib",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018874",
+      "name": "acute myeloid leukemia",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:2322",
+      "name": "FLT3",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,12 +44,17 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
-  "organism_id": null,
-  "cell_line_id": null,
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_2119",
   "cell_type": "acute myeloid leukemia cell",
   "cell_type_id": null,
   "tissue": null,
@@ -43,5 +73,5 @@
   "construct": "Cas9Blst; human genome-wide pooled sgRNA library (Y. Kosuke library, Addgene #67989)",
   "assay": "genome-wide CRISPR-Cas9 knockout screen with MAGeCK robust rank aggregation (RRA) analysis",
   "source_quote": "A comparison of sequencing reads from sorafenibtreated cultures and vehicle-treated controls identified significant enrichment for sgRNA targeting negative regulators of the MAPK and AKT/MTOR pathways (Figure 1B-D). The screen uncovered negative RAS/RAF/MEK/ERK regulator, leucine zipper like transcription regulator 1 (LZTR1), which inhibits the MAPK pathway by regulating RAS ubiquitination and degradation. 35,36 a negative regulator of RAS signaling, neurofibromin 1 (NF1); three components of the tuberous sclerosis (TSC) complex including TSC complex subunit 1 (TSC1), TSC complex subunit 2 (TSC2), and TBC1 domain family member 7 (TBC1D7).37",
-  "notes": "MOLM13 cells (harboring FLT3-ITD) expressing Cas9 were transduced with the Y. Kosuke genome-wide sgRNA library (18,010 genes, 90,709 sgRNAs) and treated for 14 days with 50 nM sorafenib (IC80) or DMSO vehicle control (Results, 'The MTOR and MAPK pathways are central components in resistance to sorafenib'; Figure 1A-D; GEO GSE138343)."
+  "notes": "MOLM13 cells (harboring FLT3-ITD) expressing Cas9 were transduced with the Y. Kosuke genome-wide sgRNA library (18,010 genes, 90,709 sgRNAs) and treated for 14 days with 50 nM sorafenib (IC80) or DMSO vehicle control (Results, 'The MTOR and MAPK pathways are central components in resistance to sorafenib'; Figure 1A-D; GEO GSE138343). [Otto grounding 2026-12-26] Entities grounded via SRI Name Resolver / Node Normalizer (2026-12-26; NCBIGene, CHEBI, MONDO) and Cellosaurus/NCBITaxon (CVCL_2119, NCBITaxon:9606). Claim-only (semantic_triple: null): no Biolink predicate in edge_constraints.yaml v2.2 represents CRISPR knockout sgRNA enrichment / drug resistance. RTX-KG2 check (2026-12-26): 0 edges for NCBIGene:4763|CHEBI:50924, NCBIGene:4763|MONDO:0018874, CHEBI:50924|MONDO:0018874."
 }
