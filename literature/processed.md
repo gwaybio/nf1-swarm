@@ -3677,3 +3677,4 @@
 | Yang et al. (2005) Mol Cell Biol | 15988004 | 16 | 2026-12-27 | pending_fc300be0, pending_d6f1f583, pending_98f0a4ae, pending_e6db4a0a, pending_062430b1, pending_ddeb9052, pending_4734320f, pending_078f28c6, pending_5c519123, pending_d2819537, pending_18b71b9e, pending_96f95218, pending_fcee7b63, pending_ed9b0370, pending_108c7315, pending_5bad855a |
 | Mukhopadhyay et al. (2002) Am J Hum Genet | 11727199 | 8 | 2026-12-27 | dfe583c3, 6fbcca68, 48aeaf6d, fffccd44, 7f4a826b, 740bdab5, 0be17741, e854288c |
 | Rotow JK, Gui P, Wu W et al. (2020) | 31548343 | 8 | 2026-12-27 | e37798e1, d2b0633a, 05740c04, 7a1d383e, ce19b2e7, 9c3b7af8, 718c8225, e54f1f68 |
+| Colman SD, Abernathy CR, Ho VT et al. (1997) J Med Genet | 9222967 | 2 | 2026-12-27 | de5f98fb, 716beb3b |
