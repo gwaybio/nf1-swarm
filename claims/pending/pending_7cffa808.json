@@ -13,10 +13,26 @@
   "source_tier": "primary",
   "source_quote": "After surgery, the finger pain improved, and there has been no evidence of recurrence for approximately 1 year since the operation.",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0003341",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0030837",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "semantic_triple": null,
   "bel_notation": null,
-  "notes": "Case report (n=1, 25-year-old man with NF1). Tumor (~3-4 mm) was excised under axillary block anesthesia via an incision along the ulnar margin of the left index fingernail (Case report section).",
+  "notes": "Case report (n=1, 25-year-old man with NF1). Tumor (~3-4 mm) was excised under axillary block anesthesia via an incision along the ulnar margin of the left index fingernail (Case report section). | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — surgical clinical outcome reporting postoperative finger pain improvement and ~1-year recurrence-free follow-up; surgical excision is not a Drug and measured clinical outcomes are claim-only per DESIGN.md A7). Entities: MONDO:0018975 (neurofibromatosis type 1), MONDO:0003341 (subungual glomus tumor), HP:0030837 (Finger pain). Context: organism_id=NCBITaxon:9606 (Homo sapiens); tissue_id and assay_id left null (laterality-specific anatomical phrase / clinical follow-up). RTX-KG2c check: MONDO:0018975|MONDO:0003341 returned 0 direct edges. Sources: SRI Name Resolver + Node Normalizer (via batch_ground_lookup.py 2026-12-27), identifier_lookups.py (ECO:0000180 verified), RTX-KG2c PloverDB checked 2026-12-27.",
   "supporting_dois": [],
   "independence_flags": [],
   "curation_history": [
@@ -24,11 +40,17 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "left index finger",
   "assay": "postoperative clinical follow-up"
 }
