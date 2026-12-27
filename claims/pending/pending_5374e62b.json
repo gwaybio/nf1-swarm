@@ -8,7 +8,28 @@
   "source_date": "2025-09-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P30530",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_S805",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +60,8 @@
   "cell_type": "T cell",
   "construct": "AXL-CAR (YW327.6S2 scFv)",
   "assay": "luciferase cytotoxicity assay",
-  "notes": "Results 'Evaluating off-tumor targeting of AXL-CAR-T cells' and Fig. 5a: 24 h coculture at 10:1 E:T ratio (n = 3); YW327.6S2 binds both human and murine AXL."
+  "notes": "Results 'Evaluating off-tumor targeting of AXL-CAR-T cells' and Fig. 5a: 24 h coculture at 10:1 E:T ratio (n = 3); YW327.6S2 binds both human and murine AXL. | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — in vitro cytotoxicity of experimental cross-reactive YW327.6S2 AXL-CAR-T cells against T265-Luc MPNST cells; experimental CAR-T construct has no canonical Drug CURIE). Entities: UniProtKB:P30530 (AXL target; normalizes to NCBIGene:558), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), CVCL_S805 (T265; parental line for T265-Luc). Context: organism_id=NCBITaxon:9606 (Homo sapiens), cell_line_id=CVCL_S805 (parental T265), cell_type_id=CL:0000084 (T cell); assay_id left null (no exact OBI term for luciferase cytotoxicity assay). Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27); EBI OLS4 (MONDO, UBERON, CL, OBI, ECO, accessed 2026-12-27); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-27); RTX-KG2c PloverDB checked 2026-12-27 (0 edges for NCBIGene:558|MONDO:0017827, UniProtKB:P30530|MONDO:0017827, NCBIGene:558|MONDO:0018975).",
+  "organism_id": "NCBITaxon:9606",
+  "cell_line_id": "CVCL_S805",
+  "cell_type_id": "CL:0000084"
 }

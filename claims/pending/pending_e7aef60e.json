@@ -8,7 +8,28 @@
   "source_date": "2025-09-01",
   "status": "pending",
   "source_tier": "primary",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P30530",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0017827",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "CellLine",
+      "identifier": "CVCL_8916",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +40,11 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -34,5 +60,7 @@
   "genotype": "Balb/c nude",
   "construct": "AXL-CAR (20G7-D9 scFv)",
   "assay": "xenograft tumor volume measurement",
-  "notes": "Results 'AXL-CAR-T cell treatment of MPNST in xenograft mouse model' and Fig. 4i, j: Balb/c nude mice engrafted with ST8814-Luc tumors treated via tail vein injection with UTD (n = 8) or healthy donor AXL-CAR-T cells (n = 8)."
+  "notes": "Results 'AXL-CAR-T cell treatment of MPNST in xenograft mouse model' and Fig. 4i, j: Balb/c nude mice engrafted with ST8814-Luc tumors treated via tail vein injection with UTD (n = 8) or healthy donor AXL-CAR-T cells (n = 8). | Grounded by Otto on 2026-12-27 (claim-only: semantic_triple=null — in vivo xenograft tumoricidal effect of experimental healthy-donor 20G7-D9 AXL-CAR-T cells on ST8814-Luc MPNST tumors; experimental CAR-T construct lacks a canonical Drug CURIE). Entities: UniProtKB:P30530 (AXL target; normalizes to NCBIGene:558), MONDO:0017827 (malignant peripheral nerve sheath tumor), MONDO:0018975 (neurofibromatosis type 1), CVCL_8916 (ST88-14; parental line for ST8814-Luc). Context: organism_id=NCBITaxon:10090 (Mus musculus), cell_line_id=CVCL_8916 (parental ST88-14); genotype_id left null (Balb/c nude background without specific MGI allele); assay_id left null (no exact OBI term for xenograft tumor volume measurement). Sources: SRI Name Resolver & Node Normalizer (accessed 2026-12-27); EBI OLS4 (MONDO, UBERON, CL, OBI, ECO, accessed 2026-12-27); NCBI Taxonomy & Cellosaurus (via identifier_lookups.py 2026-12-27); RTX-KG2c PloverDB checked 2026-12-27 (0 edges for NCBIGene:558|MONDO:0017827, UniProtKB:P30530|MONDO:0017827, NCBIGene:558|MONDO:0018975).",
+  "organism_id": "NCBITaxon:10090",
+  "cell_line_id": "CVCL_8916"
 }
