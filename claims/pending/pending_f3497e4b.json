@@ -16,13 +16,13 @@
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:9606",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue": "middle cerebral artery",
-  "tissue_id": null,
+  "tissue_id": "UBERON:0001627",
   "genotype": null,
   "genotype_id": null,
   "construct": null,
@@ -31,17 +31,38 @@
   "variant": null,
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0018975",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4524",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0002140",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
   "source_quote": "In our report, left middle cerebral arterial occlusion and mutation of heterozygote MTHFR C677T gene accompanied by NF1 were reported to lead to stroke in a 31-year-old woman patient.",
-  "notes": "Single case report (n=1). NF1 diagnosis was based on bilateral Lisch nodules, ~20 cafe-au-lait spots >=0.5 cm in lumbar and thoracic regions, and biopsy-confirmed cutaneous neurofibromas (Case Report; Discussion). Cerebral MRI showed a large left MCA infarct in left frontotemporoparietal cortical-subcortical white matter and MRA showed occlusion from the left MCA origin; cranial venous MRA was normal (Case Report). Patient had no history of hypertension, diabetes mellitus, cardiovascular events, smoking, or alcohol use; homocysteine, protein S, protein C, antithrombin III, lipoprotein(a), factor V, and 24-hour urine metanephrine/normetanephrine levels were all within normal limits (Case Report).",
+  "notes": "Single case report (n=1). NF1 diagnosis was based on bilateral Lisch nodules, ~20 cafe-au-lait spots >=0.5 cm in lumbar and thoracic regions, and biopsy-confirmed cutaneous neurofibromas (Case Report; Discussion). Cerebral MRI showed a large left MCA infarct in left frontotemporoparietal cortical-subcortical white matter and MRA showed occlusion from the left MCA origin; cranial venous MRA was normal (Case Report). Patient had no history of hypertension, diabetes mellitus, cardiovascular events, smoking, or alcohol use; homocysteine, protein S, protein C, antithrombin III, lipoprotein(a), factor V, and 24-hour urine metanephrine/normetanephrine levels were all within normal limits (Case Report). [Otto 2026-12-27] Grounded via nf1_core_cache, SRI Name Resolver, SRI Node Normalizer, and identifier_lookups.py (2026-12-27): neurofibromatosis type 1=MONDO:0018975 (Disease), MTHFR=NCBIGene:4524 (Gene; heterozygous C677T variant unnormalized as Dirk variant is null and reference sequence not stated in paper), ischemic stroke=HP:0002140 (Phenotype; Node Normalizer canonical MONDO:1060198), organism=NCBITaxon:9606, tissue=UBERON:0001627 (middle cerebral artery), assay_id=null (composite MRI/MRA), evidence_type=ECO:0000180 (clinical study evidence). semantic_triple left null (claim-only, DESIGN.md A7) because this n=1 case report describes coexistence of NF1 and heterozygous MTHFR C677T presenting with ischemic stroke/left MCA occlusion and no single binary Biolink predicate captures both co-occurring factors cleanly. RTX-KG2 edge check (2026-12-27): 0 matches for MONDO:0018975|HP:0002140, NCBIGene:4524|HP:0002140, MONDO:0018975|MONDO:1060198, and NCBIGene:4524|MONDO:1060198.",
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ]
 }
