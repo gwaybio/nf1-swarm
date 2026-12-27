@@ -8,7 +8,23 @@
   "source_date": "2020-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009735",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +35,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,9 +47,16 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.1721+3A>G",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31221932A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.1721+3A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
   "pending_id": "2f4be78b",
   "claim_text": "Histopathological examination of surgically excised C1–C6 spinal tumor tissue from a spinal neurofibromatosis patient carrying NF1 c.1721+3A>G showed tumor-like cells on H&E staining and ganglion cell hyperplasia on immunohistochemistry.",
@@ -37,5 +65,5 @@
   "cell_type": "ganglion cell",
   "tissue": "cervical spinal tumor",
   "assay": "hematoxylin-eosin (H&E) staining and immunohistochemistry",
-  "notes": "Single-patient case report (Results, Clinical data; Figure 4 legend: 'Hematoxylin-eosin (H&E) staining of tumor tissue by surgical operation and (Right) immunohistochemistry of Syn ganglion cells (+)')."
+  "notes": "Single-patient case report (Results, Clinical data; Figure 4 legend: 'Hematoxylin-eosin (H&E) staining of tumor tissue by surgical operation and (Right) immunohistochemistry of Syn ganglion cells (+)'). Grounded 2026-12-26 via SRI Name Resolver/Node Normalizer (NCBIGene:4763, MONDO:0008078, HP:0009735, NCBITaxon:9606), EBI OLS4 (MONDO:0008078), and VariantValidator 4.0.1.dev7+gbdab9c72f. cell_type_id omitted (no unambiguous CL term for unspecified ganglion cell); tissue_id omitted (excised tumor tissue); no HPO term for ganglion cell hyperplasia. RTX-KG2 checked for MONDO:0008078 -> HP:0009735 (0 direct edges returned). Claim-only (semantic_triple: null) because this is a histopathological observation without a fitting Biolink predicate."
 }

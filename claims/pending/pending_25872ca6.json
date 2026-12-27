@@ -8,7 +8,33 @@
   "source_date": "2020-01-01",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0008078",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0009735",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0012514",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0033748",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,6 +45,11 @@
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
@@ -26,14 +57,22 @@
   "evidence_strength": 2,
   "evidence_type": "ECO:0000180",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.1721+3A>G",
-    "reference_sequence": "NM_000267.3"
+    "reference_sequence": "NM_000267.3",
+    "genomic_hgvs": "NC_000017.11:g.31221932A>G",
+    "mane_c_hgvs": "NM_001042492.3:c.1721+3A>G",
+    "mane_p_hgvs": "NP_001035957.1:p.?",
+    "tool": "VariantValidator",
+    "tool_version": "4.0.1.dev7+gbdab9c72f",
+    "normalized_date": "2026-12-26"
   },
   "pending_id": "25872ca6",
   "claim_text": "Surgical resection of nerve-compressing C1–C6 spinal neurofibromas in a 27-year-old female patient with spinal neurofibromatosis completely relieved lower-limb pain, numbness, and occasional convulsions during 1-year postoperative follow-up.",
   "claim_type": "clinical_outcome",
   "source_quote": "During the year of following up after the surgery, lower limbs pain, numbness, and occasional convulsion were completely relieved in the patient.",
   "tissue": "cervical spinal canal",
-  "notes": "Single-patient case report (Results, Clinical data: 'The patient underwent a surgical intervention to remove the tumors in cervical 1–6 which constrict the nerves'; Discussion: 'No recurrence of tumor was found in this patient and further follow-up would be continued')."
+  "tissue_id": "UBERON:0006692",
+  "notes": "Single-patient case report (Results, Clinical data: 'The patient underwent a surgical intervention to remove the tumors in cervical 1–6 which constrict the nerves'; Discussion: 'No recurrence of tumor was found in this patient and further follow-up would be continued'). Grounded 2026-12-26 via SRI Name Resolver/Node Normalizer (MONDO:0008078, HP:0009735, HP:0012514, HP:0033748, NCBIGene:4763, NCBITaxon:9606, UBERON:0006692), EBI OLS4 (MONDO:0008078), and VariantValidator 4.0.1.dev7+gbdab9c72f. 'Occasional convulsion' was not mapped to HP:0001250 because SRI normalizes it to MONDO:0005027 (epilepsy), which is not supported by the case report. RTX-KG2 checked for MONDO:0008078 -> HP:0009735 (0 direct edges returned). Claim-only (semantic_triple: null) because this is a postoperative clinical outcome of surgical resection (no Drug entity)."
 }
