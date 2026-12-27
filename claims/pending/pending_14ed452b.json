@@ -10,22 +10,50 @@
   "source_date": "2016-03-05",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0011035",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "HP:0000824",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "neurofibromatosis-Noonan syndrome",
+    "subject_id": "MONDO:0011035",
+    "predicate": "HAS_PHENOTYPE",
+    "object": "Decreased response to growth hormone stimulation test",
+    "object_id": "HP:0000824"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-26",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-26",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "knowledge_level": "observation",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "variant": {
     "text": "c.7846C>T (p.Arg2616X)",
     "reference_sequence": "M82814"
@@ -35,5 +63,5 @@
   "claim_text": "Severe growth hormone deficiency, defined by serum IGF-1 and IGF-BP3 levels below -3 SDS and peak GH responses of 3.9 ng/mL to L-dopa and 4.2 ng/mL to clonidine stimulation, occurred in a 13-year-old girl with NF1 c.7846C>T neurofibromatosis-Noonan syndrome without suprasellar lesions.",
   "source_quote": "Both serum insulin-like growth factor-1 (IGF-1) and IGF binding protein 3 (IGF-BP3) levels were below -3 standard deviation score (SDS). Peak GH response to L-dopa and clonidine stimulation tests were 3.9 ng/mL and 4.2 ng/mL, respectively.",
   "assay": "L-dopa and clonidine growth hormone stimulation tests; serum IGF-1 and IGF-BP3 assays",
-  "notes": "Single-patient case report (n=1). Patient had NFNS with NF1 c.7846C>T (M82814), p.Arg2616X (Case Report, paragraph 5), height <-2 SDS at admission (Discussion, paragraph 4), and no severe skeletal deformities, suprasellar lesions, or nutritional deficiency (Discussion, paragraph 4). Other pituitary hormone levels and thyroid function tests were normal (Case Report, paragraph 2)."
+  "notes": "Single-patient case report (n=1). Patient had NFNS with NF1 c.7846C>T (M82814), p.Arg2616X (Case Report, paragraph 5), height <-2 SDS at admission (Discussion, paragraph 4), and no severe skeletal deformities, suprasellar lesions, or nutritional deficiency (Discussion, paragraph 4). Other pituitary hormone levels and thyroid function tests were normal (Case Report, paragraph 2). | Grounded by Otto on 2026-12-26: MONDO:0011035 (neurofibromatosis-Noonan syndrome) HAS_PHENOTYPE HP:0000824 (Decreased response to growth hormone stimulation test; HPO synonym: Growth hormone deficiency); NF1 (NCBIGene:4763) in related_nodes. organism_id=NCBITaxon:9606; assay_id omitted (composite of GH stimulation tests and serum IGF-1/IGF-BP3 assays). variant_normalizer.py could not normalize M82814 (GenBank accession); variant left unchanged. Sources: SRI Name Resolver & Node Normalizer (Babel 2026jul22, Biolink 4.4.3), OLS4 HPO, NCBI Taxonomy, RTX-KG2c PloverDB checked 2026-12-26 (MONDO:0011035|HP:0000824 and MONDO:0011035|MONDO:0000050: 0 edges)."
 }
