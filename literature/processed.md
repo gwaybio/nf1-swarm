@@ -3775,3 +3775,4 @@
 | Santoro et al. (2023) — Eur J Hum Genet | 36404348 | 1 | 2026-12-27 | pending_9c4198c8 |
 | AlEssa RK, AlJasser MI (2022) Dermatol Reports | 35795829 | 4 | 2026-12-27 | da701281, e3e99374, 7516b092, 8c7210e6 |
 | Atallah et al. (2022) | 35702135 | 6 | 2026-12-27 | 05c94114, f0984283, 1b15e9d7, cab78de9, a89f601d, 23e81979 |
+| Rizza et al. (2022) Int J Mol Sci | 35628517 | 8 | 2026-12-27 | pending_b5a5122b, pending_35578248, pending_b1ad739d, pending_5045b502, pending_0a8d3383, pending_fb8fa30c, pending_b78e6798, pending_137bccb7 |
