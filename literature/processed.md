@@ -3661,3 +3661,4 @@
 | Baek ST, Tallquist MD (2012) — Development | 22535408 | 11 | 2026-12-27 | 88879d74, 39f5cdbf, 6ad85ebf, 1141bb53, b2ffa358, 21aa85eb, 29e74dcb, 70842045, c6d390ce, 2655ac15, f2e6df3c |
 | Hambardzumyan et al. (2011) — PLoS One | 21931722 | 3 | 2026-12-27 | 8003005e, 46748058, b8bdcde2 |
 | Sun T, Gianino SM, Jackson E et al. (2010) — J Neuroimmunol | 20554030 | 3 | 2026-12-27 | a9985c20, 9b6ae6c6, c66558ab |
+| Jeong et al. (2010) J Korean Med Sci | 20436723 | 4 | 2026-12-27 | pending_0e5cfbad, pending_010ac9d4, pending_9d79df52, pending_d6a48ef7 |
