@@ -3459,3 +3459,4 @@
 | Akinci et al. (2007) — Br J Ophthalmol | 17202204 | 5 | 2026-12-27 | pending_a5f4886c, pending_527f8a2e, pending_2903aab6, pending_5abc946c, pending_ef9d396b |
 | Azani et al. (2015) — Sinonasal Tract Neurofibroma | 25503638 | 6 | 2026-12-27 | 7bf148e9, 1da09e8e, fe68bae1, 71d464ba, c03f45e8, aa6329fb |
 | Vara N et al. (2020) Blood Adv | 32777070 | 5 | 2026-12-27 | 362eea1b, 2d35996b, c675a66f, 136326e3, 9ec20260 |
+| Yagi S, Kadota M, Bando R et al. (2025) Intern Med | 38987187 | 4 | 2026-12-27 | pending_1dc97125, pending_b87377aa, pending_39b78339, pending_bfbed2e1 |
