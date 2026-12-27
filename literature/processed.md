@@ -3736,3 +3736,4 @@
 | Bäzner U, Stauss L, Kapapa T et al. (2024) — Front Neurol | 39539654 | 8 | 2026-12-27 | pending_d3488966, pending_ac05c238, pending_9fabe8f7, pending_e04fb64d, pending_7489a5b2, pending_df6b2e59, pending_4ae86ae3, pending_3721f182 |
 | Taka H, Kusama N, Sakamoto M et al. (2024) — JA Clin Rep | 39352569 | 3 | 2026-12-27 | e3be0d02, abb185f2, 4dfae236 |
 | Ahmadi V, Karimi N, Evans AS et al. (2025) — Indian J Dermatol | 39896307 | 14 | 2026-12-27 | 2b91e1ef, c00c6a90, f6558973, a18c1cde, a76bc27b, 0e62c9a0, 228d9390, 58faf197, 96720ffb, 007a9468, de47566b, 99b6b2ea, a9f5b182, 2af8ba66 |
+| Na B, Haist B, Shah SR et al. (2024) | 39335500 | 12 | 2026-12-27 | 683ae3b1, d9ab4579, 2d70a9d0, 707b107c, f739618f, ef294be1, 4da0ecad, f6ae2d34, 65ab40b8, f28d51ba, 22e0f5dc, 7be77ae3 |
