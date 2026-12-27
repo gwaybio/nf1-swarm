@@ -3900,3 +3900,4 @@
 | Russo et al. (2024) | 39359518 | 4 | 2026-12-27 | fbd97c17, 0bcb0128, 891aa0b6, 1f3d3f38 |
 | Zhang XY et al. (2024) World J Clin Oncol | 39351464 | 3 | 2026-12-27 | 6a8f2057, 6c4ef766, 1dc83f86 |
 | Kote et al. (2024) | 39050075 | 4 | 2026-12-27 | 5c4edfc0, 04b234cb, f5219881, adcc8ce3 |
+| Aziz MH, Siddiqui YS, Ansari MO et al. (2024) Int J Burns Trauma | 39310245 | 3 | 2026-12-27 | pending_1558aaf9, pending_b238a9ce, pending_8034b2d0 |
