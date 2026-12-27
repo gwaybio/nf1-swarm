@@ -14,9 +14,36 @@
   "source_tier": "primary",
   "source_quote": "CRISPR-mediated inactivation of Nf1 in p53\u2212/\u2212; Myc; Cas9 cells using two individual Nf1 sgRNAs accelerated tumor formation in the subcutaneous transplant model (Figure 3A).",
   "status": "pending",
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "NF1",
+    "subject_id": "NCBIGene:4763",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "liver cancer",
+    "object_id": "MONDO:0002691"
+  },
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002691",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4609",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,12 +54,20 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Methods (Animal experiments): 1 x 10^6 p53-/-;Myc;Cas9 cells injected into flanks of 6-8-week-old female NCI Nu/Nu mice (Figure 3A). Follows genome-wide mGeCKOa CRISPR screen in which Nf1 was the only gene with all three sgRNAs enriched (41.5-, 38.3-, and 16.6-fold enrichment; Figure 1B).",
+  "notes": "Methods (Animal experiments): 1 x 10^6 p53-/-;Myc;Cas9 cells injected into flanks of 6-8-week-old female NCI Nu/Nu mice (Figure 3A). Follows genome-wide mGeCKOa CRISPR screen in which Nf1 was the only gene with all three sgRNAs enriched (41.5-, 38.3-, and 16.6-fold enrichment; Figure 1B). Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (human canonical gene CURIEs: NF1=NCBIGene:4763, TP53=NCBIGene:7157, MYC=NCBIGene:4609; MONDO:0002691 liver cancer) and EBI OLS4 (NCBITaxon:10090, CL:0005026 hepatoblast, UBERON:0002107 liver). RTX-KG2 lookup for NCBIGene:4763|MONDO:0002691 returned 0 matches (endpoint also returned 0 on sanity check NCBIGene:4763|MONDO:0018975, indicating RTX-KG2 unavailable/empty at lookup time).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "cell_type": "embryonic liver progenitor cell",
+  "cell_type_id": "CL:0005026",
   "tissue": "liver",
+  "tissue_id": "UBERON:0002107",
   "genotype": "p53-/-;Myc;Cas9",
   "construct": "sgNf1 (two individual Nf1 sgRNAs: sgNf1.1 and sgNf1.4)",
   "assay": "subcutaneous transplant tumor formation assay in Nu/Nu nude mice"

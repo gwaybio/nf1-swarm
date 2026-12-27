@@ -16,7 +16,43 @@
   "status": "pending",
   "semantic_triple": null,
   "bel_notation": null,
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:50924",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8091",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:6662",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:7157",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4609",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0002691",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -27,11 +63,18 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
-  "notes": "Results (Sorafenib or MEK inhibitors can suppress HMGA2 and SOX9 expression in liver cancer cell lines, Figure 6B and 6D). Split from AZD6244 (selumetinib) into a separate single-drug claim for ontology grounding.",
+  "notes": "Results (Sorafenib or MEK inhibitors can suppress HMGA2 and SOX9 expression in liver cancer cell lines, Figure 6B and 6D). Split from AZD6244 (selumetinib) into a separate single-drug claim for ontology grounding. Grounded 2026-12-27 via SRI Name Resolver + Node Normalizer (sorafenib=CHEBI:50924, HMGA2=NCBIGene:8091, SOX9=NCBIGene:6662, NF1=NCBIGene:4763, TP53=NCBIGene:7157, MYC=NCBIGene:4609, MONDO:0002691 liver cancer) and EBI OLS4 (NCBITaxon:10090, UBERON:0002107 liver). Claim-only (semantic_triple: null, DESIGN.md A7): multi-gene expression suppression (HMGA2 and SOX9) in tumor-derived cell lines; no clean predicate in edge_constraints.yaml. RTX-KG2 lookups for CHEBI:50924|NCBIGene:8091 and CHEBI:50924|NCBIGene:6662 returned 0 matches (endpoint unavailable/empty at lookup time).",
   "organism": "mouse",
+  "organism_id": "NCBITaxon:10090",
   "tissue": "liver",
+  "tissue_id": "UBERON:0002107",
   "genotype": "p53-/-;Myc;Cas9;sgNf1",
   "construct": "sgNf1",
   "assay": "drug treatment and HMGA2/SOX9 expression analysis in tumor-derived cell lines"
