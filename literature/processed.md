@@ -3743,3 +3743,4 @@
 | Plunkett C, Pilkington M (2025) J Health Psychol | 38859614 | 5 | 2026-12-27 | f86307e6, 3ac7ff18, c07ef862, 78bce4b0, eda699c7 |
 | Keen et al. (2024) — JPRAS Open | 38689635 | 3 | 2026-12-27 | cd7865f6, f79d654e, 12201488 |
 | Gharbi MA et al. (2024) | 38584901 | 3 | 2026-12-27 | 08d7bb06, 44acb989, f64be640 |
+| Yue et al. (2024) — Pharmaceuticals (Basel) | 38931352 | 6 | 2026-12-27 | 5b6eaefa, 58725bd9, edf81b67, a9e84214, b6c634b3, f4eb4148 |
