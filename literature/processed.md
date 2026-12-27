@@ -4011,3 +4011,4 @@
 | Kalayanamitra R et al. (2019) Cureus | 31417813 | 2 | 2026-12-27 | a65b5359, c39ef794 |
 | Kim JY et al. (2019) | 31374061 | 5 | 2026-12-27 | 863e494e, e53a21ce, 0c7c3b06, bc8ce59b, fafab221 |
 | Furukawa M et al. (2019) Respirol Case Rep | 31346470 | 5 | 2026-12-27 | pending_7f08158c, pending_7e157ab0, pending_bf389368, pending_714fc21d, pending_a6d4a18c |
+| Herath et al. (2019) | 31057798 | 3 | 2026-12-27 | 1b2504ee, 6893e024, ff4f6dab |
