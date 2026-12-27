@@ -6,7 +6,28 @@
   "source_year": 2021,
   "source_date": "2021-07-29",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0030154",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0016477",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Pathway",
+      "identifier": "GO:0007155",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -18,10 +39,16 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "pending_id": "fc465a04",
   "claim_text": "Across both NF1-mutated human hiPSCs and NF1-mutated hiPSC-derived melanoblasts compared with wildtype controls, overlapping NF1-regulated genes identified by RNA-seq and IPA map to signaling pathways governing cell differentiation, migration, and adhesion.",
   "claim_type": "pathway_interaction",
@@ -31,5 +58,5 @@
   "genotype": "NF1+/-",
   "assay": "RNA sequencing and Ingenuity Pathway Analysis (IPA)",
   "source_quote": "We also analyzed common NF1-induced pathway regulation in hiPSCs and in melanoblasts (Figure 1D). Overlapping regulated genes belong to signalings involved in general cellular functions such as cell differentiation, migration, and adhesion, confirming the pleiotropic role of NF1.",
-  "notes": "Methods 2.1: 3 NF1-mutated hiPSC lines from 2 patients vs 3 healthy-donor hiPSC lines, differentiated into melanoblasts. Methods 2.2: IPA using Log2-threshold = 2, p-value < 0.05."
+  "notes": "Methods 2.1: 3 NF1-mutated hiPSC lines from 2 patients vs 3 healthy-donor hiPSC lines, differentiated into melanoblasts. Methods 2.2: IPA using Log2-threshold = 2, p-value < 0.05. Grounding (otto, 2026-12-27): SRI Name Resolver + Node Normalizer (NCBIGene, GO, NCBITaxon). Claim-only (semantic_triple: null): multi-pathway overlapping RNA-seq + IPA enrichment across hiPSCs and melanoblasts has no single Biolink predicate. genotype_id left null (human hiPSC, not MGI); assay_id left null (composite RNA-seq + IPA)."
 }
