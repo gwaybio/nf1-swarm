@@ -3664,3 +3664,4 @@
 | Jeong et al. (2010) J Korean Med Sci | 20436723 | 4 | 2026-12-27 | pending_0e5cfbad, pending_010ac9d4, pending_9d79df52, pending_d6a48ef7 |
 | Praxedes et al. (2010) | 21031083 | 1 | 2026-12-27 | pending_c3186fda |
 | Pros et al. (2010) Eur J Hum Genet | 19935827 | 4 | 2026-12-27 | f186fe4b, e54f7a17, 0f9b3ac6, 88e4f18a |
+| Nilsson J, Bjursell G, Kannius-Janson M (2006) Mol Cell Biol — nuclear Jak2 regulation of transcription factor nuclear factor 1-C2 (NF1-C2 / NFIC) in prolactin signaling in mammary epithelial cells (PMC1592781 XML restricted to metadata/abstract, verified via PubMed XML abstract, MeSH 'NFI Transcription Factors', and references; no ErratumIn; acronym collision with NF1-C2 = Nuclear Factor 1-C2, zero mention of neurofibromin 1 or neurofibromatosis type 1; out of scope, 0 NF1 claims) | 16847321 | 0 | 2026-12-27 | 0 claims |
