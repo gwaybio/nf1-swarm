@@ -8,7 +8,23 @@
   "source_date": "2024-04-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16412",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0008431",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,18 +35,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Mus musculus",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue_id": null,
   "genotype": "Nf1+/-",
-  "genotype_id": null,
+  "genotype_id": "MGI:1857444",
   "construct": null,
   "assay_id": null,
   "variant": null,
@@ -43,5 +64,5 @@
   "tissue": null,
   "assay": "Barnes maze",
   "source_quote": "There was an effect of early-life immune challenge in WT mice only, as WT + LPS mice traveled longer distances (p = 0.012) and made significantly more errors (p = 0.030) than WT + Saline mice. A similar effect of LPS was not seen in Nf1+/− mice.",
-  "notes": "Barnes maze probe trial 24 h after 4-day acquisition training at P60-74 (n = 8-11 per group; two-way ANOVA with Sidak post-hoc). During acquisition training, all groups learned the maze similarly except Nf1+/- + LPS mice made more primary errors than WT + LPS mice on Day 2 (p = 0.022)."
+  "notes": "Barnes maze probe trial 24 h after 4-day acquisition training at P60-74 (n = 8-11 per group; two-way ANOVA with Sidak post-hoc). During acquisition training, all groups learned the maze similarly except Nf1+/- + LPS mice made more primary errors than WT + LPS mice on Day 2 (p = 0.022). | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- composite behavioral outcome contrasting a null effect of early-life LPS on short-term spatial reference memory in Nf1+/- mice with significant impairment in WT littermates). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus), CHEBI:16412 (lipopolysaccharide per EBI OLS4 ChEBI; SRI Babel synonym-conflates LPS label to Lysophosphotidylserine), MP:0008431 (abnormal short-term spatial reference memory). Context: organism_id=NCBITaxon:10090, genotype_id=MGI:1857444 (Nf1<tm1Fcr>, JAX #008192), tissue_id=null, assay_id=null (no OBI term for Barnes maze); evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 -> MP:0008431. Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2), EBI OLS4 (ChEBI, MP, OBI), Alliance of Genome Resources (MGI:1857444), scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }

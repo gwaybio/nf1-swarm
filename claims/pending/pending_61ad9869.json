@@ -8,29 +8,51 @@
   "source_date": "2024-04-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_SUBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0014620",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
-  "semantic_triple": null,
+  "semantic_triple": {
+    "subject": "Nf1",
+    "subject_id": "NCBIGene:18015",
+    "predicate": "GENE_ASSOCIATED_WITH_CONDITION",
+    "object": "abnormal interictal brain wave pattern",
+    "object_id": "MP:0014620"
+  },
   "bel_notation": null,
   "curation_history": [
     {
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Mus musculus",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue_id": null,
   "genotype": "Nf1+/-",
-  "genotype_id": null,
+  "genotype_id": "MGI:1857444",
   "construct": null,
   "assay_id": null,
   "variant": null,
@@ -43,5 +65,5 @@
   "tissue": "hippocampus and sensorimotor neocortex",
   "assay": "intracranial video-EEG monitoring",
   "source_quote": "In the light cycle there was a significant effect of genotype with a greater number of total spikes in Nf1+/− mice (F(1,16) = 37.01, p < 0.0001) and a significant effect of early-life immune activation with a greater number of total spikes in LPS-treated mice (F(1,16) = 5.921, p = 0.0271). Multiple comparisons showed saline-treated Nf1+/− mice had significantly higher spike numbers than saline-treated WT mice (p = 0.0376).",
-  "notes": "Male Nf1+/- mice (Jackson Laboratory strain #008192, C57BL/6 background) and Nf1+/+ WT littermates (n = 5 per group) received i.p. 0.9% saline at P10 and underwent 5-day continuous intracranial video-EEG monitoring at P130-190 (CA3 hippocampus and contralateral sensorimotor neocortex electrodes; two-hour light-cycle epoch 10:00-12:00 analyzed by two independent reviewers; two-way ANOVA with Sidak post-hoc)."
+  "notes": "Male Nf1+/- mice (Jackson Laboratory strain #008192, C57BL/6 background) and Nf1+/+ WT littermates (n = 5 per group) received i.p. 0.9% saline at P10 and underwent 5-day continuous intracranial video-EEG monitoring at P130-190 (CA3 hippocampus and contralateral sensorimotor neocortex electrodes; two-hour light-cycle epoch 10:00-12:00 analyzed by two independent reviewers; two-way ANOVA with Sidak post-hoc). | Grounded by Otto (2026-12-27): semantic_triple NCBIGene:18015 (Nf1, Mus musculus) GENE_ASSOCIATED_WITH_CONDITION MP:0014620 (abnormal interictal brain wave pattern) captures the baseline saline-treated Nf1+/- vs WT genotype effect on spontaneous interictal epileptiform spikes. Context: organism_id=NCBITaxon:10090 (Mus musculus), genotype_id=MGI:1857444 (Nf1<tm1Fcr>, JAX #008192), tissue_id=null (composite hippocampus + sensorimotor neocortex), assay_id=null (intracranial depth-electrode video-EEG != scalp EEG OBI:0002186); evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 -> MP:0014620. Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2), EBI OLS4 (MP, OBI), Alliance of Genome Resources (MGI:1857444), scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }

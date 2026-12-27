@@ -8,7 +8,33 @@
   "source_date": "2024-04-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16412",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P08505",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P06804",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Protein",
+      "identifier": "UniProtKB:P10749",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,18 +45,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Mus musculus",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue_id": null,
   "genotype": "Nf1+/-",
-  "genotype_id": null,
+  "genotype_id": "MGI:1857444",
   "construct": null,
   "assay_id": null,
   "variant": null,
@@ -43,5 +74,5 @@
   "tissue": "whole brain excluding cerebellum and olfactory accessories",
   "assay": "Mouse Magnetic Luminex Screening Assay",
   "source_quote": "Post-hoc analyses showed increased expression of IL-6 and TNF-α in both Nf1+/− (IL-6 p = 0.0056; TNF-α p = 0.0034) and WT (IL-6 p = 0.006; TNF-α p = 0.0246) mice. Brain IL-1β levels were significantly elevated only in Nf1+/− + LPS mice (p = 0.031), remaining comparable in WT + LPS vs. WT + Saline mice (p = 0.193).",
-  "notes": "Whole-brain tissue (excluding cerebellum and olfactory accessories) harvested 4 h after i.p. 500 ug/kg LPS or 0.9% saline at P10 (n = 5 per group; two-way ANOVA with Sidak post-hoc). Main effect of LPS was significant for IL-1beta (F(1,16) = 9.881, p = 0.0063), TNF-alpha (F(1,16) = 21.70, p = 0.0003), and IL-6 (F(1,16) = 24.65, p = 0.0001); no between-group genotype differences or treatment x genotype interactions were observed."
+  "notes": "Whole-brain tissue (excluding cerebellum and olfactory accessories) harvested 4 h after i.p. 500 ug/kg LPS or 0.9% saline at P10 (n = 5 per group; two-way ANOVA with Sidak post-hoc). Main effect of LPS was significant for IL-1beta (F(1,16) = 9.881, p = 0.0063), TNF-alpha (F(1,16) = 21.70, p = 0.0003), and IL-6 (F(1,16) = 24.65, p = 0.0001); no between-group genotype differences or treatment x genotype interactions were observed. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- multi-cytokine LPS-induced brain protein abundance comparison across IL-6, TNF-alpha, and IL-1beta in Nf1+/- vs WT mice; no single Biolink predicate fits a multi-target conditional abundance profile). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus), CHEBI:16412 (lipopolysaccharide per EBI OLS4 ChEBI; SRI Babel synonym-conflates LPS label to Lysophosphotidylserine), UniProtKB:P08505 (mouse IL-6, normalizes to NCBIGene:16193), UniProtKB:P06804 (mouse TNF-alpha, normalizes to NCBIGene:21926), UniProtKB:P10749 (mouse IL-1beta, normalizes to NCBIGene:16176). Context: organism_id=NCBITaxon:10090, genotype_id=MGI:1857444 (Nf1<tm1Fcr>, JAX #008192), tissue_id=null (partial brain excluding cerebellum and olfactory accessories), assay_id=null (no exact OBI term for Mouse Magnetic Luminex Screening Assay); evidence_type=ECO:0000179 verified. Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2), EBI OLS4 (ChEBI, OBI), UniProtKB Swiss-Prot, Alliance of Genome Resources (MGI:1857444), scripts/identifier_lookups.py."
 }

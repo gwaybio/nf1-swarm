@@ -8,7 +8,28 @@
   "source_date": "2024-04-15",
   "source_tier": "primary",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:18015",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:34910",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Drug",
+      "identifier": "CHEBI:16412",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Phenotype",
+      "identifier": "MP:0002064",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -19,18 +40,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "Mus musculus",
-  "organism_id": null,
+  "organism_id": "NCBITaxon:10090",
   "cell_line": null,
   "cell_line_id": null,
   "cell_type": null,
   "cell_type_id": null,
   "tissue_id": null,
   "genotype": "Nf1+/-",
-  "genotype_id": null,
+  "genotype_id": "MGI:1857444",
   "construct": null,
   "assay_id": null,
   "variant": null,
@@ -43,5 +69,5 @@
   "tissue": "hippocampus and sensorimotor neocortex",
   "assay": "pentylenetetrazol-induced seizure susceptibility with video-EEG monitoring",
   "source_quote": "PTZ-induced seizures were detected in 2/8 WT + Saline mice, 2/6 Nf1+/− + Saline mice, 1/8 WT + LPS mice, and 2/6 Nf1+/− + LPS mice, with no statistical differences in the proportion of mice that developed PTZ-induced seizures (χ2 (3, N = 28) = 1.11; p = 0.774).",
-  "notes": "Male mice (N = 28 total: 8 WT + Saline, 6 Nf1+/- + Saline, 8 WT + LPS, 6 Nf1+/- + LPS) challenged with 40 mg/kg i.p. PTZ at P180-240 and monitored for 1 h via video-EEG. Seizure latency and cumulative seizure duration also showed no significant differences across groups."
+  "notes": "Male mice (N = 28 total: 8 WT + Saline, 6 Nf1+/- + Saline, 8 WT + LPS, 6 Nf1+/- + LPS) challenged with 40 mg/kg i.p. PTZ at P180-240 and monitored for 1 h via video-EEG. Seizure latency and cumulative seizure duration also showed no significant differences across groups. | Grounded by Otto (2026-12-27): claim-only (semantic_triple: null per DESIGN.md A7 -- null statistical comparison of PTZ-induced electrographic seizure incidence across Nf1+/- and WT mice with or without early-life LPS exposure). Entities (HAS_OBJECT): NCBIGene:18015 (Nf1, Mus musculus), CHEBI:34910 (Pentetrazol / pentylenetetrazol), CHEBI:16412 (lipopolysaccharide per EBI OLS4 ChEBI; SRI Babel synonym-conflates LPS label to Lysophosphotidylserine), MP:0002064 (seizures). Context: organism_id=NCBITaxon:10090, genotype_id=MGI:1857444 (Nf1<tm1Fcr>, JAX #008192), tissue_id=null (composite hippocampus + sensorimotor neocortex), assay_id=null (intracranial video-EEG != scalp EEG OBI:0002186); evidence_type=ECO:0000179 verified. RTX-KG2c check: 0 edges for NCBIGene:18015 -> MP:0002064. Sources (accessed 2026-12-27): SRI Name Resolver & Node Normalizer (edge_constraints.yaml v2.2), EBI OLS4 (ChEBI, MP, OBI), Alliance of Genome Resources (MGI:1857444), scripts/identifier_lookups.py, RTX-KG2c PloverDB."
 }
