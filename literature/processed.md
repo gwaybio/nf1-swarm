@@ -3401,3 +3401,4 @@
 | Reitsam et al. (2026) — Acta Neuropathol | 41591566 | 12 | 2026-12-27 | fee65c38, f00b1d84, 5bc08c1e, ba99c063, fa001d37, bbe88118, 7c82a158, 6d8fc50e, 24dfdafb, a9c6bc7d, 6923f1a6, b2fd727f |
 | Zhao M et al. (2026) J Poult Sci | 41551863 | 1 | 2026-12-27 | d1837dab |
 | Grau et al. (2025) Cureus | 41602242 | 5 | 2026-12-27 | pending_6fbfb626, pending_684ac788, pending_0e7222ee, pending_3c66de3f, pending_51b00fb5 |
+| Sharma et al. (2025) Cureus | 41523545 | 3 | 2026-12-27 | 64dd5c37, 9fd8312a, b7aaffcd |
