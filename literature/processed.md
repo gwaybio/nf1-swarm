@@ -3727,3 +3727,4 @@
 | Boğa Z, Olguner SK, Türkmen T et al. (2025) — JB JS Open Access | 40343228 | 11 | 2026-12-27 | pending_d4db16c3, pending_f51f7b0c, pending_ef41cd66, pending_553952c1, pending_5ac337f1, pending_f89d19dc, pending_24a87a30, pending_9f93ab9d, pending_9d16425b, pending_9d05376d, pending_bcf4b663 |
 | Chaturvedi SM et al. (2025) | 40296988 | 9 | 2026-12-27 | cdd5d192, 69a1fc87, 9a49908a, 4b356c80, 266d6ad0, 8633cb30, 91ff6962, 295d8d6c, 401c6519 |
 | Bruckert et al. (2025) | 40270760 | 9 | 2026-12-27 | c76c353d, b0ed0af3, 74823c25, 4768558e, 5c458edc, 12870c4e, 8091639f, 738d5c93, 3863438a |
+| Sugimura et al. (2025) Int Cancer Conf J | 40160884 | 3 | 2026-12-27 | 8c4402ad, a223263c, 48482856 |
