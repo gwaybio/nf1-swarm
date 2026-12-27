@@ -4020,3 +4020,4 @@
 | Yamagishi et al. (2019) | 30854057 | 5 | 2026-12-27 | 4731418d, 55d86deb, 80a00d99, b839354b, 73bf6957 |
 | Aqil N, Gallouj S, Moustaide K et al. (2018) | 30336779 | 2 | 2026-12-27 | 339317de, a3b08406 |
 | Stabouli S, Vargiami E, Maliachova O et al. (2018) Case Rep Pediatr | 30515340 | 2 | 2026-12-27 | ec1e9cca, a1fee0ba |
+| Ebrahim et al. (2018) Case Rep Otolaryngol | 29984027 | 6 | 2026-12-27 | 5f07d35f, 81936c1d, 70b6d8d0, 2c329a26, 8faf7099, a2831f73 |
