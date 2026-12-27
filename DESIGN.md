@@ -19,11 +19,11 @@ Two different things happen here, and we design them separately.
 
 | | Claim | Graph |
 |---|---|---|
-| What it is | One finding from one paper, as a validated JSON file in `claims/` | Neo4j database of entities and the relationships between them |
+| What it is | One finding from one paper, as a validated JSON file in `claims/` | Derived property graph of entities and relationships (LadybugDB primary, Neo4j secondary mirror) |
 | Job | Hold everything needed to check the finding: verbatim quote, evidence type, context, who handled it, when | Make accepted knowledge traversable and fast to query |
 | Shape | Expressive: free text, quotes, findings that do not fit a triple | Strict: every edge joins grounded, typed entities |
 | Written by | Dirk extracts; Otto grounds; Archie verifies; Rey curates | Kim, only from accepted claims |
-| Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, `scripts/build_graph.py` (migrations 001–013 frozen) |
+| Governed by | `claims/schema.json`, `claim_contract.yaml`, the validator | `node_schemas.yaml`, `edge_constraints.yaml`, `scripts/build_ladybug.py` & `scripts/build_graph.py` (migrations 001–013 frozen) |
 | State of design | **Decided** (Part A) | **Decided** (Part B: G1–G6, G9, B6; builder implemented 2026-12-11; G7–G8 open) |
 
 A claim moves Dirk → Otto → Rey → Kim, with Archie verifying when needed. Separately, Stan answers scientific questions from accepted claims as Assertions, each with a scope and a verdict; Agnes judges and accepts them. How Assertions are stored is open (#5650).
@@ -270,11 +270,15 @@ The sections below describe what exists, then the questions that remain.
 
 ## B1. Database — Decided
 
-Neo4j Community 5.x, `bolt://localhost:7687`, Cypher.
-The property graph model maps cleanly to biological entities and relationships, and the Neo4j MCP server makes it agent-queryable.
-Only Kim writes to the live graph.
+Two derived property graphs are built deterministically from `knowledge-graph/seeds/` and `claims/accepted/*.json` via the shared `load_inputs()` / `make_plan()` pipeline:
 
-Constraints (carried over): constraints and indexes live in `knowledge-graph/schema/`; the graph is rebuilt from seeds and accepted claims by `scripts/build_graph.py` (migrations 001–013 are frozen; G9); no new node label or edge type without a GitHub issue and Rey's approval.
+- **Primary — LadybugDB** (`knowledge-graph/nf1_kg.lbug`, embedded Cypher graph built by `scripts/build_ladybug.py`, ~36s with `--fts`, ~37s `--check`).
+- **Secondary mirror — Neo4j Community 5.x** (`bolt://localhost:7687`, Cypher, built by `scripts/build_graph.py`).
+
+The property graph model maps cleanly to biological entities and relationships, and both databases are agent-queryable via MCP.
+Only Kim writes to the live graphs.
+
+Constraints (carried over): Neo4j constraints and indexes live in `knowledge-graph/schema/`; both graphs are rebuilt deterministically from seeds and accepted claims (migrations 001–013 are frozen; G9); no new node label or edge type without a GitHub issue and Rey's approval.
 
 ## B2. What exists today — under review
 
@@ -406,7 +410,7 @@ Biolink's knowledge levels have no strict order, so no merge rule is written bef
 Qualified predicates (predicate plus aspect and direction instead of a new predicate per case), the original wording of the source predicate, deprecation and replacement of nodes when terms merge or genes are renamed, and the schema version stored in the graph (RTX-KG2 does this).
 
 **G8. Graph versus lookup database.**
-Neo4j holds claims and entities; a SQLite lookup holds papers only.
+The derived graphs (LadybugDB primary, Neo4j secondary) hold claims and entities; a SQLite lookup holds papers only.
 The line between them is implicit (#174).
 
 **G9. Can the graph be rebuilt from the claim files? — Decided (2026-12-10), built (2026-12-11).**
