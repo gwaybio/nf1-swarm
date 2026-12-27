@@ -3291,3 +3291,4 @@
 | Alrumaih et al. (2014) — Am J Case Rep | 24587854 | 3 | 2026-12-26 | pending_6e409e15, pending_ee6b8a74, pending_95ea376a |
 | Bodhey NK, Gupta AK (2006) — Neurol India | 16679660 | 2 | 2026-12-26 | 8bd067a6, 0b0b34a2 |
 | Cimino PJ, Ketchum C, Turakulov R et al. (2023) — Acta Neuropathol | 36271929 | 9 | 2026-12-26 | pending_861060af, pending_c810b271, pending_47cacaa2, pending_82331d7b, pending_90ca5052, pending_17330ccd, pending_8dbb77d1, pending_dfe2c1cc, pending_6ef87ab3 |
+| Alewine et al. (2022) — J Pers Med | 35887576 | 11 | 2026-12-26 | 75bbbc92, 72fd5d29, cc4719ac, 67793704, 5299b8ae, 88cf14ff, 21114615, e82a26b3, 129a73ef, 11cf4843, 300c82bf |
