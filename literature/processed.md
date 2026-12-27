@@ -3259,3 +3259,4 @@
 | Akhaddar A, El-Asri AC (2014) Pan Afr Med J — single-paragraph Image in Clinical Medicine case report of a 26-year-old man with multiple lumbosacral dumbbell neurofibromas and a benign axillary thoracic neurofibroma, with no cutaneous lesions/café-au-lait macules, no cranial nerve tumors, no family history, and no NF1 diagnosis or genetic testing (NF1 mentioned only in one uncited background sentence; 0 references; out of scope, 0 NF1 claims) | 25018817 | 0 | 2026-12-26 | 0 claims |
 | Yasuda S, Inoue I, Shimada A et al. (2021) | 34334593 | 4 | 2026-12-26 | 865db4c6, 180284e9, 957d2cf0, 081e02b0 |
 | Cachia et al. (2015) J Neurooncol | 26354773 | 2 | 2026-12-26 | 422ca070, 58c35b56 |
+| Vurallı D, Gönç N, Vidaud D et al. (2016) | 26758488 | 5 | 2026-12-26 | pending_eb73d449, pending_14ed452b, pending_a7fe9110, pending_302858c5, pending_f4dabc1b |
