@@ -9,7 +9,23 @@
   "source_year": 2026,
   "source_date": "2026-05-21",
   "status": "pending",
-  "related_nodes": [],
+  "related_nodes": [
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:8493",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Gene",
+      "identifier": "NCBIGene:4763",
+      "edge_type": "HAS_OBJECT"
+    },
+    {
+      "label": "Disease",
+      "identifier": "MONDO:0850335",
+      "edge_type": "HAS_OBJECT"
+    }
+  ],
   "supporting_dois": [],
   "confidence_score": null,
   "independence_flags": [],
@@ -20,16 +36,23 @@
       "event": "extracted",
       "date": "2026-12-27",
       "agent": "dirk"
+    },
+    {
+      "event": "grounded",
+      "date": "2026-12-27",
+      "agent": "otto"
     }
   ],
   "agent_type": "text_mining_agent",
   "organism": "human",
+  "organism_id": "NCBITaxon:9606",
   "tissue": "brain",
+  "tissue_id": "UBERON:0000955",
   "assay": "Oncomine Comprehensive Assay targeted next-generation sequencing",
   "pending_id": "c509faba",
   "claim_type": "genetic_association",
   "knowledge_level": "statistical_association",
   "claim_text": "Somatic PPM1D mutations are enriched in NF1-mutant compared with NF1-wildtype Korean IDH-wildtype glioblastoma tumors (2/11 [18.18%] vs 1/84 [1.19%], p = 0.035), though absolute event counts are very small.",
   "source_quote": "Among the evaluated genetic factors, PPM1D and SETD2 mutations demonstrated a statistically significant co-occurrence with the NF1(–) (p = 0.035 and p < 0.001, respectively). Specifically, the occurrence of PPM1D and SETD2 mutations was notably enriched in the NF1(–) group (n = 11) compared to the wildtype group (n = 84).",
-  "notes": "Results, Genetic and clinical associations with/without NF1 mutation; Table 4 (\"PPM1D mut | 2 (18.18%) | 1 (1.19%) | 0.035\"). NF1(-) denotes NF1-mutant (n = 11) vs NF1-wildtype (n = 84). Authors note exploratory interpretation due to extremely low absolute mutation counts."
+  "notes": "Results, Genetic and clinical associations with/without NF1 mutation; Table 4 (\"PPM1D mut | 2 (18.18%) | 1 (1.19%) | 0.035\"). NF1(-) denotes NF1-mutant (n = 11) vs NF1-wildtype (n = 84). Authors note exploratory interpretation due to extremely low absolute mutation counts. Grounding (2026-12-27, Otto): Claim-only (semantic_triple: null) because somatic gene-gene co-mutation enrichment in a tumor cohort has no clean Biolink predicate in edge_constraints.yaml. SRI Name Resolver + SRI Node Normalizer (NCBIGene:8493 = PPM1D, NCBIGene:4763 = NF1, MONDO:0850335 = IDH-wildtype glioblastoma); context IDs NCBITaxon:9606 (Homo sapiens) and UBERON:0000955 (brain) and ECO:0000180 (clinical study evidence) verified via identifier_lookups.py."
 }
