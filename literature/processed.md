@@ -3643,3 +3643,4 @@
 | Conzo et al. (2014) World J Surg Oncol | 24708790 | 1 | 2026-12-27 | pending_c104d5ee |
 | Ishida M, Okabe H (2013) Oncol Lett | 24137429 | 2 | 2026-12-27 | pending_c6c94eae, pending_d93198ca |
 | Zhou X, Kim SH, Shen L et al. (2014) — Cell Cycle | 25483185 | 5 | 2026-12-27 | pending_510ecaf9, pending_cbd5262e, pending_64c71ab9, pending_0405998f, pending_85eb1bfb |
+| Hamby et al. (2013) Hum Genomics | 23947441 | 8 | 2026-12-27 | pending_134147e3, pending_3b76be46, pending_0d50e5d6, pending_6556291a, pending_4d3248b2, pending_1913e8ce, pending_90be33c3, pending_9f99948a |
